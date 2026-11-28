@@ -1,0 +1,1520 @@
+{
+  "schema": "monthly-liquid-spot/1",
+  "as_of": "2026-11-28T16:51:07.915462Z",
+  "venue": "wallex",
+  "markets": [
+    {
+      "symbol": "1BBABYDOGEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 17,
+      "median_active_turnover": "29.3326117488",
+      "eligible": false,
+      "input_digest": "50e065281c835420664d74e698c0881ed13581faea45c5526738f66a79ee0bac"
+    },
+    {
+      "symbol": "1INCHUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 13,
+      "median_active_turnover": "403.1916",
+      "eligible": false,
+      "input_digest": "c74b2d680ec0ea80e6bf4b3fc2e6a45a1e4e534495a2c9f1355e1e0e2ba052cf"
+    },
+    {
+      "symbol": "2ZUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 19,
+      "median_active_turnover": "101.77368",
+      "eligible": false,
+      "input_digest": "17ba66ce9d061982b0d9578b989e184ff9c104d24176492df3c6ea94ee9e648a"
+    },
+    {
+      "symbol": "AAPLXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "4e73be58120c8e647619ee15d5d7ebf27b0166e7c7a654c1fef750324c8a7489"
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "5370.899106",
+      "eligible": true,
+      "input_digest": "5ccec3d0328fca55b733e5bbed4a7867f9488d592af42f9ebe1c684dc42d424b"
+    },
+    {
+      "symbol": "ADAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "18698.85102",
+      "eligible": true,
+      "input_digest": "ef3453f679b50bd61d9483ae58f5723f42710c598c38a74d1bd5877d811afd95"
+    },
+    {
+      "symbol": "AEROUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 41,
+      "median_active_turnover": "343.01472",
+      "eligible": false,
+      "input_digest": "0ed485e863fd74164ad50c7dbbcbe6e277d40bf266d83e519e3111a652bf1268"
+    },
+    {
+      "symbol": "AEVOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 13,
+      "median_active_turnover": "74.2207696",
+      "eligible": false,
+      "input_digest": "c586078a9827ce76f830e295448a4f02c90603e685868f937c1286e40969bfde"
+    },
+    {
+      "symbol": "AGLDUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 29,
+      "median_active_turnover": "26.217168",
+      "eligible": false,
+      "input_digest": "214f5274e536fbbca72c27688212f39d023886fa2c64757286faf526b878b3bc"
+    },
+    {
+      "symbol": "AIOZUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 27,
+      "median_active_turnover": "42.019872",
+      "eligible": false,
+      "input_digest": "ce99da09bdf40c60c5027da067316bfb04618d87ad680b143140fcd94f50d070"
+    },
+    {
+      "symbol": "AIXBTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 15,
+      "median_active_turnover": "141.733064",
+      "eligible": false,
+      "input_digest": "62275080fcc1b9e5c118f9d4b6ba34256957596e1b5fbe9cfbc37fc04868c756"
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 47,
+      "median_active_turnover": "173.15341",
+      "eligible": false,
+      "input_digest": "f413e1d935b67253c03e01932c189ea86f7caf19e6135d4fee42ceee4deedb0e"
+    },
+    {
+      "symbol": "ALICEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 44,
+      "median_active_turnover": "302.950010",
+      "eligible": false,
+      "input_digest": "3d2075628e67a1b1b839ebe950f9ff2a0923b79b36e1369ff6bbba52d960e755"
+    },
+    {
+      "symbol": "AMZNXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "4f6671afab7339ab667cad5e34edf24dc2e885e5e85629e436d367d0847347bc"
+    },
+    {
+      "symbol": "APEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "11608.64254",
+      "eligible": true,
+      "input_digest": "2fd88b3829f02cb3c2632eb200ef6b6469fe21fafdaab166b49b5d3def1173dc"
+    },
+    {
+      "symbol": "API3USDT",
+      "prior_bars": 128,
+      "recent_active_days": 39,
+      "median_active_turnover": "143.955864",
+      "eligible": false,
+      "input_digest": "0c6b34acbd0eafaadc3a4495669958558ee94ffb9d704edc4275cbcea9fd5cf1"
+    },
+    {
+      "symbol": "APTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 46,
+      "median_active_turnover": "543.48279",
+      "eligible": false,
+      "input_digest": "60aa98b348870be0408e55099bd1b11583fb5ab75b956cd84dcab80b26b7139d"
+    },
+    {
+      "symbol": "ARBUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "26060.82520254",
+      "eligible": true,
+      "input_digest": "748663c87ef9c9c341d38e882841e8986daecdf6805a2f88448994d1ec74515f"
+    },
+    {
+      "symbol": "ASTERUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "15417.795895",
+      "eligible": true,
+      "input_digest": "af4ffcd079a7a37f739229ea0a7d3a5f4b02e4dd53f5cf3c0c2ac80db7d8dad7"
+    },
+    {
+      "symbol": "ATHUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 33,
+      "median_active_turnover": "258.09152462",
+      "eligible": false,
+      "input_digest": "276af72cb56b0511c8fe6e9f6cbb6ec4212d4c967c1b08b9d20b54c43302f50c"
+    },
+    {
+      "symbol": "ATOMUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 53,
+      "median_active_turnover": "742.8484",
+      "eligible": false,
+      "input_digest": "bced33e2c3ab09718aca5aac01eb560d7dd980e3372bac94f1bc0d9555a52bc7"
+    },
+    {
+      "symbol": "AUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 29,
+      "median_active_turnover": "863.734312",
+      "eligible": false,
+      "input_digest": "895290ef6b00c0805f93ca0aa049950c2e8a1302aab60c05b755897f33c8501e"
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "6472.5055115",
+      "eligible": true,
+      "input_digest": "273892bd55f3177c5754b78d3b0155929e6545b12f05fc9d869ce69e0d133886"
+    },
+    {
+      "symbol": "AVNTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 19,
+      "median_active_turnover": "28.55415",
+      "eligible": false,
+      "input_digest": "53999fbc666d4b8543047b75dec073924273a46fb27cce11199b2cd0900f3713"
+    },
+    {
+      "symbol": "AXSUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 26,
+      "median_active_turnover": "227.3384380",
+      "eligible": false,
+      "input_digest": "a4e79f8b145ed6d739558fe4a0b00c4cb01338715e61cdef8d08f68165031aaf"
+    },
+    {
+      "symbol": "BANDUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 3,
+      "median_active_turnover": "99.997374",
+      "eligible": false,
+      "input_digest": "7343315b4ab1df3a17c42fa6a603166263e7ea0fd30c1ca06a7b1584904fcd40"
+    },
+    {
+      "symbol": "BANKUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 52,
+      "median_active_turnover": "206.0373802",
+      "eligible": false,
+      "input_digest": "8e662327e3ff196c3cf7a38d09df3433de24b12a11e38b924835bae7c7b1fb7a"
+    },
+    {
+      "symbol": "BATUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 45,
+      "median_active_turnover": "1060.0226",
+      "eligible": false,
+      "input_digest": "1a14e175261bb01a4359738c382d00939f4d0dba530d1e7e6d60240e9dbce25c"
+    },
+    {
+      "symbol": "BCHUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "20060.027376",
+      "eligible": true,
+      "input_digest": "ab9344e40710aab2d3dd7364ed77aca4bfee76f67b18c286919b7de6061875e0"
+    },
+    {
+      "symbol": "BICOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 43,
+      "median_active_turnover": "126.025346",
+      "eligible": false,
+      "input_digest": "d84931d99bc7aa0f11bb8e782e464db6e419d2eadf0b75e2a49f2fb1f14bd613"
+    },
+    {
+      "symbol": "BIOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 28,
+      "median_active_turnover": "291.4199276",
+      "eligible": false,
+      "input_digest": "2fba3cc7f7835116b04e6f702e751803fa98f5b6245de188289d3649fe4da899"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "61179.0553525",
+      "eligible": true,
+      "input_digest": "ce297e551ad8888ceb6752ea1b245976699858d69ff3c80696f944d0011936eb"
+    },
+    {
+      "symbol": "BOMEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 22,
+      "median_active_turnover": "162.36187080",
+      "eligible": false,
+      "input_digest": "9f948e5f1d071a55c2866d4e1d6142696c5cd4b13a869b469249f5cd8b54f0d0"
+    },
+    {
+      "symbol": "BONKUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "650.91761772",
+      "eligible": false,
+      "input_digest": "ec689e5712e0e0923298ad415a6cd2ff7fc8a65fd82f059ef6d9c381df7f38c9"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "908033.2133854123",
+      "eligible": true,
+      "input_digest": "13e0a0fb526b54c320e8090d665859caebacf388bd68fa4338e3d71679cc953d"
+    },
+    {
+      "symbol": "BTTCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 17,
+      "median_active_turnover": "23.16722688",
+      "eligible": false,
+      "input_digest": "e01010b9a04d49f2c3a95e0fab51d71fecb4b680fc8950f3c7b2e96a78a47e61"
+    },
+    {
+      "symbol": "CAKEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "7808.262388",
+      "eligible": true,
+      "input_digest": "a71628c8e969222f146bc217ceafbc77e13e3aef443fad411e27a2413355a4a8"
+    },
+    {
+      "symbol": "CATIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 18,
+      "median_active_turnover": "117.124353",
+      "eligible": false,
+      "input_digest": "c29237eac8c7deeca9d8f90ab7bf8f839726d3de9218f81528f422e2940ff253"
+    },
+    {
+      "symbol": "CATUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 21,
+      "median_active_turnover": "64.3506420864",
+      "eligible": false,
+      "input_digest": "dbc7638963bdcbd2eea8adbb6f7357d4b7c87c5d0d40e44f9ac5007d4f72b87e"
+    },
+    {
+      "symbol": "CELRUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 40,
+      "median_active_turnover": "79.781594",
+      "eligible": false,
+      "input_digest": "9b52b1af85e98c9465e2368073b02c546f293971a91247f4f06193c76412f4d9"
+    },
+    {
+      "symbol": "CGPTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 41,
+      "median_active_turnover": "445.22507874",
+      "eligible": false,
+      "input_digest": "b2554d87abc680e1f6fee92d8a7b276c839c3ae5e49068e17134b941b0d70664"
+    },
+    {
+      "symbol": "CHZUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 47,
+      "median_active_turnover": "261.027944",
+      "eligible": false,
+      "input_digest": "490ff63b81cf833d197720a7ebd7ef342c4fc23f1b0db22121ffba213b4473be"
+    },
+    {
+      "symbol": "COINXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "d3b867cc9c0cf829dbe450bf41cf9f3f40553b464f1f6f82abac71325314956f"
+    },
+    {
+      "symbol": "COOKIEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 54,
+      "median_active_turnover": "181.7893514",
+      "eligible": false,
+      "input_digest": "1f7e0ec9cdca908ac7f1772590b183733a5b943e2a3fe36e575efe841583c1e0"
+    },
+    {
+      "symbol": "COPXONUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "4155.501928",
+      "eligible": true,
+      "input_digest": "91e47c35dc0ed3af5c7c27237ab0d9c395426296c70a444ca46d33359f8c9b6d"
+    },
+    {
+      "symbol": "CRVUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 54,
+      "median_active_turnover": "2064.676295",
+      "eligible": true,
+      "input_digest": "50c34f13fa983c4a06dd232959e24e4c6207a4f4af276d87d6b189b6ad93b0fa"
+    },
+    {
+      "symbol": "CVCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 12,
+      "median_active_turnover": "144.692572",
+      "eligible": false,
+      "input_digest": "573941d5087f0272a25a172dffa3032aa721a8a878a643885193dd6b00ff5d7b"
+    },
+    {
+      "symbol": "CVXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 21,
+      "median_active_turnover": "159.96504",
+      "eligible": false,
+      "input_digest": "1b5efcc3204e3a5227cad844f4b33fe4a7280a36e07e4691e4e10bb08a7379ed"
+    },
+    {
+      "symbol": "DASHUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "7184.9270454",
+      "eligible": true,
+      "input_digest": "105fced208409592513d667d81a5ef28477c68546e028a66490f989d5cbfaa6e"
+    },
+    {
+      "symbol": "DEXEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "1170.43729",
+      "eligible": true,
+      "input_digest": "6845767545c1d9cec929de17f48bf0327ef8da1b44627e17f5d4933e5a5bbb26"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "23357.109982",
+      "eligible": true,
+      "input_digest": "845838f545d1df418a657807dd62b35f9325faa0d58e846cc8deba18f249c157"
+    },
+    {
+      "symbol": "DOGSUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 41,
+      "median_active_turnover": "105.08409432",
+      "eligible": false,
+      "input_digest": "18f6469cc07cd73623621e5c9220f9249f49454b06e76c92ca7ffb9e5f45243e"
+    },
+    {
+      "symbol": "DOTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "4225.16064",
+      "eligible": true,
+      "input_digest": "a3e16fca337ea4f6b9f397be5ff588c549692c4461c4363cdb2e8b5844b1cb73"
+    },
+    {
+      "symbol": "DYDXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 49,
+      "median_active_turnover": "448.71948",
+      "eligible": false,
+      "input_digest": "0ef35f3ed04706f4794d46d40eeea358634aa7d30a9d7c6435845a3e6c4064fe"
+    },
+    {
+      "symbol": "EDUUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 14,
+      "median_active_turnover": "102.986605",
+      "eligible": false,
+      "input_digest": "db81ed8ee49e2bb3e2840c80c8ba1869a4a17cefa993f5ad64a3e00e59d8511c"
+    },
+    {
+      "symbol": "EGLDUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 24,
+      "median_active_turnover": "143.0246512",
+      "eligible": false,
+      "input_digest": "eb09ec0beafd0f71f4d717168d79b43d40766c1e7bc9df1c53cf7b4e845393c4"
+    },
+    {
+      "symbol": "EIGENUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 42,
+      "median_active_turnover": "97.15184838",
+      "eligible": false,
+      "input_digest": "fb7134bbbdfe3d3fcf1d8641c6a092015ce987ceb32098405277578608b03285"
+    },
+    {
+      "symbol": "ELONUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 35,
+      "median_active_turnover": "29.6238059304",
+      "eligible": false,
+      "input_digest": "0d6ff768b2ee52a36ce75403275cdac7db0ba8f8ea2850c3b327a0cf4b7a2019"
+    },
+    {
+      "symbol": "ENAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "7169.273283",
+      "eligible": true,
+      "input_digest": "90a89c354f6978b72253f1afcda9e76ae9b92cd7d3cc618960012cd5e0d1c73f"
+    },
+    {
+      "symbol": "ENJUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 47,
+      "median_active_turnover": "316.68441216",
+      "eligible": false,
+      "input_digest": "a7f7ada02a0918766855682ec2e281ce7477dc9d46837641986e1771eb7a7cbf"
+    },
+    {
+      "symbol": "ETCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 48,
+      "median_active_turnover": "200.6739050",
+      "eligible": false,
+      "input_digest": "4e0ad31ec8c13590b7a4684bb8791f5b780629d838bc37f8a7269b7c0421822c"
+    },
+    {
+      "symbol": "ETHFIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 52,
+      "median_active_turnover": "2012.442551",
+      "eligible": false,
+      "input_digest": "a5571fd77e69db660b28d51901a28a26645b376266466b4cafdfb8825f841993"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "471518.3064227751",
+      "eligible": true,
+      "input_digest": "90c3f60ff0ab4ea83902fc6f56810b6b500876ef68bbd14f345e682279f823eb"
+    },
+    {
+      "symbol": "FETUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 59,
+      "median_active_turnover": "1392.84280156",
+      "eligible": true,
+      "input_digest": "d4e32bba15da2bb8aba05621910a0fce0d8b0a2b717a56db00844515b2b3e7ea"
+    },
+    {
+      "symbol": "FILUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "8519.23016",
+      "eligible": true,
+      "input_digest": "80e74998865380b358d380af3f7bf60c6d5f77d6dd6f5d1f94bf68763da14d8f"
+    },
+    {
+      "symbol": "FLOKIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "3311.66739631",
+      "eligible": true,
+      "input_digest": "bf518234266f632755c5ba81787b416bf242e0841828d42ad8bf6259508bb115"
+    },
+    {
+      "symbol": "FLOWUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 25,
+      "median_active_turnover": "204.765336",
+      "eligible": false,
+      "input_digest": "ca0c2b5e1ef8791fe30c887bde7f9189dcb2933157355b8f7c22c1943f885df4"
+    },
+    {
+      "symbol": "FLRUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 26,
+      "median_active_turnover": "321.4348986",
+      "eligible": false,
+      "input_digest": "3bed9fc0c4585eb36f4e7484cdc2e9bd277183c0c7446c641531e7f59da5fe36"
+    },
+    {
+      "symbol": "FORMUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 42,
+      "median_active_turnover": "620.050835",
+      "eligible": false,
+      "input_digest": "543aa0172f411b231a4f460693a2cd53432cea12c3f56f180a6a575827438808"
+    },
+    {
+      "symbol": "GALAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 58,
+      "median_active_turnover": "2477.775180",
+      "eligible": true,
+      "input_digest": "d95f8ad40fd994e3d79fa7fcbf1512861e584c1a7d088c9e3ef4583755987992"
+    },
+    {
+      "symbol": "GIGGLEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 4,
+      "median_active_turnover": "43.94885",
+      "eligible": false,
+      "input_digest": "0225b86119855016e81ddfb832cc6602b001d555b9c8e29161ba6ffb05258558"
+    },
+    {
+      "symbol": "GMTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 16,
+      "median_active_turnover": "192.090446",
+      "eligible": false,
+      "input_digest": "8c51cc9a08510aa1a737a2f78a02d4f99031060550e0e0b999f682513f72e7d4"
+    },
+    {
+      "symbol": "GRAMUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "17819.97878",
+      "eligible": true,
+      "input_digest": "696af27fcd0d4d5a06ea2127c9d2877aa39403642cdc4187f98ef943c02a3612"
+    },
+    {
+      "symbol": "GRTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 46,
+      "median_active_turnover": "488.5637634",
+      "eligible": false,
+      "input_digest": "43b6aece9259f0576c942f1cdea73a3a712171c30496ed52183db22e42581b83"
+    },
+    {
+      "symbol": "HBARUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 55,
+      "median_active_turnover": "993.539802",
+      "eligible": false,
+      "input_digest": "4c937762a0afbe3649b5ec31219b602ee7d35e25f50a75348499a67e1bc4af9d"
+    },
+    {
+      "symbol": "HMSTRUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 53,
+      "median_active_turnover": "851.59639782",
+      "eligible": false,
+      "input_digest": "a602c3748a9a5bbaee67e61b18d05e5304f13177de69ccc9e582693a35114a41"
+    },
+    {
+      "symbol": "HOODXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "be841ca4cd59a6990e7eea8efe5f5a4b34c5816df688732f06616aa6ed497633"
+    },
+    {
+      "symbol": "HOTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 31,
+      "median_active_turnover": "184.6050481",
+      "eligible": false,
+      "input_digest": "8b732bdab8c48b16d16ceca5252f59d2f4da33c05a27ebd2ebc429f64797729a"
+    },
+    {
+      "symbol": "HYPEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "11310.246702",
+      "eligible": true,
+      "input_digest": "e095d05299321c416892717c4f83a5e19331cf44ef0a5300dcf7693f14f178ca"
+    },
+    {
+      "symbol": "ICPUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 59,
+      "median_active_turnover": "1720.51556",
+      "eligible": true,
+      "input_digest": "346230626363d0ba3b99cec8c61ba14063a7339e1296753394ec4c3ce6ee7dc7"
+    },
+    {
+      "symbol": "IMXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 37,
+      "median_active_turnover": "385.81596",
+      "eligible": false,
+      "input_digest": "da24c20c1e9085e353ecaa7b4b7f54e85e2c23570d1b11ea42e404fc0c979997"
+    },
+    {
+      "symbol": "IOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 25,
+      "median_active_turnover": "45.62319",
+      "eligible": false,
+      "input_digest": "cd2293c25b6115202fcc410c059a11cd1c6c8b818ec009d61bf0ad70da66c242"
+    },
+    {
+      "symbol": "JASMYUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "2f6c32911f8c2b70a89a916a74d7dd20bc68c3348921407a934a6ab38e34c56c"
+    },
+    {
+      "symbol": "JSTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 54,
+      "median_active_turnover": "262.192723",
+      "eligible": false,
+      "input_digest": "ef151fed061a7ee70798b741cc254169bd1082ea876a35158cf42dded821c10f"
+    },
+    {
+      "symbol": "JUPUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 56,
+      "median_active_turnover": "1342.128592",
+      "eligible": true,
+      "input_digest": "69e3a3143f3f39d8b1ff4766d560393740ea4a4da572154def53be3d8291eed1"
+    },
+    {
+      "symbol": "KAIAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 14,
+      "median_active_turnover": "122.8330024",
+      "eligible": false,
+      "input_digest": "f09fa71d3956893a0d1e47b2b5b9753c634fecba39a10784ca28cfccd23cd185"
+    },
+    {
+      "symbol": "KAITOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 21,
+      "median_active_turnover": "47.676396",
+      "eligible": false,
+      "input_digest": "6f1732609a61d500a92ac2281f2052c9c3588eb6890ca129c794fa9f529cc12e"
+    },
+    {
+      "symbol": "KASUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 42,
+      "median_active_turnover": "256.0638186",
+      "eligible": false,
+      "input_digest": "5ea9013ab9e4a5c663fc5a0c823eb8ddfa9d5c73a5480c1a6c8e2476f769157b"
+    },
+    {
+      "symbol": "KITEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "9568858a1c720eaf9aa123b3d07ae467a41201100e792c0379d86b531cc40685"
+    },
+    {
+      "symbol": "KMNOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 26,
+      "median_active_turnover": "217.5910702",
+      "eligible": false,
+      "input_digest": "d64868462cba5c63a4728be091dcf9042f4446d03dde3163b3469b0610d925fc"
+    },
+    {
+      "symbol": "LAYERUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 14,
+      "median_active_turnover": "58.541002",
+      "eligible": false,
+      "input_digest": "9c18d55d0bcb1a8052304cdd2a565b75bb6d2f6bc5e4bdb2805bc85d88d748a7"
+    },
+    {
+      "symbol": "LINEAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 14,
+      "median_active_turnover": "85.960564",
+      "eligible": false,
+      "input_digest": "def93330f4dafbd8db4ddf4b18755c93711a4379445117ac26e2875a361c423e"
+    },
+    {
+      "symbol": "LINKUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "31304.010325",
+      "eligible": true,
+      "input_digest": "397034f8c8757071a2b521e4745a3897f916b6f8aedd8bcb1df8dd7cb6f06364"
+    },
+    {
+      "symbol": "LPTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 34,
+      "median_active_turnover": "144.92292",
+      "eligible": false,
+      "input_digest": "a92014ff001c20d764776a8a73894d612b64b4972e0f1a972a51fd195a834d08"
+    },
+    {
+      "symbol": "LRCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 18,
+      "median_active_turnover": "153.6229230",
+      "eligible": false,
+      "input_digest": "ec7d138f1f4aa084f40cdf6d8a7c6a07256f2a55ba18ea206412be44dd2ebf2f"
+    },
+    {
+      "symbol": "LTCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "11164.2201129",
+      "eligible": true,
+      "input_digest": "9087c1a98a6e83b34c7fc4937b7a603779ffc905cd4ae23441a5f88f4cb8c049"
+    },
+    {
+      "symbol": "MAGICUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 55,
+      "median_active_turnover": "465.084810",
+      "eligible": false,
+      "input_digest": "76eb4b982933db0ddfdb62cf16dd44dacf7c68225355045acb01c486d39dfb6f"
+    },
+    {
+      "symbol": "MAJORUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 52,
+      "median_active_turnover": "226.5158",
+      "eligible": false,
+      "input_digest": "2329be54396674e58abc1ae18683637b86487700e79c120a234c6e745507aad8"
+    },
+    {
+      "symbol": "MANAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 44,
+      "median_active_turnover": "262.18112",
+      "eligible": false,
+      "input_digest": "c073809e07cb955f42bd28fca0d8e4cf6a56d1c06aa483e9f80778fcf24de3ed"
+    },
+    {
+      "symbol": "MASKUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 10,
+      "median_active_turnover": "123.53016",
+      "eligible": false,
+      "input_digest": "6e555f4bf87a18544ca5d7cb13763c31cee4cbcbf93d2a1d0152255a900d342c"
+    },
+    {
+      "symbol": "MDTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "41cdbee55376b26d14e014e1c68a52d0a8b12f6904a3750ecf425f80f2eefa6f"
+    },
+    {
+      "symbol": "MEMEFIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "dffd9f07d1f38a82fb60eae8fe8ef1fd9485529a5cf35e0e44626d5134170179"
+    },
+    {
+      "symbol": "MEMEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 28,
+      "median_active_turnover": "143.541578250",
+      "eligible": false,
+      "input_digest": "67e972347e9623a38cd403ad41f6a2b6e191c1f595f63ca7c883f1a4d2745bba"
+    },
+    {
+      "symbol": "METAXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "2d6d2e8db50baf488801d3b0d0c8620d3547ef67ea9560f7526874d501592467"
+    },
+    {
+      "symbol": "METUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 55,
+      "median_active_turnover": "2785.413146",
+      "eligible": true,
+      "input_digest": "eebaf93b4a97d42c8518fe7a5f42a60152cc811feec84e8f69dfc6bc227b12cf"
+    },
+    {
+      "symbol": "MMTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 34,
+      "median_active_turnover": "74.66384",
+      "eligible": false,
+      "input_digest": "abff403ef5eafcfeabc366a895cc033523a74a2bf9eaceae834091774080e281"
+    },
+    {
+      "symbol": "MNTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 39,
+      "median_active_turnover": "304.232998",
+      "eligible": false,
+      "input_digest": "5ab4621db93338cc34357009dadb6af3c8e183da5c963a5e717f98cc841ac8d0"
+    },
+    {
+      "symbol": "MOGUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 51,
+      "median_active_turnover": "190.4595238135",
+      "eligible": false,
+      "input_digest": "dca2b80533ac5c2c672519d54299bffc24565efd6b6c55e6f36e3178027bb373"
+    },
+    {
+      "symbol": "MORPHOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 36,
+      "median_active_turnover": "145.779549",
+      "eligible": false,
+      "input_digest": "bc35da5ce58828279416b01bc7e0f3e4d16f4c40da0cc5f1564c078e4ccc618b"
+    },
+    {
+      "symbol": "MOVEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 12,
+      "median_active_turnover": "237.956386",
+      "eligible": false,
+      "input_digest": "cd3005b96278b6cbfacf5cbf87e1ef3479063f65965f4def6afc56f459a9abad"
+    },
+    {
+      "symbol": "NEARUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "7646.449956",
+      "eligible": true,
+      "input_digest": "b9cf617caf0398187312c9bebee8a4801bae77b95f781d74dadd1dcd66171818"
+    },
+    {
+      "symbol": "NEIROUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 28,
+      "median_active_turnover": "42.923042124",
+      "eligible": false,
+      "input_digest": "fc4577673c28d520e15f8046d75c902719e38e90f06bea94d0dfba9d5b419e4c"
+    },
+    {
+      "symbol": "NEXOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 6,
+      "median_active_turnover": "7.158900",
+      "eligible": false,
+      "input_digest": "b224ec9dfd9a7af03ab8ac943565e052113d11b9a01f559452d260bd550a68bb"
+    },
+    {
+      "symbol": "NMRUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 48,
+      "median_active_turnover": "1042.466787",
+      "eligible": false,
+      "input_digest": "4a304a3d76d740e306069f5965a9ef02f88a89acccb37a38d138b5b25098cd93"
+    },
+    {
+      "symbol": "NOTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "974.220848",
+      "eligible": false,
+      "input_digest": "f41b52d675658ef2e35ce3651e2122b991f4a9aa58d135b1c97ca6687ab339bd"
+    },
+    {
+      "symbol": "NVDAXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "6f91771d45fdcacfd07b46b78b1f7bf34b33afa4b9c9ef005aa4d92a94d02466"
+    },
+    {
+      "symbol": "ONDOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "10394.586025",
+      "eligible": true,
+      "input_digest": "5ead412981242a3081c3623442b3200239e45be8cd0f6f3d80585db3f616b825"
+    },
+    {
+      "symbol": "ONEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 51,
+      "median_active_turnover": "965.308086",
+      "eligible": false,
+      "input_digest": "d7da944d462c7a495ea5960ab2e34cfe61d3e6ae1dd39dca738146e4ca906537"
+    },
+    {
+      "symbol": "ORCAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 53,
+      "median_active_turnover": "2181.042438",
+      "eligible": false,
+      "input_digest": "3a3aa63949686253671e3245fbd1b6783e61e840883b78481322e4cd6edaaa8d"
+    },
+    {
+      "symbol": "OSMOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 39,
+      "median_active_turnover": "156.09464",
+      "eligible": false,
+      "input_digest": "c3cb52b87cf9ecac196aefab8ca1cc3a8fb2189acf81f16587c2d839d6d772dd"
+    },
+    {
+      "symbol": "PAXGUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "3778.92725728",
+      "eligible": true,
+      "input_digest": "9e4d55ccc4f844bd1b8bb584136ca961ad9891fe6efd4b5ec6c5e131c53d5575"
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "2783.9760621",
+      "eligible": true,
+      "input_digest": "54dccaf08828a7788678e158893d20902184ef839922bc934e6109dba36b37f1"
+    },
+    {
+      "symbol": "PEOPLEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 19,
+      "median_active_turnover": "109.27224118",
+      "eligible": false,
+      "input_digest": "add0b63db427fd115cb89eea89d475c5bc73240df73256c4bdf1a146adbcc109"
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "137553.31404824",
+      "eligible": true,
+      "input_digest": "b453578610bfd77a565f28fa34b87b14cbfa622261932aa1f00441a316c91199"
+    },
+    {
+      "symbol": "POLSUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 27,
+      "median_active_turnover": "171.19539",
+      "eligible": false,
+      "input_digest": "fb323f71a8feff85486e9560e146da2138d7792956f196c184ae62e391474273"
+    },
+    {
+      "symbol": "POLUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 55,
+      "median_active_turnover": "406.8128",
+      "eligible": false,
+      "input_digest": "f83c63d665cec610e646aa51027b0b094102f0548214b3ba3765b58a78d3eda4"
+    },
+    {
+      "symbol": "PPLTONUSDT",
+      "prior_bars": 90,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "d022bcefd1263a7badd94111ff4b09f1049128c870996a6cb974f9bd3f1ca102"
+    },
+    {
+      "symbol": "PROVEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 14,
+      "median_active_turnover": "148.519525",
+      "eligible": false,
+      "input_digest": "ebe69d97c3f174e0caf55526e94e860eef9a9fc6085cdba1b20f94dfadd2d35f"
+    },
+    {
+      "symbol": "PUMPUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "39738.2491168",
+      "eligible": true,
+      "input_digest": "80d9fb23ec532019be8e69d1f7641614a3443f1d772555cb352190b362b12b44"
+    },
+    {
+      "symbol": "PYTHUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 38,
+      "median_active_turnover": "293.248261",
+      "eligible": false,
+      "input_digest": "cb2f9729742d88756a865405a6e12fd422f298d3d30d8d8dff6c58f164af059c"
+    },
+    {
+      "symbol": "QNTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 59,
+      "median_active_turnover": "5476.84896",
+      "eligible": true,
+      "input_digest": "76788ff43e59dc10669d21cd931c38b03eea7f974890cf790cba59013f732b04"
+    },
+    {
+      "symbol": "RAYUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 49,
+      "median_active_turnover": "984.36066",
+      "eligible": false,
+      "input_digest": "42561f2bfec85eeed71ae8de357ea2557a9c7ede48c81ed181dac9504e9a0bc1"
+    },
+    {
+      "symbol": "RENDERUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 58,
+      "median_active_turnover": "1517.93454",
+      "eligible": true,
+      "input_digest": "cbf4750618af42ed03d81ac988b42e2edc0bcda8ee5e4a9487cab8a394ef9af3"
+    },
+    {
+      "symbol": "RUNEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 23,
+      "median_active_turnover": "395.6484",
+      "eligible": false,
+      "input_digest": "b4e57e9152e0e24313c466aba4ddc8bee0ad7d16e38234eb5e93998701371dce"
+    },
+    {
+      "symbol": "SAFEUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 27,
+      "median_active_turnover": "108.32382",
+      "eligible": false,
+      "input_digest": "980458e0fc2862b597b905eecdad51d820daab6dc68618d1c0e9125ffa70f4ed"
+    },
+    {
+      "symbol": "SAHARAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 31,
+      "median_active_turnover": "125.2311290",
+      "eligible": false,
+      "input_digest": "daa9870db750c0d5bdd8fea72913863222bcdba42db51290f0f1727691f60040"
+    },
+    {
+      "symbol": "SANDUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 57,
+      "median_active_turnover": "2115.0605",
+      "eligible": true,
+      "input_digest": "c142438ccf92e3edb2a46b011123cc08dc44432afcaa411d5cf02273456498f1"
+    },
+    {
+      "symbol": "SEIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 52,
+      "median_active_turnover": "1002.304345",
+      "eligible": false,
+      "input_digest": "d3562df80f5225143df6e539a21e094dbca6d636105aa29a04d70f0bf04aa5a6"
+    },
+    {
+      "symbol": "SHIBUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 59,
+      "median_active_turnover": "5127.68508560",
+      "eligible": true,
+      "input_digest": "43a2e6a3af417393afc8a936db4221ebe6169bed79c6a0946cd6751fd7fbab21"
+    },
+    {
+      "symbol": "SKLUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 15,
+      "median_active_turnover": "487.35408",
+      "eligible": false,
+      "input_digest": "c4a51ce3446e4479d12279a728857c6cf763ae970014eb987fa06f17ce03638b"
+    },
+    {
+      "symbol": "SKYUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 59,
+      "median_active_turnover": "5927.683386",
+      "eligible": true,
+      "input_digest": "847390159a7f50d47a68163aa38516e2376a9857a045450662658b5290d0c018"
+    },
+    {
+      "symbol": "SLPUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 20,
+      "median_active_turnover": "146.7687411586",
+      "eligible": false,
+      "input_digest": "7e8e3d85bb499a592de634e9e89d749fc5c8e3edcf895cd7cf399d8a577a253e"
+    },
+    {
+      "symbol": "SLVONUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "13110.70693",
+      "eligible": true,
+      "input_digest": "1d816eced4472751b9698f9ae48d4463a0d6651f0cec57e6c7e9dc227d653ba4"
+    },
+    {
+      "symbol": "SNXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 41,
+      "median_active_turnover": "402.668868",
+      "eligible": false,
+      "input_digest": "abf03753b8be00e745f4b6945b73e1287a8fb03c6c8b0fcc5e65ee63c558a1cc"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "122361.4224373",
+      "eligible": true,
+      "input_digest": "81a4de277c1bb5a73c0df38bc894a7349a772b9e96d4b1267ff977b0c639389e"
+    },
+    {
+      "symbol": "SOONUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 53,
+      "median_active_turnover": "302.769696",
+      "eligible": false,
+      "input_digest": "a15cb0afb0ef9a0b0940cb8907641c67aa10e3c06233465e3fd56b1bc2ec030f"
+    },
+    {
+      "symbol": "STRKUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "4038.9934854",
+      "eligible": true,
+      "input_digest": "26f22061ad322703d51074032b8b5dbfeb33554f9958395a34ca748afd328705"
+    },
+    {
+      "symbol": "SUIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "36033.378417",
+      "eligible": true,
+      "input_digest": "ff12da12e682d8c241263a5c5af08f889aaff0cd4df206cffb039baf9b5614fc"
+    },
+    {
+      "symbol": "SUPERUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 19,
+      "median_active_turnover": "121.544288",
+      "eligible": false,
+      "input_digest": "124239ba7aa887bbe09c82475ea3151c84807cac3ca87feeaac02e8dad498f43"
+    },
+    {
+      "symbol": "SUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "11474.310848",
+      "eligible": true,
+      "input_digest": "5971d2d8e45a3bb4c0238cbf783d617a9c905fe622a420491836f90b7883627c"
+    },
+    {
+      "symbol": "SUSHIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 18,
+      "median_active_turnover": "149.750408",
+      "eligible": false,
+      "input_digest": "2c847eafe68ba0f4b69e13a32b71a793ac2c03f9b807ec2c3f31cae2d7cf35f1"
+    },
+    {
+      "symbol": "SYRUPUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 32,
+      "median_active_turnover": "223.5683472",
+      "eligible": false,
+      "input_digest": "81ec02dc28dc53afbd35de5947ee5d0d326091000c6da633d5365a83172ab977"
+    },
+    {
+      "symbol": "TAOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "1881.5742",
+      "eligible": true,
+      "input_digest": "72075b2b544c38fe143040bb110f25bf83df2f2da83bbb825bc088fb010168d3"
+    },
+    {
+      "symbol": "TIAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 57,
+      "median_active_turnover": "447.619784",
+      "eligible": false,
+      "input_digest": "9ce3a0f945b1c4ccd927b712659effa1765e885f190718cb87e1f72ca32f9798"
+    },
+    {
+      "symbol": "TNSRUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 27,
+      "median_active_turnover": "376.41864",
+      "eligible": false,
+      "input_digest": "53e619a1427be6d2b534430002fd8171a10746332bcc6aeb6e70a444a0e24ec7"
+    },
+    {
+      "symbol": "TONUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "47f5427898f5e6d73941bb3607ff5274007b0e81506d8837bfe7d7cfb2ee1650"
+    },
+    {
+      "symbol": "TOSHIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 23,
+      "median_active_turnover": "516.284582",
+      "eligible": false,
+      "input_digest": "2539c2efdfa1d7558ae1880c61f9991f121a9bfb833abb8234f17044ae9a745a"
+    },
+    {
+      "symbol": "TRBUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 47,
+      "median_active_turnover": "237.705012",
+      "eligible": false,
+      "input_digest": "48fe219c06f19bb43c0f0b0eb67c62e97b5fa4d33359141723a9665d48244e8c"
+    },
+    {
+      "symbol": "TRXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "12426.903534",
+      "eligible": true,
+      "input_digest": "2576bd133891d6c7f0bdfa224e61b3c402d2658bc86faa6067098f62284809cb"
+    },
+    {
+      "symbol": "TSLAXUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "9a42b6c927ee2598b89face6a9b30291de429a845b7d0556cee6a0a48f1532a5"
+    },
+    {
+      "symbol": "TURBOUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 38,
+      "median_active_turnover": "166.87273695",
+      "eligible": false,
+      "input_digest": "9457325b557cc2493cc990c9faeaea140c0f01866948ffcf20c8223e27725e2d"
+    },
+    {
+      "symbol": "TUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 31,
+      "median_active_turnover": "237.73488676",
+      "eligible": false,
+      "input_digest": "bf98f73d7a472e0e8443c872a6d5cc241f67d6387d5fe8e5f13fa0031b1fd4fb"
+    },
+    {
+      "symbol": "UMAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 24,
+      "median_active_turnover": "199.357793",
+      "eligible": false,
+      "input_digest": "ad22b3c96382db127efe978c126ffef09f1ef3978a585c4663784e015ddd5423"
+    },
+    {
+      "symbol": "UNGONUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "750.33500",
+      "eligible": false,
+      "input_digest": "64ac0701fd1c8783021c96267d2408e1525ea408f64695c922009eb20d597cf0"
+    },
+    {
+      "symbol": "UNIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "28628.462774",
+      "eligible": true,
+      "input_digest": "26f5522f7fbb0cc61daf69c58c292bc085b410047f63d4a658f3b74f6ae5a20d"
+    },
+    {
+      "symbol": "USDCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "1487.699178",
+      "eligible": true,
+      "input_digest": "0d4b63915f34126c9815f5e2bbf42fed04915ca5e5f50e4895a5ad0300182af4"
+    },
+    {
+      "symbol": "USDSUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 53,
+      "median_active_turnover": "859.856736",
+      "eligible": false,
+      "input_digest": "08328827f384b850c6fc8a0c0e814d139aefced73b500c6f0042d91b7cb8199d"
+    },
+    {
+      "symbol": "USOONUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "101916.718125",
+      "eligible": true,
+      "input_digest": "7dcec3ba868e4a1224ed9776b1bb64905db083246b4492e016294ca77adad87b"
+    },
+    {
+      "symbol": "VIRTUALUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 50,
+      "median_active_turnover": "202.611386",
+      "eligible": false,
+      "input_digest": "80d5f5babcfd989466fe312c8683b05e2ab56dc46886b5c77f79ecce3b84bbab"
+    },
+    {
+      "symbol": "WBTCUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 5,
+      "median_active_turnover": "605.64944440",
+      "eligible": false,
+      "input_digest": "af3c1b7cb40f4fb71d1d37392399f380e6800a8e69e93ecae248ba093e1b2802"
+    },
+    {
+      "symbol": "WIFUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 32,
+      "median_active_turnover": "405.61956",
+      "eligible": false,
+      "input_digest": "a72d405eb00629d446086b2d401aabe39c799e492b1cc843038e89172160770a"
+    },
+    {
+      "symbol": "WLDUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "4468.63331",
+      "eligible": true,
+      "input_digest": "626828ef805b2ef6ef68bc5c6000bee53621e537af9cb2f5913dfcad2840e493"
+    },
+    {
+      "symbol": "WUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 49,
+      "median_active_turnover": "440.1951552",
+      "eligible": false,
+      "input_digest": "acf728b09f4fa93d8a8bd2cb06cd9484be9d413747039369cf00676a1675b713"
+    },
+    {
+      "symbol": "XAUTUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "126968.6174712145",
+      "eligible": true,
+      "input_digest": "172dd77d0ec3897792e23dec4ac5b7bbe4821aa7ff25dff56b43ad51187744fb"
+    },
+    {
+      "symbol": "XLMUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 57,
+      "median_active_turnover": "661.6104",
+      "eligible": false,
+      "input_digest": "32be293377d337f374513ea8da02f67cf68881a1bfea437179529bd5508468f1"
+    },
+    {
+      "symbol": "XMRUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 55,
+      "median_active_turnover": "1251.9104",
+      "eligible": true,
+      "input_digest": "42a3030ff12a65e6257f76c42c0acb65363e998052b3d3452432269f88b1a9b4"
+    },
+    {
+      "symbol": "XPLUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 39,
+      "median_active_turnover": "329.256162",
+      "eligible": false,
+      "input_digest": "0b52c1624e3e930aafd451c51e2e0f321a703812276df7536c79d9f95f3a7765"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "142608.12275",
+      "eligible": true,
+      "input_digest": "cf9c5ae7573f34c3741b79cab668ff7ba048f6d0f8a54a22e41cda6a3bad44e2"
+    },
+    {
+      "symbol": "XTZUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 30,
+      "median_active_turnover": "74.4585",
+      "eligible": false,
+      "input_digest": "1639e0da152ffc717496a443bd4cee280762987caa4762be4e885bf77c313b44"
+    },
+    {
+      "symbol": "XUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 0,
+      "median_active_turnover": "0",
+      "eligible": false,
+      "input_digest": "743b207408763a15503ebf2d450a74dedf91d2421fd597cbb2121bb4a7316097"
+    },
+    {
+      "symbol": "YFIUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 27,
+      "median_active_turnover": "149.1126636",
+      "eligible": false,
+      "input_digest": "9bc73aa9f10ccc9bc08b7464a58fc61d2c353c8f1083c7cfed61ca68513e9bf0"
+    },
+    {
+      "symbol": "ZECUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 60,
+      "median_active_turnover": "24331.32066",
+      "eligible": true,
+      "input_digest": "945889a6d7455d87b1fc14bff5926317eeaec53bb2f0b292b63ddc2757f5ab5f"
+    },
+    {
+      "symbol": "ZENUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 24,
+      "median_active_turnover": "45.951157",
+      "eligible": false,
+      "input_digest": "be52599487a7bd7bf6842c7e74cc1333e60edac56b80f5142be3606ffe9affab"
+    },
+    {
+      "symbol": "ZILUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 17,
+      "median_active_turnover": "39.283002",
+      "eligible": false,
+      "input_digest": "6ef52d8ce1a59d12e35bd3eda5449fc268d94af104108ca2f6f8ec99ec249009"
+    },
+    {
+      "symbol": "ZORAUSDT",
+      "prior_bars": 128,
+      "recent_active_days": 41,
+      "median_active_turnover": "122.462480",
+      "eligible": false,
+      "input_digest": "7c2b64f664f0b18f9961be5ce789055de90124f013fabb06e4737e98e83a3f67"
+    },
+    {
+      "symbol": "ZRXUSDT",
+      "prior_bars": 5,
+      "recent_active_days": 1,
+      "median_active_turnover": "6.1440",
+      "eligible": false,
+      "input_digest": "4cdcc2ce0b2e139ed87d27095b08e28e3f36a99ce1d94cd96df6d892f2f6c6b4"
+    }
+  ],
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "XRPUSDT",
+    "PEPEUSDT",
+    "XAUTUSDT",
+    "SOLUSDT",
+    "USOONUSDT",
+    "BNBUSDT",
+    "PUMPUSDT",
+    "SUIUSDT",
+    "LINKUSDT",
+    "UNIUSDT",
+    "ARBUSDT",
+    "ZECUSDT",
+    "DOGEUSDT",
+    "BCHUSDT",
+    "ADAUSDT",
+    "GRAMUSDT",
+    "ASTERUSDT",
+    "SLVONUSDT"
+  ],
+  "catalogue_completeness": "UNKNOWN",
+  "funded_authority": false,
+  "manifest_id": "2ca9d98fffbf89e3c91678aedc91d1f969cc1f5d55eb24d8526128aa91e765da"
+}

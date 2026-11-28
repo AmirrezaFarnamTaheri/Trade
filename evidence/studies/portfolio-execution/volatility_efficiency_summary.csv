@@ -1,0 +1,13 @@
+bp,arm,ret_pct,max_dd_pct,fills
+16,reference,10.03,12.41,352
+16,volatility,5.92,9.71,254
+16,efficiency,7.07,9.26,293
+16,combined,9.94,6.87,246
+40,reference,3.43,13.63,314
+40,volatility,3.08,10.62,231
+40,efficiency,0.83,11.76,278
+40,combined,5.02,8.67,238
+65,reference,-0.62,15.02,249
+65,volatility,0.42,10.68,209
+65,efficiency,-4.61,12.82,242
+65,combined,0.14,10.69,212

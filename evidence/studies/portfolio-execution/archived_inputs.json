@@ -1,0 +1,14 @@
+[
+  {
+    "source": "rare_precision_events.csv.gz",
+    "archive": "data\\research-archives\\market-extension\\rare_precision_events.csv.gz",
+    "bytes": 7834406,
+    "sha256": "269b81d36c15a47d8ab6158c003da91b737195030c4e793631f66f47935dc1a6"
+  },
+  {
+    "source": "wide_events.csv.gz",
+    "archive": "data\\research-archives\\market-extension\\wide_events.csv.gz",
+    "bytes": 8865738,
+    "sha256": "a97ea088abcd740213b18cf545e7165414db03ba0841698aa622712aa880f6f8"
+  }
+]

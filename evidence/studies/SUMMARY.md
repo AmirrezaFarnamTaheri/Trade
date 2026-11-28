@@ -1,5 +1,7 @@
 # Quantitative Research Studies — Executive Summary
 
+[Portfolio execution, migration parity and venue capacity](portfolio-execution/REPORT.md)
+
 This compendium synthesizes every strictly causal, zero-lookahead study executed on the TradingGYM self-financing ledger (`gym-core/src/gym/services/experiments/`). All historical metrics are **seen-replay benchmarks** (`PAPER_ONLY`, `TradingGYMExecutor DISARMED`); live prospective confirmation is tracked separately in [../forward/](../forward/) and [../research-dashboard.html](../research-dashboard.html).
 
 ---

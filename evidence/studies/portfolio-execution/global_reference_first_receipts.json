@@ -1,0 +1,118 @@
+{
+  "spot": {
+    "market": "spot",
+    "observed_at": "2026-11-28T18:43:18.632533Z",
+    "rows": [
+      {
+        "ask": "3645.94",
+        "bid": "3645.93",
+        "market": "spot",
+        "mid": "3645.935",
+        "response_time": "2026-11-28T18:43:16.849000Z",
+        "symbol": "XAUTUSDT",
+        "ts_avail": "2026-11-28T18:43:18.630191Z",
+        "venue": "bybit"
+      },
+      {
+        "ask": "70.6",
+        "bid": "70.59",
+        "market": "spot",
+        "mid": "70.595",
+        "response_time": "2026-11-28T18:43:16.849000Z",
+        "symbol": "SOLUSDT",
+        "ts_avail": "2026-11-28T18:43:18.630191Z",
+        "venue": "bybit"
+      },
+      {
+        "ask": "1648.46",
+        "bid": "1648.45",
+        "market": "spot",
+        "mid": "1648.455",
+        "response_time": "2026-11-28T18:43:16.849000Z",
+        "symbol": "ETHUSDT",
+        "ts_avail": "2026-11-28T18:43:18.630191Z",
+        "venue": "bybit"
+      },
+      {
+        "ask": "59485.9",
+        "bid": "59485.8",
+        "market": "spot",
+        "mid": "59485.85",
+        "response_time": "2026-11-28T18:43:16.849000Z",
+        "symbol": "BTCUSDT",
+        "ts_avail": "2026-11-28T18:43:18.630191Z",
+        "venue": "bybit"
+      }
+    ],
+    "status": "OBSERVED",
+    "venue": "bybit"
+  },
+  "linear": {
+    "market": "linear",
+    "observed_at": "2026-11-28T18:43:22.670161Z",
+    "rows": [
+      {
+        "ask": "59458.20",
+        "basis": "-0.0004628000698654954726116667",
+        "bid": "59458.10",
+        "funding": "0.00002104",
+        "index": "59485.73",
+        "mark": "59458.20",
+        "market": "linear",
+        "mid": "59458.15",
+        "open_interest": "70003.175",
+        "response_time": "2026-11-28T18:43:20.031000Z",
+        "symbol": "BTCUSDT",
+        "ts_avail": "2026-11-28T18:43:22.661195Z",
+        "venue": "bybit"
+      },
+      {
+        "ask": "1647.49",
+        "basis": "-0.0005338380529470287059280289",
+        "bid": "1647.48",
+        "funding": "-0.00001461",
+        "index": "1648.44",
+        "mark": "1647.56",
+        "market": "linear",
+        "mid": "1647.485",
+        "open_interest": "781567.48",
+        "response_time": "2026-11-28T18:43:20.031000Z",
+        "symbol": "ETHUSDT",
+        "ts_avail": "2026-11-28T18:43:22.661195Z",
+        "venue": "bybit"
+      },
+      {
+        "ask": "70.550",
+        "basis": "-0.0005949682683590208522212149",
+        "bid": "70.540",
+        "funding": "-0.00005655",
+        "index": "70.592",
+        "mark": "70.550",
+        "market": "linear",
+        "mid": "70.545",
+        "open_interest": "5339128.2",
+        "response_time": "2026-11-28T18:43:20.031000Z",
+        "symbol": "SOLUSDT",
+        "ts_avail": "2026-11-28T18:43:22.661195Z",
+        "venue": "bybit"
+      },
+      {
+        "ask": "3644.22",
+        "basis": "-0.0004470775391535697632957569",
+        "bid": "3644.21",
+        "funding": "0.00005",
+        "index": "3645.90",
+        "mark": "3644.27",
+        "market": "linear",
+        "mid": "3644.215",
+        "open_interest": "36304.138",
+        "response_time": "2026-11-28T18:43:20.031000Z",
+        "symbol": "XAUTUSDT",
+        "ts_avail": "2026-11-28T18:43:22.661195Z",
+        "venue": "bybit"
+      }
+    ],
+    "status": "OBSERVED",
+    "venue": "bybit"
+  }
+}

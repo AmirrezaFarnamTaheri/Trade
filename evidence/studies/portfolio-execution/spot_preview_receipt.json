@@ -1,0 +1,59 @@
+{
+  "mode": "DRY_RUN",
+  "funded_authority": false,
+  "order_submitted": false,
+  "policy_sha256": "43c9466ede3c98f17972cf14666b1c6be79f14278910da62477325101d7bcece",
+  "observed_at": "2026-11-28T16:51:06.519806Z",
+  "eligibility": {
+    "item": "ticket_feasibility",
+    "ok": true,
+    "detail": "scope and headroom available; verify current lot rules"
+  },
+  "tickets": [],
+  "skipped": [
+    {
+      "symbol": "AAVEUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "ADAUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "BCHUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "LINKUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "LTCUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "TRXUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "XAUTUSDT",
+      "reason": "NO_EXECUTABLE_QUOTE"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    }
+  ]
+}

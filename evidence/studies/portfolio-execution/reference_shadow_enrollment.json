@@ -1,0 +1,14 @@
+{
+  "cash": "1000",
+  "cohort_id": "51f2f7ee24b998e2f1e5a370ed7e2337e0b0c9c5d56b15f0edc1d529fb36c1e2",
+  "engine": "REFERENCE_SPOT_V1",
+  "engine_digest": "ddbd2124a195f33db2a7b4c2f8a2179f2bd948df1fabc4d2d6cea897e3fb78d9",
+  "event": "ENROLLMENT",
+  "executor_state": "DISARMED",
+  "fills": [],
+  "funded_authority_usdt": 0,
+  "nav": "1000",
+  "recorded_at": "2026-11-28T18:54:56.932506Z",
+  "slot_key": "2026-11-28T18:54:56.932506Z",
+  "units": {}
+}
