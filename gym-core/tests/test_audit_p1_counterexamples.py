@@ -334,12 +334,14 @@ def test_finding_3_and_4_forward_journal_immutable_after_db_growth_and_valid_e_p
     jpath = tmp_path / "journal.jsonl"
     jpath.write_text(
         "\n".join([
-            json.dumps({"as_of": "2025-01-02T00:05:00+00:00", "blended_weights": {"BTCUSDT": 1.0}}),
+            json.dumps({"as_of": "2025-01-02T00:05:00+00:00", "blended_weights": {"BTCUSDT": 1.0},
+                        "live_quotes": {"BTCUSDT": {"wallex_mid": 99.5, "wallex_bid": 99, "wallex_ask": 100,
+                                                    "wallex_ask_qty": 10, "wallex_ts": "2025-01-02T00:05:00Z"}}}),
             json.dumps({"as_of": "2025-01-03T00:05:00+00:00", "blended_weights": {"BTCUSDT": 1.0}}),
         ]) + "\n",
         encoding="utf-8",
     )
-    score_before = score_champion_forward_journal(jpath, db)
+    score_before = score_champion_forward_journal(jpath, db, leg_fee_bps=0)
     assert score_before["paper_nav"] == pytest.approx(1100.0, abs=1e-6)
 
     # Append 200 future daily candles (far beyond old limit=120)
@@ -350,7 +352,7 @@ def test_finding_3_and_4_forward_journal_immutable_after_db_growth_and_valid_e_p
     con.commit()
     con.close()
 
-    score_after = score_champion_forward_journal(jpath, db)
+    score_after = score_champion_forward_journal(jpath, db, leg_fee_bps=0)
     assert score_after["paper_nav"] == score_before["paper_nav"] == pytest.approx(1100.0, abs=1e-6)
     assert score_after["peak_nav"] == pytest.approx(1100.0, abs=1e-6)
 
@@ -466,7 +468,8 @@ def test_finding_12_atomic_json_and_locked_jsonl_writer(tmp_path) -> None:
     append_jsonl_locked(jpath, {"slot": 2, "nav": 1010.0})
     lines = [json.loads(ln) for ln in jpath.read_text(encoding="utf-8").splitlines()]
     assert len(lines) == 2 and lines[1]["nav"] == 1010.0
-    assert not jpath.with_suffix(".jsonl.lock").exists()
+    # OS-released lock sidecar must not block subsequent appends even if the file remains on disk.
+    assert append_jsonl_locked(jpath, {"slot": 3, "nav": 1020.0}) is True
 
     spath = tmp_path / "score.json"
     write_json_atomic(spath, {"paper_nav": 1010.0, "peak_nav": 1010.0})
@@ -641,10 +644,12 @@ def test_operational_health_detects_future_bar_and_model_hash_mismatch(tmp_path)
     )
     j_res = _check_jsonl_file(jpath, now)
     assert j_res["future_bar_violation"] is True
-    assert j_res["status"] == "WARN"
+    assert j_res["status"] == "FAIL"
+
+    from gym.services.experiments.gru_engine import EnsembleGRU
 
     mpath = tmp_path / "model.json"
-    mpath.write_text(json.dumps({"schema": "ensemble-gru-weights/1", "n_models": 3}), encoding="utf-8")
+    EnsembleGRU(input_dim=6, hidden_dim=4, task="binary", seeds=(42,)).save_json(mpath)
     rpath = tmp_path / "reg.json"
     rpath.write_text(json.dumps({"gru_model_sha256": "deadbeef" * 8}), encoding="utf-8")
     m_res = _check_frozen_model(mpath, registration_path=rpath)

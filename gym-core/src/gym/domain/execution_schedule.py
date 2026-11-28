@@ -4,9 +4,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
+from math import isfinite
 
 from .model import BookTop, TradeTick
 from .passive_execution import PassiveOrderSpec, simulate_passive_orders
+from .promoted_strategies import cap_portfolio_metals
+from .timeframe_panel import BarPoint
 from .venue_contracts import FeeSchedule
 
 
@@ -229,3 +232,104 @@ def compare_execution_timing_arms(
             opp = _arm_summary("OPPORTUNISTIC_RECOVERY", side, parent_qty, decision_mid, res_opp.filled_qty, res_opp.avg_fill_price, opp_fee_q, opp_fqty, opp_fpx, opp_ffee, opp_delay)
 
     return ExecutionOverlayComparison(symbol, side, parent_qty, decided_at, deadline, imm, fp, opp)
+
+ZERO = Decimal(0)
+
+
+def _slot_prices(start, remaining, ledger, hourly, marks):
+    capacity = {}
+    for symbol in set(remaining) | set(ledger.units):
+        bar = hourly.get(symbol, {}).get(start)
+        if bar is None or not isfinite(bar.close) or bar.close <= 0:
+            continue
+        marks[symbol] = Decimal(str(bar.close))
+        if symbol not in remaining or not isfinite(bar.volume) or bar.volume <= 0:
+            continue
+        extreme = bar.high if remaining[symbol] > 0 else bar.low
+        price = bar.close + 0.25 * (extreme - bar.close)
+        if isfinite(price) and price > 0:
+            marks[symbol] = Decimal(str(price))
+            capacity[symbol] = Decimal(str(bar.volume)) / 10
+    return capacity
+
+
+def _slot_fills(ledger, at, marks, capacity, remaining, gross_limit):
+    """Sell first. Reserve cash against actual sale proceeds before funding purchases."""
+    nav = ledger.mark_nav(marks)
+    desired = {s: max(ZERO, ledger.units.get(s, ZERO) + remaining[s]) for s in capacity}
+    locked = sum(q * marks[s] for s, q in ledger.units.items() if q and s not in capacity)
+    desired_value = sum(q * marks[s] for s, q in desired.items())
+    factor = min(Decimal(1), max(ZERO, gross_limit * nav - locked) / desired_value) if desired_value else ZERO
+    weights = {s: float(q * factor * marks[s] / nav) for s, q in desired.items()}
+    current = dict(zip(marks, ledger.current_weights(tuple(marks), marks), strict=True))
+    sellable = {s: float(q * marks[s] / nav) for s, q in capacity.items()}
+    weights = cap_portfolio_metals(weights, current, float(ledger.fee_rate),
+                              float(ledger.min_trade_notional / nav), sellable)
+    desired = {s: Decimal(str(weights[s])) * nav / marks[s] for s in capacity}
+    sells = {s for s, q in desired.items() if q < ledger.units.get(s, ZERO)}
+    fills = ledger.rebalance_to_targets(at, weights, marks, tradable_symbols=sells, max_fill_units=capacity)
+    nav = ledger.mark_nav(marks)
+    spendable = max(ZERO, ledger.cash - (1 - gross_limit) * nav)
+    buy_caps = {s: min(capacity[s], max(ZERO, desired[s] - ledger.units.get(s, ZERO)))
+                for s in capacity.keys() - sells}
+    fee_factor = Decimal(1) if ledger.fee_in_received_asset else 1 + ledger.fee_rate
+    cost = sum(q * marks[s] * fee_factor for s, q in buy_caps.items())
+    scale = min(Decimal(1), spendable / cost) if cost else ZERO
+    buy_caps = {s: q * scale for s, q in buy_caps.items()}
+    fills.extend(ledger.rebalance_to_targets(at, weights, marks, tradable_symbols=set(buy_caps),
+                                             max_fill_units=buy_caps))
+    return fills
+
+
+def execute_daily_schedule(ledger, ts, targets, opening_marks, tradable, hourly, slots, max_gross_weight=0.95):
+    """Use each hourly candle once after it closes. Unfilled daily instructions expire."""
+    nav = ledger.mark_nav(opening_marks)
+    remaining = {
+        s: nav * Decimal(str(targets.get(s, 0))) / opening_marks[s] - ledger.units.get(s, ZERO)
+        for s in tradable if s in opening_marks
+    }
+    initial = remaining.copy()
+    filled_units = {s: ZERO for s in initial}
+    marks = opening_marks.copy()
+    for hour in slots:
+        start = ts + timedelta(hours=hour)
+        capacity = _slot_prices(start, remaining, ledger, hourly, marks)
+        before = ledger.units.copy()
+        fills = _slot_fills(ledger, start + timedelta(hours=1), marks, capacity, remaining,
+                            Decimal(str(max_gross_weight)))
+        for fill in fills:
+            s = fill.symbol
+            delta = ledger.units[s] - before.get(s, ZERO)
+            remaining[s] -= delta
+            filled_units[s] = max(ZERO, abs(initial[s]) - abs(remaining[s]))
+    counts = {}
+    for side in ("BUY", "SELL"):
+        requests = [s for s, q in initial.items() if (q > 0) == (side == "BUY")
+                    and (abs(q) * opening_marks[s] >= ledger.min_trade_notional or filled_units[s] > 0)]
+        counts[f"{side}_requested"] = len(requests)
+        counts[f"{side}_unfilled"] = sum(filled_units[s] == 0 for s in requests)
+        counts[f"{side}_partial"] = sum(0 < filled_units[s] < abs(initial[s]) - Decimal("1e-9") for s in requests)
+    return marks, counts
+
+
+def resolve_bar_prices(
+    symbols: tuple[str, ...],
+    by_start: dict[str, dict[datetime, BarPoint]],
+    by_avail: dict[str, dict[datetime, BarPoint]],
+    ts: datetime,
+    last_px: dict[str, float],
+) -> tuple[dict[str, float], set[str]]:
+    """Resolve strictly causal next-bar execution prices and tradable symbol set at timestamp ts."""
+    exec_px: dict[str, float] = {}
+    tradable: set[str] = set()
+    for sym in symbols:
+        nxt, cur = by_start[sym].get(ts), by_avail[sym].get(ts)
+        if nxt is not None and nxt.open > 0:
+            exec_px[sym], last_px[sym] = nxt.open, nxt.open
+            if cur is not None and cur.entry_eligible:
+                tradable.add(sym)
+        elif cur is not None and cur.close > 0:
+            exec_px[sym], last_px[sym] = cur.close, cur.close
+        elif sym in last_px:
+            exec_px[sym] = last_px[sym]
+    return exec_px, tradable

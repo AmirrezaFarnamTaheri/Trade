@@ -48,10 +48,12 @@ MARKET_REPORT_ACTIONS = (
 )
 
 CLI_ACTIONS = tuple(dict.fromkeys((
-    *LEDGER_ACTIONS, *sorted(PROTOCOL_ACTIONS), *MARKET_REPORT_ACTIONS, *WORKSPACE_ACTIONS,
+    "shadow-portfolio-record", "shadow-portfolio-score", *LEDGER_ACTIONS, *sorted(PROTOCOL_ACTIONS), *MARKET_REPORT_ACTIONS, *WORKSPACE_ACTIONS,
 )))
 
 CLI_ONLY_ACTIONS = {
+    "shadow-portfolio-record": "prospective paper journal append",
+    "shadow-portfolio-score": "read-only prospective paper account score",
     "raw-replay-audit": "read-only archived frame comparison for a bounded receipt interval",
     "spot-receipt-replay": "offline spot orders sharing one recorded best level",
     "trend-replay": "bounded offline daily bid/ask and spot lot rules",

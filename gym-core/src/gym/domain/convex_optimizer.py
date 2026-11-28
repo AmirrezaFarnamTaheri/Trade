@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
+from math import isfinite
 
 from .venue_contracts import InstrumentMaster
 
@@ -33,6 +34,7 @@ class OptimizationProblem:
     max_underlying_weight: float = 0.40
     issuer_groups: dict[str, tuple[int, ...]] | None = None
     max_issuer_weight: float = 0.30
+    trade_weight_limits: tuple[float, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -97,6 +99,90 @@ def _project_group_cap(vec: list[float], indices: tuple[int, ...], cap: float) -
     return out
 
 
+class InfeasibleTradeBounds(ValueError):
+    """The existing inventory cannot reach the requested risk caps this slot."""
+
+
+def _trade_box(problem):
+    limits = problem.trade_weight_limits
+    if limits is None:
+        return None
+    if len(limits) != len(problem.symbols) or any(not isfinite(x) or x < 0 for x in limits):
+        raise ValueError("trade-weight limits must be finite, nonnegative and aligned")
+    lower = [max(0.0, w-limit) for w, limit in zip(problem.current_weights, limits, strict=True)]
+    upper = [min(problem.max_weight, w+limit) for w, limit in zip(problem.current_weights, limits, strict=True)]
+    if any(lo > hi + 1e-14 for lo, hi in zip(lower, upper, strict=True)):
+        raise InfeasibleTradeBounds("trade bounds cannot meet the asset cap")
+    return lower, upper
+
+
+def _project_trade_box(vec, box, max_sum):
+    lower, upper = box
+    if sum(lower) > max_sum + 1e-14:
+        raise InfeasibleTradeBounds("trade bounds cannot meet the gross cap")
+    clipped = [min(hi, max(lo, value)) for value, lo, hi in zip(vec, lower, upper, strict=True)]
+    if sum(clipped) <= max_sum + 1e-15:
+        return clipped
+    left, right = 0.0, max(value-lo for value, lo in zip(vec, lower, strict=True))
+    for _ in range(60):
+        mid = (left + right) / 2
+        clipped = [min(hi, max(lo, value-mid)) for value, lo, hi in zip(vec, lower, upper, strict=True)]
+        if sum(clipped) > max_sum:
+            left = mid
+        else:
+            right = mid
+    return [min(hi, max(lo, value-right)) for value, lo, hi in zip(vec, lower, upper, strict=True)]
+
+
+def _enforce_group_caps(weights, caps, box):
+    floors = box[0] if box is not None else [0.0] * len(weights)
+    for indices, cap in caps:
+        floor = sum(floors[i] for i in indices)
+        if floor > cap + 1e-14:
+            raise InfeasibleTradeBounds("trade bounds cannot meet the group cap")
+        excess = sum(weights[i] for i in indices) - floor
+        if excess > 0 and floor + excess > cap:
+            ratio = max(0.0, cap-floor) / excess
+            for i in indices:
+                weights[i] = floors[i] + (weights[i] - floors[i]) * ratio
+    return weights
+
+
+def _project_disjoint_caps(vec, box, max_sum, caps):
+    lower, upper = box
+    if any(sum(lower[i] for i in group) > cap + 1e-14 for group, cap in caps):
+        raise InfeasibleTradeBounds("trade bounds cannot meet the group cap")
+
+    def shifted(offset):
+        values = [v-offset for v in vec]
+        result = _project_trade_box(values, box, float("inf"))
+        for indices, cap in caps:
+            group = ([lower[i] for i in indices], [upper[i] for i in indices])
+            projected = _project_trade_box([values[i] for i in indices], group, cap)
+            for i, weight in zip(indices, projected, strict=True):
+                result[i] = weight
+        return result
+
+    initial = shifted(0.0)
+    if sum(initial) <= max_sum + 1e-15:
+        return initial
+    if sum(lower) > max_sum + 1e-14:
+        raise InfeasibleTradeBounds("trade bounds cannot meet the gross cap")
+    lo, hi = 0.0, max(value-floor for value, floor in zip(vec, lower, strict=True))
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if sum(shifted(mid)) > max_sum:
+            lo = mid
+        else:
+            hi = mid
+    return shifted(hi)
+
+
+def _correction_stable(before, after):
+    return all(abs(a-b) < 1e-11 for p, q in zip(before, after, strict=True)
+               for a, b in zip(p, q, strict=True))
+
+
 def _project_feasible(vec: list[float], problem: OptimizationProblem) -> list[float]:
     """Dykstra's alternating projection onto box + total budget + underlying/issuer group caps."""
     max_sum = max(0.0, 1.0 - problem.cash_buffer - problem.reserved_open_weight)
@@ -109,27 +195,40 @@ def _project_feasible(vec: list[float], problem: OptimizationProblem) -> list[fl
         for grp in problem.issuer_groups.values():
             if grp:
                 caps.append((grp, problem.max_issuer_weight))
+    box = _trade_box(problem)
+
+    def project_box(values):
+        if box is not None:
+            return _project_trade_box(values, box, max_sum)
+        return _project_box_and_sum_le(values, problem.max_weight, max_sum)
+
     if not caps:
-        return _project_box_and_sum_le(vec, problem.max_weight, max_sum)
+        return project_box(vec)
+    indices = [i for group, _ in caps for i in group]
+    if box is not None and len(indices) == len(set(indices)):
+        return _project_disjoint_caps(vec, box, max_sum, caps)
 
     n = len(vec)
     x = vec[:]
     n_sets = 1 + len(caps)
     increments = [[0.0] * n for _ in range(n_sets)]
-    for _ in range(40):
+    for _ in range(40 if box is None else 160):
         prev = x[:]
+        prev_increments = increments[:]
         # Set 0: box + total sum
         y0 = [x[i] + increments[0][i] for i in range(n)]
-        x = _project_box_and_sum_le(y0, problem.max_weight, max_sum)
+        x = project_box(y0)
         increments[0] = [y0[i] - x[i] for i in range(n)]
         # Group cap halfspaces
         for idx_c, (grp, cap) in enumerate(caps, start=1):
             yc = [x[i] + increments[idx_c][i] for i in range(n)]
             x = _project_group_cap(yc, grp, cap)
             increments[idx_c] = [yc[i] - x[i] for i in range(n)]
-        if max(abs(x[i] - prev[i]) for i in range(n)) < 1e-11:
+        if max(abs(x[i] - prev[i]) for i in range(n)) < 1e-11 and (
+            box is None or _correction_stable(prev_increments, increments)
+        ):
             break
-    return _project_box_and_sum_le(x, problem.max_weight, max_sum)
+    return _enforce_group_caps(project_box(x), caps, box)
 
 
 def solve_convex_portfolio(

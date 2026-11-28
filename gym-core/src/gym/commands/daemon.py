@@ -89,8 +89,16 @@ async def serve(args):
     try:
         await col.run()
     finally:
-        seg.close()
-        await runner.cleanup()
-        external_journal.conn.close()
-        venue_facts.conn.close()
-        offline_reviews.conn.close()
+        try:
+            try:
+                col.flush_pending_writes()
+            finally:
+                seg.close()
+        finally:
+            try:
+                await runner.cleanup()
+                external_journal.conn.close()
+                venue_facts.conn.close()
+                offline_reviews.conn.close()
+            finally:
+                db.c.close()

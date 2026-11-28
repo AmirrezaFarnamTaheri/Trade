@@ -138,6 +138,10 @@ def test_catalog_failure_keeps_server_available_then_recovers(monkeypatch, tmp_p
         async def idle(*_args):
             await asyncio.Event().wait()
 
+        async def offline_fees(_session):
+            return None
+
+        monkeypatch.setattr(col, "structured_fees", offline_fees)
         monkeypatch.setattr(col, "load_catalog", catalog)
         monkeypatch.setattr(col, "_ws_loop", stream)
         monkeypatch.setattr(col, "_housekeeping", idle)

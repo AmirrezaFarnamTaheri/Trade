@@ -1,8 +1,10 @@
 """Causal top-volume research universe from trade receipts strictly before selection."""
 import json
 import re
-from datetime import timedelta
+from contextlib import closing
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from statistics import median
 
 from ..domain.market_models import fields, instant
 from ..domain.model import iso
@@ -225,3 +227,77 @@ def collection_status(db, symbols, end, *, max_age_seconds=120):
                           else "COLLECTION_GAP_OR_STOPPED",
                           "delisted": None}
     return result
+
+
+def monthly_liquid_spot_manifest(db, cutoff, *, venue="wallex", limit=20):
+    """Capture prospective spot admission from timestamped specifications and closed candles."""
+    if cutoff.utcoffset() is None:
+        raise ValueError("cutoff must include a timezone")
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError("universe limit must be 1..100")
+    venue = validate_venue(venue)
+    end = iso(cutoff)
+    day = cutoff.astimezone(UTC).date()
+    cutoff_day = day.isoformat()
+    recent_day = (day - timedelta(days=60)).isoformat()
+    instruments = db.execute("""
+        SELECT DISTINCT s.instrument_id FROM instrument_specs AS s
+        WHERE s.instrument_id GLOB ? AND s.valid_from <= ?
+          AND (s.valid_to IS NULL OR ? < s.valid_to)
+          AND json_type(s.spec, '$.is_spot') = 'true'
+        ORDER BY s.instrument_id
+    """, (venue + ":*USDT", end, end)).fetchall()
+    has_vintages = db.execute(
+        "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='candle_vintages'"
+    ).fetchone()
+    candles = "candle_vintages" if has_vintages else "venue_candles"
+    markets = [_monthly_market(db, candles, instrument, cutoff_day, end, recent_day)
+               for (instrument,) in instruments]
+    eligible = sorted(
+        (row for row in markets if row["eligible"]),
+        key=lambda row: (-Decimal(row["median_active_turnover"]), row["symbol"]),
+    )
+    payload = {"schema": "monthly-liquid-spot/1", "as_of": end, "venue": venue,
+               "markets": markets, "symbols": [row["symbol"] for row in eligible[:limit]],
+               "catalogue_completeness": "UNKNOWN", "funded_authority": False}
+    return {**payload, "manifest_id": digest(payload)}
+
+
+def _monthly_market(db, candles, instrument, cutoff_day, end, recent_day):
+    bars = db.execute(f"""
+        WITH observed AS (
+            SELECT t, c, v, fetched_at, row_number() OVER (
+                PARTITION BY t ORDER BY fetched_at DESC
+            ) AS revision
+            FROM {candles}
+            WHERE instrument_id = ? AND resolution = '1d' AND t < ? AND fetched_at <= ?
+        )
+        SELECT t, c, v, fetched_at FROM observed WHERE revision=1
+        ORDER BY t DESC LIMIT 128
+    """, (instrument, cutoff_day, end)).fetchall()
+    turnover = _active_turnover(bars, recent_day)
+    typical = median(turnover) if turnover else Decimal(0)
+    return {"symbol": instrument.split(":", 1)[1], "prior_bars": len(bars),
+            "recent_active_days": len(turnover), "median_active_turnover": format(typical, "f"),
+            "eligible": len(bars) == 128 and len(turnover) >= 54 and typical >= 1000,
+            "input_digest": digest(bars)}
+
+
+def _active_turnover(bars, recent_day):
+    active = {}
+    for timestamp, close, volume, _ in bars:
+        day = timestamp[:10]
+        if day >= recent_day and close is not None and volume is not None:
+            price, size = Decimal(str(close)), Decimal(str(volume))
+            if price.is_finite() and size.is_finite() and price > 0 and size > 0:
+                active[day] = price * size
+    return list(active.values())
+
+def capture_monthly_liquid_spot(root):
+    """Read one pinned market database without altering the account or venue."""
+    from ..adapters.candle_reader import open_readonly_market_db
+    from ..adapters.snapshot_io import readonly_snapshot
+
+    with closing(open_readonly_market_db(root / "market.db")) as db:
+        with readonly_snapshot(db):
+            return monthly_liquid_spot_manifest(db, datetime.now(UTC))

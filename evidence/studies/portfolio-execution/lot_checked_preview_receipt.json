@@ -1,0 +1,63 @@
+{
+  "mode": "DRY_RUN",
+  "funded_authority": false,
+  "order_submitted": false,
+  "policy_sha256": "5abc9b2cea2fd526e8ee85a761b0dcb61192bbe7a0d16720fde0dd6fe8e1a4ac",
+  "observed_at": "2026-11-28T18:00:04.715473Z",
+  "eligibility": {
+    "item": "ticket_feasibility",
+    "ok": false,
+    "detail": "ETHUSDT has no executable quote within 2 seconds; XAUTUSDT has no executable quote within 2 seconds"
+  },
+  "tickets": [],
+  "skipped": [
+    {
+      "symbol": "AAVEUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "ADAUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "BCHUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "reason": "STALE_QUOTE_NO_FILL"
+    },
+    {
+      "symbol": "LINKUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "LTCUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "TRXUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    },
+    {
+      "symbol": "XAUTUSDT",
+      "reason": "STALE_QUOTE_NO_FILL"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "reason": "POLICY_SYMBOL_EXCLUDED"
+    }
+  ]
+}

@@ -253,11 +253,13 @@ class SegmentWriter:
         return f"{self.path.relative_to(self.root).as_posix()}#{self.seq}"
 
     def close(self):
-        if not self.w:
+        if self.hour is None:
             return
-        self.w.flush(zstd.FLUSH_FRAME)
-        self.w.close()
-        self.f.close()
+        if self.w is not None:
+            self.w.flush(zstd.FLUSH_FRAME)
+            self.w.close()
+            self.f.close()
+            self.w = self.f = None
         with open(self.path, "rb") as f:
             sha = hashlib.file_digest(f, "sha256").hexdigest()  # streamed; hourly files reach ~220 MB
         self.db.add_segment(self.path.relative_to(self.root).as_posix(), self.path, self.seq_from, self.seq,

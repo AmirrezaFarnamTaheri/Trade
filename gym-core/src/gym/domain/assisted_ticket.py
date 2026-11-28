@@ -58,13 +58,15 @@ def prepare_preview(*, symbol: str, side: str, intent: str,
                     fee_rate: str, operator_quote_cap: str,
                     available_quote: str, available_base: str, minimum_quote: str,
                     observed_at: str, expires_at: str,
-                    snapshot_seq: int, quote_age_ms: int) -> dict:
+                    snapshot_seq: int, quote_age_ms: int, fee_mode: str = "quote") -> dict:
     """Return an immutable-by-hash UI preview with NO permission to trade.
 
     Quote-fee only: this model must not be treated as valid for fee-in-base
     methods or other venue order types. A real Executor must recompute
     quantities, rules, fills and money from authenticated current evidence.
     """
+    if fee_mode not in {"quote", "received"}:
+        raise TicketUnsafe("invalid fee convention")
     if not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol):
         raise TicketUnsafe("invalid instrument")
     if (side, intent) not in {("BUY", "ENTRY"), ("SELL", "EXIT")}:
@@ -103,7 +105,8 @@ def prepare_preview(*, symbol: str, side: str, intent: str,
         worst_fee = gross * fee
         # BUY total is the maximum possible quote spend; SELL total is minimum
         # modeled quote proceeds. It is NOT an executable price promise.
-        worst_total = gross + worst_fee if side == "BUY" else gross - worst_fee
+        base_fee = side == "BUY" and fee_mode == "received"
+        worst_total = gross if base_fee else gross + worst_fee if side == "BUY" else gross - worst_fee
         if side == "BUY" and (worst_total > cap or worst_total > quote):
             raise TicketUnsafe("buy worst-case quote spend exceeds cap or available quote")
         if side == "SELL" and qty > base:
@@ -127,10 +130,13 @@ def prepare_preview(*, symbol: str, side: str, intent: str,
             "worst_total_quote": _fmt(worst_total),
             "break_even_bid": None if breakeven is None else _fmt(breakeven),
             "mode": "DRY_RUN", "source": "OFFLINE_PREVIEW",
-            "fee_assumption": "QUOTE_ONLY_UNVERIFIED",
+            "fee_assumption": "RECEIVED_ASSET" if fee_mode == "received" else "QUOTE_ONLY_UNVERIFIED",
+
             "client_id": None, "funded_authority": False,
             "order_submitted": False,
         }
+        if fee_mode == "received":
+            preview.update(fee_mode=fee_mode, fee_asset="BASE" if base_fee else "QUOTE", fee_amount=_fmt(qty * fee if base_fee else worst_fee))
         return {**preview, "preview_sha256": _fingerprint(preview)}
 
 
@@ -144,7 +150,7 @@ PREVIEW_FIELDS = frozenset({
 
 def prepare_preview_from_json(payload: dict) -> dict:
     """Strictly allowlisted non-executable ticket input for CLI and loopback."""
-    if type(payload) is not dict or set(payload) != PREVIEW_FIELDS:
+    if type(payload) is not dict or set(payload) not in (PREVIEW_FIELDS, PREVIEW_FIELDS | {"fee_mode"}):
         raise TicketUnsafe("ticket requires exactly the documented offline fields")
     return prepare_preview(**payload)
 

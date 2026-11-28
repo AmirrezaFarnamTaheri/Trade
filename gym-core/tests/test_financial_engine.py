@@ -274,3 +274,27 @@ def test_convex_optimizer_binding_budget_counterexample_and_scipy_parity():
     ref = minimize(_obj, np.zeros(6), bounds=[(0, 1)] * 6, constraints=cons, method="SLSQP", options={"ftol": 1e-12})
     w_ref = w0 + ref.x[:3] - ref.x[3:]
     assert abs(portfolio_utility(res3.weights, p3) - portfolio_utility(w_ref.tolist(), p3)) < 1e-5
+
+
+def test_optimizer_trade_bounds_keep_locked_holdings_and_redirect_weight():
+    from dataclasses import replace
+
+    import pytest
+
+    from gym.domain.convex_optimizer import (
+        InfeasibleTradeBounds,
+        OptimizationProblem,
+        solve_convex_portfolio,
+    )
+
+    problem = OptimizationProblem(
+        ("LOCKED", "THIN", "LIQUID"), (.03, .08, .04), (.10, 0, 0),
+        ((.01, 0, 0), (0, .01, 0), (0, 0, .01)), (0, 0, 0), (0, 0, 0),
+        max_weight=.9, cash_buffer=.2, underlying_groups={"first": (0, 1)},
+        max_underlying_weight=.11, trade_weight_limits=(0, .02, .9),
+    )
+    outcome = solve_convex_portfolio(problem)
+    assert outcome.converged
+    assert outcome.weights == pytest.approx((.1, .01, .69), abs=1e-6)
+    with pytest.raises(InfeasibleTradeBounds, match="group cap"):
+        solve_convex_portfolio(replace(problem, max_underlying_weight=.09))

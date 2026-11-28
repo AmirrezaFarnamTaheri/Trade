@@ -1,4 +1,4 @@
-"""Slow orthogonal strategy sleeves (S1 Trend, S2 BTC-Residual Momentum, S5 Defensive Gold/Cash) (v2 spec §3.1)."""
+"""Slow orthogonal strategy sleeves (S1 Trend, S2 BTC-Residual Momentum, S5 Defensive Gold/Cash) (v2 spec Â§3.1)."""
 from __future__ import annotations
 
 import math
@@ -175,7 +175,7 @@ def compute_slow_sleeves(
             if sym == gold_symbol and bar.entry_eligible and s1_map.get(sym) is not None:
                 # Gold gets positive defensive allocation only when gold itself is not in severe downtrend
                 gold_trend_ok = (s1_map[sym] or 0.0) >= -0.25
-                s5_val = defensive_intensity if gold_trend_ok else 0.0
+                s5_val = defensive_intensity if gold_trend_ok and defensive_intensity > 0 else None
             day_out[sym] = SleeveSignal(
                 symbol=sym,
                 as_of=ts,

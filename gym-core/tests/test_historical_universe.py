@@ -270,3 +270,28 @@ def test_watchlist_rejects_mixed_selectors_bad_dates_and_forged_revisions(tmp_pa
     path.write_text(path.read_text(encoding="utf-8").replace("TYPOUSDT", "XRPUSDT"), encoding="utf-8")
     with pytest.raises(ValueError, match="revision evidence changed"):
         research_action(tmp_path, "watchlist-read", {"watchlist_id": key})
+
+
+def test_monthly_liquid_spot_excludes_future_receipts():
+    import sqlite3
+
+    from gym.services.historical_universe import monthly_liquid_spot_manifest
+
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE instrument_specs(instrument_id, valid_from, valid_to, spec)")
+        db.execute("CREATE TABLE venue_candles(instrument_id, resolution, t, c, v, fetched_at)")
+        cutoff = START.replace(hour=0, minute=0, second=0, microsecond=0)
+        for symbol in ("AAUSDT", "BBUSDT"):
+            instrument = "wallex:" + symbol
+            db.execute("INSERT INTO instrument_specs VALUES (?, ?, NULL, ?)", (
+                instrument, iso(cutoff - timedelta(days=150)), '{"is_spot":true}',
+            ))
+            for i in range(1, 129):
+                fetched = cutoff + timedelta(seconds=1) if symbol == "BBUSDT" and i == 1 else cutoff
+                db.execute("INSERT INTO venue_candles VALUES (?, '1d', ?, '100', '10', ?)", (
+                    instrument, iso(cutoff - timedelta(days=i)), iso(fetched),
+                ))
+        manifest = monthly_liquid_spot_manifest(db, cutoff)
+        assert manifest["symbols"] == ["AAUSDT"]
+        assert [row["prior_bars"] for row in manifest["markets"]] == [128, 127]
+        assert manifest == monthly_liquid_spot_manifest(db, cutoff)
