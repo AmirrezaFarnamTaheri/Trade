@@ -701,7 +701,16 @@ def _research_action_verify_release(root, action, value, store, at):
                                       bytes.fromhex(value["trusted_public_key_hex"]), expected_digest=value["expected_digest"])
 
 
+def _portfolio_journal_action(root, action, value, store, at):
+    from .shadow_portfolio_journal import record, score
+
+    if value:
+        raise ValueError("portfolio journal uses the actual clock and frozen local inputs")
+    return (score if action.endswith("-score") else record)(root)
+
+
 _RESEARCH_HANDLERS = (
+    (("shadow-portfolio-score", "shadow-portfolio-record"), _portfolio_journal_action),
     (frozenset(("raw-replay-audit",)), _research_action_raw_audit),
     (frozenset(("spot-receipt-replay",)), _research_action_spot_receipt),
     (frozenset(("trend-replay",)), _research_action_trend_replay),

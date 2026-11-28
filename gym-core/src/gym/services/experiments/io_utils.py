@@ -4,9 +4,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-from contextlib import contextmanager
 from pathlib import Path
 
+from ...adapters.snapshot_io import read_jsonl_records as read_jsonl_records
+from ...adapters.snapshot_io import readonly_snapshot as readonly_snapshot
 from .._journal_lock import append_jsonl, journal_lock
 
 _SEMANTIC_OPERATIONAL_FILES = (
@@ -36,17 +37,6 @@ def semantic_engine_digest() -> str:
     return h.hexdigest()
 
 
-@contextmanager
-def readonly_snapshot(con):
-    """Hold a single SQLite read snapshot across multi-table queries."""
-    con.execute("BEGIN DEFERRED")
-    try:
-        yield con
-    finally:
-        if con.in_transaction:
-            con.execute("ROLLBACK")
-
-
 def write_text_atomic(path: Path, text: str) -> None:
     """Atomically write UTF-8 text via temp file + fsync + os.replace."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -63,25 +53,6 @@ def write_json_atomic(path: Path, payload: dict) -> None:
     write_text_atomic(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
 
-def read_jsonl_records(journal_path: Path) -> tuple[list[dict], int]:
-    """Read valid JSONL dict records, counting any torn or corrupt lines instead of crashing."""
-    if not journal_path.is_file():
-        return [], 0
-    rows: list[dict] = []
-    corrupt = 0
-    for ln in journal_path.read_text(encoding="utf-8", errors="replace").splitlines():
-        if not ln.strip():
-            continue
-        try:
-            obj = json.loads(ln)
-        except json.JSONDecodeError:
-            corrupt += 1
-            continue
-        if isinstance(obj, dict):
-            rows.append(obj)
-        else:
-            corrupt += 1
-    return rows, corrupt
 
 
 def append_jsonl_locked(journal_path: Path, record: dict, *, timeout_s: float = 15.0) -> bool:

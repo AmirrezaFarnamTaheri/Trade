@@ -22,6 +22,7 @@ from ...domain.meta_gateway import (
     run_synthetic_falsification_checks,
 )
 from ...domain.paper_ledger import SelfFinancingLedger
+from ...domain.portfolio_diagnostics import portfolio_metrics
 from ...domain.statistical_inference import paired_baseline_uplift
 from ...domain.strategy_sleeves import SleeveSignal, compute_slow_sleeves
 from ...domain.timeframe_panel import BarPoint, resample_hourly_to_bucket
@@ -61,32 +62,6 @@ def _sleeve_score(sig: SleeveSignal, mode: str, vote_gw: AdaptiveVoteGateway | N
         return vote_gw.combine_signal(sig)
     parts = [v for v in (sig.s1_trend, sig.s2_residual_mom, sig.s5_defensive_gold) if v is not None]
     return sum(parts) / len(parts) if parts else 0.0
-
-
-def _portfolio_metrics(nav_by_date: dict[str, float], *, starting_nav: float | None = None) -> dict:
-    dates = sorted(nav_by_date)
-    if len(dates) < 5:
-        return {"days": len(dates), "ending_nav": 1000.0, "ret_pct": 0.0, "ann_sharpe": 0.0, "max_dd_pct": 0.0}
-    navs = [nav_by_date[d] for d in dates]
-    rets = [(navs[i] / navs[i - 1] - 1.0) for i in range(1, len(navs)) if navs[i - 1] > 0]
-    mean_r = sum(rets) / len(rets)
-    var_r = sum((r - mean_r) ** 2 for r in rets) / max(1, len(rets) - 1)
-    sr = (mean_r / math.sqrt(var_r)) * math.sqrt(365.0) if var_r > 1e-14 else 0.0
-    peak, max_dd = (starting_nav if starting_nav is not None else navs[0]), 0.0
-    for v in navs:
-        peak = max(peak, v)
-        max_dd = max(max_dd, (peak - v) / peak)
-    base_nav = starting_nav if (starting_nav is not None and starting_nav > 0) else navs[0]
-    return {
-        "days": len(dates),
-        "ending_nav": round(navs[-1], 2),
-        "ret_pct": round((navs[-1] / base_nav - 1.0) * 100.0, 2),
-        "ann_sharpe": round(sr, 3),
-        "max_dd_pct": round(max_dd * 100.0, 2),
-    }
-
-
-portfolio_metrics = _portfolio_metrics
 
 
 def _daily_returns_map(nav_by_date: dict[str, float]) -> dict[str, float]:
@@ -271,9 +246,9 @@ def _run_self_financing_arm(
     return {
         "arm": arm_name,
         "nav_by_date": nav_by_date,
-        "metrics_full": _portfolio_metrics(nav_by_date),
-        "metrics_dev": _portfolio_metrics({k: v for k, v in nav_by_date.items() if k < stress_iso}),
-        "metrics_stress": _portfolio_metrics({k: v for k, v in nav_by_date.items() if k >= stress_iso}),
+        "metrics_full": portfolio_metrics(nav_by_date),
+        "metrics_dev": portfolio_metrics({k: v for k, v in nav_by_date.items() if k < stress_iso}),
+        "metrics_stress": portfolio_metrics({k: v for k, v in nav_by_date.items() if k >= stress_iso}),
         "fills": len(ledger.fills),
         "total_fees_usdt": round(float(ledger.total_fees_quote_equiv), 2),
         "turnover_multiple": round(float(ledger.cumulative_turnover_quote / ledger.starting_cash), 2),
@@ -472,10 +447,10 @@ def run_first_ensemble_experiment(db_path: Path) -> dict:
 def render_first_ensemble_markdown(r: dict) -> str:
     """Render deterministic Markdown report from a structured experiment receipt."""
     lines = [
-        "# First Paper Experiment — Slow Sleeves, Fixed Controls & Veto-Only Calibrated Logistic Challenger",
+        "# First Paper Experiment â€” Slow Sleeves, Fixed Controls & Veto-Only Calibrated Logistic Challenger",
         "",
-        f"**Generated (UTC):** `{r['generated_at_utc']}` · **Primary Bar Source:** `{r['bar_source_primary']}` · **Estimand:** `{r['cohort_estimand']}` · **Disposition:** **`{r['verdict']}`**",
-        f"**Stress Window Classification:** `{r['stress_replay_label']}` (previously seen — never counted as untouched final holdout). **Executor:** `DISARMED` (`$0` funded budget).",
+        f"**Generated (UTC):** `{r['generated_at_utc']}` Â· **Primary Bar Source:** `{r['bar_source_primary']}` Â· **Estimand:** `{r['cohort_estimand']}` Â· **Disposition:** **`{r['verdict']}`**",
+        f"**Stress Window Classification:** `{r['stress_replay_label']}` (previously seen â€” never counted as untouched final holdout). **Executor:** `DISARMED` (`$0` funded budget).",
         "",
         "## 1. Repaired Solver & Synthetic Falsification Gate",
         "",
@@ -522,5 +497,7 @@ def render_first_ensemble_markdown(r: dict) -> str:
         lines.append(
             f"| `{sym}` | {p['daily_bars']} | {p['zero_vol_days']} | {p['hourly_bars']} | {p['zero_vol_hours']} | {p['complete_days_compared']} | {p['unequal_open_days']} | {p['max_open_gap_bps']} |"
         )
-    lines.append(f"\n- **Bar-Source Sensitivity (`FIXED_S1` on `RESAMPLED_1H` 2025–2026):** `{r['resampled_1h_sensitivity_fixed_s1']}`")
+    lines.append(f"\n- **Bar-Source Sensitivity (`FIXED_S1` on `RESAMPLED_1H` 2025â€“2026):** `{r['resampled_1h_sensitivity_fixed_s1']}`")
     return "\n".join(lines) + "\n"
+
+_portfolio_metrics = portfolio_metrics

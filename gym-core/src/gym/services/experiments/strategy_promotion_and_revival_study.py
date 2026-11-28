@@ -25,15 +25,11 @@ import numpy as np
 from ...adapters.candle_reader import load_keyed_candles, open_readonly_market_db
 from ...domain.multi_asset_research import BASE_13_SYMBOLS
 from ...domain.paper_ledger import SelfFinancingLedger
-from ...domain.rare_micro_signals import MicroSignalIntent, scan_micro_signal_intents
-from ...domain.strategy_sleeves import compute_slow_sleeves
-from ...domain.timeframe_panel import BarPoint, resample_hourly_to_bucket
-from .admm_helpers import (
-    build_dated_returns_index,
-    build_shrunk_horizon_cov,
-    extract_daily_breadth,
-    solve_s1_s5_admm_weights,
+from ...domain.portfolio_policy import (
+    build_frozen_slow_targets as _build_frozen_slow_targets,
 )
+from ...domain.rare_micro_signals import MicroSignalIntent, scan_micro_signal_intents
+from ...domain.timeframe_panel import BarPoint, resample_hourly_to_bucket
 from .cross_layer_diagnostic_study import deduplicate_intents_by_underlying
 from .ensemble_study import portfolio_metrics
 from .ignition_expansion_study import IGNITION_18_CRYPTO
@@ -43,38 +39,6 @@ from .unified_book_helpers import (
     nav_ts_to_daily,
     resolve_bar_prices,
 )
-
-
-def _build_frozen_slow_targets(
-    panel_1d: dict[str, list[BarPoint]],
-) -> tuple[dict[datetime, dict[str, float]], dict[str, float], dict[datetime, dict[str, float]]]:
-    """Compute frozen canonical S1+S5 ADMM daily targets, daily breadth, and causal S1 acceleration."""
-    sigs_1d = compute_slow_sleeves(panel_1d, BASE_13_SYMBOLS)
-    breadth = extract_daily_breadth(sigs_1d)
-    dated_rets = build_dated_returns_index(panel_1d, BASE_13_SYMBOLS)
-    targets: dict[datetime, dict[str, float]] = {}
-    accel_by_ts: dict[datetime, dict[str, float]] = {}
-    prev_w: dict[str, float] = {}
-    prev_s1: dict[str, float] = {}
-
-    for ts in sorted(sigs_1d):
-        day_sigs = sigs_1d[ts]
-        active = tuple(s for s in BASE_13_SYMBOLS if s in day_sigs)
-        if not active:
-            continue
-        cur_w = tuple(prev_w.get(s, 0.0) for s in active)
-        cov_h = build_shrunk_horizon_cov(dated_rets, active, ts)
-        sol = solve_s1_s5_admm_weights(active, day_sigs, cur_w, cov_h)
-        t_map = {s: w for s, w in zip(active, sol, strict=True) if w > 1e-6}
-        targets[ts] = t_map
-        prev_w = dict(t_map)
-        acc: dict[str, float] = {}
-        for s in active:
-            s1_now = day_sigs[s].s1_trend or 0.0
-            acc[s] = s1_now - prev_s1.get(s, s1_now)
-            prev_s1[s] = s1_now
-        accel_by_ts[ts] = acc
-    return targets, breadth, accel_by_ts
 
 
 def _step_ignition_exits(
@@ -742,7 +706,7 @@ def _write_markdown_report(r: dict, report_path: Path) -> None:
     lines = [
         "# Strategy Promotion, Conditional Capital Admission, Internal Netting & Partial Revivals",
         "",
-        f"Generated UTC: `{r['generated_at_utc']}` · Execution Mode: `PAPER_ONLY` (`TradingGYMExecutor DISARMED`, `$0` funded budget).",
+        f"Generated UTC: `{r['generated_at_utc']}` Â· Execution Mode: `PAPER_ONLY` (`TradingGYMExecutor DISARMED`, `$0` funded budget).",
         "",
         "## 1. Conditional Capital Admission Hybrid & Contested-Capital Fork (`2h` Overlap, `16 bps/side`)",
         "",
@@ -765,7 +729,7 @@ def _write_markdown_report(r: dict, report_path: Path) -> None:
     ])
     n = r["exp2_standalone_internal_netting"]
     lines.extend([
-        f"- **Crossed Events:** `{n['crossed_events']}` · **Crossed Notional:** `${n['crossed_notional_usdt']:,.2f}`",
+        f"- **Crossed Events:** `{n['crossed_events']}` Â· **Crossed Notional:** `${n['crossed_notional_usdt']:,.2f}`",
         f"- **Fees:** Separate Routing `${n['separate_routing_fees_usdt']:.2f}` -> Internal Netting `${n['internal_netting_fees_usdt']:.2f}` (**saved `${n['saved_fees_usdt']:.2f}` / `{n['fee_reduction_pct']:.2f}%`**, aggregate exposure invariant verified: `{n['exposure_invariant_verified']}`).",
         "",
         "## 3. Four Partial Revivals (Narrower Roles on Frozen Targets / Lots)",
@@ -785,8 +749,8 @@ def _write_markdown_report(r: dict, report_path: Path) -> None:
         "",
         "### 3B. Bellman Exit-Only Challenger (Forked at First Disagreement on Identical `2h` Ignition Lots)",
         "",
-        f"- **Status:** `{bm.get('status', 'OK')}` · **OOS Lots / States Evaluated:** `{bm.get('oos_evaluated_lots', 0)}` / `{bm.get('oos_evaluated_states', 0)}` · **Disagreements (Early Close):** `{bm.get('disagreements', 0)}`",
-        f"- **Mean `(Bellman - Incumbent)`:** **`{bm.get('mean_bellman_minus_incumbent_bps', 0.0):+.2f} bps`** · Avoided Losses: `{bm.get('avoided_loss_count', 0)}` · Cut Winners: `{bm.get('cut_winner_count', 0)}`",
+        f"- **Status:** `{bm.get('status', 'OK')}` Â· **OOS Lots / States Evaluated:** `{bm.get('oos_evaluated_lots', 0)}` / `{bm.get('oos_evaluated_states', 0)}` Â· **Disagreements (Early Close):** `{bm.get('disagreements', 0)}`",
+        f"- **Mean `(Bellman - Incumbent)`:** **`{bm.get('mean_bellman_minus_incumbent_bps', 0.0):+.2f} bps`** Â· Avoided Losses: `{bm.get('avoided_loss_count', 0)}` Â· Cut Winners: `{bm.get('cut_winner_count', 0)}`",
         "",
         "### 3C. Structural Bear Trigger as 1-Bar New-Spot-Buy Deferral vs Equal-Exposure Cash Control",
         "",

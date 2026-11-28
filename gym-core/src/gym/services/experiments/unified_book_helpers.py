@@ -7,36 +7,13 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from ...domain.timeframe_panel import BarPoint
+from ...domain.execution_schedule import resolve_bar_prices as resolve_bar_prices
 
 WALKFORWARD_FOLDS: tuple[tuple[datetime, datetime], ...] = (
     (datetime(2024, 9, 1, tzinfo=UTC), datetime(2025, 4, 1, tzinfo=UTC)),
     (datetime(2025, 4, 1, tzinfo=UTC), datetime(2025, 11, 24, tzinfo=UTC)),
     (datetime(2025, 11, 24, tzinfo=UTC), datetime(2027, 1, 1, tzinfo=UTC)),
 )
-
-
-def resolve_bar_prices(
-    symbols: tuple[str, ...],
-    by_start: dict[str, dict[datetime, BarPoint]],
-    by_avail: dict[str, dict[datetime, BarPoint]],
-    ts: datetime,
-    last_px: dict[str, float],
-) -> tuple[dict[str, float], set[str]]:
-    """Resolve strictly causal next-bar execution prices and tradable symbol set at timestamp ts."""
-    exec_px: dict[str, float] = {}
-    tradable: set[str] = set()
-    for sym in symbols:
-        nxt, cur = by_start[sym].get(ts), by_avail[sym].get(ts)
-        if nxt is not None and nxt.open > 0:
-            exec_px[sym], last_px[sym] = nxt.open, nxt.open
-            if cur is not None and cur.entry_eligible:
-                tradable.add(sym)
-        elif cur is not None and cur.close > 0:
-            exec_px[sym], last_px[sym] = cur.close, cur.close
-        elif sym in last_px:
-            exec_px[sym] = last_px[sym]
-    return exec_px, tradable
 
 
 def latest_signal_date(sig_dates: list[datetime], ts: datetime) -> datetime | None:

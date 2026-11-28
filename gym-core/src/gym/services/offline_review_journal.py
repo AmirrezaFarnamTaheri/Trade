@@ -51,7 +51,9 @@ class ReviewUnsafe(ValueError):
 def _canonical(ticket: dict) -> dict:
     if type(ticket) is not dict:
         raise ReviewUnsafe("ticket fields must be a JSON object")
-    if set(ticket) != (PREVIEW_FIELDS | {
+    fields = PREVIEW_FIELDS | ({"fee_mode"} if "fee_mode" in ticket else set())
+    outputs = {"fee_asset","fee_amount"} if "fee_mode" in ticket else set()
+    if set(ticket) != (fields | outputs | {
         "estimated_gross_quote", "worst_gross_quote", "worst_fee_quote",
         "worst_total_quote", "break_even_bid", "mode", "source",
         "fee_assumption", "client_id", "funded_authority",
@@ -59,7 +61,7 @@ def _canonical(ticket: dict) -> dict:
     }):
         raise ReviewUnsafe("ticket fields must match the safe offline schema")
     try:
-        rerun = prepare_preview_from_json({key: ticket[key] for key in PREVIEW_FIELDS})
+        rerun = prepare_preview_from_json({key: ticket[key] for key in fields})
     except (ValueError, TypeError, KeyError):
         raise ReviewUnsafe("ticket integrity: unsupported pricing or risk envelope") from None
     if rerun != ticket:

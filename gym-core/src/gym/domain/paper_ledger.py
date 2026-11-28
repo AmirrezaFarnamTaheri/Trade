@@ -73,6 +73,7 @@ class SelfFinancingLedger:
         exec_prices: dict[str, Decimal],
         *,
         tradable_symbols: set[str] | None = None,
+        max_fill_units: dict[str, Decimal] | None = None,
     ) -> list[LedgerFill]:
         """Execute sells first (freeing cash), then buys, charging fees strictly once on actual unit deltas."""
         nav = self.mark_nav(exec_prices)
@@ -94,6 +95,11 @@ class SelfFinancingLedger:
             tw = Decimal(str(round(max(0.0, target_weights.get(sym, 0.0)), 8)))
             desired_qty = (nav * tw) / px
             delta_qty = desired_qty - held_qty
+            if max_fill_units is not None:
+                limit = max_fill_units.get(sym, Decimal(0))
+                if not limit.is_finite() or limit <= 0:
+                    continue
+                delta_qty = max(-limit, min(delta_qty, limit))
             if abs(delta_qty) * px < self.min_trade_notional:
                 continue
             if delta_qty < 0:

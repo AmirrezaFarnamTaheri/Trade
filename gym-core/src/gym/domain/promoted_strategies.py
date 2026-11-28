@@ -22,20 +22,25 @@ PROMOTED_STRATEGY_MANIFEST: dict[str, dict[str, str]] = {
         "evidence": "1d Slow S1+S5 + cost-aware band: +151.68% vs +148.29%, SR 0.790 vs 0.775, MaxDD 22.66% vs 23.65%, fills -76.2%.",
     },
     "multi-issuer-metals-reserve": {
-        "tier": "REFERENCE_DEFAULT",
+        "tier": "SHADOW_CHALLENGER",
         "scope": "PAPER_ONLY",
         "evidence": "XAUT<=25%, PAXG<=15%, SLVON<=10% halves -3% single-issuer gold depeg shock while preserving Sharpe.",
     },
     "momentum-ignition-2h-shadow": {
-        "tier": "SHADOW_CHALLENGER",
+        "tier": "RETIRED_PARKED",
         "scope": "PAPER_ONLY",
         "evidence": "STABLE under 0h/+1h bar-offset (54.7%); -3.05% standalone; run only in shadow or under 15% slow-cash reserve.",
     },
     "conditional-capital-admission-res15": {
-        "tier": "SHADOW_CHALLENGER",
+        "tier": "RETIRED_PARKED",
         "scope": "PAPER_ONLY",
         "evidence": "15% slow cash reserve eliminates all 60 displaced slow buys ($1,101.31 -> $1,114.90) vs unguarded sharing.",
     },
+    "six-hour-residual-execution": {"tier":"SHADOW_CHALLENGER", "scope":"PAPER_ONLY", "evidence":"14 of 25 large-account reset wins."},
+    "two-venue-route": {"tier":"SHADOW_CHALLENGER","scope":"PAPER_ONLY","evidence":"12 matched fresh symbol-slots."},
+    "entry-price-impact": {"tier":"SHADOW_CHALLENGER","scope":"PAPER_ONLY","evidence":"Zero median incremental reset advantage."},
+    "decision-trace-and-feasibility": {"tier":"READ_ONLY_DIAGNOSTIC","scope":"OBSERVATION","evidence":"Per-symbol feasibility and prior-hour liquidity."},
+    "backfilled-universe-and-fast-signals": {"tier":"RETIRED_PARKED","scope":"EXCLUDED","evidence":"Unverified membership vintages and fragile cost-stressed signals."},
     "bellman-early-exit": {
         "tier": "RETIRED_PARKED",
         "scope": "EXCLUDED",
@@ -73,6 +78,8 @@ class SlowCorePolicy:
     fee_band_multiplier: float = 20.0
     max_gross_weight: float = 0.95
     slow_cash_reserve_frac: float = 0.15
+    opt_horizon_days: int = 20
+    expected_hold_days: int = 50
 
 
 def enforce_spot_only_strategy(
@@ -114,6 +121,41 @@ def apply_cost_aware_band(
         scale = max_gross / gross
         adjusted = {k: v * scale for k, v in adjusted.items()}
     return {k: round(v, 6) for k, v in adjusted.items() if v > 1e-6}
+
+
+def cap_portfolio_metals(weights, current, fee_rate=0.0, min_trade_weight=0.0, sellable=None):
+    """Reserve locked metal holdings before allocating tradable issuer and group budgets."""
+    metals = ("XAUTUSDT", "PAXGUSDT")
+    out = dict(weights)
+    # Every self-financing spot rebalance can turn over at most two NAVs.
+    nav_floor = 1 - 2 * fee_rate - 1e-7
+    floors = {}
+    proposed = {}
+    for s in metals:
+        held = current.get(s, 0)
+        available = held if sellable is None else sellable.get(s, 0)
+        floors[s] = max(0, held - available) if available >= min_trade_weight else held
+        proposed[s] = max(0, min(out.get(s, 0), 0.20 * nav_floor) - floors[s])
+    budget = max(0, 0.30 * nav_floor - sum(floors.values()))
+    total = sum(proposed.values())
+    scale = min(1, budget / total) if total else 1
+    for s in metals:
+        held = current.get(s, 0)
+        desired = floors[s] + proposed[s] * scale
+        if floors[s] < held and desired < held:
+            desired = max(floors[s], min(desired, held - min_trade_weight * 1.00001))
+        if s in out or held:
+            out[s] = desired
+    return out
+
+
+def apply_portfolio_band(targets, current, policy, min_trade_weight=0.0):
+    """Apply the frozen fixed trading band followed by the metals risk constraints."""
+    retained = apply_cost_aware_band(
+        targets, current, leg_fee_rate=policy.leg_fee_rate, min_band=policy.min_no_trade_band,
+        fee_multiplier=0, max_gross=policy.max_gross_weight,
+    )
+    return cap_portfolio_metals(retained, current, policy.leg_fee_rate, min_trade_weight)
 
 
 def apply_metals_reserve(

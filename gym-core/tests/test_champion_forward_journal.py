@@ -93,3 +93,26 @@ def test_score_champion_forward_journal_handles_day_one_snapshot(tmp_path: Path)
     assert score["paper_nav"] == 1000.0
     assert score["e_process"] == 1.0
     assert score["median_live_nobitex_spread_bps"] == 7.0
+
+def test_forward_depth_is_consumed_once_and_old_quotes_only_mark():
+    from gym.services.experiments.champion_forward_journal import (
+        _rebalance_forward_event,
+    )
+
+    now = datetime(2026, 1, 1, tzinfo=UTC)
+    quote = {"wallex_ts": now.isoformat(), "wallex_mid": 100}
+    units = {}
+    used = {}
+
+    def rebalance(cash, target):
+        return _rebalance_forward_event(
+            cash, units, {"BTC": target}, {"BTC": 100}, 1000, 0, set(),
+            execution_book=({"BTC": quote}, now, 30, used),
+        )
+
+    assert rebalance(1000, 1) == (1000, 0, 0)
+    quote.update(wallex_bid=99, wallex_ask=101, wallex_ask_qty=2, wallex_bid_qty=1)
+    assert rebalance(1000, 1) == (798, 0, 1)
+    assert rebalance(798, 1) == (798, 0, 0)
+    assert rebalance(798, 0) == (897, 0, 1)
+    assert units == {"BTC": 1}

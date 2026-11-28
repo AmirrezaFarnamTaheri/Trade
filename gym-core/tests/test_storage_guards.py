@@ -164,3 +164,26 @@ def test_quote_gaps_include_silence_at_both_window_edges(tmp_path):
     # A window with no quote at all is one gap; a window shorter than the threshold is none.
     assert quote_gaps(db, "ETHUSDT", START, end) == [(START, end)]
     assert quote_gaps(db, "ETHUSDT", START, START + timedelta(seconds=60)) == []
+
+
+def test_segment_close_can_retry_manifest_without_reclosing_stream(tmp_path, monkeypatch):
+    db = MarketDB(tmp_path / "market.db")
+    writer = SegmentWriter(tmp_path / "raw", db)
+    writer.write("ws", "first", START)
+    original = db.add_segment
+    attempts = 0
+
+    def fail_once(*args):
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise RuntimeError("manifest unavailable")
+        original(*args)
+
+    monkeypatch.setattr(db, "add_segment", fail_once)
+    with pytest.raises(RuntimeError, match="manifest unavailable"):
+        writer.close()
+    writer.close()
+    writer.close()
+    assert attempts == 2
+    assert db.c.execute("select count(*) from segments where sha256 is not null").fetchone()[0] == 1

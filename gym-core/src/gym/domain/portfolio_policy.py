@@ -1,12 +1,23 @@
 """Exact, causal paper allocation targets and entry-blocking loss latches."""
 import itertools
+from datetime import datetime, timedelta
 from decimal import ROUND_DOWN, Decimal, localcontext
+from math import isfinite
 from operator import mul
 
-from .covariance_models import ledoit_wolf_constant_correlation
+from .covariance_models import (
+    build_dated_returns_index,
+    build_shrunk_horizon_cov,
+    extract_daily_breadth,
+    ledoit_wolf_constant_correlation,
+    solve_s1_s5_admm_weights,
+)
 from .hrp import hierarchical_risk_parity
 from .market_models import decimal
 from .model import TEHRAN
+from .multi_asset_research import BASE_13_SYMBOLS
+from .strategy_sleeves import compute_slow_sleeves
+from .timeframe_panel import BarPoint
 from .volatility import parkinson_ewma
 
 
@@ -305,3 +316,108 @@ class PortfolioPolicy:
             "turnover_shrunk": turnover(getattr(self, "_last_shrunk_weights", None), chosen),
             "turnover_basis": "half L1 change of successive target weights, not executed fills"}
         self._last_raw_weights, self._last_shrunk_weights = raw, chosen
+
+
+def conditional_gold_targets(panel, proposals, max_gross):
+    """Allocate one fifth of the risk budget to gold on confirmed defensive dates."""
+    gold = "XAUTUSDT"
+    crypto = [symbol for symbol in BASE_13_SYMBOLS if symbol != gold]
+    bars = {symbol: {bar.ts_start: bar for bar in series} for symbol, series in panel.items()}
+    adjusted = {}
+    active = set()
+    for ts, weights in proposals.items():
+        momentum = {}
+        for symbol, series in bars.items():
+            last = series.get(ts - timedelta(days=1))
+            first = series.get(ts - timedelta(days=22))
+            if not all(bar and bar.clock_complete and bar.ts_avail <= ts
+                       and isfinite(bar.close) and bar.close > 0 for bar in (first, last)):
+                continue
+            momentum[symbol] = last.close / first.close - 1
+        observed = [momentum[s] for s in crypto if s in momentum]
+        if len(observed) >= 10 and sum(v > 0 for v in observed) < len(observed) / 2:
+            target = {symbol: weight * 0.8 for symbol, weight in weights.items()}
+            target[gold] = min(0.30, weights.get(gold, 0.0) + (0.2 * max_gross if momentum.get(gold, 0) > 0 else 0.0),
+                               max(0.0, max_gross - sum(v for s, v in target.items() if s != gold)))
+            adjusted[ts] = target
+            active.add(ts)
+        else:
+            adjusted[ts] = weights
+    return adjusted, active
+
+
+def build_target_provider(panel, timestamps, policy, *, trade_limits=None):
+    """Freeze daily features and return the closed-loop portfolio target function."""
+    from .covariance_models import (
+        build_dated_returns_index,
+        build_pairwise_horizon_cov,
+        solve_s1_s5_admm_weights,
+    )
+    from .strategy_sleeves import compute_slow_sleeves
+
+    signals = compute_slow_sleeves(panel, BASE_13_SYMBOLS)
+    returns = build_dated_returns_index(panel, BASE_13_SYMBOLS)
+    defensive, weak_dates = conditional_gold_targets(
+        panel, dict.fromkeys(timestamps, {}), policy.max_gross_weight
+    )
+
+    def propose(ts, current):
+        day = dict(signals[ts])
+        names = tuple(s for s in BASE_13_SYMBOLS if s in day)
+        caps = trade_limits(ts, names) if trade_limits else None
+        weights = solve_s1_s5_admm_weights(
+            names, day, tuple(current[s] for s in names),
+            build_pairwise_horizon_cov(returns, names, ts),
+            fee_rate=policy.leg_fee_rate * (policy.opt_horizon_days / policy.expected_hold_days), cash_buffer=1 - policy.max_gross_weight,
+            **({"trade_weight_limits": caps} if caps is not None else {}),
+        )
+        target = dict(zip(names, weights, strict=True))
+        if ts in weak_dates:
+            crypto = {s: w * 0.8 for s, w in target.items() if s != "XAUTUSDT"}
+            crypto["XAUTUSDT"] = min(
+                0.30, target.get("XAUTUSDT", 0) + defensive[ts].get("XAUTUSDT", 0),
+                max(0, policy.max_gross_weight - sum(crypto.values())),
+            )
+            return crypto
+        return target
+
+    return propose
+
+
+def reference_allocation(propose, cutoff, current, policy, min_trade_weight):
+    """Resolve the reference forecast against holdings and apply the canonical risk policy."""
+    from .promoted_strategies import apply_portfolio_band
+
+    return apply_portfolio_band(propose(cutoff, current), current, policy, min_trade_weight)
+
+
+def build_frozen_slow_targets(
+    panel_1d: dict[str, list[BarPoint]],
+) -> tuple[dict[datetime, dict[str, float]], dict[str, float], dict[datetime, dict[str, float]]]:
+    """Compute frozen canonical S1+S5 ADMM daily targets, daily breadth, and causal S1 acceleration."""
+    sigs_1d = compute_slow_sleeves(panel_1d, BASE_13_SYMBOLS)
+    breadth = extract_daily_breadth(sigs_1d)
+    dated_rets = build_dated_returns_index(panel_1d, BASE_13_SYMBOLS)
+    targets: dict[datetime, dict[str, float]] = {}
+    accel_by_ts: dict[datetime, dict[str, float]] = {}
+    prev_w: dict[str, float] = {}
+    prev_s1: dict[str, float] = {}
+
+    for ts in sorted(sigs_1d):
+        day_sigs = sigs_1d[ts]
+        active = tuple(s for s in BASE_13_SYMBOLS if s in day_sigs)
+        if not active:
+            continue
+        cur_w = tuple(prev_w.get(s, 0.0) for s in active)
+        cov_h = build_shrunk_horizon_cov(dated_rets, active, ts)
+        sol = solve_s1_s5_admm_weights(active, day_sigs, cur_w, cov_h)
+        t_map = {s: w for s, w in zip(active, sol, strict=True) if w > 1e-6}
+        targets[ts] = t_map
+        prev_w = dict(t_map)
+        acc: dict[str, float] = {}
+        for s in active:
+            s1_now = day_sigs[s].s1_trend or 0.0
+            acc[s] = s1_now - prev_s1.get(s, s1_now)
+            prev_s1[s] = s1_now
+        accel_by_ts[ts] = acc
+    return targets, breadth, accel_by_ts

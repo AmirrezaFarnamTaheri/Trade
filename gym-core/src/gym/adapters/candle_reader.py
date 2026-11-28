@@ -7,10 +7,20 @@ from pathlib import Path
 
 from ..domain.model import BookTop, TradeTick, dec, parse_ts
 from ..domain.timeframe_panel import BarPoint, build_bar_points_from_rows
+from .snapshot_io import readonly_snapshot as readonly_snapshot
 
 
 def open_readonly_market_db(db_path: Path) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True, timeout=10.0)
+
+
+def candle_instrument(con, symbol):
+    """Select the same canonical instrument for bars and hourly participation."""
+    return con.execute(
+        "SELECT instrument_id FROM instruments WHERE symbol=? "
+        "ORDER BY CASE WHEN instrument_id=? THEN 0 ELSE 1 END, instrument_id LIMIT 1",
+        (symbol, "wallex:" + symbol),
+    ).fetchone()
 
 
 def load_keyed_candles(
@@ -29,7 +39,7 @@ def load_keyed_candles(
     """
     from ..domain.timeframe_panel import resolution_timedelta
 
-    inst = con.execute("SELECT instrument_id FROM instruments WHERE symbol = ?", (symbol,)).fetchone()
+    inst = candle_instrument(con, symbol)
     if inst is None:
         return []
     clauses = ["instrument_id = ?", "resolution = ?"]
@@ -129,3 +139,24 @@ def load_book_and_trades(
         if px is not None and qty is not None
     ]
     return books, trades
+
+
+def lot_rules_by_date(con, symbols):
+    """Freeze versioned venue lot rules in the same snapshot as historical prices."""
+    from decimal import Decimal
+
+    from ..domain.rebalance_planner import LotRule
+
+    rules = {}
+    if not con.execute("SELECT 1 FROM sqlite_schema WHERE name='instrument_specs'").fetchone():
+        return rules
+    for symbol in symbols:
+        versions = []
+        for lo,hi,raw in con.execute("SELECT valid_from,valid_to,spec FROM instrument_specs WHERE instrument_id=? ORDER BY valid_from",("wallex:"+symbol,)):
+            data=json.loads(raw)
+            rule=None
+            if all(k in data for k in ("stepSize","minQty","minNotional")):
+                rule=LotRule(int(data["stepSize"]),Decimal(data["minQty"]),Decimal(data["minNotional"]))
+            versions.append((parse_ts(lo),parse_ts(hi) if hi else None,rule))
+        rules[symbol]=versions
+    return rules

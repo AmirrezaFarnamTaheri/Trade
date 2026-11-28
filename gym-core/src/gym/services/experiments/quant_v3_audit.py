@@ -13,10 +13,10 @@ from decimal import Decimal
 from pathlib import Path
 from statistics import mean, median, stdev
 
-from ..adapters.candle_reader import load_keyed_candles, open_readonly_market_db
-from ..domain.bars import Bar, BarSpec
-from ..domain.model import TEHRAN, parse_ts
-from ..domain.quant_v3_gates import (
+from ...adapters.candle_reader import load_keyed_candles, open_readonly_market_db
+from ...domain.bars import Bar, BarSpec
+from ...domain.model import TEHRAN, parse_ts
+from ...domain.quant_v3_gates import (
     compute_deflated_sharpe_ratio,
     compute_leave_k_out_fragility,
     compute_local_fx_basis_stress,
@@ -24,10 +24,10 @@ from ..domain.quant_v3_gates import (
     decompose_dual_factor_fx_return,
     pre_trade_implementation_shortfall_gate,
 )
-from ..domain.registry import catalog, create_strategy
-from ..domain.strategy import Snapshot
-from .experiments.gru_engine import EnsembleGRU
-from .experiments.io_utils import (
+from ...domain.registry import catalog, create_strategy
+from ...domain.strategy import Snapshot
+from .gru_engine import EnsembleGRU
+from .io_utils import (
     readonly_snapshot,
     semantic_engine_digest,
     write_json_atomic,
@@ -315,14 +315,14 @@ def run_and_publish_quant_v3_audit(db_path: Path, out_dir: Path) -> dict:
     ]
     if fx.get("status") == "OK":
         lines.append(
-            f"- **Window:** `{fx['window'][0]}` → `{fx['window'][1]}` ({fx['common_days']} days) | "
+            f"- **Window:** `{fx['window'][0]}` â†’ `{fx['window'][1]}` ({fx['common_days']} days) | "
             f"**Global Crypto:** `{fx['global_crypto_log_ret']:.4f}` | **FX Devaluation:** `{fx['fx_devaluation_log_ret']:.4f}` | "
             f"**Venue Basis:** `{fx['venue_basis_log_ret']:.4f}` | **Ending Basis:** `{fx['ending_basis_bps']} bps`"
         )
     sl = report["empirical_slippage_calibration"]
     lines += [
         "",
-        "## 3. Empirical Slippage & 1.5× Implementation-Shortfall Calibration",
+        "## 3. Empirical Slippage & 1.5Ã— Implementation-Shortfall Calibration",
         "",
         f"- **Instrument:** `{sl['instrument_id']}` | **Quotes Scanned:** `{sl['rows_scanned']}` | **Tehran Hours Covered:** `{len(sl['tehran_hours'])}`",
         "",

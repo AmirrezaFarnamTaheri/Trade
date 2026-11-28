@@ -18,9 +18,11 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 import subprocess
-from datetime import datetime, timedelta
-from decimal import Decimal, InvalidOperation
+from contextlib import closing
+from datetime import UTC, datetime, timedelta
+from decimal import ROUND_DOWN, Decimal, InvalidOperation
 from pathlib import Path
 
 POLICY = "arm-policy.json"
@@ -151,6 +153,58 @@ def _account(root: Path, now: datetime):
                  f"newest observation {age.total_seconds() / 60:.0f} min old (needs <= {OBSERVATION_FRESH.seconds // 60})")
 
 
+def ticket_feasibility(root, *, policy_path=None, now=None):
+    path = policy_path if policy_path is not None else root / POLICY
+    if not path.is_file():
+        return _item("ticket_feasibility", False, "owner policy missing")
+    try:
+        policy = json.loads(path.read_bytes())
+        cap = Decimal(str(policy["max_order_quote"]))
+        if not cap.is_finite() or cap <= 0:
+            raise ValueError("invalid order ceiling")
+        problems = [] if "XAUTUSDT" in policy["symbols"] else ["defensive gold symbol excluded"]
+        problems.extend(_lot_feasibility(root, policy, cap, now or datetime.now(UTC)))
+        return _item("ticket_feasibility", not problems, "; ".join(problems) or "all allowed symbols pass current lot checks")
+    except (KeyError, TypeError, ValueError, ArithmeticError):
+        return _item("ticket_feasibility", False, "invalid owner policy or venue specifications")
+    except sqlite3.Error:
+        return _item("ticket_feasibility", False, "market snapshot unavailable")
+
+
+def _lot_feasibility(root, policy, cap, now):
+    from ..adapters.candle_reader import lot_rules_by_date, open_readonly_market_db
+    from ..adapters.snapshot_io import readonly_snapshot
+    from ..domain.model import iso
+    from .shadow_portfolio_journal import validate_quote
+
+    if policy["venue"] != "wallex":
+        return ["no verified lot and quote adapter for policy venue"]
+    problems = []
+    with closing(open_readonly_market_db(root / "market.db")) as db, readonly_snapshot(db):
+        history = lot_rules_by_date(db, policy["symbols"])
+        for symbol in policy["symbols"]:
+            matching = [rule for lo, hi, rule in history.get(symbol, ())
+                        if lo <= now and (hi is None or now < hi)]
+            if len(matching) != 1 or matching[0] is None:
+                problems.append(f"{symbol} has no unambiguous effective lot specification")
+                continue
+            quote = db.execute(
+                "SELECT ts_avail,ts_event,bid,ask,bid_qty,ask_qty,flags FROM book_top "
+                "WHERE instrument_id=? AND ts_avail<=? ORDER BY ts_avail DESC LIMIT 1",
+                ("wallex:" + symbol, iso(now)),
+            ).fetchone()
+            observation = validate_quote(quote, now, max_age_seconds=2)
+            if not observation["fresh"]:
+                problems.append(f"{symbol} has no executable quote within 2 seconds")
+                continue
+            ask = Decimal(observation["ask"])
+            rule = matching[0]
+            qty = (cap / ask).quantize(Decimal(1).scaleb(-rule.qty_decimals), rounding=ROUND_DOWN)
+            if qty < rule.min_qty or qty * ask < max(Decimal(5), rule.min_notional):
+                problems.append(f"{symbol} lot-rounded ticket falls below venue or strategy minimum")
+    return problems
+
+
 def preflight(root: Path, now: datetime) -> dict:
     from .doctor import diagnose
     health = {c["check"]: c for c in diagnose(root, now, quick=True)["checks"]}
@@ -159,10 +213,11 @@ def preflight(root: Path, now: datetime) -> dict:
     backup = health.get("backup_receipts", {})
     items = [
         policy_item,
+        ticket_feasibility(root, now=now),
         _executor_service(),
         _item("stop_gate_responsive", False, "not probed from the unprivileged workspace; the privileged arm path must ping it"),
         _item("credentials_present", (Path(os.environ.get("LOCALAPPDATA", Path.home())) / "TradingGYM" / "keys" /
-                                      "wallex-trade.dpapi").is_file(), "a stored trade key (gymctl key set trade)"),
+                                      "wallex-trade.dpapi").is_file(), "protected executor credential presence"),
         _account(root, now),
         _item("reconciliation_clean", False, "no executor reconciliation record exists yet"),
         _item("collector_feed_fresh", feed.get("status") == "PASS", feed.get("detail", "no quote store")),

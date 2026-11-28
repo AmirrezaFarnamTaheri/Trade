@@ -196,6 +196,10 @@ def diagnose(root: Path, now: datetime, *, full: bool = False, archives: list[Pa
     from .venue_facts import VenueFactsJournal
     checks = []
     checks += _market(root, now, full, archives or [], quick)
+    from .arm_preflight import ticket_feasibility
+    if (root/"arm-policy.json").is_file():
+        feasibility = ticket_feasibility(root)
+        checks.append(_check("portfolio_ticket_feasibility", PASS if feasibility["ok"] else WARN, feasibility["detail"]))
     checks.append(_disk(root))
     checks.append(_crash(root, now))
     checks.append(_research_engine(root))

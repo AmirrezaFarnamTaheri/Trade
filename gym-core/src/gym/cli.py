@@ -62,9 +62,11 @@ from .commands.research import (
     market_statistics_cmd,
     mix_journal_cmd,
     paper_research_cmd,
+    reference_portfolio_cmd,
     replay_cmd,
     research_cmd,
     session_cmd,
+    shadow_portfolio_cmd,
     summary_cmd,
     technical_report_cmd,
 )
@@ -111,6 +113,15 @@ def main(argv=None):
     p.add_argument("--data", default=str(default_data_root()),
                    help="data directory (defaults to repository data/ in source checkouts)")
     sub = p.add_subparsers(dest="cmd", required=True)
+    reference = sub.add_parser("reference-portfolio", aliases=["astra-paper"], help="replay the daily spot portfolio and controls")
+    reference.add_argument("--lookback-days", dest="days", type=int, help="calendar lookback from the latest decision (inclusive cutoff)")
+    reference.add_argument("--compare-retries", action="store_true", help="compare six-hourly residual fills against a matched opening-only paper account")
+    reference.add_argument("--paper-cash", type=Decimal, default=Decimal("1000"), help="starting simulated USDT")
+    reference.add_argument("--demo", action="store_true")
+    shadow = sub.add_parser("shadow-portfolio", help="record or score the prospective paper portfolio")
+    shadow.add_argument("action", choices=("record", "score", "preview", "universe"))
+    shadow.add_argument("--demo", action="store_true")
+    shadow.add_argument("--policy-file", type=Path, help="preview-only policy fixture")
     native_review = sub.add_parser("operator-review", help="explicit protected Windows operator intent; never submits an order")
     native_review.add_argument("input", help="native review JSON file (status, inspect, approve, prepare or revoke)")
     research = sub.add_parser("research", help="paper hypotheses, shadow accounting and schedules")
@@ -164,7 +175,7 @@ def main(argv=None):
     validation.add_argument("--candidate", action="append", required=True, help="registered candidate JSON; repeat 2..4 times")
     validation.add_argument("--folds", type=int, choices=range(1, 6), default=1,
                             help="1..5 successive independent 70/30 windows; default 1, not an expanding training run")
-    shared = sub.add_parser("portfolio", help="one strategy over 2..500 markets sharing one cash balance (PAPER ONLY)")
+    shared = sub.add_parser("portfolio", help="legacy tick-strategy paper replay over 2..500 markets with shared cash")
     shared.add_argument("--strategy", choices=[entry["id"] for entry in catalog()], default="ema-trend")
     shared.add_argument("--params", help="strategy parameter JSON; omitted values use registry defaults")
     shared.add_argument("--policy", help="portfolio allocation and risk policy JSON; paper only")
@@ -243,7 +254,7 @@ def main(argv=None):
     breadth = sub.add_parser("breadth-journal", help="forward paper record of trial breadth-trend-forward on Wallex prices")
     breadth.add_argument("--cash", default="1000", help="starting paper cash in USDT")
     breadth.add_argument("--refresh", action="store_true", help="first fetch the last 5 daily candles of every USDT market")
-    alloc = sub.add_parser("allocate", help="daily trend allocation paper journal: one decision per completed daily candle")
+    alloc = sub.add_parser("allocate", help="legacy daily trend paper journal (see shadow-portfolio for the reference account)")
     alloc.add_argument("symbols", nargs="+", help="markets such as BTCUSDT ETHUSDT")
     alloc.add_argument("--cash", default="1000", help="starting paper cash per market, in its quote currency")
     alloc.add_argument("--lookback", type=int, default=50, help="days in the moving average")
@@ -424,6 +435,8 @@ def main(argv=None):
                 "demo-seed": demo_seed, "spreads": market_statistics_cmd, "trade-flow": market_statistics_cmd,
                 "candles": candles_cmd, "history": history_cmd, "allocate": allocate_cmd, "convert-route": convert_route_cmd, "mix-journal": mix_journal_cmd, "breadth-journal": breadth_journal_cmd, "validate": replay_cmd, "technicals": technical_report_cmd, "raw-move": raw_move_cmd, "compact": compact_cmd, "verify-segments": verify_segments_cmd, "doctor": doctor_cmd, "arm-preflight": arm_preflight_cmd, "timeline": timeline_cmd, "paper-sweep": paper_sweep_cmd, "actions": actions_cmd, "arm-policy": arm_policy_cmd, "recover-segments": recover_segments_cmd, "drift": drift_cmd, "release-keygen": release_cmd, "release-sign": release_cmd, "release-verify": release_cmd, "backup-research": backup_research_cmd, "research-restore-drill": research_restore_drill_cmd, "restore-research": restore_research_cmd,
                 "calibrate": calibrate_cmd}
+    commands.update(dict.fromkeys(("reference-portfolio", "astra-paper"), reference_portfolio_cmd))
+    commands["shadow-portfolio"] = shadow_portfolio_cmd
     commands["operator-review"] = operator_review_cmd
     if args.cmd in commands:
         try:

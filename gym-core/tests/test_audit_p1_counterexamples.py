@@ -334,12 +334,14 @@ def test_finding_3_and_4_forward_journal_immutable_after_db_growth_and_valid_e_p
     jpath = tmp_path / "journal.jsonl"
     jpath.write_text(
         "\n".join([
-            json.dumps({"as_of": "2025-01-02T00:05:00+00:00", "blended_weights": {"BTCUSDT": 1.0}}),
+            json.dumps({"as_of": "2025-01-02T00:05:00+00:00", "blended_weights": {"BTCUSDT": 1.0},
+                        "live_quotes": {"BTCUSDT": {"wallex_mid": 99.5, "wallex_bid": 99, "wallex_ask": 100,
+                                                    "wallex_ask_qty": 10, "wallex_ts": "2025-01-02T00:05:00Z"}}}),
             json.dumps({"as_of": "2025-01-03T00:05:00+00:00", "blended_weights": {"BTCUSDT": 1.0}}),
         ]) + "\n",
         encoding="utf-8",
     )
-    score_before = score_champion_forward_journal(jpath, db)
+    score_before = score_champion_forward_journal(jpath, db, leg_fee_bps=0)
     assert score_before["paper_nav"] == pytest.approx(1100.0, abs=1e-6)
 
     # Append 200 future daily candles (far beyond old limit=120)
@@ -350,7 +352,7 @@ def test_finding_3_and_4_forward_journal_immutable_after_db_growth_and_valid_e_p
     con.commit()
     con.close()
 
-    score_after = score_champion_forward_journal(jpath, db)
+    score_after = score_champion_forward_journal(jpath, db, leg_fee_bps=0)
     assert score_after["paper_nav"] == score_before["paper_nav"] == pytest.approx(1100.0, abs=1e-6)
     assert score_after["peak_nav"] == pytest.approx(1100.0, abs=1e-6)
 

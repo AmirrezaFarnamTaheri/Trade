@@ -177,8 +177,8 @@ def test_nobitex_orderbook_reference_price_denomination_guard() -> None:
 def test_quant_v3_audit_and_fx_attribution_on_synthetic_db(tmp_path: Path) -> None:
     import sqlite3
 
+    from gym.services.experiments.quant_v3_audit import run_and_publish_quant_v3_audit
     from gym.services.promoted_portfolio import compute_dual_factor_fx_attribution
-    from gym.services.quant_v3_audit import run_and_publish_quant_v3_audit
 
     attr = compute_dual_factor_fx_attribution(
         local_tmn_ret=0.05, global_usdt_ret=0.02, usdt_tmn_ret=0.025,
@@ -217,7 +217,7 @@ def test_quant_v3_audit_and_fx_attribution_on_synthetic_db(tmp_path: Path) -> No
 
 
 def test_quant_v3_audit_no_hardcoded_promotion_and_surfaces_exceptions() -> None:
-    from gym.services.quant_v3_audit import _simulate_strategy_on_bars
+    from gym.services.experiments.quant_v3_audit import _simulate_strategy_on_bars
 
     # Empty history must never promote slow-s1-trend
     empty_res = _simulate_strategy_on_bars("slow-s1-trend", {}, [])

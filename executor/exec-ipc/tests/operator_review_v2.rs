@@ -180,3 +180,12 @@ fn v2_golden_frames_match_the_shared_contract_fixture() {
         Some(ticket("New_01"))
     );
 }
+
+// Same offline specimen validated against the canonical planner in Python.
+#[test]
+fn portfolio_plan_fixture_matches_the_disarmed_review_contract() {
+    let raw = include_str!("fixtures/portfolio_ticket.json");
+    let value: Ticket = serde_json::from_str(raw).unwrap();
+    value.validate().unwrap();
+    assert!(request(Command::Approve(Box::new(value))).encode().is_ok());
+}

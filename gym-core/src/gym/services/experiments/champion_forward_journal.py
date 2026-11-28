@@ -38,6 +38,7 @@ from .leader_forward_journal import _package_engine_digest
 
 DEFAULT_MAX_QUOTE_AGE_S = 1800.0
 MAX_FUTURE_SKEW_S = 60.0
+MAX_FILL_QUOTE_AGE_S = 30.0
 iter_valid_jsonl_records = read_jsonl_records
 
 
@@ -210,6 +211,16 @@ def train_and_freeze_gru_ignition(
     }
 
 
+def _size_columns(connection, table):
+    columns = {row[1] for row in connection.execute(f"PRAGMA table_info({table})")}
+    return "bid_qty, ask_qty" if {"bid_qty", "ask_qty"} <= columns else "NULL, NULL"
+
+
+def _store_book(quote, venue, row):
+    for key, value in zip(("bid", "ask", "bid_qty", "ask_qty"), (row[0], row[1], row[-2], row[-1]), strict=True):
+        quote[f"{venue}_{key}"] = value
+
+
 def _latest_live_quotes(
     wallex_con,
     mv_db: Path | None,
@@ -222,28 +233,34 @@ def _latest_live_quotes(
     quotes: dict[str, dict] = {s: {} for s in symbols}
     as_of_iso = as_of.isoformat().replace("+00:00", "Z") if as_of is not None else None
     ref_ts = as_of or datetime.now(UTC)
+    sizes = _size_columns(wallex_con, "book_top")
+    columns = {r[1] for r in wallex_con.execute("PRAGMA table_info(book_top)")}
+    flags = "flags" if "flags" in columns else "NULL"
+    event_column = "ts_event" if "ts_event" in columns else "NULL"
     for sym in symbols:
         inst = wallex_con.execute("SELECT instrument_id FROM instruments WHERE symbol = ?", (sym,)).fetchone()
         if inst is None:
             continue
         if as_of_iso is not None:
             row = wallex_con.execute(
-                "SELECT bid, ask, ts_avail FROM book_top "
+                f"SELECT bid, ask, ts_avail, {flags}, {event_column}, {sizes} FROM book_top "
                 "WHERE instrument_id = ? AND ts_avail <= ? AND bid IS NOT NULL AND ask IS NOT NULL "
                 "ORDER BY ts_avail DESC LIMIT 1",
                 (inst[0], as_of_iso),
             ).fetchone()
         else:
             row = wallex_con.execute(
-                "SELECT bid, ask, ts_avail FROM book_top "
+                f"SELECT bid, ask, ts_avail, {flags}, {event_column}, {sizes} FROM book_top "
                 "WHERE instrument_id = ? AND bid IS NOT NULL AND ask IS NOT NULL "
                 "ORDER BY ts_avail DESC LIMIT 1",
                 (inst[0],),
             ).fetchone()
-        if row:
+        if row and not row[3]:
             parsed = _validate_live_quote(row[0], row[1], row[2], ref_ts=ref_ts, max_quote_age_s=max_quote_age_s)
             if parsed is not None:
                 mid, sp_bps, age_s = parsed
+                _store_book(quotes[sym], "wallex", row)
+                quotes[sym]["wallex_event_ts"] = row[4]
                 quotes[sym]["wallex_mid"] = mid
                 quotes[sym]["wallex_spread_bps"] = sp_bps
                 quotes[sym]["wallex_ts"] = row[2]
@@ -254,16 +271,19 @@ def _latest_live_quotes(
         mcon = open_readonly_market_db(mv_db)
         try:
             with readonly_snapshot(mcon):
+                sizes = _size_columns(mcon, "venue_quotes")
+                columns = {r[1] for r in mcon.execute("PRAGMA table_info(venue_quotes)")}
+                event_column = "ts_event" if "ts_event" in columns else "NULL"
                 for sym in symbols:
                     if as_of_iso is not None:
                         row = mcon.execute(
-                            "SELECT bid, ask, spread_bps, ts_avail FROM venue_quotes "
+                            f"SELECT bid, ask, spread_bps, ts_avail, {event_column}, {sizes} FROM venue_quotes "
                             "WHERE venue = 'nobitex' AND symbol = ? AND ts_avail <= ? ORDER BY ts_avail DESC LIMIT 1",
                             (sym, as_of_iso),
                         ).fetchone()
                     else:
                         row = mcon.execute(
-                            "SELECT bid, ask, spread_bps, ts_avail FROM venue_quotes "
+                            f"SELECT bid, ask, spread_bps, ts_avail, {event_column}, {sizes} FROM venue_quotes "
                             "WHERE venue = 'nobitex' AND symbol = ? ORDER BY id DESC LIMIT 1",
                             (sym,),
                         ).fetchone()
@@ -273,6 +293,8 @@ def _latest_live_quotes(
                         )
                         if parsed is not None:
                             mid, sp_bps, age_s = parsed
+                            _store_book(quotes[sym], "nobitex", row)
+                            quotes[sym]["nobitex_event_ts"] = row[4]
                             quotes[sym]["nobitex_mid"] = mid
                             quotes[sym]["nobitex_spread_bps"] = sp_bps
                             quotes[sym]["nobitex_ts"] = row[3]
@@ -457,6 +479,13 @@ def record_champion_ensemble_journal(
             panel_2h = load_stitched_2h_panel(con, IGNITION_18_CRYPTO, as_of=now)
             latest_2h, ign_triggers, ign_weights = _score_live_2h_ignition(panel_2h, daily_breadth, model, base_prob)
             quotes = _latest_live_quotes(con, multi_venue_db, all_syms, as_of=now)
+            last_hour = now.replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+            for symbol in all_syms:
+                bars = load_keyed_candles(con, symbol, "1h", limit=1, as_of=now)
+                activity = "UNKNOWN"
+                if bars and bars[0].ts_start == last_hour:
+                    activity = "ACTIVE" if bars[0].volume > 0 else "EMPTY"
+                quotes.setdefault(symbol, {})["wallex_previous_hour_activity"] = activity
     finally:
         con.close()
 
@@ -487,7 +516,7 @@ def record_champion_ensemble_journal(
         "ignition_triggers": ign_triggers,
         "blended_weights": blended,
         "cash_weight": round(max(0.0, 1.0 - sum(blended.values())), 4),
-        "live_quotes": {k: quotes[k] for k in sorted(set(blended) | {"BTCUSDT", "ETHUSDT", gold_symbol}) if k in quotes},
+        "live_quotes": quotes,
         "gru_model_sha256": model_sha,
         "engine_digest": engine_digest,
         "cohort_id": cohort_id,
@@ -522,7 +551,7 @@ def _extract_fresh_venue_mid(
         age_s = (ev_ts - parse_ts(ts_str)).total_seconds()
     except Exception:
         return None
-    if age_s > max_quote_age_s or age_s < -MAX_FUTURE_SKEW_S:
+    if age_s > max_quote_age_s or age_s < 0:
         return None
     return mid
 
@@ -558,6 +587,31 @@ def _resolve_event_prices(
     return px
 
 
+def _sized_order(symbol, delta_units, quotes, ev_ts, max_age, used):
+    """Return the preferred fresh side and its remaining displayed quantity."""
+    q = quotes.get(symbol) or {}
+    venues = ("wallex", "nobitex") if q.get("recommended_venue") == "wallex" else ("nobitex", "wallex")
+    side = "ask" if delta_units > 0 else "bid"
+    max_age = min(MAX_FILL_QUOTE_AGE_S, max_age)
+    for venue in venues:
+        if _extract_fresh_venue_mid(q, venue, ev_ts, max_age) is None:
+            continue
+        try:
+            event = q.get(f"{venue}_event_ts")
+            if event and not 0 <= (ev_ts - parse_ts(event)).total_seconds() <= max_age:
+                continue
+            bid, ask, qty = (float(q[f"{venue}_{field}"]) for field in ("bid", "ask", f"{side}_qty"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not all(math.isfinite(v) and v > 0 for v in (bid, ask, qty)) or ask <= bid:
+            continue
+        key = (symbol, venue, event or q[f"{venue}_ts"], side)
+        available = qty - used.get(key, 0.0)
+        if available > 0:
+            return (ask if side == "ask" else bid), min(abs(delta_units), available), key
+    return None
+
+
 def _rebalance_forward_event(
     cash: float,
     units: dict[str, float],
@@ -566,12 +620,14 @@ def _rebalance_forward_event(
     nav: float,
     leg_fee_bps: float,
     unpriced: set[str],
+    *, execution_book=None,
 ) -> tuple[float, float, int]:
     """Order-invariant two-pass event rebalance: sells release cash first, then buys allocate from available cash."""
+    used = execution_book[-1] if execution_book is not None else {}
     fees_paid = 0.0
     fills = 0
     fee_r = leg_fee_bps / 10_000.0
-    buy_requests: list[tuple[str, float, float]] = []
+    buy_requests = []
 
     # Pass 1: execute all sells/reductions first so ticker spelling never blocks cash availability.
     for sym in sorted(set(units) | set(targets)):
@@ -585,8 +641,18 @@ def _rebalance_forward_event(
         delta = tgt_val - (cur_u * px)
         if abs(delta) < 1e-6:
             continue
+        key = None
+        if execution_book is not None:
+            order = _sized_order(sym, delta / px, *execution_book)
+            if order is None:
+                unpriced.add(sym)
+                continue
+            px, qty, key = order
+            delta = math.copysign(qty * px, delta)
         if delta < 0:
             sell_val = min(cur_u * px, -delta)
+            if key is not None:
+                used[key] = used.get(key, 0.0) + sell_val / px
             fee = sell_val * fee_r
             cash += max(0.0, sell_val - fee)
             rem_u = max(0.0, cur_u - (sell_val / px))
@@ -597,19 +663,21 @@ def _rebalance_forward_event(
             fees_paid += fee
             fills += 1
         else:
-            buy_requests.append((sym, delta, px))
+            buy_requests.append((sym, delta, px, key))
 
     # Pass 2: execute all buys proportionally to available cash (completely invariant to symbol order).
     if buy_requests and cash > 1e-6:
-        total_req_with_fee = sum(d * (1.0 + fee_r) for _, d, _ in buy_requests)
+        total_req_with_fee = sum(d * (1.0 + fee_r) for _, d, _, _ in buy_requests)
         scale = min(1.0, cash / total_req_with_fee) if total_req_with_fee > 0 else 0.0
-        for sym, delta, px in buy_requests:
+        for sym, delta, px, key in buy_requests:
             gross_spend = delta * (1.0 + fee_r) * scale
             if gross_spend <= 1e-6 or gross_spend > cash + 1e-9:
                 continue
             actual_spend = min(gross_spend, cash)
             bought_val = actual_spend / (1.0 + fee_r)
             fee = actual_spend - bought_val
+            if key is not None:
+                used[key] = used.get(key, 0.0) + bought_val / px
             cash -= actual_spend
             units[sym] = units.get(sym, 0.0) + (bought_val / px)
             fees_paid += fee
@@ -622,20 +690,22 @@ def _collect_cohort_summary(
     events: list[tuple[datetime, dict]],
     cohort_engine_digest: str | None,
 ) -> tuple[list[tuple[datetime, dict]], dict]:
-    digests = sorted({str(r["engine_digest"]) for _, r in events if r.get("engine_digest")})
-    models = sorted({str(r["gru_model_sha256"]) for _, r in events if r.get("gru_model_sha256")})
-    cohorts = sorted({str(r["cohort_id"]) for _, r in events if r.get("cohort_id")})
-    missing_cohort = any(not r.get("cohort_id") for _, r in events)
     if cohort_engine_digest is not None:
         kept = [(ts, r) for ts, r in events if r.get("engine_digest") == cohort_engine_digest]
         incompat = len(events) - len(kept)
     else:
         kept = events
         incompat = 0
+    digests = sorted({str(r["engine_digest"]) for _, r in kept if r.get("engine_digest")})
+    models = sorted({str(r["gru_model_sha256"]) for _, r in kept if r.get("gru_model_sha256")})
+    cohorts = sorted({str(r["cohort_id"]) for _, r in kept if r.get("cohort_id")})
+    missing_cohort = any(not r.get("cohort_id") for _, r in kept)
+    identified = bool(kept) and all(r.get("engine_digest") and r.get("cohort_id") for _, r in kept)
     mixed = len(digests) > 1 or len(models) > 1 or len(cohorts) > 1 or (bool(cohorts) and missing_cohort)
     meta = {
         "cohort_mixed": mixed,
-        "cohort_label": "EXPLORATORY_MIXED_COHORT" if mixed else "CLEAN_SINGLE_COHORT",
+        "cohort_label": ("EXPLORATORY_MIXED_COHORT" if mixed else
+                         "CLEAN_SINGLE_COHORT" if identified else "UNIDENTIFIED_COHORT"),
         "cohort_ids": cohorts,
         "engine_digests": digests,
         "model_sha256s": models,
@@ -672,7 +742,7 @@ def score_champion_forward_journal(
         events.append((parse_ts(r["as_of"]), r))
 
     events, cohort_meta = _collect_cohort_summary(events, cohort_engine_digest)
-    if not allow_mixed_cohorts and cohort_meta["cohort_mixed"]:
+    if events and not allow_mixed_cohorts and cohort_meta["cohort_label"] != "CLEAN_SINGLE_COHORT":
         return {
             "status": "COHORT_MISMATCH",
             "observations": len(raw_rows),
@@ -724,6 +794,7 @@ def score_champion_forward_journal(
     prev_day: str | None = None
     prev_day_nav = 1000.0
 
+    used_depth = {}
     for ev_ts, rec in events:
         px_map = _resolve_event_prices(rec, bar_marks, ev_ts, max_quote_age_s=max_quote_age_s)
         last_known_px.update(px_map)
@@ -741,7 +812,10 @@ def score_champion_forward_journal(
         prev_day = day_str
 
         targets = {s: float(w) for s, w in (rec.get("blended_weights") or {}).items()}
-        cash, ev_fees, ev_fills = _rebalance_forward_event(cash, units, targets, px_map, nav, leg_fee_bps, unpriced)
+        executable = _resolve_event_prices(rec, {}, ev_ts, max_quote_age_s=max_quote_age_s)
+        cash, ev_fees, ev_fills = _rebalance_forward_event(cash, units, targets, executable, nav, leg_fee_bps, unpriced,
+            execution_book=(rec.get("live_quotes") or {}, ev_ts, max_quote_age_s, used_depth),
+        )
         total_fees += ev_fees
         fills += ev_fills
         # Re-mark post-rebalance NAV so terminal cash + inventory_value always reflects final rebalance fees.
@@ -764,6 +838,7 @@ def score_champion_forward_journal(
         "cum_ret_pct": round((nav / 1000.0 - 1.0) * 100.0, 2),
         "e_process": round(e_val, 4),
         "fills": fills,
+        "fill_model": "FRESH_SIDE_AND_DISPLAYED_SIZE",
         "total_fees_usdt": round(total_fees, 2),
         "unpriced_symbols": sorted(unpriced),
         "latest_cash_weight": latest_rec.get("cash_weight", 1.0),

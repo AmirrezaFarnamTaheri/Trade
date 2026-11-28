@@ -42,7 +42,8 @@ def test_f01_mixed_engine_cohort_flagged_and_blocked_when_strict(tmp_path: Path)
             "engine_digest": "digest_old",
             "gru_model_sha256": "sha_a",
             "blended_weights": {"BTCUSDT": 0.5},
-            "live_quotes": {"BTCUSDT": {"nobitex_mid": 100.0, "nobitex_ts": t0.isoformat()}},
+            "live_quotes": {"BTCUSDT": {"nobitex_mid": 100.0, "nobitex_bid": 99.99, "nobitex_ask": 100.01,
+                                    "nobitex_ask_qty": 20, "nobitex_ts": t0.isoformat()}},
         },
         {
             "slot_key": "2026-11-21|s2",
@@ -61,6 +62,9 @@ def test_f01_mixed_engine_cohort_flagged_and_blocked_when_strict(tmp_path: Path)
     assert exploratory["engine_digests"] == ["digest_new", "digest_old"]
 
     strict = score_champion_forward_journal(journal, db, allow_mixed_cohorts=False)
+    filtered = score_champion_forward_journal(journal, db, cohort_engine_digest="digest_new", allow_mixed_cohorts=False)
+    assert filtered["cohort_mixed"] is False
+    assert filtered["compatible_records"] == filtered["incompatible_records"] == 1
     assert strict["status"] == "COHORT_MISMATCH"
     assert strict["cohort_mixed"] is True
 
@@ -74,7 +78,8 @@ def test_f02_terminal_nav_includes_final_rebalance_fee(tmp_path: Path) -> None:
         "engine_digest": "d1",
         "gru_model_sha256": "m1",
         "blended_weights": {"BTCUSDT": 1.0},
-        "live_quotes": {"BTCUSDT": {"nobitex_mid": 100.0, "nobitex_ts": t0.isoformat()}},
+        "live_quotes": {"BTCUSDT": {"nobitex_mid": 100.0, "nobitex_bid": 99.99, "nobitex_ask": 100.01,
+                                    "nobitex_ask_qty": 20, "nobitex_ts": t0.isoformat()}},
     }
     journal.write_text(json.dumps(rec) + "\n", encoding="utf-8")
 
@@ -384,3 +389,36 @@ def test_coderabbit_remediations_tail_stderr_torn_tail_uri_and_model_shape(tmp_p
     reg.write_text(json.dumps({"gru_model_sha256": hashlib.sha256(mpath.read_bytes()).hexdigest()}), encoding="utf-8")
     res = _check_frozen_model(mpath, registration_path=reg, expected_input_dim=11, expected_task="regression")
     assert res["status"] == "FAIL" and "input_dim mismatch" in res["error"]
+
+
+def test_forward_candle_can_mark_but_cannot_fill(tmp_path, monkeypatch):
+    import sqlite3
+    from types import SimpleNamespace
+
+    from gym.services.experiments import champion_forward_journal as journal
+
+    db = tmp_path / "market.db"
+    sqlite3.connect(db).close()
+    start = datetime(2026, 1, 1, tzinfo=UTC)
+    bars = [SimpleNamespace(ts_avail=start, close=100)]
+    monkeypatch.setattr(journal, "load_keyed_candles", lambda *args, **kwargs: bars)
+    path = tmp_path / "journal.jsonl"
+    rows = [dict(slot_key=f"day-{i}", as_of=(start + timedelta(days=i)).isoformat(),
+                 engine_digest="a", blended_weights={"BTCUSDT": 1.0}) for i in range(2)]
+    path.write_text("\n".join(json.dumps(r) for r in rows))
+    result = journal.score_champion_forward_journal(path, db)
+    assert result["paper_nav"] == 1000
+    assert result["total_fees_usdt"] == 0
+
+
+def test_forward_cohort_requires_both_identities():
+    from gym.services.experiments.champion_forward_journal import (
+        _collect_cohort_summary,
+    )
+
+    now = datetime(2026, 1, 1, tzinfo=UTC)
+    for partial in ({}, {"cohort_id": "c"}, {"engine_digest": "d"}):
+        _, meta = _collect_cohort_summary([(now, partial)], None)
+        assert meta["cohort_label"] == "UNIDENTIFIED_COHORT"
+    _, meta = _collect_cohort_summary([(now, {"engine_digest": "d", "cohort_id": "c"})], None)
+    assert meta["cohort_label"] == "CLEAN_SINGLE_COHORT"

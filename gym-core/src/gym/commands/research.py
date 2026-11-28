@@ -98,7 +98,7 @@ def replay_cmd(args) -> int:
                             params=json.loads(args.params) if args.params else None,
                             policy=json.loads(args.policy) if args.policy else None, **options)
             perf = out["performance"]
-            print(f"PORTFOLIO {out['run_id']} · {', '.join(symbols)} · shared {out['result']['quote']} cash · PAPER ONLY")
+            print(f"PORTFOLIO {out['run_id']} Â· {', '.join(symbols)} Â· shared {out['result']['quote']} cash Â· PAPER ONLY")
             print(f"end equity {out['result']['end']['equity']}  net {out['result']['end']['net']}  "
                   f"return {perf.get('total_return_pct')}%  max drawdown {perf.get('max_drawdown_pct', 'n/a')}")
             valuation = out["result"]["valuation"]
@@ -128,7 +128,7 @@ def replay_cmd(args) -> int:
             if args.cmd == "validate":
                 report = {"run_id": result["validation_id"], **{k: v for k, v in result.items() if k != "runs"}}
             else:
-                print(f"COMPARE {result['comparison_id']} · identical window, costs and snapshots · PAPER ONLY")
+                print(f"COMPARE {result['comparison_id']} Â· identical window, costs and snapshots Â· PAPER ONLY")
         else:
             records = [paper(db, symbol, start, end, strategy_id=args.strategy,
                              params=json.loads(args.params) if args.params else None, **options)]
@@ -582,3 +582,37 @@ async def _watch(root, store, poll_seconds, stop):
     except asyncio.CancelledError:
         reason = "Operator interrupted"
     return {"state": "STOPPED", "reason": reason, "ticks": ticks, "completed": completed, "failed": failed}
+
+
+def reference_portfolio_cmd(args):
+    from ..services.promoted_portfolio import run_promoted_reference_portfolio
+
+    if args.days is not None and args.days < 1:
+        raise ValueError("days must be positive")
+    if not args.paper_cash.is_finite() or args.paper_cash <= 0:
+        raise ValueError("paper cash must be finite and positive")
+    policy_file = store_root(args) / "arm-policy.json"
+    pilot_policy = json.loads(policy_file.read_text(encoding="utf-8-sig")) if policy_file.is_file() else None
+    result = run_promoted_reference_portfolio(
+        store_root(args) / "market.db", pilot_policy=pilot_policy, lookback_days=args.days, opening_capacity=True,
+        retry_challenger=args.compare_retries, starting_cash=args.paper_cash,
+    )
+    if pilot_policy is None:
+        result["pilot_comparison"] = {"scope": "NO_LOCAL_POLICY", "funded_authority": False}
+    print(json.dumps(result, indent=2))
+    return 0 if result["status"] == "OK" else 2
+
+
+
+def shadow_portfolio_cmd(args):
+    from ..services.historical_universe import capture_monthly_liquid_spot
+    from ..services.shadow_portfolio_journal import preview_current_plan, record, score
+
+    action = {"record": record, "score": score, "preview": preview_current_plan,
+              "universe": capture_monthly_liquid_spot}[args.action]
+    root = store_root(args)
+    if args.policy_file is not None and args.action != "preview":
+        raise ValueError("--policy-file is available for shadow preview only")
+    result = action(root, policy_path=args.policy_file) if args.action == "preview" else action(root)
+    print(json.dumps(result, indent=2))
+    return 0
