@@ -341,6 +341,24 @@ class MarketDB:
         stored = self.c.execute("SELECT descriptor_json FROM l2_dataset_windows WHERE dataset_id=?", (dataset_id,)).fetchone()
         return json.loads(stored[0]) if stored else None
 
+    def l2_windows(self, *, venue=None, symbol=None, through=None):
+        if not self.c.execute("SELECT 1 FROM sqlite_schema WHERE name='l2_dataset_windows'").fetchone():
+            return ()
+        rows = self.c.execute(
+            "SELECT dataset_id, descriptor_json FROM l2_dataset_windows ORDER BY dataset_id"
+        ).fetchall()
+        out = []
+        for dataset_id, raw in rows:
+            row = {"dataset_id": dataset_id, **json.loads(raw)}
+            if venue is not None and row.get("venue", "wallex") != venue:
+                continue
+            if symbol is not None and row.get("symbol") != symbol:
+                continue
+            if through is not None and parse_ts(row["end_exclusive"]) > through:
+                continue
+            out.append(row)
+        return tuple(out)
+
     def nobitex_l2_receipts(self, symbol, start, end):
         scope = (f"nobitex:{symbol}", start, end)
         return self.c.execute(

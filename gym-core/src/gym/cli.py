@@ -484,6 +484,7 @@ def main(argv=None):
     workflows.add_argument("--max-book-age-ms", type=int, default=5000)
     workflows.add_argument("--exit-lease", action="append", default=[], metavar="LOT=LEASE",
                            help="bind protection to a previously granted lease in the simulated journal")
+    workflows.add_argument("--maker-lease", default=None, help="optional lease id override for maker replacement")
     workflows.add_argument("--follow", action="store_true", help="keep polling instead of processing one sample")
     paper_terms = sub.add_parser("market-paper-terms", help="declare a Wallex instrument model for local simulation")
     paper_terms.add_argument("market_db", type=Path)

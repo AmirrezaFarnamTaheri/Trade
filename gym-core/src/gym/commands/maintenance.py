@@ -203,7 +203,11 @@ def account_workflows_cmd(args) -> int:
     )
     from ..domain.strategy import digest
     from ..services._journal_lock import journal_lock
-    from ..services.trading.market_workflows import MarketWorkflowRunner
+    from ..services.trading.market_workflows import (
+        MarketWorkflowRunner,
+        committed_arbitrage_unwinder,
+        committed_maker_replanner,
+    )
     from ..services.trading.scheduler import DEADLINE_TICK_NS
     from ..services.trading.workflow_oms import WorkflowOMS
 
@@ -225,8 +229,26 @@ def account_workflows_cmd(args) -> int:
         if FinancialStore.scope_snapshot(journal, scope).scope_seq == 0:
             raise ValueError("market workflows require a populated simulated account")
         oms = WorkflowOMS(FinancialStore(journal), scope)
-        runner = MarketWorkflowRunner(oms, args.market_db, args.account_tier, start_at=now_utc(),
-                                      max_book_age_ms=args.max_book_age_ms, exit_leases=leases)
+        runner = MarketWorkflowRunner(
+            oms,
+            args.market_db,
+            args.account_tier,
+            start_at=now_utc(),
+            max_book_age_ms=args.max_book_age_ms,
+            exit_leases=leases,
+            maker_replanner=committed_maker_replanner(
+                oms,
+                args.market_db,
+                max_book_age_ms=args.max_book_age_ms,
+                maker_lease_id=getattr(args, "maker_lease", None),
+            ),
+            arbitrage_unwinder=committed_arbitrage_unwinder(
+                oms,
+                args.market_db,
+                args.account_tier,
+                max_book_age_ms=args.max_book_age_ms,
+            ),
+        )
         previous, deadline = None, time.monotonic()
         interval = DEADLINE_TICK_NS / 1_000_000_000
         try:

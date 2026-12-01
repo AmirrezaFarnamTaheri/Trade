@@ -4,11 +4,13 @@ from contextlib import closing
 from dataclasses import asdict
 from datetime import timedelta
 from decimal import Decimal
+from pathlib import Path
 
 from ...adapters.market_vintages import instrument_reality_as_of
 from ...adapters.persistence.barrier_triggers import barrier_instrument
 from ...adapters.persistence.financial_store import (
     AdmissionsFrozenError,
+    FinancialStore,
     StaleAdmissionError,
 )
 from ...adapters.public_venue_metadata import (
@@ -21,17 +23,27 @@ from ...domain.accounting.capital import LEASE_PREFIX, validate_lease_id
 from ...domain.accounting.double_entry_ledger import AccountClass, LedgerAccount
 from ...domain.accounting.order_attempt import SpotOrderTerms
 from ...domain.bars import qualified
+from ...domain.execution.arbitrage_route_planner import ArbitrageMarketEdge
+from ...domain.execution.depth_replay import ReplayLatencies
 from ...domain.execution.feasibility import (
     FeasibilityBook,
     OrderFeasibilityRequest,
     OrderSide,
     PriceIntentMode,
 )
+from ...domain.forecasts.proposals import RouteLegSpec
 from ...domain.instruments.public_spot import terms_from_public_spot_metadata
-from ...domain.model import iso
+from ...domain.model import iso, parse_ts
 from ...domain.spot_risk import SpotRiskDenied, SpotRiskInputsUnavailable
+from ...domain.strategies.maker_quoting import (
+    MakerSpecialistController,
+    make_scheduled_maker_replanner,
+)
 from ...domain.strategy import digest
 from ..data_portal import DataPortal
+from ..l2_replay_inputs import FidelityUnavailable
+from .arbitrage_workflow import MultiLegArbWorkflow
+from .maker_queue_archive import MakerReplayWindow, load_maker_queue_episodes
 from .scheduler import BarrierExitIntent, PositionBarrierScheduler
 from .settlement_buy import SettlementBuyWorkflow
 from .workflow_oms import maker_midpoint
@@ -247,3 +259,141 @@ def _barrier_row(action):
     return {"trigger": action.trigger.body(), "status": action.status,
             "receipt": asdict(action.receipt) if action.receipt is not None else None,
             "rejection_code": action.rejection_code}
+
+
+def _unwind_summary(progress):
+    return {
+        "status": progress.status,
+        "orders": list(progress.orders),
+        "deferred": [list(row) for row in progress.deferred],
+    }
+
+
+def _ready_recovery_edges(snapshot, market_path, account_tier, at, max_book_age_ms):
+    slots = [slot for slot in snapshot.slots if slot.status == "READY"]
+    if not slots:
+        return {}
+    db = MarketDB(market_path, readonly=True)
+    with closing(db.c):
+        db.c.execute("BEGIN")
+        edges = {}
+        public_cache = {}
+        for slot in slots:
+            arb = slot.primary.terms.arbitrage
+            venue = slot.scope.venue_id
+            portal = DataPortal(db, venue=venue)
+            through = portal.publication()
+            if through is None or through > at:
+                continue
+            instrument = arb.instrument_id
+            symbol = instrument.partition(":")[2]
+            not_before = at - timedelta(milliseconds=max_book_age_ms)
+            top = portal.latest_published_top(symbol, through=through, not_before=not_before)
+            if top is None or not qualified(top):
+                continue
+            reality = instrument_reality_as_of(db.c, instrument, account_tier, effective_at=at, known_at=at) if db.schema_version >= 8 else None
+            if venue == "wallex" and venue not in public_cache and reality is not None and reality.market_status == "ACTIVE" and reality.public_spot_policy is not None:
+                public_cache[venue] = tuple(public_venue_metadata_as_of(db.c, venue, kind, known_at=at) for kind in (MARKET_RULES, FEE_SCHEDULE))
+            rules, reason, _ = _rules(reality, public_cache.get(venue))
+            if rules is None or reason is not None:
+                continue
+            side = OrderSide.BUY if slot.primary.terms.side == "SELL" else OrderSide.SELL
+            age_ms = max(0, int((at - top.ts_avail).total_seconds() * 1000))
+            leg = RouteLegSpec(venue, slot.scope.account_id, instrument, side, arb.recovery_limit_price, slot.remaining_base_quanta)
+            fbook = FeasibilityBook(((top.bid, top.bid_qty),), ((top.ask, top.ask_qty),), age_ms)
+            edges[arb.leg_index] = ArbitrageMarketEdge(leg, rules, fbook, top.ts_avail, 0, Decimal(0), Decimal(0))
+        return edges
+
+
+def committed_arbitrage_unwinder(
+    oms, market_path, account_tier, *, max_book_age_ms=5000, risk_policy=None,
+):
+    """Build a committed-market arbitrage unwind callback for MarketWorkflowRunner."""
+    workflow = MultiLegArbWorkflow(oms.store, oms.scope.environment)
+
+    def _unwind(attempt_id, *, at):
+        snapshot = oms.store.arbitrage_recovery_snapshot(oms.scope.environment, attempt_id, at=at)
+        if snapshot.status != "OPEN_EXPOSURE":
+            return _unwind_summary(workflow.unwind(attempt_id, {}, at=at, max_book_age_ms=max_book_age_ms))
+        markets = _ready_recovery_edges(snapshot, market_path, account_tier, at, max_book_age_ms)
+        policies = {slot.scope: risk_policy for slot in snapshot.slots} if risk_policy is not None else {}
+        return _unwind_summary(
+            workflow.unwind(attempt_id, markets, at=at, max_book_age_ms=max_book_age_ms, risk_policies=policies)
+        )
+
+    return _unwind
+
+
+def _resolve_maker_lease(oms, ladder_id, explicit_lease_id, at):
+    lease_id = explicit_lease_id
+    if lease_id is None:
+        orders = FinancialStore.scope_snapshot(oms.store.path, oms.scope).orders
+        for order in orders:
+            if order.terms.maker is not None and order.terms.maker.ladder_id == ladder_id:
+                lease_id = oms.store.order_funding_lease(oms.scope, order.order_id)
+                break
+    if lease_id is None:
+        return None
+    lease = oms.store.capital_lease(oms.scope, lease_id)
+    return lease_id if lease is not None and lease.usable_at(at) else None
+
+
+def committed_maker_replanner(
+    oms,
+    market_path,
+    *,
+    max_book_age_ms=5000,
+    maker_lease_id=None,
+    raw_root=None,
+    controller=None,
+    qualification_sha256=None,
+):
+    """Build a committed-market, pinned-L2 maker replanner callback for MarketWorkflowRunner."""
+    specialist = controller or MakerSpecialistController()
+    config_sha = digest(asdict(specialist.config))
+    qual_sha = qualification_sha256 or ("0" * 64)
+    raw_dir = Path(raw_root) if raw_root is not None else Path(market_path).parent
+
+    def _replan(ladder_id, instrument_id, book, rules, at):
+        lease_id = _resolve_maker_lease(oms, ladder_id, maker_lease_id, at)
+        if lease_id is None:
+            return None
+        venue, symbol = instrument_id.split(":", 1)
+        db = MarketDB(market_path, readonly=True)
+        with closing(db.c):
+            db.c.execute("BEGIN")
+            pinned = db.l2_windows(venue=venue, symbol=symbol, through=at)
+            if not pinned:
+                return None
+            latencies = ReplayLatencies(0, 0, 0, 0, 0, 0)
+
+            def _archive_builder(proposal, arg_rules, fbook, arch_at):
+                lifetime = timedelta(milliseconds=proposal.min_quote_lifetime_ms)
+                windows = []
+                for row in pinned[-4:]:
+                    w_start, w_end = parse_ts(row["start"]), parse_ts(row["end_exclusive"])
+                    decision_at = w_start + timedelta(milliseconds=1)
+                    if decision_at + lifetime < w_end:
+                        windows.append(MakerReplayWindow(row["dataset_id"], decision_at, w_end))
+                if not windows:
+                    raise FidelityUnavailable("MAKER_WINDOW_SHORTER_THAN_LIFETIME")
+                return load_maker_queue_episodes(
+                    db, raw_dir, proposal, arg_rules, fbook, tuple(windows), latencies,
+                    known_at=arch_at, max_book_age=timedelta(milliseconds=max_book_age_ms),
+                )
+
+            inner = make_scheduled_maker_replanner(
+                oms=oms,
+                lease_id=lease_id,
+                controller=specialist,
+                archive_builder=_archive_builder,
+                config_sha256=config_sha,
+                feature_sha256=digest([row["dataset_id"] for row in pinned[-4:]]),
+                qualification_sha256=qual_sha,
+            )
+            try:
+                return inner(ladder_id, instrument_id, book, rules, at)
+            except FidelityUnavailable:
+                return None
+
+    return _replan
