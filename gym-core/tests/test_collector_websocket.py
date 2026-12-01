@@ -2,9 +2,8 @@
 import asyncio
 import json
 import sqlite3
-import time
 from contextlib import closing
-from threading import Event, Thread, Timer
+from threading import Event, Thread
 from types import SimpleNamespace
 
 import aiohttp
@@ -16,6 +15,7 @@ from gym.adapters.store import MarketDB, SegmentWriter, read_segment
 from gym.domain.model import now_utc
 from gym.services import collector
 from gym.services.collector import Collector
+from gym.services.replay_input_audit import audit_replay_inputs
 
 
 class Socket:
@@ -70,6 +70,9 @@ def test_connect_ack_gates_subscriptions_status_and_seed(col, monkeypatch):
         assert len(socket.sent) == 5
         assert col.status["connected"] and col.status["shards"] == 1
         assert col.status["shard_stats"][1]["connected_at"] is not None
+        bid = col.books["BTCUSDT"]["bid"]
+        assert bid.levels[0][0] == 100
+        assert bid.connection_epoch == col.status["shard_stats"][1]["connection_epoch"]
 
     publication = json.dumps({"push": {"channel": "orderbook:BTCUSDT@buyDepth",
                                       "pub": {"data": {"message": [{"price": "100", "quantity": "1"}]}}}})
@@ -83,10 +86,105 @@ def test_connect_ack_gates_subscriptions_status_and_seed(col, monkeypatch):
                            {"id": 3, "subscribe": {"channel": "orderbook:BTCUSDT@sellDepth"}},
                            {"id": 4, "subscribe": {"channel": "public:BTCUSDT@trade"}}]
     assert seeded == [True]
-    assert col.books["BTCUSDT"]["bid"].levels[0][0] == 100
+    assert col.books["BTCUSDT"]["bid"] is None
     assert not col.status["connected"] and col.status["shards"] == 0
     col.seg.close()
     assert frame in [row["raw"] for row in read_segment(col.seg.path)]
+
+
+def test_post_handshake_trade_burst_uses_one_raw_sync_and_two_clocks(col, monkeypatch):
+    from datetime import timedelta
+
+    began = now_utc()
+    trade = json.dumps({"push": {"channel": "public:BTCUSDT@trade", "pub": {"data": {
+        "timestamp": began.isoformat(), "price": "99", "quantity": "1", "isBuyOrder": False,
+    }}}})
+    socket = Socket(['{"id":1,"connect":{"client":"test"}}', trade, trade, trade])
+    batch_sizes = []
+    write_batch = col.seg.write_batch_async
+
+    async def persist(frames):
+        batch = tuple(frames)
+        batch_sizes.append(len(batch))
+        if len(batch) == 3:
+            assert not col.db.c.execute("SELECT 1 FROM trades").fetchone()
+        return await write_batch(batch)
+
+    async def seed(*_args):
+        pass
+
+    monkeypatch.setattr(col, "seed", seed)
+    monkeypatch.setattr(col.seg, "write_batch_async", persist)
+    assert asyncio.run(col._ws_once(SimpleNamespace(ws_connect=lambda *a, **kw: socket), ["BTCUSDT"], 2)) == 1000
+    assert batch_sizes == [1, 3]
+    rows = col.db.c.execute("SELECT ts_recv,ts_avail,seg_ref FROM trades ORDER BY rowid").fetchall()
+    assert len({available for _, available, _ in rows}) == 1
+    assert all(received <= available for received, available, _ in rows)
+    assert len({ref for _, _, ref in rows}) == 3
+    col.seg.close()
+    report = audit_replay_inputs(col.db, [col.seg.root], "BTCUSDT", began, now_utc() + timedelta(seconds=1))
+    assert report["verified"] and report["trade_rows_matched"] == 3
+
+
+def test_reconnect_changes_durable_epoch_and_rejects_pre_ack_frames(col, monkeypatch):
+    from gym.services.market_quality import _raw_trade_keys
+
+    symbol = "BTCUSDT"
+    ack = '{"id":1,"connect":{"client":"test"}}'
+    frame = json.dumps({"push": {"channel": f"public:{symbol}@trade", "pub": {"data": {
+        "timestamp": now_utc().isoformat(), "price": "99", "quantity": "1", "isBuyOrder": False,
+    }}}})
+
+    async def seed(*_args):
+        pass
+
+    monkeypatch.setattr(col, "seed", seed)
+    for socket in (Socket([frame, ack, frame]), Socket([frame, ack, frame])):
+        session = SimpleNamespace(ws_connect=lambda *args, socket=socket, **kwargs: socket)
+        assert asyncio.run(col._ws_once(session, [symbol], 1)) == 1000
+    epochs = col.db.c.execute("SELECT epoch FROM collector_connection_epochs ORDER BY epoch").fetchall()
+    assert len(epochs) == 2 and epochs[0][0] < epochs[1][0]
+    assert col.db.c.execute("SELECT connection_epoch FROM trades ORDER BY rowid").fetchall() == epochs
+    assert col.db.c.execute(
+        "SELECT count(*) FROM quality_events WHERE flag='GAP' AND window_end>=window_start"
+    ).fetchone() == (1,)
+    col.seg.close()
+    recorded = [row for row in read_segment(col.seg.path) if row["raw"] == frame]
+    assert len(recorded) == 4
+    assert [row["ingress"]["connection_epoch"] for row in recorded] == [None, epochs[0][0], None, epochs[1][0]]
+    assert [len(list(_raw_trade_keys(row))) for row in recorded] == [0, 1, 0, 1]
+
+
+def test_reseed_discards_a_snapshot_started_under_an_older_epoch(col, monkeypatch):
+    sym = "BTCUSDT"
+    now = now_utc()
+    col._start_epoch(1, [sym], now)
+
+    async def delayed_response(*_args, **_kwargs):
+        col._stop_epoch(1, [sym], now)
+        col._start_epoch(2, [sym], now)
+        return '{"result":{"bid":[{"price":"99","quantity":"1"}],"ask":[]}}'
+
+    monkeypatch.setattr(col, "rest_text", delayed_response)
+    asyncio.run(col.seed(None, [sym], trades=False))
+    assert col.books[sym] == {"bid": None, "ask": None}
+    col.seg.close()
+    assert len(read_segment(col.seg.path)) == 1
+
+
+def test_sync_failure_keeps_the_batch_out_of_market_index(col, monkeypatch):
+    now = now_utc()
+    trade = json.dumps({"push": {"channel": "public:BTCUSDT@trade", "pub": {"data": {
+        "timestamp": now.isoformat(), "price": "99", "quantity": "1", "isBuyOrder": False,
+    }}}})
+    with monkeypatch.context() as fault:
+        def fail():
+            raise OSError("raw sync failed")
+        fault.setattr(col.seg, "_sync_block", fail)
+        with pytest.raises(OSError, match="raw sync failed"):
+            asyncio.run(col._publish_ws_frames([(trade, now), (trade, now)]))
+    assert col.db.c.execute("SELECT count(*) FROM trades").fetchone() == (0,)
+    assert not col.trades["BTCUSDT"]
 
 
 def test_terminal_handshake_close_never_seeds_or_retries(col, monkeypatch):
@@ -178,8 +276,8 @@ def test_local_websocket_reconnects_after_publication_lock_delay(col, monkeypatc
 
     async def scenario():
         first = asyncio.Event()
-        publishing = asyncio.Event()
-        delays = []
+        allow_close = asyncio.Event()
+        closed_during_lock = asyncio.Event()
         connections = 0
 
         async def endpoint(request):
@@ -191,9 +289,10 @@ def test_local_websocket_reconnects_after_publication_lock_delay(col, monkeypatc
             await socket.receive_json()
             if attempt == 1:
                 first.set()
-                await publishing.wait()
-                delays.append(time.perf_counter() - started)
+                await allow_close.wait()
             await socket.close(code=3012 if attempt == 1 else 3502)
+            if attempt == 1:
+                closed_during_lock.set()
             return socket
 
         app = web.Application()
@@ -206,24 +305,21 @@ def test_local_websocket_reconnects_after_publication_lock_delay(col, monkeypatc
                 lock_thread = Thread(target=hold_write_lock)
                 lock_thread.start()
                 try:
-                    assert lock_ready.wait(2)
-                    timer = Timer(0.2, release_lock.set)
-                    started = time.perf_counter()
-                    publishing.set()
-                    timer.start()
-                    try:
-                        col.tick(now_utc())
-                    finally:
-                        timer.cancel()
-                        timer.join()
+                    assert await asyncio.to_thread(lock_ready.wait, 2)
+                    await asyncio.wait_for(col.publish_tick(now_utc()), 2)
+                    assert col.status.get("publication_delayed_since")
+                    assert col.db.c.execute("SELECT through FROM collector_publication").fetchone() is None
+                    allow_close.set()
+                    await asyncio.wait_for(closed_during_lock.wait(), 2)
                 finally:
                     release_lock.set()
-                    lock_thread.join()
+                    await asyncio.to_thread(lock_thread.join)
+                await col.publish_tick(now_utc())
+                assert "publication_delayed_since" not in col.status
                 await asyncio.wait_for(task, 5)
             finally:
                 task.cancel()
                 await asyncio.gather(task, return_exceptions=True)
-        assert delays[0] >= 0.15
         assert connections == 2
         assert col.status["reconnects"] == 1 and "3502" in col.status["fatal"]
 

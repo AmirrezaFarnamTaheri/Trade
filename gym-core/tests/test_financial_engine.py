@@ -108,7 +108,7 @@ def test_convex_optimizer_l1_no_trade_zone_and_post_solve_verification():
         cash_buffer=0.10,
     )
     res = solve_convex_portfolio(prob)
-    assert res.converged and res.kkt_residual < 1e-7
+    assert res.converged and res.admm_splitting_residual < 1e-7
     assert sum(res.weights) <= 0.90 + 1e-9
     # Strong forecast on ETH moves weight up; weak BTC stays near current weight inside L1 zone
     assert res.weights[1] > 0.10

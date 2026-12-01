@@ -25,7 +25,7 @@ def test_reseed_preserves_equal_time_prints_and_uses_response_availability(tmp_p
               for price in ("10", "10.00", "11")]
     col.on_trade(symbol, prints[0], START, "ws:1")
 
-    clock = iter([START, depth_at, receipt, receipt, receipt, receipt])
+    clock = iter([START, depth_at, depth_at, receipt, receipt] + [receipt] * 5)
     monkeypatch.setattr(collector, "now_utc", lambda: next(clock))
 
     async def rest(_session, path, **_params):
@@ -77,6 +77,7 @@ def test_maintenance_ticks_continue_during_a_blocked_reseed(tmp_path, monkeypatc
     seg = SegmentWriter(tmp_path / "raw", db)
     col = Collector(db, seg, ["BTCUSDT"])
     original_sleep = asyncio.sleep
+    publish = col.publish_tick
     clock = itertools.count(0, 61)
     monkeypatch.setattr(collector, "time", SimpleNamespace(monotonic=lambda: next(clock)))
 
@@ -91,14 +92,17 @@ def test_maintenance_ticks_continue_during_a_blocked_reseed(tmp_path, monkeypatc
             blocked.set()
             await asyncio.Event().wait()
 
-        def tick(now):
-            ticks.append(now)
+        async def tick():
+            await publish()
+            watermark = col.db.c.execute("SELECT through FROM collector_publication").fetchone()
+            if watermark is not None and (not ticks or ticks[-1] < watermark):
+                ticks.append(watermark)
             if blocked.is_set() and len(ticks) >= 3:
                 reached.set()
 
         monkeypatch.setattr(collector.asyncio, "sleep", sleep)
         monkeypatch.setattr(col, "seed", seed)
-        monkeypatch.setattr(col, "tick", tick)
+        monkeypatch.setattr(col, "publish_tick", tick)
         # Missing tops need reseeding too, including while WS is disconnected.
         tasks = [asyncio.create_task(col._housekeeping()), asyncio.create_task(col._refresh_rest(object()))]
         try:

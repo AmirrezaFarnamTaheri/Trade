@@ -1,5 +1,6 @@
 """A prospective clock can advance only after the whole collector tick is visible."""
 import asyncio
+import json
 import sqlite3
 from contextlib import closing
 from datetime import timedelta
@@ -7,8 +8,9 @@ from decimal import Decimal
 
 import pytest
 
-from gym.adapters.store import MarketDB, SegmentWriter
+from gym.adapters.store import MarketDB, SegmentWriter, read_segment
 from gym.domain.model import iso
+from gym.services import collector as collector_module
 from gym.services import live_paper
 from gym.services.collector import Collector
 from gym.services.data_portal import DataPortal
@@ -90,21 +92,65 @@ def test_failed_tick_does_not_publish_partial_rows_or_advance_cached_state(tmp_p
 def test_scheduled_publication_yields_on_writer_lock_and_records_gap_on_recovery(tmp_path):
     db = market_db(tmp_path, [])
     collector = Collector(db, SegmentWriter(tmp_path / "raw", db), ["BTCUSDT"])
-    try:
+    async def scenario():
         with closing(sqlite3.connect(tmp_path / "market.db")) as other:
             other.execute("BEGIN IMMEDIATE")
-            collector._try_publication_tick(START)
+            await asyncio.wait_for(collector.publish_tick(START), 5)
             assert DataPortal(db).publication() is None
             assert collector.status["publication_delayed_since"] == iso(START)
             assert not db.c.in_transaction
             assert db.c.execute("PRAGMA busy_timeout").fetchone()[0] == 30000
         later = START + timedelta(seconds=2)
-        collector._try_publication_tick(later)
+        await collector.publish_tick(later)
         assert DataPortal(db).publication() == later
         assert "publication_delayed_since" not in collector.status
         assert [row[2] for row in db.quality(20)].count("GAP") == 1
+    try:
+        asyncio.run(scenario())
     finally:
         db.c.close()
+
+
+def test_primary_archives_and_drains_a_busy_queue_before_indexing_more_frames(tmp_path, monkeypatch):
+    db = MarketDB(tmp_path / "market.db")
+    with closing(db.c), closing(SegmentWriter(tmp_path / "raw", db)) as archive:
+        collector = Collector(db, archive, ["BTCUSDT"])
+        monkeypatch.setattr(collector_module, "MAX_PENDING_WRITES", 8)
+        archive.write("test", "open the hour before SQLite contention", START)
+        raw = json.dumps({"push": {"channel": "public:BTCUSDT@trade", "pub": {"data": {
+            "timestamp": iso(START), "price": "99", "quantity": "1", "isBuyOrder": False,
+        }}}})
+
+        async def scenario():
+            with closing(sqlite3.connect(tmp_path / "market.db")) as blocker:
+                blocker.execute("BEGIN IMMEDIATE")
+                await collector._publish_ws_frames(((raw, START), (raw, START)))
+                assert collector.status["write_queue_depth"] == 2
+                next_frame = asyncio.create_task(collector._publish_ws_frames(((raw, START),)))
+                try:
+                    async with asyncio.timeout(10):
+                        while "publication_delayed_since" not in collector.status:
+                            await asyncio.sleep(.01)
+                    assert not next_frame.done()
+                    assert collector.status["write_queue_depth"] == 2
+                    blocker.rollback()
+                    assert await asyncio.wait_for(next_frame, 10)
+                finally:
+                    if not next_frame.done():
+                        next_frame.cancel()
+                        await asyncio.gather(next_frame, return_exceptions=True)
+
+        asyncio.run(scenario())
+        assert collector.status["write_queue_depth"] == 0
+        assert not collector.status["fatal"]
+        archive.close()
+        expected = {
+            f"{path.relative_to(archive.root).as_posix()}#{frame['seq']}"
+            for path in archive.root.rglob("*.jsonl.zst") for frame in read_segment(path) if frame["src"] == "ws"
+        }
+        indexed = db.c.execute("SELECT seg_ref FROM trades WHERE instrument_id='wallex:BTCUSDT'").fetchall()
+        assert len(indexed) == len(expected) == 3
+        assert {row[0] for row in indexed} == expected
 
 
 def test_live_watch_waits_for_publication_and_accepts_a_row_after_an_earlier_wall_scan(tmp_path,monkeypatch):

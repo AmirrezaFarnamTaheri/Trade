@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from dataclasses import replace
 from datetime import UTC, datetime
 from decimal import Decimal as D
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from gym.domain.assisted_ticket import OfflineTicketQueue, TicketUnsafe
 from gym.domain.paper_ledger import SelfFinancingLedger
 from gym.domain.rebalance_planner import (
     AccountHoldings,
@@ -15,8 +17,37 @@ from gym.domain.rebalance_planner import (
     MarketQuoteSnapshot,
 )
 from gym.services.executor_contract import check_ticket_contract
+from gym.services.offline_review_journal import OfflineReviewJournal, ReviewUnsafe
 from gym.services.portfolio_engine import plan_rebalance, settle_paper_plan
 from gym.services.ticket_bridge import plan_to_ticket_previews
+
+
+def test_preview_sale_proceeds_require_settlement_before_queue(tmp_path):
+    symbols = ("BTCUSDT", "ETHUSDT")
+    book = MarketQuoteSnapshot(D(100), D(99), D(100), D(10), D(10), 0)
+    limits = ExecutionConstraints(
+        frozenset(symbols), "USDT", D(".0016"),
+        rules=dict.fromkeys(symbols, LotRule(4, D(".0001"), D(5))),
+        min_trade_notional=D(5), max_gross_weight=D(1), reuse_sale_proceeds=True,
+    )
+    snapshot = DecisionSnapshot(
+        datetime.now(UTC), AccountHoldings(D(1), {"BTCUSDT": D(1)}),
+        dict.fromkeys(symbols, book), {"ETHUSDT": D(1)}, limits,
+    )
+    sell, buy = plan_to_ticket_previews(plan_rebalance(snapshot), snapshot.quotes)
+    assert sell["availability"] == "EXECUTABLE_NOW"
+    assert buy["availability"] == "CONTINGENT_ON_SETTLEMENT"
+    assert buy["prerequisite_preview_hashes"] == [sell["preview_sha256"]]
+    assert D(buy["available_quote"]) == D(1)
+
+    queue = OfflineTicketQueue()
+    assert queue.add(sell) == sell["preview_sha256"]
+    with pytest.raises(TicketUnsafe, match="sale settlement"):
+        queue.add(buy)
+    with OfflineReviewJournal(tmp_path / "reviews.db") as journal:
+        assert journal.record(sell) == sell["preview_sha256"]
+        with pytest.raises(ReviewUnsafe, match="sale settlement"):
+            journal.record(buy)
 
 
 @pytest.mark.parametrize("mode", ["quote", "received"])
@@ -217,6 +248,39 @@ def test_paper_reservations_survive_restart_and_duplicate_fill(tmp_path):
     assert store.available() == AccountHoldings(D("79.8"), {symbol: D(2)})
 
 
+def test_paper_ticket_delta_checkpoint_reads_legacy_and_historical_receipts(tmp_path):
+    from gym.services.trading.paper_ticket_ledger import PaperTicketLedger
+
+    path = tmp_path / "paper.sqlite3"
+    opening = AccountHoldings(D(100), {})
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE paper_ticket_events "
+                   "(seq INTEGER PRIMARY KEY, key TEXT UNIQUE NOT NULL, request TEXT NOT NULL, state TEXT NOT NULL)")
+        initial = json.dumps({"cash": "100", "units": {}, "open": {}}, sort_keys=True)
+        db.execute("INSERT INTO paper_ticket_events VALUES (1,'initial',?,?)", (initial, initial))
+        legacy = json.dumps({"cash": "90", "units": {"BTCUSDT": "1"}, "open": {}}, sort_keys=True)
+        db.execute("INSERT INTO paper_ticket_events VALUES (2,'legacy','{}',?)", (legacy,))
+    store = PaperTicketLedger(path, opening)
+    snapshot = DecisionSnapshot(
+        datetime.now(UTC), store.available(), {}, {},
+        ExecutionConstraints(frozenset(), "USDT", D(0)),
+    )
+    plan = plan_rebalance(snapshot)
+    for index in range(100):
+        store.reserve(str(index), plan)
+    reopened = PaperTicketLedger(path, opening)
+    assert reopened.available() == AccountHoldings(D(90), {"BTCUSDT": D(1)})
+    assert reopened.reserve("0", plan) == json.loads(legacy)
+    with sqlite3.connect(path) as db:
+        assert db.execute("SELECT seq FROM paper_ticket_checkpoints ORDER BY seq").fetchall() == [(2,), (101,)]
+        assert db.execute("SELECT DISTINCT state FROM paper_ticket_events WHERE seq>=3").fetchall() == [
+            ('{"delta_version": 1}',),
+        ]
+        db.execute("UPDATE paper_ticket_checkpoints SET state='{}' WHERE seq=101")
+    with pytest.raises(ValueError, match="checkpoint digest mismatch"):
+        reopened.available()
+
+
 def test_reference_allocation_starts_from_closed_bars_in_both_adapters(monkeypatch):
     from datetime import timedelta
 
@@ -272,6 +336,8 @@ def test_reference_allocation_starts_from_closed_bars_in_both_adapters(monkeypat
     assert shadow_weights == historical_targets[0]
     assert goal[symbol] > 0
     assert result["fills"] == 1
+    assert result["deflated_sharpe_ratio"] is None
+    assert result["multiplicity_status"] == "EXPLORATORY_UNQUALIFIED"
 
     receipt = dict(fresh=True, ts_event=cutoff.isoformat(), ts_avail=cutoff.isoformat(),
                    bid=str(mark - D(".01")), ask=str(mark), bid_qty="100", ask_qty="100")

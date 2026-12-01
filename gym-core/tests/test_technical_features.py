@@ -8,6 +8,7 @@ from gym.domain.bars import Bar, BarSpec
 from gym.domain.indicators import bar_indicator_values, indicator_values
 from gym.domain.registry import create_strategy
 from gym.domain.strategy import Snapshot
+from gym.domain.streaming_features import StreamingTechnicalFeatures
 from gym.domain.technical_features import TechnicalFeatures
 from tests.support import START
 
@@ -17,6 +18,23 @@ def bar(i, value, width=1):
     at = START + timedelta(minutes=i)
     return Bar("BTCUSDT", BarSpec("1min"), at, at + timedelta(minutes=1), at + timedelta(minutes=1),
                value, value + width, value - width, value, Decimal(0), 1)
+
+
+def test_streaming_closed_bar_cutoff_rejects_future_revisions_without_advancing():
+    from dataclasses import replace
+
+    stream = StreamingTechnicalFeatures(reset_on_gap=True)
+    early = bar(0, 100)
+    delayed = replace(bar(1, 200), avail=early.avail + timedelta(minutes=2))
+    original = stream.update(early, as_of=early.avail)
+    with pytest.raises(ValueError, match="available"):
+        stream.update(delayed, as_of=delayed.end)
+    assert original == bar_indicator_values([early])
+    assert stream.update(delayed, as_of=delayed.avail) == bar_indicator_values([early, delayed])
+    with pytest.raises(ValueError, match="chronological order"):
+        stream.update(replace(delayed, close=Decimal(199)), as_of=delayed.avail)
+    after_gap = bar(3, 300)
+    assert stream.update(after_gap, as_of=after_gap.avail) == bar_indicator_values([after_gap])
 
 
 def test_historical_correction_recomputes_recursive_values_beyond_rolling_cache():
