@@ -10,7 +10,7 @@ from ..domain.bars import BarSpec, qualified
 from ..domain.market_models import fields
 from ..domain.model import QualityLimits, iso, now_utc, parse_ts
 from ..domain.strategy import digest
-from ..domain.technical_features import TechnicalFeatures
+from ..domain.streaming_features import StreamingTechnicalFeatures
 from .data_portal import DataPortal
 from .technical_analysis import _report_from_quotes, closed_quote_bars
 
@@ -88,7 +88,7 @@ def coverage_timeline(db, request, *, store):
         bucket["future_event_receipts"] += int(delay < 0)
         bucket["maximum_trade_delay_seconds"] = max(delay, bucket["maximum_trade_delay_seconds"] or delay)
     complete, _, _, _ = closed_quote_bars(tops, symbol, start, end, spec)
-    bars, state, previous = {bar.start: bar for bar in complete}, TechnicalFeatures(), None
+    bars, state = {bar.start: bar for bar in complete}, StreamingTechnicalFeatures(reset_on_gap=True)
     last_qualified = None
     for key, bucket in groups.items():
         last_qualified = qualified_by_bucket.get(key, last_qualified)
@@ -102,13 +102,9 @@ def coverage_timeline(db, request, *, store):
                             else "STALE" if age > QualityLimits().stale_s else "OBSERVED")
         bar = bars.get(key)
         if bar is None:
-            state, previous = TechnicalFeatures(), None
             continue
-        if previous is not None and previous.end != bar.start:
-            state = TechnicalFeatures()
-        values = state.update(bar.close, high=bar.high, low=bar.low)
+        values = state.update(bar, as_of=bar.avail)
         bucket["indicator_readiness"] = {name: value["status"] for name, value in values.items()}
-        previous = bar
     result = {"symbol": symbol, "from": iso(start), "to_exclusive": iso(end), "resolution": spec.resolution,
               "store": store, "synthetic": store == "demo", "funded_authority": False,
               "observations": len(tops), "trade_receipts": len(receipts), "buckets": list(groups.values()),

@@ -331,7 +331,7 @@ def _solver_reconciliation_receipt() -> dict:
         "binding_counterexample_weights": [round(w, 6) for w in res.weights],
         "binding_counterexample_utility": round(portfolio_utility(res.weights, p_bind), 6),
         "converged": res.converged,
-        "kkt_residual": round(res.kkt_residual, 9),
+        "admm_splitting_residual": round(res.admm_splitting_residual, 9),
     }
 
 

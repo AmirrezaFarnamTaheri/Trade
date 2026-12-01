@@ -284,12 +284,18 @@ def _research_action_postfill_check(root, action, value, store, at):
 
 
 def _research_action_prospective_register(root, action, value, store, at):
-    from .prospective_comparisons import evaluate_comparison, register_comparison
+    from .prospective_comparisons import (
+        assess_comparison_multiplicity,
+        evaluate_comparison,
+        register_comparison,
+    )
     with ExperimentRegistry(root, store=store) as registry:
         if action == "prospective-register":
             return register_comparison(registry, value, now=now_utc())
         if action == "prospective-status":
             return registry.read(value)
+        if action == "prospective-assess-multiplicity":
+            return assess_comparison_multiplicity(registry, value)
         db = _market_db(root)
         try:
             return evaluate_comparison(registry, value, db, now=now_utc())
@@ -626,6 +632,46 @@ def _research_action_raw_audit(root, action, value, store, at):
         db.c.close()
 
 
+def _research_action_l2_inputs(root, action, value, store, at):
+    from ..domain.market_models import instant
+    from .l2_replay_inputs import (
+        audit_l2_inputs,
+        check_registered_manifest,
+        registered_archive_roots,
+    )
+
+    has_dataset = isinstance(value, dict) and "dataset_id" in value
+    optional = tuple(key for key in ("dataset_id", "venue") if isinstance(value, dict) and key in value)
+    fields(value, " ".join(("symbol from to fidelity", *optional)))
+    db = _market_db(root)
+    try:
+        db.c.execute("BEGIN")
+        roots = tuple(registered_archive_roots(db, root))
+        report = audit_l2_inputs(db, roots, value["symbol"], instant(value["from"]), instant(value["to"]),
+                                 value["fidelity"], venue=value.get("venue", "wallex"))
+        return check_registered_manifest(db, value["dataset_id"], report) if has_dataset else report
+    finally:
+        db.c.close()
+
+
+def _research_action_l2_depth(root, action, value, store, at):
+    from .l2_depth_replay import replay_l2_depth
+
+    db = _market_db(root)
+    try:
+        db.c.execute("BEGIN")
+        return replay_l2_depth(db, root, value, queue=action == "l2-queue-replay")
+    finally:
+        db.c.close()
+
+
+def _research_action_safe_model(root, action, value, store, at):
+    from ..domain.forecasts.safe_model_weights import SafeModel
+
+    fields(value, "manifest_json as_of observations")
+    return SafeModel.load(value["manifest_json"]).evaluate(value["as_of"], value["observations"])
+
+
 def _research_action_spot_receipt(root, action, value, store, at):
     from itertools import islice
 
@@ -697,12 +743,58 @@ def _research_action_verify_release(root, action, value, store, at):
     for name, length in (("signature_hex", 128), ("trusted_public_key_hex", 64), ("expected_digest", 64)):
         if not isinstance(value[name], str) or len(value[name]) != length or not re.fullmatch("[0-9a-f]+", value[name]):
             raise ValueError(f"{name} must contain {length} lowercase hex digits")
-    return verify_release_attestation(value["bundle"], bytes.fromhex(value["signature_hex"]),
-                                      bytes.fromhex(value["trusted_public_key_hex"]), expected_digest=value["expected_digest"])
+    bundle, signature, key = value["bundle"], bytes.fromhex(value["signature_hex"]), bytes.fromhex(value["trusted_public_key_hex"])
+    if action == "verify-prospective-release":
+        from .prospective_release import verify_prospective_release
+
+        with ExperimentRegistry(root, store=store) as registry:
+            return verify_prospective_release(registry, bundle, signature, key, expected_digest=value["expected_digest"])
+    return verify_release_attestation(bundle, signature, key, expected_digest=value["expected_digest"])
+
+
+def _research_action_prospective_release_draft(root, action, value, store, at):
+    from .prospective_release import draft_prospective_release
+
+    with ExperimentRegistry(root, store=store) as registry:
+        return draft_prospective_release(registry, value)
+
+
+def _reference_decision_audit(root, action, value, store, at):
+    from .trading.promoted_portfolio import run_promoted_reference_portfolio
+
+    optional = [name for name in ("opening_liquidity_bps", "opening_price_gap") if type(value) is dict and name in value]
+    fields(value, " ".join(["as_of", "lookback_days", *optional]))
+    opening_liquidity_bps = None
+    if "opening_liquidity_bps" in optional:
+        from .trading.reference_scenarios import validate_opening_liquidity_bps
+
+        opening_liquidity_bps = validate_opening_liquidity_bps(value["opening_liquidity_bps"])
+    price_gap = None
+    if "opening_price_gap" in optional:
+        from ..domain.opening_price_gap import OpeningPriceGap
+
+        gap = value["opening_price_gap"]
+        fields(gap, "at drop_bps")
+        if not isinstance(gap["at"], str):
+            raise ValueError("opening price gap needs an ISO timestamp")
+        price_gap = OpeningPriceGap(parse_ts(gap["at"]), gap["drop_bps"])
+    if not isinstance(value["as_of"], str):
+        raise ValueError("reference decision audit needs an ISO timestamp")
+    cutoff = instant(parse_ts(value["as_of"]))
+    days = value["lookback_days"]
+    if cutoff > now_utc() or type(days) is not int or not 1 <= days <= 31:
+        raise ValueError("reference decision audit needs a past cutoff and a 1..31 day window")
+    report = run_promoted_reference_portfolio(
+        root / "market.db", as_of=cutoff, lookback_days=days, venue_quanta_audit=True,
+        opening_liquidity_bps=opening_liquidity_bps, opening_price_gap=price_gap,
+    )
+    return {"schema": "reference-decision-audit/1", "status": report["status"], "store": store,
+            "as_of": iso(cutoff), "audit": report.get("venue_quanta_audit"),
+            "scenario": report.get("liquidity_scenario"), "funded_authority": False}
 
 
 def _portfolio_journal_action(root, action, value, store, at):
-    from .shadow_portfolio_journal import record, score
+    from .trading.shadow_portfolio_journal import record, score
 
     if value:
         raise ValueError("portfolio journal uses the actual clock and frozen local inputs")
@@ -712,10 +804,14 @@ def _portfolio_journal_action(root, action, value, store, at):
 _RESEARCH_HANDLERS = (
     (("shadow-portfolio-score", "shadow-portfolio-record"), _portfolio_journal_action),
     (frozenset(("raw-replay-audit",)), _research_action_raw_audit),
+    (frozenset(("l2-replay-inputs",)), _research_action_l2_inputs),
+    (frozenset(("l2-depth-replay", "l2-queue-replay")), _research_action_l2_depth),
+    (frozenset(("safe-model-score",)), _research_action_safe_model),
     (frozenset(("spot-receipt-replay",)), _research_action_spot_receipt),
     (frozenset(("trend-replay",)), _research_action_trend_replay),
     (frozenset(("factor-ic-lab",)), _research_action_factor_ic),
-    (frozenset(("verify-release-attestation",)), _research_action_verify_release),
+    (frozenset(("verify-release-attestation", "verify-prospective-release")), _research_action_verify_release),
+    (frozenset(("prospective-release-draft",)), _research_action_prospective_release_draft),
     (frozenset(('premium-research', 'lead-lag-research')), _research_action_premium_research),
     (frozenset(('twap-preview', 'execution-choice-preview', 'adaptive-twap-preview')), _research_action_twap_preview),
     (frozenset(('stop-preview',)), _research_action_stop_preview),
@@ -725,7 +821,8 @@ _RESEARCH_HANDLERS = (
     (frozenset(('feed-divergence-screen', 'feed-divergence-lock')), _research_action_feed_divergence_screen),
     (frozenset(('shadow-drift-screen',)), _research_action_shadow_drift_screen),
     (frozenset(('postfill-check',)), _research_action_postfill_check),
-    (frozenset(('prospective-register', 'prospective-status', 'prospective-evaluate')), _research_action_prospective_register),
+    (frozenset(('prospective-register', 'prospective-status', 'prospective-evaluate',
+                'prospective-assess-multiplicity')), _research_action_prospective_register),
     (OPERATOR_ACTIONS, _research_action_operator_actions),
     (frozenset(('fractional-sizing',)), _research_action_fractional_sizing),
     (frozenset(('experiment-scorecard',)), _research_action_experiment_scorecard),
@@ -736,6 +833,7 @@ _RESEARCH_HANDLERS = (
     (frozenset(('execution-calibration',)), _research_action_execution_calibration),
     (frozenset(('walk-forward',)), _research_action_walk_forward),
     (frozenset(('portfolio-replay', 'portfolio-read', 'portfolio-list')), _research_action_portfolio_replay),
+    (frozenset(("reference-decision-audit",)), _reference_decision_audit),
     (frozenset(('combine-oos',)), _research_action_combine_oos),
     (frozenset(('strategy-retirement-screen',)), _research_action_strategy_retirement_screen),
     (frozenset(('margin-pairs-replay',)), _research_action_margin_pairs_replay),

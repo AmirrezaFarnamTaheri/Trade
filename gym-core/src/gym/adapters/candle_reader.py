@@ -5,7 +5,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from ..domain.model import BookTop, TradeTick, dec, parse_ts
+from ..domain.model import BookTop, TradeTick, dec, iso, parse_ts
 from ..domain.timeframe_panel import BarPoint, build_bar_points_from_rows
 from .snapshot_io import readonly_snapshot as readonly_snapshot
 
@@ -23,6 +23,40 @@ def candle_instrument(con, symbol):
     ).fetchone()
 
 
+def _candle_source(knowledge_as_of):
+    if knowledge_as_of is None:
+        return "venue_candles AS bars", "", ()
+    return (
+        "candle_vintages AS bars",
+        " AND bars.fetched_at=(SELECT max(v.fetched_at) FROM candle_vintages v "
+        "WHERE v.instrument_id=bars.instrument_id AND v.resolution=bars.resolution "
+        "AND v.t=bars.t AND v.fetched_at<=?)",
+        (iso(knowledge_as_of),),
+    )
+
+
+def opening_candle_volumes(con, symbol, *, knowledge_as_of=None):
+    """Read exact volume text for midnight UTC opening-hour observations."""
+    inst = candle_instrument(con, symbol)
+    if inst is None:
+        return ()
+    table, knowledge_clause, knowledge_params = _candle_source(knowledge_as_of)
+    return con.execute(
+        f"SELECT t,v FROM {table} WHERE instrument_id=? AND resolution='1h' "
+        f"AND substr(t,12,8)='00:00:00'{knowledge_clause}",
+        (*inst, *knowledge_params),
+    )
+
+
+def reference_candle_vintages(con, instrument_id, resolution, start, end, through):
+    """Return every archived revision in the requested period and knowledge bounds."""
+    return con.execute(
+        "SELECT t,fetched_at,o,h,l,c,v FROM candle_vintages "
+        "WHERE instrument_id=? AND resolution=? AND t>=? AND t<? AND fetched_at<=? ORDER BY fetched_at,t",
+        (instrument_id, resolution, iso(start), iso(end), iso(through)),
+    )
+
+
 def load_keyed_candles(
     con: sqlite3.Connection,
     symbol: str,
@@ -31,11 +65,13 @@ def load_keyed_candles(
     limit: int = 25000,
     as_of=None,
     since_iso: str | None = None,
+    knowledge_as_of=None,
 ) -> list[BarPoint]:
     """Seek directly on (instrument_id, resolution, t) and return domain BarPoint records.
 
     When `as_of` is supplied, pushes the closed-bar availability cutoff into SQL BEFORE LIMIT
     so older historical bars are never truncated by newer candles.
+    `knowledge_as_of` independently selects the latest archived version fetched by that cutoff.
     """
     from ..domain.timeframe_panel import resolution_timedelta
 
@@ -51,12 +87,12 @@ def load_keyed_candles(
         max_start = (as_of - resolution_timedelta(resolution)).isoformat().replace("+00:00", "Z")
         clauses.append("t <= ?")
         params.append(max_start)
-    params.append(limit)
+    table, knowledge_clause, knowledge_params = _candle_source(knowledge_as_of)
     sql = (
-        "SELECT t, o, h, l, c, v FROM venue_candles "
-        f"WHERE {' AND '.join(clauses)} ORDER BY t DESC LIMIT ?"
+        f"SELECT t, o, h, l, c, v FROM {table} "
+        f"WHERE {' AND '.join(clauses)}{knowledge_clause} ORDER BY t DESC LIMIT ?"
     )
-    rows = con.execute(sql, tuple(params)).fetchall()
+    rows = con.execute(sql, (*params, *knowledge_params, limit)).fetchall()
     rows.reverse()
     bars = build_bar_points_from_rows(symbol, resolution, rows)
     if as_of is not None:
@@ -136,12 +172,12 @@ def load_book_and_trades(
             aggressor=str(agg),
         )
         for ts_e, ts_a, px, qty, agg in t_rows
-        if px is not None and qty is not None
+        if ts_e is not None and px is not None and qty is not None
     ]
     return books, trades
 
 
-def lot_rules_by_date(con, symbols):
+def lot_rules_by_date(con, symbols, *, venue="wallex"):
     """Freeze versioned venue lot rules in the same snapshot as historical prices."""
     from decimal import Decimal
 
@@ -152,7 +188,7 @@ def lot_rules_by_date(con, symbols):
         return rules
     for symbol in symbols:
         versions = []
-        for lo,hi,raw in con.execute("SELECT valid_from,valid_to,spec FROM instrument_specs WHERE instrument_id=? ORDER BY valid_from",("wallex:"+symbol,)):
+        for lo,hi,raw in con.execute("SELECT valid_from,valid_to,spec FROM instrument_specs WHERE instrument_id=? ORDER BY valid_from",(f"{venue}:{symbol}",)):
             data=json.loads(raw)
             rule=None
             if all(k in data for k in ("stepSize","minQty","minNotional")):

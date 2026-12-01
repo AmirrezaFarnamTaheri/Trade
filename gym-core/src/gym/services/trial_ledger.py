@@ -5,6 +5,7 @@ Market records and paper run identities remain unchanged by this ledger.
 """
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 import time
@@ -14,6 +15,7 @@ from uuid import uuid4
 
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest
+from .governance.trial_multiplicity import GOVERNANCE_TRIGGERS, migrate_governance
 
 _ALLOWED_SOURCES = frozenset(("paper", "portfolio", "compare", "validate", "experiment", "walk-forward", "prospective",
                               "model-fit"))  # Every model fit counts as a trial
@@ -72,7 +74,7 @@ class TrialLedger:
             self.conn.execute("BEGIN IMMEDIATE")
             version = self.conn.execute("PRAGMA user_version").fetchone()[0]
             tables = {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if version not in (0, 1) or version == 0 and tables:
+            if version not in (0, 1, 2) or version == 0 and tables:
                 raise ValueError("unsupported or unversioned trial ledger")
             if not version:
                 statements = (
@@ -88,8 +90,10 @@ class TrialLedger:
                 )
                 for statement in statements:
                     self.conn.execute(statement)
+            if version < 2:
+                migrate_governance(self.conn)
             names = {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-            if names != {"trial_no_update", "trial_no_delete"}:
+            if names != {"trial_no_update", "trial_no_delete", *GOVERNANCE_TRIGGERS}:
                 raise ValueError("trial ledger integrity guards are absent")
             self.conn.commit()
         except BaseException:
@@ -108,40 +112,85 @@ class TrialLedger:
     def record(self, *, symbol: str, start: datetime | str, end: datetime | str,
                hypothesis: str, source: str, config_hash: str, attempt_id: str | None = None) -> dict:
         """Register a durable attempt before reading the evaluation data."""
+        result, = self.record_group(symbol=symbol, start=start, end=end, hypothesis=hypothesis,
+                                    attempts=((source, config_hash, attempt_id),))
+        return result
+
+    def record_group(self, *, symbol, start, end, hypothesis, attempts):
+        """Register the full set of attempts from one comparison in a single transaction."""
         question = _question(symbol, start, end, hypothesis)
-        if source not in _ALLOWED_SOURCES:
-            raise ValueError("invalid trial source")
-        if type(config_hash) is not str or not 1 <= len(config_hash) <= 128:
-            raise ValueError("invalid trial configuration hash")
-        if attempt_id is None:
-            attempt_id = uuid4().hex
-        if type(attempt_id) is not str or not re.fullmatch(r"[A-Za-z0-9_./:-]{1,128}", attempt_id):
-            raise ValueError("invalid attempt identifier")
+        if type(attempts) is not tuple or not 1 <= len(attempts) <= 64:
+            raise ValueError("trial group must contain one to 64 attempts")
+        normalized = []
+        for source, config_hash, attempt_id in attempts:
+            if source not in _ALLOWED_SOURCES:
+                raise ValueError("invalid trial source")
+            if type(config_hash) is not str or not 1 <= len(config_hash) <= 128:
+                raise ValueError("invalid trial configuration hash")
+            if attempt_id is None:
+                attempt_id = uuid4().hex
+            if type(attempt_id) is not str or not re.fullmatch(r"[A-Za-z0-9_./:-]{1,128}", attempt_id):
+                raise ValueError("invalid attempt identifier")
+            normalized.append((attempt_id, source, config_hash))
+        if len({row[0] for row in normalized}) != len(normalized):
+            raise ValueError("trial group attempt identities must be unique")
         from ..domain.model import now_utc
 
         self.conn.execute("BEGIN IMMEDIATE")
         try:
-            earlier = self.conn.execute(
-                "SELECT question_id, source, config_hash FROM trial_attempts WHERE attempt_id=?", (attempt_id,)
-            ).fetchone()
-            if earlier:
-                if earlier != (question, source, config_hash):
+            recorded_at = iso(now_utc())
+            for attempt_id, source, config_hash in normalized:
+                earlier = self.conn.execute(
+                    "SELECT question_id, source, config_hash FROM trial_attempts WHERE attempt_id=?", (attempt_id,)
+                ).fetchone()
+                if earlier is None:
+                    self.conn.execute(
+                        "INSERT INTO trial_attempts(attempt_id, question_id, source, config_hash, recorded_at) "
+                        "VALUES (?, ?, ?, ?, ?)",
+                        (attempt_id, question, source, config_hash, recorded_at),
+                    )
+                elif earlier != (question, source, config_hash):
                     raise ValueError("attempt identifier already belongs to a different trial")
-            else:
-                self.conn.execute(
-                    "INSERT INTO trial_attempts(attempt_id, question_id, source, config_hash, recorded_at) "
-                    "VALUES (?, ?, ?, ?, ?)",
-                    (attempt_id, question, source, config_hash, iso(now_utc())),
-                )
             trials = self.conn.execute("SELECT count(*) FROM trial_attempts WHERE question_id=?", (question,)).fetchone()[0]
             self.conn.commit()
         except BaseException:
             self.conn.rollback()
             raise
-        return {"attempt_id": attempt_id, "question_id": question, "trials": trials,
-                "authority": "PAPER_ONLY", "funded_authority": False}
+        return tuple({"attempt_id": key, "question_id": question, "trials": trials,
+                      "authority": "PAPER_ONLY", "funded_authority": False} for key, _, _ in normalized)
 
     def count(self, *, symbol: str, start: datetime | str, end: datetime | str, hypothesis: str) -> int:
         """Read the complete durable selection count for one research question."""
         question = _question(symbol, start, end, hypothesis)
         return self.conn.execute("SELECT count(*) FROM trial_attempts WHERE question_id=?", (question,)).fetchone()[0]
+
+    def preregister(self, *, symbol, start, end, hypothesis, missing_rules_hash, regime_rules_hash, max_trials):
+        from .governance.trial_multiplicity import preregister
+
+        question = _question(symbol, start, end, hypothesis)
+        return preregister(self.conn, question, hypothesis.strip(), missing_rules_hash, regime_rules_hash, max_trials)
+
+    def multiplicity(self, *, symbol, start, end, hypothesis, timestamps, returns_by_attempt):
+        from .governance.trial_multiplicity import assess_multiplicity
+
+        question = _question(symbol, start, end, hypothesis)
+        return assess_multiplicity(self.conn, question, timestamps, returns_by_attempt)
+
+    def release_assessment(self, question_id, assessment_sha256):
+        from .governance.trial_multiplicity import release_assessment
+
+        return release_assessment(self.conn, question_id, assessment_sha256)
+
+    def question_snapshot(self, *, symbol, start, end, hypothesis):
+        question = _question(symbol, start, end, hypothesis)
+        self.conn.execute("BEGIN")
+        try:
+            registration = self.conn.execute("SELECT contract_json FROM trial_registrations WHERE question_id=?",
+                                             (question,)).fetchone()
+            if registration is None:
+                raise ValueError("release requires an immutable trial registration")
+            attempts = dict(self.conn.execute("SELECT attempt_id, config_hash FROM trial_attempts "
+                                              "WHERE question_id=? ORDER BY attempt_id", (question,)))
+            return question, json.loads(registration[0]), attempts
+        finally:
+            self.conn.rollback()

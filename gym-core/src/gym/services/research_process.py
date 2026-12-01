@@ -17,6 +17,7 @@ from ..domain.market_models import fields
 from ..domain.model import iso, now_utc, parse_ts
 from .actions.catalog import HEAVY_ACTIONS
 from .research_ledger import MULTICURRENCY_WORKER_SECONDS
+from .research_worker_limits import join_windows_job, limit_posix_worker, windows_job
 
 DEADLINE_SECONDS = 120
 MAX_DEADLINE_SECONDS = 600
@@ -155,7 +156,7 @@ def _checked_result(raw):
     return reply["result"]
 
 
-async def calculate(root, action, value=None, *, store="live", at=None, timeout_seconds=None):
+async def calculate(root, action, value=None, *, store="live", at=None, timeout_seconds=None, background=False):
     """Execute an allowlisted bounded research request in an isolated child."""
     if action not in HEAVY_ACTIONS or store not in ("live", "demo"):
         raise ValueError("unsupported supervised paper calculation")
@@ -175,7 +176,7 @@ async def calculate(root, action, value=None, *, store="live", at=None, timeout_
                           "store": store, "at": at}, allow_nan=False).encode()
     if len(payload) > 70 * 1024:
         raise ValueError("supervised research input exceeds limit")
-    process, terminated, temporary = None, False, None
+    process, terminated, temporary, job = None, False, None, None
     started = time.monotonic()
     try:
         temporary = tempfile.TemporaryDirectory(prefix="tradinggym-research-")
@@ -183,9 +184,18 @@ async def calculate(root, action, value=None, *, store="live", at=None, timeout_
         environment.update(TEMP=temporary.name, TMP=temporary.name)
         if os.environ.get("GYM_RUST_KERNEL") == "1":
             environment["GYM_RUST_KERNEL"] = "1"
+        worker_args = ()
+        if background:
+            if os.name == "nt":
+                candidate = windows_job()
+                worker_args = ("--background-job", candidate.__enter__())
+                job = candidate
+            else:
+                worker_args = ("--background",)
         async with asyncio.timeout(timeout_seconds):
             process = await asyncio.create_subprocess_exec(
                 sys.executable, "-I", "-B", "-m", "gym.services.research_process",
+                *worker_args,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 env=environment,
                 **({"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}))
@@ -222,6 +232,8 @@ async def calculate(root, action, value=None, *, store="live", at=None, timeout_
     except OSError:
         raise ResearchProcessFailure("paper worker unavailable", terminated=process is None) from None
     finally:
+        if job is not None:
+            job.__exit__(None, None, None)
         if process is not None and not terminated:
             if process.returncode is None:
                 try:
@@ -247,6 +259,19 @@ def _timing(action, started, deadline, outcome):
 
 def main():
     """Validate worker input and return a bounded single JSON result or error."""
+    match sys.argv[1:]:
+        case ["--background-job", name] if os.name == "nt":
+            join_windows_job(name)
+        case ["--background"] if os.name == "posix":
+            limit_posix_worker()
+        case []:
+            pass
+        case _:
+            raise ValueError("invalid research worker launch options")
+    _serve_request()
+
+
+def _serve_request():
     from .research_actions import research_action
     try:
         raw = sys.stdin.buffer.read(70 * 1024 + 1)

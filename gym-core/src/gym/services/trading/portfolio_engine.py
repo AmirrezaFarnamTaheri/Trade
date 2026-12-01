@@ -50,10 +50,13 @@ def settle_paper_plan(ledger, plan):
     return fills
 
 
-def apply_owner_policy(limits, policy, rules, fills, at, *, max_age_ms=None):
+def apply_owner_policy(limits, policy, rules, fills, at, *, max_age_ms=None, admitted_orders_today=None):
     """Map the executor ticket cap and count limit into a planner snapshot."""
     day = at.astimezone(UTC).date()
-    used = sum(fill.ts.astimezone(UTC).date() == day for fill in fills)
+    used = admitted_orders_today
+    if used is None:
+        # Frozen candle replays used one instantaneous fill per admission.
+        used = sum(fill.ts.astimezone(UTC).date() == day for fill in fills)
     max_orders = policy.get("max_orders_per_day")
     return replace(
         limits,

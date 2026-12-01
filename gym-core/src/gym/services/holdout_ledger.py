@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
-from datetime import UTC, datetime
+from datetime import UTC, datetime, time
 from pathlib import Path
 
 _SCHEMA = """
@@ -31,11 +31,26 @@ def window_id(symbols, interval: str, start: str, end: str, prices) -> str:
 def _overlaps(current: dict, previous: dict) -> bool:
     if "coverage" not in previous or "coverage" not in current:
         return True
-    return any(
-        start <= previous["coverage"][symbol][1] and previous["coverage"][symbol][0] <= end
-        for symbol, (start, end) in current["coverage"].items()
-        if symbol in previous["coverage"]
-    )
+    try:
+        for symbol in current["coverage"].keys() & previous["coverage"].keys():
+            start, end = current["coverage"][symbol]
+            other_start, other_end = previous["coverage"][symbol]
+            if _boundary(start) <= _boundary(other_end, upper=True) and _boundary(other_start) <= _boundary(end, upper=True):
+                return True
+    except (AttributeError, OverflowError, TypeError, ValueError):
+        return True
+    return False
+
+
+def _boundary(value, *, upper=False):
+    if not isinstance(value, str):
+        raise ValueError("unknown coverage timestamp")
+    instant = datetime.fromisoformat(value)
+    if len(value) == 10:
+        return datetime.combine(instant.date(), time.max if upper else time.min, UTC)
+    if instant.utcoffset() is None:
+        raise ValueError("unknown coverage timezone")
+    return instant
 
 
 class HoldoutRefused(ValueError):
@@ -43,9 +58,12 @@ class HoldoutRefused(ValueError):
 
 
 class HoldoutLedger:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, read_only=False):
         if path.is_symlink():
             raise ValueError("holdout ledger must not be a symlink")
+        if read_only:
+            self.conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, isolation_level=None, timeout=5)
+            return
         path.parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(path, isolation_level=None, timeout=5)
         self.conn.execute("PRAGMA journal_mode=WAL")
@@ -60,6 +78,20 @@ class HoldoutLedger:
                                  (window,)).fetchall()
         return [{"seq": s, "spec": json.loads(spec), "configurations": n, "at": at, "purpose": p}
                 for s, spec, n, at, p in rows]
+
+    def verify_first_look(self, window: str, spec: dict, configurations: int) -> dict:
+        rows = self.conn.execute("SELECT seq, window, spec, configurations, at, purpose FROM looks ORDER BY seq")
+        matches = []
+        for seq, key, encoded, count, at, purpose in rows:
+            recorded = json.loads(encoded)
+            if key == window or _overlaps(spec, recorded):
+                matches.append((seq, key, recorded, count, at, purpose))
+        if len(matches) != 1:
+            raise HoldoutRefused("holdout is missing its only look or contains overlapping rescoring")
+        seq, key, recorded, count, at, purpose = matches[0]
+        if key != window or recorded != spec or count != configurations or purpose != "first":
+            raise HoldoutRefused("holdout first look disagrees with the frozen comparison")
+        return {"window": window, "seq": seq, "configurations": count, "at": at, "purpose": purpose}
 
     def look(self, window: str, spec: dict, configurations: int, *, rescore: bool, now: datetime | None = None) -> dict:
         """Record a look, refusing overlapping evidence unless explicitly rescored."""

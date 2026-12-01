@@ -6,25 +6,28 @@ from decimal import Decimal
 
 from ..adapters.wallex import parse_channel
 from ..domain.model import iso, levels, loads, parse_ts
-from .market_quality import _raw_trade_keys, _verified_frames
+from .market_quality import _raw_trade_keys, _verified_frames, raw_trade_columns
 
 
 def _depth_messages(frame, symbol):
+    return dict(_depth_updates(frame, symbol))
+
+
+def _depth_updates(frame, symbol):
     src = frame["src"]
     if src == f"rest:/v1/depth?symbol={symbol}":
         data = loads(frame["raw"])["result"]
-        return {side: levels(data[side]) for side in ("bid", "ask")}
-    sides = {}
+        for side in ("bid", "ask"):
+            yield side, levels(data[side])
     if src == "ws":
-        for line in frame["raw"].splitlines():
-            if not line.strip():
-                continue
+        from ..adapters.store import accepted_websocket_lines
+
+        for line in accepted_websocket_lines(frame):
             push = loads(line).get("push") or {}
             channel = parse_channel(push.get("channel", ""))
             if channel and channel[:2] == ("depth", symbol) and "pub" in push:
                 payload = push["pub"]["data"]
-                sides[channel[2]] = levels(payload["message"] if isinstance(payload, dict) else payload)
-    return sides
+                yield channel[2], levels(payload["message"] if isinstance(payload, dict) else payload)
 
 
 def _matches_side(raw, side, receipt, row):
@@ -46,7 +49,7 @@ def audit_replay_inputs(db, roots, symbol, start, end, *, max_rows=10000):
         raise ValueError("need a symbol and a nonempty receipt-time window")
     params = (f"wallex:{symbol}", iso(start), iso(end), max_rows + 1)
     where = "WHERE instrument_id=? AND ts_avail>=? AND ts_avail<? ORDER BY ts_avail,rowid LIMIT ?"
-    trades = db.c.execute("SELECT seg_ref,instrument_id,ts_event,ts_avail,price,qty,aggressor FROM trades " + where, params).fetchall()
+    trades = db.c.execute(f"SELECT {raw_trade_columns(db)} FROM trades " + where, params).fetchall()
     side_columns = "NULL,NULL" if db.c.execute("PRAGMA user_version").fetchone()[0] == 6 else "bid_ref,ask_ref"
     tops = db.c.execute(f"SELECT ts_avail,bid,bid_qty,ask,ask_qty,depth,depth_ref,{side_columns} FROM book_top " + where,
                         params).fetchall()
@@ -69,10 +72,11 @@ def audit_replay_inputs(db, roots, symbol, start, end, *, max_rows=10000):
             continue
         sequences[parts[1]].add(int(parts[2]))
     manifest = {}
+    alias = "sealed_relpath" if getattr(db, "schema_version", 6) >= 8 else "NULL"
     for seg_id in sequences:
-        row = db.c.execute("SELECT sha256,closed_at FROM segments WHERE seg_id=?", (seg_id,)).fetchone()
+        row = db.c.execute(f"SELECT sha256,closed_at,{alias} FROM segments WHERE seg_id=?", (seg_id,)).fetchone()
         if row:
-            manifest[seg_id] = dict(sha256=row[0], closed_at=row[1])
+            manifest[seg_id] = dict(sha256=row[0], closed_at=row[1], sealed_relpath=row[2])
     matched_trades = matched_sides = matched_legacy_sides = 0
     side_matches = {side: {"explicit": 0, "legacy": 0} for side in ("bid", "ask")}
     side_mismatches = []

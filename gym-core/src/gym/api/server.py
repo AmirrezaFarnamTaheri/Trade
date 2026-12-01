@@ -18,7 +18,15 @@ from ..adapters.store import MarketDB, storage_forecast
 from ..domain.account_observations import project_account
 from ..domain.assisted_ticket import prepare_preview_from_json
 from ..domain.bars import FIXED_RESOLUTIONS, qualified
-from ..domain.model import TOMAN, InstrumentId, iso, now_utc, parse_ts, strict_loads
+from ..domain.model import (
+    TOMAN,
+    InstrumentId,
+    book_top,
+    iso,
+    now_utc,
+    parse_ts,
+    strict_loads,
+)
 from ..domain.registry import catalog
 from ..domain.rules import is_closed
 from ..domain.sim import CostModel
@@ -34,6 +42,7 @@ from ..services.portable_report import render_html
 from ..services.readiness import current_top, operational_readiness
 from ..services.reports import economic_report, paper_summary
 from ..services.research import coverage
+from ..services.research_jobs import QUEUE_ACTIONS
 from ..services.research_ledger import ResearchLedger
 from ..services.research_process import ResearchProcessFailure, calculate
 from ..services.rules import RuleService
@@ -83,6 +92,7 @@ class _WorkspaceApi:
         # Never embed the token: any local process can fetch "/". The browser receives it in the URL fragment.
         html = UI.read_text("utf-8").replace("__GYM_DEMO__", json.dumps(self.col.demo))
         html = html.replace("__GYM_RESOLUTIONS__", json.dumps(list(FIXED_RESOLUTIONS)))
+        html = html.replace("__GYM_QUEUE_ACTIONS__", json.dumps(sorted(QUEUE_ACTIONS) if self.runs is not None else []))
         for asset in UI_ASSETS:
             placeholder = f'"/{asset}"'
             if placeholder not in html:
@@ -97,28 +107,38 @@ class _WorkspaceApi:
 
     async def markets(self, _):
         now, rows = now_utc(), []
-        for sym, inst in self.col.insts.items():
-            t = current_top(self.col, sym, now)
-            last = self.col.trades[sym][0] if self.col.trades[sym] else None
+        # Capture immutable book sides and the rule vintage before handing time back to ingestion.
+        market_state = tuple(
+            (sym, inst, self.col.books[sym].copy(), self.col.trades[sym][0] if self.col.trades[sym] else None,
+             self.col.names[sym], self.col.data_quality.get(sym))
+            for sym, inst in self.col.insts.items()
+        )
+        actions = self.rules.iter_acts((row[1] for row in market_state), now)
+        limits = self.col.lim
+        response = {"now": iso(now), "demo": self.col.demo, "fx": self.fx_factor(now),
+                    "universe": dict(self.col.universe), "markets": rows,
+                    "catalog": market_catalog(self.col), "capabilities": workspace_capabilities(self.col)}
+        for (sym, inst, sides, last, names, quality), (_, action) in zip(market_state, actions, strict=True):
+            t = book_top(sym, sides["bid"], sides["ask"], now, limits)
             rows.append({
-                "symbol": sym, "base": inst.base, "quote": inst.quote, "names": self.col.names[sym],
+                "symbol": sym, "base": inst.base, "quote": inst.quote, "names": names,
                 "bid": _decimal_text(t and t.bid), "ask": _decimal_text(t and t.ask),
                 "bid_qty": _decimal_text(t and t.bid_qty), "ask_qty": _decimal_text(t and t.ask_qty),
                 "spread": _decimal_text(t and t.spread), "spread_bps": _decimal_text(t and t.spread_bps),
                 "flags": sorted(t.flags) if t else ["STALE"],
                 "qualified": bool(t and qualified(t)),
-                "liquidity": liquidity_snapshot(self.col.books[sym], now, self.col.lim),
-                "book_age_s": max((now - side.ts).total_seconds() for side in self.col.books[sym].values())
-                              if all(self.col.books[sym].values()) else None,
+                "liquidity": liquidity_snapshot(sides, now, limits, top=t),
+                "book_age_s": max((now - side.ts).total_seconds() for side in sides.values())
+                              if all(sides.values()) else None,
                 "last_trade": last and {"price": _decimal_text(last.price), "qty": _decimal_text(last.qty),
                                        "aggressor": last.aggressor, "ts": iso(last.ts_event)},
                 "unit": {"code": TOMAN.code, "epoch": TOMAN.unit_epoch} if inst.quote == "TMN" else None,
-                "act": self.rules.act(inst, now),
-                "data_quality": self.col.data_quality.get(sym),
+                "act": action,
+                "data_quality": quality,
             })
-        return web.json_response({"now": iso(now), "demo": self.col.demo, "fx": self.fx_factor(now),
-                                  "universe": self.col.universe, "markets": rows,
-                                  "catalog": market_catalog(self.col), "capabilities": workspace_capabilities(self.col)})
+            if len(rows) % 16 == 0:
+                await asyncio.sleep(0)
+        return web.Response(text=await asyncio.to_thread(json.dumps, response), content_type="application/json")
 
     async def capabilities(self, _):
         return web.json_response(workspace_capabilities(self.col))
@@ -137,16 +157,23 @@ class _WorkspaceApi:
         return web.json_response(self.rules.listing(now_utc(), list(self.col.insts.values())))
 
     async def rule_put(self, req):
-        return web.json_response({"seq": self.rules.put(await req.json(), now_utc())})
+        body = await req.json()
+        async with self.col.market_write_lock:
+            return web.json_response({"seq": self.rules.put(body, now_utc())})
 
     async def rule_disable(self, req):
-        return web.json_response({"seq": self.rules.disable(req.match_info["id"], now_utc())})
+        async with self.col.market_write_lock:
+            return web.json_response({"seq": self.rules.disable(req.match_info["id"], now_utc())})
 
     async def rule_rollback(self, req):
-        return web.json_response({"seq": self.rules.rollback(req.match_info["id"], int((await req.json())["seq"]), now_utc())})
+        seq = int((await req.json())["seq"])
+        async with self.col.market_write_lock:
+            return web.json_response({"seq": self.rules.rollback(req.match_info["id"], seq, now_utc())})
 
     async def rule_import(self, req):
-        return web.json_response(self.rules.import_(await req.json(), now_utc()))
+        body = await req.json()
+        async with self.col.market_write_lock:
+            return web.json_response(self.rules.import_(body, now_utc()))
 
     async def rule_export(self, _):
         return web.json_response(self.rules.export(), dumps=lambda o: json.dumps(o, ensure_ascii=False, indent=2),
@@ -541,6 +568,9 @@ def make_app(col: Collector, rules: RuleService, token: str, runs: Path | None =
         web.post("/api/rules/{id}/disable", api.rule_disable), web.post("/api/rules/{id}/rollback", api.rule_rollback),
         web.post("/api/presets/{name}", api.preset),
     ])
+    from .desk_reference import install as install_reference_desk
+
+    install_reference_desk(app, runs.parent if runs is not None else None)
     install_operator_reviews(app, enabled=not col.demo)
     install_diagnostics(app, api)
     install_research(app, runs.parent if runs is not None else None, store="demo" if col.demo else "live")

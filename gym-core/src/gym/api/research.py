@@ -11,6 +11,7 @@ from ..domain.model import strict_loads
 from ..services.research_actions import research_action
 from ..services.research_process import HEAVY_ACTIONS, ResearchProcessFailure, calculate
 from . import finish
+from .research_jobs import install as install_jobs
 
 MAX_RESULT_BYTES = 2 * 1024 * 1024
 MAX_PORTFOLIO_RESULT_BYTES = 20 * 1024 * 1024
@@ -36,6 +37,8 @@ def install(app, root, *, store):
             raise ValueError("use the dedicated research runner")
         if body["action"] == "raw-replay-audit" and isinstance(body["value"], dict) and "archives" in body["value"]:
             raise ValueError("raw archive directory selection requires the research CLI")
+        if request.headers.get("Prefer", "").lower() == "respond-async":
+            return await submit(request, body)
         inspection = body["action"] in ("list", "job-interrupt")
         if not inspection and lock.locked():
             return web.json_response({"error": "research action is already running"}, status=409)
@@ -69,3 +72,4 @@ def install(app, root, *, store):
         return web.Response(text="".join(chunks), content_type="application/json")
 
     app.router.add_post("/api/research/action", action)
+    submit = install_jobs(app, root, store=store)

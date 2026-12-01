@@ -12,15 +12,16 @@ from pathlib import Path
 from statistics import mean, stdev
 
 from ...adapters.candle_reader import (
-    candle_instrument,
     load_keyed_candles,
     lot_rules_by_date,
     open_readonly_market_db,
+    opening_candle_volumes,
     readonly_snapshot,
 )
 from ...domain.execution_schedule import execute_daily_schedule, resolve_bar_prices
-from ...domain.model import parse_ts
+from ...domain.model import iso, parse_ts
 from ...domain.multi_asset_research import BASE_13_SYMBOLS
+from ...domain.opening_price_gap import OpeningPriceGap
 from ...domain.portfolio_diagnostics import portfolio_metrics
 from ...domain.portfolio_policy import (
     build_frozen_slow_targets,
@@ -38,13 +39,13 @@ from ...domain.promoted_strategies import (
 from ...domain.quant_v3_gates import (
     assert_irr_tmn_denomination_sane,
     bayesian_fractional_kelly_size,
-    compute_deflated_sharpe_ratio,
     compute_leave_k_out_fragility,
     compute_ofi_toxicity,
     consensus_kalman_fx_rate,
     decompose_dual_factor_fx_return,
     pre_trade_implementation_shortfall_gate,
 )
+from ..governance.records import EXPLORATORY_UNQUALIFIED
 from .portfolio_engine import HistoricalPortfolioLedger
 
 
@@ -179,11 +180,13 @@ def _simulate_reference_arm(
     fill_limits=None,
     hourly=None,
     slots=(0, 6, 12, 18),
+    ledger_factory=None,
+    opening_price_gap: OpeningPriceGap | None = None,
 ) -> dict:
     enforce_spot_only_strategy(arm_name, leverage=1.0, short_allowed=False)
     by_start = {s: {b.ts_start: b for b in panel_1d.get(s, [])} for s in BASE_13_SYMBOLS}
     by_avail = {s: {b.ts_avail: b for b in panel_1d.get(s, [])} for s in BASE_13_SYMBOLS}
-    ledger = HistoricalPortfolioLedger(
+    ledger = (ledger_factory or HistoricalPortfolioLedger)(
         starting_cash,
         fee_rate=Decimal(str(policy.leg_fee_rate)),
         fee_in_received_asset=True,
@@ -212,6 +215,9 @@ def _simulate_reference_arm(
         if enable_v3_gates:
             denom_rejects += _filter_bar_denomination(ef, prev_snapshot, tradable)
         ep = {s: Decimal(str(p)) for s, p in ef.items()}
+        if opening_price_gap is not None and opening_price_gap.applies(ts):
+            ep = opening_price_gap.prices(ep)
+            ef = {symbol: float(price) for symbol, price in ep.items()}
         nav_now = float(ledger.mark_nav(ep))
         peak_nav = max(peak_nav, nav_now)
         drawdown = max(0.0, (peak_nav - nav_now) / max(1e-9, peak_nav))
@@ -270,7 +276,6 @@ def _simulate_reference_arm(
         prev_nav = nav_after
 
     metrics = portfolio_metrics(nav_by_date, starting_nav=float(starting_cash))
-    daily_sr = (mean(daily_rets) / stdev(daily_rets)) if len(daily_rets) >= 3 and stdev(daily_rets) > 1e-12 else 0.0
     out = {
         "arm": arm_name,
         "ending_nav": metrics["ending_nav"],
@@ -280,7 +285,8 @@ def _simulate_reference_arm(
         "fills": len(ledger.fills),
         "fees_usdt": round(float(ledger.total_fees_quote_equiv), 2),
         "days": len(nav_by_date),
-        "deflated_sharpe_ratio": compute_deflated_sharpe_ratio(daily_sr, len(daily_rets), n_trials=18),
+        "deflated_sharpe_ratio": None,
+        "multiplicity_status": EXPLORATORY_UNQUALIFIED,
         "leave_k_out": compute_leave_k_out_fragility([r * 10_000.0 for r in daily_rets], max_k=3),
     }
     if hourly is not None:
@@ -298,26 +304,21 @@ def _simulate_reference_arm(
     return out
 
 
-def run_reference_portfolio_arm(panel, slow_targets, timestamps, policy, starting_cash, *, daily=False, fill_limits=None, hourly=None, slots=(0, 6, 12, 18), pilot_constraints=None):
+def run_reference_portfolio_arm(panel, slow_targets, timestamps, policy, starting_cash, *, daily=False, fill_limits=None, hourly=None, slots=(0, 6, 12, 18), pilot_constraints=None, ledger_factory=None, opening_price_gap=None):
     propose = build_target_provider(panel, timestamps, policy)
     return _simulate_reference_arm(
         panel, slow_targets, timestamps, arm_name="REFERENCE_SPOT_V1", enforce_holdings_caps=True,
         policy=policy, starting_cash=starting_cash,
         target_provider=propose, include_nav=daily, pilot_constraints=pilot_constraints, fill_limits=fill_limits, hourly=hourly, slots=slots,
+        ledger_factory=ledger_factory, opening_price_gap=opening_price_gap,
     )
 
 
-def _load_opening_capacity(con, as_of):
+def _load_opening_capacity(con, as_of, *, knowledge_as_of=None):
     """Ex-post fill capacity only. Keep realized hourly volume outside target formation."""
     limits = {}
     for symbol in BASE_13_SYMBOLS:
-        inst = candle_instrument(con, symbol)
-        if inst is None:
-            continue
-        rows = con.execute(
-            "SELECT t, v FROM venue_candles WHERE instrument_id=? AND resolution='1h' AND substr(t,12,8)='00:00:00'",
-            inst,
-        )
+        rows = opening_candle_volumes(con, symbol, knowledge_as_of=knowledge_as_of)
         for timestamp, volume in rows:
             ts = parse_ts(timestamp)
             if as_of is not None and ts + timedelta(hours=1) > as_of:
@@ -326,6 +327,69 @@ def _load_opening_capacity(con, as_of):
             if qty.is_finite() and qty >= 0:
                 limits.setdefault(ts, {})[symbol] = qty / 10
     return limits
+
+
+def _reference_input_history(con, as_of, *, pilot_policy, opening_capacity, retry_challenger, venue_quanta_audit):
+    knowledge_as_of = as_of if venue_quanta_audit else None
+    venue_history = None
+    if venue_quanta_audit:
+        from .reference_v2 import rules_history
+
+        venue_history = rules_history(con, BASE_13_SYMBOLS)
+    hourly = None
+    if retry_challenger:
+        hourly = {s: {b.ts_start: b for b in load_keyed_candles(con, s, "1h", limit=100000, as_of=as_of)}
+                  for s in BASE_13_SYMBOLS}
+    rule_history = lot_rules_by_date(con, BASE_13_SYMBOLS) if pilot_policy else {}
+    limits = _load_opening_capacity(con, as_of, knowledge_as_of=knowledge_as_of) if opening_capacity else None
+    panel = {s: load_keyed_candles(con, s, "1d", as_of=as_of, knowledge_as_of=knowledge_as_of) for s in BASE_13_SYMBOLS}
+    return panel, hourly, rule_history, limits, venue_history
+
+
+def _pilot_reference_comparison(panel, targets, timestamps, policy, starting_cash, *, pilot_policy, limits, rule_history):
+    symbols = pilot_policy["symbols"]
+    ceiling = Decimal(str(pilot_policy["max_order_quote"]))
+    if not isinstance(symbols, list) or not all(isinstance(symbol, str) for symbol in symbols):
+        raise ValueError("invalid pilot symbols")
+    if pilot_policy.get("quote_asset") != "USDT" or not ceiling.is_finite() or ceiling <= 0:
+        raise ValueError("invalid USDT pilot order limit")
+    if limits is None:
+        raise ValueError("pilot comparison requires opening capacity")
+    pilot_limits = {}
+    for symbol in set(symbols).intersection(panel):
+        for bar in panel[symbol]:
+            capacity = limits.get(bar.ts_start, {}).get(symbol)
+            if capacity and bar.open > 0:
+                pilot_limits.setdefault(bar.ts_start, {})[symbol] = min(capacity, ceiling / Decimal(str(bar.open)))
+    return {
+        "scope": "HISTORICAL_SYMBOL_TICKET_AND_POINT_IN_TIME_LOTS", "funded_authority": False,
+        "symbols": symbols, "max_order_quote": str(ceiling),
+        "result": run_reference_portfolio_arm(
+            panel, targets, timestamps, policy, starting_cash, fill_limits=pilot_limits,
+            pilot_constraints=(pilot_policy, rule_history),
+        ),
+    }
+
+
+def _include_venue_reference(venue_quanta_audit, schedule):
+    from .reference_target_inputs import ReferenceTargetInputs
+    from .reference_target_schedule import ReferenceTargetSchedule
+
+    if schedule is not None and not isinstance(schedule, (ReferenceTargetSchedule, ReferenceTargetInputs)):
+        raise ValueError("a typed reference target schedule or research and market inputs are required")
+    return venue_quanta_audit or schedule is not None
+
+
+def _attach_normalized_reference(extra, args, *, schedule, history, limits, as_of):
+    if schedule is None:
+        return
+    from .reference_v2 import run_reference_v2
+
+    replay = run_reference_v2(run_reference_portfolio_arm, *args, history=history, fill_limits=limits,
+                              target_schedule=schedule)
+    if as_of is not None:
+        replay["input_knowledge_cutoff"] = iso(as_of)
+    extra["normalized_target_replay"] = replay
 
 
 def run_promoted_reference_portfolio(
@@ -340,19 +404,32 @@ def run_promoted_reference_portfolio(
     opening_capacity: bool = True,
     retry_challenger: bool = False,
     pilot_policy: dict | None = None,
+    ledger_audit: bool = False,
+    venue_quanta_audit: bool = False,
+    opening_liquidity_bps: int | None = None,
+    opening_price_gap: OpeningPriceGap | None = None,
+    normalized_target_schedule=None,
 ) -> dict:
     """Evaluate the promoted Slow S1+S5 Reference Portfolio plus matched Cash & 40%-Slow controls."""
+    venue_quanta_audit = _include_venue_reference(venue_quanta_audit, normalized_target_schedule)
+    if venue_quanta_audit and not opening_capacity:
+        raise ValueError("venue-quanta audit requires archived opening participation")
+    if opening_liquidity_bps is not None:
+        from .reference_scenarios import validate_opening_liquidity_bps
+
+        validate_opening_liquidity_bps(opening_liquidity_bps)
+    if opening_price_gap is not None and not isinstance(opening_price_gap, OpeningPriceGap):
+        raise ValueError("opening price gap requires a typed scenario")
+    if (opening_price_gap is not None or opening_liquidity_bps is not None) and not venue_quanta_audit:
+        raise ValueError("opening scenarios require a venue-quanta reference audit")
     policy = policy or SlowCorePolicy()
     con = open_readonly_market_db(db_path)
     try:
         with readonly_snapshot(con):
-            hourly = None
-            if retry_challenger:
-                hourly = {s: {b.ts_start: b for b in load_keyed_candles(con, s, "1h", limit=100000, as_of=as_of)}
-                          for s in BASE_13_SYMBOLS}
-            rule_history = lot_rules_by_date(con,BASE_13_SYMBOLS) if pilot_policy else {}
-            limits = _load_opening_capacity(con, as_of) if opening_capacity else None
-            panel_1d = {s: load_keyed_candles(con, s, "1d", as_of=as_of) for s in BASE_13_SYMBOLS}
+            panel_1d, hourly, rule_history, limits, venue_history = _reference_input_history(
+                con, as_of, pilot_policy=pilot_policy, opening_capacity=opening_capacity,
+                retry_challenger=retry_challenger, venue_quanta_audit=venue_quanta_audit,
+            )
     finally:
         con.close()
 
@@ -370,6 +447,8 @@ def run_promoted_reference_portfolio(
         win_ts = [t for t in all_ts if t >= cutoff]
     else:
         win_ts = all_ts
+    if opening_price_gap is not None and opening_price_gap.at not in win_ts:
+        raise ValueError("opening price gap must start at a decision in the selected window")
 
     ref_band = _simulate_reference_arm(
         panel_1d, slow_targets, win_ts,
@@ -403,6 +482,31 @@ def run_promoted_reference_portfolio(
         "days": len(win_ts),
     }
     extra = {"paper_engine": run_reference_portfolio_arm(panel_1d, slow_targets, win_ts, policy, starting_cash, fill_limits=limits)}
+    if ledger_audit:
+        from .reference_audit import run_paired_reference_audit
+
+        extra["ledger_audit"] = run_paired_reference_audit(
+            run_reference_portfolio_arm, panel_1d, slow_targets, win_ts, policy, starting_cash, fill_limits=limits,
+        )
+    if venue_history is not None:
+        from .reference_v2 import run_reference_v2
+
+        extra["venue_quanta_audit"] = run_reference_v2(
+            run_reference_portfolio_arm, panel_1d, slow_targets, win_ts, policy, starting_cash,
+            history=venue_history, fill_limits=limits,
+        )
+        if as_of is not None:
+            extra["venue_quanta_audit"]["input_knowledge_cutoff"] = iso(as_of)
+        _attach_normalized_reference(extra, (panel_1d, slow_targets, win_ts, policy, starting_cash),
+                                     schedule=normalized_target_schedule, history=venue_history, limits=limits, as_of=as_of)
+        if opening_liquidity_bps is not None or opening_price_gap is not None:
+            from .reference_scenarios import run_opening_scenario
+
+            extra["liquidity_scenario"] = run_opening_scenario(
+                run_reference_portfolio_arm, (panel_1d, slow_targets, win_ts, policy, starting_cash),
+                baseline=extra["venue_quanta_audit"], history=venue_history, fill_limits=limits,
+                opening_liquidity_bps=opening_liquidity_bps, opening_price_gap=opening_price_gap,
+            )
     if opening_capacity:
         states = [limits.get(t, {}).get(s) for t in win_ts for s in BASE_13_SYMBOLS]
         extra["paper_engine"]["opening_hour_archive"] = {
@@ -412,25 +516,10 @@ def run_promoted_reference_portfolio(
         extra["paper_engine"]["fill_model"] = "FIRST_HOUR_10PCT_REPORTED_VOLUME"
         extra["paper_engine"]["unrestricted_control"] = run_reference_portfolio_arm(panel_1d, slow_targets, win_ts, policy, starting_cash)
     if pilot_policy is not None:
-        symbols = pilot_policy["symbols"]
-        ceiling = Decimal(str(pilot_policy["max_order_quote"]))
-        if not isinstance(symbols, list) or not all(isinstance(s, str) for s in symbols):
-            raise ValueError("invalid pilot symbols")
-        if pilot_policy.get("quote_asset") != "USDT" or not ceiling.is_finite() or ceiling <= 0:
-            raise ValueError("invalid USDT pilot order limit")
-        if limits is None:
-            raise ValueError("pilot comparison requires opening capacity")
-        pilot_limits = {}
-        for symbol in set(symbols).intersection(panel_1d):
-            for bar in panel_1d[symbol]:
-                capacity = limits.get(bar.ts_start, {}).get(symbol)
-                if capacity and bar.open > 0:
-                    pilot_limits.setdefault(bar.ts_start, {})[symbol] = min(capacity, ceiling / Decimal(str(bar.open)))
-        extra["pilot_comparison"] = {
-            "scope": "HISTORICAL_SYMBOL_TICKET_AND_POINT_IN_TIME_LOTS", "funded_authority": False,
-            "symbols": symbols, "max_order_quote": str(ceiling),
-            "result": run_reference_portfolio_arm(panel_1d, slow_targets, win_ts, policy, starting_cash, fill_limits=pilot_limits, pilot_constraints=(pilot_policy,rule_history)),
-        }
+        extra["pilot_comparison"] = _pilot_reference_comparison(
+            panel_1d, slow_targets, win_ts, policy, starting_cash,
+            pilot_policy=pilot_policy, limits=limits, rule_history=rule_history,
+        )
     if retry_challenger:
         # Compare only completed daily sessions with their terminal marks.
         cutoff = (as_of or datetime.now(UTC)).date()

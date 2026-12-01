@@ -120,6 +120,13 @@ def build_shrunk_horizon_cov(
     return tuple(tuple(v * holding_horizon_days for v in row) for row in cov_d)
 
 
+def s1_s5_gross_return(signal, horizon_days, *, s1):
+    parts = [value for value in (s1, signal.s5_defensive_gold) if value is not None]
+    raw = sum(parts) / len(parts) if parts else 0.0
+    horizon_vol_bps = signal.yang_zhang_vol * math.sqrt(horizon_days) * 10000.0
+    return forecast_to_expected_return_bps(raw * 20.0, ic_prior=0.08, horizon_vol_bps=horizon_vol_bps) / 10000.0
+
+
 def solve_s1_s5_admm_weights(
     active_syms: tuple[str, ...],
     day_sigs: dict[str, SleeveSignal],
@@ -136,15 +143,11 @@ def solve_s1_s5_admm_weights(
     trade_weight_limits: tuple[float, ...] | None = None,
 ) -> tuple[float, ...]:
     """Solve canonical S1+S5 (DROP_S2) convex ADMM target weights for active symbols."""
-    sqrt_h = math.sqrt(holding_horizon_days)
     mu_gross: list[float] = []
     for sym in active_syms:
         sig = day_sigs[sym]
         s1_v = s1_override[sym] if (s1_override is not None and sym in s1_override) else sig.s1_trend
-        parts = [v for v in (s1_v, sig.s5_defensive_gold) if v is not None]
-        raw = sum(parts) / len(parts) if parts else 0.0
-        vol_h_bps = sig.yang_zhang_vol * sqrt_h * 10000.0
-        mu_gross.append(forecast_to_expected_return_bps(raw * 20.0, ic_prior=0.08, horizon_vol_bps=vol_h_bps) / 10000.0)
+        mu_gross.append(s1_s5_gross_return(sig, holding_horizon_days, s1=s1_v))
     prob = OptimizationProblem(
         symbols=active_syms,
         expected_returns=tuple(mu_gross),

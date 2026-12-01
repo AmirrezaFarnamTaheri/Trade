@@ -18,6 +18,8 @@ gymctl = "gym.cli:main"
 dev = ["pytest>=8", "ruff==0.17.6"]
 # Research-only: model fitting per PRODUCT.md; never imported by the installed app or required by CI.
 research = ["numpy>=2", "scikit-learn>=1.5"]
+# Test-only peer oracles and stateful invariants.
+verification = ["hypothesis>=6.100", "cvxpy>=1.5", "skfolio>=0.5"]
 
 [tool.uv.build-backend]
 module-name = "gym"

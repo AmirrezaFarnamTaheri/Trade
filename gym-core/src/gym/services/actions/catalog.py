@@ -21,10 +21,10 @@ WORKSPACE_ACTIONS = (
     "execution-choice-preview", "adaptive-twap-preview", "postfill-check",
     "shadow-drift-screen", "feed-divergence-screen", "feed-divergence-lock",
     "fairprice-observe", "fairprice-read", "prospective-register",
-    "prospective-status", "prospective-evaluate", "experiment-scorecard",
+    "prospective-status", "prospective-evaluate", "prospective-assess-multiplicity", "experiment-scorecard",
     "fractional-sizing", "campaign-status", "universe-manifest",
     "market-products", "robustness", "execution-calibration",
-    "execution-model-calibrate", "walk-forward", "portfolio-replay",
+    "execution-model-calibrate", "walk-forward", "portfolio-replay", "reference-decision-audit",
     "portfolio-read", "portfolio-list", "margin-markets", "margin-preview",
     "margin-replay", "margin-pairs-replay", "combine-oos",
     "strategy-retirement-screen", "unit-convert", "market-breadth",
@@ -43,8 +43,9 @@ LEDGER_ACTIONS = (
 
 MARKET_REPORT_ACTIONS = (
     "candles", "technicals", "spreads", "trade-flow", "diagnostic",
-    "factor-ic-lab", "trend-replay", "verify-release-attestation",
-    "raw-replay-audit", "spot-receipt-replay",
+    "factor-ic-lab", "trend-replay", "verify-release-attestation", "prospective-release-draft", "verify-prospective-release",
+    "raw-replay-audit", "l2-replay-inputs", "l2-depth-replay", "l2-queue-replay", "spot-receipt-replay",
+    "safe-model-score",
 )
 
 CLI_ACTIONS = tuple(dict.fromkeys((
@@ -55,10 +56,16 @@ CLI_ONLY_ACTIONS = {
     "shadow-portfolio-record": "prospective paper journal append",
     "shadow-portfolio-score": "read-only prospective paper account score",
     "raw-replay-audit": "read-only archived frame comparison for a bounded receipt interval",
+    "l2-replay-inputs": "read-only verification of sealed raw book and trade inputs for offline replay",
+    "l2-depth-replay": "offline IOC simulation on a pinned depth dataset",
+    "l2-queue-replay": "offline post-only queue sensitivities on a pinned depth dataset",
+    "safe-model-score": "evaluate a bounded data-only weight manifest and dated observations offline",
     "spot-receipt-replay": "offline spot orders sharing one recorded best level",
     "trend-replay": "bounded offline daily bid/ask and spot lot rules",
     "factor-ic-lab": "bounded offline factor and forward-label JSON",
     "verify-release-attestation": "trusted key and expected release digest are supplied offline",
+    "prospective-release-draft": "prepare the exact local evaluation bundle for a separate custodian to sign",
+    "verify-prospective-release": "supply the custodian key and verify against the local research journals",
     "tick": "scheduler step; the browser uses the dedicated research runner",
     "start": "long-running scheduler process",
     "pause": "browser pauses jobs through /api/research/jobs/{id}/pause",
@@ -75,29 +82,33 @@ CLI_ONLY_ACTIONS = {
 _NON_OBJECT_WORKSPACE = frozenset((
     "portfolio-list", "experiment-list", "experiment-status", "entry-locks",
     "margin-markets", "credit-packages", "prospective-status",
-    "prospective-evaluate", "arm-policy-read",
+    "prospective-evaluate", "prospective-assess-multiplicity", "arm-policy-read",
 ))
 
 OBJECT_ACTIONS = frozenset((
     "register", "shadow-open", "shadow-close", "schedule", "review",
     "claim-check", "final-register", "observe-import", "screen", "derived",
     "diagnostic", "candles", "factor-ic-lab", "verify-release-attestation",
-    "trend-replay", "raw-replay-audit", "spot-receipt-replay",
+    "prospective-release-draft", "verify-prospective-release",
+    "trend-replay", "raw-replay-audit", "l2-replay-inputs", "l2-depth-replay", "l2-queue-replay", "spot-receipt-replay",
+    "safe-model-score",
     *OPERATOR_ACTIONS,
     *(a for a in WORKSPACE_ACTIONS if a not in _NON_OBJECT_WORKSPACE),
 ))
 
 HEAVY_ACTIONS = frozenset((
+    "l2-replay-inputs", "l2-depth-replay", "l2-queue-replay",
     "premium-research", "lead-lag-research", "twap-preview", "stop-preview",
     "credit-packages", "credit-replay", "execution-choice-preview",
     "adaptive-twap-preview", "postfill-check", "shadow-drift-screen",
-    "prospective-evaluate", "experiment-scorecard", "fractional-sizing",
+    "prospective-evaluate", "prospective-assess-multiplicity", "experiment-scorecard", "fractional-sizing",
+    "prospective-release-draft", "verify-prospective-release",
     "campaign-status", "tick", "job-catch-up", "experiment-run",
     "walk-forward", "execution-calibration", "robustness", "strategy-audit",
     "return-bootstrap", "replay-checkpoint", "replay-resume", "final-run",
     "comparison", "validation", "margin-markets", "margin-preview",
     "margin-replay", "margin-pairs-replay", "combine-oos",
-    "strategy-retirement-screen", "portfolio-replay",
+    "strategy-retirement-screen", "portfolio-replay", "reference-decision-audit",
     "execution-model-calibrate",
 ))
 

@@ -8,32 +8,46 @@ import random
 import sqlite3
 import time
 from collections import Counter, deque
+from contextlib import aclosing, asynccontextmanager, closing, contextmanager
+from dataclasses import replace
 from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 import aiohttp
 
-from ..adapters import wallex
+from ..adapters import global_feed, wallex
+from ..adapters.positioned_publications import PositionedPublications, PublicationGap
+from ..adapters.public_venue_metadata import (
+    FEE_SCHEDULE,
+    MARKET_RULES,
+    record_public_venue_metadata,
+)
 from ..adapters.store import MarketDB, SegmentWriter, move_raw_days
-from ..domain.bars import qualified
+from ..domain.instruments.public_spot import public_market_rule_projection
 from ..domain.model import (
     BookSide,
     InstrumentId,
     QualityLimits,
     TradeTick,
-    book_top,
     iso,
     levels,
     loads,
     now_utc,
     parse_ts,
 )
-from ..domain.units import UnitWatch, unit_freeze_rule
+from ..domain.units import UnitWatch
+from .bybit_capture import BybitDepthCapture
+from .collector_tick import (
+    PublicationBook,
+    PublicationImage,
+    write_publication_tick,
+    write_queued_observation,
+)
 from .event_log import event
-from .rules import RuleService
+from .nobitex_capture import NobitexCapture
+from .ws_batches import receive_batches
 
-HEARTBEAT_S = 60
 CATALOG_PATH = "/hector/web/v1/markets"
 # The catalogue above carries listing facts but no order limits; those live here (minNotional refused a live
 # order with error 1003 on 2026-11-14). Merged into each stored spec so the simulator enforces them.
@@ -45,9 +59,15 @@ CATALOG_REFRESH_S = 6 * 3600  # each refresh stores a new version of every marke
 CANDLE_BATCH = 10
 RESEED_BATCH = 5
 REST_REQUESTS_PER_SECOND = 4
+BYBIT_REFERENCE_INTERVAL_S = 30
+BYBIT_REFERENCE_MAX_DELAY_S = 300
 MIN_ASSETS = 1
 MAX_ASSETS = 500
 MAX_PENDING_WRITES = 4096
+
+
+def _normalize_bybit_reference(raw, category, received):
+    return global_feed.normalize_bybit_tickers(json.loads(raw), category, received)
 
 
 def _value(m: dict, snake: str, camel: str | None = None):
@@ -161,6 +181,10 @@ class Collector:
         if type(depth_levels) is not int or not 0 <= depth_levels <= 20:
             raise ValueError("depth levels must be 0..20")
         self.db, self.seg, self.demo, self.lim = db, seg, demo, lim
+        self.market_write_lock = asyncio.Lock()
+        self._publication_active = False
+        self._market_epochs = {}
+        self._disconnected_at = {}
         # Maintenance threads open their own read-only connection; this one belongs to the loop thread.
         self.db_path = Path(db.c.execute("PRAGMA database_list").fetchone()[2])
         # Levels per side stored with each quote row for depth-walking replays; 0 keeps rows compact.
@@ -192,6 +216,7 @@ class Collector:
         from .loop_lag import LoopLag
         self.loop_lag = LoopLag()  # How late the event loop wakes, i.e. time spent in synchronous work
         self._pending_writes: deque[tuple] = deque()
+        self._ws_index_transaction = False
         self.status = {"connected": False, "shards": 0, "last_frame": None, "reconnects": 0, "fatal": None,
                        "errors": deque(maxlen=20), "shard_stats": {}, "archived": None, "integrity": None,
                        "write_queue_depth": 0, "write_queue_max_depth": 0, "write_busy_deferrals": 0}
@@ -228,11 +253,13 @@ class Collector:
     # --- ingestion (shared by live, REST seeding and demo) ---
     def _try_db_write_or_queue(self, op: tuple, fn) -> bool:
         """Execute a loop-thread SQLite write non-blockingly; queue in FIFO order on SQLITE_BUSY."""
-        if self._pending_writes:
+        if self._pending_writes or self._publication_active:
             self._enqueue_write(op)
             return False
-        timeout = self.db.c.execute("PRAGMA busy_timeout").fetchone()[0]
-        self.db.c.execute("PRAGMA busy_timeout=0")
+        timeout = None
+        if not self._ws_index_transaction:
+            timeout = self.db.c.execute("PRAGMA busy_timeout").fetchone()[0]
+            self.db.c.execute("PRAGMA busy_timeout=0")
         try:
             fn()
             return True
@@ -242,7 +269,8 @@ class Collector:
             self._enqueue_write(op)
             return False
         finally:
-            self.db.c.execute(f"PRAGMA busy_timeout={timeout}")
+            if timeout is not None:
+                self.db.c.execute(f"PRAGMA busy_timeout={timeout}")
 
     def _enqueue_write(self, op: tuple) -> None:
         if len(self._pending_writes) >= MAX_PENDING_WRITES:
@@ -259,21 +287,18 @@ class Collector:
         flushed = 0
         while self._pending_writes:
             op = self._pending_writes[0]
-            if op[0] == "trade":
-                self.db.add_trade(op[1], op[2])
-            elif op[0] == "quality":
-                self.db.add_quality(op[1], op[2], op[3], op[4])
+            write_queued_observation(self.db, op)
             self._pending_writes.popleft()
             flushed += 1
         self.status["write_queue_depth"] = len(self._pending_writes)
         return flushed
 
-    def quality(self, now, symbol, flag, detail=""):
+    def quality(self, now, symbol, flag, detail="", *, window_start=None, window_end=None):
         bounded = detail[:500]
         event("quality", at=iso(now), symbol=symbol, flag=flag, detail=bounded)
         self._try_db_write_or_queue(
-            ("quality", now, symbol, flag, bounded),
-            lambda: self.db.add_quality(now, symbol, flag, bounded),
+            ("quality", now, symbol, flag, bounded, window_start, window_end),
+            lambda: self.db.add_quality(now, symbol, flag, bounded, window_start=window_start, window_end=window_end),
         )
         if flag == "SOURCE_ERROR":
             self.status["errors"].appendleft(f"{iso(now)} {symbol or ''} {detail}"[:300])
@@ -283,33 +308,139 @@ class Collector:
         if raw.strip() == "{}":
             return  # server ping
         ref = self.seg.write("ws", raw, now)
-        for line in raw.split("\n"):
+        self._apply_frame(raw, now, now, ref)
+
+    def _apply_frame(self, raw, received, now, ref, *, epoch=None, accepted_after=-1, positions=None):
+        for index, line in enumerate(raw.split("\n")):
             if not line.strip() or line.strip() == "{}":
                 continue
+            channel = None
             try:
                 m = loads(line)
+                if not isinstance(m, dict):
+                    raise ValueError("websocket message must be a JSON object")
                 if "error" in m:
                     self.quality(now, None, "SOURCE_ERROR", "ws command error " + json.dumps(m["error"], default=str))
                     continue
+                if index <= accepted_after:
+                    continue
+                if positions is not None:
+                    positions.acknowledge(m, received)
                 push = m.get("push") or {}
-                p = wallex.parse_channel(push.get("channel", ""))
+                if not isinstance(push, dict) or not isinstance(push.get("channel", ""), str):
+                    raise ValueError("invalid WebSocket push envelope")
+                channel = push.get("channel", "")
+                p = wallex.parse_channel(channel)
                 if not p or p[1] not in self.books or "pub" not in push:
                     continue
-                data = push["pub"].get("data", {})
+                if epoch is not None and self._market_epochs.get(p[1]) != epoch:
+                    continue
+                publication = push["pub"]
+                if positions is not None and not positions.accept(channel, publication, received):
+                    continue
+                if not isinstance(publication, dict):
+                    raise ValueError("invalid WebSocket publication envelope")
+                data = publication.get("data", {})
                 if p[0] == "depth":
-                    self.on_depth(p[1], p[2], levels(data["message"] if isinstance(data, dict) else data), now, ref)
+                    self.on_depth(p[1], p[2], levels(data["message"] if isinstance(data, dict) else data),
+                                  now, ref, received=received, epoch=epoch)
                 else:
-                    self.on_trade(p[1], data, now, ref)
+                    if not isinstance(data, dict):
+                        raise ValueError("trade publication data must be an object")
+                    self.on_trade(p[1], data, now, ref, received=received, epoch=epoch)
             except (ValueError, KeyError, TypeError, ArithmeticError) as e:
+                if positions is not None and channel is not None:
+                    positions.reject_payload(channel, received)
                 self.quality(now, None, "SOURCE_ERROR", f"unparseable frame: {type(e).__name__}: {e}")
 
-    def on_depth(self, sym, side, lv, now, ref):
-        self.books[sym][side] = BookSide(lv, now)  # each message is a full side snapshot: replace
+    def on_depth(self, sym, side, lv, now, ref, *, received=None, epoch=None):
+        at = received or now
+        previous = self.books[sym][side]
+        if previous is not None and previous.ts > at:
+            return
+        self.books[sym][side] = BookSide(lv, at, ts_recv=at, connection_epoch=epoch)
         self.depth_ref[sym] = ref
         self.side_refs[sym, side] = ref
 
-    def on_trade(self, sym, d, now, ref):
-        self._record_trade(TradeTick.wallex(sym, d, now), ref)
+    def on_trade(self, sym, d, now, ref, *, received=None, epoch=None):
+        trade = TradeTick.wallex(sym, d, now)
+        if epoch is not None or received is not None and received != now:
+            trade = replace(trade, ts_recv=received or now, connection_epoch=epoch)
+        self._record_trade(trade, ref)
+
+    async def _archive_frames(self, frames):
+        async with self.market_write_lock:
+            return await self.seg.write_batch_async(frames)
+
+    async def _archive_one(self, source, raw, received):
+        (ref,) = await self._archive_frames(((source, raw, received),))
+        return ref
+
+    async def _publish_ws_frames(self, frames, *, epoch=None, accepted_after=-1, positions=None):
+        if not frames:
+            return True
+        ingress = {"connection_epoch": epoch, "accepted_after_line": accepted_after}
+        async with self.market_write_lock:
+            refs = await self.seg.write_batch_async(("ws", raw, at, ingress) for raw, at in frames)
+            while not self._has_ingestion_headroom():
+                await self._publish_locked(now_utc())
+                if not self._has_ingestion_headroom():
+                    await asyncio.sleep(.025)
+            return self._index_frames(frames, refs, epoch, accepted_after, positions)
+
+    def _index_frames(self, frames, refs, epoch, accepted_after, positions):
+        available = now_utc()
+        with self._index_ws_batch():
+            for (raw, received), ref in zip(frames, refs, strict=True):
+                try:
+                    self._apply_frame(raw, received, max(received, available), ref,
+                                      epoch=epoch, accepted_after=accepted_after, positions=positions)
+                except PublicationGap as error:
+                    end = max(available, frames[-1][1], received)
+                    affected = [symbol for symbol, current in self._market_epochs.items() if current == epoch]
+                    for symbol in affected:
+                        self.quality(end, symbol, "GAP", f"WebSocket sequence gap at {ref}: {error}",
+                                     window_start=min(error.start, received), window_end=end)
+                    self._stop_epoch(epoch, affected, end)
+                    return False
+        return True
+
+    @contextmanager
+    def _index_ws_batch(self):
+        conn = self.db.c
+        timeout = conn.execute("PRAGMA busy_timeout").fetchone()[0]
+        conn.execute("PRAGMA busy_timeout=0")
+        conn.execute("SAVEPOINT ws_index_batch")
+        self._ws_index_transaction = True
+        try:
+            yield
+            conn.execute("RELEASE ws_index_batch")
+        except BaseException:
+            conn.execute("ROLLBACK TO ws_index_batch")
+            conn.execute("RELEASE ws_index_batch")
+            raise
+        finally:
+            self._ws_index_transaction = False
+            conn.execute(f"PRAGMA busy_timeout={timeout}")
+
+    async def _stream_ws(self, ws, messages, stats, *, epoch=None, positions=None):
+        async with aclosing(receive_batches(messages)) as batches:
+            async for batch in batches:
+                frames = []
+                terminal = False
+                for msg, received in batch:
+                    if msg.type == aiohttp.WSMsgType.TEXT:
+                        if "{}" in msg.data.split("\n"):
+                            await ws.send_str("{}")
+                        stats["last_frame"] = self.status["last_frame"] = received
+                        if msg.data.strip() != "{}":
+                            frames.append((msg.data, received))
+                    elif msg.type == aiohttp.WSMsgType.ERROR:
+                        terminal = True
+                        break
+                contiguous = await self._publish_ws_frames(frames, epoch=epoch, positions=positions)
+                if terminal or not contiguous:
+                    return
 
     def _record_trade(self, t: TradeTick, ref: str):
         # Identical prints stay: the official API has no trade id in /v1/trades or SYMBOL@trade (checked 2026-11-08).
@@ -319,12 +450,13 @@ class Collector:
         if sym not in self.last_trade_ts or t.ts_event > self.last_trade_ts[sym]:
             self.last_trade_ts[sym] = t.ts_event
 
-    def _seed_trades(self, symbol, rows, now, ref, previous):
+    def _seed_trades(self, symbol, rows, now, ref, previous, *, received_at=None, epoch=None):
         ticks = sorted((TradeTick.wallex(symbol, row, now) for row in reversed(rows)), key=lambda t: t.ts_event)
         if not ticks:
             return
         if previous and ticks[0].ts_event > previous:
-            self.quality(now, symbol, "GAP", f"REST trades do not cover {iso(previous)} to {iso(ticks[0].ts_event)}")
+            self.quality(now, symbol, "GAP", f"REST trades do not cover {iso(previous)} to {iso(ticks[0].ts_event)}",
+                         window_start=previous, window_end=max(ticks[0].ts_event, now))
         first = ticks[0].ts_event
         existing = self.db.c.execute(
             "SELECT ts_event, price, qty, aggressor FROM trades WHERE instrument_id=? AND ts_event BETWEEN ? AND ?",
@@ -344,79 +476,72 @@ class Collector:
             if overlap[key]:
                 overlap[key] -= 1
             else:
+                if received_at is not None:
+                    tick = replace(tick, ts_recv=received_at, connection_epoch=epoch)
                 self._record_trade(tick, ref)
 
     def tick(self, now: datetime):
-        previous = self.db.c.execute("SELECT through FROM collector_publication WHERE singleton=1").fetchone()
-        if previous and parse_ts(previous[0]) > now:
-            # The wall clock stepped back. Publishing now would rewrite already-published history,
-            # so pause publication (keep collecting raw frames) until the clock passes the watermark.
-            if not self.status.get("clock_paused"):
-                self.status["clock_paused"] = True
-                self.quality(now, None, "CLOCK_REGRESSION", f"publication paused until {previous[0]}")
-            return
-        self.status["clock_paused"] = False
-        old_tops, old_written, old_units = self.tops.copy(), self.written.copy(), copy.deepcopy(self.units)
-        old_pending = deque(self._pending_writes)
-        self.db.c.execute("SAVEPOINT collector_tick")
-        try:
-            self.flush_pending_writes()
-            if self.status.get("publication_delayed_since"):
-                self.quality(now, None, "GAP", f"SQLite writer delayed publication since {self.status['publication_delayed_since']}")
-            self._publish_tick(now)
-            self.db.c.execute("INSERT OR REPLACE INTO collector_publication VALUES(1,?)", (iso(now),))
-            self.db.c.execute("RELEASE collector_tick")
-        except BaseException:
-            self.db.c.execute("ROLLBACK TO collector_tick")
-            self.db.c.execute("RELEASE collector_tick")
-            self.tops, self.written, self.units = old_tops, old_written, old_units
-            self._pending_writes = old_pending
+        if self._publication_active:
+            raise RuntimeError("a collector publication is already running")
+        self._accept_publication(now, write_publication_tick(self.db, self._publication_image(now)))
+
+    def _publication_image(self, now):
+        books = tuple(PublicationBook(
+            self.insts[sym], sides["bid"], sides["ask"], self.depth_ref.get(sym),
+            (self.side_refs.get((sym, "bid")), self.side_refs.get((sym, "ask"))),
+            self.tops.get(sym), self.written.get(sym),
+        ) for sym, sides in self.books.items())
+        return PublicationImage(now, books, tuple(self._pending_writes), copy.deepcopy(self.units), self.lim,
+                                self.depth_levels, self.status.get("publication_delayed_since"),
+                                bool(self.status.get("clock_paused")))
+
+    def _accept_publication(self, now, result):
+        self.status["clock_paused"] = result.clock_paused
+        if not result.clock_paused:
+            self.tops, self.written, self.units = result.tops, result.written, result.units
+            for _ in range(result.flushed):
+                self._pending_writes.popleft()
             self.status["write_queue_depth"] = len(self._pending_writes)
-            raise
-        self.status.pop("publication_delayed_since", None)
+            self.status.pop("publication_delayed_since", None)
+        for symbol, flag, detail in result.quality:
+            event("quality", at=iso(now), symbol=symbol, flag=flag, detail=detail)
 
-    def _try_publication_tick(self, now: datetime):
-        # Give the socket loop its turn when another connection already owns the writer lock.
-        timeout = self.db.c.execute("PRAGMA busy_timeout").fetchone()[0]
-        self.db.c.execute("PRAGMA busy_timeout=0")
+    def _write_publication(self, image):
+        db = MarketDB(self.db_path, publication_writer=True)
+        with closing(db.c):
+            return write_publication_tick(db, image)
+
+    async def publish_tick(self, now: datetime | None = None):
+        """Publish a coherent tick without running its database transaction on the event loop."""
+        async with self.market_write_lock:
+            await self._publish_locked(now if now is not None else now_utc())
+
+    async def _publish_locked(self, at):
+        image = self._publication_image(at)
+        self._publication_active = True
         try:
-            self.tick(now)
-        except sqlite3.OperationalError as error:
-            if getattr(error, "sqlite_errorcode", 0) & 0xFF != sqlite3.SQLITE_BUSY:
-                raise
-            self.status.setdefault("publication_delayed_since", iso(now))
+            await self._drain_publication(image)
         finally:
-            self.db.c.execute(f"PRAGMA busy_timeout={timeout}")
+            self._publication_active = False
 
-    def _publish_tick(self, now: datetime):
-        for sym, b in self.books.items():
-            top = book_top(sym, b["bid"], b["ask"], now, self.lim)
-            prev = self.tops.get(sym)
-            for f in top.flags - (prev.flags if prev else frozenset()):
-                self.quality(now, sym, f, f"bid={top.bid} ask={top.ask} spread_bps={top.spread_bps}")
-            self.tops[sym] = top
-            last = self.written.get(sym)
-            if not last or last[0] != top.key() or (now - last[1]).total_seconds() >= HEARTBEAT_S:
-                self.db.add_book_top(top, self.depth_ref.get(sym), self.depth_text(b),
-                                     side_refs=(self.side_refs.get((sym, "bid")), self.side_refs.get((sym, "ask"))))
-                self.written[sym] = (top.key(), now)
-        self.watch_units(now)
-
-    def depth_text(self, sides) -> str | None:
-        if not self.depth_levels or not sides["bid"] or not sides["ask"]:
-            return None
-        bids = sorted(sides["bid"].levels, key=lambda level: -level[0])[:self.depth_levels]
-        asks = sorted(sides["ask"].levels, key=lambda level: level[0])[:self.depth_levels]
-        return json.dumps([[[str(p), str(q)] for p, q in bids], [[str(p), str(q)] for p, q in asks]], separators=(",", ":"))
-
-    def watch_units(self, now: datetime):
-        """A ×10^k jump in every IRT price at once freezes new IRT entries. Stored rows stay as observed."""
-        mids = {(self.insts[s].base, self.insts[s].quote): (t.bid + t.ask) / 2
-                for s, t in self.tops.items() if qualified(t)}
-        event = self.units.observe(mids)
-        if event:
-            self.quality(now, None, "UNIT_DISCONTINUITY", json.dumps(event))
-            RuleService(self.db).put(unit_freeze_rule(event, now), now, "add", actor="collector")
+    async def _drain_publication(self, image):
+        operation = asyncio.create_task(asyncio.to_thread(self._write_publication, image))
+        cancelled = False
+        while True:
+            try:
+                self._accept_publication(image.at, await asyncio.shield(operation))
+                break
+            except asyncio.CancelledError:
+                if operation.cancelled():
+                    raise
+                cancelled = True
+            except sqlite3.OperationalError as error:
+                if getattr(error, "sqlite_errorcode", 0) & 0xFF != sqlite3.SQLITE_BUSY:
+                    raise
+                self.status.setdefault("publication_delayed_since", iso(image.at))
+                break
+        if cancelled:
+            raise asyncio.CancelledError
 
     # --- live Wallex ---
     async def rest_text(self, session, path: str, **params) -> str:
@@ -474,7 +599,7 @@ class Collector:
         try:
             raw = await self.rest_text(session, CATALOG_PATH)
             now = now_utc()
-            self.seg.write("rest:" + CATALOG_PATH, raw, now)
+            await self._archive_one("rest:" + CATALOG_PATH, raw, now)
             rows = loads(raw)["result"]["markets"]
             if not isinstance(rows, list):
                 raise ValueError("catalog markets is not a list")
@@ -521,14 +646,34 @@ class Collector:
         try:
             raw = await self.rest_text(session, RULES_PATH)
             received_at = now_utc()
-            self.seg.write("rest:" + RULES_PATH, raw, received_at)
+            ref = await self._archive_one("rest:" + RULES_PATH, raw, received_at)
+            symbols = loads(raw)["result"]["symbols"]
             parsed = {s.upper(): {k: m[k] for k in RULE_KEYS if m.get(k) not in (None, "")}
-                      for s, m in loads(raw)["result"]["symbols"].items() if isinstance(m, dict)}
+                      for s, m in symbols.items() if isinstance(m, dict)}
+            await self._capture_public_metadata(MARKET_RULES, received_at, ref, raw,
+                                                lambda: public_market_rule_projection(symbols))
             self.rules_received_at = received_at
             return parsed
         except (TimeoutError, aiohttp.ClientError, ValueError, KeyError, TypeError, AttributeError) as e:
             self.quality(now_utc(), None, "SOURCE_ERROR", f"trade rules: {type(e).__name__}: {e}")
             return {}
+
+    async def _capture_public_metadata(self, kind, received_at, raw_ref, raw, project):
+        try:
+            body = project()
+            async with self.market_write_lock:
+                conn = self.db.c
+                timeout = conn.execute("PRAGMA busy_timeout").fetchone()[0]
+                conn.execute("PRAGMA busy_timeout=0")
+                try:
+                    record_public_venue_metadata(
+                        conn, "wallex", kind, received_at=received_at, known_from=max(received_at, now_utc()),
+                        raw_ref=raw_ref, raw=raw, body=body,
+                    )
+                finally:
+                    conn.execute(f"PRAGMA busy_timeout={timeout}")
+        except (sqlite3.Error, ValueError, TypeError, ArithmeticError) as error:
+            self.quality(now_utc(), None, "SOURCE_ERROR", f"metadata {kind}: {type(error).__name__}: {error}")
 
     def _with_rules(self, symbol, row, rules):
         found = rules.get(symbol)
@@ -560,9 +705,14 @@ class Collector:
         try:
             raw = await self.rest_text(session, STRUCTURED_FEE_PATH)
             received_at = now_utc()
-            self.seg.write("rest:" + STRUCTURED_FEE_PATH, raw, received_at)
-            vintage = parse_structured_fee(loads(raw), fetched_at=received_at)
-        except (TimeoutError, aiohttp.ClientError, ValueError, KeyError, TypeError, AttributeError) as e:
+            ref = await self._archive_one("rest:" + STRUCTURED_FEE_PATH, raw, received_at)
+            payload = loads(raw)
+            await self._capture_public_metadata(
+                FEE_SCHEDULE, received_at, ref, raw,
+                lambda: parse_structured_fee(payload, fetched_at=received_at, named_levels_only=True),
+            )
+            vintage = parse_structured_fee(payload, fetched_at=received_at)
+        except (TimeoutError, aiohttp.ClientError, ValueError, KeyError, TypeError, AttributeError, ArithmeticError) as e:
             self.quality(now_utc(), None, "SOURCE_ERROR", f"structured fees: {type(e).__name__}: {e}")
             return None
         try:
@@ -579,14 +729,15 @@ class Collector:
         try:
             raw = await self.rest_text(session, CATALOG_PATH)
             now = now_utc()
-            self.seg.write("rest:" + CATALOG_PATH, raw, now)
+            await self._archive_one("rest:" + CATALOG_PATH, raw, now)
             catalog = {m["symbol"].upper(): m for m in loads(raw)["result"]["markets"]
                        if isinstance(m, dict) and isinstance(m.get("symbol"), str) and m["symbol"].strip()}
         except (TimeoutError, aiohttp.ClientError, ValueError, KeyError, TypeError) as e:
             self.quality(now_utc(), None, "SOURCE_ERROR", f"catalog refresh: {type(e).__name__}: {e}")
             return
         rules = await self.trade_rules(session)
-        self._store_catalog(catalog, max(now, now_utc()), True, rules)
+        async with self.market_write_lock:
+            self._store_catalog(catalog, max(now, now_utc()), True, rules)
         await self.structured_fees(session)
         self.catalog, self.catalog_received_at, self.catalog_source = catalog, now, "PUBLIC_REST"
 
@@ -596,55 +747,112 @@ class Collector:
             if s in self.seeding:
                 continue
             self.seeding.add(s)
+            epoch = self._market_epochs.get(s)
             now = now_utc()
             try:
                 raw = await self.rest_text(session, "/v1/depth", symbol=s)
                 now = now_utc()
-                ref = self.seg.write(f"rest:/v1/depth?symbol={s}", raw, now)
+                ref = await self._archive_one(f"rest:/v1/depth?symbol={s}", raw, now)
+                if epoch != self._market_epochs.get(s):
+                    continue
                 res = loads(raw)["result"]
-                self.on_depth(s, "bid", levels(res["bid"]), now, ref)
-                self.on_depth(s, "ask", levels(res["ask"]), now, ref)
+                now_available = max(now, now_utc())
+                self.on_depth(s, "bid", levels(res["bid"]), now_available, ref, received=now, epoch=epoch)
+                self.on_depth(s, "ask", levels(res["ask"]), now_available, ref, received=now, epoch=epoch)
                 if trades:
                     prev = self.last_trade_ts.get(s)
                     raw = await self.rest_text(session, "/v1/trades", symbol=s)
                     now = now_utc()
-                    ref = self.seg.write(f"rest:/v1/trades?symbol={s}", raw, now)
+                    ref = await self._archive_one(f"rest:/v1/trades?symbol={s}", raw, now)
+                    if epoch != self._market_epochs.get(s):
+                        continue
                     rows = loads(raw)["result"]["latestTrades"]
-                    self._seed_trades(s, rows, now, ref, prev)
+                    self._seed_trades(s, rows, max(now, now_utc()), ref, prev, received_at=now, epoch=epoch)
             except (TimeoutError, aiohttp.ClientError, ValueError, KeyError, TypeError, ArithmeticError) as e:
                 self.quality(now, s, "SOURCE_ERROR", f"REST seed: {type(e).__name__}: {e}")
             finally:
                 self.seeding.discard(s)
 
+    def _new_epoch(self, shard, at):
+        db = MarketDB(self.db_path)
+        try:
+            return db.allocate_connection_epoch(shard, at)
+        finally:
+            db.c.close()
+
+    def _clear_book(self, symbol):
+        self.books[symbol] = {"bid": None, "ask": None}
+        self.depth_ref.pop(symbol, None)
+        self.side_refs.pop((symbol, "bid"), None)
+        self.side_refs.pop((symbol, "ask"), None)
+        self.tops.pop(symbol, None)
+        self.written.pop(symbol, None)
+
+    def _start_epoch(self, epoch, symbols, at):
+        for symbol in symbols:
+            self._clear_book(symbol)
+            self._market_epochs[symbol] = epoch
+            previous = self._disconnected_at.pop(symbol, None)
+            if previous is not None:
+                self.quality(at, symbol, "GAP", "WebSocket disconnected until subscription resumed",
+                             window_start=min(previous, at), window_end=at)
+
+    def _stop_epoch(self, epoch, symbols, at):
+        for symbol in symbols:
+            if self._market_epochs.get(symbol) == epoch:
+                del self._market_epochs[symbol]
+                self._clear_book(symbol)
+                self._disconnected_at[symbol] = at
+                self.quality(at, symbol, "GAP", "WebSocket disconnected")
+
+    @staticmethod
+    def _connect_ack(raw):
+        for index, line in enumerate(raw.split("\n")):
+            try:
+                reply = loads(line)
+            except ValueError:
+                continue
+            if (isinstance(reply, dict) and reply.get("id") == 1
+                    and isinstance(reply.get("connect"), dict) and "error" not in reply):
+                return index
+        return None
+
     async def _ws_once(self, session, symbols: list[str], shard: int) -> int | None:
         async with session.ws_connect(wallex.WS, heartbeat=None, receive_timeout=60, max_msg_size=wallex.MAX_BODY) as ws:
-            connect, *subscriptions = wallex.connect_cmds(wallex.channels(symbols))
+            channels = wallex.channels(symbols)
+            connect, *subscriptions = wallex.connect_cmds(channels)
             await ws.send_str(connect)
             stats = self.status["shard_stats"].setdefault(shard, {"markets": len(symbols), "reconnects": 0, "last_frame": None})
             seed = None
+            epoch = None
             try:
-                async for msg in ws:  # 60 s of total silence (pings come every 25 s) raises TimeoutError
+                messages = aiter(ws)
+                async for msg in messages:  # 60 s of total silence (pings come every 25 s) raises TimeoutError
                     if msg.type == aiohttp.WSMsgType.TEXT:
                         if "{}" in msg.data.split("\n"):
                             await ws.send_str("{}")  # pong within 8 s or the server closes with 3012
-                        stats["last_frame"] = now_utc()
-                        self.handle_frame(msg.data, stats["last_frame"])
-                        if seed is None:
-                            for line in msg.data.split("\n"):
-                                try:
-                                    reply = loads(line)
-                                except ValueError:
-                                    continue  # handle_frame already records malformed input.
-                                if (isinstance(reply, dict) and reply.get("id") == 1
-                                        and isinstance(reply.get("connect"), dict) and "error" not in reply):
-                                    for cmd in subscriptions:
-                                        await ws.send_str(cmd)
-                                    self.connected_shards.add(shard)
-                                    stats["connected_at"] = now_utc()
-                                    self.status["connected"] = True
-                                    self.status["shards"] = len(self.connected_shards)
-                                    seed = asyncio.create_task(self.seed(session, symbols))
-                                    break
+                        stats["last_frame"] = self.status["last_frame"] = now_utc()
+                        if msg.data.strip() == "{}":
+                            continue
+                        received = stats["last_frame"]
+                        ack = self._connect_ack(msg.data)
+                        if ack is None:
+                            await self._publish_ws_frames([(msg.data, received)], accepted_after=msg.data.count("\n"))
+                            continue
+                        epoch = await asyncio.to_thread(self._new_epoch, shard, received)
+                        async with self.market_write_lock:
+                            self._start_epoch(epoch, symbols, received)
+                        await self._publish_ws_frames([(msg.data, received)], epoch=epoch, accepted_after=ack)
+                        for cmd in subscriptions:
+                            await ws.send_str(cmd)
+                        self.connected_shards.add(shard)
+                        stats.update(connected_at=received, connection_epoch=epoch)
+                        self.status["connected"] = True
+                        self.status["shards"] = len(self.connected_shards)
+                        seed = asyncio.create_task(self.seed(session, symbols))
+                        await asyncio.sleep(0)
+                        await self._stream_ws(ws, messages, stats, epoch=epoch, positions=PositionedPublications(channels))
+                        break
                     elif msg.type == aiohttp.WSMsgType.ERROR:
                         break
                 return ws.close_code
@@ -652,6 +860,9 @@ class Collector:
                 self.connected_shards.discard(shard)
                 self.status["connected"] = bool(self.connected_shards)
                 self.status["shards"] = len(self.connected_shards)
+                if epoch is not None:
+                    async with self.market_write_lock:
+                        self._stop_epoch(epoch, symbols, now_utc())
                 if seed is not None:
                     if not seed.done():
                         seed.cancel()
@@ -677,20 +888,53 @@ class Collector:
 
     async def fetch_candles(self, session, symbol: str, resolution: str, start: datetime, end: datetime) -> int:
         """Venue candles for the trade-bar cross-check; raw responses go to the segment like every other source."""
-        now = now_utc()
         try:
             raw = await self.rest_text(session, "/v1/udf/history", symbol=symbol, resolution=wallex.UDF_RESOLUTIONS[resolution],
                                       **{"from": int(start.timestamp()), "to": int(end.timestamp())})
-            self.seg.write("rest:/v1/udf/history", raw, now)
+            received = now_utc()
+            await self._archive_one("rest:/v1/udf/history", raw, received)
             candles = wallex.parse_udf(raw)
         except (TimeoutError, aiohttp.ClientError, ValueError) as e:
-            self.quality(now, symbol, "SOURCE_ERROR", f"udf history: {type(e).__name__}: {e}")
+            self.quality(now_utc(), symbol, "SOURCE_ERROR", f"udf history: {type(e).__name__}: {e}")
             self.candle_errors += 1
             return 0
-        self.db.upsert_candles(symbol, resolution, candles, now)
+        async with self.market_write_lock:
+            self.db.upsert_candles(symbol, resolution, candles, max(received, now_utc()))
         return len(candles)
 
     async def _housekeeping(self):
+        async with self.publication_checkpoints():
+            await self._publication_loop()
+
+    @asynccontextmanager
+    async def publication_checkpoints(self, *, interval=2.0):
+        """Keep SQLite checkpoint I/O away from the connection publishing market updates."""
+        previous, = self.db.c.execute("PRAGMA wal_autocheckpoint").fetchone()
+        self.db.c.execute("PRAGMA wal_autocheckpoint=0")
+        stop = asyncio.Event()
+        checkpointing = asyncio.create_task(self._checkpoint_loop(stop, interval))
+        try:
+            yield
+        finally:
+            stop.set()
+            try:
+                await checkpointing
+            finally:
+                self.db.c.execute(f"PRAGMA wal_autocheckpoint={previous}")
+
+    async def _checkpoint_loop(self, stop, interval):
+        while not stop.is_set():
+            try:
+                await asyncio.wait_for(stop.wait(), interval)
+            except TimeoutError:
+                await self._maintain(self._checkpoint_market_wal)
+
+    def _checkpoint_market_wal(self):
+        uri = self.db_path.resolve().as_uri() + "?mode=rw"
+        with closing(sqlite3.connect(uri, uri=True, isolation_level=None, timeout=0)) as db:
+            db.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchone()
+
+    async def _publication_loop(self):
         last_daily, last_quality, background = None, 0.0, set()
 
         def later(job, *args):
@@ -701,8 +945,8 @@ class Collector:
 
         while True:
             await asyncio.sleep(2)
+            await self.publish_tick()
             now = now_utc()
-            self._try_publication_tick(now)
             if background:
                 continue
             if time.monotonic() - last_quality > 600:
@@ -756,7 +1000,11 @@ class Collector:
         folder, keep = self.archive
         before = (now - timedelta(days=keep)).strftime("%Y%m%d")
         try:
-            moved = move_raw_days(self.seg.root, folder, before)
+            db = MarketDB(self.db_path, readonly=True)
+            try:
+                moved = move_raw_days(self.seg.root, folder, before, db=db)
+            finally:
+                db.c.close()
             self.status["archived"] = {"at": iso(now), "days": moved, "to": str(folder)}
             event("archive", days=moved, to=str(folder))
         except (OSError, ValueError) as e:
@@ -788,12 +1036,55 @@ class Collector:
                     await self.fetch_candles(session, sym, "1min", now - timedelta(hours=2), now)
 
     async def run(self):
+        await self._maintain(self.recover_owned_raw, now_utc())
         if self.demo:
             async with asyncio.TaskGroup() as tasks:
                 tasks.create_task(self._housekeeping())
                 tasks.create_task(self.loop_lag.run())
                 tasks.create_task(self._demo())
             return
+        async with (
+            aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=8), trust_env=False) as reference_session,
+            asyncio.TaskGroup() as tasks,
+        ):
+            tasks.create_task(self._housekeeping())
+            tasks.create_task(self.loop_lag.run())
+            tasks.create_task(self._run_wallex())
+            tasks.create_task(NobitexCapture(self).run(reference_session))
+            for category in global_feed.BYBIT_MARKETS:
+                tasks.create_task(self._run_bybit_reference(reference_session, category))
+                tasks.create_task(BybitDepthCapture(self, category).run(reference_session))
+
+    async def _run_bybit_reference(self, session, category):
+        delay = BYBIT_REFERENCE_INTERVAL_S
+        while True:
+            try:
+                await self._collect_bybit_reference(session, category)
+            except (aiohttp.ClientError, OSError, ValueError, KeyError, TypeError, ArithmeticError, sqlite3.Error) as error:
+                self.quality(now_utc(), None, "SOURCE_ERROR", f"bybit {category}: {type(error).__name__}: {error}")
+                await asyncio.sleep(delay)
+                delay = min(delay * 2, BYBIT_REFERENCE_MAX_DELAY_S)
+            else:
+                delay = BYBIT_REFERENCE_INTERVAL_S
+                await asyncio.sleep(delay)
+
+    async def _collect_bybit_reference(self, session, category):
+        raw = await global_feed.bybit_ticker_text(session, category)
+        received = now_utc()
+        ref = await self._archive_one(f"rest:bybit:/v5/market/tickers:{category}", raw, received)
+        observations = await asyncio.to_thread(_normalize_bybit_reference, raw, category, received)
+        if not observations:
+            raise ValueError("no usable reference ticker fields")
+        self._commit_public_observation(("bybit_reference", observations, ref, received))
+
+    def _commit_public_observation(self, operation):
+        self._try_db_write_or_queue(operation, lambda: write_queued_observation(self.db, operation))
+
+    def _has_ingestion_headroom(self):
+        """Reserve the bulk of the shared write queue for primary ingestion."""
+        return len(self._pending_writes) < max(1, MAX_PENDING_WRITES // 4)
+
+    async def _run_wallex(self):
         async with wallex.public_session() as session:
             backoff = 2
             while True:
@@ -808,11 +1099,21 @@ class Collector:
             batch_size = wallex.MAX_CHANNELS // 3
             shards = [symbols[i:i + batch_size] for i in range(0, len(symbols), batch_size)]
             async with asyncio.TaskGroup() as tasks:
-                tasks.create_task(self._housekeeping())
-                tasks.create_task(self.loop_lag.run())
                 tasks.create_task(self._refresh_rest(session))
                 for i, batch in enumerate(shards):
                     tasks.create_task(self._ws_loop(session, batch, i + 1))
+
+    def recover_owned_raw(self, now):
+        """Recover an interrupted archive only after acquiring its released writer lock."""
+        from ..adapters.store import recover_segments
+
+        db = MarketDB(self.db_path)
+        try:
+            rows = recover_segments(db, self.seg.root, now, apply=True, owned_only=True)
+        finally:
+            db.c.close()
+        if rows:
+            event("raw_startup_recovery", segments=len(rows), records=sum(row["records"] for row in rows))
 
     # --- demo: synthetic Wallex-shaped frames through the same ingestion path ---
     def demo_frames(self, rng: random.Random, st: dict, now: datetime):
@@ -845,8 +1146,9 @@ class Collector:
         rng, st = random.Random(7), {}
         self.status["connected"] = True
         while True:
-            for _, f in list(self.demo_frames(rng, st, now_utc())):
-                self.handle_frame(f, now_utc())
+            async with self.market_write_lock:
+                for _, f in list(self.demo_frames(rng, st, now_utc())):
+                    self.handle_frame(f, now_utc())
             await asyncio.sleep(1)
 
     def demo_history(self, start: datetime, end: datetime, closed, step: timedelta = timedelta(seconds=10)):

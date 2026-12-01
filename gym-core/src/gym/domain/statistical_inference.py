@@ -10,6 +10,37 @@ from statistics import fmean
 from .strategy import digest
 
 
+def stationary_block_indices(rng, population, length, mean_block_length):
+    """Draw one circular stationary bootstrap path with a geometric block length."""
+    index = rng.randrange(population)
+    restart = 1 / mean_block_length
+    indices = []
+    for _ in range(length):
+        indices.append(index)
+        index = rng.randrange(population) if rng.random() < restart else (index + 1) % population
+    return tuple(indices)
+
+
+def bartlett_hac_mean(returns: list[float], lags: int) -> dict:
+    """Newey–West long-run variance and its implied standard error of the sample mean."""
+    size = len(returns)
+    if (type(lags) is not int or not 0 <= lags < size or size < 2
+            or any(not math.isfinite(value) for value in returns)):
+        raise ValueError("HAC requires a finite sample and a valid lag count")
+    mean = fmean(returns)
+    deviations = [value - mean for value in returns]
+    covariance_zero = math.fsum(value**2 for value in deviations) / size
+    weighted = (
+        2 * (1 - lag / (lags + 1)) * math.fsum(
+            deviations[index] * deviations[index - lag] for index in range(lag, size)
+        ) / size
+        for lag in range(1, lags + 1)
+    )
+    variance = max(0.0, math.fsum((covariance_zero, *weighted)))
+    return {"mean": mean, "long_run_variance": variance, "mean_standard_error": math.sqrt(variance / size),
+            "lags": lags, "observations": size}
+
+
 def paired_baseline_uplift(
     strategy_by_date: dict[str, float],
     benchmark_by_date: dict[str, float],
@@ -86,10 +117,7 @@ def hansen_spa(
     rng = Random(seed)
     boot_means = []
     for _ in range(simulations):
-        idx, indices = rng.randrange(n), []
-        for _ in range(n):
-            indices.append(idx)
-            idx = rng.randrange(n) if rng.random() < 1 / block else (idx + 1) % n
+        indices = stationary_block_indices(rng, n, n, block)
         gather = itemgetter(*indices)
         boot_means.append([fmean(gather(a)) for a in arrays])
     omega = []

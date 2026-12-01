@@ -21,12 +21,13 @@ class PaperDataUnavailable(ValueError):
 
 def run(portal: DataPortal, rules_for, strategy, symbol: str, t0: datetime, t1: datetime, resolution: str,
         cash: Decimal, cost: CostModel, subscriptions=(), reference_symbol=None, auxiliary_symbols=(),
-        digest_cache: dict | None = None) -> dict:
+        digest_cache: dict | None = None, *, warmup_until: datetime | None = None) -> dict:
     """`digest_cache` lets a caller that replays the same quote slice many times (the sweep) hash it once."""
     from .session import PaperSession
 
     tops = portal.tops(symbol, t0, t1)
     session = PaperSession(portal, rules_for, strategy, symbol, t0, resolution, cash, cost, subscriptions, reference_symbol, auxiliary_symbols)
+    session.warmup_until = warmup_until
     for top in tops:
         session.feed(top)
     session.finish(t1)

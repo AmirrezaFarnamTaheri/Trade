@@ -1,0 +1,1 @@
+"""Durable unprivileged state adapters."""

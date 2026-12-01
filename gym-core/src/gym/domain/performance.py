@@ -162,7 +162,7 @@ def _ledger(orders, base, quote, booked):
                                        "opened_at": iso(lots[0][2]) if lots else None}}
 
 
-def _moments(returns: list[float]) -> tuple[float, float, float, float]:
+def return_moments(returns: list[float]) -> tuple[float, float, float, float]:
     """Mean, sample standard deviation, skewness and (non-excess) kurtosis."""
     n = len(returns)
     mu = fmean(returns)
@@ -175,6 +175,10 @@ def _moments(returns: list[float]) -> tuple[float, float, float, float]:
     skew = sum(d ** 3 for d in deviations) / n / m2 ** 1.5
     kurt = sum(d ** 4 for d in deviations) / n / m2 ** 2
     return mu, sd, skew, kurt
+
+
+# Historical research scripts import the original name.
+_moments = return_moments
 
 
 def probabilistic_sharpe(sharpe: float, observations: int, skew: float, kurtosis: float, benchmark: float = 0.0) -> float | None:
@@ -367,13 +371,13 @@ def lo_annualized_sharpe(returns: list[float], periods_per_year: float, max_lags
     """Autocorrelation-adjusted Sharpe; lag truncation is disclosed in enhanced reports."""
     if len(returns) < 3:
         return None
-    mu, sd, _, _ = _moments(returns)
+    mu, sd, _, _ = return_moments(returns)
     factor, _ = _lo_factor(returns, periods_per_year, max_lags)
     return mu / sd * periods_per_year / math.sqrt(factor) if sd and factor else None
 
 
 def _sharpe_block(returns: list[float], periods_per_year: float | None, *, enhanced: bool = False) -> dict:
-    mu, sd, skew, kurt = _moments(returns)
+    mu, sd, skew, kurt = return_moments(returns)
     downside = math.sqrt(sum(min(r, 0.0) ** 2 for r in returns) / len(returns))
     sharpe = mu / sd if sd else None
     scale = math.sqrt(periods_per_year) if periods_per_year else None
