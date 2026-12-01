@@ -1,0 +1,22 @@
+[
+  {
+    "file": "External Reviewers\\review1_tradinggym_technical_due_diligence.txt",
+    "bytes": 182257,
+    "sha256": "98f850e6b1d9ea5908e2d712af1b48906953d7ad2b1b3a4b319de1eef12e40ee"
+  },
+  {
+    "file": "External Reviewers\\review2_tradinggym_technical_due_diligence_part_1.html",
+    "bytes": 523360,
+    "sha256": "84c23abc5bb31f4cddbe076ed4fe8f6d07d996b0e39a8a3581363e9c1794e3b0"
+  },
+  {
+    "file": "External Reviewers\\review2_tradinggym_technical_due_diligence_part_2.html",
+    "bytes": 58602,
+    "sha256": "dbf4977583b1d6d1ebc416f098c0283498e72ca9f573b7b1248314be6463fa90"
+  },
+  {
+    "file": "External Reviewers\\review2_tradinggym_technical_due_diligence_part_3.txt",
+    "bytes": 10106,
+    "sha256": "d33917cadd39b66c3b45d8ee44c0dde94360fff37989ebbce1bcd7d46b2d88b7"
+  }
+]

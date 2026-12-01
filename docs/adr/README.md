@@ -10,5 +10,6 @@
 | [0006](0006-arming-and-fail-closed-custody.md) | Arm record, kill rules, fail-closed custody | Wired and locally fault tested; installed service disarmed |
 | [0007](0007-wiring-the-funded-path-behind-an-arm-button.md) | Native funded path behind elevated owner approval | Source complete; publication and qualification pending |
 | [0008](0008-balance-observation-ordering.md) | Native balance receipt ordering | Accepted and implemented in source; no venue-sequence claim |
+| [0009](0009-margin-account-and-liability-ledger.md) | Spot-only admission and future margin liabilities | Spot-only gate active; margin extension deferred |
 
 A Proposed ADR changes money-path code and needs automated contract/security checks before delivery.

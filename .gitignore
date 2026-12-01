@@ -18,5 +18,10 @@ graphify-out/
 .superpowers/
 .clawness/
 .harnesskit/
+.gemini-tasks/
+.agents/
+tmp/
+.coverage
 pyrightconfig.json
 trade_source_bundle.txt
+/تعهدی

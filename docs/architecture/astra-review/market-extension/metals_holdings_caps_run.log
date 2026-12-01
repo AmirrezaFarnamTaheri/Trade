@@ -1,0 +1,2 @@
+C:\Program Files\Python311\Lib\site-packages\numpy\lib\_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a

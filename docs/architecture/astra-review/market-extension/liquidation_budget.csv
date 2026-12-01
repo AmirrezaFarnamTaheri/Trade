@@ -1,0 +1,9 @@
+capital,fee,arm,ret,dd,fills
+100000,16,name_budget,-0.14,2.0,484
+100000,16,equal_gross,0.04,0.8,780
+100000,40,name_budget,-1.32,2.97,452
+100000,40,equal_gross,0.07,0.93,703
+1000,16,name_budget,6.0,9.88,253
+1000,16,equal_gross,5.85,6.08,600
+1000,40,name_budget,-0.01,10.75,216
+1000,40,equal_gross,3.23,6.78,521

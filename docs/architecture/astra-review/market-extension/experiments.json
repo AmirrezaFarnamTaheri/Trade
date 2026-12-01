@@ -1,0 +1,3527 @@
+{
+  "commit": "ea90c98eaf80e341ee2515786700e0e5d6f2842f",
+  "generated_utc": "2026-11-28T07:38:41.198337+00:00",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "experiments": [
+    {
+      "name": "Final paper engine holding periods",
+      "period": "2022-01-01..2026-11-24",
+      "universe": "BASE_13",
+      "execution": "exact rolling calendar endpoints at 16/40/65 bp per side",
+      "controls": "earlier period and matched v3 paths",
+      "scripts": [
+        {
+          "path": "final_returns.py",
+          "bytes": 1894,
+          "sha256": "f77cf84b8634bd2a2c604aa5e3f0cc657793837ad42aec54bbec22cb2c54381c"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "final_horizons.csv",
+          "bytes": 3320,
+          "sha256": "013ab1224e49a7712f1f587b7bb9c1c2de90cad0d296445820c8efb592aa4dba",
+          "fields": [
+            "period",
+            "horizon",
+            "fee_bp",
+            "n",
+            "median",
+            "p10",
+            "p90",
+            "worst",
+            "best",
+            "positive"
+          ],
+          "rows": 24
+        },
+        {
+          "path": "final_paths.csv",
+          "bytes": 221809,
+          "sha256": "c8bb0e0b66041834086ff58fe97dffd5699134aa93d094c02f85ccbfb18c9530",
+          "fields": [
+            "period",
+            "fee_bp",
+            "date",
+            "nav"
+          ],
+          "rows": 5361
+        },
+        {
+          "path": "final_replays.csv",
+          "bytes": 3056,
+          "sha256": "151643c4d18bbda7d3893e6447b4fa48d46dd792bd6462de4f3b0abda7905dcb",
+          "fields": [
+            "period",
+            "start",
+            "end",
+            "fee_bp",
+            "arm",
+            "ending_nav",
+            "ret_pct",
+            "ann_sharpe",
+            "max_dd_pct",
+            "fills",
+            "fees_usdt",
+            "days",
+            "deflated_sharpe_ratio",
+            "leave_k_out"
+          ],
+          "rows": 6
+        }
+      ]
+    },
+    {
+      "name": "Rare pattern precision across clocks",
+      "period": "2024..2026-11-24",
+      "universe": "monthly liquid USDT",
+      "execution": "1/2/4/12/24h candle clocks with cost and latency stress",
+      "controls": "chronological selection and weekly precision",
+      "scripts": [
+        {
+          "path": "rare_precision.py",
+          "bytes": 5045,
+          "sha256": "bace99a677c3b25fdc1f2c2b1209278d57039e989401457b4598031498c8912b"
+        },
+        {
+          "path": "rare_wick_slots.py",
+          "bytes": 915,
+          "sha256": "e5eae3fa8fcbfd17112f793ab688fcfe392f7016586459c9a54a4f11f6a2bbf3"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "rare_precision_clocks.csv",
+          "bytes": 1634,
+          "sha256": "b96554d10bcd378997f35943dafce1b58b87e571602f9f44637269229704499a",
+          "fields": [
+            "period_early",
+            "hours",
+            "rule",
+            "hold_bars",
+            "lag",
+            "fee",
+            "events_early",
+            "missing_early",
+            "event_hit_early",
+            "direction_hit_early",
+            "weeks_early",
+            "hit_early",
+            "lower_early",
+            "mean_bp_early",
+            "delete_two_bp_early",
+            "period_later",
+            "events_later",
+            "missing_later",
+            "event_hit_later",
+            "direction_hit_later",
+            "weeks_later",
+            "hit_later",
+            "lower_later",
+            "mean_bp_later",
+            "delete_two_bp_later"
+          ],
+          "rows": 5
+        },
+        {
+          "path": "rare_precision_events.csv.gz",
+          "bytes": 7834406,
+          "sha256": "269b81d36c15a47d8ab6158c003da91b737195030c4e793631f66f47935dc1a6",
+          "fields": [
+            "ts",
+            "symbol",
+            "hours",
+            "rule",
+            "hold_bars",
+            "lag",
+            "gross",
+            "end",
+            "period",
+            "week"
+          ],
+          "rows": 559306
+        },
+        {
+          "path": "rare_precision_holdout.csv",
+          "bytes": 1626,
+          "sha256": "3afb896c46e1087409ee45e92093bb3e92b3ddae80d06d85ea649b512a5bc85b",
+          "fields": [
+            "period_early",
+            "hours",
+            "rule",
+            "hold_bars",
+            "lag",
+            "fee",
+            "events_early",
+            "missing_early",
+            "event_hit_early",
+            "direction_hit_early",
+            "weeks_early",
+            "hit_early",
+            "lower_early",
+            "mean_bp_early",
+            "delete_two_bp_early",
+            "period_later",
+            "events_later",
+            "missing_later",
+            "event_hit_later",
+            "direction_hit_later",
+            "weeks_later",
+            "hit_later",
+            "lower_later",
+            "mean_bp_later",
+            "delete_two_bp_later"
+          ],
+          "rows": 5
+        },
+        {
+          "path": "rare_precision_trials.csv",
+          "bytes": 290780,
+          "sha256": "cacd2c4a644d7df37bffbe04f3b82468c69d06e3c5349a6c0bb350b3056a6731",
+          "fields": [
+            "period",
+            "hours",
+            "rule",
+            "hold_bars",
+            "lag",
+            "fee",
+            "events",
+            "missing",
+            "event_hit",
+            "direction_hit",
+            "weeks",
+            "hit",
+            "lower",
+            "mean_bp",
+            "delete_two_bp"
+          ],
+          "rows": 1908
+        },
+        {
+          "path": "rare_wick_slots.csv",
+          "bytes": 2358,
+          "sha256": "82b765b3b20aee0845acf97a2820dcfdae15b6cbaf57753d3542108bf750d060",
+          "fields": [
+            "period",
+            "omitted",
+            "attempts",
+            "observed",
+            "hit",
+            "mean_pct"
+          ],
+          "rows": 39
+        }
+      ]
+    },
+    {
+      "name": "Rare quote patterns",
+      "period": "November 2026 tape",
+      "universe": "archived Wallex flow panel",
+      "execution": "1/5-minute bid-ask markouts with missing quote counts",
+      "controls": "early vs late dates and midpoint diagnostic",
+      "scripts": [
+        {
+          "path": "final_micro.py",
+          "bytes": 1781,
+          "sha256": "7488734c14d4ab1721e6f3390817958f6522be2a852d4bfe6d601eb5db2a96ec"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "final_micro_events.csv",
+          "bytes": 199972,
+          "sha256": "08f3c6835f37998b25e8c93443f04bdf2d5e9081ad2dc6055f01ffe667ce7524",
+          "fields": [
+            "h",
+            "symbol",
+            "rule",
+            "time",
+            "day",
+            "outcome",
+            "mid_bp",
+            "net_bp",
+            "capacity"
+          ],
+          "rows": 2235
+        },
+        {
+          "path": "final_micro_trials.csv",
+          "bytes": 1782,
+          "sha256": "609ef7e5092ce9e231a668710301504a872b5d6e9c44892062b9320a0b4eb2d8",
+          "fields": [
+            "h",
+            "rule",
+            "period",
+            "attempts",
+            "observed",
+            "days",
+            "mid_hit",
+            "net_hit",
+            "mean_net_bp",
+            "sized100"
+          ],
+          "rows": 24
+        }
+      ]
+    },
+    {
+      "name": "V3 optimizer factorial and metals",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "BASE_13 and PAXG",
+      "execution": "four friction settings at three fees on 26 paths",
+      "controls": "incumbent and combined",
+      "scripts": [
+        {
+          "path": "v3_cycle.py",
+          "bytes": 8536,
+          "sha256": "6ac366a9024124b25954afcfae15b4d0027785f52e81865b6ced94cdf04821cd"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v3_episodes.csv",
+          "bytes": 2120,
+          "sha256": "4fe7de784d38c39e66ca84b22e46dc1d1f6648d8e692295293bc152be7a933c7",
+          "fields": [
+            "symbol",
+            "start",
+            "end",
+            "state",
+            "net",
+            "prior_bad_fraction",
+            "amihud",
+            "raw_target",
+            "illiquid"
+          ],
+          "rows": 19
+        },
+        {
+          "path": "v3_paths.csv",
+          "bytes": 433750,
+          "sha256": "3ed9254420bfd6f3e876a8290a4db4cb1f7df319269f837ec9e35e0be2f30bc6",
+          "fields": [
+            "date",
+            "arm",
+            "fee",
+            "mult",
+            "band",
+            "nav"
+          ],
+          "rows": 8192
+        },
+        {
+          "path": "v3_replays.csv",
+          "bytes": 65719,
+          "sha256": "61fb44b6bb4f11c5084133614f2aef877a3e2e3a4ca796b963b2f67609e8b78e",
+          "fields": [
+            "window",
+            "arm",
+            "fee",
+            "l1_multiplier",
+            "band",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "suppressed",
+            "peak_metals",
+            "peak_issuer",
+            "input_digest"
+          ],
+          "rows": 416
+        }
+      ]
+    },
+    {
+      "name": "V3 quality and monthly selection",
+      "period": "same 26 paths",
+      "universe": "14 fixed instruments and rotating top 25 plus metals",
+      "execution": "three admission rules; horizon-amortized fixed band",
+      "controls": "unfiltered dual and incumbent combined",
+      "scripts": [
+        {
+          "path": "v3_cycle.py",
+          "bytes": 8536,
+          "sha256": "6ac366a9024124b25954afcfae15b4d0027785f52e81865b6ced94cdf04821cd"
+        },
+        {
+          "path": "v3_markets.py",
+          "bytes": 6972,
+          "sha256": "75ac4fd6d77729c1a5b477a19d549be3b69ebcae056f277a37873280a5c18c4e"
+        },
+        {
+          "path": "v3_contrasts.py",
+          "bytes": 1521,
+          "sha256": "e3cd3dbce12edf26ffcbad0fd65e6d782eb61a821c8e0b3e5e0e06c5580a5742"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v3_extension.csv",
+          "bytes": 42050,
+          "sha256": "0edbec265b7377a0b03a03def0b5d5a3b96d0f564d4a0448dc2b52772726b778",
+          "fields": [
+            "window",
+            "arm",
+            "fee",
+            "l1_multiplier",
+            "band",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "suppressed",
+            "peak_metals",
+            "peak_issuer",
+            "input_digest"
+          ],
+          "rows": 261
+        },
+        {
+          "path": "v3_extension_paths.csv",
+          "bytes": 291391,
+          "sha256": "f4526110aea890a105ee63cfce0eab321bbac36c014d579efc402ab391f263e0",
+          "fields": [
+            "date",
+            "arm",
+            "fee",
+            "mult",
+            "band",
+            "nav"
+          ],
+          "rows": 5632
+        },
+        {
+          "path": "v3_members.csv",
+          "bytes": 31047,
+          "sha256": "0f682c2977d8dd6c089d3c7971776f09ef5d6cfde8a4890e3d48e419e9aa4593",
+          "fields": [
+            "month",
+            "symbol",
+            "rank",
+            "median_dollar_volume"
+          ],
+          "rows": 873
+        },
+        {
+          "path": "v3_week_deletion.csv",
+          "bytes": 1606,
+          "sha256": "fd4b4754528828257c3328a9691639013d24c6b4f153b00b5cd6fedc5bc2bf56",
+          "fields": [
+            "arm",
+            "fee",
+            "mult",
+            "band",
+            "weeks",
+            "delete_two",
+            "relative"
+          ],
+          "rows": 27
+        },
+        {
+          "path": "v3_window_contrasts.csv",
+          "bytes": 1552,
+          "sha256": "ef0e5e9ce858ba37ec7217b00ddc54da5f7ceba5a71cf6c0104912626417eb4e",
+          "fields": [
+            "arm",
+            "fee",
+            "mult",
+            "band",
+            "n",
+            "net_wins",
+            "dd_wins",
+            "median_delta",
+            "median_dd_delta"
+          ],
+          "rows": 26
+        }
+      ]
+    },
+    {
+      "name": "V3 delayed execution",
+      "period": "512 daily decisions",
+      "universe": "BASE_13",
+      "execution": "12/24h wait and 25/50bp triggers",
+      "controls": "same approved quantities immediate execution",
+      "scripts": [
+        {
+          "path": "v3_cycle.py",
+          "bytes": 8536,
+          "sha256": "6ac366a9024124b25954afcfae15b4d0027785f52e81865b6ced94cdf04821cd"
+        },
+        {
+          "path": "v3_timing.py",
+          "bytes": 2341,
+          "sha256": "3d542e49728e61fe0a9f0ffca69728634830a0e94be8e1ced727bb9a409678c7"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v3_timing_orders.csv",
+          "bytes": 114698,
+          "sha256": "b845974581731d0c26d1d67258100eb7510799ce1c0cf8a885309df7126aefc0",
+          "fields": [
+            "horizon",
+            "threshold_bp",
+            "signal",
+            "symbol",
+            "side",
+            "approved_qty",
+            "filled_qty",
+            "execution",
+            "price",
+            "reason"
+          ],
+          "rows": 900
+        },
+        {
+          "path": "v3_timing_results.csv",
+          "bytes": 341,
+          "sha256": "a9fe1b6a1c43aa5f87ff8db7be701e8a8eae24c8ba5e2dd5f03782a3b249bd2b",
+          "fields": [
+            "horizon",
+            "bp",
+            "approved",
+            "filled_or_partial",
+            "partial_or_unresolved",
+            "net_pct",
+            "shortfall_usdt"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "name": "V3 reversal, compression and calendar",
+      "period": "2024..2026-11-24",
+      "universe": "monthly liquid USDT and local FX",
+      "execution": "1h/4h/1d next open plus 0/1 bar delay; 72h holdings",
+      "controls": "same-date random market; weekly bootstrap and deletion",
+      "scripts": [
+        {
+          "path": "v3_markets.py",
+          "bytes": 6972,
+          "sha256": "75ac4fd6d77729c1a5b477a19d549be3b69ebcae056f277a37873280a5c18c4e"
+        },
+        {
+          "path": "v3_censor.py",
+          "bytes": 683,
+          "sha256": "f705b79625b62a8558a30aef75d4ca5db705b04011d69420b1a6092d50dea08f"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v3_market_digest.json",
+          "bytes": 126,
+          "sha256": "52e116d2e52c1f88874e045c5e7e33d5b223fbeff8eb53d0aa74c195303166fb"
+        },
+        {
+          "path": "v3_sniper_events.csv",
+          "bytes": 590302,
+          "sha256": "26ea5b38cf53d08d2eafb02f4e864dcba40bd133e5ec05dab827f07d10cf9ade",
+          "fields": [
+            "peer",
+            "peer_gross",
+            "h",
+            "symbol",
+            "rule",
+            "signal",
+            "lag",
+            "gross"
+          ],
+          "rows": 6332
+        },
+        {
+          "path": "v3_sniper_funnel.csv",
+          "bytes": 8019,
+          "sha256": "b6ffb9ebf0df874e227cac9798f60e0b9158fb4e3fef4d269a11a663c41fe379",
+          "fields": [
+            "h",
+            "symbol",
+            "rule",
+            "setup",
+            "triggers"
+          ],
+          "rows": 350
+        },
+        {
+          "path": "v3_sniper_summary.csv",
+          "bytes": 3744,
+          "sha256": "735f3dd674f02a1de4f7de6fd7a725647faad4af1e39ade8fe0d0c67598eaf1f",
+          "fields": [
+            "peer_lift_bp",
+            "paired",
+            "h",
+            "rule",
+            "lag",
+            "fee",
+            "n",
+            "unresolved",
+            "weeks",
+            "mean_bp",
+            "delete_two_bp",
+            "lo_bp",
+            "hi_bp"
+          ],
+          "rows": 30
+        },
+        {
+          "path": "v3_sniper_unresolved.csv",
+          "bytes": 1660,
+          "sha256": "cd6ff10ace57cb6c683b4b3199cc0dbe13256ac76cfba2f6d77af9f8c8d53c96",
+          "fields": [
+            "rule",
+            "h",
+            "lag",
+            "fee",
+            "missing",
+            "mean_bp",
+            "delete_two_bp"
+          ],
+          "rows": 30
+        },
+        {
+          "path": "v3_tehran.csv",
+          "bytes": 11565,
+          "sha256": "70c31b69e5dc74088d8085568c939ba977ee9d0274ee2100d9ed78086c4e8d2d",
+          "fields": [
+            "start",
+            "end",
+            "fx",
+            "local_btc",
+            "global_btc"
+          ],
+          "rows": 99
+        },
+        {
+          "path": "v3_weekend_impulses.csv",
+          "bytes": 5336,
+          "sha256": "64f86e87af6f8132c384fe44f34ec0863c70c6ae7367fca401bc38c9d485738f",
+          "fields": [
+            "t",
+            "symbol",
+            "gold",
+            "fx",
+            "local_btc",
+            "next24_btc"
+          ],
+          "rows": 44
+        }
+      ]
+    },
+    {
+      "name": "V3 historical data availability and depth",
+      "period": "monthly 2024..2026-11 and Nov 2026 tape",
+      "universe": "Wallex USDT catalog",
+      "execution": "128 receipts known at selection; 100 USDT sized quotes",
+      "controls": "native vintage and observed L1",
+      "scripts": [
+        {
+          "path": "v3_vintage.py",
+          "bytes": 2127,
+          "sha256": "2f5e99a98eb3283de08dc61c000fa69279e552d44047613373463f41b3777dda"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v3_recent_book.csv",
+          "bytes": 5778,
+          "sha256": "3cf81a91e93b927720316ec0d2f2f3c883ea4aa9bf0c9e382d1e9c602f8f3482",
+          "fields": [
+            "symbol",
+            "rule",
+            "h",
+            "at",
+            "entry_seen",
+            "exit_seen",
+            "sized",
+            "net_bp"
+          ],
+          "rows": 93
+        },
+        {
+          "path": "v3_vintages.csv",
+          "bytes": 234463,
+          "sha256": "0136d628d653bc43000adce700992f11b90f61cdf748f7d87f97f345a090997b",
+          "fields": [
+            "month",
+            "symbol",
+            "selected",
+            "prior_rows",
+            "known_rows"
+          ],
+          "rows": 8190
+        }
+      ]
+    },
+    {
+      "name": "V2 combined and fill-only fee stress",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "BASE_13",
+      "execution": "continuous and 25 funded-paper resets; group caps and gate stress",
+      "controls": "incumbent, component strategies, cash at zero",
+      "scripts": [
+        {
+          "path": "v2_combined.py",
+          "bytes": 6681,
+          "sha256": "fe18960cc0b36afc138d97fb18a776bd8d01001522c5c0919c155fcfff4fd217"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v2_combined.csv",
+          "bytes": 15500,
+          "sha256": "ee1a58dcd684823743c0948212bc627aa927267bc8310cb3ca7c6a605630fcf2",
+          "fields": [
+            "window",
+            "fee_bp",
+            "arm",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "input_sha256"
+          ],
+          "rows": 140
+        },
+        {
+          "path": "v2_fill_stress.csv",
+          "bytes": 1706,
+          "sha256": "ef4a2946b05419cba97dd89252c9b8097aeb5a1854b1063a6ee5d44f3b9c5c9d",
+          "fields": [
+            "window",
+            "fee_bp",
+            "arm",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "input_sha256"
+          ],
+          "rows": 15
+        },
+        {
+          "path": "v2_groups.csv",
+          "bytes": 729,
+          "sha256": "cc6dd1890a992c38f39d02decf30099459a77740d34f13ae2c4303337b756a5b",
+          "fields": [
+            "window",
+            "fee_bp",
+            "arm",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "input_sha256"
+          ],
+          "rows": 6
+        },
+        {
+          "path": "v2_omit_AAVEUSDT.csv",
+          "bytes": 160,
+          "sha256": "eaa44f5ba44bfcece5252d4558d1265c5c7c819754c80d9eac757a590a207aed",
+          "fields": [
+            "window",
+            "fee_bp",
+            "arm",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "input_sha256"
+          ],
+          "rows": 1
+        },
+        {
+          "path": "v2_omit_XAUTUSDT.csv",
+          "bytes": 160,
+          "sha256": "0465b840631615c9dd83312a4780c4561c8eb051e7d1137db375b85bea4ca4a3",
+          "fields": [
+            "window",
+            "fee_bp",
+            "arm",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "input_sha256"
+          ],
+          "rows": 1
+        },
+        {
+          "path": "v2_paths.csv",
+          "bytes": 158035,
+          "sha256": "19fe3b9034a64d104107458bd99532f4578c5dd53720a3f446bbfb8bad0f8815",
+          "fields": [
+            "arm",
+            "date",
+            "net",
+            "nav"
+          ],
+          "rows": 2560
+        }
+      ]
+    },
+    {
+      "name": "V2 rare signal funnels",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "crypto, XAUT and local FX",
+      "execution": "daily exhaustion and compression, weekend six-hour impulse, tail route screen",
+      "controls": "eligible event and missing quote counts",
+      "scripts": [
+        {
+          "path": "v2_rare.py",
+          "bytes": 4998,
+          "sha256": "ac7ff9e979c44133dda361a25c14ec3cea705004b88f24c6eb3eb1389d7ebdf9"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v2_rare_events.csv",
+          "bytes": 295,
+          "sha256": "7a4317ef9a64313e46f3306b16e9cc5bc830493dc96a2667617d3ce08996a264",
+          "fields": [
+            "rule",
+            "symbol",
+            "at",
+            "state_trigger",
+            "observation",
+            "eligible"
+          ],
+          "rows": 4
+        },
+        {
+          "path": "v2_rare_funnel.csv",
+          "bytes": 839,
+          "sha256": "8ffabfb257403f805f72db3410d8902b36820a3bf5fc0b35b8a4fdb46513e6c4",
+          "fields": [
+            "rule",
+            "symbol",
+            "state_days",
+            "trigger",
+            "eligible"
+          ],
+          "rows": 26
+        },
+        {
+          "path": "v2_rare_input.json",
+          "bytes": 178,
+          "sha256": "d4fd2c5c50d15dd27506bbabaae809ee05e0987220fba7a70219666fcbc042e9"
+        }
+      ]
+    },
+    {
+      "name": "V2 extreme frame audit",
+      "period": "2026-11-14..2026-11-23",
+      "universe": "four crypto majors",
+      "execution": "native one-minute extremes with event-time and receipt-time matching",
+      "controls": "payload digest verification",
+      "scripts": [
+        {
+          "path": "v2_extremes.py",
+          "bytes": 2290,
+          "sha256": "483ef95568849811e011fbdea82b61afe97f46077242592265d7cf66781edef1"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v2_extremes.csv",
+          "bytes": 2143,
+          "sha256": "bbfca4bd62814229053e28384e3a68991f2d9fb569ded0f67653281433859561",
+          "fields": [
+            "symbol",
+            "t",
+            "move_bp",
+            "volume",
+            "fetched_at",
+            "event",
+            "available",
+            "lag_s",
+            "sample_price",
+            "segment",
+            "sequence",
+            "hash_valid"
+          ],
+          "rows": 10
+        }
+      ]
+    },
+    {
+      "name": "V2 regimes, tails and week deletion",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "BASE_13, USDTTMN, recent book tape",
+      "execution": "incident-state attribution of continuous paper paths",
+      "controls": "paired incumbent weekly returns",
+      "scripts": [
+        {
+          "path": "v2_slices.py",
+          "bytes": 3271,
+          "sha256": "4abf7cfb411b92e4550030b2f20554ee7356d3900e4a9dfe3dc57b920a2df640"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "v2_regimes.csv",
+          "bytes": 1190,
+          "sha256": "bc9a6a6dc440e93d040462b925fa7f54f78e9163baa075ec78e84e5666f93011",
+          "fields": [
+            "regime",
+            "arm",
+            "days",
+            "mean_daily_bp"
+          ],
+          "rows": 30
+        },
+        {
+          "path": "v2_tail_ranges.csv",
+          "bytes": 905,
+          "sha256": "dc8d96fcd56ed0f9bf4b96b185698fedc4c9fa7a5ab01845889e02853e98dbf1",
+          "fields": [
+            "symbol",
+            "horizon",
+            "n",
+            "p01_bp",
+            "p99_bp"
+          ],
+          "rows": 16
+        },
+        {
+          "path": "v2_week_deletion.csv",
+          "bytes": 607,
+          "sha256": "07e617b50ee1be5f08704dd87679a00e98c378edfc53edb474d8df160187e397",
+          "fields": [
+            "arm",
+            "weeks",
+            "highest",
+            "second",
+            "relative_pct",
+            "relative_without_two_pct",
+            "median_week_bp"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "name": "promoted lifecycle",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "13 USDT",
+      "execution": "1,000 USDT shared account, 16 bp, next open",
+      "controls": "unchanged continuous baseline and seven one-rule alternatives",
+      "scripts": [
+        {
+          "path": "lifecycle.py",
+          "bytes": 6941,
+          "sha256": "f458a0c6519edee7966c5d5acba5b111841f1ad4efda4f14b8f1c9cd99ccd21c"
+        },
+        {
+          "path": "optimizer_trace.py",
+          "bytes": 2673,
+          "sha256": "ddb64404b1c7c3868ed3e19201bc1ab89fb561c536c4250453b3c84eb344b45e"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "decision_days.csv",
+          "bytes": 56603,
+          "sha256": "b3b406e6554a28b0435f610fa5f9d5d0e7497178ed6f07ae2e2bb1e81293ad94",
+          "fields": [
+            "date",
+            "nav",
+            "n_fills",
+            "holdings",
+            "invested",
+            "max_weight",
+            "turnover",
+            "fees"
+          ],
+          "rows": 512
+        },
+        {
+          "path": "decision_trace.csv",
+          "bytes": 2002620,
+          "sha256": "2dc0ee7425949df032db741ed097db04d9da4eb0c6e3b1333e4b801793c16cb7",
+          "fields": [
+            "date",
+            "symbol",
+            "eligible",
+            "prior_weight",
+            "raw_target",
+            "adjusted_target",
+            "post_weight",
+            "action",
+            "fill_notional",
+            "next_1d_pct",
+            "next_3d_pct",
+            "next_7d_pct",
+            "next_14d_pct",
+            "s1",
+            "s5",
+            "breadth",
+            "forecast_bp",
+            "risk_derivative_bp",
+            "right_utility_bp",
+            "optimizer_prior",
+            "weight",
+            "solver_converged",
+            "residual",
+            "zero_context"
+          ],
+          "rows": 6656
+        },
+        {
+          "path": "decisions.csv",
+          "bytes": 1002772,
+          "sha256": "d6dbb308626798bf1487bdccecdfab90a219fbb042ed35a1d9fa83f3962f5350",
+          "fields": [
+            "date",
+            "symbol",
+            "eligible",
+            "prior_weight",
+            "raw_target",
+            "adjusted_target",
+            "post_weight",
+            "action",
+            "fill_notional",
+            "next_1d_pct",
+            "next_3d_pct",
+            "next_7d_pct",
+            "next_14d_pct"
+          ],
+          "rows": 6656
+        },
+        {
+          "path": "lifecycle_trials.csv",
+          "bytes": 1285,
+          "sha256": "b5dd8aa67144686698476e9c3932bea9223e27f538dbb2955fd62e7459e887b7",
+          "fields": [
+            "variant",
+            "net_pct",
+            "dd_pct",
+            "fills",
+            "fees",
+            "2025-Q3",
+            "2025-Q4",
+            "2026-Q1",
+            "2026-Q2",
+            "2026-Q3",
+            "2026-Q4"
+          ],
+          "rows": 8
+        },
+        {
+          "path": "positions.csv",
+          "bytes": 2395,
+          "sha256": "a686ceaf67a402eb77a8f668375672809fae487be9acc7ac8a40c70b4888808a",
+          "fields": [
+            "symbol",
+            "start",
+            "end",
+            "state",
+            "days",
+            "buys",
+            "net_sells",
+            "net_pnl",
+            "peak_weight"
+          ],
+          "rows": 20
+        }
+      ]
+    },
+    {
+      "name": "daily cross-section",
+      "period": "2025-07-01..2026-11-24, warm-up from April",
+      "universe": "234 listed USDT screened",
+      "execution": "next open, three funded sleeves, 16/40 bp, delay 0/1",
+      "controls": "same-date trailing-volatility peers, cash",
+      "scripts": [
+        {
+          "path": "candle_study.py",
+          "bytes": 10681,
+          "sha256": "066fb0e7e763e42d97d7e309dc7ab34f39eb61cdd785236d1fc80fa4dddb582b"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "coverage.csv",
+          "bytes": 9823,
+          "sha256": "91114845542112a9517938d95d02c4c7ad47f01cfa47e322f21e37578d282c11",
+          "fields": [
+            "symbol",
+            "first",
+            "last",
+            "valid_bars",
+            "positive_volume_bars"
+          ],
+          "rows": 234
+        },
+        {
+          "path": "daily_event_details.csv",
+          "bytes": 1787398,
+          "sha256": "55667f676f013f2b44a21721fcecddf9d3d013675ef9ade36e3d68d78842a731",
+          "fields": [
+            "signal",
+            "date",
+            "symbol",
+            "peer",
+            "days",
+            "signal_open",
+            "peer_open",
+            "signal_exit",
+            "peer_exit",
+            "prior_20d_pct",
+            "prior_30d_log_vol",
+            "prior_positive_volume_days",
+            "decision_volume_ratio",
+            "valid_pair"
+          ],
+          "rows": 12347
+        },
+        {
+          "path": "events.csv",
+          "bytes": 15556,
+          "sha256": "23d7c4004121baa0c982cdd0ee097f1f99e9597cea477169fb79485cb2e313a9",
+          "fields": [
+            "signal",
+            "horizon",
+            "phase",
+            "candidate_pairs",
+            "complete_pairs",
+            "event_dates",
+            "mean_signal_pct",
+            "mean_peer_pct",
+            "spread_bp",
+            "median_spread_bp",
+            "week_lo_bp",
+            "week_hi_bp"
+          ],
+          "rows": 105
+        },
+        {
+          "path": "opportunities.csv",
+          "bytes": 12985,
+          "sha256": "a02116d513208799df057b8f28177ce710d584daf34d100a5361d9930698bc98",
+          "fields": [
+            "date",
+            "eligible",
+            "breakout",
+            "washout",
+            "quiet_leader",
+            "failed_break",
+            "union"
+          ],
+          "rows": 512
+        },
+        {
+          "path": "panel.json",
+          "bytes": 275,
+          "sha256": "bd0e3da2fe285c2be2d29596f9fde6ce8a485c677830d64f139b6b9d1aee5f9e"
+        },
+        {
+          "path": "portfolio_daily.csv",
+          "bytes": 1297113,
+          "sha256": "f4fc7efe06a2f60aa9995060ceaf16bf23edc3b7ee2fcaff70bbd949e7fa08dd",
+          "fields": [
+            "date",
+            "signal",
+            "side",
+            "leg_bp",
+            "delay",
+            "nav",
+            "invested",
+            "fees",
+            "fills",
+            "missed",
+            "overdue"
+          ],
+          "rows": 15360
+        },
+        {
+          "path": "portfolio_quarters.csv",
+          "bytes": 16534,
+          "sha256": "d1b4a609b9f8ca106c4bbfd42f0c28571cb85f182b12b9f5db76f9f9d05496b5",
+          "fields": [
+            "signal",
+            "side",
+            "leg_bp",
+            "delay",
+            "phase",
+            "return_pct",
+            "dd_pct",
+            "exposure",
+            "fills"
+          ],
+          "rows": 180
+        }
+      ]
+    },
+    {
+      "name": "veto",
+      "period": "five complete quarters + partial 2026 Q4",
+      "universe": "13 USDT",
+      "execution": "1,000 USDT per reset, 16 bp",
+      "controls": "unchanged policy and random-name placebo",
+      "scripts": [
+        {
+          "path": "engine_veto.py",
+          "bytes": 2836,
+          "sha256": "afbe9cd86398f4a55a7b874dc6282dcd60a9ccbb87ceca314b37129ed3da03f1"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "engine_veto.csv",
+          "bytes": 1038,
+          "sha256": "a6422a6f6f48bdf0b98f4ecb8a4e07cb17fe5b4f3fa7e0bd91cf50a49da79607",
+          "fields": [
+            "start",
+            "end",
+            "arm",
+            "return_pct",
+            "drawdown_pct",
+            "fills",
+            "fees",
+            "clipped_increases",
+            "affected_dates"
+          ],
+          "rows": 18
+        }
+      ]
+    },
+    {
+      "name": "weekly selection",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "13 USDT",
+      "execution": "50% target, Monday/Thursday, 16/40 bp",
+      "controls": "equal basket and breadth-scaled basket",
+      "scripts": [
+        {
+          "path": "weekly_rotation.py",
+          "bytes": 3024,
+          "sha256": "793178efee8d8ecd35af3e1b9ad11dbfb109132fecc7e78e3639234efec1d90c"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "rotation.csv",
+          "bytes": 5457,
+          "sha256": "a889dd9320cd80665cca295cf85559c38ac5c5d2a5c36789b9e56b46a3627b96",
+          "fields": [
+            "arm",
+            "weekday",
+            "leg_bp",
+            "net_pct",
+            "dd_pct",
+            "fills",
+            "fees",
+            "2025-Q3",
+            "2025-Q4",
+            "2026-Q1",
+            "2026-Q2",
+            "2026-Q3",
+            "2026-Q4"
+          ],
+          "rows": 28
+        },
+        {
+          "path": "rotation_daily.csv",
+          "bytes": 652964,
+          "sha256": "9f0cc54dab66b5d43860171afc1523e6a53e1bc8d418e7455ff86de7556d4e75",
+          "fields": [
+            "arm",
+            "weekday",
+            "leg_bp",
+            "date",
+            "nav"
+          ],
+          "rows": 14336
+        }
+      ]
+    },
+    {
+      "name": "minute bars",
+      "period": "2026-11-02..25, expanded begins November 9",
+      "universe": "8 USDT and separately 32 USDT/32 TMN",
+      "execution": "1/5/15/30 minutes, exact observed opens, 16 bp each side",
+      "controls": "same-time peer median and chronological span split",
+      "scripts": [
+        {
+          "path": "intraday.py",
+          "bytes": 6570,
+          "sha256": "612547d576377a2e9d7880cbd8081ca6faa90c7ce02a8924863da330a79cdce7"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "expanded_TMN_correlations.csv",
+          "bytes": 215,
+          "sha256": "1116bc8f5313f00ed8d8b3e2e199ef40308cfab433103a8423408a2213de6301",
+          "fields": [
+            "a",
+            "b",
+            "morning",
+            "afternoon"
+          ],
+          "rows": 3
+        },
+        {
+          "path": "expanded_TMN_events.csv",
+          "bytes": 1520710,
+          "sha256": "05182b5c44e0b09cdd1f814cf8986bf4fe9fba7285a01064be3c7356b39914fe",
+          "fields": [
+            "date",
+            "minute",
+            "symbol",
+            "selected",
+            "h",
+            "breakout",
+            "washout",
+            "momentum",
+            "drop",
+            "paired",
+            "gross_bp",
+            "peer_bp"
+          ],
+          "rows": 26840
+        },
+        {
+          "path": "expanded_TMN_metrics.csv",
+          "bytes": 6185,
+          "sha256": "db7aa4692a690e46dd895e102eb1bc2cbda7d1ab2433a8733a6254e32dd994f6",
+          "fields": [
+            "group",
+            "minutes",
+            "signal",
+            "ready",
+            "paired",
+            "dates",
+            "mean_gross_bp",
+            "median_gross_bp",
+            "peer_lift_bp",
+            "mean_net_fee_bp"
+          ],
+          "rows": 60
+        },
+        {
+          "path": "expanded_TMN_spans.csv",
+          "bytes": 594,
+          "sha256": "6ddd3c79d7640af8ecf25f9fc7041568410bb5528a5407c8615d7bff4db69a35",
+          "fields": [
+            "date",
+            "morning_intervals",
+            "max_abs_prior",
+            "selected"
+          ],
+          "rows": 24
+        },
+        {
+          "path": "expanded_TMN_universe.csv",
+          "bytes": 1807,
+          "sha256": "384b61c6f69bea973a4b879317ef7ca93f3a3f56ed8faf2ac87bb362d42d3a56",
+          "fields": [
+            "base",
+            "active_calibration_minutes",
+            "selected"
+          ],
+          "rows": 164
+        },
+        {
+          "path": "expanded_USDT_correlations.csv",
+          "bytes": 215,
+          "sha256": "1116bc8f5313f00ed8d8b3e2e199ef40308cfab433103a8423408a2213de6301",
+          "fields": [
+            "a",
+            "b",
+            "morning",
+            "afternoon"
+          ],
+          "rows": 3
+        },
+        {
+          "path": "expanded_USDT_events.csv",
+          "bytes": 275538,
+          "sha256": "813e08deba5fc739a12d386d879f2994d4648cba261cdcb770545d6431d55681",
+          "fields": [
+            "date",
+            "minute",
+            "symbol",
+            "selected",
+            "h",
+            "breakout",
+            "washout",
+            "momentum",
+            "drop",
+            "paired",
+            "gross_bp",
+            "peer_bp"
+          ],
+          "rows": 5988
+        },
+        {
+          "path": "expanded_USDT_metrics.csv",
+          "bytes": 5749,
+          "sha256": "fb12da9de1eef7c2b226b973e0ed127a79206e8db646745f787e17414c20d2ce",
+          "fields": [
+            "group",
+            "minutes",
+            "signal",
+            "ready",
+            "paired",
+            "dates",
+            "mean_gross_bp",
+            "median_gross_bp",
+            "peer_lift_bp",
+            "mean_net_fee_bp"
+          ],
+          "rows": 56
+        },
+        {
+          "path": "expanded_USDT_spans.csv",
+          "bytes": 594,
+          "sha256": "6ddd3c79d7640af8ecf25f9fc7041568410bb5528a5407c8615d7bff4db69a35",
+          "fields": [
+            "date",
+            "morning_intervals",
+            "max_abs_prior",
+            "selected"
+          ],
+          "rows": 24
+        },
+        {
+          "path": "expanded_USDT_universe.csv",
+          "bytes": 1285,
+          "sha256": "706b3dcc860ae51d27de3ab3f83fd407717f54a08f7680e19ee93d9d9a22cdd6",
+          "fields": [
+            "base",
+            "active_calibration_minutes",
+            "selected"
+          ],
+          "rows": 119
+        },
+        {
+          "path": "intraday_correlations.csv",
+          "bytes": 215,
+          "sha256": "1116bc8f5313f00ed8d8b3e2e199ef40308cfab433103a8423408a2213de6301",
+          "fields": [
+            "a",
+            "b",
+            "morning",
+            "afternoon"
+          ],
+          "rows": 3
+        },
+        {
+          "path": "intraday_events.csv",
+          "bytes": 159443,
+          "sha256": "99e621f3545e72f406da81c004bd9b59352c29191ff5ba396e4f48f672abf70c",
+          "fields": [
+            "date",
+            "minute",
+            "symbol",
+            "selected",
+            "h",
+            "breakout",
+            "washout",
+            "momentum",
+            "drop",
+            "paired",
+            "gross_bp",
+            "peer_bp"
+          ],
+          "rows": 3612
+        },
+        {
+          "path": "intraday_metrics.csv",
+          "bytes": 5325,
+          "sha256": "1c5563104e1c2b7c7576c5d3ff33cdb1d39c113967a0a73364f2aa369b56a0bf",
+          "fields": [
+            "group",
+            "minutes",
+            "signal",
+            "ready",
+            "paired",
+            "dates",
+            "mean_gross_bp",
+            "median_gross_bp",
+            "peer_lift_bp",
+            "mean_net_fee_bp"
+          ],
+          "rows": 51
+        },
+        {
+          "path": "intraday_spans.csv",
+          "bytes": 594,
+          "sha256": "6ddd3c79d7640af8ecf25f9fc7041568410bb5528a5407c8615d7bff4db69a35",
+          "fields": [
+            "date",
+            "morning_intervals",
+            "max_abs_prior",
+            "selected"
+          ],
+          "rows": 24
+        }
+      ]
+    },
+    {
+      "name": "subminute book",
+      "period": "2026-11-02..25 afternoon blocks",
+      "universe": "8 USDT",
+      "execution": "5/15/30 seconds, 2 seconds entry delay, 10 USDT, 16 bp",
+      "controls": "matched no-trigger quotes, sparse/dense decision clocks",
+      "scripts": [
+        {
+          "path": "seconds.py",
+          "bytes": 1731,
+          "sha256": "0f97a3f41648bdbc4904f9c5f39109b3930ad8dd4deafed99278394cd77b894b"
+        },
+        {
+          "path": "flow/run.py",
+          "bytes": 8667,
+          "sha256": "b5405aa5a5df7f54bb2c46041a5aaffd02bff0b5d7b0989e334ba177f11214c0"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "seconds.json",
+          "bytes": 82760,
+          "sha256": "fb5664a2bf356c281a90635a26613ddfa20553343e0240755b569b3bbf1e49c4"
+        }
+      ]
+    },
+    {
+      "name": "minute book",
+      "period": "2026-11-02..25 four blocks per day",
+      "universe": "8 USDT",
+      "execution": "60/300 seconds, observed sides, size and freshness",
+      "controls": "matched non-signal observations, 30-second delay",
+      "scripts": [
+        {
+          "path": "flow/run.py",
+          "bytes": 8667,
+          "sha256": "b5405aa5a5df7f54bb2c46041a5aaffd02bff0b5d7b0989e334ba177f11214c0"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "flow/observations.csv.gz",
+          "bytes": 603729,
+          "sha256": "04b977c3abcc2308d62e8c8e57c0733cc62a0dc5216217192de63861dbd6d5df",
+          "fields": [
+            "symbol",
+            "day",
+            "hour",
+            "time",
+            "h",
+            "spread",
+            "trades",
+            "imbalance",
+            "depth",
+            "flow",
+            "joint",
+            "replenish",
+            "union",
+            "outcome",
+            "gross",
+            "net",
+            "mid",
+            "top_capacity",
+            "delayed_improvement"
+          ],
+          "rows": 16324
+        },
+        {
+          "path": "flow/results.json",
+          "bytes": 17547,
+          "sha256": "64896ea6f942a358a91b86ff4ef2b8f366767f20f057863b1f7de5009a86bec6"
+        }
+      ]
+    },
+    {
+      "name": "TMN routes",
+      "period": "five historical quarters and 2026-11-05..25 books",
+      "universe": "13 paired markets and USDTTMN",
+      "execution": "direct vs sequential conversion, fee/delay/size stresses",
+      "controls": "same final asset and purchasing currency",
+      "scripts": [
+        {
+          "path": "fx/study.py",
+          "bytes": 7583,
+          "sha256": "6243fe1905a8a8212014850b6ac13e526dfffc77b553f6da036844ae684cc255"
+        },
+        {
+          "path": "fx/quotes.py",
+          "bytes": 4663,
+          "sha256": "02fb82595f6c217be796c87820f3b461e13d0dc57f8a85ffdf97cf7f3c187fa3"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "fx/coverage.csv",
+          "bytes": 6292,
+          "sha256": "d71d82b1f9077742a1a3fb2c1b820c42febb12b9393f1a31a7527c55d5537282",
+          "fields": [
+            "base",
+            "delay",
+            "hold",
+            "cost",
+            "cut",
+            "side",
+            "signals",
+            "quarter_boundary",
+            "missing_open_entry",
+            "missing_open_exit"
+          ],
+          "rows": 195
+        },
+        {
+          "path": "fx/events.csv",
+          "bytes": 857837,
+          "sha256": "ef803dd57863de97e7fd5c905fbf0f47f10ed1e49044b46d2d72172005937b16",
+          "fields": [
+            "base",
+            "date",
+            "quarter",
+            "hour",
+            "delay",
+            "hold",
+            "cost",
+            "cut",
+            "side",
+            "basis",
+            "route",
+            "direction",
+            "outright",
+            "control"
+          ],
+          "rows": 9946
+        },
+        {
+          "path": "fx/metrics.csv",
+          "bytes": 22799,
+          "sha256": "1b2372dd539974bfb72e2e6e8a248e3f217679c97d1c7ac1917a34bc9a68b72a",
+          "fields": [
+            "delay",
+            "hold",
+            "cost",
+            "cut",
+            "side",
+            "quarter",
+            "base",
+            "events",
+            "route_mean_logbp",
+            "route_median_logbp",
+            "direction_mean_logbp",
+            "direction_median_logbp",
+            "outright_mean_logbp",
+            "outright_median_logbp",
+            "control_mean_logbp",
+            "control_median_logbp",
+            "outright_minus_control_mean_logbp",
+            "matched",
+            "days",
+            "day_balanced_route_logbp",
+            "positive_route_share"
+          ],
+          "rows": 190
+        },
+        {
+          "path": "fx/quality.csv",
+          "bytes": 780,
+          "sha256": "18e84e62fac5c64244112ab7832941b3a42569d6c998a1c03803b3aa9fd8be1d",
+          "fields": [
+            "base",
+            "scheduled",
+            "local_rows",
+            "usdt_rows",
+            "triple_valid",
+            "triple_nonflat",
+            "decision_basis_over_1000bp",
+            "latest_fetched_within_1h_after_close",
+            "latest_fetched_before_close",
+            "median_basis"
+          ],
+          "rows": 13
+        },
+        {
+          "path": "fx/quote-input-sha256.txt",
+          "bytes": 66,
+          "sha256": "64d3867c7fc679bd961b425b51202593c213032eebdea4a02d034c29393d1c6a"
+        },
+        {
+          "path": "fx/quote-observations.csv",
+          "bytes": 405947,
+          "sha256": "84eef383e89abebd0090e3904ae538989b7127e12f86f47113124df88c0a6dc0",
+          "fields": [
+            "at",
+            "base",
+            "usdt_equiv",
+            "age",
+            "delay",
+            "switch",
+            "signal_logbp",
+            "realized_advantage_logbp",
+            "policy_saving_logbp"
+          ],
+          "rows": 4697
+        },
+        {
+          "path": "fx/quote-summary.csv",
+          "bytes": 994,
+          "sha256": "c095179a0f71e36bd9a254dbc642a2de8f681656d086310b8f5e1fd6575fa270",
+          "fields": [
+            "usdt_equiv",
+            "age",
+            "delay",
+            "scheduled",
+            "decision_feasible",
+            "decision_switched",
+            "unresolved_switches",
+            "comparable",
+            "observed_switches",
+            "positive_switches",
+            "mean_switch_logbp",
+            "median_switch_logbp",
+            "mean_policy_saving_logbp",
+            "markets",
+            "dates"
+          ],
+          "rows": 8
+        },
+        {
+          "path": "fx/receipt.json",
+          "bytes": 467,
+          "sha256": "72ba7400b743ca2aefb7c33a50ce110ae00fda991f7b0109d5588a909914d4f2"
+        }
+      ]
+    },
+    {
+      "name": "existing research detectors",
+      "period": "hourly Jul 2025..Nov 24 2026, 30m from Oct 30 2026",
+      "universe": "13 USDT, short eligibility from research margin list",
+      "execution": "1/3/6-bar fixed hold, signed 1x notional, 16 bp per leg",
+      "controls": "same-time eligible nontriggers, complete-path, disjoint, leave-market-out",
+      "scripts": [
+        {
+          "path": "detectors.py",
+          "bytes": 6556,
+          "sha256": "8fc21f1e569190d784bf5ad8a2a6e9e337560bd928f70ce1b510774c1562f41f"
+        },
+        {
+          "path": "evidence_index.py",
+          "bytes": 14838,
+          "sha256": "69435267d89a94275d06858deef0ee5ada057f3a91643612050a080e152ca763"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "detector_events.csv",
+          "bytes": 3120585,
+          "sha256": "184a4e55c5a7cd9d9d6398ed397f9c503332419210bf2e25a3294f9ce87a637a",
+          "fields": [
+            "minutes",
+            "family",
+            "symbol",
+            "decision",
+            "bars_held",
+            "direction",
+            "breadth",
+            "s1",
+            "score",
+            "stop_bp",
+            "entry_clock_complete",
+            "activity_fraction",
+            "known_bar_history",
+            "path_observed",
+            "gross_bp",
+            "net_bp",
+            "mfe_bp",
+            "mae_bp",
+            "touched_stop",
+            "active_entry_exit",
+            "complete_path",
+            "peer_markets",
+            "peer_net_bp"
+          ],
+          "rows": 14343
+        },
+        {
+          "path": "detector_funnel.csv",
+          "bytes": 823,
+          "sha256": "707ef6d0172bc3adfca7fec2480080c76f1cde05f7b7cb69fa91a8f0af80872e",
+          "fields": [
+            "minutes",
+            "family",
+            "first_reason",
+            "count"
+          ],
+          "rows": 30
+        },
+        {
+          "path": "detector_metrics.csv",
+          "bytes": 3006,
+          "sha256": "9d7118eb51d1abcf62fdc8227d3fbff300bbb0a24ad5b39a2686971965fcac25",
+          "fields": [
+            "minutes",
+            "bars_held",
+            "family",
+            "triggers",
+            "observed",
+            "paired",
+            "dates",
+            "markets",
+            "mean_net_bp",
+            "median_net_bp",
+            "paired_lift_bp",
+            "mean_mae_bp",
+            "mean_mfe_bp",
+            "stop_touch_rate",
+            "active_complete",
+            "active_complete_mean_bp"
+          ],
+          "rows": 18
+        },
+        {
+          "path": "detector_robustness.csv",
+          "bytes": 8843,
+          "sha256": "f25032785cd94b42d09ca6a9e9466c81bd475d041faa435913ea943c23fc724f",
+          "fields": [
+            "minutes",
+            "family",
+            "bars_held",
+            "cohort",
+            "n",
+            "days",
+            "markets",
+            "win_pct",
+            "p05_bp",
+            "median_bp",
+            "p95_bp",
+            "day_equal_mean_bp",
+            "day_ci_low_bp",
+            "day_ci_high_bp",
+            "nonoverlap_n",
+            "nonoverlap_mean_bp",
+            "leave_one_market_low_bp",
+            "leave_one_market_high_bp",
+            "break_even_one_way_bp"
+          ],
+          "rows": 36
+        }
+      ]
+    },
+    {
+      "name": "single-slot hourly positions",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "13 USDT, three detector families",
+      "execution": "25% notional per position, 16/40 bp, hypothetical borrow at 0/10 bp daily",
+      "controls": "fixed three hours, fixed six hours, observed stop then next open",
+      "scripts": [
+        {
+          "path": "short_book.py",
+          "bytes": 4203,
+          "sha256": "f613f10d69edf9dc1bec9e1262db1fbe2d0bcf94f4678a60142e3a6362d1fab7"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "short_book.csv",
+          "bytes": 2138,
+          "sha256": "aa8ecec61d23c22224cad30a87c48e4cfab08c1d30f3740054e52ee42284e45c",
+          "fields": [
+            "family",
+            "rule",
+            "fee_bp",
+            "borrow_bp_day",
+            "net_pct",
+            "dd_pct",
+            "fees",
+            "carry",
+            "open_at_end",
+            "enter",
+            "exit",
+            "occupied_skip",
+            "ranking_skip",
+            "terminal_skip",
+            "missing_entry",
+            "missing_exit_hour"
+          ],
+          "rows": 18
+        },
+        {
+          "path": "short_book_lots.csv",
+          "bytes": 1041606,
+          "sha256": "533ef641b69a7a70b3e1039ee8e1aa11e4c3ef9303ff4b829dae6a431813d10f",
+          "fields": [
+            "family",
+            "rule",
+            "fee_bp",
+            "symbol",
+            "side",
+            "entry",
+            "exit",
+            "hours",
+            "entry_px",
+            "exit_px",
+            "qty",
+            "reason",
+            "price_pnl",
+            "two_leg_fees"
+          ],
+          "rows": 6406
+        }
+      ]
+    },
+    {
+      "name": "raw trade lineage",
+      "period": "November 14, 18 and 23 2026",
+      "universe": "BTC/ETH/XRP/SOL USDT",
+      "execution": "first five stored trades by availability per symbol and date",
+      "controls": "raw payload hash, decoded fields, event-minute candle boundaries",
+      "scripts": [
+        {
+          "path": "raw_check.py",
+          "bytes": 3739,
+          "sha256": "c301a6d262732317e514714126f211f5fd81eb4e73b7aff361692320c4ae5714"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "raw_lineage.csv",
+          "bytes": 8672,
+          "sha256": "c139d6ffe425c8e3093c356bd797d0a53c3ac017f884d47bb67efb0ca090d6e5",
+          "fields": [
+            "symbol",
+            "event",
+            "available",
+            "segment",
+            "sequence",
+            "price",
+            "qty",
+            "event_to_available_s",
+            "candle_present",
+            "in_candle_range",
+            "candle_volume_ge_trade",
+            "raw_found",
+            "raw_hash_valid",
+            "channel_matches",
+            "trade_fields_match",
+            "source"
+          ],
+          "rows": 60
+        }
+      ]
+    },
+    {
+      "name": "market-state allocation",
+      "period": "2025-07-01..2026-11-24",
+      "universe": "12 crypto assets plus XAUTUSDT",
+      "execution": "11 policies at 1/7/14-day schedules and 16/40 bp per side",
+      "controls": "cash, fixed mix, static gold, isolated gold and crypto sleeves",
+      "scripts": [
+        {
+          "path": "regime.py",
+          "bytes": 6880,
+          "sha256": "483af6e2b143be4d9b6f5f52652e169ba1cd3463b0d34c01ab37e64e4d86b0ba"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "regime_decisions.csv",
+          "bytes": 1764804,
+          "sha256": "536dccab43276cfed8f51687c90982604b15f72f6169fd43ca6ee018ee299b80",
+          "fields": [
+            "date",
+            "arm",
+            "schedule_days",
+            "fee_bp",
+            "breadth_21d",
+            "breadth_5d",
+            "gold_mom",
+            "risk_on",
+            "crypto_target",
+            "gold_target",
+            "crypto_names",
+            "fills"
+          ],
+          "rows": 13706
+        },
+        {
+          "path": "regime_results.csv",
+          "bytes": 5300,
+          "sha256": "6e8f1bfea70352ad7c9dd57a87a043e6a07fad78595f07666229c7b4a7488fd0",
+          "fields": [
+            "arm",
+            "schedule_days",
+            "fee_bp",
+            "return_pct",
+            "dd_pct",
+            "fills",
+            "fees"
+          ],
+          "rows": 66
+        },
+        {
+          "path": "regime_windows.csv",
+          "bytes": 1278478,
+          "sha256": "aa5491c286817ed468dc68e94463010d8052334b01c6d04b0c9599e6bd9da917",
+          "fields": [
+            "arm",
+            "schedule_days",
+            "fee_bp",
+            "horizon",
+            "start",
+            "end",
+            "days",
+            "net_pct"
+          ],
+          "rows": 20130
+        }
+      ]
+    },
+    {
+      "name": "integrated entry confirmation",
+      "period": "2025Q3..2026-11-24",
+      "universe": "13 incumbent instruments",
+      "execution": "28 floor/wait/cost configurations and 13 symbol exclusions",
+      "controls": "incumbent ledger with frozen optimizer proposals",
+      "scripts": [
+        {
+          "path": "confirmation.py",
+          "bytes": 3053,
+          "sha256": "81c14200312d45bb87e031cacce3c84c4a63f8bd98d2803f4c77dd6551d73671"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "entry_confirmation.csv",
+          "bytes": 2115,
+          "sha256": "598e1d0590a0acb6b23e9f758e707daabd52370aca08fc8f1f03364bdfb2ddad",
+          "fields": [
+            "omitted",
+            "fee",
+            "floor",
+            "wait",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "released"
+          ],
+          "rows": 28
+        },
+        {
+          "path": "entry_confirmation_exclusions.csv",
+          "bytes": 1117,
+          "sha256": "0606db5e7a1750352cd2e8798154bd8824c5f734c65799d9adebf652f8629d1c",
+          "fields": [
+            "omitted",
+            "fee",
+            "floor",
+            "wait",
+            "net",
+            "dd",
+            "fills",
+            "fees",
+            "released"
+          ],
+          "rows": 13
+        },
+        {
+          "path": "entry_confirmation_quarters.csv",
+          "bytes": 6279,
+          "sha256": "a4d03420fd4745ee75fae2466b2d7182b85b08a8f54abd03d9a1aa71abc45853",
+          "fields": [
+            "fee",
+            "floor",
+            "wait",
+            "quarter",
+            "net"
+          ],
+          "rows": 168
+        }
+      ]
+    },
+    {
+      "name": "one-slot event portfolios",
+      "period": "decision trace sample",
+      "universe": "eligible instruments",
+      "execution": "48 configurations with 50 seeded alternatives",
+      "controls": "same-date eligible alternatives",
+      "scripts": [
+        {
+          "path": "single_slot.py",
+          "bytes": 1881,
+          "sha256": "612184e67288e5fd4a7acaef905d6cb9ccd9a2316f45851eb62ce31a216c1f2d"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "single_slot_counterfactuals.csv",
+          "bytes": 4979,
+          "sha256": "863e3c41f4225d07dc2592401074fdfdf357ef93709caf51968c312857bf081f",
+          "fields": [
+            "action",
+            "horizon",
+            "delay",
+            "fee_bp",
+            "trades",
+            "net_pct",
+            "realized_dd_pct",
+            "median_placebo",
+            "placebos_beaten",
+            "positive_entry_quarters",
+            "pnl_without_best_quarter"
+          ],
+          "rows": 48
+        }
+      ]
+    },
+    {
+      "name": "expanded volatility and direction",
+      "period": "2024..November 2026",
+      "universe": "monthly liquid USDT membership",
+      "execution": "three-bar events and two entry delays",
+      "controls": "weekly controls and early clock selection",
+      "scripts": [
+        {
+          "path": "wide_patterns.py",
+          "bytes": 3361,
+          "sha256": "41cd8c6a6045684c97d988c5cfba7a31dfd7edeb3f5f5a0e280f0e1e34866721"
+        },
+        {
+          "path": "wide_selection.py",
+          "bytes": 1665,
+          "sha256": "0df0abea59ee99b0db2948a3bd93783386c9e2a7c3f124904a6b4c358ff0de32"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "wide_events.csv.gz",
+          "bytes": 8865738,
+          "sha256": "a97ea088abcd740213b18cf545e7165414db03ba0841698aa622712aa880f6f8",
+          "fields": [
+            "ret",
+            "vol",
+            "symbol",
+            "clock",
+            "lag",
+            "rule",
+            "t"
+          ],
+          "rows": 420680
+        },
+        {
+          "path": "wide_selected.csv",
+          "bytes": 1155,
+          "sha256": "8f1587e12fc9d4988d4e2fb58f2087a4e246be7b9e43cb18e5cc27dbdc7e4349",
+          "fields": [
+            "period_early",
+            "minutes",
+            "lag",
+            "rule",
+            "names_early",
+            "events_early",
+            "missing_early",
+            "weeks_early",
+            "net_hit_early",
+            "net_bp_early",
+            "drop2_early",
+            "matched_early",
+            "matched_bp_early",
+            "period_late",
+            "names_late",
+            "events_late",
+            "missing_late",
+            "weeks_late",
+            "net_hit_late",
+            "net_bp_late",
+            "drop2_late",
+            "matched_late",
+            "matched_bp_late",
+            "stress_lo_bp",
+            "stress_hi_bp",
+            "stress_worst_ex_market_bp"
+          ],
+          "rows": 3
+        },
+        {
+          "path": "wide_summary.csv",
+          "bytes": 15478,
+          "sha256": "9c46d7f3fe018eed26305752f22072b3c2435579b36b8ac1034e2f48899d9031",
+          "fields": [
+            "period",
+            "minutes",
+            "lag",
+            "rule",
+            "names",
+            "events",
+            "missing",
+            "weeks",
+            "net_hit",
+            "net_bp",
+            "drop2",
+            "matched",
+            "matched_bp"
+          ],
+          "rows": 138
+        }
+      ]
+    },
+    {
+      "name": "conditional markets and peg recovery",
+      "period": "early and late split July 2025",
+      "universe": "monthly USDT universe and available hourly peg pairs",
+      "execution": "delayed long three bars 80 bp round trip",
+      "controls": "clock-specific and cumulative clocks, weekly deletion",
+      "scripts": [
+        {
+          "path": "conditional_cells.py",
+          "bytes": 2291,
+          "sha256": "d03c2a52aeb4d35d71b8866bd4991cf811b9cb3a35d78dd34ac44f8517c31f0e"
+        },
+        {
+          "path": "conditional_peg.py",
+          "bytes": 1422,
+          "sha256": "295da0c297348324b9b9048eb50d6a11a2873be001a0b88f7748ce7c6cde157d"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "conditional_cells.csv",
+          "bytes": 321234,
+          "sha256": "059cfbad410ee091d8183a0783c56680808f3d43e1f03decd893dccb3a00fa76",
+          "fields": [
+            "dimension",
+            "group",
+            "clock",
+            "rule",
+            "period",
+            "events",
+            "missing",
+            "weeks",
+            "bp",
+            "drop2",
+            "hit"
+          ],
+          "rows": 3394
+        },
+        {
+          "path": "conditional_peg.csv",
+          "bytes": 1588,
+          "sha256": "452bd0b2590925aa79d8fe2af97775f637318ac6ce0479fb8dbc3a0f14b6249e",
+          "fields": [
+            "name",
+            "hours",
+            "discount",
+            "period",
+            "events",
+            "weeks",
+            "net_bp",
+            "drop2_bp"
+          ],
+          "rows": 24
+        }
+      ]
+    },
+    {
+      "name": "random week breakout exit grid",
+      "period": "historical hourly and November minute bars",
+      "universe": "monthly eligible markets",
+      "execution": "two sides and five horizons with optional 5 percent target",
+      "controls": "random calendar weeks with boundary purge",
+      "scripts": [
+        {
+          "path": "exit_grid.py",
+          "bytes": 2438,
+          "sha256": "08b7ba4ff20b9eadfad56dace45d1d699bc24940934c77e97244d3a2752fb9cd"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "exit_grid.csv",
+          "bytes": 29836,
+          "sha256": "b76d70de656f3daaef5063f2d85d45ce1f7b41060332b6a81f8010f6f0c7a0d4",
+          "fields": [
+            "minutes",
+            "look",
+            "signal",
+            "hold",
+            "side",
+            "split",
+            "weeks",
+            "fixed",
+            "target"
+          ],
+          "rows": 436
+        }
+      ]
+    },
+    {
+      "name": "first-hour execution capacity and prior activity",
+      "period": "January 2024 through November 24 2026",
+      "universe": "archived combined orders and final BASE13",
+      "execution": "paired hourly schedules and closed-loop participation-limited fills",
+      "controls": "immediate orders, unrestricted engine, random-week groups and fee stress",
+      "scripts": [
+        {
+          "path": "paired_execution.py",
+          "bytes": 3808,
+          "sha256": "ecc2b8cb024481bc5835143a0643b1e0ca0fb996ba5c103a24c17a92ecb1ab21"
+        },
+        {
+          "path": "capacity_warning.py",
+          "bytes": 1797,
+          "sha256": "13cfe16df725c1bfc9c102f7003a2072764922a5d7a9b91b1d168699a561e7b4"
+        },
+        {
+          "path": "capacity_replay.py",
+          "bytes": 3761,
+          "sha256": "71087bcb72bf4c0efc754f87bcb7bb1bd6e30a53517790274d2cd5d2e0d21cf6"
+        },
+        {
+          "path": "capacity_delay.py",
+          "bytes": 260,
+          "sha256": "06da4004790038aba096362534c9ee12c1a67d382466b00ca135a0d708dd0a10"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "capacity_baseline_fills.csv",
+          "bytes": 51974,
+          "sha256": "969a4c29a93eb45c48ce3d006fafe31ef39a1fba553f3a3380e2d769f8458821",
+          "fields": [
+            "period",
+            "date",
+            "symbol",
+            "side",
+            "qty",
+            "volume",
+            "notional"
+          ],
+          "rows": 568
+        },
+        {
+          "path": "capacity_delay_buys.csv",
+          "bytes": 186,
+          "sha256": "f1650f1c65fd9931b0672905357d4d00ec18e68a7b1027fead449e65672947df",
+          "fields": [
+            "period",
+            "fee",
+            "participation",
+            "days",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 4
+        },
+        {
+          "path": "capacity_replay.csv",
+          "bytes": 472,
+          "sha256": "ed874db7e78dd69f96383c82826ffd027577f8f72d59763b81d3d1e490febcbc",
+          "fields": [
+            "period",
+            "fee",
+            "participation",
+            "days",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 12
+        },
+        {
+          "path": "capacity_warning.csv",
+          "bytes": 16575,
+          "sha256": "265928cf2d8ea658b78c586ed873ac160c9839604aeaaa002fbd3927def0c61c",
+          "fields": [
+            "name",
+            "date",
+            "week",
+            "split",
+            "prior_empty",
+            "empty",
+            "base"
+          ],
+          "rows": 170
+        },
+        {
+          "path": "paired_execution.csv",
+          "bytes": 6144,
+          "sha256": "178d5bb8180384b818754f13d7376b5a292a12e3b41825ce18b90672509aac9c",
+          "fields": [
+            "side",
+            "policy",
+            "split",
+            "orders",
+            "weeks",
+            "weighted_bp",
+            "weekly_bp",
+            "drop2_bp",
+            "missing"
+          ],
+          "rows": 72
+        },
+        {
+          "path": "paired_order_paths.csv",
+          "bytes": 46619,
+          "sha256": "8251c29328d16001059ae05ef657f79cd57df83433ef2364c7db6a8d8c1d216c",
+          "fields": [
+            "first_active_hour",
+            "open_hour_volume",
+            "exceeds_hour_volume",
+            "touch_hour_volume",
+            "first_active_difference_bp",
+            "symbol",
+            "side",
+            "date",
+            "week",
+            "split",
+            "notional",
+            "valid",
+            "source_difference_bp",
+            "wait6",
+            "slice",
+            "touch",
+            "delayed",
+            "adverse",
+            "split_delayed"
+          ],
+          "rows": 180
+        }
+      ]
+    },
+    {
+      "name": "buy sizing and pilot compatibility",
+      "period": "512 days and 25 resets",
+      "universe": "BASE13 and BTC/ETH pilot",
+      "execution": "adverse hourly residual buys and opening capacity scope experiments",
+      "controls": "matched retry baseline, unconditional and randomized half buying, ticket ceiling",
+      "scripts": [
+        {
+          "path": "refine_buys.py",
+          "bytes": 4359,
+          "sha256": "42772b8ca60ffc8c0c698f0ab18ee50a46350f01cf3b7ead678d68e64382f18c"
+        },
+        {
+          "path": "refinement_stats.py",
+          "bytes": 1821,
+          "sha256": "8022dd1fabc0e2febd27b9a9101eeee1e9caa270c4f0c8352edb53c186f041ea"
+        },
+        {
+          "path": "pilot_ticket_audit.py",
+          "bytes": 928,
+          "sha256": "2231bb34363327ec32b7d903713e694b73c03d2384902d926fac71f81b66751e"
+        },
+        {
+          "path": "pilot_scope.py",
+          "bytes": 2348,
+          "sha256": "033b4ca6f4ca0893cd31231c6b7de7877c1cc1c49dc0746968261e1870322a06"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "pilot_scope_results.csv",
+          "bytes": 186,
+          "sha256": "90e602e1b5d7ac572e30fca7cc328bc6e2fec03113a353544b55abe1bef580c0",
+          "fields": [
+            "arm",
+            "fee",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 6
+        },
+        {
+          "path": "pilot_ticket_audit.csv",
+          "bytes": 27786,
+          "sha256": "ec29a2563ee9427f48fcc5c5a22cdb6c26dc79b5da3af1f180d98b27617545c8",
+          "fields": [
+            "period",
+            "date",
+            "symbol",
+            "side",
+            "qty",
+            "volume",
+            "notional",
+            "in_scope",
+            "within_ticket_limit",
+            "eligible_as_written",
+            "minimum_children"
+          ],
+          "rows": 243
+        },
+        {
+          "path": "refinement_continuous.csv",
+          "bytes": 1005,
+          "sha256": "d9888b3a5eb9fb1b494c3b2bbf53f9dcda50972676ea6ec7b7389a8c30f2ef0a",
+          "fields": [
+            "window",
+            "fee",
+            "capital",
+            "arm",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 20
+        },
+        {
+          "path": "refinement_continuous.sha256",
+          "bytes": 64,
+          "sha256": "ea70d67a894c68baf6ad44dd0e987d20572b1da091df3b08ec446f02b12f9e32"
+        },
+        {
+          "path": "refinement_continuous_nav.csv",
+          "bytes": 638780,
+          "sha256": "0f924a25a30d4a4f3278c289aff807adeaa326bc04ff27b040e69ed4aedf7253",
+          "fields": [
+            "window",
+            "fee",
+            "capital",
+            "arm",
+            "date",
+            "nav"
+          ],
+          "rows": 10240
+        },
+        {
+          "path": "refinement_resets.csv",
+          "bytes": 6026,
+          "sha256": "446da0801b4a4cf004f902482f7fb038dccb71d57b83901daa232d2f708ae546",
+          "fields": [
+            "window",
+            "fee",
+            "capital",
+            "arm",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 125
+        },
+        {
+          "path": "refinement_resets.sha256",
+          "bytes": 64,
+          "sha256": "ea70d67a894c68baf6ad44dd0e987d20572b1da091df3b08ec446f02b12f9e32"
+        },
+        {
+          "path": "refinement_resets_nav.csv",
+          "bytes": 680051,
+          "sha256": "c5007d7448ea515a9a682cc687595323a8f25066ec260a2e3ca5dcded4d36fcd",
+          "fields": [
+            "window",
+            "fee",
+            "capital",
+            "arm",
+            "date",
+            "nav"
+          ],
+          "rows": 10675
+        },
+        {
+          "path": "refinement_weekly.csv",
+          "bytes": 6809,
+          "sha256": "00607c314213e29da831d42197d9cbe2d78b7d1e8d11fd08c423b04cf571be4f",
+          "fields": [
+            "capital",
+            "fee",
+            "arm",
+            "sample",
+            "weekly_bp",
+            "drop_two_best",
+            "lo",
+            "hi"
+          ],
+          "rows": 64
+        },
+        {
+          "path": "refinement_window_effects.csv",
+          "bytes": 1142,
+          "sha256": "d37d2f11c6f73114f50038c77e90e4dbb46fc57e2bf36f3be2438b62ae0ec595",
+          "fields": [
+            "arm",
+            "group",
+            "n",
+            "wins",
+            "mean",
+            "median",
+            "dd_reduced",
+            "worst",
+            "best"
+          ],
+          "rows": 12
+        }
+      ]
+    },
+    {
+      "name": "all markets and margin direction",
+      "period": "archived daily candles through November 25 2026 and November book sample",
+      "universe": "373 Wallex daily markets",
+      "execution": "both directions and 1x to 3x collateral scenarios",
+      "controls": "random fortnights, same-market placebo, neutral baskets, calendar phase and FX controls",
+      "scripts": [
+        {
+          "path": "all_market_trials.py",
+          "bytes": 4101,
+          "sha256": "c1b261b052e8c30a815e9468e96717a6b9baf62eea4255130a2b7042f00c0f05"
+        },
+        {
+          "path": "all_market_local.py",
+          "bytes": 1944,
+          "sha256": "d9f2202a3a77dac099130bb2ae7a4c523de9a56ac174314fbfb2a076f22277d6"
+        },
+        {
+          "path": "neutral_baskets.py",
+          "bytes": 1671,
+          "sha256": "aa4551bfa9893302907ad885896a7b0a10280718d34d09946682ff8a8f749d85"
+        },
+        {
+          "path": "bnb_phase.py",
+          "bytes": 1434,
+          "sha256": "2f1c2fe2bdb89a81d1ecdf9c4f0321b45ce686ea19919ef8997548a58a4f65ca"
+        },
+        {
+          "path": "pilot_grid.py",
+          "bytes": 1989,
+          "sha256": "a3945e317f4525d77bf243b6dd74353f6dce3e30c6084422f643949d7314e439"
+        },
+        {
+          "path": "margin_catalog.py",
+          "bytes": 630,
+          "sha256": "998677c945082c88fb55db6c954b2b7a065c3185068d7c428b9e124b11e4f8a4"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "all_market_candidates.csv",
+          "bytes": 1567,
+          "sha256": "e0b18e8dc36d3ed12baa3d607e37c9b5f3892c033d33958b99145e07caf52c0a",
+          "fields": [
+            "",
+            "",
+            "",
+            "",
+            "blocks",
+            "blocks",
+            "blocks",
+            "mean",
+            "mean",
+            "mean",
+            "drop2",
+            "drop2",
+            "drop2",
+            "excess",
+            "excess",
+            "excess"
+          ],
+          "rows": 8
+        },
+        {
+          "path": "all_market_coverage.csv",
+          "bytes": 7876,
+          "sha256": "6cd6933153394b640c3030fee0815b30d86d54326af7ab1ff11b4b502d6df880",
+          "fields": [
+            "symbol",
+            "quote",
+            "bars",
+            "decision_dates"
+          ],
+          "rows": 373
+        },
+        {
+          "path": "all_market_events.csv.gz",
+          "bytes": 1326040,
+          "sha256": "3fdcab31400738648012cf90596497a9099796f4ac28052d728df2b79c052ad7",
+          "fields": [
+            "symbol",
+            "quote",
+            "block",
+            "split",
+            "hold",
+            "rule",
+            "resolved",
+            "ret",
+            "low",
+            "high"
+          ],
+          "rows": 92979
+        },
+        {
+          "path": "all_market_local.csv",
+          "bytes": 2039212,
+          "sha256": "45a17b8e9096816ca4b94c2d62fc6999236394dac3d84b7a6259d0dd606a1bf2",
+          "fields": [
+            "symbol",
+            "hold",
+            "rule",
+            "side",
+            "split",
+            "blocks",
+            "mean",
+            "drop2",
+            "excess"
+          ],
+          "rows": 23244
+        },
+        {
+          "path": "all_market_trials.csv",
+          "bytes": 88341,
+          "sha256": "f795cd400997b348096faf63965d47209609253f8f9861da0464306e0643bdb9",
+          "fields": [
+            "quote",
+            "hold",
+            "rule",
+            "split",
+            "direction",
+            "leverage",
+            "events",
+            "blocks",
+            "names",
+            "censored",
+            "liquidations",
+            "mean",
+            "drop2"
+          ],
+          "rows": 972
+        },
+        {
+          "path": "bnb_phase.csv",
+          "bytes": 3593,
+          "sha256": "3b6f19fb2cfa64bb46ac5d0b2f99425e6fa39fcf0cc995d241861f97048d8182",
+          "fields": [
+            "phase",
+            "metric",
+            "events",
+            "observable",
+            "mean",
+            "drop2"
+          ],
+          "rows": 56
+        },
+        {
+          "path": "margin_catalog.csv",
+          "bytes": 26551,
+          "sha256": "e966ebf646327a1c6285bba8201aac3cb080764f608986877b6fa7a060a03a85",
+          "fields": [
+            "market",
+            "ts",
+            "margin",
+            "max_leverage",
+            "spot"
+          ],
+          "rows": 469
+        },
+        {
+          "path": "neutral_blocks.csv",
+          "bytes": 158662,
+          "sha256": "20fa9a03d7eac39bcf350a43fbb876fc5f61368b07ab8baf2ca14268109885f2",
+          "fields": [
+            "quote",
+            "block",
+            "split",
+            "hold",
+            "family",
+            "reverse",
+            "longs",
+            "shorts",
+            "net",
+            "placebo",
+            "excess"
+          ],
+          "rows": 1536
+        },
+        {
+          "path": "neutral_summary.csv",
+          "bytes": 13142,
+          "sha256": "dec886846c29ae891578f3d71bd976f4442cbdae326ebf2976d2d781359a2485",
+          "fields": [
+            "quote",
+            "hold",
+            "family",
+            "reverse",
+            "split",
+            "blocks",
+            "net",
+            "excess",
+            "drop2"
+          ],
+          "rows": 138
+        },
+        {
+          "path": "pilot_grid.csv",
+          "bytes": 73353,
+          "sha256": "0328891a4dce5cc96873dfe1a9ad5dc6338085c2d53b2f7e1197a3aae1cc73f4",
+          "fields": [
+            "symbol",
+            "t",
+            "side",
+            "current_spec",
+            "quote_value",
+            "venue_floor",
+            "market_order_enabled",
+            "venue_size_ok",
+            "both_ok"
+          ],
+          "rows": 1020
+        }
+      ]
+    },
+    {
+      "name": "native fill capacity and capital",
+      "period": "July 2025 to November 24 2026 and 25 resets",
+      "universe": "daily BASE13",
+      "execution": "10 percent hourly volume at three capital sizes and two fees",
+      "controls": "unrestricted matched ledgers and random-week attribution",
+      "scripts": [
+        {
+          "path": "native_capacity.py",
+          "bytes": 1542,
+          "sha256": "072e129ebd198f6307ea34864f8537e238b879cf0f874d1447a12556a9caf2d2"
+        },
+        {
+          "path": "native_capacity_stats.py",
+          "bytes": 1872,
+          "sha256": "74871201f354ce1e86b9c385616b8e4023996afe3e37bbbe5c7f5c1f9598bff2"
+        },
+        {
+          "path": "native_resets.py",
+          "bytes": 1869,
+          "sha256": "9a284404c81ddbfb2e1ca96925cca7e696be80597b131ea52728c7e435242257"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "native_capacity.csv",
+          "bytes": 409,
+          "sha256": "2eee47b6c67836134c7b9ce580ab80dcf2a28ef587fc363843aa6537e905719e",
+          "fields": [
+            "fee",
+            "capital",
+            "capped",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 12
+        },
+        {
+          "path": "native_capacity_clusters.csv",
+          "bytes": 769,
+          "sha256": "b739870d58c612f18f36a1f31000897f726f5aeee2c7761cc6680db7ab535480",
+          "fields": [
+            "fee",
+            "split",
+            "weeks",
+            "weekly_log_bp",
+            "drop_two_worst",
+            "lo",
+            "hi"
+          ],
+          "rows": 8
+        },
+        {
+          "path": "native_capacity_horizons.csv",
+          "bytes": 1903,
+          "sha256": "39d1a407ed947635cd6cff711c228f6b5f500d984d9a904f77351d0aa4f1eb8d",
+          "fields": [
+            "fee",
+            "capital",
+            "horizon",
+            "n",
+            "median",
+            "p10",
+            "p90"
+          ],
+          "rows": 24
+        },
+        {
+          "path": "native_capacity_paths.csv",
+          "bytes": 277863,
+          "sha256": "3345042b10b1a4df6db0456f8686603b4176c7dfc5acc350c2eee8c5b1b43882",
+          "fields": [
+            "fee",
+            "capital",
+            "capped",
+            "date",
+            "nav"
+          ],
+          "rows": 6144
+        },
+        {
+          "path": "native_capacity_resets.csv",
+          "bytes": 4105,
+          "sha256": "30afcd5268a1d0f8391fd159a0062cabe2466acdf258bd6ba3d5e670d392b29f",
+          "fields": [
+            "window",
+            "capital",
+            "fee",
+            "days",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 100
+        }
+      ]
+    },
+    {
+      "name": "five-session position liquidation",
+      "period": "512 continuous days",
+      "universe": "daily BASE13",
+      "execution": "28 preceding opening sessions estimate a five-session exit budget",
+      "controls": "asset-specific sizing and aggregate gross controls",
+      "scripts": [
+        {
+          "path": "liquidation_budget.py",
+          "bytes": 2519,
+          "sha256": "ae39d21cb4c7814691574c93d2204ea493fb9e2a445eda649316261e129e2def"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "liquidation_budget.csv",
+          "bytes": 319,
+          "sha256": "82e0ffa6e57b32fbc5e1f915c506a7337a09d2c3541f7533b474f2f4b46eadb2",
+          "fields": [
+            "capital",
+            "fee",
+            "arm",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 8
+        },
+        {
+          "path": "liquidation_paths.csv",
+          "bytes": 211497,
+          "sha256": "68298b16aec048a4c37945efd26a7b7b77a586dc8d2b379ffc04f7e183e35dfd",
+          "fields": [
+            "capital",
+            "fee",
+            "arm",
+            "date",
+            "nav"
+          ],
+          "rows": 4096
+        }
+      ]
+    },
+    {
+      "name": "intraday child orders and residual accounts",
+      "period": "512 continuous days",
+      "universe": "243 archived parent orders and closed-loop BASE13",
+      "execution": "10 percent volume multi-clock schedules and 0 or 100bp residual cost",
+      "controls": "immediate, four random hours, ranked hours, rotations, cash ledger",
+      "scripts": [
+        {
+          "path": "child_schedules.py",
+          "bytes": 4724,
+          "sha256": "6da7aa82f36c8d22aa92fb48b8f39f7e079675b5e6738540ee887d1da6623f34"
+        },
+        {
+          "path": "child_market_deletions.py",
+          "bytes": 1116,
+          "sha256": "8ad142cd83d28690c214ea30cb668270203b2913ebeb467cd780ea79116bbbc2"
+        },
+        {
+          "path": "residual_accounts.py",
+          "bytes": 6076,
+          "sha256": "c105154cc8b8cc30b2ac0e848abf1975c840ac2525ab75ce1784658e3890b221"
+        },
+        {
+          "path": "residual_stats.py",
+          "bytes": 1433,
+          "sha256": "1d4ba439f4ffe4000e34bcb46bc82f70e9a6a2751d4396c70942e8633e21b36e"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "child_market_deletions.csv",
+          "bytes": 5511,
+          "sha256": "8a699de4bb95f77e4ddb32cd205ffc3288a4909ca5567d2284cafe6e5c358d19",
+          "fields": [
+            "scale",
+            "control",
+            "sample",
+            "orders",
+            "weeks",
+            "mean_bp",
+            "drop2"
+          ],
+          "rows": 84
+        },
+        {
+          "path": "child_orders.csv.gz",
+          "bytes": 92242,
+          "sha256": "72fb617ea48d9032a98df15e45eebf36b78391d3c58c7a8c825762402a69b2e9",
+          "fields": [
+            "date",
+            "symbol",
+            "side",
+            "scale",
+            "arm",
+            "notional",
+            "fraction",
+            "shortfall_bp",
+            "zero_penalty_bp",
+            "terminal"
+          ],
+          "rows": 4374
+        },
+        {
+          "path": "child_placebos.csv",
+          "bytes": 9830,
+          "sha256": "dcc4babd0ce98c94dce57399d462e84753ad2e191854af7b10e4f14eefa71bb8",
+          "fields": [
+            "scale",
+            "arm",
+            "control",
+            "part",
+            "gain",
+            "drop2",
+            "lo",
+            "hi"
+          ],
+          "rows": 96
+        },
+        {
+          "path": "child_schedule_input.sha256",
+          "bytes": 64,
+          "sha256": "157b39f254c5ed2f4e6b8fa7bd71aa1696264a1f8fdf60d164de6fac97131a21"
+        },
+        {
+          "path": "child_schedules.csv",
+          "bytes": 1789,
+          "sha256": "d6b913c8bc7ccc6b6268e33ad72b4ac73718fd4e40b283544f6cb75405cefc1d",
+          "fields": [
+            "scale",
+            "arm",
+            "fill_pct",
+            "gain_bp",
+            "lo",
+            "hi",
+            "drop2",
+            "weeks"
+          ],
+          "rows": 18
+        },
+        {
+          "path": "residual_accounts.csv",
+          "bytes": 758,
+          "sha256": "95c1aaaf0886fa1160884e38420d97c1ad9ba75e1ac5df37d17835bd911e2dae",
+          "fields": [
+            "fee",
+            "capital",
+            "arm",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 12
+        },
+        {
+          "path": "residual_adverse.csv",
+          "bytes": 755,
+          "sha256": "36441538f77e5df4eec49efce1d73ea16fd69b6863695888bdc260bb23337fe3",
+          "fields": [
+            "fee",
+            "capital",
+            "arm",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 12
+        },
+        {
+          "path": "residual_adverse_paths.csv",
+          "bytes": 389544,
+          "sha256": "d30782dcba51b21e744fdad01cf226f34dc6e725073058bad54e5bff7212dbe8",
+          "fields": [
+            "fee",
+            "capital",
+            "arm",
+            "date",
+            "nav"
+          ],
+          "rows": 6144
+        },
+        {
+          "path": "residual_paths.csv",
+          "bytes": 389566,
+          "sha256": "a79c3c68cb0085d1ffbbf3f8c005037b0b55851e661ce87d5ac1ddc3a549c71a",
+          "fields": [
+            "fee",
+            "capital",
+            "arm",
+            "date",
+            "nav"
+          ],
+          "rows": 6144
+        },
+        {
+          "path": "residual_reset_daily.csv",
+          "bytes": 328283,
+          "sha256": "0abab0f601e0775f1c95030523ca923f0ff4e2a485425143b359dc41ece3bf1e",
+          "fields": [
+            "window",
+            "fee",
+            "capital",
+            "arm",
+            "date",
+            "nav"
+          ],
+          "rows": 4270
+        },
+        {
+          "path": "residual_resets.csv",
+          "bytes": 3704,
+          "sha256": "cb2c7475fe4eb5e958aa12e4706681e90f524b59a71411ba9a5c6cf0866de9c6",
+          "fields": [
+            "window",
+            "fee",
+            "capital",
+            "arm",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 50
+        },
+        {
+          "path": "residual_side_daily.csv",
+          "bytes": 275539,
+          "sha256": "b547f3eecee445933007110e9a6a9d15cc60dbc7f7550f071158ba421d9884fa",
+          "fields": [
+            "fee",
+            "capital",
+            "arm",
+            "date",
+            "nav"
+          ],
+          "rows": 4096
+        },
+        {
+          "path": "residual_sides.csv",
+          "bytes": 542,
+          "sha256": "da5eb26d9816dc5e0781c408eb862e12c95e5a38a6df284551dfd1c30081c6a4",
+          "fields": [
+            "fee",
+            "capital",
+            "arm",
+            "ret",
+            "dd",
+            "fills"
+          ],
+          "rows": 8
+        },
+        {
+          "path": "residual_weekly.csv",
+          "bytes": 8046,
+          "sha256": "42f379d11f5d75975cc49c2686b675d3133f40e1525f54d1ac29075f1fdfa8df",
+          "fields": [
+            "source",
+            "capital",
+            "fee",
+            "arm",
+            "split",
+            "weekly_bp",
+            "drop2_bp",
+            "lo",
+            "hi"
+          ],
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "name": "arriving book capacity and retries",
+      "period": "November 5 to 25 2026",
+      "universe": "13 Wallex markets, hourly grid",
+      "execution": "bid and ask size, clock offsets 0/10/60 seconds, 30 second freshness",
+      "controls": "immediate versus retry, waiting on already feasible tickets",
+      "scripts": [
+        {
+          "path": "arrival_books.py",
+          "bytes": 2309,
+          "sha256": "c7249429871ddcc97d8c4945a99b4f2c1d129f860575e565e93c277b499963c0"
+        },
+        {
+          "path": "arrival_retries.py",
+          "bytes": 1441,
+          "sha256": "3416740b58af767a413942263db2abc8b803d096fbfe53006a6920938d05525a"
+        },
+        {
+          "path": "arrival_wait.py",
+          "bytes": 1821,
+          "sha256": "9fd170f5b3c51ad77c7351a67717917fc51748c7fe2c16ba5ef8695615dc0525"
+        },
+        {
+          "path": "book_hour_selection.py",
+          "bytes": 1371,
+          "sha256": "91ed2e4ff6bc7b83fb9a36a19d71cd17922ae91bf0a2eea8d3c8579387adb007"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "arrival_book_input.sha256",
+          "bytes": 64,
+          "sha256": "023e954d5da32e5d6fa5317d351701a1349f7702c365ee9c501fd93569459475"
+        },
+        {
+          "path": "arrival_books.csv.gz",
+          "bytes": 156685,
+          "sha256": "eecc3aaca9e6293efca2718fd2bec99c7f9fee030db0b55b0d377f16e23973fa",
+          "fields": [
+            "symbol",
+            "time",
+            "latency",
+            "valid",
+            "bid",
+            "ask",
+            "bid_qty",
+            "ask_qty"
+          ],
+          "rows": 19656
+        },
+        {
+          "path": "arrival_capacity.csv",
+          "bytes": 4289,
+          "sha256": "4f3724db720c1466fe609060b5e3594323edecb0ae88750450b4523b33f34651",
+          "fields": [
+            "latency",
+            "session",
+            "size",
+            "side",
+            "scheduled",
+            "fresh",
+            "complete",
+            "mean_fill",
+            "fresh_complete"
+          ],
+          "rows": 48
+        },
+        {
+          "path": "arrival_retries.csv",
+          "bytes": 4519,
+          "sha256": "205f100f5dff7815b1945d5d93c8790a6e7e8ef1359b526f2ee69f2ad68c7254",
+          "fields": [
+            "side",
+            "size",
+            "subset",
+            "tickets",
+            "immediate",
+            "by60",
+            "extra",
+            "day_boot_lo",
+            "day_boot_hi",
+            "gain_ex_top2"
+          ],
+          "rows": 40
+        },
+        {
+          "path": "arrival_wait.csv",
+          "bytes": 11314,
+          "sha256": "3c7b932896137ecc383729570ce5bb2807e2ce001cf985d8d1987aa21c34fab4",
+          "fields": [
+            "latency",
+            "side",
+            "size",
+            "threshold",
+            "miss_bp",
+            "tickets",
+            "filled",
+            "days",
+            "bp",
+            "lo",
+            "hi",
+            "drop2"
+          ],
+          "rows": 108
+        },
+        {
+          "path": "book_hour_selection.csv",
+          "bytes": 58240,
+          "sha256": "929a726d2d5040d809a9e6863d63d6431e608dad9d1b12e3d2d2599704835143",
+          "fields": [
+            "symbol",
+            "date",
+            "side",
+            "size",
+            "best4",
+            "fixed4",
+            "random4"
+          ],
+          "rows": 1092
+        }
+      ]
+    },
+    {
+      "name": "rolling policy choice",
+      "period": "2025-11-04..2026-11-24",
+      "universe": "same 13 instruments",
+      "execution": "63/126 past marks, weekly or four-week selection, weekly fills, 16 bp",
+      "controls": "four fixed policies and equal blend from identical initial date",
+      "scripts": [
+        {
+          "path": "regime.py",
+          "bytes": 6880,
+          "sha256": "483af6e2b143be4d9b6f5f52652e169ba1cd3463b0d34c01ab37e64e4d86b0ba"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "rolling_choices.csv",
+          "bytes": 15748,
+          "sha256": "5caca1cec85477e650498c3532172ade875abc58f0f5749c03c2b427cc504ff5",
+          "fields": [
+            "date",
+            "lookback",
+            "schedule",
+            "chosen",
+            "changed",
+            "half_gold",
+            "half_crypto",
+            "breadth_cash",
+            "hysteresis_lowvol"
+          ],
+          "rows": 140
+        },
+        {
+          "path": "rolling_policy.csv",
+          "bytes": 1788,
+          "sha256": "c37883e2d926719fc65d386d5898a7396a4ae0390e59c649c100ae6610f68ab3",
+          "fields": [
+            "policy",
+            "lookback",
+            "schedule",
+            "start",
+            "end",
+            "net_pct",
+            "dd_pct",
+            "fills",
+            "fees",
+            "2025-Q4",
+            "2026-Q1",
+            "2026-Q2",
+            "2026-Q3",
+            "2026-Q4"
+          ],
+          "rows": 9
+        }
+      ]
+    },
+    {
+      "name": "weekly account cash overlay",
+      "scripts": [
+        {
+          "path": "weekly_cash_overlay.py",
+          "bytes": 1745,
+          "sha256": "9b8ab8b15f0e7a15c746521878160e4affa7a9e7d769ad0d3b7e6abc537029d2"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "native_capacity_paths.csv",
+          "bytes": 277863,
+          "sha256": "3345042b10b1a4df6db0456f8686603b4176c7dfc5acc350c2eee8c5b1b43882"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "weekly_cash_overlay.csv",
+          "bytes": 7626,
+          "sha256": "ac91976145337a61d8d76d97a2f98ff302ee90f0cabeadca51ad04233b0fe64c"
+        }
+      ],
+      "controls": "matched mean exposure and circular shifts",
+      "trials": 48
+    },
+    {
+      "name": "paired_capacity_study",
+      "scripts": [
+        {
+          "path": "paired_capacity_study.py",
+          "bytes": 2952,
+          "sha256": "2e4f96465d59fa4a750b48ba3ff91940ef66aa843dcc18168b7a6ef1e81e8267"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "arrival_books.csv.gz",
+          "bytes": 156685,
+          "sha256": "eecc3aaca9e6293efca2718fd2bec99c7f9fee030db0b55b0d377f16e23973fa"
+        },
+        {
+          "path": "native_capacity_paths.csv",
+          "bytes": 277863,
+          "sha256": "3345042b10b1a4df6db0456f8686603b4176c7dfc5acc350c2eee8c5b1b43882"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "joint_leg_feasibility.csv",
+          "bytes": 48970,
+          "sha256": "ae51011fec2481f7d530426f0f03af3db5a522e0ded67d4fa454461c867e8eae",
+          "rows": 468
+        },
+        {
+          "path": "incremental_capacity.csv",
+          "bytes": 1110,
+          "sha256": "48f921bf2c37bf7d394f96cc65dc6f005c89f2927ec200a9784b148973b22d78",
+          "rows": 12
+        }
+      ]
+    },
+    {
+      "name": "reserve_reset_attribution",
+      "scripts": [
+        {
+          "path": "reserve_reset_attribution.py",
+          "bytes": 1004,
+          "sha256": "cbe197a02c5ccbca17af78297e1b3ae3ddb2e089fdd375887f44b50be5729fef"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "native_capacity_resets.csv",
+          "bytes": 4105,
+          "sha256": "30afcd5268a1d0f8391fd159a0062cabe2466acdf258bd6ba3d5e670d392b29f"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "reserve_reset_attribution.csv",
+          "bytes": 4829,
+          "sha256": "e13fa82bb242651d01824fa0cfe63724d8e68ac55d079ae3968ce8bc0a86ed51",
+          "rows": 100
+        }
+      ]
+    },
+    {
+      "name": "imbalance_minute",
+      "scripts": [
+        {
+          "path": "imbalance_minute.py",
+          "bytes": 1832,
+          "sha256": "f7ecdecf932c806fbd33a2541de16ae8ebe95514382eaa2b357785d3fad2368e"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "arrival_books.csv.gz",
+          "bytes": 156685,
+          "sha256": "eecc3aaca9e6293efca2718fd2bec99c7f9fee030db0b55b0d377f16e23973fa"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "imbalance_minute.csv",
+          "bytes": 1848,
+          "sha256": "4057dbd63ebef63144e393eed1078f69583f24b8ababfa562dc9bc21f905ea4f",
+          "rows": 24
+        }
+      ]
+    },
+    {
+      "name": "imbalance_order_timing",
+      "scripts": [
+        {
+          "path": "imbalance_order_timing.py",
+          "bytes": 1907,
+          "sha256": "35278245cbcead72cfa6a6ecb863044d94fa3f988960c67abd688950923c252a"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "arrival_books.csv.gz",
+          "bytes": 156685,
+          "sha256": "eecc3aaca9e6293efca2718fd2bec99c7f9fee030db0b55b0d377f16e23973fa"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "imbalance_order_timing.csv",
+          "bytes": 6924,
+          "sha256": "8a66e4ad2fe121d7bc1183413a0d95dd17e2c092cf0234df0a6855f4214f042f",
+          "rows": 96
+        }
+      ]
+    },
+    {
+      "name": "quote_relative_shocks",
+      "scripts": [
+        {
+          "path": "quote_relative_shocks.py",
+          "bytes": 2646,
+          "sha256": "af2c6f0b5f0fd8f9be2aa9a7e3c4cc76e82864bf0e103dbf96a38f0c4957b5cb"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "arrival_books.csv.gz",
+          "bytes": 156685,
+          "sha256": "eecc3aaca9e6293efca2718fd2bec99c7f9fee030db0b55b0d377f16e23973fa"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "quote_relative_shocks.csv",
+          "bytes": 7344,
+          "sha256": "99ca1a0c41d38854effb2cbdb45e595ce54a73fda473de8c85ee144487b60b3f",
+          "rows": 96
+        }
+      ]
+    }
+  ],
+  "source": "local SQLite read-only snapshots, source provenance in panel and flow/FX receipts when available",
+  "limits": "Separate processes took separate snapshots. Output hashes identify these results. A full immutable input database image was not archived.",
+  "canonical_execution_evidence": {
+    "archived_inputs.json": "f32e8bfafede4d3e4e4371de8065c7640a08a5fbd954fe11be79118c8d7665f1",
+    "canonical_monthly_universe_replay.csv": "f27a696990996c49626d180554e29537284a84a51f5234a612c7c89f6e7e6451",
+    "canonical_weekly_execution.csv": "750062f1202603aedf6569ee7f6edd4b86692eceac9e3ac6d11255989b836a5d",
+    "canonical_weekly_execution.png": "1fbab117047e89c05f54a22b62a4617b7abad889c07528a5a0757d45b6ad8627",
+    "clustered_risk_budget.csv": "5e96f288b028aa19bf031815dc631d3c1830decad674deb598a99b6ef2eba266",
+    "ledger_migration_ablation.csv": "e503c2e5f82d75058c7646e9ca759df110dfd86b1da02e49b25d238626a62e2c",
+    "maker_execution_replay.csv": "cc9e2c017314cc24bd4bd67b963a1642f5f71260c7a4824d590f2abdcaab5714",
+    "metals_cap_exceptions.csv": "a57207f4fa5f6ae179b5e74f511f3acd3531663d330fd3487a4d92d42d854351",
+    "metals_holdings_caps.csv": "56d5f2f79ebe35268d53ac9b175d163d5879fce83a20f06ca2bb17e2bd6407eb",
+    "monthly_catalog_coverage.csv": "e09e2f271e18714d9e603790259970217664302db5c5456b582224fa8eec8865",
+    "pilot_ticket_design.csv": "6a92596a757cc06d58d462a436185a021cdfb59c7902a397037d2db86743e006",
+    "prospective_universe_manifest.json": "c63f6efd079f24d356b35ed4dcd3819482770b56875458821f2e101c9300f6f1",
+    "reference_shadow_enrollment.json": "c158b1198fc40dd3f04f2198d1e5cf37c41ad0b9c01b97b9952be48750e0058f",
+    "REPORT.md": "92e8c6845ee54fcf116ae53bd67381b6acd083ef107c87438ed6731373e61130",
+    "shadow_cohort_launch.json": "4f6dcd85732cbd0ce7e5f23b8b5d1a2709207352d307fa3453747eee41581311",
+    "spot_preview_receipt.json": "8e02d8127b1326ae8c939527d6487a9e81ec7934d123ca1d5844071369138391",
+    "VENUE_ROUTING_AND_PILOT.md": "866a3474c111158d63ecd3da14d451ca58b7f9d63701c5893788f372d6c295eb",
+    "venue_routing_capital.csv": "0f87833e683f0aef3a6b591627e76988fcca6b0e62784b9363eb61bc64e71ad7",
+    "venue_routing_summary.csv": "0620b9363a41fe516fe086cd4ed6c6368e0dff18a3556725489abe451bfe1c87",
+    "volatility_efficiency_daily.csv": "19c4dc7a227fbc85f237dd4f1193c59dea6941be8c3b736077206404f7e25380",
+    "volatility_efficiency_resets.csv": "821a3041c3d4ec9912d8c6e60340c2bf784ec812cf60a4a1ceaec341c5ddeba0",
+    "volatility_efficiency_summary.csv": "36c8faae279026b9a7258365f94fbf6af25f207522ccfbd48c5f5cc01d1664d8",
+    "weekly_execution_replay.csv": "3ed3c21c30d1ef1b747cd2d304967581fe2a1db3443664ea74538d4e523f60da",
+    "weekly_execution_replay.png": "ea2b3a36f834f5247a033eaf87d74f5d8582f337757dc5dddf9b84f2807880f2"
+  },
+  "monthly_universe_replay_script_sha256": "9a60cfda25a69387e1b4819911907fd2662a32f96f90c14704eb8b02f2b0080d",
+  "volatility_efficiency_factorial": {
+    "script": "volatility_efficiency_replay.py",
+    "script_sha256": "977d08846237ea3238586066589165ccd5a6460549615cc4bde8351832069867",
+    "start": "2025-07-01",
+    "last_mark": "2026-11-27",
+    "input_source": "single read-only market.db snapshot",
+    "outputs": [
+      "volatility_efficiency_summary.csv",
+      "volatility_efficiency_daily.csv",
+      "volatility_efficiency_resets.csv"
+    ],
+    "status": "research challenger"
+  },
+  "completion_studies": {
+    "maker_execution_replay.py": "406c36234132fd784a32dc3464930be53abf1b7b6d42c42eb4c6bb51ea719636",
+    "clustered_risk_budget.py": "cca9a3fbc0d902c7afd866a725d25acbda6e2fbc7bf5e0a782f7ff78596a5043"
+  }
+}

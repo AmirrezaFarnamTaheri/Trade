@@ -1,0 +1,614 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded rusqlite v0.43.0
+   Compiling rusqlite v0.43.0
+   Compiling exec-store v0.2.0 (D:\GitHub\Trade\executor\exec-store)
+   Compiling exec-svc v0.2.0 (D:\GitHub\Trade\executor\exec-svc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 38s
+     Running unittests src\lib.rs (target\debug\deps\exec_core-2d1a5b736a05b1eb.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\active_holds.rs (target\debug\deps\active_holds-e23c19a8a1409763.exe)
+
+running 4 tests
+test overlapping_orders_against_different_observations_are_admitted ... ok
+test reservation_book_tolerates_only_a_declared_dust_credit_and_never_a_shortfall ... ok
+test untolerated_overspend_blocks_entries_until_a_newer_observation ... ok
+test never_overspends_and_never_wedges_under_random_interleavings ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests\arming.rs (target\debug\deps\arming-245418cf529f6688.exe)
+
+running 7 tests
+test a_loss_that_cannot_be_compared_exactly_disarms ... ok
+test expiry_restart_and_every_kill_rule_disarm ... ok
+test orders_are_held_inside_the_per_order_limits ... ok
+test digest_matches_the_shared_fixture ... ok
+test changing_the_cap_changes_the_digest ... ok
+test incoherent_policies_are_refused ... ok
+test any_failing_preflight_item_refuses_and_names_it ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\execution_admission.rs (target\debug\deps\execution_admission-c5564329db617605.exe)
+
+running 4 tests
+test all_positive_c2_inputs_remain_nonfunded_until_separate_service_authority ... ok
+test pending_unknown_missing_certification_or_stale_epoch_always_veto ... ok
+test protective_exit_never_ignores_quantity_window_or_same_asset_order ... ok
+test protective_exit_skips_entry_only_gates_but_has_no_funded_token ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\fake_venue_chaos.rs (target\debug\deps\fake_venue_chaos-f40a9e68eeac45e3.exe)
+
+running 9 tests
+test chaos_02_late_fill_after_terminal_cancel_stays_pending_until_settled ... ok
+test chaos_03_transport_prebyte_failure_is_bounded_not_unlimited ... ok
+test chaos_04_overfill_and_premature_settlement_do_not_change_state ... ok
+test chaos_05_cross_asset_protective_exit_is_independent_of_entry ... ok
+test chaos_06_restart_always_disarmed_even_if_old_run_halted ... ok
+test chaos_07_conflicting_before_byte_failure_cannot_erase_observed_fill ... ok
+test chaos_08_lost_ack_then_confirmed_zero_fill_can_settle ... ok
+test chaos_09_working_confirms_identity_but_terminal_only_does_not ... ok
+test chaos_01_ack_lost_after_bytes_keeps_slot_and_blocks_retry ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\fake_venue_suite.rs (target\debug\deps\fake_venue_suite-faf3506f534b3e55.exe)
+
+running 4 tests
+test spec_example_lost_ack_then_settled_fill_seed_717 ... ok
+test unresolved_variants_freeze_with_incident_never_forced_success ... ok
+test resolvable_fixtures_settle_to_exact_venue_truth ... ok
+test every_fixture_holds_invariants_across_seeded_permutations ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests\kernel_conformance.rs (target\debug\deps\kernel_conformance-0714f530b3b221b1.exe)
+
+running 5 tests
+test malformed_decimals_are_refused ... ok
+test price_guard_matches_the_shared_fixture ... ok
+test cash_and_holdings_sizing_match_shared_vectors ... ok
+test sellable_quantity_matches_the_shared_fixture ... ok
+test walk_and_settlement_match_the_shared_fixture ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\order_authority_reservations.rs (target\debug\deps\order_authority_reservations-d1aba7efa1a6df17.exe)
+
+running 12 tests
+test authority_tiers_are_monotone_and_high_impact_actions_require_t2 ... ok
+test completed_settlement_keeps_observation_watermark_after_last_release ... ok
+test installation_hold_total_checks_overflow_and_excludes_released_and_other_assets ... ok
+test locally_denied_intent_is_not_a_venue_rejection_or_open_slot ... ok
+test locally_denied_reservation_can_release_without_settlement_evidence ... ok
+test reservation_book_prevents_double_spend_and_scopes_assets_and_accounts ... ok
+test reservation_rejects_duplicate_intents_and_unverified_or_empty_balance_snapshots ... ok
+test reservation_rejects_older_snapshots_even_when_they_claim_more_available ... ok
+test reservation_release_requires_closed_order_and_exact_new_balance_evidence ... ok
+test settlement_anomaly_freezes_until_exact_balance_reconciliation ... ok
+test two_concurrent_fully_settled_orders_reconcile_against_account_totals ... ok
+test venue_rejection_is_separate_from_local_denial_and_requires_settlement ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\order_recovery.rs (target\debug\deps\order_recovery-ba548ce4be1b235d.exe)
+
+running 10 tests
+test abandoning_a_proven_unsent_order_consumes_its_identity_and_cannot_hide_uncertainty ... ok
+test after_bytes_is_unknown_and_never_automatically_retries ... ok
+test before_bytes_can_attempt_one_same_identity_retry_only ... ok
+test callers_cannot_hold_conflicting_entries_or_unverified_exits ... ok
+test cancel_prebyte_retry_is_bounded_and_independent_of_entry_fill_evidence ... ok
+test canceled_partially_filled_order_keeps_fill_and_reservation_until_settlement ... ok
+test cancellation_ack_and_lost_ack_never_erase_late_fills_or_release_the_slot ... ok
+test fills_cannot_exceed_requested_quantity_or_appear_before_submit ... ok
+test one_unresolved_entry_per_account_but_independent_verified_exit ... ok
+test terminal_report_does_not_close_without_settlement_evidence ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\stops.rs (target\debug\deps\stops-28b7e639361dfb4b.exe)
+
+running 2 tests
+test rejects_stale_runtime_commands_without_mutation ... ok
+test runtime_is_disarmed_and_stop_commands_only_tighten ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\verified_available.rs (target\debug\deps\verified_available-7d17ce9d9e093855.exe)
+
+running 8 tests
+test agreeing_dual_copies_subtract_open_holds_from_the_two_read_floor ... ok
+test both_reads_must_be_fresh_and_the_bound_never_exceeds_120_seconds ... ok
+test a_mismatching_journal_copy_disarms ... ok
+test invalid_or_replayed_receipt_metadata_never_supplies_balance ... ok
+test one_read_or_one_journal_cannot_establish_available ... ok
+test unequal_consecutive_reads_disarm_even_with_agreeing_journal_copies ... ok
+test restart_or_credential_rotation_cannot_reuse_a_pair ... ok
+test own_activity_needs_two_new_reads_after_its_fence ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\exec_ipc-e30b9d8fe7e953fa.exe)
+
+running 1 test
+test provision::tests::exact_bounds_reserved_fields_and_correlation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\account_receipts.rs (target\debug\deps\account_receipts-8849ef0df97219b8.exe)
+
+running 2 tests
+test receipts_are_bound_to_resource_runtime_correlation_and_exact_frame ... ok
+test v2_requests_keep_v1_bounds_and_canonical_fields ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\codec.rs (target\debug\deps\codec-c992f0b5c8f99426.exe)
+
+running 4 tests
+test a_client_does_not_confirm_mismatched_or_weaker_acks ... ok
+test rejects_invalid_headers_and_commands ... ok
+test zero_identifiers_and_forged_replies_fail ... ok
+test stop_only_requests_and_acks_match_python_vectors ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\codec_properties.rs (target\debug\deps\codec_properties-b140fbf39c87042a.exe)
+
+running 4 tests
+test stop_frames ... ok
+test ceiling_frames ... ok
+test account_request_frames ... ok
+test review_frames_v1_and_v2 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\credential_provisioning.rs (target\debug\deps\credential_provisioning-80508f01db7226a4.exe)
+
+running 4 tests
+test paged_account_reads_have_fixed_paths_and_canonical_bounds ... ok
+test recovery_is_explicit_and_never_enables_reads ... ok
+test fixed_reads_reject_injection_and_noncanonical_frames ... ok
+test response_bounds_reserved_and_correlations_are_exact ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\installation_ceiling.rs (target\debug\deps\installation_ceiling-1742806ccf6d59be.exe)
+
+running 3 tests
+test replies_bind_version_payload_and_correlation_without_funded_authority ... ok
+test requests_are_canonical_correlated_and_do_not_accept_identity_or_authority_claims ... ok
+test amounts_are_exact_bounded_and_never_rounded_or_guessed ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\native_submit.rs (target\debug\deps\native_submit-73688053e30455e9.exe)
+
+running 3 tests
+test a_submit_reply_must_match_identity_correlation_runtime_and_durable_state ... ok
+test identity_versions_and_inspection_are_strict ... ok
+test canonical_submission_frames_are_separate_from_every_review_version ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\operator_review.rs (target\debug\deps\operator_review-8f8f63f28a0d178a.exe)
+
+running 5 tests
+test exact_envelopes_are_bounded_and_never_round_spend_down ... ok
+test all_commands_round_trip_and_reject_padding_lengths_and_identity_claims ... ok
+test python_and_rust_share_the_same_synthetic_golden_frames ... ok
+test recorded_reply_is_exact_current_context_but_never_a_money_capability ... ok
+test ticket_envelopes_follow_the_shared_contract_fixture ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\operator_review_v2.rs (target\debug\deps\operator_review_v2-4f74c30239541ccf.exe)
+
+running 5 tests
+test old_read_side_id_can_still_be_inspected_or_revoked_but_not_prepared ... ok
+test proposed_ids_require_ascii_letters_digits_or_underscore_in_v2_only ... ok
+test v2_approve_is_canonical_and_never_accepted_as_legacy_v1 ... ok
+test v2_receipt_is_version_bound_correlated_and_never_funded_authority ... ok
+test v2_golden_frames_match_the_shared_contract_fixture ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\privileged_arm_wire.rs (target\debug\deps\privileged_arm_wire-456a73f9ac609372.exe)
+
+running 3 tests
+test arm_ack_requires_identity_and_coherent_authority ... ok
+test armed_wire_value_never_confirms_pause_exit_or_halt ... ok
+test arm_frames_are_bounded_canonical_and_have_no_measurement_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\exec_store-a1fb00a82e5e4959.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\durable_ledger.rs (target\debug\deps\durable_ledger-9397c3050facd1c6.exe)
+
+running 12 tests
+test incompatible_future_schema_is_not_rewritten ... ok
+test oversized_or_empty_events_do_not_mutate_authoritative_state ... ok
+test second_writer_is_refused_until_first_closes ... ok
+test committed_events_survive_reopen_with_exact_bytes_and_order ... ok
+test a_rolled_back_insert_is_not_recovered_as_a_committed_event ... ok
+test immutable_triggers_prevent_accidental_rewrites ... ok
+test missing_immutability_trigger_blocks_startup ... ok
+test opening_with_replay_does_not_cache_later_verification ... ok
+test missing_sequence_fails_closed_even_when_later_hashes_still_match ... ok
+test opening_with_replay_preserves_bytes_head_and_writer_lock ... ok
+test corrupt_existing_events_fail_closed_on_restart ... ok
+test reopening_or_contending_for_writer_lock_preserves_its_bytes ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests\hash_chain.rs (target\debug\deps\hash_chain-eb66bc420ef6b112.exe)
+
+running 3 tests
+test event_byte_change_changes_digest ... ok
+test verifies_complete_ordered_chain_and_rejects_tampering ... ok
+test canonical_genesis_event_uses_exact_stored_bytes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\startup_scale.rs (target\debug\deps\startup_scale-f0783672fa0897c8.exe)
+
+running 1 test
+test open_and_full_replay_of_200k_rows_fits_well_inside_the_startup_wait ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.64s
+
+     Running unittests src\lib.rs (target\debug\deps\exec_svc-5e8a0981c9946f25.exe)
+
+running 15 tests
+test offline_recovery::checkpoint_tests::one_million_row_journal_starts_in_30_seconds_and_audits_in_120_seconds ... ignored, one-million-row release startup qualification
+test account_observation::wipe_tests::wipe_zeroes_every_string_and_key_in_place ... ok
+test account_observation::wipe_tests::echo_is_still_refused_after_wiping ... ok
+test startup_failure_tests::startup_failures_have_distinct_stable_service_codes ... ok
+test windows_control::tests::rejects_missing_replaced_or_stopped_identity ... ok
+test windows_identity::elevation_tests::elevated_enabled_admin_only ... ok
+test windows_pipe::tests::unhealthy_listener_is_fatal_not_an_infinite_retry ... ok
+test windows_pipe::tests::strictly_scoped_sddl_has_no_default_everyone_or_pipe_create_ace ... ok
+test offline_recovery::checkpoint_tests::local_backup_anchors_remain_verifiable_before_on_and_after_a_checkpoint ... ok
+test offline_recovery::checkpoint_tests::the_independent_decoder_checks_prefix_bytes_hidden_by_a_later_checkpoint ... ok
+test offline_recovery::checkpoint_tests::a_legacy_checkpoint_retains_its_canonical_encoding_and_replay_rules ... ok
+test offline_recovery::checkpoint_tests::independent_replay_rejects_a_self_consistent_but_unearned_checkpoint ... ok
+test offline_recovery::checkpoint_tests::consistent_local_copy_preserves_checkpoint_anchors_holds_and_unknown_recovery ... ok
+test offline_recovery::checkpoint_tests::checkpoint_pages_bind_order_content_length_and_commit_and_orphans_have_no_authority ... ok
+test offline_recovery::checkpoint_tests::bounded_checkpoint_ids_use_the_index_for_old_duplicates_even_after_restart ... ok
+
+test result: ok. 14 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.92s
+
+     Running unittests src\bin\gym-account-read.rs (target\debug\deps\gym_account_read-fbe8adfcff78853f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\gym-arm.rs (target\debug\deps\gym_arm-5a36a4a2bb7dd303.exe)
+
+running 1 test
+test windows::tests::approval_requires_both_explicit_owner_hashes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\gym-ceiling.rs (target\debug\deps\gym_ceiling-5ab2f953ed1246e3.exe)
+
+running 1 test
+test tests::cli_does_not_accept_implicit_amount_scale_or_overwrite_version ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\bin\gym-chaos.rs (target\debug\deps\gym_chaos-f145cef4cc3daf8e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\gym_executor-574e6c1ea729388b.exe)
+
+running 9 tests
+test native_runtime::tests::worker_fault_stops_the_host_without_weakening_a_halt ... ok
+test service_account::tests::no_payload_or_invalid_key_is_a_proven_unsent_request ... ok
+test credential_vault::tests::ciphertext_corruption_and_truncation_fail_closed ... ok
+test service_account::tests::header_injection_and_out_of_bounds_keys_fail_before_winhttp ... ok
+test service_account::tests::public_book_path_rejects_caller_control_before_network_io ... ok
+test windows_host::tests::a_diagnostic_failure_is_stopped_without_control_authority ... ok
+test credential_vault::tests::ordinary_process_cannot_open_vault_or_use_service_dpapi ... ok
+test credential_vault::tests::ciphertext_rename_works_while_directory_is_pinned ... ok
+test service_account::tests::response_bound_deadline_and_credential_echo_fail_closed ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running unittests src\bin\gym-hardstop.rs (target\debug\deps\gym_hardstop-9d2b5ef9b99c7335.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\gym-provision.rs (target\debug\deps\gym_provision-f311147115114ea1.exe)
+
+running 1 test
+test tests::preserves_fixed_client_failure_and_distinguishes_deadline_from_termination ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\gym-review.rs (target\debug\deps\gym_review-bc31c0a80965f846.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\gym-stopctl.rs (target\debug\deps\gym_stopctl-4ecd2a83c25a9724.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\gym-submit.rs (target\debug\deps\gym_submit-3637e643dddcc353.exe)
+
+running 1 test
+test windows::tests::submission_needs_a_safe_identity_and_explicit_nonzero_review_context ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\account_observation.rs (target\debug\deps\account_observation-fae321db4b9d5d39.exe)
+
+running 12 tests
+test fill_timestamps_follow_the_shared_contract_fixture ... ok
+test json_escapes_and_nested_names_cannot_export_the_credential ... ok
+test invalid_receipt_context_and_request_duration_are_refused ... ok
+test pages_refuse_wrong_echo_duplicate_orders_and_unbounded_or_inexact_rows ... ok
+test known_orders_refuse_substitution_and_inexact_or_inconsistent_fills ... ok
+test malformed_duplicate_inexact_and_unconfirmed_money_is_refused ... ok
+test replayed_request_wrong_key_and_regressed_clock_do_not_append ... ok
+test page_receipts_keep_service_request_identity_and_sanitized_orders_across_restart ... ok
+test freshness_is_per_resource_so_overlapping_reads_of_different_kinds_both_record ... ok
+test exact_sanitized_observations_survive_restart_but_not_a_new_runtime_or_key ... ok
+test known_order_receipts_bind_identity_and_retain_each_order_across_restart ... ok
+test hash_valid_but_illegal_receipts_fail_replay ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+
+     Running tests\config_trust.rs (target\debug\deps\config_trust-68f1f243d70977e0.exe)
+
+running 3 tests
+test a_user_owner_a_user_writer_or_a_null_dacl_is_refused ... ok
+test the_installer_shape_is_trusted ... ok
+test a_file_the_current_user_created_is_refused ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\credential_provisioning.rs (target\debug\deps\credential_provisioning-40a8a88f697f66f0.exe)
+
+running 3 tests
+test replay_rejects_a_previously_superseded_generation ... ok
+test typed_metadata_replays_and_failed_commit_keeps_previous_generation ... ok
+test metadata_grammar_rejects_truncation_unknown_permissions_and_trailing_bytes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.99s
+
+     Running tests\durable_fake_execution.rs (target\debug\deps\durable_fake_execution-08d217c72fe4089c.exe)
+
+running 7 tests
+test unknown_entry_blocks_entries_but_not_other_instrument_verified_exit ... ok
+test before_byte_retry_preserves_identity_but_unknown_never_retries ... ok
+test a_verified_terminal_receipt_releases_the_hold_despite_an_external_credit ... ok
+test zero_fill_cancel_releases_only_after_a_fresh_terminal_balance ... ok
+test lost_ack_restart_partial_received_asset_fee_and_reconciled_exit ... ok
+test approval_is_rechecked_for_price_rules_expiry_closure_and_stop ... ok
+test concurrent_exit_credits_are_order_specific_durable_and_idempotent ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.63s
+
+     Running tests\gate.rs (target\debug\deps\gate-0663a94a4c6ef890.exe)
+
+running 4 tests
+test boots_disarmed_and_status_never_grants_authority ... ok
+test stop_commands_only_tighten_and_old_epoch_is_rejected ... ok
+test invalid_framing_cannot_change_emergency_state ... ok
+test halt_wins_under_concurrent_stop_requests ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\identity_policy.rs (target\debug\deps\identity_policy-592904a9e7e407dc.exe)
+
+running 2 tests
+test only_windows_localservice_is_a_candidate_for_the_readonly_host ... ok
+test an_incomplete_code_publication_cannot_start_the_service ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\installation_ceiling.rs (target\debug\deps\installation_ceiling-64b5e2ffafa62aec.exe)
+
+running 4 tests
+test operator_can_record_zero_but_never_raise_the_initial_limit ... ok
+test replay_rejects_hash_valid_reused_ceiling_request ... ok
+test stale_duplicate_reinterpreted_units_and_regressing_clock_never_append ... ok
+test limits_replay_with_exact_scale_and_history_without_resetting_custody_or_orders ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests\native_admission.rs (target\debug\deps\native_admission-241b8f33c6e608a0.exe)
+
+running 13 tests
+test exact_rounding_refuses_overflow_and_never_rounds_a_hold_down ... ok
+test a_balance_pair_that_predates_the_terminal_read_cannot_settle_and_partial_terminal_cash_is_kept ... ok
+test invalid_atomic_settlement_keeps_both_the_attempt_and_hold_unchanged ... ok
+test exact_native_admission_commits_once_before_transport_and_preserves_unknown_holds ... ok
+test sell_uses_own_fill_inventory_and_holds_outgoing_fee_through_restart ... ok
+test stop_before_or_during_transport_setup_never_sends_and_releases_only_a_proven_unsent_hold ... ok
+test installation_cap_counts_cash_already_committed_to_positions_and_exact_remaining_budget ... ok
+test native_terminal_fills_and_later_pair_close_and_release_atomically_even_with_a_credit ... ok
+test missing_gross_cash_locked_balance_or_changed_context_never_releases_a_terminal_hold ... ok
+test restart_recovery_releases_only_durably_proven_unsent_reviews ... ok
+test real_attempt_composition_distinguishes_proven_unsent_and_uncertain_bytes_without_retry ... ok
+test producer_faults_revoke_the_live_controller_before_any_new_admission ... ok
+test every_refusal_preserves_the_unconsumed_review_and_does_not_reserve ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.75s
+
+     Running tests\native_balance_receipts.rs (target\debug\deps\native_balance_receipts-c1e9b7eeb3107122.exe)
+
+running 10 tests
+test no_execution_journal_is_observation_only_and_never_supplies_a_pair ... ok
+test overlapping_reads_replay_and_clock_regression_are_refused ... ok
+test malformed_large_or_unknown_units_never_create_spendable_funds ... ok
+test admission_needs_two_durable_native_reads_and_subtracts_locked_and_own_holds ... ok
+test aborted_read_and_runtime_or_credential_change_require_two_new_reads ... ok
+test only_the_latest_two_complete_reads_contribute_to_the_freshness_bound ... ok
+test consecutive_changes_disarm_even_below_the_requested_quantum ... ok
+test partial_second_commit_poisoning_never_falls_back_to_an_older_pair ... ok
+test own_activity_invalidates_the_pair_and_any_read_in_flight ... ok
+test receipt_context_and_sanitized_shape_are_checked_before_either_commit ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s
+
+     Running tests\native_market.rs (target\debug\deps\native_market-fe222b504356bcba.exe)
+
+running 3 tests
+test exact_json_number_lexemes_and_strings_produce_the_same_native_prices ... ok
+test numeric_exponents_are_scaled_as_exact_integers_without_binary_rounding ... ok
+test malformed_duplicate_unordered_crossed_or_inexact_depth_is_refused ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\native_risk.rs (target\debug\deps\native_risk-a730a9110a7e55d4.exe)
+
+running 5 tests
+test same_open_identity_with_different_cumulative_fills_still_blocks ... ok
+test loss_uses_own_fills_fees_and_liquidation_depth_without_account_credits ... ok
+test partial_sale_and_profitable_close_keep_exact_cash_and_inventory ... ok
+test sparse_zero_fill_pages_match_progress_and_native_gross_cash_retains_venue_rounding ... ok
+test unknown_orders_missing_fills_wrong_identity_or_external_inventory_block ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\offline_order_recovery.rs (target\debug\deps\offline_order_recovery-78b46a8e0cc976f1.exe)
+
+running 12 tests
+test unrecognized_persisted_event_bytes_fail_closed_during_replay ... ok
+test continuous_process_may_record_proven_prebyte_failure_once ... ok
+test exact_account_and_asset_identity_survives_restart ... ok
+test crash_after_begin_send_before_dispatch_proof_is_not_retryable ... ok
+test invalid_transition_does_not_append_to_durable_ledger ... ok
+test checkpoint_digest_is_checked_even_when_the_event_chain_is_valid ... ok
+test checkpoint_restores_holds_and_does_not_allow_new_prebyte_proof ... ok
+test recovery_never_resends_ambiguous_or_inflight_orders ... ok
+test recovered_cancel_cannot_invent_prebyte_proof_or_discard_racing_fills ... ok
+test recovered_inflight_attempt_cannot_claim_prebyte_failure_after_crash ... ok
+test automatic_checkpoint_bounds_the_projection_suffix ... ok
+test chunked_checkpoint_restores_state_larger_than_one_event ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.73s
+
+     Running tests\offline_reservation_replay.rs (target\debug\deps\offline_reservation_replay-7d83c64a5135f88b.exe)
+
+running 5 tests
+test conflicting_identity_and_forged_account_do_not_append ... ok
+test unknown_settlement_does_not_free_committed_hold ... ok
+test denied_order_release_is_durable_but_old_snapshot_stays_stale ... ok
+test committed_hold_survives_crash_and_blocks_over_reservation ... ok
+test two_orders_release_against_one_aggregate_evidence_and_replay ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+     Running tests\operator_review.rs (target\debug\deps\operator_review-cea0c4e5da51a786.exe)
+
+running 13 tests
+test forged_actor_stale_limit_wrong_units_expiry_and_halt_never_append ... ok
+test stale_or_different_operator_cannot_revoke_or_reapprove_a_ticket ... ok
+test preparation_rechecks_versions_actors_time_generation_modes_and_limit_without_appending ... ok
+test reservation_refusals_leave_both_the_review_and_cash_unchanged ... ok
+test reviewed_hold_never_assumes_units_of_an_existing_untyped_hold ... ok
+test armed_mode_allows_only_a_previously_prepared_review_to_reserve ... ok
+test reviewed_holds_share_the_installation_cap_across_accounts_and_survive_unknown_outcomes ... ok
+test shared_cash_requires_a_consistent_nonstale_balance_anchor ... ok
+test sell_reservation_uses_reviewed_base_quanta_and_replay_rejects_altered_exact_ticket ... ok
+test active_reviewed_hold_cannot_mix_base_epochs_or_precisions ... ok
+test approval_is_exact_and_revocation_survives_limit_change_and_restart ... ok
+test prepared_review_and_exact_hold_commit_once_and_survive_restart ... ok
+test preparing_consumes_the_exact_review_once_and_can_still_be_revoked_after_restart ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+     Running tests\owner_evidence.rs (target\debug\deps\owner_evidence-3cb481aa1c4a29cc.exe)
+
+running 4 tests
+test exact_owner_review_is_bound_to_artifact_policy_credential_epoch_and_time ... ok
+test later_evidence_or_artifact_edits_revoke_the_review ... ok
+test hash_mismatch_and_remote_or_parent_paths_are_refused ... ok
+test booleans_unknown_claims_unregistered_dates_and_future_review_times_are_refused ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running tests\privileged_arming.rs (target\debug\deps\privileged_arming-b5759c038cfc288c.exe)
+
+running 10 tests
+test effect_lease_expires_without_waiting_for_the_safety_tick ... ok
+test order_limits_are_checked_after_live_safety_without_silently_rearming ... ok
+test approval_commit_failure_or_stop_during_commit_never_opens_the_gate ... ok
+test every_measured_kill_input_revokes_the_live_gate ... ok
+test only_a_complete_current_native_preflight_can_arm ... ok
+test file_changes_revoke_approval_and_each_effect_holds_the_policy_lease ... ok
+test slow_or_regressing_approval_commit_cannot_backdate_freshness ... ok
+test stop_or_disarm_during_preflight_invalidates_the_approval_snapshot ... ok
+test malformed_ambiguous_or_unbound_owner_policy_is_refused ... ok
+test concurrent_halt_always_revokes_an_arm_even_when_approval_wins_first ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running tests\privileged_fault.rs (target\debug\deps\privileged_fault-ec78d457d75e8be6.exe)
+
+running 3 tests
+test a_restart_is_disarmed_whatever_the_previous_mode ... ok
+test the_stop_reports_the_privileged_phase ... ok
+test a_panic_or_error_in_t2_fails_and_stops_the_service ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\restricted_service_identity.rs (target\debug\deps\restricted_service_identity-dbb51f70dc8f811d.exe)
+
+running 4 tests
+test refuses_noncanonical_or_forged_service_sid_format ... ok
+test rejects_missing_disabled_or_wrong_service_group ... ok
+test rejects_missing_or_different_restricted_sid ... ok
+test requires_localservice_and_same_enabled_restricted_service_sid ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\stalled_venue.rs (target\debug\deps\stalled_venue-3b3226ec1494f83d.exe)
+
+running 2 tests
+test nothing_is_read_when_there_is_no_credential ... ok
+test other_privileged_work_and_stop_requests_proceed_while_the_venue_stalls ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests\windows_stop_security.rs (target\debug\deps\windows_stop_security-52855d9d31830954.exe)
+
+running 2 tests
+test bounded_frames_and_correlated_ack ... ok
+test security_wiring_stays_fail_closed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\windows_token_probe.rs (target\debug\deps\windows_token_probe-56a2caf6a9fd03c5.exe)
+
+running 1 test
+test ordinary_windows_runner_never_passes_restricted_service_identity_check ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

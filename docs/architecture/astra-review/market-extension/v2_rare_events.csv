@@ -1,0 +1,5 @@
+rule,symbol,at,state_trigger,observation,eligible
+weekend_gold,XAUTUSDT,2026-02-28 07:00:00+00:00,True,,False
+weekend_gold,XAUTUSDT,2026-02-28 08:00:00+00:00,True,,False
+weekend_gold,XAUTUSDT,2026-02-28 09:00:00+00:00,True,,False
+weekend_gold,XAUTUSDT,2026-02-28 22:00:00+00:00,True,,False

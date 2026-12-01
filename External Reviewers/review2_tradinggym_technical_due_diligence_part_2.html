@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradingGYM Technical Due Diligence — Part 2: Deep Forensic Code Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Utilitarian · Deep Forensic Code Audit (Part 2) · Split numeral-led hero · Cross-Validation Ledger -> Concurrency & Latency Timeline -> 10 Unaudited Line-Level Findings -> Code-Level Remediation Blueprint -> Unknowns & Verdict · Plus Jakarta Sans + Inter + JetBrains Mono · Cool Technical Grey (#F4F6F8) + Deep Cobalt (#1D4ED8 / #1E3A8A) + Crimson (#B91C1C / #7F1D1D) · 0px image radius · Emphasis numeral 10 · Lock-contention timeline SVG + Subsystem failure-class SVG matrix */
+
+    :root {
+      --paper: #F4F6F8;
+      --ink: #0F172A;
+      --ink2: #1E293B;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #B91C1C;
+      --accent-2-text: #7F1D1D;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink2);
+      background: var(--paper);
+      padding: 64px clamp(24px, 8.5vw, 112px) 92px;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { color: var(--ink); }
+
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(34px, 4.1vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.4vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    h4 {
+      font-size: 16px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin: 0 0 15px;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      max-width: 68ch;
+    }
+    li { margin-bottom: 7px; }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px 36px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hero-copy { grid-column: 1 / span 8; }
+    .hero-stat { grid-column: 9 / -1; text-align: right; }
+
+    .deck {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink2);
+      margin-top: 16px;
+      max-width: 62ch;
+    }
+
+    .big-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(52px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--accent-2-text);
+    }
+
+    .big-caption {
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--mute);
+    }
+
+    .sec { margin-top: 66px; }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+      margin-top: 18px;
+    }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 32px;
+      margin-top: 18px;
+    }
+
+    .strip-item {
+      border-top: 1px solid var(--hair);
+      padding-top: 14px;
+    }
+
+    .band {
+      margin: 66px calc(-1 * clamp(24px, 8.5vw, 112px)) 0;
+      padding: 46px clamp(24px, 8.5vw, 112px);
+      background: #FFFFFF;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    figure {
+      margin: 34px 0;
+      width: 100%;
+    }
+
+    .fig-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mute);
+      max-width: 78ch;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 22px 0 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ink2);
+    }
+
+    thead th {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      color: var(--ink);
+      padding: 10px 12px 10px 0;
+      border-bottom: 2px solid var(--ink);
+      white-space: nowrap;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 11px 12px 11px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+    }
+
+    .num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .status-fixed { color: var(--accent-text); font-weight: 600; }
+    .status-open { color: var(--accent-2-text); font-weight: 600; }
+
+    .finding-group {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .finding {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .finding:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .finding-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 24px;
+      margin-bottom: 12px;
+    }
+
+    .finding-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--mute);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .finding-meta .crit { color: var(--accent-2-text); font-weight: 500; }
+    .finding-meta .high { color: var(--accent-text); font-weight: 500; }
+
+    .finding-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px 28px;
+    }
+
+    .fg-main { grid-column: 1 / span 7; }
+    .fg-side { grid-column: 8 / -1; }
+
+    .dl-line {
+      margin-bottom: 10px;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .dl-line strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    blockquote {
+      margin: 36px 0;
+      padding: 0 0 0 22px;
+      border-left: 3px solid var(--accent);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(21px, 2.3vw, 28px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      max-width: 40ch;
+    }
+
+    .refs ol {
+      padding-left: 22px;
+      max-width: 78ch;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .refs li { margin-bottom: 8px; }
+
+    @media (max-width: 960px) {
+      .hero-copy, .hero-stat, .fg-main, .fg-side { grid-column: 1 / -1; text-align: left; }
+      .cols-2, .cols-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-split">
+    <div class="hero-copy">
+      <h1>Hidden Concurrency, ML, and DOM-Layer Faults: TradingGYM Audit Part 2</h1>
+      <p class="deck">
+        Forensic line-by-line inspection of the six subsystems omitted from Part 1: Rust ledger and startup internals, PyO3 FFI mechanics, the pure-NumPy GRU engine, the <code>asyncio</code> WebSocket collector, browser DOM sinks, and all 27 Windows PowerShell scripts.
+      </p>
+    </div>
+    <div class="hero-stat">
+      <div class="big-num">10</div>
+      <div class="big-caption">New line-level findings verified directly in source (zero overlap with Part 1)</div>
+    </div>
+  </header>
+
+  <section class="sec" id="cross-validation">
+    <h2>Direct source inspection disproved stale docs and exposed ten deeper risks</h2>
+    <p>
+      Cross-validating the repository's own latest internal review (<code>docs/architecture/2026-11-26-post-repair-and-experiment-review.md</code>) against the actual source files revealed an important engineering nuance: <strong>three high-profile data and treasury bugs flagged in that document have already been patched in the working tree</strong>, proving rapid self-healing velocity. At the same time, line-level auditing of previously uninspected runtime internals uncovered ten subtler concurrency, ML-governance, cryptography-epoch, DOM-sanitization, and PowerShell-strictness flaws that remain live in code today.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Prior Review Claim / Area</th>
+            <th>Verified Source Status (2026-11-26)</th>
+            <th>Direct Code Evidence</th>
+            <th>Remaining Exposure</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Candle reader SQL limit-before-cutoff</strong></td>
+            <td class="status-fixed">Patched in source</td>
+            <td><code>candle_reader.py:33–45</code> pushes <code>t &lt;= max_start</code> into SQL <code>WHERE</code> before <code>LIMIT</code></td>
+            <td>Historical pre-repair forward journal rows still need cohort separation</td>
+          </tr>
+          <tr>
+            <td><strong>Forward quote helper ignoring <code>as_of</code></strong></td>
+            <td class="status-fixed">Patched in source</td>
+            <td><code>champion_forward_journal.py:168–186</code> filters <code>ts_avail &lt;= ?</code> when <code>as_of</code> is passed</td>
+            <td>Daily scorer still collapses intraday changes to UTC-day endpoints</td>
+          </tr>
+          <tr>
+            <td><strong>Treasury prefunding cash recycling</strong></td>
+            <td class="status-fixed">Patched in source</td>
+            <td><code>treasury_liquidity_and_fx_study.py:100–139</code> tracks chronological <code>(venue, symbol)</code> cash &amp; pending settlement</td>
+            <td>Receipt regeneration &amp; <code>SUMMARY.md</code> headline sync remain manual</td>
+          </tr>
+          <tr>
+            <td><strong>Domain I/O import violations</strong></td>
+            <td class="status-fixed">Patched in source</td>
+            <td>Live AST scan across 87 <code>domain/</code> modules confirms 0 forbidden imports</td>
+            <td>3 circular dependency SCCs remain across <code>domain/</code> and <code>services/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Rust startup epoch, WAL locks &amp; PyO3 GIL</strong></td>
+            <td class="status-open">Open (new in Part 2)</td>
+            <td><code>main.rs:200</code>, <code>exec-store/src/lib.rs:274,344</code>, <code>exec-kernel-py/src/lib.rs</code></td>
+            <td>Clock-skew epoch collision, 19.4s write-lock stall, per-order string FFI</td>
+          </tr>
+          <tr>
+            <td><strong>ML artifact validation &amp; <code>NaN</code> guard</strong></td>
+            <td class="status-open">Open (new in Part 2)</td>
+            <td><code>gru_engine.py:167–213</code> skips schema, shape, <code>isfinite</code>, and expiry checks</td>
+            <td>Directly violates <code>PRODUCT.md</code> abstain-on-corrupt-artifact rule</td>
+          </tr>
+          <tr>
+            <td><strong>Collector sync SQLite, UI XSS &amp; PS1 strictness</strong></td>
+            <td class="status-open">Open (new in Part 2)</td>
+            <td><code>collector.py:265–345</code>, <code>research.js:531</code>, <code>ManifestSignature.ps1</code></td>
+            <td>8s WebSocket <code>3012</code> disconnect risk, unescaped attr + token in <code>sessionStorage</code>, fail-open PS1 verifier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="concurrency-timeline">
+    <h2>SQLite write locks collide directly with real-time heartbeat and STOP deadlines</h2>
+    <p>
+      Both halves of TradingGYM rely on SQLite WAL mode, yet both contain blocking write-path patterns that invert their own latency guarantees. In the Rust ledger (<code>exec-store/src/lib.rs:344–351</code>), background prefix auditing opens a second connection and holds <code>BEGIN IMMEDIATE</code> across the entire decode of up to one million rows (measured at <strong>19.40 seconds</strong> in ADR 0004), blocking every foreground append — including STOP/disarm commits — because SQLite permits only one active writer at a time (<a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL Documentation</a>). In the Python collector (<code>collector.py:265–345</code>), synchronous SQLite writes execute directly inside the single <code>asyncio</code> WebSocket loop, where any WAL checkpoint or Windows Defender disk stall exceeding <strong>8 seconds</strong> trips Wallex's Centrifugo v2 code <code>3012</code> disconnect.
+    </p>
+
+    <figure>
+      <div class="fig-title">Holding SQLite write locks for 19.4s exceeds every real-time pipe, heartbeat, and busy-timeout ceiling</div>
+      <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="Horizontal duration comparison showing SQLite audit_prefix write-lock hold at 19.4 seconds exceeding 3-second privileged pipe deadline, 5-second SQLite busy_timeout, and 8-second Wallex Centrifugo heartbeat timeout">
+        <!-- Axis & grid -->
+        <line x1="225" y1="30" x2="225" y2="325" stroke="#0F172A" stroke-width="1.5"/>
+        <line x1="335" y1="30" x2="335" y2="325" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="445" y1="30" x2="445" y2="325" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="555" y1="30" x2="555" y2="325" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="665" y1="30" x2="665" y2="325" stroke="#CBD5E1" stroke-width="1"/>
+
+        <!-- Scale ticks (22 px per second, 0 to 20s) -->
+        <text x="225" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">0s</text>
+        <text x="335" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">5s</text>
+        <text x="445" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">10s</text>
+        <text x="555" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">15s</text>
+        <text x="665" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">20s</text>
+
+        <!-- Bar 1: STOP pipe deadline = 0.75s -->
+        <text x="215" y="65" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" fill="#0F172A">STOP pipe deadline</text>
+        <rect x="225" y="45" width="16.5" height="28" fill="#1D4ED8"/>
+        <text x="250" y="64" font-family="JetBrains Mono, monospace" font-size="13" fill="#1E3A8A">0.75s (windows_pipe.rs)</text>
+
+        <!-- Bar 2: Privileged pipe deadline = 3.0s -->
+        <text x="215" y="122" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" fill="#0F172A">Privileged pipe deadline</text>
+        <rect x="225" y="102" width="66" height="28" fill="#1D4ED8"/>
+        <text x="300" y="121" font-family="JetBrains Mono, monospace" font-size="13" fill="#1E3A8A">3.0s (privileged_pipe.rs)</text>
+
+        <!-- Bar 3: Rust Ledger busy_timeout = 5.0s -->
+        <text x="215" y="179" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" fill="#0F172A">Ledger busy_timeout</text>
+        <rect x="225" y="159" width="110" height="28" fill="#475569"/>
+        <text x="344" y="178" font-family="JetBrains Mono, monospace" font-size="13" fill="#1E293B">5.0s (exec-store/lib.rs)</text>
+
+        <!-- Bar 4: Wallex Centrifugo 3012 timeout = 8.0s -->
+        <text x="215" y="236" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" fill="#0F172A">Wallex WS 3012 limit</text>
+        <rect x="225" y="216" width="176" height="28" fill="#475569"/>
+        <text x="410" y="235" font-family="JetBrains Mono, monospace" font-size="13" fill="#1E293B">8.0s (wallex.py)</text>
+
+        <!-- Bar 5: audit_prefix BEGIN IMMEDIATE = 19.4s -->
+        <text x="215" y="293" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#7F1D1D">audit_prefix write lock</text>
+        <rect x="225" y="273" width="426.8" height="28" fill="#B91C1C"/>
+        <text x="656" y="292" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500" fill="#FFFFFF">19.4s (1M rows)</text>
+      </svg>
+      <figcaption>
+        Measured and configured latency budgets from <code>windows_pipe.rs:21</code>, <code>privileged_pipe.rs:14</code>, <code>exec-store/src/lib.rs:248</code>, <code>wallex.py:5</code>, and ADR 0004's 1,000,000-row qualification benchmark (19.403s).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="deep-findings">
+    <h2>Ten newly verified findings across previously unaudited subsystems</h2>
+    <p>
+      Every finding below was verified directly in the current snapshot and deliberately excludes issues already covered in Part 1.
+    </p>
+
+    <!-- RUST CUSTODY & FFI INTERNALS -->
+    <div class="finding-group">
+      <h3>Rust Custody Engine, SQLite Ledger &amp; PyO3 FFI</h3>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-RUST-01: Runtime Epoch Collision &amp; Zero-Fallback Risk on Windows Clock Skew</h4>
+          <div class="finding-meta">
+            <span class="crit">Critical</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: S</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> The executor derives its security-critical <code>runtime_epoch</code> from wall-clock <code>SystemTime::now()</code> truncated to <code>u64</code> nanoseconds with <code>.unwrap_or(0)</code>.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>executor/exec-svc/src/main.rs:200–203</code> executes <code>SystemTime::now().duration_since(UNIX_EPOCH).map(|t| t.as_nanos() as u64).unwrap_or(0)</code>. ADR 0006 and ADR 0008 rely on <code>runtime_epoch</code> being strictly unique across restarts to guarantee that any restart invalidates prior arm approvals and balance-receipt pairs.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Using non-monotonic wall-clock time instead of a durable monotonic counter or OS CSPRNG.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Persist a strictly monotonic <code>u64</code> boot counter inside <code>exec_ledger.db</code> (or mix it with 64 bits from Windows <code>BCryptGenRandom</code>), and fail service startup closed if <code>SystemTime</code> regresses below the last recorded ledger timestamp.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Security &amp; Reliability:</em> An NTP backward step, VM snapshot rollback, or pre-1970 CMOS reset can collide with a prior epoch or silently emit <code>epoch = 0</code>, weakening the restart-disarm invariant.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> Unit test injecting <code>epoch = 0</code> and simulated backward clock jumps, asserting monotonic non-colliding boot epochs across restarts.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-RUST-02: Unindexed Startup Double Scan, 19.4s <code>audit_prefix</code> Write Lock &amp; <code>backup_to</code> Handle Coupling</h4>
+          <div class="finding-meta">
+            <span class="high">High</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: M</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> Three storage-engine inefficiencies live in <code>executor/exec-store/src/lib.rs</code>: (1) startup scans every blob without an index to locate the latest checkpoint before scanning the full table a second time; (2) <code>audit_prefix</code> holds <code>BEGIN IMMEDIATE</code> across the entire full-prefix decode; and (3) <code>backup_to</code> opens an empty target file with <code>create_new(true)</code> before running <code>VACUUM INTO</code> while still holding the handle open.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>exec-store/src/lib.rs:274–285</code> runs <code>WHERE substr(event_bytes,1,8)=?1 ORDER BY sequence DESC LIMIT 1</code> (no index exists in <code>schema.sql</code>); lines <code>344–351</code> hold <code>TransactionBehavior::Immediate</code> for the full <code>visit_verified</code> loop (19.403s on 1M rows per ADR 0004); lines <code>544–555</code> open <code>created</code> with <code>create_new(true)</code> prior to <code>VACUUM INTO ?1</code>.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Designing <code>schema.sql</code> strictly around a single blob column without a sidecar checkpoint pointer, and using <code>BEGIN IMMEDIATE</code> to freeze the tip during background audit instead of taking a read snapshot first.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Store the latest checkpoint sequence in a 1-row metadata table (eliminating the first full-table scan); run <code>audit_prefix</code> decoding inside a <code>READ_ONLY</code> snapshot transaction and take <code>BEGIN IMMEDIATE</code> <em>only</em> for the final millisecond swap of <code>ledger_identities</code> (checking tip equality); and let <code>VACUUM INTO</code> write to a private temp path before atomic hard-link publication.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Reliability &amp; Scalability:</em> A 19.4s write lock exceeds the 5s <code>busy_timeout</code> and 3s privileged pipe deadline, causing foreground writes to fail with <code>SQLITE_BUSY</code> during startup verification.</p>
+            <p class="dl-line"><strong>Proven Industry Reference:</strong> <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL Concurrency &amp; Checkpoint Starvation</a> — keep write transactions sub-millisecond and perform heavy scans on read snapshots.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> Concurrency stress test appending ledger events every 50ms while <code>audit_prefix</code> runs over 200k rows, verifying zero <code>SQLITE_BUSY</code> errors.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-RUST-03: PyO3 Per-Order String Marshaling &amp; GIL Holding Leave 10&ndash;50&times; Speedup Unused</h4>
+          <div class="finding-meta">
+            <span class="high">High</span>
+            <span>Category: Transformational Opportunity</span>
+            <span>Confidence: High</span>
+            <span>Effort: M</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> <code>executor/exec-kernel-py/src/lib.rs</code> exposes six fine-grained scalar functions that parse Python decimal strings and allocate Rust <code>Vec&lt;(String, String)&gt;</code> on every single order while holding the Python GIL.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>exec-kernel-py/src/lib.rs:15–87</code> takes <code>Vec&lt;(String, String)&gt;</code> and <code>&amp;str</code> arguments per call, contains zero <code>py.detach(...)</code> calls, and provides no batch replay entry point.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Stage 3 of ADR 0005 prioritized drop-in parity with <code>sim.py</code> helper signatures over batch throughput.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Add a batch simulation / depth-walk FFI entry point operating on packed integer-quanta arrays inside <code>py.detach(|| ...)</code> so multi-horizon parameter sweeps and 20-window macro studies execute entirely in compiled Rust without GIL contention.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Performance &amp; DX:</em> Full Python test suite currently takes <strong>429 seconds</strong> (~7.2 minutes, per Nov 26 review); batching the hot loop in Rust cuts research sweep and test latency by an order of magnitude.</p>
+            <p class="dl-line"><strong>Proven Industry Reference:</strong> <a href="https://pyo3.rs/v0.30.1/parallelism" target="_blank" rel="noopener noreferrer">PyO3 Parallelism Guide (<code>Python::detach</code>)</a> — release the GIL around compute-bound Rust loops to enable true multi-core execution.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> Benchmark 20-window macro replay before and after batch FFI, verifying bit-identical fills and &ge;10&times; wall-clock speedup.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-RUST-04: <code>offline_recovery.rs</code> Couples 33 Types, 85 Methods &amp; Wire Codec in 2,604 Lines</h4>
+          <div class="finding-meta">
+            <span class="high">High</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: M</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> The single largest code file in the entire repository (<code>executor/exec-svc/src/offline_recovery.rs</code>, 2,604 LOC) bundles low-level binary deserialization, checkpoint paging, credential/ceiling/approval governance records, and the mutable <code>DurableOrderJournal</code> state machine.</p>
+            <p class="dl-line"><strong>Evidence:</strong> Structural parse confirmed 33 top-level structs/enums/impl blocks, 85 methods, and 38 <code>.clone()</code> calls in one module.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Incremental accretion of every new journal event type (approvals, preparations, revocations, ceilings, credentials, checkpoints, settlements) into one file.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Split into four clean submodules under <code>exec-svc/src/journal/</code>: <code>codec.rs</code> (<code>Reader</code> + <code>Record</code>), <code>checkpoint.rs</code>, <code>types.rs</code>, and <code>state.rs</code> (<code>DurableOrderJournal</code>), preserving all golden byte fixtures.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Security &amp; Maintainability:</em> Reduces cognitive load during high-stakes security reviews of the money-path state machine and prevents accidental codec/state coupling.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> All <code>exec-svc</code> checkpoint, offline recovery, and golden-byte tests pass unmodified after module split.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ML & QUANTITATIVE ENGINE -->
+    <div class="finding-group">
+      <h3>Machine Learning &amp; Quantitative Engine</h3>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-ML-01: Unvalidated GRU Weight Deserialization &amp; Silent <code>NaN</code> Propagation Violate <code>PRODUCT.md</code></h4>
+          <div class="finding-meta">
+            <span class="crit">Critical</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: S</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> <code>CompactGRU.from_dict</code> and <code>EnsembleGRU.load_json</code> deserialize live JSON model weights without verifying schema version, tensor shapes, finiteness (<code>NaN</code>/<code>Inf</code>), positive <code>feat_std</code>, or model expiry metadata. Furthermore, <code>predict()</code> propagates <code>NaN</code> input features directly into output scores, and <code>EnsembleGRU.fit()</code> hardcodes <code>seed=42 + i*31</code>, ignoring the constructor's <code>seeds</code> parameter.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>gym-core/src/gym/services/experiments/gru_engine.py:167–213</code> reads <code>payload["params"]</code> directly without checking <code>payload.get("schema") == "ensemble-gru-weights/1"</code>, matrix dimensions, <code>np.all(np.isfinite(...))</code>, or <code>metadata</code> expiry. <code>PRODUCT.md:57</code> explicitly mandates: <em>"A model never places an order, and it abstains on a corrupt, expired or incompatible artifact."</em></p>
+            <p class="dl-line"><strong>Root Cause:</strong> Prototype pure-NumPy GRU code was promoted directly into live Task Scheduler forward journals without hardening its artifact contract.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Enforce strict schema/shape/<code>isfinite</code>/<code>feat_std &gt; 0</code>/<code>expires_at</code> validation inside <code>EnsembleGRU.load_json</code> (returning an explicit <code>ModelAbstain</code> error on any defect), guard <code>predict()</code> against non-finite inputs, and add validation-loss early stopping plus true seed propagation in <code>fit()</code>.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Reliability &amp; Business:</em> A single stale/corrupt bar (like <code>ATOMUSDT</code>) or truncated JSON file can silently inject <code>NaN</code> probabilities into live forward-tracking journals, corrupting <code>gru_prob</code> rankings and e-process scores.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> Negative unit tests feeding truncated JSON, wrong schema version, mismatched matrix shape, <code>NaN</code> weights, expired timestamp, and <code>NaN</code> live features — asserting deterministic abstention in every case.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- DATA LAYER & COLLECTOR -->
+    <div class="finding-group">
+      <h3>Data Layer, WebSocket Collector &amp; Subprocess Runner</h3>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-DATA-01: Synchronous SQLite Writes on the <code>asyncio</code> Loop Threaten 8s Centrifugo Heartbeats</h4>
+          <div class="finding-meta">
+            <span class="high">High</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: M</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> <code>Collector</code> executes synchronous SQLite inserts and <code>SAVEPOINT</code> publication ticks directly on the single <code>asyncio</code> event-loop thread that services all Wallex WebSocket shards, and dynamically toggles <code>PRAGMA busy_timeout=0</code> via string interpolation.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>gym-core/src/gym/services/collector.py:265–345</code> calls <code>self.db.add_trade</code>, <code>self.db.add_book_top</code>, and <code>self.tick(now)</code> synchronously on the loop; <code>_try_publication_tick</code> (lines 324–335) runs <code>PRAGMA busy_timeout=0</code> and restores via f-string. <code>wallex.py:5</code> documents that Wallex Centrifugo v2 closes the socket with code <code>3012</code> if <code>{}</code> heartbeats are not answered within 8 seconds.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> SQLite's Python driver is synchronous; offloading writes to a dedicated writer actor was deferred (noted as open in <code>review-disposition.md</code>).</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Move all SQLite writes and Zstd segment flushes to a dedicated single-writer background thread consuming a bounded <code>asyncio.Queue</code> with micro-batch commits (every 250ms or 500 rows), keeping the WebSocket event loop 100% non-blocking.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Reliability &amp; Data Quality:</em> Eliminates event-loop stalls during WAL checkpoints or antivirus scans, preventing <code>3012</code> reconnect storms and archive gaps that threaten the 2027-02-08 feed-quality gate.</p>
+            <p class="dl-line"><strong>Proven Industry Reference:</strong> <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL Dedicated Writer Pattern</a> — single batched writer thread avoids both event-loop starvation and cross-connection lock contention.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> Fault-injection test simulating a 3s disk stall on the writer thread while verifying WebSocket heartbeat replies stay &lt;50ms and zero frames are dropped.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-DATA-02: Discarded Child-Worker <code>stderr</code> &amp; Expensive Pre-Spawn 5M-Row <code>COUNT(*)</code></h4>
+          <div class="finding-meta">
+            <span>Medium</span>
+            <span>Category: Incremental Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: S</span>
+            <span>ROI: Medium</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> Supervised paper research workers discard all <code>stderr</code> output (<code>stderr=subprocess.DEVNULL</code>), hiding PyO3 panics, OOMs, and import errors, while <code>work_estimate()</code> runs a full <code>COUNT(*)</code> up to 5,000,000 rows on <code>book_top</code> before spawning the worker.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>gym-core/src/gym/services/research_process.py:57, 167</code>.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Defensive desire to avoid leaking raw tracebacks to the browser UI, applied too broadly by dropping <code>stderr</code> even from local operator logs.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Pipe child <code>stderr</code> into a bounded ring buffer (e.g., 16 KB) logged locally to <code>event_log.py</code> (never returned raw to HTTP clients), and replace the 5M-row <code>COUNT(*)</code> with a fast indexed time-range estimate or <code>sqlite_stat1</code> cardinality check.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Operability &amp; Performance:</em> Dramatically cuts debugging time when native PyO3 or NumPy workers crash, and eliminates multi-second pre-spawn delays on multi-gigabyte <code>market.db</code> stores.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> Unit test forcing a child worker crash and verifying sanitized stderr tail appears in local operator event logs while HTTP returns a generic 503.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- WEB UI & FRONTEND SECURITY -->
+    <div class="finding-group">
+      <h3>Web UI &amp; Browser Security</h3>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-UI-01: Unescaped Attribute Interpolation Paired with <code>sessionStorage</code> Bearer Token Exposure</h4>
+          <div class="finding-meta">
+            <span class="high">High</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: S</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> While the UI escapes nearly all dynamic values through <code>esc(...)</code>, <code>research.js:531</code> interpolates <code>note.decision_index</code> unescaped into an HTML attribute inside <code>insertAdjacentHTML</code>. Simultaneously, <code>workspace-config.js:6</code> persists the loopback bearer token (<code>X-Gym-Token</code>) in <code>sessionStorage</code> and <code>shell-events.js:19</code> prints the full tokenized URL into the DOM.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>gym-core/src/gym/ui/research.js:531</code>: <code>data-replay-index="${note.decision_index}"</code>; <code>workspace-config.js:6</code>: <code>sessionStorage.setItem("gym-token", match[1])</code>; <code>shell-events.js:19</code> renders <code>location.origin + "/#t=" + TOKEN</code>.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Manual template-string HTML assembly without DOM-node APIs or Trusted Types enforcement, combined with JS-readable token storage.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Wrap <code>note.decision_index</code> in <code>esc(String(Number(note.decision_index)))</code>, add a CI regex/AST lint banning unescaped <code>${...}</code> inside HTML sinks, exchange the initial <code>#t=</code> bootstrap token for an <code>HttpOnly; SameSite=Strict</code> loopback cookie (removing the token from <code>sessionStorage</code> and DOM text), and enable CSP <code>require-trusted-types-for 'script'</code>.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Security:</em> Eliminates token theft via any future DOM XSS bug on <code>127.0.0.1:8765</code>, protecting <code>arm-policy-save</code> and operator review endpoints.</p>
+            <p class="dl-line"><strong>Proven Industry Reference:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP DOM-Based XSS Prevention</a> &amp; <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP XSS Prevention (Trusted Types)</a>.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> Inject a malicious string into mock annotation payload in <code>tests/ui/</code> and verify inert rendering; confirm <code>sessionStorage</code> contains zero secrets.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- WINDOWS OPS & GOVERNANCE -->
+    <div class="finding-group">
+      <h3>Windows Operations &amp; Governance</h3>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-OPS-01: Elevated <code>ManifestSignature.ps1</code> Lacks Strictness Directives &amp; 11 Uncoordinated Scheduled Tasks</h4>
+          <div class="finding-meta">
+            <span class="high">High</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: S</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> <code>scripts/windows/ManifestSignature.ps1</code> — the elevated .NET ECDSA P-256 signature verifier for executor binary updates — omits both <code>Set-StrictMode -Version Latest</code> and <code>$ErrorActionPreference = 'Stop'</code>. Meanwhile, 11 separate Windows Task Scheduler scripts run independently with no dependency DAG and no dead-man's-switch heartbeat.</p>
+            <p class="dl-line"><strong>Evidence:</strong> Full scan of all 27 <code>scripts/windows/*.ps1</code> files confirmed <code>ManifestSignature.ps1</code> lacks both directives (relying solely on caller state), <code>Install-RecorderImport.ps1</code> lacks <code>Set-StrictMode</code>, and 11 distinct <code>Install-*.ps1</code> scripts register independent scheduled tasks.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Incremental script creation for each new journal and collector job without a unified task orchestrator.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Add <code>Set-StrictMode -Version Latest</code> and <code>$ErrorActionPreference = 'Stop'</code> inside <code>Test-ManifestSignature</code> (plus a CI check enforcing both across all 27 <code>.ps1</code> files), and consolidate the 11 scheduled tasks behind a single lightweight Python/PowerShell supervisor that enforces execution order (hourly candle refresh &rarr; champion journals &rarr; health watchdog) and pings an external dead-man's-switch (e.g., Healthchecks.io) every hour.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Security &amp; Operations:</em> Hardens elevated signature verification against fail-open caller errors, eliminates race conditions between candle refresh and forward journals, and detects silent Task Scheduler halts within 60 minutes.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> PowerShell AST lint in CI verifies strict mode + <code>ErrorActionPreference</code> in all 27 scripts; simulate missed heartbeat triggering external alert.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="finding">
+        <div class="finding-head">
+          <h4>P2-GOV-01: Hand-Maintained <code>SUMMARY.md</code> Receipt Drift &amp; Uncutover <code>inventory/2</code> Accounting</h4>
+          <div class="finding-meta">
+            <span>Medium</span>
+            <span>Category: High-Leverage Improvement</span>
+            <span>Confidence: High</span>
+            <span>Effort: S</span>
+            <span>ROI: High</span>
+          </div>
+        </div>
+        <div class="finding-grid">
+          <div class="fg-main">
+            <p class="dl-line"><strong>Description:</strong> Headline quantitative tables in <code>evidence/studies/SUMMARY.md</code> are edited manually and have drifted from post-repair JSON receipts; meanwhile, exact paper inventory accounting (<code>inventory/2</code>) implemented in PR #104 remains opt-in behind a legacy heuristic default, and five closure groups in <code>docs/review-disposition.md</code> remain open.</p>
+            <p class="dl-line"><strong>Evidence:</strong> <code>docs/architecture/2026-11-26-post-repair-and-experiment-review.md:27</code> documents stale NAV/liquidation values in <code>SUMMARY.md</code>; <code>docs/review-disposition.md:14</code> confirms <code>inventory/2</code> is opt-in pending owner decision <code>F011</code>.</p>
+            <p class="dl-line"><strong>Root Cause:</strong> Absence of an automated receipt-to-Markdown generator and deferred owner sign-off on breaking legacy paper-inventory compatibility.</p>
+            <p class="dl-line"><strong>Recommendation:</strong> Generate <code>SUMMARY.md</code> tables automatically from immutable JSON receipts (with a CI drift test asserting headline NAV, Sharpe, and liquidation counts match receipt SHA-256s), and cut over default paper simulation to <code>inventory/2</code> for all new runs.</p>
+          </div>
+          <div class="fg-side">
+            <p class="dl-line"><strong>Impact:</strong> <em>Governance &amp; Business:</em> Prevents investment or arming decisions from being made on stale manual Markdown tables and ensures every new simulation tracks dust and working orders accurately.</p>
+            <p class="dl-line"><strong>Validation Method:</strong> CI script verifies <code>SUMMARY.md</code> matches generated output from <code>evidence/studies/**/*.json</code> with zero diff.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- VISUAL 2: SUBSYSTEM FAILURE-CLASS MATRIX SVG -->
+    <figure>
+      <div class="fig-title">Part 2 findings cluster around silent state corruption and lock/heartbeat cascades rather than surface bugs</div>
+      <svg viewBox="0 0 700 380" width="100%" role="img" aria-label="Matrix chart mapping Part 2 findings across six subsystems and four failure classes">
+        <!-- Column headers -->
+        <text x="275" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">Silent Corruption</text>
+        <text x="405" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">Lock / Timeout</text>
+        <text x="530" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">Security Bypass</text>
+        <text x="645" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#0F172A">Audit Drift</text>
+
+        <!-- Horizontal hairlines -->
+        <line x1="20" y1="50" x2="685" y2="50" stroke="#0F172A" stroke-width="1.5"/>
+        <line x1="20" y1="102" x2="685" y2="102" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="20" y1="154" x2="685" y2="154" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="20" y1="206" x2="685" y2="206" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="20" y1="258" x2="685" y2="258" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="20" y1="310" x2="685" y2="310" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="20" y1="362" x2="685" y2="362" stroke="#CBD5E1" stroke-width="1"/>
+
+        <!-- Row labels -->
+        <text x="24" y="81" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Rust Custody &amp; Store</text>
+        <text x="24" y="133" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0F172A">PyO3 Kernel Bridge</text>
+        <text x="24" y="185" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Pure-NumPy ML (GRU)</text>
+        <text x="24" y="237" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Collector &amp; Runner</text>
+        <text x="24" y="289" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Web UI &amp; Token Auth</text>
+        <text x="24" y="341" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Windows Ops &amp; Gov</text>
+
+        <!-- Dots: Critical = Crimson (#B91C1C), High = Cobalt (#1D4ED8), Medium = Slate (#475569) -->
+        <!-- Row 1: Rust Custody -->
+        <circle cx="405" cy="76" r="10" fill="#1D4ED8"/>
+        <text x="405" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">R2</text>
+        <circle cx="530" cy="76" r="11" fill="#B91C1C"/>
+        <text x="530" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">R1</text>
+        <circle cx="645" cy="76" r="10" fill="#1D4ED8"/>
+        <text x="645" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">R4</text>
+
+        <!-- Row 2: PyO3 -->
+        <circle cx="405" cy="128" r="10" fill="#1D4ED8"/>
+        <text x="405" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">R3</text>
+
+        <!-- Row 3: ML -->
+        <circle cx="275" cy="180" r="11" fill="#B91C1C"/>
+        <text x="275" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">M1</text>
+
+        <!-- Row 4: Collector & Runner -->
+        <circle cx="405" cy="232" r="10" fill="#1D4ED8"/>
+        <text x="405" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">D1</text>
+        <circle cx="645" cy="232" r="9" fill="#475569"/>
+        <text x="645" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">D2</text>
+
+        <!-- Row 5: Web UI -->
+        <circle cx="530" cy="284" r="10" fill="#1D4ED8"/>
+        <text x="530" y="288" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">U1</text>
+
+        <!-- Row 6: Windows Ops & Gov -->
+        <circle cx="530" cy="336" r="10" fill="#1D4ED8"/>
+        <text x="530" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">O1</text>
+        <circle cx="645" cy="336" r="9" fill="#475569"/>
+        <text x="645" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFFFFF">G1</text>
+      </svg>
+      <figcaption>
+        Crimson circles = Critical (<code>R1</code> epoch collision, <code>M1</code> unvalidated ML/NaN); Cobalt = High (<code>R2</code> WAL lock, <code>R3</code> PyO3 GIL, <code>R4</code> 2,604-LOC recovery monolith, <code>D1</code> sync collector SQLite, <code>U1</code> DOM attr + token, <code>O1</code> PS1 strictness &amp; 11 tasks); Slate = Medium (<code>D2</code> blind stderr, <code>G1</code> summary drift).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="blueprint">
+    <h2>Part 2 code-level remediation blueprint</h2>
+    <p>
+      All ten Part 2 findings can be resolved cleanly in two focused sprints without disrupting the disarmed custody boundary or rewriting historical evidence.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Target File(s)</th>
+            <th>Exact Code-Level Fix</th>
+            <th>Effort / ROI</th>
+            <th>Automated Verification Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">P2-RUST-01</td>
+            <td><code>exec-svc/src/main.rs</code></td>
+            <td>Replace wall-clock <code>u64</code> truncation with durable monotonic boot counter + <code>BCryptGenRandom</code>; fail closed on clock regression</td>
+            <td class="num">S / High</td>
+            <td>Restart test with mocked backward clock asserts strictly increasing non-zero epoch</td>
+          </tr>
+          <tr>
+            <td class="num">P2-ML-01</td>
+            <td><code>services/experiments/gru_engine.py</code></td>
+            <td>Validate schema, shapes, <code>np.isfinite</code>, <code>feat_std &gt; 0</code>, and <code>expires_at</code> in <code>load_json</code>; abstain on <code>NaN</code> inputs; honor <code>seeds</code></td>
+            <td class="num">S / High</td>
+            <td>Negative pytest matrix (corrupt/expired/NaN JSON &amp; features) asserts clean abstention</td>
+          </tr>
+          <tr>
+            <td class="num">P2-UI-01</td>
+            <td><code>ui/research.js</code>, <code>workspace-config.js</code>, <code>api/__init__.py</code></td>
+            <td>Escape <code>note.decision_index</code>; move token from <code>sessionStorage</code>/DOM to <code>HttpOnly; SameSite=Strict</code> cookie; enable Trusted Types</td>
+            <td class="num">S / High</td>
+            <td><code>browser_smoke.cjs</code> verifies zero token in <code>sessionStorage</code> &amp; XSS payload neutralized</td>
+          </tr>
+          <tr>
+            <td class="num">P2-OPS-01</td>
+            <td><code>scripts/windows/ManifestSignature.ps1</code>, <code>Install-*.ps1</code></td>
+            <td>Add <code>Set-StrictMode</code> &amp; <code>$ErrorActionPreference='Stop'</code> to all 27 PS1 files; consolidate 11 tasks under 1 DAG supervisor + hourly heartbeat</td>
+            <td class="num">S / High</td>
+            <td>CI PowerShell AST check enforces strictness across all scripts; heartbeat miss alerts</td>
+          </tr>
+          <tr>
+            <td class="num">P2-DATA-02</td>
+            <td><code>services/research_process.py</code></td>
+            <td>Capture bounded 16 KB child <code>stderr</code> to local event log; replace 5M-row pre-spawn <code>COUNT(*)</code> with fast indexed estimate</td>
+            <td class="num">S / Med</td>
+            <td>Forced child crash logs sanitized traceback locally while returning opaque 503 to HTTP</td>
+          </tr>
+          <tr>
+            <td class="num">P2-GOV-01</td>
+            <td><code>evidence/studies/SUMMARY.md</code>, <code>domain/sim.py</code></td>
+            <td>Auto-generate <code>SUMMARY.md</code> tables from JSON receipts in CI; promote <code>inventory/2</code> exact inventory to default for new runs</td>
+            <td class="num">S / High</td>
+            <td>CI drift check asserts 0 diff between JSON receipts and <code>SUMMARY.md</code></td>
+          </tr>
+          <tr>
+            <td class="num">P2-RUST-02</td>
+            <td><code>exec-store/src/lib.rs</code>, <code>schema.sql</code></td>
+            <td>Add 1-row checkpoint pointer table; run <code>audit_prefix</code> decode on read snapshot and lock <code>BEGIN IMMEDIATE</code> only for index swap; temp-file <code>VACUUM INTO</code></td>
+            <td class="num">M / High</td>
+            <td>200k-row concurrent append + audit stress test passes with 0 <code>SQLITE_BUSY</code> errors</td>
+          </tr>
+          <tr>
+            <td class="num">P2-DATA-01</td>
+            <td><code>services/collector.py</code></td>
+            <td>Offload SQLite writes &amp; Zstd flushes to a dedicated single-writer thread with bounded queue and 250ms micro-batches</td>
+            <td class="num">M / High</td>
+            <td>3s simulated disk stall keeps WebSocket heartbeat latency &lt;50ms with 0 dropped frames</td>
+          </tr>
+          <tr>
+            <td class="num">P2-RUST-04</td>
+            <td><code>exec-svc/src/offline_recovery.rs</code></td>
+            <td>Split 2,604 LOC monolith into <code>journal/{codec,checkpoint,types,state}.rs</code></td>
+            <td class="num">M / High</td>
+            <td>All golden-byte and recovery tests pass unchanged</td>
+          </tr>
+          <tr>
+            <td class="num">P2-RUST-03</td>
+            <td><code>exec-kernel-py/src/lib.rs</code></td>
+            <td>Add packed integer-quanta batch replay FFI wrapped in <code>py.detach(|| ...)</code></td>
+            <td class="num">M / High</td>
+            <td>20-window macro replay achieves &ge;10&times; speedup with bit-identical fills</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="part2-verdict">
+    <h2>Synthesis: combining Part 1 and Part 2 into an execution-ready standard</h2>
+    <div class="cols-2">
+      <div class="strip-item">
+        <h4>What Part 2 changes in our overall verdict</h4>
+        <p>
+          Part 1 identified the <strong>macro strategic blockers</strong> (Wallex-only executor vs. Nobitex alpha, missing cancel/exit transport, canceled off-machine DR). Part 2 proves that even <em>before</em> funded capital is authorized, five low-effort (<code>S</code>) engineering defects — <strong>clock-skew epoch fallback</strong>, <strong>unvalidated GRU weight/NaN handling</strong>, <strong>unescaped DOM attribute + <code>sessionStorage</code> token</strong>, <strong><code>ManifestSignature.ps1</code> strictness</strong>, and <strong><code>SUMMARY.md</code> receipt drift</strong> — should be closed immediately to protect the integrity of the ongoing 2027-02-08 prospective trial.
+        </p>
+      </div>
+      <div class="strip-item">
+        <h4>Remaining unknowns after Part 2</h4>
+        <p>
+          Because this audit ran offline on Linux without a live Windows host or the runtime <code>data/</code> directory, we still cannot directly observe actual <code>market.db</code> WAL file size, Windows Defender real-time scan latency on <code>ACER</code>, live Task Scheduler failure history, or whether <code>cargo test</code> / <code>pytest</code> currently pass on the exact snapshot head.
+        </p>
+      </div>
+    </div>
+
+    <blockquote>
+      Close the five small-effort Part 2 integrity fixes this week so the 2027-02-08 forward trial produces unassailable evidence, then tackle SQLite writer isolation, cancellation transport, and Nobitex venue parity.
+    </blockquote>
+  </section>
+
+  <section class="sec refs" id="references">
+    <h2>References</h2>
+    <ol>
+      <li>SQLite Documentation — Write-Ahead Logging (WAL Concurrency &amp; Checkpoint Starvation): <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">https://www.sqlite.org/wal.html</a></li>
+      <li>PyO3 User Guide — Parallelism &amp; Releasing the GIL (<code>Python::detach</code>): <a href="https://pyo3.rs/v0.30.1/parallelism" target="_blank" rel="noopener noreferrer">https://pyo3.rs/v0.30.1/parallelism</a></li>
+      <li>OWASP Cheat Sheet Series — DOM-based XSS Prevention: <a href="https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html</a></li>
+      <li>OWASP Cheat Sheet Series — Cross Site Scripting Prevention (Trusted Types &amp; Cookie Hardening): <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html</a></li>
+    </ol>
+  </section>
+
+</body>
+</html>

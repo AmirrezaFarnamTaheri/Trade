@@ -1,0 +1,2 @@
+Keyboard focus: {"id":"zone-toggle","html":"<button type=\"button\" id=\"zone-toggle\" class=\"button button-quiet\" aria-label=\"Show times in another zone: UTC\">UTC</button>","visible":true,"documentFocused":true,"outlineStyle":"solid"}
+PASS: real browser UI (msedge.exe); screenshots/report: D:\GitHub\Trade\.pi\ui-verification

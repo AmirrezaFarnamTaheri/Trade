@@ -1,0 +1,39 @@
+# Capital, execution schedules and displayed depth
+
+The adopted Astra replay limits each daily simulated fill to 10% of the first UTC hour's reported base volume. It carries actual cash and inventory through the next decision and reports the unrestricted comparison alongside it. Missing or zero reported volume permits zero fills. Historical fills still receive the daily opening price. Realized volume is settlement evidence and never enters the forecast. The separate champion forward journal uses fresh side prices and consumes displayed quantity once per side and quote. Paper scoring records the previous completed Wallex hour as active, empty or unknown. A silent previous hour does not automatically cancel an allocation.
+
+## Capital and liquidity
+
+On the same 512 days the 16 bp capped returns at 1,000, 10,000 and 100,000 USDT were +12.79%, +11.06% and −2.53%. At 40 bp they were +6.72%, +4.25% and −7.09%. Unrestricted 16 bp returns were within 0.14 percentage points across sizes. At 100,000 USDT the 16 bp capped account made 753 fills. The unrestricted account made 302. Absolute volume limits lead to repeated partial rebalances. The size penalty in excess of the unrestricted small-account effect averaged −19.6 log bp per week at 16 bp. The weekly bootstrap interval extended from −44.8 to +5.3 bp. Its direction reversed in the random validation weeks. Generalization beyond this historical path is uncertain.
+
+A trailing 28-day median volume budget limited each position to five opening sessions of expected exit capacity. At 100,000 USDT and 40 bp the return improved to −1.32%, with 2.97% drawdown. Across the same path a control scaling all weights to the clipped proposal's aggregate gross on its own holdings earned +0.07% with 0.93% drawdown. The smaller account also lost return under this intervention. Reducing aggregate risk explains much of the improvement. The position rule is research-only.
+
+## Order splitting
+
+Fixed-quantity experiments use historical parent orders, 10% participation, hourly closing prices and a common next-day mark for the residual. The same orders were scaled by 1, 10 and 100. At original size, opening-hour modeled completion was 56.4% by notional. Splitting opportunities over four fixed six-hourly checks increased completion to 95.3%. Four hours selected using only the preceding 28 days of same-hour volume yielded 96.6%. Four randomly chosen hours yielded 93.5%. With zero penalty on the residual, volume ranking improved shortfall by 31.7 bp over the opening-only control (weekly bootstrap 4.8 to 61.1 bp), but only 7.9 bp over random hours (−11.3 to +28.5 bp). At 100 times original size, ranked hours filled only 40.9%. Missing terminal prices use the arrival mark. These order-level fractions do not enforce intraday portfolio cash. The separate residual accounts do.
+
+## Book-level checks
+
+At ten seconds after the scheduled hour only 2,853 of 6,552 instrument-hours had a valid two-sided quote no more than 30 seconds old on both clocks. Among those observations 79.2% of asks covered a 25 USDT purchase, 35.6% covered 250 USDT and 3.4% covered 2,500 USDT. Missing observations include archive and collector coverage gaps. On 250 USDT tickets, checking at arrival, +10s and +60s increased full displayed ask coverage from 15.7% to 23.8% and bid coverage from 18.7% to 28.8%. An observation counts only once. The checks support retrying an unresolved paper order. They measure displayed feasibility and omit queue depletion and network-to-venue latency.
+
+Waiting when adequate size was already present had a different result. Among 492 eligible 250 USDT purchases with arrival spread at least 35 bp, 325 still qualified ten seconds later. Among 691 sales, 456 qualified. Charging a hypothetical 40 bp shortfall on missed tickets made the mean day-weighted changes −13.5 bp and −12.3 bp. This is an explicit sensitivity to the cost of losing the original quote.
+
+## Reproduction
+
+Use Python with pandas, NumPy and gym-core/src on PYTHONPATH. Run native_capacity.py then native_capacity_stats.py, native_resets.py, liquidation_budget.py, child_schedules.py, residual_accounts.py, arrival_books.py, arrival_retries.py and arrival_wait.py. The manifest includes scripts, outputs and sample hashes for the child-order and arrival-book inputs. Independent database-reading processes each used a single read-only snapshot. Historical quotes and candles were never submitted to an exchange.
+
+## Chronological portfolio replays
+
+A separate study froze each day's intended units from prior closing marks. The account sold before buying at each eligible hourly check, paid fees in the received asset and carried unfilled units through the day. The daily target expired before the next decision. We marked all holdings at the daily close. Each fill could use 10% of that hour's volume. The price stress moved fills one quarter of the distance from the hourly close toward the adverse high or low. Inputs were reconstructed candles. Cash, spot inventory and proportional scaling of unaffordable buys were enforced. The forecast and covariance features stayed fixed across arms.
+
+At 100,000 USDT and 40 bp the adverse opening-only account lost 8.17%, with 16.02% maximum drawdown. Trying the remainder every six hours returned +7.01% with 12.22% drawdown. Trying every hour returned +11.29% with 10.28% drawdown and 3,727 fills. At 1,000 USDT the corresponding returns were +5.80%, +9.70% and +9.58%. This comparison uses a different mark and fill clock from the adopted command. It isolates the execution schedule within its own set of accounts.
+
+In the close-price side ablation, the 100,000 USDT account with 40 bp fees had 20.52% drawdown with buy retries alone versus 9.29% with sell retries alone. Returns were −4.13% and +0.74%. Retrying both returned +7.44%. The case for completing reductions becomes particularly important when capital is large relative to depth. At 1,000 USDT the buy-only arm earned +10.15% and the sell-only arm +9.07%. The ranking depends on account size.
+
+For the large adverse-price six-hourly account at 40 bp, the weekly bootstrap interval for incremental log return over opening-only was +1.5 to +40.7 bp. Removing its two best weeks left +12.8 bp per week. Removing the two best weeks within the smaller random validation group produced a negative result. All random partitions reuse weeks from a continuous account and these are exploratory historical statistics.
+
+A different place to seek an advantage was to predict which four hours would have enough displayed size. Selecting separately for each market using its previous seven days gave a fully displayed 250 USDT ask on 46.2% of evaluated market-days versus 48.4% for four fixed six-hourly checks. The bid figures were 49.5% and 48.9%. At 2,500 USDT the selected hours lost on both sides. Four fixed opportunities give much of the coverage attainable in this short quote sample.
+
+Run residual_accounts.py in default mode, with --adverse, with --side-study, and with --resets --adverse. Then run residual_stats.py, child_market_deletions.py and book_hour_selection.py. The reset mode uses the same 25 calendar starts as the opening-only baseline experiment. Historical size results do not establish a live capital ceiling. Quote coverage, fill queue position, changing market impact and cash transfers across venues limit interpretation.
+
+In 25 independent account resets on overlapping calendar windows, the adverse-price six-hourly schedule beat the opening-only account in 14 of 25 at 100,000 USDT and 40 bp. The median paired improvement was +0.37 percentage points. The 1-month, 3-month and 6-month win counts were 4/10, 7/10 and 3/5. The corresponding median paired changes were −0.20, +0.83 and +2.71 points. Median absolute return across all reset windows stayed below zero in both arms. We retained the execution schedule as a research challenger.

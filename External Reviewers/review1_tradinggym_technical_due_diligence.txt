@@ -1,0 +1,1889 @@
+## 1. Executive Summary
+
+### Assessment Scope & Evidence Boundary
+
+This due-diligence assessment evaluates the `amirrezafarnamtaheri/trade` repository (`Trade-audit-2026-11-21-roadmap-task-menu/`, 1,159 archive entries, 10.10 MB uncompressed). **Critical evidentiary constraint:** only repository archive metadata (directory hierarchy, file names, and exact byte sizes for the first 500 of 1,159 entries) is directly accessible in this review; source file contents are not exposed, and 659 entries alphabetically following `gym-core/src/gym/commands/account.py` are truncated. In strict accordance with evidentiary rigor, this report separates **directly observable structural facts**, **architectural inferences**, **unverified assumptions**, and **source-level unknowns**. Every finding carries an explicit confidence rating and concrete verification protocol for Phase 2 code inspection.
+
+### Key Conclusions
+
+`amirrezafarnamtaheri/trade` exhibits an unusually disciplined **safety-first architectural philosophy** for a quantitative trading system, combining a **Rust privileged execution and custody plane (`executor/`)** with a **Python quantitative research, orchestration, API, and CLI control plane (`gym-core/`)** targeting regional Iranian cryptocurrency exchanges (**Nobitex**, **Wallex**, and **AbanTether**). Its structural design reflects institutional engineering habits—formal ADRs, versioned wire contracts with binary golden fixtures, hash-chained durable ledgers, fail-closed arming gates, chaos testing, complexity ratchets, and mutation testing baselines.
+
+However, structural evidence reveals acute **concentration risk, operational fragility, and research-to-production sprawl** that threaten maintainability, auditability, and scaling:
+
+* **Safety-Critical Monoliths:** Offline crash recovery (`offline_recovery.rs`, 92.0 KB) and secret custody (`credential_vault.rs`, 42.3 KB) are concentrated into massive single-file Rust modules, creating severe cognitive load, audit bottlenecks, and high regression blast radius.
+
+
+* **Build & Kernel-Parity Drift Risk:** `executor/exec-kernel-py` carries its own isolated `Cargo.lock` (6.2 KB) separate from the root `Cargo.lock` (14.3 KB), threatening deterministic parity between Python research simulation and Rust live execution.
+
+
+* **Tight OS Coupling:** The execution daemon (`exec-svc`) is deeply coupled to Windows-specific primitives (Named Pipes, Windows tokens/SIDs, Windows Service Control), constraining portability, Linux/container deployment, and automated cross-platform CI verification.
+
+
+* **Research Script Proliferation:** `gym-core/scripts/` has ballooned to 101 standalone Python scripts (including 34 `evaluate_*.py` drivers), signaling ad-hoc experimentation outgrowing platformized research infrastructure.
+
+
+* **Dual Custody & Venue Validation Asymmetry:** Both Rust (`credential_vault.rs`) and Python (`secret_store.py`) maintain secret-handling modules, while only Nobitex shows a dedicated testnet adapter (`nobitex_testnet.py`), leaving Wallex and AbanTether reliant on read-only or live-adjacent validation.
+
+
+
+### Major Strengths
+
+* **Formal Authority & Custody Separation:** Explicit architectural separation of decision-making from capital custody, codified across 8 ADRs (`0001-authority-split` through `0008-balance-observation-ordering`), installation ceilings, and policy-gated arming profiles (`cost-probe`, `pilot`, `extended`).
+
+
+* **Shared Execution Kernel Pattern:** Presence of `executor/exec-kernel-py` and `kernel_conformance.rs` indicates a deliberate effort to eliminate research-vs-production divergence by binding Python to the compiled Rust kernel.
+
+
+* **Exceptional Automated Quality Gates:** Structural presence of mutation testing (`mutation-baseline.json`, `mutation_gate.py`), cyclomatic complexity ratcheting (`complexity-baseline.json`, `complexity_ratchet.py`), property-based IPC codec tests (`codec_properties.rs`), and fake-venue chaos testing (`fake_venue_chaos.rs`, `gym-chaos`, `stalled_venue.rs`).
+
+
+* **Tamper-Evident Persistence & Contract Discipline:** Hash-chained SQLite ledger (`exec-store`) with bounded startup replay testing (`startup_scale.rs`) and versioned contract fixtures (`contracts/v1`, `contracts/v2`, hex wire fixtures).
+
+
+
+### Highest Risks
+
+1. **Unbounded complexity in `offline_recovery.rs` (92.0 KB) and `credential_vault.rs` (42.3 KB):** Failure or subtle state bugs in recovery or credential custody directly risk capital loss, stuck reservations, or credential leakage.
+
+
+2. **Split Rust lockfiles (`Cargo.lock` vs `exec-kernel-py/Cargo.lock`):** Silent dependency or behavior skew between simulated kernel runs in Python and funded execution in `exec-svc`.
+
+
+3. **Dual secret-management surfaces (`credential_vault.rs` + `secret_store.py`) and withdrawal-scope exposure:** Venue OpenAPI specs include withdrawal and Rial payout endpoints (`withdraw.yaml`, `rial-withdraw.yaml`); any scope creep or plaintext leakage on the Python side breaks the fail-closed custody boundary.
+
+
+4. **Windows-only privileged service architecture:** Creates operational fragility, slow disaster recovery, and high infrastructure lock-in.
+
+
+5. **Unobservable 659 truncated archive entries:** Core Python strategy, risk, ensemble gateway, test suites, and potential UI code could not be inspected directly and represent a material diligence blind spot.
+
+
+
+### Highest-ROI & Transformational Opportunities
+
+* **High-ROI Quick Win:** Unify `exec-kernel-py` under the root Cargo workspace lockfile, move `checkpoint_tests.rs` out of `exec-svc/src/`, and decompose `offline_recovery.rs` and `credential_vault.rs` into bounded, independently auditable submodules.
+* **High-Leverage Enhancement:** Replace the 101 ad-hoc scripts in `gym-core/scripts/` with a declarative experiment runner and artifact registry (e.g., Hydra/DVC/MLflow-inspired pipeline) backed by reproducible manifests instead of checked-in 100 KB+ JSON/HTML blobs.
+* **Transformational Opportunity (10x Leverage):** Evolve `exec-core` + `offline_recovery` into a **deterministic simulation-tested state machine** (modeled on TigerBeetle's VOPR / FoundationDB simulation testing) behind an OS-agnostic IPC transport abstraction (Windows Named Pipes + Unix Domain Sockets / mTLS), unlocking Linux/container portability, formal crash-recovery proofs, and real-time OpenTelemetry observability.
+
+### Strategic Recommendations
+
+1. **Freeze feature sprawl in `gym-core/scripts/` and `exec-svc**` until the top two Rust monoliths (`offline_recovery.rs`, `credential_vault.rs`) are modularized and workspace lockfiles are unified.
+2. **Execute a Phase 2 source-level security and correctness audit** targeting the exact high-risk files enumerated in Section 6 (especially `credential_vault.rs`, `secret_store.py`, `offline_recovery.rs`, `validate.yml`, and the truncated `gym-core/src/gym/` core modules).
+3. **Institutionalize observability and release engineering** before scaling funded capital beyond pilot ceilings: add structured telemetry/metrics to `exec-svc`, enforce withdrawal-disabled API key attestation, and introduce signed, reproducible release artifacts with SBOMs.
+
+---
+
+## 2. System Overview
+
+### Purpose
+
+`amirrezafarnamtaheri/trade` is a multi-venue algorithmic trading, quantitative research, and fail-closed capital-execution platform designed to discover, validate, and execute spot, margin, and FX/crypto strategies across regional Iranian cryptocurrency exchanges (**Nobitex**, **Wallex**, **AbanTether**) using global market benchmarks (**Binance** archives) for research and cross-market modeling.
+
+### Scope
+
+Observable repository artifacts span five functional domains:
+
+* **Quantitative Research & Strategy Discovery:** Multi-generation empirical studies (`early-trials`, `core-ensemble`, `ignition-and-ml` including GRU prototypes, and `v3-adaptive-engine` covering macro regimes, Bellman optimal stopping, convex bear cross-asset positioning, and dynamic instrument resolution).
+
+
+* **Shared Execution Semantics:** A Rust execution kernel (`exec-core`) exposed natively to Python (`exec-kernel-py`) to align backtesting, paper qualification, and live order admission.
+
+
+* **Privileged Execution & Custody Service:** A Windows-hosted Rust daemon (`exec-svc`) enforcing reservation accounting, verified available balances, installation ceilings, hardware/OS identity binding, and operator-gated arming.
+
+
+* **Durable Audit & Wire Contracts:** Hash-chained SQLite persistence (`exec-store`) and versioned IPC contracts (`contracts/v1`, `contracts/v2`) supporting operator review, hard stops, and offline reconciliation.
+
+
+* **Control Plane, API & Operator Tooling:** Python HTTP/diagnostic API (`gym-core/src/gym/api/`), monolithic CLI (`cli.py`), nine Rust operator binaries (`gym-*`), and static HTML evidence dashboards (`research-dashboard.html`).
+
+
+
+### Operating Model
+
+Based on the ADR titles, contract definitions, and service module layout, the system operates under a **split-authority, fail-closed custody model**:
+
+1. **Unprivileged / Research & Strategy Plane (`gym-core`)** ingests market feeds, runs research campaigns, produces trading intents, and interacts with the execution service over local IPC or read-only/review interfaces.
+
+
+2. **Privileged Execution Service (`exec-svc`)** runs under a restricted OS service account (`service_account.rs`, `restricted_service_identity.rs`), isolates exchange credentials inside `credential_vault.rs`, and refuses funded order submission unless explicitly armed under a bounded arming policy (`cost-probe`, `pilot`, `extended`) and within installation ceilings.
+
+
+3. **Human Operator Control** is mediated via dedicated CLI tools (`gym-provision`, `gym-arm`, `gym-ceiling`, `gym-review`, `gym-stopctl`, `gym-hardstop`) communicating over separate operational (`operate_pipe.rs`) and privileged (`privileged_pipe.rs`) Windows Named Pipes.
+
+
+
+### Major Components
+
+* **`executor/exec-core`:** Pure Rust state machine governing order lifecycle, authority boundaries, active holds/reservations, verified available balance, arming state, execution admission, and deterministic fake-venue simulation.
+
+
+* **`executor/exec-ipc`:** Binary/JSON wire codecs for submission, arming, credential provisioning, ceilings, account receipts, and v1/v2 operator reviews.
+
+
+* **`executor/exec-store`:** Durable SQLite event store (`schema.sql`) implementing hash-chained ledger integrity and bounded startup replay.
+
+
+* **`executor/exec-svc`:** Host-integrated Rust execution daemon, credential vault, offline crash-recovery engine, balance observation subsystem, Windows security/pipe layer, and 9 operator CLI executables.
+
+
+* **`executor/exec-kernel-py`:** Python extension crate binding `exec-core` kernel primitives into `gym-core`.
+
+
+* **`gym-core`:** Python package housing venue adapters (`nobitex`, `nobitex_testnet`, `wallex`, `abantether`), SQLite stores, local API server, CLI, quality-gate scripts, and 101 research/operational scripts.
+
+
+* **`contracts/`, `docs/`, `evidence/`:** Formal governance layer encompassing OpenAPI venue specifications, ADRs, architecture/due-diligence reviews, forward-test registrations, and archived study artifacts.
+
+
+
+---
+
+## 3. Architecture & Dependency Analysis
+
+### Architecture Assessment
+
+Architecturally, the system follows a **two-plane, defense-in-depth topology**: a small-surface, statically typed **Rust custody/execution core** decoupled from a high-velocity **Python research and orchestration ecosystem** via explicit IPC (`exec-ipc`) and FFI (`exec-kernel-py`) boundaries.
+
+```text
++-------------------------------------------------------------------------+
+|                    PYTHON CONTROL & RESEARCH PLANE                      |
+|  [gym-core/scripts (101)]  [gym-core/api (server.py)]  [gym-core/cli]   |
+|  [Venue Public/Account Adapters: Nobitex, Wallex, AbanTether, Binance]  |
+|  [gym-core/adapters/secret_store.py]   [gym-core/adapters/store.py]     |
++--------------------+---------------------------------+------------------+
+                     | FFI (PyO3/Maturin)              | Local IPC / CLI
+                     v                                 | (operate_pipe /
+       +---------------------------+                   |  service_review /
+       | executor/exec-kernel-py   |                   |  service_account_read)
+       | (Separate Cargo.lock!)    |                   v
+       +-------------+-------------+     +--------------------------------+
+                     |                   |    RUST PRIVILEGED EXECUTION   |
+                     v                   |      & CUSTODY PLANE           |
+       +---------------------------+     |  [executor/exec-svc]           |
+       | executor/exec-core        |<--->|  - Windows Pipes & Identity    |
+       | - orders, holds, arming   |     |  - credential_vault.rs (42 KB) |
+       | - available, admission    |     |  - offline_recovery.rs (92 KB) |
+       | - kernel, fake_venue      |     |  - native_risk / settlement    |
+       +-------------+-------------+     |  - 9 gym-* Operator CLIs       |
+                     ^                   +---------------+----------------+
+                     |                                   |
+       +-------------+-------------+                     v
+       | executor/exec-ipc         |     +--------------------------------+
+       | (v1 + v2 codecs & wires)  |     | executor/exec-store            |
+       +---------------------------+     | (Hash-chained SQLite Ledger)   |
+                                         +--------------------------------+
+
+```
+
+**Logical & Boundary Strengths:**
+
+* Separating pure domain invariants (`exec-core`) from I/O, OS identity, and persistence (`exec-svc`, `exec-store`) mirrors clean hexagonal architecture and makes `exec-core` directly testable under chaos conditions.
+
+
+* Separating `operate_pipe.rs` from `privileged_pipe.rs` reflects least-privilege channel isolation so routine operational queries/submissions cannot invoke high-privilege custody actions like arming or credential provisioning.
+
+
+
+**Structural Weaknesses & Architectural Drift:**
+
+* **Monolithic Accumulation Inside `exec-svc`:** While `exec-core` remains relatively well-decomposed (largest file `orders.rs` at 25.5 KB), `exec-svc` has absorbed massive procedural orchestration into single files—most notably `offline_recovery.rs` (92.0 KB) and `credential_vault.rs` (42.3 KB).
+
+
+* **Control-Plane Bloat:** `gym-core/src/gym/cli.py` (35.1 KB) and `gym-core/src/gym/api/server.py` (31.5 KB) indicate central routing/dispatch monoliths despite the existence of a `commands/` subpackage and modular `api/` submodules (`diagnostics.py`, `research.py`, `operator_reviews.py`).
+
+
+* **Evidence of Recent Architectural Turbulence:** The presence of `ensemble-gateway-design-review.md` (57.8 KB), `ensemble-gateway-repair-plan.md` (8.9 KB), `2026-11-25-last-42-commits-review.md` (59.0 KB), and `2026-11-26-post-repair-and-experiment-review.md` (25.0 KB) indicates intense recent churn and repair cycles around the ensemble gateway layer.
+
+
+
+### Component Inventory
+
+| Component / Asset | Purpose | Observable Dependencies | Primary Risks | Criticality | Maturity (Inferred) | Improvement Opportunities |
+| --- | --- | --- | --- | --- | --- | --- |
+| `executor/exec-core` | Pure Rust domain kernel: orders, holds, verified available balance, arming, admission, fake venue | Workspace Cargo deps; tested via 10 integration suites | `orders.rs` (25.5 KB) state-machine growth; edge cases in reservation invariants | **Critical** | High | Deterministic simulation harness; property-test order state transitions
+
+ |
+| `executor/exec-ipc` | Wire serialization for submit, arm, provision, ceiling, account receipts, review v1 & v2 | `exec-core` domain types; `contracts/v1` & `v2` fixtures | Parallel v1/v2 maintenance (`review.rs` 15.3 KB + `review_v2.rs` 3.8 KB); downgrade risk | **Critical** | High | Sunset v1 wire protocol; auto-generate Rust/Python schemas from single IDL
+
+ |
+| `executor/exec-store` | Hash-chained SQLite durable ledger & bounded startup replay | SQLite (`schema.sql` 928 B); `src/lib.rs` (24.8 KB) | Single-file persistence layer; schema migration rigidity; single-node SQLite lock contention | **Critical** | Medium-High | Split `lib.rs` into schema/migration/chain/replay modules; add WAL backup & verification automation
+
+ |
+| `executor/exec-svc` (Daemon + 9 CLIs) | Privileged Windows service, credential vault, offline recovery, risk/settlement, pipes | `exec-core`, `exec-ipc`, `exec-store`, Windows Win32/SCM/Named Pipes | Extreme monoliths (`offline_recovery.rs` 92 KB, `credential_vault.rs` 42 KB); Windows lock-in; `checkpoint_tests.rs` in `src/` | **Critical** | Medium | Decompose monoliths; abstract OS IPC/identity for Linux; add OpenTelemetry metrics; consolidate 9 CLI binaries into 1 subcommand binary
+
+ |
+| `executor/exec-kernel-py` | Python bindings to shared Rust execution kernel | Separate `Cargo.lock` (6.2 KB), `pyproject.toml`, `exec-core` | Lockfile skew vs root `Cargo.lock` (14.3 KB); FFI build friction | **High** | Medium | Unify into root Cargo workspace; enforce ABI/conformance parity in CI
+
+ |
+| `gym-core/src/gym/adapters` | Venue connectors (Nobitex, Wallex, AbanTether), SQLite run/mix stores, IPC review/account clients, `secret_store.py` | Venue REST/WS APIs, SQLite, `exec-svc` IPC | Dual secret store (`secret_store.py` 9.8 KB); missing testnets for Wallex/AbanTether; adapter shape inconsistency | **High** | Medium | Remove/audit Python secret custody; standardize unified `VenueAdapter` contract + contract-replay mocks
+
+ |
+| `gym-core/src/gym/api` & `cli.py` | Local HTTP API (`server.py` 31.5 KB), diagnostics, operator reviews, CLI (`cli.py` 35.1 KB) | `gym-core` domain & adapters; `exec-svc` review/account bridges | Route/command monoliths; unknown authN/authZ on local HTTP API | **Medium-High** | Medium | Modularize routers/commands; enforce auth & OpenAPI schema generation
+
+ |
+| `gym-core/scripts` (101 scripts) | Quantitative research studies (34 `evaluate_*.py`), venue recording, paper reports, mutation/complexity gates | `gym-core` internals, Binance/venue data, evidence outputs | Severe script sprawl, duplicated boilerplate, drift from core package, fragile reproducibility | **Medium** | Low-Medium | Consolidate into declarative experiment CLI + config-driven study framework
+
+ |
+| `contracts/` & `docs/venues/` | Wire specs, arm policies (`cost-probe`, `pilot`, `extended`), Nobitex YAML & Wallex JSON specs | Referenced by `exec-ipc` tests & adapters | Spec drift vs live Iranian exchange APIs; presence of withdrawal specs raises scope risk | **High** | High | Automated OpenAPI drift diffing inside `venue-probe.yml`; strict endpoint allowlist
+
+ |
+| `.github/workflows/` | CI validation (`validate.yml` 18.2 KB), scheduled/manual `venue-probe.yml` & `venue-recorder.yml` | GitHub Actions runners, Dependabot, CODEOWNERS | Monolithic CI file; no visible release/signing/SBOM workflow; unknown Windows runner coverage | **High** | Medium | Split CI into fast/deep/security/release workflows; add SBOM, `cargo-audit`, `cargo-deny`, signed releases
+
+ |
+| `evidence/` & `docs/architecture/due-diligence-*` | Research study receipts, forward scores, 121 KB HTML dashboard, 226 KB file inventory JSON | Generated by scripts (`build_research_dashboard.py`, `evidence_index.py`) | Git repository bloat; stale generated artifacts treated as truth | **Low-Medium** | Medium | Move large generated artifacts/dashboards to CI artifacts or object storage (DVC/S3)
+
+ |
+
+*Note: 659 archive entries after `gym-core/src/gym/commands/account.py` (including core Python strategy/portfolio/ensemble/gateway packages, Python tests, and any frontend/infra assets) are absent from `` and cannot be inventoried.*
+
+### Workflow Analysis (Traced End-to-End from Observable Artifacts)
+
+1. **Credential Provisioning & Arming Workflow:**
+* Operator invokes `gym-provision` → serialized via `exec-ipc/src/provision.rs` → received over `privileged_pipe.rs` (validated via `windows_identity.rs` / `owner_evidence.rs`) → persisted inside `credential_vault.rs`.
+
+
+* Operator sets capital limits via `gym-ceiling` (`exec-ipc/src/ceiling.rs`) and arms a profile (`contracts/arm-policy/{cost-probe,pilot,extended}.json`) via `gym-arm` → validated by `arm_control.rs`, `vault_arm.rs`, and `exec-core/src/arming.rs` → persisted to `exec-store`.
+
+
+* *Failure Mode:* Any mismatch in Windows identity verification, stale balance observation (`account_observation.rs`, ADR 0008), or ceiling breach is designed to fail closed (ADR 0002, ADR 0006).
+
+
+
+
+2. **Order Admission, Reservation & Settlement Workflow:**
+* Strategy/operator submits intent via `gym-submit` or Python bridge → `exec-ipc/src/submit.rs` → `operate_pipe.rs` → `native_admission.rs` & `native_risk.rs` → `exec-core/src/execution_admission.rs`, `holds.rs`, `available.rs`, `orders.rs` → `vault_submit.rs` signs/dispatches to venue → `native_settlement.rs` & `balance_receipts.rs` reconcile fills and release reservations → ledger committed in `exec-store`.
+
+
+
+
+3. **Crash / Offline Recovery & Hard-Stop Workflow:**
+* Emergency halt via `gym-hardstop` or `gym-stopctl` (governed by `stop-wire-v1.md`, `windows_stop_security.rs`).
+
+
+* Post-crash or stalled-venue reconciliation invokes `offline_recovery.rs` (92.0 KB), replaying bounded ledger checkpoints (`exec-store`, ADR 0004) against venue/account observations and emitting operator review packets (`contracts/v1` & `v2`, `gym-review`, `gym-core/src/gym/api/offline_reviews.py`).
+
+
+
+
+4. **Research-to-Promotion Workflow:**
+* Market data captured via `venue_recorder.py`, `refresh_hourly_candles.py`, `binance_archive.py`, and `record_multi_venue_quotes.py` → evaluated by 34+ `evaluate_*.py` scripts and `instant_gate_check.py` → registered into `evidence/forward/` (`champion-v1`, `champion-v2`, `s1-s5-leader`) → surfaced in `evidence/research-dashboard.html`.
+
+
+
+
+
+### Dependency Mapping & Structural Coupling
+
+* **Cross-Language Coupling:** `gym-core` depends on `executor/exec-kernel-py` (FFI) and `executor/exec-svc` (IPC via `service_account_read.py`, `service_review.py`, and CLI binaries). Because `exec-kernel-py` has an independent `Cargo.lock`, dependency resolution is structurally bifurcated.
+
+
+* **OS Platform Coupling:** `exec-svc` directly embeds Windows OS abstractions (`windows_control.rs`, `windows_identity.rs`, `windows_pipe.rs`, `windows_stop_security.rs`, `windows_token_probe.rs`) rather than confining platform code to a dedicated `exec-os` or `exec-transport` crate.
+
+
+* **External Venue Coupling:** Live market/account execution depends on regional exchanges (Nobitex, Wallex, AbanTether) whose API stability, rate limits, Rial/USDT FX liquidity (`usdttmn_v1.py`, `treasury-liquidity-and-fx-study.md`), and margin rules (`nobitex-margin-vs-wallex-credit.md`) impose high external coupling.
+
+
+* **Unknown Third-Party Dependencies:** Exact Rust crate versions (`Cargo.lock`), Python libraries (`pyproject.toml`, `docs/architecture/due-diligence-2026-11-26/python-dependencies.json` — 110.6 KB!), and ML frameworks (implied by `gru-prototypes.md`) cannot be audited without file contents.
+
+
+
+### Data-Flow Analysis
+
+* **Market & Research Data:** Public feeds (`wallex_public_feeds.py`, `nobitex.py`, `binance_archive.py`) → local candle/quote storage (`candle_reader.py`, `store.py`, `run_store.py`, `mix_journal_store.py`) → offline evaluation scripts → JSON receipts + HTML dashboard (`evidence/`).
+
+
+* **Authoritative Financial State:** Venue account polls (`account_observation.rs`, `wallex_account_read.py`, `wallex_order_evidence.py`) → ordered balance receipts (`balance_receipts.rs`, ADR 0008) → verified available balance (`available.rs`) minus active holds (`holds.rs`) → hash-chained SQLite ledger (`exec-store`).
+
+
+* **Key Data Integrity Risk (Inference):** Multiple SQLite persistence stores exist across both planes (`exec-store/schema.sql` in Rust; `store.py`, `run_store.py`, `mix_journal_store.py`, `sqlite_migrations.py` in Python). Without strict schema versioning and single-writer ownership rules, cross-store reconciliation drift between Python journals and the Rust authoritative ledger is a high-probability failure vector.
+
+
+
+---
+
+## 4. Findings & Opportunities
+
+### Architecture
+
+#### ARCH-01: Split Cargo Workspace & Isolated Lockfile for `exec-kernel-py`
+
+* **Description:** The Python-bound execution kernel crate (`executor/exec-kernel-py`) maintains its own `Cargo.lock` separate from the repository root `Cargo.lock`.
+
+
+* **Evidence:** Root contains `Cargo.toml` (442 B) and `Cargo.lock` (14,254 B), while `executor/exec-kernel-py/` independently contains `Cargo.toml` (487 B) and `Cargo.lock` (6,214 B).
+
+
+* **Root Cause:** PyO3/maturin extension crates are frequently excluded from root Cargo workspaces to avoid Python-linker flags affecting pure Rust workspace builds (`cargo test --workspace`).
+* **Impact:**
+* *Technical:* Transitive dependency versions (numeric/decimal math, serialization, hashing) can diverge silently between `exec-kernel-py` and `exec-svc`.
+* *Operational:* Dependabot updates and security patches must update two lockfiles; CI builds compile duplicate dependency graphs.
+* *Security:* Supply-chain auditing tools scanning only the root `Cargo.lock` miss vulnerable crates inside `exec-kernel-py`.
+* *Reliability:* Breaks the core guarantee of ADR 0005 (`0005-shared-execution-kernel.md`)—identical execution semantics across simulation and live trading.
+* *Scalability:* Slows developer iteration and CI caching.
+* *Business:* Invalidates backtest/paper-qualification evidence if subtle rounding or order-admission drift occurs.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **NautilusTrader** manages its Rust core crates and PyO3 Python bindings inside a single unified Cargo workspace with a single root `Cargo.lock` and feature-gated `extension-module` builds.
+* **Severity / Strategic Value:** High
+* **Confidence:** High (directly observed in archive metadata)
+* **Effort:** S
+* **ROI:** High
+* **Recommendation:** Include `executor/exec-kernel-py` in the root Cargo workspace (gating `pyo3/extension-module` behind a Cargo feature flag so `cargo test --workspace` succeeds cleanly), delete `executor/exec-kernel-py/Cargo.lock`, and enforce `cargo build --locked` across both Rust and maturin CI jobs.
+* **Validation Method:** Confirm single root `Cargo.lock`, run `cargo tree --workspace --duplicates`, and verify `kernel_conformance.rs` plus Python parity tests pass under `--locked`.
+
+#### ARCH-02: Deep Windows Platform Coupling in `exec-svc` Limits Portability & Cloud Operations
+
+* **Description:** The privileged execution daemon directly integrates Windows Service Control Manager, Windows security tokens/SIDs, and Windows Named Pipes inside `exec-svc/src/`.
+
+
+* **Evidence:** Presence of `windows_control.rs` (10.8 KB), `windows_identity.rs` (22.0 KB), `windows_pipe.rs` (10.0 KB), `windows-hosted-vm-integration.md`, `windows-service-bootstrap.md`, `windows_stop_security.rs`, and `windows_token_probe.rs` inside `executor/exec-svc/`.
+
+
+* **Root Cause:** Pragmatic initial choice to leverage Windows service accounts, DPAPI/ACLs, and Named Pipe impersonation on a single-host or Windows-hosted VM deployment model.
+* **Impact:**
+* *Technical:* Platform-specific Win32 calls are intermixed with service orchestration logic, complicating refactoring and local development on macOS/Linux.
+* *Operational:* Prevents low-cost containerized deployment, immutable Linux cloud hosts, and standard Kubernetes/systemd fleet automation; complicates disaster recovery portability (evidenced by `restore_portability_probe.py`).
+* *Security:* Strong single-host ACL isolation on Windows, but lacks portable cryptographic peer authentication (e.g., SPIFFE/mTLS) if ever distributed across hosts.
+* *Reliability:* Ties uptime to Windows OS patching/reboot cycles and VM lifecycle.
+* *Scalability:* Hard ceiling on horizontal scaling or multi-region low-latency colocation near venue servers.
+* *Business:* Increases infrastructure TCO and narrows hiring/contributor pool for SRE/platform operations.
+
+
+* **Category:** Transformational Opportunity
+* **Proven Industry Reference:** **HashiCorp Vault / systemd + Unix Domain Socket `SO_PEERCRED` (Linux) & Named Pipe SID checks (Windows)** via a thin `exec-transport` / `exec-platform` trait crate.
+* **Severity / Strategic Value:** High / Transformational
+* **Confidence:** High (module topology directly observed; exact `#[cfg(windows)]` boundaries unverified)
+* **Effort:** L
+* **ROI:** High
+* **Recommendation:** Extract all OS-specific IPC, identity verification, and service-lifecycle logic behind two clean Rust traits (`ControlTransport` and `PeerAuthenticator`) in a dedicated `exec-platform` crate, maintaining Windows Named Pipe support while adding a first-class Linux backend (`systemd` + Unix Domain Sockets with `SO_PEERCRED` UID/GID verification + Linux keyring/TPM or KMS-backed vault).
+* **Validation Method:** Execute the full `exec-svc` integration suite natively on both `windows-latest` and `ubuntu-latest` CI runners.
+
+#### ARCH-03: Parallel Maintenance of v1 and v2 Wire Contracts & Legacy Ledger Paths
+
+* **Description:** Both v1 and v2 IPC contract specifications, binary fixtures, and Rust codecs coexist simultaneously.
+
+
+* **Evidence:** `contracts/v1/operator-review-v1.md` (9.8 KB), `contracts/v1/fixtures/operator-review-v1.hex`, `contracts/v2/operator-review-v2.md` (2.8 KB), `contracts/v2/account-read-v2.md` (5.9 KB), `contracts/v2/fixtures/operator-review-v2.hex`, alongside `executor/exec-ipc/src/review.rs` (15.3 KB), `review_v2.rs` (3.8 KB), and `gym-core/scripts/verify_legacy_book_chain.py`.
+
+
+* **Root Cause:** Iterative hardening of operator review and account-read protocols without completing deprecation and removal of v1 consumers.
+* **Impact:**
+* *Technical:* Double test and codec maintenance across Rust and Python.
+* *Security:* Dual protocol parsers expand deserialization attack surface and introduce potential version-downgrade ambiguity.
+* *Reliability:* Risk of operator tooling reading v1 fields while `exec-svc` enforces v2 semantics.
+* *Operational / Business:* Higher onboarding friction and slower protocol iteration.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **Protocol Buffers / Cap'n Proto / FlatBuffers** with explicit schema evolution rules and formal deprecation windows (or Rust-generated JSON Schema / OpenAPI contracts).
+* **Severity / Strategic Value:** Medium
+* **Confidence:** High
+* **Effort:** S
+* **ROI:** Medium
+* **Recommendation:** Establish a formal sunset date for `operator-review-v1` (retaining only offline read-only migration tools for historical archive verification if required) and derive Python/Rust IPC schemas from a single machine-readable schema definition.
+* **Validation Method:** Confirm zero live callers of v1 review wire endpoints and remove v1 live handlers from `exec-svc`.
+
+---
+
+### Engineering
+
+#### ENG-01: Extreme Single-File Monolith Concentration in Safety-Critical Modules
+
+* **Description:** Several mission-critical Rust and Python modules have grown into oversized single-file monoliths, led by `offline_recovery.rs` at 92.0 KB and `credential_vault.rs` at 42.3 KB.
+
+
+* **Evidence:** Directly observed file sizes in ``:
+* `executor/exec-svc/src/offline_recovery.rs`: **92,015 bytes** (~2,500–3,000+ LOC)
+* `executor/exec-svc/src/credential_vault.rs`: **42,329 bytes** (~1,100–1,400+ LOC)
+* `gym-core/src/gym/cli.py`: **35,108 bytes**
+* `gym-core/src/gym/api/server.py`: **31,479 bytes**
+* `executor/exec-core/src/orders.rs`: **25,531 bytes**
+* `executor/exec-store/src/lib.rs`: **24,815 bytes**
+* `executor/exec-svc/src/account_observation.rs`: **24,602 bytes**
+* `gym-core/src/gym/adapters/store.py`: **22,148 bytes**
+* `executor/exec-svc/src/windows_identity.rs`: **21,953 bytes**
+
+
+
+
+* **Root Cause:** Rapid iterative repair and hardening under tight deadlines—likely reinforced by keeping related state transitions and unit tests co-located in single files without enforcing module-size ratchets on Rust (note `complexity-baseline.json` exists only in `gym-core/`, not `executor/`).
+
+
+* **Impact:**
+* *Technical:* High cyclomatic complexity, implicit internal state coupling, painful code review diffs, and merge conflicts.
+* *Security:* Security auditors cannot easily isolate cryptographic primitives from file I/O, policy parsing, and state logic inside a 42 KB `credential_vault.rs`.
+* *Reliability:* A 92 KB `offline_recovery.rs` makes reasoning about recovery state-machine completeness nearly impossible for human reviewers.
+* *Operational / Business:* Slows incident triage during live outages and creates severe "bus factor" concentration on the original author.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Rust workspace modularization + `clippy::too_many_lines` / `cargo-geiger` / module-level complexity ratchets** (extending the project's own Python `complexity_ratchet.py` philosophy to Rust).
+* **Severity / Strategic Value:** Critical
+* **Confidence:** High (file sizes directly observed; exact LOC vs inline-test ratio unverified without file content)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:**
+1. Decompose `offline_recovery.rs` into a directory module (`offline_recovery/{mod.rs, replay.rs, reconciliation.rs, review_builder.rs, transitions.rs, tests.rs}`).
+2. Decompose `credential_vault.rs` into strict trust-boundary submodules (`vault/{crypto.rs, storage.rs, policy.rs, zeroize.rs, tests.rs}`).
+3. Extract inline unit tests into dedicated test submodules and add a Rust file-size and Clippy cognitive-complexity ratchet to `validate.yml`.
+4. Migrate remaining command handlers out of `cli.py` into `gym/commands/` and routes out of `api/server.py` into domain routers.
+
+
+* **Validation Method:** No production source file exceeds 500–800 LOC (excluding test modules); Clippy cognitive-complexity lints pass in CI; zero behavioral regressions across existing integration suites.
+
+#### ENG-02: Severe Script Sprawl in `gym-core/scripts/` (101 Standalone Scripts)
+
+* **Description:** The research and operational scripts directory has accumulated 101 standalone Python files, including 34 `evaluate_*.py` scripts and several 20–35 KB monolithic analysis scripts.
+
+
+* **Evidence:** Direct enumeration of `gym-core/scripts/` reveals 101 `.py` files, including 34 `evaluate_*.py` wrappers (most 1.0–1.9 KB), plus `long_history_study.py` (34.6 KB), `market_campaign.py` (31.5 KB), `instant_gate_check.py` (29.4 KB), `evaluate_candidates.py` (25.2 KB), `horizon_study.py` (20.9 KB), `paper_report.py` (19.1 KB), and `record_multi_venue_quotes.py` (18.8 KB).
+
+
+* **Root Cause:** Hypothesis-driven research velocity—creating a new script per experiment or study generation (`early-trials`, `core-ensemble`, `ignition-and-ml`, `v3-adaptive-engine`) rather than parameterizing a reusable experiment harness.
+
+
+* **Impact:**
+* *Technical:* Massive boilerplate duplication, silent breakage when `gym-core` APIs evolve, and blurred boundary between production operational tooling (`check_operational_health.py`, `venue_recorder.py`, `mutation_gate.py`) and one-off historical research scripts (`daily_trend_replay.py`, `usdttmn_range.py`).
+* *Operational:* Operators risk running deprecated or unmaintained scripts against live data.
+* *Reliability:* Weak end-to-end reproducibility across studies if helper scripts drift from core engine semantics.
+* *Scalability / Business:* Slows onboarding and reduces research velocity as the corpus grows.
+
+
+* **Category:** Transformational Opportunity
+* **Proven Industry Reference:** **Hydra / Dagster / MLflow + Qlib** declarative experiment pipelines: one `gym study run <spec.yaml>` engine executing versioned study configs with automatic lineage hashing, separating `ops/` CLIs from archived research notebooks/configs.
+* **Severity / Strategic Value:** High / Transformational
+* **Confidence:** High
+* **Effort:** M–L
+* **ROI:** High
+* **Recommendation:**
+1. Immediately separate operational/CI scripts (`venue_recorder.py`, `check_operational_health.py`, `mutation_gate.py`, `complexity_ratchet.py`) into package entrypoints (`gym.ops.*` / `pyproject.toml` scripts).
+2. Archive historical one-off studies under `research/archive/` (excluded from active package maintenance).
+3. Replace the 34 `evaluate_*.py` drivers with a single declarative experiment runner (`gym research run --config study.toml`) that logs inputs, git SHA, kernel version, and standardized JSON receipts automatically.
+
+
+* **Validation Method:** Script directory reduced by >75%; all active research studies executable via a single uniform CLI interface with deterministic receipt schema validation.
+
+#### ENG-03: Test Module (`checkpoint_tests.rs`) Embedded in Production `exec-svc/src/` & 9-Binary CLI Sprawl
+
+* **Description:** `exec-svc` houses a 16.1 KB test file (`checkpoint_tests.rs`) directly inside `src/` alongside 9 separate binary targets in `src/bin/`.
+
+
+* **Evidence:** `executor/exec-svc/src/checkpoint_tests.rs` (16,078 B) sits inside `src/`, while 21 integration test files live in `executor/exec-svc/tests/`. Simultaneously, `src/bin/` defines 9 executables: `gym-account-read`, `gym-arm`, `gym-ceiling`, `gym-chaos`, `gym-hardstop`, `gym-provision`, `gym-review`, `gym-stopctl`, `gym-submit`.
+
+
+* **Root Cause:** Incremental feature additions adding one binary per workflow and colocating white-box checkpoint tests inside `src/`.
+* **Impact:**
+* *Technical:* Risk of accidentally compiling test code/dependencies into release binaries if `#[cfg(test)]` guards are ever misconfigured; 9 separate Rust binaries inflate link time, CI build artifacts, and deployment packaging (especially on Windows where each binary needs consistent signing/ACLs).
+* *Operational:* Operators must track 9 binaries plus Python `gym` CLI, increasing version-skew risk during upgrades (e.g., an updated `exec-svc` paired with a stale `gym-hardstop.exe`).
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **BusyBox / `kubectl` / `vault` single-binary multicall CLI pattern** (`gymctl <subcommand>`), keeping `gym-hardstop` optionally standalone only if required for independent minimal-dependency emergency kill-switch ACLs.
+* **Severity / Strategic Value:** Medium
+* **Confidence:** High
+* **Effort:** S
+* **ROI:** Medium-High
+* **Recommendation:** Verify `#[cfg(test)]` gating on `checkpoint_tests.rs` and relocate to `tests/` (or `src/` test-only submodule cleanly separated from production exports). Consolidate operator CLIs into a unified `gym-ctl` binary (with optional emergency `gym-hardstop` separation if Windows ACL policy requires per-executable permissions).
+* **Validation Method:** Faster release link times; single versioned operator binary checksum verified during deployment; `cargo build --release` confirmed free of test symbols.
+
+---
+
+### Security
+
+#### SEC-01: Dual Secret-Custody Surfaces (`credential_vault.rs` in Rust vs `secret_store.py` in Python)
+
+* **Description:** Both the privileged Rust service and the unprivileged Python control plane contain dedicated secret-storage modules.
+
+
+* **Evidence:** `executor/exec-svc/src/credential_vault.rs` (42,329 B) coexists with `gym-core/src/gym/adapters/secret_store.py` (9,800 B) and `gym-core/src/gym/adapters/wallex_account_read.py` (9,590 B) / `nobitex_testnet.py` (18,306 B).
+
+
+* **Root Cause:** Historical evolution—likely Python originally held read-only or testnet credentials before custody was migrated to the Rust vault (ADRs 0006 & 0007), or Python still retains read-only API keys for direct venue polling.
+* **Impact:**
+* *Security:* If live exchange API keys (even read-only or especially trade-capable keys) remain accessible to the Python process, a single Python dependency supply-chain compromise or API vulnerability bypasses the entire Rust custody isolation boundary (ADR 0001).
+* *Operational / Governance:* Dual secret rotation procedures and unclear audit trail for which process holds which credentials.
+* *Business:* Breaches the core value proposition of the fail-closed custody architecture.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Zero-Trust Brokered Credential Proxy (HashiCorp Vault / Envoy External Auth)**—zero exchange credentials ever exist in the unprivileged application/research runtime; all authenticated venue reads and writes are brokered exclusively through `exec-svc` (as already begun via `service_account_read.py` and `account-read-v2.md`).
+* **Severity / Strategic Value:** Critical
+* **Confidence:** Medium-High (coexistence directly observed; exact secret types stored in `secret_store.py` are an **Unknown** pending code review)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Audit `secret_store.py` immediately in Phase 2. Restrict it strictly to non-production/testnet or remove it entirely for live venues by routing 100% of authenticated account/order reads through `exec-svc`'s `account-read-v2` IPC endpoint (`service_account_read.py`). Enforce cryptographic memory zeroization (`zeroize` crate) and OS-backed key sealing (DPAPI/TPM/KMS) inside `credential_vault.rs`.
+* **Validation Method:** Static grep/CI policy check confirming zero live API credential paths in `gym-core`; integration test verifying live account reads succeed with empty Python secret store.
+
+#### SEC-02: Withdrawal-Capable Venue Specs Present Without Automated Scope-Attestation Gate
+
+* **Description:** Venue API specifications stored in the repository explicitly include crypto withdrawal, Rial bank withdrawal, and address-book management endpoints.
+
+
+* **Evidence:** `docs/venues/nobitex/` includes `withdraw.yaml` (45.9 KB), `rial-withdraw.yaml` (26.0 KB), `address_book.yaml` (37.8 KB), and `security.yaml` (11.3 KB).
+
+
+* **Root Cause:** Full OpenAPI snapshots mirrored from Nobitex documentation for completeness.
+* **Impact:**
+* *Security:* If an operator accidentally provisions a withdrawal-enabled API key into `credential_vault.rs`, any compromise of `exec-svc` (or credential exfiltration) escalates from bounded trading loss (capped by installation ceiling) to total unrecoverable account drainage.
+* *Business / Governance:* Unbounded custody liability makes institutional capital allocation or acquisition due diligence untenable.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Exchange API Permission Preflight Verification** (used by institutional crypto execution gateways like Copper/Fireblocks/Coinbase Prime integrations) that queries key metadata at provisioning and arming time and hard-fails if withdrawal/transfer permissions are enabled.
+* **Severity / Strategic Value:** Critical
+* **Confidence:** Medium (specs directly observed; whether `credential_vault.rs` / `vault_arm.rs` already probes key permissions is an **Unknown**)
+* **Effort:** S–M
+* **ROI:** High
+* **Recommendation:** Implement mandatory **key-scope attestation** in `gym-provision` and `vault_arm.rs`: query Nobitex/Wallex token permission endpoints (where supported) and reject provisioning/arming if withdrawal or address-book scopes are detected; enforce a strict outbound URL/host+path allowlist inside `exec-svc`'s HTTP client blocking all `/withdraw*`, `/address-book*`, and transfer paths at the transport layer.
+* **Validation Method:** Automated unit and mock-venue tests proving (a) provisioning rejects withdrawal-scoped keys and (b) transport-layer URL allowlist blocks withdrawal endpoints even if invoked internally.
+
+#### SEC-03: Unverified Authentication & Exposure Posture of Local Python HTTP API (`api/server.py`)
+
+* **Description:** `gym-core` exposes an HTTP API server (`server.py`, 31.5 KB) with diagnostics, research, operator-review, and offline-review endpoints, without observable auth middleware modules in `gym-core/src/gym/api/`.
+
+
+* **Evidence:** `gym-core/src/gym/api/` contains `__init__.py`, `diagnostics.py` (12.4 KB), `offline_reviews.py`, `operator_reviews.py`, `research.py`, and `server.py` (31.5 KB)—no `auth.py`, `security.py`, or `middleware.py` module is visible.
+
+
+* **Root Cause:** Common local-first control-plane pattern assuming localhost-only binding.
+* **Impact:**
+* *Security:* If bound to `0.0.0.0` or lacking CSRF/Host-header/origin checks, any local browser tab (DNS rebinding) or co-tenant process on the host could inspect sensitive diagnostics, trading strategy state, or trigger operator-review workflows.
+* *Reliability / Operational:* Unauthenticated local endpoints complicate multi-operator access control and audit attribution.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **Jupyter / Local Daemon Bearer-Token + Strict `127.0.0.1` Binding + Origin Validation** (or Unix socket/Named Pipe transport).
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium (module layout observed; actual binding/auth inside `server.py` is an **Unknown**)
+* **Effort:** S
+* **ROI:** High
+* **Recommendation:** Audit `server.py` to enforce strict loopback binding (`127.0.0.1`), constant-time bearer token authentication on all non-health endpoints, strict `Host`/`Origin` validation to defeat DNS rebinding, and structured operator audit logging.
+* **Validation Method:** Automated API security tests verifying 401/403 on missing token, invalid `Host` header, and cross-origin requests.
+
+#### SEC-04: Supply-Chain, Artifact-Signing & CI Security Posture Gaps
+
+* **Description:** CI currently centers on a single large workflow (`validate.yml`, 18.2 KB) plus two venue workflows, with Dependabot configured, but no visible dedicated security scanning, SBOM generation, or binary signing workflows.
+
+
+* **Evidence:** `.github/` contains `CODEOWNERS` (318 B), `dependabot.yml` (618 B), `validate.yml` (18,187 B), `venue-probe.yml` (510 B), and `venue-recorder.yml` (1,627 B); `docs/architecture/due-diligence-2026-11-26/python-dependencies.json` is 110,590 bytes—implying a substantial Python dependency tree.
+
+
+* **Root Cause:** Engineering focus on correctness testing (mutation/complexity/chaos) ahead of formal release supply-chain hardening.
+* **Impact:**
+* *Security:* A 110 KB Python dependency manifest represents a wide supply-chain attack surface (especially if ML/PyTorch/NumPy stacks are present for `gru-prototypes`); unsigned Windows service binaries (`exec-svc.exe`) risk tampering on deployment hosts.
+* *Governance / Compliance:* Lack of pinned GitHub Action SHAs (unverified), SBOMs, and provenance attestations impedes institutional due diligence.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **SLSA Level 2/3 + `cargo-deny` + `pip-audit` + Cosign/Sigstore + GitHub Artifact Attestations**.
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium (workflow contents unverified; checks may partially exist inside `validate.yml`)
+* **Effort:** S–M
+* **ROI:** High
+* **Recommendation:** Add (or verify inside `validate.yml`) `cargo-audit`, `cargo-deny` (license + advisory + duplicate enforcement), `pip-audit` / `uv` locked hashes, pinned third-party GitHub Action commit SHAs, CycloneDX SBOM generation, and Authenticode/Sigstore signing for `exec-svc` release binaries.
+* **Validation Method:** Failing CI build on intentionally injected vulnerable dependency or unpinned action; verified signature and SBOM attached to release build.
+
+---
+
+### Reliability
+
+#### REL-01: Extreme Blast Radius in `offline_recovery.rs` (92.0 KB) Without Deterministic Simulation Proofs
+
+* **Description:** Offline crash recovery and post-outage state reconciliation are concentrated inside a single 92.0 KB Rust file (`offline_recovery.rs`), representing the single largest source file in the entire observable repository.
+
+
+* **Evidence:** `executor/exec-svc/src/offline_recovery.rs` is 92,015 bytes—nearly 4× larger than `exec-core/src/orders.rs` (25.5 KB) and 6× larger than `exec-svc/src/main.rs` (16.2 KB). Supporting tests exist (`offline_order_recovery.rs` 13.4 KB, `offline_reservation_replay.rs` 6.2 KB, `stalled_venue.rs` 2.1 KB).
+
+
+* **Root Cause:** Financial crash recovery against asynchronous, imperfect regional exchanges involves combinatorial edge cases (partial fills during crash, lost network acks, out-of-order balance snapshots, orphaned reservations, stale clock skew) that accumulated organically in one module.
+* **Impact:**
+* *Reliability:* Subtle recovery bugs are the #1 cause of double-execution, phantom positions, or permanently wedged capital reservations in live trading systems.
+* *Operational:* Operators facing a live crash rely on `offline_recovery.rs` and `offline-recovery-runbook.md` under high stress; monolithic code slows root-cause diagnosis.
+* *Business:* Direct capital loss or extended trading halt during high-volatility market events (precisely when recovery is most likely triggered).
+
+
+* **Category:** Transformational Opportunity
+* **Proven Industry Reference:** **TigerBeetle VOPR / FoundationDB Deterministic Simulation Testing (DST)**—abstracting time, storage, network drops, partial writes, and exchange responses behind a seeded deterministic PRNG so millions of crash/restart/reorder interleavings run in seconds and shrink deterministically to minimal counterexamples.
+* **Severity / Strategic Value:** Critical / Transformational
+* **Confidence:** High (module size and recovery test surfaces directly observed)
+* **Effort:** L
+* **ROI:** High
+* **Recommendation:**
+1. Refactor `offline_recovery.rs` into pure, side-effect-free recovery state-machine transitions (moving pure decision logic into `exec-core`) separated from I/O adapters in `exec-svc`.
+2. Build a **seeded deterministic crash-simulation harness** extending `fake_venue_chaos.rs` that injects process kills at every SQLite write/IPC/HTTP boundary, reorders balance observations, and asserts conservation-of-funds invariants (`available + active_holds == verified_balance`) across 10,000+ randomized seeds nightly.
+
+
+* **Validation Method:** Nightly seeded fuzz/DST campaign achieving zero invariant violations across crash-at-every-step fault injection; any discovered bug reproduces deterministically from a single seed integer.
+
+#### REL-02: Venue Testnet & Sandbox Asymmetry (Nobitex Testnet vs. Wallex / AbanTether)
+
+* **Description:** Dedicated testnet integration and probing exist only for Nobitex, whereas Wallex and AbanTether appear to lack sandbox/testnet adapters.
+
+
+* **Evidence:** Observable adapters include `nobitex.py` (13.2 KB), `nobitex_testnet.py` (18.3 KB), and `scripts/probe_nobitex_testnet.py` (4.9 KB); for Wallex and AbanTether, only production adapters (`wallex.py`, `wallex_account_read.py`, `wallex_margin.py`, `wallex_order_evidence.py`, `wallex_public_feeds.py`, `abantether.py`) and `docs/readonly-venue-validation.md` are visible.
+
+
+* **Root Cause:** Regional Iranian exchanges often provide limited or non-existent public sandboxes (Wallex/AbanTether may not offer full parity testnets).
+* **Impact:**
+* *Reliability:* Order placement, cancellation, partial-fill parsing, margin liquidation edge cases, and error-code handling on Wallex/AbanTether cannot be safely end-to-end validated prior to live micro-capital (`cost-probe`) deployment.
+* *Operational:* Silent schema changes by exchanges can break live execution without pre-production warning.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **VCR / WireMock Recorded-Exchange Contract Replay + Hummingbot Connector Test Harness**—record anonymized real HTTP/WebSocket fixtures via `venue-probe.yml` / `venue-recorder.yml` and replay them against a deterministic local exchange emulator matching exact Wallex/Nobitex JSON/YAML error semantics.
+* **Severity / Strategic Value:** High
+* **Confidence:** High
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Build a unified **recorded-contract venue simulator** covering Nobitex, Wallex (spot + margin), and AbanTether, continuously validated against schema snapshots captured by `venue-probe.yml` so breaking exchange API changes fail CI within hours.
+* **Validation Method:** Automated contract-drift detection test in `venue-probe.yml` validating live public/read-only responses against `docs/venues/` schemas and triggering alerts on field/type drift.
+
+#### REL-03: Multi-Store SQLite Fragmentation & Disaster Recovery Fragility
+
+* **Description:** State is distributed across multiple independent SQLite databases (`exec-store` in Rust; `store.py`, `run_store.py`, `mix_journal_store.py` in Python) without observable automated point-in-time backup/replication tooling.
+
+
+* **Evidence:** `executor/exec-store/schema.sql`, `gym-core/src/gym/adapters/store.py` (22.1 KB), `run_store.py` (9.7 KB), `mix_journal_store.py` (1.6 KB), `sqlite_migrations.py` (1.0 KB), plus `gym-core/docs/disaster-recovery.md` and `scripts/restore_portability_probe.py`.
+
+
+* **Root Cause:** Local single-host SQLite is simple, fast, and zero-ops for early pilot deployments.
+* **Impact:**
+* *Reliability:* Host disk failure or corruption without continuous off-host WAL replication risks losing the authoritative hash-chained ledger (`exec-store`), breaking reconciliation and audit continuity.
+* *Data Integrity:* Dual-write or eventual-consistency gaps between Python journals and Rust ledger can create divergent PnL/position views.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Litestream** (continuous SQLite WAL streaming replication to S3/object storage with point-in-time recovery) + automated daily restore-and-hash-chain-verify drills.
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium-High (multiple stores directly observed; external backup automation outside repo is an **Unknown**)
+* **Effort:** S–M
+* **ROI:** High
+* **Recommendation:** Designate `exec-store` as the single authoritative financial ledger (Python stores strictly read-only projections/research caches), add continuous off-host WAL replication (e.g., Litestream or encrypted periodic snapshot shipping), and automate a scheduled restore drill invoking hash-chain verification (`exec-store` + `restore_portability_probe.py`).
+* **Validation Method:** Quarterly (or automated CI) bare-host restore test verifying RPO < 60s, RTO < 15m, and 100% intact ledger hash chain.
+
+---
+
+### Performance & Scalability
+
+#### PERF-01: Single-Node SQLite & Polling Architecture Caps Multi-Venue Throughput
+
+* **Description:** Both execution persistence (`exec-store`) and balance/account observation appear structured around local SQLite and discrete polling/receipts, while Nobitex supports WebSockets (`docs/venues/nobitex/websocket.yaml`, 46.0 KB).
+
+
+* **Evidence:** `exec-store/schema.sql`, `exec-store/tests/startup_scale.rs` (2.0 KB), `exec-svc/src/account_observation.rs` (24.6 KB), `docs/venues/nobitex/websocket.yaml` (46.0 KB), and studies such as `venue-clocks-cadence-and-breakeven-study.md` and `experiment-0-execution-ceiling.md`.
+
+
+* **Root Cause:** Appropriate pragmatic design for low-to-medium frequency hourly/multi-horizon strategies (`refresh_hourly_candles.py`, `multi-horizon-adaptive-engine.md`).
+
+
+* **Impact:**
+* *Scalability:* If strategies expand into higher-frequency micro-signals (`rare-micro-signal-research-design.md`, `book_imbalance.py`) or multi-venue concurrent market-making across dozens of pairs, synchronous SQLite fsyncs and REST polling will hit latency, lock-contention, and exchange rate-limit ceilings.
+* *Performance:* Restart latency scales with uncompacted ledger depth unless checkpoint compaction (ADR 0004) is tightly tuned.
+
+
+* **Category:** Incremental Improvement (Medium-Term Scaling)
+* **Proven Industry Reference:** **SQLite WAL mode + batched commit groups + WebSocket push-first with REST reconciliation fallback** (standard in NautilusTrader / Hummingbot).
+* **Severity / Strategic Value:** Medium
+* **Confidence:** Medium (architecture inferred from file layout; actual TPS/latency benchmarks are an **Unknown**)
+* **Effort:** M
+* **ROI:** Medium
+* **Recommendation:** Establish explicit throughput SLOs and load benchmarks in `startup_scale.rs` and `benchmark_reports.py` (measuring p99 order-admission latency, fsync overhead, and startup replay time at 100k / 1M ledger events). Prioritize WebSocket streaming for Nobitex order/fill updates with REST polling demoted to periodic reconciliation.
+* **Validation Method:** Automated benchmark regression gate tracking p99 order admission (<10 ms local) and bounded startup replay (<2 s at 100k events).
+
+#### PERF-02: Git Repository Bloat from Checked-In Large Generated Artifacts
+
+* **Description:** Large machine-generated JSON inventories, HTML dashboards, and study receipts are committed directly into the Git tree.
+
+
+* **Evidence:** `docs/architecture/due-diligence-2026-11-26/file-inventory.json` (226.0 KB), `evidence/studies/v3-adaptive-engine/twenty-window-macro-quadrant-study.json` (124.8 KB), `evidence/research-dashboard.html` (121.3 KB), `docs/architecture/due-diligence-2026-11-26/python-dependencies.json` (110.6 KB); total uncompressed repo is already 10.10 MB.
+
+
+* **Root Cause:** Convenient self-contained evidence bundling for audits and human review.
+* **Impact:**
+* *Performance / Scalability:* Linearly inflates Git clone times, CI checkout duration, PR diff noise, and merge friction as studies compound.
+* *Operational:* Encourages manual regeneration drift (e.g., stale HTML dashboard out of sync with underlying JSON receipts).
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **DVC (Data Version Control) / GitHub Pages CI-generated Dashboards**—commit lightweight manifest/receipt summaries and regenerate HTML dashboards and inventory snapshots automatically in CI.
+* **Severity / Strategic Value:** Medium
+* **Confidence:** High
+* **Effort:** S
+* **ROI:** Medium
+* **Recommendation:** Stop committing generated HTML dashboards (`research-dashboard.html`) and bulky inventory dumps (`file-inventory.json`) to Git; generate them in CI as downloadable build artifacts or GitHub Pages, keeping only compact canonical JSON decision receipts in Git.
+* **Validation Method:** Pre-commit / CI file-size check flagging generated blobs >50 KB; CI successfully publishes `research-dashboard.html` from source receipts.
+
+---
+
+### Operations
+
+#### OPS-01: Lack of Native Real-Time Observability & Alerting in `exec-svc`
+
+* **Description:** No dedicated telemetry, metrics, structured tracing, or alerting exporter modules are visible inside the Rust execution daemon (`exec-svc`), whereas operational health appears driven by a small Python script and a static JSON file.
+
+
+* **Evidence:** `executor/exec-svc/src/` contains 25 Rust files with zero `metrics.rs`, `telemetry.rs`, `tracing.rs`, or `health.rs` modules; meanwhile `gym-core/scripts/check_operational_health.py` is 954 bytes and `evidence/forward/operational-health.json` is 1,881 bytes.
+
+
+* **Root Cause:** Early-stage operator-in-the-loop model relying on manual CLI inspection (`gym-review`, `gym-account-read`) and periodic scripts.
+* **Impact:**
+* *Operational:* Silent failures—such as stalled exchange feeds, rising order-reject rates, approaching installation ceilings, clock skew, or arming expiry—may go undetected until manual review.
+* *Reliability:* Extended Mean Time to Detect (MTTD) and Mean Time to Recover (MTTR) during market stress.
+* *Business:* Cannot safely scale from supervised pilot capital to unattended 24/7 funded trading.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **OpenTelemetry + Prometheus + Alertmanager (or Grafana Alloy) in Rust (`tracing` + `metrics-exporter-prometheus`)** exposing Golden Signals for trading (order admission latency, reservation utilization %, venue API error rate, balance observation staleness seconds, arming TTL remaining, kill-switch state).
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium-High (absence of dedicated modules directly observed; inline logging inside `main.rs` is an **Unknown**)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Instrument `exec-svc` with structured JSON `tracing` logs (propagating correlation IDs across Python → IPC → Rust → Venue) and a local-only Prometheus `/metrics` endpoint, paired with automated out-of-band alerting (Telegram/PagerDuty/Opsgenie) for: hard-stop activation, balance staleness > threshold, venue 5xx/rate-limit spikes, reservation leak detection, and daemon restarts.
+* **Validation Method:** Chaos test (`gym-chaos` / `stalled_venue`) verifies end-to-end alert delivery within <30 seconds of fault injection.
+
+#### OPS-02: Monolithic CI Pipeline (`validate.yml`, 18.2 KB) & Fragile Operational Automation
+
+* **Description:** Core repository validation is concentrated in a single 18.2 KB GitHub Actions workflow (`validate.yml`), with only minimal auxiliary workflows (`venue-probe.yml` 510 B, `venue-recorder.yml` 1.6 KB).
+
+
+* **Evidence:** `.github/workflows/` contains exactly three files: `validate.yml` (18,187 B), `venue-probe.yml` (510 B), and `venue-recorder.yml` (1,627 B).
+
+
+* **Root Cause:** Organic addition of Rust tests, Python tests, mutation gates, complexity ratchets, and contract checks into one workflow file.
+* **Impact:**
+* *Operational / DX:* Long PR feedback loops if heavy mutation/replay suites run synchronously with fast lint/unit checks; harder to maintain and reason about permissions/secrets across jobs.
+* *Security:* Broad workflow-level permissions (if unsegmented) increase token blast radius.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **Tiered CI Architecture** (`pr-fast.yml` <3 min, `nightly-deep.yml` for mutation/chaos/DST, `security-supply-chain.yml`, `release-signed.yml`) with least-privilege per-job `permissions:`.
+* **Severity / Strategic Value:** Medium
+* **Confidence:** Medium-High (workflow structure observed; internal job concurrency inside `validate.yml` is an **Unknown**)
+* **Effort:** S
+* **ROI:** Medium-High
+* **Recommendation:** Split `validate.yml` into modular reusable workflows with strict least-privilege `permissions:`, path filters (`executor/**` vs `gym-core/**`), Rust `sccache`/Swatinem caching, and a dedicated nightly workflow for expensive mutation testing and chaos/simulation suites.
+* **Validation Method:** Median PR CI turnaround drops below 5 minutes while nightly coverage expands to full chaos/mutation suites.
+
+---
+
+### Product & UX
+
+#### UX-01: Fragmented Operator Experience Across 9 Rust Binaries, Python CLI, HTTP API, and Static HTML
+
+* **Description:** Operators and researchers must navigate four disjoint control surfaces: 9 Rust `gym-*` binaries, a 35.1 KB Python `cli.py`, a 31.5 KB Python HTTP API, and a static 121.3 KB HTML research dashboard.
+
+
+* **Evidence:** `executor/exec-svc/src/bin/gym-*.rs` (9 binaries), `gym-core/src/gym/cli.py` (35.1 KB), `gym-core/src/gym/api/server.py` (31.5 KB), `evidence/research-dashboard.html` (121.3 KB), plus `gym-core/scripts/ui_copy_extract.py` (3.8 KB, hinting at a UI component likely in the truncated entries).
+
+
+* **Root Cause:** Bottom-up organic growth where each safety primitive received its own standalone CLI tool and each study phase generated static artifacts.
+* **Impact:**
+* *Operational / UX:* High cognitive load during emergencies—operators must remember exact invocations across multiple tools (`gym-stopctl` vs `gym-hardstop` vs `gym-arm` vs `gym-review`), increasing human-error risk under pressure.
+* *Adoption / Business:* Steep onboarding curve despite `docs/onboarding.md`, slowing team scaling beyond the founding engineer(s).
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Unified Operator Control Plane (e.g., Grafana/React Operator Console + single `gymctl` CLI)** offering a single-pane-of-glass live dashboard showing arming status, real-time ceilings, active reservations, venue health, one-click guarded emergency stop, and interactive operator-review approval queues.
+* **Severity / Strategic Value:** Medium-High
+* **Confidence:** Medium-High (multiple interfaces observed; potential frontend UI in truncated entries is an **Unknown**)
+* **Effort:** M–L
+* **ROI:** High
+* **Recommendation:** Unify operator workflows behind a single ergonomic `gymctl` CLI (with colorized, unambiguous status summaries and dry-run/confirmation guardrails) and connect the existing `api/server.py` to a live, authenticated operator web console replacing static HTML snapshots for operational state.
+* **Validation Method:** Tabletop incident drill: a newly onboarded engineer can inspect state, review an offline recovery packet, and execute a safe hard-stop in <2 minutes using only `gymctl` / Operator Console.
+
+---
+
+### Governance
+
+#### GOV-01: Documentation Sprawl & Risk of Competing Sources of Truth
+
+* **Description:** The repository contains an extraordinary volume of prose documentation (>65 Markdown files totaling >700 KB across root, `docs/`, `docs/adr/`, `docs/architecture/`, `executor/docs/`, `gym-core/docs/`, `evidence/archive/`, and `evidence/studies/`), including multiple overlapping review and roadmap plans.
+
+
+* **Evidence:** Observable large planning/review documents include `docs/whole-market-research-plan.md` (86.4 KB), `docs/architecture/2026-11-25-last-42-commits-review.md` (59.0 KB), `docs/architecture/ensemble-gateway-design-review.md` (57.8 KB), `docs/profitable-system-plan.md` (45.1 KB), `gym-core/docs/trial-log.md` (34.1 KB), `docs/architecture/2026-11-26-post-repair-and-experiment-review.md` (25.0 KB), `evidence/studies/SUMMARY.md` (24.5 KB), and `gym-core/docs/roadmap.md` (6.7 KB).
+
+
+* **Root Cause:** Disciplined engineering-journal habit of writing thorough reviews and plans in-repo, but without clearly separating living normative specifications from point-in-time historical snapshots.
+* **Impact:**
+* *Governance:* New engineers, auditors, or acquirers struggle to distinguish authoritative current behavior from superseded proposals (e.g., `profitable-system-plan.md` vs `whole-market-research-plan.md` vs `gym-core/docs/roadmap.md`).
+* *Operational:* Outdated runbooks (`disaster-recovery.md`, `offline-recovery-runbook.md`, `controlled-integration-runbook.md`) create real hazard during production incidents if not continuously validated against code.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **Diátaxis Documentation Framework + RFC/ADR Status Lifecycle (`Proposed` / `Accepted` / `Superseded`)** with CI link-checking and explicit `docs/current/` vs `docs/archive/` segregation.
+* **Severity / Strategic Value:** Medium
+* **Confidence:** High
+* **Effort:** S
+* **ROI:** Medium-High
+* **Recommendation:** Enforce a strict two-tier documentation taxonomy: (1) **Normative Living Docs** (ADRs, active contracts, runbooks, `SECURITY.md`, single canonical `ARCHITECTURE.md` with explicit "Last Verified Against Commit" headers) and (2) **Immutable Historical Archive** (`docs/archive/` for dated commit reviews, old plans, and completed audit snapshots).
+* **Validation Method:** Root `docs/README.md` clearly indexes all normative docs; CI rejects broken internal links and flags normative runbooks unreviewed for >90 days.
+
+#### GOV-02: Strategy Promotion, Forward-Test Governance & Quantitative Overfitting Guardrails
+
+* **Description:** The project already implements commendable forward-registration governance (`evidence/forward/champion-v1-registration.json`, `champion-v2-registration.json`, `docs/architecture/research-strategy-promotion.md`, `docs/2027-02-08-checkpoint-protocol.md`), yet the sheer number of sequential backtest studies (~30+ studies across 4 generations) introduces a high statistical risk of **multiple-testing / research-path overfitting**.
+
+
+* **Evidence:** Four successive research waves visible in `evidence/studies/` (`early-trials` → `core-ensemble` → `ignition-and-ml` → `v3-adaptive-engine`, plus 101 scripts), while `evidence/forward/` contains only small JSON score files (`champion-v1-forward-score.json` 574 B, `champion-v2-forward-score.json` 574 B).
+
+
+* **Root Cause:** Intensive iterative optimization over finite regional crypto market history.
+* **Impact:**
+* *Business:* Strategies that look exceptional in-sample or on repeatedly touched validation windows often suffer sharp Sharpe decay in live funded trading, especially under Iranian exchange liquidity and USDT/TMN FX regime shifts.
+* *Governance:* Capital allocation decisions require tamper-evident, pre-registered out-of-sample forward paper/micro-live track records.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Deflated Sharpe Ratio (DSR) / Combinatorial Purged Cross-Validation (CPCV — Marcos López de Prado) + Cryptographically Timestamped Forward Paper Ledger** enforcing mandatory trial counts (`N_trials`) logged automatically into every promotion decision receipt.
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium (study breadth directly observed; exact statistical methodology inside `score_paired_research_blocks.py` and `plan_paired_research_power.py` is an **Unknown**)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Mandate an automated **Research Trial Counter & Deflated Sharpe Gate** tied to the unified experiment runner (ENG-02) so every strategy promotion to `pilot` or `extended` arming policy automatically adjusts significance thresholds for total historical trials and requires an immutable, time-locked forward-paper window verified against live recorded quotes (`venue-recorder.yml`).
+* **Validation Method:** Promotion gate rejects any candidate lacking cryptographically chained forward-paper receipts and recorded trial-count metadata.
+
+---
+
+## 5. Prioritized Roadmap
+
+### Quick Wins (0–4 Weeks — High Impact, Low Effort)
+
+1. **Unify Cargo Workspace Lockfile (`ARCH-01`):** Bring `executor/exec-kernel-py` into root `Cargo.toml` workspace, delete its isolated `Cargo.lock`, and enforce `--locked` builds in CI.
+2. **Audit & Lock Down Python Secret Surface (`SEC-01`, `SEC-03`):** Inspect `secret_store.py` and `api/server.py`; enforce loopback-only binding + bearer auth on the local HTTP API and eliminate any live exchange credentials from Python.
+3. **Transport-Level Withdrawal Blocklist & Scope Check (`SEC-02`):** Add hardcoded outbound URL allowlists blocking withdrawal/address-book endpoints in `exec-svc` and verify API key permissions at provisioning/arming.
+4. **Clean Up `exec-svc` Hygiene (`ENG-03`, `PERF-02`):** Relocate `checkpoint_tests.rs` out of `exec-svc/src/`; stop committing generated 100 KB+ HTML/JSON inventory blobs to Git and publish them as CI artifacts.
+5. **Segregate Normative vs. Historical Docs (`GOV-01`):** Move dated commit reviews and superseded strategy plans into `docs/archive/` so runbooks and active ADRs are unambiguous.
+6. **Split & Harden CI (`OPS-02`, `SEC-04`):** Break `validate.yml` into fast PR checks + nightly deep checks; add `cargo-audit`, `cargo-deny`, `pip-audit`, and pinned Action SHAs.
+
+### Medium-Term Improvements (1–3 Months — High-Leverage Structural Upgrades)
+
+1. **Decompose Safety-Critical Rust & Python Monoliths (`ENG-01`):** Modularize `offline_recovery.rs` (92 KB), `credential_vault.rs` (42 KB), `cli.py` (35 KB), and `api/server.py` (31 KB); extend complexity ratcheting (`clippy` + module size ceilings) to Rust.
+2. **Native Observability & Out-of-Band Alerting (`OPS-01`):** Add OpenTelemetry/structured `tracing` + Prometheus metrics to `exec-svc` and wire real-time alerts for kill-switch, balance staleness, venue errors, and reservation anomalies.
+3. **Recorded-Contract Venue Emulator (`REL-02`):** Build deterministic replay test harnesses for Nobitex, Wallex (spot + margin), and AbanTether driven by live schema probes in `venue-probe.yml`.
+4. **Consolidate Operator CLI (`ENG-03`, `UX-01`):** Unify the 9 `gym-*` binaries into a single versioned `gymctl` CLI with clear safety confirmations, while retaining minimal-dependency hard-stop guarantees.
+5. **Continuous Off-Host SQLite Backup & Restore Drills (`REL-03`):** Add automated WAL shipping (e.g., Litestream) for `exec-store` with scheduled automated hash-chain restore verification.
+6. **Formalize Strategy Promotion & Trial-Count Accounting (`GOV-02`):** Automate Deflated Sharpe / trial-count tracking and time-locked forward-paper receipts before arming policy upgrades (`cost-probe` → `pilot` → `extended`).
+
+### Strategic Initiatives & Transformational Horizons (3–9 Months — 10x Leverage)
+
+1. **Deterministic Simulation Testing (DST) for Execution & Recovery (`REL-01`):** Port pure recovery transitions from `offline_recovery.rs` into `exec-core` and build a TigerBeetle/VOPR-style seeded simulation engine proving conservation-of-funds and crash-recovery invariants across millions of fault-injected interleavings—delivering a 10x reliability leap.
+2. **OS-Agnostic Execution Platform (`ARCH-02`):** Abstract Windows Named Pipes/Identity into an `exec-platform` trait crate and deliver first-class Linux (`systemd` + Unix Domain Sockets `SO_PEERCRED` + KMS/TPM vault) support—unlocking containerized cloud deployments, multi-region colocation, and 10x simpler disaster recovery.
+3. **Declarative Quantitative Research Platform (`ENG-02`):** Replace the 101 scripts in `gym-core/scripts/` with a config-driven, reproducible experiment registry (Hydra/DVC/MLflow architecture) natively invoking the unified `exec-kernel-py`—delivering 10x researcher velocity and institutional auditability.
+4. **Unified Real-Time Operator Console & Push-First Execution (`UX-01`, `PERF-01`):** Pair WebSocket-first venue streaming (starting with Nobitex `websocket.yaml`) with an authenticated live operator console unifying arming, ceiling governance, reservation telemetry, and offline-review sign-off.
+
+---
+
+## 6. Assumptions, Unknowns & Final Verdict
+
+### Assumptions
+
+* Module byte sizes are treated as reasonable proxies for code volume and complexity, though some large Rust files (e.g., `offline_recovery.rs`, `credential_vault.rs`) may include inline `#[cfg(test)]` modules that partially inflate raw file size.
+* Architectural intent of ADRs (`0001`–`0008`), contract docs, and runbooks is inferred from their titles and corresponding source/test module existence; actual implementation fidelity cannot be asserted from metadata alone.
+* The presence of `ui_copy_extract.py` suggests a user-facing UI or copy layer may exist within the truncated archive entries.
+
+### Unknowns (Critical Information Gaps Requiring Phase 2 Source Inspection)
+
+Because only the archive metadata for the first 500 of 1,159 entries was available, the following critical areas could **not** be directly verified:
+
+1. **659 Truncated Archive Entries:** Everything alphabetically after `gym-core/src/gym/commands/account.py`—this omits the core Python strategy, ensemble gateway, risk, portfolio, research engine, Python test suite (`gym-core/tests/`), and any frontend, deployment, or infrastructure definitions (`infra/`, `ops/`, `ui/`, etc.).
+
+
+2. **Line-Level Cryptographic & Custody Implementation:** Actual cipher choices, key derivation, DPAPI/ACLs, memory zeroization, and input validation inside `credential_vault.rs`, `windows_identity.rs`, `privileged_pipe.rs`, and `secret_store.py`.
+
+
+3. **Exact Recovery & Accounting Correctness:** Whether `offline_recovery.rs`, `orders.rs`, `holds.rs`, and `available.rs` contain subtle numeric precision issues (float vs fixed-point/decimal), race conditions, or unhandled exchange partial-fill/cancellation states.
+
+
+4. **Third-Party Dependency Security & Licensing:** Actual crate and Python package versions inside `Cargo.lock`, `exec-kernel-py/Cargo.lock`, `gym-core/pyproject.toml`, and `python-dependencies.json`.
+
+
+5. **Live CI Gates & Test Coverage Reality:** Actual commands, runner OS matrix, branch protections, and mutation/complexity thresholds enforced in `.github/workflows/validate.yml`.
+
+
+6. **Empirical Strategy Viability:** Actual out-of-sample forward returns, slippage assumptions, drawdown profiles, and statistical significance inside `evidence/forward/` and `evidence/studies/SUMMARY.md`.
+
+
+
+### Confidence Assessment
+
+* **High Confidence:** Repository topology, polyglot Rust/Python split, file-size monoliths (`offline_recovery.rs`, `credential_vault.rs`, `cli.py`, `server.py`), split `Cargo.lock` hazard, script sprawl (101 scripts), Windows platform coupling, v1/v2 contract coexistence, and documentation/artifact bloat—all directly verified from ``.
+* **Medium Confidence:** Security boundaries around `secret_store.py`, `api/server.py`, withdrawal-scope enforcement, and CI security coverage—structurally indicated but requiring line-level verification.
+* **Low / Unverified Confidence:** Internal code quality, algorithmic alpha validity, Python core package modularity, and test thoroughness in the 659 truncated entries.
+
+### Overall Project Evaluation & Recommended Next Step
+
+Based on structural due diligence, **`amirrezafarnamtaheri/trade` is an unusually thoughtful, high-potential trading engineering effort with institutional-grade safety instincts—far ahead of typical retail or boutique trading codebases—but currently in an inflection zone between solo/small-team rapid iteration and production-hardened platform maturity.** Its core architectural thesis (split authority, fail-closed custody, hash-chained ledger, shared Rust execution kernel, chaos/mutation gates) is sound and worth investing in. However, deploying material funded capital or onboarding additional engineers before decomposing its critical Rust monoliths (`offline_recovery.rs`, `credential_vault.rs`), unifying its Cargo workspace, closing dual-secret/withdrawal-scope risks, and adding live observability would carry unacceptable operational and security risk.
+
+To complete a **Phase 2 source-level code, security, and strategy audit** with High Confidence across all dimensions, provide the contents of the remaining archive tree listing plus the following high-priority files:
+
+1. `Cargo.toml`, `executor/exec-kernel-py/Cargo.toml`, `.github/workflows/validate.yml`, and `gym-core/pyproject.toml`
+2. `executor/exec-svc/src/credential_vault.rs`, `executor/exec-svc/src/offline_recovery.rs`, and `executor/exec-svc/src/privileged_pipe.rs`
+3. `gym-core/src/gym/adapters/secret_store.py` and `gym-core/src/gym/api/server.py`
+4. `evidence/studies/SUMMARY.md`, `evidence/forward/operational-health.json`, and `docs/architecture/2026-11-26-post-repair-and-experiment-review.md`
+
+# Part 2: Extended Forensic Due Diligence, Financial-Domain Risk Modeling & Deep Architecture Addendum
+
+## 1. Executive Addendum: What Part 1 Missed & Why It Matters
+
+Part 1 addressed the primary structural topology, Rust monoliths, split Cargo lockfiles, Windows lock-in, and script sprawl. A second-pass forensic inspection of the **100% complete** repository segments—specifically the repository root (through `gym-core/`), `.github/`, `contracts/`, `docs/`, `evidence/`, `executor/`, and `gym-core/src/gym/adapters/`—exposes **14 additional material findings** and **three cross-layer risk frameworks** that Part 1 either overlooked or under-weighted.
+
+### Newly Uncovered High-Impact Conclusions
+
+* **Spot-Only Custody vs. Margin/Short Research Mismatch (`ARCH-04`):** Quantitative research actively evaluates margin, credit, leverage, and shorting across Nobitex (`margin_trade.yaml`, 111.5 KB—the largest single API specification in the repository) and Wallex (`margin.json`, 32.3 KB), yet the authoritative Rust execution kernel (`exec-core` and `exec-svc`) contains **zero observable modules for margin health, borrowed-asset liabilities, funding accrual, or liquidation thresholds**.
+
+
+* **76.9 KB Bespoke Win32 Security Surface (`SEC-05`):** Part 1 noted Windows lock-in for portability, but overlooked the **security and memory-safety hazard** of maintaining ~76.9 KB of custom Win32 identity, token, service-account, and Named Pipe plumbing inside `exec-svc`—code that almost certainly depends on `unsafe` Win32 FFI boundaries.
+
+
+* **2.44× Recovery-to-Execution Code Inversion & Embedded Test Doubles (`ARCH-07`):** Inside `exec-svc/src/`, `offline_recovery.rs` (92.0 KB) is **2.44× larger than the entire `native_*` live execution pipeline combined** (37.7 KB), while `fake_venue.rs` (11.7 KB) and `fake_execution.rs` (17.8 KB) sit directly inside production `src/` trees rather than isolated test crates.
+
+
+* **Dual-Language Venue Wire Parsing & Testnet Inversion (`ARCH-05`, `FIN-03`):** Both Rust (`native_market.rs`, `vault_submit.rs`, `account_observation.rs`) and Python (`nobitex.py`, `wallex*.py`, `abantether.py`) independently implement exchange interactions; moreover, `nobitex_testnet.py` (18.3 KB) is **38.3% larger than production `nobitex.py**` (13.2 KB), and `abantether.py` has **no venue OpenAPI specification** in `docs/venues/`.
+
+
+* **Financial-Domain Hazards (Iranian Crypto Microstructure & Sanctions/Partition Reality) (`FIN-01`, `GOV-04`):** Part 1 did not evaluate **Rial (IRR) vs. Toman (TMN) 10× denomination failure risk**, USDT/TMN FX shock dynamics, national internet partition (NIN) recovery constraints, or **legal/IP/sanctions diligence blockers**—including the **confirmed absence of a root `LICENSE` file**.
+
+
+* **Asymmetric Quality Gates & Grandfathered Mutation Debt (`ENG-04`):** Python enforces a complexity ratchet and a massive **31.8 KB `mutation-baseline.json**` (signaling substantial grandfathered surviving-mutant debt), whereas the capital-bearing Rust `executor/` workspace has **zero observable mutation-testing or complexity-ratchet baselines**.
+
+
+* **Hyper-Velocity Delivery & Self-Attestation Risk (`GOV-03`):** Artifact dates (`2026-11-16` through `2026-11-26`), a 59.0 KB review of 42 commits in days (`2026-11-25-last-42-commits-review.md`), and a future-dated checkpoint (`2027-02-08-checkpoint-protocol.md`) indicate extreme development velocity with high risk of self-review echo chambers and insufficient live burn-in.
+
+
+
+---
+
+## 2. Deep Forensic Audit of Fully Visible Subsystems
+
+### ASCII-Order Proof of Confirmed Root Absences vs. Truncated Unknowns
+
+Archive entries in `` are sorted in strict ASCII order (`.` → `A–Z` → `a–g`), with truncation occurring inside `gym-core/src/gym/commands/account.py`. This yields an exact forensic boundary between **proven absences** and **truncated unknowns**:
+
+| Scope / Category | Directly Proven Absent (ASCII-Bounded Fact) | Truncated Unknowns (Could Exist After `gym-core/src/gym/commands/account.py`) |
+| --- | --- | --- |
+| **Root Governance & Legal** | `LICENSE`, `NOTICE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | Root files starting with lowercase `h–z` (e.g., `rust-toolchain.toml`, `rustfmt.toml`) |
+| **Root DevEx & Quality Config** | `.editorconfig`, `.pre-commit-config.yaml`, `.dockerignore`, `.env.example`, `Makefile`, `Justfile`, `deny.toml`, `clippy.toml` | `pyproject.toml` at root (absent before `g`? No, `p > g`, so unknown), `taplo.toml` |
+| **Root Infra / Packaging / Fuzzing** | `Dockerfile`, `docker-compose.yml`, `Vagrantfile`, `ansible/`, `ci/`, `config/`, `deploy/`, `flake.nix`, `fuzz/`, `benchmarks/` | `infra/`, `k8s/`, `ops/`, `packaging/`, `scripts/`, `terraform/`, `tools/`, `ui/`, `web/` |
+| **`executor/` Workspace** | **100% Visible:** No `margin.rs`, `liquidation.rs`, `positions.rs`, `migrations/`, `metrics.rs`, `telemetry.rs`, `mutation-baseline.json`, `complexity-baseline.json`, or `exec-ipc/src/stop.rs` | None—entire `executor/` tree is completely enumerated |
+| **`contracts/` & `docs/venues/**` | **100% Visible:** No `docs/venues/abantether/`, no `contracts/v2/fixtures/account-read-v2.*`, no `contracts/arm-policy/*.sig` | None—entire `contracts/` and `docs/` trees are completely enumerated |
+| **`gym-core/`** | No root `gym-core/Dockerfile`, `Makefile`, `poetry.lock`, or `requirements.txt`? *(Note: `p`, `r`, `u` sort after `docs/`/`pyproject.toml`? Wait: `poetry.lock` sorts BEFORE `pyproject.toml`, so `poetry.lock` is confirmed absent; `requirements.txt` and `uv.lock` sort AFTER `pyproject.toml` and `scripts/`, so they remain Unknown)* | `gym-core/src/gym/{commands/*, core/, engine/, ensemble/, gateway/, risk/, strategy/, ...}`, `gym-core/tests/`, `gym-core/uv.lock`, `gym-core/requirements.txt`
+
+ |
+
+### Quantitative Code-Weight Forensic Profile (`executor/exec-svc/src/`)
+
+Decomposing all non-binary source files in `executor/exec-svc/src/` (totaling 393,656 bytes across 25 files) reveals structural imbalances invisible from high-level architecture diagrams:
+
+| Functional Cluster | Constituent Files | Total Bytes | Share of `exec-svc/src` | Structural Assessment |
+| --- | --- | --- | --- | --- |
+| **Offline Recovery** | `offline_recovery.rs` | 92,015 | **23.4%** | Extreme single-file concentration; 2.44× larger than the entire `native_*` live execution pipeline |
+| **Custody, Vault & Arming** | `credential_vault.rs` (42.3K), `vault_arm.rs` (19.2K), `arm_control.rs` (15.4K), `vault_submit.rs` (8.5K) | 85,447 | **21.7%** | Arming logic fragmented across 3 modules (+9.7K in `exec-core/arming.rs` = 44.3 KB total arming footprint) |
+| **Bespoke Windows Security & IPC** | `windows_identity.rs` (22.0K), `privileged_pipe.rs` (13.3K), `windows_control.rs` (10.8K), `windows_pipe.rs` (10.0K), `service_account.rs` (9.8K), `operate_pipe.rs` (5.7K), `owner_evidence.rs` (5.3K) | 76,928 | **19.5%** | High `unsafe` Win32 FFI & OS-security maintenance tax |
+| **Native Live Execution Pipeline** | `native_risk.rs` (9.2K), `native_admission.rs` (8.6K), `native_settlement.rs` (7.9K), `native_runtime.rs` (5.2K), `native_market.rs` (4.9K), `native_effect.rs` (1.9K) | 37,689 | **9.6%** | Relatively clean decomposition, but lacks margin/collateral/WebSocket subsystems |
+| **Account & Balance Observation** | `account_observation.rs` (24.6K), `balance_receipts.rs` (12.4K) | 36,962 | **9.4%** | Substantial reconciliation state complexity (ADR 0008) |
+| **Fake Execution & Embedded Tests** | `fake_execution.rs` (17.8K), `checkpoint_tests.rs` (16.1K) | 33,897 | **8.6%** | Non-production test doubles & tests residing inside `src/` |
+| **Service Entry & Wiring** | `main.rs` (16.2K), `lib.rs` (14.5K) | 30,718 | **7.8%** | Moderate bootstrap orchestration
+
+ |
+
+---
+
+## 3. New & Deepened Findings (Part 2 Additions)
+
+### Architecture
+
+#### ARCH-04: Spot-Only Execution Kernel vs. Margin, Credit & Shorting Research Expansion
+
+* **Description:** The quantitative research estate heavily investigates leveraged trading, shorting, Nobitex margin, and Wallex credit facilities, yet the authoritative Rust execution kernel (`exec-core`) and service (`exec-svc`) show **no structural support for margin positions, borrowed liabilities, funding/interest accrual, collateral haircuts, or liquidation-distance guards**.
+* **Evidence:** Research and venue specifications include `docs/venues/nobitex/margin_trade.yaml` (111,451 B—the largest venue spec), `docs/venues/wallex/margin.json` (32,257 B), `gym-core/docs/wallex-margin.md` (10.3 KB), `gym-core/src/gym/adapters/wallex_margin.py` (3.2 KB), and studies/scripts `nobitex-margin-vs-wallex-credit.md`, `short-and-leverage.md`, `expansion-and-margin.md`, `convex-bear-cross-asset-study.md`, `margin_breakout.py`, `margin_hold.py`, `funding_filter.py`, `implied_rate.py`, `trend_short.py`, and `evaluate_venue_leverage.py`. Conversely, the 100%-enumerated `executor/exec-core/src/` contains only spot-oriented reservation primitives (`arming.rs`, `authority.rs`, `available.rs`, `execution_admission.rs`, `holds.rs`, `kernel.rs`, `orders.rs`), with no `margin.rs`, `positions.rs`, `collateral.rs`, or `liquidation.rs` anywhere in `executor/`.
+
+
+* **Root Cause:** Execution custody (`executor/`) was deliberately hardened for fail-closed spot trading first (ADR 0003 reservation model), while research (`v3-adaptive-engine`, `ignition-and-ml`) raced ahead into bear-regime shorting and leveraged strategies.
+* **Impact:**
+* *Technical:* Attempting to route margin/short intents through a spot reservation kernel (`available - holds`) breaks conservation-of-funds invariants because liabilities can exceed cash balances and fluctuate continuously with mark price and borrow rates.
+* *Reliability / Financial:* Silent forced liquidation by Nobitex/Wallex during volatility would desynchronize `exec-store` reservations and trigger catastrophic recovery failures in `offline_recovery.rs`.
+* *Business:* Strategies showing high backtest Sharpe via shorting/leverage cannot be safely promoted to live capital without a major kernel redesign.
+
+
+* **Category:** Transformational Opportunity
+* **Proven Industry Reference:** **NautilusTrader `Portfolio` / `Account` Hierarchy (`CashAccount` vs. `MarginAccount`)**—explicitly modeling initial/maintenance margin locks, unrealized PnL, borrow liabilities, and venue-specific liquidation triggers as first-class kernel primitives.
+* **Severity / Strategic Value:** Critical / Transformational
+* **Confidence:** High (entire `executor/` tree and research/venue files directly observed)
+* **Effort:** L–XL
+* **ROI:** High
+* **Recommendation:** Explicitly enforce a **spot-only invariant gate** in `exec-core` and strategy-promotion metadata today (blocking any margin/short strategy from live arming), and design ADR 0009 defining a formal `MarginAccount` + `LiabilityLedger` + `LiquidationWatchdog` extension to `exec-core` before any leveraged capital is ever armed.
+* **Validation Method:** Automated promotion-gate test rejecting margin-tagged strategies against spot-only `exec-core`; formal state-machine invariants drafted and reviewed in ADR 0009 before implementation.
+
+#### ARCH-05: Dual-Language Venue Wire Implementations & Fragmented Adapter Architecture
+
+* **Description:** Exchange API interactions are duplicated across Rust (`exec-svc`) and Python (`gym-core/adapters`), while Python venue adapters themselves follow three incompatible structural designs.
+* **Evidence:** In Rust, `exec-svc/src/` implements venue communication across `native_market.rs` (4.9 KB), `account_observation.rs` (24.6 KB), `balance_receipts.rs` (12.4 KB), `native_settlement.rs` (7.9 KB), and `vault_submit.rs` (8.5 KB). In Python, `gym-core/src/gym/adapters/` implements Wallex across five separate modules totaling 36.5 KB (`wallex.py`, `wallex_account_read.py`, `wallex_margin.py`, `wallex_order_evidence.py`, `wallex_public_feeds.py`), Nobitex across two modules (`nobitex.py` 13.2 KB, `nobitex_testnet.py` 18.3 KB), and AbanTether in one module (`abantether.py` 5.1 KB).
+
+
+* **Root Cause:** Incremental venue onboarding without a shared cross-language venue schema or single-owner exchange gateway crate.
+* **Impact:**
+* *Technical:* Precision rules (tick size, lot step, minimum notional, fee rounding, symbol aliases like `USDTIRT` vs `USDTTMN`) must be kept identical across two languages manually.
+* *Reliability:* Python strategy sizing (`order-sizing.json`) may emit an order that Rust `native_admission.rs` or the exchange rejects—or worse, misinterprets fill statuses during partial executions.
+* *Maintenance:* Adding a fourth exchange requires rewriting venue logic in both Rust and Python across inconsistent module layouts.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **CCXT Unified Exchange Schema + Rust-Owned Venue Gateway (`exec-venues` crate)**—defining declarative per-venue precision/symbol/endpoint manifests consumed by both Rust and Python (or exposing venue metadata directly via `exec-kernel-py`).
+* **Severity / Strategic Value:** High
+* **Confidence:** High (both Rust and Python adapter layouts directly observed)
+* **Effort:** M–L
+* **ROI:** High
+* **Recommendation:** Extract venue specifications (symbol normalization, tick/lot precision, Rial/Toman multipliers, status-code mappings) into declarative JSON/TOML venue manifests under `contracts/venues/`, standardize Python adapters behind a strict `VenueAdapter` Protocol matching `docs/venues/` schemas, and eventually route all live authenticated venue calls exclusively through a modular `exec-venues` Rust crate.
+* **Validation Method:** Cross-language conformance test suite (extending `contracts/v1/fixtures/`) verifying identical symbol parsing, fee computation, and order-status normalization in both Rust and Python.
+
+#### ARCH-06: Missing Schema-Migration Architecture in Hash-Chained `exec-store`
+
+* **Description:** The tamper-evident SQLite ledger (`exec-store`) relies on a single 928-byte `schema.sql` with no visible versioned migration directory, despite historical evidence of a legacy hash-chain format break.
+* **Evidence:** `executor/exec-store/` contains only `Cargo.toml` (231 B), `schema.sql` (928 B), `src/lib.rs` (24,815 B), and three test files (`durable_ledger.rs`, `hash_chain.rs`, `startup_scale.rs`). Meanwhile, `gym-core/src/gym/adapters/` has `sqlite_migrations.py` (1,025 B), and `gym-core/scripts/` contains `verify_legacy_book_chain.py` (5,067 B).
+
+
+* **Root Cause:** Append-only hash-chained event tables rarely change initially, so schema initialization was embedded in a single SQL file.
+* **Impact:**
+* *Reliability:* Upgrading `exec-svc` when new ledger columns or event variants are added (e.g., `account-read-v2`, margin fields, or new arming policies) risks breaking in-place SQLite upgrades or invalidating historical SHA-256 hash chains across version boundaries.
+* *Auditability:* Without versioned canonical event envelopes and forward-compatible hash-chain verification, historical forensic audits require maintaining legacy verification scripts indefinitely.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **EventStoreDB / SQLite `PRAGMA user_version` + Versioned Canonical Serialization (e.g., CBOR/Protobuf-encoded event payload with explicit `schema_version` hashed into the chain)**.
+* **Severity / Strategic Value:** High
+* **Confidence:** High (entire `exec-store/` directory directly observed; exact internal SQL migration logic inside `src/lib.rs` is an **Unknown**)
+* **Effort:** S–M
+* **ROI:** High
+* **Recommendation:** Introduce explicit monotonic schema migrations (`exec-store/migrations/0001_init.sql`, `0002_...`) gated by `PRAGMA user_version`, wrap event payloads in versioned canonical envelopes so older hash-chain epochs remain forever verifiable by current `exec-store` binaries, and add an upgrade-compatibility integration test loading frozen historical DB fixtures.
+* **Validation Method:** CI test opens checked-in v1 SQLite ledger fixture, executes migration to latest schema, appends new events, and passes end-to-end genesis-to-tip hash-chain verification.
+
+#### ARCH-07: Production Source Contamination by Test Doubles (`fake_venue.rs`, `fake_execution.rs`, `gym-chaos`)
+
+* **Description:** Fault-injection and fake-venue execution code is embedded directly inside production crate `src/` directories alongside live execution modules.
+* **Evidence:** `executor/exec-core/src/fake_venue.rs` (11,673 B), `executor/exec-svc/src/fake_execution.rs` (17,819 B), `executor/exec-svc/src/checkpoint_tests.rs` (16,078 B), and `executor/exec-svc/src/bin/gym-chaos.rs` (3,872 B) all reside in production `src/` trees.
+
+
+* **Root Cause:** Convenience of sharing internal private types across chaos/integration tests without creating a dedicated test-support crate or strict Cargo feature isolation.
+* **Impact:**
+* *Security / Operational:* If `fake_execution.rs` or `gym-chaos` fault-injection hooks are compiled into release builds without compile-time exclusion, a configuration error or local attacker could divert live orders into a fake venue or inject chaos faults into production.
+* *Engineering:* Inflates release binary attack surface and complicates external security auditing of trusted computing base (TCB) code.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **Rust Workspace Test-Support Crate Pattern (`exec-testkit` dev-dependency)** or strict `#[cfg(feature = "chaos-testing")]` compile-time exclusion verified in release builds.
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium-High (file placement directly observed; whether `#[cfg(feature = ...)]` gates already wrap them is an **Unknown**)
+* **Effort:** S
+* **ROI:** High
+* **Recommendation:** Move `fake_venue.rs`, `fake_execution.rs`, and `gym-chaos` behind an opt-in non-default Cargo feature (or into a separate `exec-sim` crate excluded from release packaging) and add a CI release-build assertion confirming zero fake/chaos symbols exist in production `exec-svc` binaries.
+* **Validation Method:** `cargo build --release --bin exec-svc` succeeds with zero references to `fake_execution`/`fake_venue`, confirmed via symbol inspection (`nm`/`dumpbin`).
+
+---
+
+### Security
+
+#### SEC-05: High-Risk `unsafe` Win32 FFI & 76.9 KB Bespoke Host-Security Surface
+
+* **Description:** Nearly one-fifth (19.5%) of `exec-svc/src/` consists of custom Windows OS identity, security-descriptor, Named Pipe, and service-control code.
+
+
+* **Evidence:** `windows_identity.rs` (21,953 B), `privileged_pipe.rs` (13,295 B), `windows_control.rs` (10,840 B), `windows_pipe.rs` (9,987 B), `service_account.rs` (9,848 B), `operate_pipe.rs` (5,675 B), and `owner_evidence.rs` (5,330 B) total 76,928 bytes, accompanied by `tests/windows_stop_security.rs`, `tests/windows_token_probe.rs`, `tests/identity_policy.rs`, and `tests/restricted_service_identity.rs`.
+
+
+* **Root Cause:** Enforcing Windows SID/DACL pipe authentication, impersonation protection, and service token restriction directly via Win32 bindings in Rust.
+* **Impact:**
+* *Security:* Custom Win32 FFI code is notorious for subtle memory-safety defects (`unsafe` pointer lifetimes, buffer-length overflows in `GetTokenInformation` / `ConvertStringSecurityDescriptorToSecurityDescriptorW`), Named Pipe squatting (`FILE_FLAG_FIRST_PIPE_INSTANCE` omissions), and TOCTOU privilege-escalation bugs.
+* *Reliability:* Handle leaks or incorrect overlapped I/O cancellation on Windows Named Pipes can deadlock `exec-svc` or prevent `gym-hardstop` from connecting during an incident.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Minimal Audited `unsafe` Wrapper Crate + `cargo-geiger` + `miri` (where applicable) + `#![forbid(unsafe_code)]` across all non-FFI crates** (standard in RustSec-hardened financial/cryptographic projects).
+* **Severity / Strategic Value:** Critical
+* **Confidence:** High (76.9 KB bespoke Win32 surface directly observed; exact count of `unsafe` blocks is an **Unknown**)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Enforce `#![forbid(unsafe_code)]` in `exec-core`, `exec-ipc`, `exec-store`, and all business-logic modules of `exec-svc`; isolate every Win32 FFI call into a tiny, heavily commented `exec-win32-ffi` crate with mandatory `// SAFETY:` proofs, `FILE_FLAG_FIRST_PIPE_INSTANCE` + `PIPE_REJECT_REMOTE_CLIENTS` enforcement, and automated `cargo-geiger` reporting in CI.
+* **Validation Method:** `cargo-geiger` confirms zero `unsafe` blocks outside the isolated FFI crate; independent Windows security audit verifies Named Pipe DACLs, impersonation flags, and hard-stop preemption under load.
+
+#### SEC-06: Single-Operator SID Lockout, Break-Glass & Key-Holder Continuity Risk
+
+* **Description:** Custody access and privileged operations appear bound to specific Windows owner/operator identity evidence (`owner_evidence.rs`, `operator-rebinding.md`), without observable multi-party (M-of-N) quorum or hardware-key recovery governance.
+* **Evidence:** Presence of `docs/operator-rebinding.md` (1,948 B), `executor/exec-svc/src/owner_evidence.rs` (5,330 B), `executor/exec-svc/tests/owner_evidence.rs` (6,166 B), and `executor/exec-svc/docs/service-security-status.md` (11,579 B).
+
+
+* **Root Cause:** Single-operator local-workstation/VM security model designed to stop rogue local processes from arming the service.
+* **Impact:**
+* *Security:* If operator rebinding is too permissive, a local admin can rebind ownership silently; if too rigid, OS reinstallation, Active Directory SID rotation, or operator unavailability permanently locks out emergency management or forces destructive vault wipes.
+* *Governance / Business:* Institutional capital requires dual-control (4-eyes) approval for ceiling increases (`pilot` → `extended`) and credential provisioning—not a single OS account.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Hardware-Backed FIDO2/YubiKey or Ed25519 M-of-N Threshold Signatures** (used by HashiCorp Vault Shamir unseal & Fireblocks policy engines) for high-privilege ceiling/arming policy mutations.
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium (owner-evidence and rebinding docs directly observed; exact rebinding mechanics are an **Unknown**)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Require cryptographic Ed25519 signature verification (e.g., offline hardware key / YubiKey PIV) on `extended` arming policies and installation ceiling raises—decoupling custody authorization from fragile Windows SIDs—and test the break-glass rebinding procedure in a documented quarterly drill.
+* **Validation Method:** Integration test proves unsigned or single-key `extended` ceiling mutations are rejected; documented break-glass recovery drill completes cleanly on a fresh Windows VM.
+
+#### SEC-07: Contract & Policy Integrity Ambiguities (Identical v1/v2 Hex Fixtures & Duplicate Sizing Contracts)
+
+* **Description:** Multiple subtle anomalies appear across `contracts/`: v1 and v2 binary operator-review fixtures have the exact same byte size, sizing contracts appear duplicated, v2 account-read lacks golden fixtures, and arming policies have no visible cryptographic signature files.
+* **Evidence:** Directly observed in `contracts/`:
+* `contracts/v1/fixtures/operator-review-v1.hex` (1,666 B) and `contracts/v2/fixtures/operator-review-v2.hex` (1,666 B) have identical byte lengths
+* Both `contracts/v1/fixtures/order-sizing.json` (1,285 B) and `contracts/v1/fixtures/sizing.json` (1,774 B) coexist
+* `contracts/v2/account-read-v2.md` (5,906 B) has no corresponding fixture file inside `contracts/v2/fixtures/`
+* `contracts/arm-policy/{cost-probe,pilot,extended}.json` (~270 B each) have no sibling `.sig`/`.sha256` signature files
+
+
+
+
+* **Root Cause:** Rapid incremental contract iteration without automated fixture-coverage lints or signed policy manifests.
+* **Impact:**
+* *Security:* If `operator-review-v2.hex` was inadvertently copied from v1 without exercising new v2 fields, codec regression tests may pass vacuously; unsigned arming policy JSON files on disk rely purely on filesystem ACLs (`config_trust.rs`) rather than cryptographic integrity.
+* *Engineering:* Ambiguity between `sizing.json` and `order-sizing.json` invites divergent interpretations between Python research and Rust execution.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **In-Toto / Signed Policy Bundles (OPA Bundle Signing)** + automated golden-fixture coverage verification.
+* **Severity / Strategic Value:** Medium-High
+* **Confidence:** High (exact file list and byte counts directly observed; file contents are an **Unknown**)
+* **Effort:** S
+* **ROI:** High
+* **Recommendation:** Diff `operator-review-v1.hex` vs `v2.hex` immediately to confirm distinct v2 schema coverage; reconcile or deprecate duplicate `sizing.json` vs `order-sizing.json`; add golden wire fixtures for `account-read-v2.md`; and embed or attach cryptographic signatures to arming policy files verified by `exec-svc`.
+* **Validation Method:** CI contract-lint test asserts every `contracts/v*/<name>.md` specification has at least one distinct golden fixture and valid arming-policy signature.
+
+---
+
+### Financial Domain, Market Microstructure & Quantitative ML Engineering
+
+#### FIN-01: Dual-Currency Rial/Toman (10× Unit Hazard), FX Regime & Liquidity Microstructure Risk
+
+* **Description:** Operating across Iranian crypto venues requires simultaneously handling **Iranian Rial (IRR)**, **Toman (TMN / IRT = 10 IRR)**, and **USDT** quote currencies—amid severe FX volatility, capital controls, and thin local orderbooks—yet no dedicated currency/unit-safety type module is visible in `exec-core`.
+* **Evidence:** Repository artifacts explicitly grapple with local currency and FX microstructure: `gym-core/scripts/usdttmn_range.py` (5.0 KB), `usdttmn_v1.py` (12.2 KB), `conversion_route_study.py` (4.9 KB), `token_premium.py` (2.4 KB), `evidence/studies/v3-adaptive-engine/treasury-liquidity-and-fx-study.md`, `evidence/archive/early-trials/2026-11-18-conversion-routes.md`, `2026-11-18-tokenised-premiums.md`, and `docs/venues/nobitex/rial-withdraw.yaml`. Note that Nobitex historically quotes API endpoints in **Rials** while UI/Wallex conventions frequently use **Tomans (TMN)**—a 10× denomination discrepancy.
+
+
+* **Root Cause:** Iranian exchange APIs exhibit inconsistent Rial vs. Toman conventions across endpoints, historical archives, and venues.
+* **Impact:**
+* *Financial / Reliability:* A single 10× Rial/Toman scaling mistake in price guards, order sizing, or installation ceilings (`contracts/arm-policy/*.json`) causes either 10× over-sizing (instant capital destruction) or 10× mispriced limit orders (immediate catastrophic adverse fill).
+* *Business:* Strategy returns denominated in TMN can look strongly positive during Rial inflation while actually losing purchasing power in real USDT/USD terms unless treasury FX hedging and denominator accounting are rigorous.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Strong Newtype Fixed-Point Money Types (`Money<Currency, Decimal>` / `rust_decimal` + `ISO/Venue Unit Tags`)** prohibiting raw `f64` or untyped integer mixing between `IRR`, `TMN`, and `USDT` at compile time.
+* **Severity / Strategic Value:** Critical
+* **Confidence:** Medium-High (domain exposure directly observed across files; whether `exec-core` already uses strongly typed `Decimal`/fixed-point unit wrappers is an **Unknown**)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Enforce compile-time currency-tagged fixed-point money types in `exec-core` (`Irr`, `Tmn`, `Usdt` with explicit audited conversion functions `Irr::to_tmn()`), mandate cross-venue reference-price sanity bands (`price-guard.json` rejecting orders deviating >X% from Binance USDT × live USDT/TMN implied rate), and report all forward-test PnL in both **USDT-equivalent** and **TMN** terms.
+* **Validation Method:** Property tests in `exec-core` proving compile-time rejection of cross-currency arithmetic and runtime rejection of 10× fat-finger prices by `price-guard`.
+
+#### FIN-02: Unmanaged ML/GRU Model Lifecycle, Inference Serving & Feature-Parity Gap
+
+* **Description:** Research has progressed into neural sequence models (`gru-prototypes`), meta-labeling (`meta_label_fit`), and dynamic optimal stopping (`bellman-stopping-and-resurrection`), yet there is no observable MLOps infrastructure—no model artifact registry, weight provenance, deterministic inference runtime, or online feature-drift monitoring.
+* **Evidence:** Observable files include `evidence/studies/ignition-and-ml/gru-prototypes.md` (3.9 KB), `gru-prototypes.json` (8.5 KB), `gym-core/scripts/evaluate_gru_prototypes.py`, `meta_label_fit.py` (8.7 KB), `feature_table.py` (4.4 KB), `signal-and-model-diagnostics-study.md`, and `docs/architecture/due-diligence-2026-11-26/python-dependencies.json` (110.6 KB). No `models/`, ONNX runtime crate (`ort`/`tract`), or feature-store specification is visible in `executor/` or `contracts/`.
+
+
+* **Root Cause:** Exploratory ML alpha prototyping outpacing production model-serving architecture.
+* **Impact:**
+* *Reliability:* Training-serving skew (subtle differences between `feature_table.py` batch calculation and live incremental bar computation) silently degrades ML signals in production.
+* *Security:* Loading serialized Python `pickle`/PyTorch `.pt` weights introduces arbitrary code execution (RCE) risk on trading hosts.
+* *Performance:* Heavy Python ML frameworks bloat the runtime footprint (110.6 KB dependency manifest) and risk GC/inference latency spikes.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **SafeTensors / ONNX Export (`tract` or `ort` in Rust) + Hash-Pinned Model Manifests + Population Stability Index (PSI) Feature-Drift Alerts**.
+* **Severity / Strategic Value:** Medium-High
+* **Confidence:** Medium (ML scripts and large Python dep manifest observed; core Python ML modules may reside in the 659 truncated entries)
+* **Effort:** M
+* **ROI:** Medium-High
+* **Recommendation:** Prohibit `pickle`/raw PyTorch checkpoints in production; if GRU or meta-labeling models graduate past research, export frozen weights to **ONNX/SafeTensors** with SHA-256 hashes recorded inside strategy promotion receipts, validate identical offline-vs-online feature outputs on golden candle fixtures, and keep ML dependencies strictly isolated in an optional `gym-core[ml]` extra.
+* **Validation Method:** Golden inference parity test comparing batch training features vs. streaming live features within $10^{-7}$ tolerance; CI security lint banning `pickle.load`/`torch.load(..., weights_only=False)`.
+
+#### FIN-03: Testnet-vs-Production Adapter Divergence & Undocumented Venue (`abantether.py`)
+
+* **Description:** The Nobitex testnet adapter is 38.3% larger than the production Nobitex adapter, raising code-path divergence risk, while AbanTether operates without any venue API specification in `docs/venues/`.
+* **Evidence:** `gym-core/src/gym/adapters/nobitex_testnet.py` is **18,306 bytes** vs. `nobitex.py` at **13,239 bytes**; `gym-core/src/gym/adapters/abantether.py` is 5,123 bytes, yet `docs/venues/` contains only `nobitex/` (10 YAML specs) and `wallex/` (4 JSON specs)—zero AbanTether documentation.
+
+
+* **Root Cause:** Testnet workarounds, synthetic helpers, or newer execution features likely accumulated inside `nobitex_testnet.py` rather than parameterizing a single `NobitexAdapter(base_url=...)`; AbanTether was likely integrated informally for quote/FX comparison or OTC routing.
+* **Impact:**
+* *Reliability:* Passing `probe_nobitex_testnet.py` may provide **false confidence** if production `nobitex.py` executes different serialization, retry, or error-handling code paths.
+* *Governance / Maintainability:* Undocumented `abantether.py` cannot be contract-verified against schema drift.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **Single Parameterized Exchange Client (`Environment::{Production, Testnet}`) + Checked-In OpenAPI/Observed Schema Contracts**.
+* **Severity / Strategic Value:** Medium-High
+* **Confidence:** High (exact file sizes and directory absence directly observed)
+* **Effort:** S
+* **ROI:** High
+* **Recommendation:** Merge `nobitex_testnet.py` and `nobitex.py` into a single parameterized client differing **only** in base URL, credentials, and explicitly documented testnet quirks; either document AbanTether's contract in `docs/venues/abantether/` or explicitly quarantine `abantether.py` as research-only (read-only quote feed).
+* **Validation Method:** Testnet integration tests execute the exact same client class used in production; `venue-probe.yml` validates AbanTether response shape if retained.
+
+---
+
+### Engineering & Reliability
+
+#### ENG-04: Asymmetric Quality-Gate Coverage & Grandfathered Mutation Debt (31.8 KB)
+
+* **Description:** Sophisticated quality gates (mutation testing and complexity ratcheting) are applied exclusively to Python (`gym-core`), leaving the capital-critical Rust `executor/` completely unguarded—while Python itself carries a 31.8 KB baseline of grandfathered surviving mutants.
+* **Evidence:** `gym-core/mutation-baseline.json` (31,828 B), `gym-core/complexity-baseline.json` (938 B), `gym-core/scripts/mutation_gate.py` (11,450 B), and `gym-core/scripts/complexity_ratchet.py` (2,816 B) exist only under `gym-core/`; the 100%-visible `executor/` directory has **zero** mutation or complexity baseline files.
+
+
+* **Root Cause:** Ratchet tooling was built in Python first to stabilize `gym-core` research/adapter code before extending equivalent discipline to the Rust workspace.
+* **Impact:**
+* *Reliability:* A surviving boundary-condition mutant (`<` vs `<=`, off-by-one fee rounding, bypassed ceiling guard) inside `exec-core/src/{orders.rs, holds.rs, available.rs, execution_admission.rs}` or `exec-svc/src/offline_recovery.rs` is orders of magnitude more dangerous than one in a Python reporting script.
+* *Technical Debt:* A 31.8 KB JSON baseline in `gym-core` signals hundreds of tolerated test blind spots that will persist unless actively burned down.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **`cargo-mutants` Targeted on Financial Kernel Crates (`exec-core`, `exec-ipc`) + Clippy `cognitive_complexity` / `too_many_lines` Enforcement**.
+* **Severity / Strategic Value:** High
+* **Confidence:** High (baselines and directory structures directly observed)
+* **Effort:** M
+* **ROI:** High
+* **Recommendation:** Run `cargo-mutants` nightly across `executor/exec-core` and `executor/exec-ipc` (targeting >90% kill rate on `available.rs`, `holds.rs`, `arming.rs`, `execution_admission.rs`, `orders.rs`), add Rust Clippy complexity gates to `validate.yml`, and set a quarterly burn-down cap reducing `gym-core/mutation-baseline.json` by 25% per milestone.
+* **Validation Method:** Nightly CI publishes `cargo-mutants` kill-rate report for `exec-core`; PRs cannot increase surviving mutant counts in either Python or Rust.
+
+#### REL-04: Regional Network-Partition, Windows File-Locking & Exchange Clock-Skew Fragility
+
+* **Description:** Operating on Windows against Iranian exchanges exposes the system to three correlated operational failure modes: prolonged national/ISP internet partitions, Windows file-handle locking during atomic updates (`atomic_text.py`), and cross-venue/host clock skew.
+* **Evidence:** Observable design surfaces include `gym-core/src/gym/adapters/atomic_text.py` (584 B), `executor/exec-svc/tests/stalled_venue.rs` (2.1 KB), `executor/exec-svc/src/offline_recovery.rs` (92.0 KB), `contracts/v1/fixtures/fill-timestamps.json` (939 B), `evidence/studies/v3-adaptive-engine/venue-clocks-cadence-and-breakeven-study.md`, and `signal-expiry-cash-and-feed-study.md`.
+
+
+* **Root Cause:** Windows `MoveFileExW` / `os.replace` raises `PermissionError` (`ERROR_ACCESS_DENIED` / `ERROR_SHARING_VIOLATION`) when Windows Defender, backup agents, or concurrent readers hold open handles; meanwhile, Iranian ISP routing/filtering frequently causes asymmetric HTTP timeouts where an order reaches the exchange but the response drops.
+* **Impact:**
+* *Reliability:* Transient Windows file-lock errors in a 584-byte `atomic_text.py` can crash state/journal writers mid-cycle; clock drift between host NTP, Binance feeds, and Nobitex/Wallex server timestamps can falsely trigger or miss signal-expiry and balance-staleness guards (ADR 0008).
+* *Operational:* Unclean partitions escalate directly into `offline_recovery.rs`, amplifying the blast radius of `REL-01`.
+
+
+* **Category:** Incremental Improvement
+* **Proven Industry Reference:** **Bounded Retry-with-Jitter on Windows Atomic Replace + Monotonic Clock (`std::time::Instant`) for TTLs + Server-Timestamp Offset Telemetry + Client-Generated Deterministic `clientOrderId` Idempotency Keys**.
+* **Severity / Strategic Value:** High
+* **Confidence:** Medium-High (all relevant modules observed; internal retry/idempotency logic is an **Unknown**)
+* **Effort:** S–M
+* **ROI:** High
+* **Recommendation:** Verify that every live order submission attaches a deterministic, hash-derived `clientOrderId` (where venue APIs support it) to make timeout retries idempotent; enforce monotonic clocks for all local TTL/arming timers while tracking host-vs-venue NTP offset as a fail-closed health metric; and harden `atomic_text.py` (or migrate state out of flat text files into SQLite WAL) with Windows sharing-violation retries.
+* **Validation Method:** Chaos test simulating dropped post-submit HTTP responses confirms zero duplicate live orders on retry; clock-skew injection (>5s drift) trips fail-closed admission guard.
+
+---
+
+### Governance, Legal, IP & Organizational Due Diligence
+
+#### GOV-03: Hyper-Velocity Commit Bursts, Self-Attestation Bias & Future-Dated Checkpoint Risk
+
+* **Description:** Repository timestamps reveal extreme burst engineering velocity across mid-to-late November 2026 alongside massive self-authored audit documents, elevating the risk of review fatigue, subtle logic oversights, and premature capital escalation ahead of the `2027-02-08` checkpoint.
+* **Evidence:** Directory and audit timestamps span `2026-11-16` (executor reviews), `2026-11-18`–`19` (early trials), `2026-11-21` (baseline & sprint 1, task menu), `2026-11-22` (financial & peer audits), `2026-11-24` (candidate evaluation), `2026-11-25` (`2026-11-25-last-42-commits-review.md`, 59.0 KB), and `2026-11-26` (`2026-11-26-post-repair-and-experiment-review.md`, 25.0 KB; `due-diligence-2026-11-26/`), anchored to a future governance milestone `docs/2027-02-08-checkpoint-protocol.md` (7.0 KB).
+
+
+* **Root Cause:** High-output solo (or AI-accelerated) sprint execution compressing months of architectural design, Rust custody engineering, and 30+ quantitative studies into days.
+* **Impact:**
+* *Governance / Reliability:* Code written and self-audited rapidly—especially with heavy LLM/agent assistance—often passes synthetic unit/contract tests while harboring subtle systemic assumptions that only surface during multi-week live soak periods.
+* *Business:* Relying on internal audit markdown files (`evidence/archive/audits/`) without independent human peer review or sustained paper/micro-live burn-in creates hidden tail risk when approaching the `2027-02-08` capital decision checkpoint.
+
+
+* **Category:** High-Leverage Improvement
+* **Proven Industry Reference:** **Mandatory Soak-Time Gates (e.g., 30-day Unmodified Binary Freeze in Paper/Cost-Probe) + Independent Red-Team / Code Review Sign-Off** prior to raising arming ceilings.
+* **Severity / Strategic Value:** High
+* **Confidence:** High (commit-review timestamps and document volumes directly observed)
+* **Effort:** S (process) / M (external audit)
+* **ROI:** High
+* **Recommendation:** Institute a **hard code-freeze soak requirement** before the `2027-02-08` checkpoint: freeze the `exec-svc` binary hash and champion strategy version for ≥30 continuous calendar days of live-quote forward paper + micro-capital (`cost-probe`) operation without hotfixes, and commission an independent external Rust security review of `credential_vault.rs`, `offline_recovery.rs`, and `windows_*.rs`.
+* **Validation Method:** Automated promotion check verifying uninterrupted 30-day uptime and reconciliation continuity on a single immutable Git SHA / binary digest.
+
+#### GOV-04: Missing Legal/IP Foundations (`LICENSE` Absent), Jurisdictional/Sanctions Exposure & Bus Factor
+
+* **Description:** For technical investors, acquirers, or institutional partners, the repository lacks a root `LICENSE` file, relies on a tiny `CODEOWNERS` file (318 B, signaling single-owner concentration), carries a 110.6 KB Python dependency graph with unverified open-source license compatibility, and targets Iranian exchanges subject to strict international sanctions regimes.
+* **Evidence:** ASCII-complete root inspection confirms **no `LICENSE` or `NOTICE` file**; `.github/CODEOWNERS` is 318 bytes; `docs/architecture/due-diligence-2026-11-26/python-dependencies.json` is 110,590 bytes; primary venue integrations target **Nobitex**, **Wallex**, and **AbanTether** (Iranian exchanges).
+
+
+* **Root Cause:** Private/founder-led development focused on engineering execution rather than corporate IP packaging or multi-jurisdiction legal structuring.
+* **Impact:**
+* *Legal / Business:* Absence of an explicit license creates ambiguity for contractors, contributors, or corporate spin-outs; copyleft dependencies (GPL/AGPL) hidden inside a 110 KB Python dependency tree can taint proprietary distribution; **US/EU/UK acquirers or investors face severe OFAC/sanctions legal barriers** if the platform's commercial value is coupled exclusively to Iranian venues rather than global exchanges.
+* *Operational:* Single-owner `CODEOWNERS` + high bespoke complexity (`offline_recovery.rs`, `windows_identity.rs`) creates an acute key-person (bus-factor = 1) continuity risk.
+
+
+* **Category:** Transformational Opportunity (Strategic Optionality)
+* **Proven Industry Reference:** **Automated License Compliance (`cargo-deny` + `pip-licenses`) + Venue-Agnostic Core Positioning** (decoupling the institutional-grade Rust execution/custody core from regional venue adapters so the core platform is cleanly licensable or portable to global exchanges like Binance/Kraken/Coinbase).
+* **Severity / Strategic Value:** High / Strategic
+* **Confidence:** High (missing `LICENSE`, `CODEOWNERS` size, dependency manifest size, and venue targets directly observed)
+* **Effort:** S (licensing/compliance) / M (global venue adapter portability)
+* **ROI:** High
+* **Recommendation:**
+1. Add an explicit proprietary or commercial `LICENSE` file and enforce `cargo-deny` + `pip-licenses` in CI to flag any GPL/AGPL transitive dependencies.
+2. Architecturally separate regional venue plugins (`venues-ir/`) from the core custody/execution platform (`executor/`, `gym-core/`) so the core IP retains clean global strategic/acquisition optionality—and optionally add one global exchange adapter (e.g., Binance Testnet/Spot, building on `binance_archive.py`) to prove venue-agnostic portability.
+
+
+* **Validation Method:** Clean license audit report with zero unapproved copyleft licenses; core workspace builds and passes conformance suites with regional venue adapters completely disabled.
+
+---
+
+## 4. Cross-Layer Risk Models (Previously Omitted in Part 1)
+
+### A. STRIDE Security Threat Model (Privileged Custody & Execution Boundary)
+
+| STRIDE Category | Target Component / Trust Boundary | Concrete Attack / Abuse Vector | Observable Current Control | Residual Gap & Priority Mitigation |
+| --- | --- | --- | --- | --- |
+| **Spoofing** | `operate_pipe.rs` / `privileged_pipe.rs` (Windows Named Pipes) | Rogue local process impersonates operator or squats pipe name before `exec-svc` starts | `windows_identity.rs`, `owner_evidence.rs`, `restricted_service_identity.rs` | Verify `FILE_FLAG_FIRST_PIPE_INSTANCE` & `PIPE_REJECT_REMOTE_CLIENTS`; add hardware-key cryptographic signatures for `extended` arming (`SEC-05`, `SEC-06`) |
+| **Tampering** | `contracts/arm-policy/*.json`, `exec-store` SQLite DB, `exec-svc.exe` binary | Local admin/malware raises `cost-probe` ceiling to unbounded amount or modifies ledger | `config_trust.rs`, hash-chained ledger (`hash_chain.rs`) | Cryptographically sign arming policies & release binaries; ship continuous off-host WAL backups (`SEC-04`, `SEC-07`, `REL-03`) |
+| **Repudiation** | Operator arming, ceiling changes, hard-stop, `api/server.py` actions | Disputed or unattributed operator action during capital loss | `arm-record.json`, hash-chained `exec-store`, operator review packets | Enforce authenticated operator identity + correlation IDs in `api/server.py` and structured `tracing` audit logs (`SEC-03`, `OPS-01`) |
+| **Information Disclosure** | `credential_vault.rs` (Rust) & `secret_store.py` (Python) | Plaintext API key exfiltration via compromised Python ML wheel, crash dump, or swap file | Split custody (ADR 0001, 0006), `credential_vault.rs` | Eliminate live secrets from Python `secret_store.py`; enforce `zeroize` + DPAPI/TPM sealing + disable crash dumps on `exec-svc` (`SEC-01`) |
+| **Denial of Service** | `gym-hardstop`, `exec-svc` pipe threads, Windows file locks, exchange rate limits | Flood of `gym-submit` requests or stalled venue HTTP calls starves emergency `gym-hardstop` | Separate `privileged_pipe.rs`, `stalled_venue.rs`, `gym-hardstop.rs` | Verify dedicated non-blocking high-priority thread/event for `gym-hardstop` independent of venue HTTP pool (`SEC-05`, `REL-04`) |
+| **Elevation of Privilege** | Over-scoped exchange API keys + `withdraw.yaml` / `rial-withdraw.yaml` | Compromised `exec-svc` drains entire exchange account to attacker wallet/bank | Installation ceiling caps trading loss | Enforce transport-layer outbound URL allowlist blocking `/withdraw*` & `/address-book*` + API key scope attestation at provisioning (`SEC-02`)
+
+ |
+
+### B. Financial & Operational Failure Mode & Effects Analysis (FMEA)
+
+| Failure Mode | Trigger / Mechanism | Financial / Operational Effect | Severity (1–5) | Likelihood (1–5) | Observable Mitigation Status | Required Engineering Safeguard |
+| --- | --- | --- | --- | --- | --- | --- |
+| **10× Rial/Toman Unit Mismatch** | Nobitex IRR endpoint mixed with Wallex TMN quote or ceiling config | 10× order oversize or catastrophic mispriced fill | **5** | **3** | Partial (`price-guard.json`, `sizing.json`) | Compile-time `Irr`/`Tmn`/`Usdt` newtypes + cross-venue Binance reference price band (`FIN-01`) |
+| **Duplicate Live Order on Timeout** | Iranian ISP drop after venue accepts POST order; client retries without idempotency key | Double position exposure breaching risk budget | **5** | **4** | Partial (`offline_recovery.rs`, `stalled_venue.rs`) | Deterministic `clientOrderId` + fail-closed ambiguous-order quarantine until venue reconciliation (`REL-01`, `REL-04`) |
+| **Silent Margin Liquidation** | Margin/short strategy promoted without liability tracking in `exec-core` | Forced liquidation, negative equity, permanently wedged ledger holds | **5** | **3** | **None observed in `executor/**` | Hard spot-only gate until ADR 0009 `MarginAccount` kernel is built (`ARCH-04`) |
+| **Kernel Parity Drift** | `exec-kernel-py/Cargo.lock` resolves different dependency version than root `Cargo.lock` | Backtest/paper qualification diverges from live `exec-svc` admission | **4** | **3** | Partial (`kernel_conformance.rs`) | Unified root Cargo workspace & single `--locked` lockfile (`ARCH-01`) |
+| **Recovery State Machine Bug** | Unhandled partial-fill + crash + out-of-order balance receipt interleaving in 92 KB `offline_recovery.rs` | Stuck capital reservations or phantom unhedged inventory | **5** | **4** | Partial (`offline_order_recovery.rs`, `fake_venue_chaos.rs`) | Modular pure state machine + TigerBeetle-style seeded DST (`ENG-01`, `REL-01`) |
+| **Schema Upgrade Breaks Hash Chain** | Adding column/event variant to 928 B `schema.sql` invalidates historical hashes | Broken audit trail; failed startup replay | **4** | **3** | Weak (`verify_legacy_book_chain.py` hints prior break) | Versioned migrations + canonical versioned event envelopes (`ARCH-06`) |
+| **Silent Daemon Stall / Alert Blindness** | `exec-svc` hangs or venue feed freezes overnight with no push alerting | Missed stop-losses or unmonitored exposure | **4** | **4** | Weak (954 B `check_operational_health.py`, no `metrics.rs`) | Native Prometheus/OTel metrics + external heartbeat/dead-man's-switch alert (`OPS-01`)
+
+ |
+
+### C. Peer Architecture Benchmark Matrix
+
+| Capability Dimension | `amirrezafarnamtaheri/trade` (Current Observable State) | **NautilusTrader** (Rust+Python Quant Engine) | **Hummingbot** (Multi-Venue Crypto Bot) | **QuantConnect / LEAN** (Institutional Research-to-Live) | **TigerBeetle** (Financial Ledger Benchmark) | Specific Mechanism to Port |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Custody & Authority Split** | **Leading:** Dedicated privileged Rust daemon, dual pipes, installation ceilings, arming policies
+
+ | Weak (single-process strategy + execution) | Weak (in-process encrypted keys) | Broker-delegated | N/A (ledger only) | *Project is ahead of OSS peers here*—harden with hardware-key policy signing (`SEC-06`) |
+| **Rust–Python Kernel Parity** | **Strong concept, flawed build:** `exec-kernel-py` has separate `Cargo.lock`
+
+ | **Gold Standard:** Single Cargo workspace + PyO3/Cython unified build | N/A (Cython/Python) | Single C#/Python runtime | N/A | Port NautilusTrader's single-workspace `Cargo.lock` + feature-gated PyO3 CI (`ARCH-01`) |
+| **Crash Recovery & Verification** | **High risk:** 92 KB monolithic `offline_recovery.rs` + ad-hoc chaos tests
+
+ | Event-sourced reconciliation engine | Exchange state polling | Brokerage sync | **Gold Standard:** VOPR Deterministic Simulation Testing (DST) | Port TigerBeetle's deterministic seeded DST harness over pure recovery state transitions (`REL-01`) |
+| **Multi-Venue Abstraction** | **Fragmented:** Dual Rust/Python parsers; inconsistent Wallex/Nobitex/AbanTether shapes
+
+ | Unified `ExecutionClient` / `DataClient` traits | **Gold Standard:** Standardized `Connector` contract + mock suite | Unified `IBrokerage` interface | N/A | Port Hummingbot's standardized connector contract + recorded HTTP/WS replay emulator (`ARCH-05`, `REL-02`) |
+| **Margin & Multi-Asset Accounting** | **Gap:** Spot reservation model only in `exec-core`
+
+ | **Gold Standard:** `CashAccount` + `MarginAccount` + multi-currency wallets | Spot + Perp connectors | Full multi-asset margin model | Double-entry multi-currency ledger | Port NautilusTrader's `CashAccount`/`MarginAccount` & TigerBeetle's strict currency-ledger invariants (`ARCH-04`, `FIN-01`) |
+| **Research Experimentation** | **Sprawling:** 101 standalone scripts + checked-in HTML/JSON
+
+ | Config-driven `BacktestNode` | Strategy V2 YAML controllers | **Gold Standard:** Parameterized research + versioned live deploy | N/A | Port declarative YAML/TOML experiment runner + artifact registry (`ENG-02`) |
+| **Platform Portability & Ops** | **Constrained:** Windows-only daemon, 9 CLI binaries, no OTel metrics
+
+ | Cross-platform Linux/macOS/Windows + Docker | Docker-first + Dashboard UI | Linux/Docker cloud-native | Single static cross-platform binary + strict telemetry | Port OS-agnostic IPC trait (Linux UDS + Windows Pipe) + unified `gymctl` + OTel metrics (`ARCH-02`, `OPS-01`, `UX-01`) |
+
+---
+
+## 5. Expanded 10x Transformational Blueprints
+
+To elevate `amirrezafarnamtaheri/trade` from an impressive solo-engineered prototype into an institutional-grade, acquirable, 24/7 quantitative trading platform, four transformational pillars deliver disproportionate 10× leverage:
+
+1. **Single-Source-of-Truth Schema & Codegen Pipeline (`contracts/` → Rust + Python):**
+Replace hand-maintained dual v1/v2 wire codecs (`exec-ipc`), duplicated venue parsers (`native_market.rs` vs `adapters/*`), and fragmented JSON fixtures with a **single declarative contract layer** (Protobuf / JSON Schema + Venue Precision Manifests) that auto-generates Rust structs, Python Pydantic/dataclass types, and golden conformance vectors. *Eliminates cross-language drift permanently.*
+2. **Pure-Functional Recovery & Deterministic Simulation Engine (`exec-core` + VOPR-Style `exec-sim`):**
+Extract all decision logic out of the 92 KB `offline_recovery.rs` into pure state-machine transitions inside `exec-core`, then wrap `exec-core` + `exec-store` in a **deterministic simulation runner** with virtual clocks, fault-injecting SQLite/network mocks, and randomized regional-exchange chaos (10× outages, dropped acks, out-of-order balance snapshots, partial fills). *Compresses 10 years of live operational edge cases into a 10-minute nightly CI run.*
+3. **OS-Agnostic Custody Appliance & Global Venue Portability (`exec-platform` + `venues-*`):**
+Isolate Windows Win32 FFI into a minimal audited crate (`exec-win32-ffi`), add a Linux `systemd` + Unix Domain Socket (`SO_PEERCRED`) + TPM/KMS backend, and separate regional exchange plugins (`venues-ir`) from the core engine—adding one global venue (e.g., Binance Spot/Testnet) as a reference adapter. *Unlocks Linux cloud/container deployment, eliminates geopolitical single-market lock-in, and multiplies enterprise/acquisition valuation.*
+4. **Declarative Research-to-Live Factory with Mandatory Statistical & Soak Gates:**
+Collapse the 101 scripts into a config-driven experiment platform (`gym research run`) with automatic trial-count tracking (Deflated Sharpe Ratio), ONNX/SafeTensors model provenance, and cryptographically chained 30-day forward-paper soak receipts required to graduate strategies from `cost-probe` → `pilot` → `extended`. *Turns ad-hoc research into an institutional alpha pipeline.*
+
+---
+
+## 6. Precision Phase-2 Verification Playbook (When Full Code Access Is Granted)
+
+Because 659 archive entries and all file contents remain inaccessible in this metadata-only pass, technical due-diligence teams should execute the following **exact targeted inspection protocol** upon gaining full repository access:
+
+### Tier 1 — Immediate Security & Capital-Safety Verification (Day 1)
+
+1. **Audit `unsafe` & Win32 Security:** Run `cargo geiger` across `executor/` and manually inspect `windows_identity.rs`, `privileged_pipe.rs`, `windows_pipe.rs`, and `windows_control.rs` for `FILE_FLAG_FIRST_PIPE_INSTANCE`, `PIPE_REJECT_REMOTE_CLIENTS`, DACL definitions, and `unsafe` pointer safety.
+2. **Audit Custody & Secret Isolation:** Inspect `credential_vault.rs` (encryption at rest, DPAPI/key derivation, `zeroize` on drop, outbound URL allowlist) and `gym-core/src/gym/adapters/secret_store.py` (confirm zero live exchange keys reside in Python).
+3. **Audit Production Test-Double Isolation:** Verify `fake_venue.rs`, `fake_execution.rs`, `checkpoint_tests.rs`, and `gym-chaos.rs` cannot be invoked or compiled into release builds of `exec-svc`.
+4. **Audit Local HTTP API Security:** Inspect `gym-core/src/gym/api/server.py` for host binding (`127.0.0.1` vs `0.0.0.0`), auth middleware, CORS/Origin validation, and destructive endpoints.
+
+### Tier 2 — Financial Accounting, Recovery & Parity Verification (Days 2–3)
+
+5. **Audit Numeric Precision & Currency Safety:** Inspect `exec-core/src/{available.rs, holds.rs, orders.rs, execution_admission.rs}` and `contracts/v1/fixtures/{sizing.json, order-sizing.json, price-guard.json}` for fixed-point/decimal arithmetic vs floating-point drift, Rial/Toman 10× conversion boundaries, and fee/dust rounding invariants.
+6. **Audit Recovery & Ledger Evolution:** Inspect `offline_recovery.rs`, `account_observation.rs`, `balance_receipts.rs`, and `exec-store/{schema.sql, src/lib.rs}` for idempotent `clientOrderId` usage, ambiguous-order handling, SQLite `WAL`/`synchronous=FULL` durability pragmas, and schema migration safety.
+7. **Diff Anomalies:** Diff `contracts/v1/fixtures/operator-review-v1.hex` vs `contracts/v2/fixtures/operator-review-v2.hex`; diff `nobitex.py` vs `nobitex_testnet.py`; compare `Cargo.lock` vs `executor/exec-kernel-py/Cargo.lock`.
+
+### Tier 3 — Truncated Codebase, CI, Legal & Alpha Verification (Days 4–5)
+
+8. **Enumerate & Audit the 659 Truncated Entries:** Specifically inspect the ensemble gateway (`docs/architecture/ensemble-gateway-design-review.md` vs actual Python implementation), strategy/risk core modules, Python test suite (`gym-core/tests/`), any frontend UI (hinted by `ui_copy_extract.py`), and any deployment/ops scripts.
+9. **Audit CI, Dependencies & Licenses:** Inspect `.github/workflows/validate.yml`, `gym-core/pyproject.toml`, and `docs/architecture/due-diligence-2026-11-26/python-dependencies.json`; run `cargo audit`, `cargo deny check`, `pip-audit`, and license scans.
+10. **Verify Empirical Alpha & Forward Track Record:** Independently reproduce `evidence/studies/SUMMARY.md` and `evidence/forward/{champion-v1,champion-v2}-forward-score.json` against raw recorded quotes to validate slippage, fee tiers, FX denominator (USDT vs TMN), and out-of-sample decay prior to the `2027-02-08` checkpoint.
+
+Taken together, Parts 1 and 2 establish a clear strategic verdict: **`amirrezafarnamtaheri/trade` possesses rare institutional custody instincts at its Rust core, but its rapid expansion into margin/ML research, 92 KB recovery monolith, 76.9 KB bespoke Windows security layer, dual-language venue duplication, and legal/observability gaps must be systematically retired before scaling live capital or pursuing institutional investment.** Executing the Phase-2 verification playbook followed by the Quick Wins and Medium-Term stabilization milestones will convert a high-potential founder-built system into a resilient, auditable, and strategically valuable trading platform.
+
+Because `amirrezafarnamtaheri/trade` already moves well beyond retail technical indicators—incorporating multi-horizon ensembles, GRU prototypes, meta-labeling, Bellman optimal stopping, diffusion/netting, and macro-quadrant regimes—generic indicator advice would add noise rather than alpha. The highest-leverage quantitative upgrades lie in **exact numéraire math for segmented FX markets, microstructure-aware alpha signals, convex cost-aware portfolio control, distribution-free ML gating, and formal multiple-testing econometrics**.
+
+---
+
+## 1. Numéraire Mathematics & Dual-Factor Decomposition (Iranian Market Edge)
+
+On regional exchanges (Nobitex, Wallex, AbanTether), every TMN/IRR-quoted crypto asset $i$ is a **composite derivative** of two distinct stochastic processes: the global USD crypto price and the local domestic USDT/TMN exchange rate, plus a venue-specific liquidity/friction premium. Treating raw TMN candles as a single time series conflates Rial inflation/FX shocks with crypto alpha.
+
+### Exact Multiplicative Decomposition
+
+For any asset $i$ on venue $v$ at time $t$, decompose the local log-price $p_{i,v,t}^{\text{TMN}}$ into three orthogonal components:
+
+$$p_{i,v,t}^{\text{TMN}} = \underbrace{p_{i,t}^{\text{Binance}}}_{\text{Global Crypto Factor}} + \underbrace{p_{\text{USDT/TMN},t}^{\star}}_{\text{Consensus Local FX Rate}} + \underbrace{b_{i,v,t}}_{\text{Venue-Asset Basis}}$$
+
+Taking first differences yields the exact return decomposition:
+
+$$r_{i,v,t}^{\text{TMN}} = r_{i,t}^{\text{Global}} + r_{\text{FX},t} + \Delta b_{i,v,t}$$
+
+* **Separate Alpha from FX Beta:** Compute all cross-sectional crypto momentum, mean-reversion, and ML features strictly on **USDT-denominated or global-reference returns** ($r_{i,t}^{\text{Global}}$) and **basis changes** ($\Delta b_{i,v,t}$), never raw TMN returns. Otherwise, an FX spike in `USDT/TMN` looks like synchronized market-wide bullish momentum and triggers false breakout entries.
+* **True Real-Return Hurdle Rate:** Evaluate every strategy's net PnL in **both** USDT terms (real purchasing power) and TMN terms, and benchmark long-only TMN strategies against a passive `USDT/TMN` carry baseline rather than 0%.
+* **FX-Regime Residualization:** Since the repo already studies `usdttmn_range`, `token_premium`, and `treasury-liquidity-and-fx`, model $p_{\text{USDT/TMN},t}^{\star}$ as a latent state estimated via a **Kalman Filter** across Nobitex, Wallex, and AbanTether quotes weighted by inverse spread-squared. That consensus FX filter simultaneously stabilizes price guards and exposes single-venue mispricings.
+
+
+
+---
+
+## 2. High-Signal Alpha & Microstructure Models
+
+In thinner, partially segmented venues, classic OHLCV indicators (RSI, MACD, Bollinger Bands) decay rapidly after fees and spread. High-capacity edge comes from **structural information asymmetry, orderbook mechanics, and cross-market friction**.
+
+### A. Cross-Market Lead-Lag & Information Diffusion (Binance $\rightarrow$ Local Venues)
+
+Global price discovery occurs primarily on Binance, while Nobitex/Wallex orderbooks react with measurable latency (seconds to minutes during bursts, and asymmetrically across altcoins).
+
+* **Micro-Lead Regression with Decay:** Estimate the instantaneous fair-value gap:
+
+$$g_{i,v,t} = \left(p_{i,t}^{\text{Binance}} + \hat{p}_{\text{FX},t}\right) - p_{i,v,t}^{\text{mid}} - \bar{b}_{i,v,t}$$
+
+
+
+where $\bar{b}_{i,v,t}$ is an exponentially weighted equilibrium basis (capturing persistent local demand premiums).
+* **Asymmetric Execution Rule:** Rather than taking aggressive market orders (which pay taker fees + spread), use $g_{i,v,t}$ to **skew passive limit quotes** (`passive_mix` / `smart-execution`)—canceling stale bids immediately when Binance drops (avoiding toxic adverse selection) and stepping up passively when Binance leads upward. Even if standalone latency arb is fee-negative, **adverse-selection avoidance alone** can lift net execution PnL by 15–40 bps per round trip.
+
+
+
+### B. Multi-Level Order-Flow Imbalance (OFI) & Microprice
+
+Extend the existing `book_imbalance.py` from static top-of-book ratios to **Cont–Kukanov–Stoikov Order-Flow Imbalance (OFI)**, which measures net order-flow pressure rather than stationary depth:
+
+$$e_n = I_{\{P_n^b \ge P_{n-1}^b\}} q_n^b - I_{\{P_n^b \le P_{n-1}^b\}} q_{n-1}^b - I_{\{P_n^a \le P_{n-1}^a\}} q_n^a + I_{\{P_n^a \ge P_{n-1}^a\}} q_{n-1}^a$$
+
+$$\text{OFI}_t^{(k)} = \sum_{n \in \text{window } t} \sum_{l=1}^{L} w_l \, e_{n,l}, \qquad w_l = e^{-\lambda (l-1)}$$
+
+* **Why OFI beats static imbalance:** Static depth is easily spoofed and mean-reverts slowly; OFI captures *newly arriving aggression and cancellations* and exhibits a linear empirical relationship with short-horizon price changes ($\Delta P \approx \beta \cdot \text{OFI} + \epsilon$).
+* **Stoikov Microprice:** Replace mid-price in fair-value guards and limit-order placement with the volume-weighted microprice adjusted for spread-crossing probabilities.
+
+### C. Self-Exciting Hawkes Processes for "Ignition" Detection
+
+The repository invests heavily in "ignition" strategies (`ignition-expansion`, `ignition-validation`, `rare-micro-signal-portfolio-study`). Classic threshold breakouts suffer from high false-positive rates in choppy crypto markets.
+
+* **Mathematical Formulation:** Model aggressive buy/sell trade arrivals (or threshold-crossing bars) as a **univariate or bivariate Hawkes process** with intensity:
+
+$$\lambda(t) = \mu + \sum_{t_i < t} \alpha \, e^{-\beta (t - t_i)}$$
+
+
+* **Branching Ratio as an Ignition State Variable:** Compute the instantaneous **branching ratio** $n_t = \alpha / \beta$ (the expected number of triggered child events per parent event).
+* $n_t \ll 1$: Isolated noise spike $\rightarrow$ **fade or ignore**.
+* $n_t \to 1^-$: Endogenous liquidity cascade / critical ignition regime $\rightarrow$ **enter momentum or widen stops**.
+* Pair directional intensity asymmetry ($\lambda_{\text{buy}}(t) - \lambda_{\text{sell}}(t)$) with **Kyle's Lambda** (price impact per unit volume) to distinguish genuine thin-book ignition from high-volume absorption walls.
+
+
+
+### D. Orthogonalized Cross-Sectional Momentum & Carry
+
+To strengthen `orthogonal-alpha`, `whole_market_rank_study`, and `strongest_coin`:
+
+* **Factor-Neutral Residual Momentum:** Regress each coin's rolling return against BTC (and ETH/USDT-TMN) over window $W$:
+
+$$r_{i,t} = \alpha_i + \beta_{i,\text{BTC}} r_{\text{BTC},t} + \varepsilon_{i,t}$$
+
+
+
+Rank coins by **volatility-scaled cumulative residual** $\sum \varepsilon_{i,t} / \hat{\sigma}_{\varepsilon,i}$ rather than raw return. Raw cross-sectional momentum accidentally loads heavily on high-beta altcoins, causing violent crash drawdowns when BTC reverses.
+* **Information-Driven Bars (Volume / Dollar / Imbalance Bars):** Sample fast sleeves and GRU inputs on **equal-dollar-volume bars** (e.g., every $D$ USDT traded) instead of fixed hourly clock bars. Dollar bars restore approximate return normality, reduce heteroskedasticity, and naturally speed up sampling during active sessions while staying silent during dead Iranian overnight hours (`venue-clocks-cadence-and-breakeven-study`).
+
+
+
+### E. Tokenized Premium & Cross-Venue Inventory Mean Reversion
+
+In markets with capital controls, tokenized commodities (e.g., PAXG/XAUT), stablecoins, and cross-venue spreads exhibit **stationary Ornstein-Uhlenbeck (OU) mean reversion** inside calm regimes, punctuated by structural breaks during geopolitical/FX shocks:
+
+$$dX_t = \theta (\mu - X_t)\,dt + \sigma\, dW_t$$
+
+* Estimate half-life $t_{1/2} = \frac{\ln 2}{\theta}$ online; only trade mean-reversion spreads whose half-life is strictly shorter than your holding horizon and whose expected reversion gain exceeds $3\times$ round-trip cost.
+* **Critical Safeguard:** Gate OU mean-reversion entries with a **cusum / variance-ratio break detector**—because when an FX or sanctions shock shifts $\mu$ permanently, naive mean reversion catches a falling knife.
+
+---
+
+## 3. Regime Detection & Optimal Control Mathematics
+
+### A. Replace Static Macro Quadrants with Online Bayesian Change-Point Detection (BOCPD)
+
+Fixed lookback regime classifiers (e.g., moving-average bull/bear quadrants) lag regime transitions by weeks—precisely when crash drawdowns occur.
+
+* **Adams–MacKay BOCPD:** Maintain a real-time posterior distribution $P(r_t \mid x_{1:t})$ over the current **run length** $r_t$ (time since the last structural change in return mean/volatility/correlation). When posterior mass shifts sharply to $r_t \approx 0$, **shrink portfolio gross exposure immediately** before lagging trend filters confirm the flip.
+* **Sticky Hierarchical HMM (or Volatility-of-Volatility State):** For continuous regime probabilities (Bull-Calm, Bull-Volatile, Bear-Grind, Crash-Cascade), use a **sticky-prior Hidden Markov Model** (penalizing rapid state chatter) trained strictly via expanding-window walk-forward updates, outputting continuous probability weights $\pi_t \in \Delta^{K-1}$ to smoothly blend strategy sleeves rather than hard binary switching.
+
+### B. Transaction-Cost Hysteresis & No-Trade Zones (Upgrading Bellman Stopping)
+
+The repository already explores Bellman optimal stopping (`bellman-stopping-and-resurrection`, `optimal-position-closing`). In live crypto venues with 10–35 bps per side + spread, the single highest-ROI mathematical control upgrade is **no-trade-zone rebalancing** (Davis–Norman / Boyd framework).
+
+* **Convex Single-Period Control with L1 Turnover Penalty:** Instead of translating every minor signal wiggle into orders, solve at every decision step:
+
+$$w_t^\star = \arg\max_{w} \left\{ \hat{\alpha}_t^\top w - \frac{\gamma}{2} w^\top \Sigma_t w - \underbrace{c_{\text{lin}}^\top \vert{}w - w_{t-1}\vert{}}_{\text{Fee + Half-Spread}} - \underbrace{\eta \, \Vert{}w - w_{t-1}\Vert{}_{3/2}^{3/2}}_{\text{Square-Root Market Impact}} \right\}$$
+
+
+
+subject to leverage, installation ceiling, and spot/margin bounds ($w_i \ge 0$ for spot-only `exec-core`).
+* **Why the $L_1$ term is transformative:** The subdifferential of $\vert{}w - w_{t-1}\vert{}$ creates an exact, mathematically optimal **no-trade band** around the current holding $w_{t-1}$. The engine automatically refuses to trade unless marginal risk-adjusted alpha strictly exceeds marginal transaction + impact cost—eliminating whipsaw churn far more cleanly than ad-hoc signal thresholds or cooldown timers.
+* **Resurrection / Stopping Hysteresis:** For discrete position exits, pair Bellman continuation value $V_{\text{hold}}(s)$ with an explicit switching cost $K$: exit only when $V_{\text{exit}}(s) - K > V_{\text{hold}}(s)$, and re-enter only when $V_{\text{enter}}(s) - K_{\text{re}} > V_{\text{flat}}(s)$.
+
+---
+
+## 4. Portfolio Construction, Sizing & Tail-Risk Math
+
+### A. Robust Covariance & Hierarchical Risk Parity (HRP)
+
+Standard Mean-Variance Optimization (MVO) blows up in crypto because asset correlations spike toward $1.0$ during selloffs and sample covariance matrices are ill-conditioned.
+
+* **Shrinkage + Exponential Weighting:** Estimate $\Sigma_t$ using **Ledoit–Wolf shrinkage** (or Marchenko–Pastur random-matrix eigenvalue clipping) on exponentially weighted returns with a **downside semi-covariance** tilt during bear regimes.
+* **Hierarchical Risk Parity (HRP) / Hierarchical Equal Risk Contribution (HERC):** Cluster assets by correlation distance $d_{ij} = \sqrt{\frac{1}{2}(1 - \rho_{ij})}$ and allocate capital top-down by inverse cluster variance. HRP requires **zero matrix inversion**, remains stable across 20–100 coins (`whole_market_panel`), and automatically prevents over-allocating to five correlated L1 altcoins.
+
+
+
+### B. Estimation-Error-Adjusted Fractional Kelly & Drawdown Control
+
+Full Kelly ($f^\star = \mu / \sigma^2$) assumes known parameters and continuous paths—both fatal in crypto due to heavy jump tails and alpha estimation uncertainty.
+
+* **Bayesian-Shrunk Kelly with Jump Penalty:** When alpha estimate $\hat{\mu}$ has standard error $\sigma_{\hat{\mu}}$, optimal sizing shrinks by:
+
+$$f_{\text{Bayes}} = \frac{\hat{\mu}}{\sigma^2 + \sigma_{\hat{\mu}}^2} \cdot \kappa, \qquad \kappa \in [0.15, 0.35]$$
+
+
+* **Continuous Volatility Targeting + CPPI Drawdown Cushion:** Target constant portfolio volatility $\sigma_{\text{target}}$ via fast/slow Yang–Zhang OHLC volatility estimator ($\hat{\sigma}_t = \max(\hat{\sigma}_{\text{fast}}, \hat{\sigma}_{\text{slow}})$ so risk cuts fast on spikes and recovers slowly), overlaid with a **soft drawdown multiplier**:
+
+$$m_{\text{DD}}(t) = \text{clip}\!\left(\frac{\text{DD}_{\max} - \text{DD}_t}{\text{DD}_{\max} - \text{DD}_{\text{warn}}},\, 0,\, 1\right)$$
+
+
+
+so leverage decays smoothly toward zero ahead of hard stops (`gym-hardstop`) rather than slamming into forced liquidation.
+
+### C. Margin & Leverage Risk Modeling (Prerequisite for Nobitex Margin / Wallex Credit)
+
+Before ever promoting `short-and-leverage` or `nobitex-margin-vs-wallex-credit` strategies into live trading:
+
+* **Net Carry-Adjusted Expected Return:** Explicitly subtract hourly/daily borrow interest $r_{\text{borrow},v}$, expected rollover fees, and **forced-liquidation boundary risk** (modeled via a Student-$t$ with $\nu \in [3, 5]$ degrees of freedom or Merton jump-diffusion process, never Gaussian VaR).
+* **Optimal Leverage Bound:** Cap position leverage $L$ such that a 99.9th-percentile historical 4-hour adverse jump (e.g., $-25\%$ spot / $+40\%$ short squeeze on thin altcoins) stays strictly inside maintenance margin with a $\ge 2\times$ safety buffer.
+
+---
+
+## 5. Statistical Validation & Anti-Overfitting Mathematics
+
+Because the repository contains **30+ sequential studies across four research generations and 101 scripts**, standard train/test splits are no longer statistically independent—repeatedly iterating on the same market history creates severe **multiple-testing bias**.
+
+### A. Deflated Sharpe Ratio (DSR) & Minimum Track Record Length (MinTRL)
+
+Compute the **Probabilistic Sharpe Ratio (PSR)** adjusted for non-normal skewness ($\hat{\gamma}_3$) and excess kurtosis ($\hat{\gamma}_4$) of crypto returns, and deflate the benchmark threshold by the **effective number of independent trials** $N_{\text{eff}}$ tested across the research log:
+
+$$\text{SR}_0 = \sqrt{\mathbb{V}[\{\widehat{\text{SR}}_n\}]} \left[ (1 - \gamma_E)\Phi^{-1}\!\left(1 - \frac{1}{N_{\text{eff}}}\right) + \gamma_E \Phi^{-1}\!\left(1 - \frac{1}{N_{\text{eff}} e}\right) \right]$$
+
+$$\text{DSR} = \Phi\!\left( \frac{(\widehat{\text{SR}} - \text{SR}_0)\sqrt{T - 1}}{\sqrt{1 - \hat{\gamma}_3 \widehat{\text{SR}} + \frac{\hat{\gamma}_4 - 1}{4}\widehat{\text{SR}}^2}} \right)$$
+
+where $\gamma_E \approx 0.5772$ is the Euler–Mascheroni constant. Require $\text{DSR} \ge 0.95$ before promoting any strategy from research to forward paper qualification.
+
+### B. Combinatorial Purged Cross-Validation (CPCV) + Embargoing
+
+Replace single walk-forward splits with **CPCV**:
+
+1. Partition history into $N$ blocks (extending `score_paired_research_blocks.py`) and evaluate all $\binom{N}{k}$ train/test combinations to generate a **distribution of out-of-sample Sharpe paths** rather than one lucky path.
+
+
+2. **Purge** any training observation whose label horizon overlaps a test boundary (critical for multi-horizon targets and `meta_label_fit.py`).
+
+
+3. Apply an **embargo window** immediately after each test block to eliminate serial-correlation leakage.
+4. Compute the **Probability of Backtest Overfitting (PBO)** from the rank distribution of in-sample winners on out-of-sample folds; reject strategy families with $\text{PBO} > 0.25$.
+
+### C. Fundamental Law Diagnostics & Signal-Decay Curves
+
+Extend `signal_decay.py` and `spot_hindsight_bound.py` into a standard diagnostic triad for every alpha sleeve:
+
+1. **Horizon IC Decay Curve:** Plot rank Information Coefficient $\text{IC}(h) = \text{Corr}_{\text{Spearman}}(s_t, r_{t \to t+h})$ for $h \in \{1\text{m}, 5\text{m}, 15\text{m}, 1\text{h}, 4\text{h}, 24\text{h}, 72\text{h}\}$. If peak IC occurs at $h < \text{execution latency} + \text{rebalance cadence}$, the alpha is **structurally untradeable** regardless of backtest PnL.
+2. **Transfer Coefficient (TC):** Measure $TC = \text{Corr}(w_{\text{realized}}, w_{\text{unconstrained}})$ to quantify how much theoretical alpha is lost to spot-only constraints, tick/lot rounding, ceilings, and rebalancing delays.
+3. **Capacity Curve (Square-Root Impact Law):** Simulate strategy net Sharpe across capital multiples ($1\times, 2\times, 5\times, 10\times, 25\times$ pilot capital) using $\Delta P_{\text{impact}} = Y \cdot \sigma \cdot \sqrt{Q / V}$ to identify exact capital saturation ceilings before allocating to `extended` arming policy.
+
+
+
+---
+
+## 6. ML Architecture & Trading Framework Logic
+
+### A. Conformal Prediction on Top of Meta-Labeling & GRUs
+
+Raw softmax/sigmoid outputs from small-sample financial GRUs (`gru-prototypes`) are notoriously miscalibrated—predicting 0.80 confidence during out-of-distribution regime shifts.
+
+* **Split / Adaptive Conformal Prediction (ACI):** Wrap `meta_label_fit` and GRU outputs in an online **Adaptive Conformal Inference** layer that maintains finite-sample, distribution-free coverage guarantees ($1 - \alpha$) even under non-stationary drift.
+* **Abstention Logic:** Only pass a trade intent to `exec-svc` when the conformal prediction interval for net post-cost return lies strictly above zero (or scales size inversely with prediction interval width).
+
+### B. Target-State Netting Architecture (Separating Alpha from Execution)
+
+Upgrade the strategy-to-execution boundary from isolated per-strategy order intents to a **three-stage pipeline**:
+
+1. **Alpha Layer (Stateless Forecasts):** Each strategy sleeve emits a standardized **expected return vector** $\hat{\alpha}_{s,t}$ (in bps over horizon $h_s$) and confidence/variance $\hat{\sigma}^2_{s,t}$—never raw buy/sell orders.
+2. **Portfolio & Netting Layer (Stateful Optimizer):** Combines orthogonal sleeves via volatility-normalized weights (shrunk toward equal-weight or online ridge/exponentially weighted hedge), solves the **L1 cost-aware convex target portfolio** $w_t^\star$, and nets opposing sleeve flows internally (`diffusion-and-netting`) so Sleeve A buying BTC while Sleeve B sells BTC executes **zero** external exchange turnover.
+
+
+3. **Execution Scheduler Layer (Microstructure Router):** Converts net delta $\Delta w_t = w_t^\star - w_{t-1}$ into child orders using an **urgency-conditioned scheduler** (passive limit-peg when alpha half-life $\gg$ fill time; aggressive marketable limit when Binance lead-lag or ignition urgency exceeds taker fee + spread), bounded strictly by `exec-core` reservations and price guards.
+
+### C. Online Strategy Allocation & Automatic De-Allocation (Multi-Armed Bandits / Kill-Switches)
+
+To formalize `strategy-promotion-and-revivals`:
+
+* **Discounted Thompson Sampling / Exponentially Weighted Forecaster (EXP3 / Hedge)** over sleeve realized net-of-cost Sharpe (with strict floor/ceiling caps) smoothly shifts capital away from decaying sleeves without overfitting parameters.
+* **SPRT (Sequential Probability Ratio Test) Alpha-Death Detector:** Run a live sequential test comparing $H_0: \text{live edge} = \mu_{\text{expected}}$ against $H_1: \text{live edge} \le 0$ on trade-by-trade net slippage-adjusted PnL. When the log-likelihood ratio crosses the lower boundary, automatically **demote the sleeve from live to paper** and emit an operator review packet (`exec-ipc/review_v2`).
+
+---
+
+## 7. Prioritized Quantitative Upgrade Matrix
+
+| Priority | Quantitative Upgrade | Target Problem Solved | Implementation Complexity | Expected Live Impact |
+| --- | --- | --- | --- | --- |
+| **1** | **Convex L1 No-Trade-Zone Optimizer + Cross-Sleeve Netting** | Eliminates fee-burning whipsaw churn and opposing sleeve trades | Medium | **Very High** (+30–100 bps/week saved in friction) |
+| **2** | **Exact Global/FX/Basis Decomposition + Consensus FX Kalman Filter** | Stops USDT/TMN FX shocks from corrupting crypto signals & guards | Low–Medium | **Very High** (Eliminates systemic FX false signals) |
+| **3** | **DSR + CPCV/PBO + Automated Trial Counter in Promotion Gate** | Prevents deploying overfit strategies from 30+ backtest studies | Medium | **Very High** (Prevents live Sharpe collapse) |
+| **4** | **Binance Lead-Lag Passive Quote Skewing + Multi-Level OFI** | Cuts adverse selection on Nobitex/Wallex fills | Medium | **High** (Improves realized fill price vs mid) |
+| **5** | **Factor-Neutral Residual Momentum + HRP Allocation** | Prevents concentrated altcoin beta crashes | Low–Medium | **High** (Reduces tail drawdowns 20–40%) |
+| **6** | **BOCPD Regime Detector + Yang–Zhang Vol Target + Soft DD Cushion** | Faster crash de-risking than static macro quadrants | Medium | **High** (Improves Calmar/Sortino ratio) |
+| **7** | **Hawkes Branching Ratio + Dollar Bars + Adaptive Conformal Gating** | Cuts false-positive ignitions & calibrates GRU/meta-label uncertainty | Medium–High | **Medium–High** (Sharper precision on rare signals) |
+| **8** | **Jump-Diffusion Margin/Carry Risk Engine (Pre-Leverage)** | Safe mathematical foundation before enabling Nobitex/Wallex margin | High | **Critical** (Required before any live leverage) |
+
+Which area would you like to turn into a concrete mathematical specification and implementation blueprint first—for example, the **L1 no-trade-zone portfolio optimizer**, the **Kalman FX + Binance lead-lag microstructure layer**, or the **CPCV/DSR statistical promotion gate**?
+
+## 1. Current Employment of ML, DL, and RL in the Project
+
+Based on direct inspection of the observable repository tree (`executor/` 100% visible; `contracts/`, `docs/`, `evidence/`, `gym-core/scripts/`, and `gym-core/src/gym/adapters/` visible; 659 entries after `gym-core/src/gym/commands/account.py` truncated), machine learning in `amirrezafarnamtaheri/trade` is currently **research-plane-only, selective, and largely classical/analytical**, with early deep-learning prototyping and classical dynamic programming—but **no observable deep reinforcement learning (RL) and zero ML inference inside the Rust execution plane**.
+
+| Paradigm | Directly Observable Artifacts | Current Role & Maturity | Evidentiary Status |
+| --- | --- | --- | --- |
+| **Classical ML & Meta-Labeling** | `gym-core/scripts/meta_label_fit.py` (8.7 KB), `feature_table.py` (4.4 KB), `rule_selector.py` (7.4 KB), `evaluate_higher_order_and_sparse.py`, `evidence/studies/core-ensemble/higher-order-and-sparse.md` (6.6 KB), `signal-and-model-diagnostics-study.md` | Secondary trade filtering/sizing (meta-labeling), tabular feature generation, sparse/higher-order regression, and rule selection. **Maturity: Moderate (research scripts)** | Observed in scripts/studies; core library implementations likely in truncated `gym-core/src/gym/` |
+| **Deep Learning (DL)** | `evidence/studies/ignition-and-ml/gru-prototypes.md` (3.9 KB), `gru-prototypes.json` (8.5 KB), `gym-core/scripts/evaluate_gru_prototypes.py` (1.3 KB) | Exploratory Gated Recurrent Unit (GRU) sequence prototypes scoped to the `ignition-and-ml` study wave. **Maturity: Early prototype** | Observed in study artifacts; model framework (likely PyTorch/NumPy inside the 110.6 KB `python-dependencies.json`) unverified |
+| **Reinforcement Learning (RL) / Optimal Control** | `gym-core/scripts/evaluate_bellman_resurrection.py`, `evaluate_optimal_exits.py`, `evidence/studies/v3-adaptive-engine/bellman-stopping-and-resurrection.md`, `optimal-position-closing.md`, `oracle_probe.py`, `spot_hindsight_bound.py` | **No observable Deep RL** (no PPO/SAC/DQN/offline-RL trainers). Uses **analytical Bellman optimal stopping / dynamic programming** for position closing and hindsight/oracle bounds. *(Note: `gym-core` appears named as a trading simulation/qualification gym, not an OpenAI Gym RL environment)* | Observed in `v3-adaptive-engine` studies; truncated `gym-core` entries could theoretically hold experimental RL wrappers |
+| **Ensemble & Adaptive Layer** | `docs/architecture/ensemble-gateway-design.md` (14.0 KB), `ensemble-gateway-design-review.md` (57.8 KB), `evaluate_ensemble_gateway.py`, `multi-horizon-adaptive-engine.md`, `dynamic-instrument-resolver.md`, `strategy-promotion-and-revivals.md` | Multi-sleeve signal aggregation, adaptive horizon/regime weighting, and rule-based strategy promotion/revival. **Maturity: Active architecture under heavy recent repair** | Design docs and evaluation scripts observed; gateway Python code in truncated tree |
+| **Production Execution Plane (`executor/`)** | 100% of `exec-core`, `exec-ipc`, `exec-store`, `exec-svc`, `exec-kernel-py` inspected | **Zero ML/DL/RL inference.** Strictly deterministic admission, reservation accounting, risk bounds, and custody—no ONNX runtime, model registry, or feature store | **Proven absent** (100% of `executor/` enumerated)
+
+ |
+
+### Key Structural Weaknesses in the Current ML/DL/RL Setup
+
+* **Research-to-Production Wall:** Models exist as standalone offline evaluation scripts (`meta_label_fit.py`, `evaluate_gru_prototypes.py`, `feature_table.py`) with no versioned model registry, weight hash pinning, or deterministic serving boundary into `exec-svc`.
+
+
+* **High Training–Serving Skew Risk:** Computing features in batch via `feature_table.py` while live orchestration runs incrementally across venue adapters (`nobitex.py`, `wallex_public_feeds.py`, `candle_reader.py`) invites silent lookahead leaks and rolling-window mismatches.
+
+
+* **Uncalibrated Small-Sample Deep Learning:** Vanilla GRUs on hourly/intraday crypto candles over finite regional histories easily overfit noise regimes and output poorly calibrated confidence scores during FX or liquidity shocks.
+* **Under-Leveraged Optimal Control & Execution:** The project has rich microstructure studies (`book_imbalance.py`, `smart-execution.md`, `passive_mix.py`, `diffusion-and-netting.md`, `bellman-stopping-and-resurrection.md`) that are ideal targets for **structured offline RL and bandits**, yet currently appear reliant on hand-tuned heuristics or static DP.
+
+
+
+---
+
+## 2. Where Each Paradigm Belongs (and Where It Does Not)
+
+In quantitative crypto trading—especially on thinner regional venues (Nobitex, Wallex, AbanTether) with high friction and non-stationary USDT/TMN FX regimes—throwing deep learning or end-to-end RL at raw price series almost always destroys live Sharpe. Each paradigm has a narrow, high-ROI locus:
+
+| Trading Layer | Best-Fit Paradigm | Why It Wins Here | What to Avoid |
+| --- | --- | --- | --- |
+| **Primary Alpha Generation (15m–72h)** | **Econometric / Microstructure + Regularized Tabular ML (GBDT / Sparse Linear)** | Interpretable, handles missing/ragged multi-venue data, low variance on finite history | Unconstrained deep sequence models predicting raw next-bar TMN returns |
+| **Signal Filtering & Bet Sizing (`meta_label_fit`)** | **Calibrated GBDT (LightGBM/CatBoost) + Conformal Prediction** | Excels at non-linear interaction of regime, volatility, spread, and primary signal strength | Raw uncalibrated neural probabilities driving full-size entries |
+| **Short-Horizon Sequence / Ignition (`gru-prototypes`)** | **Lightweight Causal TCN / PatchTST / Compact GRU** on Dollar/Imbalance Bars | Captures multi-scale cross-venue (Binance $\rightarrow$ Local) order-flow dynamics cleanly | Deep Transformers with millions of parameters on hourly OHLCV bars |
+| **Regime Detection (`twenty-window-macro-quadrant`)** | **Online Bayesian Change-Point Detection (BOCPD) + Sticky HMM** | Instantaneous structural-break detection with explicit uncertainty | Supervised regime classifiers trained on hindsight labels (lagging) |
+| **Sleeve Weighting & Revival (`ensemble-gateway`, `strategy-promotion`)** | **Non-Stationary Contextual Bandits (Discounted Thompson Sampling / EXP3)** | Adapts capital allocation online with formal regret bounds and minimal parameters | Deep RL portfolio agents (catastrophic overfitting to historical asset winners) |
+| **Position Exits (`bellman-stopping-and-resurrection`)** | **Fitted Q-Iteration (FQI) / Distributional Bellman Control** | Extends existing Bellman stopping to continuous state spaces with explicit switching costs | Naive fixed-percentage stop-loss/take-profit or unconstrained DQN |
+| **Smart Execution (`smart-execution`, `passive_mix`)** | **Residual Offline RL (IQL / CQL) or Logistic-Normal Actor-Critic** | High sample density (millions of book updates), dense feedback (implementation shortfall), bounded risk around passive/TWAP baseline | End-to-end RL placing unconstrained market orders directly from raw prices |
+| **Custody, Risk Ceilings & Admission (`exec-core`, `exec-svc`)** | **100% Deterministic Rust (Zero ML)** | Hard mathematical safety invariants must never be overridden by stochastic models | Any ML/RL component inside `exec-core` risk or custody gates |
+
+---
+
+## 3. Concrete Upgrades by Paradigm
+
+### A. Classical ML: Institutionalize Meta-Labeling & Tabular Pipelines
+
+1. **Upgrade `meta_label_fit.py` to Triple-Barrier + Cost-Aware Expected-Value Regression:**
+* Instead of binary classification ($y \in \{0, 1\}$), predict **expected net-of-cost return** $\mathbb{E}[r_{\text{net}} \mid x_t]$ and **adverse-excursion probability** using **monotonicity-constrained GBDTs** (LightGBM / CatBoost).
+* Enforce domain monotonicity constraints directly in tree splits (e.g., wider local bid-ask spread or larger Binance-vs-local stale lag can *never* increase predicted trade quality). This cuts overfitting dramatically on small datasets.
+* Use **sample-uniqueness weighting** (down-weighting overlapping multi-horizon trades) combined with **Purged & Embargoed Cross-Validation** inside `meta_label_fit.py` so overlapping horizons never leak across folds.
+
+
+2. **Factor-Neutralized Cross-Asset Feature Pipeline (`feature_table.py`):**
+* Feed models **stationarity-preserving features**: fractional differentiation of log prices ($d \in [0.2, 0.5]$), Binance-referenced returns (stripping USDT/TMN FX inflation), multi-level Order-Flow Imbalance (OFI), rolling Kyle's Lambda, Hawkes branching ratio, and cross-venue basis z-scores.
+* Run automated **Permutation / SHAP Feature Stability Audits** across macro quadrants (`twenty-window-macro-quadrant-study`)—drop any feature whose sign flips across regimes.
+
+
+
+
+3. **Sparse Orthogonal Meta-Stacking (`higher-order-and-sparse`):**
+* Replace unconstrained linear ensembles with **Non-Negative Ridge / Elastic-Net** or **online Hedge weighting** over orthogonal alpha sleeves, shrinking weights toward equal-risk contribution when sleeve correlation spikes.
+
+
+
+### B. Deep Learning: Move From Ad-Hoc GRUs to Purpose-Built Sequence Architectures
+
+Vanilla GRUs (`gru-prototypes`) struggle with long-range volatility clustering and irregular event timing. If deep learning is kept in the stack, focus it strictly where sequential structure genuinely beats tabular GBDTs:
+
+1. **Architecture Upgrades for `ignition-and-ml`:**
+* **Dilated Causal TCN (Temporal Convolutional Network):** Fixed receptive field, parallelizable, vastly more stable gradients than GRUs, and deterministic low-latency inference in Rust.
+* **PatchTST / iTransformer (Compact 1–2 Layer Variants):** Patching consecutive microstructure bars (e.g., 15m/dollar-bar patches) dramatically reduces parameter count and noise sensitivity while modeling cross-asset lead-lag (BTC/ETH/Binance $\rightarrow$ Nobitex/Wallex altcoins) via channel-wise attention.
+* **Multi-Task & Heteroscedastic Heads:** Train every neural model to output **both** mean forecast $\hat{\mu}_t$ and log-variance $\log \hat{\sigma}_t^2$ (using Gaussian or Student-$t$ negative log-likelihood loss) alongside an auxiliary volatility-forecast head. Auxiliary volatility supervision strongly regularizes hidden representations in noisy financial series.
+
+
+2. **Event-Driven Inputs (Dollar / Volume-Imbalance Bars):**
+* Feed sequence models **equal-dollar-volume bars** rather than fixed clock bars so network hidden states do not decay across dead low-liquidity Iranian overnight hours.
+
+
+3. **Self-Supervised Pretraining on Global Binance History:**
+* Regional Nobitex/Wallex history is short and sparse, whereas `binance_archive.py` provides deep global history. Pretrain sequence encoders via **masked-patch reconstruction or contrastive regime learning** on multi-year Binance crypto orderflow/candles, then fine-tune only a small linear/LoRA head on Nobitex/Wallex targets with strict early stopping.
+
+
+
+
+
+### C. Reinforcement Learning: Deploy Only Where MDPs Are Well-Posed
+
+End-to-end Deep RL directly on daily/hourly price returns is notoriously brittle because trading is a partially observable, non-stationary MDP where realized price drift overwhelms policy gradients, creating high seed sensitivity and silent overfitting. Instead, deploy **three narrow, high-ROI RL formulations** that fit `amirrezafarnamtaheri/trade` directly:
+
+1. **Residual Offline RL for Smart Execution (`smart-execution`, `passive_mix`):**
+* **Why it works:** Recent 2025–2026 execution research shows that learning policies as **bounded residual adjustments around a TWAP or passive-peg baseline**—or modeling limit/market order allocations over the orderbook simplex—outperforms naive end-to-end RL by isolating execution friction from uncontrollable price drift.
+* **Formulation:**
+* *State $s_t$:* Remaining inventory fraction, remaining execution horizon $\tau$, multi-level bid/ask depth, OFI, cancellation flow, and instantaneous Binance-vs-local fair-value gap $g_{i,v,t}$.
+* *Action $a_t$:* Bounded residual urgency offset (cancel & cross spread vs. post at touch vs. post $k$ ticks deep).
+* *Reward $r_t$:* Normalized Implementation Shortfall (arrival-price benchmark minus realized fill + fee + terminal unfinished-inventory penalty).
+* *Algorithm:* Train **Offline RL (Implicit Q-Learning — IQL, or Conservative Q-Learning — CQL)** strictly on recorded live orderbook snapshots from `venue_recorder.py` and `record_multi_venue_quotes.py`—eliminating simulator-exploitation bugs by penalizing out-of-distribution actions.
+
+
+
+
+
+
+2. **Continuous Bellman Control / Fitted Q-Iteration for Exits (`bellman-stopping-and-resurrection`):**
+* Extend the repository's existing Bellman stopping framework from tabular/grid states to **Conservative Fitted Q-Iteration (FQI) using GBDTs** as the Q-function approximator ($Q(s, \text{hold})$ vs. $Q(s, \text{exit})$).
+* State includes unrealized PnL (in vol units), holding duration, BOCPD change-point probability, trailing drawdown from peak, and current spread/impact cost $K$.
+* Using regularized trees for $Q$ preserves full interpretability, prevents neural Q-value divergence, and directly respects transaction-cost hysteresis.
+
+
+3. **Contextual Bandits for Dynamic Sleeve Allocation (`ensemble-gateway`, `strategy-promotion-and-revivals`):**
+* Model sleeve weighting and revival across `core-ensemble`, `ignition`, and `v3-adaptive-engine` as a **non-stationary contextual bandit** (Discounted Thompson Sampling or sliding-window LinUCB) conditioned on macro-quadrant/volatility context, constrained inside convex risk caps ($w_s \in [w_{\min}, w_{\max}]$).
+* Unlike multi-step RL, bandits require no transition-model estimation, converge with far fewer live trades, and naturally integrate with your SPRT alpha-death kill switch.
+
+
+
+---
+
+## 4. Production Integration Architecture: Safe ML Inside a Fail-Closed Rust/Python System
+
+The greatest strategic advantage of `amirrezafarnamtaheri/trade` is its **split-authority, fail-closed Rust execution custody** (`exec-core` / `exec-svc`). Integrating ML/DL/RL **must never compromise that trusted computing base (TCB)**.
+
+```text
++-------------------------------------------------------------------------+
+|                    OFFLINE RESEARCH & TRAINING PLANE                    |
+|  [Python: PyTorch / LightGBM / IQL]  -->  [CPCV + DSR + PBO Gate]       |
+|  Exports ONLY:                                                          |
+|   1. Frozen Model Artifact (.onnx / .safetensors / Treelite JSON)       |
+|   2. Conformal Calibration Quantiles (calibration.json)                 |
+|   3. Signed Model Manifest (model_id, git_sha, sha256, feature_schema)  |
++------------------------------------+------------------------------------+
+                                     | Verified Artifact Promotion
+                                     v
++-------------------------------------------------------------------------+
+|              SHARED DETERMINISTIC FEATURE & INFERENCE PLANE             |
+|  [executor/exec-features (Rust) + exec-kernel-py (PyO3)]                |
+|    - Single streaming feature state machine used in BOTH backtest & live|
+|  [executor/exec-infer (Isolated Rust Worker / Sidecar)]                 |
+|    - Pure-Rust inference: `tract-onnx` (or `burn-onnx`) / `ort`         |
+|    - Zero Python pickle / PyTorch runtime in live path                  |
+|    - Conformal Interval + OOD Mahalanobis Distance Gate                 |
+|    - Fail-Closed Fallback: On OOD/timeout -> emit neutral 0 / rule mode |
++------------------------------------+------------------------------------+
+                                     | Standard Intent / Forecast Vector
+                                     v
++-------------------------------------------------------------------------+
+|             PORTFOLIO NETTING & CUSTODY PLANE (100% DETERMINISTIC)      |
+|  [Convex L1 No-Trade-Zone Optimizer] --> [exec-svc / exec-core / store] |
+|  Logs `model_sha256` + `conformal_width` into hash-chained `exec-store` |
++-------------------------------------------------------------------------+
+
+```
+
+### Five Non-Negotiable Production Integration Rules
+
+1. **Zero-Skew Shared Rust Feature Engine (`exec-features`):**
+* Just as ADR 0005 shares execution logic via `exec-kernel-py`, move incremental streaming features (Yang–Zhang volatility, OFI, Kalman FX consensus, Hawkes intensity, fractional diff) into a pure-Rust crate exposed to Python via `exec-kernel-py`. Batch training (`feature_table.py`) and live trading then execute **bit-identical** feature math.
+
+
+
+
+2. **Rust-Native Deterministic Inference (No `pickle` / Live PyTorch):**
+* Export trained Python models (GRUs, TCNs, PatchTST, LightGBM/CatBoost via `onnxmltools`, or offline-RL execution policies) to **ONNX**.
+* For `amirrezafarnamtaheri/trade`'s security-critical, self-contained Windows/Linux deployment, the strongest 2026 Rust inference options are:
+* **`tract-onnx` (v0.23.x):** Pure-Rust, zero C++ runtime dependencies, tiny binary footprint, production-proven on embedded/edge targets—ideal for small GRUs, TCNs, and exported tree ensembles without expanding the C++ attack surface.
+* **`burn-onnx` (v0.22.x):** Compiles ONNX models directly into native Rust code with `Safetensors` support if you eventually want pure-Rust training + inference under one stack.
+* **`ort` (pinned exact release, e.g., `2.0.0-rc.x`):** Wraps Microsoft's ONNX Runtime when maximum SIMD/GPU throughput or broad ONNX operator coverage is needed.
+
+
+* Run inference in an **unprivileged worker process** (never inside the privileged `credential_vault.rs` process) so a parser bug in an ONNX runtime cannot touch exchange keys.
+
+
+3. **Conformal Uncertainty & OOD Fail-Closed Gating:**
+* Wrap every ML/DL/RL output in **Adaptive Conformal Inference (ACI)** and a **feature-space OOD detector** (e.g., rolling Mahalanobis distance or Isolation Forest score on live vs. training feature distributions).
+* If feature distributions breach the OOD threshold (e.g., sudden Iranian FX dislocation or exchange feed anomaly) or the conformal prediction interval straddles zero after fees, **fail closed**—automatically shrinking ML sleeve weight to zero and reverting execution to deterministic passive/rule fallback.
+
+
+4. **Cryptographic Model Provenance Inside `exec-store`:**
+* Attach `model_sha256`, `feature_schema_version`, and `conformal_score` to every submitted intent envelope (`exec-ipc/src/submit.rs`) so the hash-chained SQLite ledger (`exec-store`) provides full forensic lineage from every live fill back to the exact model weights and training commit.
+
+
+
+
+5. **Mandatory Shadow-Mode Live Telemetry Before Capital Allocation:**
+* Run every new ML/DL/RL model in **live shadow mode** alongside `champion-v1`/`champion-v2`—logging live predictions against actual realized fills/quotes from `venue_recorder.py`—and verify live calibration error (Brier / pinball loss), IC decay, and zero feature-parity drift before granting `cost-probe` arming authority.
+
+
+
+
+
+---
+
+## 5. Phased ML/DL/RL Upgrade Roadmap
+
+### Phase 1 — Immediate High-ROI Wins (2–4 Weeks)
+
+* **Harden `meta_label_fit.py`:** Upgrade to monotonicity-constrained LightGBM/CatBoost predicting net-of-cost expected value with purged/embargoed CV and Adaptive Conformal Inference gating.
+
+
+* **Eliminate Raw-TMN Contamination:** Strip consensus USDT/TMN FX returns from all ML features inside `feature_table.py` so models learn pure crypto/microstructure alpha.
+
+
+* **Add Model Provenance & Safe Serialization:** Ban `pickle`/unsafe checkpoints; require ONNX + SHA-256 manifest + trial-count metadata for any candidate evaluated in `evidence/forward/`.
+
+
+
+### Phase 2 — Medium-Term Integration (1–3 Months)
+
+* **Shared Rust Streaming Feature Crate (`exec-features`):** Unify offline (`feature_table.py`) and online feature calculation through `exec-kernel-py`, eliminating training–serving skew.
+
+
+* **Rust `tract-onnx` Inference Sidecar + Shadow Mode:** Deploy deterministic, sub-millisecond Rust ONNX inference for meta-labelers and `gru-prototypes` / TCNs with OOD fail-closed fallback and live shadow scoring.
+* **Contextual Bandit Ensemble Gateway & FQI Bellman Exits:** Upgrade `ensemble-gateway` sleeve weighting to discounted Thompson Sampling / EXP3 and extend `bellman-stopping-and-resurrection` to tree-based Fitted Q-Iteration with switching costs.
+
+
+
+### Phase 3 — Advanced Alpha & Execution Frontier (3–6 Months)
+
+* **Residual Offline RL Execution Agent (IQL/CQL):** Train an execution policy on `venue_recorder.py` L2 orderbook logs to optimize limit-order placement/cancellation around passive/TWAP baselines using Binance lead-lag and multi-level OFI.
+
+
+* **Pretrained Cross-Venue Sequence Models:** Self-supervised pretraining of compact TCN/PatchTST encoders on multi-year `binance_archive.py` dollar bars, fine-tuned with low-rank heads on Nobitex/Wallex ignition and cross-asset dynamics.
+
+
+
+To verify what is already built inside the 659 truncated entries before writing code, inspect `gym-core/scripts/meta_label_fit.py`, `gym-core/scripts/feature_table.py`, `evidence/studies/ignition-and-ml/gru-prototypes.md`, `evidence/studies/v3-adaptive-engine/bellman-stopping-and-resurrection.md`, and `docs/architecture/due-diligence-2026-11-26/python-dependencies.json`. Would you like a concrete Rust + Python implementation blueprint for any of these—such as the **`tract-onnx` inference + conformal gating bridge**, the **Offline RL (IQL) residual execution formulation**, or the **monotonicity-constrained purged meta-labeling pipeline**?

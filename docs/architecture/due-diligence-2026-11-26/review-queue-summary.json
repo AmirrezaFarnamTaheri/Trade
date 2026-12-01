@@ -1,0 +1,53 @@
+{
+  "queue": "D:\\GitHub\\Trade\\.claude\\review-queue-1795680113697.json",
+  "total": 19,
+  "open": 19,
+  "counts": {
+    "critical": 0,
+    "high": 6,
+    "medium": 12,
+    "low": 1
+  },
+  "markedFalsePositive": 0,
+  "falsePositiveRatio": 0,
+  "blocked": false,
+  "blockReason": null,
+  "topFiles": [
+    [
+      "gym-core/src/gym/services/experiments/champion_forward_journal.py",
+      5
+    ],
+    [
+      "gym-core/src/gym/services/experiments/strategy_promotion_and_revival_study.py",
+      4
+    ],
+    [
+      "gym-core/src/gym/services/experiments/operational_health.py",
+      3
+    ],
+    [
+      ".github/workflows/validate.yml",
+      2
+    ],
+    [
+      "gym-core/src/gym/services/collector.py",
+      1
+    ],
+    [
+      "gym-core/src/gym/api/offline_reviews.py",
+      1
+    ],
+    [
+      "gym-core/src/gym/ui/workspace-alerts.js",
+      1
+    ],
+    [
+      "scripts/windows/Install-ChampionJournals.ps1",
+      1
+    ],
+    [
+      "gym-core/src/gym/ui/index.html",
+      1
+    ]
+  ]
+}

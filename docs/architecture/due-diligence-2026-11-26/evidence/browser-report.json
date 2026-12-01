@@ -1,0 +1,623 @@
+{
+  "mode": "DEMO",
+  "routes": [
+    "overview",
+    "markets",
+    "research",
+    "account",
+    "operate",
+    "safety",
+    "health",
+    "rules",
+    "backups"
+  ],
+  "comparison_id": "c36f1075ddf243ad",
+  "accessibility": "axe-core not installed",
+  "mobileTargets": [
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "overview",
+      "controls": 6,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "light",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "overview",
+      "controls": 7,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "light",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "overview",
+      "controls": 7,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "en",
+      "theme": "dark",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "overview",
+      "controls": 7,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 375,
+      "language": "fa",
+      "theme": "dark",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "overview",
+      "controls": 7,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "light",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "overview",
+      "controls": 7,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "light",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "overview",
+      "controls": 7,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "en",
+      "theme": "dark",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "overview",
+      "controls": 7,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "markets",
+      "controls": 16,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "research",
+      "controls": 10,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "account",
+      "controls": 3,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "operate",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "safety",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "health",
+      "controls": 5,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "rules",
+      "controls": 9,
+      "minimumHeight": 44
+    },
+    {
+      "width": 600,
+      "language": "fa",
+      "theme": "dark",
+      "route": "backups",
+      "controls": 3,
+      "minimumHeight": 44
+    }
+  ],
+  "keyboardFocus": {
+    "id": "zone-toggle",
+    "html": "<button type=\"button\" id=\"zone-toggle\" class=\"button button-quiet\" aria-label=\"Show times in another zone: UTC\">UTC</button>",
+    "visible": true,
+    "documentFocused": true,
+    "outlineStyle": "solid"
+  },
+  "screenshots": [
+    "markets-desktop.png",
+    "research-desktop.png",
+    "markets-mobile-fa.png",
+    "markets-mobile-en.png",
+    "overview-answer.png",
+    "overview-answer-fa.png"
+  ],
+  "checks": [
+    "9 real views",
+    "real paired replay and result rendering",
+    "identical decision/data windows",
+    "persisted form inputs",
+    "theme switch",
+    "EN/FA RTL switch",
+    "desktop/mobile overflow",
+    "44px mobile action, tab and market-selection targets at 375px/600px in both languages and themes",
+    "keyboard focus",
+    "confirmation dialog cancel",
+    "named failing source and recovery",
+    "no JavaScript exceptions"
+  ]
+}

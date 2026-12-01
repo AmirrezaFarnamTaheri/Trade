@@ -1,0 +1,45 @@
+{
+  "observed_at_utc": "2026-11-26T08:15:36.379170+00:00",
+  "journals": [
+    {
+      "path": "data\\live\\allocation\\champion-ensemble-journal.jsonl",
+      "rows": 13,
+      "engine_digests": [
+        "381e7863cec36fa58177f872e830b692d7c349fc8b076a8cccf4bf9f53ee0312",
+        "461192bfb3b0b952e6e39cf9f35432fd7bd673b838a314faa9c6b5e89ce748fb",
+        "4e336cb65961b58c248575b5d5f024c74a8fd76762f71dad0d61811a28a5729b",
+        "53be5588b40db139715d9f210476cd933f43a390825c117b24e9c5fbe26f08d3",
+        "55016f8eb3fab6016bab9a903d961f914d7cd0093e57ffca56668ec54595672c",
+        "a9f9e993ef6db4f2007ab0a0d6eb9a91170985a29307062f045951f3eea7fff1",
+        "fd63c4accfe531bff803c6f2948c781e1448bb57f0d323235d01fb1ccb05576b"
+      ],
+      "digest_count": 7,
+      "registration_engine_digest": "4e336cb65961b58c248575b5d5f024c74a8fd76762f71dad0d61811a28a5729b",
+      "records_different_from_registration": 12,
+      "first": "2026-11-24T21:17:40.175031+00:00",
+      "last": "2026-11-26T07:18:35.826856+00:00"
+    },
+    {
+      "path": "data\\live\\allocation\\champion-v2-journal.jsonl",
+      "rows": 22,
+      "engine_digests": [
+        "1867769c4f9a23697eda2ace76513dcd650ca17106aeea4f5b23d7225b91d5fc",
+        "381e7863cec36fa58177f872e830b692d7c349fc8b076a8cccf4bf9f53ee0312",
+        "461192bfb3b0b952e6e39cf9f35432fd7bd673b838a314faa9c6b5e89ce748fb",
+        "53be5588b40db139715d9f210476cd933f43a390825c117b24e9c5fbe26f08d3",
+        "55016f8eb3fab6016bab9a903d961f914d7cd0093e57ffca56668ec54595672c",
+        "598fb1c4d8e1740b71cca7393b067a53622d1398f90e95d4b16dd6015a36884b",
+        "7428c59ba334f28e9bf0edea2fa00efb765a951c25de5d54f913e7a0bb98c170",
+        "a9f9e993ef6db4f2007ab0a0d6eb9a91170985a29307062f045951f3eea7fff1",
+        "b80d18f71cddf8a0ba9211b83482834945e314810ff55f452b1b0d8587af60e9",
+        "d86fcce97e87f747b383e33d45775c9ae16ddaae5affb9460450fa1d975fa51c",
+        "e873ee0bc088f4c514737637e42efe598a13d2400ab753ede060e490242d48f4"
+      ],
+      "digest_count": 11,
+      "registration_engine_digest": "55016f8eb3fab6016bab9a903d961f914d7cd0093e57ffca56668ec54595672c",
+      "records_different_from_registration": 19,
+      "first": "2026-11-24T22:53:02.157553+00:00",
+      "last": "2026-11-26T07:20:35.852416+00:00"
+    }
+  ]
+}
