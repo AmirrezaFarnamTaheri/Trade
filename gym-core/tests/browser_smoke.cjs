@@ -756,6 +756,25 @@ function assertPortfolioEntryPoints(receipt) {
     await screenshot('overview-forward-demo.png');
   }
   await evaluate('window.__restoreEvidence()');
+  // Exercise read-only Multi-Engine Desk Overview and Counterfactual Twins / Stress Lab in browser.
+  await evaluate(`(() => {
+    const deskOverview = document.querySelector('#desk-overview-panel')?.closest('details');
+    if (deskOverview) deskOverview.open = true;
+    document.querySelector('#desk-load-overview')?.click();
+  })()`);
+  await until(() => evaluate('document.querySelectorAll("#desk-overview-body tbody tr").length === 5'), 'desk 5 specialists overview');
+  await evaluate(`(() => {
+    document.querySelector('nav [data-view="research"]').click();
+    document.querySelector('#tab-workbench').click();
+  })()`);
+  await until(() => evaluate('!!document.querySelector("#desk-run-twins")'), 'desk lab mounted');
+  await evaluate(`(() => {
+    const deskLab = document.querySelector('#desk-workbench')?.closest('details');
+    if (deskLab) deskLab.open = true;
+    document.querySelector('#desk-run-twins')?.click();
+  })()`);
+  await until(() => evaluate('document.querySelectorAll("#desk-twins-output tbody tr").length === 5'), 'desk 5 counterfactual twins');
+  await evaluate('document.querySelector("nav [data-view=overview]").click()');
   assert.deepEqual(errors, [], 'browser exceptions');
   const report = { mode: 'DEMO', routes, comparison_id: comparison.comparison_id,
     accessibility: axeSource ? accessibility : 'axe-core not installed', mobileTargets, keyboardFocus, screenshots,

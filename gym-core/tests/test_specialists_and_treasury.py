@@ -1,0 +1,361 @@
+"""Comprehensive Wave 2 tests: Treasury, all 5 Specialist Controllers, MetaAllocator & MultiPeriod Challenger."""
+
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+from fractions import Fraction
+
+from gym.adapters.persistence.financial_store import (
+    FinancialStore,
+    ProposalAdmissionCommand,
+)
+from gym.domain.accounting.double_entry_ledger import (
+    AccountingTransaction,
+    FinancialEnvironment,
+    LedgerScope,
+)
+from gym.domain.accounting.templates import opening_balance_postings
+from gym.domain.execution.feasibility import (
+    FeasibilityBook,
+    OrderSide,
+    VenueInstrumentRules,
+)
+from gym.domain.forecasts.proposals import SignalProvenance
+from gym.domain.instruments.quanta import AssetScaleSpec
+from gym.domain.model import BookTop
+from gym.domain.portfolio import (
+    AllocationParadigm,
+    MetaAllocator,
+    SpecialistStreamRecord,
+    evaluate_multiperiod_challenger,
+)
+from gym.domain.quoting_policy import KillSwitchState
+from gym.domain.strategies import (
+    ArbitrageEdgeSpec,
+    DefensiveMacroController,
+    DomainGateTier,
+    MajorsSwingController,
+    MakerModelVariant,
+    MakerSpecialistConfig,
+    MakerSpecialistController,
+    RareConvictionAltsController,
+    RelativeValueArbController,
+    evaluate_ws8a_margin_stress,
+    make_scheduled_maker_replanner,
+)
+from gym.domain.strategies.defensive_macro import estimate_four_factor_loadings
+from gym.domain.strategies.rare_conviction_alts import topk_dropout_select
+from gym.domain.tmn_carry import TmnBorrowTerms
+from gym.services.trading.capital_arbiter import CapitalLeaseService
+from gym.services.trading.maker_queue_archive import MakerScenarioArchive
+from gym.services.trading.workflow_oms import WorkflowOMS
+from gym.services.treasury import (
+    IssuerExposureCap,
+    TreasuryBufferPolicy,
+    VenueLiquidityBuffer,
+    VenueOperationalStatus,
+    evaluate_treasury_state,
+)
+
+
+def _prov(engine: str = "e1", strategy: str = "s1") -> SignalProvenance:
+    h = "a" * 64
+    return SignalProvenance(engine, strategy, "1", h, h, h, h)
+
+
+def _rules(venue: str = "wallex", sym: str = "BTCUSDT", base: str = "BTC", quote: str = "USDT") -> VenueInstrumentRules:
+    return VenueInstrumentRules(
+        venue,
+        f"{venue}:{sym}",
+        base,
+        quote,
+        6,
+        6,
+        10,
+        Decimal("0.1"),
+        10,
+        None,
+        Decimal("5"),
+        None,
+        None,
+        None,
+        "quote",
+        None,
+        None,
+        Decimal("-0.0002"),
+        Decimal("0.0016"),
+        True,
+        3,
+    )
+
+
+def test_shared_treasury_buffers_issuer_caps_and_halted_transfers(tmp_path):
+    store = FinancialStore(tmp_path / "treasury.sqlite3")
+    usdt = AssetScaleSpec("USDT", 6)
+    xaut = AssetScaleSpec("XAUT", 6)
+    s_wallex = LedgerScope(FinancialEnvironment.PAPER, "wallex", "acct-1")
+    s_nobitex = LedgerScope(FinancialEnvironment.PAPER, "nobitex", "acct-1")
+    t0 = datetime(2026, 12, 1, tzinfo=UTC)
+
+    store.commit_transaction(
+        ProposalAdmissionCommand(
+            AccountingTransaction(s_wallex, "init-w", "OPEN", opening_balance_postings(usdt, 900_000_000) + opening_balance_postings(xaut, 100_000_000), origin_frame_id="a" * 64),
+            0,
+        ),
+        committed_at=t0,
+    )
+    store.commit_transaction(
+        ProposalAdmissionCommand(
+            AccountingTransaction(s_nobitex, "init-n", "OPEN", opening_balance_postings(usdt, 40_000_000), origin_frame_id="a" * 64),
+            0,
+        ),
+        committed_at=t0,
+    )
+
+    policy = TreasuryBufferPolicy(
+        buffers=(
+            VenueLiquidityBuffer("wallex", "acct-1", usdt, 100_000_000, 200_000_000),
+            VenueLiquidityBuffer("nobitex", "acct-1", usdt, 100_000_000, 200_000_000),
+        ),
+        issuer_caps=(
+            IssuerExposureCap("TETHER_USDT", ("USDT",), Decimal("0.85")),
+            IssuerExposureCap("TETHER_GOLD", ("XAUT",), Decimal("0.20")),
+        ),
+        default_transfer_fee_quanta=1_000_000,
+    )
+    snap = evaluate_treasury_state(
+        as_of=t0,
+        scoped_balances={
+            s_wallex: FinancialStore.scope_snapshot(store.path, s_wallex).balances,
+            s_nobitex: FinancialStore.scope_snapshot(store.path, s_nobitex).balances,
+        },
+        policy=policy,
+        marks_quote={"USDT": Decimal(1), "XAUT": Decimal("2.5")},
+        total_nav_quote=Decimal("1190"),
+        venue_statuses={("wallex", "acct-1", "USDT"): VenueOperationalStatus.WITHDRAWAL_HALTED},
+    )
+    assert snap.spendable_after_buffers[("wallex", "acct-1", "USDT")] == 800_000_000
+    assert len(snap.shortfall_requests) == 1 and snap.shortfall_requests[0].venue_id == "nobitex"
+    assert snap.shortfall_requests[0].requested_quanta == 160_000_000
+    assert len(snap.suggested_transfers) == 1
+    assert snap.suggested_transfers[0].blocked_reason == "SOURCE_WITHDRAWAL_HALTED"
+    assert snap.issuer_utilization["TETHER_GOLD"] > Decimal("0.20")
+    assert "TETHER_GOLD" in snap.breached_issuers
+
+    frozen_snap = evaluate_treasury_state(
+        as_of=t0,
+        scoped_balances={s_wallex: FinancialStore.scope_snapshot(store.path, s_wallex).balances},
+        policy=policy,
+        marks_quote={"USDT": Decimal(1), "XAUT": Decimal("2.5")},
+        total_nav_quote=Decimal("1150"),
+        venue_statuses={("wallex", "acct-1", "USDT"): VenueOperationalStatus.FROZEN},
+    )
+    assert frozen_snap.spendable_after_buffers[("wallex", "acct-1", "USDT")] == 0
+
+
+def test_five_specialist_controllers_and_scheduled_maker_replanner(tmp_path):
+    t0 = datetime(2026, 12, 1, tzinfo=UTC)
+    rules = _rules()
+    book = FeasibilityBook(((Decimal("99.5"), Decimal("10")),), ((Decimal("100.5"), Decimal("10")),), 0)
+
+    # Family 1: Maker (AS/GLFT/PAVA) + KillSwitch + scheduled replanner
+    maker = MakerSpecialistController(MakerSpecialistConfig(variant=MakerModelVariant.GLFT_HAZARD, levels_per_side=2))
+    prop, decision = maker.propose(
+        provenance=_prov("maker-quoting", "maker-as-glft"),
+        venue_id="wallex",
+        account_id="acct-1",
+        rules=rules,
+        book=book,
+        inventory_quanta=1_000_000,
+        target_inventory_quanta=0,
+        max_inventory_quanta=10_000_000,
+        sigma_horizon_bps=Decimal("40"),
+        kill_state=KillSwitchState(as_of=t0, quote_age_s=0.1, shard_connected=True, uncertain_cancel_active=False),
+    )
+    assert not decision.halted and prop is not None and len(prop.levels) == 4
+    halted_prop, halted_dec = maker.propose(
+        provenance=_prov("maker-quoting", "maker-as-glft"),
+        venue_id="wallex",
+        account_id="acct-1",
+        rules=rules,
+        book=book,
+        inventory_quanta=0,
+        target_inventory_quanta=0,
+        max_inventory_quanta=10_000_000,
+        sigma_horizon_bps=Decimal("40"),
+        kill_state=KillSwitchState(as_of=t0, quote_age_s=25.0, shard_connected=True, uncertain_cancel_active=False),
+    )
+    assert halted_dec.halted and halted_prop is None
+
+    # Test wired scheduled maker replanner with WorkflowOMS + FinancialStore
+    from gym.domain.execution.maker_quote_planner import (
+        MakerEpisode,
+        MakerQueueSensitivity,
+    )
+    from gym.domain.forecasts.proposals import CapitalBudgetRequest
+
+    store = FinancialStore(tmp_path / "maker.sqlite3")
+    scope = LedgerScope(FinancialEnvironment.PAPER, "wallex", "acct-1")
+    usdt = AssetScaleSpec("USDT", 6)
+    btc = AssetScaleSpec("BTC", 6)
+    seq = store.commit_transaction(
+        ProposalAdmissionCommand(
+            AccountingTransaction(scope, "m-open", "OPEN", opening_balance_postings(usdt, 500_000_000) + opening_balance_postings(btc, 5_000_000), origin_frame_id="a" * 64),
+            0,
+        ),
+        committed_at=t0,
+    ).seq
+    lease_svc = CapitalLeaseService(store, scope)
+    from gym.domain.accounting.capital import LeaseAllocation, RankedCapitalRequest
+
+    lease_svc.grant(
+        RankedCapitalRequest("lease-m1", 5, CapitalBudgetRequest("maker-quoting", "TACTICAL", "wallex", "acct-1", "USDT", 200_000_000, 3600, Decimal("1"), 3600), Decimal("200")),
+        usdt,
+        "a" * 64,
+        seq,
+        at=t0,
+        additional_allocations=(LeaseAllocation(btc, 2_000_000),),
+        strategy_id="maker-as-glft",
+    )
+    oms = WorkflowOMS(store, scope)
+
+    def _archive_builder(proposal, _rules, _book, at):
+        from gym.services.trading.maker_queue_archive import _decision_digest, _top
+
+        n = len(proposal.levels)
+        ep = MakerEpisode(1, (1_000_000,) * n, tuple(lvl.limit_price + (Decimal("0.4") if lvl.side == OrderSide.BUY else Decimal("-0.4")) for lvl in proposal.levels))
+        sens = tuple(MakerQueueSensitivity(name, (ep,)) for name in ("OPTIMISTIC", "CENTRAL", "CONSERVATIVE"))
+        d = _decision_digest(proposal, _rules, _top(dict(_book.bids), dict(_book.asks)))
+        return MakerScenarioArchive(sens, (("test", "a" * 64),), at, d)
+
+    replanner = make_scheduled_maker_replanner(
+        oms=oms, lease_id="lease-m1", controller=maker, archive_builder=_archive_builder,
+        config_sha256="a" * 64, feature_sha256="b" * 64, qualification_sha256="c" * 64,
+    )
+    live_book = BookTop(
+        symbol="BTCUSDT",
+        ts_avail=t0,
+        bid=Decimal("99.5"),
+        ask=Decimal("100.5"),
+        bid_qty=Decimal("10"),
+        ask_qty=Decimal("10"),
+        flags=set(),
+    )
+    preview = replanner("ladder-1", "wallex:BTCUSDT", live_book, rules, t0)
+    assert preview is not None and len(preview.workflow.orders) >= 1
+
+    # Family 2: Relative-Value & TMN Arbitrage (8-property XEMM route)
+    rv = RelativeValueArbController()
+    nobitex_rules = _rules("nobitex", "BTCUSDT", "BTC", "USDT")
+    opp = rv.evaluate_two_leg_route(
+        provenance=_prov("relative-value-arb", "xemm"),
+        route_id="route-1",
+        as_of=t0,
+        primary=ArbitrageEdgeSpec("wallex", "acct-1", rules, FeasibilityBook(((Decimal("99"), Decimal("5")),), ((Decimal("100"), Decimal("5")),), 0), t0, 0, Decimal("0.05"), Decimal("0.10")),
+        hedge=ArbitrageEdgeSpec("nobitex", "acct-2", nobitex_rules, FeasibilityBook(((Decimal("102"), Decimal("5")),), ((Decimal("103"), Decimal("5")),), 0), t0, 0, Decimal("0.02"), Decimal("0.10")),
+        primary_side=OrderSide.BUY,
+        base_qty_quanta=1_000_000,
+    )
+    assert opp is not None and opp.expected_cycle_net_quote > Decimal(1)
+
+    # Family 3: Majors Swing (Conditioned FDM <= 2.5 + downside vol challenger)
+    swing = MajorsSwingController()
+    forecast, target = swing.build_forecast_and_target(
+        provenance=_prov("majors-swing", "majors-ewmac-ols-fdm"),
+        venue_id="wallex",
+        account_id="acct-1",
+        instrument_id="wallex:BTCUSDT",
+        raw_signals={"ewmac": 12.0, "ols_slope": 9.0, "accel": 6.0},
+        signal_scalers={"ewmac": 1.0, "ols_slope": 1.2, "accel": 1.0},
+        signal_weights={"ewmac": 0.4, "ols_slope": 0.4, "accel": 0.2},
+        signal_corr=[[1.0, 0.2, 0.1], [0.2, 1.0, 0.15], [0.1, 0.15, 1.0]],
+        sample_count=120,
+        ann_vol=0.45,
+        downside_ann_vol=0.35,
+    )
+    assert Decimal("-20") <= forecast.scaled_forecast_20 <= Decimal("20")
+    assert target.target_weight > Decimal(0)
+
+    # Family 4: Rare-Event Alts (4-tier domain gate permits rare ignition tail!)
+    rare = RareConvictionAltsController()
+    thesis = rare.evaluate_episode(
+        provenance=_prov("rare-conviction-alts", "ignition-episode-barrier"),
+        instrument_id="wallex:SOLUSDT",
+        thesis_id="th-sol-1",
+        calibrated_brier_ref="brier:0.18",
+        entry_price=Decimal("150"),
+        linear_score=1.4,
+        payoff_given_event_bps=Decimal("450"),
+        loss_given_false_pos_bps=Decimal("180"),
+        fee_round_trip_bps=Decimal("32"),
+        mahalanobis_d2=25.0,  # Tail observation still evaluated under RARE_REPRESENTED_IGNITION_TAIL!
+        expires_at_ns=int((t0 + timedelta(hours=12)).timestamp() * 1e9),
+    )
+    assert thesis is not None and thesis.domain_gate_status == DomainGateTier.RARE_REPRESENTED_IGNITION_TAIL.value
+    assert topk_dropout_select(("SOLUSDT", "ETHUSDT", "AVAXUSDT", "NEARUSDT"), {"NEARUSDT", "DOGEUSDT"}, k=3, n_drop=1) == (
+        "NEARUSDT", "SOLUSDT", "ETHUSDT"
+    )
+
+    # Family 5: Defensive Macro + WS8A offline margin stress
+    macro = DefensiveMacroController()
+    risk_spec = estimate_four_factor_loadings(
+        [0.01 * i for i in range(-6, 7)], [0.008 * i for i in range(-6, 7)],
+        [0.002 * i for i in range(-6, 7)], [0.0] * 13, [0.003 * i for i in range(-6, 7)],
+        instrument_id="wallex:BTCUSDT",
+    )
+    assert risk_spec.beta_market > 0
+    targets = macro.propose_defensive_targets(
+        provenance=_prov("defensive-macro", "metals-hedge"),
+        venue_id="wallex",
+        account_id="acct-1",
+        desired_weights={"BTCUSDT": 0.4, "XAUTUSDT": 0.3, "PAXGUSDT": 0.3},
+        current_weights={"BTCUSDT": 0.4},
+        stablecoin_depeg_active=True,
+    )
+    metals_sum = sum(t.target_weight for t in targets if t.instrument_id.endswith(("XAUTUSDT", "PAXGUSDT")))
+    assert metals_sum <= Decimal("0.31")
+
+    tmn_books = [
+        BookTop(
+            symbol="USDTTMN",
+            ts_avail=t0 + timedelta(hours=h),
+            bid=Decimal("60000"),
+            ask=Decimal("60100"),
+            bid_qty=Decimal("100"),
+            ask_qty=Decimal("100"),
+            flags=set(),
+        )
+        for h in range(5)
+    ]
+    ws8a = evaluate_ws8a_margin_stress(
+        terms=TmnBorrowTerms("USDTTMN", Decimal("10000000"), Decimal("1.5")),
+        books=tmn_books,
+        worst_4h_move_999_pct=Decimal("0.18"),
+    )
+    assert not ws8a.funded_authority and ws8a.passes_2x_maintenance_survival
+
+    # Nested-OOS MetaAllocator & MultiPeriod Challenger
+    meta = MetaAllocator(("maker", "swing", "rare"), min_weight=Fraction(0), max_weight=Fraction(3, 5))
+    streams = (
+        SpecialistStreamRecord("maker", (0.002, 0.001, 0.003, 0.0015, 0.002), opportunity_score=1.5),
+        SpecialistStreamRecord("swing", (0.01, -0.005, 0.015, -0.002, 0.008), opportunity_score=1.0),
+        SpecialistStreamRecord("rare", (-0.01, 0.03, -0.005, 0.02, 0.0), opportunity_score=0.8),
+    )
+    alloc = meta.allocate(
+        streams=streams,
+        qualified_engines={"maker", "swing"},
+        available_engines={"maker", "swing", "rare"},
+        paradigm=AllocationParadigm.EQUAL_RISK_CONTRIBUTION,
+    )
+    assert alloc.weights["rare"] == 0 and sum(alloc.weights.values()) + alloc.cash_abstention == 1
+
+    mp = evaluate_multiperiod_challenger(
+        current_weights=(0.2, 0.2),
+        forecast_returns=(0.015, 0.005),
+        forecast_decay_per_step=(0.8, 0.7),
+        covariance_diag=(0.0004, 0.0009),
+        linear_cost_bps=(16.0, 16.0),
+        impact_coeffs=(0.5, 0.5),
+        nav_quote=10_000.0,
+        volume_quote=(500_000.0, 200_000.0),
+    )
+    assert mp.horizon == 3 and len(mp.first_step_weights) == 2

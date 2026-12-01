@@ -17,6 +17,7 @@ async function collectView(name, healthTask) {
     } catch (error) { setHTML("backup-operation-status", `<p>${esc(t("requestError"))}</p>`); throw error; }
   }
   if (name === "overview") {
+    window.gymDesk?.mountOverview({ api, esc, table, keyValues, setHTML });
     try {
       await settled([["markets", api("/api/markets").then(data => { state.markets = data; renderMarkets(); })],
         ["saved runs", api("/api/runs?limit=50&offset=0").then(data => { state.overviewRuns = list(data); })], ["operate", operate()],
@@ -47,6 +48,7 @@ function mountResearchTab() {
   if (researchTab === "workbench") {
     window.gymPortfolio?.mount({api, esc, table, keyValues, amount, when, stamp: stampHtml, curveFigure, strategyFields, setHTML});
     window.gymResearch?.mount(api, esc);
+    window.gymDesk?.mountLab({ api, esc, table, keyValues, setHTML });
   }
 }
 async function collectResearchTab() {

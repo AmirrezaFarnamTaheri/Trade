@@ -1040,6 +1040,15 @@ Object.assign(vocabulary, {
   costScenario: ["Scenario", "سناریو"],
   evidenceTier: ["Evidence tier", "سطح شواهد"],
   costDragBps: ["Cost drag · bps", "افت هزینه · bps"],
+  deskOverviewTitle: ["Multi-engine specialist desk (read-only)", "میز چندموتورهٔ تخصصی (فقط خواندنی)"],
+  deskLabTitle: ["Multi-engine Twins & Stress Lab", "آزمایشگاه همزادهای متقابل و آزمون تنش چندموتوره"],
+  deskLoadSummary: ["Load multi-engine desk summary", "بارگذاری خلاصهٔ میز چندموتوره"],
+  deskRunTwins: ["Run Counterfactual Twins & Stress Lab", "اجرای همزادهای متقابل و آزمون تنش"],
+  deskIncidentBtn: ["Build scrubbed incident bundle", "ساخت بستهٔ رویداد پاک‌سازی‌شده"],
+  deskFeeMult: ["Fee multiplier", "ضریب کارمزد"],
+  deskCrashBps: ["Crash shock · bps", "شوک سقوط · bps"],
+  deskDepegBps: ["USDT depeg · bps", "انحراف تتر · bps"],
+  deskDelayBars: ["Delay · bars", "تأخیر · کندل"],
 });
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 const T = Object.fromEntries(["en", "fa"].map((language, i) => [language,

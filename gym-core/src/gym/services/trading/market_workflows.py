@@ -39,7 +39,7 @@ from .workflow_oms import maker_midpoint
 
 class MarketWorkflowRunner:
     def __init__(self, oms, market_path, account_tier, *, start_at, max_book_age_ms=5000, exit_leases=None, risk_policy=None,
-                 maker_replanner=None):
+                 maker_replanner=None, arbitrage_unwinder=None):
         if type(account_tier) is not str or not account_tier.strip() or len(account_tier) > 80:
             raise ValueError("bounded account tier required for point-in-time instrument rules")
         if type(max_book_age_ms) is not int or not 1 <= max_book_age_ms <= 60_000:
@@ -53,6 +53,7 @@ class MarketWorkflowRunner:
         self.protection = PositionBarrierScheduler(oms, start_at=start_at, plan_exit=self._plan_exit)
         self.buys = SettlementBuyWorkflow(oms)
         self.maker_replanner = maker_replanner
+        self.arbitrage_unwinder = arbitrage_unwinder
 
     def poll(self, at):
         clock, protective = self.protection.clock_and_instruments()
@@ -87,12 +88,16 @@ class MarketWorkflowRunner:
                 continue
             exposure, breach = progress.exposure, progress.exposure.breach
             if exposure.notional_quote or breach is not None:
+                unwind_status = None
+                if breach is not None and not progress.pending_order_ids and self.arbitrage_unwinder is not None:
+                    unwind_status = self.arbitrage_unwinder(attempt_id, at=at)
                 report["arbitrage"].append({
                     "attempt_id": attempt_id, "notional_quote": str(exposure.notional_quote),
                     "opened_at": iso(exposure.opened_at), "deadline": iso(exposure.deadline),
                     "breach": breach.reason if breach else None,
                     "breach_due_at": iso(breach.due_at) if breach else None,
                     "pending_order_ids": progress.pending_order_ids,
+                    **({"unwind": unwind_status} if unwind_status is not None else {}),
                 })
 
     def _refresh_maker(self, report, instrument, ladder_id, book, rules, at):

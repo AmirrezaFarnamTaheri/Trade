@@ -178,18 +178,26 @@ def test_all_twelve_templates_conserve_commodities_and_exclude_clearing_from_nav
     )
     _commit(store, scope, seq, "t9-bust", "TRADE_REVERSAL", trade_reversal_bust_postings(fill), lot_events=bust_lots, at=t0)
 
-    # Check CLEARING_EXCHANGE_SWAP is zero in net and excluded from valuation
-    snapshot = FinancialStore.scope_snapshot(store.path, scope)
-    balances = snapshot.balances
-    assert all(acct.account_class != AccountClass.CLEARING_EXCHANGE_SWAP or qty == 0 for acct, qty in balances.items())
-    deficit = [qty for acct, qty in balances.items() if acct.account_class == AccountClass.LIABILITY_DEFICIT]
-    assert deficit == [-54_000_000]  # Negative equity liability NEVER clamped to 0!
-
+    # Check CLEARING_EXCHANGE_SWAP sums to 0 after trade reversal and NEVER contributes to NAV
     marks = {
         "BTC": ValuationMark("BTC", t0, t0, Decimal("100000"), Decimal("99900"), Decimal("100100"), Decimal("90000"), Decimal("110000"), "m1"),
         "BNB": ValuationMark("BNB", t0, t0, Decimal("500"), Decimal("499"), Decimal("501"), Decimal("400"), Decimal("600"), "m2"),
     }
-    val = value_account(balances.items(), "USDT", marks, t0, timedelta(minutes=5))
+    snapshot = FinancialStore.scope_snapshot(store.path, scope)
+    balances = snapshot.balances
+    clearing_by_asset: dict[str, int] = {}
+    for acct, qty in balances:
+        if acct.account_class == AccountClass.CLEARING_EXCHANGE_SWAP:
+            clearing_by_asset[acct.scale.asset] = clearing_by_asset.get(acct.scale.asset, 0) + qty
+    assert all(total == 0 for total in clearing_by_asset.values())
+    deficit = [qty for acct, qty in balances if acct.account_class == AccountClass.LIABILITY_DEFICIT]
+    assert deficit == [-54_000_000]  # Negative equity liability NEVER clamped to 0!
+
+    val = value_account(balances, "USDT", marks, t0, timedelta(minutes=5))
+    without_clearing = tuple(
+        (acct, qty) for acct, qty in balances if acct.account_class != AccountClass.CLEARING_EXCHANGE_SWAP
+    )
+    assert val == value_account(without_clearing, "USDT", marks, t0, timedelta(minutes=5))
     assert val.marked is not None and val.executable is not None and val.stress is not None
 
 

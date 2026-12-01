@@ -61,7 +61,7 @@ def _decimal_text(value):
 
 
 # Served next to index.html, each with a content-hash query so a browser never runs a stale copy.
-UI_ASSETS = ("app.js", "markets.js", "research-controls.js", "operations.js", "charts.js", "runs.js", "replay-chart.js", "research.js", "margin.js", "portfolio.js", "native-review.js",
+UI_ASSETS = ("app.js", "markets.js", "research-controls.js", "operations.js", "charts.js", "runs.js", "replay-chart.js", "research.js", "margin.js", "portfolio.js", "native-review.js", "desk-workspace.js",
              "workspace-config.js", "workspace-utils.js", "workspace-overview.js", "workspace-alerts.mjs",
              "markets-events.js", "research-events.js", "operator-events.js", "operator-timeline.mjs", "shell-events.js", "styles.css")
 
@@ -568,8 +568,10 @@ def make_app(col: Collector, rules: RuleService, token: str, runs: Path | None =
         web.post("/api/rules/{id}/disable", api.rule_disable), web.post("/api/rules/{id}/rollback", api.rule_rollback),
         web.post("/api/presets/{name}", api.preset),
     ])
+    from .desk import install as install_desk
     from .desk_reference import install as install_reference_desk
 
+    install_desk(app, api)
     install_reference_desk(app, runs.parent if runs is not None else None)
     install_operator_reviews(app, enabled=not col.demo)
     install_diagnostics(app, api)
