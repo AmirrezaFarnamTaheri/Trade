@@ -1,0 +1,14 @@
+study: TradingGYM paper-pilot validation
+application_baseline: 44a025f
+phase: outer-loop
+status: fixture-study-complete
+protocol: protocol.md
+protocol_commit: e417202
+data: deterministic synthetic fixtures
+scenario_count: 29
+targeted_regressions_passed: 3
+results: results.json
+results_sha256: 6715d863337e1aec150a26388c9322f1dd729da8cf3129bb4b1dcaa816b18b0c
+findings: findings.md
+direction: prioritize evaluator corrections and reuse fixture expectations in pilot integration
+next_action: repair the two evaluators, rerun these fixtures and verify through the scheduled paper path

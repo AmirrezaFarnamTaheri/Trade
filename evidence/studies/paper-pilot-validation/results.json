@@ -1,0 +1,383 @@
+{
+  "study": "TradingGYM paper-pilot validation",
+  "application_baseline": "44a025f",
+  "protocol_commit": "e417202461f9a8a617a8b50a545048208580cd01",
+  "synthetic_data": true,
+  "source_sha256": {
+    "gym-core/scripts/instant_gate_check.py": "738471aa2269dd8d96d5af4b3c75abc254c973afbd1301608640ae5e4e288b47",
+    "gym-core/src/gym/domain/execution/depth_replay.py": "b64291008134089adca7ad5ca0536b27d68d534b1f14b57e48948181ca194150",
+    "gym-core/src/gym/domain/accounting/valuation.py": "d31978034151b3c19ee465b8d53622563ecc703d72092224e9888c5f90094a19"
+  },
+  "entry_exit": [
+    {
+      "before_entry_pct": -10,
+      "while_held_pct": -10,
+      "measured_pct": -10.3,
+      "expected_pct": -10.3,
+      "trade_net_pct": -10.3,
+      "matches": true
+    },
+    {
+      "before_entry_pct": -10,
+      "while_held_pct": 0,
+      "measured_pct": -10.3,
+      "expected_pct": -0.3,
+      "trade_net_pct": -0.3,
+      "matches": false
+    },
+    {
+      "before_entry_pct": -10,
+      "while_held_pct": 10,
+      "measured_pct": -10.3,
+      "expected_pct": 9.7,
+      "trade_net_pct": 9.7,
+      "matches": false
+    },
+    {
+      "before_entry_pct": 0,
+      "while_held_pct": -10,
+      "measured_pct": -0.3,
+      "expected_pct": -10.3,
+      "trade_net_pct": -10.3,
+      "matches": false
+    },
+    {
+      "before_entry_pct": 0,
+      "while_held_pct": 0,
+      "measured_pct": -0.3,
+      "expected_pct": -0.3,
+      "trade_net_pct": -0.3,
+      "matches": true
+    },
+    {
+      "before_entry_pct": 0,
+      "while_held_pct": 10,
+      "measured_pct": -0.3,
+      "expected_pct": 9.7,
+      "trade_net_pct": 9.7,
+      "matches": false
+    },
+    {
+      "before_entry_pct": 10,
+      "while_held_pct": -10,
+      "measured_pct": 9.7,
+      "expected_pct": -10.3,
+      "trade_net_pct": -10.3,
+      "matches": false
+    },
+    {
+      "before_entry_pct": 10,
+      "while_held_pct": 0,
+      "measured_pct": 9.7,
+      "expected_pct": -0.3,
+      "trade_net_pct": -0.3,
+      "matches": false
+    },
+    {
+      "before_entry_pct": 10,
+      "while_held_pct": 10,
+      "measured_pct": 9.7,
+      "expected_pct": 9.7,
+      "trade_net_pct": 9.7,
+      "matches": true
+    }
+  ],
+  "checkpoint": [
+    {
+      "case": "passing_control",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.01,
+      "pbo_fixture": 0.25,
+      "causality_fixture": true,
+      "observed_pass": true,
+      "expected_pass": true,
+      "observed_holdout_days": 365,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.018
+    },
+    {
+      "case": "placebo_boundary",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.05,
+      "pbo_fixture": 0.25,
+      "causality_fixture": true,
+      "observed_pass": true,
+      "expected_pass": false,
+      "observed_holdout_days": 365,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.018
+    },
+    {
+      "case": "placebo_fails",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.2,
+      "pbo_fixture": 0.25,
+      "causality_fixture": true,
+      "observed_pass": true,
+      "expected_pass": false,
+      "observed_holdout_days": 365,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.018
+    },
+    {
+      "case": "holdout_dsr_fails",
+      "held_out_dsr_fixture": 0.91,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.01,
+      "pbo_fixture": 0.25,
+      "causality_fixture": true,
+      "observed_pass": true,
+      "expected_pass": false,
+      "observed_holdout_days": 365,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.018
+    },
+    {
+      "case": "overfit_boundary",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.01,
+      "pbo_fixture": 0.5,
+      "causality_fixture": true,
+      "observed_pass": false,
+      "expected_pass": false,
+      "observed_holdout_days": 365,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.018
+    },
+    {
+      "case": "missing_pbo",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.01,
+      "pbo_fixture": null,
+      "causality_fixture": true,
+      "observed_pass": false,
+      "expected_pass": false,
+      "observed_holdout_days": 365,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.018
+    },
+    {
+      "case": "causality_fails",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.01,
+      "pbo_fixture": 0.25,
+      "causality_fixture": false,
+      "observed_pass": false,
+      "expected_pass": false,
+      "observed_holdout_days": 365,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.018
+    },
+    {
+      "case": "insufficient_held_out",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.01,
+      "pbo_fixture": 0.25,
+      "causality_fixture": true,
+      "observed_pass": false,
+      "expected_pass": false,
+      "observed_holdout_days": 2,
+      "expected_holdout_days": 2,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.0
+    },
+    {
+      "case": "rows_after_fixed_end",
+      "held_out_dsr_fixture": 0.96,
+      "full_dsr_fixture": 0.99,
+      "placebo_p_fixture": 0.01,
+      "pbo_fixture": 0.25,
+      "causality_fixture": true,
+      "observed_pass": true,
+      "expected_pass": true,
+      "observed_holdout_days": 367,
+      "expected_holdout_days": 365,
+      "first_selected_return": 0.012,
+      "last_selected_return": 0.03
+    }
+  ],
+  "depth": [
+    {
+      "case": "stable_book",
+      "filled_units": [
+        8
+      ],
+      "expected_units": [
+        8
+      ],
+      "matches": true
+    },
+    {
+      "case": "quote_moves_before_arrival",
+      "filled_units": [
+        0
+      ],
+      "expected_units": [
+        0
+      ],
+      "matches": true
+    },
+    {
+      "case": "two_orders_one_book",
+      "filled_units": [
+        8,
+        2
+      ],
+      "expected_units": [
+        8,
+        2
+      ],
+      "matches": true
+    }
+  ],
+  "cash_flows": [
+    {
+      "case": "flat_control",
+      "balances": [
+        {
+          "venue_a": 1000,
+          "in_transit": 0,
+          "venue_b": 0
+        },
+        {
+          "venue_a": 1000,
+          "in_transit": 0,
+          "venue_b": 0
+        },
+        {
+          "venue_a": 1000,
+          "in_transit": 0,
+          "venue_b": 0
+        }
+      ],
+      "nav_change_pct": 0.0,
+      "investment_return_pct": 0.0,
+      "expected_pct": 0.0,
+      "matches": true
+    },
+    {
+      "case": "external_deposit",
+      "balances": [
+        {
+          "venue_a": 1000,
+          "in_transit": 0,
+          "venue_b": 0
+        },
+        {
+          "venue_a": 1100,
+          "in_transit": 0,
+          "venue_b": 0
+        },
+        {
+          "venue_a": 1100,
+          "in_transit": 0,
+          "venue_b": 0
+        }
+      ],
+      "nav_change_pct": 10.0,
+      "investment_return_pct": 0.0,
+      "expected_pct": 0.0,
+      "matches": true
+    },
+    {
+      "case": "internal_transfer",
+      "balances": [
+        {
+          "venue_a": 1000,
+          "in_transit": 0,
+          "venue_b": 0
+        },
+        {
+          "venue_a": 799,
+          "in_transit": 200,
+          "venue_b": 0
+        },
+        {
+          "venue_a": 799,
+          "in_transit": 0,
+          "venue_b": 200
+        }
+      ],
+      "nav_change_pct": -0.1,
+      "investment_return_pct": -0.1,
+      "expected_pct": -0.1,
+      "matches": true
+    }
+  ],
+  "recovery_prototype": [
+    {
+      "case": "uninterrupted",
+      "slot_only_effects": 2,
+      "resumed_effects": 2,
+      "expected_effects": 2,
+      "outcomes": [
+        "applied",
+        "applied"
+      ],
+      "ending_cash": 698,
+      "matches": true
+    },
+    {
+      "case": "after_decision",
+      "slot_only_effects": 0,
+      "resumed_effects": 2,
+      "expected_effects": 2,
+      "outcomes": [
+        "applied",
+        "applied"
+      ],
+      "ending_cash": 698,
+      "matches": true
+    },
+    {
+      "case": "after_first_effect",
+      "slot_only_effects": 1,
+      "resumed_effects": 2,
+      "expected_effects": 2,
+      "outcomes": [
+        "applied",
+        "applied"
+      ],
+      "ending_cash": 698,
+      "matches": true
+    },
+    {
+      "case": "after_second_effect_before_reply",
+      "slot_only_effects": 2,
+      "resumed_effects": 2,
+      "expected_effects": 2,
+      "outcomes": [
+        "applied",
+        "applied"
+      ],
+      "ending_cash": 698,
+      "matches": true
+    },
+    {
+      "case": "second_intent_expired",
+      "slot_only_effects": 1,
+      "resumed_effects": 1,
+      "expected_effects": 1,
+      "outcomes": [
+        "applied",
+        "expired"
+      ],
+      "ending_cash": 899,
+      "matches": true
+    }
+  ]
+}

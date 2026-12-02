@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradingGYM - Interactive Codebase Guide</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e171c; --panel: #152227; --panel-2: #1a2b30; --ink: #edf4ef;
+  --muted: #a8bbb7; --line: #33464b; --accent: #b1e1a9; --accent-ink: #102015;
+  --accent-soft: #213b32; --warn: #f4bf88; --warn-bg: #3a2c25; --grid: #294147;
+  --radius: 16px;
+  font-family: "Inter", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5ef; --panel: #fffcf3; --panel-2: #e8eee6; --ink: #14251f;
+  --muted: #4a6259; --line: #bdcdc2; --accent: #245c3e; --accent-ink: #f5fff7;
+  --accent-soft: #deeede; --warn: #873e13; --warn-bg: #f9e9d8; --grid: #d3ded5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; }
+button, select { font: inherit; }
+button, summary, select { cursor: pointer; }
+a { color: var(--accent); text-underline-offset: .22em; }
+button, a, select, summary, input, [tabindex] { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; z-index: 20; top: 8px; left: 8px; padding: 8px 14px; background: var(--panel); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+[hidden] { display: none !important; }
+nav { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--bg); }
+.nav-inner { max-width: 1280px; margin: auto; padding: 10px clamp(16px, 3vw, 40px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; }
+.logo, .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 1.02rem; font-weight: 750; letter-spacing: -.03em; white-space: nowrap; }
+.logo svg, .brand svg { width: 25px; height: 25px; color: var(--accent); }
+.tabs, .nav-controls, .actions, .tag-row { display: flex; align-items: center; gap: 7px; }
+.tabs { justify-content: center; }
+.tabs button, .ctrl-btn, .btn {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  border-radius: 9px; padding: 8px 11px; font-size: .88rem; font-weight: 620; white-space: nowrap;
+}
+.tabs button:hover, .ctrl-btn:hover, .btn:hover { color: var(--ink); background: var(--panel-2); }
+.tabs button[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+.ctrl-btn, .btn { border-color: var(--line); color: var(--ink); min-height: 40px; }
+.ctrl-btn { min-width: 42px; }
+.state-icon { width: 17px; height: 17px; vertical-align: middle; }
+[data-theme="dark"] #sun-icon, [data-theme="light"] #moon-icon { display: none; }
+main { width: min(100% - clamp(32px, 7vw, 88px), 1180px); margin: 0 auto; padding: clamp(26px, 5vw, 62px) 0 52px; min-height: 72vh; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.6rem, 5.3vw, 4.65rem); line-height: 1; letter-spacing: -.065em; font-weight: 740; max-width: 11ch; }
+h2, h1.section-title { font-size: clamp(1.75rem, 3.2vw, 2.85rem); line-height: 1.1; letter-spacing: -.047em; max-width: none; }
+h3, h2.card-title { line-height: 1.25; letter-spacing: -.02em; font-size: 1.18rem; }
+p { color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(22px, 5vw, 70px); align-items: center; }
+.hero .subtitle, .view-intro { margin-top: 16px; max-width: 54ch; font-size: 1.03rem; }
+.hero .subtitle { max-width: 45ch; }
+.actions { flex-wrap: wrap; margin-top: 24px; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { opacity: .9; }
+.btn[disabled] { opacity: .55; cursor: default; }
+.hero-graphic { display: block; width: 100%; padding: 16px 18px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin: 0; }
+.hero-graphic svg { display: block; width: 100%; height: auto; }
+.hero-graphic figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
+.hero-graphic .graphic-title { color: var(--ink); font-weight: 650; }
+svg text { fill: var(--ink); font-family: inherit; }
+svg .muted-label { fill: var(--muted); }
+.stats { margin-top: clamp(24px, 4vw, 42px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.stat, .card, .lab-card, .step-details, .schema-card, .story-step {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.stat { padding: clamp(13px, 2vw, 21px); display: grid; gap: 3px; }
+.stat strong { font-size: clamp(1.45rem, 3.2vw, 2.1rem); color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; letter-spacing: -.04em; }
+.stat span { color: var(--muted); font-size: .88rem; }
+.journey { margin-top: 48px; }
+.story-timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; align-items: start; }
+.story-step summary { padding: 14px 17px; font-size: 1.02rem; font-weight: 650; }
+.story-step summary::marker { color: var(--accent); }
+.story-step p { padding: 0 17px 15px; }
+.view-head { margin-bottom: 23px; }
+.arch-container { display: grid; gap: 12px; }
+.arch-diagram { position: relative; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.arch-diagram svg { width: 100%; display: block; min-width: 650px; height: auto; }
+.node-bg { fill: var(--panel-2); stroke: var(--line); stroke-width: 1.4; }
+.arch-node[aria-pressed="true"] .node-bg, .flow-step[aria-pressed="true"] .node-bg, .arch-node:hover .node-bg, .flow-step:hover .node-bg { stroke: var(--accent); fill: var(--accent-soft); }
+.arch-node:focus-visible, .flow-step:focus-visible { outline: none; }
+.arch-node:focus-visible .node-bg, .flow-step:focus-visible .node-bg { stroke: var(--accent); stroke-width: 3; }
+.arch-node, .flow-step { cursor: pointer; }
+.arc-label { font-size: 14px; font-weight: 700; }
+.arc-sub { font-size: 11px; }
+.edge { fill: none; stroke: var(--muted); stroke-width: 1.35; stroke-dasharray: 6 6; animation: move-dash 5s linear infinite; }
+.filtered .edge { display: none; }
+@keyframes move-dash { to { stroke-dashoffset: -60; } }
+.inline-detail { background: var(--panel); padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); position: relative; animation: panel-in .18s ease-out; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+.close-btn { position: absolute; top: 11px; right: 12px; }
+.inline-detail p { margin-top: 8px; max-width: 70ch; }
+.inline-detail h2 { padding-right: 40px; }
+.tag-row { flex-wrap: wrap; }
+.tag { display: inline-flex; padding: 4px 9px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: .81rem; font-weight: 650; }
+.search-bar, .form-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.search-bar { margin-bottom: 10px; }
+.search-bar input, select {
+  color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+  min-height: 40px; padding: 6px 11px;
+}
+.search-bar input { flex: 1; min-width: 150px; }
+.search-bar input::placeholder { color: var(--muted); }
+.search-count, .small-note, .arch-legend { font-size: .86rem; color: var(--muted); }
+.card-grid, .howto-grid, .quality-grid, #schema-tables, .lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card, .lab-card, .schema-card { padding: clamp(13px, 2vw, 20px); }
+.card p, .lab-card p, .schema-card p { margin-top: 8px; }
+.card a, .lab-card a { display: inline-block; margin-top: 10px; }
+.card pre { background: var(--bg); padding: 12px; margin: 12px 0 0; border-radius: 9px; white-space: pre-wrap; overflow-wrap: anywhere; }
+code, .version { font-family: "SFMono-Regular", Consolas, monospace; }
+code { font-size: .87em; }
+.step-details { margin-top: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.step-details h2 { margin-bottom: 4px; }
+.step-details .actions { margin: 0; }
+.flow-status { color: var(--accent); font-size: .85rem; font-weight: 650; margin-bottom: 4px; }
+.quality-grid { margin-top: 12px; }
+.quality-section .stats { margin-top: 12px; }
+.quality-section + .quality-section { margin-top: 24px; }
+.callout { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; }
+.lab-wide { grid-column: 1 / -1; }
+.lab-card label { display: grid; gap: 5px; font-size: .9rem; color: var(--muted); }
+.lab-card .form-row { margin-top: 16px; gap: 12px; }
+.paired-results, .balance-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+.balance-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reading { display: grid; align-content: start; padding: 10px 12px; min-width: 0; border-radius: 10px; background: var(--panel-2); color: var(--muted); font-size: .86rem; }
+.reading strong { display: block; color: var(--ink); font-size: clamp(1.12rem, 2.6vw, 1.75rem); font-variant-numeric: tabular-nums; }
+.reading.expected strong { color: var(--accent); }
+.reading.warn strong { color: var(--warn); }
+.table-scroller { overflow: auto; margin: 11px -3px 0; padding: 0 3px; }
+table { border-collapse: collapse; width: 100%; font-size: .91rem; }
+th, td { padding: 10px 9px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); }
+.case-diagram { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 14px; }
+.case-diagram > div { background: var(--panel-2); border-radius: 10px; min-width: 0; padding: 9px 10px; }
+.case-diagram strong { color: var(--accent); font-size: 1.12rem; display: block; }
+.schema-card code { display: inline-block; overflow-wrap: anywhere; }
+.schema-card ul { margin: 9px 0 0; padding-left: 20px; color: var(--muted); }
+.transfer-demo { margin-top: 12px; }
+.transfer-demo .actions { margin-top: 12px; }
+footer { border-top: 1px solid var(--line); }
+.footer-inner { margin: auto; padding: 20px clamp(16px, 4vw, 42px); max-width: 1264px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.footer-inner p { flex: 1; font-size: .89rem; min-width: 180px; }
+.footer-inner a { font-size: .89rem; font-weight: 630; }
+@media (max-width: 980px) {
+  .nav-inner { grid-template-columns: 1fr auto; gap: 7px; }
+  .tabs { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; }
+  .nav-controls { justify-content: flex-end; }
+  .tabs button { padding: 6px 9px; }
+}
+@media (max-width: 660px) {
+  main { padding-top: 26px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-graphic { max-width: 530px; }
+  .hero-and-story h1 { max-width: 13ch; }
+  .story-timeline, .card-grid, .howto-grid, .quality-grid, #schema-tables, .lab-grid { grid-template-columns: 1fr; }
+  .step-details { align-items: start; flex-direction: column; }
+  .journey { margin-top: 32px; }
+  .stat { border-radius: 12px; }
+}
+@media (max-width: 415px) {
+  .tabs { gap: 2px; }
+  .tabs button { padding: 5px 7px; font-size: .78rem; }
+  .stats { gap: 6px; }
+  .stat { padding: 10px; }
+  .stat span { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+
+
+
+<a class="skip" href="#main"><span>Skip to content</span></a><nav>
+<div class="nav-inner">
+<div class="logo">
+<svg aria-hidden="true" viewBox="0 0 26 26" fill="none">
+<rect x="1" y="1" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.5"/>
+<path d="M5 17 L10 12 L14 15 L21 8 M17 8 H21 V12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>TradingGYM</div>
+<div class="tabs" role="tablist" aria-label="Guide sections"><button id="nav-story" type="button" role="tab" data-tab="story" aria-controls="tab-story" aria-selected="true" tabindex="0"><span>Story</span></button><button id="nav-architecture" type="button" role="tab" data-tab="architecture" aria-controls="tab-architecture" aria-selected="false" tabindex="-1"><span>Architecture</span></button><button id="nav-howto" type="button" role="tab" data-tab="howto" aria-controls="tab-howto" aria-selected="false" tabindex="-1"><span>How to use</span></button><button id="nav-dataflow" type="button" role="tab" data-tab="dataflow" aria-controls="tab-dataflow" aria-selected="false" tabindex="-1"><span>Data flow</span></button><button id="nav-quality" type="button" role="tab" data-tab="quality" aria-controls="tab-quality" aria-selected="false" tabindex="-1"><span>Quality</span></button><button id="nav-features" type="button" role="tab" data-tab="features" aria-controls="tab-features" aria-selected="false" tabindex="-1"><span>Replay lab</span></button><button id="nav-database" type="button" role="tab" data-tab="database" aria-controls="tab-database" aria-selected="false" tabindex="-1"><span>Database</span></button>
+</div>
+<div class="nav-controls"><button type="button" id="theme-btn" class="ctrl-btn" aria-pressed="false" aria-label="Light theme">
+<svg id="moon-icon" class="state-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+<path d="M20 15.6A8.7 8.7 0 0 1 8.4 4 8.7 8.7 0 1 0 20 15.6Z" stroke="currentColor" stroke-width="1.7"/>
+</svg>
+<svg id="sun-icon" class="state-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+<path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.7"/>
+</svg></button>
+</div>
+</div></nav>
+
+<main id="main" tabindex="-1">
+<!-- ========== TAB 1: STORY MODE ========== -->
+<section id="tab-story" role="tabpanel" aria-labelledby="nav-story">
+<div class="hero">
+<div class="hero-and-story">
+<h1 tabindex="-1"><span>Follow a trade through TradingGYM</span>
+</h1>
+<p class="subtitle"><span>See what the app knew, how it simulated a fill, and how the result reached the account statement.</span>
+</p>
+<div class="actions"><button type="button" class="btn primary" id="open-architecture"><span>See the system</span> →</button><button type="button" class="btn" id="open-lab"><span>Open the replay lab</span></button>
+</div>
+</div>
+<figure class="hero-graphic">
+  <svg viewBox="0 0 440 224" role="img" aria-labelledby="sample-title sample-desc">
+    <title>Synthetic price path around one trade</title>
+    <desc>The price rises before entry and falls during the holding period.</desc>
+    <defs><linearGradient id="held-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#80b28c" stop-opacity=".25"/><stop offset="1" stop-color="#80b28c" stop-opacity="0"/></linearGradient></defs>
+    <rect x="221" y="36" width="182" height="143" fill="var(--accent-soft)" rx="8"/>
+    <path d="M39 64H402 M39 119H402 M39 179H402" stroke="var(--grid)" fill="none"/>
+    <path d="M222 68L390 150V179H222Z" fill="url(#held-area)"/>
+    <path d="M48 143L222 68" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+    <path d="M222 68L390 150" stroke="var(--accent)" stroke-width="3" fill="none"/>
+    <path d="M222 68V179 M390 150V179" stroke="var(--muted)" stroke-dasharray="3 5"/>
+    <circle cx="48" cy="143" r="4" fill="var(--muted)"/><circle cx="222" cy="68" r="5" fill="var(--accent)"/><circle cx="390" cy="150" r="5" fill="var(--accent)"/>
+    <text x="114" y="91" class="muted-label" font-size="16">+10%</text>
+<text x="293" y="106" font-size="16" font-weight="680">−10%</text>
+    <text x="48" y="207" class="muted-label" font-size="13" text-anchor="middle"><tspan>Before</tspan>
+</text>
+    <text x="222" y="207" font-size="13" text-anchor="middle"><tspan>Entry</tspan>
+</text>
+    <text x="390" y="207" font-size="13" text-anchor="middle"><tspan>Exit</tspan>
+</text>
+  </svg>
+  <figcaption><span>One synthetic trade from the replay lab. The solid line is the period the trade was held.</span></figcaption>
+</figure>
+</div>
+<div class="stats">
+<div class="stat"><strong>29</strong><span>Synthetic scenarios</span>
+</div>
+<div class="stat"><strong>6/9</strong><span>Return-timing mismatches</span>
+</div>
+<div class="stat"><strong>3</strong><span>Incorrect checkpoint passes</span>
+</div>
+</div>
+<div class="journey">
+<h2><span>From quote to statement</span>
+</h2>
+<div class="story-timeline" id="story-timeline">
+<details class="story-step">
+<summary><span>Observe a market</span>
+</summary>
+<p><span>A venue sends a quote or a trade. Save when it happened and when it was received.</span>
+</p>
+</details>
+<details class="story-step">
+<summary><span>Keep each revision</span>
+</summary>
+<p><span>The market archive keeps successive versions of a price bar. An earlier replay can recover the version available at that time.</span>
+</p>
+</details>
+<details class="story-step">
+<summary><span>Choose with available facts</span>
+</summary>
+<p><span>A decision frame identifies the eligible observations, proposal and validity period.</span>
+</p>
+</details>
+<details class="story-step">
+<summary><span>Simulate an order</span>
+</summary>
+<p><span>The depth replay can wait for an order to arrive, then match it against the quantities visible at that time.</span>
+</p>
+</details>
+<details class="story-step">
+<summary><span>Record the effects</span>
+</summary>
+<p><span>The workflow and financial store keep committed instructions and changes to cash, position or fees.</span>
+</p>
+</details>
+<details class="story-step">
+<summary><span>Explain the result</span>
+</summary>
+<p><span>A statement can show how value changed, what came from deposits, and where a price or cost is missing.</span>
+</p>
+</details>
+<details class="story-step">
+<summary><span>Review the evidence</span>
+</summary>
+<p><span>Validation checks the declared window, comparison and cost assumptions. Native custody has its own admission checks.</span>
+</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ========== TAB 2: ARCHITECTURE ========== -->
+<section id="tab-architecture" role="tabpanel" aria-labelledby="nav-architecture" hidden>
+<header class="view-head">
+<h1 class="section-title" tabindex="-1"><span>System architecture</span>
+</h1>
+<p class="view-intro"><span>Select a component to see what it owns and where to find it in the source.</span>
+</p>
+</header>
+<div class="search-bar"><input id="arch-search" type="search" aria-label="Find a component" placeholder="Find a component"><button type="button" class="btn" id="reset-search"><span>Reset</span></button>
+</div>
+<div class="arch-container">
+<div id="arch-svg-container" class="arch-diagram">
+<svg viewBox="0 0 960 260" role="group" aria-label="Interactive component diagram"><defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path fill="var(--muted)" d="M0 0L10 5L0 10Z"/></marker></defs>
+<path class="edge" d="M231 80H255" marker-end="url(#arch-arrow)"/>
+<path class="edge" d="M464 80H488" marker-end="url(#arch-arrow)"/>
+<path class="edge" d="M697 80H721" marker-end="url(#arch-arrow)"/>
+<path class="edge" d="M828 114V160" marker-end="url(#arch-arrow)"/>
+<path class="edge" d="M725 201H703" marker-end="url(#arch-arrow)"/>
+<g class="arch-node" transform="translate(27,44)" data-component="venues" role="button" tabindex="0" aria-pressed="false" aria-label="Venue feeds">
+<rect class="node-bg" width="204" height="70" rx="12"/>
+<text class="arc-label" x="102.0" y="29" text-anchor="middle"><tspan>Venue feeds</tspan>
+</text>
+<text class="arc-sub muted-label" x="102.0" y="49" text-anchor="middle"><tspan>Wallex · Nobitex</tspan>
+</text>
+</g>
+<g class="arch-node" transform="translate(260,44)" data-component="market" role="button" tabindex="0" aria-pressed="false" aria-label="Market archive">
+<rect class="node-bg" width="204" height="70" rx="12"/>
+<text class="arc-label" x="102.0" y="29" text-anchor="middle"><tspan>Market archive</tspan>
+</text>
+<text class="arc-sub muted-label" x="102.0" y="49" text-anchor="middle"><tspan>SQLite · MarketDB</tspan>
+</text>
+</g>
+<g class="arch-node" transform="translate(493,44)" data-component="decision" role="button" tabindex="0" aria-pressed="false" aria-label="Decision frame">
+<rect class="node-bg" width="204" height="70" rx="12"/>
+<text class="arc-label" x="102.0" y="29" text-anchor="middle"><tspan>Decision frame</tspan>
+</text>
+<text class="arc-sub muted-label" x="102.0" y="49" text-anchor="middle"><tspan>Forecast · receipt</tspan>
+</text>
+</g>
+<g class="arch-node" transform="translate(726,44)" data-component="paper" role="button" tabindex="0" aria-pressed="false" aria-label="Paper replay">
+<rect class="node-bg" width="204" height="70" rx="12"/>
+<text class="arc-label" x="102.0" y="29" text-anchor="middle"><tspan>Paper replay</tspan>
+</text>
+<text class="arc-sub muted-label" x="102.0" y="49" text-anchor="middle"><tspan>Depth · arrival time</tspan>
+</text>
+</g>
+<g class="arch-node" transform="translate(726,166)" data-component="journal" role="button" tabindex="0" aria-pressed="false" aria-label="Financial journal">
+<rect class="node-bg" width="204" height="70" rx="12"/>
+<text class="arc-label" x="102.0" y="29" text-anchor="middle"><tspan>Financial journal</tspan>
+</text>
+<text class="arc-sub muted-label" x="102.0" y="49" text-anchor="middle"><tspan>FinancialStore · OMS</tspan>
+</text>
+</g>
+<g class="arch-node" transform="translate(493,166)" data-component="desk" role="button" tabindex="0" aria-pressed="false" aria-label="Operator desk">
+<rect class="node-bg" width="204" height="70" rx="12"/>
+<text class="arc-label" x="102.0" y="29" text-anchor="middle"><tspan>Operator desk</tspan>
+</text>
+<text class="arc-sub muted-label" x="102.0" y="49" text-anchor="middle"><tspan>gymctl · aiohttp · UI</tspan>
+</text>
+</g>
+<g class="arch-node" transform="translate(27,166)" data-component="custody" role="button" tabindex="0" aria-pressed="false" aria-label="Native custody">
+<rect class="node-bg" width="204" height="70" rx="12"/>
+<text class="arc-label" x="102.0" y="29" text-anchor="middle"><tspan>Native custody</tspan>
+</text>
+<text class="arc-sub muted-label" x="102.0" y="49" text-anchor="middle"><tspan>Rust · separate admission</tspan>
+</text>
+</g>
+</svg>
+</div>
+<p class="search-count" id="search-count" role="status">
+</p>
+<div class="inline-detail" id="inline-detail" hidden><button type="button" class="ctrl-btn close-btn" id="close-component" aria-label="Close component">×</button>
+<h2 class="card-title" id="component-title">
+</h2>
+<p id="component-description">
+</p>
+<p><a id="component-source"><span>Open source</span></a>
+</p>
+</div>
+<p class="arch-legend"><span>Arrows follow the paper workflow. Native custody is shown as a separate runtime.</span>
+</p>
+</div>
+</section>
+
+<!-- ========== TAB 3: HOW TO USE ========== -->
+<section id="tab-howto" role="tabpanel" aria-labelledby="nav-howto" hidden>
+<header class="view-head">
+<h1 class="section-title" tabindex="-1"><span>Run the study or the demo</span>
+</h1>
+<p class="view-intro"><span>Open the evidence here or reproduce it in the Windows checkout.</span>
+</p>
+</header>
+<div class="howto-grid">
+<article class="card">
+<h2 class="card-title"><span>Read the implementation plan</span>
+</h2>
+<p><span>See the audit, dependencies and the acceptance checks added after the fixture run.</span>
+</p><a href="docs/architecture/2026-12-02-comprehensive-review.md"><span>Open the unified plan</span></a>
+</article>
+<article class="card">
+<h2 class="card-title"><span>Reproduce the 29 cases</span>
+</h2>
+<p><span>From the repository root, use the project&#x27;s Windows virtual environment. The study generates temporary inputs and writes the result JSON.</span>
+</p><a href="evidence/studies/paper-pilot-validation/protocol.md"><span>Open the protocol</span></a><pre><code>gym-core/.venv/Scripts/python.exe evidence/studies/paper-pilot-validation/run_fixtures.py</code></pre>
+</article>
+<article class="card">
+<h2 class="card-title"><span>Open the synthetic desk</span>
+</h2>
+<p><span>Run from gym-core. The demo uses a separate data directory for its synthetic feed.</span>
+</p><a href="gym-core/README.md"><span>Open the core guide</span></a><pre><code>uv run --no-sync gymctl --data ../tmp/visual-guide-demo run --demo</code></pre>
+</article>
+<article class="card">
+<h2 class="card-title"><span>Inspect the raw results</span>
+</h2>
+<p><span>Each case records the reference values and the values returned by the evaluator or prototype.</span>
+</p><a href="evidence/studies/paper-pilot-validation/results.json"><span>Open result JSON</span></a>
+</article>
+</div>
+</section>
+
+<!-- ========== TAB 4: DATA FLOW ========== -->
+<section id="tab-dataflow" role="tabpanel" aria-labelledby="nav-dataflow" hidden>
+<header class="view-head">
+<h1 class="section-title" tabindex="-1"><span>Data flow and clocks</span>
+</h1>
+<p class="view-intro"><span>Step through the information a paper order can use at each point.</span>
+</p>
+</header>
+<div class="arch-diagram" id="dataflow-svg-container">
+<svg viewBox="0 0 960 142" role="group" aria-label="Interactive data flow"><defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path fill="var(--muted)" d="M0 0L10 5L0 10Z"/></marker></defs>
+<path class="edge" d="M134 70H151" marker-end="url(#flow-arrow)"/>
+<path class="edge" d="M270 70H287" marker-end="url(#flow-arrow)"/>
+<path class="edge" d="M406 70H423" marker-end="url(#flow-arrow)"/>
+<path class="edge" d="M542 70H559" marker-end="url(#flow-arrow)"/>
+<path class="edge" d="M678 70H695" marker-end="url(#flow-arrow)"/>
+<path class="edge" d="M814 70H831" marker-end="url(#flow-arrow)"/>
+<g class="flow-step" transform="translate(18,34)" data-flow="0" role="button" tabindex="0" aria-pressed="false" aria-label="Event">
+<rect class="node-bg" width="116" height="72" rx="12"/>
+<text class="arc-label" x="58.0" y="29" text-anchor="middle"><tspan>Event</tspan>
+</text>
+<text class="arc-sub muted-label" x="58.0" y="49" text-anchor="middle"><tspan>Venue time</tspan>
+</text>
+</g>
+<g class="flow-step" transform="translate(154,34)" data-flow="1" role="button" tabindex="0" aria-pressed="false" aria-label="Receipt">
+<rect class="node-bg" width="116" height="72" rx="12"/>
+<text class="arc-label" x="58.0" y="29" text-anchor="middle"><tspan>Receipt</tspan>
+</text>
+<text class="arc-sub muted-label" x="58.0" y="49" text-anchor="middle"><tspan>Arrival time</tspan>
+</text>
+</g>
+<g class="flow-step" transform="translate(290,34)" data-flow="2" role="button" tabindex="0" aria-pressed="false" aria-label="Snapshot">
+<rect class="node-bg" width="116" height="72" rx="12"/>
+<text class="arc-label" x="58.0" y="29" text-anchor="middle"><tspan>Snapshot</tspan>
+</text>
+<text class="arc-sub muted-label" x="58.0" y="49" text-anchor="middle"><tspan>Decision cutoff</tspan>
+</text>
+</g>
+<g class="flow-step" transform="translate(426,34)" data-flow="3" role="button" tabindex="0" aria-pressed="false" aria-label="Intent">
+<rect class="node-bg" width="116" height="72" rx="12"/>
+<text class="arc-label" x="58.0" y="29" text-anchor="middle"><tspan>Intent</tspan>
+</text>
+<text class="arc-sub muted-label" x="58.0" y="49" text-anchor="middle"><tspan>Decision time</tspan>
+</text>
+</g>
+<g class="flow-step" transform="translate(562,34)" data-flow="4" role="button" tabindex="0" aria-pressed="false" aria-label="Fill">
+<rect class="node-bg" width="116" height="72" rx="12"/>
+<text class="arc-label" x="58.0" y="29" text-anchor="middle"><tspan>Fill</tspan>
+</text>
+<text class="arc-sub muted-label" x="58.0" y="49" text-anchor="middle"><tspan>Order arrival</tspan>
+</text>
+</g>
+<g class="flow-step" transform="translate(698,34)" data-flow="5" role="button" tabindex="0" aria-pressed="false" aria-label="Journal">
+<rect class="node-bg" width="116" height="72" rx="12"/>
+<text class="arc-label" x="58.0" y="29" text-anchor="middle"><tspan>Journal</tspan>
+</text>
+<text class="arc-sub muted-label" x="58.0" y="49" text-anchor="middle"><tspan>Commit time</tspan>
+</text>
+</g>
+<g class="flow-step" transform="translate(834,34)" data-flow="6" role="button" tabindex="0" aria-pressed="false" aria-label="Statement">
+<rect class="node-bg" width="116" height="72" rx="12"/>
+<text class="arc-label" x="58.0" y="29" text-anchor="middle"><tspan>Statement</tspan>
+</text>
+<text class="arc-sub muted-label" x="58.0" y="49" text-anchor="middle"><tspan>Valuation time</tspan>
+</text>
+</g>
+</svg>
+</div>
+<div class="step-details">
+<div aria-live="polite">
+<div class="flow-status" id="flow-status">
+</div>
+<h2 class="card-title" id="flow-name">
+</h2>
+<p id="flow-description">
+</p>
+</div>
+<div class="actions"><button type="button" class="btn" id="flow-prev"><span>Back</span></button><button type="button" class="btn primary" id="flow-next"><span>Next</span></button>
+</div>
+</div>
+</section>
+
+<!-- ========== TAB 5: QUALITY & SECURITY ========== -->
+<section id="tab-quality" role="tabpanel" aria-labelledby="nav-quality" hidden>
+<header class="view-head">
+<h1 class="section-title" tabindex="-1"><span>Evidence and safeguards</span>
+</h1>
+<p class="view-intro"><span>The study used deterministic fixtures on a pinned revision. These counts describe the checks run for this guide.</span>
+</p>
+</header>
+<div class="quality-section">
+<h2 class="card-title"><span>Verification</span>
+</h2>
+<div class="stats">
+<div class="stat"><strong>29</strong><span>Reproducible scenarios</span>
+</div>
+<div class="stat"><strong>3</strong><span>Targeted regressions passed</span>
+</div>
+<div class="stat"><strong>2</strong><span>Matching result runs</span>
+</div>
+</div>
+</div>
+<div class="quality-section">
+<h2 class="card-title"><span>Account and evidence boundaries</span>
+</h2>
+<div class="quality-grid">
+<article class="card">
+<h3 class="card-title"><span>Account-scoped writes</span>
+</h3>
+<p><span>The journal keys events by environment, venue and account. A repeated request can be recognized by its stable request identity.</span>
+</p><a href="gym-core/src/gym/adapters/persistence/store_contracts.py"><span>Open source</span></a>
+</article>
+<article class="card">
+<h3 class="card-title"><span>Native order admission</span>
+</h3>
+<p><span>The checkpoint governs entry to installed-host qualification. The owner and live admission steps have separate requirements.</span>
+</p><a href="docs/2027-02-08-checkpoint-protocol.md"><span>Open the checkpoint rules</span></a>
+</article>
+<article class="card">
+<h3 class="card-title"><span>Declared evaluation window</span>
+</h3>
+<p><span>The written rule fixes the evaluation dates. A fixture found that the evaluator currently includes extra days after the window.</span>
+</p><a href="evidence/studies/paper-pilot-validation/findings.md"><span>Open the findings</span></a>
+</article>
+<article class="card">
+<h3 class="card-title"><span>Recovery evidence</span>
+</h3>
+<p><span>The replay lab displays a small recovery prototype. The plan calls for a separate scheduler integration check.</span>
+</p><a href="docs/architecture/2026-12-02-comprehensive-review.md"><span>Open the unified plan</span></a>
+</article>
+</div>
+</div>
+<div class="quality-section tag-row"><span class="tag version">44a025f</span><span class="tag">SQLite</span><span class="tag">Python 3.11.9</span><span class="tag"><span>Synthetic data</span></span>
+</div>
+</section>
+
+<!-- ========== TAB 6: KEY FEATURES ========== -->
+<section id="tab-features" role="tabpanel" aria-labelledby="nav-features" hidden>
+<header class="view-head">
+<h1 class="section-title" tabindex="-1"><span>Replay lab</span>
+</h1>
+<p class="view-intro"><span>Change an input and compare the saved evaluator result with the result the fixture expects.</span>
+</p>
+</header>
+<div class="lab-grid">
+<article class="lab-card">
+<h2 class="card-title"><span>Candidate A · return timing</span>
+</h2>
+<p><span>Choose two price moves around a position. Both calculations include the same modeled cost.</span>
+</p>
+<div class="form-row"><label><span>Before entry</span><select id="entry-move"><option value="-10">−10%</option><option value="0">0%</option><option value="10">+10%</option></select></label><label><span>While invested</span><select id="hold-move"><option value="-10">−10%</option><option value="0">0%</option><option value="10">+10%</option></select></label>
+</div>
+<div class="paired-results" aria-live="polite">
+<div class="reading warn"><span>Daily series</span><strong id="return-observed">—</strong>
+</div>
+<div class="reading expected"><span>Return while held</span><strong id="return-expected">—</strong>
+</div>
+</div>
+<p class="small-note" id="return-difference">
+</p>
+</article>
+<article class="lab-card">
+<h2 class="card-title"><span>Candidate B · gate rules</span>
+</h2>
+<p><span>Compare the implemented decision with the written rule using test statistics and date ranges.</span>
+</p>
+<div class="form-row"><label><span>Scenario</span><select id="gate-case"></select></label>
+</div>
+<div class="paired-results" aria-live="polite">
+<div class="reading warn"><span>Evaluator</span><strong id="gate-observed">—</strong>
+</div>
+<div class="reading expected"><span>Written rule</span><strong id="gate-expected">—</strong>
+</div>
+</div>
+<p class="small-note" id="gate-details">
+</p>
+</article>
+<article class="lab-card">
+<h2 class="card-title"><span>Depth replay · executable size</span>
+</h2>
+<p><span>Each order arrives one second after submission. The displayed quantity is the actual simulated fill.</span>
+</p>
+<div class="form-row"><label><span>Order book</span><select id="depth-case"></select></label>
+</div>
+<div class="case-diagram" id="depth-values" aria-live="polite">
+</div>
+<p class="small-note" id="depth-note">
+</p>
+</article>
+<article class="lab-card">
+<h2 class="card-title"><span>Recovery · interrupted paper run</span>
+</h2>
+<p><span>This SQLite prototype reopens a saved decision and checks each order effect separately.</span>
+</p>
+<div class="form-row"><label><span>Interruption</span><select id="recovery-case"></select></label>
+</div>
+<div class="paired-results" aria-live="polite">
+<div class="reading warn"><span>Effects after slot-only retry</span><strong id="recovery-slot">—</strong>
+</div>
+<div class="reading expected"><span>Effects after receipt recovery</span><strong id="recovery-effects">—</strong>
+</div>
+</div>
+<p class="small-note" id="recovery-balance">
+</p>
+</article>
+<article class="lab-card lab-wide">
+<p class="callout"><span>All values are synthetic. For the balance and deposit examples, open the Database tab.</span>
+</p><a href="evidence/studies/paper-pilot-validation/findings.md"><span>Read the study findings</span></a>
+</article>
+</div>
+</section>
+
+<!-- ========== TAB 7: DATABASE ========== -->
+<section id="tab-database" role="tabpanel" aria-labelledby="nav-database" hidden>
+<header class="view-head">
+<h1 class="section-title" tabindex="-1"><span>Market data and financial records</span>
+</h1>
+<p class="view-intro"><span>Selected fields from the actual SQLite schemas. The example below uses the study&#x27;s synthetic balances.</span>
+</p>
+</header>
+<div id="schema-tables">
+<article class="schema-card">
+<h2 class="card-title"><code>candle_vintages</code>
+</h2>
+<p><span>Keeps individual candle revisions by receipt time.</span>
+</p>
+<ul>
+<li><code>instrument_id · resolution · t</code>
+</li>
+<li><code>fetched_at</code>
+</li>
+<li><code>o · h · l · c · v</code>
+</li>
+</ul>
+</article>
+<article class="schema-card">
+<h2 class="card-title"><code>ledger_transactions</code>
+</h2>
+<p><span>Identifies a committed journal event and its account scope.</span>
+</p>
+<ul>
+<li><code>seq</code>
+</li>
+<li><code>environment · venue_id · account_id</code>
+</li>
+<li><code>idempotency_key · ts_committed</code>
+</li>
+</ul>
+</article>
+<article class="schema-card">
+<h2 class="card-title"><code>ledger_postings</code>
+</h2>
+<p><span>Lists changes to an asset within a transaction.</span>
+</p>
+<ul>
+<li><code>tx_seq · idx</code>
+</li>
+<li><code>asset · account_class · sub_key</code>
+</li>
+<li><code>delta_quanta</code>
+</li>
+</ul>
+</article>
+<article class="schema-card">
+<h2 class="card-title"><code>ledger_balances</code>
+</h2>
+<p><span>Stores the current balance by venue, account, asset and balance class.</span>
+</p>
+<ul>
+<li><code>environment · venue_id · account_id</code>
+</li>
+<li><code>asset · account_class · sub_key</code>
+</li>
+<li><code>balance_quanta</code>
+</li>
+</ul>
+</article>
+</div>
+<article class="lab-card transfer-demo">
+<h2 class="card-title"><span>Follow the cash</span>
+</h2>
+<div class="form-row"><label><span>Scenario</span><select id="cash-case"></select></label>
+</div>
+<div class="balance-row" aria-live="polite">
+<div class="reading "><span>Venue A</span><strong id="balance-a">—</strong>
+</div>
+<div class="reading "><span>In transit</span><strong id="balance-transit">—</strong>
+</div>
+<div class="reading "><span>Venue B</span><strong id="balance-b">—</strong>
+</div>
+</div>
+<p id="cash-detail" aria-live="polite">
+</p>
+<div class="actions"><button type="button" class="btn primary" id="cash-next"><span>Next balance</span></button><button type="button" class="btn" id="cash-reset"><span>Restart example</span></button>
+</div>
+</article>
+</section>
+</main>
+
+
+
+<!-- Footer -->
+<footer>
+<div class="footer-inner">
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 26 26" fill="none">
+<rect x="1" y="1" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.5"/>
+<path d="M5 17 L10 12 L14 15 L21 8 M17 8 H21 V12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>TradingGYM</div>
+<p><span>Interactive source guide · December 3, 2026</span>
+</p><a href="evidence/studies/paper-pilot-validation/findings.md"><span>Open evidence</span></a>
+</div>
+</footer>
+
+<script type="application/json" id="guide-data">{
+  "components": {
+    "venues": [
+      "Venue feeds",
+      "Adapters read venue observations. Quotes and fills have separate meanings and can arrive at different times.",
+      "gym-core/src/gym/adapters/wallex.py",
+      "Wallex \u00b7 Nobitex"
+    ],
+    "market": [
+      "Market archive",
+      "MarketDB stores quotes and versioned candles. DataPortal can select the revision available at a cutoff.",
+      "gym-core/src/gym/services/data_portal.py",
+      "SQLite \u00b7 MarketDB"
+    ],
+    "decision": [
+      "Decision frame",
+      "A decision frame organizes model inputs, snapshots and proposals. The pilot plan binds the chosen observations to a durable decision.",
+      "gym-core/src/gym/domain/forecasts/decision_frame.py",
+      "Forecast \u00b7 receipt"
+    ],
+    "paper": [
+      "Paper replay",
+      "The depth simulator applies order clocks and consumes shared book quantity. Other replays can use different fill models.",
+      "gym-core/src/gym/domain/execution/depth_replay.py",
+      "Depth \u00b7 arrival time"
+    ],
+    "journal": [
+      "Financial journal",
+      "The order-management workflow uses financial receipts and a journal scoped by environment, venue and account.",
+      "gym-core/src/gym/adapters/persistence/financial_store.py",
+      "FinancialStore \u00b7 OMS"
+    ],
+    "desk": [
+      "Operator desk",
+      "The Python daemon exposes the local API and desk. The CLI runs research and paper workflows.",
+      "gym-core/src/gym/commands/daemon.py",
+      "gymctl \u00b7 aiohttp \u00b7 UI"
+    ],
+    "custody": [
+      "Native custody",
+      "The native executor workspace has its own order admission and installed-host qualification. This guide reviewed source behavior and synthetic results.",
+      "Cargo.toml",
+      "Rust \u00b7 separate admission"
+    ]
+  },
+  "flow": [
+    [
+      "Event",
+      "A venue stamps a quote or trade with its event time."
+    ],
+    [
+      "Receipt",
+      "The archive records when the observation was received. Later revisions have their own receipts."
+    ],
+    [
+      "Snapshot",
+      "Select observations received by the decision cutoff. Preserve the selected revision."
+    ],
+    [
+      "Intent",
+      "The decision proposes a side and quantity with a validity window."
+    ],
+    [
+      "Fill",
+      "The depth simulator consumes only eligible size visible at the modeled order arrival."
+    ],
+    [
+      "Journal",
+      "Record cash, position and fees under the correct environment, venue and account."
+    ],
+    [
+      "Statement",
+      "Value the holdings at the declared time and show capital flows separately from investment return."
+    ]
+  ],
+  "study": {
+    "study": "TradingGYM paper-pilot validation",
+    "application_baseline": "44a025f",
+    "protocol_commit": "e417202461f9a8a617a8b50a545048208580cd01",
+    "synthetic_data": true,
+    "source_sha256": {
+      "gym-core/scripts/instant_gate_check.py": "738471aa2269dd8d96d5af4b3c75abc254c973afbd1301608640ae5e4e288b47",
+      "gym-core/src/gym/domain/execution/depth_replay.py": "b64291008134089adca7ad5ca0536b27d68d534b1f14b57e48948181ca194150",
+      "gym-core/src/gym/domain/accounting/valuation.py": "d31978034151b3c19ee465b8d53622563ecc703d72092224e9888c5f90094a19"
+    },
+    "entry_exit": [
+      {
+        "before_entry_pct": -10,
+        "while_held_pct": -10,
+        "measured_pct": -10.3,
+        "expected_pct": -10.3,
+        "trade_net_pct": -10.3,
+        "matches": true
+      },
+      {
+        "before_entry_pct": -10,
+        "while_held_pct": 0,
+        "measured_pct": -10.3,
+        "expected_pct": -0.3,
+        "trade_net_pct": -0.3,
+        "matches": false
+      },
+      {
+        "before_entry_pct": -10,
+        "while_held_pct": 10,
+        "measured_pct": -10.3,
+        "expected_pct": 9.7,
+        "trade_net_pct": 9.7,
+        "matches": false
+      },
+      {
+        "before_entry_pct": 0,
+        "while_held_pct": -10,
+        "measured_pct": -0.3,
+        "expected_pct": -10.3,
+        "trade_net_pct": -10.3,
+        "matches": false
+      },
+      {
+        "before_entry_pct": 0,
+        "while_held_pct": 0,
+        "measured_pct": -0.3,
+        "expected_pct": -0.3,
+        "trade_net_pct": -0.3,
+        "matches": true
+      },
+      {
+        "before_entry_pct": 0,
+        "while_held_pct": 10,
+        "measured_pct": -0.3,
+        "expected_pct": 9.7,
+        "trade_net_pct": 9.7,
+        "matches": false
+      },
+      {
+        "before_entry_pct": 10,
+        "while_held_pct": -10,
+        "measured_pct": 9.7,
+        "expected_pct": -10.3,
+        "trade_net_pct": -10.3,
+        "matches": false
+      },
+      {
+        "before_entry_pct": 10,
+        "while_held_pct": 0,
+        "measured_pct": 9.7,
+        "expected_pct": -0.3,
+        "trade_net_pct": -0.3,
+        "matches": false
+      },
+      {
+        "before_entry_pct": 10,
+        "while_held_pct": 10,
+        "measured_pct": 9.7,
+        "expected_pct": 9.7,
+        "trade_net_pct": 9.7,
+        "matches": true
+      }
+    ],
+    "checkpoint": [
+      {
+        "case": "passing_control",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.01,
+        "pbo_fixture": 0.25,
+        "causality_fixture": true,
+        "observed_pass": true,
+        "expected_pass": true,
+        "observed_holdout_days": 365,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.018
+      },
+      {
+        "case": "placebo_boundary",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.05,
+        "pbo_fixture": 0.25,
+        "causality_fixture": true,
+        "observed_pass": true,
+        "expected_pass": false,
+        "observed_holdout_days": 365,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.018
+      },
+      {
+        "case": "placebo_fails",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.2,
+        "pbo_fixture": 0.25,
+        "causality_fixture": true,
+        "observed_pass": true,
+        "expected_pass": false,
+        "observed_holdout_days": 365,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.018
+      },
+      {
+        "case": "holdout_dsr_fails",
+        "held_out_dsr_fixture": 0.91,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.01,
+        "pbo_fixture": 0.25,
+        "causality_fixture": true,
+        "observed_pass": true,
+        "expected_pass": false,
+        "observed_holdout_days": 365,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.018
+      },
+      {
+        "case": "overfit_boundary",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.01,
+        "pbo_fixture": 0.5,
+        "causality_fixture": true,
+        "observed_pass": false,
+        "expected_pass": false,
+        "observed_holdout_days": 365,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.018
+      },
+      {
+        "case": "missing_pbo",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.01,
+        "pbo_fixture": null,
+        "causality_fixture": true,
+        "observed_pass": false,
+        "expected_pass": false,
+        "observed_holdout_days": 365,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.018
+      },
+      {
+        "case": "causality_fails",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.01,
+        "pbo_fixture": 0.25,
+        "causality_fixture": false,
+        "observed_pass": false,
+        "expected_pass": false,
+        "observed_holdout_days": 365,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.018
+      },
+      {
+        "case": "insufficient_held_out",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.01,
+        "pbo_fixture": 0.25,
+        "causality_fixture": true,
+        "observed_pass": false,
+        "expected_pass": false,
+        "observed_holdout_days": 2,
+        "expected_holdout_days": 2,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.0
+      },
+      {
+        "case": "rows_after_fixed_end",
+        "held_out_dsr_fixture": 0.96,
+        "full_dsr_fixture": 0.99,
+        "placebo_p_fixture": 0.01,
+        "pbo_fixture": 0.25,
+        "causality_fixture": true,
+        "observed_pass": true,
+        "expected_pass": true,
+        "observed_holdout_days": 367,
+        "expected_holdout_days": 365,
+        "first_selected_return": 0.012,
+        "last_selected_return": 0.03
+      }
+    ],
+    "depth": [
+      {
+        "case": "stable_book",
+        "filled_units": [
+          8
+        ],
+        "expected_units": [
+          8
+        ],
+        "matches": true
+      },
+      {
+        "case": "quote_moves_before_arrival",
+        "filled_units": [
+          0
+        ],
+        "expected_units": [
+          0
+        ],
+        "matches": true
+      },
+      {
+        "case": "two_orders_one_book",
+        "filled_units": [
+          8,
+          2
+        ],
+        "expected_units": [
+          8,
+          2
+        ],
+        "matches": true
+      }
+    ],
+    "cash_flows": [
+      {
+        "case": "flat_control",
+        "balances": [
+          {
+            "venue_a": 1000,
+            "in_transit": 0,
+            "venue_b": 0
+          },
+          {
+            "venue_a": 1000,
+            "in_transit": 0,
+            "venue_b": 0
+          },
+          {
+            "venue_a": 1000,
+            "in_transit": 0,
+            "venue_b": 0
+          }
+        ],
+        "nav_change_pct": 0.0,
+        "investment_return_pct": 0.0,
+        "expected_pct": 0.0,
+        "matches": true
+      },
+      {
+        "case": "external_deposit",
+        "balances": [
+          {
+            "venue_a": 1000,
+            "in_transit": 0,
+            "venue_b": 0
+          },
+          {
+            "venue_a": 1100,
+            "in_transit": 0,
+            "venue_b": 0
+          },
+          {
+            "venue_a": 1100,
+            "in_transit": 0,
+            "venue_b": 0
+          }
+        ],
+        "nav_change_pct": 10.0,
+        "investment_return_pct": 0.0,
+        "expected_pct": 0.0,
+        "matches": true
+      },
+      {
+        "case": "internal_transfer",
+        "balances": [
+          {
+            "venue_a": 1000,
+            "in_transit": 0,
+            "venue_b": 0
+          },
+          {
+            "venue_a": 799,
+            "in_transit": 200,
+            "venue_b": 0
+          },
+          {
+            "venue_a": 799,
+            "in_transit": 0,
+            "venue_b": 200
+          }
+        ],
+        "nav_change_pct": -0.1,
+        "investment_return_pct": -0.1,
+        "expected_pct": -0.1,
+        "matches": true
+      }
+    ],
+    "recovery_prototype": [
+      {
+        "case": "uninterrupted",
+        "slot_only_effects": 2,
+        "resumed_effects": 2,
+        "expected_effects": 2,
+        "outcomes": [
+          "applied",
+          "applied"
+        ],
+        "ending_cash": 698,
+        "matches": true
+      },
+      {
+        "case": "after_decision",
+        "slot_only_effects": 0,
+        "resumed_effects": 2,
+        "expected_effects": 2,
+        "outcomes": [
+          "applied",
+          "applied"
+        ],
+        "ending_cash": 698,
+        "matches": true
+      },
+      {
+        "case": "after_first_effect",
+        "slot_only_effects": 1,
+        "resumed_effects": 2,
+        "expected_effects": 2,
+        "outcomes": [
+          "applied",
+          "applied"
+        ],
+        "ending_cash": 698,
+        "matches": true
+      },
+      {
+        "case": "after_second_effect_before_reply",
+        "slot_only_effects": 2,
+        "resumed_effects": 2,
+        "expected_effects": 2,
+        "outcomes": [
+          "applied",
+          "applied"
+        ],
+        "ending_cash": 698,
+        "matches": true
+      },
+      {
+        "case": "second_intent_expired",
+        "slot_only_effects": 1,
+        "resumed_effects": 1,
+        "expected_effects": 1,
+        "outcomes": [
+          "applied",
+          "expired"
+        ],
+        "ending_cash": 899,
+        "matches": true
+      }
+    ]
+  }
+}</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('guide-data').textContent);
+const $ = id => document.getElementById(id);
+let selectedComponent = null;
+let flowIndex = 0;
+let cashStep = 0;
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const nodes = [...document.querySelectorAll('.arch-node')];
+const flowNodes = [...document.querySelectorAll('.flow-step')];
+const text = (id, value) => { $(id).textContent = value; };
+const signPercent = value => new Intl.NumberFormat('en', {
+  style: 'percent', signDisplay: 'exceptZero', minimumFractionDigits: 2, maximumFractionDigits: 2
+}).format(value / 100).replace('-', '−');
+const integer = value => new Intl.NumberFormat('en').format(value);
+
+function openTab(key, focus = false) {
+  for (const tab of tabs) {
+    const active = tab.dataset.tab === key;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    $(tab.getAttribute('aria-controls')).hidden = !active;
+  }
+  if (focus) {
+    $('tab-' + key).querySelector('h1,h2').focus({preventScroll: true});
+    window.scrollTo({top: 0});
+  }
+}
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => openTab(tab.dataset.tab));
+  tab.addEventListener('keydown', event => {
+    const index = tabs.indexOf(tab);
+    const nextIndex = {ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1}[event.key];
+    if (nextIndex === undefined) return;
+    event.preventDefault();
+    openTab(tabs[nextIndex].dataset.tab);
+    tabs[nextIndex].focus();
+  });
+}
+$('open-architecture').addEventListener('click', () => openTab('architecture', true));
+$('open-lab').addEventListener('click', () => openTab('features', true));
+
+$('theme-btn').addEventListener('click', () => {
+  const light = document.documentElement.dataset.theme !== 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  $('theme-btn').setAttribute('aria-pressed', String(light));
+});
+
+function activateSVG(node, handler) {
+  node.addEventListener('click', handler);
+  node.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handler();
+    }
+  });
+}
+
+function showComponent(id, restoreFocus = false) {
+  const previous = selectedComponent;
+  selectedComponent = id;
+  $('inline-detail').hidden = !id;
+  for (const node of nodes) {
+    node.setAttribute('aria-pressed', String(node.dataset.component === id));
+  }
+  if (id) {
+    const [name, description, path] = data.components[id];
+    text('component-title', name);
+    text('component-description', description);
+    $('component-source').href = path;
+  } else if (restoreFocus && previous) {
+    nodes.find(node => node.dataset.component === previous).focus();
+  }
+}
+
+for (const node of nodes) {
+  activateSVG(node, () => {
+    const id = node.dataset.component;
+    showComponent(selectedComponent === id ? null : id);
+  });
+}
+$('close-component').addEventListener('click', () => showComponent(null, true));
+$('tab-architecture').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && selectedComponent) showComponent(null, true);
+});
+
+function filterComponents() {
+  const query = $('arch-search').value.trim().toLowerCase();
+  let visible = 0;
+  for (const node of nodes) {
+    const id = node.dataset.component;
+    const matches = data.components[id].some(value => value.toLowerCase().includes(query));
+    node.style.display = matches ? '' : 'none';
+    if (matches) visible++;
+    else if (id === selectedComponent) showComponent(null);
+  }
+  $('arch-svg-container').classList.toggle('filtered', Boolean(query));
+  text('search-count', visible ? visible + ' of ' + nodes.length + ' components' : 'No matching components');
+}
+$('arch-search').addEventListener('input', filterComponents);
+$('reset-search').addEventListener('click', () => {
+  $('arch-search').value = '';
+  filterComponents();
+  $('arch-search').focus();
+});
+
+function drawFlow(index) {
+  flowIndex = index;
+  const [name, description] = data.flow[index];
+  text('flow-status', 'Step ' + (index + 1) + ' of ' + data.flow.length);
+  text('flow-name', name);
+  text('flow-description', description);
+  for (const node of flowNodes) {
+    node.setAttribute('aria-pressed', String(Number(node.dataset.flow) === index));
+  }
+  $('flow-prev').disabled = index === 0;
+  $('flow-next').disabled = index === data.flow.length - 1;
+}
+for (const node of flowNodes) activateSVG(node, () => drawFlow(Number(node.dataset.flow)));
+$('flow-prev').addEventListener('click', () => drawFlow(flowIndex - 1));
+$('flow-next').addEventListener('click', () => drawFlow(flowIndex + 1));
+
+const checkpointCases = {
+  passing_control: 'Passing control',
+  placebo_boundary: 'Placebo at cutoff',
+  placebo_fails: 'Placebo exceeds cutoff',
+  holdout_dsr_fails: 'Held-out statistic below target',
+  overfit_boundary: 'Overfitting probability at cutoff',
+  missing_pbo: 'Missing overfitting estimate',
+  causality_fails: 'Failed time-order check',
+  insufficient_held_out: 'Too few held-out days',
+  rows_after_fixed_end: 'Rows after the fixed end'
+};
+const depthCases = {
+  stable_book: 'Stable book',
+  quote_moves_before_arrival: 'Ask moves before arrival',
+  two_orders_one_book: 'Two orders share one book'
+};
+const depthNotes = {
+  stable_book: 'Eight units fill against ten available.',
+  quote_moves_before_arrival: 'The price exceeded the order limit by arrival.',
+  two_orders_one_book: 'The first uses eight units. The second can use the two remaining.'
+};
+const recoveryCases = {
+  uninterrupted: 'Uninterrupted run',
+  after_decision: 'Decision saved',
+  after_first_effect: 'First effect committed',
+  after_second_effect_before_reply: 'Both effects committed, reply lost',
+  second_intent_expired: 'Second intent expired'
+};
+const cashCases = {
+  flat_control: 'Flat control',
+  external_deposit: 'External deposit',
+  internal_transfer: 'Internal transfer'
+};
+
+function setupSelect(id, values, fallback) {
+  const input = $(id);
+  const selected = input.value || fallback;
+  input.replaceChildren(...Object.entries(values).map(([value, label]) => new Option(label, value)));
+  input.value = selected;
+}
+
+function drawEntry() {
+  const scenario = data.study.entry_exit.find(row =>
+    row.before_entry_pct === Number($('entry-move').value) && row.while_held_pct === Number($('hold-move').value));
+  text('return-observed', signPercent(scenario.measured_pct));
+  text('return-expected', signPercent(scenario.expected_pct));
+  const gap = Math.abs(scenario.measured_pct - scenario.expected_pct).toFixed(2);
+  text('return-difference', gap + ' percentage points apart');
+}
+
+function drawGate() {
+  const row = data.study.checkpoint.find(record => record.case === $('gate-case').value);
+  const verdict = flag => flag ? 'Pass' : 'Blocked';
+  text('gate-observed', verdict(row.observed_pass));
+  text('gate-expected', verdict(row.expected_pass));
+  const observed = row.observed_holdout_days;
+  const expected = row.expected_holdout_days;
+  let detail = 'Held-out adjusted Sharpe probability ' + row.held_out_dsr_fixture + ' · placebo p ' + row.placebo_p_fixture;
+  if (observed !== expected) {
+    detail = 'Selected ' + observed + ' days. The declared window contains ' + expected + '.';
+  } else if (row.case === 'insufficient_held_out') {
+    detail = 'Only ' + observed + ' held-out days are available.';
+  } else if (row.case === 'causality_fails') {
+    detail = 'The fixture supplied a failed time-order check.';
+  } else if (row.case === 'missing_pbo' || row.case === 'overfit_boundary') {
+    detail = row.pbo_fixture === null ? 'The overfitting estimate is missing.' :
+      'Overfitting probability ' + row.pbo_fixture.toFixed(2);
+  } else if (row.case === 'holdout_dsr_fails') {
+    detail = 'Adjusted Sharpe probability ' + row.held_out_dsr_fixture + ' held out and ' + row.full_dsr_fixture + ' full period.';
+  }
+  text('gate-details', detail);
+}
+
+function drawDepth() {
+  const row = data.study.depth.find(record => record.case === $('depth-case').value);
+  $('depth-values').replaceChildren(...row.filled_units.map((amount, index) => {
+    const block = document.createElement('div');
+    const label = document.createElement('span');
+    const quantity = document.createElement('strong');
+    label.textContent = 'Order ' + (index + 1);
+    quantity.textContent = amount + ' units';
+    block.append(label, quantity);
+    return block;
+  }));
+  text('depth-note', depthNotes[row.case]);
+}
+
+function drawRecovery() {
+  const row = data.study.recovery_prototype.find(record => record.case === $('recovery-case').value);
+  text('recovery-slot', row.slot_only_effects);
+  text('recovery-effects', row.resumed_effects);
+  const expired = row.outcomes.includes('expired');
+  text('recovery-balance', 'Ending cash ' + row.ending_cash + (expired ? ' · second intent expired' : ''));
+}
+
+function drawCash() {
+  const row = data.study.cash_flows.find(record => record.case === $('cash-case').value);
+  const mark = row.balances[cashStep];
+  text('balance-a', integer(mark.venue_a));
+  text('balance-transit', integer(mark.in_transit));
+  text('balance-b', integer(mark.venue_b));
+  $('cash-next').disabled = cashStep === row.balances.length - 1;
+  const total = integer(mark.venue_a + mark.in_transit + mark.venue_b);
+  const stages = row.case === 'internal_transfer'
+    ? ['Before transfer', 'Transfer in transit', 'Destination credited']
+    : ['Starting balance', 'After the event', 'Ending balance'];
+  const note = cashStep === row.balances.length - 1
+    ? ' · Investment return ' + signPercent(row.investment_return_pct)
+    : '';
+  text('cash-detail', stages[cashStep] + ' · Total value ' + total + note);
+}
+
+function drawScreens() {
+  setupSelect('gate-case', checkpointCases, 'placebo_fails');
+  setupSelect('depth-case', depthCases, 'two_orders_one_book');
+  setupSelect('recovery-case', recoveryCases, 'after_first_effect');
+  setupSelect('cash-case', cashCases, 'internal_transfer');
+  filterComponents();
+  showComponent(selectedComponent);
+  drawFlow(flowIndex);
+  drawEntry();
+  drawGate();
+  drawDepth();
+  drawRecovery();
+  drawCash();
+}
+
+for (const id of ['entry-move', 'hold-move']) $(id).addEventListener('change', drawEntry);
+$('gate-case').addEventListener('change', drawGate);
+$('depth-case').addEventListener('change', drawDepth);
+$('recovery-case').addEventListener('change', drawRecovery);
+$('cash-case').addEventListener('change', () => { cashStep = 0; drawCash(); });
+$('cash-next').addEventListener('click', () => { cashStep++; drawCash(); });
+$('cash-reset').addEventListener('click', () => { cashStep = 0; drawCash(); });
+$('entry-move').value = '10';
+$('hold-move').value = '-10';
+drawScreens();
+</script>
+</body>
+</html>
