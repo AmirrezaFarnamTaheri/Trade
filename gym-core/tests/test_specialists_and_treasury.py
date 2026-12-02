@@ -4,6 +4,8 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 
+import pytest
+
 from gym.adapters.persistence.financial_store import (
     FinancialStore,
     ProposalAdmissionCommand,
@@ -463,3 +465,162 @@ def test_forward_signal_universe_clusters_metals_and_path_pnl():
         for i in range(6)
     ]
     assert simulate_episode_path_pnl(bars, 0, 0.02, leg_cost=0.0) > 0.0
+
+
+@pytest.mark.parametrize("variant", tuple(MakerModelVariant))
+def test_maker_specialist_inventory_ladder_is_post_only_and_respects_cap(variant):
+    t0 = datetime(2026, 12, 1, tzinfo=UTC)
+    controller = MakerSpecialistController(MakerSpecialistConfig(variant=variant))
+    args = dict(
+        provenance=_prov(), venue_id="wallex", account_id="acct-1", rules=_rules(),
+        book=FeasibilityBook(((Decimal("99.5"), Decimal("10")),), ((Decimal("100.5"), Decimal("10")),), 0),
+        inventory_quanta=0, target_inventory_quanta=0, max_inventory_quanta=10_000_000,
+        sigma_horizon_bps=Decimal("40"), kill_state=KillSwitchState(t0, 0.1, True, False),
+        empirical_fill_rates=((Decimal("10"), Decimal("20"), Decimal("30")), [0.5, 0.4, 0.2]),
+    )
+    buy, decision = controller.propose(**args)
+    assert not decision.halted and buy is not None and buy.post_only_required
+    assert all(level.side == OrderSide.BUY and level.limit_price < Decimal("100.5") for level in buy.levels)
+    sell, decision = controller.propose(**(args | {"inventory_quanta": 5_000_000}))
+    assert not decision.halted and sell is not None
+    assert all(level.side == OrderSide.SELL and level.limit_price > Decimal("99.5") for level in sell.levels)
+    assert controller.propose(**(args | {"max_inventory_quanta": 0}))[0] is None
+    assert controller.propose(**(args | {"book": FeasibilityBook((), args["book"].asks, 0)}))[0] is None
+    crossed = FeasibilityBook(((Decimal("101"), Decimal(1)),), args["book"].asks, 0)
+    proposal, decision = controller.propose(**(args | {"book": crossed}))
+    assert proposal is None and decision.halted and "CROSSED_BOOK" in decision.reasons
+    # Even a valid book may not offer sufficient net edge for the policy.
+    high_threshold = MakerSpecialistController(MakerSpecialistConfig(variant=variant, min_expected_edge_bps=Decimal("10000")))
+    assert high_threshold.propose(**args)[0] is None
+
+
+@pytest.mark.parametrize("changes", [{"levels_per_side": 0}, {"levels_per_side": 4}, {"min_quote_lifetime_ms": 249}])
+def test_maker_rejects_unbounded_ladder_or_cancel_rate(changes):
+    with pytest.raises(ValueError):
+        MakerSpecialistConfig(**changes)
+
+
+def test_arbitrage_requires_fresh_sustainable_and_executable_depth_on_both_legs():
+    from dataclasses import replace
+
+    t0 = datetime(2026, 12, 1, tzinfo=UTC)
+    primary = ArbitrageEdgeSpec(
+        "wallex", "acct-1", _rules(),
+        FeasibilityBook(((Decimal("105"), Decimal("0.5")), (Decimal("104"), Decimal("0.5"))),
+                        ((Decimal("106"), Decimal(2)),), 0),
+        t0, 0, Decimal("0.02"), Decimal("0.10"),
+    )
+    hedge = ArbitrageEdgeSpec(
+        "nobitex", "acct-2", _rules("nobitex"),
+        FeasibilityBook(((Decimal("99"), Decimal(2)),), ((Decimal("100"), Decimal(2)),), 0),
+        t0, 0, Decimal("0.02"), Decimal("0.10"),
+    )
+    args = dict(provenance=_prov(), route_id="sell-first", as_of=t0, primary=primary,
+                hedge=hedge, primary_side=OrderSide.SELL, base_qty_quanta=1_000_000)
+    controller = RelativeValueArbController()
+    opportunity = controller.evaluate_two_leg_route(**args)
+    assert opportunity is not None
+    assert opportunity.legs[0].limit_price == Decimal("104.5")
+    assert opportunity.legs[1].side == OrderSide.BUY
+    reserve, = opportunity.recovery_reservation
+    assert reserve.asset == "USDT" and reserve.principal_quanta == 104_970_250
+    assert reserve.worst_fee_quanta > 0
+    for change in (
+        {"base_qty_quanta": 0}, {"base_qty_quanta": 2_000_000},
+        {"sustainable_inventory_ok": False},
+        {"hedge": replace(hedge, observed_at=t0 + timedelta(seconds=2))},
+        {"hedge": replace(hedge, book=FeasibilityBook(hedge.book.bids, (), 0))},
+        {"hedge": replace(hedge, replenishment_cost_quote=Decimal(100))},
+    ):
+        assert controller.evaluate_two_leg_route(**(args | change)) is None
+
+
+def test_majors_spot_forecasts_neutralize_missing_signals_and_negative_exposure():
+    controller = MajorsSwingController()
+    args = dict(provenance=_prov(), venue_id="wallex", account_id="acct-1",
+                instrument_id="wallex:BTCUSDT", raw_signals={"a": 10.0, "b": 8.0},
+                signal_scalers={}, signal_weights={"a": 0.5, "b": 0.5},
+                signal_corr=[[1.0, 0.0], [0.0, 1.0]], sample_count=120,
+                ann_vol=0.5, downside_ann_vol=0.25)
+    for change in ({"raw_signals": {}}, {"ann_vol": 0.0}, {"signal_weights": {"a": 0.0, "b": -1.0}}):
+        forecast, target = controller.build_forecast_and_target(**(args | change))
+        assert forecast.mu_net_bps == 0 and target.target_weight == 0
+    forecast, target = controller.build_forecast_and_target(**args)
+    _, downside = controller.build_forecast_and_target(**args, use_downside_vol_challenger=True)
+    crowded_forecast, crowded = controller.build_forecast_and_target(**args, perp_funding_z=2.0)
+    assert downside.target_weight > target.target_weight > crowded.target_weight > 0
+    assert crowded_forecast.mu_net_bps < forecast.mu_net_bps
+    bearish, flat = controller.build_forecast_and_target(**(args | {"raw_signals": {"a": -10.0, "b": -8.0}}))
+    assert bearish.mu_net_bps < 0 and flat.target_weight == 0
+    weak, _ = controller.build_forecast_and_target(**(args | {"sample_count": 1}))
+    assert weak.scaled_forecast_20 < forecast.scaled_forecast_20
+
+
+def test_bear_short_gate_rejects_broad_upturn_and_acceleration_reversal():
+    from types import SimpleNamespace
+
+    sigs = {"BTCUSDT": SimpleNamespace(s1_trend=-0.5, yang_zhang_vol=0.04),
+            "ETHUSDT": SimpleNamespace(s1_trend=None, yang_zhang_vol=0.04),
+            "SOLUSDT": SimpleNamespace(s1_trend=0.2, yang_zhang_vol=0.04)}
+    assert evaluate_calm_bear_short_signal(sigs, {}, 0.5) == {}
+    assert evaluate_calm_bear_short_signal(sigs, {"BTCUSDT": 0.2}, 0.1) == {}
+    assert evaluate_calm_bear_short_signal(sigs, {}, 0.1, BearMajorsConfig(gross_short_budget=0)) == {}
+    weights = evaluate_calm_bear_short_signal(sigs, {}, 0.1, BearMajorsConfig(use_inv_vol=False))
+    assert set(weights) == {"BTCUSDT"} and weights["BTCUSDT"] == pytest.approx(-1/3)
+
+
+def test_rare_ignition_gate_distinguishes_missing_evidence_and_represented_tails():
+    controller = RareConvictionAltsController()
+    args = dict(provenance=_prov(), instrument_id="wallex:SOLUSDT", thesis_id="th-sol-1",
+                calibrated_brier_ref="brier:0.18", entry_price=Decimal("150"),
+                linear_score=2.0, payoff_given_event_bps=Decimal("450"),
+                loss_given_false_pos_bps=Decimal("180"), fee_round_trip_bps=Decimal("32"),
+                expires_at_ns=1_800_000_000_000_000_000)
+    for change in (
+        {"entry_price": Decimal(0)}, {"expires_at_ns": 0}, {"data_valid": False},
+        {"within_feature_bounds": False}, {"linear_score": -4.0},
+        {"fee_round_trip_bps": Decimal(1000)},
+    ):
+        assert controller.evaluate_episode(**(args | change)) is None
+    ordinary = controller.evaluate_episode(**args)
+    unseen = controller.evaluate_episode(**args, regime_represented=False)
+    assert ordinary is not None and unseen is not None
+    assert unseen.domain_gate_status == DomainGateTier.UNSEEN_MACRO_REGIME
+    assert ordinary.barrier_spec.stop_price == Decimal("144")
+    assert ordinary.barrier_spec.target_price == Decimal("163.5")
+    assert topk_dropout_select((), {"SOLUSDT", "ETHUSDT"}) == ("ETHUSDT", "SOLUSDT")
+    with pytest.raises(ValueError, match="10 base features"):
+        expand_bellman_interactions([0.0] * 9)
+    with pytest.raises(ValueError, match="16 Bellman weights"):
+        evaluate_bellman_continuation([0.0] * 10, [0.0] * 15)
+
+
+@pytest.mark.parametrize("paradigm", tuple(AllocationParadigm))
+def test_allocator_preserves_unallocated_cash_when_qualified_streams_are_unavailable(paradigm):
+    allocator = MetaAllocator(("one", "two", "three"), max_weight=Fraction(1, 2))
+    streams = (SpecialistStreamRecord("one", (0.01,), opportunity_score=0.0),
+               SpecialistStreamRecord("two", (-0.01,), opportunity_score=0.0))
+    allocator.step_combiner(1, {"one": 0.01, "two": -0.01})
+    none = allocator.allocate(streams=streams, qualified_engines={"one"}, available_engines={"two"}, paradigm=paradigm)
+    assert none.cash_abstention == 1 and not any(none.weights.values())
+    one = allocator.allocate(streams=streams, qualified_engines={"one"}, available_engines={"one"}, paradigm=paradigm)
+    assert one.weights == {"one": Fraction(1, 2), "two": Fraction(0), "three": Fraction(0)}
+    assert one.cash_abstention == Fraction(1, 2)
+    both = allocator.allocate(streams=streams, qualified_engines={"one", "two"}, available_engines={"one", "two"}, paradigm=paradigm)
+    assert both.weights["one"] == both.weights["two"] == Fraction(1, 2)
+    assert both.cash_abstention == 0 and both.weights["three"] == 0
+
+
+@pytest.mark.parametrize("changes", [{"engine_id": ""}, {"oos_returns": (float("nan"),)}, {"opportunity_score": -1}, {"view_confidence": 2}])
+def test_allocator_rejects_invalid_oos_streams(changes):
+    with pytest.raises(ValueError):
+        SpecialistStreamRecord(**({"engine_id": "one", "oos_returns": (0.01,)} | changes))
+
+
+def test_allocator_rejects_unknown_stream_and_can_leave_all_capital_unallocated():
+    allocator = MetaAllocator(("one",))
+    with pytest.raises(ValueError, match="unknown specialist engine"):
+        allocator.allocate(streams=(SpecialistStreamRecord("two", (0.1,)),),
+                           qualified_engines={"two"}, available_engines={"two"})
+    empty = allocator.allocate(streams=(), qualified_engines={"one"}, available_engines={"one"})
+    assert empty.cash_abstention == 1 and empty.shrunk_covariance == ()

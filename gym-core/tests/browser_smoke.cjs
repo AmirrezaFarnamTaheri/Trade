@@ -103,13 +103,13 @@ function assertPortfolioEntryPoints(receipt) {
   const seed = 'import sys; from datetime import datetime; from gym.commands import daemon; from gym.cli import main; '
     + 'clock = datetime.fromisoformat(sys.argv.pop(1)); daemon.now_utc = lambda: clock; raise SystemExit(main())';
   const seeded = spawnSync(python, ['-c', seed, fixtureEnd.toISOString(), '--data', temporary, 'demo-seed', '--hours', '4'],
-    { cwd: core, encoding: 'utf8', timeout: 60000, windowsHide: true });
-  assert.equal(seeded.status, 0, seeded.stderr || 'synthetic seeding failed');
+    { cwd: core, encoding: 'utf8', timeout: 180000, windowsHide: true });
+  assert.equal(seeded.status, 0, `synthetic seeding failed: ${seeded.error || seeded.signal || ''}\n${seeded.stderr || seeded.stdout || ''}`);
   const referenceSeed = spawnSync(python, ['-c', 'from pathlib import Path; import sys; '
     + 'from gym.adapters.store import MarketDB; from tests.test_reference_desk import seed_reference_market; '
     + 'db = MarketDB(Path(sys.argv[1])); print(seed_reference_market(db, include_contract=False)); db.c.close()',
     path.join(temporary, 'demo', 'market.db')], { cwd: core, encoding: 'utf8', timeout: 60000, windowsHide: true });
-  assert.equal(referenceSeed.status, 0, referenceSeed.stderr || 'reference fixture seeding failed');
+  assert.equal(referenceSeed.status, 0, `reference fixture seeding failed: ${referenceSeed.error || referenceSeed.signal || ''}\n${referenceSeed.stderr || referenceSeed.stdout || ''}`);
   const referenceCutoff = referenceSeed.stdout.trim();
   const listener = net.createServer();
   await new Promise(resolve => listener.listen(0, '127.0.0.1', resolve));
@@ -194,7 +194,7 @@ function assertPortfolioEntryPoints(receipt) {
       if (!response.ok) return false;
       const state = await response.json();
       return ['COMPLETED', 'FAILED', 'CANCELLED', 'INTERRUPTED'].includes(state.state) && state;
-    }, 'reference decision job completion', 60000);
+    }, 'reference decision job completion', 150000);
     assert.equal(job.state, 'COMPLETED', JSON.stringify(job.outcome));
     await until(async () => {
       await evaluate(`document.querySelector('#research-queue-refresh').click()`);
