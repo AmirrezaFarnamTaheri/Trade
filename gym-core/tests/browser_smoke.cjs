@@ -184,10 +184,22 @@ function assertPortfolioEntryPoints(receipt) {
       const row = JSON.parse(document.querySelector('#research-action-result').textContent || '{}');
       return row.action === 'reference-decision-audit' && row.id;
     })()`), 'reference decision job submission');
+    // Surface terminal job failures rather than timing out on a button which only completed jobs render.
+    const token = new URLSearchParams(new URL(link).hash.slice(1)).get('t');
+    assert.ok(token, 'synthetic server session token is available');
+    const job = await until(async () => {
+      const response = await fetch(`${origin}/api/research/jobs/${decisionJobId}`, {
+        headers: {'X-Gym-Token': token}, signal: AbortSignal.timeout(5000)
+      });
+      if (!response.ok) return false;
+      const state = await response.json();
+      return ['COMPLETED', 'FAILED', 'CANCELLED', 'INTERRUPTED'].includes(state.state) && state;
+    }, 'reference decision job completion', 60000);
+    assert.equal(job.state, 'COMPLETED', JSON.stringify(job.outcome));
     await until(async () => {
       await evaluate(`document.querySelector('#research-queue-refresh').click()`);
       return evaluate(`!!document.querySelector('[data-reference-job="${decisionJobId}"]')`);
-    }, 'reference decision job completion', 60000);
+    }, 'reference decision inspector button');
     await evaluate(`document.querySelector('[data-reference-job="${decisionJobId}"]').click()`);
     const firstFrame = await until(() => evaluate(`document.querySelector('#reference-frame-body table') &&
       document.querySelector('#reference-frame').value`), 'rendered decision inspector');
