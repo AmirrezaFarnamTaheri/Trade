@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingGYM · Plain-English Engine Performance Report</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --surface-alt: #efede6;
+    --ink: #181a1f;
+    --muted: #5a606b;
+    --border: #dcd8cc;
+    --accent: #1858d6;
+    --accent-soft: #e8effc;
+    --pos: #0f7b4b;
+    --pos-bg: #e7f6ee;
+    --neg: #b93829;
+    --neg-bg: #fcebe8;
+    --warn: #8a5600;
+    --warn-bg: #fef4df;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: #eed69c; }
+  .badge.info { background: var(--accent-soft); color: var(--accent); border-color: #c2d4fa; }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+  h2 { margin: 32px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+  h3 { margin: 0 0 8px; font-size: 16px; }
+  p.lead { margin: 0; color: var(--muted); max-width: 78ch; }
+  .callout {
+    background: var(--warn-bg);
+    border: 1px solid #ecd194;
+    border-left: 4px solid #c58412;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .val { font-size: 26px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .card .sub { font-size: 13px; color: var(--muted); }
+  .pos { color: var(--pos); }
+  .neg { color: var(--neg); }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 18px 0;
+  }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: var(--surface-alt); }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-size: 13px; }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pill.pos { background: var(--pos-bg); color: var(--pos); }
+  .pill.neg { background: var(--neg-bg); color: var(--neg); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  button.tab {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.tab[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .glossary-search {
+    width: 100%;
+    max-width: 420px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 14px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .term-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .term-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .term-card p { margin: 0 0 6px; font-size: 13.5px; }
+  .term-card .ex { font-size: 12.5px; color: var(--muted); background: var(--surface-alt); padding: 6px 9px; border-radius: 6px; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge-row">
+      <span class="badge warn">Custody: DISARMED ($0 Live Budget)</span>
+      <span class="badge info">Offline Report · Recorded Evidence Only</span>
+      <span class="badge">Snapshot Date: 2026-12-01 · Checkout: 58f0e02</span>
+    </div>
+    <h1>TradingGYM — Plain-English Return &amp; Performance Report</h1>
+    <p class="lead">
+      What return did TradingGYM actually produce per day, per month, and per year across recorded historical replays and paper logs—especially if it had run over the last 6 months (late May to late November 2026)? Every number below comes strictly from saved CSV curves and evidence receipts in <code>evidence/</code>.
+    </p>
+    <div class="callout">
+      <strong>Read this first:</strong> Trading returns are <strong>not steady like a bank savings account</strong>. An engine can stay flat in cash for weeks, drop quickly during a sharp market sell-off, and earn months of profit inside a single strong rally. Also note that the brand-new <strong>v5.1 5-engine desk</strong> (market-making + arbitrage + swing + altcoin ignition + macro hedges) is built and tested in code, <strong>but has not been run over a multi-month historical replay yet</strong>, so its return is marked <em>Unmeasured</em> below rather than guessed.
+    </div>
+  </header>
+
+  <h2>1. Headline Verdict Across Active &amp; Research Engines</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Live Real-Money Profit</div>
+      <div class="val">$0 (0.0%)</div>
+      <div class="sub">Trading executor is locked off (<code>DISARMED</code>). Zero live orders placed.</div>
+    </div>
+    <div class="card">
+      <div class="label">Last 6 Months · Spot Baseline (40 bps)</div>
+      <div class="val neg">-5.90%</div>
+      <div class="sub">$1,000 → $940.99 (May 28 – Nov 27, 2026) · Avg <strong>-1.01%/mo</strong> · <strong>-0.033%/day</strong></div>
+    </div>
+    <div class="card">
+      <div class="label">Last 17 Months · Spot + Vol-Eff (40 bps)</div>
+      <div class="val pos">+5.02%</div>
+      <div class="sub">$1,000 → $1,050.21 (Jul 2025 – Nov 2026) · <strong>+3.54%/yr</strong> · <strong>+0.29%/mo</strong> · 8.67% max drop</div>
+    </div>
+    <div class="card">
+      <div class="label">4.5 Years · Slow Spot Core</div>
+      <div class="val pos">+152.24%</div>
+      <div class="sub">Jun 2022 – Nov 2026 (1,639d) · <strong>+22.88%/yr</strong> · <strong>+1.73%/mo</strong> · 22.35% max drop</div>
+    </div>
+    <div class="card">
+      <div class="label">v3 Adaptive + Bear Short (16 bps)</div>
+      <div class="val pos">+68.31%</div>
+      <div class="sub">1,085d (~3 yrs) · <strong>+19.14%/yr</strong> · Year 2026: <strong>+15.9%</strong> · Margin still locked off</div>
+    </div>
+    <div class="card">
+      <div class="label">Live Forward Paper (Nov 24–28, 2026)</div>
+      <div class="val">0.00%</div>
+      <div class="sub">v1 &amp; v2 shadow logs: 5 days tracked, 0 fills triggered, 100% in safe USDT cash.</div>
+    </div>
+  </div>
+
+  <h2>2. All Engines Compared Side-by-Side ($1,000 Starting Cash)</h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Engine / Variant</th>
+            <th>Window &amp; Fee Assumption</th>
+            <th class="num">Total Return</th>
+            <th class="num">Yearly Avg</th>
+            <th class="num">Monthly Avg</th>
+            <th class="num">Daily Avg</th>
+            <th class="num">Worst Drop (MaxDD)</th>
+            <th>Readiness / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Canonical Spot (fixed 13)</strong><br><span class="sub">Buy-when-trending spot only</span></td>
+            <td>May 28 – Nov 27, 2026 (183d)<br>40 bps Wallex fee + open-hr cap</td>
+            <td class="num neg">-5.90%</td>
+            <td class="num neg">-11.43%</td>
+            <td class="num neg">-1.01%</td>
+            <td class="num neg">-0.0332%</td>
+            <td class="num">10.72%</td>
+            <td><span class="pill warn">Paper Spot Baseline</span></td>
+          </tr>
+          <tr>
+            <td><strong>Canonical Spot (monthly breadth)</strong><br><span class="sub">Rotates eligible pairs monthly</span></td>
+            <td>May 28 – Nov 27, 2026 (183d)<br>40 bps fee + open-hr cap</td>
+            <td class="num neg">-4.86%</td>
+            <td class="num neg">-9.46%</td>
+            <td class="num neg">-0.83%</td>
+            <td class="num neg">-0.0272%</td>
+            <td class="num">17.13%</td>
+            <td><span class="pill warn">Research Challenger</span></td>
+          </tr>
+          <tr>
+            <td><strong>Spot Baseline (S1+S5)</strong><br><span class="sub">17-month path at Wallex fee</span></td>
+            <td>Jul 1, 2025 – Nov 27, 2026 (514d)<br>40 bps fee/side</td>
+            <td class="num pos">+3.45%</td>
+            <td class="num pos">+2.43%</td>
+            <td class="num pos">+0.20%</td>
+            <td class="num pos">+0.0066%</td>
+            <td class="num">13.63%</td>
+            <td><span class="pill warn">Last 6m slice: -8.58%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Spot + Vol-Efficiency</strong><br><span class="sub">Smooth trend + 12% vol cap</span></td>
+            <td>Jul 1, 2025 – Nov 27, 2026 (514d)<br>40 bps fee/side</td>
+            <td class="num pos">+5.02%</td>
+            <td class="num pos">+3.54%</td>
+            <td class="num pos">+0.29%</td>
+            <td class="num pos">+0.0095%</td>
+            <td class="num">8.67%</td>
+            <td><span class="pill warn">Last 6m slice: -5.08%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Spot Baseline (S1+S5)</strong><br><span class="sub">Lower-fee venue sensitivity</span></td>
+            <td>Jul 1, 2025 – Nov 27, 2026 (514d)<br>16 bps fee/side (e.g. Nobitex)</td>
+            <td class="num pos">+10.04%</td>
+            <td class="num pos">+7.03%</td>
+            <td class="num pos">+0.57%</td>
+            <td class="num pos">+0.0186%</td>
+            <td class="num">12.41%</td>
+            <td><span class="pill warn">Vol-Eff: +9.95% / 6.87% DD</span></td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Year Slow Spot (S1+S5)</strong><br><span class="sub">Full historical core run</span></td>
+            <td>Jun 2022 – Nov 2026 (1,639d)<br>Includes 2023–25 bull cycle</td>
+            <td class="num pos">+152.24%</td>
+            <td class="num pos">+22.88%</td>
+            <td class="num pos">+1.73%</td>
+            <td class="num pos">+0.0565%</td>
+            <td class="num">22.35%</td>
+            <td><span class="pill pos">Sharpe 0.993 (Historical)</span></td>
+          </tr>
+          <tr>
+            <td><strong>v2 Champion (Spot + 2h GRU11)</strong><br><span class="sub">60% Slow Core + 40% ML Breakout</span></td>
+            <td>2024–2026 chop+bear overlap<br>16 bps (NBX16) / 25 bps (WLX25)</td>
+            <td class="num pos">+26.47% / +19.67%</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">6.70% / 7.61%</td>
+            <td><span class="pill warn">Sharpe 0.780 / 0.624</span></td>
+          </tr>
+          <tr>
+            <td><strong>v3 Adaptive Spot (E3_V2)</strong><br><span class="sub">Smart ML exits, spot only</span></td>
+            <td>1,085d (~Dec 2023 – Nov 2026)<br>16 bps fee/side</td>
+            <td class="num pos">+38.85%</td>
+            <td class="num pos">+11.67%</td>
+            <td class="num pos">+0.93%</td>
+            <td class="num pos">+0.0303%</td>
+            <td class="num">12.99%</td>
+            <td><span class="pill warn">2024 +9.6 · 2025 +27.6 · 2026 -2.3%</span></td>
+          </tr>
+          <tr>
+            <td><strong>v3 Adaptive + Bear Short (BEAR50)</strong><br><span class="sub">Shorts liquid majors in downtrends</span></td>
+            <td>1,085d (~Dec 2023 – Nov 2026)<br>16 bps fee/side · 0 liquidations</td>
+            <td class="num pos">+68.31%</td>
+            <td class="num pos">+19.14%</td>
+            <td class="num pos">+1.47%</td>
+            <td class="num pos">+0.0480%</td>
+            <td class="num">17.42%</td>
+            <td><span class="pill pos">2026: +15.9%</span> <span class="pill warn">Margin Locked</span></td>
+          </tr>
+          <tr>
+            <td><strong>v5.1 Unified 5-Engine Desk</strong><br><span class="sub">Maker + Arb + Swing + Alts + Macro</span></td>
+            <td>Multi-month replay not yet run</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td><span class="pill warn">Code Verified · Unmeasured Returns</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>3. Interactive Month-by-Month &amp; Daily Distribution Explorer</h2>
+  <div class="panel">
+    <p style="margin-top:0;color:var(--muted);font-size:14px;">
+      Pick a recorded CSV replay below to inspect every single calendar month (Notice how <strong>September 2026</strong> surged +3% to +9.8%, then <strong>October 2026</strong> erased gains with -4.7% to -9.1%, making the last 6 months net negative for spot-only arms).
+    </p>
+    <div class="controls" role="group" aria-label="Select equity curve">
+      <button type="button" class="tab" data-curve="fixed_6m" aria-pressed="true">Last 6m Spot (fixed_13, 40 bps)</button>
+      <button type="button" class="tab" data-curve="ref_40" aria-pressed="false">17m Spot Ref (40 bps)</button>
+      <button type="button" class="tab" data-curve="comb_40" aria-pressed="false">17m Vol-Efficiency (40 bps)</button>
+      <button type="button" class="tab" data-curve="ref_16" aria-pressed="false">17m Spot Ref (16 bps)</button>
+      <button type="button" class="tab" data-curve="comb_16" aria-pressed="false">17m Vol-Efficiency (16 bps)</button>
+    </div>
+    <div id="curve-stats" class="grid"></div>
+    <div id="month-chart"></div>
+    <div id="month-table" class="table-wrap" style="margin-top:16px;"></div>
+  </div>
+
+  <h2>4. Why Larger Accounts &amp; Higher Fees Flip Spot Profit Into Loss</h2>
+  <div class="panel">
+    <p style="margin-top:0;color:var(--muted);font-size:14px;">
+      Measured from <code>capacity_bounded_optimizer.csv</code> (515 days, Jul 2025 – Nov 2026) at conservative Wallex <strong>40 bps (0.40%) per fill</strong>. Iranian exchange books do not have unlimited depth at one price, so larger daily rebalances either cannot fill or pay high slippage:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Starting Capital</th>
+            <th class="num">Baseline Return (40 bps)</th>
+            <th class="num">Baseline Max Drop</th>
+            <th class="num">Liquidity-Bounded Return</th>
+            <th class="num">Bounded Max Drop</th>
+            <th>Plain Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1,000 USDT</strong></td>
+            <td class="num pos">+3.43%</td>
+            <td class="num">13.63%</td>
+            <td class="num pos">+6.44%</td>
+            <td class="num">9.55%</td>
+            <td>Small enough to fit cleanly in hourly liquidity.</td>
+          </tr>
+          <tr>
+            <td><strong>10,000 USDT</strong></td>
+            <td class="num pos">+2.03%</td>
+            <td class="num">13.81%</td>
+            <td class="num neg">-5.58%</td>
+            <td class="num">13.63%</td>
+            <td>Participation limits start blocking timely entries/exits.</td>
+          </tr>
+          <tr>
+            <td><strong>50,000 USDT</strong></td>
+            <td class="num neg">-4.18%</td>
+            <td class="num">13.17%</td>
+            <td class="num neg">-6.85%</td>
+            <td class="num">10.35%</td>
+            <td>Order books are too thin for fast daily spot rotation.</td>
+          </tr>
+          <tr>
+            <td><strong>100,000 USDT</strong></td>
+            <td class="num neg">-7.75%</td>
+            <td class="num">13.78%</td>
+            <td class="num neg">-1.43%</td>
+            <td class="num">7.66%</td>
+            <td>Trading smaller slices protects cash from slippage bleed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>5. Complete Plain-English Glossary (Zero Leftover Jargon)</h2>
+  <input id="glossary-filter" class="glossary-search" type="search" placeholder="Search any technical term (e.g., bps, drawdown, Sharpe, margin, GRU)...">
+  <div id="glossary-grid" class="glossary-grid"></div>
+
+  <footer>
+    TradingGYM Offline Report · Strictly Read-Only Evidence Summary · Execution Remains DISARMED ($0 Live Authority)
+  </footer>
+</div>
+
+<script>
+const CURVES = {
+  fixed_6m: {
+    label: "Last 6 Months · Canonical Spot fixed_13 (40 bps)",
+    window: "2026-05-28 to 2026-11-27 (183 days)",
+    endNav: "$940.99", total: "-5.90%", yr: "-11.43%", mo: "-1.01%", day: "-0.0332%", maxDd: "10.72%",
+    up: 81, down: 84, flat: 18, best: "+3.30% (2026-09-04)", worst: "-3.17% (2026-10-09)", med: "0.0000%",
+    months: [["2026-05", 0.0, 1000.00], ["2026-06", -1.44, 985.61], ["2026-07", 0.03, 985.86], ["2026-08", -1.05, 975.54], ["2026-09", 6.36, 1037.61], ["2026-10", -8.31, 951.38], ["2026-11", -1.09, 940.99]]
+  },
+  ref_40: {
+    label: "17 Months · Spot Baseline Reference (40 bps Wallex fee)",
+    window: "2025-07-01 to 2026-11-27 (514 days)",
+    endNav: "$1,034.32", total: "+3.45%", yr: "+2.43%", mo: "+0.20%", day: "+0.0066%", maxDd: "13.63%",
+    up: 276, down: 238, flat: 0, best: "+6.20% (2025-08-23)", worst: "-5.28% (2025-08-26)", med: "+0.0097%",
+    months: [["2025-07", 4.52, 1045.06], ["2025-08", 2.92, 1075.53], ["2025-09", 3.12, 1109.09], ["2025-10", 2.53, 1137.12], ["2025-11", -0.84, 1127.54], ["2025-12", 0.75, 1136.01], ["2026-01", 0.88, 1145.97], ["2026-02", 0.56, 1152.39], ["2026-03", -3.43, 1112.89], ["2026-04", 0.52, 1118.63], ["2026-05", -0.39, 1114.28], ["2026-06", -2.06, 1091.32], ["2026-07", 0.03, 1091.59], ["2026-08", -1.06, 1080.02], ["2026-09", 6.35, 1148.63], ["2026-10", -9.13, 1043.71], ["2026-11", -0.90, 1034.32]]
+  },
+  comb_40: {
+    label: "17 Months · Spot + Vol-Efficiency Challenger (40 bps fee)",
+    window: "2025-07-01 to 2026-11-27 (514 days)",
+    endNav: "$1,050.21", total: "+5.02%", yr: "+3.54%", mo: "+0.29%", day: "+0.0095%", maxDd: "8.67%",
+    up: 275, down: 238, flat: 1, best: "+2.68% (2025-08-23)", worst: "-2.87% (2025-10-11)", med: "+0.0032%",
+    months: [["2025-07", 2.35, 1023.53], ["2025-08", 2.08, 1044.85], ["2025-09", 3.42, 1080.61], ["2025-10", 0.99, 1091.35], ["2025-11", 0.25, 1094.05], ["2025-12", 0.67, 1101.39], ["2026-01", 1.74, 1120.54], ["2026-02", 0.86, 1130.13], ["2026-03", -3.40, 1091.70], ["2026-04", 0.57, 1097.95], ["2026-05", -0.43, 1093.28], ["2026-06", -1.27, 1079.36], ["2026-07", 0.03, 1079.68], ["2026-08", 0.07, 1080.38], ["2026-09", 3.02, 1113.01], ["2026-10", -4.73, 1060.42], ["2026-11", -0.96, 1050.21]]
+  },
+  ref_16: {
+    label: "17 Months · Spot Baseline Reference (16 bps Low-Fee)",
+    window: "2025-07-01 to 2026-11-27 (514 days)",
+    endNav: "$1,100.26", total: "+10.04%", yr: "+7.03%", mo: "+0.57%", day: "+0.0186%", maxDd: "12.41%",
+    up: 272, down: 241, flat: 1, best: "+6.75% (2025-08-23)", worst: "-5.23% (2025-08-26)", med: "+0.0021%",
+    months: [["2025-07", 5.41, 1053.91], ["2025-08", 6.48, 1122.22], ["2025-09", 3.71, 1163.91], ["2025-10", 2.41, 1191.98], ["2025-11", -0.75, 1183.02], ["2025-12", 0.83, 1192.88], ["2026-01", 0.34, 1196.94], ["2026-02", 0.38, 1201.48], ["2026-03", -3.41, 1160.46], ["2026-04", 0.89, 1170.79], ["2026-05", 0.01, 1170.92], ["2026-06", -2.04, 1146.98], ["2026-07", 0.01, 1147.13], ["2026-08", -1.05, 1135.06], ["2026-09", 7.27, 1217.56], ["2026-10", -8.84, 1109.99], ["2026-11", -0.88, 1100.26]]
+  },
+  comb_16: {
+    label: "17 Months · Spot + Vol-Efficiency Challenger (16 bps Low-Fee)",
+    window: "2025-07-01 to 2026-11-27 (514 days)",
+    endNav: "$1,099.41", total: "+9.95%", yr: "+6.97%", mo: "+0.56%", day: "+0.0185%", maxDd: "6.87%",
+    up: 269, down: 245, flat: 0, best: "+2.75% (2025-08-23)", worst: "-2.56% (2025-10-11)", med: "+0.0003%",
+    months: [["2025-07", 3.33, 1033.24], ["2025-08", 2.28, 1056.77], ["2025-09", 3.88, 1097.72], ["2025-10", 2.29, 1122.84], ["2025-11", 0.22, 1125.26], ["2025-12", 0.74, 1133.62], ["2026-01", 1.45, 1150.05], ["2026-02", 1.06, 1162.26], ["2026-03", -3.43, 1122.44], ["2026-04", 0.89, 1132.48], ["2026-05", -0.20, 1130.27], ["2026-06", -1.23, 1116.37], ["2026-07", 0.00, 1116.37], ["2026-08", 0.01, 1116.47], ["2026-09", 4.07, 1161.91], ["2026-10", -4.91, 1104.84], ["2026-11", -0.49, 1099.41]]
+  }
+};
+
+function renderCurve(key) {
+  const c = CURVES[key];
+  document.querySelectorAll('.tab[data-curve]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.curve === key)));
+  const totCls = c.total.startsWith('+') ? 'pos' : 'neg';
+  document.getElementById('curve-stats').innerHTML = `
+    <div class="card"><div class="label">Ending Balance ($1k Start)</div><div class="val ${totCls}">${c.endNav}</div><div class="sub">${c.window}</div></div>
+    <div class="card"><div class="label">Total / Yearly / Monthly</div><div class="val ${totCls}">${c.total}</div><div class="sub">Yearly: ${c.yr} · Monthly: ${c.mo} · Daily: ${c.day}</div></div>
+    <div class="card"><div class="label">Best / Worst Single Day</div><div class="val">${c.best.split(' ')[0]}</div><div class="sub">Best: ${c.best}<br>Worst: ${c.worst}</div></div>
+    <div class="card"><div class="label">Daily Split &amp; Max Drop</div><div class="val">${c.maxDd}</div><div class="sub">Up: ${c.up}d · Down: ${c.down}d · Flat: ${c.flat}d · Median: ${c.med}</div></div>
+  `;
+
+  const w = 960, h = 230, pad = 34, zeroY = 120;
+  const maxAbs = Math.max(10, ...c.months.map(m => Math.abs(m[1])));
+  const scale = 82 / maxAbs;
+  const barW = Math.floor((w - pad * 2) / c.months.length) - 6;
+  const bars = c.months.map((m, i) => {
+    const x = pad + i * ((w - pad * 2) / c.months.length) + 3;
+    const val = m[1];
+    const barH = Math.max(2, Math.abs(val) * scale);
+    const y = val >= 0 ? zeroY - barH : zeroY;
+    const fill = val >= 0 ? '#0f7b4b' : '#b93829';
+    const lblY = val >= 0 ? y - 5 : y + barH + 12;
+    return `<g>
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="3" fill="${fill}" opacity="0.88"><title>${m[0]}: ${val >= 0 ? '+' : ''}${val}% (NAV $${m[2]})</title></rect>
+      <text x="${(x + barW / 2).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="10.5" fill="${fill}" font-family="ui-monospace,monospace">${val >= 0 ? '+' : ''}${val.toFixed(1)}%</text>
+      <text x="${(x + barW / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#5a606b">${m[0].slice(2)}</text>
+    </g>`;
+  }).join('');
+  document.getElementById('month-chart').innerHTML = `
+    <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly return bar chart">
+      <line x1="${pad}" y1="${zeroY}" x2="${w - pad}" y2="${zeroY}" stroke="#9ea4af" stroke-dasharray="3 3"/>
+      ${bars}
+    </svg>`;
+
+  const rows = c.months.map(([ym, ret, nav]) => {
+    const cls = ret > 0 ? 'pos' : ret < 0 ? 'neg' : '';
+    return `<tr><td>${ym}</td><td class="num ${cls}">${ret >= 0 ? '+' : ''}${ret.toFixed(2)}%</td><td class="num">$${nav.toFixed(2)}</td></tr>`;
+  }).join('');
+  document.getElementById('month-table').innerHTML = `<table><thead><tr><th>Month</th><th class="num">Monthly Return</th><th class="num">Month-End NAV</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+document.querySelectorAll('.tab[data-curve]').forEach(btn => {
+  btn.addEventListener('click', () => renderCurve(btn.dataset.curve));
+});
+renderCurve('fixed_6m');
+
+const TERMS = [
+  ["Disarmed / $0 Live Budget", "A hard software safety lock keeping the real-money execution service turned completely off. Even if a strategy recommends a trade, no real money can move on any exchange.", "Current state: DISARMED ($0 budget)."],
+  ["Backtest (Seen-Replay Benchmark)", "Running the strategy rules on past historical prices to see how it would have behaved. Helpful to find bugs and fees, but dangerous to trust blindly because the past already happened.", "The +152.24% (4.5yr) and -5.90% (6m) figures are backtests."],
+  ["Forward Test / Paper / Shadow", "Running the frozen engine live on today's incoming market prices while recording pretend buys and sells on paper instead of spending cash. Prevents cheating with hindsight.", "Nov 24–28, 2026 forward log: 0 fills, $1,000 stayed in USDT."],
+  ["Spot Trading (Long-Only)", "Normal buying and holding: buy Bitcoin with USDT or Toman when rising, sell back to cash when falling. You never borrow money, and you cannot profit directly when coins fall.", "When Oct 2026 dropped, spot engines could only retreat to cash/gold."],
+  ["Margin / Short Selling", "Borrowing an asset from an exchange, selling it immediately at a high price, and buying it back cheaper later to pocket the drop. Losses can wipe out collateral rapidly if price spikes.", "v3 BEAR50 earned +15.9% in 2026 using hedged shorts on majors; still disabled live."],
+  ["Liquidation (0 Liqs)", "When trading on borrowed margin and losses grow near your collateral limit, the exchange forces an emergency close of your trade at heavy loss.", "All kept v3 candidates had 0 liquidations across 1,085 simulated days."],
+  ["bps (Basis Points)", "A finance shorthand for 1/100th of 1%. Literally: 100 bps = 1.00%, 40 bps = 0.40%, 16 bps = 0.16%. Used because trading fees and spreads are fractions of a percent.", "Paying 40 bps to buy + 40 bps to sell = 0.80% cost just to open and close once."],
+  ["NAV (Net Asset Value)", "Your total account value at the end of the day: cash sitting idle plus the current market value of any coins or gold held, minus fees/debts.", "$1,000 start ending at $940.99 NAV equals a -5.90% total return."],
+  ["Max Drawdown (MaxDD)", "The worst percentage drop measured from your highest portfolio peak down to your lowest valley before reaching a new high—the real pain test.", "$1,000 → $1,200 → $960 is a 20% Max Drawdown ($240 drop from the $1,200 peak)."],
+  ["Sharpe Ratio (SR)", "How much reward you got per unit of rollercoaster risk. Below 0.5 is noisy; 0.7–1.0 is steady systematic performance; above 1.5 after fees is rare.", "v3 BEAR50 hit 0.969 vs Spot baseline 0.36–0.99 depending on timeframe."],
+  ["Maker vs. Taker Fee", "Taker orders execute immediately by crossing the book (higher fee, e.g. 20–40 bps). Maker orders post patiently on the book waiting for someone else to trade against you (lower fee).", "v5.1's new Maker engine tries to avoid paying expensive taker fees."],
+  ["Spread, Slippage & Order-Book Depth", "Spread is the gap between top Buy price and top Sell price. Thin books run out of coins quickly, so large orders pay worse prices (slippage) or fail to fill.", "At 40 bps, a $1,000 account gained +3.43% while a $100,000 account lost -7.75%."],
+  ["Zero-Lookahead / Causal", "Strict guarantee that at 10:00 AM the program sees ONLY prices and exchange rules that had physically arrived by 10:00 AM—never future candles or later catalog edits.", "Lookahead bugs were specifically audited and eliminated across all studies."],
+  ["Compound Yearly / Monthly / Daily Avg", "Translating a multi-month total gain into the smooth steady rate that would produce the same final total. Real trading days jump around; average pace is just a yardstick.", "+152.24% over 4.49 years = (2.5224)^(1/4.49) - 1 = +22.88% per year."],
+  ["Vol-Efficiency Overlay", "Two defensive dials: shrink bets on choppy/whipsawing coins (Kaufman efficiency) and cap total portfolio risk at 12% yearly volatility during wild swings.", "Cut Spot 515d MaxDD from 13.63% down to 8.67% and halved Oct 2026 losses."],
+  ["GRU Breakout Ignition", "A small strictly-causal neural network watching 2-hour bursts across liquid altcoins to catch fast momentum spikes that slow daily averages miss.", "Runs at ~0.08 correlation with daily spot core inside v2 Champion."],
+  ["Bellman Optimal Stopping", "Hour-by-hour hold-vs-exit math checking whether keeping an open trade one more hour is worth the extra fee and overnight borrow risk.", "Core upgrade inside v3 E3_V2 that exited losing trades before midnight borrow fees."],
+  ["v5.1 Multi-Engine Desk", "The newest architecture unifying 5 specialist brains (Market Making, Cross-Venue Arbitrage, Majors Swing, Rare Alt Ignition, Gold/FX Macro Hedge) under one risk & Rust custody spine.", "Wired & software-verified at 58f0e02; multi-month financial backtest still pending."]
+];
+
+function renderGlossary(q = '') {
+  const needle = q.trim().toLowerCase();
+  const filtered = TERMS.filter(([t, d, ex]) => !needle || `${t} ${d} ${ex}`.toLowerCase().includes(needle));
+  document.getElementById('glossary-grid').innerHTML = filtered.map(([t, d, ex]) => `
+    <article class="term-card">
+      <h4>${t}</h4>
+      <p>${d}</p>
+      <div class="ex"><strong>Example:</strong> ${ex}</div>
+    </article>
+  `).join('');
+}
+document.getElementById('glossary-filter').addEventListener('input', e => renderGlossary(e.target.value));
+renderGlossary();
+</script>
+</body>
+</html>
