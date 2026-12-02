@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 
 from gym.domain.strategy_sleeves import SleeveSignal
 from gym.domain.timeframe_panel import BarPoint
-from gym.services.experiments.admm_helpers import (
+from gym.services.forward.admm_helpers import (
     build_dated_returns_index,
     build_shrunk_horizon_cov,
     extract_daily_breadth,
@@ -50,7 +50,7 @@ def test_admm_helpers_produce_valid_causal_weights_and_breadth() -> None:
 def test_pairwise_covariance_preserves_variance_with_sparse_listing():
     import numpy as np
 
-    from gym.services.experiments.admm_helpers import build_pairwise_horizon_cov
+    from gym.services.forward.admm_helpers import build_pairwise_horizon_cov
 
     dates = list(range(30))
     returns = [0.04 * (-1) ** i for i in dates]
@@ -71,7 +71,7 @@ def test_daily_returns_skip_calendar_gap():
 
 
 def test_sparse_crypto_inherits_peer_correlation_but_gold_does_not():
-    from gym.services.experiments.admm_helpers import build_pairwise_horizon_cov
+    from gym.services.forward.admm_helpers import build_pairwise_horizon_cov
 
     dates = list(range(30))
     history = (dates, [0.03 * (-1) ** i for i in dates])

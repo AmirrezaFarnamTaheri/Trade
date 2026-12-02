@@ -61,6 +61,11 @@ def test_desk_endpoints_require_token_and_return_read_only_sections(tmp_path):
                 assert resp.status == 200
                 data = await resp.json()
                 assert data["funded_authority"] is False
+                if path == "/api/desk/operations":
+                    assert data["schema"] == "desk-operations/1"
+                    margin = data["hedged_margin"]
+                    assert margin["ws8a_paper_ready"] == margin["tmn_borrow_stress_paper_ready"] is True
+                    assert margin["ws8b_margin_authority_enabled"] == margin["margin_authority_enabled"] is False
 
             twins_resp = await client.post("/api/desk/twins", headers=headers, json={"stress": {"fee_multiplier": 2.0}})
             assert twins_resp.status == 200

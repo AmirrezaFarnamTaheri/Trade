@@ -16,10 +16,10 @@ from gym.domain.rebalance_planner import (
     LotRule,
     MarketQuoteSnapshot,
 )
-from gym.services.executor_contract import check_ticket_contract
 from gym.services.offline_review_journal import OfflineReviewJournal, ReviewUnsafe
-from gym.services.portfolio_engine import plan_rebalance, settle_paper_plan
-from gym.services.ticket_bridge import plan_to_ticket_previews
+from gym.services.trading.executor_contract import check_ticket_contract
+from gym.services.trading.portfolio_engine import plan_rebalance, settle_paper_plan
+from gym.services.trading.ticket_bridge import plan_to_ticket_previews
 
 
 def test_preview_sale_proceeds_require_settlement_before_queue(tmp_path):
@@ -71,8 +71,8 @@ def test_single_engine_parity(mode):
     )
     plan = plan_rebalance(snap)
     from gym.domain.promoted_strategies import SlowCorePolicy
-    from gym.services.portfolio_engine import HistoricalPortfolioLedger
-    from gym.services.shadow_portfolio_journal import live_decision_snapshot
+    from gym.services.trading.portfolio_engine import HistoricalPortfolioLedger
+    from gym.services.trading.shadow_portfolio_journal import live_decision_snapshot
 
     ledger = HistoricalPortfolioLedger(D(1000))
     receipt = {"fresh":True,"ts_avail":snap.at.isoformat(),"ts_event":snap.at.isoformat(),
@@ -187,7 +187,7 @@ def test_limited_notional_is_proportional():
 
 
 def test_owner_count_limit_survives_historical_slots():
-    from gym.services.portfolio_engine import HistoricalPortfolioLedger
+    from gym.services.trading.portfolio_engine import HistoricalPortfolioLedger
 
     ledger = HistoricalPortfolioLedger(D(1000), fee_rate=D(0))
     at = datetime(2026, 11, 28, tzinfo=UTC)
@@ -220,7 +220,7 @@ def test_preview_does_not_use_projected_cash():
 
 
 def test_paper_reservations_survive_restart_and_duplicate_fill(tmp_path):
-    from gym.services.paper_ticket_ledger import PaperTicketLedger
+    from gym.services.trading.paper_ticket_ledger import PaperTicketLedger
 
     symbol = "BTCUSDT"
     balances = AccountHoldings(D(100), {})
@@ -286,8 +286,8 @@ def test_reference_allocation_starts_from_closed_bars_in_both_adapters(monkeypat
 
     from gym.domain.promoted_strategies import SlowCorePolicy
     from gym.domain.timeframe_panel import build_bar_points_from_rows
-    from gym.services import promoted_portfolio, shadow_portfolio_journal
-    from gym.services.portfolio_engine import HistoricalPortfolioLedger
+    from gym.services.trading import promoted_portfolio, shadow_portfolio_journal
+    from gym.services.trading.portfolio_engine import HistoricalPortfolioLedger
 
     cutoff = datetime(2026, 11, 28, tzinfo=UTC)
     symbol = "BTCUSDT"
@@ -363,7 +363,7 @@ def test_reference_allocation_starts_from_closed_bars_in_both_adapters(monkeypat
 
 
 def test_shadow_caps_decimal_metal_target_against_slot_depth():
-    from gym.services.shadow_portfolio_journal import cap_slot_metals
+    from gym.services.trading.shadow_portfolio_journal import cap_slot_metals
 
     symbol = "XAUTUSDT"
     ledger = SelfFinancingLedger(D(100))
@@ -380,7 +380,7 @@ def test_canonical_trading_modules_do_not_import_research():
     root = Path(__file__).resolve().parents[1] / "src/gym"
     services = root / "services"
     checked = [*sorted((services / "trading").glob("*.py")),
-               services / "promoted_portfolio.py", services / "shadow_portfolio_journal.py"]
+               *sorted((services / "forward").glob("*.py"))]
     for path in checked:
         tree = ast.parse(path.read_text(encoding="utf8"))
         for node in ast.walk(tree):

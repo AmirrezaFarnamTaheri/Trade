@@ -1,4 +1,4 @@
-"""Family 5 — Defensive Macro, 4-Factor Risk, Depeg Stress & WS8A Offline Margin Research (v5.1 §5.2, §11)."""
+"""Family 5 — Defensive Macro, 4-Factor Risk, Depeg Stress & Offline TMN Borrow Stress (v5.1 §5.2, §11)."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ class FactorRiskSpec:
 
 @dataclass(frozen=True, slots=True)
 class OfflineMarginResearchResult:
-    """ADR 0009 strictly offline WS8A simulation summary (ZERO live margin authority)."""
+    """Strictly offline TMN isolated-margin borrow simulation summary (ZERO live margin authority)."""
 
     carry_result: TmnCarryResult
     leverage: Decimal
@@ -39,7 +39,7 @@ class OfflineMarginResearchResult:
 
     def __post_init__(self) -> None:
         if self.funded_authority is not False:
-            raise ValueError("WS8A offline margin research cannot grant funded authority")
+            raise ValueError("Offline margin research cannot grant funded authority")
 
 
 def estimate_four_factor_loadings(
@@ -129,7 +129,7 @@ class DefensiveMacroController:
         return tuple(out)
 
 
-def evaluate_ws8a_margin_stress(
+def evaluate_tmn_borrow_stress(
     *,
     terms: TmnBorrowTerms,
     books: list[BookTop],

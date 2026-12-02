@@ -30,7 +30,10 @@ from gym.domain.portfolio import (
 )
 from gym.domain.quoting_policy import KillSwitchState
 from gym.domain.strategies import (
+    BEAR_MAJORS_4,
+    IGNITION_18_CRYPTO,
     ArbitrageEdgeSpec,
+    BearMajorsConfig,
     DefensiveMacroController,
     DomainGateTier,
     MajorsSwingController,
@@ -39,7 +42,11 @@ from gym.domain.strategies import (
     MakerSpecialistController,
     RareConvictionAltsController,
     RelativeValueArbController,
-    evaluate_ws8a_margin_stress,
+    compute_daily_vol_and_kaufman_er,
+    evaluate_bellman_continuation,
+    evaluate_calm_bear_short_signal,
+    evaluate_tmn_borrow_stress,
+    expand_bellman_interactions,
     make_scheduled_maker_replanner,
 )
 from gym.domain.strategies.defensive_macro import estimate_four_factor_loadings
@@ -326,12 +333,12 @@ def test_five_specialist_controllers_and_scheduled_maker_replanner(tmp_path):
         )
         for h in range(5)
     ]
-    ws8a = evaluate_ws8a_margin_stress(
+    stress = evaluate_tmn_borrow_stress(
         terms=TmnBorrowTerms("USDTTMN", Decimal("10000000"), Decimal("1.5")),
         books=tmn_books,
         worst_4h_move_999_pct=Decimal("0.18"),
     )
-    assert not ws8a.funded_authority and ws8a.passes_2x_maintenance_survival
+    assert not stress.funded_authority and stress.passes_2x_maintenance_survival
 
     # Nested-OOS MetaAllocator & MultiPeriod Challenger
     meta = MetaAllocator(("maker", "swing", "rare"), min_weight=Fraction(0), max_weight=Fraction(3, 5))
@@ -359,3 +366,100 @@ def test_five_specialist_controllers_and_scheduled_maker_replanner(tmp_path):
         volume_quote=(500_000.0, 200_000.0),
     )
     assert mp.horizon == 3 and len(mp.first_step_weights) == 2
+
+
+def test_absorbed_calm_bear_short_and_bellman_stopping():
+    from types import SimpleNamespace
+
+    # Absorbed bear-majors short signal (gated when margin authority is disarmed)
+    swing = MajorsSwingController()
+    sigs = {
+        sym: SimpleNamespace(s1_trend=-0.45, yang_zhang_vol=0.04)
+        for sym in BEAR_MAJORS_4
+    }
+    accel = dict.fromkeys(BEAR_MAJORS_4, -0.05)
+    assert swing.propose_calm_bear_short(
+        provenance=_prov("majors-swing", "calm-bear"),
+        venue_id="nobitex",
+        account_id="acct-1",
+        day_sigs=sigs,
+        day_accel=accel,
+        daily_breadth=0.15,
+        margin_authority_enabled=False,
+    ) == []
+
+    weights = evaluate_calm_bear_short_signal(sigs, accel, daily_breadth=0.15, cfg=BearMajorsConfig())
+    assert set(weights) == set(BEAR_MAJORS_4)
+    assert all(w < 0.0 for w in weights.values()) and abs(sum(weights.values()) + 1.0) < 1e-6
+
+    proposals = swing.propose_calm_bear_short(
+        provenance=_prov("majors-swing", "calm-bear"),
+        venue_id="nobitex",
+        account_id="acct-1",
+        day_sigs=sigs,
+        day_accel=accel,
+        daily_breadth=0.15,
+        margin_authority_enabled=True,
+    )
+    assert len(proposals) == 4 and all(p.target_weight < Decimal("0") for p in proposals)
+
+    # Pure-stdlib Kaufman ER & realized vol helper
+    t0 = datetime(2026, 11, 1, tzinfo=UTC)
+    panel_1d = {
+        "BTCUSDT": [
+            SimpleNamespace(ts_avail=t0 + timedelta(days=i), close=100.0 + i * 2.0)
+            for i in range(25)
+        ]
+    }
+    ann_vol, er = compute_daily_vol_and_kaufman_er(panel_1d, ("BTCUSDT",))
+    assert len(ann_vol["BTCUSDT"]) >= 5 and max(er["BTCUSDT"].values()) > 0.99
+
+    # Absorbed IGNITION_18_CRYPTO + pure-stdlib Bellman stopping continuation
+    assert len(IGNITION_18_CRYPTO) == 18
+    rare = RareConvictionAltsController()
+    vec10 = [1.0, 0.05, 0.08, 0.25, 0.4, 2.0, 1.5, 0.02, 0.5, 0.7]
+    feats = expand_bellman_interactions(vec10)
+    assert len(feats) == 16 and abs(feats[10] - (0.08 * 0.4)) < 1e-9
+    w16 = [0.0] * 10 + [50.0, -20.0, 0.0, 100.0, 0.0, 10.0]
+    decision = evaluate_bellman_continuation(vec10, w16, bias_bps=12.0, min_edge_bps=10.0)
+    assert decision.should_hold and decision.wait_value_bps > 15.0
+    assert rare.evaluate_continuation(vec10, w16, bias_bps=-50.0, min_edge_bps=10.0).should_hold is False
+
+
+def test_forward_signal_universe_clusters_metals_and_path_pnl():
+    from gym.domain.strategies.forward_signals import (
+        BASE_13_SYMBOLS,
+        NOBITEX_MARGIN_ELIGIBLE_USDT,
+        build_cluster_groups,
+        compute_defensive_metals_reserve,
+        compute_second_order_trend_map,
+        select_leverage_and_collateral,
+        simulate_episode_path_pnl,
+    )
+    from gym.domain.strategy_sleeves import SleeveSignal
+    from gym.domain.timeframe_panel import BarPoint
+
+    assert len(BASE_13_SYMBOLS) == 13 and set(BASE_13_SYMBOLS).issubset(NOBITEX_MARGIN_ELIGIBLE_USDT)
+    groups = build_cluster_groups(("BTCUSDT", "ETHUSDT", "AAVEUSDT", "SOLUSDT", "AVAXUSDT", "XAUTUSDT"))
+    assert groups["ETH_DEFI"] == (1, 2) and groups["ALT_L1"] == (3, 4) and "BTC_MAJOR" not in groups
+
+    t0 = datetime(2025, 2, 1, tzinfo=UTC)
+    sigs = {
+        "XAUTUSDT": SleeveSignal("XAUTUSDT", t0, 0.7, None, None, 0.1, 3, 0.01, 1.0, True),
+        "PAXGUSDT": SleeveSignal("PAXGUSDT", t0, 0.7, None, None, 0.1, 3, 0.01, 1.0, True),
+        "SLVONUSDT": SleeveSignal("SLVONUSDT", t0, -0.2, None, None, 0.1, 3, 0.02, 1.0, True),
+    }
+    assert sum(compute_defensive_metals_reserve(sigs, crypto_breadth=0.60).values()) == 0.0
+    bear_w = compute_defensive_metals_reserve(sigs, crypto_breadth=0.10)
+    assert 0.20 <= bear_w["XAUTUSDT"] <= 0.25 and bear_w["SLVONUSDT"] == 0.0
+
+    acc = compute_second_order_trend_map({t0: sigs}, ("XAUTUSDT",))
+    assert -1.0 <= acc[t0]["XAUTUSDT"] <= 1.0
+    assert select_leverage_and_collateral(0.02, score_is_return=True, base_prob=0.5, use_conformal=False, recent_scores=[], in_dd_throttle=False) == (1.5, 0.30)
+    assert select_leverage_and_collateral(0.02, score_is_return=True, base_prob=0.5, use_conformal=False, recent_scores=[], in_dd_throttle=True) == (1.0, 0.30)
+
+    bars = [
+        BarPoint("BTCUSDT", t0 + timedelta(hours=2 * i), t0 + timedelta(hours=2 * (i + 1)), 100.0 + i, 101.0 + i, 99.0 + i, 100.5 + i, 10.0, "test", True, 1.0, 0, True, "LIVE")
+        for i in range(6)
+    ]
+    assert simulate_episode_path_pnl(bars, 0, 0.02, leg_cost=0.0) > 0.0

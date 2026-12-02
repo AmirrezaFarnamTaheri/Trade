@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from gym.services.experiments.gru_engine import CompactGRU
+from gym.services.forward.gru_engine import CompactGRU
 
 
 def test_compact_gru_bptt_matches_finite_differences_for_both_tasks() -> None:

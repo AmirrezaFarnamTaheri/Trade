@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from gym.services.experiments.champion_forward_journal import (
+from gym.services.forward.champion_forward_journal import (
     record_champion_ensemble_journal,
     score_champion_forward_journal,
     train_and_freeze_gru_ignition,

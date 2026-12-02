@@ -184,7 +184,7 @@ def build_execution_projection(col) -> dict[str, Any]:
 
 
 def build_operations_projection(col, rules) -> dict[str, Any]:
-    """Sections 5-8: Treasury status, Hedged Margin (WS8A/WS8B), Custody Authority & Incident posture."""
+    """Sections 5-8: Treasury status, Hedged Margin, Custody Authority & Incident posture."""
     return {
         "schema": "desk-operations/1",
         "as_of": iso(now_utc()),
@@ -196,7 +196,9 @@ def build_operations_projection(col, rules) -> dict[str, Any]:
         "hedged_margin": {
             "ws8a_paper_ready": True,
             "ws8b_margin_authority_enabled": False,
-            "ipc_contract": "TGREVW02 (spot-only active); TGREVW03 (margin compiled-disabled)",
+            "tmn_borrow_stress_paper_ready": True,
+            "margin_authority_enabled": False,
+            "ipc_contract": "spot-only active; margin compiled-disabled",
         },
         "custody": {
             "authority_state": "Disarmed",

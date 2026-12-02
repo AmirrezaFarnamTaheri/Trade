@@ -35,11 +35,14 @@ def test_runtime_distribution_has_four_direct_dependencies():
 
 _SQL_WRITERS = {
     "trial_attempts": {"services/trial_ledger.py", "services/paper_sweep.py"},
-    "ledger_transactions": {"adapters/persistence/financial_store.py"},
-    "ledger_postings": {"adapters/persistence/financial_store.py"},
-    "ledger_lot_events": {"adapters/persistence/financial_store.py"},
-    "observed_venue_events": {"adapters/persistence/financial_store.py"},
-    "reconciliation_breaks": {"adapters/persistence/financial_store.py"},
+    "ledger_transactions": {
+        "adapters/persistence/store_lifecycle_audits.py",
+        "adapters/persistence/store_replay.py",
+    },
+    "ledger_postings": {"adapters/persistence/store_order_audits.py"},
+    "ledger_lot_events": {"adapters/persistence/store_order_audits.py"},
+    "observed_venue_events": {"adapters/persistence/store_order_audits.py"},
+    "reconciliation_breaks": {"adapters/persistence/store_order_audits.py"},
 }
 _SQL_MUTATION = re.compile(
     r"\b(?:(?:insert\s+(?:or\s+\w+\s+)?|replace\s+)into|update|delete\s+from)\s+"

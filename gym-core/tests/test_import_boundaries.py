@@ -13,7 +13,6 @@ ARCHIVED = {
     )
 }
 QUARANTINED_LEGACY = {
-    "gym.domain.multi_horizon_book",
     "gym.domain.paper_ledger",
     "gym.services.allocation",
     "gym.services.breadth_journal",
@@ -70,3 +69,9 @@ def test_runtime_has_no_internal_shim_imports_or_eager_top_level_cycles():
 
     local = {module: imports.intersection(graph) for module, imports in graph.items()}
     assert len(tuple(TopologicalSorter(local).static_order())) == len(graph)
+
+    # Confirm deleted compatibility shims and retired experiments package do not reappear
+    for module in ARCHIVED:
+        rel = module.removeprefix("gym.").replace(".", "/") + ".py"
+        assert not (SOURCE / rel).exists(), f"Archived shim exists on disk: {rel}"
+    assert not (SOURCE / "services" / "experiments").exists()

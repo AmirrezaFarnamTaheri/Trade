@@ -1,4 +1,4 @@
-"""Research governance: trial multiplicity, checkpoint enforcement, and R01-R18 qualification."""
+"""Research governance: trial multiplicity, checkpoint enforcement, and strategy qualification."""
 
 from .qualification import (
     EIGHT_ATTRIBUTION_FACTORS,
@@ -10,7 +10,7 @@ from .qualification import (
     compute_ex_ante_power,
     diagnose_degradation,
     estimate_effective_sample_size,
-    evaluate_r01_r18_qualification,
+    evaluate_strategy_qualification,
 )
 
 __all__ = [
@@ -23,5 +23,5 @@ __all__ = [
     "compute_ex_ante_power",
     "diagnose_degradation",
     "estimate_effective_sample_size",
-    "evaluate_r01_r18_qualification",
+    "evaluate_strategy_qualification",
 ]

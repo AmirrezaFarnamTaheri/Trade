@@ -1,4 +1,4 @@
-"""Shared-cash portfolio invariants and margin/credit/FX/token contracts (F010, F014-F023, C001-C016)."""
+"""Shared-cash portfolio invariants and margin/credit/FX/token contracts."""
 from __future__ import annotations
 
 from datetime import timedelta
@@ -17,7 +17,7 @@ from tests.support import START, market_db, quote_history
 
 
 def test_portfolio_symbol_order_invariance_and_loss_latch_conservation(tmp_path):
-    """F016, F017, F021: equal-weight shared-cash portfolio conserves quote cash and latches drawdown."""
+    """Equal-weight shared-cash portfolio conserves quote cash and latches drawdown."""
     syms = ["BTCUSDT", "ETHUSDT"]
     rows = [top for s in syms for top in quote_history(n=120, turn=1, sym=s)]
     db = market_db(tmp_path, rows)
@@ -43,7 +43,7 @@ def test_portfolio_symbol_order_invariance_and_loss_latch_conservation(tmp_path)
     finally:
         db.c.close()
 
-    # PortfolioPolicy drawdown and daily-loss latches are strictly monotonic within Tehran day (F017).
+    # PortfolioPolicy drawdown and daily-loss latches are strictly monotonic within Tehran day.
     policy = PortfolioPolicy({"method": "equal", "max_drawdown": "0.10", "daily_loss_limit": "0.05"}, syms)
     assert policy.observe(START, Decimal("1000")) is None
     assert policy.observe(START + timedelta(minutes=1), Decimal("940")) == "DAILY_LOSS"
@@ -53,7 +53,7 @@ def test_portfolio_symbol_order_invariance_and_loss_latch_conservation(tmp_path)
 
 
 def test_portfolio_policy_refuses_short_es_tail_and_degenerate_covariance():
-    """F022, F023: ES/CVaR requires sufficient lookback and covariance singularity cannot fabricate weights."""
+    """ES/CVaR requires sufficient lookback and covariance singularity cannot fabricate weights."""
     with pytest.raises(ValueError, match="expected shortfall"):
         PortfolioPolicy({"method": "equal", "expected_shortfall_limit": "0.05", "lookback": 10, "rebalance": True}, ["BTCUSDT", "ETHUSDT"])
 
@@ -65,7 +65,7 @@ def test_portfolio_policy_refuses_short_es_tail_and_degenerate_covariance():
 
 
 def test_margin_debt_ledger_4h_financing_delayed_liquidation_and_currency_safety():
-    """C001, C003, C004, C006, C010: exact margin debt, 4-hour fee boundaries, delayed liquidation, no wrong-currency netting."""
+    """Exact margin debt, 4-hour fee boundaries, delayed liquidation, no wrong-currency netting."""
     rule = market_rule({
         "symbol": "BTCUSDT", "base": "BTC", "quote": "USDT",
         "min_risk_coef": "1", "max_risk_coef": "3", "risk_coef_step": "0.5",
@@ -85,11 +85,11 @@ def test_margin_debt_ledger_4h_financing_delayed_liquidation_and_currency_safety
         "liquidity_price": "55",
     }, req, rule)
 
-    # Wrong-currency loan for long (BTC instead of USDT) must fail closed (C010).
+    # Wrong-currency loan for long (BTC instead of USDT) must fail closed.
     with pytest.raises(ValueError, match="loan currency"):
         preview_terms({**preview, "loan": {"currency": "BTC", "value": "1"}}, req, rule)
 
-    # 4-hour boundary clock + market closed during liquidation threshold -> LIQUIDATION_UNSETTLED (C004, C006).
+    # 4-hour boundary clock + market closed during liquidation threshold -> LIQUIDATION_UNSETTLED.
     q_open = BookTop("BTCUSDT", START, Decimal("99.9"), Decimal("100"), Decimal("10"), Decimal("10"), frozenset())
     q_4h = BookTop("BTCUSDT", START + timedelta(hours=4), Decimal("99"), Decimal("100"), Decimal("10"), Decimal("10"), frozenset())
     q_crash_closed = BookTop("BTCUSDT", START + timedelta(hours=8), Decimal("50"), Decimal("51"), Decimal("10"), Decimal("10"), frozenset())
@@ -106,7 +106,7 @@ def test_margin_debt_ledger_4h_financing_delayed_liquidation_and_currency_safety
 
 
 def test_trading_credit_subaccount_is_separate_from_position_margin():
-    """C007: trading-credit subaccount has its own assurance/loan/daily-fee/expiry contract."""
+    """Trading-credit subaccount has its own assurance/loan/daily-fee/expiry contract."""
     terms = package_terms({
         "id": 1, "currency": "USDT", "status": "ACTIVE", "expire_days": 7,
         "assurance": "100", "loan": "200", "warning_limit": "250", "liquidity_limit": "220",
@@ -121,7 +121,7 @@ def test_trading_credit_subaccount_is_separate_from_position_margin():
 
 
 def test_fx_conversion_direction_spread_fees_and_round_trip_no_free_lunch():
-    """C011, C012: TMN -> USDT -> TMN uses opposite book sides and fees; round-trip never invents profit."""
+    """TMN -> USDT -> TMN uses opposite book sides and fees; round-trip never invents profit."""
     touches = {
         "USDTTMN": Touch(bid=Decimal("60000"), ask=Decimal("60060"), bid_qty=Decimal("5000"), ask_qty=Decimal("5000"), at=iso(START)),
         "BTCTMN": Touch(bid=Decimal("6000000000"), ask=Decimal("6012000000"), bid_qty=Decimal("1"), ask_qty=Decimal("1"), at=iso(START)),

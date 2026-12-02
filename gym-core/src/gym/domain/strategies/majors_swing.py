@@ -4,9 +4,95 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
+from typing import Any
 
 from ..forecasts.proposals import DirectionalForecast, SignalProvenance, TargetExposure
+
+BEAR_MAJORS_4: tuple[str, ...] = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT")
+BEAR_MAJORS_4_PLUS_GOLD: tuple[str, ...] = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XAUTUSDT")
+
+
+@dataclass(frozen=True, slots=True)
+class BearMajorsConfig:
+    """Configuration for calm daily bear-regime shorting on liquid isolated-margin majors."""
+
+    label: str = "S1_BEAR_MAJORS4"
+    symbols: tuple[str, ...] = BEAR_MAJORS_4
+    breadth_max: float = 0.30
+    s1_max: float = -0.25
+    use_inv_vol: bool = True
+    use_accel_vbottom_exit: bool = True
+    accel_exit_max: float = 0.12
+    gross_short_budget: float = 1.00
+    margin_leverage: float = 2.0
+    stop_bps: float = 1500.0
+    rebal_band: float = 0.08
+    leg_fee_bps: float = 16.0
+    max_single_weight: float = 0.90
+
+
+def compute_daily_vol_and_kaufman_er(
+    panel_1d: dict[str, list[Any]],
+    symbols: tuple[str, ...],
+    *,
+    vol_window: int = 20,
+    er_window: int = 14,
+) -> tuple[dict[str, dict[datetime, float]], dict[str, dict[datetime, float]]]:
+    """Compute strictly causal 20d annualized realized volatility and 14d Kaufman Efficiency Ratio."""
+    ann_vol: dict[str, dict[datetime, float]] = {}
+    kaufman_er: dict[str, dict[datetime, float]] = {}
+    sqrt_yr = math.sqrt(365.0)
+    for sym in symbols:
+        bars = panel_1d.get(sym, [])
+        cs = [float(b.close) for b in bars]
+        rets = [0.0] + [(cs[i] / cs[i - 1] - 1.0) if cs[i - 1] > 0 else 0.0 for i in range(1, len(cs))]
+        v_map: dict[datetime, float] = {}
+        er_map: dict[datetime, float] = {}
+        for i, b in enumerate(bars):
+            if i >= vol_window:
+                win = rets[i - vol_window + 1 : i + 1]
+                mu = sum(win) / vol_window
+                sd = math.sqrt(sum((r - mu) ** 2 for r in win) / max(1, vol_window - 1))
+                v_map[b.ts_avail] = max(0.10, sd * sqrt_yr)
+            if i >= er_window:
+                net_chg = abs(cs[i] - cs[i - er_window])
+                path_len = sum(abs(cs[j] - cs[j - 1]) for j in range(i - er_window + 1, i + 1))
+                er_map[b.ts_avail] = net_chg / max(path_len, 1e-9)
+        ann_vol[sym] = v_map
+        kaufman_er[sym] = er_map
+    return ann_vol, kaufman_er
+
+
+def evaluate_calm_bear_short_signal(
+    day_sigs: dict[str, Any],
+    day_accel: dict[str, float],
+    daily_breadth: float,
+    cfg: BearMajorsConfig | None = None,
+) -> dict[str, float]:
+    """Compute signed negative target notional weights for calm daily bear-regime shorting."""
+    c = cfg or BearMajorsConfig()
+    if daily_breadth > c.breadth_max or c.gross_short_budget <= 0.0:
+        return {}
+    raw: dict[str, float] = {}
+    for sym in c.symbols:
+        sig = day_sigs.get(sym)
+        if sig is None or sig.s1_trend is None or sig.s1_trend > c.s1_max:
+            continue
+        if c.use_accel_vbottom_exit and (day_accel.get(sym, 0.0) or 0.0) > c.accel_exit_max:
+            continue
+        if c.use_inv_vol:
+            yz = max(0.015, float(sig.yang_zhang_vol))
+            raw[sym] = abs(float(sig.s1_trend)) / yz
+        else:
+            raw[sym] = 1.0
+    if not raw:
+        return {}
+    tot = sum(raw.values())
+    denom_scale = max(1.0, min(3.0, float(len(c.symbols))))
+    eff_gross = c.gross_short_budget * min(1.0, len(raw) / denom_scale)
+    return {sym: -min(c.max_single_weight, eff_gross * (val / tot)) for sym, val in raw.items()}
 
 
 @dataclass(frozen=True, slots=True)
@@ -146,3 +232,35 @@ class MajorsSwingController:
         )
         t = TargetExposure(provenance, venue_id, account_id, instrument_id, zero, self.config.no_trade_band_width, "NORMAL", True, Decimal("25"))
         return f, t
+
+    def propose_calm_bear_short(
+        self,
+        *,
+        provenance: SignalProvenance,
+        venue_id: str,
+        account_id: str,
+        day_sigs: dict[str, Any],
+        day_accel: dict[str, float],
+        daily_breadth: float,
+        bear_config: BearMajorsConfig | None = None,
+        margin_authority_enabled: bool = False,
+    ) -> list[TargetExposure]:
+        """Emit gated calm bear-regime short targets; disarmed unless margin authority is enabled."""
+        if not margin_authority_enabled:
+            return []
+        cfg = bear_config or BearMajorsConfig()
+        signed_weights = evaluate_calm_bear_short_signal(day_sigs, day_accel, daily_breadth, cfg)
+        return [
+            TargetExposure(
+                provenance=provenance,
+                venue_id=venue_id,
+                account_id=account_id,
+                instrument_id=f"{venue_id}:{sym}",
+                target_weight=Decimal(str(round(w, 6))),
+                no_trade_band_width=self.config.no_trade_band_width,
+                urgency="NORMAL",
+                allow_buffer_edge=True,
+                uncertainty_radius_bps=Decimal("32"),
+            )
+            for sym, w in sorted(signed_weights.items())
+        ]

@@ -1,4 +1,4 @@
-"""Market-data ingestion clocks, raw-SQL provenance, rule vintages, quality calendar, and feed SLOs (M002-M022, C008)."""
+"""Market-data ingestion clocks, raw-SQL provenance, rule vintages, quality calendar, and feed SLOs."""
 from __future__ import annotations
 
 import hashlib
@@ -345,7 +345,7 @@ def parse_structured_fee(payload: dict, *, fetched_at: datetime, named_levels_on
 
 
 def parse_margin_ratio(symbol: str, payload: dict, *, fetched_at: datetime) -> dict:
-    """Parse Wallex public /public/ratio/{market} long/short ratio with explicit source limits (C008)."""
+    """Parse Wallex public /public/ratio/{market} long/short ratio with explicit source limits."""
     result = payload.get("result") if isinstance(payload, dict) else None
     if not isinstance(result, dict):
         raise ValueError("invalid public margin ratio payload")

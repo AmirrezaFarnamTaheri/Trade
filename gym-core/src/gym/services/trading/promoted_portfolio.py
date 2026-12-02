@@ -20,7 +20,6 @@ from ...adapters.candle_reader import (
 )
 from ...domain.execution_schedule import execute_daily_schedule, resolve_bar_prices
 from ...domain.model import iso, parse_ts
-from ...domain.multi_asset_research import BASE_13_SYMBOLS
 from ...domain.opening_price_gap import OpeningPriceGap
 from ...domain.portfolio_diagnostics import portfolio_metrics
 from ...domain.portfolio_policy import (
@@ -45,6 +44,7 @@ from ...domain.quant_v3_gates import (
     decompose_dual_factor_fx_return,
     pre_trade_implementation_shortfall_gate,
 )
+from ...domain.strategies.forward_signals import BASE_13_SYMBOLS
 from ..governance.records import EXPLORATORY_UNQUALIFIED
 from .portfolio_engine import HistoricalPortfolioLedger
 

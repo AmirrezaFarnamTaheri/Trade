@@ -19,7 +19,7 @@ from gym.domain.promoted_strategies import (
 )
 from gym.domain.registry import catalog, create_strategy
 from gym.domain.strategy import Snapshot
-from gym.services.promoted_portfolio import run_promoted_reference_portfolio
+from gym.services.trading.promoted_portfolio import run_promoted_reference_portfolio
 
 
 def _bar(ts: datetime, close: Decimal) -> Bar:
@@ -141,7 +141,7 @@ def test_promoted_reference_portfolio_handles_empty_db_safely(tmp_path: Path) ->
 
 
 def test_promoted_reference_portfolio_runs_all_arms_on_synthetic_db(tmp_path: Path, capsys) -> None:
-    from gym.domain.multi_asset_research import BASE_13_SYMBOLS
+    from gym.domain.strategies.forward_signals import BASE_13_SYMBOLS
 
     db_path = tmp_path / "synth.db"
     con = sqlite3.connect(db_path)
@@ -193,8 +193,8 @@ def test_promoted_reference_portfolio_runs_all_arms_on_synthetic_db(tmp_path: Pa
 def test_conditional_gold_requires_available_complete_breadth():
     from types import SimpleNamespace
 
-    from gym.domain.multi_asset_research import BASE_13_SYMBOLS
-    from gym.services.promoted_portfolio import conditional_gold_targets
+    from gym.domain.strategies.forward_signals import BASE_13_SYMBOLS
+    from gym.services.trading.promoted_portfolio import conditional_gold_targets
 
     ts = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -260,7 +260,7 @@ def test_retry_schedule_consumes_only_the_daily_residual():
 
 def test_opening_capacity_prefers_wallex_and_preserves_observed_zero():
     from gym.adapters.candle_reader import load_keyed_candles
-    from gym.services.promoted_portfolio import _load_opening_capacity
+    from gym.services.trading.promoted_portfolio import _load_opening_capacity
 
     with sqlite3.connect(":memory:") as con:
         con.execute("CREATE TABLE instruments(instrument_id TEXT, symbol TEXT)")

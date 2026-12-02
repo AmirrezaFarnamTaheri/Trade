@@ -17,9 +17,9 @@ from pathlib import Path
 from gym.adapters import wallex
 from gym.adapters.store import MarketDB, SegmentWriter
 from gym.domain.model import iso, now_utc, parse_ts
-from gym.domain.multi_asset_research import BASE_13_SYMBOLS
+from gym.domain.strategies.forward_signals import BASE_13_SYMBOLS
 from gym.services.collector import Collector
-from gym.services.experiments.ignition_expansion_study import IGNITION_18_CRYPTO
+from gym.domain.strategies.rare_conviction_alts import IGNITION_18_CRYPTO
 
 DEFAULT_HOURLY_SYMBOLS: tuple[str, ...] = tuple(
     dict.fromkeys(BASE_13_SYMBOLS + IGNITION_18_CRYPTO + ("PAXGUSDT", "SLVONUSDT"))

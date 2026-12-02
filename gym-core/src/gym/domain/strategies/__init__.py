@@ -4,9 +4,17 @@ from .defensive_macro import (
     DefensiveMacroController,
     FactorRiskSpec,
     OfflineMarginResearchResult,
-    evaluate_ws8a_margin_stress,
+    evaluate_tmn_borrow_stress,
 )
-from .majors_swing import MajorsSwingConfig, MajorsSwingController
+from .majors_swing import (
+    BEAR_MAJORS_4,
+    BEAR_MAJORS_4_PLUS_GOLD,
+    BearMajorsConfig,
+    MajorsSwingConfig,
+    MajorsSwingController,
+    compute_daily_vol_and_kaufman_er,
+    evaluate_calm_bear_short_signal,
+)
 from .maker_quoting import (
     MakerModelVariant,
     MakerSpecialistConfig,
@@ -14,9 +22,13 @@ from .maker_quoting import (
     make_scheduled_maker_replanner,
 )
 from .rare_conviction_alts import (
+    IGNITION_18_CRYPTO,
+    BellmanStoppingDecision,
     DomainGateTier,
     RareAltsConfig,
     RareConvictionAltsController,
+    evaluate_bellman_continuation,
+    expand_bellman_interactions,
 )
 from .relative_value_arb import (
     ArbitrageEdgeSpec,
@@ -26,9 +38,14 @@ from .relative_value_arb import (
 
 __all__ = [
     "ArbitrageEdgeSpec",
+    "BEAR_MAJORS_4",
+    "BEAR_MAJORS_4_PLUS_GOLD",
+    "BearMajorsConfig",
+    "BellmanStoppingDecision",
     "DefensiveMacroController",
     "DomainGateTier",
     "FactorRiskSpec",
+    "IGNITION_18_CRYPTO",
     "MajorsSwingConfig",
     "MajorsSwingController",
     "MakerModelVariant",
@@ -39,6 +56,10 @@ __all__ = [
     "RareConvictionAltsController",
     "RelativeValueArbConfig",
     "RelativeValueArbController",
-    "evaluate_ws8a_margin_stress",
+    "compute_daily_vol_and_kaufman_er",
+    "evaluate_bellman_continuation",
+    "evaluate_calm_bear_short_signal",
+    "evaluate_tmn_borrow_stress",
+    "expand_bellman_interactions",
     "make_scheduled_maker_replanner",
 ]

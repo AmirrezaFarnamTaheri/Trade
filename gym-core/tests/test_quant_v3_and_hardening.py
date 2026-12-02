@@ -22,8 +22,8 @@ from gym.domain.quant_v3_gates import (
     decompose_dual_factor_fx_return,
     pre_trade_implementation_shortfall_gate,
 )
-from gym.services.experiments.gru_engine import EnsembleGRU, GRUArtifactError
-from gym.services.experiments.io_utils import semantic_engine_digest
+from gym.services.forward.gru_engine import EnsembleGRU, GRUArtifactError
+from gym.services.forward.io_utils import semantic_engine_digest
 
 
 def test_quant_v3_ofi_toxicity() -> None:
@@ -174,11 +174,10 @@ def test_nobitex_orderbook_reference_price_denomination_guard() -> None:
         parse_nobitex_orderbook("USDTIRT", payload, ts, convert_rls_to_tmn=False, reference_price=60000.0)
 
 
-def test_quant_v3_audit_and_fx_attribution_on_synthetic_db(tmp_path: Path) -> None:
-    import sqlite3
-
-    from gym.services.experiments.quant_v3_audit import run_and_publish_quant_v3_audit
-    from gym.services.promoted_portfolio import compute_dual_factor_fx_attribution
+def test_quant_v3_fx_attribution_helper() -> None:
+    from gym.services.trading.promoted_portfolio import (
+        compute_dual_factor_fx_attribution,
+    )
 
     attr = compute_dual_factor_fx_attribution(
         local_tmn_ret=0.05, global_usdt_ret=0.02, usdt_tmn_ret=0.025,
@@ -186,49 +185,3 @@ def test_quant_v3_audit_and_fx_attribution_on_synthetic_db(tmp_path: Path) -> No
     )
     assert attr["venue_basis_ret"] == pytest.approx(0.005)
     assert attr["consensus_usdt_tmn"] is not None
-
-    db_path = tmp_path / "audit.db"
-    con = sqlite3.connect(db_path)
-    con.execute("CREATE TABLE instruments (instrument_id INTEGER PRIMARY KEY, symbol TEXT)")
-    con.execute("CREATE TABLE venue_candles (instrument_id INTEGER, resolution TEXT, t TEXT, o TEXT, h TEXT, l TEXT, c TEXT, v TEXT)")
-    con.execute("CREATE TABLE book_top (instrument_id TEXT, ts_avail TEXT, bid TEXT, ask TEXT)")
-    con.executemany("INSERT INTO instruments VALUES (?, ?)", [(1, "BTCUSDT"), (2, "BTCTMN"), (3, "USDTTMN")])
-    t0 = datetime(2026, 1, 1, tzinfo=UTC)
-    for d in range(80):
-        ts = (t0 + timedelta(days=d)).isoformat().replace("+00:00", "Z")
-        btc = 50000.0 * (1.002 ** d)
-        fx = 60000.0 * (1.001 ** d)
-        con.execute("INSERT INTO venue_candles VALUES (1,'1d',?,?,?,?,?,?)", (ts, str(btc), str(btc * 1.01), str(btc * 0.99), str(btc), "100"))
-        con.execute("INSERT INTO venue_candles VALUES (2,'1d',?,?,?,?,?,?)", (ts, str(btc * fx), str(btc * fx), str(btc * fx), str(btc * fx), "100"))
-        con.execute("INSERT INTO venue_candles VALUES (3,'1d',?,?,?,?,?,?)", (ts, str(fx), str(fx), str(fx), str(fx), "100"))
-        con.execute("INSERT INTO book_top VALUES ('wallex:BTCUSDT', ?, ?, ?)", (ts, str(btc * 0.9995), str(btc * 1.0005)))
-        con.execute("INSERT INTO book_top VALUES ('wallex:USDTTMN', ?, ?, ?)", (ts, str(fx * 0.999), str(fx * 1.001)))
-    con.commit()
-    con.close()
-
-    out_dir = tmp_path / "out"
-    rep = run_and_publish_quant_v3_audit(db_path, out_dir)
-    assert rep["catalog_dsr_audit"]["strategies_audited"] == 18
-    assert rep["fx_dual_factor_attribution"]["status"] == "OK"
-    assert rep["empirical_slippage_calibration"]["rows_scanned"] == 80
-    assert rep["ml_shadow_readiness"]["permitted_portfolio_weight"] == 0.0
-    assert (out_dir / "18-strategy-dsr-fx-slippage-audit.md").is_file()
-    assert (out_dir / "18-strategy-dsr-fx-slippage-audit.json").is_file()
-
-
-def test_quant_v3_audit_no_hardcoded_promotion_and_surfaces_exceptions() -> None:
-    from gym.services.experiments.quant_v3_audit import _simulate_strategy_on_bars
-
-    # Empty history must never promote slow-s1-trend
-    empty_res = _simulate_strategy_on_bars("slow-s1-trend", {}, [])
-    assert empty_res["tier"] != "PROMOTE_REFERENCE"
-    assert empty_res["errors"] == 0
-
-    # Strategy exceptions must be surfaced, never silently treated as abstentions
-    class _BoomBar:
-        pass
-
-    boom_res = _simulate_strategy_on_bars("slow-s1-trend", {}, [(_BoomBar(), 100.0, 0.0)])  # type: ignore[list-item]
-    assert boom_res["errors"] == 1
-    assert boom_res["last_error"] is not None
-    assert boom_res["tier"] == "ERROR_STRATEGY_EXCEPTION"

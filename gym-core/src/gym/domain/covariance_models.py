@@ -184,7 +184,7 @@ def build_pairwise_horizon_cov(dated_returns, symbols, ts):
     correlation = np.eye(len(symbols))
     sparse = []
     crypto_correlations = []
-    from .multi_asset_research import BASE_13_SYMBOLS
+    from .strategies.forward_signals import BASE_13_SYMBOLS
 
     crypto = set(BASE_13_SYMBOLS) - {"XAUTUSDT"}
     for i, left in enumerate(series):

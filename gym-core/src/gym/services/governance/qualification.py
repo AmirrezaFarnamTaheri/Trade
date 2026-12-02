@@ -153,8 +153,8 @@ class QualificationEvidenceInput:
     target_per_period_sharpe: float = 0.04
 
 
-def evaluate_r01_r18_qualification(ev: QualificationEvidenceInput) -> dict:
-    """Evaluate complete R01-R18 scorecard, refusing partial/unpowered claims with NOT_ESTABLISHED."""
+def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
+    """Evaluate multidimensional qualification scorecard, refusing partial/unpowered claims."""
     if ev.family_id not in FAMILY_NULL_BENCHMARKS:
         raise ValueError("unknown strategy family")
     expected_benchmarks = FAMILY_NULL_BENCHMARKS[ev.family_id]

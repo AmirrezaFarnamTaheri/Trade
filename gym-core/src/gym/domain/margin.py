@@ -225,6 +225,71 @@ def _finished(state, entry_until, at, nonfills):
     return state.startswith("CLOSED")
 
 
+def _margin_close_reason(terms, long, mark, age, holding_seconds, current_reason):
+    if _crossed(terms["liquidity_price"], long, mark):
+        return "PAPER_LIQUIDATION", True
+    if "stop_loss" in terms and _crossed(terms["stop_loss"], long, mark):
+        return "PAPER_STOP", False
+    if "take_profit" in terms and _crossed(terms["take_profit"], not long, mark):
+        return "PAPER_TARGET", False
+    if age >= terms["max_age"]:
+        return "PAPER_EXPIRY", False
+    if holding_seconds is not None and age >= holding_seconds:
+        return "PAPER_TIME_EXIT", False
+    return current_reason, False
+
+
+def _settle_margin_close(reason, liquidation, long, closed, top, cash, units, debt_quote, debt_base, fees, quote_asset, fee_rate):
+    if closed:
+        action = "CLOSURE_LIQUIDATION_UNKNOWN" if liquidation else "CLOSE_UNAVAILABLE"
+        return "CLOSE_PENDING", action, cash, units, debt_quote, debt_base
+    needed = units if long else debt_base
+    available = top.bid_qty if long else top.ask_qty
+    if available is None or available < needed:
+        return "CLOSE_PENDING", "CLOSE_DEPTH_UNAVAILABLE", cash, units, debt_quote, debt_base
+    notional = units * top.bid if long else debt_base * top.ask
+    exit_fee = notional * fee_rate
+    fees[quote_asset] = fees.get(quote_asset, Decimal(0)) + exit_fee
+    cash += notional - exit_fee if long else -notional - exit_fee
+    if cash < 0:
+        debt_quote -= cash
+        cash = Decimal(0)
+    repaid = min(cash, debt_quote)
+    cash, debt_quote = cash - repaid, debt_quote - repaid
+    state = "CLOSED_WITH_DEBT" if debt_quote else "CLOSED"
+    return state, reason, cash, Decimal(0), debt_quote, Decimal(0)
+
+
+def _depth_valuation_summary(state, fresh, entry, last, units, debt_base, long, cash, debt_quote, fee_rate):
+    if state.startswith("CLOSED"):
+        settled = str(cash - debt_quote)
+        return {"status": "SETTLED", "liquidation_value_quote": settled,
+                "mid_value_quote": None, "gap_to_mid_quote": None}, cash - debt_quote
+    if not fresh or entry is None:
+        return {"status": "UNAVAILABLE_FRESH_BOOK",
+                "liquidation_value_quote": None, "mid_value_quote": None,
+                "gap_to_mid_quote": None}, None
+    liquidation = _depth_liquidation_mark(last, units if long else debt_base,
+                                          long, cash, debt_quote, fee_rate)
+    equity = Decimal(liquidation["liquidation_value_quote"]) if liquidation["status"] == "AVAILABLE" else None
+    return liquidation, equity
+
+
+def _attempt_margin_entry(top, closed, long, quantity, price, loan):
+    """Attempt to open a simulated margin position at the current qualified quote."""
+    available = top.ask_qty if long else top.bid_qty
+    if closed or available is None or available < quantity or (top.ask > price if long else top.bid < price):
+        reason = ("CLOSED_MARKET" if closed else
+                  "INSUFFICIENT_TOP_DEPTH" if available is None or available < quantity else
+                  "LIMIT_NOT_REACHED")
+        return None, reason
+    units, debt_quote, debt_base = (quantity, loan, Decimal(0)) if long else (Decimal(0), Decimal(0), loan)
+    cash_delta = quantity * price if not long else Decimal(0)
+    entry = {"at": iso(top.ts_avail), "clock": top.ts_avail, "price": str(price), "gross_base_quantity": str(quantity)}
+    event = {"at": iso(top.ts_avail), "action": "PAPER_OPEN", "price": str(price)}
+    return (units, debt_quote, debt_base, cash_delta, entry, event), None
+
+
 def _replay(terms, rule, points, end, fee_rate, holding_seconds, depth_valuation, observe, entry_until, pending):
     """Simulate a causal margin position through qualified historical quote updates."""
     long = terms["side"] == "long"
@@ -272,51 +337,30 @@ def _replay(terms, rule, points, end, fee_rate, holding_seconds, depth_valuation
             continue
         last = top
         if entry is None:
-            available = top.ask_qty if long else top.bid_qty
-            if closed or available is None or available < quantity or (top.ask > price if long else top.bid < price):
-                reason = "CLOSED_MARKET" if closed else "INSUFFICIENT_TOP_DEPTH" if available is None or available < quantity else "LIMIT_NOT_REACHED"
-                nonfills[reason] += 1
+            opened, nonfill = _attempt_margin_entry(top, closed, long, quantity, price, loan)
+            if opened is None:
+                nonfills[nonfill] += 1
                 publish(top.ts_avail, top, closed)
                 continue
-            units, debt_quote, debt_base = (quantity, loan, Decimal(0)) if long else (Decimal(0), Decimal(0), loan)
-            if not long:
-                cash += quantity * price
+            units, debt_quote, debt_base, cash_delta, entry, event = opened
+            cash += cash_delta
             charge(terms["trade_fee"])
             charge(terms["open_fee"])
             if cash < 0 or units < 0:
                 raise ValueError("preview fees cannot be funded by modeled collateral")
-            entry = {"at": iso(top.ts_avail), "clock": top.ts_avail, "price": str(price), "gross_base_quantity": str(quantity)}
-            events.append({"at": iso(top.ts_avail), "action": "PAPER_OPEN", "price": str(price)})
+            events.append(event)
             state = "OPEN"
         mark = top.bid if long else top.ask
-        liquidation = _crossed(terms["liquidity_price"], long, mark)
-        warning = _crossed(terms["call_price"], long, mark)
-        age = (top.ts_avail - entry["clock"]).total_seconds()
-        reason = ("PAPER_LIQUIDATION" if liquidation else
-                  "PAPER_STOP" if "stop_loss" in terms and _crossed(terms["stop_loss"], long, mark) else
-                  "PAPER_TARGET" if "take_profit" in terms and _crossed(terms["take_profit"], not long, mark) else
-                  "PAPER_EXPIRY" if age >= terms["max_age"] else
-                  "PAPER_TIME_EXIT" if holding_seconds is not None and age >= holding_seconds else close_reason)
+        reason, liquidation = _margin_close_reason(
+            terms, long, mark, (top.ts_avail - entry["clock"]).total_seconds(), holding_seconds, close_reason
+        )
         if reason:
-            close_reason, state = reason, "CLOSE_PENDING"
-            if closed:
-                action = "CLOSURE_LIQUIDATION_UNKNOWN" if liquidation else "CLOSE_UNAVAILABLE"
-            elif (top.bid_qty if long else top.ask_qty) is None or (top.bid_qty if long else top.ask_qty) < (units if long else debt_base):
-                action = "CLOSE_DEPTH_UNAVAILABLE"
-            else:
-                notional = units * top.bid if long else debt_base * top.ask
-                exit_fee = notional * fee_rate
-                fees[rule["quote"]] = fees.get(rule["quote"], Decimal(0)) + exit_fee
-                cash += notional - exit_fee if long else -notional - exit_fee
-                units, debt_base = Decimal(0), Decimal(0)
-                if cash < 0:
-                    debt_quote -= cash
-                    cash = Decimal(0)
-                repaid = min(cash, debt_quote)
-                cash, debt_quote = cash - repaid, debt_quote - repaid
-                state, action = ("CLOSED_WITH_DEBT" if debt_quote else "CLOSED"), reason
+            close_reason = reason
+            state, action, cash, units, debt_quote, debt_base = _settle_margin_close(
+                reason, liquidation, long, closed, top, cash, units, debt_quote, debt_base, fees, rule["quote"], fee_rate
+            )
             events.append({"at": iso(top.ts_avail), "action": action, "price": str(mark)})
-        elif warning:
+        elif _crossed(terms["call_price"], long, mark):
             events.append({"at": iso(top.ts_avail), "action": "MARGIN_CALL_WARNING", "price": str(mark)})
         _apply_edits(pending, terms, events, state, top, closed, entry["clock"], mark)
         publish(top.ts_avail, top, closed)
@@ -330,18 +374,9 @@ def _replay(terms, rule, points, end, fee_rate, holding_seconds, depth_valuation
     publish(end, last, not fresh)
     liquidation = None
     if depth_valuation:
-        if state.startswith("CLOSED"):
-            liquidation = {"status": "SETTLED", "liquidation_value_quote": str(cash - debt_quote),
-                           "mid_value_quote": None, "gap_to_mid_quote": None}
-        elif not fresh or entry is None:
-            liquidation = {"status": "UNAVAILABLE_FRESH_BOOK",
-                           "liquidation_value_quote": None, "mid_value_quote": None,
-                           "gap_to_mid_quote": None}
-        else:
-            liquidation = _depth_liquidation_mark(last, units if long else debt_base,
-                                                  long, cash, debt_quote, fee_rate)
-            equity = (Decimal(liquidation["liquidation_value_quote"])
-                      if liquidation["status"] == "AVAILABLE" else None)
+        liquidation, equity = _depth_valuation_summary(
+            state, fresh, entry, last, units, debt_base, long, cash, debt_quote, fee_rate
+        )
     return {"state": state, "entry": {key: value for key, value in entry.items() if key != "clock"} if entry else None,
             "cash_quote": str(cash), "base_units": str(units), "debt_quote": str(debt_quote), "debt_base": str(debt_base),
             "equity_quote": str(equity) if equity is not None else None,

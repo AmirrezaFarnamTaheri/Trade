@@ -13,13 +13,13 @@ from pathlib import Path
 from ...adapters.candle_reader import load_keyed_candles, open_readonly_market_db
 from ...adapters.snapshot_io import read_jsonl_records, readonly_snapshot
 from ...domain.model import iso, parse_ts
-from ...domain.multi_asset_research import BASE_13_SYMBOLS
 from ...domain.paper_ledger import SelfFinancingLedger
 from ...domain.portfolio_policy import build_target_provider, reference_allocation
 from ...domain.promoted_strategies import (
     SlowCorePolicy,
     cap_portfolio_metals,
 )
+from ...domain.strategies.forward_signals import BASE_13_SYMBOLS
 from ...domain.strategy import digest as data_digest
 from .._journal_lock import append_jsonl, journal_lock
 from .reproducibility import compute_reproducibility_manifest
@@ -39,10 +39,7 @@ def engine_digest():
         root / name
         for name in (
             "adapters/candle_reader.py",
-            "services/promoted_portfolio.py",
             "domain/execution_schedule.py",
-            "services/shadow_portfolio_journal.py",
-            "services/portfolio_engine.py",
         )
     ]
     h = hashlib.sha256()

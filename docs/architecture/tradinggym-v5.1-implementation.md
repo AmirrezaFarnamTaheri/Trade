@@ -6,6 +6,8 @@ The implementation baseline is `7e47330`. The platform acceptance matrix remains
 
 ## Stage status
 
+The corrected G57 harness measures active maker cancellation through the market companion, a 12-asset certified target solve, and full API response reads. Two local runs verified 100 active OMS polls and measured OMS p99 at 6.27 and 6.53 ms, solver p95 at 4.80 and 4.90 ms, and API p95 at 0.76 and 0.70 ms. Both runs passed the specified thresholds. Sustained host qualification remains open.
+
 | Stage | Landed locally | Open acceptance work |
 | --- | --- | --- |
 | A0 | ADR 0009 consolidation, frozen source digests, runtime dependency and SQL ownership checks, typed proposals and settlement receipts, durable prospective preregistration, exact participation-ratio assessments, optional release-bundle digest binding, and `services/legacy/` quarantine + `CANONICAL_V51_PREFIXES` import-boundary guard | Live signed qualification pipeline on real accumulated sessions |

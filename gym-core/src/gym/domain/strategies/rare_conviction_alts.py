@@ -10,6 +10,74 @@ from enum import StrEnum
 from ..execution.workflows import BarrierSpec
 from ..forecasts.proposals import SignalProvenance, ThesisForecast
 
+IGNITION_18_CRYPTO: tuple[str, ...] = (
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "BNBUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "BCHUSDT",
+    "TRXUSDT",
+    "AAVEUSDT",
+    "AVAXUSDT",
+    "NEARUSDT",
+    "UNIUSDT",
+    "ATOMUSDT",
+    "DOTUSDT",
+    "FILUSDT",
+)
+
+
+@dataclass(frozen=True, slots=True)
+class BellmanStoppingDecision:
+    wait_value_bps: float
+    should_hold: bool
+    min_edge_bps: float
+
+
+def expand_bellman_interactions(vec10: list[float]) -> list[float]:
+    """Expand 10 base optimal-stopping features with 6 nonlinear interaction terms (pure stdlib).
+
+    Base indices:
+      0: age, 1: upnl, 2: mfe, 3: giveback_ratio, 4: upper_wick,
+      5: vol_ratio, 6: bar_ret_z, 7: rel_btc, 8: hours_to_eod, 9: entry_gru
+    """
+    if len(vec10) != 10:
+        raise ValueError(f"expected 10 base features, got {len(vec10)}")
+    age, upnl, mfe, gb, wick, vol_r, ret_z, rel_btc, hrs_eod, _gru = vec10
+    return [
+        *vec10,
+        mfe * wick,
+        mfe * gb,
+        gb * max(0.0, 1.5 - vol_r),
+        upnl * vol_r,
+        age * (1.0 - hrs_eod),
+        ret_z * rel_btc,
+    ]
+
+
+def evaluate_bellman_continuation(
+    vec10: list[float],
+    weights16: list[float],
+    *,
+    bias_bps: float = 0.0,
+    min_edge_bps: float = 0.0,
+) -> BellmanStoppingDecision:
+    """Evaluate E[Hold - ExitNow] in bps over the 16-feature Bellman state without runtime numpy."""
+    feats = expand_bellman_interactions(vec10)
+    if len(weights16) != len(feats):
+        raise ValueError(f"expected {len(feats)} Bellman weights, got {len(weights16)}")
+    wait_bps = bias_bps + sum(f * w for f, w in zip(feats, weights16, strict=True))
+    return BellmanStoppingDecision(
+        wait_value_bps=wait_bps,
+        should_hold=wait_bps >= min_edge_bps,
+        min_edge_bps=min_edge_bps,
+    )
+
 
 class DomainGateTier(StrEnum):
     CORRUPT_OR_STALE_DATA = "CORRUPT_OR_STALE_DATA"
@@ -140,3 +208,14 @@ class RareConvictionAltsController:
             barrier_spec=barrier,
             domain_gate_status=tier.value,
         )
+
+    def evaluate_continuation(
+        self,
+        vec10: list[float],
+        weights16: list[float],
+        *,
+        bias_bps: float = 0.0,
+        min_edge_bps: float = 0.0,
+    ) -> BellmanStoppingDecision:
+        """Score optimal-stopping continuation vs exit-now in bps."""
+        return evaluate_bellman_continuation(vec10, weights16, bias_bps=bias_bps, min_edge_bps=min_edge_bps)

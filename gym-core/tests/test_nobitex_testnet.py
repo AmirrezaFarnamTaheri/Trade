@@ -31,7 +31,7 @@ from gym.adapters.nobitex_testnet import (
     validate_testnet_base_url,
     verify_nobitex_signature,
 )
-from gym.services.experiments.research_dashboard import generate_research_dashboard
+from gym.services.forward.research_dashboard import generate_research_dashboard
 
 
 def _ephemeral_ed25519() -> tuple[bytes, bytes]:

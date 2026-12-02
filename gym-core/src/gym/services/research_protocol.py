@@ -258,6 +258,59 @@ class ResearchProtocol:
                 "outcomes": [{**json.loads(body), "resolved_at": at} for body, at in rows],
                 "limitation": "Only resolved numeric outcomes known by this cutoff; no hypothetical lessons or model reasoning."}
 
+    def _prepare_observation(self, row, origin, now):
+        names = "source_id series subject kind unit value published_at revision_at"
+        optional = ("measured_at", "confirmed_at", "unit_epoch", "components")
+        fields(row, names + " " + " ".join(k for k in optional if type(row) is dict and k in row))
+        for key in ("source_id", "series", "subject", "unit", "kind"):
+            if type(row[key]) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/%-]{0,95}", row[key]):
+                raise ValueError("observation labels must be bounded identifiers")
+        if row["kind"] not in ("NEWS", "FUNDAMENTAL", "MACRO", "SOCIAL", "WHALE", "FUNDING", "OPEN_INTEREST"):
+            raise ValueError("unsupported observation kind")
+        published = parse_ts(row["published_at"]) if type(row["published_at"]) is str else None
+        revised = parse_ts(row["revision_at"]) if type(row["revision_at"]) is str else None
+        if published is None or (row["revision_at"] is not None and revised is None) or (revised and revised < published):
+            raise ValueError("invalid publication/revision timestamps")
+        confirmed = None
+        if "confirmed_at" in row:
+            confirmed = parse_ts(row["confirmed_at"]) if type(row["confirmed_at"]) is str else None
+            if confirmed is None or confirmed < (revised or published):
+                raise ValueError("confirmation must follow the publication/revision")
+            row = {**row, "confirmed_at": iso(confirmed)}
+        if "unit_epoch" in row and (type(row["unit_epoch"]) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}", row["unit_epoch"])):
+            raise ValueError("unit epoch must be an explicit bounded identifier")
+        if "measured_at" in row:
+            measured = parse_ts(row["measured_at"]) if type(row["measured_at"]) is str else None
+            if measured is None or measured > published or row["kind"] == "NEWS":
+                raise ValueError("numeric measurement must precede publication")
+            row = {**row, "measured_at": iso(measured)}
+        if row["kind"] == "NEWS":
+            if row["unit"] != "text" or type(row["value"]) is not str or not 1 <= len(row["value"]) <= 2000:
+                raise ValueError("news requires bounded text with unit=text")
+        else:
+            _number(row["value"])
+        if "components" in row:
+            components = row["components"]
+            if row["kind"] == "NEWS" or type(components) is not list or not 1 <= len(components) <= 32:
+                raise ValueError("numeric component form requires 1..32 additive rows")
+            labels = set()
+            with localcontext() as context:
+                context.prec = 160
+                total = 0
+                for component in components:
+                    fields(component, "label value")
+                    label = component["label"]
+                    if type(label) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}", label) or label in labels:
+                        raise ValueError("component labels must be distinct bounded identifiers")
+                    labels.add(label)
+                    total += _number(component["value"])
+                if total != _number(row["value"]):
+                    raise ValueError("components must reconcile exactly to the numeric value in its declared unit")
+        body = {**row, "published_at": iso(published), "revision_at": iso(revised), "store": self.store,
+                "source_authenticity_verified": False, "rights_verified": False, "origin": origin}
+        known = iso(max(now, published, revised or published, confirmed or published))
+        return digest(body), json.dumps(body), known
+
     def ingest_observations(self, request, *, origin="USER_SUPPLIED_OBSERVATION"):
         if origin not in ("USER_SUPPLIED_OBSERVATION", "PUBLIC_FEED_HTTP"):
             raise ValueError("unsupported observation origin")
@@ -265,58 +318,8 @@ class ResearchProtocol:
         rows = request["observations"]
         if type(rows) is not list or not 1 <= len(rows) <= 100:
             raise ValueError("import requires 1..100 observations")
-        now, prepared = instant(self.clock()), []
-        for row in rows:
-            names = "source_id series subject kind unit value published_at revision_at"
-            optional = ("measured_at", "confirmed_at", "unit_epoch", "components")
-            fields(row, names + " " + " ".join(k for k in optional if type(row) is dict and k in row))
-            for key in ("source_id", "series", "subject", "unit", "kind"):
-                if type(row[key]) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/%-]{0,95}", row[key]):
-                    raise ValueError("observation labels must be bounded identifiers")
-            if row["kind"] not in ("NEWS", "FUNDAMENTAL", "MACRO", "SOCIAL", "WHALE", "FUNDING", "OPEN_INTEREST"):
-                raise ValueError("unsupported observation kind")
-            published = parse_ts(row["published_at"]) if type(row["published_at"]) is str else None
-            revised = parse_ts(row["revision_at"]) if type(row["revision_at"]) is str else None
-            if published is None or (row["revision_at"] is not None and revised is None) or (revised and revised < published):
-                raise ValueError("invalid publication/revision timestamps")
-            confirmed = None
-            if "confirmed_at" in row:
-                confirmed = parse_ts(row["confirmed_at"]) if type(row["confirmed_at"]) is str else None
-                if confirmed is None or confirmed < (revised or published):
-                    raise ValueError("confirmation must follow the publication/revision")
-                row = {**row, "confirmed_at": iso(confirmed)}
-            if "unit_epoch" in row and (type(row["unit_epoch"]) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}", row["unit_epoch"])):
-                raise ValueError("unit epoch must be an explicit bounded identifier")
-            if "measured_at" in row:
-                measured = parse_ts(row["measured_at"]) if type(row["measured_at"]) is str else None
-                if measured is None or measured > published or row["kind"] == "NEWS":
-                    raise ValueError("numeric measurement must precede publication")
-                row = {**row, "measured_at": iso(measured)}
-            if row["kind"] == "NEWS":
-                if row["unit"] != "text" or type(row["value"]) is not str or not 1 <= len(row["value"]) <= 2000:
-                    raise ValueError("news requires bounded text with unit=text")
-            else:
-                _number(row["value"])
-            if "components" in row:
-                components = row["components"]
-                if row["kind"] == "NEWS" or type(components) is not list or not 1 <= len(components) <= 32:
-                    raise ValueError("numeric component form requires 1..32 additive rows")
-                labels = set()
-                with localcontext() as context:
-                    context.prec = 160
-                    total = 0
-                    for component in components:
-                        fields(component, "label value")
-                        label = component["label"]
-                        if type(label) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}", label) or label in labels:
-                            raise ValueError("component labels must be distinct bounded identifiers")
-                        labels.add(label)
-                        total += _number(component["value"])
-                    if total != _number(row["value"]):
-                        raise ValueError("components must reconcile exactly to the numeric value in its declared unit")
-            body = {**row, "published_at": iso(published), "revision_at": iso(revised), "store": self.store,
-                    "source_authenticity_verified": False, "rights_verified": False, "origin": origin}
-            prepared.append((digest(body), json.dumps(body), iso(max(now, published, revised or published, confirmed or published))))
+        now = instant(self.clock())
+        prepared = [self._prepare_observation(row, origin, now) for row in rows]
         with self._write():
             for key, body, known in prepared:
                 self.conn.execute("INSERT OR IGNORE INTO observations VALUES(?,?,?)", (key, body, known))

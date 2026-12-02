@@ -1,4 +1,4 @@
-"""Market quality, clocks, raw-SQL provenance, fee/ratio parsers, and read-only diagnostics API (M002-M022, C008, U003-U019)."""
+"""Market quality, clocks, raw-SQL provenance, fee/ratio parsers, and read-only diagnostics API tests."""
 from __future__ import annotations
 
 import asyncio
@@ -153,7 +153,7 @@ def test_replay_window_cli_matches_both_depth_sides_and_refuses_corruption(tmp_p
 
 
 def test_structured_fee_and_public_margin_ratio_parsers():
-    """M009 & C008: parse Wallex /v2/structured-fee and /public/ratio/{market} cleanly."""
+    """Parse Wallex /v2/structured-fee and /public/ratio/{market} cleanly."""
     fee_v = parse_structured_fee(
         {"result": {"USDT": [{"level": 1, "maker_fee": "0.001", "taker_fee": "0.0013"}]}},
         fetched_at=START,

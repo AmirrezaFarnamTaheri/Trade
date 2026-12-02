@@ -6,6 +6,8 @@ from contextlib import closing
 from datetime import timedelta
 from decimal import Decimal
 
+import pytest
+
 from gym.adapters.market_vintages import record_instrument_reality
 from gym.adapters.persistence.financial_store import (
     FinancialStore,
@@ -36,7 +38,7 @@ from gym.domain.forecasts.proposals import (
 )
 from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.domain.instruments.reality import InstrumentRealityBundle
-from gym.domain.model import iso, now_utc
+from gym.domain.model import BookTop, iso, now_utc
 from gym.services.collector import Collector
 from gym.services.trading.capital_arbiter import CapitalLeaseService
 from gym.services.trading.maker_queue_archive import (
@@ -60,7 +62,8 @@ from .test_arbitrage_workflow import (
 from .test_maker_queue_archive import _publish
 
 
-def test_account_workflows_cli_wires_arbitrage_unwinder(_prepared_route_fixture, tmp_path, capsys, monkeypatch):  # noqa: F811
+@pytest.mark.parametrize("book_case", ("normal", "missing_size", "deeper_bid"))
+def test_account_workflows_cli_wires_arbitrage_unwinder(_prepared_route_fixture, tmp_path, capsys, monkeypatch, book_case):  # noqa: F811
     workflow, orders = _live_fixture(_prepared_route_fixture, "cli-arb")
     # Fill & settle leg 0 on wallex; settle other legs at 0 so deadline breach triggers unwind with 0 pending legs
     _fill(orders, 0, 2, 20, 10)
@@ -77,7 +80,7 @@ def test_account_workflows_cli_wires_arbitrage_unwinder(_prepared_route_fixture,
 
     db_path = tmp_path / "live" / "market.db"
     db = MarketDB(db_path)
-    collector = Collector(db, SegmentWriter(tmp_path / "live" / "raw", db), [symbol])
+    collector = Collector(db, SegmentWriter(tmp_path / "live" / "raw", db), [symbol], depth_levels=2)
     try:
         record_instrument_reality(
             db.c,
@@ -85,9 +88,15 @@ def test_account_workflows_cli_wires_arbitrage_unwinder(_prepared_route_fixture,
                 rules.instrument_id, "paper-tier", "ACTIVE", "epoch-1", btc, usdt, START, None, START, "captured:terms", rules
             ),
         )
-        collector.on_depth(symbol, "bid", list(rec0.book.bids), breach_at, "support:bid")
-        collector.on_depth(symbol, "ask", list(rec0.book.asks), breach_at, "support:ask")
+        bids, asks = rec0.book.bids, rec0.book.asks
+        if book_case == "deeper_bid":
+            bids = ((Decimal(10), Decimal(1)), (Decimal(9), Decimal(1)))
+            asks = ((Decimal(11), Decimal(5)),)
+        collector.on_depth(symbol, "bid", list(bids), breach_at, "support:bid")
+        collector.on_depth(symbol, "ask", list(asks), breach_at, "support:ask")
         asyncio.run(collector.publish_tick(breach_at))
+        if book_case == "missing_size":
+            db.add_book_top(BookTop(symbol, breach_at, bids[0][0], asks[0][0], None, asks[0][1], frozenset()), None)
 
         scope = orders[0][0].scope
         monkeypatch.setattr(maintenance, "now_utc", lambda: breach_at)
@@ -100,8 +109,14 @@ def test_account_workflows_cli_wires_arbitrage_unwinder(_prepared_route_fixture,
         assert report["funded_authority"] is False
         (arb_row,) = report["arbitrage"]
         assert arb_row["attempt_id"] == "cli-arb"
+        if book_case == "missing_size":
+            assert arb_row["unwind"]["status"] == "UNWIND_PENDING"
+            assert [0, "RECOVERY_BOOK_UNAVAILABLE"] in arb_row["unwind"]["deferred"]
+            assert not arb_row["unwind"]["orders"]
+            return
         assert arb_row["unwind"]["status"] == "UNWIND_LAUNCHED"
         assert arb_row["unwind"]["orders"] == ["arb-unwind:cli-arb:0:1"]
+        assert workflow.store.attempt(scope, "arb-unwind:cli-arb:0:1").requested_quanta == 2
     finally:
         collector.seg.close()
         db.c.close()

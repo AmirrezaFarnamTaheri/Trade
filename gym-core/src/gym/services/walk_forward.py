@@ -118,7 +118,7 @@ def chained_out_of_sample(folds, records, starting_cash):
                           "reinvestment diagnostic, not an executable multi-fold portfolio; quote currency."}
 
 
-def walk_forward(registry, db, request):
+def _validate_walk_forward_request(request):
     fields(request, "hypothesis symbol candidates windows final_from resolution cash fee_rate latency_ms purge_bars")
     if type(request["hypothesis"]) is not str or not 1 <= len(request["hypothesis"].strip()) <= 500:
         raise ValueError("need a bounded walk-forward hypothesis")
@@ -156,6 +156,29 @@ def walk_forward(registry, db, request):
         if periods and (a != periods[0][0] or b <= periods[-1][1] or b < periods[-1][3] or c < periods[-1][3]):
             raise ValueError("training must expand from one origin; test windows must be disjoint")
         periods.append((a, b, c, d))
+    return symbol, strategies, windows, spec, cash, cost, final_from, periods
+
+
+def _check_walk_forward_budget(db, symbol, strategies, periods):
+    instrument = DataPortal(db).instrument(symbol)
+    sources = {symbol, *[s.reference_symbol for s in strategies if hasattr(s, "reference_symbol")]}
+    if instrument.base != "BTC":
+        sources.add("BTC" + instrument.quote)
+    if instrument.quote == "TMN":
+        sources.add("USDTTMN")
+    count = 0
+    for source in sorted(sources):
+        begin = periods[0][0] - (timedelta(days=1) if source == "USDTTMN" else timedelta(seconds=120))
+        count += db.c.execute(
+            "SELECT count(*) FROM (SELECT 1 FROM book_top WHERE instrument_id=? AND ts_avail>=? AND ts_avail<? LIMIT ?)",
+            ("wallex:" + source, iso(begin), iso(periods[-1][3]), 100001 - count),
+        ).fetchone()[0]
+        if count > 100000:
+            raise ValueError("walk-forward observation budget exceeded; narrow the window")
+
+
+def walk_forward(registry, db, request):
+    symbol, strategies, windows, spec, cash, cost, final_from, periods = _validate_walk_forward_request(request)
     if db.c.in_transaction:
         raise ValueError("walk-forward requires its own market snapshot")
 
@@ -178,20 +201,7 @@ def walk_forward(registry, db, request):
                               attempt_id=slot["id"])
     db.c.execute("BEGIN")
     try:
-        instrument = DataPortal(db).instrument(symbol)
-        sources = {symbol, *[s.reference_symbol for s in strategies if hasattr(s, "reference_symbol")]}
-        if instrument.base != "BTC":
-            sources.add("BTC" + instrument.quote)
-        if instrument.quote == "TMN":
-            sources.add("USDTTMN")
-        count = 0
-        for source in sorted(sources):
-            begin = periods[0][0] - (timedelta(days=1) if source == "USDTTMN" else timedelta(seconds=120))
-            count += db.c.execute("SELECT count(*) FROM (SELECT 1 FROM book_top WHERE instrument_id=? "
-                "AND ts_avail>=? AND ts_avail<? LIMIT ?)",
-                ("wallex:" + source, iso(begin), iso(periods[-1][3]), 100001 - count)).fetchone()[0]
-            if count > 100000:
-                raise ValueError("walk-forward observation budget exceeded; narrow the window")
+        _check_walk_forward_budget(db, symbol, strategies, periods)
 
         test_records = {}
 

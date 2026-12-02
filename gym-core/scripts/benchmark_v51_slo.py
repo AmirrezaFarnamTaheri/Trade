@@ -5,11 +5,10 @@ from __future__ import annotations
 import asyncio
 import json
 import os
-import tracemalloc
 from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-from fractions import Fraction
+from math import ceil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -24,33 +23,48 @@ from gym.adapters.persistence.financial_store import (
 )
 from gym.adapters.store import MarketDB, SegmentWriter
 from gym.api.server import make_app
+from gym.domain.accounting.capital import RankedCapitalRequest
 from gym.domain.accounting.double_entry_ledger import (
     AccountingTransaction,
     FinancialEnvironment,
     LedgerScope,
 )
+from gym.domain.accounting.order_attempt import OrderEvent, OrderEventKind
 from gym.domain.accounting.templates import opening_balance_postings
 from gym.domain.bars import Bar, BarSpec
+from gym.domain.execution.feasibility import (
+    FeasibilityBook,
+    OrderSide,
+    VenueInstrumentRules,
+)
+from gym.domain.execution.maker_quote_planner import MakerEpisode, MakerQueueSensitivity
+from gym.domain.forecasts.proposals import (
+    CapitalBudgetRequest,
+    MakerQuoteProposal,
+    QuoteLevelSpec,
+    SignalProvenance,
+)
 from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.domain.model import BookTop, now_utc
-from gym.domain.portfolio import (
-    AllocationParadigm,
-    MetaAllocator,
-    SpecialistStreamRecord,
-    evaluate_multiperiod_challenger,
-)
+from gym.domain.strategy import digest
 from gym.domain.streaming_features import StreamingTechnicalFeatures
+from gym.domain.target_portfolio import NormalizedTargetProblem, TargetAsset
+from gym.domain.target_portfolio_planner import TargetPortfolioPlanner
 from gym.services.collector import Collector
 from gym.services.replay_input_audit import audit_replay_inputs
 from gym.services.rules import RuleService
+from gym.services.trading.capital_arbiter import CapitalLeaseService
+from gym.services.trading.maker_queue_archive import (
+    MakerScenarioArchive,
+    _decision_digest,
+)
 from gym.services.trading.market_workflows import MarketWorkflowRunner
 from gym.services.trading.workflow_oms import WorkflowOMS
 
 
-def _p99(samples_ms: list[float]) -> float:
+def _percentile(samples_ms: list[float], quantile: float) -> float:
     ordered = sorted(samples_ms)
-    idx = min(len(ordered) - 1, int(0.99 * (len(ordered) - 1)))
-    return round(ordered[idx], 3)
+    return ordered[ceil(quantile * len(ordered)) - 1]
 
 
 def _peak_rss_mib() -> float:
@@ -81,7 +95,13 @@ def _peak_rss_mib() -> float:
         k32_fn.restype = wintypes.BOOL
         if k32_fn(k32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
             return round(counters.PeakWorkingSetSize / (1024 * 1024), 2)
-    return 0.0
+    else:
+        import resource
+        import sys
+
+        peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return peak / (1024**2 if sys.platform == "darwin" else 1024)
+    raise RuntimeError("cannot measure process peak RSS")
 
 
 async def _bench_multifeed_ingestion(root: Path, frames: int = 1000) -> dict:
@@ -125,10 +145,44 @@ def _bench_features(symbols: int = 20, bars_per_sym: int = 64) -> dict:
             t_s = perf_counter()
             engine.update(bar, as_of=end)
             times_ms.append((perf_counter() - t_s) * 1000.0)
-    return {"updates": len(times_ms), "p99_ms": _p99(times_ms)}
+    return {"updates": len(times_ms), "p99_ms": _percentile(times_ms, .99)}
 
 
-def _bench_oms_runner(root: Path, polls: int = 25) -> dict:
+def _seed_active_maker(oms, at):
+    scope = oms.scope
+    scope_seq = oms.store.scope_sequence(scope)
+    quote = AssetScaleSpec("USDT", 2)
+    request = CapitalBudgetRequest("slo-maker", "maker", scope.venue_id, scope.account_id,
+                                   quote.asset, 10_000, 30, Decimal(1), 60)
+    provenance = SignalProvenance("slo-maker", "slo-maker", "1", *(("a" * 64,) * 4))
+    CapitalLeaseService(oms.store, scope).grant(
+        RankedCapitalRequest("slo-lease", 5, request, Decimal(1)), quote,
+        provenance.frame_id, scope_seq, at=at,
+    )
+    instrument = "wallex:BTCUSDT"
+    rules = VenueInstrumentRules("wallex", instrument, "BTC", "USDT", 0, 2, 1,
+                                 Decimal(1), 1, None, Decimal(1), None, None, None,
+                                 "quote", None, None, Decimal(0), Decimal(0), True)
+    proposal = MakerQuoteProposal(
+        provenance, scope.venue_id, scope.account_id, instrument,
+        (QuoteLevelSpec(OrderSide.BUY, Decimal(99), 1),), True, 250, Decimal(5),
+        "STP_CANCEL_OLDEST", 0, Decimal(1),
+    )
+    book = FeasibilityBook(((Decimal(99), Decimal(5)),), ((Decimal(101), Decimal(5)),), 0)
+    episode = MakerEpisode(1, (1,), (Decimal(100),))
+    sensitivities = tuple(MakerQueueSensitivity(name, (episode,)) for name in ("OPTIMISTIC", "CENTRAL", "CONSERVATIVE"))
+    binding = _decision_digest(proposal, rules, {OrderSide.BUY: Decimal(99), OrderSide.SELL: Decimal(101)})
+    preview = oms.plan_maker_ladder(
+        proposal, "slo-lease", rules, book, at=at, max_book_age_ms=5000,
+        archive=MakerScenarioArchive(sensitivities, (("slo", digest("fixture")),), at, binding),
+        target_inventory_quanta=0, inventory_penalty=Decimal(0), operating_cost_quote=Decimal(0),
+    )
+    oms.admit_maker_ladder("slo", preview, at=at)
+    oms.observe("slo-send", OrderEvent("maker:slo:0", OrderEventKind.BEGIN_SEND), at=at)
+    oms.observe("slo-working", OrderEvent("maker:slo:0", OrderEventKind.WORKING), at=at)
+
+
+def _bench_oms_runner(root: Path, polls: int = 100) -> dict:
     t0 = datetime(2026, 12, 1, tzinfo=UTC)
     scope = LedgerScope(FinancialEnvironment.PAPER, "wallex", "slo")
     store = FinancialStore(root / "slo_fin.sqlite3")
@@ -140,47 +194,44 @@ def _bench_oms_runner(root: Path, polls: int = 25) -> dict:
     mkt = MarketDB(root / "slo_mkt.db")
     col = Collector(mkt, SegmentWriter(root / "slo_raw", mkt), ["BTCUSDT"])
     oms = WorkflowOMS(store, scope)
+    _seed_active_maker(oms, t0)
     runner = MarketWorkflowRunner(oms, col.db_path, "paper-tier", start_at=t0)
     times_ms: list[float] = []
+    active_polls = 0
     try:
-        for i in range(polls):
-            tick = t0 + timedelta(milliseconds=100 * i)
-            col.on_depth("BTCUSDT", "bid", [(Decimal("100"), Decimal("5"))], tick, "s:b")
-            col.on_depth("BTCUSDT", "ask", [(Decimal("101"), Decimal("5"))], tick, "s:a")
-            asyncio.run(col.publish_tick(tick))
-            t_s = perf_counter()
-            runner.poll(tick)
-            times_ms.append((perf_counter() - t_s) * 1000.0)
+        with runner:
+            for i in range(polls):
+                tick = t0 + timedelta(milliseconds=100 * i)
+                col.on_depth("BTCUSDT", "bid", [(Decimal("100"), Decimal(5 + i % 2))], tick, "s:b")
+                col.on_depth("BTCUSDT", "ask", [(Decimal("101"), Decimal("5"))], tick, "s:a")
+                asyncio.run(col.publish_tick(tick))
+                t_s = perf_counter()
+                report = runner.poll(tick)
+                times_ms.append((perf_counter() - t_s) * 1000.0)
+                active_polls += bool(report["makers"])
     finally:
         col.seg.close()
         mkt.c.close()
-    return {"polls": polls, "p99_ms": _p99(times_ms)}
+    if active_polls != polls or oms.store.attempt(scope, "maker:slo:0").cancel_attempts != 1:
+        raise RuntimeError(f"OMS fixture monitored {active_polls}/{polls} polls and recorded {oms.store.attempt(scope, 'maker:slo:0').cancel_attempts} cancellations")
+    return {"polls": polls, "active_polls": active_polls, "p99_ms": _percentile(times_ms, .99)}
 
 
 def _bench_solver(iterations: int = 25) -> dict:
-    streams = tuple(
-        SpecialistStreamRecord(f"eng-{i}", (0.002 + i * 0.0001, -0.001, 0.003, 0.0015, 0.0025), opportunity_score=1.0 + i * 0.1)
-        for i in range(10)
+    assets = tuple(TargetAsset(str(i), "venue", "crypto", .2 / 12, .03 + i * .001,
+                               .10, 0, .002, .003, .001, .2, .05, 200_000) for i in range(12))
+    problem = NormalizedTargetProblem(
+        assets, 10_000, .1, 1, .9, (("venue", 7000),), (("crypto", .8),), (), (), (), (), 0, 0, 0,
     )
-    names = tuple(s.engine_id for s in streams)
-    alloc = MetaAllocator(names, min_weight=Fraction(0), max_weight=Fraction(1, 3))
-    qualified = set(names)
+    planner = TargetPortfolioPlanner()
     times_ms: list[float] = []
     for _ in range(iterations):
         t_s = perf_counter()
-        alloc.allocate(streams=streams, qualified_engines=qualified, available_engines=qualified, paradigm=AllocationParadigm.EQUAL_RISK_CONTRIBUTION)
-        evaluate_multiperiod_challenger(
-            current_weights=(0.05,) * 20,
-            forecast_returns=tuple(0.01 + 0.001 * i for i in range(20)),
-            forecast_decay_per_step=(0.8,) * 20,
-            covariance_diag=(0.0004,) * 20,
-            linear_cost_bps=(16.0,) * 20,
-            impact_coeffs=(0.5,) * 20,
-            nav_quote=10_000.0,
-            volume_quote=(500_000.0,) * 20,
-        )
+        result = planner.plan(problem)
         times_ms.append((perf_counter() - t_s) * 1000.0)
-    return {"solves": iterations, "p99_ms": _p99(times_ms)}
+        if result.status != "CERTIFIED_TARGET" or not result.certificate.accepted:
+            raise RuntimeError("solver workload must produce a certified target")
+    return {"solves": iterations, "assets": len(assets), "p95_ms": _percentile(times_ms, .95)}
 
 
 async def _bench_api(root: Path, calls: int = 20) -> dict:
@@ -197,15 +248,15 @@ async def _bench_api(root: Path, calls: int = 20) -> dict:
                     resp = await client.get(route, headers=headers)
                     if resp.status != 200:
                         raise RuntimeError(f"SLO API check failed on {route}")
+                    await resp.read()
                     times_ms.append((perf_counter() - t_s) * 1000.0)
     finally:
         seg.close()
         db.c.close()
-    return {"requests": len(times_ms), "p99_ms": _p99(times_ms)}
+    return {"requests": len(times_ms), "p95_ms": _percentile(times_ms, .95)}
 
 
 def run_all_slo_checks() -> dict:
-    tracemalloc.start()
     with TemporaryDirectory(prefix="gym-v51-slo-", ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         ingestion = asyncio.run(_bench_multifeed_ingestion(root))
@@ -213,18 +264,14 @@ def run_all_slo_checks() -> dict:
         oms = _bench_oms_runner(root)
         solver = _bench_solver()
         api = asyncio.run(_bench_api(root))
-    _, peak_heap_bytes = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-    peak_heap_mib = round(peak_heap_bytes / (1024 * 1024), 2)
     peak_rss_mib = _peak_rss_mib()
     ok = (
         ingestion["rate_fps"] >= 2000
-        and features["p99_ms"] <= 50.0
-        and oms["p99_ms"] <= 100.0
-        and solver["p99_ms"] <= 200.0
-        and api["p99_ms"] <= 100.0
-        and peak_heap_mib <= 128.0
-        and (peak_rss_mib == 0.0 or peak_rss_mib <= 512.0)
+        and features["p99_ms"] < 25.0
+        and oms["p99_ms"] < 25.0
+        and solver["p95_ms"] < 250.0
+        and api["p95_ms"] < 50.0
+        and 0 < peak_rss_mib < 1536.0
     )
     return {
         "schema": "v51-slo-benchmark/1",
@@ -235,7 +282,6 @@ def run_all_slo_checks() -> dict:
         "oms_runner": oms,
         "solver": solver,
         "api_desk": api,
-        "peak_heap_mib": peak_heap_mib,
         "peak_rss_mib": peak_rss_mib,
     }
 

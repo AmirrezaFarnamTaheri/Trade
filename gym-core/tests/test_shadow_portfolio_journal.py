@@ -7,8 +7,8 @@ from hashlib import sha256
 import pytest
 
 from gym.domain.rebalance_planner import LotRule
-from gym.services import shadow_portfolio_journal as shadow
 from gym.services.arm_preflight import DEFAULT_POLICY
+from gym.services.trading import shadow_portfolio_journal as shadow
 from gym.services.trading.shadow_operations import ShadowOperations
 
 RULES = {"BTCUSDT": LotRule(8,Decimal(0),Decimal(5))}

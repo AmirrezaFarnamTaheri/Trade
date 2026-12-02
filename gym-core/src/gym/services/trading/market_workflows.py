@@ -1,6 +1,6 @@
 """Drive simulated workflows from the collector's committed SQLite book snapshots."""
 
-from contextlib import closing
+from contextlib import ExitStack, closing, nullcontext
 from dataclasses import asdict
 from datetime import timedelta
 from decimal import Decimal
@@ -66,6 +66,20 @@ class MarketWorkflowRunner:
         self.buys = SettlementBuyWorkflow(oms)
         self.maker_replanner = maker_replanner
         self.arbitrage_unwinder = arbitrage_unwinder
+        self._market_reader = None
+
+    def __enter__(self):
+        with ExitStack() as readers:
+            market = MarketDB(self.market_path, readonly=True)
+            readers.callback(market.c.close)
+            readers.enter_context(self.oms.store.workflow_reader())
+            self._market_reader = market
+            self._readers = readers.pop_all()
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self._market_reader = None
+        self._readers.close()
 
     def poll(self, at):
         clock, protective = self.protection.clock_and_instruments()
@@ -115,11 +129,16 @@ class MarketWorkflowRunner:
     def _refresh_maker(self, report, instrument, ladder_id, book, rules, at):
         row = {"instrument_id": instrument, "ladder_id": ladder_id}
         try:
-            if not self.oms.store.trigger_maker_refresh(
-                self.oms.scope, ladder_id, instrument, maker_midpoint(book.bid, book.ask), book.ts_avail, at=at,
-            ):
+            store = self.oms.store
+            progress = store.pending_maker_refresh(self.oms.scope, ladder_id, instrument, at=at)
+            if progress is False:
                 return
-            progress = self.oms.cancel_maker_ladder(ladder_id, at=at)
+            if progress is None:
+                if not store.trigger_maker_refresh(
+                    self.oms.scope, ladder_id, instrument, maker_midpoint(book.bid, book.ask), book.ts_avail, at=at,
+                ):
+                    return
+                progress = self.oms.cancel_maker_ladder(ladder_id, at=at)
             if not progress.ready_to_replace:
                 row.update(status="AWAITING_SETTLEMENT", pending_order_ids=progress.pending_order_ids)
             else:
@@ -150,8 +169,9 @@ class MarketWorkflowRunner:
 
     def _market_snapshot(self, at, instruments):
         scope = self.oms.scope
-        db = MarketDB(self.market_path, readonly=True)
-        with closing(db.c):
+        db = self._market_reader or MarketDB(self.market_path, readonly=True)
+        lifetime = nullcontext() if self._market_reader is not None else closing(db.c)
+        with lifetime, db.c:
             db.c.execute("BEGIN")
             portal = DataPortal(db, venue=scope.venue_id)
             through = portal.publication()
@@ -291,6 +311,9 @@ def _ready_recovery_edges(snapshot, market_path, account_tier, at, max_book_age_
             top = portal.latest_published_top(symbol, through=through, not_before=not_before)
             if top is None or not qualified(top):
                 continue
+            fbook = _recovery_book(top, at)
+            if fbook is None:
+                continue
             reality = instrument_reality_as_of(db.c, instrument, account_tier, effective_at=at, known_at=at) if db.schema_version >= 8 else None
             if venue == "wallex" and venue not in public_cache and reality is not None and reality.market_status == "ACTIVE" and reality.public_spot_policy is not None:
                 public_cache[venue] = tuple(public_venue_metadata_as_of(db.c, venue, kind, known_at=at) for kind in (MARKET_RULES, FEE_SCHEDULE))
@@ -298,11 +321,25 @@ def _ready_recovery_edges(snapshot, market_path, account_tier, at, max_book_age_
             if rules is None or reason is not None:
                 continue
             side = OrderSide.BUY if slot.primary.terms.side == "SELL" else OrderSide.SELL
-            age_ms = max(0, int((at - top.ts_avail).total_seconds() * 1000))
             leg = RouteLegSpec(venue, slot.scope.account_id, instrument, side, arb.recovery_limit_price, slot.remaining_base_quanta)
-            fbook = FeasibilityBook(((top.bid, top.bid_qty),), ((top.ask, top.ask_qty),), age_ms)
             edges[arb.leg_index] = ArbitrageMarketEdge(leg, rules, fbook, top.ts_avail, 0, Decimal(0), Decimal(0))
         return edges
+
+
+def _recovery_book(top, at):
+    bids, asks = top.depth if top.depth is not None and len(top.depth) == 2 else (
+        ((top.bid, top.bid_qty),), ((top.ask, top.ask_qty),),
+    )
+    for levels in (bids, asks):
+        if not levels or any(
+            not isinstance(value, Decimal) or not value.is_finite() or value <= 0
+            for level in levels for value in level
+        ) or len({price for price, _ in levels}) != len(levels):
+            return None
+    if max(price for price, _ in bids) != top.bid or min(price for price, _ in asks) != top.ask:
+        return None
+    age_ms = (at - top.ts_avail) // timedelta(milliseconds=1)
+    return FeasibilityBook(bids, asks, age_ms)
 
 
 def committed_arbitrage_unwinder(
