@@ -30,6 +30,10 @@ from .commands.common import (
 )
 from .commands.daemon import demo_seed, serve
 from .commands.maintenance import (
+    account_reconcile_cmd,
+    account_settlement_buy_cmd,
+    account_twin_cmd,
+    account_workflows_cmd,
     actions_cmd,
     arm_policy_cmd,
     arm_preflight_cmd,
@@ -38,7 +42,9 @@ from .commands.maintenance import (
     compact_cmd,
     doctor_cmd,
     drift_cmd,
+    market_paper_terms_cmd,
     paper_sweep_cmd,
+    pin_l2_dataset_cmd,
     raw_move_cmd,
     recover_segments_cmd,
     release_cmd,
@@ -58,6 +64,9 @@ from .commands.research import (
     candles_cmd,
     convert_route_cmd,
     evidence_cmd,
+    export_target_market_cmd,
+    export_target_research_cmd,
+    export_target_turnover_cmd,
     history_cmd,
     market_statistics_cmd,
     mix_journal_cmd,
@@ -116,12 +125,34 @@ def main(argv=None):
     reference = sub.add_parser("reference-portfolio", aliases=["astra-paper"], help="replay the daily spot portfolio and controls")
     reference.add_argument("--lookback-days", dest="days", type=int, help="calendar lookback from the latest decision (inclusive cutoff)")
     reference.add_argument("--compare-retries", action="store_true", help="compare six-hourly residual fills against a matched opening-only paper account")
+    reference.add_argument("--ledger-audit", action="store_true", help="compare reference spot transitions against a simulated double-entry journal")
+    reference.add_argument("--venue-quanta-audit", action="store_true", help="run the venue-denominated reference challenger with archived opening participation")
+    reference.add_argument("--normalized-target-manifest", type=Path, help="replay certified targets from a pinned research and market manifest")
+    reference.add_argument("--normalized-target-sha256", help="expected SHA-256 of the normalized target manifest")
     reference.add_argument("--paper-cash", type=Decimal, default=Decimal("1000"), help="starting simulated USDT")
     reference.add_argument("--demo", action="store_true")
+    target_turnover = sub.add_parser("export-target-turnover", help="derive daily quote turnover from pinned positioned Wallex trades")
+    target_turnover.add_argument("request", help="JSON file describing periods and pinned capture windows")
+    target_turnover.add_argument("--output", required=True, type=Path)
+    target_market = sub.add_parser("export-target-market", help="export target receipts from archived candles and pinned quote turnover")
+    target_market.add_argument("--symbols", required=True, help="ordered comma-separated Wallex USDT symbols")
+    target_market.add_argument("--start", required=True, help="first period close, inclusive, in zoned ISO format")
+    target_market.add_argument("--end", required=True, help="last period close, inclusive, in zoned ISO format")
+    target_market.add_argument("--through", required=True, help="latest knowledge time in zoned ISO format")
+    target_market.add_argument("--turnover", required=True, type=Path)
+    target_market.add_argument("--turnover-sha256", required=True)
+    target_market.add_argument("--output", required=True, type=Path)
+    target_research = sub.add_parser("export-target-research", help="export decision-time historical gross forecasts")
+    target_research.add_argument("--symbols", required=True, help="ordered comma-separated Wallex USDT symbols")
+    target_research.add_argument("--start", required=True, help="first decision at UTC midnight, inclusive")
+    target_research.add_argument("--end", required=True, help="last decision at UTC midnight, inclusive")
+    target_research.add_argument("--horizon-days", required=True, type=int)
+    target_research.add_argument("--calibration-samples", type=int, help="estimate uncertainty from this many resolved nonoverlapping forecast errors")
+    target_research.add_argument("--output", required=True, type=Path)
     shadow = sub.add_parser("shadow-portfolio", help="record or score the prospective paper portfolio")
     shadow.add_argument("action", choices=("record", "score", "preview", "universe"))
     shadow.add_argument("--demo", action="store_true")
-    shadow.add_argument("--policy-file", type=Path, help="preview-only policy fixture")
+    shadow.add_argument("--policy-file", type=Path, help="owner policy for shadow record, score or preview")
     native_review = sub.add_parser("operator-review", help="explicit protected Windows operator intent; never submits an order")
     native_review.add_argument("input", help="native review JSON file (status, inspect, approve, prepare or revoke)")
     research = sub.add_parser("research", help="paper hypotheses, shadow accounting and schedules")
@@ -420,6 +451,59 @@ def main(argv=None):
     vs = sub.add_parser("verify-segments", help="re-hash every closed raw segment against the manifest")
     vs.add_argument("--archive", action="append", default=[], help="also look in this archive folder (repeatable)")
     vs.add_argument("--demo", action="store_true")
+    twin = sub.add_parser("account-twin", help="verify and project a simulated financial journal")
+    twin.add_argument("journal", type=Path)
+    twin.add_argument("--environment", choices=("backtest", "paper", "shadow", "digital_twin"), required=True)
+    twin.add_argument("--venue", required=True)
+    twin.add_argument("--account", required=True)
+    twin_input = twin.add_mutually_exclusive_group()
+    twin_input.add_argument("--valuation", type=Path, help="optional JSON scenario prices and valuation clock")
+    twin_input.add_argument("--protective-replay", type=Path, help="replay protective deadlines and books on a journal copy")
+    reconcile = sub.add_parser("account-reconcile", help="inspect or resolve simulated account reconciliation breaks")
+    reconcile.add_argument("journal", type=Path)
+    reconcile.add_argument("--environment", choices=("backtest", "paper", "shadow", "digital_twin"), required=True)
+    reconcile.add_argument("--venue", required=True)
+    reconcile.add_argument("--account", required=True)
+    reconcile.add_argument("--resolution", type=Path, help="signed resolution JSON to apply")
+    reconcile.add_argument("--trusted-public-key", type=Path, help="separately trusted raw 32-byte Ed25519 operator key")
+    contingent = sub.add_parser("account-settlement-buy", help="queue and resume settlement-dependent simulated buys")
+    contingent.add_argument("journal", type=Path)
+    contingent.add_argument("--environment", choices=("backtest", "paper", "shadow", "digital_twin"), required=True)
+    contingent.add_argument("--venue", required=True)
+    contingent.add_argument("--account", required=True)
+    contingent_event = contingent.add_mutually_exclusive_group(required=True)
+    contingent_event.add_argument("--queue", type=Path, help="queue a contingent buy plan from JSON")
+    contingent_event.add_argument("--book", type=Path, help="revalidate pending buys from a supplied book and instrument rules")
+    workflows = sub.add_parser("account-workflows", help="observe committed market data and advance simulated workflows")
+    workflows.add_argument("journal", type=Path)
+    workflows.add_argument("market_db", type=Path)
+    workflows.add_argument("--environment", choices=("backtest", "paper", "shadow", "digital_twin"), required=True)
+    workflows.add_argument("--venue", required=True)
+    workflows.add_argument("--account", required=True)
+    workflows.add_argument("--account-tier", required=True, help="scope of recorded instrument execution terms")
+    workflows.add_argument("--max-book-age-ms", type=int, default=5000)
+    workflows.add_argument("--exit-lease", action="append", default=[], metavar="LOT=LEASE",
+                           help="bind protection to a previously granted lease in the simulated journal")
+    workflows.add_argument("--maker-lease", default=None, help="optional lease id override for maker replacement")
+    workflows.add_argument("--follow", action="store_true", help="keep polling instead of processing one sample")
+    paper_terms = sub.add_parser("market-paper-terms", help="declare a Wallex instrument model for local simulation")
+    paper_terms.add_argument("market_db", type=Path)
+    paper_terms.add_argument("symbol")
+    paper_terms.add_argument("--account-tier", required=True)
+    paper_terms.add_argument("--base", required=True, metavar="ASSET:PLACES")
+    paper_terms.add_argument("--quote", required=True, metavar="ASSET:PLACES")
+    paper_terms.add_argument("--denomination-epoch", required=True)
+    paper_terms.add_argument("--market-status", choices=("ACTIVE", "HALTED", "CLOSED", "UNKNOWN"), required=True)
+    paper_terms.add_argument("--fee-level", required=True, help="exact tier name on the public schedule")
+    paper_terms.add_argument("--fee-mode", choices=("quote", "received"), required=True)
+    pin_l2 = sub.add_parser("pin-l2-dataset", help="verify an L2 receipt window and pin its raw segment digests")
+    pin_l2.add_argument("dataset_id")
+    pin_l2.add_argument("symbol")
+    pin_l2.add_argument("start")
+    pin_l2.add_argument("end")
+    pin_l2.add_argument("--fidelity", choices=("L2_DEPTH", "QUEUE_REACTIVE_L2"), default="L2_DEPTH")
+    pin_l2.add_argument("--venue", choices=("wallex", "nobitex", "bybit", "bybit-linear"), default="wallex")
+    pin_l2.add_argument("--demo", action="store_true")
     cq = sub.add_parser("compact", help="keep one quote row per market and second/minute before a cut (raw archive keeps all)")
     cq.add_argument("--before", required=True, help="zoned ISO time; only older rows are compacted")
     cq.add_argument("--bucket", choices=["1s", "1min"], default="1s")
@@ -428,6 +512,7 @@ def main(argv=None):
     rm = sub.add_parser("raw-move", help="move finished raw archive day folders to another volume")
     rm.add_argument("--before", required=True, help="move days strictly before YYYYMMDD (UTC)")
     rm.add_argument("--to", required=True, help="destination directory, ideally on another drive")
+    rm.add_argument("--register-archive", action="store_true", help="register the destination for pinned datasets")
     rm.add_argument("--demo", action="store_true")
     args = p.parse_args(argv)
 
@@ -436,6 +521,15 @@ def main(argv=None):
                 "candles": candles_cmd, "history": history_cmd, "allocate": allocate_cmd, "convert-route": convert_route_cmd, "mix-journal": mix_journal_cmd, "breadth-journal": breadth_journal_cmd, "validate": replay_cmd, "technicals": technical_report_cmd, "raw-move": raw_move_cmd, "compact": compact_cmd, "verify-segments": verify_segments_cmd, "doctor": doctor_cmd, "arm-preflight": arm_preflight_cmd, "timeline": timeline_cmd, "paper-sweep": paper_sweep_cmd, "actions": actions_cmd, "arm-policy": arm_policy_cmd, "recover-segments": recover_segments_cmd, "drift": drift_cmd, "release-keygen": release_cmd, "release-sign": release_cmd, "release-verify": release_cmd, "backup-research": backup_research_cmd, "research-restore-drill": research_restore_drill_cmd, "restore-research": restore_research_cmd,
                 "calibrate": calibrate_cmd}
     commands.update(dict.fromkeys(("reference-portfolio", "astra-paper"), reference_portfolio_cmd))
+    commands["export-target-market"] = export_target_market_cmd
+    commands["export-target-turnover"] = export_target_turnover_cmd
+    commands["export-target-research"] = export_target_research_cmd
+    commands["pin-l2-dataset"] = pin_l2_dataset_cmd
+    commands["account-twin"] = account_twin_cmd
+    commands["account-reconcile"] = account_reconcile_cmd
+    commands["account-settlement-buy"] = account_settlement_buy_cmd
+    commands["account-workflows"] = account_workflows_cmd
+    commands["market-paper-terms"] = market_paper_terms_cmd
     commands["shadow-portfolio"] = shadow_portfolio_cmd
     commands["operator-review"] = operator_review_cmd
     if args.cmd in commands:

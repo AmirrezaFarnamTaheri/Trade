@@ -172,7 +172,7 @@ class ExperimentRegistry:
         finally:
             self.conn.rollback()
 
-    def run(self, db, request):
+    def _validate_request(self, request):
         fields(request, "hypothesis symbol strategy trials windows resolution cash scenarios final_evaluation_id")
         if type(request["hypothesis"]) is not str or not 1 <= len(request["hypothesis"].strip()) <= 500:
             raise ValueError("need a bounded experiment hypothesis")
@@ -215,6 +215,33 @@ class ExperimentRegistry:
                     raise ValueError("each outage must belong to one experiment window")
                 excluded.append((start, end))
             costs.append((CostModel(fee_rate=fee, latency=timedelta(milliseconds=latency)), excluded))
+        return symbol, spec, cash, periods, costs
+
+    @staticmethod
+    def _check_observation_budget(db, instrument, symbol, request, trials, periods):
+        sources = {symbol}
+        if instrument.base != "BTC":
+            sources.add("BTC" + instrument.quote)
+        references = {getattr(create_strategy(request["strategy"], params), "reference_symbol", None) for params in trials} - {None}
+        sources.update(references)
+        if instrument.quote == "TMN":
+            sources.add("USDTTMN")
+        for start, end in periods:
+            count = 0
+            for source in sorted(sources):
+                begin = (start - timedelta(days=1) if source == "USDTTMN" and instrument.quote == "TMN"
+                         else start - timedelta(seconds=120) if source in references else start)
+                finish = end + timedelta(microseconds=1) if source in references else end
+                count += db.c.execute(
+                    "SELECT count(*) FROM (SELECT 1 FROM book_top WHERE instrument_id=? AND ts_avail>=? AND ts_avail<? LIMIT ?)",
+                    ("wallex:" + source, iso(begin), iso(finish), 100001 - count),
+                ).fetchone()[0]
+                if count > 100000:
+                    raise ValueError("experiment observation budget exceeded; narrow windows")
+
+    def run(self, db, request):
+        symbol, spec, cash, periods, costs = self._validate_request(request)
+        trials, scenarios = request["trials"], request["scenarios"]
         final = request["final_evaluation_id"]
         engine = _engine_digest()
         if final is not None:
@@ -246,23 +273,7 @@ class ExperimentRegistry:
         db.c.execute("BEGIN")
         try:
             instrument = DataPortal(db).instrument(symbol)
-            sources = {symbol}
-            if instrument.base != "BTC":
-                sources.add("BTC" + instrument.quote)
-            references = {getattr(create_strategy(request["strategy"], params), "reference_symbol", None) for params in trials} - {None}
-            sources.update(references)
-            if instrument.quote == "TMN":
-                sources.add("USDTTMN")
-            for start, end in periods:
-                count = 0
-                for source in sorted(sources):
-                    begin = (start - timedelta(days=1) if source == "USDTTMN" and instrument.quote == "TMN"
-                             else start - timedelta(seconds=120) if source in references else start)
-                    finish = end + timedelta(microseconds=1) if source in references else end
-                    count += db.c.execute("SELECT count(*) FROM (SELECT 1 FROM book_top WHERE instrument_id=? AND ts_avail>=? AND ts_avail<? LIMIT ?)",
-                                          ("wallex:" + source, iso(begin), iso(finish), 100001 - count)).fetchone()[0]
-                    if count > 100000:
-                        raise ValueError("experiment observation budget exceeded; narrow windows")
+            self._check_observation_budget(db, instrument, symbol, request, trials, periods)
             for attempt, params, (start, end), scenario in attempts:
                 cost, excluded = costs[scenario]
                 try:

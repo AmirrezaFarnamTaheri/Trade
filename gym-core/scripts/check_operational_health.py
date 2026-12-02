@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from gym.services.experiments.operational_health import run_operational_health_check
+from gym.services.forward.operational_health import run_operational_health_check
 
 
 def main() -> int:

@@ -10,6 +10,8 @@ from zoneinfo import ZoneInfo
 
 TEHRAN = ZoneInfo("Asia/Tehran")
 QUOTES = ("TMN", "USDT")
+EVENT_CLOCK_UNPROVEN = "EVENT_CLOCK_UNPROVEN"
+EVENT_CLOCK_PROVEN = "EVENT_CLOCK_PROVEN"
 
 
 def now_utc() -> datetime:
@@ -95,18 +97,25 @@ TOMAN = CurrencyUnit("TMN", 1, 10, "2020-01-01T00:00:00Z", "Wallex quotes IRT le
 @dataclass(frozen=True)
 class TradeTick:
     symbol: str
-    ts_event: datetime
+    ts_event: datetime | None
     ts_avail: datetime
     price: Decimal
     qty: Decimal
     aggressor: str  # BUY | SELL
+    ts_pub: datetime | None = None
+    ts_recv: datetime | None = None
+    provider_seq: int | None = None
+    connection_epoch: int | None = None
+    clock_status: str = EVENT_CLOCK_UNPROVEN
+    clock_skew_bound_ms: int | None = None
+    trade_id: str | None = None
 
     @classmethod
     def wallex(cls, symbol: str, d: dict, ts_avail: datetime) -> TradeTick:
         # developers.wallex.ir (socket-trade): isBuyOrder=true means the resting maker order was the buy, so the
         # aggressor sold. Collected data agrees: BUY-aggressor prints sat at/above the prior ask 5.7x as often as at the bid.
         return cls(symbol, parse_ts(d["timestamp"]), ts_avail, dec(d["price"]), dec(d["quantity"]),
-                   "SELL" if d["isBuyOrder"] else "BUY")
+                   "SELL" if d["isBuyOrder"] else "BUY", ts_recv=ts_avail)
 
 
 Levels = list[tuple[Decimal, Decimal]]
@@ -120,6 +129,13 @@ def levels(rows: list[dict]) -> Levels:
 class BookSide:
     levels: Levels
     ts: datetime  # receipt time of the full-side snapshot
+    ts_event: datetime | None = None
+    ts_pub: datetime | None = None
+    ts_recv: datetime | None = None
+    provider_seq: int | None = None
+    connection_epoch: int | None = None
+    clock_status: str = EVENT_CLOCK_UNPROVEN
+    clock_skew_bound_ms: int | None = None
 
 
 @dataclass(frozen=True)
@@ -133,6 +149,13 @@ class BookTop:
     flags: frozenset[str]
     # Observed levels when the collector stored them: (bids best-first, asks best-first) of (price, qty).
     depth: tuple | None = None
+    ts_event: datetime | None = None
+    ts_pub: datetime | None = None
+    ts_recv: datetime | None = None
+    provider_seq: int | None = None
+    connection_epoch: int | None = None
+    clock_status: str = EVENT_CLOCK_UNPROVEN
+    clock_skew_bound_ms: int | None = None
 
     @property
     def spread(self) -> Decimal | None:
@@ -184,4 +207,21 @@ def book_top(symbol: str, bid: BookSide | None, ask: BookSide | None, now: datet
             flags.add("ZERO_SPREAD")
         elif top.spread_bps is not None and top.spread_bps > lim.wide_bps:
             flags.add("WIDE_SPREAD")
-    return BookTop(symbol, now, top.bid, top.ask, top.bid_qty, top.ask_qty, frozenset(flags))
+    return BookTop(symbol, now, top.bid, top.ask, top.bid_qty, top.ask_qty, frozenset(flags), **_book_clocks(bid, ask))
+
+
+def _book_clocks(bid, ask):
+    if bid is None or ask is None:
+        return {}
+    result = {}
+    for field in ("ts_event", "ts_pub", "ts_recv", "clock_skew_bound_ms"):
+        left, right = getattr(bid, field), getattr(ask, field)
+        if left is not None and right is not None:
+            result[field] = max(left, right)
+    if bid.connection_epoch == ask.connection_epoch and bid.connection_epoch is not None:
+        result["connection_epoch"] = bid.connection_epoch
+        if bid.provider_seq == ask.provider_seq:
+            result["provider_seq"] = bid.provider_seq
+    if "ts_event" in result and bid.clock_status == ask.clock_status == EVENT_CLOCK_PROVEN:
+        result["clock_status"] = EVENT_CLOCK_PROVEN
+    return result

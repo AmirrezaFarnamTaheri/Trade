@@ -1,14 +1,66 @@
 """Imports point inward; the domain never depends on I/O libraries."""
 import ast
 import json
+import re
 import subprocess
 import sys
+import tomllib
+from hashlib import sha256
 from importlib.util import resolve_name
 from pathlib import Path
 
 import pytest
 
+from gym.services.governance.checkpoint_2027_02_08 import PROTOCOL_PATH, verify_protocol
+
 SOURCE = Path(__file__).resolve().parents[1] / "src" / "gym"
+REPO = SOURCE.parents[2]
+_FROZEN_LEDGER_SHA256 = "484dfb116d626f50101f1705d559ba1352c180ab953ec1737b3e6173156682c3"
+
+
+def test_frozen_reference_and_checkpoint_sources():
+    verify_protocol((REPO / PROTOCOL_PATH).read_bytes())
+    assert sha256((SOURCE / "domain/paper_ledger.py").read_bytes()).hexdigest() == _FROZEN_LEDGER_SHA256
+
+
+def test_runtime_distribution_has_four_direct_dependencies():
+    project = tomllib.loads((SOURCE.parents[1] / "pyproject.toml").read_text("utf-8"))
+    expected = {"aiohttp", "cryptography", "zstandard", "tzdata"}
+    assert {re.match(r"^[\w-]+", dep)[0] for dep in project["project"]["dependencies"]} == expected
+    assert set(project["project"]["optional-dependencies"]) == {"kernel"}
+    assert {re.match(r"^[\w-]+", dep)[0] for dep in project["dependency-groups"]["verification"]} == {
+        "cvxpy", "hypothesis", "skfolio",
+    }
+
+
+_SQL_WRITERS = {
+    "trial_attempts": {"services/trial_ledger.py", "services/paper_sweep.py"},
+    "ledger_transactions": {
+        "adapters/persistence/store_lifecycle_audits.py",
+        "adapters/persistence/store_replay.py",
+    },
+    "ledger_postings": {"adapters/persistence/store_order_audits.py"},
+    "ledger_lot_events": {"adapters/persistence/store_order_audits.py"},
+    "observed_venue_events": {"adapters/persistence/store_order_audits.py"},
+    "reconciliation_breaks": {"adapters/persistence/store_order_audits.py"},
+}
+_SQL_MUTATION = re.compile(
+    r"\b(?:(?:insert\s+(?:or\s+\w+\s+)?|replace\s+)into|update|delete\s+from)\s+"
+    r"[\"\x60\[]?(\w+)", re.IGNORECASE,
+)
+
+
+def test_static_sql_financial_and_governance_write_ownership():
+    violations = []
+    for path in SOURCE.rglob("*.py"):
+        name = path.relative_to(SOURCE).as_posix()
+        for node in ast.walk(ast.parse(path.read_text("utf-8"))):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                for match in _SQL_MUTATION.finditer(node.value):
+                    owners = _SQL_WRITERS.get(match[1].lower())
+                    if owners is not None and name not in owners:
+                        violations.append(f"{name}:{node.lineno} mutates {match[1]}")
+    assert not violations, "\n".join(violations)
 
 
 def test_local_ownership_does_not_load_the_collector_network_stack():

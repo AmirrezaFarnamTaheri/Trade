@@ -10,7 +10,7 @@ from ..domain.bars import BarSpec, qualified
 from ..domain.market_models import fields
 from ..domain.model import QualityLimits, iso, now_utc, parse_ts
 from ..domain.strategy import digest
-from ..domain.technical_features import TechnicalFeatures
+from ..domain.streaming_features import StreamingTechnicalFeatures
 from .data_portal import DataPortal
 from .technical_analysis import _report_from_quotes, closed_quote_bars
 
@@ -88,7 +88,7 @@ def coverage_timeline(db, request, *, store):
         bucket["future_event_receipts"] += int(delay < 0)
         bucket["maximum_trade_delay_seconds"] = max(delay, bucket["maximum_trade_delay_seconds"] or delay)
     complete, _, _, _ = closed_quote_bars(tops, symbol, start, end, spec)
-    bars, state, previous = {bar.start: bar for bar in complete}, TechnicalFeatures(), None
+    bars, state = {bar.start: bar for bar in complete}, StreamingTechnicalFeatures(reset_on_gap=True)
     last_qualified = None
     for key, bucket in groups.items():
         last_qualified = qualified_by_bucket.get(key, last_qualified)
@@ -102,13 +102,9 @@ def coverage_timeline(db, request, *, store):
                             else "STALE" if age > QualityLimits().stale_s else "OBSERVED")
         bar = bars.get(key)
         if bar is None:
-            state, previous = TechnicalFeatures(), None
             continue
-        if previous is not None and previous.end != bar.start:
-            state = TechnicalFeatures()
-        values = state.update(bar.close, high=bar.high, low=bar.low)
+        values = state.update(bar, as_of=bar.avail)
         bucket["indicator_readiness"] = {name: value["status"] for name, value in values.items()}
-        previous = bar
     result = {"symbol": symbol, "from": iso(start), "to_exclusive": iso(end), "resolution": spec.resolution,
               "store": store, "synthetic": store == "demo", "funded_authority": False,
               "observations": len(tops), "trade_receipts": len(receipts), "buckets": list(groups.values()),
@@ -119,6 +115,41 @@ def coverage_timeline(db, request, *, store):
                             "Only receipts before the exclusive end are read; no historical rows are repaired or synthesized."}
     result["report_id"] = digest(result)[:16]
     return result
+
+
+def _build_screen_row(db, symbol, tops, start, end, spec, store, request, metrics):
+    """Build one market-screening row including return, spread, liquidity, and quality gate."""
+    fingerprint = digest([(iso(t.ts_avail), t.bid, t.ask, t.bid_qty, t.ask_qty, sorted(t.flags)) for t in tops])
+    report = _report_from_quotes(tops, symbol, start, end, spec, store, fingerprint)
+    bars, _, _, _ = closed_quote_bars(tops, symbol, start, end, spec)
+    row = {"symbol": symbol, "status": report["status"], "excluded_reason": None,
+           "contiguous_bars": report["contiguous_bars"], "data_digest": fingerprint,
+           **dict.fromkeys(metrics), "last_closed_at": report["last_closed_bar"]["to"] if report["last_closed_bar"] else None}
+    if report["status"] != "AVAILABLE" or report["gap_count"] or report["disqualified_intervals"]:
+        row["excluded_reason"] = "GAPPED_OR_DISQUALIFIED_HISTORY" if report["gap_count"] or report["disqualified_intervals"] else report["status"]
+    elif len(bars) < 2 or bars[0].start != start or bars[-1].end != end:
+        row["excluded_reason"] = "INCOMPLETE_COMPARISON_WINDOW"
+    else:
+        closes = [bar.close for bar in bars]
+        row["momentum_percent"] = str(100 * (closes[-1] / closes[0] - 1))
+        row["sma_distance_20_percent"] = report["indicators"]["sma_distance_20_percent"]["value"]
+        row["spread_bps"] = str(tops[-1].spread_bps)
+        top = tops[-1]
+        if top.bid_qty is not None and top.ask_qty is not None and top.bid_qty >= 0 and top.ask_qty >= 0:
+            row["liquidity_quote"] = str(min(top.bid * top.bid_qty, top.ask * top.ask_qty))
+        returns = [b / a - 1 for a, b in itertools.pairwise(closes)]
+        if len(returns) >= 2:
+            mean = sum(returns) / len(returns)
+            row["volatility_percent"] = str(100 * (sum((r - mean)**2 for r in returns) / (len(returns) - 1)).sqrt())
+    if "quality_max_bad_share" in request:
+        from .data_quality_gate import quote_coverage
+
+        quality = quote_coverage(db, symbol, start, end, spec.resolution,
+                                 max_bad_share=request["quality_max_bad_share"])
+        row["quality_gate"] = quality
+        if quality["status"] == "INSUFFICIENT_DATA":
+            row["excluded_reason"] = "INSUFFICIENT_DATA"
+    return row
 
 
 def screen_markets(db, request, *, store):
@@ -150,42 +181,9 @@ def screen_markets(db, request, *, store):
     with _read_quotes(db, symbols, start, end) as quotes:
         if any(DataPortal(db).instrument(symbol).quote != request["quote_currency"] for symbol in symbols):
             raise ValueError("all instruments must share the declared quote currency")
-    rows = []
     with localcontext() as context:
         context.prec = 160
-        for symbol in symbols:
-            tops = quotes[symbol]
-            fingerprint = digest([(iso(t.ts_avail), t.bid, t.ask, t.bid_qty, t.ask_qty, sorted(t.flags)) for t in tops])
-            report = _report_from_quotes(tops, symbol, start, end, spec, store, fingerprint)
-            bars, _, _, _ = closed_quote_bars(tops, symbol, start, end, spec)
-            row = {"symbol": symbol, "status": report["status"], "excluded_reason": None,
-                   "contiguous_bars": report["contiguous_bars"], "data_digest": fingerprint,
-                   **dict.fromkeys(metrics), "last_closed_at": report["last_closed_bar"]["to"] if report["last_closed_bar"] else None}
-            if report["status"] != "AVAILABLE" or report["gap_count"] or report["disqualified_intervals"]:
-                row["excluded_reason"] = "GAPPED_OR_DISQUALIFIED_HISTORY" if report["gap_count"] or report["disqualified_intervals"] else report["status"]
-            elif len(bars) < 2 or bars[0].start != start or bars[-1].end != end:
-                row["excluded_reason"] = "INCOMPLETE_COMPARISON_WINDOW"
-            else:
-                closes = [bar.close for bar in bars]
-                row["momentum_percent"] = str(100 * (closes[-1] / closes[0] - 1))
-                row["sma_distance_20_percent"] = report["indicators"]["sma_distance_20_percent"]["value"]
-                row["spread_bps"] = str(tops[-1].spread_bps)
-                top = tops[-1]
-                if top.bid_qty is not None and top.ask_qty is not None and top.bid_qty >= 0 and top.ask_qty >= 0:
-                    row["liquidity_quote"] = str(min(top.bid * top.bid_qty, top.ask * top.ask_qty))
-                returns = [b / a - 1 for a, b in itertools.pairwise(closes)]
-                if len(returns) >= 2:
-                    mean = sum(returns) / len(returns)
-                    row["volatility_percent"] = str(100 * (sum((r - mean)**2 for r in returns) / (len(returns) - 1)).sqrt())
-            if "quality_max_bad_share" in request:
-                from .data_quality_gate import quote_coverage
-
-                quality = quote_coverage(db, symbol, start, end, spec.resolution,
-                                         max_bad_share=request["quality_max_bad_share"])
-                row["quality_gate"] = quality
-                if quality["status"] == "INSUFFICIENT_DATA":
-                    row["excluded_reason"] = "INSUFFICIENT_DATA"
-            rows.append(row)
+        rows = [_build_screen_row(db, symbol, quotes[symbol], start, end, spec, store, request, metrics) for symbol in symbols]
         reference = next(row for row in rows if row["symbol"] == request["reference"])
         for row in rows:
             if row["momentum_percent"] is not None and reference["momentum_percent"] is not None:

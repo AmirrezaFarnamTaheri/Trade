@@ -104,9 +104,8 @@ def analyze_quotes(base, books, start, end, *, resolution, max_age_seconds,
     return result
 
 
-def analyze_lead_lag(primary, leader, start, end, *, resolution, max_age_seconds,
-                     max_skew_seconds, min_overlap, store, max_delay_bars=1):
-    """Previous closed interval's leader return versus the next follower return."""
+def _validate_lead_lag_inputs(primary, leader, start, end, resolution,
+                              max_age_seconds, max_skew_seconds, min_overlap, store, max_delay_bars):
     if (store not in ("live", "demo") or primary is leader or
             (primary and leader and primary[0].symbol == leader[0].symbol)):
         raise ValueError("need distinct selected market observations")
@@ -126,36 +125,87 @@ def analyze_lead_lag(primary, leader, start, end, *, resolution, max_age_seconds
     for rows in (primary, leader):
         if any(a.ts_avail > b.ts_avail for a, b in pairwise(rows)):
             raise ValueError("noncausal observation order")
+    return spec
+
+
+def _aligned_quote(rows, times, close, max_age_seconds):
+    """Select the latest qualified quote strictly available before close."""
+    idx = bisect_left(times, close) - 1
+    if idx < 0:
+        return None
+    top = rows[idx]
+    if (not qualified(top) or "CLOSED" in top.flags or
+            (close - top.ts_avail).total_seconds() > max_age_seconds):
+        return None
+    return top
+
+
+def _pearson_correlation(pairs):
+    """Pearson correlation of a historical, chronological return subset."""
+    if len(pairs) < 2:
+        return None
+    x, y = zip(*pairs)
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    vx = sum((value - mx) ** 2 for value in x)
+    vy = sum((value - my) ** 2 for value in y)
+    return (sum((a - mx) * (b - my) for a, b in pairs) / (vx * vy).sqrt()
+            if vx > 0 and vy > 0 else None)
+
+
+def _delay_scan_rows(returns, max_delay_bars, min_overlap):
+    # A lag-d pair is the leader return at t vs follower return at t+d.
+    # Require every intervening interval: missing market data must not
+    # bridge an apparent long-range predictive relationship.
+    scan = []
+    with localcontext() as context:
+        context.prec = 80
+        for delay in range(1, max_delay_bars + 1):
+            matched = [(returns[i][1], returns[i + delay][0])
+                       for i in range(len(returns) - delay)
+                       if all(row is not None for row in returns[i:i + delay + 1])]
+            training = len(matched) * 7 // 10
+            train, holdout = matched[:training], matched[training:]
+            train_corr = _pearson_correlation(train) if len(train) >= min_overlap else None
+            holdout_corr = _pearson_correlation(holdout) if len(holdout) >= max(3, min_overlap // 4) else None
+            scan.append({"delay_bars": delay, "matched": len(matched),
+                         "training_samples": len(train), "holdout_samples": len(holdout),
+                         "training_correlation": str(train_corr) if train_corr is not None else None,
+                         "holdout_correlation": str(holdout_corr) if holdout_corr is not None else None,
+                         "same_sign_oos": (train_corr * holdout_corr > 0
+                                           if train_corr is not None and holdout_corr is not None else None)})
+    eligible = [row for row in scan if row["training_correlation"] is not None
+                and Decimal(row["training_correlation"]) > 0]
+    best = max(eligible, key=lambda row: (Decimal(row["training_correlation"]),
+                                          -row["delay_bars"])) if eligible else None
+    return scan, (best["delay_bars"] if best else None)
+
+
+def analyze_lead_lag(primary, leader, start, end, *, resolution, max_age_seconds,
+                     max_skew_seconds, min_overlap, store, max_delay_bars=1):
+    """Previous closed interval's leader return versus the next follower return."""
+    spec = _validate_lead_lag_inputs(
+        primary, leader, start, end, resolution, max_age_seconds,
+        max_skew_seconds, min_overlap, store, max_delay_bars,
+    )
     primary_times = [x.ts_avail for x in primary]
     leader_times = [x.ts_avail for x in leader]
-
-    def aligned(rows, times, close):
-        """Select the latest qualified quote strictly available before close."""
-        idx = bisect_left(times, close) - 1
-        if idx < 0:
-            return None
-        top = rows[idx]
-        if (not qualified(top) or "CLOSED" in top.flags or
-                (close - top.ts_avail).total_seconds() > max_age_seconds):
-            return None
-        return top
     closes = []
     stamp = spec.bucket(start) + spec.step
     while stamp <= end:
         if len(closes) >= MAX_SAMPLES:
             raise ValueError("too many evaluation closes")
-        a, b = aligned(primary, primary_times, stamp), aligned(leader, leader_times, stamp)
+        a = _aligned_quote(primary, primary_times, stamp, max_age_seconds)
+        b = _aligned_quote(leader, leader_times, stamp, max_age_seconds)
         if a is not None and b is not None and abs((a.ts_avail - b.ts_avail).total_seconds()) <= max_skew_seconds:
             closes.append((stamp, (a.bid + a.ask) / 2, (b.bid + b.ask) / 2))
         else:
             closes.append((stamp, None, None))
         stamp += spec.step
-    returns = []
-    for prev, cur in pairwise(closes):
-        if cur[0] - prev[0] != spec.step or any(x is None for x in (prev[1], prev[2], cur[1], cur[2])):
-            returns.append(None)
-        else:
-            returns.append((cur[1] / prev[1] - 1, cur[2] / prev[2] - 1))
+    returns = [
+        None if (cur[0] - prev[0] != spec.step or any(x is None for x in (prev[1], prev[2], cur[1], cur[2])))
+        else (cur[1] / prev[1] - 1, cur[2] / prev[2] - 1)
+        for prev, cur in pairwise(closes)
+    ]
     pairs = [(a[1], b[0]) for a, b in pairwise(returns) if a is not None and b is not None]
     result = {"schema": "lead-lag/1", "store": store, "synthetic": store == "demo",
               "overlap": len(pairs), "min_overlap": min_overlap, "leader_precedes_follower": True,
@@ -164,54 +214,16 @@ def analyze_lead_lag(primary, leader, start, end, *, resolution, max_age_seconds
     if len(pairs) >= min_overlap:
         with localcontext() as context:
             context.prec = 80
-            x, y = zip(*pairs)
-            mx, my = sum(x) / len(x), sum(y) / len(y)
-            vx = sum((v - mx)**2 for v in x)
-            vy = sum((v - my)**2 for v in y)
-            if vx and vy:
-                result["correlation"] = str(sum((a - mx)*(b - my) for a, b in pairs) / (vx * vy).sqrt())
+            corr = _pearson_correlation(pairs)
+            if corr is not None:
+                result["correlation"] = str(corr)
                 result["status"] = "DESCRIPTIVE_ONLY"
             else:
                 result["status"] = "ZERO_VARIANCE"
     if max_delay_bars > 1:
-        # A lag-d pair is the leader return at t vs follower return at t+d.
-        # Require every intervening interval: missing market data must not
-        # bridge an apparent long-range predictive relationship.
-        def correlation(pairs):
-            """Pearson correlation of a historical, chronological return subset."""
-            if len(pairs) < 2:
-                return None
-            x, y = zip(*pairs)
-            mx, my = sum(x) / len(x), sum(y) / len(y)
-            vx = sum((value - mx) ** 2 for value in x)
-            vy = sum((value - my) ** 2 for value in y)
-            return (sum((a - mx) * (b - my) for a, b in pairs) / (vx * vy).sqrt()
-                    if vx > 0 and vy > 0 else None)
-
-        scan = []
-        with localcontext() as context:
-            context.prec = 80
-            for delay in range(1, max_delay_bars + 1):
-                matched = [(returns[i][1], returns[i + delay][0])
-                           for i in range(len(returns) - delay)
-                           if all(row is not None for row in returns[i:i + delay + 1])]
-                training = len(matched) * 7 // 10
-                train, holdout = matched[:training], matched[training:]
-                train_corr = correlation(train) if len(train) >= min_overlap else None
-                holdout_corr = correlation(holdout) if len(holdout) >= max(3, min_overlap // 4) else None
-                scan.append({"delay_bars": delay, "matched": len(matched),
-                             "training_samples": len(train), "holdout_samples": len(holdout),
-                             "training_correlation": str(train_corr) if train_corr is not None else None,
-                             "holdout_correlation": str(holdout_corr) if holdout_corr is not None else None,
-                             "same_sign_oos": (train_corr * holdout_corr > 0
-                                               if train_corr is not None and holdout_corr is not None else None)})
-        eligible = [row for row in scan if row["training_correlation"] is not None
-                    and Decimal(row["training_correlation"]) > 0]
-        best = max(eligible, key=lambda row: (Decimal(row["training_correlation"]),
-                                              -row["delay_bars"])) if eligible else None
+        scan, best_delay = _delay_scan_rows(returns, max_delay_bars, min_overlap)
         result.update(schema="lead-lag/2", max_delay_bars=max_delay_bars,
-                      delay_scan=scan,
-                      best_training_delay=best["delay_bars"] if best else None,
+                      delay_scan=scan, best_training_delay=best_delay,
                       selection_basis="CHRONOLOGICAL_TRAIN_ONLY",
                       internal_holdout_only=True)
     result["limitations"] = ["Consecutive causally aligned closed-window mid returns only; no interpolation.",

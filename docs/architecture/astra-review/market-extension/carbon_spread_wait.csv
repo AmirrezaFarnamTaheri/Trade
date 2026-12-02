@@ -1,0 +1,7 @@
+date,symbol,side,size,maker_state,maker_price,first,tight,paired_savings_bp
+2026-11-02,AAVEUSDT,sell,37.94576614915496,no_capacity_quote,,,,
+2026-11-04,AAVEUSDT,sell,14.949622986698772,no_capacity_quote,,,,
+2026-11-09,BTCUSDT,sell,45.70143085495549,no_capacity_quote,,,,
+2026-11-09,BNBUSDT,sell,38.460718265463676,no_capacity_quote,,,,
+2026-11-10,BTCUSDT,sell,13.389540056560097,no_capacity_quote,,,,
+2026-11-11,BNBUSDT,sell,26.07324494937224,fallback,678.3887,2026-11-11T00:00:01.563362Z,2026-11-11T01:46:16.332453Z,50.28380129169952

@@ -103,8 +103,14 @@ function assertPortfolioEntryPoints(receipt) {
   const seed = 'import sys; from datetime import datetime; from gym.commands import daemon; from gym.cli import main; '
     + 'clock = datetime.fromisoformat(sys.argv.pop(1)); daemon.now_utc = lambda: clock; raise SystemExit(main())';
   const seeded = spawnSync(python, ['-c', seed, fixtureEnd.toISOString(), '--data', temporary, 'demo-seed', '--hours', '4'],
-    { cwd: core, encoding: 'utf8', timeout: 60000, windowsHide: true });
-  assert.equal(seeded.status, 0, seeded.stderr || 'synthetic seeding failed');
+    { cwd: core, encoding: 'utf8', timeout: 180000, windowsHide: true });
+  assert.equal(seeded.status, 0, `synthetic seeding failed: ${seeded.error || seeded.signal || ''}\n${seeded.stderr || seeded.stdout || ''}`);
+  const referenceSeed = spawnSync(python, ['-c', 'from pathlib import Path; import sys; '
+    + 'from gym.adapters.store import MarketDB; from tests.test_reference_desk import seed_reference_market; '
+    + 'db = MarketDB(Path(sys.argv[1])); print(seed_reference_market(db, include_contract=False)); db.c.close()',
+    path.join(temporary, 'demo', 'market.db')], { cwd: core, encoding: 'utf8', timeout: 60000, windowsHide: true });
+  assert.equal(referenceSeed.status, 0, `reference fixture seeding failed: ${referenceSeed.error || referenceSeed.signal || ''}\n${referenceSeed.stderr || referenceSeed.stdout || ''}`);
+  const referenceCutoff = referenceSeed.stdout.trim();
   const listener = net.createServer();
   await new Promise(resolve => listener.listen(0, '127.0.0.1', resolve));
   const port = listener.address().port;
@@ -162,24 +168,104 @@ function assertPortfolioEntryPoints(receipt) {
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url: link });
   await until(() => evaluate('document.querySelectorAll("#market-rows tr[data-symbol]").length > 0 || document.querySelector("#market-rows")?.textContent.includes("BTC")'), 'real market rows');
+  async function exerciseReferenceDesk() {
+    const gapAt = new Date(Date.parse(referenceCutoff) - 5 * 86400 * 1000).toISOString();
+    await evaluate(`document.querySelector('nav [data-view="research"]').click(); document.querySelector('#tab-workbench').click()`);
+    await evaluate(`document.querySelector('#research-workbench').closest('details').open = true`);
+    await until(() => evaluate(`document.querySelector('#research-action') && !document.querySelector('#panel-workbench').hidden`), 'reference workbench');
+    await evaluate(`(() => {
+      const action = document.querySelector('#research-action');
+      action.value = 'reference-decision-audit'; action.dispatchEvent(new Event('change'));
+      document.querySelector('#research-action-input').value = JSON.stringify({as_of: ${JSON.stringify(referenceCutoff)}, lookback_days: 10,
+        opening_liquidity_bps: 0, opening_price_gap: {at: ${JSON.stringify(gapAt)}, drop_bps: 1000}});
+      document.querySelector('#research-action-form button').click();
+    })()`);
+    const decisionJobId = await until(() => evaluate(`(() => {
+      const row = JSON.parse(document.querySelector('#research-action-result').textContent || '{}');
+      return row.action === 'reference-decision-audit' && row.id;
+    })()`), 'reference decision job submission');
+    // Surface terminal job failures rather than timing out on a button which only completed jobs render.
+    const token = new URLSearchParams(new URL(link).hash.slice(1)).get('t');
+    assert.ok(token, 'synthetic server session token is available');
+    const job = await until(async () => {
+      const response = await fetch(`${origin}/api/research/jobs/${decisionJobId}`, {
+        headers: {'X-Gym-Token': token}, signal: AbortSignal.timeout(5000)
+      });
+      if (!response.ok) return false;
+      const state = await response.json();
+      return ['COMPLETED', 'FAILED', 'CANCELLED', 'INTERRUPTED'].includes(state.state) && state;
+    }, 'reference decision job completion', 150000);
+    assert.equal(job.state, 'COMPLETED', JSON.stringify(job.outcome));
+    await until(async () => {
+      await evaluate(`document.querySelector('#research-queue-refresh').click()`);
+      return evaluate(`!!document.querySelector('[data-reference-job="${decisionJobId}"]')`);
+    }, 'reference decision inspector button');
+    await evaluate(`document.querySelector('[data-reference-job="${decisionJobId}"]').click()`);
+    const firstFrame = await until(() => evaluate(`document.querySelector('#reference-frame-body table') &&
+      document.querySelector('#reference-frame').value`), 'rendered decision inspector');
+    assert.match(firstFrame, /^[0-9a-f]{64}$/);
+    assert.ok(await evaluate(`document.querySelector('#reference-scenario-body tbody tr')?.getBoundingClientRect().height > 0`),
+      'paired opening liquidity result is visible');
+    assert.ok(await evaluate(`document.querySelector('#reference-scenario-body').textContent.includes('10%')`), 'price gap is visible');
+    const downloadPath = path.join(temporary, 'downloads');
+    fs.mkdirSync(downloadPath);
+    await send('Page.setDownloadBehavior', {behavior: 'allow', downloadPath});
+    await evaluate(`document.querySelector('#reference-incident').click()`);
+    const incidentName = `reference-incident-${firstFrame.slice(0, 12)}.json`;
+    const incident = await until(() => JSON.parse(fs.readFileSync(path.join(downloadPath, incidentName), 'utf8')), 'incident JSON download');
+    assert.equal(incident.schema, 'simulated-reference-incident/1');
+    assert.equal(incident.decision.frame_id, firstFrame);
+    assert.equal(incident.funded_authority, false);
+    assert.match(incident.bundle_sha256, /^[0-9a-f]{64}$/);
+    await evaluate(`document.querySelector('#reference-account').click()`);
+    await until(() => evaluate(`JSON.parse(document.querySelector('#reference-account-body').textContent).funded_authority === false`),
+      'read-only replay account');
+    await evaluate(`document.querySelector('#language-toggle').click()`);
+    await until(() => evaluate(`document.documentElement.dir === 'rtl' &&
+      document.querySelector('#reference-inspector-title').textContent.includes('بررسی تصمیم‌ها')`), 'Persian decision inspector');
+    assert.equal(await evaluate(`document.querySelector('#reference-frame').value`), firstFrame);
+    await evaluate(`document.querySelector('#language-toggle').click()`);
+  }
+  if (process.env.GYM_REFERENCE_DESK_ONLY === '1') {
+    await exerciseReferenceDesk();
+    assert.deepEqual(errors, [], 'browser exceptions');
+    console.log('PASS: real Decision Inspector, incident JSON download and Persian RTL');
+    return;
+  }
   const routes = await evaluate('[...document.querySelectorAll("nav [data-view]")].map(node => node.dataset.view)');
   assert.equal(routes.length, 9);
-  // Accessibility: with axe-core available (CI installs it; AXE_PATH or a resolvable package), every view
-  // is checked against WCAG 2 A/AA. Critical violations fail; serious ones are reported.
+  // Axe scans each view in both languages and themes. Critical violations fail; serious ones are reported.
   let axeSource = null;
   try { axeSource = fs.readFileSync(process.env.AXE_PATH || require.resolve('axe-core/axe.min.js'), 'utf8'); } catch {}
   const accessibility = {};
-  for (const route of routes) {
-    await evaluate(`document.querySelector('nav [data-view="${route}"]').click()`);
-    await until(() => evaluate(`document.querySelector('#v-${route}')?.hidden === false`), `navigation ${route}`);
-    if (axeSource) {
+  async function display(theme, language) {
+    await evaluate(`(() => {
+      if (document.documentElement.dataset.theme !== ${JSON.stringify(theme)})
+        document.querySelector('#theme-toggle').click();
+      if (document.documentElement.lang !== ${JSON.stringify(language)})
+        document.querySelector('#language-toggle').click();
+    })()`);
+  }
+  const initialDisplay = await evaluate('[document.documentElement.dataset.theme, document.documentElement.lang]');
+  if (axeSource) await evaluate(axeSource + '; true');
+  const displayModes = axeSource
+    ? ['light', 'dark'].flatMap(theme => ['en', 'fa'].map(language => [theme, language]))
+    : [initialDisplay];
+  for (const [theme, language] of displayModes) {
+    await display(theme, language);
+    for (const route of routes) {
+      const view = `${language}/${theme}/${route}`;
+      await evaluate(`document.querySelector('nav [data-view="${route}"]').click()`);
+      await until(() => evaluate(`document.querySelector('#v-${route}')?.hidden === false`), `navigation ${view}`);
+      if (!axeSource) continue;
       await pause(800);
-      if (!await evaluate('typeof axe === "object"')) await evaluate(axeSource + '; true');
-      accessibility[route] = await evaluate(`axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }).then(result =>
-        result.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help,
-          details: v.nodes.slice(0, 5).map(n => ({ target: n.target, failure: n.failureSummary })) })))`);
+      accessibility[view] = await evaluate(`axe.run(document, {
+        runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa']
+      }).then(result => result.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help,
+        details: v.nodes.slice(0, 5).map(n => ({ target: n.target, failure: n.failureSummary })) })))`);
     }
   }
+  await display(...initialDisplay);
   const critical = Object.entries(accessibility).flatMap(([route, found]) => found.filter(v => v.impact === 'critical').map(v => `${route}: ${v.id} (${v.nodes}) ${v.help}`));
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(({name}) => name.includes('/operator-timeline.mjs'))"), false,
     'evidence module stays off the startup path');
@@ -373,6 +459,46 @@ function assertPortfolioEntryPoints(receipt) {
   assertPortfolioEntryPoints(portfolioReceipt);
   await evaluate(`(() => {
     const action = document.querySelector('#research-action');
+    action.value = 'campaign-status';
+    action.dispatchEvent(new Event('change'));
+    document.querySelector('#research-action-input').value = JSON.stringify({limit: 1});
+    document.querySelector('#research-action-form button').click();
+  })()`);
+  const researchJobId = await until(() => evaluate(`
+    JSON.parse(document.querySelector('#research-action-result').textContent || '{}').id
+  `), 'durable research job submission');
+  await until(async () => {
+    await evaluate(`document.querySelector('#research-queue-refresh').click()`);
+    return evaluate(`document.querySelector('[data-view-job="${researchJobId}"]')?.closest('li').textContent.includes('Completed')`);
+  }, 'durable research job completion', 30000);
+  await evaluate(`document.querySelector('[data-view-job="${researchJobId}"]').click()`);
+  const queuedJob = await until(() => evaluate(`(() => {
+    const row = JSON.parse(document.querySelector('#research-action-result').textContent || '{}');
+    return row.id === '${researchJobId}' && row.state === 'COMPLETED' ? row : null;
+  })()`), 'durable research job receipt');
+  assert.equal(queuedJob.funded_authority, false);
+  await exerciseReferenceDesk();
+  await evaluate(`(() => {
+    const form = document.querySelector('#prospective-register-form');
+    form.closest('details').open = true;
+    const now = Date.now(), minute = 60000;
+    const at = offset => new Date(now + offset * minute).toISOString().slice(0, 16);
+    for (const [field, value] of Object.entries({
+      hypothesis: 'Freeze a demo trial budget', 'minimum-uplift': '25', symbol: 'BTCUSDT',
+      'selection-end': at(-30), 'test-from': at(15), 'test-to': at(30), 'trial-budget': '3',
+    })) document.querySelector('#prospective-' + field).value = value;
+    form.requestSubmit();
+  })()`);
+  const governedComparison = await until(() => evaluate(`(() => {
+    const receipt = document.querySelector('#prospective-result pre');
+    return receipt ? JSON.parse(receipt.textContent) : null;
+  })()`), 'prospective trial-budget registration');
+  assert.equal(governedComparison.configuration.trial_budget, 3);
+  assert.equal(governedComparison.funded_authority, false);
+  assert.equal(await evaluate(`document.querySelector('#research-action option[value="prospective-assess-multiplicity"]')?.textContent`),
+    'Assess effective trial count');
+  await evaluate(`(() => {
+    const action = document.querySelector('#research-action');
     action.value = 'watchlist-save';
     action.dispatchEvent(new Event('change'));
     document.querySelector('#research-action-input').value = JSON.stringify({
@@ -530,11 +656,8 @@ function assertPortfolioEntryPoints(receipt) {
   for (const width of [375, 600]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true });
     for (const selectedTheme of ['light', 'dark']) {
-      if (await evaluate('document.documentElement.dataset.theme') !== selectedTheme)
-        await evaluate('document.querySelector("#theme-toggle").click()');
       for (const language of ['en', 'fa']) {
-        if (await evaluate('document.documentElement.lang') !== language)
-          await evaluate('document.querySelector("#language-toggle").click()');
+        await display(selectedTheme, language);
         for (const route of routes) {
           await evaluate(`document.querySelector('nav [data-view="${route}"]').click()`);
           await until(() => evaluate(`document.querySelector('#v-${route}')?.hidden === false`), `mobile navigation ${route}`);
@@ -645,6 +768,25 @@ function assertPortfolioEntryPoints(receipt) {
     await screenshot('overview-forward-demo.png');
   }
   await evaluate('window.__restoreEvidence()');
+  // Exercise read-only Multi-Engine Desk Overview and Counterfactual Twins / Stress Lab in browser.
+  await evaluate(`(() => {
+    const deskOverview = document.querySelector('#desk-overview-panel')?.closest('details');
+    if (deskOverview) deskOverview.open = true;
+    document.querySelector('#desk-load-overview')?.click();
+  })()`);
+  await until(() => evaluate('document.querySelectorAll("#desk-overview-body tbody tr").length === 5'), 'desk 5 specialists overview');
+  await evaluate(`(() => {
+    document.querySelector('nav [data-view="research"]').click();
+    document.querySelector('#tab-workbench').click();
+  })()`);
+  await until(() => evaluate('!!document.querySelector("#desk-run-twins")'), 'desk lab mounted');
+  await evaluate(`(() => {
+    const deskLab = document.querySelector('#desk-workbench')?.closest('details');
+    if (deskLab) deskLab.open = true;
+    document.querySelector('#desk-run-twins')?.click();
+  })()`);
+  await until(() => evaluate('document.querySelectorAll("#desk-twins-output tbody tr").length === 5'), 'desk 5 counterfactual twins');
+  await evaluate('document.querySelector("nav [data-view=overview]").click()');
   assert.deepEqual(errors, [], 'browser exceptions');
   const report = { mode: 'DEMO', routes, comparison_id: comparison.comparison_id,
     accessibility: axeSource ? accessibility : 'axe-core not installed', mobileTargets, keyboardFocus, screenshots,

@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 
 from gym.domain.strategy_sleeves import SleeveSignal
 from gym.domain.timeframe_panel import BarPoint
-from gym.services.experiments.admm_helpers import (
+from gym.services.forward.admm_helpers import (
     build_dated_returns_index,
     build_shrunk_horizon_cov,
     extract_daily_breadth,
@@ -50,7 +50,7 @@ def test_admm_helpers_produce_valid_causal_weights_and_breadth() -> None:
 def test_pairwise_covariance_preserves_variance_with_sparse_listing():
     import numpy as np
 
-    from gym.services.experiments.admm_helpers import build_pairwise_horizon_cov
+    from gym.services.forward.admm_helpers import build_pairwise_horizon_cov
 
     dates = list(range(30))
     returns = [0.04 * (-1) ** i for i in dates]
@@ -71,7 +71,7 @@ def test_daily_returns_skip_calendar_gap():
 
 
 def test_sparse_crypto_inherits_peer_correlation_but_gold_does_not():
-    from gym.services.experiments.admm_helpers import build_pairwise_horizon_cov
+    from gym.services.forward.admm_helpers import build_pairwise_horizon_cov
 
     dates = list(range(30))
     history = (dates, [0.03 * (-1) ** i for i in dates])
@@ -80,3 +80,34 @@ def test_sparse_crypto_inherits_peer_correlation_but_gold_does_not():
     result = build_pairwise_horizon_cov(panel, tuple(panel), 29)
     assert result[0][2] > 0
     assert abs(result[0][3]) < 1e-12
+
+def test_pairwise_covariance_without_research_dependencies(monkeypatch):
+    import builtins
+
+    import numpy as np
+
+    from gym.domain.covariance_models import build_pairwise_horizon_cov
+
+    # Pairwise overlaps deliberately imply a non-PSD correlation matrix.
+    values = [0.03 * (-1)**i for i in range(12)]
+    a, b, c = list(range(12)), list(range(12, 24)), list(range(24, 36))
+    panel = {"BTCUSDT": (a + b, values + values), "ETHUSDT": (a + c, values + values),
+             "SOLUSDT": (b + c, values + [-v for v in values]), "XAUTUSDT": ([35], [.01])}
+    raw = np.array([[1, .75, .75, 0], [.75, 1, -.75, 0], [.75, -.75, 1, 0], [0, 0, 0, 1]])
+    eigenvalues, vectors = np.linalg.eigh(raw)
+    repaired = (vectors * np.maximum(eigenvalues, 1e-9)) @ vectors.T
+    scale = np.sqrt(np.diag(repaired))
+    expected = repaired / np.outer(scale, scale) * 20 * np.var(values + values, ddof=1)
+
+    original_import = builtins.__import__
+
+    def core_only(name, *args, **kwargs):
+        if name.split(".")[0] == "numpy":
+            raise ModuleNotFoundError(name)
+        return original_import(name, *args, **kwargs)
+
+    with monkeypatch.context() as ctx:
+        ctx.setattr(builtins, "__import__", core_only)
+        result = build_pairwise_horizon_cov(panel, tuple(panel), 35)
+    np.testing.assert_allclose(result, expected, rtol=1e-10, atol=1e-12)
+    assert np.linalg.eigvalsh(result).min() >= -1e-12

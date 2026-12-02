@@ -8,31 +8,20 @@ from datetime import UTC
 from pathlib import Path
 
 from ..domain.model import iso, now_utc, parse_ts
+from .account_maintenance import (  # noqa: E402, F401
+    account_reconcile_cmd,
+    account_settlement_buy_cmd,
+    account_twin_cmd,
+    account_workflows_cmd,
+    market_paper_terms_cmd,
+    pin_l2_dataset_cmd,
+    raw_move_cmd,
+    verify_segments_cmd,
+)
 from .common import (
     open_db,
     store_root,
 )
-
-
-def raw_move_cmd(args) -> int:
-    """Move whole, finished raw/YYYYMMDD day folders to another volume; never today's or a partial move."""
-    from ..adapters.store import move_raw_days
-
-    days = move_raw_days(store_root(args) / "raw", Path(args.to), args.before)
-    print(f"moved {len(days)} day folder(s) to {args.to}")
-    return 0
-
-
-def verify_segments_cmd(args) -> int:
-    from ..adapters.store import verify_segments
-
-    db = open_db(args)
-    try:
-        report = verify_segments(db, [store_root(args) / "raw", *(Path(p) for p in args.archive)])
-    finally:
-        db.c.close()
-    print(json.dumps(report, indent=2))
-    return 1 if report["mismatched"] else 0
 
 
 def _research_passphrase(args, prompt):

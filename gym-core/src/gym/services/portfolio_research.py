@@ -61,41 +61,8 @@ def _universe_request(value):
     return symbols, whole_request, watchlist_request, as_of_request, venue
 
 
-def portfolio_action(root, action, value, *, store):
-    """Validate and persist a reproducible paper-only portfolio research request."""
-    runs = root / "runs" / "portfolios"
-    if action == "portfolio-list":
-        if value is not None and (type(value) is not dict or value.keys() != {"summary"} or value["summary"] is not True):
-            raise ValueError("portfolio-list accepts only the summary option")
-        rows = list_runs(runs, limit=100)
-        if value is not None:
-            rows = [_portfolio_list_summary(row) for row in rows]
-        return {"authority": "PAPER_ONLY", "runs": rows}
-    if action == "portfolio-read":
-        fields(value, "run_id")
-        out = load_verified_run(runs, value["run_id"], store=store)
-        if out["inputs"].get("kind") != "portfolio" or out.get("mode") != "PORTFOLIO":
-            raise ValueError("source is not a portfolio replay")
-        out["observed_bar_coverage"] = recorded_bar_coverage(out)
-        out["return_attribution"] = toman_attribution(out)
-        return out
-    required = {"from", "to", "resolution", "cash", "strategy", "params", "rules_mode", "cost"}
-    if (type(value) is not dict or not required <= value.keys()
-            or value.keys() - required - {"symbols", "policy", "top_n", "quote_currency", "lookback_hours", "quality_max_bad_share", "hypothesis",
-                                          "cash_by_currency", "dynamic_routes", "funding_legs", "fx_rebalance",
-                                          "margin_positions", "venue", "rank_gate", "watchlist_id", "valuation_symbol"}):
-        raise ValueError("invalid portfolio replay fields")
-    symbols, whole_request, watchlist_request, as_of_request, venue = _universe_request(value)
-    start, end = instant(value["from"]), instant(value["to"])
-    if not start < end <= now_utc() or end - start > timedelta(days=31):
-        raise ValueError("portfolio window must be historical, positive and at most 31 days")
-    watchlist = None
-    if watchlist_request:
-        from .market_watchlists import load_watchlist
-
-        watchlist = load_watchlist(root, value["watchlist_id"], start)
-    if type(value["resolution"]) is not str:
-        raise ValueError("portfolio resolution must be a string")
+def _build_portfolio_cost(root, value, symbols, start, as_of_request, store):
+    """Validate execution cost description and resolve optional calibrated fraction."""
     description = value["cost"]
     base = {"fee_rate", "latency_ms", "max_wait_s", "fee_assumption"}
     optional = {"max_participation", "walk_depth", "carry_remainder", "max_fraction", "vol_target",
@@ -131,7 +98,78 @@ def portfolio_action(root, action, value, *, store):
             "source_outputs_digest": report["source_outputs_digest"],
             "source_test_to": report["source_test_to"],
             "authority": "PAPER_ONLY"}
-    cost = CostModel.from_description(cost_inputs)
+    return CostModel.from_description(cost_inputs)
+
+
+def _record_and_run_portfolio(root, db, value, symbols, selection, start, end, cash, cost, store, venue, runs):
+    with TrialLedger(root) as ledger:
+        ledger.record(symbol=",".join(symbols), start=start, end=end,
+                      hypothesis=value.get("hypothesis", "ad-hoc"), source="portfolio",
+                      config_hash=digest({"replay": value, "selected_symbols": symbols}))
+    quality_gate = None
+    if "quality_max_bad_share" in value:
+        from .data_quality_gate import quote_coverage
+
+        quality_gate = {symbol: quote_coverage(db, symbol, start, end, value["resolution"],
+                        max_bad_share=value["quality_max_bad_share"]) for symbol in symbols}
+        if any(row["status"] == "INSUFFICIENT_DATA" for row in quality_gate.values()):
+            return {"status": "INSUFFICIENT_DATA", "quality_gate": quality_gate,
+                    "authority": "PAPER_ONLY", "funded_authority": False, "run_saved": False}
+    out = portfolio(db, symbols, start, end, resolution=value["resolution"], cash=cash, cost=cost,
+                    strategy_id=value["strategy"], params=value["params"], rules_mode=value["rules_mode"], store=store,
+                    policy=value.get("policy"), universe_selection=selection, cash_by_currency=value.get("cash_by_currency"),
+                    dynamic_routes=value.get("dynamic_routes", False), funding_legs=value.get("funding_legs"),
+                    fx_rebalance=value.get("fx_rebalance"), margin_plans=load_margin_plans(root, value.get("margin_positions")),
+                    venue=venue, rank_gate=value.get("rank_gate"), valuation_symbol=value.get("valuation_symbol"))
+    size = 0
+    for chunk in json.JSONEncoder(default=str, ensure_ascii=False, indent=1).iterencode(out):
+        size += len(chunk.encode("utf-8"))
+        if size > 16 * 1024 * 1024:
+            raise ValueError("portfolio artifact exceeds 16 MiB; narrow the window")
+    save_run(out, runs)
+    return {"run_id": out["run_id"], "outputs_digest": out["outputs_digest"], "authority": "PAPER_ONLY",
+            "return_attribution": toman_attribution(out),
+            "observed_bar_coverage": recorded_bar_coverage(out),
+            **({"universe_selection": selection} if selection is not None else {}),
+            **({"quality_gate": quality_gate} if quality_gate is not None else {})}
+
+
+def portfolio_action(root, action, value, *, store):
+    """Validate and persist a reproducible paper-only portfolio research request."""
+    runs = root / "runs" / "portfolios"
+    if action == "portfolio-list":
+        if value is not None and (type(value) is not dict or value.keys() != {"summary"} or value["summary"] is not True):
+            raise ValueError("portfolio-list accepts only the summary option")
+        rows = list_runs(runs, limit=100)
+        if value is not None:
+            rows = [_portfolio_list_summary(row) for row in rows]
+        return {"authority": "PAPER_ONLY", "runs": rows}
+    if action == "portfolio-read":
+        fields(value, "run_id")
+        out = load_verified_run(runs, value["run_id"], store=store)
+        if out["inputs"].get("kind") != "portfolio" or out.get("mode") != "PORTFOLIO":
+            raise ValueError("source is not a portfolio replay")
+        out["observed_bar_coverage"] = recorded_bar_coverage(out)
+        out["return_attribution"] = toman_attribution(out)
+        return out
+    required = {"from", "to", "resolution", "cash", "strategy", "params", "rules_mode", "cost"}
+    if (type(value) is not dict or not required <= value.keys()
+            or value.keys() - required - {"symbols", "policy", "top_n", "quote_currency", "lookback_hours", "quality_max_bad_share", "hypothesis",
+                                          "cash_by_currency", "dynamic_routes", "funding_legs", "fx_rebalance",
+                                          "margin_positions", "venue", "rank_gate", "watchlist_id", "valuation_symbol"}):
+        raise ValueError("invalid portfolio replay fields")
+    symbols, whole_request, watchlist_request, as_of_request, venue = _universe_request(value)
+    start, end = instant(value["from"]), instant(value["to"])
+    if not start < end <= now_utc() or end - start > timedelta(days=31):
+        raise ValueError("portfolio window must be historical, positive and at most 31 days")
+    watchlist = None
+    if watchlist_request:
+        from .market_watchlists import load_watchlist
+
+        watchlist = load_watchlist(root, value["watchlist_id"], start)
+    if type(value["resolution"]) is not str:
+        raise ValueError("portfolio resolution must be a string")
+    cost = _build_portfolio_cost(root, value, symbols, start, as_of_request, store)
     cash = decimal(value["cash"], "cash", positive=True)
     path = root / "market.db"
     if not path.is_file():
@@ -146,36 +184,7 @@ def portfolio_action(root, action, value, *, store):
             threshold = decimal(value["quality_max_bad_share"], "maximum bad share")
             if threshold > 1:
                 raise ValueError("maximum bad share exceeds one")
-        with TrialLedger(root) as ledger:
-            ledger.record(symbol=",".join(symbols), start=start, end=end,
-                          hypothesis=value.get("hypothesis", "ad-hoc"), source="portfolio",
-                          config_hash=digest({"replay": value, "selected_symbols": symbols}))
-        quality_gate = None
-        if "quality_max_bad_share" in value:
-            from .data_quality_gate import quote_coverage
-
-            quality_gate = {symbol: quote_coverage(db, symbol, start, end, value["resolution"],
-                            max_bad_share=value["quality_max_bad_share"]) for symbol in symbols}
-            if any(row["status"] == "INSUFFICIENT_DATA" for row in quality_gate.values()):
-                return {"status": "INSUFFICIENT_DATA", "quality_gate": quality_gate,
-                        "authority": "PAPER_ONLY", "funded_authority": False, "run_saved": False}
-        out = portfolio(db, symbols, start, end, resolution=value["resolution"], cash=cash, cost=cost,
-                        strategy_id=value["strategy"], params=value["params"], rules_mode=value["rules_mode"], store=store,
-                        policy=value.get("policy"), universe_selection=selection, cash_by_currency=value.get("cash_by_currency"),
-                        dynamic_routes=value.get("dynamic_routes", False), funding_legs=value.get("funding_legs"),
-                        fx_rebalance=value.get("fx_rebalance"), margin_plans=load_margin_plans(root, value.get("margin_positions")),
-                        venue=venue, rank_gate=value.get("rank_gate"), valuation_symbol=value.get("valuation_symbol"))
-        size = 0
-        for chunk in json.JSONEncoder(default=str, ensure_ascii=False, indent=1).iterencode(out):
-            size += len(chunk.encode("utf-8"))
-            if size > 16 * 1024 * 1024:
-                raise ValueError("portfolio artifact exceeds 16 MiB; narrow the window")
-        save_run(out, runs)
-        return {"run_id": out["run_id"], "outputs_digest": out["outputs_digest"], "authority": "PAPER_ONLY",
-                "return_attribution": toman_attribution(out),
-                "observed_bar_coverage": recorded_bar_coverage(out),
-                **({"universe_selection": selection} if selection is not None else {}),
-                **({"quality_gate": quality_gate} if quality_gate is not None else {})}
+        return _record_and_run_portfolio(root, db, value, symbols, selection, start, end, cash, cost, store, venue, runs)
     finally:
         db.c.close()
 

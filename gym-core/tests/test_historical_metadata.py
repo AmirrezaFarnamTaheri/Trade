@@ -2,9 +2,10 @@
 import asyncio
 import hashlib
 import json
+from contextlib import closing
 from datetime import timedelta
 
-from gym.adapters.store import MarketDB
+from gym.adapters.store import MarketDB, SegmentWriter, read_segment
 from gym.domain.model import iso
 from gym.services import collector as collector_module
 from gym.services.collector import Collector
@@ -16,6 +17,50 @@ from .support import START
 class _Segments:
     def write(self, *_args):
         return "segment"
+
+    async def write_batch_async(self, frames):
+        return [self.write(*frame) for frame in frames]
+
+
+def test_rest_replay_evidence_becomes_visible_after_receipt_and_archive_sync(monkeypatch, tmp_path):
+    clock = [START]
+    monkeypatch.setattr(collector_module, "now_utc", lambda: clock[0])
+    db = MarketDB(tmp_path / "market.db")
+    with closing(db.c), closing(SegmentWriter(tmp_path / "raw", db)) as segments:
+        col = Collector(db, segments, ["BTCUSDT"])
+        original_sync = segments._sync_block
+
+        def sync():
+            original_sync()
+            clock[0] += timedelta(seconds=1)
+
+        async def response(_session, endpoint, **_params):
+            clock[0] += timedelta(seconds=3)
+            if endpoint == "/v1/depth":
+                return '{"result":{"bid":[{"price":"99","quantity":"2"}],"ask":[{"price":"101","quantity":"2"}]}}'
+            if endpoint == "/v1/trades":
+                return json.dumps({"result": {"latestTrades": [{
+                    "price": "99", "quantity": "1", "isBuyOrder": True, "timestamp": iso(START),
+                }]}})
+            return json.dumps({"s": "ok", "t": [int(START.timestamp())],
+                               "o": [100], "h": [101], "l": [99], "c": [100], "v": [1]})
+
+        monkeypatch.setattr(segments, "_sync_block", sync)
+        monkeypatch.setattr(col, "rest_text", response)
+        col.last_trade_ts["BTCUSDT"] = START - timedelta(seconds=1)
+        asyncio.run(col.seed(None, ["BTCUSDT"]))
+        assert asyncio.run(col.fetch_candles(None, "BTCUSDT", "1min", START, clock[0])) == 1
+        files = list((tmp_path / "raw").rglob("*.jsonl.zst"))
+        segments.close()
+
+        assert len(files) == 1
+        assert [row["t"] for row in read_segment(files[0])] == [iso(START + timedelta(seconds=n)) for n in (3, 7, 11)]
+        assert db.c.execute("SELECT ts_recv,ts_avail FROM trades").fetchone() == tuple(
+            iso(START + timedelta(seconds=n)) for n in (7, 8)
+        )
+        assert db.c.execute("SELECT fetched_at FROM candle_vintages").fetchone() == (iso(START + timedelta(seconds=12)),)
+        window = db.c.execute("SELECT window_start,window_end FROM quality_events WHERE flag='GAP'").fetchone()
+        assert window == (iso(START - timedelta(seconds=1)), iso(START + timedelta(seconds=8)))
 
 
 def test_historical_public_metadata(monkeypatch, tmp_path):

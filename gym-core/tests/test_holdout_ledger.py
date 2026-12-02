@@ -23,3 +23,15 @@ def test_holdout_checks_market_and_time_and_counts_legacy_evidence(tmp_path):
         with pytest.raises(HoldoutRefused, match="unscoped"):
             ledger.look("first", first, 2, rescore=False)
         assert ledger.look("first", first, 2, rescore=True)["configurations_all_looks"] == 8
+
+
+def test_holdout_uses_utc_offsets_and_day_boundaries_for_overlap(tmp_path):
+    with closing(HoldoutLedger(tmp_path / "holdout.sqlite3")) as ledger:
+        first = {"coverage": {"BTC": ["2024-02-01", "2024-02-01"]}}
+        mixed = {"coverage": {"BTC": ["2024-02-02T00:00:00+03:30", "2024-02-02T00:30:00+03:30"]}}
+        later = {"coverage": {"BTC": ["2024-02-02T00:00:00Z", "2024-02-02T00:10:00Z"]}}
+        ledger.look("legacy-day", first, 1, rescore=False)
+        with pytest.raises(HoldoutRefused, match="already scored"):
+            ledger.look("overlap", mixed, 1, rescore=False)
+        ledger.look("later", later, 1, rescore=False)
+        assert ledger.verify_first_look("later", later, 1)["purpose"] == "first"

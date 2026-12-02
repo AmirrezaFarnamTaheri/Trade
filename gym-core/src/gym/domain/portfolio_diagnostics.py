@@ -1,4 +1,4 @@
-"""Shared-cash portfolio aggregate trade stats, inventory timeline, economic attribution, and ES tail qualification (F014-F022)."""
+"""Shared-cash portfolio aggregate trade stats, inventory timeline, economic attribution, and ES tail qualification."""
 from __future__ import annotations
 
 import math
@@ -10,7 +10,7 @@ from .performance import trade_ledger
 
 
 def aggregate_portfolio_trade_stats(portfolio_out: dict) -> dict:
-    """Compute aggregate trade counts and expectancy from actual shared-account fills (F014)."""
+    """Compute aggregate trade counts and expectancy from actual shared-account fills."""
     res = portfolio_out["result"]
     markets = res.get("markets") or {}
     postings = res.get("postings") or []
@@ -39,7 +39,7 @@ def aggregate_portfolio_trade_stats(portfolio_out: dict) -> dict:
 
 
 def portfolio_inventory_timeline(portfolio_out: dict) -> list[dict]:
-    """Extract per-market terminal inventory, dust, exit eligibility, and mark freshness summary (F015, U027)."""
+    """Extract per-market terminal inventory, dust, exit eligibility, and mark freshness summary."""
     res = portfolio_out["result"]
     rows = []
     for symbol, mkt in sorted((res.get("markets") or {}).items()):
@@ -58,7 +58,7 @@ def portfolio_inventory_timeline(portfolio_out: dict) -> list[dict]:
 
 
 def economic_portfolio_attribution(portfolio_out: dict) -> dict:
-    """Reconcile start cash, posted fees, realized/unrealized inventory, and terminal equity exactly (F020)."""
+    """Reconcile start cash, posted fees, realized/unrealized inventory, and terminal equity exactly."""
     res = portfolio_out["result"]
     quote = res.get("quote")
     if not quote or quote not in (res.get("balances") or {}) or (res.get("end") or {}).get("equity") is None:
@@ -195,7 +195,7 @@ def qualify_es_tail(
     simulations: int = 300,
     seed: int = 0,
 ) -> dict:
-    """Compute empirical Expected Shortfall (CVaR) with explicit adverse-tail count and bootstrap CI (F022)."""
+    """Compute empirical Expected Shortfall (CVaR) with explicit adverse-tail count and bootstrap CI."""
     if not 0 < alpha < 0.5:
         raise ValueError("alpha must be in (0, 0.5)")
     clean = [float(x) for x in returns if math.isfinite(float(x))]

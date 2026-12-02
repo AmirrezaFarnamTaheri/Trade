@@ -4,6 +4,7 @@ from bisect import bisect_right
 from datetime import datetime, timedelta
 from decimal import Decimal, localcontext
 from operator import mul
+from statistics import StatisticsError, correlation, median, variance
 
 from .async_covariance import coarse_bar_shrunk_covariance_aligned
 from .convex_optimizer import (
@@ -120,6 +121,13 @@ def build_shrunk_horizon_cov(
     return tuple(tuple(v * holding_horizon_days for v in row) for row in cov_d)
 
 
+def s1_s5_gross_return(signal, horizon_days, *, s1):
+    parts = [value for value in (s1, signal.s5_defensive_gold) if value is not None]
+    raw = sum(parts) / len(parts) if parts else 0.0
+    horizon_vol_bps = signal.yang_zhang_vol * math.sqrt(horizon_days) * 10000.0
+    return forecast_to_expected_return_bps(raw * 20.0, ic_prior=0.08, horizon_vol_bps=horizon_vol_bps) / 10000.0
+
+
 def solve_s1_s5_admm_weights(
     active_syms: tuple[str, ...],
     day_sigs: dict[str, SleeveSignal],
@@ -136,15 +144,11 @@ def solve_s1_s5_admm_weights(
     trade_weight_limits: tuple[float, ...] | None = None,
 ) -> tuple[float, ...]:
     """Solve canonical S1+S5 (DROP_S2) convex ADMM target weights for active symbols."""
-    sqrt_h = math.sqrt(holding_horizon_days)
     mu_gross: list[float] = []
     for sym in active_syms:
         sig = day_sigs[sym]
         s1_v = s1_override[sym] if (s1_override is not None and sym in s1_override) else sig.s1_trend
-        parts = [v for v in (s1_v, sig.s5_defensive_gold) if v is not None]
-        raw = sum(parts) / len(parts) if parts else 0.0
-        vol_h_bps = sig.yang_zhang_vol * sqrt_h * 10000.0
-        mu_gross.append(forecast_to_expected_return_bps(raw * 20.0, ic_prior=0.08, horizon_vol_bps=vol_h_bps) / 10000.0)
+        mu_gross.append(s1_s5_gross_return(sig, holding_horizon_days, s1=s1_v))
     prob = OptimizationProblem(
         symbols=active_syms,
         expected_returns=tuple(mu_gross),
@@ -160,9 +164,47 @@ def solve_s1_s5_admm_weights(
     return solve_convex_portfolio(prob).weights
 
 
+def _jacobi_rotate(matrix, vectors, p, q):
+    off = matrix[p][q]
+    if abs(off) <= 1e-14:
+        return
+    tau = (matrix[q][q] - matrix[p][p]) / (2 * off)
+    tangent = math.copysign(1.0, tau) / (abs(tau) + math.hypot(1.0, tau))
+    cosine = 1 / math.sqrt(1 + tangent * tangent)
+    sine = tangent * cosine
+    matrix[p][p] -= tangent * off
+    matrix[q][q] += tangent * off
+    matrix[p][q] = matrix[q][p] = 0.0
+    for k in range(len(matrix)):
+        if k != p and k != q:
+            x, y = matrix[k][p], matrix[k][q]
+            matrix[k][p] = matrix[p][k] = cosine * x - sine * y
+            matrix[k][q] = matrix[q][k] = sine * x + cosine * y
+        x, y = vectors[k][p], vectors[k][q]
+        vectors[k][p], vectors[k][q] = cosine * x - sine * y, sine * x + cosine * y
+
+
+def _repair_correlation(correlation):
+    """Clip eigenvalues of a small symmetric matrix with cyclic Jacobi rotations."""
+    size = len(correlation)
+    matrix = [row.copy() for row in correlation]
+    vectors = [[float(i == j) for j in range(size)] for i in range(size)]
+    pairs = [(i, j) for i in range(size) for j in range(i + 1, size)]
+    for _ in range(64):
+        if all(abs(matrix[i][j]) <= 1e-13 for i, j in pairs):
+            break
+        for i, j in pairs:
+            _jacobi_rotate(matrix, vectors, i, j)
+    else:
+        raise ValueError("pairwise correlation eigensolver did not converge")
+    eigenvalues = [max(matrix[i][i], 1e-9) for i in range(size)]
+    return [[math.fsum(vectors[i][k] * eigenvalues[k] * vectors[j][k] for k in range(size))
+             for j in range(size)] for i in range(size)]
+
+
 def build_pairwise_horizon_cov(dated_returns, symbols, ts):
     """Shrink pairwise correlations, repair PSD, then restore marginal variances."""
-    import numpy as np
+    from .strategies.forward_signals import BASE_13_SYMBOLS
 
     series = []
     for symbol in symbols:
@@ -171,18 +213,14 @@ def build_pairwise_horizon_cov(dated_returns, symbols, ts):
         start = max(0, end - 60)
         series.append(dict(zip(dates[start:end], values[start:end], strict=True)))
 
-    variances = np.array([
-        np.var(list(history.values()), ddof=1) if len(history) >= 2 else np.nan
-        for history in series
-    ])
+    variances = [variance(list(history.values())) if len(history) >= 2 else math.nan for history in series]
     # A sparse listing inherits the largest observed variance, with a 1% daily volatility minimum.
-    fallback = max([0.0001] + [v for v in variances if np.isfinite(v)])
-    volatility = np.sqrt(np.maximum(1e-6, np.nan_to_num(variances, nan=fallback)))
-    correlation = np.eye(len(symbols))
+    fallback = max([0.0001] + [v for v in variances if math.isfinite(v)])
+    volatility = [math.sqrt(max(1e-6, v if math.isfinite(v) else fallback)) for v in variances]
+    size = len(symbols)
+    correlations = [[float(i == j) for j in range(size)] for i in range(size)]
     sparse = []
     crypto_correlations = []
-    from .multi_asset_research import BASE_13_SYMBOLS
-
     crypto = set(BASE_13_SYMBOLS) - {"XAUTUSDT"}
     for i, left in enumerate(series):
         for j, right in enumerate(series[:i]):
@@ -192,20 +230,21 @@ def build_pairwise_horizon_cov(dated_returns, symbols, ts):
                 if crypto_pair:
                     sparse.append((i, j))
                 continue
-            x = np.array([left[t] for t in shared])
-            y = np.array([right[t] for t in shared])
-            if x.std() > 0 and y.std() > 0:
-                correlation[i, j] = correlation[j, i] = 0.75 * np.corrcoef(x, y)[0, 1]
+            x = [left[t] for t in shared]
+            y = [right[t] for t in shared]
+            try:
+                shrunk = 0.75 * correlation(x, y)
+            except StatisticsError:  # A constant return series has no defined correlation.
+                continue
+            correlations[i][j] = correlations[j][i] = shrunk
+            if crypto_pair:
+                crypto_correlations.append(shrunk)
 
-                if crypto_pair:
-                    crypto_correlations.append(correlation[i, j])
-
-    prior = float(np.median(crypto_correlations)) if crypto_correlations else 0.0
+    prior = median(crypto_correlations) if crypto_correlations else 0.0
     for i, j in sparse:
-        correlation[i, j] = correlation[j, i] = prior
+        correlations[i][j] = correlations[j][i] = prior
 
-    eigenvalues, vectors = np.linalg.eigh(correlation)
-    repaired = (vectors * np.maximum(eigenvalues, 1e-9)) @ vectors.T
-    scale = np.sqrt(np.diag(repaired))
-    covariance = repaired / np.outer(scale, scale) * np.outer(volatility, volatility) * 20
-    return tuple(tuple(float(value) for value in row) for row in covariance)
+    repaired = _repair_correlation(correlations)
+    scale = [math.sqrt(repaired[i][i]) for i in range(size)]
+    return tuple(tuple(repaired[i][j] / (scale[i] * scale[j]) * volatility[i] * volatility[j] * 20
+                       for j in range(size)) for i in range(size))

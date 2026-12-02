@@ -1,4 +1,4 @@
-"""Market-data ingestion clocks, raw-SQL provenance, rule vintages, quality calendar, and feed SLOs (M002-M022, C008)."""
+"""Market-data ingestion clocks, raw-SQL provenance, rule vintages, quality calendar, and feed SLOs."""
 from __future__ import annotations
 
 import hashlib
@@ -83,9 +83,9 @@ def _raw_trade_keys(frame):
         return
     if frame["src"] != "ws":
         return
-    for line in frame["raw"].splitlines():
-        if not line.strip():
-            continue
+    from ..adapters.store import accepted_websocket_lines
+
+    for line in accepted_websocket_lines(frame):
         push = loads(line).get("push") or {}
         channel = parse_channel(push.get("channel", ""))
         if channel and channel[0] == "trade" and "pub" in push:
@@ -101,7 +101,7 @@ def _verified_frames(raw_roots, seg_rows, sequences, broken, unclosed):
         if not meta["closed_at"]:
             unclosed.append(seg_id)
             continue
-        path = _find_segment_file(seg_id, raw_roots)
+        path = _find_segment_file(meta.get("sealed_relpath") or seg_id, raw_roots)
         if path is None:
             broken.append({"seg_id": seg_id, "reason": "MISSING_FILE"})
             continue
@@ -127,17 +127,23 @@ def _verified_frames(raw_roots, seg_rows, sequences, broken, unclosed):
             broken.append({"seg_id": seg_id, "reason": "UNREADABLE_ARCHIVE"})
 
 
+def raw_trade_columns(db):
+    receipt = ("CASE WHEN ts_recv IS NULL THEN ts_avail WHEN ts_recv<=ts_avail THEN ts_recv END"
+               if getattr(db, "schema_version", 6) >= 8 else "ts_avail")
+    return f"seg_ref,instrument_id,ts_event,{receipt},price,qty,aggressor"
+
+
 def verify_raw_sql_provenance(db: MarketDB, raw_roots: list[Path], *, symbol: str | None = None, limit: int = 500) -> dict:
     """Verify trades/book_top seg_ref pointers map to closed archived segments with intact SHA-256 digests (M006)."""
     seg_rows = {
-        row[0]: {"sha256": row[1], "closed_at": row[2]}
-        for row in db.c.execute("SELECT seg_id, sha256, closed_at FROM segments").fetchall()
+        seg_id: {"sha256": digest, "closed_at": closed_at, "sealed_relpath": alias}
+        for seg_id, digest, _, closed_at, alias in db.segment_manifest()
     }
     where = " WHERE instrument_id=?" if symbol else ""
     params = (f"wallex:{symbol}", limit) if symbol else (limit,)
     refs = [
         (source, seg_ref, tuple(fields))
-        for source, columns in (("trades", "seg_ref,instrument_id,ts_event,ts_avail,price,qty,aggressor"), ("book_top", "depth_ref"))
+        for source, columns in (("trades", raw_trade_columns(db)), ("book_top", "depth_ref"))
         for seg_ref, *fields in db.c.execute(
             f"SELECT {columns} FROM {source}{where} ORDER BY ts_avail DESC, rowid DESC LIMIT ?", params
         )
@@ -303,7 +309,7 @@ def feed_slo_report(db: MarketDB, root: Path, *, now: datetime | None = None) ->
     }
 
 
-def parse_structured_fee(payload: dict, *, fetched_at: datetime) -> dict:
+def parse_structured_fee(payload: dict, *, fetched_at: datetime, named_levels_only=False) -> dict:
     """Parse Wallex /v2/structured-fee tiers into dated exact-Decimal fee vintages (M009)."""
     result = payload.get("result") if isinstance(payload, dict) else None
     if not isinstance(result, dict):
@@ -320,20 +326,26 @@ def parse_structured_fee(payload: dict, *, fetched_at: datetime) -> dict:
             maker, taker = Decimal(str(row["maker_fee"])), Decimal(str(row["taker_fee"]))
             if not (0 <= maker < 1 and 0 <= taker < 1):
                 raise ValueError("structured fee rate out of [0, 1)")
+            level = row.get("level", row.get("name"))
+            if named_levels_only:
+                if not (type(level) is int or (type(level) is str and level.strip() == level and level)):
+                    continue
+            else:
+                level = row.get("level", row.get("name", idx))
             parsed_rows.append({
-                "level": row.get("level") if "level" in row else row.get("name", idx),
+                "level": level,
                 "maker": str(maker),
                 "taker": str(taker),
             })
         if parsed_rows:
             tiers[str(market_group)] = parsed_rows
-    if not tiers:
+    if not tiers and not named_levels_only:
         raise ValueError("no valid fee tiers in structured-fee payload")
     return {"schema": "structured-fee-vintage/1", "fetched_at": iso(fetched_at), "groups": tiers}
 
 
 def parse_margin_ratio(symbol: str, payload: dict, *, fetched_at: datetime) -> dict:
-    """Parse Wallex public /public/ratio/{market} long/short ratio with explicit source limits (C008)."""
+    """Parse Wallex public /public/ratio/{market} long/short ratio with explicit source limits."""
     result = payload.get("result") if isinstance(payload, dict) else None
     if not isinstance(result, dict):
         raise ValueError("invalid public margin ratio payload")

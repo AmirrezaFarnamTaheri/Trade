@@ -72,19 +72,18 @@ class CompoundStrategy:
             return "PAPER_MAX_HOLDING_TIME"
         return None
 
-    def decide(self,snap,holding):
-        self.feature_values = {"observations":self.features.count,"required_bars":50,"regime":"UNKNOWN",
-                               "execution_limits":dict(self.execution_limits)}
+    def _validate_decision_inputs(self,snap,holding):
+        """Validate closed bar, execution context, and quote; return (context, equity, fee) or an abstention reply."""
         if type(holding) is not bool:
-            return self.reply("ABSTAIN_UNKNOWN_HOLDINGS","actual holding state unavailable")
+            return None,self.reply("ABSTAIN_UNKNOWN_HOLDINGS","actual holding state unavailable")
         bar = snap.bar
         if (bar.forming or bar.end>snap.as_of or bar.avail>snap.as_of
                 or any(not value.is_finite() or value<=0 for value in (bar.open,bar.high,bar.low,bar.close))
                 or not bar.low<=min(bar.open,bar.close)<=max(bar.open,bar.close)<=bar.high):
-            return self.reply("ABSTAIN_UNAVAILABLE_BAR","need a closed, available, valid OHLC bar")
+            return None,self.reply("ABSTAIN_UNAVAILABLE_BAR","need a closed, available, valid OHLC bar")
         context = snap.execution
         if context is None:
-            return self.reply("ABSTAIN_NO_EXECUTION_CONTEXT","fees, equity and displayed depth must be known")
+            return None,self.reply("ABSTAIN_NO_EXECUTION_CONTEXT","fees, equity and displayed depth must be known")
         try:
             equity = decimal(context["equity"],"equity",positive=True)
             quantity = decimal(context["position_qty"],"position quantity")
@@ -98,11 +97,37 @@ class CompoundStrategy:
                 if not context["position_id"] or not 0<stop<entry or parse_ts(context["entry_time"])>snap.as_of:
                     raise ValueError("unknown fill identity or risk state")
         except (ValueError,TypeError,KeyError):
-            return self.reply("ABSTAIN_UNKNOWN_POSITION" if holding else "ABSTAIN_INVALID_EXECUTION_CONTEXT","known actual fills and finite account context required")
+            return None,self.reply("ABSTAIN_UNKNOWN_POSITION" if holding else "ABSTAIN_INVALID_EXECUTION_CONTEXT","known actual fills and finite account context required")
         if (snap.bid is None or snap.ask is None or not snap.bid.is_finite() or not snap.ask.is_finite()
                 or not 0<snap.bid<snap.ask or snap.quote_time is None
                 or not timedelta(0)<=snap.as_of-snap.quote_time<=timedelta(seconds=120)):
-            return self.reply("ABSTAIN_NO_QUOTE","no fresh available two-sided quote")
+            return None,self.reply("ABSTAIN_NO_QUOTE","no fresh available two-sided quote")
+        return (context,equity,fee),None
+
+    def _entry_trigger_and_room(self,snap,before,last_bar,current,regime,atr,ema20):
+        """Return (trigger, room) for pullback, breakout, or range setups."""
+        bar = snap.bar
+        rsi = Decimal(current["rsi_14"]["value"])
+        if self.name=="trend-pullback":
+            trigger = regime=="UP_TREND" and before and last_bar and last_bar.close<=Decimal(before["ema_20"]["value"]) and bar.close>ema20 and 40<=rsi<=70
+            room = self.params["reward_risk"]*max(Decimal(50),self.params["stop_atr"]*atr/snap.ask*10000)
+            return trigger,room
+        if regime=="UP_TREND":
+            trigger = before and last_bar and last_bar.close<=Decimal(before["keltner_20_14_2"]["upper"]) and bar.close>Decimal(current["keltner_20_14_2"]["upper"]) and Decimal(current["macd_12_26_9"]["histogram"])>0
+            room = self.params["reward_risk"]*max(Decimal(50),self.params["stop_atr"]*atr/snap.ask*10000)
+            return trigger,room
+        trigger = regime=="RANGE" and before and last_bar and last_bar.close<=Decimal(before["keltner_20_14_2"]["lower"]) and bar.close>Decimal(current["keltner_20_14_2"]["lower"]) and 30<=rsi<=55
+        room = (ema20/snap.ask-1)*10000
+        return trigger,room
+
+    def decide(self,snap,holding):
+        self.feature_values = {"observations":self.features.count,"required_bars":50,"regime":"UNKNOWN",
+                               "execution_limits":dict(self.execution_limits)}
+        validated,rejection = self._validate_decision_inputs(snap,holding)
+        if rejection is not None:
+            return rejection
+        context,equity,fee = validated
+        bar = snap.bar
         self.equity_high = max(self.equity_high or equity,equity)
         drawdown = (1-equity/self.equity_high)*10000
         self.drawdown_locked |= drawdown>=self.params["max_drawdown_bps"]
@@ -151,16 +176,7 @@ class CompoundStrategy:
             return self.reply("ABSTAIN_NO_LIQUIDITY","fresh displayed quantities required")
         if atr is None or atr<=0 or atr/bar.close>Decimal('.02'):
             return self.reply("ABSTAIN_VOLATILITY","ATR must be positive and no more than 2% of price")
-        rsi = Decimal(current["rsi_14"]["value"])
-        if self.name=="trend-pullback":
-            trigger = regime=="UP_TREND" and before and last_bar and last_bar.close<=Decimal(before["ema_20"]["value"]) and bar.close>ema20 and 40<=rsi<=70
-            room = self.params["reward_risk"]*max(Decimal(50),self.params["stop_atr"]*atr/snap.ask*10000)
-        elif regime=="UP_TREND":
-            trigger = before and last_bar and last_bar.close<=Decimal(before["keltner_20_14_2"]["upper"]) and bar.close>Decimal(current["keltner_20_14_2"]["upper"]) and Decimal(current["macd_12_26_9"]["histogram"])>0
-            room = self.params["reward_risk"]*max(Decimal(50),self.params["stop_atr"]*atr/snap.ask*10000)
-        else:
-            trigger = regime=="RANGE" and before and last_bar and last_bar.close<=Decimal(before["keltner_20_14_2"]["lower"]) and bar.close>Decimal(current["keltner_20_14_2"]["lower"]) and 30<=rsi<=55
-            room = (ema20/snap.ask-1)*10000
+        trigger,room = self._entry_trigger_and_room(snap,before,last_bar,current,regime,atr,ema20)
         if not trigger:
             return self.reply("HOLD","no confirmed pullback, breakout or range rebound in this regime")
         cost = spread+2*fee*10000+10  # Ten bps is a disclosed extra execution-cost allowance, not measured latency.

@@ -13,8 +13,11 @@ from pathlib import Path
 
 from ..adapters.sqlite_migrations import enable_wal, execute_schema
 from ..domain.assisted_ticket import (
+    CONTINGENT_ON_SETTLEMENT,
+    EXECUTABLE_NOW,
     PREVIEW_FIELDS,
     _zoned,
+    executable_preview,
     prepare_preview_from_json,
 )
 
@@ -51,8 +54,15 @@ class ReviewUnsafe(ValueError):
 def _canonical(ticket: dict) -> dict:
     if type(ticket) is not dict:
         raise ReviewUnsafe("ticket fields must be a JSON object")
+    if ticket.get("availability") == CONTINGENT_ON_SETTLEMENT:
+        raise ReviewUnsafe("sale settlement required before queuing a fresh buy preview")
+    portfolio = "availability" in ticket
+    if portfolio and ticket["availability"] != EXECUTABLE_NOW:
+        raise ReviewUnsafe("invalid ticket availability")
     fields = PREVIEW_FIELDS | ({"fee_mode"} if "fee_mode" in ticket else set())
     outputs = {"fee_asset","fee_amount"} if "fee_mode" in ticket else set()
+    if portfolio:
+        outputs.update(("availability", "prerequisite_preview_hashes"))
     if set(ticket) != (fields | outputs | {
         "estimated_gross_quote", "worst_gross_quote", "worst_fee_quote",
         "worst_total_quote", "break_even_bid", "mode", "source",
@@ -62,6 +72,8 @@ def _canonical(ticket: dict) -> dict:
         raise ReviewUnsafe("ticket fields must match the safe offline schema")
     try:
         rerun = prepare_preview_from_json({key: ticket[key] for key in fields})
+        if portfolio:
+            rerun = executable_preview(rerun)
     except (ValueError, TypeError, KeyError):
         raise ReviewUnsafe("ticket integrity: unsupported pricing or risk envelope") from None
     if rerun != ticket:

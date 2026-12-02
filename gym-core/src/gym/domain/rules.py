@@ -46,6 +46,29 @@ def _hhmm(s: str) -> time:
     return time(int(h), int(m))
 
 
+def _validate_family_params(family: str, params: dict) -> None:
+    """Validate family-specific rule parameter shapes and bounds."""
+    if family == "TradingWindow":
+        closed = params.get("closed")
+        if not closed or not isinstance(closed, list):
+            raise ValueError("TradingWindow needs params.closed=[{from,to}]")
+        for w in closed:
+            if _hhmm(w["from"]) == _hhmm(w["to"]):
+                raise ValueError("empty window")
+            if not set(w.get("days", [])) <= set(range(7)):
+                raise ValueError("days are weekday numbers 0=Mon..6=Sun")
+    elif family == "VenueQuota":
+        if params.get("period") != "tehran_day" or params.get("side") not in SIDES or not params.get("asset"):
+            raise ValueError("VenueQuota needs params {asset, side, limit, period: tehran_day}")
+        if isinstance(params.get("limit"), float) or not dec(params["limit"]) > 0:
+            raise ValueError("VenueQuota limit must be a positive decimal string")
+    elif family == "PriceBand":
+        if params.get("direction") not in ("UP", "DOWN"):
+            raise ValueError("PriceBand needs params {max_change_pct, direction: UP|DOWN}")
+        if isinstance(params.get("max_change_pct"), float) or not dec(params["max_change_pct"]) > 0:
+            raise ValueError("PriceBand max_change_pct must be a positive decimal string")
+
+
 def parse_rule(d: dict) -> Rule:
     """Validate a rule document. Raises ValueError; callers quarantine, never crash."""
     try:
@@ -81,25 +104,7 @@ def parse_rule(d: dict) -> Rule:
         )
         if r.effective_until and r.effective_until <= r.effective_from:
             raise ValueError("inverted effective interval")
-        if r.family == "TradingWindow":
-            closed = params.get("closed")
-            if not closed or not isinstance(closed, list):
-                raise ValueError("TradingWindow needs params.closed=[{from,to}]")
-            for w in closed:
-                if _hhmm(w["from"]) == _hhmm(w["to"]):
-                    raise ValueError("empty window")
-                if not set(w.get("days", [])) <= set(range(7)):
-                    raise ValueError("days are weekday numbers 0=Mon..6=Sun")
-        if r.family == "VenueQuota":
-            if params.get("period") != "tehran_day" or params.get("side") not in SIDES or not params.get("asset"):
-                raise ValueError("VenueQuota needs params {asset, side, limit, period: tehran_day}")
-            if isinstance(params.get("limit"), float) or not dec(params["limit"]) > 0:
-                raise ValueError("VenueQuota limit must be a positive decimal string")
-        if r.family == "PriceBand":
-            if params.get("direction") not in ("UP", "DOWN"):
-                raise ValueError("PriceBand needs params {max_change_pct, direction: UP|DOWN}")
-            if isinstance(params.get("max_change_pct"), float) or not dec(params["max_change_pct"]) > 0:
-                raise ValueError("PriceBand max_change_pct must be a positive decimal string")
+        _validate_family_params(r.family, params)
         return r
     except ValueError:
         raise

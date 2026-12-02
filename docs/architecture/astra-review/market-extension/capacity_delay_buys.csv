@@ -1,0 +1,5 @@
+period,fee,participation,days,ret,dd,fills
+earlier,16,0.1,547,13.6,8.82,114
+earlier,40,0.1,547,11.44,9.88,96
+discovery,16,0.1,512,15.8,10.57,222
+discovery,40,0.1,512,8.71,12.28,178

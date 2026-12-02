@@ -533,7 +533,9 @@ def research_cmd(args):
             return 3
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     result_gate = {"claim-check": "all_matched", "verify-release-attestation": "authenticated_signature",
-                   "raw-replay-audit": "verified"}.get(args.action)
+                   "verify-prospective-release": "verified",
+                   "raw-replay-audit": "verified", "l2-replay-inputs": "verified",
+                   "l2-depth-replay": "verified", "l2-queue-replay": "verified"}.get(args.action)
     return 3 if "error" in result or (result_gate and not result[result_gate]) else 0
 
 
@@ -584,35 +586,109 @@ async def _watch(root, store, poll_seconds, stop):
     return {"state": "STOPPED", "reason": reason, "ticks": ticks, "completed": completed, "failed": failed}
 
 
+def export_target_research_cmd(args):
+    from ..services.trading.reference_target_research_export import (
+        collect_reference_gross_forecasts,
+        write_reference_research_archive,
+    )
+
+    instruments = tuple(f"wallex:{symbol}" for symbol in args.symbols.split(","))
+    rows = collect_reference_gross_forecasts(store_root(args) / "market.db", instruments,
+                                             parse_ts(args.start), parse_ts(args.end), args.horizon_days,
+                                             calibration_samples=args.calibration_samples)
+    print(json.dumps({**write_reference_research_archive(args.output, rows), "rows": len(rows)}))
+    return 0
+
+
+def export_target_turnover_cmd(args):
+    from contextlib import closing
+
+    from ..adapters.snapshot_io import readonly_snapshot
+    from ..services.trading.reference_target_turnover import (
+        export_pinned_quote_turnover,
+        write_pinned_quote_turnover_archive,
+    )
+
+    request = _strict_offline_json(args.request, max_bytes=65536)
+    if (set(request) != {"through", "periods"} or type(request["through"]) is not str
+            or type(request["periods"]) is not list or not request["periods"]):
+        raise ValueError("turnover request requires through and a nonempty periods array")
+    through = parse_ts(request["through"])
+    receipts = []
+    root = store_root(args)
+    db = MarketDB(root / "market.db", readonly=True)
+    with closing(db.c), readonly_snapshot(db.c):
+        for row in request["periods"]:
+            if (type(row) is not dict or set(row) != {"symbol", "period_end", "dataset_ids"}
+                    or type(row["period_end"]) is not str or type(row["dataset_ids"]) is not list):
+                raise ValueError("turnover periods require symbol, period_end and dataset_ids")
+            receipts.append(export_pinned_quote_turnover(db, root, row["symbol"],
+                                                         parse_ts(row["period_end"]), through, row["dataset_ids"]))
+    print(json.dumps(write_pinned_quote_turnover_archive(args.output, receipts)))
+    return 0
+
+
+def export_target_market_cmd(args):
+    from ..services.trading.reference_target_market_export import (
+        collect_reference_market_returns,
+        load_reference_quote_turnover,
+        write_reference_market_archive,
+    )
+
+    instruments = tuple(f"wallex:{symbol}" for symbol in args.symbols.split(","))
+    turnover = load_reference_quote_turnover(args.turnover, args.turnover_sha256)
+    rows = collect_reference_market_returns(store_root(args) / "market.db", instruments, turnover,
+                                            parse_ts(args.start), parse_ts(args.end), parse_ts(args.through))
+    print(json.dumps({**write_reference_market_archive(args.output, rows), "rows": len(rows),
+                      "turnover_sha256": args.turnover_sha256}))
+    return 0
+
+
 def reference_portfolio_cmd(args):
-    from ..services.promoted_portfolio import run_promoted_reference_portfolio
+    from ..services.trading.promoted_portfolio import run_promoted_reference_portfolio
+    from ..services.trading.reference_target_archive import load_reference_target_inputs
 
     if args.days is not None and args.days < 1:
         raise ValueError("days must be positive")
     if not args.paper_cash.is_finite() or args.paper_cash <= 0:
         raise ValueError("paper cash must be finite and positive")
+    manifest = getattr(args, "normalized_target_manifest", None)
+    manifest_pin = getattr(args, "normalized_target_sha256", None)
+    if (manifest is None) != (manifest_pin is None):
+        raise ValueError("normalized target replay requires both the manifest and its SHA-256")
+    target_inputs, archive_pins = (None, None) if manifest is None else load_reference_target_inputs(manifest, manifest_pin)
     policy_file = store_root(args) / "arm-policy.json"
     pilot_policy = json.loads(policy_file.read_text(encoding="utf-8-sig")) if policy_file.is_file() else None
     result = run_promoted_reference_portfolio(
         store_root(args) / "market.db", pilot_policy=pilot_policy, lookback_days=args.days, opening_capacity=True,
         retry_challenger=args.compare_retries, starting_cash=args.paper_cash,
+        ledger_audit=getattr(args, "ledger_audit", False),
+        venue_quanta_audit=getattr(args, "venue_quanta_audit", False),
+        normalized_target_schedule=target_inputs,
     )
+    if archive_pins is not None:
+        result["normalized_target_archives"] = archive_pins
     if pilot_policy is None:
         result["pilot_comparison"] = {"scope": "NO_LOCAL_POLICY", "funded_authority": False}
     print(json.dumps(result, indent=2))
-    return 0 if result["status"] == "OK" else 2
+    audit_status = result.get("ledger_audit", {}).get("status")
+    return 0 if result["status"] == "OK" and audit_status in (None, "MATCH") else 2
 
 
 
 def shadow_portfolio_cmd(args):
     from ..services.historical_universe import capture_monthly_liquid_spot
-    from ..services.shadow_portfolio_journal import preview_current_plan, record, score
+    from ..services.trading.shadow_portfolio_journal import (
+        preview_current_plan,
+        record,
+        score,
+    )
 
     action = {"record": record, "score": score, "preview": preview_current_plan,
               "universe": capture_monthly_liquid_spot}[args.action]
     root = store_root(args)
-    if args.policy_file is not None and args.action != "preview":
-        raise ValueError("--policy-file is available for shadow preview only")
-    result = action(root, policy_path=args.policy_file) if args.action == "preview" else action(root)
+    if args.policy_file is not None and args.action == "universe":
+        raise ValueError("--policy-file is only available for shadow record, score and preview")
+    result = action(root) if args.action == "universe" else action(root, policy_path=args.policy_file)
     print(json.dumps(result, indent=2))
     return 0

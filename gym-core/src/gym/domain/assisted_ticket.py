@@ -15,6 +15,9 @@ from decimal import ROUND_UP, Decimal, localcontext
 
 _AMOUNT = re.compile(r"(?:0|[1-9][0-9]{0,19})(?:\.[0-9]{1,18})?\Z")
 _SYMBOL = re.compile(r"[A-Z0-9]{5,32}\Z")
+_SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+EXECUTABLE_NOW = "EXECUTABLE_NOW"
+CONTINGENT_ON_SETTLEMENT = "CONTINGENT_ON_SETTLEMENT"
 _ISO = re.compile(
     r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}"
     r"(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})\Z"
@@ -58,7 +61,9 @@ def prepare_preview(*, symbol: str, side: str, intent: str,
                     fee_rate: str, operator_quote_cap: str,
                     available_quote: str, available_base: str, minimum_quote: str,
                     observed_at: str, expires_at: str,
-                    snapshot_seq: int, quote_age_ms: int, fee_mode: str = "quote") -> dict:
+                    snapshot_seq: int, quote_age_ms: int, fee_mode: str = "quote",
+                    prerequisite_preview_hashes: tuple[str, ...] = (),
+                    projected_sale_proceeds: str | None = None) -> dict:
     """Return an immutable-by-hash UI preview with NO permission to trade.
 
     Quote-fee only: this model must not be treated as valid for fee-in-base
@@ -84,6 +89,15 @@ def prepare_preview(*, symbol: str, side: str, intent: str,
     fee = _decimal(fee_rate, "fee_rate", positive=False)
     cap = _decimal(operator_quote_cap, "operator_quote_cap")
     quote = _decimal(available_quote, "available_quote", positive=False)
+    contingent = projected_sale_proceeds is not None
+    if contingent:
+        if (side != "BUY" or not prerequisite_preview_hashes
+                or any(not isinstance(key, str) or not _SHA256.fullmatch(key) for key in prerequisite_preview_hashes)
+                or len(set(prerequisite_preview_hashes)) != len(prerequisite_preview_hashes)):
+            raise TicketUnsafe("contingent buy requires distinct sale preview hashes")
+        projected_quote = _decimal(projected_sale_proceeds, "projected_sale_proceeds")
+    elif prerequisite_preview_hashes:
+        raise TicketUnsafe("sale prerequisites require projected sale proceeds")
     base = _decimal(available_base, "available_base", positive=False)
     min_notional = _decimal(minimum_quote, "minimum_quote")
     if best_bid >= best_ask or fee >= Decimal("0.1"):
@@ -107,8 +121,10 @@ def prepare_preview(*, symbol: str, side: str, intent: str,
         # modeled quote proceeds. It is NOT an executable price promise.
         base_fee = side == "BUY" and fee_mode == "received"
         worst_total = gross if base_fee else gross + worst_fee if side == "BUY" else gross - worst_fee
-        if side == "BUY" and (worst_total > cap or worst_total > quote):
+        if side == "BUY" and (worst_total > cap or worst_total > quote + (projected_quote if contingent else Decimal(0))):
             raise TicketUnsafe("buy worst-case quote spend exceeds cap or available quote")
+        if contingent and worst_total <= quote:
+            raise TicketUnsafe("contingent buy does not require sale proceeds")
         if side == "SELL" and qty > base:
             raise TicketUnsafe("protective exit exceeds observed base availability")
         # Quote-fee break-even ask-side cost, rounded conservatively up to 6dp.
@@ -137,7 +153,19 @@ def prepare_preview(*, symbol: str, side: str, intent: str,
         }
         if fee_mode == "received":
             preview.update(fee_mode=fee_mode, fee_asset="BASE" if base_fee else "QUOTE", fee_amount=_fmt(qty * fee if base_fee else worst_fee))
+        if contingent:
+            preview.update(
+                availability=CONTINGENT_ON_SETTLEMENT,
+                prerequisite_preview_hashes=list(prerequisite_preview_hashes),
+                projected_sale_proceeds=_fmt(projected_quote),
+            )
         return {**preview, "preview_sha256": _fingerprint(preview)}
+
+
+def executable_preview(ticket: dict) -> dict:
+    """Bind the portfolio preview's executable status without changing ordinary ticket hashes."""
+    preview = {**ticket, "availability": EXECUTABLE_NOW, "prerequisite_preview_hashes": []}
+    return {**preview, "preview_sha256": _fingerprint(preview)}
 
 
 PREVIEW_FIELDS = frozenset({
@@ -167,6 +195,8 @@ class OfflineTicketQueue:
                 or ticket.get("funded_authority") is not False
                 or ticket.get("order_submitted") is not False):
             raise TicketUnsafe("offline ticket integrity or authority is invalid")
+        if ticket.get("availability", EXECUTABLE_NOW) != EXECUTABLE_NOW or ticket.get("prerequisite_preview_hashes"):
+            raise TicketUnsafe("sale settlement required before queuing a fresh buy preview")
         key = ticket["preview_sha256"]
         if key in self._tickets:
             raise TicketUnsafe("duplicate preview")

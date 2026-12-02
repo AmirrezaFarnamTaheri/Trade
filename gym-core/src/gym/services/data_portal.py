@@ -36,7 +36,35 @@ def _book_receipt_time(stamp):
 
 @lru_cache(maxsize=64)
 def _book_flags(text):
-    return frozenset(filter(None, text.split(",")))
+    return frozenset(filter(None, (text or "").split(",")))
+
+
+_CLOCK_COLUMNS = "ts_pub,ts_recv,provider_seq,connection_epoch,clock_status,clock_skew_bound_ms"
+_TRADE_COLUMNS = "ts_event,ts_avail,price,qty,aggressor"
+
+
+def _row_clocks(extra):
+    if not extra:
+        return {}
+    published, received, sequence, epoch, status, skew = extra
+    return dict(ts_pub=parse_ts(published) if published else None, ts_recv=parse_ts(received) if received else None,
+                provider_seq=sequence, connection_epoch=epoch, clock_status=status, clock_skew_bound_ms=skew)
+
+
+def _trade_row(symbol, r):
+    meta = _row_clocks(r[5:11])
+    if len(r) > 11:
+        meta["trade_id"] = r[11]
+    return TradeTick(symbol, parse_ts(r[0]) if r[0] else None, parse_ts(r[1]), dec(r[2]), dec(r[3]), r[4], **meta)
+
+
+def _top_row(symbol, row):
+    available, bid, ask, bid_qty, ask_qty, flags, depth, *extra = row
+    clocks = _row_clocks(extra[1:])
+    if clocks and extra[0] and (extra[0] != available or any(extra[1:5]) or extra[5] == "EVENT_CLOCK_PROVEN"):
+        clocks["ts_event"] = _book_receipt_time(extra[0])
+    prices = (None if value is None else dec(value) for value in (bid, ask, bid_qty, ask_qty))
+    return BookTop(symbol, _book_receipt_time(available), *prices, _book_flags(flags), parse_depth(depth), **clocks)
 
 
 def validate_venue(venue):
@@ -52,6 +80,7 @@ class DataPortal:
         self.db = db
         self.excluded = tuple(excluded)
         self.venue = validate_venue(venue)
+        self._has_clocks = getattr(db, "schema_version", 6) >= 8
 
     def instrument_key(self, symbol):
         return f"{self.venue}:{symbol}"
@@ -63,6 +92,8 @@ class DataPortal:
         if not t0 < t1:
             raise ValueError(f"inverted or empty range {iso(t0)} .. {iso(t1)}")
         columns = "ts_avail, bid, ask, bid_qty, ask_qty, flags" + (", depth" if include_depth else "")
+        if include_depth and self._has_clocks:
+            columns += f", ts_event, {_CLOCK_COLUMNS}"
         return self.db.c.execute(
             f"SELECT {columns} FROM book_top WHERE instrument_id=? AND ts_avail>=? AND ts_avail<? ORDER BY ts_avail,rowid",
             (self.instrument_key(symbol), iso(t0), iso(t1)))
@@ -71,16 +102,24 @@ class DataPortal:
         """Yield book events from the current read snapshot in stable receipt order."""
         rows = self._book_rows(symbol, t0, t1, include_depth=True)
 
-        def optional_decimal(value):
-            return None if value is None else dec(value)
-
         excluded = self.excluded
         for r in rows:
             t = _book_receipt_time(r[0])
             if excluded and any(start <= t < end for start, end in excluded):
                 continue
-            yield BookTop(symbol, t, optional_decimal(r[1]), optional_decimal(r[2]), optional_decimal(r[3]),
-                          optional_decimal(r[4]), _book_flags(r[5]), parse_depth(r[6]))
+            yield _top_row(symbol, r)
+
+    def latest_published_top(self, symbol, *, through, not_before):
+        """Return the latest top no later than a watermark already read in this snapshot."""
+        columns = "ts_avail,bid,ask,bid_qty,ask_qty,flags,depth"
+        if self._has_clocks:
+            columns += f",ts_event,{_CLOCK_COLUMNS}"
+        row = self.db.c.execute(
+            f"SELECT {columns} FROM book_top WHERE instrument_id=? AND ts_avail BETWEEN ? AND ? "
+            "ORDER BY ts_avail DESC,rowid DESC LIMIT 1",
+            (self.instrument_key(symbol), iso(not_before), iso(through)),
+        ).fetchone()
+        return _top_row(symbol, row) if row is not None else None
 
     def iter_best_level_evidence(self, symbol, t0, t1):
         """Project legacy digest fields after replay validates all rows in the same snapshot."""
@@ -103,32 +142,35 @@ class DataPortal:
         row = self.db.c.execute("SELECT through FROM collector_publication WHERE singleton=1").fetchone()
         return parse_ts(row[0]) if row else None
 
+    def _trade_columns(self):
+        return f"{_TRADE_COLUMNS},{_CLOCK_COLUMNS},trade_id" if self._has_clocks else _TRADE_COLUMNS
+
     def trades_by_event(self, symbol: str, t0: datetime, t1: datetime, *, as_of: datetime | None = None) -> list[TradeTick]:
         available = " AND ts_avail<=?" if as_of is not None else ""
         params = (self.instrument_key(symbol), iso(t0), iso(t1)) + ((iso(as_of),) if as_of is not None else ())
-        rows = self.db.c.execute("select ts_event, ts_avail, price, qty, aggressor from trades where instrument_id=? "
+        rows = self.db.c.execute(f"select {self._trade_columns()} from trades where instrument_id=? "
                                  f"and ts_event>=? and ts_event<?{available} order by ts_event, rowid", params)
-        ticks = [TradeTick(symbol, parse_ts(r[0]), parse_ts(r[1]), dec(r[2]), dec(r[3]), r[4]) for r in rows]
+        ticks = [_trade_row(symbol, r) for r in rows]
         if as_of is not None and self.excluded:
             return [t for t in ticks if not any(start <= t.ts_avail < end for start, end in self.excluded)]
         return ticks
 
     def last_trade_before(self, symbol, at):
-        row = self.db.c.execute("SELECT ts_event,ts_avail,price,qty,aggressor FROM trades WHERE instrument_id=? "
+        row = self.db.c.execute(f"SELECT {self._trade_columns()} FROM trades WHERE instrument_id=? "
             "AND ts_avail<? AND ts_event<=ts_avail ORDER BY ts_avail DESC,ts_event DESC,rowid DESC LIMIT 1",
             (self.instrument_key(symbol), iso(at))).fetchone()
         if row is None:
             return None
-        return TradeTick(symbol, parse_ts(row[0]), parse_ts(row[1]), dec(row[2]), dec(row[3]), row[4])
+        return _trade_row(symbol, row)
 
     def trades_by_availability(self, symbol, after, through):
-        rows = self.db.c.execute("SELECT ts_event,ts_avail,price,qty,aggressor FROM trades WHERE instrument_id=? "
+        rows = self.db.c.execute(f"SELECT {self._trade_columns()} FROM trades WHERE instrument_id=? "
             "AND ts_avail>? AND ts_avail<=? ORDER BY ts_avail,ts_event,rowid LIMIT 100001",
             (self.instrument_key(symbol), iso(after), iso(through))).fetchall()
         if len(rows) > 100000:
             raise ValueError("venue stop trade window exceeds budget")
-        ticks = [TradeTick(symbol, parse_ts(r[0]), parse_ts(r[1]), dec(r[2]), dec(r[3]), r[4]) for r in rows]
-        if any(t.ts_event > t.ts_avail or not t.price.is_finite() or t.price <= 0
+        ticks = [_trade_row(symbol, r) for r in rows]
+        if any(t.ts_event is None or t.ts_event > t.ts_avail or not t.price.is_finite() or t.price <= 0
                or not t.qty.is_finite() or t.qty <= 0 for t in ticks):
             raise ValueError("invalid venue stop trade evidence")
         return ticks

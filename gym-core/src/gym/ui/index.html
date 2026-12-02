@@ -49,6 +49,7 @@
         <div id="overview-summary" class="stats overview-stats"></div>
         <div class="overview-grid"><section class="panel"><div class="panel-heading"><h2 class="panel-title" data-t="marketWatch">Market watch</h2><a class="button button-small" href="#markets" data-t="openMarkets">Open markets</a></div><div id="overview-markets"></div></section><section class="panel"><div class="panel-heading"><h2 class="panel-title" data-t="researchTitle">Paper research</h2><a class="button button-small" href="#research" data-t="openResearch">Open research</a></div><div id="overview-research"></div></section></div>
         <div class="overview-bottom"><section class="panel"><div class="panel-heading"><h2 class="panel-title" data-t="safetyAuthority">Safety & authority</h2><a class="button button-small" href="#safety" data-t="navSafety">Safety</a></div><p class="field-help" data-t="protectionNote">Live execution is unavailable.</p><div id="overview-safety"></div></section><section class="panel"><h2 class="panel-title" data-t="recentEvidence">Recent evidence</h2><div id="overview-activity"></div></section></div>
+        <details class="panel disclosure"><summary data-t="deskOverviewTitle">Multi-engine specialist desk (read-only)</summary><section id="desk-overview-panel"></section></details>
       </section>
 
       <section id="v-markets" class="view" aria-labelledby="markets-title">
@@ -121,6 +122,7 @@
         <div id="panel-workbench" class="tab-panel" role="tabpanel" aria-labelledby="tab-workbench" hidden>
           <section id="portfolio-workbench" class="panel"></section>
           <details class="panel disclosure"><summary data-t="researchConsole">Advanced research console</summary><section id="research-workbench"></section></details>
+          <details class="panel disclosure"><summary data-t="deskLabTitle">Multi-engine Twins & Stress Lab</summary><section id="desk-workbench"></section></details>
         </div>
       </section>
 
@@ -192,12 +194,13 @@
   </div>
 </div>
 <noscript><p>TradingGYM requires JavaScript to display the local workspace. / برای نمایش محیط، جاوااسکریپت را فعال کنید.</p></noscript>
-<script id="gym-config" type="application/json">{"demo":__GYM_DEMO__,"resolutions":__GYM_RESOLUTIONS__}</script>
+<script id="gym-config" type="application/json">{"demo":__GYM_DEMO__,"resolutions":__GYM_RESOLUTIONS__,"researchQueueActions":__GYM_QUEUE_ACTIONS__}</script>
 <script src="/workspace-config.js" defer></script>
 <script src="/research.js" defer></script>
 <script src="/margin.js" defer></script>
 <script src="/portfolio.js" defer></script>
 <script src="/native-review.js" defer></script>
+<script src="/desk-workspace.js" defer></script>
 <script src="/replay-chart.js" defer></script>
 <script src="/charts.js" defer></script>
 <script src="/runs.js" defer></script>

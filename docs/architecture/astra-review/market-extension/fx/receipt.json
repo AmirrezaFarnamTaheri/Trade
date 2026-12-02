@@ -1,0 +1,23 @@
+{
+  "input_digest": "32c2a08971526bdf7cb0cded8b2b68ba8569713bd76d41ec50ec0c6686aef830",
+  "start": "2025-07-01 00:00:00+00:00",
+  "exclusive_end": "2026-10-01 00:00:00+00:00",
+  "rows": 9946,
+  "assets": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XRP",
+    "BNB",
+    "DOGE",
+    "LTC",
+    "BCH",
+    "TRX",
+    "ADA",
+    "LINK",
+    "AAVE",
+    "XAUT"
+  ],
+  "fee_unit": "bp per conversion",
+  "basis_unit": "10000 * natural log price ratio"
+}

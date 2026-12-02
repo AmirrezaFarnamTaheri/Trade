@@ -1,0 +1,199 @@
+"""Nested-OOS MetaAllocator over qualified specialist return streams (v5.1 §5.2 Stage F)."""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Mapping, Set
+from dataclasses import dataclass
+from enum import StrEnum
+from fractions import Fraction
+
+from ..meta_combiner import DecayedShrinkageCombiner
+
+
+class AllocationParadigm(StrEnum):
+    STATIC_EQUAL = "STATIC_EQUAL"
+    EQUAL_RISK_CONTRIBUTION = "EQUAL_RISK_CONTRIBUTION"
+    BLACK_LITTERMAN_UNCERTAINTY = "BLACK_LITTERMAN_UNCERTAINTY"
+    OPPORTUNITY_CONDITIONED = "OPPORTUNITY_CONDITIONED"
+
+
+@dataclass(frozen=True, slots=True)
+class SpecialistStreamRecord:
+    engine_id: str
+    oos_returns: tuple[float, ...]
+    opportunity_score: float = 1.0
+    view_confidence: float = 0.5
+
+    def __post_init__(self) -> None:
+        if not self.engine_id or any(not math.isfinite(r) for r in self.oos_returns):
+            raise ValueError("specialist stream requires finite OOS returns")
+        if not (0.0 <= self.opportunity_score <= 10.0) or not (0.0 <= self.view_confidence <= 1.0):
+            raise ValueError("invalid specialist opportunity or confidence score")
+
+
+@dataclass(frozen=True, slots=True)
+class MetaAllocationResult:
+    paradigm: AllocationParadigm
+    weights: dict[str, Fraction]
+    cash_abstention: Fraction
+    shrunk_covariance: tuple[tuple[float, ...], ...]
+    portfolio_vol_estimate: float
+    active_engines: tuple[str, ...]
+
+
+def _ledoit_wolf_style_covariance(series_list: list[tuple[float, ...]], shrinkage: float = 0.20) -> list[list[float]]:
+    k = len(series_list)
+    if k == 0:
+        return []
+    n = min(len(s) for s in series_list)
+    if n < 2:
+        return [[0.0001 if i == j else 0.0 for j in range(k)] for i in range(k)]
+    means = [sum(s[:n]) / n for s in series_list]
+    sample = [[0.0] * k for _ in range(k)]
+    for i in range(k):
+        for j in range(i, k):
+            cov = sum((series_list[i][t] - means[i]) * (series_list[j][t] - means[j]) for t in range(n)) / (n - 1)
+            sample[i][j] = sample[j][i] = cov
+    avg_var = max(1e-8, sum(sample[i][i] for i in range(k)) / k)
+    return [
+        [
+            max(1e-8, (1.0 - shrinkage) * sample[i][j] + shrinkage * avg_var)
+            if i == j
+            else (1.0 - shrinkage) * sample[i][j]
+            for j in range(k)
+        ]
+        for i in range(k)
+    ]
+
+
+def _erc_weights(cov: list[list[float]], *, iters: int = 80) -> list[float]:
+    k = len(cov)
+    if k == 0:
+        return []
+    if k == 1:
+        return [1.0]
+    w = [1.0 / max(1e-5, math.sqrt(cov[i][i])) for i in range(k)]
+    s = sum(w)
+    w = [x / s for x in w]
+    for _ in range(iters):
+        sigma_w = [sum(cov[i][j] * w[j] for j in range(k)) for i in range(k)]
+        port_var = max(1e-12, sum(w[i] * sigma_w[i] for i in range(k)))
+        target_rc = port_var / k
+        next_w = [max(1e-6, w[i] * math.sqrt(target_rc / max(1e-12, w[i] * sigma_w[i]))) for i in range(k)]
+        tot = sum(next_w)
+        w = [x / tot for x in next_w]
+    return w
+
+
+class MetaAllocator:
+    """Combines qualified OOS specialist streams without touching in-sample curves."""
+
+    def __init__(
+        self,
+        engines: tuple[str, ...],
+        *,
+        min_weight: Fraction = Fraction(0),
+        max_weight: Fraction = Fraction(1, 2),
+        half_life: float = 20.0,
+    ) -> None:
+        self._engines = tuple(sorted(engines))
+        self._combiner = DecayedShrinkageCombiner(
+            self._engines,
+            half_life=half_life,
+            min_weight=min_weight,
+            max_weight=max_weight,
+        )
+        self._min_w = min_weight
+        self._max_w = max_weight
+
+    def step_combiner(self, sequence: int, realized_oos_returns: Mapping[str, float]) -> None:
+        self._combiner.update(sequence, realized_oos_returns)
+
+    def allocate(
+        self,
+        *,
+        streams: tuple[SpecialistStreamRecord, ...],
+        qualified_engines: Set[str],
+        available_engines: Set[str],
+        paradigm: AllocationParadigm = AllocationParadigm.EQUAL_RISK_CONTRIBUTION,
+    ) -> MetaAllocationResult:
+        by_id = {s.engine_id: s for s in streams}
+        if by_id.keys() - set(self._engines):
+            raise ValueError("unknown specialist engine in streams")
+        active = tuple(sorted(set(qualified_engines) & set(available_engines) & set(by_id)))
+        if not active:
+            zeros = dict.fromkeys(self._engines, Fraction(0))
+            return MetaAllocationResult(paradigm, zeros, Fraction(1), (), 0.0, ())
+
+        cov = _ledoit_wolf_style_covariance([by_id[eid].oos_returns for eid in active])
+        raw_map = self._raw_weights_for_paradigm(active, by_id, cov, paradigm)
+        bounded = self._project_bounds(raw_map)
+        out = {eid: bounded.get(eid, Fraction(0)) for eid in self._engines}
+        abstention = Fraction(1) - sum(out.values())
+        w_vec = [float(out[eid]) for eid in active]
+        port_var = sum(w_vec[i] * cov[i][j] * w_vec[j] for i in range(len(active)) for j in range(len(active)))
+        return MetaAllocationResult(
+            paradigm=paradigm,
+            weights=out,
+            cash_abstention=abstention,
+            shrunk_covariance=tuple(tuple(row) for row in cov),
+            portfolio_vol_estimate=math.sqrt(max(0.0, port_var)),
+            active_engines=active,
+        )
+
+    def _raw_weights_for_paradigm(
+        self,
+        active: tuple[str, ...],
+        by_id: dict[str, SpecialistStreamRecord],
+        cov: list[list[float]],
+        paradigm: AllocationParadigm,
+    ) -> dict[str, float]:
+        if paradigm == AllocationParadigm.STATIC_EQUAL:
+            return dict.fromkeys(active, 1.0 / len(active))
+        if paradigm == AllocationParadigm.EQUAL_RISK_CONTRIBUTION:
+            w = _erc_weights(cov)
+            return dict(zip(active, w, strict=True))
+        if paradigm == AllocationParadigm.BLACK_LITTERMAN_UNCERTAINTY:
+            erc = _erc_weights(cov)
+            scores = []
+            for i, eid in enumerate(active):
+                s = by_id[eid]
+                mean_ret = sum(s.oos_returns) / max(1, len(s.oos_returns))
+                var = max(1e-6, cov[i][i])
+                tilted = max(0.0, erc[i] + s.view_confidence * (mean_ret / var) * 0.05)
+                scores.append(tilted)
+            tot = sum(scores) or 1.0
+            return {eid: scores[i] / tot for i, eid in enumerate(active)}
+        # OPPORTUNITY_CONDITIONED
+        decayed, _ = self._combiner.weights(qualified=set(active), available=set(active))
+        tilts = {eid: float(decayed[eid]) * max(0.0, by_id[eid].opportunity_score) for eid in active}
+        tot = sum(tilts.values())
+        if tot <= 1e-12:
+            return dict.fromkeys(active, 1.0 / len(active))
+        return {eid: v / tot for eid, v in tilts.items()}
+
+    def _project_bounds(self, weights: dict[str, float]) -> dict[str, Fraction]:
+        if not weights:
+            return {}
+        n = len(weights)
+        # Preserve abstention when active count * max_weight < 1
+        max_total = min(Fraction(1), Fraction(n) * self._max_w)
+        out = dict.fromkeys(weights, self._min_w)
+        remaining = max(Fraction(0), max_total - sum(out.values()))
+        unfilled = {k: max(1e-9, v) for k, v in weights.items()}
+        room = self._max_w - self._min_w
+        while remaining > 0 and unfilled:
+            tot = sum(unfilled.values())
+            shares = {k: remaining * Fraction(str(round(v / tot, 8))) for k, v in unfilled.items()}
+            capped = [k for k, s in shares.items() if s > room]
+            if not capped:
+                for k, s in shares.items():
+                    out[k] += s
+                remaining = Fraction(0)
+                break
+            for k in capped:
+                del unfilled[k]
+                out[k] = self._max_w
+                remaining -= room
+        return {k: min(self._max_w, v) for k, v in out.items()}

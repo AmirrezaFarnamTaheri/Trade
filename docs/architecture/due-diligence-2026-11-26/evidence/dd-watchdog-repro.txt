@@ -1,0 +1,4 @@
+zero_candles_and_zero_trades {'status': 'OK', 'latest_book_ts': '2026-11-26T00:00:00+00:00', 'book_age_hours': 0.0, 'latest_trade_ts': None, 'trade_age_hours': None, 'stale_1d_symbols': [], 'stale_1h_symbols_count': 0, 'stale_1h_symbols': [], 'fresh_1min_symbols_count': 0}
+empty_models_missing_registration {'status': 'OK', 'bytes': 65, 'n_models': 3, 'sha256': '1c2222b016c2363f353501317be3c9fadb0da4f6013fe9ef3a21b7748afe63f6', 'registration_match': None}
+future_dated_journal {'status': 'OK', 'rows': 1, 'latest_ts': '2026-12-06T00:00:00+00:00', 'age_hours': -240.0, 'future_bar_violation': False}
+partial_tail JSONDecodeError

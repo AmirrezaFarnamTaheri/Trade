@@ -73,6 +73,10 @@ class RuleService:
     def check(self, inst: InstrumentId, side: str, intent: str, now: datetime, *, at_rules: datetime | None = None,
               used: Decimal = Decimal(0)) -> dict:
         version, rules, _ = self.load(at_rules)
+        return self._check_vintage(inst, side, intent, now, used, version, rules)
+
+    @staticmethod
+    def _check_vintage(inst, side, intent, now, used, version, rules):
         v = evaluate(rules, inst, side, intent, now, used=used, version=version)
         return {"allowed": v.allowed, "blockers": list(v.blockers), "warnings": list(v.warnings),
                 "quota_remaining": None if v.quota_remaining is None else str(v.quota_remaining),
@@ -82,6 +86,17 @@ class RuleService:
     def act(self, inst: InstrumentId, now: datetime) -> dict:
         """Pair-scoped 'When can I act?': entry (buy) and exit (sell) right now, and when that flips."""
         return {name: self.check(inst, side, intent, now) for name, side, intent in CHECKS}
+
+    def acts(self, instruments, now: datetime) -> dict:
+        """Evaluate the market table against one coherent version of the rule ledger."""
+        return dict(self.iter_acts(instruments, now))
+
+    def iter_acts(self, instruments, now: datetime):
+        version, rules, _ = self.load()
+        return ((inst.symbol, {
+            name: self._check_vintage(inst, side, intent, now, Decimal(0), version, rules)
+            for name, side, intent in CHECKS
+        }) for inst in instruments)
 
     def listing(self, now: datetime, insts: list[InstrumentId]) -> dict:
         version, rules, quarantined = self.load()

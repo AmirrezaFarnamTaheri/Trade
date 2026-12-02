@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from dataclasses import replace
 from datetime import UTC, datetime
 from decimal import Decimal as D
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from gym.domain.assisted_ticket import OfflineTicketQueue, TicketUnsafe
 from gym.domain.paper_ledger import SelfFinancingLedger
 from gym.domain.rebalance_planner import (
     AccountHoldings,
@@ -14,9 +16,38 @@ from gym.domain.rebalance_planner import (
     LotRule,
     MarketQuoteSnapshot,
 )
-from gym.services.executor_contract import check_ticket_contract
-from gym.services.portfolio_engine import plan_rebalance, settle_paper_plan
-from gym.services.ticket_bridge import plan_to_ticket_previews
+from gym.services.offline_review_journal import OfflineReviewJournal, ReviewUnsafe
+from gym.services.trading.executor_contract import check_ticket_contract
+from gym.services.trading.portfolio_engine import plan_rebalance, settle_paper_plan
+from gym.services.trading.ticket_bridge import plan_to_ticket_previews
+
+
+def test_preview_sale_proceeds_require_settlement_before_queue(tmp_path):
+    symbols = ("BTCUSDT", "ETHUSDT")
+    book = MarketQuoteSnapshot(D(100), D(99), D(100), D(10), D(10), 0)
+    limits = ExecutionConstraints(
+        frozenset(symbols), "USDT", D(".0016"),
+        rules=dict.fromkeys(symbols, LotRule(4, D(".0001"), D(5))),
+        min_trade_notional=D(5), max_gross_weight=D(1), reuse_sale_proceeds=True,
+    )
+    snapshot = DecisionSnapshot(
+        datetime.now(UTC), AccountHoldings(D(1), {"BTCUSDT": D(1)}),
+        dict.fromkeys(symbols, book), {"ETHUSDT": D(1)}, limits,
+    )
+    sell, buy = plan_to_ticket_previews(plan_rebalance(snapshot), snapshot.quotes)
+    assert sell["availability"] == "EXECUTABLE_NOW"
+    assert buy["availability"] == "CONTINGENT_ON_SETTLEMENT"
+    assert buy["prerequisite_preview_hashes"] == [sell["preview_sha256"]]
+    assert D(buy["available_quote"]) == D(1)
+
+    queue = OfflineTicketQueue()
+    assert queue.add(sell) == sell["preview_sha256"]
+    with pytest.raises(TicketUnsafe, match="sale settlement"):
+        queue.add(buy)
+    with OfflineReviewJournal(tmp_path / "reviews.db") as journal:
+        assert journal.record(sell) == sell["preview_sha256"]
+        with pytest.raises(ReviewUnsafe, match="sale settlement"):
+            journal.record(buy)
 
 
 @pytest.mark.parametrize("mode", ["quote", "received"])
@@ -40,8 +71,8 @@ def test_single_engine_parity(mode):
     )
     plan = plan_rebalance(snap)
     from gym.domain.promoted_strategies import SlowCorePolicy
-    from gym.services.portfolio_engine import HistoricalPortfolioLedger
-    from gym.services.shadow_portfolio_journal import live_decision_snapshot
+    from gym.services.trading.portfolio_engine import HistoricalPortfolioLedger
+    from gym.services.trading.shadow_portfolio_journal import live_decision_snapshot
 
     ledger = HistoricalPortfolioLedger(D(1000))
     receipt = {"fresh":True,"ts_avail":snap.at.isoformat(),"ts_event":snap.at.isoformat(),
@@ -156,7 +187,7 @@ def test_limited_notional_is_proportional():
 
 
 def test_owner_count_limit_survives_historical_slots():
-    from gym.services.portfolio_engine import HistoricalPortfolioLedger
+    from gym.services.trading.portfolio_engine import HistoricalPortfolioLedger
 
     ledger = HistoricalPortfolioLedger(D(1000), fee_rate=D(0))
     at = datetime(2026, 11, 28, tzinfo=UTC)
@@ -189,7 +220,7 @@ def test_preview_does_not_use_projected_cash():
 
 
 def test_paper_reservations_survive_restart_and_duplicate_fill(tmp_path):
-    from gym.services.paper_ticket_ledger import PaperTicketLedger
+    from gym.services.trading.paper_ticket_ledger import PaperTicketLedger
 
     symbol = "BTCUSDT"
     balances = AccountHoldings(D(100), {})
@@ -217,13 +248,46 @@ def test_paper_reservations_survive_restart_and_duplicate_fill(tmp_path):
     assert store.available() == AccountHoldings(D("79.8"), {symbol: D(2)})
 
 
+def test_paper_ticket_delta_checkpoint_reads_legacy_and_historical_receipts(tmp_path):
+    from gym.services.trading.paper_ticket_ledger import PaperTicketLedger
+
+    path = tmp_path / "paper.sqlite3"
+    opening = AccountHoldings(D(100), {})
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE paper_ticket_events "
+                   "(seq INTEGER PRIMARY KEY, key TEXT UNIQUE NOT NULL, request TEXT NOT NULL, state TEXT NOT NULL)")
+        initial = json.dumps({"cash": "100", "units": {}, "open": {}}, sort_keys=True)
+        db.execute("INSERT INTO paper_ticket_events VALUES (1,'initial',?,?)", (initial, initial))
+        legacy = json.dumps({"cash": "90", "units": {"BTCUSDT": "1"}, "open": {}}, sort_keys=True)
+        db.execute("INSERT INTO paper_ticket_events VALUES (2,'legacy','{}',?)", (legacy,))
+    store = PaperTicketLedger(path, opening)
+    snapshot = DecisionSnapshot(
+        datetime.now(UTC), store.available(), {}, {},
+        ExecutionConstraints(frozenset(), "USDT", D(0)),
+    )
+    plan = plan_rebalance(snapshot)
+    for index in range(100):
+        store.reserve(str(index), plan)
+    reopened = PaperTicketLedger(path, opening)
+    assert reopened.available() == AccountHoldings(D(90), {"BTCUSDT": D(1)})
+    assert reopened.reserve("0", plan) == json.loads(legacy)
+    with sqlite3.connect(path) as db:
+        assert db.execute("SELECT seq FROM paper_ticket_checkpoints ORDER BY seq").fetchall() == [(2,), (101,)]
+        assert db.execute("SELECT DISTINCT state FROM paper_ticket_events WHERE seq>=3").fetchall() == [
+            ('{"delta_version": 1}',),
+        ]
+        db.execute("UPDATE paper_ticket_checkpoints SET state='{}' WHERE seq=101")
+    with pytest.raises(ValueError, match="checkpoint digest mismatch"):
+        reopened.available()
+
+
 def test_reference_allocation_starts_from_closed_bars_in_both_adapters(monkeypatch):
     from datetime import timedelta
 
     from gym.domain.promoted_strategies import SlowCorePolicy
     from gym.domain.timeframe_panel import build_bar_points_from_rows
-    from gym.services import promoted_portfolio, shadow_portfolio_journal
-    from gym.services.portfolio_engine import HistoricalPortfolioLedger
+    from gym.services.trading import promoted_portfolio, shadow_portfolio_journal
+    from gym.services.trading.portfolio_engine import HistoricalPortfolioLedger
 
     cutoff = datetime(2026, 11, 28, tzinfo=UTC)
     symbol = "BTCUSDT"
@@ -272,6 +336,8 @@ def test_reference_allocation_starts_from_closed_bars_in_both_adapters(monkeypat
     assert shadow_weights == historical_targets[0]
     assert goal[symbol] > 0
     assert result["fills"] == 1
+    assert result["deflated_sharpe_ratio"] is None
+    assert result["multiplicity_status"] == "EXPLORATORY_UNQUALIFIED"
 
     receipt = dict(fresh=True, ts_event=cutoff.isoformat(), ts_avail=cutoff.isoformat(),
                    bid=str(mark - D(".01")), ask=str(mark), bid_qty="100", ask_qty="100")
@@ -297,7 +363,7 @@ def test_reference_allocation_starts_from_closed_bars_in_both_adapters(monkeypat
 
 
 def test_shadow_caps_decimal_metal_target_against_slot_depth():
-    from gym.services.shadow_portfolio_journal import cap_slot_metals
+    from gym.services.trading.shadow_portfolio_journal import cap_slot_metals
 
     symbol = "XAUTUSDT"
     ledger = SelfFinancingLedger(D(100))
@@ -314,7 +380,7 @@ def test_canonical_trading_modules_do_not_import_research():
     root = Path(__file__).resolve().parents[1] / "src/gym"
     services = root / "services"
     checked = [*sorted((services / "trading").glob("*.py")),
-               services / "promoted_portfolio.py", services / "shadow_portfolio_journal.py"]
+               *sorted((services / "forward").glob("*.py"))]
     for path in checked:
         tree = ast.parse(path.read_text(encoding="utf8"))
         for node in ast.walk(tree):

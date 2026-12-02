@@ -1,4 +1,4 @@
-"""Portfolio attribution/ES tail qualification, token/margin reconciliation, and WAL/interrupted-restore safety (F014-F022, C005-C016, O009, O011)."""
+"""Portfolio attribution/ES tail qualification, token/margin reconciliation, and WAL/interrupted-restore safety."""
 from __future__ import annotations
 
 import sqlite3
@@ -33,7 +33,6 @@ PHRASE = "correct horse battery staple"
 
 
 def test_portfolio_trade_stats_timeline_attribution_and_es_tail_qualification(tmp_path):
-    """F014, F015, F020, F022."""
     syms = ["BTCUSDT", "ETHUSDT"]
     rows = [top for s in syms for top in quote_history(n=120, turn=1, sym=s)]
     db = market_db(tmp_path, rows)
@@ -68,7 +67,7 @@ def test_portfolio_trade_stats_timeline_attribution_and_es_tail_qualification(tm
     finally:
         db.c.close()
 
-    # ES/CVaR tail observation qualification (F022).
+    # ES/CVaR tail observation qualification.
     rng = Random(7)
     short_sample = [rng.gauss(0.0, 0.02) for _ in range(50)]  # only 2 adverse tail observations at 5%
     es_short = qualify_es_tail(short_sample, alpha=0.05, min_tail_observations=10)
@@ -80,7 +79,6 @@ def test_portfolio_trade_stats_timeline_attribution_and_es_tail_qualification(tm
 
 
 def test_margin_1x_vs_spot_reconciliation_and_token_tradability_no_backfill():
-    """C005, C013, C014, C015, C016."""
     rec = reconcile_1x_margin_vs_spot(
         spot_net_quote=Decimal("50.00"),
         margin_net_quote=Decimal("47.85"),

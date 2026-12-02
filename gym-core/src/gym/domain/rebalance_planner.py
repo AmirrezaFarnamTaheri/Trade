@@ -5,9 +5,12 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
-from decimal import ROUND_DOWN, Decimal, localcontext
+from decimal import Decimal, localcontext
 from enum import StrEnum
 from types import MappingProxyType
+
+from .execution.feasibility import estimate_quote_limited_lots
+from .instruments.lot_math import quote_spend_multiplier
 
 ZERO = Decimal(0)
 ONE = Decimal(1)
@@ -242,22 +245,19 @@ def _intent(symbol, delta, snap, cash_available, budget):
     if not depth:
         return SkippedIntent(symbol, SkippedIntentReason.NO_DISPLAYED_SIZE)
     base_fee = buy and c.fee_mode == "received"
-    # Targets denote net held units. Cap, liquidity and daily budget apply to gross orders.
-    qty = min(depth, abs(delta) / (ONE - c.fee_rate if base_fee else ONE))
-    quote_multiplier = ONE + c.fee_rate if buy and not base_fee else ONE
-    if c.max_order_quote is not None:
-        qty = min(qty, c.max_order_quote / (px * quote_multiplier))
-    if budget is not None:
-        if not budget:
-            return SkippedIntent(symbol, SkippedIntentReason.DAILY_LIMIT)
-        qty = min(qty, budget / px)
-    if buy:
-        if cash_available <= 0:
-            return SkippedIntent(symbol, SkippedIntentReason.CASH_OR_RESERVE)
-        qty = min(qty, cash_available / (px * quote_multiplier))
-    unrounded = qty
-    qty = qty.quantize(ONE.scaleb(-rule.qty_decimals), rounding=ROUND_DOWN)
+    quote_multiplier = quote_spend_multiplier(c.fee_rate, buy=buy, fee_mode=c.fee_mode)
+    if budget is not None and not budget:
+        return SkippedIntent(symbol, SkippedIntentReason.DAILY_LIMIT)
+    if buy and cash_available <= 0:
+        return SkippedIntent(symbol, SkippedIntentReason.CASH_OR_RESERVE)
+    # Targets denote net held units. Route ceiling & lot flooring through canonical feasibility.
+    desired = abs(delta) / (ONE - c.fee_rate if base_fee else ONE)
+    qty, unrounded_frac = estimate_quote_limited_lots(
+        desired, px, depth, rule.qty_decimals, buy=buy, fee_rate=c.fee_rate, fee_mode=c.fee_mode,
+        order_cap=c.max_order_quote, cash=cash_available if buy and cash_available.is_finite() else None, turnover=budget,
+    )
     gross = qty * px
+    unrounded_notional = Decimal(unrounded_frac.numerator) * px / Decimal(unrounded_frac.denominator)
     if (
         not qty
         or qty < rule.min_qty
@@ -265,7 +265,7 @@ def _intent(symbol, delta, snap, cash_available, budget):
     ):
         reason = (
             SkippedIntentReason.LOT_ROUNDING_DEADLOCK
-            if unrounded * px >= max(c.min_trade_notional, rule.min_notional)
+            if unrounded_notional >= max(c.min_trade_notional, rule.min_notional)
             else SkippedIntentReason.BELOW_MINIMUM
         )
         return SkippedIntent(symbol, reason)

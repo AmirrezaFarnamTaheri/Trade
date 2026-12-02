@@ -1,0 +1,13 @@
+window,arm,fee,date,xaut,paxg,xaut_tradable,paxg_tradable
+earlier,dual,16,2022-09-29,0.0,0.26048288703525546,False,False
+earlier,dual,16,2022-10-17,0.0,0.3224206896080001,False,False
+earlier,dual,16,2022-10-20,0.0,0.2598990395820988,False,False
+earlier,dual,40,2022-09-29,0.0,0.2855366294849959,False,False
+earlier,dual,40,2022-10-17,0.0,0.3216746527130102,False,False
+earlier,dual,40,2022-10-20,0.0,0.2593019823032284,False,False
+earlier,impact,16,2022-09-29,0.0,0.26048288703525546,False,False
+earlier,impact,16,2022-10-17,0.0,0.3224206896080001,False,False
+earlier,impact,16,2022-10-20,0.0,0.2598990395820988,False,False
+earlier,impact,40,2022-09-29,0.0,0.2855366294849959,False,False
+earlier,impact,40,2022-10-17,0.0,0.3216746527130102,False,False
+earlier,impact,40,2022-10-20,0.0,0.2593019823032284,False,False

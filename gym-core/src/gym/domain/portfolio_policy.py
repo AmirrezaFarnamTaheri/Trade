@@ -15,7 +15,7 @@ from .covariance_models import (
 from .hrp import hierarchical_risk_parity
 from .market_models import decimal
 from .model import TEHRAN
-from .multi_asset_research import BASE_13_SYMBOLS
+from .strategies.forward_signals import BASE_13_SYMBOLS
 from .strategy_sleeves import compute_slow_sleeves
 from .timeframe_panel import BarPoint
 from .volatility import parkinson_ewma

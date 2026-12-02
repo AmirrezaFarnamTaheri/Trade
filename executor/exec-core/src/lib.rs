@@ -92,3 +92,7 @@ pub mod authority;
 
 /// C-series pure preflight vetoes; NEVER a funded authorization token.
 pub mod execution_admission;
+pub mod fencing;
+pub mod margin;
+pub mod spot_lifecycle;
+pub mod stop_modes;

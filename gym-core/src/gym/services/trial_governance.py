@@ -117,6 +117,8 @@ def build_release_bundle(
     independent_custody: bool,
     released_at: datetime | None = None,
     failure_reason: str | None = None,
+    multiplicity_receipt: dict | None = None,
+    prospective_evidence: dict | None = None,
 ) -> dict:
     """Create a canonical, digest-bound evaluation release bundle retaining negative/aborted outcomes (E008, E009)."""
     if verdict not in ("PASS", "FAIL", "INCOMPLETE", "ABORTED", "NOT_ESTABLISHED"):
@@ -145,6 +147,15 @@ def build_release_bundle(
         "released_at": iso(released_at or datetime.now(UTC)),
         "funded_authority": False,
     }
+    if multiplicity_receipt is not None:
+        assessment = {key: value for key, value in multiplicity_receipt.items() if key != "assessment_sha256"}
+        if (assessment.get("schema") != "multiplicity-assessment/1"
+                or assessment.get("total_trials") != family_attempts_total
+                or digest(assessment) != multiplicity_receipt.get("assessment_sha256")):
+            raise ValueError("release multiplicity must bind the complete assessed trial set")
+        body["multiplicity_assessment_sha256"] = multiplicity_receipt["assessment_sha256"]
+    if prospective_evidence is not None:
+        body["prospective_evidence"] = prospective_evidence
     return {**body, "bundle_sha256": digest(body)}
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from gym.domain.timeframe_panel import BarPoint
-from gym.services.experiments.champion_forward_journal import (
+from gym.services.forward.champion_forward_journal import (
     _resample_1min_to_1h,
     record_champion_ensemble_journal,
     score_champion_forward_journal,
@@ -95,7 +95,7 @@ def test_score_champion_forward_journal_handles_day_one_snapshot(tmp_path: Path)
     assert score["median_live_nobitex_spread_bps"] == 7.0
 
 def test_forward_depth_is_consumed_once_and_old_quotes_only_mark():
-    from gym.services.experiments.champion_forward_journal import (
+    from gym.services.forward.champion_forward_journal import (
         _rebalance_forward_event,
     )
 

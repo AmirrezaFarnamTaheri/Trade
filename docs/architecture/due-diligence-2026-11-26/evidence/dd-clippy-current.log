@@ -1,0 +1,4 @@
+    Checking rusqlite v0.43.0
+    Checking exec-store v0.2.0 (D:\GitHub\Trade\executor\exec-store)
+    Checking exec-svc v0.2.0 (D:\GitHub\Trade\executor\exec-svc)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.79s

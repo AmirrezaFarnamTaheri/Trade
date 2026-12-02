@@ -3,7 +3,7 @@ from datetime import timedelta
 
 import pytest
 
-from gym.domain.model import iso
+from gym.domain.model import InstrumentId, iso, parse_ts
 from gym.services.research_actions import research_action
 from gym.services.strategy_audit import audit_strategy
 from tests.support import START, market_db, quote_history
@@ -37,8 +37,8 @@ def test_future_reads_cannot_hide_behind_a_prefix_comparison(tmp_path, monkeypat
     from gym.services import strategy_audit as module
     original = module.run
 
-    def future_dependent(portal, rules, strategy, symbol, start, end, *args):
-        result = original(portal, rules, strategy, symbol, start, end, *args)
+    def future_dependent(portal, rules, strategy, symbol, start, end, *args, **kwargs):
+        result = original(portal, rules, strategy, symbol, start, end, *args, **kwargs)
         future = portal.tops(symbol, START + timedelta(minutes=35), START + timedelta(minutes=38))
         for decision in result["decisions"]:
             decision["features"] = "future-present" if future else "future-absent"
@@ -51,6 +51,52 @@ def test_future_reads_cannot_hide_behind_a_prefix_comparison(tmp_path, monkeypat
         assert result["status"] == "PREFIX_DIFFERENCE"
         assert all(row["status"] == "DIFFERENT" for row in result["prefix_checks"])
         assert all(row["differences"] for row in result["prefix_checks"])
+    finally:
+        db.c.close()
+
+
+def test_perturbation_modifies_future_inputs_and_preserves_causal_decisions(tmp_path):
+    db = market_db(tmp_path, quote_history(n=240))
+    try:
+        result = audit_strategy(db, {**request(), "future_perturbation_ms": 1500}, store="demo")
+        assert result["status"] == "CHECKED_PREFIXES_MATCH"
+        checks = result["future_observation_checks"]
+        assert len(checks) == len(result["prefix_checks"])
+        assert all(row["status"] == "MATCH" and row["modified_observations"] > 0 for row in checks)
+        assert all(row["future_data_digest"] != result["data_digest"] for row in checks)
+        variants = result["future_mode_checks"]
+        assert variants["PRICE_AND_AVAILABILITY"] == checks
+        assert set(variants) == {"PRICE", "AVAILABILITY", "PRICE_AND_AVAILABILITY",
+                                 "EVENT_CLOCK", "PUBLICATION_CLOCK", "RECEIPT_CLOCK"}
+        assert all(row["status"] == "MATCH" and row["modified_observations"] > 0
+                   for rows in variants.values() for row in rows)
+        assert len({rows[0]["modified_input_digest"] for rows in variants.values()}) == len(variants)
+        assert not db.c.in_transaction
+    finally:
+        db.c.close()
+
+
+def test_reported_old_event_cannot_bypass_decision_availability(tmp_path, monkeypatch):
+    from gym.services import strategy_audit as module
+
+    original = module.run
+
+    def leaking(portal, rules, strategy, symbol, start, end, *args, **kwargs):
+        result = original(portal, rules, strategy, symbol, start, end, *args, **kwargs)
+        quotes = portal.tops(symbol, start, end)
+        for decision in result["decisions"]:
+            at = parse_ts(decision["t"])
+            if any(top.ts_event is not None and top.ts_event <= at < top.ts_avail for top in quotes):
+                decision["features"] = "early-event-leak"
+        return result
+
+    monkeypatch.setattr(module, "run", leaking)
+    db = market_db(tmp_path, quote_history(n=240))
+    try:
+        result = audit_strategy(db, {**request(), "future_perturbation_ms": 1500}, store="demo")
+        assert result["status"] == "FUTURE_OBSERVATION_DIFFERENCE"
+        assert any(row["status"] == "DIFFERENT" for row in result["future_mode_checks"]["EVENT_CLOCK"])
+        assert all(row["status"] == "MATCH" for row in result["future_mode_checks"]["PRICE"])
     finally:
         db.c.close()
 
@@ -81,11 +127,27 @@ def test_no_decisions_are_unverified_not_a_pass(tmp_path):
         db.c.close()
 
 
+def test_same_state_warmup_comparison_includes_known_lot_rounded_fills(tmp_path):
+    db = market_db(tmp_path, quote_history(n=240, turn=1))
+    try:
+        db.upsert_instrument(InstrumentId.wallex("BTCUSDT"), {}, {
+            "stepSize": 4, "minQty": "0.0001", "minNotional": "1",
+        }, "synthetic", START - timedelta(days=1))
+        result = audit_strategy(db, request(), store="demo")
+        check, = result["warmup_action_checks"]
+        assert check["orders_after"] == request()["checkpoints"][-1]
+        assert check["same_opening_balances"]
+        assert check["status"] == "MATCH"
+        assert check["lot_rounded_fills_compared"] >= 1
+    finally:
+        db.c.close()
+
+
 def test_missing_feature_trace_cannot_certify_history_convergence(tmp_path, monkeypatch):
     from gym.services import strategy_audit as module
     original = module.run
-    def untraced(*args):
-        result = original(*args)
+    def untraced(*args, **kwargs):
+        result = original(*args, **kwargs)
         for row in result["decisions"]:
             row.pop("feature_values", None)
         return result

@@ -275,7 +275,9 @@ def backup_research(root: Path, destination: Path, *, passphrase: str, keep: int
 def _segment_inventory(market_db: Path) -> tuple[dict[str, str], list[str]]:
     db = sqlite3.connect(market_db.resolve().as_uri() + "?mode=ro", uri=True, timeout=30)
     try:
-        rows = db.execute("SELECT seg_id, sha256 FROM segments ORDER BY seg_id").fetchall()
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        path = "COALESCE(sealed_relpath,seg_id)" if version >= 8 else "seg_id"
+        rows = db.execute(f"SELECT {path}, sha256 FROM segments ORDER BY seg_id").fetchall()
     finally:
         db.close()
     return ({seg_id: sha for seg_id, sha in rows if sha is not None},

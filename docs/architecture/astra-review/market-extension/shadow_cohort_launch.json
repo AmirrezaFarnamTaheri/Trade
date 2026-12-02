@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-11-28T15:44:00.675181+00:00",
+  "windows_service": "STOPPED",
+  "task": {
+    "LastTaskResult": 0,
+    "NextRunTime": "/Date(1795888800000)/"
+  },
+  "enrollment": {
+    "cash": "1000",
+    "cohort_id": "efd9a7b07722edc71c772c5875a2affded5a8f00fdeb606e40ab52a87d9a90c2",
+    "engine": "REFERENCE_SPOT_V1",
+    "engine_digest": "399e29c227b2db1297e373c05c9a5240b5a0e59e7503f7bf856078f72bb8c399",
+    "event": "ENROLLMENT",
+    "executor_state": "DISARMED",
+    "fills": [],
+    "funded_authority_usdt": 0,
+    "nav": "1000",
+    "recorded_at": "2026-11-28T14:41:11.121207Z",
+    "slot_key": "2026-11-28T14:41:11.121207Z",
+    "units": {}
+  },
+  "score": {
+    "status": "CLEAN_SINGLE_COHORT",
+    "cohort_id": "efd9a7b07722edc71c772c5875a2affded5a8f00fdeb606e40ab52a87d9a90c2",
+    "slots": 0,
+    "fills": 0,
+    "nav": "1000",
+    "max_drawdown_pct": 0.0,
+    "return_pct": 0.0
+  }
+}

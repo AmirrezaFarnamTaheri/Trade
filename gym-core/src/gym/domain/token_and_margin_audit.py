@@ -1,4 +1,4 @@
-"""1x margin vs spot reconciliation and Wallex token tradability/proxy diagnostics (C005, C013-C016)."""
+"""1x margin vs spot reconciliation and Wallex token tradability/proxy diagnostics."""
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
@@ -17,7 +17,7 @@ def reconcile_1x_margin_vs_spot(
     margin_extension_fees: Decimal,
     trade_fee_diff: Decimal = Decimal(0),
 ) -> dict:
-    """Reconcile 1x margin long vs 1x spot on identical quotes, isolating financing & opening fee drag (C005)."""
+    """Reconcile 1x margin long vs 1x spot on identical quotes, isolating financing & opening fee drag."""
     expected_margin = spot_net_quote - margin_opening_fee - margin_extension_fees - trade_fee_diff
     residual = margin_net_quote - expected_margin
     return {
@@ -42,7 +42,7 @@ def evaluate_token_tradability(
     max_candle_stale_days: int = 3,
     max_quote_age_seconds: int = 300,
 ) -> dict:
-    """Evaluate authentic Wallex token tradability, premium vs proxy, and liquidation depth without backfilling (C013-C016)."""
+    """Evaluate authentic Wallex token tradability, premium vs proxy, and liquidation depth without backfilling."""
     at = (now or datetime.now(UTC)).astimezone(UTC)
     issues = []
     if latest_candle_day is None:

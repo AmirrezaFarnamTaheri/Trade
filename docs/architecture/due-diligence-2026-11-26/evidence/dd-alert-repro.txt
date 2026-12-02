@@ -1,0 +1,2 @@
+{"scenario":"disconnected_without_fatal","notifications":[]}
+{"scenario":"hidden_api_failure","notifications":[]}

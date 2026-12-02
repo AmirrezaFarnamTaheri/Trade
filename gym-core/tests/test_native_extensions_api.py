@@ -62,8 +62,10 @@ def test_all_native_extension_workflows_share_real_services_and_token_boundary(t
                                   "quote_currency": "USDT", "from": iso(START), "to": iso(START + timedelta(minutes=30)), "resolution": "1min"})
             assert breadth["groups"][0]["eligible_members"] == 1
             from tests.test_research_series import row
+            observed_at = iso(now_utc())
+            timing = {"measured_at": observed_at, "published_at": observed_at}
             await action("observe-import", {"observations": [row("value", "1000", unit="TMN", unit_epoch="old",
-                components=[{"label": "part", "value": "1000"}]), row("factor", "0.1", unit="TMN/TMN")]})
+                components=[{"label": "part", "value": "1000"}], **timing), row("factor", "0.1", unit="TMN/TMN", **timing)]})
             def reference(series, unit):
                 return {"source_id": "supplied", "series": series, "subject": "index", "kind": "MACRO", "unit": unit}
             converted = await action("unit-convert", {"value": reference("value", "TMN"), "factor": reference("factor", "TMN/TMN"),

@@ -1,4 +1,4 @@
-"""Market quality, clocks, raw-SQL provenance, fee/ratio parsers, and read-only diagnostics API (M002-M022, C008, U003-U019)."""
+"""Market quality, clocks, raw-SQL provenance, fee/ratio parsers, and read-only diagnostics API tests."""
 from __future__ import annotations
 
 import asyncio
@@ -6,6 +6,7 @@ import json
 from dataclasses import replace
 from datetime import timedelta
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 from aiohttp.test_utils import TestClient, TestServer
@@ -13,6 +14,7 @@ from aiohttp.test_utils import TestClient, TestServer
 from gym.adapters.store import MarketDB, SegmentWriter
 from gym.api.server import make_app
 from gym.domain.model import InstrumentId, TradeTick, now_utc
+from gym.services import market_quality
 from gym.services.collector import Collector
 from gym.services.market_quality import (
     as_of_rule_index,
@@ -27,7 +29,7 @@ from gym.services.rules import RuleService
 from tests.support import START, market_db, quote
 
 
-def test_ingestion_clocks_provenance_vintages_calendar_and_slo(tmp_path):
+def test_ingestion_clocks_provenance_vintages_calendar_and_slo(tmp_path, monkeypatch):
     """M002, M006, M008, M010, M011, M012, M019, M022, O021."""
     db = MarketDB(tmp_path / "market.db")
     try:
@@ -88,8 +90,13 @@ def test_ingestion_clocks_provenance_vintages_calendar_and_slo(tmp_path):
         today_entry = cal["calendar"][-1]
         assert today_entry["quotes"] == 1 and today_entry["trades"] == 2 and today_entry["completeness_status"] == "PARTIAL_GAPPED"
 
+        free_bytes = 12 * 1024**3
+        monkeypatch.setattr(market_quality.shutil, "disk_usage", lambda _: SimpleNamespace(free=free_bytes))
         slo = feed_slo_report(db, tmp_path, now=START + timedelta(seconds=30))
         assert slo["status"] == "WITHIN_SLO" and slo["breaches"] == []
+        free_bytes = 8 * 1024**3
+        low_disk = feed_slo_report(db, tmp_path, now=START + timedelta(seconds=30))
+        assert low_disk["status"] == "BREACH" and low_disk["breaches"] == ["STORAGE_RUNWAY_LOW"]
     finally:
         db.c.close()
 
@@ -146,7 +153,7 @@ def test_replay_window_cli_matches_both_depth_sides_and_refuses_corruption(tmp_p
 
 
 def test_structured_fee_and_public_margin_ratio_parsers():
-    """M009 & C008: parse Wallex /v2/structured-fee and /public/ratio/{market} cleanly."""
+    """Parse Wallex /v2/structured-fee and /public/ratio/{market} cleanly."""
     fee_v = parse_structured_fee(
         {"result": {"USDT": [{"level": 1, "maker_fee": "0.001", "taker_fee": "0.0013"}]}},
         fetched_at=START,
@@ -209,12 +216,18 @@ def test_catalog_and_rules_preserve_separate_receipt_timestamps_and_backup_chron
     """M007 & O013: catalog/rules keep independent receipt times; off-machine backup age stays UNKNOWN (never 0)."""
     import json
 
+    from gym.adapters.public_venue_metadata import (
+        MARKET_RULES,
+        public_venue_metadata_as_of,
+    )
     from gym.services import collector as collector_mod
     from gym.services.backup_status import receipt_chronology
 
     db = MarketDB(tmp_path / "market.db")
     seg = SegmentWriter(tmp_path / "raw", db)
-    times = iter([START, START + timedelta(seconds=7), START + timedelta(seconds=8)])
+    rules_seen = START + timedelta(seconds=7)
+    rules_known = START + timedelta(seconds=8)
+    times = iter([START, rules_seen, rules_known, START + timedelta(seconds=9)])
     monkeypatch.setattr(collector_mod, "now_utc", lambda: next(times))
     col = Collector(db, seg, ["BTCUSDT"])
 
@@ -227,8 +240,11 @@ def test_catalog_and_rules_preserve_separate_receipt_timestamps_and_backup_chron
     try:
         asyncio.run(col.load_catalog(object()))
         assert col.catalog_received_at == START
-        assert col.rules_received_at == START + timedelta(seconds=7)
+        assert col.rules_received_at == rules_seen
         assert col.catalog_received_at != col.rules_received_at
+        assert public_venue_metadata_as_of(db.c, "wallex", MARKET_RULES, known_at=rules_seen) is None
+        capture = public_venue_metadata_as_of(db.c, "wallex", MARKET_RULES, known_at=rules_known)
+        assert capture.received_at == rules_seen and capture.known_from == rules_known
 
         chron = receipt_chronology(tmp_path, now=START + timedelta(hours=2))
         assert chron["state"] == "NO_RECEIPTS"

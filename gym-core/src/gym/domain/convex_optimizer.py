@@ -3,8 +3,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
+from fractions import Fraction
 from math import isfinite
 
+from .execution.feasibility import estimate_quote_limited_lots
+from .instruments.lot_math import quote_spend_multiplier
 from .venue_contracts import InstrumentMaster
 
 
@@ -41,7 +44,7 @@ class OptimizationProblem:
 class OptimizationResult:
     weights: tuple[float, ...]
     iterations: int
-    kkt_residual: float
+    admm_splitting_residual: float
     converged: bool
 
 
@@ -314,23 +317,22 @@ def verify_post_solve_orders(
             plans.append(VerifiedOrderPlan(sym, "HOLD", Decimal(0), Decimal(0), None))
             continue
         side = "BUY" if delta_w > 0 else "SELL"
-        raw_notional = abs(delta_w) * equity_quote
-        raw_qty = inst.round_qty(raw_notional / px)
-        if side == "SELL":
-            max_depth = displayed_exit_depth_qty.get(sym, Decimal(0))
-            if max_depth <= 0:
-                plans.append(VerifiedOrderPlan(sym, "HOLD", Decimal(0), Decimal(0), "INSUFFICIENT_EXIT_DEPTH"))
-                continue
-            raw_qty = inst.round_qty(min(raw_qty, max_depth))
-        if side == "BUY":
-            max_affordable = inst.round_qty(remaining_cash / (px * (Decimal(1) + taker_fee_rate)))
-            raw_qty = min(raw_qty, max_affordable)
+        buy = side == "BUY"
+        depth = None if buy else displayed_exit_depth_qty.get(sym, Decimal(0))
+        if depth is not None and depth <= 0:
+            plans.append(VerifiedOrderPlan(sym, "HOLD", Decimal(0), Decimal(0), "INSUFFICIENT_EXIT_DEPTH"))
+            continue
+        raw_qty, _ = estimate_quote_limited_lots(
+            abs(Fraction(delta_w)) * Fraction(equity_quote) / Fraction(px), px, depth,
+            inst.qty_decimals, buy=buy, fee_rate=taker_fee_rate, fee_mode="quote",
+            cash=remaining_cash if buy else None,
+        )
         notional = raw_qty * px
-        if raw_qty < inst.min_qty or notional < inst.min_notional:
+        if not raw_qty or raw_qty < inst.min_qty or notional < inst.min_notional:
             plans.append(VerifiedOrderPlan(sym, "HOLD", Decimal(0), Decimal(0), "BELOW_MIN_LOT_OR_NOTIONAL"))
             continue
-        if side == "BUY":
-            remaining_cash -= notional * (Decimal(1) + taker_fee_rate)
+        if buy:
+            remaining_cash -= notional * quote_spend_multiplier(taker_fee_rate, buy=True, fee_mode="quote")
         plans.append(VerifiedOrderPlan(sym, side, raw_qty, notional, None))
     return plans
 

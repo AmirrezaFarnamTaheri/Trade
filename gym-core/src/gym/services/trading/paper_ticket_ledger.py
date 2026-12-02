@@ -3,11 +3,14 @@
 import json
 import sqlite3
 from contextlib import closing, contextmanager
+from copy import deepcopy
 from decimal import Decimal, localcontext
+from hashlib import sha256
 
 from ...domain.rebalance_planner import AccountHoldings
 
 ZERO = Decimal(0)
+_CHECKPOINT_INTERVAL = 100
 
 
 class PaperTicketLedger:
@@ -19,12 +22,16 @@ class PaperTicketLedger:
             db.execute("CREATE TABLE IF NOT EXISTS paper_ticket_events ("
                        "seq INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE, "
                        "request TEXT NOT NULL, state TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS paper_ticket_checkpoints ("
+                       "seq INTEGER PRIMARY KEY REFERENCES paper_ticket_events(seq), "
+                       "state TEXT NOT NULL, sha256 TEXT NOT NULL)")
             self._initialize(db, initial)
 
     @contextmanager
     def _transaction(self):
         with closing(sqlite3.connect(self.path)) as db, db, localcontext() as ctx:
             ctx.prec = 128
+            db.execute("PRAGMA foreign_keys=ON")
             db.execute("BEGIN IMMEDIATE")
             yield db
 
@@ -37,20 +44,30 @@ class PaperTicketLedger:
         existing, = db.execute("SELECT request FROM paper_ticket_events WHERE key='initial'").fetchone()
         if existing != request:
             raise ValueError("different initial paper balance")
+        if db.execute("SELECT 1 FROM paper_ticket_checkpoints LIMIT 1").fetchone() is None:
+            seq, payload = db.execute("SELECT seq,state FROM paper_ticket_events ORDER BY seq DESC LIMIT 1").fetchone()
+            if "delta_version" in json.loads(payload):
+                raise ValueError("paper ticket checkpoint is missing")
+            _save_checkpoint(db, seq, payload)
 
     def _apply(self, key, request, transition):
         encoded = _encode(request)
         with self._transaction() as db:
-            prior = db.execute("SELECT request,state FROM paper_ticket_events WHERE key=?", (key,)).fetchone()
+            prior = db.execute("SELECT seq,request,state FROM paper_ticket_events WHERE key=?", (key,)).fetchone()
             if prior:
-                if prior[0] != encoded:
+                seq, original, payload = prior
+                if original != encoded:
                     raise ValueError("operation ID already bound to different data")
-                return json.loads(prior[1])
-            state = _latest(db)
+                return _state_at(db, seq, payload)
+            before = _latest(db)
+            state = deepcopy(before)
             transition(state)
-            db.execute("INSERT INTO paper_ticket_events (key,request,state) VALUES (?,?,?)",
-                       (key, encoded, _encode(state)))
-            return json.loads(_encode(state))
+            state = json.loads(_encode(state))
+            cursor = db.execute("INSERT INTO paper_ticket_events (key,request,state) VALUES (?,?,?)",
+                                (key, encoded, _encode(_delta(before, state))))
+            if (cursor.lastrowid - 1) % _CHECKPOINT_INTERVAL == 0:
+                _save_checkpoint(db, cursor.lastrowid, _encode(state))
+            return state
 
     def available(self):
         with self._transaction() as db:
@@ -91,8 +108,66 @@ def _encode(value):
 
 
 def _latest(db):
-    payload, = db.execute("SELECT state FROM paper_ticket_events ORDER BY seq DESC LIMIT 1").fetchone()
-    return json.loads(payload)
+    seq, payload = db.execute("SELECT seq,state FROM paper_ticket_events ORDER BY seq DESC LIMIT 1").fetchone()
+    return _state_at(db, seq, payload)
+
+
+def _checkpoint_hash(seq, payload):
+    return sha256(f"{seq}\n{payload}".encode()).hexdigest()
+
+
+def _save_checkpoint(db, seq, payload):
+    db.execute("INSERT INTO paper_ticket_checkpoints (seq,state,sha256) VALUES (?,?,?)",
+               (seq, payload, _checkpoint_hash(seq, payload)))
+
+
+def _delta(before, after):
+    delta = {"delta_version": 1}
+    if before["cash"] != after["cash"]:
+        delta["cash"] = after["cash"]
+    for key in ("units", "open"):
+        changed = {k: v for k, v in after[key].items() if k not in before[key] or before[key][k] != v}
+        changed.update(dict.fromkeys(before[key].keys() - after[key].keys()))
+        if changed:
+            delta[key] = changed
+    return delta
+
+
+def _state_at(db, seq, payload):
+    event = json.loads(payload)
+    if "delta_version" not in event:
+        return event
+    checkpoint = db.execute(
+        "SELECT seq,state,sha256 FROM paper_ticket_checkpoints WHERE seq<=? ORDER BY seq DESC LIMIT 1",
+        (seq,),
+    ).fetchone()
+    if checkpoint is None:
+        raise ValueError("paper ticket checkpoint is missing")
+    through, body, digest = checkpoint
+    if _checkpoint_hash(through, body) != digest:
+        raise ValueError("paper ticket checkpoint digest mismatch")
+    if seq - through >= _CHECKPOINT_INTERVAL:
+        raise ValueError("paper ticket checkpoint interval exceeded")
+    state = json.loads(body)
+    events = db.execute("SELECT seq,state FROM paper_ticket_events WHERE seq>? AND seq<=? ORDER BY seq", (through, seq))
+    for index, (event_seq, event_body) in enumerate(events, through + 1):
+        if index != event_seq:
+            raise ValueError("paper ticket delta sequence has a gap")
+        _apply_delta(state, json.loads(event_body))
+    return state
+
+
+def _apply_delta(state, event):
+    if event.get("delta_version") != 1 or event.keys() - {"delta_version", "cash", "units", "open"}:
+        raise ValueError("invalid paper ticket delta")
+    if "cash" in event:
+        state["cash"] = event["cash"]
+    for key in ("units", "open"):
+        for name, value in event.get(key, {}).items():
+            if value is None:
+                del state[key][name]
+            else:
+                state[key][name] = value
 
 
 def _available(state):

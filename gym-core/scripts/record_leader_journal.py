@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from gym.services.experiments.leader_forward_journal import record_s1_s5_leader_journal
+from gym.services.forward.leader_forward_journal import record_s1_s5_leader_journal
 
 
 def main() -> int:

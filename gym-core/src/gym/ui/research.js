@@ -1,6 +1,6 @@
 /* Advanced research uses the same bounded service actions as gymctl research. */
 window.gymResearch = (() => {
-  let language;
+  let language, refreshQueue;
   const actions = {
     register: [T.en.rsRegisterHypothesis, T.fa.rsRegisterHypothesis, 'symbol, strategy, params'],
     'shadow-open': [T.en.rsOpenPaperShadow, T.fa.rsOpenPaperShadow, 'position_id, hypothesis_id, quote, gross_quantity, fee_rate'],
@@ -8,6 +8,7 @@ window.gymResearch = (() => {
     schedule: [T.en.rsScheduleHypothesis, T.fa.rsScheduleHypothesis, 'hypothesis_id, every_seconds, lookback_seconds, first_at, resolution, cash, fee_rate (optional: venue, valuation_symbol, max_fraction, max_participation, portfolio_symbols or watchlist_id, cash_by_currency, dynamic_routes, fx_rebalance, margin_positions)'],
     list: [T.en.rsResearchLedger, T.fa.rsResearchLedger, ''],
     review: [T.en.rsReviewSavedRuns, T.fa.rsReviewSavedRuns, 'run_ids'],
+    'reference-decision-audit': [T.en.rsReferenceAudit, T.fa.rsReferenceAudit, 'as_of (UTC), lookback_days (1–31), opening_liquidity_bps (0–10000, optional), opening_price_gap: {at, drop_bps} (optional)'],
     'claim-check': [T.en.rsCheckNumericClaims, T.fa.rsCheckNumericClaims, 'claims'],
     'outcome-add': [T.en.rsRecordRunOutcome, T.fa.rsRecordRunOutcome, 'Run ID'],
     outcomes: [T.en.rsAvailableOutcomeMemory, T.fa.rsAvailableOutcomeMemory, ''],
@@ -29,7 +30,8 @@ window.gymResearch = (() => {
     'experiment-list': [T.en.rsExperimentRegistry, T.fa.rsExperimentRegistry, ''],
     'experiment-status': [T.en.rsInspectSavedExperimentOrNote, T.fa.rsInspectSavedExperimentOrNote, 'Saved registry ID'],
   };
-  const idActions = new Set(['outcome-add', 'final-status', 'final-run', 'experiment-status', 'prospective-status', 'prospective-evaluate']);
+  const idActions = new Set(['outcome-add', 'final-status', 'final-run', 'experiment-status', 'prospective-status',
+    'prospective-evaluate', 'prospective-assess-multiplicity']);
   actions['premium-research'] = [T.en.rsAnalyzeTmnConversionPremium, T.fa.rsAnalyzeTmnConversionPremium, 'base, from, to, resolution, max_age_seconds, max_skew_seconds, fee_rate; descriptive, no executable arbitrage'];
   actions['combine-oos'] = [T.en.rsCombineMatchedHistoricalOosPaperCurves, T.fa.rsCombineMatchedHistoricalOosPaperCurves, 'run_ids (2..4 verified matched native prospective sessions), lookback (3..100), rebalance_cost_bps (or null); prior-only weights; no live allocation'];
   actions['strategy-retirement-screen'] = [T.en.rsAuditBaselineUnderperformanceBeforeReview, T.fa.rsAuditBaselineUnderperformanceBeforeReview, 'run_ids (3..100 verified matched live sessions), universe (same frozen markets); evidence-only, no catalog auto-hide'];
@@ -42,9 +44,10 @@ window.gymResearch = (() => {
   actions['credit-packages'] = [T.en.rsReadCreditPackages, T.fa.rsReadCreditPackages, 'null; reads the public package list and saves a receipt'];
   actions['credit-replay'] = [T.en.rsReplayCreditPackage, T.fa.rsReplayCreditPackage, 'packages_id (receipt), package_id, symbol (quoted in the package currency), from, to, exposure (0..1 of the account), fee_rate; paper-only'];
   actions['execution-choice-preview'] = [T.en.rsCompareHistoricalImmediateVsTwapCosts, T.fa.rsCompareHistoricalImmediateVsTwapCosts, 'symbol, from, to, side, quantity, slices (2..100), participation, fee_rate, available_quote, available_base, max_delay_seconds; optional dated cost_models. Retrospective only; not live execution advice.'];
-  actions['prospective-register'] = [T.en.rsFreezeFutureStrategyComparison, T.fa.rsFreezeFutureStrategyComparison, 'symbol, candidates: [{strategy, params}], selection_end, test_from, test_to, resolution, cash, fee_rate; window must be in future'];
+  actions['prospective-register'] = [T.en.rsFreezeFutureStrategyComparison, T.fa.rsFreezeFutureStrategyComparison, 'symbol, candidates: [{strategy, params}], selection_end, test_from, test_to, resolution, cash, fee_rate; optional trial_budget (candidate count to 64)'];
   actions['prospective-status'] = [T.en.rsInspectFrozenComparison, T.fa.rsInspectFrozenComparison, 'Saved 64-character registry ID'];
   actions['prospective-evaluate'] = [T.en.rsConsumeFutureComparisonOnce, T.fa.rsConsumeFutureComparisonOnce, 'Saved 64-character registry ID; failures are consumed'];
+  actions['prospective-assess-multiplicity'] = [T.en.rsAssessTrialMultiplicity, T.fa.rsAssessTrialMultiplicity, 'Saved 64-character registry ID with a preregistered trial budget and a completed matched comparison'];
   actions['market-products'] = [T.en.rsInspectObservedMarketProductsAndCredit, T.fa.rsInspectObservedMarketProductsAndCredit, 'margin_catalogue_id: null or saved public MARKETS receipt ID; stale terms cannot establish current availability'];
   actions['universe-manifest'] = [T.en.rsUniverseManifest, T.fa.rsUniverseManifest, 'as_of, lookback_seconds, optional venue and symbols or watchlist_id'];
   actions['watchlist-save'] = [T.en.rsWatchlistSave, T.fa.rsWatchlistSave, 'name, effective_from (ISO timestamp), symbols: [market]'];
@@ -103,13 +106,23 @@ window.gymResearch = (() => {
       // Keep replay cursors, exact drafts and in-flight receipt identities attached to their original controls.
       for (const id of ['research-workspace', 'research-workbench']) translateInterface($(id), language, next);
       language = next;
+      refreshQueue?.();
       return;
     }
     language = next;
     const fa = language === 'fa';
     workspace(api, esc, fa);
     $('research-workbench').innerHTML = `<h2>${fa ? T.fa.rsAdvancedResearchWorkbench : T.en.rsAdvancedResearchWorkbench}</h2><p class="field-help">${fa ? T.fa.rsLocalInputsAndPaperResultsNo : T.en.rsLocalInputsAndPaperResultsNo}</p><form id="research-action-form"><label for="research-action">${fa ? T.fa.rsWorkflow : T.en.rsWorkflow}</label><select id="research-action">${Object.entries(actions).map(([id, labels]) => `<option value="${id}">${esc(labels[fa ? 1 : 0])}</option>`).join('')}</select><label for="research-action-input">${fa ? T.fa.rsInputJsonOrSavedId : T.en.rsInputJsonOrSavedId}</label><textarea id="research-action-input" rows="5" dir="ltr" spellcheck="false" aria-describedby="research-action-fields"></textarea><p id="research-action-fields" class="field-help" dir="ltr"></p><button class="button" type="submit">${fa ? T.fa.rsRunWorkflow : T.en.rsRunWorkflow}</button></form><p id="research-action-status" role="status"></p><pre id="research-action-result" class="output" dir="ltr"></pre>`;
+    const queueActions = JSON.parse($('gym-config').textContent).researchQueueActions ?? [];
+    if (queueActions.length) {
+      const copy = key => T[language][key];
+      $('research-workbench').innerHTML += `<section id="research-queue" aria-labelledby="research-queue-title">
+        <h3 id="research-queue-title">${esc(copy('rsQueueTitle'))}</h3>
+        <button type="button" class="button" id="research-queue-refresh">${esc(copy('rsQueueRefresh'))}</button>
+        <p id="research-queue-status" role="status"></p><ul id="research-queue-list"></ul></section>`;
+    }
     $('research-action-input').className = 'input code';
+    const queue = queueActions.length ? mountQueue(api, esc, new Set(queueActions)) : null;
     const groups = [
       [T.en.rsSchedulesAndRecovery, T.fa.rsSchedulesAndRecovery, /^(schedule|job-|campaign-status$|list$)/],
       [T.en.rsExperimentsAndReplay, T.fa.rsExperimentsAndReplay, /^(register$|review$|experiment-|registry-|annotation-|replay)/],
@@ -141,6 +154,11 @@ window.gymResearch = (() => {
         const action = $('research-action').value;
         const input = $('research-action-input').value;
         const value = !actions[action][2] ? null : idActions.has(action) ? input.trim() : JSON.parse(input);
+        const pending = queue?.supports(action) ? await queue.submit(action, value) : null;
+        if (pending) {
+          $('research-action-status').textContent = queue.label(pending);
+          return;
+        }
         const result = await api('/api/research/action', { method: 'POST', body: JSON.stringify({ action, value }) }, 130000);
         $('research-action-result').textContent = JSON.stringify(result, null, 2);
         document.getElementById('experiment-scorecard')?.remove();
@@ -149,6 +167,173 @@ window.gymResearch = (() => {
       } catch { $('research-action-status').textContent = text(T.en.rsResultWasNotDeliveredTheOperation, T.fa.rsResultWasNotDeliveredTheOperation); }
       finally { actionBusy = false; submit.disabled = false; $('research-action').disabled = false; update(); }
     };
+  }
+
+  function mountQueue(api, esc, supported) {
+    const copy = key => T[language][key];
+    const prefix = '/api/research/jobs';
+    const labels = {
+      QUEUED: 'rsQueueQueued', RUNNING: 'rsQueueRunning', COMPLETED: 'rsQueueCompleted',
+      FAILED: 'rsQueueFailed', CANCELLED: 'rsQueueCancelled', INTERRUPTED: 'rsQueueInterrupted',
+    };
+    const label = job => copy(job.cancel_requested && job.state === 'RUNNING' ? 'rsQueueCancelRequested' : labels[job.state]);
+    let jobs;
+    const inspector = mountReferenceInspector(api, esc, copy);
+    async function refresh() {
+      jobs = (await api(prefix)).jobs;
+      render();
+    }
+    function render() {
+      if (!jobs) return;
+      $('research-queue-status').textContent = jobs.length ? '' : copy('rsQueueEmpty');
+      $('research-queue-list').innerHTML = jobs.map(job => {
+        const title = actions[job.action]?.[language === 'fa' ? 1 : 0] ?? job.action;
+        const active = (job.state === 'QUEUED' || job.state === 'RUNNING') && !job.cancel_requested;
+        return `<li><span>${esc(title)} · ${esc(label(job))}</span> <bdi><code>${esc(job.id)}</code></bdi>
+          <button type="button" class="button" data-view-job="${esc(job.id)}">${esc(copy('rsQueueOpen'))}</button>
+          ${job.state === 'COMPLETED' && job.action === 'reference-decision-audit' ?
+            `<button type="button" class="button" data-reference-job="${esc(job.id)}">${esc(copy('rsDecisionInspector'))}</button>` : ''}
+          ${active ? `<button type="button" class="button" data-cancel-job="${esc(job.id)}">${esc(copy('rsQueueCancel'))}</button>` : ''}</li>`;
+      }).join('');
+    }
+    async function run(operation) {
+      try { await operation(); }
+      catch { $('research-queue-status').textContent = copy('rsQueueUnavailable'); }
+    }
+    $('research-queue-refresh').onclick = () => run(refresh);
+    refreshQueue = render;
+    $('research-queue-list').onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const {viewJob, cancelJob, referenceJob} = button.dataset;
+      const jobId = viewJob || cancelJob || referenceJob;
+      if (!jobId || !/^[a-f0-9]{32}$/.test(jobId)) return;
+      button.disabled = true;
+      void run(async () => {
+        if (referenceJob) { await inspector.open(jobId); return; }
+        const job = await api(`${prefix}/${jobId}`, cancelJob ? {method: 'DELETE'} : {});
+        $('research-action-result').textContent = JSON.stringify(job, null, 2);
+        if (job.state === 'COMPLETED' && job.action === 'experiment-scorecard') {
+          document.getElementById('experiment-scorecard')?.remove();
+          scorecard(job.outcome, esc, language === 'fa');
+        }
+        await refresh();
+        $('research-queue-status').textContent = label(job);
+        $('research-queue-refresh').focus();
+      }).finally(() => { if (button.isConnected) button.disabled = false; });
+    };
+    void run(refresh);
+    return {
+      label,
+      supports: action => supported.has(action),
+      async submit(action, value) {
+        const job = await api(prefix, {method: 'POST', headers: {'Idempotency-Key': crypto.randomUUID()},
+          body: JSON.stringify({action, value})});
+        $('research-action-result').textContent = JSON.stringify(job, null, 2);
+        void run(refresh);
+        return job;
+      },
+    };
+  }
+  function mountReferenceInspector(api, esc, copy) {
+    const host = document.createElement('section');
+    host.className = 'panel'; host.hidden = true;
+    host.setAttribute('aria-labelledby', 'reference-inspector-title');
+    host.innerHTML = `<h3 id="reference-inspector-title" tabindex="-1">${esc(copy('rsDecisionInspector'))}</h3>
+      <label for="reference-frame">${esc(copy('rsReferenceFrame'))}</label>
+      <select id="reference-frame" dir="ltr" disabled></select>
+      <button type="button" class="button" id="reference-account" disabled>${esc(copy('rsReferenceAccount'))}</button>
+      <p id="reference-inspector-status" role="status"></p><div id="reference-frame-body"></div>
+      <div id="reference-scenario-body"></div>
+      <pre id="reference-account-body" dir="ltr" class="output" hidden></pre>`;
+    $('research-queue').after(host);
+    const frames = $('reference-frame'), status = $('reference-inspector-status');
+    const detail = $('reference-frame-body'), account = $('reference-account'), accountBody = $('reference-account-body');
+    const scenarioBody = $('reference-scenario-body');
+    let base, view = 0, selection = 0;
+    async function showFrame() {
+      const current = ++selection;
+      const path = `${base}/frames/${frames.value}`;
+      detail.replaceChildren(); status.textContent = copy('rsWorking');
+      try {
+        const {frame} = await api(path);
+        if (current !== selection) return;
+        const h = key => esc(copy(key));
+        const evidence = value => esc(JSON.stringify(value, null, 2));
+        detail.innerHTML = `<p><time dir="ltr">${esc(frame.at)}</time> · <bdi><code>${esc(frame.frame_id)}</code></bdi></p>
+          <div class="table-wrap"><table class="data"><caption>${h('rsReferenceIntents')}</caption>
+          <thead><tr>${['rsReferenceMarket', 'rsReferenceSide', 'rsReferenceOutcome'].map(key => `<th scope="col">${h(key)}</th>`).join('')}</tr></thead>
+          <tbody>${frame.intents.map(intent => `<tr><th scope="row"><bdi>${esc(intent.symbol)}</bdi></th>
+            <td><bdi>${esc(intent.side)}</bdi></td><td><bdi>${esc(intent.status)}</bdi>
+            ${intent.executed_qty ? `<br><bdi>${esc(intent.executed_qty)} @ ${esc(intent.executed_price)}</bdi>` : ''}
+            ${intent.risk ? `<details><summary>${h('rsReferenceRisk')}</summary><pre class="output" dir="ltr">${evidence(intent.risk)}</pre></details>` : ''}
+            </td></tr>`).join('')}</tbody></table></div>
+          <details><summary>${h('rsReferenceEvidence')}</summary>
+            <pre class="output" dir="ltr">${evidence({decision_frame: frame.decision_frame, journal_head: frame.journal_head, pnl: frame.pnl_waterfall})}</pre>
+          </details>
+          <button type="button" class="button" id="reference-incident">${h('rsReferenceIncident')}</button>`;
+        const download = $('reference-incident');
+        download.onclick = async () => {
+          download.disabled = true;
+          try {
+            const {bundle} = await api(`${path}/incident`);
+            if (current !== selection) return;
+            if (bundle?.decision.frame_id !== frame.frame_id) throw new Error('incident frame mismatch');
+            const url = URL.createObjectURL(new Blob([JSON.stringify(bundle, null, 2)], {type: 'application/json'}));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `reference-incident-${frame.frame_id.slice(0, 12)}.json`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            status.textContent = copy('rsReferenceIncidentReady');
+          } catch { if (current === selection) status.textContent = copy('rsReferenceUnavailable'); }
+          finally { if (current === selection) download.disabled = false; }
+        };
+        status.textContent = frame.intents.length ? '' : copy('rsReferenceNoIntents');
+      } catch { if (current === selection) status.textContent = copy('rsReferenceUnavailable'); }
+    }
+    frames.onchange = () => { void showFrame(); };
+    function showScenario(scenario) {
+      const headings = ['rsReferenceFrame', 'rsBaselineCash', 'rsStressedCash', 'rsBaselineFills', 'rsStressedFills'];
+      scenarioBody.innerHTML = `<details open><summary>${esc(copy('rsReferenceScenario'))}</summary>
+        <p>${esc(copy('rsReferenceOpeningLiquidity'))} <bdi>${esc(scenario.opening_liquidity_bps / 100)}%</bdi></p>
+        ${scenario.opening_price_gap ? `<p>${esc(copy('rsReferencePriceGap'))} <bdi>${esc(scenario.opening_price_gap.drop_bps / 100)}%</bdi>
+          <time dir="ltr">${esc(scenario.opening_price_gap.at)}</time></p>` : ''}
+        <dl><dt>${esc(copy('rsBaselineNav'))}</dt><dd><bdi>${esc(scenario.baseline.metrics.ending_nav)}</bdi></dd>
+          <dt>${esc(copy('rsStressedNav'))}</dt><dd><bdi>${esc(scenario.stressed.metrics.ending_nav)}</bdi></dd></dl>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="${esc(copy('rsReferenceScenario'))}">
+        <table class="data"><thead><tr>${headings.map(key => `<th scope="col">${esc(copy(key))}</th>`).join('')}</tr></thead>
+        <tbody>${scenario.decisions.map(day => `<tr><th scope="row"><time dir="ltr">${esc(day.at)}</time></th>
+          <td><bdi>${esc(day.baseline_cash_usdt)}</bdi></td><td><bdi>${esc(day.stressed_cash_usdt)}</bdi></td>
+          <td>${esc(day.baseline_fills)}</td><td>${esc(day.stressed_fills)}</td></tr>`).join('')}</tbody></table></div></details>`;
+    }
+    account.onclick = async () => {
+      const current = view;
+      account.disabled = true;
+      try {
+        const result = await api(`${base}/account`);
+        if (current !== view) return;
+        accountBody.hidden = false; accountBody.textContent = JSON.stringify(result.account, null, 2);
+      } catch { if (current === view) status.textContent = copy('rsReferenceUnavailable'); }
+      finally { if (current === view) account.disabled = false; }
+    };
+    return {async open(jobId) {
+      const current = ++view;
+      selection += 1; base = `/api/desk/reference/${jobId}`; host.hidden = false;
+      frames.replaceChildren(); frames.disabled = true; account.disabled = true; accountBody.hidden = true;
+      scenarioBody.replaceChildren();
+      detail.replaceChildren(); status.textContent = copy('rsWorking'); $('reference-inspector-title').focus();
+      try {
+        const summary = await api(base);
+        if (current !== view) return;
+        account.disabled = !summary.ledger_head;
+        if (summary.scenario) showScenario(summary.scenario);
+        for (const frame of summary.frames ?? []) frames.add(new Option(`${frame.at} · ${frame.intent_count}`, frame.frame_id));
+        frames.disabled = !frames.length;
+        if (frames.disabled) status.textContent = copy('rsReferenceUnavailable');
+        else await showFrame();
+      } catch { if (current === view) status.textContent = copy('rsReferenceUnavailable'); }
+    }};
   }
   function scorecard(report, esc, fa) {
     const text = (en, persian) => language === 'fa' ? persian : en;
@@ -249,6 +434,7 @@ window.gymResearch = (() => {
             <label>${text(T.en.rsCandidateCParameters, T.fa.rsCandidateCParameters)}<textarea id="prospective-params-third" rows="2" dir="ltr" spellcheck="false" placeholder="{}"></textarea></label>
             <label>${text(T.en.rsCandidateDParameters, T.fa.rsCandidateDParameters)}<textarea id="prospective-params-fourth" rows="2" dir="ltr" spellcheck="false" placeholder="{}"></textarea></label>
           </details>
+          <label>${text(T.en.rsOptionalTrialBudget, T.fa.rsOptionalTrialBudget)}<input id="prospective-trial-budget" type="number" min="2" max="64" step="1" dir="ltr"></label>
           <button class="button" type="submit">${text(T.en.rsFreezeFuturePaperComparison, T.fa.rsFreezeFuturePaperComparison)}</button>
         </form>
         <form id="prospective-evaluate-form" class="ticket-fields">
@@ -437,6 +623,10 @@ window.gymResearch = (() => {
         }
         if (candidates.length < 2 || candidates.length > 4 || new Set(candidates.map(c => JSON.stringify(c))).size !== candidates.length)
           throw new Error(text(T.en.rsSelectTwoToFourDistinctCandidate, T.fa.rsSelectTwoToFourDistinctCandidate));
+        const budgetInput = $('prospective-trial-budget').value;
+        const trialBudget = budgetInput ? Number(budgetInput) : null;
+        if (trialBudget !== null && (!Number.isInteger(trialBudget) || trialBudget < candidates.length || trialBudget > 64))
+          throw new Error(text(T.en.rsTrialBudgetTooSmall, T.fa.rsTrialBudgetTooSmall));
         const symbol = $('prospective-symbol').value.trim();
         if (!/^[A-Z0-9]{2,24}$/.test(symbol)) throw new Error(text(T.en.rsEnterAValidUppercaseMarketSymbol, T.fa.rsEnterAValidUppercaseMarketSymbol));
         const hypothesis = $('prospective-hypothesis').value.trim();
@@ -445,6 +635,7 @@ window.gymResearch = (() => {
           throw new Error(text(T.en.rsStudyIntentValidation, T.fa.rsStudyIntentValidation));
         prospectiveCall(event.target.querySelector('button'), 'prospective-register',
           {symbol, candidates, selection_end, test_from, test_to, resolution, cash, fee_rate,
+           ...(trialBudget === null ? {} : {trial_budget: trialBudget}),
            study_intent: {hypothesis, benchmark: 'HOLD_QUOTE_CASH', minimum_net_uplift_bps: uplift}});
       } catch (error) { prospectiveError(error.message || text(T.en.rsInvalidRegistration, T.fa.rsInvalidRegistration)); }
     };

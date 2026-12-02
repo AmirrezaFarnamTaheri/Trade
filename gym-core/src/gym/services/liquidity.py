@@ -7,8 +7,9 @@ from ..domain.model import book_top, iso
 from ..domain.strategy import digest
 
 
-def liquidity_snapshot(sides, now, limits):
-    top = book_top("", sides["bid"], sides["ask"], now, limits)
+def liquidity_snapshot(sides, now, limits, *, top=None):
+    if top is None:
+        top = book_top("", sides["bid"], sides["ask"], now, limits)
     report = {"status": "UNAVAILABLE", "bands": [],
               "scope": "OBSERVED_LEVELS_ONLY", "flags": sorted(top.flags),
               "side_times": {name: iso(side.ts) if side else None for name, side in sides.items()},

@@ -66,6 +66,75 @@ def _timestamp(value: object) -> str | int:
     raise InvalidOrderEvidence("invalid fill timestamp")
 
 
+def _parse_fill_coefficients(fill: dict) -> dict:
+    """Validate optional maker/taker fee attribution fields on a single fill."""
+    coefficients = ("feeCoefficient", "makerFeeCoefficient", "takerFeeCoefficient")
+    observed = [field in fill for field in coefficients]
+    if not any(observed):
+        return {}
+    if not all(observed) or type(fill.get("isBuyer")) is not bool:
+        raise InvalidOrderEvidence("incomplete fill maker/taker coefficients")
+    values = [_decimal(fill[key], label=key) for key in coefficients]
+    if any(value >= 1 for value in values):
+        raise InvalidOrderEvidence("invalid fill fee coefficient")
+    applied, maker_rate, taker_rate = values
+    if applied == maker_rate == taker_rate:
+        role = "AMBIGUOUS_RATE_MATCH"
+    elif applied == maker_rate:
+        role = "MAKER_RATE_MATCH"
+    elif applied == taker_rate:
+        role = "TAKER_RATE_MATCH"
+    else:
+        raise InvalidOrderEvidence("reported fee rate disagrees with maker/taker coefficients")
+    return {
+        "fee_coefficient": _format(applied),
+        "maker_fee_coefficient": _format(maker_rate),
+        "taker_fee_coefficient": _format(taker_rate),
+        "maker_taker_attribution": role,
+        "is_buyer": fill["isBuyer"],
+    }
+
+
+def _parse_order_fills(
+    fills_raw: object, requested_qty: Decimal, executed_qty: Decimal
+) -> tuple[list[dict], str]:
+    """Parse bounded raw fills and return (sanitized fills, fill_coverage)."""
+    if fills_raw is None:
+        return [], "UNVERIFIED"
+    if not isinstance(fills_raw, list) or len(fills_raw) > 256:
+        raise InvalidOrderEvidence("unbounded fill list")
+    fills: list[dict] = []
+    total = Decimal(0)
+    for fill in fills_raw:
+        if not isinstance(fill, dict):
+            raise InvalidOrderEvidence("invalid fill object")
+        quantity = _decimal(fill.get("quantity"), label="fill quantity", zero=False)
+        price = _decimal(fill.get("price"), label="fill price", zero=False)
+        fee = _decimal(fill.get("fee"), label="fill fee")
+        fee_asset = fill.get("feeAsset")
+        if not isinstance(fee_asset, str) or not _ASSET.fullmatch(fee_asset):
+            raise InvalidOrderEvidence("invalid fee asset")
+        with localcontext() as exact:
+            exact.prec = 256  # Preserve all digits across up to 256 bounded fills.
+            total += quantity
+        if total > requested_qty:
+            raise InvalidOrderEvidence("total fills exceed order quantity")
+        measured = _parse_fill_coefficients(fill)
+        fills.append({
+            "quantity": _format(quantity), "price": _format(price),
+            "fee": _format(fee), "fee_asset": fee_asset,
+            "timestamp": _timestamp(fill.get("timestamp")),
+            **measured,
+        })
+    if fills:
+        if total != executed_qty:
+            raise InvalidOrderEvidence("inconsistent executed quantity and fills")
+        return fills, "REPORTED_QUANTITY_MATCHES"
+    # Empty filled list for positive execution cannot demonstrate
+    # fee postings or establish which asset incurred the fee.
+    return fills, "UNVERIFIED"
+
+
 def parse_manual_order_evidence(payload: object, requested_id: str) -> dict:
     """Return sanitized, identity-bound order/fill evidence only.
 
@@ -92,66 +161,7 @@ def parse_manual_order_evidence(payload: object, requested_id: str) -> dict:
     executed_qty = _decimal(order.get("executedQty"), label="executed quantity")
     if executed_qty > requested_qty:
         raise InvalidOrderEvidence("executed quantity exceeds request")
-
-    fills_raw = order.get("fills")
-    fills: list[dict] = []
-    fill_coverage = "UNVERIFIED"
-    if fills_raw is not None:
-        if not isinstance(fills_raw, list) or len(fills_raw) > 256:
-            raise InvalidOrderEvidence("unbounded fill list")
-        total = Decimal(0)
-        for fill in fills_raw:
-            if not isinstance(fill, dict):
-                raise InvalidOrderEvidence("invalid fill object")
-            quantity = _decimal(fill.get("quantity"), label="fill quantity", zero=False)
-            price = _decimal(fill.get("price"), label="fill price", zero=False)
-            fee = _decimal(fill.get("fee"), label="fill fee")
-            fee_asset = fill.get("feeAsset")
-            if not isinstance(fee_asset, str) or not _ASSET.fullmatch(fee_asset):
-                raise InvalidOrderEvidence("invalid fee asset")
-            with localcontext() as exact:
-                exact.prec = 256  # Preserve all digits across up to 256 bounded fills.
-                total += quantity
-            if total > requested_qty:
-                raise InvalidOrderEvidence("total fills exceed order quantity")
-            coefficients = ("feeCoefficient", "makerFeeCoefficient", "takerFeeCoefficient")
-            observed = [field in fill for field in coefficients]
-            measured = {}
-            if any(observed):
-                if not all(observed) or type(fill.get("isBuyer")) is not bool:
-                    raise InvalidOrderEvidence("incomplete fill maker/taker coefficients")
-                values = [_decimal(fill[key], label=key) for key in coefficients]
-                if any(value >= 1 for value in values):
-                    raise InvalidOrderEvidence("invalid fill fee coefficient")
-                applied, maker_rate, taker_rate = values
-                if applied == maker_rate == taker_rate:
-                    role = "AMBIGUOUS_RATE_MATCH"
-                elif applied == maker_rate:
-                    role = "MAKER_RATE_MATCH"
-                elif applied == taker_rate:
-                    role = "TAKER_RATE_MATCH"
-                else:
-                    raise InvalidOrderEvidence("reported fee rate disagrees with maker/taker coefficients")
-                measured = {"fee_coefficient": _format(applied),
-                            "maker_fee_coefficient": _format(maker_rate),
-                            "taker_fee_coefficient": _format(taker_rate),
-                            "maker_taker_attribution": role,
-                            "is_buyer": fill["isBuyer"]}
-            fills.append({
-                "quantity": _format(quantity), "price": _format(price),
-                "fee": _format(fee), "fee_asset": fee_asset,
-                "timestamp": _timestamp(fill.get("timestamp")),
-                **measured,
-            })
-        if fills:
-            if total != executed_qty:
-                raise InvalidOrderEvidence("inconsistent executed quantity and fills")
-            fill_coverage = "REPORTED_QUANTITY_MATCHES"
-        elif executed_qty > 0:
-            # Empty filled list for positive execution cannot demonstrate
-            # fee postings or establish which asset incurred the fee.
-            fill_coverage = "UNVERIFIED"
-
+    fills, fill_coverage = _parse_order_fills(order.get("fills"), requested_qty, executed_qty)
     return {
         "client_id": requested_id, "raw_status": status, "symbol": symbol,
         "side": side, "requested_qty": _format(requested_qty),

@@ -6,8 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from gym.services.experiments.champion_v2_journal import record_champion_v2_journal
-from gym.services.experiments.champion_v2_verification import _merge_twin_schedules
+from gym.services.forward.champion_v2_journal import (
+    _merge_twin_schedules,
+    record_champion_v2_journal,
+)
 
 
 def test_merge_twin_schedules_averages_0h_and_1h_phases_cleanly() -> None:

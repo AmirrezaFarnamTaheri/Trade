@@ -1,0 +1,11 @@
+{
+  "start": "2025-04-01",
+  "end": "2026-11-24",
+  "sha256": "76c1cbb4dcfaf9d14e7dae682999e99bbb636e8e5ab429e17f11cf3608673b02",
+  "rows": 89225,
+  "fetched_after_next_day": 89103,
+  "zero_volume": 27291,
+  "invalid": 2,
+  "listed": 234,
+  "with_valid_bars": 186
+}

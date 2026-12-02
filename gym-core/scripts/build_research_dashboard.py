@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from gym.services.experiments.research_dashboard import generate_research_dashboard
+from gym.services.forward.research_dashboard import generate_research_dashboard
 
 
 def main() -> int:
