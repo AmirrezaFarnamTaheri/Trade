@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import sys
+from contextlib import closing
 from datetime import UTC
 from pathlib import Path
 
@@ -199,7 +200,23 @@ def doctor_cmd(args) -> int:
     return 1 if report["status"] == "FAIL" else 0
 
 
+def _checkpoint_wal(path: Path) -> int:
+    wal = path.with_name(path.name + "-wal")
+    before = wal.stat().st_size if wal.exists() else 0
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True, timeout=0)) as conn:
+        busy, frames, copied = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+    after = wal.stat().st_size if wal.exists() else 0
+    print(json.dumps({"state": "BUSY" if busy else "COMPLETE", "wal_bytes_before": before,
+                      "wal_bytes_after": after, "frames": frames, "checkpointed_frames": copied}))
+    return 2 if busy else 0
+
+
 def compact_cmd(args) -> int:
+    if getattr(args, "wal_only", False):
+        if args.vacuum:
+            raise ValueError("--wal-only cannot be combined with --vacuum")
+        return _checkpoint_wal(store_root(args) / "market.db")
+
     from ..adapters.store import compact_quotes
 
     db = open_db(args)

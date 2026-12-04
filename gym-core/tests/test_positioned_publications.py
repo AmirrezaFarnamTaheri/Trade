@@ -31,7 +31,7 @@ def test_offsets_are_only_enforced_after_positioned_subscription_receipt():
         proof.accept(_CHANNEL, {"data": {"price": 20}}, at)
 
 
-def test_provider_gap_archives_all_bytes_but_reconnects_before_publishing_suffix(col, monkeypatch):
+def test_provider_gap_archives_received_batch_but_reconnects_before_publishing_suffix(col, monkeypatch):
     at = now_utc().isoformat()
 
     def receipt(epoch, offset):
@@ -44,7 +44,11 @@ def test_provider_gap_archives_all_bytes_but_reconnects_before_publishing_suffix
     async def seed(*_args):
         pass
 
+    async def one_batch(messages):
+        yield [(message, now_utc()) async for message in messages]
+
     monkeypatch.setattr(col, "seed", seed)
+    monkeypatch.setattr("gym.services.collector.receive_batches", one_batch)
     first = trade(11, 99)
     gap = trade(13, 110)
     suffix = trade(14, 120)

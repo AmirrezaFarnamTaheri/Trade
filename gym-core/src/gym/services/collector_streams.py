@@ -171,7 +171,11 @@ class _CollectorStreamsMixin:
     def _checkpoint_market_wal(self):
         uri = self.db_path.resolve().as_uri() + "?mode=rw"
         with closing(sqlite3.connect(uri, uri=True, isolation_level=None, timeout=0)) as db:
-            db.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchone()
+            busy, frames, checkpointed = db.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchone()
+        self.status["market_wal_checkpoint"] = {
+            "busy": bool(busy), "frames": frames, "checkpointed_frames": checkpointed,
+            "at": iso(_c().now_utc()),
+        }
 
     async def _publication_loop(self):
         last_daily, last_quality, background = None, 0.0, set()

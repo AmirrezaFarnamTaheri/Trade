@@ -7,6 +7,7 @@ from typing import Any
 
 from ...domain.bars import qualified
 from ...domain.model import book_top, iso, now_utc
+from ...domain.portfolio.meta_allocator import AllocationParadigm
 from ...domain.strategy import digest
 from ..governance.qualification import FAMILY_NULL_BENCHMARKS, QualificationRecord
 
@@ -67,6 +68,36 @@ SPECIALIST_DESK_REGISTRY: tuple[dict[str, str], ...] = (
         "controller": "DefensiveMacroController",
     },
 )
+
+
+ALLOCATOR_IMPLEMENTATIONS: tuple[dict[str, str], ...] = (
+    {
+        "paradigm": AllocationParadigm.STATIC_EQUAL.value,
+        "implementation": "STATIC_EQUAL_WEIGHT",
+        "model_fidelity": "EXACT",
+        "note": "Equal weights over active engines; no covariance estimate is used.",
+    },
+    {
+        "paradigm": AllocationParadigm.EQUAL_RISK_CONTRIBUTION.value,
+        "implementation": "ITERATIVE_ERC_ON_SHRUNK_COVARIANCE",
+        "model_fidelity": "APPROXIMATE",
+        "note": "Iterative ERC on a shrunk covariance built from positionally aligned prefixes.",
+    },
+    {
+        "paradigm": AllocationParadigm.BLACK_LITTERMAN_UNCERTAINTY.value,
+        "implementation": "HEURISTIC_CONFIDENCE_TILT",
+        "model_fidelity": "HEURISTIC",
+        "note": "ERC plus a 0.05-scaled confidence tilt; not a Black-Litterman posterior.",
+    },
+    {
+        "paradigm": AllocationParadigm.OPPORTUNITY_CONDITIONED.value,
+        "implementation": "DECAYED_COMBINER_OPPORTUNITY_TILT",
+        "model_fidelity": "HEURISTIC",
+        "note": "Decayed shrinkage combiner weights scaled by the opportunity score.",
+    },
+)
+
+UNIMPLEMENTED_ALLOCATOR_LABELS: tuple[str, ...] = ("MVO_SHRINKAGE", "HRP", "HERC", "NCO", "EQUAL_RISK")
 
 
 def _scrub_value(key: str | None, value: Any) -> Any:
@@ -150,7 +181,15 @@ def build_strategies_projection() -> dict[str, Any]:
         "schema": "desk-strategies/1",
         "funded_authority": False,
         "specialists": rows,
-        "meta_allocator_paradigms": ["MVO_SHRINKAGE", "HRP", "HERC", "NCO", "EQUAL_RISK"],
+        "meta_allocator_paradigms": [impl["paradigm"] for impl in ALLOCATOR_IMPLEMENTATIONS],
+        "meta_allocator_implementations": list(ALLOCATOR_IMPLEMENTATIONS),
+        "covariance_alignment": {
+            "method": "POSITIONAL_PREFIX",
+            "requires": "a common dated net-return calendar before a risk-weighted allocation",
+            "fallback": "DIAGONAL_PRIOR below two observations",
+            "caveat": "Streams carry no timestamps; this is not a dated covariance estimate.",
+        },
+        "unimplemented_allocator_labels": list(UNIMPLEMENTED_ALLOCATOR_LABELS),
     }
 
 
@@ -252,6 +291,12 @@ def run_counterfactual_twins(request: dict[str, Any]) -> dict[str, Any]:
         "schema": "desk-counterfactual-twins/1",
         "funded_authority": False,
         "read_only": True,
+        "method": "ARITHMETIC_SCENARIO",
+        "assumptions": [
+            "Inputs are supplied edges and cost assumptions, not observed fills or receipts.",
+            "Queue position, venue routing, settlement and ledger effects are not modelled.",
+            "A journal-based result requires the account twin, not this calculator.",
+        ],
         "baseline_net_bps": round(baseline_net, 4),
         "stressed_net_bps": round(stressed_net, 4),
         "stress_inputs": {
@@ -264,4 +309,72 @@ def run_counterfactual_twins(request: dict[str, Any]) -> dict[str, Any]:
             "venue_outage": bool(stress.get("venue_outage")),
         },
         "twins_net_bps": twins,
+    }
+
+
+def build_live_operations_projection(
+    *,
+    generation: dict[str, Any] | None,
+    statement: dict[str, Any] | None,
+    facts_obtained_at: str,
+) -> dict[str, Any]:
+    """C5: one immutable market generation plus a declared statement version, every field labelled.
+
+    ``observed`` is something a receipt attests, ``provisional`` is valued from an aging mark,
+    ``missing`` is unknown. A response never mixes two generations.
+    """
+    if generation is None:
+        return {
+            "schema": "desk-live-operations/1",
+            "funded_authority": False,
+            "facts_obtained_at": facts_obtained_at,
+            "state": "NO_MARKET_GENERATION",
+            "markets": [],
+            "statement": None,
+            "reason": "no published market generation; the desk does not invent a market",
+        }
+
+    markets = []
+    for symbol, row in sorted((generation.get("books") or {}).items()):
+        qualified = bool(row.get("qualified"))
+        markets.append({
+            "symbol": symbol,
+            "bid": row.get("bid"),
+            "ask": row.get("ask"),
+            "owner": generation.get("owner"),
+            "source": generation.get("source"),
+            "published_at": generation.get("as_of"),
+            "observation": "observed" if qualified else "missing",
+            "reason": None if qualified else row.get("reason", "NOT_QUALIFIED"),
+        })
+
+    if statement is None:
+        statement_block: dict[str, Any] = {
+            "state": "MISSING",
+            "reason": "no reconciled statement for this generation",
+        }
+    else:
+        statement_block = {
+            "state": "PROVISIONAL" if statement.get("nav_state") != "COMPLETE" else "OBSERVED",
+            "nav_marked": statement.get("nav_marked"),
+            "nav_liquidation": statement.get("nav_liquidation"),
+            "liquidation_state": statement.get("liquidation_state"),
+            "unpriced_assets": statement.get("unpriced_assets", []),
+            "stale_assets": statement.get("stale_assets", []),
+            "reconciliation_state": statement.get("reconciliation_state"),
+            "drawdown_state": statement.get("drawdown_state"),
+            "posted_fees_quote": statement.get("posted_fees_quote"),
+            "as_of": statement.get("as_of"),
+        }
+
+    return {
+        "schema": "desk-live-operations/1",
+        "funded_authority": False,
+        "facts_obtained_at": facts_obtained_at,
+        "state": "LIVE",
+        "generation_owner": generation.get("owner"),
+        "generation_published_at": generation.get("as_of"),
+        "markets": markets,
+        "statement": statement_block,
+        "missing_market_count": sum(1 for market in markets if market["observation"] == "missing"),
     }

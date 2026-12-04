@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections import defaultdict
-from dataclasses import dataclass
-from datetime import datetime, timedelta
+from dataclasses import dataclass, field
+from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 
@@ -89,12 +90,54 @@ class TreasuryBufferPolicy:
 @dataclass(frozen=True, slots=True)
 class TreasurySnapshot:
     as_of: datetime
-    spendable_after_buffers: dict[tuple[str, str, str], int]
-    restricted_by_status: dict[tuple[str, str, str], int]
+    spendable_after_buffers: dict[tuple[str, str, str, str], int]
+    restricted_by_status: dict[tuple[str, str, str, str], int]
     issuer_utilization: dict[str, Decimal]
     breached_issuers: tuple[str, ...]
     shortfall_requests: tuple[CapitalBudgetRequest, ...]
     suggested_transfers: tuple[TransferIntent, ...]
+    valuation_state: str = "COMPLETE"
+    unpriced_exposure: dict[str, int] = field(default_factory=dict)
+    issuers_with_unknown_coverage: tuple[str, ...] = ()
+    planned_source_debits: dict[tuple[str, str, str], int] = field(default_factory=dict)
+    unmet_needs: dict[tuple[str, str, str], int] = field(default_factory=dict)
+    local_close_allowed: dict[tuple[str, str, str], bool] = field(default_factory=dict)
+
+
+_LOCALLY_REDUCIBLE = frozenset({VenueOperationalStatus.ACTIVE, VenueOperationalStatus.WITHDRAWAL_HALTED})
+
+
+def _usable_mark(mark: Decimal | None) -> Decimal | None:
+    """A mark is usable only when it is a finite positive Decimal."""
+    if not isinstance(mark, Decimal) or not mark.is_finite() or mark <= 0:
+        return None
+    return mark
+
+
+def transfer_plan_id(
+    index: int,
+    from_scope: LedgerScope,
+    to_scope: LedgerScope,
+    scale: AssetScaleSpec,
+    amount_quanta: int,
+    fee_quanta: int,
+) -> str:
+    """Deterministic identity for a planned transfer so an identical retry reuses its ID."""
+    material = "|".join(
+        (
+            from_scope.environment.value,
+            from_scope.venue_id,
+            from_scope.account_id,
+            to_scope.environment.value,
+            to_scope.venue_id,
+            to_scope.account_id,
+            scale.asset,
+            str(scale.atomic_exponent),
+            str(amount_quanta),
+            str(fee_quanta),
+        )
+    )
+    return f"treasury-transfer-{index:02d}-{hashlib.sha256(material.encode('utf-8')).hexdigest()[:16]}"
 
 
 def _classify_balance(
@@ -144,6 +187,109 @@ def _compute_issuer_utilization(
     return util, tuple(breached)
 
 
+def _valuation_state(total_nav_quote: Decimal, unpriced_assets: set[str]) -> str:
+    if not isinstance(total_nav_quote, Decimal) or not total_nav_quote.is_finite() or total_nav_quote <= 0:
+        return "NAV_INVALID"
+    return "PARTIAL_UNPRICED" if unpriced_assets else "COMPLETE"
+
+
+def _plan_buffers_and_transfers(
+    *,
+    policy: TreasuryBufferPolicy,
+    scopes: list[LedgerScope],
+    available_map: dict[tuple[str, str, str, str], int],
+    status_map: dict[tuple[str, str, str], VenueOperationalStatus],
+    spendable: dict[tuple[str, str, str, str], int],
+) -> tuple[list[CapitalBudgetRequest], list[TransferIntent], dict[tuple[str, str, str, str], int], dict[tuple[str, str, str, str], int]]:
+    """Plan buffer shortfalls and transfers without spending the same surplus unit twice.
+
+    Each recommendation debits its source surplus by the transfer amount plus its fee, so two
+    competing deficits cannot both be funded from one surplus. A blocked source keeps its surplus
+    and leaves the need recorded as unmet.
+    """
+    shortfalls: list[CapitalBudgetRequest] = []
+    deficits: list[tuple[LedgerScope, VenueLiquidityBuffer, int]] = []
+    surplus_sources: dict[str, list[tuple[LedgerScope, AssetScaleSpec, int]]] = defaultdict(list)
+
+    for buf in policy.buffers:
+        # A buffer policy names a venue/account; every environment holding that account is planned
+        # separately so paper and shadow balances can never overwrite one another.
+        for scope in [s for s in scopes if s.venue_id == buf.venue_id and s.account_id == buf.account_id]:
+            key = (scope.environment.value, buf.venue_id, buf.account_id, buf.scale.asset)
+            avail_qty = available_map.get(key, 0)
+            spendable[key] = max(0, avail_qty - buf.min_buffer_quanta)
+            if avail_qty < buf.min_buffer_quanta:
+                need = buf.target_buffer_quanta - avail_qty
+                deficits.append((scope, buf, need))
+                shortfalls.append(
+                    CapitalBudgetRequest(
+                        engine_id="treasury",
+                        pool_id="TREASURY_BUFFER",
+                        venue_id=buf.venue_id,
+                        account_id=buf.account_id,
+                        asset=buf.scale.asset,
+                        requested_quanta=need,
+                        expected_lock_seconds=policy.default_settlement_seconds,
+                        expected_net_wealth_quote=Decimal(0),
+                        lease_ttl_seconds=max(60, policy.default_settlement_seconds),
+                    )
+                )
+            elif avail_qty > buf.target_buffer_quanta + policy.default_transfer_fee_quanta:
+                if buf.status == VenueOperationalStatus.ACTIVE:
+                    surplus_sources[buf.scale.asset].append(
+                        (scope, buf.scale, avail_qty - buf.target_buffer_quanta)
+                    )
+    for asset in surplus_sources:
+        surplus_sources[asset].sort(
+            key=lambda entry: (entry[0].environment.value, entry[0].venue_id, entry[0].account_id)
+        )
+
+    transfers: list[TransferIntent] = []
+    planned_source_debits: dict[tuple[str, str, str, str], int] = defaultdict(int)
+    unmet_needs: dict[tuple[str, str, str, str], int] = {}
+    remaining = {asset: [surplus for _, _, surplus in sources] for asset, sources in surplus_sources.items()}
+    deficits.sort(
+        key=lambda item: (item[0].environment.value, item[0].venue_id, item[0].account_id, item[1].scale.asset)
+    )
+
+    for index, (to_scope, buf, need) in enumerate(deficits, start=1):
+        asset = buf.scale.asset
+        sources = surplus_sources.get(asset, [])
+        unmet = need
+        for source_index, (src_scope, scale, _) in enumerate(sources):
+            if unmet <= 0:
+                break
+            fee = policy.default_transfer_fee_quanta
+            send_qty = min(unmet, max(0, remaining[asset][source_index] - fee))
+            if send_qty <= 0:
+                continue
+            src_status = status_map.get(
+                (src_scope.venue_id, src_scope.account_id, asset), VenueOperationalStatus.ACTIVE
+            )
+            blocked = None if src_status == VenueOperationalStatus.ACTIVE else f"SOURCE_{src_status.value}"
+            transfers.append(
+                TransferIntent(
+                    transfer_id=transfer_plan_id(index, src_scope, to_scope, scale, send_qty, fee),
+                    from_scope=src_scope,
+                    to_scope=to_scope,
+                    scale=scale,
+                    amount_quanta=send_qty,
+                    fee_quanta=fee,
+                    expected_settlement_seconds=policy.default_settlement_seconds,
+                    blocked_reason=blocked,
+                )
+            )
+            if blocked is None:
+                remaining[asset][source_index] -= send_qty + fee
+                planned_source_debits[
+                    (src_scope.environment.value, src_scope.venue_id, src_scope.account_id, asset)
+                ] += send_qty + fee
+                unmet -= send_qty
+        if unmet > 0:
+            unmet_needs[(to_scope.environment.value, buf.venue_id, buf.account_id, asset)] = unmet
+    return shortfalls, transfers, dict(planned_source_debits), unmet_needs
+
+
 def evaluate_treasury_state(
     *,
     as_of: datetime,
@@ -153,96 +299,60 @@ def evaluate_treasury_state(
     total_nav_quote: Decimal,
     venue_statuses: dict[tuple[str, str, str], VenueOperationalStatus] | None = None,
 ) -> TreasurySnapshot:
-    """Separate spendable headroom after liquidity buffers from restricted/frozen/in-transit holdings."""
-    status_map = dict(venue_statuses or {})
-    available_map: dict[tuple[str, str, str], int] = {}
-    restricted_map: dict[tuple[str, str, str], int] = {}
-    asset_totals_quote: dict[str, Decimal] = defaultdict(Decimal)
-    surplus_sources: dict[str, list[tuple[LedgerScope, AssetScaleSpec, int]]] = defaultdict(list)
+    """Separate spendable headroom after liquidity buffers from restricted/frozen/in-transit holdings.
 
-    for scope, rows in sorted(scoped_balances.items(), key=lambda kv: (kv[0].venue_id, kv[0].account_id)):
+    Every recommended transfer is debited from the source surplus together with its fee, so a plan
+    with two deficits cannot spend the same unit twice. Unusable marks and nonpositive NAV are
+    reported as explicit coverage states instead of silently contributing zero exposure.
+    """
+    status_map = dict(venue_statuses or {})
+    available_map: dict[tuple[str, str, str, str], int] = {}
+    restricted_map: dict[tuple[str, str, str, str], int] = {}
+    asset_totals_quote: dict[str, Decimal] = defaultdict(Decimal)
+    unpriced_exposure: dict[str, int] = defaultdict(int)
+    local_close_allowed: dict[tuple[str, str, str, str], bool] = {}
+    scope_order = sorted(
+        scoped_balances.items(),
+        key=lambda kv: (kv[0].environment.value, kv[0].venue_id, kv[0].account_id),
+    )
+    scopes = [scope for scope, _ in scope_order]
+
+    for scope, rows in scope_order:
         avail, restr = _classify_balance(rows, status_map, scope.venue_id, scope.account_id)
         for acct, qty in rows:
-            if qty > 0 and acct.account_class in {
+            if qty <= 0 or acct.account_class not in {
                 AccountClass.ASSET_AVAILABLE,
                 AccountClass.RESERVATION_HOLD,
                 AccountClass.CLEARING_UNSETTLED,
                 AccountClass.ASSET_IN_TRANSIT,
             }:
-                mark = marks_quote.get(acct.scale.asset, Decimal(0))
+                continue
+            mark = _usable_mark(marks_quote.get(acct.scale.asset))
+            if mark is None:
+                unpriced_exposure[acct.scale.asset] += qty
+            else:
                 asset_totals_quote[acct.scale.asset] += acct.scale.amount(qty) * mark
         for asset, qty in avail.items():
-            available_map[(scope.venue_id, scope.account_id, asset)] = qty
+            available_map[(scope.environment.value, scope.venue_id, scope.account_id, asset)] = qty
         for asset, qty in restr.items():
-            restricted_map[(scope.venue_id, scope.account_id, asset)] = qty
+            restricted_map[(scope.environment.value, scope.venue_id, scope.account_id, asset)] = qty
+        for asset in set(avail) | set(restr):
+            status = status_map.get((scope.venue_id, scope.account_id, asset), VenueOperationalStatus.ACTIVE)
+            key = (scope.environment.value, scope.venue_id, scope.account_id, asset)
+            local_close_allowed[key] = status in _LOCALLY_REDUCIBLE
 
     spendable = dict(available_map)
-    shortfalls: list[CapitalBudgetRequest] = []
-    deficits: list[tuple[VenueLiquidityBuffer, int]] = []
-    buffered_keys: set[tuple[str, str, str]] = set()
-
-    for buf in policy.buffers:
-        key = (buf.venue_id, buf.account_id, buf.scale.asset)
-        buffered_keys.add(key)
-        avail_qty = available_map.get(key, 0)
-        spendable[key] = max(0, avail_qty - buf.min_buffer_quanta)
-        if avail_qty < buf.min_buffer_quanta:
-            need = buf.target_buffer_quanta - avail_qty
-            deficits.append((buf, need))
-            shortfalls.append(
-                CapitalBudgetRequest(
-                    engine_id="treasury",
-                    pool_id="TREASURY_BUFFER",
-                    venue_id=buf.venue_id,
-                    account_id=buf.account_id,
-                    asset=buf.scale.asset,
-                    requested_quanta=need,
-                    expected_lock_seconds=policy.default_settlement_seconds,
-                    expected_net_wealth_quote=Decimal(0),
-                    lease_ttl_seconds=max(60, policy.default_settlement_seconds),
-                )
-            )
-        elif avail_qty > buf.target_buffer_quanta + policy.default_transfer_fee_quanta:
-            scope = next(
-                (s for s in scoped_balances if s.venue_id == buf.venue_id and s.account_id == buf.account_id),
-                None,
-            )
-            if scope is not None and buf.status == VenueOperationalStatus.ACTIVE:
-                surplus_sources[buf.scale.asset].append(
-                    (scope, buf.scale, avail_qty - buf.target_buffer_quanta)
-                )
-
-    transfers: list[TransferIntent] = []
-    for buf, need in deficits:
-        asset = buf.scale.asset
-        sources = surplus_sources.get(asset, [])
-        if not sources:
-            continue
-        src_scope, scale, surplus = sources[0]
-        src_status = status_map.get((src_scope.venue_id, src_scope.account_id, asset), VenueOperationalStatus.ACTIVE)
-        send_qty = min(need, max(0, surplus - policy.default_transfer_fee_quanta))
-        if send_qty <= 0:
-            continue
-        blocked = None if src_status == VenueOperationalStatus.ACTIVE else f"SOURCE_{src_status.value}"
-        to_scope = next(
-            (s for s in scoped_balances if s.venue_id == buf.venue_id and s.account_id == buf.account_id),
-            LedgerScope(src_scope.environment, buf.venue_id, buf.account_id),
-        )
-        tid = f"treasury-{asset.lower()}-{src_scope.venue_id}-to-{buf.venue_id}-{int((as_of + timedelta(0)).timestamp())}"
-        transfers.append(
-            TransferIntent(
-                transfer_id=tid,
-                from_scope=src_scope,
-                to_scope=to_scope,
-                scale=scale,
-                amount_quanta=send_qty,
-                fee_quanta=policy.default_transfer_fee_quanta,
-                expected_settlement_seconds=policy.default_settlement_seconds,
-                blocked_reason=blocked,
-            )
-        )
+    shortfalls, transfers, planned_source_debits, unmet_needs = _plan_buffers_and_transfers(
+        policy=policy,
+        scopes=scopes,
+        available_map=available_map,
+        status_map=status_map,
+        spendable=spendable,
+    )
 
     util, breached = _compute_issuer_utilization(total_nav_quote, asset_totals_quote, policy.issuer_caps)
+    unpriced_assets = {asset for asset, qty in unpriced_exposure.items() if qty > 0}
+    valuation_state = _valuation_state(total_nav_quote, unpriced_assets)
     return TreasurySnapshot(
         as_of=as_of,
         spendable_after_buffers=spendable,
@@ -251,4 +361,12 @@ def evaluate_treasury_state(
         breached_issuers=breached,
         shortfall_requests=tuple(shortfalls),
         suggested_transfers=tuple(transfers),
+        valuation_state=valuation_state,
+        unpriced_exposure={asset: qty for asset, qty in sorted(unpriced_exposure.items())},
+        issuers_with_unknown_coverage=tuple(
+            cap.issuer_group for cap in policy.issuer_caps if unpriced_assets & set(cap.assets)
+        ),
+        planned_source_debits=dict(planned_source_debits),
+        unmet_needs=unmet_needs,
+        local_close_allowed=local_close_allowed,
     )

@@ -127,12 +127,15 @@ class MarketDB:
                     raise ValueError("publication requires a current writable market store")
                 self.c.execute("PRAGMA synchronous=NORMAL")
                 self.c.execute("PRAGMA wal_autocheckpoint=0")
+                # Bound the space retained after a reset. Active readers can delay resets.
+                self.c.execute("PRAGMA journal_size_limit=268435456")
                 return
             self.c.execute("pragma busy_timeout=30000")
             v = self.c.execute("pragma user_version").fetchone()[0]
             if not readonly and v <= len(MIGRATIONS):
                 enable_wal(self.c)
                 self.c.execute("pragma synchronous=NORMAL")
+                self.c.execute("PRAGMA journal_size_limit=268435456")
                 self.c.execute("BEGIN IMMEDIATE")
                 # Reject future layouts before journal mutation; recheck under the migration lock.
                 v = self.c.execute("pragma user_version").fetchone()[0]

@@ -9,6 +9,8 @@ from gym.cli import main
 from gym.services.paper import paper
 from gym.services.research_actions import review_runs
 from gym.services.research_protocol import ResearchProtocol
+from gym.services.research_receipts import ReceiptState, read_receipt
+from gym.services.trial_ledger import TrialLedger
 from tests.support import START, market_db, quote_history
 
 
@@ -16,6 +18,37 @@ def request():
     return {"symbol": "BTCUSDT", "strategy": "ema-trend", "params": {"fast": 2, "slow": 3},
             "selection_end": (START - timedelta(minutes=10)).isoformat(), "test_from": START.isoformat(),
             "test_to": (START + timedelta(minutes=29)).isoformat(), "resolution": "1min", "cash": "1000", "fee_rate": "0.002"}
+
+
+@pytest.mark.parametrize("after_attempt", [False, True])
+def test_consume_recovers_interrupted_registration(tmp_path, monkeypatch, after_attempt):
+    def interrupt(*args, **kwargs):
+        raise RuntimeError("interrupted registration")
+
+    before_window = START - timedelta(minutes=5)
+    with monkeypatch.context() as patch:
+        if after_attempt:
+            patch.setattr("gym.services.research_protocol.finalize_registration", interrupt)
+        else:
+            patch.setattr(TrialLedger, "record", interrupt)
+        with ResearchProtocol(tmp_path, clock=lambda: before_window) as protocol:
+            with pytest.raises(RuntimeError, match="interrupted registration"):
+                protocol.register(request())
+            key, = protocol.conn.execute("SELECT id FROM evaluations").fetchone()
+
+    assert read_receipt(tmp_path, key).state is ReceiptState.PENDING
+    with TrialLedger(tmp_path) as ledger:
+        assert ledger.conn.execute("SELECT COUNT(*) FROM trial_attempts").fetchone() == (int(after_attempt),)
+
+    db = market_db(tmp_path, quote_history(n=180))
+    try:
+        with ResearchProtocol(tmp_path, clock=lambda: START + timedelta(hours=1)) as protocol:
+            assert protocol.consume(key, db)["state"] == "EVALUATED"
+    finally:
+        db.c.close()
+    assert read_receipt(tmp_path, key).state is ReceiptState.FINALIZED
+    with TrialLedger(tmp_path) as ledger:
+        assert ledger.conn.execute("SELECT attempt_id FROM trial_attempts").fetchall() == [(key,)]
 
 
 def test_frozen_consume_once_protocol_persists_success_and_rejects_overlap(tmp_path):

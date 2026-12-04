@@ -505,7 +505,10 @@ def main(argv=None):
     pin_l2.add_argument("--venue", choices=("wallex", "nobitex", "bybit", "bybit-linear"), default="wallex")
     pin_l2.add_argument("--demo", action="store_true")
     cq = sub.add_parser("compact", help="keep one quote row per market and second/minute before a cut (raw archive keeps all)")
-    cq.add_argument("--before", required=True, help="zoned ISO time; only older rows are compacted")
+    compact_mode = cq.add_mutually_exclusive_group(required=True)
+    compact_mode.add_argument("--before", help="zoned ISO time; only older rows are compacted")
+    compact_mode.add_argument("--wal-only", action="store_true",
+                              help="checkpoint the existing SQLite write log during a collector maintenance window")
     cq.add_argument("--bucket", choices=["1s", "1min"], default="1s")
     cq.add_argument("--vacuum", action="store_true", help="return the freed space to the disk (slow; stop the collector first)")
     cq.add_argument("--demo", action="store_true")

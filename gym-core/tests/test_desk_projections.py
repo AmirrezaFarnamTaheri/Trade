@@ -32,6 +32,25 @@ def test_counterfactual_twins_and_secret_scrubbing():
     assert not twins["funded_authority"] and twins["read_only"]
     assert set(twins["twins_net_bps"]) == set(TWIN_MODES)
     assert twins["stressed_net_bps"] < twins["baseline_net_bps"]
+    assert twins["method"] == "ARITHMETIC_SCENARIO"
+    assert any("not observed fills" in note for note in twins["assumptions"])
+
+
+def test_strategies_projection_lists_the_implemented_allocators_only():
+    from gym.services.trading.desk_projections import build_strategies_projection
+
+    projection = build_strategies_projection()
+    implementations = {impl["paradigm"]: impl for impl in projection["meta_allocator_implementations"]}
+
+    assert set(implementations) == set(projection["meta_allocator_paradigms"])
+    assert set(implementations) == {"STATIC_EQUAL", "EQUAL_RISK_CONTRIBUTION", "BLACK_LITTERMAN_UNCERTAINTY",
+                                    "OPPORTUNITY_CONDITIONED"}
+    assert implementations["BLACK_LITTERMAN_UNCERTAINTY"]["model_fidelity"] == "HEURISTIC"
+    assert implementations["BLACK_LITTERMAN_UNCERTAINTY"]["implementation"] == "HEURISTIC_CONFIDENCE_TILT"
+    assert implementations["STATIC_EQUAL"]["model_fidelity"] == "EXACT"
+    assert "HRP" in projection["unimplemented_allocator_labels"]
+    assert projection["covariance_alignment"]["method"] == "POSITIONAL_PREFIX"
+    assert not projection["funded_authority"]
 
     scrubbed = sanitize_incident_bundle({
         "api_key": "live-secret-key",

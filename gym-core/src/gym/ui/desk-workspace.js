@@ -5,11 +5,15 @@ window.gymDesk = (() => {
 
   function renderOverviewHtml(ctx, overview, strategies, operations) {
     const { esc, keyValues, table } = ctx;
+    const pilot = operations.paper_pilot;
+    const statement = pilot?.statement;
     const summary = keyValues([
       ['Custody', `${overview.custody_authority} / ${overview.custody_mode}`],
       ['Markets qualified', `${overview.markets_qualified} / ${overview.markets_observed}`],
       ['USDTTMN mid', overview.usdttmn_mid ?? 'UNKNOWN'],
       ['Margin WS8B', operations.hedged_margin?.ws8b_margin_authority_enabled ? 'ENABLED' : 'DISABLED ($0)'],
+      [t('deskPaperSlot'), pilot?.slot ? esc(`${pilot.slot} · ${pilot.job_status}`) : t('deskPaperAwaiting')],
+      ...(statement?.nav_marked != null ? [[t('deskPaperValue'), esc(`${statement.nav_marked} USDT · ${statement.state}`)]] : []),
     ]);
     const rows = (strategies.specialists || []).map(item => [
       esc(item.strategy_id),

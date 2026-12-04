@@ -98,7 +98,9 @@ def resample_hourly_to_bucket(
     stale_age = 0
     for b_start in sorted(buckets):
         sub = buckets[b_start]
-        complete = len(sub) == hours and all(x.clock_complete for x in sub)
+        # Completeness counts distinct expected slots: a duplicated hour cannot stand in for a missing one.
+        distinct_slots = len({x.ts_start for x in sub})
+        complete = distinct_slots == hours and all(x.clock_complete for x in sub)
         nz = sum(1 for x in sub if x.volume > 0)
         nz_frac = nz / len(sub)
         vol = sum(x.volume for x in sub)

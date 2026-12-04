@@ -3,15 +3,133 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from dataclasses import dataclass
+from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 from ..domain.model import BookTop, TradeTick, dec, iso, parse_ts
-from ..domain.timeframe_panel import BarPoint, build_bar_points_from_rows
+from ..domain.timeframe_panel import (
+    BarPoint,
+    build_bar_points_from_rows,
+    resolution_timedelta,
+)
 from .snapshot_io import readonly_snapshot as readonly_snapshot
 
 
 def open_readonly_market_db(db_path: Path) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True, timeout=10.0)
+
+
+@dataclass(frozen=True, slots=True)
+class CandleObservation:
+    """One bar revision with the three clocks kept separate (bar close, first receipt, revision receipt)."""
+
+    symbol: str
+    instrument_id: str
+    resolution: str
+    ts_start: datetime
+    ts_avail: datetime
+    first_received_at: datetime
+    revision_received_at: datetime
+    revision_count: int
+    open: Decimal
+    high: Decimal
+    low: Decimal
+    close: Decimal
+    volume: Decimal | None
+    bar_source: str = "NATIVE"
+
+    @property
+    def volume_known(self) -> bool:
+        return self.volume is not None
+
+    def observable_at(self, decision_cut: datetime) -> bool:
+        """A bar is usable only when the selected revision had been archived by the decision cut."""
+        return max(self.ts_avail, self.revision_received_at) <= decision_cut
+
+
+def load_candle_observations(
+    con: sqlite3.Connection,
+    symbol: str,
+    resolution: str,
+    *,
+    decision_cut: datetime,
+    since_iso: str | None = None,
+    limit: int = 25000,
+) -> list[CandleObservation]:
+    """Point-in-time bars for one decision cut, selecting the latest revision received by then.
+
+    The scheduled bar close, the first archived receipt of that bar and the receipt of the selected
+    revision are reported separately, so a late first download never becomes earlier knowledge and
+    a later correction cannot retroactively change an earlier decision.
+    """
+    inst = candle_instrument(con, symbol)
+    if inst is None:
+        return []
+    clauses = ["instrument_id = ?", "resolution = ?", "fetched_at <= ?"]
+    params: list = [inst[0], resolution, iso(decision_cut)]
+    if since_iso is not None:
+        clauses.append("t >= ?")
+        params.append(since_iso)
+    sql = (
+        "WITH scoped AS ("
+        "SELECT t, o, h, l, c, v, fetched_at,"
+        " ROW_NUMBER() OVER (PARTITION BY t ORDER BY fetched_at DESC) AS rn,"
+        " MIN(fetched_at) OVER (PARTITION BY t) AS first_received,"
+        " COUNT(*) OVER (PARTITION BY t) AS revision_count "
+        f"FROM candle_vintages WHERE {' AND '.join(clauses)}"
+        ") SELECT t, o, h, l, c, v, fetched_at, first_received, revision_count FROM scoped "
+        "WHERE rn = 1 ORDER BY t DESC LIMIT ?"
+    )
+    rows = con.execute(sql, (*params, limit)).fetchall()
+    rows.reverse()
+    step = resolution_timedelta(resolution)
+    observations: list[CandleObservation] = []
+    for t, o, h, low, c, v, fetched_at, first_received, revision_count in rows:
+        start = parse_ts(t)
+        observations.append(
+            CandleObservation(
+                symbol=symbol,
+                instrument_id=str(inst[0]),
+                resolution=resolution,
+                ts_start=start,
+                ts_avail=start + step,
+                first_received_at=parse_ts(first_received),
+                revision_received_at=parse_ts(fetched_at),
+                revision_count=int(revision_count),
+                open=dec(o),
+                high=dec(h),
+                low=dec(low),
+                close=dec(c),
+                volume=dec(v) if v is not None else None,
+            )
+        )
+    return observations
+
+
+def observation_coverage(
+    observations: list[CandleObservation],
+    *,
+    decision_cut: datetime,
+    expected_slots: int,
+) -> dict:
+    """Report distinct-slot coverage of a decision bucket instead of counting rows."""
+    observable = [obs for obs in observations if obs.observable_at(decision_cut)]
+    slots = {obs.ts_start for obs in observable}
+    return {
+        "rows": len(observable),
+        "distinct_slots": len(slots),
+        "expected_slots": expected_slots,
+        "complete": len(slots) == expected_slots,
+        "priced_slots": sum(1 for obs in observable if obs.close > 0),
+        "unknown_volume_slots": sum(1 for obs in observable if not obs.volume_known),
+        "revised_slots": sum(1 for obs in observable if obs.revision_count > 1),
+        "last_ts_start": max(slots) if slots else None,
+        "last_revision_received_at": (
+            max(obs.revision_received_at for obs in observable) if observable else None
+        ),
+    }
 
 
 def candle_instrument(con, symbol):

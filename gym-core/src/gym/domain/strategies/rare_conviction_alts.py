@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 from enum import StrEnum
 
 from ..execution.workflows import BarrierSpec
@@ -121,9 +121,27 @@ def classify_domain_gate(
 
 
 def logistic_calibrated_prob(linear_score: float, *, platt_a: float = 1.0, platt_b: float = 0.0) -> Decimal:
-    z = max(-30.0, min(30.0, platt_a * linear_score + platt_b))
+    raw = platt_a * linear_score + platt_b
+    if not math.isfinite(raw):
+        raise ValueError("calibrated probability requires a finite linear score")
+    z = max(-30.0, min(30.0, raw))
     p = 1.0 / (1.0 + math.exp(-z))
     return Decimal(str(round(p, 6)))
+
+
+def _finite_decimal(value: object) -> bool:
+    return isinstance(value, Decimal) and value.is_finite()
+
+
+def _price_on_tick(price: Decimal, tick: Decimal | None) -> Decimal | None:
+    """Rest a protective level on the instrument tick grid without bettering the declared level."""
+    if not price.is_finite():
+        return None
+    if tick is None:
+        return price.quantize(Decimal("0.00000001"))
+    if not _finite_decimal(tick) or tick <= 0:
+        return None
+    return (price / tick).to_integral_value(rounding=ROUND_DOWN) * tick
 
 
 def topk_dropout_select(
@@ -173,10 +191,29 @@ class RareConvictionAltsController:
         platt_a: float = 1.0,
         platt_b: float = 0.0,
         expires_at_ns: int = 0,
+        as_of_ns: int | None = None,
+        tick_size: Decimal | None = None,
     ) -> ThesisForecast | None:
         cfg = self.config
-        if entry_price <= 0 or expires_at_ns <= 0:
+        if not _finite_decimal(entry_price) or entry_price <= 0:
             return None
+        if type(expires_at_ns) is not int or expires_at_ns <= 0:
+            return None
+        if not math.isfinite(float(linear_score)):
+            return None
+        if not all(
+            _finite_decimal(value)
+            for value in (payoff_given_event_bps, loss_given_false_pos_bps, fee_round_trip_bps)
+        ):
+            return None
+        if mahalanobis_d2 is not None and not math.isfinite(mahalanobis_d2):
+            return None
+        # Expiry is checked against the decision clock and the configured holding bound, not against 0.
+        if as_of_ns is not None:
+            if type(as_of_ns) is not int or expires_at_ns <= as_of_ns:
+                return None
+            if expires_at_ns - as_of_ns > cfg.max_holding_seconds * 1_000_000_000:
+                return None
         tier, haircut = classify_domain_gate(
             data_valid=data_valid,
             within_feature_bounds=within_feature_bounds,
@@ -193,8 +230,10 @@ class RareConvictionAltsController:
         if prob < cfg.min_calibrated_prob or net_ev < cfg.min_expected_net_bps:
             return None
 
-        stop_px = (entry_price * (Decimal(1) - cfg.default_stop_loss_pct)).quantize(Decimal("0.00000001"))
-        target_px = (entry_price * (Decimal(1) + cfg.default_take_profit_pct)).quantize(Decimal("0.00000001"))
+        stop_px = _price_on_tick(entry_price * (Decimal(1) - cfg.default_stop_loss_pct), tick_size)
+        target_px = _price_on_tick(entry_price * (Decimal(1) + cfg.default_take_profit_pct), tick_size)
+        if stop_px is None or target_px is None or not (Decimal(0) < stop_px < entry_price < target_px):
+            return None
         barrier = BarrierSpec(stop_price=stop_px, target_price=target_px, expire_at_ns=expires_at_ns)
         return ThesisForecast(
             provenance=provenance,

@@ -82,6 +82,17 @@ def test_terminal_nav_includes_final_rebalance_fee(tmp_path: Path) -> None:
     assert scored["paper_nav"] < 1000.0
     assert abs(scored["paper_nav"] - (1000.0 - scored["total_fees_usdt"])) <= 0.15
 
+    # A2: the score states its declared fee assumption, fill model, mark freshness and custody of the claim.
+    assert scored["fee_assumption"] == {"leg_fee_bps": 100.0, "source": "CALLER_DECLARED"}
+    assert scored["fill_model"] == "FRESH_SIDE_AND_DISPLAYED_SIZE"
+    assert scored["mark_freshness"]["model"] == "LATEST_DAILY_BAR_CLOSE"
+    assert scored["mark_freshness"]["unpriced_value_unknown"] is False
+    assert scored["qualification_source"]["authority"] == "EXPLORATORY_UNQUALIFIED"
+    assert scored["qualification_source"]["funded_authority"] is False
+
+    undeclared = score_champion_forward_journal(journal, tmp_path / "none.db")
+    assert undeclared["fee_assumption"]["source"] == "ZERO_DEFAULT_NOT_OBSERVED"
+
 
 def test_stale_crossed_and_route_inconsistent_quotes_handled() -> None:
     now = datetime(2026, 11, 25, 12, 0, tzinfo=UTC)

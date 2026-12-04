@@ -50,7 +50,9 @@ from .champion_forward_journal import (
 from .forward_helpers import _extract_11feat_coiled_spring_dataset
 from .gru_engine import EnsembleGRU
 from .io_utils import (
-    append_jsonl_locked,
+    CommitOutcome,
+    commit_journal_record,
+    read_journal_head,
     read_jsonl_records,
     readonly_snapshot,
     write_json_atomic,
@@ -277,6 +279,7 @@ def record_champion_v2_journal(
         write_json_atomic(registration_path, reg)
 
     seen_slots, prev_blended, live_scores = _load_v2_state(journal_path)
+    prior_head = read_journal_head(journal_path)
     seed_scores = [float(x) for x in (meta.get("seed_conformal_scores") or [])]
     conformal_hist = (seed_scores + live_scores)[-100:]
     prev_score = score_champion_forward_journal(journal_path, db_path) if journal_path.is_file() else {"paper_nav": 1000.0, "peak_nav": 1000.0}
@@ -397,8 +400,22 @@ def record_champion_v2_journal(
         "registration_engine_drift": reg_engine_drift,
         "executor_state": "DISARMED",
     }
-    append_jsonl_locked(journal_path, record)
-    return {"status": "RECORDED", **record}
+    receipt = commit_journal_record(journal_path, record, expected_head=prior_head)
+    if receipt.outcome is not CommitOutcome.APPENDED:
+        return {
+            "status": {
+                CommitOutcome.IDENTICAL_REPLAY: "ALREADY_RECORDED",
+                CommitOutcome.CONFLICT_DIFFERENT_PAYLOAD: "CONFLICT",
+                CommitOutcome.STALE_PREDECESSOR: "STALE_PREDECESSOR",
+                CommitOutcome.LOCK_TIMEOUT: "LOCK_TIMEOUT",
+            }[receipt.outcome],
+            "slot_key": slot_key,
+            "as_of": now.isoformat(),
+            "head_slot_key": receipt.head_slot_key,
+            "conflict_slot_key": receipt.conflict_slot_key,
+            "commit_outcome": receipt.outcome.value,
+        }
+    return {"status": "RECORDED", "commit_outcome": receipt.outcome.value, **record}
 
 
 def _merge_twin_schedules(

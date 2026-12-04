@@ -142,7 +142,7 @@ def test_shared_treasury_buffers_issuer_caps_and_halted_transfers(tmp_path):
         total_nav_quote=Decimal("1190"),
         venue_statuses={("wallex", "acct-1", "USDT"): VenueOperationalStatus.WITHDRAWAL_HALTED},
     )
-    assert snap.spendable_after_buffers[("wallex", "acct-1", "USDT")] == 800_000_000
+    assert snap.spendable_after_buffers[("paper", "wallex", "acct-1", "USDT")] == 800_000_000
     assert len(snap.shortfall_requests) == 1 and snap.shortfall_requests[0].venue_id == "nobitex"
     assert snap.shortfall_requests[0].requested_quanta == 160_000_000
     assert len(snap.suggested_transfers) == 1
@@ -158,7 +158,7 @@ def test_shared_treasury_buffers_issuer_caps_and_halted_transfers(tmp_path):
         total_nav_quote=Decimal("1150"),
         venue_statuses={("wallex", "acct-1", "USDT"): VenueOperationalStatus.FROZEN},
     )
-    assert frozen_snap.spendable_after_buffers[("wallex", "acct-1", "USDT")] == 0
+    assert frozen_snap.spendable_after_buffers[("paper", "wallex", "acct-1", "USDT")] == 0
 
 
 def test_five_specialist_controllers_and_scheduled_maker_replanner(tmp_path):
@@ -624,3 +624,217 @@ def test_allocator_rejects_unknown_stream_and_can_leave_all_capital_unallocated(
                            qualified_engines={"two"}, available_engines={"two"})
     empty = allocator.allocate(streams=(), qualified_engines={"one"}, available_engines={"one"})
     assert empty.cash_abstention == 1 and empty.shrunk_covariance == ()
+
+
+def _treasury_store(tmp_path, name, funding):
+    """Build a store with one opening balance per scope so treasury sees real ledger rows."""
+    store = FinancialStore(tmp_path / name)
+    at = datetime(2026, 12, 1, tzinfo=UTC)
+    usdt = AssetScaleSpec("USDT", 6)
+    for scope, quanta in funding.items():
+        store.commit_transaction(
+            ProposalAdmissionCommand(
+                AccountingTransaction(scope, f"open-{scope.venue_id}-{scope.account_id}", "OPEN",
+                                      opening_balance_postings(usdt, quanta), origin_frame_id="a" * 64),
+                0,
+            ),
+            committed_at=at,
+        )
+    return store
+
+
+def test_treasury_plan_conserves_surplus_across_competing_deficits(tmp_path):
+    usdt = AssetScaleSpec("USDT", 6)
+    surplus = LedgerScope(FinancialEnvironment.PAPER, "wallex", "acct-1")
+    deficit_a = LedgerScope(FinancialEnvironment.PAPER, "nobitex", "acct-1")
+    deficit_b = LedgerScope(FinancialEnvironment.PAPER, "nobitex", "acct-2")
+    store = _treasury_store(tmp_path, "treasury-conserve.sqlite3",
+                            {surplus: 300_000_000, deficit_a: 20_000_000, deficit_b: 20_000_000})
+    policy = TreasuryBufferPolicy(
+        buffers=(
+            VenueLiquidityBuffer("wallex", "acct-1", usdt, 200_000_000, 200_000_000),
+            VenueLiquidityBuffer("nobitex", "acct-1", usdt, 100_000_000, 100_000_000),
+            VenueLiquidityBuffer("nobitex", "acct-2", usdt, 100_000_000, 100_000_000),
+        ),
+        default_transfer_fee_quanta=1_000_000,
+    )
+    balances = {scope: FinancialStore.scope_snapshot(store.path, scope).balances
+                for scope in (surplus, deficit_a, deficit_b)}
+    at = datetime(2026, 12, 1, tzinfo=UTC)
+    kwargs = dict(as_of=at, policy=policy, marks_quote={"USDT": Decimal(1)}, total_nav_quote=Decimal("340"))
+
+    snap = evaluate_treasury_state(scoped_balances=balances, **kwargs)
+    committed = sum(t.amount_quanta + t.fee_quanta for t in snap.suggested_transfers)
+
+    assert len(snap.suggested_transfers) == 2
+    assert committed == 100_000_000, "planned debits plus fees cannot exceed the 100-unit surplus"
+    assert snap.planned_source_debits[("paper", "wallex", "acct-1", "USDT")] == 100_000_000
+    assert snap.unmet_needs[("paper", "nobitex", "acct-2", "USDT")] == 62_000_000
+    assert [t.amount_quanta for t in snap.suggested_transfers] == [80_000_000, 18_000_000]
+
+    retry = evaluate_treasury_state(scoped_balances=balances, **kwargs)
+    assert [t.transfer_id for t in retry.suggested_transfers] == [t.transfer_id for t in snap.suggested_transfers]
+
+    reversed_order = evaluate_treasury_state(
+        scoped_balances=dict(reversed(list(balances.items()))), **kwargs
+    )
+    assert [t.transfer_id for t in reversed_order.suggested_transfers] == [
+        t.transfer_id for t in snap.suggested_transfers
+    ], "the declared priority rule makes the plan order independent"
+
+
+def test_treasury_scope_identity_separates_paper_and_shadow_and_carries_environment(tmp_path):
+    usdt = AssetScaleSpec("USDT", 6)
+    paper = LedgerScope(FinancialEnvironment.PAPER, "wallex", "acct-1")
+    shadow = LedgerScope(FinancialEnvironment.SHADOW, "wallex", "acct-1")
+    store = _treasury_store(tmp_path, "treasury-scope.sqlite3", {paper: 900_000_000, shadow: 9_000_000})
+    policy = TreasuryBufferPolicy(buffers=(VenueLiquidityBuffer("wallex", "acct-1", usdt, 100_000_000, 200_000_000),))
+
+    snap = evaluate_treasury_state(
+        as_of=datetime(2026, 12, 1, tzinfo=UTC),
+        scoped_balances={paper: FinancialStore.scope_snapshot(store.path, paper).balances,
+                         shadow: FinancialStore.scope_snapshot(store.path, shadow).balances},
+        policy=policy,
+        marks_quote={"USDT": Decimal(1)},
+        total_nav_quote=Decimal("909"),
+    )
+    assert snap.spendable_after_buffers[("paper", "wallex", "acct-1", "USDT")] == 800_000_000
+    assert snap.spendable_after_buffers[("shadow", "wallex", "acct-1", "USDT")] == 0
+    assert snap.valuation_state == "COMPLETE"
+
+
+def test_treasury_reports_unpriced_marks_and_invalid_nav_as_coverage_states(tmp_path):
+    usdt, xaut = AssetScaleSpec("USDT", 6), AssetScaleSpec("XAUT", 6)
+    scope = LedgerScope(FinancialEnvironment.PAPER, "wallex", "acct-1")
+    store = FinancialStore(tmp_path / "treasury-marks.sqlite3")
+    store.commit_transaction(
+        ProposalAdmissionCommand(
+            AccountingTransaction(scope, "open", "OPEN",
+                                  opening_balance_postings(usdt, 100_000_000) + opening_balance_postings(xaut, 1_000_000),
+                                  origin_frame_id="a" * 64),
+            0,
+        ),
+        committed_at=datetime(2026, 12, 1, tzinfo=UTC),
+    )
+    balances = {scope: FinancialStore.scope_snapshot(store.path, scope).balances}
+    policy = TreasuryBufferPolicy(
+        buffers=(VenueLiquidityBuffer("wallex", "acct-1", usdt, 100_000_000, 100_000_000),),
+        issuer_caps=(IssuerExposureCap("TETHER_GOLD", ("XAUT",), Decimal("0.20")),),
+    )
+    at = datetime(2026, 12, 1, tzinfo=UTC)
+
+    unpriced = evaluate_treasury_state(
+        as_of=at, scoped_balances=balances, policy=policy,
+        marks_quote={"USDT": Decimal(1)}, total_nav_quote=Decimal("100"),
+    )
+    assert unpriced.valuation_state == "PARTIAL_UNPRICED"
+    assert unpriced.unpriced_exposure == {"XAUT": 1_000_000}
+    assert unpriced.issuers_with_unknown_coverage == ("TETHER_GOLD",)
+
+    invalid_mark = evaluate_treasury_state(
+        as_of=at, scoped_balances=balances, policy=policy,
+        marks_quote={"USDT": Decimal(1), "XAUT": Decimal("0")}, total_nav_quote=Decimal("100"),
+    )
+    assert invalid_mark.valuation_state == "PARTIAL_UNPRICED"
+    assert "XAUT" in invalid_mark.unpriced_exposure
+
+    invalid_nav = evaluate_treasury_state(
+        as_of=at, scoped_balances=balances, policy=policy,
+        marks_quote={"USDT": Decimal(1), "XAUT": Decimal("2.5")}, total_nav_quote=Decimal("0"),
+    )
+    assert invalid_nav.valuation_state == "NAV_INVALID"
+    assert invalid_nav.issuer_utilization["TETHER_GOLD"] == Decimal(0)
+
+
+def test_halted_withdrawal_source_blocks_the_transfer_but_keeps_local_closing(tmp_path):
+    usdt = AssetScaleSpec("USDT", 6)
+    source = LedgerScope(FinancialEnvironment.PAPER, "wallex", "acct-1")
+    target = LedgerScope(FinancialEnvironment.PAPER, "nobitex", "acct-1")
+    store = _treasury_store(tmp_path, "treasury-halted.sqlite3", {source: 900_000_000, target: 20_000_000})
+    policy = TreasuryBufferPolicy(
+        buffers=(VenueLiquidityBuffer("wallex", "acct-1", usdt, 100_000_000, 200_000_000),
+                 VenueLiquidityBuffer("nobitex", "acct-1", usdt, 100_000_000, 100_000_000)),
+        default_transfer_fee_quanta=1_000_000,
+    )
+    snap = evaluate_treasury_state(
+        as_of=datetime(2026, 12, 1, tzinfo=UTC),
+        scoped_balances={source: FinancialStore.scope_snapshot(store.path, source).balances,
+                         target: FinancialStore.scope_snapshot(store.path, target).balances},
+        policy=policy,
+        marks_quote={"USDT": Decimal(1)},
+        total_nav_quote=Decimal("920"),
+        venue_statuses={("wallex", "acct-1", "USDT"): VenueOperationalStatus.WITHDRAWAL_HALTED},
+    )
+    transfer = snap.suggested_transfers[0]
+    assert transfer.blocked_reason == "SOURCE_WITHDRAWAL_HALTED"
+    assert not snap.planned_source_debits, "a blocked transfer cannot consume surplus"
+    assert snap.unmet_needs[("paper", "nobitex", "acct-1", "USDT")] == 80_000_000
+    assert snap.local_close_allowed[("paper", "wallex", "acct-1", "USDT")] is True
+    assert snap.local_close_allowed[("paper", "nobitex", "acct-1", "USDT")] is True
+
+
+def test_majors_swing_rejects_nonfinite_inputs_and_separates_gap_from_flat():
+    controller = MajorsSwingController()
+    args = dict(
+        provenance=_prov(), venue_id="wallex", account_id="acct-1", instrument_id="wallex:BTCUSDT",
+        raw_signals={"a": 10.0, "b": 8.0}, signal_scalers={"a": 1.0, "b": 1.0},
+        signal_weights={"a": 0.5, "b": 0.5}, signal_corr=[[1.0, 0.1], [0.1, 1.0]],
+        sample_count=120, ann_vol=0.5, downside_ann_vol=0.25,
+    )
+    control, control_target = controller.build_forecast_and_target(**args)
+    assert control.scaled_forecast_20 > 0 and control_target.target_weight > 0
+    assert control_target.abstain_reason is None
+
+    for change, reason in (
+        ({"raw_signals": {"a": float("nan"), "b": 8.0}}, "INVALID_SIGNAL:a"),
+        ({"raw_signals": {"a": float("inf"), "b": 8.0}}, "INVALID_SIGNAL:a"),
+        ({"signal_weights": {"a": float("nan"), "b": 0.5}}, "INVALID_WEIGHT:a"),
+        ({"signal_corr": [[1.0, float("nan")], [0.0, 1.0]]}, "INVALID_INPUT:signal_corr"),
+        ({"ann_vol": float("inf")}, "INVALID_INPUT:ann_vol"),
+        ({"perp_funding_z": float("nan")}, "INVALID_INPUT:perp_funding_z"),
+    ):
+        forecast, target = controller.build_forecast_and_target(**(args | change))
+        assert forecast.scaled_forecast_20 == 0 and target.target_weight == 0
+        assert target.abstain_reason == reason
+
+    gap_forecast, gap_target = controller.build_forecast_and_target(**(args | {"raw_signals": {}}))
+    assert gap_forecast.scaled_forecast_20 == 0 and gap_target.target_weight == 0
+    assert gap_target.abstain_reason == "MISSING_SIGNALS"
+
+    flat_forecast, flat_target = controller.build_forecast_and_target(
+        **(args | {"raw_signals": {"a": -10.0, "b": -8.0}})
+    )
+    assert flat_forecast.scaled_forecast_20 < 0 and flat_target.target_weight == 0
+    assert flat_target.abstain_reason is None, "a deliberate flat target keeps its exit semantics"
+
+
+def test_rare_event_controller_rejects_invalid_inputs_and_expiry_beyond_the_holding_bound():
+    controller = RareConvictionAltsController()
+    decision = datetime(2026, 12, 1, tzinfo=UTC)
+    as_of_ns = int(decision.timestamp() * 1_000_000_000)
+    args = dict(
+        provenance=_prov(), instrument_id="wallex:SOLUSDT", thesis_id="th-sol-1",
+        calibrated_brier_ref="brier:0.18", entry_price=Decimal("150"), linear_score=1.4,
+        payoff_given_event_bps=Decimal("450"), loss_given_false_pos_bps=Decimal("180"),
+        fee_round_trip_bps=Decimal("32"), expires_at_ns=as_of_ns + 12 * 3600 * 1_000_000_000,
+        as_of_ns=as_of_ns, tick_size=Decimal("0.5"),
+    )
+    thesis = controller.evaluate_episode(**args)
+    assert thesis is not None
+    assert thesis.barrier_spec.stop_price == Decimal("144") and thesis.barrier_spec.target_price == Decimal("163.5")
+
+    for change in (
+        {"linear_score": float("nan")},
+        {"linear_score": float("inf")},
+        {"entry_price": Decimal("NaN")},
+        {"payoff_given_event_bps": Decimal("Infinity")},
+        {"fee_round_trip_bps": Decimal("NaN")},
+        {"mahalanobis_d2": float("inf")},
+        {"expires_at_ns": as_of_ns},
+        {"expires_at_ns": as_of_ns + 17 * 3600 * 1_000_000_000},
+        {"tick_size": Decimal("0")},
+    ):
+        assert controller.evaluate_episode(**(args | change)) is None
+
+    unquantized = controller.evaluate_episode(**(args | {"tick_size": None}))
+    assert unquantized is not None and unquantized.barrier_spec.stop_price == Decimal("144")

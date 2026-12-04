@@ -42,6 +42,7 @@ class DirectionalForecast:
     scaled_forecast_20: Decimal
     confidence_interval_90: tuple[Decimal, Decimal]
     decay_half_life_s: int
+    abstain_reason: str | None = None
 
     def __post_init__(self):
         _tuple_of(self.confidence_interval_90, Decimal)
@@ -127,6 +128,7 @@ class TargetExposure:
     urgency: str
     allow_buffer_edge: bool
     uncertainty_radius_bps: Decimal
+    abstain_reason: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

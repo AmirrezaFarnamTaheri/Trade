@@ -339,5 +339,21 @@ def score_champion_forward_journal(
         "median_live_wallex_spread_bps": round(median(wlx_spreads), 2) if wlx_spreads else None,
         "backtest_assumption_nbx_allin_bps": 16.0,
         "backtest_assumption_wlx_allin_bps": 25.0,
+        "fee_assumption": {
+            "leg_fee_bps": leg_fee_bps,
+            "source": "CALLER_DECLARED" if leg_fee_bps > 0 else "ZERO_DEFAULT_NOT_OBSERVED",
+        },
+        "mark_freshness": {
+            "model": "LATEST_DAILY_BAR_CLOSE",
+            "max_quote_age_s": max_quote_age_s,
+            "unpriced_symbols": sorted(unpriced),
+            "unpriced_value_unknown": bool(unpriced),
+        },
+        "qualification_source": {
+            "cohort_label": cohort_meta.get("cohort_label"),
+            "engine_digest_bound": cohort_engine_digest is not None,
+            "authority": "EXPLORATORY_UNQUALIFIED",
+            "funded_authority": False,
+        },
         **cohort_meta,
     }

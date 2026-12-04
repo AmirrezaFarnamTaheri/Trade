@@ -164,3 +164,60 @@ fn cancel_transport_exit_only_c07_reconcile_and_c13_rotation_acl() {
     };
     assert!(!verify_restricted_custody_acl(&bad_acl, "S-1-5-80-123"));
 }
+
+fn armed_posture() -> CustodyPosture {
+    CustodyPosture {
+        authority: CustodyAuthorityState::ArmedSpotOnly,
+        mode: CustodyOperatingMode::NormalEntries,
+        authority_epoch: 4,
+    }
+}
+
+fn cancel_attempt(wire_state: CancelWireState) -> CancelAttempt {
+    CancelAttempt {
+        order_id: "o-1".to_string(),
+        pinned_origin: "wallex".to_string(),
+        target_origin: "wallex".to_string(),
+        http_method: "DELETE".to_string(),
+        wire_state,
+    }
+}
+
+#[test]
+fn a_confirmed_exchange_cancel_is_terminal_and_never_dispatches_twice() {
+    let posture = armed_posture();
+    assert_eq!(
+        evaluate_cancel_transport(posture, &cancel_attempt(CancelWireState::NotDispatched)),
+        CancelDecision::DispatchDelete
+    );
+    assert_eq!(
+        evaluate_cancel_transport(posture, &cancel_attempt(CancelWireState::ExchangeCancelled)),
+        CancelDecision::TerminalNoDispatch,
+        "a venue-confirmed cancel has no remaining dispatch and must not be re-sent"
+    );
+}
+
+#[test]
+fn an_unknown_cancel_or_send_outcome_stays_a_reconciliation_case() {
+    let posture = armed_posture();
+    for state in [
+        CancelWireState::AfterFirstByte,
+        CancelWireState::UnknownRequiresReconcile,
+    ] {
+        assert_eq!(
+            evaluate_cancel_transport(posture, &cancel_attempt(state)),
+            CancelDecision::BlockDuplicateEnterReconcile,
+            "an unknown outcome blocks a duplicate and requires reconciliation"
+        );
+    }
+    assert_eq!(
+        evaluate_cancel_transport(posture, &cancel_attempt(CancelWireState::BeforeFirstByte)),
+        CancelDecision::RetryAllowedAfterBeforeFirstByte
+    );
+    let mut disarmed = posture;
+    disarmed.authority = CustodyAuthorityState::Disarmed;
+    assert_eq!(
+        evaluate_cancel_transport(disarmed, &cancel_attempt(CancelWireState::NotDispatched)),
+        CancelDecision::RejectDisarmedOrHalted
+    );
+}

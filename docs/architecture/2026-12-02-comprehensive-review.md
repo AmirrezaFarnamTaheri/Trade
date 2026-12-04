@@ -328,3 +328,133 @@ For B6, add a venue B bid with zero owned units. Its attempted sale must be bloc
 5. **If the pilot fails in operation**, pause new paper admissions for the affected cohort and retain existing receipts and pending effects. Reconcile orders and balances from the journal, identify the last valid decision, and verify the replacement in replay before resuming on a recorded version. Keep observation and safe protective actions available where the operation policy and known state permit them.
 
 For each completed task, attach the target commit, input fixture or receipt IDs, commands and results, known limits, and any change to the user-visible output. Use those receipts to decide whether to start the dependent task. The next demonstrable milestone is the one-venue job run with reproducible inputs, a balanced statement, and a successful retry.
+
+## Implementation status (2026-12-03)
+
+Sections A and the first half of B/C are implemented with their fixtures. The remaining items need a live collector, a scheduled paper account, a second-venue settlement path, native custody tracing and a release environment.
+
+| Task | Change | Fixture that shows it |
+|---|---|---|
+| **A3 checkpoint H1** | `replay_owned_intervals` charges each open-to-open interval to the position that owned it; the live evaluator, its daily series and its per-trade return now reconcile. | `tests/test_instant_gate_checkpoint.py::test_interval_attribution_charges_the_owning_position` (the reproduced defect reported `+10%` for a `-10%` trade) and the nine-window reconciliation cases. |
+| **A3 checkpoint H2** | `evaluate_g2_instant_criteria` gates on the sealed-holdout DSR, the placebo, the purged PBO and causality; `slice_registered_windows` enforces `2025-11-24..2026-11-23` and reports excluded observations. | `test_registered_g2_criteria_reject_the_reproduced_false_passes`, `test_registered_windows_enforce_both_holdout_bounds`. |
+| **A3 qualification** | Malformed evidence produces `INVALID_INPUT` with structured reasons (timestamp, duplicate, empty/misaligned surface, nonfinite or out-of-range statistic, unresolved SPA) instead of `QUALIFIED`; a validated sample can still be `FAILED`, and an underpowered one stays `NOT_ESTABLISHED`. A declared `primary_benchmark` must be beaten individually. | `tests/test_qualification_gates.py` (review fixture, eight independent defect cases, weak-control case, passing control). |
+| **A4 specialists** | Nonfinite scores, weights, volatilities, costs and units return a named reason and no new risk; a feed gap, a deliberate flat target and an invalid input are distinguishable; rare-event expiry is checked against the decision clock and the holding bound; protective prices are quantized to the instrument tick. | `test_majors_swing_rejects_nonfinite_inputs_and_separates_gap_from_flat`, `test_rare_event_controller_rejects_invalid_inputs_and_expiry_beyond_the_holding_bound`. |
+| **A5 treasury** | Planned debits and fees are deducted from the source surplus, scoped transfer identities include the environment, plan IDs are retry-stable, unusable marks and nonpositive NAV report explicit coverage states, and a halted-withdrawal venue keeps local closing. | `tests/test_specialists_and_treasury.py::test_treasury_plan_conserves_surplus_across_competing_deficits`, `..._scope_identity_separates_paper_and_shadow_...`, `..._reports_unpriced_marks_and_invalid_nav_...`, `test_halted_withdrawal_source_blocks_the_transfer_but_keeps_local_closing`. |
+| **A2 labels** | The strategies projection lists the four implemented allocator methods with model fidelity and names the unimplemented labels; the scenario tool is labelled an arithmetic scenario; a forward score states its fee assumption, fill model, mark freshness and qualification custody. | `tests/test_desk_projections.py::test_strategies_projection_lists_the_implemented_allocators_only`, `tests/test_forward_cohort_and_health.py::test_terminal_nav_includes_final_rebalance_fee`. |
+
+Known limits: no checkpoint receipt is produced here, because G1 needs a live collector and G3 a fresh typed receipt. Existing champion scores keep their cohort IDs and are not relabelled retroactively. `TreasurySnapshot` scope keys now carry the environment, so a caller indexing them as `(venue, account, asset)` must add the environment.
+
+### Second pass: B1–B3, C1 and E1
+
+| Task | Change | Fixture / receipt |
+|---|---|---|
+| **B1 point-in-time candles** | `load_candle_observations` reports bar close, first archived receipt, selected-revision receipt and revision count separately; `observable_at(cut)` refuses a bar whose revision arrived after the cut. `resample_hourly_to_bucket` counts distinct slots, so a duplicated hour cannot complete a bucket. | `tests/test_decision_time_inputs_and_journal_commit.py`: late first receipt invisible at 02:30, 04:00 correction leaves the 03:00 decision byte-equivalent, duplicate-slot bucket stays incomplete. |
+| **B2 manifest admission** | `ModelManifest` binds model bytes, feature schema, cadence, fit cutoff, max age, validity interval, coverage floor and gap policy; `admit_model_inputs` returns the first unmet term as a named reason and journals it. | Same file: complete snapshot admitted; eight independent unmet terms each abstain with their reason; explicit `HOLD` tolerates a known volume gap. |
+| **B3 decision commit** | `commit_journal_record(s)` commits one record or a batch under one lock with an expected predecessor and returns `APPENDED`, `IDENTICAL_REPLAY`, `CONFLICT_DIFFERENT_PAYLOAD`, `STALE_PREDECESSOR` or `LOCK_TIMEOUT`. The champion v2 journal uses it and reports the actual outcome instead of an unconditional `RECORDED`. | Same file: replay, conflict, stale-head recompute, batch replay, two concurrent writers produce one append. |
+| **C1 registration receipt** | `research_receipts` writes a PENDING receipt before either store, finalizes it with the counted attempt, and reconciles a restart between the two commits. `ResearchProtocol.reconcile_registration_receipts()` supplies the registry and ledger views. | `tests/test_research_registration_receipts.py`: pending → finalized, crash after the registration recovers the missing attempt, dangling attempt fails visibly, a failing ledger write is recorded once. |
+| **E1 G57 re-run** | `gym-core/.venv/Scripts/python.exe scripts/benchmark_v51_slo.py` on this host returned `all_budgets_passed: true` with 10,700 ingestion frames/s, OMS p99 5.14 ms, solver p95 4.16 ms, desk API p95 0.69 ms, feature p99 0.08 ms and 56.3 MiB peak RSS (`funded_authority: false`). | Local single-host run, not the release matrix. The historical misses are not attributed here; `E3` still needs the release environment. |
+
+Still open: B4/B5 (admission, settlement and the reconciled statement through the scheduled job), B6 (venue-scoped ownership and the transfer path), C2–C5 (preregistered comparison, pinned replay, scheduler check, live desk wiring), D1–D4 (experiments that require a registered cohort) and E2/E3 (native custody call-path tracing and the release checks).
+
+### Third pass: B4–B6, C2–C3, E2–E3
+
+| Task | Change | Fixture / receipt |
+|---|---|---|
+| **B4 admission risk** | `PaperPilot` refuses a new exposure without a declared `SpotGrossRiskPolicy` (`SPOT_RISK_POLICY_REQUIRED_FOR_EXPOSURE_INCREASE`), returns the committed attempt on a retry instead of admitting twice, and leaves no financial effect when it refuses. A protective exit still needs only the envelope. | `tests/test_paper_pilot_statement_and_venue_ownership.py::test_a_new_exposure_cannot_be_admitted_without_a_risk_policy` |
+| **B5 statement** | `portfolio_statement` values cash from committed rows, marks and liquidation separately, reports mark age/quality, refuses an insufficient bid as a liquidation estimate, exposes unpriced/stale coverage, reconciles against a journal NAV with an explicit residual, and makes the drawdown governor abstain on a partial NAV. | Same file reproduces the worked replay: 799 cash / 999 marked after the buy; 908 cash, 1,018 marked, 1,016 liquid at a 108 bid, 1,015 after the fee; plus the coverage and residual cases. |
+| **B6 venue ownership** | `venue_ownership` holds per-venue settled/reserved/in-transit units. A sale at a venue without settled inventory is refused (`NO_SETTLED_INVENTORY_AT_VENUE`); a transfer debits the source and its fee once, stays spendable nowhere while in transit, and credits the destination only on settlement. | Same file: cross-venue sale blocked and balances unchanged, transfer then sale allowed, 1,000 − 200 − 1 fee reconciles to 999 both in transit and after settlement, competing reserve and rejected-transfer cases. |
+| **C2 comparison plan** | `ComparisonPlan` freezes the primary benchmark, required controls, window, sample unit, minimum effect, power, trial denominator, cost and fill fidelity under one digest; `check_comparison_inputs` names every gap (misaligned control, sample outside the window, already-seen window, unavailable fidelity). | `tests/test_evidence_protocol.py` |
+| **C3 pinned replay** | `verify_pinned_replay` reruns a pinned replay and proves the payload digest is reproduced, reporting the mismatched keys when it is not. | Same file. |
+| **E2 terminal cancel** | `evaluate_cancel_transport` now returns `TerminalNoDispatch` for a venue-confirmed cancel instead of a second `DispatchDelete`; an unknown outcome still blocks a duplicate and enters reconciliation. | `executor/exec-core/tests/spot_lifecycle_c01_c15.rs`: 6 passed, including the two new contract tests. Production call-path tracing on the installed host is still open. |
+| **E3 release checks** | Local: 2,63x Python tests (3 pre-existing DPAPI/ACL failures, reproduced at the baseline), G57 budget pass, spot-lifecycle Rust suite pass. | Blocked: `cargo clippy` could not complete because `D:` has **0 bytes free** (`os error 112`), and the browser smoke was not run for the same reason. Free space before treating E3 as done. |
+
+D1–D4 remain gated by their own rule: they may start only after a qualified cohort exists, which needs the forward run in C4/C5.
+
+### Fifth pass: D1–D2 harnesses, the C4 trigger, and the installed-host receipt
+
+| Task | Deliverable | Result |
+|---|---|---|
+| **D1 joint allocation** | `allocation_experiment.compare_allocation` compares a volatility-tilted allocation with equal weight on a *common dated calendar*, fits the tilt on the first half and scores it on the second, conserves the budget as exact `Fraction`s (`weights + cash == 1`), and refuses adoption unless the out-of-sample gain clears the declared threshold. A misaligned calendar or fewer than 20 sessions is rejected outright. | `tests/test_experiment_harnesses.py`: conservation, calendar refusal, adoption refused at a high threshold. Adoption itself stays open until the paper cohort produces the dated streams. |
+| **D2 maker/routing range** | `maker_fill_range.fill_edge_range` runs one pinned order set through every `DUPLICATE_MODES` print assumption and reports the net range, retiring the feature when the conservative bound removes the edge (`CONSERVATIVE_BOUND_REMOVES_EDGE`). | Same file. A production comparison still needs a pinned archived depth window. |
+| **C4 scheduler trigger** | `scripts/windows/Install-PaperPilot.ps1` registers the daily task (IgnoreNew, StartWhenAvailable) that invokes the pilot. It is **preview-only by default**; `-Register` is required to change the host, and the preview states that registration should wait for a verified pilot run. | No host mutation was performed. |
+| **E2/E3 installed host** | Read-only receipt from `C:\Program Files\TradingGYM\Executor`: eight current binaries (e.g. `gym-executor.exe` `90C79AA8C2FCE943`, `gym-hardstop.exe` `F334114A2D967648`, `gym-stopctl.exe` `3349ED4B9FF67E0D`) plus rotated `old-*` copies; service `TradingGYMExecutor` is **Stopped** (DISARMED). | Status recorded; tracing the protected submit/cancel/STOP path on that host remains an owner-supervised step. |
+
+D3/D4 are now expressible with the C2 plan and C3 replay verification, but each needs a candidate model or the next caller to compare; that is evidence this session cannot manufacture.
+
+### Fourth pass: C4–C5, E3 and the cache cleanup
+
+| Task | Change | Fixture / receipt |
+|---|---|---|
+| **C4 scheduler contract** | `scheduled_job_gate.await_required_input` waits for the required receipt until the declared cutoff, then returns `READY` or records a `MISSED` slot with `REQUIRED_INPUT_NOT_RECEIVED_BY_CUTOFF` (a late-arriving receipt is still missed, and a stuck clock blocks instead of spinning). `apply_rule_change` refuses an edit that does not name the revision it was computed against, and `JobResults` gives one durable command/result identity so an interrupted job resumes without a second effect. | `tests/test_scheduled_gate_and_live_projection.py` |
+| **C5 live projection** | `build_live_operations_projection` draws one immutable market generation plus a declared statement version, labels every market `observed`/`missing` with owner, source and publish time, marks a partial NAV `PROVISIONAL`, and refuses to invent a market when no generation is published. | Same file. |
+| **E3 release checks** | After the cache cleanup: `cargo clippy --locked --workspace --all-targets -- -D warnings` **passes**, `node tests/browser_smoke.cjs` **passes**, `complexity_ratchet.py` reports 0 problems, and the storage/SLO/legacy-chain tests that had failed on a full disk now pass. | Remaining failures were the three secret-store DPAPI/ACL cases, reproduced at baseline `322092e`; they are now resolved on this host (see below). OS-level task registration and the installed-host qualification stay with the owner. |
+| **Cache cleanup** | Removed only derived artifacts: `target/` (2.60 GiB), `trade_source_bundle.txt` (0.22), `graphify-out/` (0.13), `.pi/archive/` (0.13), `tmp/`, `dist/`, `.ruff_cache/`, `__pycache__/`, `.pytest_cache/`, loose `.pi` logs and profiler output, plus the pytest temp tree on `C:`. No tracked file and no evidence receipt under `.pi/{qualification,change-split,compound-study,market-campaign,paper-qualification,paper-campaign}` was touched. | 2.89 GiB freed; `D:` went from full to 7.65 GiB free. `git status` shows no deletions. `data/` (103.6 GiB of market archives) and `.pi/qualification` (4.26 GiB of receipts) were deliberately kept. |
+
+### December 4 completion check
+
+The one-venue command now uses a separate paper ledger per UTC slot. From `gym-core`, run the synthetic scenario with:
+
+```powershell
+./.venv/Scripts/python.exe -m gym.commands.paper_pilot --data F:/tradinggym-paper-test --demo
+```
+
+In the fixture, a three-unit buy encounters two units of available depth and fills in two parts. A one-unit sale also fills in two parts. Starting from 1,000 USDT, the ledger ends with 909.69 USDT and one BTC. Its marked value is 1,019.69 USDT, including 0.31 USDT in posted fees. The statement reconciles with zero residual. The retry test interrupts the job after a fill is committed and confirms that recovery posts each economic effect once.
+
+The scheduler preview invokes the command at 00:05 UTC using the host's local time conversion. Scheduled operation requires an input file named `paper-pilot/inputs/YYYY-MM-DD.json` beneath the selected data root. The input follows the demo fields in `gym.commands.paper_pilot`, with a UTC slot, observation time, quote and depth, opening cash, explicit fee and requested orders. The command records when it first reads the receipt. An archived file copied in after the cutoff cannot supply an earlier decision. The desk reads the latest published paper receipt. The prospective cohort and production input producer remain deployment work.
+
+Journal retries now validate all occupied slots and can resume a matching committed prefix. Repeating an order ID uses the financial store's full payload comparison. Transfers in transit remain in marked value and are excluded from executable liquidation. The checkpoint diagnostics use the registered end bound and require the complete registered calendar. The previously inspected historical window supplies engineering evidence. Independent G2 evidence remains outstanding under the applicable protocol.
+
+### Storage measurements
+
+The December 4 snapshot measured **121.20 GiB logical and 107.13 GiB allocated** under the checkout. The main entries were **45.22 GiB** of already compressed raw captures, **29.11 GiB** for the SQLite market database, **16.58 GiB** for its SQLite write log and **10.16 GiB** allocated for run reports. Qualification snapshots now occupy **2.39 GiB**, down from **4.22 GiB** after lossless filesystem compression and a verified hash on the largest sampled library. A bounded comparison found 29.6 MiB of byte-identical copies among qualification dependencies. These snapshots retain their existing paths and references.
+
+The current SQLite file header showed zero free pages. The write-log index showed that most frames had already been copied into the database, while the physical file still occupied its allocated space. The collector now records checkpoint frame counts. During a collector maintenance window, `gymctl --data D:/GitHub/Trade/data compact --wal-only` invokes SQLite's own checkpoint and truncation without quote compaction. The isolated test showed that this releases the write-log allocation and retains the rows. The live collector was active during the inspection.
+
+The integer-format experiment now keeps order-book depth as JSON, uses exact arithmetic, and measures the file before and after adding shadow columns on a copy. Longer-term reduction should come from keeping a smaller indexed SQLite window and moving sealed older raw segments to an archive volume while retaining replay and receipt coverage. The verified rebuildable cleanup candidates are Rust build caches and Python bytecode and linter caches. The command runner blocked the attempted cache deletion.
+
+### B1–B2: first real-data paper slot (receipt producer)
+
+The pilot previously ran only on a synthetic `--demo` payload, and the production input directory did not exist. `gym-core/scripts/build_pilot_receipt.py` now freezes one receipt out of the market journal: the last uncrossed two-sided top of book inside the slot's ten-minute decision window, plus a mark taken from a real traded price (1min close, else the last recorded trade). It refuses with `NO_QUALIFIED_OBSERVATION` rather than inventing a snapshot.
+
+`run_receipt` no longer assumes the `wallex` venue: the receipt carries `venue` and `instrument`, and the ledger scope and venue-instrument rules are derived from them (`wallex` remains the default when absent).
+
+Proven slot, 2026-12-04, `bybit:BTCUSDT`, `EVENT_CLOCK_PROVEN`:
+
+| Step | Observed |
+|---|---|
+| Book | `2026-12-04T00:09:59.482901Z`, bid 52825.5 / ask 52825.6 |
+| Mark | last trade 52824.7 at `00:09:58.903919Z` |
+| Order | BUY 0.18 BTC, `SETTLED`, 2 fills, fee 9.508608 USDT |
+| Statement | cash 481.883392, NAV 9990.329392, `reconciliation_state=RECONCILED`, `residual_quote=0.000000` |
+
+Arithmetic closes exactly: 10,000 − (0.18 × 52825.6 + 9.508608) = 481.883392, and 481.883392 + 0.18 × 52824.7 = 9990.329392. The order itself is a plumbing probe (`PROBE_ONLY_NOT_A_STRATEGY`): displayed size, capped by available cash. It is not a strategy result and says nothing about edge.
+
+Verification: `pytest -k "pilot or receipt or statement"` → 118 passed, 3 skipped; `ruff` clean.
+
+Still open: the scheduled task is not registered, so the timing gate (receipt must arrive before the slot cutoff) is exercised only by its own tests — a historical slot's window has closed, so this run entered through the replay path. C1–C3, B3–B6 and the A/E release items remain.
+
+### December 4 collector incident and plan status
+
+| Time (UTC) | Observation |
+|---|---|
+| Before 03:35 | Two collector startup failures on December 4 occurred while reading SQLite's schema version. The retained crash log contains 13 entries with a database lock error, including errors inside task groups. |
+| 08:46:31–08:46:44 | Both Wallex connections stopped after terminal WebSocket code `3502`. The process kept serving health requests with both connections down. Centrifugo defines this as a connection whose authentication did not finish in time. The server-side cause is unconfirmed. |
+| 10:27:08 | The Instant checkpoint recorded a disconnected feed with approximately 98 minutes of lag. This is separate evidence from older SQLite startup crashes. |
+| 11:03:29 | The existing collector task restarted. The HTTP endpoint returned, and the collector had yet to open its WebSocket connections during raw recovery. At restart, 28 segment manifest rows lacked a seal. |
+| 11:40 | The health request timed out. Direct read-only queries still found 28 unsealed segment rows and no new quote or trade rows since the restart. |
+
+Startup waits for raw recovery before opening the feeds. SQLite's query plan confirmed full scans of trades, top-of-book quotes and global reference observations for each recovered segment. At 11:11 UTC, the restarted process had read more than 10 GB and the database still had no newer quote or trade rows. The SQLite write log occupied 11.32 GiB with 12.26 GiB free on the volume. [Centrifugo disconnect codes](https://centrifugal.dev/docs/server/codes) · [Collector startup](../../gym-core/src/gym/services/collector_streams.py#L281) · [Raw segment recovery](../../gym-core/src/gym/adapters/segments.py#L408)
+
+- **C1:** The normal evaluation command now reconciles its registration receipt under the existing registration lock before consuming the evaluation. Tests interrupted registration after the registry write and after the trial ledger write. Both recovered to one counted attempt. This verifies recovery for the single-evaluation path.
+- **B3:** The journal-head implementation and slot conflict tests are in place. The scheduled job still needs to exercise the durable result path over a real strategy decision.
+- **C2–C3:** The archived Instant checkpoint covers the previously inspected stress window. A registered matched comparison on fresh evidence and two runs on identical pinned inputs with matching decision, fill and valuation digests are still open.
+- **C4–C5:** The historical receipt producer uses a spot order to exercise the accounting path. Live deployment still needs a versioned strategy decision before the cutoff, a verified scheduled invocation and published eligible and missed slots.
+- **A, D and E:** The working base is `322092e28907d4c61789c59e5ec6b5a651517195` with local edits. A release revision is still pending. D1 and D2 have test harnesses, with real input and adoption evidence pending. D3 needs a declared model change and D4 needs a caller with demonstrated parity. The 16 local G3 safety-boundary tests passed. Installed executor submit, cancel, settlement and STOP verification remain open. The installed executor service was stopped when checked.
+
+The Windows Python suite returned **2,659 passed, 12 skipped, 35 subtests passed and 3 failed** while collector recovery was active. The two-reader collector load case exceeded its 1,000 ms ceiling once and passed in the targeted rerun. The WebSocket gap test also passed in the rerun. Its fixture now supplies a single known batch so the assertion about received bytes does not rely on an event-loop timing window. After the fixture change, 32 focused tests passed. G57 missed its 2,000 frames/s ingestion target in both runs, at 1,053 and 1,111 frames/s. The effect of collector recovery on those rates remains unmeasured.
+
+### December 4 follow-up storage measurements
+
+The SQLite checkpoint reduced the market write log from 21.86 GiB to zero bytes. The command reported a busy result, but the write-log size was independently verified afterward and the market database remained readable. The multi-venue recorder returned to its prior running state. The collector was already in the Ready state before maintenance.
+
+The top-level run reports contain 22.39 GiB of logical JSON and occupy 10.16 GiB on NTFS. All 52,972 top-level JSON files checked have the filesystem compression attribute. Measuring allocated bytes corrects the earlier estimate based on JSON length. No run reports, raw captures, or qualification results were deleted. The command runner rejected the attempted build and demo cache deletion.

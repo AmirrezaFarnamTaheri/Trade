@@ -24,6 +24,8 @@ pub struct CancelAttempt {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CancelDecision {
     DispatchDelete,
+    /// The venue already confirmed the cancel: there is nothing left to dispatch.
+    TerminalNoDispatch,
     RejectOriginMismatch,
     RejectNonDeleteMethod,
     RejectDisarmedOrHalted,
@@ -47,7 +49,7 @@ pub fn evaluate_cancel_transport(posture: CustodyPosture, req: &CancelAttempt) -
         CancelWireState::AfterFirstByte | CancelWireState::UnknownRequiresReconcile => {
             CancelDecision::BlockDuplicateEnterReconcile
         }
-        CancelWireState::ExchangeCancelled => CancelDecision::DispatchDelete,
+        CancelWireState::ExchangeCancelled => CancelDecision::TerminalNoDispatch,
     }
 }
 

@@ -132,6 +132,41 @@ def _conditioned_fdm(
     return min(cap, max(1.0, 1.0 / math.sqrt(quad)))
 
 
+def _finite_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and math.isfinite(value)
+
+
+def _invalid_input_reason(
+    *,
+    raw_signals: dict[str, float | None],
+    signal_scalers: dict[str, float],
+    signal_weights: dict[str, float],
+    signal_corr: list[list[float]] | None,
+    ann_vol: float,
+    downside_ann_vol: float,
+    perp_funding_z: float,
+) -> str | None:
+    """Name the first nonfinite or malformed input instead of emitting a scaled forecast from it."""
+    for name, value in sorted(raw_signals.items()):
+        if value is not None and not _finite_number(value):
+            return f"INVALID_SIGNAL:{name}"
+    for name, value in sorted({**signal_scalers, **signal_weights}.items()):
+        if not _finite_number(value):
+            return f"INVALID_WEIGHT:{name}"
+    for name, value in (
+        ("ann_vol", ann_vol),
+        ("downside_ann_vol", downside_ann_vol),
+        ("perp_funding_z", perp_funding_z),
+    ):
+        if not _finite_number(value):
+            return f"INVALID_INPUT:{name}"
+    if signal_corr is not None and not all(
+        isinstance(row, list) and all(_finite_number(entry) for entry in row) for row in signal_corr
+    ):
+        return "INVALID_INPUT:signal_corr"
+    return None
+
+
 class MajorsSwingController:
     """Combines EWMAC, Accel, OLS Slope*R2, and Global Perp Funding/OI with Conditioned FDM."""
 
@@ -157,13 +192,26 @@ class MajorsSwingController:
     ) -> tuple[DirectionalForecast, TargetExposure]:
         """Scale raw forecasts into [-20, +20], apply conditioned FDM, and emit TargetExposure."""
         cfg = self.config
+        invalid = _invalid_input_reason(
+            raw_signals=raw_signals,
+            signal_scalers=signal_scalers,
+            signal_weights=signal_weights,
+            signal_corr=signal_corr,
+            ann_vol=ann_vol,
+            downside_ann_vol=downside_ann_vol,
+            perp_funding_z=perp_funding_z,
+        )
+        if invalid is not None:
+            return self._abstain(provenance, venue_id, account_id, instrument_id, invalid)
         available_names = [n for n in sorted(signal_weights) if raw_signals.get(n) is not None]
-        if not available_names or ann_vol <= 1e-6:
-            return self._neutral(provenance, venue_id, account_id, instrument_id)
+        if not available_names:
+            return self._abstain(provenance, venue_id, account_id, instrument_id, "MISSING_SIGNALS")
+        if ann_vol <= 1e-6:
+            return self._abstain(provenance, venue_id, account_id, instrument_id, "ZERO_VOLATILITY")
 
         raw_w_sum = sum(max(0.0, signal_weights[n]) for n in available_names)
         if raw_w_sum <= 1e-12:
-            return self._neutral(provenance, venue_id, account_id, instrument_id)
+            return self._abstain(provenance, venue_id, account_id, instrument_id, "ZERO_WEIGHT")
 
         norm_w = [max(0.0, signal_weights[n]) / raw_w_sum for n in available_names]
         scaled_f = [
@@ -223,14 +271,15 @@ class MajorsSwingController:
         )
         return forecast, target
 
-    def _neutral(self, provenance, venue_id, account_id, instrument_id):
+    def _abstain(self, provenance, venue_id, account_id, instrument_id, reason: str):
+        """Flat exposure with an explicit abstention reason (no new risk, distinguishable from flat)."""
         zero = Decimal(0)
         f = DirectionalForecast(
             provenance, instrument_id, self.config.horizon_seconds,
             zero, Decimal("100"), Decimal("100"), zero, zero, (Decimal("-164.5"), Decimal("164.5")),
-            self.config.decay_half_life_s,
+            self.config.decay_half_life_s, reason,
         )
-        t = TargetExposure(provenance, venue_id, account_id, instrument_id, zero, self.config.no_trade_band_width, "NORMAL", True, Decimal("25"))
+        t = TargetExposure(provenance, venue_id, account_id, instrument_id, zero, self.config.no_trade_band_width, "NORMAL", True, Decimal("25"), reason)
         return f, t
 
     def propose_calm_bear_short(

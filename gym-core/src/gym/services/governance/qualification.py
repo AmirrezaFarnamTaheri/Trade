@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from enum import StrEnum
 
 from ...domain.accounting.capital import StrategyStop
@@ -151,15 +152,84 @@ class QualificationEvidenceInput:
     min_economic_edge_bps: float = 5.0
     min_power: float = 0.80
     target_per_period_sharpe: float = 0.04
+    primary_benchmark: str | None = None
+
+
+def _utc_timestamp(text: object) -> datetime | None:
+    if not isinstance(text, str) or not text:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.astimezone(UTC)
+
+
+def _finite(value: object) -> bool:
+    return isinstance(value, (int, float)) and math.isfinite(value)
+
+
+def _invalid_evidence_reasons(
+    ev: QualificationEvidenceInput,
+    n_obs: int,
+    expected_benchmarks: tuple[str, ...],
+) -> list[str]:
+    """Structural problems that make the sample unevaluable rather than failed (R01-R18 inputs)."""
+    reasons = [f"MISSING_COST_SURFACE:{cost}" for cost in (16, 40, 65) if cost not in ev.net_returns_by_cost_bps]
+    stamps = [_utc_timestamp(stamp) for stamp in ev.common_timestamps]
+    if any(stamp is None for stamp in stamps):
+        reasons.append("INVALID_TIMESTAMP")
+    elif len(set(stamps)) != len(stamps):
+        reasons.append("DUPLICATE_TIMESTAMP")
+    if n_obs < 1:
+        reasons.append("EMPTY_SAMPLE")
+    for cost, surface in sorted(ev.net_returns_by_cost_bps.items()):
+        if not surface:
+            reasons.append(f"EMPTY_COST_SURFACE:{cost}")
+        elif len(surface) != n_obs:
+            reasons.append(f"MISALIGNED_COST_SURFACE:{cost}")
+        elif any(not _finite(rate) for rate in surface):
+            reasons.append(f"NONFINITE_COST_SURFACE:{cost}")
+    for benchmark in expected_benchmarks:
+        controls = ev.benchmark_returns.get(benchmark)
+        if controls is None:
+            reasons.append(f"MISSING_BENCHMARK:{benchmark}")
+        elif not controls:
+            reasons.append(f"EMPTY_BENCHMARK:{benchmark}")
+        elif len(controls) != n_obs:
+            reasons.append(f"MISALIGNED_BENCHMARK:{benchmark}")
+        elif any(not _finite(rate) for rate in controls):
+            reasons.append(f"NONFINITE_BENCHMARK:{benchmark}")
+    if not _finite(ev.dsr_probability) or not 0.0 <= ev.dsr_probability <= 1.0:
+        reasons.append("DSR_NOT_A_PROBABILITY")
+    if not _finite(ev.placebo_p_value) or not 0.0 <= ev.placebo_p_value <= 1.0:
+        reasons.append("PLACEBO_P_NOT_A_PROBABILITY")
+    if not _finite(ev.queue_uncertainty_ci_low_bps):
+        reasons.append("NONFINITE_QUEUE_CI")
+    if ev.total_opportunities < 0 or not 0 <= ev.abstention_count <= max(0, ev.total_opportunities):
+        reasons.append("INVALID_ABSTENTION_COUNTS")
+    if any(not _finite(value) for value in ev.factor_attribution_bps.values()):
+        reasons.append("NONFINITE_ATTRIBUTION")
+    if not _finite(ev.min_economic_edge_bps) or not _finite(ev.target_per_period_sharpe):
+        reasons.append("NONFINITE_THRESHOLD")
+    if ev.primary_benchmark is not None and ev.primary_benchmark not in expected_benchmarks:
+        reasons.append(f"UNKNOWN_PRIMARY_BENCHMARK:{ev.primary_benchmark}")
+    return reasons
 
 
 def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
-    """Evaluate multidimensional qualification scorecard, refusing partial/unpowered claims."""
+    """Evaluate multidimensional qualification scorecard, refusing partial/unpowered claims.
+
+    Malformed evidence produces ``INVALID_INPUT`` with a structured reason instead of a verdict:
+    invalid or duplicate timestamps, an empty or misaligned cost surface, an empty or misaligned
+    comparison series, a nonfinite or out-of-range statistic, or an unresolved omnibus comparison.
+    An otherwise well-formed but underpowered sample stays ``NOT_ESTABLISHED``.
+    """
     if ev.family_id not in FAMILY_NULL_BENCHMARKS:
         raise ValueError("unknown strategy family")
     expected_benchmarks = FAMILY_NULL_BENCHMARKS[ev.family_id]
-    missing_benchmarks = [b for b in expected_benchmarks if b not in ev.benchmark_returns]
-    missing_costs = [c for c in (16, 40, 65) if c not in ev.net_returns_by_cost_bps]
     if set(ev.factor_attribution_bps) != set(EIGHT_ATTRIBUTION_FACTORS):
         raise ValueError("R15/attribution requires all 8 named attribution factors")
     if not ev.missing_data_policy_sha256 or not ev.regime_policy_sha256:
@@ -167,31 +237,33 @@ def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
 
     primary = list(ev.net_returns_by_cost_bps.get(40, ()))
     n_obs = len(primary)
+    invalid = _invalid_evidence_reasons(ev, n_obs, expected_benchmarks)
     n_eff = estimate_effective_sample_size(estimand_kind=ev.estimand_kind, raw_count=n_obs, returns=primary)
     power_stats = compute_ex_ante_power(
         effective_n=n_eff,
         target_per_period_sharpe=ev.target_per_period_sharpe,
     )
 
-    mean_40 = (sum(primary) / n_obs * 10_000.0) if n_obs else 0.0
+    mean_40 = (sum(primary) / n_obs * 10_000.0) if n_obs and all(_finite(rate) for rate in primary) else 0.0
     abstention_rate = (ev.abstention_count / ev.total_opportunities) if ev.total_opportunities > 0 else 1.0
     spa = None
-    if primary and all(len(ev.benchmark_returns.get(b, ())) == n_obs for b in expected_benchmarks if b in ev.benchmark_returns):
+    spa_status = "NOT_EVALUATED"
+    if not invalid and n_obs >= 10:
         excess_map = {
-            b: [primary[i] - ev.benchmark_returns[b][i] for i in range(n_obs)]
-            for b in expected_benchmarks
-            if b in ev.benchmark_returns
+            benchmark: [primary[i] - ev.benchmark_returns[benchmark][i] for i in range(n_obs)]
+            for benchmark in expected_benchmarks
         }
-        if excess_map and n_obs >= 10:
+        try:
             spa = hansen_spa(excess_map, simulations=199, seed=20261201, block_length=4)
+            spa_status = str(spa.get("status"))
+        except ValueError:
+            spa_status = "UNAVAILABLE"
+        if spa_status != "DIAGNOSTIC_ONLY":
+            invalid.append(f"SPA_COMPARISON_UNRESOLVED:{spa_status}")
 
     failures: list[str] = []
     if not ev.custodian_signature_verified:
         failures.append("R18_MISSING_CUSTODIAN_SIGNATURE")
-    if missing_benchmarks:
-        failures.append(f"MISSING_FAMILY_BENCHMARKS:{','.join(missing_benchmarks)}")
-    if missing_costs:
-        failures.append(f"MISSING_COST_SURFACES:{missing_costs}")
     if ev.dsr_probability < 0.95:
         failures.append("R03_DSR_BELOW_0.95")
     if ev.placebo_p_value >= 0.05:
@@ -204,8 +276,14 @@ def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
         failures.append("R12_R13_LEAVE_ONE_OUT_FAILED")
     if mean_40 < ev.min_economic_edge_bps:
         failures.append("R17_INSUFFICIENT_ECONOMIC_EDGE")
+    if not invalid and ev.primary_benchmark is not None and n_obs:
+        primary_excess = [primary[i] - ev.benchmark_returns[ev.primary_benchmark][i] for i in range(n_obs)]
+        if sum(primary_excess) / n_obs <= 0.0:
+            failures.append(f"PRIMARY_BENCHMARK_NOT_BEATEN:{ev.primary_benchmark}")
 
-    if power_stats["power"] < ev.min_power or n_obs < 10:
+    if invalid:
+        verdict = "INVALID_INPUT"
+    elif power_stats["power"] < ev.min_power or n_obs < 10:
         verdict = "NOT_ESTABLISHED"
     elif failures:
         verdict = "FAILED"
@@ -230,10 +308,12 @@ def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
         "r17_economic_edge_40bp_bps": mean_40,
         "r18_custodian_verified": ev.custodian_signature_verified,
         "spa": spa,
+        "spa_status": spa_status,
         "cost_surfaces_bps": {
             c: (sum(v) / len(v) * 10_000.0 if v else None) for c, v in sorted(ev.net_returns_by_cost_bps.items())
         },
         "attribution_8_factor_bps": dict(ev.factor_attribution_bps),
+        "invalid_reasons": invalid,
         "failures": failures,
     }
 

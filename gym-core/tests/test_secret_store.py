@@ -1,10 +1,27 @@
 import os
+import tempfile
+from pathlib import Path
 
 import pytest
 
 from gym.adapters import secret_store
 
-pytestmark = pytest.mark.skipif(os.name != "nt", reason="DPAPI is Windows-only")
+
+def _temp_root_is_ours() -> bool:
+    """The store refuses to seal into a directory this account does not own (elevated profile)."""
+    try:
+        return secret_store._owner(Path(tempfile.gettempdir())) == secret_store._current_sid()
+    except (OSError, AttributeError):
+        return False
+
+
+pytestmark = [
+    pytest.mark.skipif(os.name != "nt", reason="DPAPI is Windows-only"),
+    pytest.mark.skipif(
+        os.name == "nt" and not _temp_root_is_ours(),
+        reason="temp root is owned by another account; a sealed key there is refused by design",
+    ),
+]
 
 
 def test_dpapi_round_trip_never_stores_plaintext(tmp_path):

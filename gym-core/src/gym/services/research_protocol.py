@@ -20,6 +20,12 @@ from ..domain.strategy import digest
 from .paper import paper
 from .reports import economic_report
 from .research_grounding import MetricUnavailable, _number, resolve_run_metric
+from .research_receipts import (
+    ReceiptState,
+    begin_registration,
+    finalize_registration,
+    reconcile_receipts,
+)
 
 
 def _engine_digest():
@@ -134,6 +140,7 @@ class ResearchProtocol:
                 "selection_end": iso(selected), "test_from": iso(start), "test_to": iso(end),
                 "engine_digest": _engine_digest(), "store": self.store}
         key = digest(body)
+        begin_registration(self.root, key, at=now)
         with self._write():
             existing = self.conn.execute("SELECT 1 FROM evaluations WHERE id=?", (key,)).fetchone()
             if not existing:
@@ -162,7 +169,43 @@ class ResearchProtocol:
             ledger.record(symbol=request["symbol"], start=start, end=end,
                           hypothesis="prospective", source="prospective",
                           config_hash=strategy.config_hash, attempt_id=key)
+        finalize_registration(self.root, key, attempts=1, at=now)
         return self.evaluation(key)
+
+    def reconcile_registration_receipts(self, *, evaluation_id: str | None = None) -> tuple[dict, ...]:
+        """Converge registration receipts left pending by a crash between the registry and the ledger."""
+        from ._journal_lock import journal_lock
+        from .trial_ledger import TrialLedger
+
+        def _has_registration(evaluation_id: str) -> bool:
+            return self.conn.execute("SELECT 1 FROM evaluations WHERE id=?", (evaluation_id,)).fetchone() is not None
+
+        def _has_attempt(evaluation_id: str) -> bool:
+            with TrialLedger(self.root) as ledger:
+                return ledger.conn.execute(
+                    "SELECT 1 FROM trial_attempts WHERE attempt_id=?", (evaluation_id,)
+                ).fetchone() is not None
+
+        def _record_attempt(evaluation_id: str) -> None:
+            row = self.conn.execute("SELECT body FROM evaluations WHERE id=?", (evaluation_id,)).fetchone()
+            if row is None:
+                raise ValueError("cannot re-record an attempt for an unknown evaluation")
+            configuration = json.loads(row[0])
+            with TrialLedger(self.root) as ledger:
+                ledger.record(symbol=configuration["symbol"], start=parse_ts(configuration["test_from"]),
+                              end=parse_ts(configuration["test_to"]), hypothesis="prospective",
+                              source="prospective", config_hash=configuration["config_hash"],
+                              attempt_id=evaluation_id)
+
+        with journal_lock(self.root / "trial-registration"):
+            receipts = reconcile_receipts(
+                self.root,
+                has_registration=_has_registration,
+                has_attempt=_has_attempt,
+                record_attempt=_record_attempt,
+                evaluation_id=evaluation_id,
+            )
+        return tuple(receipt.to_json() for receipt in receipts)
 
     def evaluation(self, key):
         if type(key) is not str or not re.fullmatch(r"[a-f0-9]{64}", key):
@@ -182,6 +225,10 @@ class ResearchProtocol:
                               "clock manipulation, another ledger or a malicious filesystem writer. No promotion is authorized."}
 
     def consume(self, key, db):
+        self.evaluation(key)
+        receipts = self.reconcile_registration_receipts(evaluation_id=key)
+        if receipts and receipts[0]["state"] != ReceiptState.FINALIZED.value:
+            raise ValueError(f"registration receipt is unresolved: {receipts[0]['reason']}")
         with self._write():
             record = self.evaluation(key)
             body = record["configuration"]

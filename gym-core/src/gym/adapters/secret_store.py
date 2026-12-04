@@ -146,6 +146,13 @@ def _seal(path: Path, secret: str, purpose: str) -> Path:
     _refuse_links(tmp)
     tmp.unlink(missing_ok=True)
     tmp.touch()
+    # A file inherits its directory's owner, so in a directory this account does not own the sealed key
+    # would be unreadable by the very check that protects it. Refuse before writing any ciphertext.
+    if os.name == "nt" and _owner(tmp) != _current_sid():
+        tmp.unlink(missing_ok=True)
+        raise ValueError(
+            f"refusing to store a key file in a directory owned by another account: {path.parent}"
+        )
     _protect(tmp)  # the DACL is in place before any ciphertext is written, and moves with the rename
     tmp.write_bytes(_crypt(secret.encode(), True, purpose))
     os.replace(tmp, path)
