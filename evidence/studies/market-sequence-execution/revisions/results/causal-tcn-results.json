@@ -1,0 +1,926 @@
+{
+  "scope": "retrospective development on the previously studied calendar",
+  "source_manifest_sha256": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002",
+  "folds": [
+    {
+      "score_start": "2022-02-01",
+      "score_end": "2022-07-01",
+      "partitions": [
+        {
+          "decisions": 5448,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1638313800,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1116,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1640992200,
+          "first_decision_utc": 1638316800
+        },
+        {
+          "decisions": 1116,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1643670600,
+          "first_decision_utc": 1640995200
+        },
+        {
+          "decisions": 5400,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1656630600,
+          "first_decision_utc": 1643673600
+        }
+      ],
+      "causal_tcn": {
+        "mae_bps": 61.838686918517446,
+        "mae_skill_vs_fit_median_pct": -0.14000669423863688,
+        "rank_correlation": 0.05747071565231112,
+        "prediction_sd_bps": 13.41480906020765,
+        "gate_trials": [
+          {
+            "threshold_bps": 30.055082611388784,
+            "signals": 29,
+            "trades": 29,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -1.2849215554458482,
+            "spread_usdt": 2.317556300294177,
+            "fees_usdt": 4.630478646766276,
+            "net_usdt": -8.232956502506301,
+            "return_pct": -2.744318834168767
+          },
+          {
+            "threshold_bps": 40.055082611388784,
+            "signals": 10,
+            "trades": 10,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -0.16710834293494514,
+            "spread_usdt": 0.7994331750694439,
+            "fees_usdt": 1.5972678835054754,
+            "net_usdt": -2.5638094015098645,
+            "return_pct": -0.8546031338366216
+          },
+          {
+            "threshold_bps": 50.055082611388784,
+            "signals": 5,
+            "trades": 5,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -1.2269461851603403,
+            "spread_usdt": 0.3985737669313316,
+            "fees_usdt": 0.7963505856157571,
+            "net_usdt": -2.421870537707429,
+            "return_pct": -0.8072901792358096
+          }
+        ],
+        "selected_threshold_bps": null,
+        "fixed_cost_gate": {
+          "signals": 91,
+          "trades": 91,
+          "missing_entries": 0,
+          "delayed_exits": 0,
+          "pending_at_cutoff": 0,
+          "gross_usdt": -0.45911088761911856,
+          "spread_usdt": 7.275902937642824,
+          "fees_usdt": 14.537257707363054,
+          "net_usdt": -22.272271532625,
+          "return_pct": -7.424090510875
+        },
+        "replay": {
+          "gross": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "fee_only": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "primary": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "stress": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          }
+        },
+        "training": [
+          {
+            "seed": 42,
+            "selected_epoch": 9,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 2.1429443152846086,
+                "checkpoint_mae": 96.77800996017017
+              },
+              {
+                "fit_huber": 0.9232373303023089,
+                "checkpoint_mae": 67.75595979174845
+              },
+              {
+                "fit_huber": 0.6756083211919808,
+                "checkpoint_mae": 63.56708961883144
+              },
+              {
+                "fit_huber": 0.6414260306060775,
+                "checkpoint_mae": 61.85576724086039
+              },
+              {
+                "fit_huber": 0.6216551867265226,
+                "checkpoint_mae": 61.45309408371359
+              },
+              {
+                "fit_huber": 0.6165347790344632,
+                "checkpoint_mae": 61.02336892438351
+              },
+              {
+                "fit_huber": 0.6178195976980858,
+                "checkpoint_mae": 60.925169148681896
+              },
+              {
+                "fit_huber": 0.6049613377000772,
+                "checkpoint_mae": 60.81679051065041
+              },
+              {
+                "fit_huber": 0.6096535205628378,
+                "checkpoint_mae": 60.74746646314235
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 58.0279659660496
+          },
+          {
+            "seed": 101,
+            "selected_epoch": 9,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 0.8276099696375833,
+                "checkpoint_mae": 65.25729036861269
+              },
+              {
+                "fit_huber": 0.6559426637241678,
+                "checkpoint_mae": 61.678264999152695
+              },
+              {
+                "fit_huber": 0.6249242220158346,
+                "checkpoint_mae": 61.29997363109243
+              },
+              {
+                "fit_huber": 0.6167445334732361,
+                "checkpoint_mae": 60.97851529100196
+              },
+              {
+                "fit_huber": 0.6086088777885327,
+                "checkpoint_mae": 61.149087588873044
+              },
+              {
+                "fit_huber": 0.6059383873412777,
+                "checkpoint_mae": 60.88215709651527
+              },
+              {
+                "fit_huber": 0.6061286883536612,
+                "checkpoint_mae": 60.89274459958539
+              },
+              {
+                "fit_huber": 0.6012798434800604,
+                "checkpoint_mae": 60.96494987462293
+              },
+              {
+                "fit_huber": 0.6023254152731995,
+                "checkpoint_mae": 60.86754555730648
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 57.50507635239824
+          }
+        ]
+      }
+    },
+    {
+      "score_start": "2022-07-01",
+      "score_end": "2023-01-01",
+      "partitions": [
+        {
+          "decisions": 10884,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1651360200,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1116,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1654038600,
+          "first_decision_utc": 1651363200
+        },
+        {
+          "decisions": 1080,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1656630600,
+          "first_decision_utc": 1654041600
+        },
+        {
+          "decisions": 6610,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1672528200,
+          "first_decision_utc": 1656633600
+        }
+      ],
+      "causal_tcn": {
+        "mae_bps": 50.085712226569875,
+        "mae_skill_vs_fit_median_pct": -0.5984179431745007,
+        "rank_correlation": 0.044644825567676086,
+        "prediction_sd_bps": 10.696679320131773,
+        "gate_trials": [
+          {
+            "threshold_bps": 30.055082611388784,
+            "signals": 49,
+            "trades": 49,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -14.63466119688051,
+            "spread_usdt": 3.903413631986661,
+            "fees_usdt": 7.7990223884170184,
+            "net_usdt": -26.33709721728419,
+            "return_pct": -8.779032405761397
+          },
+          {
+            "threshold_bps": 40.055082611388784,
+            "signals": 23,
+            "trades": 23,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -11.819338374055572,
+            "spread_usdt": 1.827267028111672,
+            "fees_usdt": 3.650880435801005,
+            "net_usdt": -17.297485837968253,
+            "return_pct": -5.765828612656084
+          },
+          {
+            "threshold_bps": 50.055082611388784,
+            "signals": 15,
+            "trades": 15,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -11.761691421997709,
+            "spread_usdt": 1.1876444863346958,
+            "fees_usdt": 2.3729142775191914,
+            "net_usdt": -15.322250185851596,
+            "return_pct": -5.107416728617199
+          }
+        ],
+        "selected_threshold_bps": null,
+        "fixed_cost_gate": {
+          "signals": 68,
+          "trades": 68,
+          "missing_entries": 0,
+          "delayed_exits": 0,
+          "pending_at_cutoff": 0,
+          "gross_usdt": 11.849865360383882,
+          "spread_usdt": 5.449125302708433,
+          "fees_usdt": 10.887355079375052,
+          "net_usdt": -4.486615021699603,
+          "return_pct": -1.4955383405665343
+        },
+        "replay": {
+          "gross": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "fee_only": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "primary": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "stress": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          }
+        },
+        "training": [
+          {
+            "seed": 42,
+            "selected_epoch": 9,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 1.8347388304776209,
+                "checkpoint_mae": 82.25746387524048
+              },
+              {
+                "fit_huber": 0.6695358728686798,
+                "checkpoint_mae": 75.13643912319739
+              },
+              {
+                "fit_huber": 0.6275889299816633,
+                "checkpoint_mae": 74.65851928380194
+              },
+              {
+                "fit_huber": 0.6172159138233394,
+                "checkpoint_mae": 74.39258985033919
+              },
+              {
+                "fit_huber": 0.6119036489290548,
+                "checkpoint_mae": 73.98728525098075
+              },
+              {
+                "fit_huber": 0.6062373361840933,
+                "checkpoint_mae": 74.00422352037832
+              },
+              {
+                "fit_huber": 0.6041421119458236,
+                "checkpoint_mae": 73.95951746558667
+              },
+              {
+                "fit_huber": 0.6014728269985808,
+                "checkpoint_mae": 73.89476321933216
+              },
+              {
+                "fit_huber": 0.5993688212084303,
+                "checkpoint_mae": 73.81028000996749
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 56.342771662164296
+          },
+          {
+            "seed": 101,
+            "selected_epoch": 6,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 0.7753755059463894,
+                "checkpoint_mae": 76.40367968247796
+              },
+              {
+                "fit_huber": 0.623344987251018,
+                "checkpoint_mae": 74.94223546628508
+              },
+              {
+                "fit_huber": 0.6140013896855225,
+                "checkpoint_mae": 74.42837945907111
+              },
+              {
+                "fit_huber": 0.6081739921756459,
+                "checkpoint_mae": 74.11748907651351
+              },
+              {
+                "fit_huber": 0.6031220430709324,
+                "checkpoint_mae": 74.55993581766964
+              },
+              {
+                "fit_huber": 0.6005709214089261,
+                "checkpoint_mae": 74.09235935124119
+              },
+              {
+                "fit_huber": 0.5985704009657351,
+                "checkpoint_mae": 74.7137243463959
+              },
+              {
+                "fit_huber": 0.5973557013365395,
+                "checkpoint_mae": 74.72315773658252
+              },
+              {
+                "fit_huber": 0.5929178980078844,
+                "checkpoint_mae": 74.65254257745484
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 56.23841659621797
+          }
+        ]
+      }
+    },
+    {
+      "score_start": "2023-01-01",
+      "score_end": "2023-07-01",
+      "partitions": [
+        {
+          "decisions": 17502,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1667257800,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1080,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1669849800,
+          "first_decision_utc": 1667260800
+        },
+        {
+          "decisions": 1108,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1672528200,
+          "first_decision_utc": 1669852800
+        },
+        {
+          "decisions": 6504,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1688166600,
+          "first_decision_utc": 1672531200
+        }
+      ],
+      "causal_tcn": {
+        "mae_bps": 37.02172189711482,
+        "mae_skill_vs_fit_median_pct": -1.232521824799826,
+        "rank_correlation": 0.02870342779684464,
+        "prediction_sd_bps": 8.29507809038572,
+        "gate_trials": [
+          {
+            "threshold_bps": 30.055082611388784,
+            "signals": 2,
+            "trades": 2,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.34652761032877066,
+            "spread_usdt": 0.16026639441311552,
+            "fees_usdt": 0.3202123361705933,
+            "net_usdt": -0.13395112025493816,
+            "return_pct": -0.04465037341831272
+          },
+          {
+            "threshold_bps": 40.055082611388784,
+            "signals": 1,
+            "trades": 1,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.40920716112532673,
+            "spread_usdt": 0.08036902264979773,
+            "fees_usdt": 0.16057734743879948,
+            "net_usdt": 0.16826079103672953,
+            "return_pct": 0.05608693034557651
+          },
+          {
+            "threshold_bps": 50.055082611388784,
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          }
+        ],
+        "selected_threshold_bps": null,
+        "fixed_cost_gate": {
+          "signals": 16,
+          "trades": 16,
+          "missing_entries": 0,
+          "delayed_exits": 0,
+          "pending_at_cutoff": 0,
+          "gross_usdt": -5.867914924170687,
+          "spread_usdt": 1.273495337406958,
+          "fees_usdt": 2.544444320887118,
+          "net_usdt": -9.685854582464763,
+          "return_pct": -3.2286181941549215
+        },
+        "replay": {
+          "gross": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "fee_only": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "primary": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "stress": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          }
+        },
+        "training": [
+          {
+            "seed": 42,
+            "selected_epoch": 9,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 1.4127630875898962,
+                "checkpoint_mae": 64.7331468879073
+              },
+              {
+                "fit_huber": 0.6538717697020214,
+                "checkpoint_mae": 61.71092010056287
+              },
+              {
+                "fit_huber": 0.6389757668733865,
+                "checkpoint_mae": 61.12077690344801
+              },
+              {
+                "fit_huber": 0.6332294538638596,
+                "checkpoint_mae": 60.76457211502582
+              },
+              {
+                "fit_huber": 0.6302813718581063,
+                "checkpoint_mae": 60.72705637666376
+              },
+              {
+                "fit_huber": 0.6288497376623645,
+                "checkpoint_mae": 60.63929521254977
+              },
+              {
+                "fit_huber": 0.6249637817757369,
+                "checkpoint_mae": 60.478521677255145
+              },
+              {
+                "fit_huber": 0.6228493318156164,
+                "checkpoint_mae": 60.473255877781625
+              },
+              {
+                "fit_huber": 0.6229345418745386,
+                "checkpoint_mae": 60.433022927545
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 57.405848826735316
+          },
+          {
+            "seed": 101,
+            "selected_epoch": 2,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 0.747899299736297,
+                "checkpoint_mae": 61.01021546879013
+              },
+              {
+                "fit_huber": 0.6381375070169838,
+                "checkpoint_mae": 60.375039248796966
+              },
+              {
+                "fit_huber": 0.6354411788015182,
+                "checkpoint_mae": 60.806388927829595
+              },
+              {
+                "fit_huber": 0.6276544367817837,
+                "checkpoint_mae": 60.93136037246449
+              },
+              {
+                "fit_huber": 0.627662847465417,
+                "checkpoint_mae": 61.02392954254602
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 58.389040897982895
+          }
+        ]
+      }
+    },
+    {
+      "score_start": "2023-07-01",
+      "score_end": "2024-01-01",
+      "partitions": [
+        {
+          "decisions": 23999,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1682896200,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1115,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1685574600,
+          "first_decision_utc": 1682899200
+        },
+        {
+          "decisions": 1080,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1688166600,
+          "first_decision_utc": 1685577600
+        },
+        {
+          "decisions": 6580,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1703977800,
+          "first_decision_utc": 1688169600
+        }
+      ],
+      "causal_tcn": {
+        "mae_bps": 30.93964633486811,
+        "mae_skill_vs_fit_median_pct": -0.7551541173346887,
+        "rank_correlation": 0.07196009343635315,
+        "prediction_sd_bps": 7.093112374623174,
+        "gate_trials": [
+          {
+            "threshold_bps": 30.055082611388784,
+            "signals": 9,
+            "trades": 9,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -0.8942660367758037,
+            "spread_usdt": 0.7187463607827294,
+            "fees_usdt": 1.436055588217302,
+            "net_usdt": -3.049067985775835,
+            "return_pct": -1.0163559952586116
+          },
+          {
+            "threshold_bps": 40.055082611388784,
+            "signals": 1,
+            "trades": 1,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.3132954767965579,
+            "spread_usdt": 0.08027315889732378,
+            "fees_usdt": 0.16038581161350152,
+            "net_usdt": 0.0726365062857326,
+            "return_pct": 0.024212168761910863
+          },
+          {
+            "threshold_bps": 50.055082611388784,
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          }
+        ],
+        "selected_threshold_bps": null,
+        "fixed_cost_gate": {
+          "signals": 13,
+          "trades": 13,
+          "missing_entries": 0,
+          "delayed_exits": 0,
+          "pending_at_cutoff": 0,
+          "gross_usdt": 3.268819351311336,
+          "spread_usdt": 1.0427474456284003,
+          "fees_usdt": 2.0834099177394094,
+          "net_usdt": 0.14266198794352647,
+          "return_pct": 0.04755399598117549
+        },
+        "replay": {
+          "gross": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "fee_only": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "primary": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "stress": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          }
+        },
+        "training": [
+          {
+            "seed": 42,
+            "selected_epoch": 7,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 1.261093087367,
+                "checkpoint_mae": 30.620231315547574
+              },
+              {
+                "fit_huber": 0.6939653022097996,
+                "checkpoint_mae": 28.992976850066665
+              },
+              {
+                "fit_huber": 0.6833879038372849,
+                "checkpoint_mae": 28.50979481574125
+              },
+              {
+                "fit_huber": 0.6785135551902141,
+                "checkpoint_mae": 28.701549019847224
+              },
+              {
+                "fit_huber": 0.6755305521469641,
+                "checkpoint_mae": 29.43110012238196
+              },
+              {
+                "fit_huber": 0.673967885508202,
+                "checkpoint_mae": 28.151459465114097
+              },
+              {
+                "fit_huber": 0.6721294838512722,
+                "checkpoint_mae": 27.59724855433056
+              },
+              {
+                "fit_huber": 0.6716565128906129,
+                "checkpoint_mae": 28.459704405342965
+              },
+              {
+                "fit_huber": 0.6702528990506377,
+                "checkpoint_mae": 29.20059195163758
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 52.937467681080534
+          },
+          {
+            "seed": 101,
+            "selected_epoch": 6,
+            "parameter_count": 1665,
+            "curve": [
+              {
+                "fit_huber": 0.7668153315501255,
+                "checkpoint_mae": 29.669612373385032
+              },
+              {
+                "fit_huber": 0.6850254556551629,
+                "checkpoint_mae": 28.33144634706861
+              },
+              {
+                "fit_huber": 0.6794328411758567,
+                "checkpoint_mae": 27.7195600488973
+              },
+              {
+                "fit_huber": 0.6766432087761214,
+                "checkpoint_mae": 27.765260656992876
+              },
+              {
+                "fit_huber": 0.6743415990671302,
+                "checkpoint_mae": 27.625566554740683
+              },
+              {
+                "fit_huber": 0.6732920241428889,
+                "checkpoint_mae": 27.393601599126484
+              },
+              {
+                "fit_huber": 0.6723654716735081,
+                "checkpoint_mae": 27.694491835232576
+              },
+              {
+                "fit_huber": 0.6700806913763532,
+                "checkpoint_mae": 27.518582663732786
+              },
+              {
+                "fit_huber": 0.6702440601928926,
+                "checkpoint_mae": 27.481388254661702
+              }
+            ],
+            "fit_mae_bps_at_checkpoint": 52.930795735019565
+          }
+        ]
+      }
+    }
+  ]
+}

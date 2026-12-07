@@ -1,0 +1,285 @@
+{
+  "scope": "retrospective development, no old test inputs",
+  "input_sha256": {
+    "train.npz": "764f7fa23410391547aeb9d3c4d836930a8ee13a21e28275836450f510b6d023",
+    "validation.npz": "c583a41bd1e04bd3c571ea79168369291e3d5fb56dd290505eaf803b86e349b5"
+  },
+  "minimum_distinct_fit_timestamps": 12,
+  "minimum_fit_improvement_bps": 1.0,
+  "folds": [
+    {
+      "score_origin_utc": 1795824000,
+      "fit_last_outcome_utc": 1795822275,
+      "fit_distinct_timestamps": 134,
+      "policy_support": [
+        {
+          "step": 3,
+          "deviating_states": 3,
+          "minimum_selected_timestamps": 12
+        },
+        {
+          "step": 2,
+          "deviating_states": 7,
+          "minimum_selected_timestamps": 12
+        },
+        {
+          "step": 1,
+          "deviating_states": 5,
+          "minimum_selected_timestamps": 15
+        },
+        {
+          "step": 0,
+          "deviating_states": 3,
+          "minimum_selected_timestamps": 21
+        }
+      ],
+      "policy_overrides": {
+        "320": 2,
+        "321": 2,
+        "322": 2,
+        "593": 1,
+        "628": 0,
+        "665": 1,
+        "680": 2,
+        "700": 1,
+        "826": 0,
+        "916": 0,
+        "953": 1,
+        "963": 1,
+        "1019": 0,
+        "1025": 2,
+        "1060": 1,
+        "1384": 1,
+        "1400": 2,
+        "1401": 2
+      },
+      "arms": {
+        "primary": {
+          "immediate": {
+            "parent_orders": 350,
+            "mean_cost_bps": 32.88870681577381,
+            "cost_usdt": 92.06194571427379,
+            "p95_cost_bps": 70.04697807164682,
+            "mean_completion": 0.9834395312265797,
+            "incomplete_parents": 15,
+            "fees_usdt": 35.78381634230975,
+            "cost_bps_by_day": [
+              32.042276565615715,
+              33.78492708064707
+            ]
+          },
+          "equal_slices": {
+            "parent_orders": 350,
+            "mean_cost_bps": 33.35062047492057,
+            "cost_usdt": 93.35566979883163,
+            "p95_cost_bps": 83.74256250081582,
+            "mean_completion": 0.9196284622705633,
+            "incomplete_parents": 55,
+            "fees_usdt": 33.46712813200211,
+            "cost_bps_by_day": [
+              31.966411700152957,
+              34.81625329526274
+            ]
+          },
+          "paired_policy": {
+            "parent_orders": 350,
+            "mean_cost_bps": 31.800852628440094,
+            "cost_usdt": 89.01700683074131,
+            "p95_cost_bps": 64.58188945200526,
+            "mean_completion": 0.9805502142211361,
+            "incomplete_parents": 18,
+            "fees_usdt": 35.680979645277205,
+            "cost_bps_by_day": [
+              30.81087428056691,
+              32.849064996776406
+            ],
+            "changes_from_immediate": 88
+          }
+        },
+        "stress": {
+          "immediate": {
+            "parent_orders": 350,
+            "mean_cost_bps": 44.1222465652416,
+            "cost_usdt": 123.50700877806888,
+            "p95_cost_bps": 88.62541680070645,
+            "mean_completion": 0.9500680530924687,
+            "incomplete_parents": 40,
+            "fees_usdt": 53.17633484108741,
+            "cost_bps_by_day": [
+              43.351935840546965,
+              44.93786968550652
+            ]
+          },
+          "equal_slices": {
+            "parent_orders": 350,
+            "mean_cost_bps": 42.68199467743171,
+            "cost_usdt": 119.47652028353752,
+            "p95_cost_bps": 89.12886531309181,
+            "mean_completion": 0.8957832845122142,
+            "incomplete_parents": 78,
+            "fees_usdt": 50.151138538143,
+            "cost_bps_by_day": [
+              41.048961574797595,
+              44.41108855080897
+            ]
+          },
+          "paired_policy": {
+            "parent_orders": 350,
+            "mean_cost_bps": 43.56870808381189,
+            "cost_usdt": 121.95776222633023,
+            "p95_cost_bps": 86.60211706496779,
+            "mean_completion": 0.9472092393915497,
+            "incomplete_parents": 42,
+            "fees_usdt": 53.02040033544881,
+            "cost_bps_by_day": [
+              42.86595720646788,
+              44.3127972480585
+            ],
+            "changes_from_immediate": 100
+          }
+        }
+      }
+    },
+    {
+      "score_origin_utc": 1795996800,
+      "fit_last_outcome_utc": 1795991475,
+      "fit_distinct_timestamps": 212,
+      "policy_support": [
+        {
+          "step": 3,
+          "deviating_states": 2,
+          "minimum_selected_timestamps": 19
+        },
+        {
+          "step": 2,
+          "deviating_states": 11,
+          "minimum_selected_timestamps": 12
+        },
+        {
+          "step": 1,
+          "deviating_states": 6,
+          "minimum_selected_timestamps": 13
+        },
+        {
+          "step": 0,
+          "deviating_states": 1,
+          "minimum_selected_timestamps": 36
+        }
+      ],
+      "policy_overrides": {
+        "320": 2,
+        "536": 1,
+        "593": 1,
+        "628": 0,
+        "665": 1,
+        "680": 2,
+        "700": 1,
+        "826": 0,
+        "844": 0,
+        "916": 0,
+        "947": 0,
+        "953": 1,
+        "1017": 2,
+        "1018": 2,
+        "1019": 0,
+        "1024": 1,
+        "1025": 2,
+        "1060": 1,
+        "1384": 2,
+        "1400": 2
+      },
+      "arms": {
+        "primary": {
+          "immediate": {
+            "parent_orders": 394,
+            "mean_cost_bps": 36.22967830916695,
+            "cost_usdt": 114.16952405320163,
+            "p95_cost_bps": 78.2659196161618,
+            "mean_completion": 0.9818445492919194,
+            "incomplete_parents": 20,
+            "fees_usdt": 40.225741696555225,
+            "cost_bps_by_day": [
+              47.6210908871921,
+              32.17284193107393,
+              30.332679276538727
+            ]
+          },
+          "equal_slices": {
+            "parent_orders": 394,
+            "mean_cost_bps": 42.987117143421266,
+            "cost_usdt": 135.4645286063431,
+            "p95_cost_bps": 86.84451605816574,
+            "mean_completion": 0.8361640614925181,
+            "incomplete_parents": 114,
+            "fees_usdt": 34.25747873694107,
+            "cost_bps_by_day": [
+              47.89336161605773,
+              37.81390185389455,
+              44.77185736322467
+            ]
+          },
+          "paired_policy": {
+            "parent_orders": 394,
+            "mean_cost_bps": 35.94561294884914,
+            "cost_usdt": 113.27452271681119,
+            "p95_cost_bps": 78.2659196161618,
+            "mean_completion": 0.9808157006875102,
+            "incomplete_parents": 20,
+            "fees_usdt": 40.18514681567074,
+            "cost_bps_by_day": [
+              47.076862762791464,
+              31.919168746855657,
+              30.26188285919178
+            ],
+            "changes_from_immediate": 31
+          }
+        },
+        "stress": {
+          "immediate": {
+            "parent_orders": 394,
+            "mean_cost_bps": 46.31631358885938,
+            "cost_usdt": 145.95325458154088,
+            "p95_cost_bps": 89.93063537759699,
+            "mean_completion": 0.9476234841622949,
+            "incomplete_parents": 55,
+            "fees_usdt": 59.719729558940806,
+            "cost_bps_by_day": [
+              56.41901283019912,
+              42.287538056200994,
+              41.63035392944389
+            ]
+          },
+          "equal_slices": {
+            "parent_orders": 394,
+            "mean_cost_bps": 50.258020482626456,
+            "cost_usdt": 158.3759409902875,
+            "p95_cost_bps": 91.2947737396264,
+            "mean_completion": 0.8197764371654993,
+            "incomplete_parents": 133,
+            "fees_usdt": 51.665137335924,
+            "cost_bps_by_day": [
+              56.29603337693546,
+              44.88877686805695,
+              51.19554503275138
+            ]
+          },
+          "paired_policy": {
+            "parent_orders": 394,
+            "mean_cost_bps": 46.230279623902646,
+            "cost_usdt": 145.6823165614938,
+            "p95_cost_bps": 89.93063537759699,
+            "mean_completion": 0.946142458107021,
+            "incomplete_parents": 56,
+            "fees_usdt": 59.627666177393806,
+            "cost_bps_by_day": [
+              56.28092055102604,
+              42.18960901824733,
+              41.609686540872865
+            ],
+            "changes_from_immediate": 40
+          }
+        }
+      }
+    }
+  ]
+}

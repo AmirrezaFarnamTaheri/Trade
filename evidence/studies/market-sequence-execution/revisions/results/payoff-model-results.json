@@ -1,0 +1,1150 @@
+{
+  "scope": "retrospective development on the previously studied calendar",
+  "source_manifest_sha256": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002",
+  "folds": [
+    {
+      "score_start": "2022-02-01",
+      "score_end": "2022-07-01",
+      "partitions": [
+        {
+          "decisions": 5448,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1638313800,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1116,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1640992200,
+          "first_decision_utc": 1638316800
+        },
+        {
+          "decisions": 1116,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1643670600,
+          "first_decision_utc": 1640995200
+        },
+        {
+          "decisions": 5400,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1656630600,
+          "first_decision_utc": 1643673600
+        }
+      ],
+      "fit_net_cap_bps": [
+        -272.5354247634437,
+        223.50408814604978
+      ],
+      "forecasts": {
+        "constant_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 23,
+              "trades": 23,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 7.96790618926666,
+              "spread_usdt": 1.8470443839970496,
+              "fees_usdt": 3.6903956027486817,
+              "net_usdt": 2.430466202520929,
+              "return_pct": 0.8101554008403097
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 9,
+              "trades": 9,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 6.134967417582171,
+              "spread_usdt": 0.7257720813768032,
+              "fees_usdt": 1.450092981477047,
+              "net_usdt": 3.959102354728321,
+              "return_pct": 1.3197007849094402
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 4,
+              "trades": 4,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 4.36570530464798,
+              "spread_usdt": 0.32420360350285726,
+              "fees_usdt": 0.6477589619005819,
+              "net_usdt": 3.3937427392445407,
+              "return_pct": 1.1312475797481802
+            }
+          ],
+          "selected_bps": 0,
+          "fixed_zero_expected_net_gate": {
+            "signals": 122,
+            "trades": 122,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -3.5446350313364228,
+            "spread_usdt": 9.751579575180154,
+            "fees_usdt": 19.483660867001127,
+            "net_usdt": -32.779875473517706,
+            "return_pct": -10.926625157839235
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 122,
+              "trades": 122,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -3.5446350313364228,
+              "spread_usdt": 9.751579575180154,
+              "fees_usdt": 19.483660867001127,
+              "net_usdt": -32.779875473517706,
+              "return_pct": -10.926625157839235
+            },
+            "stress": {
+              "signals": 122,
+              "trades": 98,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -5.7553139502022965,
+              "spread_usdt": 31.27442988443039,
+              "fees_usdt": 15.598137542074353,
+              "net_usdt": -52.627881376707045,
+              "return_pct": -17.542627125569016
+            }
+          }
+        },
+        "conditional_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 18,
+              "trades": 18,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 7.488583205289752,
+              "spread_usdt": 1.4467652006048137,
+              "fees_usdt": 2.890637594191343,
+              "net_usdt": 3.1511804104935948,
+              "return_pct": 1.0503934701645317
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 12,
+              "trades": 12,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 7.913243370684633,
+              "spread_usdt": 0.9674295286062495,
+              "fees_usdt": 1.9329246818703272,
+              "net_usdt": 5.012889160208056,
+              "return_pct": 1.6709630534026854
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 4,
+              "trades": 4,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -0.5262354235585498,
+              "spread_usdt": 0.31931410752263467,
+              "fees_usdt": 0.6379897464873885,
+              "net_usdt": -1.483539277568573,
+              "return_pct": -0.4945130925228577
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 117,
+            "trades": 117,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 5.065108347566705,
+            "spread_usdt": 9.360384915888638,
+            "fees_usdt": 18.702053742139583,
+            "net_usdt": -22.997330310461514,
+            "return_pct": -7.665776770153839
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        },
+        "direct_net_return": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 19,
+              "trades": 19,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 7.950113496601787,
+              "spread_usdt": 1.52718652023629,
+              "fees_usdt": 3.0513194310257408,
+              "net_usdt": 3.3716075453397565,
+              "return_pct": 1.123869181779919
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 9,
+              "trades": 9,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 6.797948517292429,
+              "spread_usdt": 0.726434731151615,
+              "fees_usdt": 1.4514169560585,
+              "net_usdt": 4.620096830082314,
+              "return_pct": 1.5400322766941048
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 4,
+              "trades": 4,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 3.4471732018573586,
+              "spread_usdt": 0.32328553043659447,
+              "fees_usdt": 0.6459246514551698,
+              "net_usdt": 2.4779630199655944,
+              "return_pct": 0.8259876733218647
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 82,
+            "trades": 82,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -9.868012741875098,
+            "spread_usdt": 6.546858557978421,
+            "fees_usdt": 13.080626672271327,
+            "net_usdt": -29.49549797212485,
+            "return_pct": -9.83183265737495
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "score_start": "2022-07-01",
+      "score_end": "2023-01-01",
+      "partitions": [
+        {
+          "decisions": 10884,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1651360200,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1116,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1654038600,
+          "first_decision_utc": 1651363200
+        },
+        {
+          "decisions": 1080,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1656630600,
+          "first_decision_utc": 1654041600
+        },
+        {
+          "decisions": 6610,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1672528200,
+          "first_decision_utc": 1656633600
+        }
+      ],
+      "fit_net_cap_bps": [
+        -268.53958386082945,
+        216.57033568617632
+      ],
+      "forecasts": {
+        "constant_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 9,
+              "trades": 9,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -9.1745235740746,
+              "spread_usdt": 0.7104702413052078,
+              "fees_usdt": 1.4195198973630152,
+              "net_usdt": -11.304513712742823,
+              "return_pct": -3.7681712375809413
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 4,
+              "trades": 4,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -7.472754344934591,
+              "spread_usdt": 0.31237106012498295,
+              "fees_usdt": 0.6241175343152428,
+              "net_usdt": -8.409242939374817,
+              "return_pct": -2.8030809797916056
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 2,
+              "trades": 2,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -3.0274323991619667,
+              "spread_usdt": 0.1568941205405583,
+              "fees_usdt": 0.31347453128709013,
+              "net_usdt": -3.497801050989615,
+              "return_pct": -1.165933683663205
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 8,
+            "trades": 8,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -0.7313421166456369,
+            "spread_usdt": 0.6389491832916505,
+            "fees_usdt": 1.2766207876913782,
+            "net_usdt": -2.6469120876286656,
+            "return_pct": -0.8823040292095552
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        },
+        "conditional_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 16,
+              "trades": 16,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -13.25616014400489,
+              "spread_usdt": 1.2661107844636277,
+              "fees_usdt": 2.529689980413945,
+              "net_usdt": -17.051960908882464,
+              "return_pct": -5.683986969627488
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 10,
+              "trades": 10,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -14.270130119073077,
+              "spread_usdt": 0.7853372012802051,
+              "fees_usdt": 1.5691041208265855,
+              "net_usdt": -16.624571441179867,
+              "return_pct": -5.541523813726622
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 5,
+              "trades": 5,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -6.027642805304847,
+              "spread_usdt": 0.3937754694599338,
+              "fees_usdt": 0.7867635848686927,
+              "net_usdt": -7.2081818596334735,
+              "return_pct": -2.4027272865444913
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 35,
+            "trades": 35,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 6.004395517144117,
+            "spread_usdt": 2.8046020944695993,
+            "fees_usdt": 5.603596387051875,
+            "net_usdt": -2.4038029643773573,
+            "return_pct": -0.8012676547924524
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        },
+        "direct_net_return": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 57,
+              "trades": 57,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -17.177289963416726,
+              "spread_usdt": 4.540552433819274,
+              "fees_usdt": 9.072026033047651,
+              "net_usdt": -30.78986843028365,
+              "return_pct": -10.263289476761218
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 39,
+              "trades": 39,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -13.246576856056569,
+              "spread_usdt": 3.105200822732286,
+              "fees_usdt": 6.204192796419923,
+              "net_usdt": -22.55597047520878,
+              "return_pct": -7.518656825069594
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 28,
+              "trades": 28,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": -14.005109398983269,
+              "spread_usdt": 2.2248824493761177,
+              "fees_usdt": 4.44531624629497,
+              "net_usdt": -20.67530809465436,
+              "return_pct": -6.891769364884786
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 74,
+            "trades": 74,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 8.122513625566095,
+            "spread_usdt": 5.925159933658026,
+            "fees_usdt": 11.838472510030025,
+            "net_usdt": -9.641118818121956,
+            "return_pct": -3.2137062727073187
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "score_start": "2023-01-01",
+      "score_end": "2023-07-01",
+      "partitions": [
+        {
+          "decisions": 17502,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1667257800,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1080,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1669849800,
+          "first_decision_utc": 1667260800
+        },
+        {
+          "decisions": 1108,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1672528200,
+          "first_decision_utc": 1669852800
+        },
+        {
+          "decisions": 6504,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1688166600,
+          "first_decision_utc": 1672531200
+        }
+      ],
+      "fit_net_cap_bps": [
+        -289.3296567283428,
+        226.60151921492934
+      ],
+      "forecasts": {
+        "constant_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        },
+        "conditional_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 2,
+            "trades": 2,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 1.310693242936356,
+            "spread_usdt": 0.1612300782038112,
+            "fees_usdt": 0.32213777686628475,
+            "net_usdt": 0.8273253878662601,
+            "return_pct": 0.27577512928875336
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        },
+        "direct_net_return": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 11,
+            "trades": 11,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -2.134433165240006,
+            "spread_usdt": 0.877426853407961,
+            "fees_usdt": 1.7530992918226573,
+            "net_usdt": -4.7649593104706245,
+            "return_pct": -1.588319770156875
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "score_start": "2023-07-01",
+      "score_end": "2024-01-01",
+      "partitions": [
+        {
+          "decisions": 23999,
+          "purged_at_end": 0,
+          "missing_labels": 6,
+          "last_label_available_utc": 1682896200,
+          "first_decision_utc": 1625184000
+        },
+        {
+          "decisions": 1115,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1685574600,
+          "first_decision_utc": 1682899200
+        },
+        {
+          "decisions": 1080,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1688166600,
+          "first_decision_utc": 1685577600
+        },
+        {
+          "decisions": 6580,
+          "purged_at_end": 0,
+          "missing_labels": 0,
+          "last_label_available_utc": 1703977800,
+          "first_decision_utc": 1688169600
+        }
+      ],
+      "fit_net_cap_bps": [
+        -274.8276829503533,
+        220.71417504499618
+      ],
+      "forecasts": {
+        "constant_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        },
+        "conditional_magnitudes": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 0,
+            "trades": 0,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": 0.0,
+            "spread_usdt": 0.0,
+            "fees_usdt": 0.0,
+            "net_usdt": 0.0,
+            "return_pct": 0.0
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        },
+        "direct_net_return": {
+          "gate_trials": [
+            {
+              "minimum_expected_net_bps": 0,
+              "signals": 3,
+              "trades": 3,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.7505054470519923,
+              "spread_usdt": 0.24063019035185818,
+              "fees_usdt": 0.4807792406381317,
+              "net_usdt": 0.029096016062002406,
+              "return_pct": 0.009698672020667468
+            },
+            {
+              "minimum_expected_net_bps": 5,
+              "signals": 2,
+              "trades": 2,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.6873173705554692,
+              "spread_usdt": 0.16060701386361842,
+              "fees_usdt": 0.3208928940030198,
+              "net_usdt": 0.20581746268883094,
+              "return_pct": 0.06860582089627698
+            },
+            {
+              "minimum_expected_net_bps": 10,
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          ],
+          "selected_bps": null,
+          "fixed_zero_expected_net_gate": {
+            "signals": 3,
+            "trades": 3,
+            "missing_entries": 0,
+            "delayed_exits": 0,
+            "pending_at_cutoff": 0,
+            "gross_usdt": -0.8782213111044612,
+            "spread_usdt": 0.23900227755009773,
+            "fees_usdt": 0.4775266700462577,
+            "net_usdt": -1.5947502587008167,
+            "return_pct": -0.5315834195669389
+          },
+          "scored_replay": {
+            "primary": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            },
+            "stress": {
+              "signals": 0,
+              "trades": 0,
+              "missing_entries": 0,
+              "delayed_exits": 0,
+              "pending_at_cutoff": 0,
+              "gross_usdt": 0.0,
+              "spread_usdt": 0.0,
+              "fees_usdt": 0.0,
+              "net_usdt": 0.0,
+              "return_pct": 0.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

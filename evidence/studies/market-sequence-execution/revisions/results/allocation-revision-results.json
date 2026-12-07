@@ -1,0 +1,1538 @@
+{
+  "scope": "retrospective development, no old test inputs",
+  "manifest_sha256": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002",
+  "folds": {
+    "weekly": [
+      {
+        "start": "2022-01-01",
+        "end": "2022-07-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1640563500,
+          "first_validation_decision_utc_seconds": 1641168000,
+          "gap_seconds": 604500
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": -15.522926573466245,
+            "drawdown_pct": 15.522926573466245,
+            "pnl_usdt": -46.56877972039874,
+            "validation_objective": -23.28438986019937,
+            "trades": 28,
+            "turnover_over_average_equity": 3.540457579340049,
+            "mean_exposure_pct": 19.928898596890786,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -15.522926573466233
+            }
+          },
+          "equal_blend": {
+            "return_pct": -11.316243983475605,
+            "drawdown_pct": 12.61380937747144,
+            "pnl_usdt": -33.948731950426804,
+            "validation_objective": -17.623148672211325,
+            "trades": 18,
+            "turnover_over_average_equity": 1.3048378984485676,
+            "mean_exposure_pct": 11.136416905312654,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -11.316243983475605
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 78,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 78,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 75,
+              "covered_states": 0,
+              "distinct_timestamps_by_state": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                8,
+                8,
+                8,
+                8,
+                8,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 78,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 75,
+              "covered_states": 0,
+              "distinct_timestamps_by_state": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6,
+                8,
+                8,
+                8,
+                8,
+                8,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          }
+        }
+      },
+      {
+        "start": "2022-07-01",
+        "end": "2023-01-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1656288300,
+          "first_validation_decision_utc_seconds": 1656892800,
+          "gap_seconds": 604500
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": -5.154184138149631,
+            "drawdown_pct": 12.227073593563698,
+            "pnl_usdt": -15.462552414448908,
+            "validation_objective": -11.26772093493148,
+            "trades": 27,
+            "turnover_over_average_equity": 2.9809917568070614,
+            "mean_exposure_pct": 23.68117931265057,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -5.1541841381496205
+            }
+          },
+          "equal_blend": {
+            "return_pct": -10.302814454018028,
+            "drawdown_pct": 10.533873538268157,
+            "pnl_usdt": -30.908443362054072,
+            "validation_objective": -15.569751223152107,
+            "trades": 11,
+            "turnover_over_average_equity": 0.9574320713029753,
+            "mean_exposure_pct": 15.716998500754503,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -10.302814454018028
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 25,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 78,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 153,
+              "covered_states": 0,
+              "distinct_timestamps_by_state": [
+                15,
+                15,
+                15,
+                15,
+                15,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                9,
+                9,
+                9,
+                9,
+                9,
+                6,
+                6,
+                6,
+                6,
+                6,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 78,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 153,
+              "covered_states": 0,
+              "distinct_timestamps_by_state": [
+                15,
+                15,
+                15,
+                15,
+                15,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                9,
+                9,
+                9,
+                9,
+                9,
+                6,
+                6,
+                6,
+                6,
+                6,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          }
+        }
+      },
+      {
+        "start": "2023-01-01",
+        "end": "2023-07-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1672013100,
+          "first_validation_decision_utc_seconds": 1672617600,
+          "gap_seconds": 604500
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": 27.97994629264071,
+            "drawdown_pct": 13.88976545052607,
+            "pnl_usdt": 83.93983887792211,
+            "validation_objective": 21.035063567377676,
+            "trades": 31,
+            "turnover_over_average_equity": 4.710167056600342,
+            "mean_exposure_pct": 78.14546792320715,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 27.97994629264069
+            }
+          },
+          "equal_blend": {
+            "return_pct": 21.944556209785304,
+            "drawdown_pct": 9.179554088165931,
+            "pnl_usdt": 65.83366862935594,
+            "validation_objective": 17.35477916570234,
+            "trades": 14,
+            "turnover_over_average_equity": 1.4954091520688948,
+            "mean_exposure_pct": 54.867177479736604,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 21.94455620978537
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 72,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 75,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 231,
+              "covered_states": 10,
+              "distinct_timestamps_by_state": [
+                28,
+                28,
+                28,
+                28,
+                28,
+                22,
+                22,
+                22,
+                22,
+                22,
+                17,
+                17,
+                17,
+                17,
+                17,
+                15,
+                15,
+                15,
+                15,
+                15,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                6,
+                6,
+                6,
+                6,
+                6,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 75,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 231,
+              "covered_states": 10,
+              "distinct_timestamps_by_state": [
+                28,
+                28,
+                28,
+                28,
+                28,
+                22,
+                22,
+                22,
+                22,
+                22,
+                17,
+                17,
+                17,
+                17,
+                17,
+                15,
+                15,
+                15,
+                15,
+                15,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                6,
+                6,
+                6,
+                6,
+                6,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          }
+        }
+      },
+      {
+        "start": "2023-07-01",
+        "end": "2024-01-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1687737900,
+          "first_validation_decision_utc_seconds": 1688342400,
+          "gap_seconds": 604500
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": 9.625248492277416,
+            "drawdown_pct": 17.887437342946612,
+            "pnl_usdt": 28.875745476832265,
+            "validation_objective": 0.6815298208041103,
+            "trades": 28,
+            "turnover_over_average_equity": 4.756809542282644,
+            "mean_exposure_pct": 67.05902739309865,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 9.62524849227744
+            }
+          },
+          "equal_blend": {
+            "return_pct": 10.678810256152694,
+            "drawdown_pct": 12.234931057319242,
+            "pnl_usdt": 32.036430768458104,
+            "validation_objective": 4.561344727493073,
+            "trades": 18,
+            "turnover_over_average_equity": 2.1795340102582714,
+            "mean_exposure_pct": 47.531902350870155,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 10.678810256152671
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 27,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 308,
+              "covered_states": 20,
+              "distinct_timestamps_by_state": [
+                29,
+                29,
+                29,
+                29,
+                29,
+                24,
+                24,
+                24,
+                24,
+                24,
+                17,
+                17,
+                17,
+                17,
+                17,
+                18,
+                18,
+                18,
+                18,
+                18,
+                19,
+                19,
+                19,
+                19,
+                19,
+                17,
+                17,
+                17,
+                17,
+                17,
+                14,
+                14,
+                14,
+                14,
+                14,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 27,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 308,
+              "covered_states": 20,
+              "distinct_timestamps_by_state": [
+                29,
+                29,
+                29,
+                29,
+                29,
+                24,
+                24,
+                24,
+                24,
+                24,
+                17,
+                17,
+                17,
+                17,
+                17,
+                18,
+                18,
+                18,
+                18,
+                18,
+                19,
+                19,
+                19,
+                19,
+                19,
+                17,
+                17,
+                17,
+                17,
+                17,
+                14,
+                14,
+                14,
+                14,
+                14,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "hourly": [
+      {
+        "start": "2022-01-01",
+        "end": "2022-07-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1640905500,
+          "first_validation_decision_utc_seconds": 1640995200,
+          "gap_seconds": 89700
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": -13.96808185064854,
+            "drawdown_pct": 16.01680127900511,
+            "pnl_usdt": -41.90424555194562,
+            "validation_objective": -21.976482490151096,
+            "trades": 30,
+            "turnover_over_average_equity": 4.032678839457409,
+            "mean_exposure_pct": 20.75007173815588,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -13.96808185064854
+            }
+          },
+          "equal_blend": {
+            "return_pct": -11.90057102398221,
+            "drawdown_pct": 14.04944039267807,
+            "pnl_usdt": -35.70171307194664,
+            "validation_objective": -18.925291220321245,
+            "trades": 21,
+            "turnover_over_average_equity": 1.683260187524221,
+            "mean_exposure_pct": 12.260968691589106,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -11.9005710239821
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 13128,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                676,
+                676,
+                676,
+                676,
+                676,
+                711,
+                711,
+                711,
+                711,
+                711,
+                682,
+                682,
+                682,
+                682,
+                682,
+                811,
+                811,
+                811,
+                811,
+                811,
+                925,
+                925,
+                925,
+                925,
+                925,
+                860,
+                860,
+                860,
+                860,
+                860,
+                1280,
+                1280,
+                1280,
+                1280,
+                1280,
+                1423,
+                1423,
+                1423,
+                1423,
+                1423,
+                1349,
+                1349,
+                1349,
+                1349,
+                1349
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 13128,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                676,
+                676,
+                676,
+                676,
+                676,
+                711,
+                711,
+                711,
+                711,
+                711,
+                682,
+                682,
+                682,
+                682,
+                682,
+                811,
+                811,
+                811,
+                811,
+                811,
+                925,
+                925,
+                925,
+                925,
+                925,
+                860,
+                860,
+                860,
+                860,
+                860,
+                1280,
+                1280,
+                1280,
+                1280,
+                1280,
+                1423,
+                1423,
+                1423,
+                1423,
+                1423,
+                1349,
+                1349,
+                1349,
+                1349,
+                1349
+              ]
+            }
+          }
+        }
+      },
+      {
+        "start": "2022-07-01",
+        "end": "2023-01-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1656543900,
+          "first_validation_decision_utc_seconds": 1656633600,
+          "gap_seconds": 89700
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": -5.154184138149653,
+            "drawdown_pct": 12.856100704706074,
+            "pnl_usdt": -15.462552414448965,
+            "validation_objective": -11.58223449050269,
+            "trades": 27,
+            "turnover_over_average_equity": 2.9793861878614716,
+            "mean_exposure_pct": 23.032463976163147,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -5.154184138148798
+            }
+          },
+          "equal_blend": {
+            "return_pct": -10.206078080718362,
+            "drawdown_pct": 12.59495280802253,
+            "pnl_usdt": -30.618234242155097,
+            "validation_objective": -16.503554484729626,
+            "trades": 12,
+            "turnover_over_average_equity": 0.9570770039061348,
+            "mean_exposure_pct": 15.604220797564953,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": -10.206078080718484
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 26159,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                2419,
+                2419,
+                2419,
+                2419,
+                2419,
+                2866,
+                2866,
+                2866,
+                2866,
+                2866,
+                2411,
+                2411,
+                2411,
+                2411,
+                2411,
+                1164,
+                1164,
+                1164,
+                1164,
+                1164,
+                1460,
+                1460,
+                1460,
+                1460,
+                1460,
+                1198,
+                1198,
+                1198,
+                1198,
+                1198,
+                1295,
+                1295,
+                1295,
+                1295,
+                1295,
+                1456,
+                1456,
+                1456,
+                1456,
+                1456,
+                1374,
+                1374,
+                1374,
+                1374,
+                1374
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2022": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 26159,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                2419,
+                2419,
+                2419,
+                2419,
+                2419,
+                2866,
+                2866,
+                2866,
+                2866,
+                2866,
+                2411,
+                2411,
+                2411,
+                2411,
+                2411,
+                1164,
+                1164,
+                1164,
+                1164,
+                1164,
+                1460,
+                1460,
+                1460,
+                1460,
+                1460,
+                1198,
+                1198,
+                1198,
+                1198,
+                1198,
+                1295,
+                1295,
+                1295,
+                1295,
+                1295,
+                1456,
+                1456,
+                1456,
+                1456,
+                1456,
+                1374,
+                1374,
+                1374,
+                1374,
+                1374
+              ]
+            }
+          }
+        }
+      },
+      {
+        "start": "2023-01-01",
+        "end": "2023-07-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1672441500,
+          "first_validation_decision_utc_seconds": 1672531200,
+          "gap_seconds": 89700
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": 28.08077773036406,
+            "drawdown_pct": 16.908562979939845,
+            "pnl_usdt": 84.2423331910922,
+            "validation_objective": 19.626496240394136,
+            "trades": 34,
+            "turnover_over_average_equity": 5.0695019233117975,
+            "mean_exposure_pct": 77.69109045245692,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 28.080777730363348
+            }
+          },
+          "equal_blend": {
+            "return_pct": 20.706965321102146,
+            "drawdown_pct": 11.579340108184288,
+            "pnl_usdt": 62.12089596330645,
+            "validation_objective": 14.917295267010001,
+            "trades": 19,
+            "turnover_over_average_equity": 1.8126221432739518,
+            "mean_exposure_pct": 54.754051772393595,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 20.706965321101322
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 39329,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                3711,
+                3711,
+                3711,
+                3711,
+                3711,
+                5237,
+                5237,
+                5237,
+                5237,
+                5237,
+                3727,
+                3727,
+                3727,
+                3727,
+                3727,
+                2082,
+                2082,
+                2082,
+                2082,
+                2082,
+                2533,
+                2533,
+                2533,
+                2533,
+                2533,
+                2098,
+                2098,
+                2098,
+                2098,
+                2098,
+                1295,
+                1295,
+                1295,
+                1295,
+                1295,
+                1456,
+                1456,
+                1456,
+                1456,
+                1456,
+                1374,
+                1374,
+                1374,
+                1374,
+                1374
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 39329,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                3711,
+                3711,
+                3711,
+                3711,
+                3711,
+                5237,
+                5237,
+                5237,
+                5237,
+                5237,
+                3727,
+                3727,
+                3727,
+                3727,
+                3727,
+                2082,
+                2082,
+                2082,
+                2082,
+                2082,
+                2533,
+                2533,
+                2533,
+                2533,
+                2533,
+                2098,
+                2098,
+                2098,
+                2098,
+                2098,
+                1295,
+                1295,
+                1295,
+                1295,
+                1295,
+                1456,
+                1456,
+                1456,
+                1456,
+                1456,
+                1374,
+                1374,
+                1374,
+                1374,
+                1374
+              ]
+            }
+          }
+        }
+      },
+      {
+        "start": "2023-07-01",
+        "end": "2024-01-01",
+        "boundary_audit": {
+          "last_training_outcome_utc_seconds": 1688079900,
+          "first_validation_decision_utc_seconds": 1688169600,
+          "gap_seconds": 89700
+        },
+        "arms": {
+          "cash": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "weekly_consensus": {
+            "return_pct": 10.681822712177746,
+            "drawdown_pct": 22.309032696274244,
+            "pnl_usdt": 32.04546813653326,
+            "validation_objective": -0.4726936359593754,
+            "trades": 29,
+            "turnover_over_average_equity": 5.202406708707103,
+            "mean_exposure_pct": 67.35333647536918,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 10.681822712176903
+            }
+          },
+          "equal_blend": {
+            "return_pct": 11.55129206351917,
+            "drawdown_pct": 15.582107720956673,
+            "pnl_usdt": 34.653876190557526,
+            "validation_objective": 3.760238203040834,
+            "trades": 20,
+            "turnover_over_average_equity": 2.2858757263450613,
+            "mean_exposure_pct": 47.67052811400172,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 11.551292063518858
+            }
+          },
+          "original_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            }
+          },
+          "aligned_0": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 52307,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                3766,
+                3766,
+                3766,
+                3766,
+                3766,
+                5441,
+                5441,
+                5441,
+                5441,
+                5441,
+                3781,
+                3781,
+                3781,
+                3781,
+                3781,
+                2631,
+                2631,
+                2631,
+                2631,
+                2631,
+                3583,
+                3583,
+                3583,
+                3583,
+                3583,
+                2772,
+                2772,
+                2772,
+                2772,
+                2772,
+                2593,
+                2593,
+                2593,
+                2593,
+                2593,
+                4244,
+                4244,
+                4244,
+                4244,
+                4244,
+                2775,
+                2775,
+                2775,
+                2775,
+                2775
+              ]
+            }
+          },
+          "aligned_0.9": {
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "validation_objective": 0.0,
+            "trades": 0,
+            "turnover_over_average_equity": 0.0,
+            "mean_exposure_pct": 0.0,
+            "unsupported_decisions": 0,
+            "returns_by_year": {
+              "2023": 0.0
+            },
+            "fit_support": {
+              "usable_asset_transitions": 52307,
+              "covered_states": 45,
+              "distinct_timestamps_by_state": [
+                3766,
+                3766,
+                3766,
+                3766,
+                3766,
+                5441,
+                5441,
+                5441,
+                5441,
+                5441,
+                3781,
+                3781,
+                3781,
+                3781,
+                3781,
+                2631,
+                2631,
+                2631,
+                2631,
+                2631,
+                3583,
+                3583,
+                3583,
+                3583,
+                3583,
+                2772,
+                2772,
+                2772,
+                2772,
+                2772,
+                2593,
+                2593,
+                2593,
+                2593,
+                2593,
+                4244,
+                4244,
+                4244,
+                4244,
+                4244,
+                2775,
+                2775,
+                2775,
+                2775,
+                2775
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

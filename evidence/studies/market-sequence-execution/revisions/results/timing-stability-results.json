@@ -1,0 +1,328 @@
+{
+  "scope": "development simulator, leave-one-day-out retraining stability",
+  "inputs": {
+    "train.npz": "764f7fa23410391547aeb9d3c4d836930a8ee13a21e28275836450f510b6d023",
+    "validation.npz": "c583a41bd1e04bd3c571ea79168369291e3d5fb56dd290505eaf803b86e349b5"
+  },
+  "minimum_agreement": 0.75,
+  "folds": [
+    {
+      "score_origin": "2026-11-28",
+      "fit_last_outcome_utc": 1795822275,
+      "support": {
+        "fit_days": 4,
+        "base_overrides": 18,
+        "stable_overrides": 9
+      },
+      "scenarios": {
+        "primary": {
+          "immediate": {
+            "parent_orders": 350,
+            "mean_cost_bps": 32.88870681577381,
+            "mean_completion_pct": 98.34395312265796,
+            "delta_mean_cost_bps": 0.0,
+            "delta_completion_points": 0.0,
+            "daily_deltas": [
+              {
+                "utc_day": 20785,
+                "orders": 180,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20786,
+                "orders": 170,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              }
+            ]
+          },
+          "full_timing": {
+            "parent_orders": 350,
+            "mean_cost_bps": 31.800852628440094,
+            "mean_completion_pct": 98.05502142211361,
+            "delta_mean_cost_bps": -1.087854187333717,
+            "delta_completion_points": -0.288931700544362,
+            "daily_deltas": [
+              {
+                "utc_day": 20785,
+                "orders": 180,
+                "cost_bps": -1.2314022850488109,
+                "completion_points": -0.28370897587979427
+              },
+              {
+                "utc_day": 20786,
+                "orders": 170,
+                "cost_bps": -0.9358620838706767,
+                "completion_points": -0.2944616443068455
+              }
+            ]
+          },
+          "stable_timing": {
+            "parent_orders": 350,
+            "mean_cost_bps": 31.828092410354927,
+            "mean_completion_pct": 98.05502142211361,
+            "delta_mean_cost_bps": -1.0606144054188889,
+            "delta_completion_points": -0.288931700544362,
+            "daily_deltas": [
+              {
+                "utc_day": 20785,
+                "orders": 180,
+                "cost_bps": -1.178436042436645,
+                "completion_points": -0.28370897587979427
+              },
+              {
+                "utc_day": 20786,
+                "orders": 170,
+                "cost_bps": -0.9358620838706767,
+                "completion_points": -0.2944616443068455
+              }
+            ]
+          }
+        },
+        "stress": {
+          "immediate": {
+            "parent_orders": 350,
+            "mean_cost_bps": 44.1222465652416,
+            "mean_completion_pct": 95.00680530924687,
+            "delta_mean_cost_bps": 0.0,
+            "delta_completion_points": 0.0,
+            "daily_deltas": [
+              {
+                "utc_day": 20785,
+                "orders": 180,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20786,
+                "orders": 170,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              }
+            ]
+          },
+          "full_timing": {
+            "parent_orders": 350,
+            "mean_cost_bps": 43.56870808381189,
+            "mean_completion_pct": 94.72092393915497,
+            "delta_mean_cost_bps": -0.5535384814297076,
+            "delta_completion_points": -0.2858813700918964,
+            "daily_deltas": [
+              {
+                "utc_day": 20785,
+                "orders": 180,
+                "cost_bps": -0.48597863407908254,
+                "completion_points": -0.2777777777777778
+              },
+              {
+                "utc_day": 20786,
+                "orders": 170,
+                "cost_bps": -0.625072437448017,
+                "completion_points": -0.2944616443068456
+              }
+            ]
+          },
+          "stable_timing": {
+            "parent_orders": 350,
+            "mean_cost_bps": 43.57501327641927,
+            "mean_completion_pct": 94.72092393915497,
+            "delta_mean_cost_bps": -0.5472332888223356,
+            "delta_completion_points": -0.2858813700918964,
+            "daily_deltas": [
+              {
+                "utc_day": 20785,
+                "orders": 180,
+                "cost_bps": -0.4737185373425256,
+                "completion_points": -0.2777777777777778
+              },
+              {
+                "utc_day": 20786,
+                "orders": 170,
+                "cost_bps": -0.625072437448017,
+                "completion_points": -0.2944616443068456
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "score_origin": "2026-11-30",
+      "fit_last_outcome_utc": 1795991475,
+      "support": {
+        "fit_days": 6,
+        "base_overrides": 20,
+        "stable_overrides": 10
+      },
+      "scenarios": {
+        "primary": {
+          "immediate": {
+            "parent_orders": 394,
+            "mean_cost_bps": 36.22967830916695,
+            "mean_completion_pct": 98.18445492919194,
+            "delta_mean_cost_bps": 0.0,
+            "delta_completion_points": 0.0,
+            "daily_deltas": [
+              {
+                "utc_day": 20787,
+                "orders": 118,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20788,
+                "orders": 154,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20789,
+                "orders": 122,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              }
+            ]
+          },
+          "full_timing": {
+            "parent_orders": 394,
+            "mean_cost_bps": 35.94561294884914,
+            "mean_completion_pct": 98.08157006875102,
+            "delta_mean_cost_bps": -0.2840653603178112,
+            "delta_completion_points": -0.10288486044091409,
+            "daily_deltas": [
+              {
+                "utc_day": 20787,
+                "orders": 118,
+                "cost_bps": -0.5442281244006452,
+                "completion_points": -0.21926993117951926
+              },
+              {
+                "utc_day": 20788,
+                "orders": 154,
+                "cost_bps": -0.25367318421827434,
+                "completion_points": -0.08906517904160212
+              },
+              {
+                "utc_day": 20789,
+                "orders": 122,
+                "cost_bps": -0.07079641734694467,
+                "completion_points": -0.007760209525657032
+              }
+            ]
+          },
+          "stable_timing": {
+            "parent_orders": 394,
+            "mean_cost_bps": 35.93370490753832,
+            "mean_completion_pct": 98.08157006875102,
+            "delta_mean_cost_bps": -0.2959734016286303,
+            "delta_completion_points": -0.10288486044091409,
+            "daily_deltas": [
+              {
+                "utc_day": 20787,
+                "orders": 118,
+                "cost_bps": -0.584199267564421,
+                "completion_points": -0.21926993117951926
+              },
+              {
+                "utc_day": 20788,
+                "orders": 154,
+                "cost_bps": -0.2544366331499787,
+                "completion_points": -0.08906517904160212
+              },
+              {
+                "utc_day": 20789,
+                "orders": 122,
+                "cost_bps": -0.06962922265558957,
+                "completion_points": -0.007760209525657032
+              }
+            ]
+          }
+        },
+        "stress": {
+          "immediate": {
+            "parent_orders": 394,
+            "mean_cost_bps": 46.31631358885938,
+            "mean_completion_pct": 94.76234841622949,
+            "delta_mean_cost_bps": 0.0,
+            "delta_completion_points": 0.0,
+            "daily_deltas": [
+              {
+                "utc_day": 20787,
+                "orders": 118,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20788,
+                "orders": 154,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20789,
+                "orders": 122,
+                "cost_bps": 0.0,
+                "completion_points": 0.0
+              }
+            ]
+          },
+          "full_timing": {
+            "parent_orders": 394,
+            "mean_cost_bps": 46.230279623902646,
+            "mean_completion_pct": 94.6142458107021,
+            "delta_mean_cost_bps": -0.08603396495673166,
+            "delta_completion_points": -0.1481026055274018,
+            "daily_deltas": [
+              {
+                "utc_day": 20787,
+                "orders": 118,
+                "cost_bps": -0.13809227917307512,
+                "completion_points": -0.42372881355932196
+              },
+              {
+                "utc_day": 20788,
+                "orders": 154,
+                "cost_bps": -0.09792903795366556,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20789,
+                "orders": 122,
+                "cost_bps": -0.02066738857102385,
+                "completion_points": -0.06846251293275665
+              }
+            ]
+          },
+          "stable_timing": {
+            "parent_orders": 394,
+            "mean_cost_bps": 46.23407692891356,
+            "mean_completion_pct": 94.6142458107021,
+            "delta_mean_cost_bps": -0.08223665994581424,
+            "delta_completion_points": -0.1481026055274018,
+            "daily_deltas": [
+              {
+                "utc_day": 20787,
+                "orders": 118,
+                "cost_bps": -0.1330685008180303,
+                "completion_points": -0.42372881355932196
+              },
+              {
+                "utc_day": 20788,
+                "orders": 154,
+                "cost_bps": -0.09689732650891254,
+                "completion_points": 0.0
+              },
+              {
+                "utc_day": 20789,
+                "orders": 122,
+                "cost_bps": -0.014565349506153302,
+                "completion_points": -0.06846251293275665
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
