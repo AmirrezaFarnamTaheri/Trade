@@ -38,9 +38,41 @@ from .portfolio_engine import (
 )
 
 _QUOTE = AssetScaleSpec("USDT", 48)
-_SCOPE = LedgerScope(FinancialEnvironment.BACKTEST, "wallex", "reference-spot-audit")
+#: A journal belongs to one account, so its identity is a default a caller may replace, never a
+#: constant the module imposes. It stays the default because the account id is digested into every
+#: decision frame (`_decision_frame` -> `ScopeKey` -> `scope_component_ref`), so renaming it in place
+#: would move recorded frame ids; an owner that owns its journal passes `journal_account` instead.
+DEFAULT_JOURNAL_ACCOUNT = "reference-spot-audit"
 _OPENING = datetime(1970, 1, 1, tzinfo=UTC)
 _NAMED_COHORT = "REFERENCE_SPOT_LEDGER_PARITY"
+
+
+class ReferenceJournalClaimError(ValueError):
+    """A journal path already holds one account's state: two accounts may not share one journal."""
+
+
+def journal_scope(account_id: str) -> LedgerScope:
+    """Return the one journal scope an account of that name reads and writes."""
+    return LedgerScope(FinancialEnvironment.BACKTEST, "wallex", account_id)
+
+
+_SCOPE = journal_scope(DEFAULT_JOURNAL_ACCOUNT)
+
+
+def claim_journal(path, account_id: str) -> None:
+    """Refuse a journal that already holds state: one journal path belongs to one account.
+
+    The same shape as `promoted_portfolio._claim_account` — the second owner is refused instead of
+    silently inheriting the first account's cash, lots and NAV. Both reference ledgers open with an
+    `OPENING` transaction, so reusing a journal would fund one account twice; a fresh path is the only
+    claimable journal, which each run used to get by accident and now gets by rule.
+    """
+    resolved = Path(path).resolve()
+    if resolved.exists():
+        raise ReferenceJournalClaimError(
+            f"journal {str(resolved)!r} already holds another account's state; "
+            f"account {account_id!r} must open its own journal"
+        )
 
 
 def _amount_text(amount):
@@ -134,7 +166,7 @@ def _sell_lots(positions, base, quantity, net_credit):
     return events
 
 
-def _spot_effect(intent, key, lots):
+def _spot_effect(intent, key, lots, scope=_SCOPE):
     base = _asset(intent.symbol)
     gross = _QUOTE.quanta(intent.notional_quote)
     units = base.quanta(intent.quantity)
@@ -152,7 +184,7 @@ def _spot_effect(intent, key, lots):
     if buy:
         net_qty = base.quanta(intent.net_units_delta)
         lot = LotIdentity(key, _NAMED_COHORT, "daily-spot", intent.symbol, base.asset,
-                          f"{_SCOPE.venue_id}:{intent.symbol}", _QUOTE.asset)
+                          f"{scope.venue_id}:{intent.symbol}", _QUOTE.asset)
         events = [LotEvent(lot, LotMutation.OPEN, net_qty, net_qty, _QUOTE.quanta(-intent.cash_delta))]
     else:
         positions = sorted((lot for lot in lots if lot.identity.holding_asset == base.asset),
@@ -164,14 +196,15 @@ def _spot_effect(intent, key, lots):
 class ReferenceAuditLedger(HistoricalPortfolioLedger):
     """Historical immediate simulation backed by the SQLite financial journal."""
 
-    def __init__(self, *args, path: Path, **kwargs):
+    def __init__(self, *args, path: Path, journal_account: str | None = None, **kwargs):
         super().__init__(*args, **kwargs)
-        if path.exists():
-            raise ValueError("reference audit requires a new financial journal")
+        self.scope = journal_scope(DEFAULT_JOURNAL_ACCOUNT if journal_account is None else journal_account)
+        self.journal_account = self.scope.account_id
+        claim_journal(path, self.journal_account)
         self.store = FinancialStore(path)
         self.transitions = []
         self.head = self.store.commit_transaction(AccountingTransaction(
-            _SCOPE, "opening", "OPENING",
+            self.scope, "opening", "OPENING",
             transfer(_QUOTE, _QUOTE.quanta(self.cash), C.EQUITY_OPENING, C.ASSET_AVAILABLE),
         ), committed_at=_OPENING)
 
@@ -186,29 +219,31 @@ class ReferenceAuditLedger(HistoricalPortfolioLedger):
         snapshot = plan.snapshot
         ordinal = len(self.transitions) + 1
         symbols = set(snapshot.holdings.units) | {intent.symbol for intent in plan.intents}
-        frame = _decision_frame(snapshot, self.head.seq, {_QUOTE.asset, *(_asset(s).asset for s in symbols)}, ordinal)
-        lots = self.store.lots(_SCOPE)
+        frame = _decision_frame(snapshot, self.head.seq, {_QUOTE.asset, *(_asset(s).asset for s in symbols)}, ordinal,
+                                scope=self.scope)
+        lots = self.store.lots(self.scope)
         postings, events = [], []
         if len({intent.symbol for intent in plan.intents}) != len(plan.intents):
             raise ValueError("reference audit accepts at most one fill per instrument per slot")
         for index, intent in enumerate(plan.intents):
-            order_postings, lot_events = _spot_effect(intent, f"{ordinal:09}:{index:03}", lots)
+            order_postings, lot_events = _spot_effect(intent, f"{ordinal:09}:{index:03}", lots, self.scope)
             postings.extend(order_postings)
             events.extend(lot_events)
-        transaction = AccountingTransaction(_SCOPE, f"settle:{frame.frame_id}", "SIMULATED_IMMEDIATE_SPOT_BATCH",
+        transaction = AccountingTransaction(self.scope, f"settle:{frame.frame_id}", "SIMULATED_IMMEDIATE_SPOT_BATCH",
                                             tuple(postings), frame.frame_id, frame.frame_id, tuple(events))
         self.head = self.store.commit_transaction(ProposalAdmissionCommand(transaction, self.head.seq),
                                                   committed_at=snapshot.at)
         return self._project(plan)
 
     def _project(self, plan):
-        self.cash = _QUOTE.amount(self.store.balance(_SCOPE, LedgerAccount(_QUOTE, C.ASSET_AVAILABLE)))
+        self.cash = _QUOTE.amount(self.store.balance(self.scope, LedgerAccount(_QUOTE, C.ASSET_AVAILABLE)))
         fills = []
         with localcontext() as exact:
             exact.prec = 128
             for intent in plan.intents:
                 base = _asset(intent.symbol)
-                self.units[intent.symbol] = base.amount(self.store.balance(_SCOPE, LedgerAccount(base, C.ASSET_AVAILABLE)))
+                self.units[intent.symbol] = base.amount(self.store.balance(
+                    self.scope, LedgerAccount(base, C.ASSET_AVAILABLE)))
                 quote_fee = intent.fee_asset == _QUOTE.asset
                 self.total_fees_quote_equiv += intent.fee_amount * (1 if quote_fee else intent.price)
                 self.cumulative_turnover_quote += intent.notional_quote

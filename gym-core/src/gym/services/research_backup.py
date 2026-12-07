@@ -26,6 +26,7 @@ import sqlite3
 import struct
 import tarfile
 import tempfile
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -34,6 +35,7 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from ..adapters.atomic_text import write_text
+from ..adapters.market_history import CATALOG, HISTORY_DIR, partition_file
 from .encrypted_backup import (
     _SCRYPT_N,
     _SCRYPT_P,
@@ -196,6 +198,19 @@ def _independent(source: Path, folder: Path) -> bool:
     return source.stat().st_dev != folder.stat().st_dev
 
 
+def _market_history_files(database: Path, root: Path) -> set[Path]:
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_schema WHERE name=? AND type='table'", (CATALOG,)).fetchone():
+            return set()
+        files = {partition_file(root, key, table) for key, table in db.execute(
+            f"SELECT partition_id,table_name FROM {CATALOG}",
+        )}
+    for file in files:
+        if not file.is_file() or file.is_symlink() or file.parent.is_symlink() or file.parent.parent.is_symlink():
+            raise BackupAuthenticationError(f"market history partition is unavailable: {file.name}")
+    return files
+
+
 def backup_research(root: Path, destination: Path, *, passphrase: str, keep: int = 7,
                     allow_same_device: bool = False, now: datetime | None = None) -> dict:
     """One snapshot of the data root plus any closed raw segments not yet copied; then prune old snapshots."""
@@ -218,22 +233,30 @@ def backup_research(root: Path, destination: Path, *, passphrase: str, keep: int
     snapshot.mkdir(parents=True)
     entries = []
     closed_segments, open_segments = {}, []
+    market_files: set[Path] = set()
     with tempfile.TemporaryDirectory(prefix=".tg-research-", dir=destination) as scratch:
         for db in sorted(p for p in root.iterdir() if p.suffix in SQLITE_SUFFIXES and p.is_file() and not p.is_symlink()):
             copy = Path(scratch) / db.name
             _snapshot_sqlite(db, copy)
             if db.name == "market.db":
                 closed_segments, open_segments = _segment_inventory(copy)
+                market_files = _market_history_files(copy, root)
             header = _encrypt(copy, snapshot / f"{db.name}.tgfile", passphrase, {"kind": "sqlite", "name": db.name}, True)
             copy.unlink()
             entries.append({k: header[k] for k in ("kind", "name", "plaintext_sha256", "plaintext_size")})
         archive = Path(scratch) / "files.tar"
         nested_databases = []
+        market_files.update(file.parent / "verified.json" for file in tuple(market_files)
+                            if (file.parent / "verified.json").is_file())
+        market_names = {file.relative_to(root) for file in market_files}
+        market_dirs = {directory for file in market_names for directory in file.parents}
 
         def archive_member(info):
             name = Path(info.name)
             if (not (info.isfile() or info.isdir()) or SKIP_NAMES.fullmatch(name.name)
                     or name.name == STATUS_FILE):
+                return None
+            if name.parts[0] == HISTORY_DIR and name not in (market_dirs if info.isdir() else market_names):
                 return None
             if info.isfile() and name.suffix in SQLITE_SUFFIXES:
                 nested_databases.append(name)
@@ -427,6 +450,7 @@ def restore_research(destination: Path, target: Path, *, passphrase: str, segmen
             tar_path.unlink()
         restored.append(entry["name"])
     closed, opened = _segment_inventory(target / "market.db")
+    _market_history_files(target / "market.db", target)
     containers = {}
     coverage = {"status": "NOT_CHECKED", "missing": []}
     if segments:

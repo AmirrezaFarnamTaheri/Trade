@@ -12,6 +12,7 @@ from dataclasses import replace
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from threading import Lock
 
 import aiohttp  # noqa: F401
 
@@ -83,6 +84,7 @@ class Collector(_CollectorCatalogMixin, _CollectorStreamsMixin):
             raise ValueError("depth levels must be 0..20")
         self.db, self.seg, self.demo, self.lim = db, seg, demo, lim
         self.market_write_lock = asyncio.Lock()
+        self._wal_read_gate = Lock()  # Give checkpoints a gap between maintenance reads.
         self._publication_active = False
         self._market_epochs = {}
         self._disconnected_at = {}

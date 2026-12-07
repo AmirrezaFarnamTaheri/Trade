@@ -31,11 +31,24 @@ def store_root(args) -> Path:
     return Path(args.data) / ("demo" if getattr(args, "demo", False) else "live")
 
 
-def open_db(args, preset_at=None) -> MarketDB:
+def open_db(args, preset_at=None, *, readonly=False) -> MarketDB:
     """Open a market store and install first-run rules only when absent."""
-    db = MarketDB(store_root(args) / "market.db")
+    path = store_root(args) / "market.db"
+    if readonly and path.exists():
+        db = MarketDB(path, readonly=True)
+        try:
+            if db.rule_events():
+                return db
+        except BaseException:
+            db.c.close()
+            raise
+        db.c.close()
+    db = MarketDB(path)
     if not db.rule_events():
         RuleService(db).preset(DEFAULT_PRESET, preset_at or now_utc(), actor="first-run")
+    if readonly:
+        db.c.close()
+        return MarketDB(path, readonly=True)
     return db
 
 

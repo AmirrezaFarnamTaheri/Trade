@@ -62,7 +62,9 @@ def live_jobs():
         if not report.get("run_id"):
             rows.append((hypothesis["symbol"], hypothesis["strategy"], "first run pending", "", "", ""))
             continue
-        run = json.loads((ROOT / "runs" / f"{report['run_id']}.json").read_text(encoding="utf-8"))
+        from gym.adapters.run_store import read_run_bytes, run_path
+
+        run = json.loads(read_run_bytes(run_path(ROOT / "runs", report["run_id"])))
         start = float(job["cash"])
         hold = next((v for k, v in run["baselines"].items() if k not in ("hold USDT", "hold TMN")), {})
         pct = lambda x, start=start: f"{100 * float(x) / start:+.2f}%"  # noqa: E731

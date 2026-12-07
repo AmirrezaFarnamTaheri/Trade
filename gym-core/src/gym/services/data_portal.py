@@ -3,10 +3,12 @@ import hashlib
 import json
 import re
 from bisect import bisect_right
-from datetime import datetime
+from contextlib import nullcontext
+from datetime import UTC, datetime
 from decimal import Decimal
 from functools import lru_cache
 
+from ..adapters.decision_snapshot import resolve_bars
 from ..adapters.store import MarketDB
 from ..domain.bars import qualified
 from ..domain.model import (
@@ -20,6 +22,9 @@ from ..domain.model import (
 )
 from ..domain.rules import is_closed
 from ..domain.sim import Spec
+
+#: No decision cutoff — used when a caller asks for the latest archived revision instead.
+_NO_CUTOFF = datetime(9999, 12, 31, tzinfo=UTC)
 
 
 def parse_depth(text):
@@ -176,12 +181,17 @@ class DataPortal:
         return ticks
 
     def venue_candles(self, symbol: str, resolution: str, t0: datetime, t1: datetime, *, as_of=None) -> list[dict]:
-        rows = self.db.c.execute("""SELECT t,o,h,l,c,v,fetched_at FROM (
-            SELECT t,o,h,l,c,v,fetched_at,ROW_NUMBER() OVER(PARTITION BY t ORDER BY fetched_at DESC) AS position
-            FROM candle_vintages WHERE instrument_id=? AND resolution=? AND t>=? AND t<? AND (? IS NULL OR fetched_at<?))
-            WHERE position=1 ORDER BY t""", (self.instrument_key(symbol), resolution, iso(t0), iso(t1), iso(as_of), iso(as_of)))
-        return [{"t": parse_ts(r[0]), **{k: dec(x) for k, x in zip("ohlcv", r[1:6])}, "fetched_at": parse_ts(r[6])}
-                for r in rows]
+        """Bars in `[t0, t1)` resolved by the shared decision-time rule (plan task B1).
+
+        The cutoff is inclusive: a revision archived exactly at the decision cutoff is knowledge the
+        decision had. Volume is `Decimal | None`, where None means activity was never observed rather
+        than an observed zero.
+        """
+        cutoff = _NO_CUTOFF if as_of is None else as_of
+        return [{"t": bar.ts_start, "o": bar.open, "h": bar.high, "l": bar.low, "c": bar.close,
+                 "v": bar.volume, "fetched_at": bar.revision_received_at}
+                for bar in resolve_bars(self.db.c, self.instrument_key(symbol), symbol, resolution,
+                                        cutoff=cutoff, since=t0, until=t1)]
 
     def observed(self, symbol: str, t0: datetime, t1: datetime) -> bool:
         """Whether the collector was writing this pair's book (change-only rows plus heartbeats) in [t0, t1)."""
@@ -225,15 +235,43 @@ class DataPortal:
 POOR_DATA_SHARE = 0.2  # more flagged rows than this and paper entries on the market are not trusted
 
 
-def quality_report(db: MarketDB, since: datetime) -> dict[str, dict]:
+def quality_report(db: MarketDB, since: datetime, *, read_gate=None) -> dict[str, dict]:
     """Per market since `since`: stored quote rows, share carrying a disqualifying flag, and the longest silence."""
     out = {}
-    for instrument, rows, flagged, longest in db.c.execute("""
-            SELECT instrument_id, count(*), sum(flags != ''), coalesce(max(gap), 0) FROM (
-                SELECT instrument_id, flags,
-                       (julianday(ts_avail) - julianday(lag(ts_avail) OVER (PARTITION BY instrument_id ORDER BY ts_avail))) * 86400 AS gap
-                FROM book_top WHERE ts_avail >= ?) GROUP BY instrument_id""", (iso(since),)):
-        share = flagged / rows if rows else 1.0
+    read_gate = read_gate or nullcontext()
+    boundary = iso(since)
+    high, = db.c.execute("SELECT max(rowid) FROM book_top").fetchone()
+    if high is None:
+        return out
+    instrument = ""
+    while True:
+        # Seek to the next instrument using the existing (instrument_id, ts_avail) index.
+        instrument, = db.c.execute("SELECT min(instrument_id) FROM book_top WHERE instrument_id>?",
+                                   (instrument,)).fetchone()
+        if instrument is None:
+            break
+        # Close each page before the next seek, even on a market with many updates.
+        rows, flagged, longest = 0, 0, 0.0
+        stamp, rowid, previous_day = boundary, 0, None
+        while True:
+            with read_gate:
+                page = db.c.execute(
+                    "SELECT ts_avail,rowid,flags,julianday(ts_avail) FROM book_top WHERE instrument_id=? "
+                    "AND ts_avail>=? AND (ts_avail,rowid)>(?,?) AND rowid<=? ORDER BY ts_avail,rowid LIMIT 8192",
+                    (instrument, stamp, stamp, rowid, high),
+                ).fetchall()
+            if not page:
+                break
+            rows += len(page)
+            for _, _, flags, day in page:
+                flagged += bool(flags)
+                if day is not None and previous_day is not None:
+                    longest = max(longest, (day - previous_day) * 86400)
+                previous_day = day
+            stamp, rowid = page[-1][:2]
+        if not rows:
+            continue
+        share = flagged / rows
         out[instrument.split(":", 1)[1]] = {"rows": rows, "flagged_share": round(share, 4), "longest_gap_s": round(longest, 1),
                                             "grade": "POOR" if share > POOR_DATA_SHARE or longest > 3600 else "OK"}
     return out

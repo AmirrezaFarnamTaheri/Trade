@@ -121,7 +121,8 @@ def test_segment_prefix_is_readable_before_indexing(tmp_path):
         assert db.c.execute("SELECT state FROM segments WHERE seg_id=?", (seg_id,)).fetchone() == ("SEALED",)
 
 
-def test_crash_recovery_seals_verified_prefix_and_quarantines_orphaned_index(tmp_path):
+@pytest.mark.parametrize("owned_only", [False, True])
+def test_crash_recovery_seals_verified_prefix_and_quarantines_orphaned_index(tmp_path, owned_only):
     db = MarketDB(tmp_path / "market.db")
     raw = tmp_path / "raw"
     writer = SegmentWriter(raw, db)
@@ -141,7 +142,7 @@ def test_crash_recovery_seals_verified_prefix_and_quarantines_orphaned_index(tmp
         db.c.execute("UPDATE segments SET sha256=NULL,state='OPEN' WHERE seg_id=?", (seg_id,))
         db.add_book_top(quote(START, "9", "10"), ref)
         db.add_book_top(quote(START + timedelta(seconds=1), "9", "10"), f"{seg_id}#2")
-        (recovery,) = recover_segments(db, raw, START + timedelta(hours=1), apply=True)
+        (recovery,) = recover_segments(db, raw, START + timedelta(hours=1), apply=True, owned_only=owned_only)
         assert source.read_bytes() == crash_bytes
         recovered = raw / recovery["sealed_relpath"]
         assert [frame["raw"] for frame in read_segment(recovered)] == [raw_frame]

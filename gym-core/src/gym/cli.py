@@ -57,6 +57,7 @@ from .commands.maintenance import (
     verify_backup_manifest_cmd,
     verify_segments_cmd,
 )
+from .commands.qualification_status import qualification_cmd
 from .commands.research import (
     allocate_cmd,
     breadth_journal_cmd,
@@ -423,6 +424,12 @@ def main(argv=None):
     apo.add_argument("--demo", action="store_true")
     apf = sub.add_parser("arm-preflight", help="read-only READY/BLOCKED checklist for a future funded probe; never arms")
     apf.add_argument("--demo", action="store_true")
+    qs = sub.add_parser("qualification", help="read-only frozen-design list, cohort sufficiency and qualification gate; authorizes nothing")
+    qs.add_argument("mode", choices=("list", "cohort", "gate"))
+    qs.add_argument("--design-id", help="frozen TRIAL_DESIGN id to judge in cohort mode")
+    qs.add_argument("--cohort", type=Path, help="observed-cohort JSON for cohort mode")
+    qs.add_argument("--claim", type=Path, help="qualification-claim JSON for gate mode")
+    qs.add_argument("--demo", action="store_true", help="read the isolated DEMO store")
     dr = sub.add_parser("doctor", help="read-only workspace integrity check: stores, raw segments, journals, disk, backups, keys")
     dr.add_argument("--full", action="store_true", help="re-hash every raw segment, not only yesterday's and today's")
     dr.add_argument("--archive", action="append", default=[], help="also look in this archive folder (repeatable)")
@@ -535,6 +542,7 @@ def main(argv=None):
     commands["market-paper-terms"] = market_paper_terms_cmd
     commands["shadow-portfolio"] = shadow_portfolio_cmd
     commands["operator-review"] = operator_review_cmd
+    commands["qualification"] = qualification_cmd
     if args.cmd in commands:
         try:
             return commands[args.cmd](args)

@@ -1,52 +1,29 @@
-"""Read-only SQLite candle reader adapter keyed by instrument_id."""
+"""Read-only SQLite candle reader adapter keyed by instrument_id.
+
+The point-in-time resolution rule and the `CandleObservation` record live in
+`domain.forecasts.market_snapshot`; this adapter is one of its two callers (plan task B1).
+"""
 from __future__ import annotations
 
 import json
 import sqlite3
-from dataclasses import dataclass
 from datetime import datetime
-from decimal import Decimal
 from pathlib import Path
 
+from ..domain.forecasts.market_snapshot import CandleObservation
 from ..domain.model import BookTop, TradeTick, dec, iso, parse_ts
-from ..domain.timeframe_panel import (
-    BarPoint,
-    build_bar_points_from_rows,
-    resolution_timedelta,
-)
+from ..domain.timeframe_panel import BarPoint, build_bar_points_from_rows
+from .decision_snapshot import resolve_bars
+from .market_history import open_market_readonly
 from .snapshot_io import readonly_snapshot as readonly_snapshot
+
+__all__ = ["CandleObservation", "candle_instrument", "load_book_and_trades", "load_candle_observations",
+           "load_keyed_candles", "lot_rules_by_date", "observation_coverage", "open_readonly_market_db",
+           "opening_candle_volumes", "reference_candle_vintages"]
 
 
 def open_readonly_market_db(db_path: Path) -> sqlite3.Connection:
-    return sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True, timeout=10.0)
-
-
-@dataclass(frozen=True, slots=True)
-class CandleObservation:
-    """One bar revision with the three clocks kept separate (bar close, first receipt, revision receipt)."""
-
-    symbol: str
-    instrument_id: str
-    resolution: str
-    ts_start: datetime
-    ts_avail: datetime
-    first_received_at: datetime
-    revision_received_at: datetime
-    revision_count: int
-    open: Decimal
-    high: Decimal
-    low: Decimal
-    close: Decimal
-    volume: Decimal | None
-    bar_source: str = "NATIVE"
-
-    @property
-    def volume_known(self) -> bool:
-        return self.volume is not None
-
-    def observable_at(self, decision_cut: datetime) -> bool:
-        """A bar is usable only when the selected revision had been archived by the decision cut."""
-        return max(self.ts_avail, self.revision_received_at) <= decision_cut
+    return open_market_readonly(db_path)
 
 
 def load_candle_observations(
@@ -58,54 +35,16 @@ def load_candle_observations(
     since_iso: str | None = None,
     limit: int = 25000,
 ) -> list[CandleObservation]:
-    """Point-in-time bars for one decision cut, selecting the latest revision received by then.
+    """Point-in-time bars for one decision cut.
 
-    The scheduled bar close, the first archived receipt of that bar and the receipt of the selected
-    revision are reported separately, so a late first download never becomes earlier knowledge and
-    a later correction cannot retroactively change an earlier decision.
+    Delegates to the shared rule in `domain.forecasts.market_snapshot`, so the replay adapter and
+    the forward `DataPortal` cannot answer the same question differently.
     """
     inst = candle_instrument(con, symbol)
     if inst is None:
         return []
-    clauses = ["instrument_id = ?", "resolution = ?", "fetched_at <= ?"]
-    params: list = [inst[0], resolution, iso(decision_cut)]
-    if since_iso is not None:
-        clauses.append("t >= ?")
-        params.append(since_iso)
-    sql = (
-        "WITH scoped AS ("
-        "SELECT t, o, h, l, c, v, fetched_at,"
-        " ROW_NUMBER() OVER (PARTITION BY t ORDER BY fetched_at DESC) AS rn,"
-        " MIN(fetched_at) OVER (PARTITION BY t) AS first_received,"
-        " COUNT(*) OVER (PARTITION BY t) AS revision_count "
-        f"FROM candle_vintages WHERE {' AND '.join(clauses)}"
-        ") SELECT t, o, h, l, c, v, fetched_at, first_received, revision_count FROM scoped "
-        "WHERE rn = 1 ORDER BY t DESC LIMIT ?"
-    )
-    rows = con.execute(sql, (*params, limit)).fetchall()
-    rows.reverse()
-    step = resolution_timedelta(resolution)
-    observations: list[CandleObservation] = []
-    for t, o, h, low, c, v, fetched_at, first_received, revision_count in rows:
-        start = parse_ts(t)
-        observations.append(
-            CandleObservation(
-                symbol=symbol,
-                instrument_id=str(inst[0]),
-                resolution=resolution,
-                ts_start=start,
-                ts_avail=start + step,
-                first_received_at=parse_ts(first_received),
-                revision_received_at=parse_ts(fetched_at),
-                revision_count=int(revision_count),
-                open=dec(o),
-                high=dec(h),
-                low=dec(low),
-                close=dec(c),
-                volume=dec(v) if v is not None else None,
-            )
-        )
-    return observations
+    return resolve_bars(con, str(inst[0]), symbol, resolution, cutoff=decision_cut,
+                        since=None if since_iso is None else parse_ts(since_iso), limit=limit)
 
 
 def observation_coverage(
@@ -245,24 +184,24 @@ def load_book_and_trades(
         b_rows = con.execute(
             "SELECT ts_avail, bid, ask, bid_qty, ask_qty, flags, depth "
             "FROM book_top WHERE instrument_id = ? AND ts_avail >= ? AND ts_avail <= ? "
-            "ORDER BY ts_avail DESC LIMIT ?",
+            "ORDER BY ts_avail DESC, rowid DESC LIMIT ?",
             (inst_id, since_iso, until_iso, max_books),
         ).fetchall()
         t_rows = con.execute(
             "SELECT ts_event, ts_avail, price, qty, aggressor "
             "FROM trades WHERE instrument_id = ? AND ts_avail >= ? AND ts_avail <= ? "
-            "ORDER BY ts_avail DESC LIMIT ?",
+            "ORDER BY ts_avail DESC, rowid DESC LIMIT ?",
             (inst_id, since_iso, until_iso, max_trades),
         ).fetchall()
     else:
         b_rows = con.execute(
             "SELECT ts_avail, bid, ask, bid_qty, ask_qty, flags, depth "
-            "FROM book_top WHERE instrument_id = ? AND ts_avail >= ? ORDER BY ts_avail DESC LIMIT ?",
+            "FROM book_top WHERE instrument_id = ? AND ts_avail >= ? ORDER BY ts_avail DESC, rowid DESC LIMIT ?",
             (inst_id, since_iso, max_books),
         ).fetchall()
         t_rows = con.execute(
             "SELECT ts_event, ts_avail, price, qty, aggressor "
-            "FROM trades WHERE instrument_id = ? AND ts_avail >= ? ORDER BY ts_avail DESC LIMIT ?",
+            "FROM trades WHERE instrument_id = ? AND ts_avail >= ? ORDER BY ts_avail DESC, rowid DESC LIMIT ?",
             (inst_id, since_iso, max_trades),
         ).fetchall()
     b_rows.reverse()

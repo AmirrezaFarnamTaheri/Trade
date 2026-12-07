@@ -15,11 +15,15 @@ The development preflight uses the 2023 Binance BTC/ETH/XRP spot archives. The s
 
 This is development replay on an already reviewed year. It verifies the allocation-to-ledger path and shows that the new plumbing does not produce a profitable qualification result by itself. Fee equivalents, modeled spread, balances, quantities, turnover, and rejected intents are recorded by sleeve. The report reproduced byte for byte. [Machine-readable results](preflight-results.json)
 
-## Forward registration requirements
+## Weekly protocol and feed readiness
 
 The paper input producer in the working tree (`gym-core/scripts/produce_pilot_input.py`) defaults to Wallex. These controls were replayed on Binance spot data. A forward trial needs a venue-specific input adapter with decision-time candle availability, quote timestamps, actual fees and lot rules, and a consistent definition of a usable slot. A healthy collector endpoint alone does not establish that it captures the intended Binance inputs.
 
-The trial design in the working tree (`gym-core/src/gym/services/governance/trial_design.py`) recognises daily opening and closing clocks. The prospective comparison accepts candidates from the registered strategy catalogue. The weekly portfolio controls need a supported weekly schedule and candidate registration before using that path. Freeze the four arms and venue assumptions before opening a forward scoring calendar. A later report should compare paired net returns and drawdown and preserve costs and missed fills per arm. [Prospective comparison](../../../../gym-core/src/gym/services/prospective_comparisons.py)
+The trial design accepts `WEEKLY_MONDAY_UTC` with both cohort endpoints aligned to Monday 00:00 UTC. The local demo registry has a frozen weekly protocol covering the four arms, venue, amounts, rule source hashes, and the published regular spot fee used in paper. The readiness command writes the registry event ID and a separate feed result. It leaves the scoring calendar unset.
+
+On 8 December 2026, the public Binance server clock, depth and symbol-rule endpoints returned HTTP 451 with a restricted-location response. The registry command reproduced that refusal on the clock endpoint and recorded it as `BLOCKED`. The paper protocol is registered, with its forward scoring window still unopened. [Official public market-data endpoints](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md) · [Published spot fees](https://www.binance.com/en/fee/trading)
+
+The adapter verifies exact symbol rules, retains exchange notional filters, and uses completed daily closes for the same strategy votes. The public REST best bid and ask carry a local request interval and receipt time. The exchange event timestamp is absent from that endpoint. A weekly scoring worker would capture an eligible execution quote after each declared entry boundary and preserve missed and partial fills. Establish a usable native feed before assigning the scoring calendar. A Wallex arm would require its own venue-specific declaration and matched inputs. [Prospective comparison](../../../../gym-core/src/gym/services/prospective_comparisons.py)
 
 ## Reproduce
 
@@ -27,4 +31,7 @@ From the parent study directory, run the module with the project Python environm
 
 ```text
 python -m forward_trial.preflight --base <bar-cache> --out <preflight.json>
+python -m forward_trial.register --registry-root <local-demo-registry> --out <readiness.json>
 ```
+
+The registration command exits with status 2 when the feed is blocked and still records the protocol and readiness receipt.

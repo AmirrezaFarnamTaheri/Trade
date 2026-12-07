@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import sys
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 from itertools import groupby
 from pathlib import Path
@@ -251,9 +252,11 @@ def compact_quotes(db: _store().MarketDB, before: datetime, bucket: str, now: da
     width, cut = COMPACT_BUCKETS[bucket], iso(before)
     db.c.execute("BEGIN IMMEDIATE")
     try:
-        removed = db.c.execute(f"""DELETE FROM book_top WHERE ts_avail < ? AND rowid NOT IN (
+        changes_before = db.c.total_changes
+        db.c.execute(f"""DELETE FROM book_top WHERE ts_avail < ? AND rowid NOT IN (
             SELECT max(rowid) FROM book_top WHERE ts_avail < ? GROUP BY instrument_id, substr(ts_avail, 1, {width}))""",
-                               (cut, cut)).rowcount
+                     (cut, cut))
+        removed = db.c.total_changes - changes_before
         db.add_quality(now, None, "COMPACTED", f"before={cut};bucket={bucket};rows={removed}")
         db.c.execute("COMMIT")
     except BaseException:
@@ -405,28 +408,129 @@ def _seal_prefix(source, destination, expected):
         stage.unlink(missing_ok=True)
 
 
-def _quarantine_segment_refs(db, seg_id, first, last, now):
+QUARANTINE_TABLES = (
+    ("trades", ("seg_ref",)), ("book_top", ("depth_ref", "bid_ref", "ask_ref")),
+    ("global_reference_observations", ("seg_ref",)),
+)
+# Bounds the bound parameters per statement; a recovery run needs a single pass per table.
+QUARANTINE_PREFIXES_PER_QUERY = 256
+QUARANTINE_READ_ROWS = 65_536
+
+
+class _SegmentRefScan:
+    """Every row that references any candidate segment, fetched once per table for a whole recovery run.
+
+    Rows are claimed as they are quarantined, so a row that references two recovered segments is
+    attributed to the first one only, exactly as repeated per-segment queries would see it.
+    """
+
+    def __init__(self, db, seg_ids, *, incremental=False, read_gate=None):
+        self.db, self.seg_ids = db, tuple(dict.fromkeys(seg_ids))
+        self._rows, self._claimed = {}, set()
+        self.incremental = incremental
+        self.read_gate = read_gate or nullcontext()
+        self._through = dict.fromkeys((table for table, _ in QUARANTINE_TABLES), 0)
+
+    def rows(self, table, references):
+        if table not in self._rows:
+            if self.incremental:
+                self._extend(table, references, self.read_gate)
+            else:
+                self._rows[table] = _scan_segment_refs(self.db, table, references, self.seg_ids)
+        return self._rows[table]
+
+    def _extend(self, table, references, read_gate):
+        cursor = self.db.c.execute(f"SELECT max(rowid) FROM {table}")
+        upper = cursor.fetchone()[0] or 0
+        cursor.close()
+        rows = self._rows.setdefault(table, [])
+        for lower in range(self._through[table], upper, QUARANTINE_READ_ROWS):
+            bounds = (lower, min(lower + QUARANTINE_READ_ROWS, upper))
+            with read_gate:
+                rows.extend(_scan_segment_refs(self.db, table, references, self.seg_ids, bounds))
+        self._through[table] = max(upper, self._through[table])
+
+    def prepare(self):
+        if self.incremental:
+            for table, references in QUARANTINE_TABLES:
+                self.rows(table, references)
+
+    def refresh_tail(self):
+        if self.incremental:
+            for table, references in QUARANTINE_TABLES:
+                self._extend(table, references, nullcontext())
+
+    def pending(self, table, references):
+        return [record for record in self.rows(table, references)
+                if (table, record["source_rowid"]) not in self._claimed]
+
+    def claim(self, table, rowid):
+        self._claimed.add((table, rowid))
+
+
+def _scan_segment_refs(db, table, references, seg_ids, bounds=None):
+    """One query per table (per chunk of candidates) whose predicate covers every candidate prefix."""
+    rows = []
+    size = QUARANTINE_PREFIXES_PER_QUERY
+    for start in range(0, len(seg_ids), size):
+        chunk = seg_ids[start:start + size]
+        groups = {}
+        for seg_id in chunk:
+            groups.setdefault(len(seg_id) + 1, []).append(seg_id + "#")
+        scoped = " OR ".join(f"substr({key},1,?) IN ({','.join('?' for _ in prefixes)})"
+                             for key in references for prefixes in groups.values())
+        params = tuple(value for _ in references for length, prefixes in groups.items() for value in (length, *prefixes))
+        if bounds is not None:
+            scoped = f"rowid>? AND rowid<=? AND ({scoped})"
+            params = (*bounds, *params)
+        cursor = db.c.execute(f"SELECT rowid AS source_rowid,* FROM {table} WHERE {scoped}", params)
+        names = tuple(column[0] for column in cursor.description)
+        rows += [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
+        cursor.close()
+    return sorted(rows, key=lambda record: record["source_rowid"])
+
+
+def _quarantine_matched(db, scan, seg_id, first, last, now):
+    """Quarantine and delete the `seg_id` references `scan` matched, in the order a scan per segment saw them."""
     prefix = seg_id + "#"
-    for table, references in (
-        ("trades", ("seg_ref",)), ("book_top", ("depth_ref", "bid_ref", "ask_ref")),
-        ("global_reference_observations", ("seg_ref",)),
-    ):
-        scoped = " OR ".join(f"substr({key},1,?)=?" for key in references)
-        cursor = db.c.execute(f"SELECT rowid AS source_rowid,* FROM {table} WHERE {scoped}",
-                              (len(prefix), prefix) * len(references))
-        names = tuple(col[0] for col in cursor.description)
-        for row in cursor.fetchall():
-            record = dict(zip(names, row, strict=True))
+    for table, references in QUARANTINE_TABLES:
+        for record in scan.pending(table, references):
             refs = [record[key][len(prefix):] for key in references if (record[key] or "").startswith(prefix)]
-            if any(first is None or not re.fullmatch(r"[1-9][0-9]{0,17}", ref) or not first <= int(ref) <= last
-                   for ref in refs):
-                db.c.execute("INSERT INTO segment_quarantine(table_name,old_rowid,segment_id,recorded_at,payload_json)"
-                             " VALUES(?,?,?,?,?)",
-                             (table, row[0], seg_id, iso(now), json.dumps(record, sort_keys=True)))
-                db.c.execute(f"DELETE FROM {table} WHERE rowid=?", (row[0],))
+            # No matching reference means the shared scan matched this row for another segment: leave it there.
+            if not any(first is None or not re.fullmatch(r"[1-9][0-9]{0,17}", ref) or not first <= int(ref) <= last
+                       for ref in refs):
+                continue
+            if scan.incremental:
+                current = db.c.execute(f"SELECT * FROM {table} WHERE rowid=?", (record["source_rowid"],))
+                fields = tuple(field[0] for field in current.description)
+                latest = current.fetchone()
+                current.close()
+                if latest is None or any(latest[fields.index(key)] != record[key] for key in references):
+                    continue
+                record = {**dict(zip(fields, latest, strict=True)), "source_rowid": record["source_rowid"]}
+            scan.claim(table, record["source_rowid"])
+            db.c.execute("INSERT INTO segment_quarantine(table_name,old_rowid,segment_id,recorded_at,payload_json)"
+                         " VALUES(?,?,?,?,?)",
+                         (table, record["source_rowid"], seg_id, iso(now), json.dumps(record, sort_keys=True)))
+            db.c.execute(f"DELETE FROM {table} WHERE rowid=?", (record["source_rowid"],))
 
 
-def _register_recovery(db, seg_id, path, row, prefix, now):
+def _quarantine_segment_refs(db, seg_id, first, last, now, scan=None):
+    """Quarantine one recovered segment's references; pass `scan` to share one pass per table across a run."""
+    if scan is None or seg_id not in scan.seg_ids:
+        scan = _SegmentRefScan(db, (seg_id,))
+    _quarantine_matched(db, scan, seg_id, first, last, now)
+
+
+def _quarantine_segments(db, candidates, now):
+    """Quarantine several recovered segments in one call: one pass per table for all of their prefixes."""
+    candidates = tuple(candidates)
+    scan = _SegmentRefScan(db, (seg_id for seg_id, _, _ in candidates))
+    for seg_id, first, last in candidates:
+        _quarantine_matched(db, scan, seg_id, first, last, now)
+
+
+def _register_recovery(db, seg_id, path, row, prefix, now, scan=None):
     _, first, last, complete, earliest, latest = prefix
     alias = None
     if not complete:
@@ -437,10 +541,14 @@ def _register_recovery(db, seg_id, path, row, prefix, now):
         row["sealed_relpath"] = alias
     with path.open("rb") as stream:
         digest = _store().hashlib.file_digest(stream, "sha256").hexdigest()
+    if scan is not None:
+        scan.prepare()
     db.c.execute("BEGIN IMMEDIATE")
     try:
+        if scan is not None:
+            scan.refresh_tail()
         db.add_segment(seg_id, path, first or 0, last or 0, digest, path.stat().st_size, now, sealed_relpath=alias)
-        _quarantine_segment_refs(db, seg_id, first, last, now)
+        _quarantine_segment_refs(db, seg_id, first, last, now, scan)
         if alias:
             beginning, end = sorted((earliest, latest)) if earliest and latest else (None, None)
             db.add_quality(now, None, "CRASH_TAIL_RECOVERED", seg_id, window_start=beginning, window_end=end)
@@ -452,7 +560,7 @@ def _register_recovery(db, seg_id, path, row, prefix, now):
         raise
 
 
-def _inspect_tail(db, root, seg_id, now, apply, owned_only):
+def _inspect_tail(db, root, seg_id, now, apply, owned_only, scan=None):
     from .raw_segment_owner import is_marked, owner_path, try_lock
 
     path = _segment_file(root, seg_id)
@@ -466,13 +574,13 @@ def _inspect_tail(db, root, seg_id, now, apply, owned_only):
             if not try_lock(marker):
                 return None
             if is_marked(marker):
-                return _recover_tail(db, path, seg_id, now, apply)
+                return _recover_tail(db, path, seg_id, now, apply, scan)
     if owned_only or now.timestamp() - path.stat().st_mtime < 600:
         return None
-    return _recover_tail(db, path, seg_id, now, apply)
+    return _recover_tail(db, path, seg_id, now, apply, scan)
 
 
-def _recover_tail(db, path, seg_id, now, apply):
+def _recover_tail(db, path, seg_id, now, apply, scan=None):
     current = db.c.execute("SELECT sha256 FROM segments WHERE seg_id=?", (seg_id,)).fetchone()
     if current and current[0] is not None:
         return None
@@ -483,17 +591,25 @@ def _recover_tail(db, path, seg_id, now, apply):
     row = {"seg_id": seg_id, "records": count, "seq_from": first, "seq_to": last, "complete": complete,
            "bytes": path.stat().st_size, "sha256": sha}
     if apply:
-        _register_recovery(db, seg_id, path, row, prefix, now)
+        _register_recovery(db, seg_id, path, row, prefix, now, scan)
     return row
 
 
-def recover_segments(db: _store().MarketDB, root: Path, now: datetime, *, apply: bool = False, owned_only=False) -> list[dict]:
+def recover_segments(db: _store().MarketDB, root: Path, now: datetime, *, apply: bool = False, owned_only=False,
+                     read_gate=None) -> list[dict]:
     """Seal the verified crash prefix and retain the original raw evidence."""
     manifest = {seg_id: digest for seg_id, digest, _, _, _ in db.segment_manifest()}
     unregistered = [name for name in _unregistered_segments(root, set(manifest)) if not name.endswith(".recovered.jsonl.zst")]
     candidates = unregistered + [seg_id for seg_id, digest in manifest.items() if digest is None]
+    if owned_only:
+        from .raw_segment_owner import owner_path
+
+        candidates = [seg_id for seg_id in candidates if (path := _segment_file(root, seg_id)) is not None
+                      and (marker := owner_path(path)).is_file() and not marker.is_symlink()]
     out = []
+    # One pass per table for every candidate, shared by the per-segment transactions below.
+    scan = _SegmentRefScan(db, candidates, incremental=owned_only, read_gate=read_gate) if apply else None
     for seg_id in candidates:
-        if (row := _inspect_tail(db, root, seg_id, now, apply, owned_only)) is not None:
+        if (row := _inspect_tail(db, root, seg_id, now, apply, owned_only, scan)) is not None:
             out.append(row)
     return out

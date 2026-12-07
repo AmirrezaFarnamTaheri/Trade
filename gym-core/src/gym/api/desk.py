@@ -29,6 +29,7 @@ def _paper_operations(runs) -> dict:
             pass
     projection = build_live_operations_projection(generation=record.get("generation"),
                                                   statement=record.get("statement"),
+                                                  fees=record.get("fees"),
                                                   facts_obtained_at=iso(now_utc()))
     return {**projection, "slot": record.get("slot"), "job_status": record.get("status", record.get("state"))}
 

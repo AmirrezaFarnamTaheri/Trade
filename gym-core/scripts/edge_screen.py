@@ -8,7 +8,6 @@ Run from gym-core: `uv run --no-sync python scripts/edge_screen.py [--db ../data
 from __future__ import annotations
 
 import argparse
-import sqlite3
 import sys
 from bisect import bisect_left, bisect_right
 from itertools import groupby
@@ -16,6 +15,7 @@ from math import sqrt
 from pathlib import Path
 from statistics import fmean, median, pvariance, stdev
 
+from gym.adapters.market_history import open_market_readonly
 from gym.domain.bars import DISQUALIFY
 from gym.domain.performance import _moments, deflated_sharpe
 
@@ -287,7 +287,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("screens", nargs="*", choices=[*SCREENS, []], default=list(SCREENS))
     parser.add_argument("--db", type=Path, default=Path(__file__).resolve().parents[2] / "data/live/market.db")
     args = parser.parse_args(argv)
-    connection = sqlite3.connect(f"file:{args.db.as_posix()}?mode=ro", uri=True)
+    connection = open_market_readonly(args.db)
     try:
         for name in args.screens or SCREENS:
             SCREENS[name](connection)

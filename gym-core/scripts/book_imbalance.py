@@ -7,12 +7,13 @@ Registered in docs/trial-log.md before this script ran. `rank` uses quotes recor
     uv run --no-sync python scripts/book_imbalance.py score --db ../data/live/market.db --threshold 0.8 --hold 5
 """
 import argparse
-import sqlite3
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from random import Random
 from statistics import fmean, pvariance
+
+from gym.adapters.market_history import open_market_readonly
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from gym.domain.performance import _moments, deflated_sharpe  # noqa: E402
@@ -116,7 +117,7 @@ def main(argv) -> int:
     parser.add_argument("--threshold", type=float, choices=THRESHOLDS)
     parser.add_argument("--hold", type=int, choices=HOLDS)
     args = parser.parse_args(argv)
-    connection = sqlite3.connect(f"file:{args.db.as_posix()}?mode=ro", uri=True)
+    connection = open_market_readonly(args.db)
     if args.action == "rank":
         rank(connection)
     else:

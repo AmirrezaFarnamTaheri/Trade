@@ -40,7 +40,7 @@ def replay_cmd(args) -> int:
         raise ValueError("--volatility-model needs --vol-target")
     if not (store_root(args) / "market.db").exists():
         raise ValueError(f"no data in {store_root(args)}")
-    db, symbol = open_db(args), args.symbol.upper()
+    db, symbol = open_db(args, readonly=True), args.symbol.upper()
     symbols = [s.strip() for s in symbol.split(",") if s.strip()]
     symbol = symbols[0]
     try:
@@ -332,7 +332,7 @@ def allocate_cmd(args) -> int:
 
     now = now_utc()
     day = _scheduled_day(args, now)
-    db = open_db(args)
+    db = open_db(args, readonly=True)
     try:
         entries = run_day(db, store_root(args), [s.upper() for s in args.symbols], now,
                           cash=Decimal(args.cash), lookback=args.lookback, vol_target=args.vol_target, band=args.band,
@@ -347,7 +347,7 @@ def convert_route_cmd(args) -> int:
     """Print the cheapest Toman/USDT conversion route at the latest recorded quotes. Places no order."""
     from ..services.conversion_route import recommend
 
-    db = open_db(args)
+    db = open_db(args, readonly=True)
     try:
         direction = "TMN_TO_USDT" if args.to == "USDT" else "USDT_TO_TMN"
         print(json.dumps(recommend(db, Decimal(args.amount), direction, now_utc(), Decimal(args.fee)), indent=2))
@@ -362,7 +362,7 @@ def mix_journal_cmd(args) -> int:
 
     now = now_utc()
     day = _scheduled_day(args, now)
-    db = open_db(args)
+    db = open_db(args, readonly=True)
     try:
         entry = run_mix_day(db, store_root(args), now, cash=Decimal(args.cash), required_day=day)
     finally:
@@ -389,7 +389,7 @@ def breadth_journal_cmd(args) -> int:
             history_cmd(SimpleNamespace(data=args.data, demo=False, symbols=symbols, resolution="1d", start=since, end=None, best_effort=True))
         except (ValueError, OSError, sqlite3.Error) as error:  # the venue is often unreachable here: decide on stored candles
             print(f"refresh failed, deciding on stored candles: {error}", file=sys.stderr)
-    db = open_db(args)
+    db = open_db(args, readonly=True)
     try:
         now = now_utc()
         required_day = scheduled_at.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
@@ -407,7 +407,7 @@ def calibrate_cmd(args) -> int:
     from ..services.cost_defaults import save_calibration
     from ..services.execution_calibration import feed_latency, fill_quality
 
-    db = open_db(args)
+    db = open_db(args, readonly=True)
     try:
         at = now_utc()
         report = {"feed": feed_latency(db, at - timedelta(hours=args.hours), until=at),
@@ -442,12 +442,12 @@ def summary_cmd(args):
 
 def evidence_cmd(args):
     """Read saved economic evidence and record an independent operator decision."""
-    from ..adapters.run_store import record_decision, run_path
+    from ..adapters.run_store import read_run_bytes, record_decision, run_path
     from ..services.diagnostics import diagnostics
     from ..services.reports import economic_report, markdown
 
     root = store_root(args) / "runs"
-    out = json.loads(run_path(root, args.run_id).read_text("utf-8"))
+    out = json.loads(read_run_bytes(run_path(root, args.run_id)))
     diag = None
     if args.diagnostics and out["inputs"].get("kind") != "live-session":
         db = open_db(args)
@@ -478,7 +478,7 @@ def session_cmd(args):
     cash = Decimal(args.cash or (300_000_000 if symbol.endswith("TMN") else 1000))
     subscriptions = tuple(x.strip() for x in args.subscribe.split(",") if x.strip())
     cost = calibrated_cost(root, symbol, fee=args.fee, latency_ms=args.latency_ms)
-    db = open_db(args)
+    db = open_db(args, readonly=True)
     try:
         asyncio.run(watch(db, root / "runs", symbol, args.seconds,
                           args.res, cash, args.demo, subscriptions, cost,

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from gym.adapters.market_history import CATALOG, CATALOG_DDL, partition_file
 from gym.adapters.store import MarketDB, SegmentWriter
 from gym.services.doctor import diagnose
 from gym.services.encrypted_backup import BackupAuthenticationError, BackupUnsafe
@@ -80,6 +81,27 @@ def test_nested_database_backup_restores_committed_wal_without_sidecars(tmp_path
             assert copy.execute("SELECT value FROM results").fetchall() == [(42,)]
     finally:
         conn.close()
+
+
+def test_backup_keeps_the_cold_files_referenced_by_its_sqlite_snapshot(tmp_path):
+    root = data_root(tmp_path)
+    dest = tmp_path / "backup"
+    dest.mkdir()
+    key = "1234567890abcdef"
+    with sqlite3.connect(root / "market.db") as db:
+        db.execute(CATALOG_DDL)
+        db.execute(f"INSERT INTO {CATALOG} VALUES(?,?,?,?,?,?,?,?)",
+                   (key, "book_top", "wallex:BTCUSDT", "2026-10-28", "2026-10-29", 1, "a" * 64, None))
+    active = partition_file(root, key, "book_top")
+    pending = partition_file(root, "fedcba0987654321", "book_top")
+    for path in (active, pending):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"sample Parquet bytes")
+    backup_research(root, dest, passphrase=PHRASE, allow_same_device=True)
+    restored = tmp_path / "restored"
+    restore_research(dest, restored, passphrase=PHRASE)
+    assert (restored / active.relative_to(root)).read_bytes() == active.read_bytes()
+    assert not (restored / pending.relative_to(root)).exists()
 
 
 def test_restore_reports_missing_segments_without_claiming_complete_archive(tmp_path):

@@ -9,9 +9,9 @@ from statistics import StatisticsError, correlation, median, variance
 from .async_covariance import coarse_bar_shrunk_covariance_aligned
 from .convex_optimizer import (
     OptimizationProblem,
-    forecast_to_expected_return_bps,
     solve_convex_portfolio,
 )
+from .forecasts.expected_return import gross_horizon_return, horizon_vol_bps
 from .strategy_sleeves import SleeveSignal
 from .timeframe_panel import BarPoint
 
@@ -122,10 +122,12 @@ def build_shrunk_horizon_cov(
 
 
 def s1_s5_gross_return(signal, horizon_days, *, s1):
-    parts = [value for value in (s1, signal.s5_defensive_gold) if value is not None]
-    raw = sum(parts) / len(parts) if parts else 0.0
-    horizon_vol_bps = signal.yang_zhang_vol * math.sqrt(horizon_days) * 10000.0
-    return forecast_to_expected_return_bps(raw * 20.0, ic_prior=0.08, horizon_vol_bps=horizon_vol_bps) / 10000.0
+    """Reference sleeve mapping, delegated to the one score-to-return boundary (plan task B2)."""
+    return gross_horizon_return(
+        s1_trend=s1,
+        s5_defensive_gold=signal.s5_defensive_gold,
+        horizon_vol_bps=horizon_vol_bps(signal.yang_zhang_vol, horizon_days),
+    )
 
 
 def solve_s1_s5_admm_weights(

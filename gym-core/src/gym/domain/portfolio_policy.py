@@ -1,5 +1,7 @@
 """Exact, causal paper allocation targets and entry-blocking loss latches."""
 import itertools
+from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import ROUND_DOWN, Decimal, localcontext
 from math import isfinite
@@ -384,11 +386,15 @@ def build_target_provider(panel, timestamps, policy, *, trade_limits=None):
     return propose
 
 
-def reference_allocation(propose, cutoff, current, policy, min_trade_weight):
+def reference_allocation(propose, cutoff, current, policy, min_trade_weight, limits=None):
     """Resolve the reference forecast against holdings and apply the canonical risk policy."""
     from .promoted_strategies import apply_portfolio_band
 
-    return apply_portfolio_band(propose(cutoff, current), current, policy, min_trade_weight)
+    banded = apply_portfolio_band(propose(cutoff, current), current, policy, min_trade_weight)
+    # B3: both callers now terminate at the same verification. A book outside its limits is resized
+    # deterministically or abstained, so a rejected quantity can never become an order.
+    book = verify_combined_book(banded, limits or book_limits(policy))
+    return dict(book.weights) if book.accepted else {}
 
 
 def build_frozen_slow_targets(
@@ -421,3 +427,129 @@ def build_frozen_slow_targets(
             prev_s1[s] = s1_now
         accel_by_ts[ts] = acc
     return targets, breadth, accel_by_ts
+
+
+# --- B3: one deterministic verification for the combined slow+fast book -------------------------
+#
+# The solver applies per-asset, gross and related-asset caps to the *slow* book. The slow/fast blend
+# happened afterwards, so a book whose two halves each respected a cap could still breach one once
+# combined. This is the single place that re-checks the combined book before any order is formed.
+
+RESIZE_PER_ASSET = "PER_ASSET_CAP"
+RESIZE_GROSS = "GROSS_CAP"
+RESIZE_GROUP = "GROUP_CAP"
+ABSTAIN_INFEASIBLE = "COMBINED_BOOK_INFEASIBLE"
+ABSTAIN_INVALID_WEIGHT = "INVALID_WEIGHT"
+
+
+@dataclass(frozen=True, slots=True)
+class BookLimits:
+    """Hard limits the combined book must satisfy before any order is formed."""
+
+    max_weight: float = 0.40
+    max_gross: float = 0.95
+    cash_buffer: float = 0.05
+    dust: float = 0.0005
+    weight_decimals: int = 4
+    group_caps: Mapping[str, tuple[tuple[str, ...], float]] | None = None
+
+    def __post_init__(self):
+        for name in ("max_weight", "max_gross", "cash_buffer", "dust"):
+            value = getattr(self, name)
+            if not isfinite(value) or value < 0:
+                raise ValueError(f"{name} must be a finite nonnegative limit")
+        if self.max_weight <= 0 or self.max_gross <= 0:
+            raise ValueError("a positive per-asset and gross limit is required")
+        if self.max_gross + self.cash_buffer > 1.0 + 1e-12:
+            raise ValueError("the gross limit leaves less cash than the declared buffer")
+        if type(self.weight_decimals) is not int or not 0 <= self.weight_decimals <= 12:
+            raise ValueError("weight_decimals must be a small nonnegative integer")
+        if self.group_caps is not None:
+            for name, spec in self.group_caps.items():
+                members, cap = spec
+                if not name or not members or not isfinite(cap) or cap <= 0:
+                    raise ValueError(f"invalid group cap {name!r}")
+
+    @property
+    def tolerance(self) -> float:
+        return 10.0 ** -self.weight_decimals
+
+
+@dataclass(frozen=True, slots=True)
+class CombinedBook:
+    """The verified book: inside its limits, deterministically resized, or abstained."""
+
+    weights: Mapping[str, float]
+    gross: float
+    cash_weight: float
+    resize_reasons: tuple[str, ...]
+    abstain_reason: str | None
+
+    @property
+    def accepted(self) -> bool:
+        return self.abstain_reason is None
+
+
+def verify_combined_book(weights: Mapping[str, float], limits: BookLimits) -> CombinedBook:
+    """Cap, scale and re-check the combined book once, deterministically.
+
+    For a book already inside its limits this reproduces the historical blend exactly — per-asset cap,
+    dust removal, fixed-decimal rounding, then a single gross rescale — and adds the related-asset
+    caps the solver applied internally but the blend did not. Every resized book reports why.
+    """
+    quantum = limits.tolerance
+    reasons: list[str] = []
+    sized: dict[str, float] = {}
+    for symbol in sorted(weights):
+        raw = float(weights[symbol])
+        if not isfinite(raw):
+            return CombinedBook({}, 0.0, 1.0, tuple(reasons), ABSTAIN_INVALID_WEIGHT)
+        if raw <= limits.dust:
+            continue
+        capped = min(limits.max_weight, raw)
+        if capped < raw - quantum:
+            reasons.append(RESIZE_PER_ASSET)
+        sized[symbol] = round(capped, limits.weight_decimals)
+
+    gross = sum(sized.values())
+    if gross > limits.max_gross:
+        scale = limits.max_gross / gross
+        sized = {symbol: round(value * scale, limits.weight_decimals) for symbol, value in sized.items()}
+        gross = sum(sized.values())
+        reasons.append(RESIZE_GROSS)
+
+    for name in sorted(limits.group_caps or {}):
+        members, cap = limits.group_caps[name]
+        group_gross = sum(sized.get(symbol, 0.0) for symbol in members)
+        if group_gross <= cap + quantum:
+            continue
+        share = cap / group_gross
+        for symbol in members:
+            if symbol in sized:
+                sized[symbol] = round(sized[symbol] * share, limits.weight_decimals)
+        reasons.append(f"{RESIZE_GROUP}:{name}")
+
+    gross = sum(sized.values())
+    cash = 1.0 - gross
+    abstain = ABSTAIN_INFEASIBLE if (gross > limits.max_gross + quantum
+                                     or cash + quantum < limits.cash_buffer) else None
+    return CombinedBook(dict(sorted(sized.items())), gross, max(0.0, cash),
+                        tuple(dict.fromkeys(reasons)), abstain)
+
+
+def book_limits(policy, *, max_weight: float | None = None, weight_decimals: int = 6) -> BookLimits:
+    """Translate a reference policy's declared limits into the verifier's contract.
+
+    The per-asset ceiling defaults to the gross limit, so no cap is invented that the policy never
+    declared. ``weight_decimals`` defaults to 6 to preserve the reference band's existing precision;
+    callers that want the journal's 4-decimal book pass it explicitly.
+    """
+    gross = float(policy.max_gross_weight)
+    declared = getattr(policy, "max_weight", None)
+    ceiling = max_weight if max_weight is not None else (declared if declared is not None else gross)
+    return BookLimits(
+        max_weight=float(ceiling),
+        max_gross=gross,
+        cash_buffer=max(0.0, 1.0 - gross),
+        weight_decimals=weight_decimals,
+    )

@@ -14,9 +14,7 @@ from ...domain.accounting.capital import RankedCapitalRequest
 from ...domain.accounting.double_entry_ledger import AccountClass as C
 from ...domain.accounting.double_entry_ledger import (
     AccountingTransaction,
-    FinancialEnvironment,
     LedgerAccount,
-    LedgerScope,
     transfer,
 )
 from ...domain.accounting.lot_projection import LotEvent, LotIdentity, LotMutation
@@ -54,7 +52,7 @@ from ...domain.target_portfolio_planner import TargetPortfolioPlanner
 from .account_twin import AccountDigitalTwin, decimal_amount
 from .capital_arbiter import CapitalLeaseService
 from .portfolio_engine import HistoricalPortfolioLedger, plan_rebalance
-from .reference_audit import _decision_frame, _sell_lots
+from .reference_audit import _decision_frame, _sell_lots, claim_journal, journal_scope
 from .reference_target_inputs import ReferenceTargetInputs
 from .reference_target_schedule import (
     ReferenceTargetSchedule,
@@ -64,7 +62,11 @@ from .workflow_oms import SpotFill, WorkflowOMS
 
 _COHORT = "REFERENCE_SPOT_V2_AUDIT"
 _TARGET_COHORT = "REFERENCE_SPOT_V2_NORMALIZED_TARGET"
-_SCOPE = LedgerScope(FinancialEnvironment.BACKTEST, "wallex", "reference-spot-v2")
+#: Default identity of the journal this replay writes. It is a default an account owner replaces
+#: (`journal_account`), not a fact the module imposes: `claim_journal` refuses a second ledger on one
+#: path. The value also feeds decision-frame digests (`ScopeKey` -> `scope_component_ref`), so it must
+#: not be renamed in place without re-baselining the recorded frame ids.
+DEFAULT_JOURNAL_ACCOUNT = "reference-spot-v2"
 _USDT = AssetScaleSpec("USDT", 6)
 
 
@@ -184,8 +186,11 @@ def _bar_book(mark, depth, side, tick):
 
 class ReferenceV2Ledger(HistoricalPortfolioLedger):
     def __init__(self, *args, path, history, opening_liquidity_bps=None, opening_price_gap=None,
-                 target_schedule=None, **kwargs):
+                 target_schedule=None, journal_account=None, **kwargs):
         super().__init__(*args, **kwargs)
+        self.scope = journal_scope(DEFAULT_JOURNAL_ACCOUNT if journal_account is None else journal_account)
+        self.journal_account = self.scope.account_id
+        claim_journal(path, self.journal_account)
         self.history = history
         self.simulation = {} if opening_liquidity_bps is None else {"opening_liquidity_bps": opening_liquidity_bps}
         self.opening_price_gap = opening_price_gap
@@ -197,8 +202,8 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
         self.denomination_epochs = {}
         self.transitions = []
         self.store = FinancialStore(path)
-        self.oms = WorkflowOMS(self.store, _SCOPE)
-        self.capital = CapitalLeaseService(self.store, _SCOPE)
+        self.oms = WorkflowOMS(self.store, self.scope)
+        self.capital = CapitalLeaseService(self.store, self.scope)
         self.head = None
         self.previous_marks = None
 
@@ -246,7 +251,7 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
         return self._execute(replace(snapshot, target_weights=weights, constraints=constraints), target_evidence=evidence)
 
     def _target_symbols(self, snapshot, problem):
-        venue = _SCOPE.venue_id
+        venue = self.scope.venue_id
         symbols = tuple(asset.instrument_id.removeprefix(venue + ":") for asset in problem.assets)
         if (snapshot.constraints.quote_asset != "USDT"
                 or any(asset.venue != venue or not asset.instrument_id.startswith(venue + ":") for asset in problem.assets)
@@ -273,7 +278,7 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
     def _execute(self, snapshot, *, target_evidence=None):
         if self.head is None:
             self.head = self.store.commit_transaction(AccountingTransaction(
-                _SCOPE, "opening", "OPENING", transfer(
+                self.scope, "opening", "OPENING", transfer(
                     _USDT, _USDT.quanta(self.cash), C.EQUITY_OPENING, C.ASSET_AVAILABLE,
                 ),
             ), committed_at=snapshot.at)
@@ -287,7 +292,7 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
         simulation = self.simulation
         if self.opening_price_gap is not None and self.opening_price_gap.applies(snapshot.at):
             simulation = {**simulation, "opening_price_gap": self.opening_price_gap.body()}
-        frame = _decision_frame(snapshot, self.head.seq, assets, ordinal, scope=_SCOPE,
+        frame = _decision_frame(snapshot, self.head.seq, assets, ordinal, scope=self.scope,
                                 reality={key: asdict(value) for key, value in rules.items()
                                          if value.rules or value.status != "RULE_VINTAGE_UNKNOWN"},
                                 risk_policy=risk.body(), simulation=simulation or "NO_STOCHASTIC_FILLS",
@@ -346,9 +351,9 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
             return None, {**row, "status": "BAR_PRICE_BELOW_TICK"}
         price, book = book
         request = OrderFeasibilityRequest(
-            rules, _SCOPE.account_id, side, PriceIntentMode.MARKETABLE_LIMIT_BOUNDED,
+            rules, self.scope.account_id, side, PriceIntentMode.MARKETABLE_LIMIT_BOUNDED,
             price, intent.quantity, book, snapshot.constraints.max_age_ms,
-            {("wallex", _SCOPE.account_id, scale.asset): self.store.balance(_SCOPE, LedgerAccount(scale, C.ASSET_AVAILABLE))
+            {("wallex", self.scope.account_id, scale.asset): self.store.balance(self.scope, LedgerAccount(scale, C.ASSET_AVAILABLE))
              for scale in (_USDT, base)},
             strategy_floor=QuoteFloor("USDT", snapshot.constraints.min_trade_notional),
             max_order_quote=snapshot.constraints.max_order_quote,
@@ -383,7 +388,7 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
         if side == OrderSide.BUY:
             funding.spend(-change)
         else:
-            funding.credit(self.store.settled_parent(_SCOPE, order_id), change)
+            funding.credit(self.store.settled_parent(self.scope, order_id), change)
         return fill, {**row, "status": "SETTLED", "executed_qty": str(fill.gross_qty), "executed_price": str(fill.price),
                       "capital_lease_id": _lease_id(order_id), "adjustments": _reasons(intent, fill),
                       "parent_settlements": [asdict(parent) for parent in prerequisites]}
@@ -401,7 +406,7 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
         scales = {"USDT": _USDT, base.asset: base}
         reserve, = result.reservations
         lease_id = _lease_id(order_id)
-        budget = CapitalBudgetRequest("reference-spot-v2", "daily-spot", _SCOPE.venue_id, _SCOPE.account_id,
+        budget = CapitalBudgetRequest("reference-spot-v2", "daily-spot", self.scope.venue_id, self.scope.account_id,
                                       reserve.asset, reserve.total_quanta, 1, Decimal(0), 1)
         locked = scales[reserve.asset].amount(reserve.total_quanta)
         if not buy:
@@ -414,15 +419,15 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
         self.oms.observe(f"{order_id}:send", OrderEvent(order_id, OrderEventKind.BEGIN_SEND), at=at)
         fill_receipt = self.oms.fill(order_id, observed, at=at, lot_events=lots)
         self.oms.observe(f"{order_id}:terminal", OrderEvent(order_id, OrderEventKind.TERMINAL, result.qty_quanta), at=at)
-        residual = self.store.reservations(_SCOPE, order_id)
+        residual = self.store.reservations(self.scope, order_id)
         balance_digest = digest(["simulated-balance", order_id, {scale.asset: qty for scale, qty in residual.items()}])
         self.oms.settle(f"{order_id}:settlement", OrderEvent(
             order_id, OrderEventKind.SETTLED, result.qty_quanta, fill_receipt.tx_sha256, balance_digest,
         ), residual, at=at)
         self.capital.revoke(lease_id, at=at)
         self.head = self.capital.release(lease_id, residual.get(scales[reserve.asset], 0), at=at)
-        self.cash = _USDT.amount(self.store.balance(_SCOPE, LedgerAccount(_USDT, C.ASSET_AVAILABLE)))
-        self.units[symbol] = base.amount(self.store.balance(_SCOPE, LedgerAccount(base, C.ASSET_AVAILABLE)))
+        self.cash = _USDT.amount(self.store.balance(self.scope, LedgerAccount(_USDT, C.ASSET_AVAILABLE)))
+        self.units[symbol] = base.amount(self.store.balance(self.scope, LedgerAccount(base, C.ASSET_AVAILABLE)))
         amount = fee_asset.amount(fee)
         quote_amount = _USDT.amount(quote_quanta)
         self.total_fees_quote_equiv += amount * (result.tick_valid_price if fee_asset == base else 1)
@@ -436,7 +441,7 @@ class ReferenceV2Ledger(HistoricalPortfolioLedger):
             paid = fill.quote_quanta + (fill.fee_quanta if fill.fee_asset == _USDT else 0)
             lot = LotIdentity(key, self.cohort, "daily-spot", symbol, base.asset, f"wallex:{symbol}", "USDT")
             return (LotEvent(lot, LotMutation.OPEN, net, net, paid),)
-        lots = sorted((lot for lot in self.store.lots(_SCOPE) if lot.identity.holding_asset == base.asset),
+        lots = sorted((lot for lot in self.store.lots(self.scope) if lot.identity.holding_asset == base.asset),
                       key=lambda lot: (lot.opened_tx_seq, lot.identity.lot_id))
         return tuple(_sell_lots(lots, base, fill.base_quanta, fill.quote_quanta - fill.fee_quanta))
 
@@ -494,7 +499,7 @@ def run_reference_v2(run, *args, history, fill_limits, opening_liquidity_bps=Non
         gap_options = {"opening_price_gap": opening_price_gap} if opening_price_gap is not None else {}
         metrics = run(*args, ledger_factory=create, fill_limits=fill_limits, **gap_options)
         ledger, = ledgers
-        twin = AccountDigitalTwin(ledger.store.path, _SCOPE)
+        twin = AccountDigitalTwin(ledger.store.path, ledger.scope)
         receipt = twin.snapshot.head
         if ledger.head is not None and ledger.head != receipt:
             raise ValueError("venue-quanta reference did not reconcile")

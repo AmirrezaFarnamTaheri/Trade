@@ -248,7 +248,7 @@ def monthly_liquid_spot_manifest(db, cutoff, *, venue="wallex", limit=20):
         ORDER BY s.instrument_id
     """, (venue + ":*USDT", end, end)).fetchall()
     has_vintages = db.execute(
-        "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='candle_vintages'"
+        "SELECT 1 FROM sqlite_schema WHERE type IN ('table','view') AND name='candle_vintages'"
     ).fetchone()
     candles = "candle_vintages" if has_vintages else "venue_candles"
     markets = [_monthly_market(db, candles, instrument, cutoff_day, end, recent_day)

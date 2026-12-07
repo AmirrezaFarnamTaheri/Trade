@@ -4,9 +4,42 @@ import os
 
 import pytest
 
-from gym.adapters.run_store import list_runs, load_run, run_path, save_run
+from gym.adapters.run_store import (
+    list_runs,
+    load_run,
+    load_verified_run,
+    read_run_bytes,
+    run_path,
+    save_run,
+)
+from gym.domain.strategy import digest
+from scripts.compress_saved_runs import migrate
 
 RUN_ID = "0123456789abcdef"
+
+
+def test_compressed_store_migration_preserves_exact_bytes_and_normal_entry_points(tmp_path):
+    inputs = {"store": "live", "symbol": "BTCUSDT"}
+    outputs = {"result": {"end": {"net": "1.00"}}, "baselines": {}, "ranking": [], "fx": None}
+    key = digest(inputs)[:16]
+    record = {"run_id": key, "inputs": inputs, **outputs, "outputs_digest": digest(outputs)[:16]}
+    legacy = save_run(record, tmp_path)
+    original = legacy.read_bytes()
+    before = list_runs(tmp_path, symbol="BTCUSDT")
+    (tmp_path / (key + ".evidence.json")).write_text('{"status":"tested"}', encoding="utf-8")
+    assert migrate(tmp_path)["converted"] == 1
+    packed = run_path(tmp_path, key)
+    assert not legacy.exists()
+    assert packed.name == key + ".json.zst"
+    assert read_run_bytes(packed) == original
+    assert read_run_bytes(legacy) == original
+    assert list_runs(tmp_path, symbol="BTCUSDT") == before
+    assert load_verified_run(tmp_path, key, store="live") == record
+    assert load_run(tmp_path, key)["evidence"] == {"status": "tested"}
+    assert save_run(record, tmp_path) == packed
+    another = {"run_id": RUN_ID, "inputs": {}, "result": {"end": {}}}
+    assert save_run(another, tmp_path).name == RUN_ID + ".json.zst"
+    assert migrate(tmp_path)["converted"] == 0
 
 
 def test_save_is_idempotent_and_refuses_different_results(tmp_path):

@@ -35,7 +35,9 @@ from datetime import UTC, date, datetime, timedelta
 from decimal import ROUND_FLOOR, Decimal
 from pathlib import Path
 
-from gym.commands.paper_pilot import run_receipt
+from gym.adapters.market_history import open_market_readonly
+from gym.commands.paper_pilot import publish_latest, run_receipt, store_slot_result
+from gym.domain.execution.fill_policy import EXECUTABLE_BID_ASK, SCENARIOS, FillPolicy
 from gym.domain.model import parse_ts
 from gym.services.forward.io_utils import journal_lock, write_json_atomic
 
@@ -140,7 +142,7 @@ def build(
 ) -> dict:
     start = datetime.combine(slot, datetime.min.time(), tzinfo=UTC)
     cutoff = start + timedelta(minutes=WINDOW_MINUTES)
-    con = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+    con = open_market_readonly(db)
     try:
         book = _book(con, instrument, start, cutoff)
         mark, mark_at, mark_source = _mark(con, instrument, book["observed_at"])
@@ -181,6 +183,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--run", action="store_true", help="send the receipt through the pilot")
     parser.add_argument("--out", type=Path, help="write the receipt here instead of --data/paper-pilot")
+    parser.add_argument("--fill-policy", choices=SCENARIOS, default=EXECUTABLE_BID_ASK,
+                        help="fill scenario; the real receipt path enforces quote age by default")
     args = parser.parse_args(argv)
 
     if not args.db.is_file():
@@ -207,12 +211,13 @@ def main(argv: list[str]) -> int:
     record: dict = {"receipt": str(receipt_path), "payload": payload}
     if args.run:
         root = cohort / "slots" / payload["slot"]
-        root.mkdir(parents=True, exist_ok=True)
-        received_at = datetime.now(UTC)
-        result = run_receipt(root, payload, received_at)
-        write_json_atomic(root / "result.json", result)
-        record["result"] = result
-        record["status"] = result["status"]
+        # One writer for the durable slot result and for the published generation (plan task C2).
+        result = run_receipt(root, payload, datetime.now(UTC),
+                             fill_policy=FillPolicy(scenario=args.fill_policy))
+        stored = store_slot_result(root, payload["slot"], result)
+        publish_latest(cohort, payload["slot"], stored)
+        record["result"] = stored
+        record["status"] = stored["status"]
     print(json.dumps(record, indent=2, default=str))
     return 0 if record.get("status", "BUILT") in {"BUILT", "RECONCILED"} else 1
 

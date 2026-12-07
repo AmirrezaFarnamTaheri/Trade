@@ -11,6 +11,7 @@ import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
 
+from gym.adapters.compact_market import compact_market_tables
 from gym.adapters.store import MarketDB, SegmentWriter, read_segment
 from gym.domain.model import now_utc
 from gym.services import collector
@@ -46,9 +47,14 @@ class Socket:
         return SimpleNamespace(type=aiohttp.WSMsgType.TEXT, data=step)
 
 
-@pytest.fixture
-def col(tmp_path):
-    db = MarketDB(tmp_path / "market.db")
+@pytest.fixture(params=("legacy", "compact"))
+def col(tmp_path, request):
+    path = tmp_path / "market.db"
+    db = MarketDB(path)
+    if request.param == "compact":
+        with closing(db.c):
+            compact_market_tables(db.c)
+        db = MarketDB(path)
     segment = SegmentWriter(tmp_path / "raw", db)
     instance = Collector(db, segment, ["BTCUSDT"])
     yield instance

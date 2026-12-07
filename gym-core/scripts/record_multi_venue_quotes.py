@@ -405,11 +405,10 @@ def compare_live_wallex_vs_nobitex(wallex_db: Path, nobitex_snaps: list[QuoteSna
     try:
         for qs in nobitex_snaps:
             row = con.execute(
-                "SELECT b.bid, b.ask, b.ts_avail FROM book_top b "
-                "JOIN instruments i ON i.instrument_id = b.instrument_id "
-                "WHERE i.symbol = ? AND b.bid IS NOT NULL AND b.ask IS NOT NULL "
-                "ORDER BY b.rowid DESC LIMIT 1",
-                (qs.symbol,),
+                "SELECT bid, ask, ts_avail FROM book_top "
+                "WHERE instrument_id = ? AND bid IS NOT NULL AND ask IS NOT NULL "
+                "ORDER BY ts_avail DESC,rowid DESC LIMIT 1",
+                ("wallex:" + qs.symbol,),
             ).fetchone()
             if not row:
                 continue

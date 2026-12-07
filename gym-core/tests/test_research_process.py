@@ -4,6 +4,7 @@ import sqlite3
 import time
 from datetime import timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -21,6 +22,39 @@ def prepare(root):
         return ledger.schedule({"hypothesis_id": hypothesis["hypothesis_id"], "every_seconds": 3600,
             "lookback_seconds": 1800, "first_at": iso(START + timedelta(minutes=30)),
             "resolution": "1min", "cash": "1000", "fee_rate": "0.001"})["job_id"]
+
+
+def test_idle_tick_never_opens_market_database(tmp_path, monkeypatch):
+    from gym.services import research_actions
+
+    def unexpected_open(_):
+        pytest.fail("idle scheduler opened the market store")
+
+    monkeypatch.setattr(research_actions, "_market_db", unexpected_open)
+    result = research_actions.research_action(tmp_path, "tick", at=iso(START))
+    assert result["completed"] == result["failed"] == []
+
+
+def test_scheduled_worker_stops_under_wal_pressure(tmp_path, monkeypatch):
+    from gym.adapters import store
+    from gym.services import research_process
+
+    async def stalled_read(coro, _timeout):
+        coro.close()
+        raise TimeoutError
+
+    wal = tmp_path / "market.db-wal"
+    wal.write_bytes(b"sample WAL")
+    monkeypatch.setattr(store, "MARKET_WAL_RETAIN_BYTES", 1)
+    monkeypatch.setattr(research_process.shutil, "disk_usage", lambda _: SimpleNamespace(free=0))
+    monkeypatch.setattr(research_process.asyncio, "wait_for", stalled_read)
+
+    async def stalled_worker():
+        return await research_process._read_worker_chunk(asyncio.StreamReader(), wal)
+
+    with pytest.raises(ResearchProcessFailure, match="write log") as error:
+        asyncio.run(stalled_worker())
+    assert error.value.status == 504
 
 
 def test_real_process_completes_native_run_and_validation_is_not_hidden(tmp_path):

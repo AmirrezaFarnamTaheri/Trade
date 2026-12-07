@@ -29,7 +29,8 @@ from .admm_helpers import (
 from .forward_helpers import _extract_2h_breakout_sequences
 from .gru_engine import EnsembleGRU
 from .io_utils import (
-    append_jsonl_locked,
+    CommitOutcome,
+    commit_journal_record,
     read_jsonl_records,
     readonly_snapshot,
     write_json_atomic,
@@ -524,7 +525,21 @@ def record_champion_ensemble_journal(
         "executor_state": "DISARMED",
     }
 
-    append_jsonl_locked(journal_path, record)
+    receipt = commit_journal_record(journal_path, record)
+    if receipt.outcome is not CommitOutcome.APPENDED:
+        # The locked append reported nothing written; say so instead of claiming RECORDED.
+        return {
+            "status": {
+                CommitOutcome.IDENTICAL_REPLAY: "ALREADY_RECORDED",
+                CommitOutcome.CONFLICT_DIFFERENT_PAYLOAD: "CONFLICT",
+                CommitOutcome.STALE_PREDECESSOR: "STALE_PREDECESSOR",
+                CommitOutcome.LOCK_TIMEOUT: "LOCK_TIMEOUT",
+            }[receipt.outcome],
+            "slot_key": slot_key,
+            "as_of": now.isoformat(),
+            "commit_outcome": receipt.outcome.value,
+            "conflict_slot_key": receipt.conflict_slot_key,
+        }
 
     return {"status": "RECORDED", **record}
 

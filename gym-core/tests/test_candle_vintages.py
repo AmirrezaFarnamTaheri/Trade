@@ -5,6 +5,7 @@ from decimal import Decimal
 
 import pytest
 
+from gym.adapters.compact_candles import compact_candle_tables
 from gym.adapters.store import MIGRATIONS, MarketDB
 from gym.domain.model import iso
 from gym.services.data_portal import DataPortal
@@ -15,17 +16,28 @@ def candle(value="100"):
     return {"t": START, **{k: Decimal(value) for k in "ohlc"}, "v": Decimal(1)}
 
 
-def test_corrections_are_retained_and_exclusive_cutoffs_select_old_knowledge(tmp_path):
-    db = MarketDB(tmp_path / "market.db")
+@pytest.mark.parametrize("compact", [False, True])
+def test_corrections_are_retained_and_inclusive_cutoffs_select_the_recorded_knowledge(tmp_path, compact):
+    path = tmp_path / "market.db"
+    db = MarketDB(path)
     try:
         first, revised = START + timedelta(minutes=2), START + timedelta(minutes=3)
         db.upsert_candles("BTCUSDT", "1min", [candle()], first)
+        if compact:
+            compact_candle_tables(db.c)
+            db.c.close()
+            db = MarketDB(path)
+            assert db.c.execute("SELECT typeof(c) FROM packed_candle_vintages").fetchone() == ("integer",)
         db.upsert_candles("BTCUSDT", "1min", [candle("101")], revised)
         portal = DataPortal(db)
         def read(at):
             return portal.venue_candles("BTCUSDT", "1min", START, revised, as_of=at)
-        assert read(first) == []
-        assert read(revised)[0]["c"] == 100
+        # Plan task B1 makes the decision cutoff inclusive: a revision archived exactly at the cutoff
+        # is knowledge that decision had. Before B1 this adapter used a strict `<`, so it returned
+        # [] for `read(first)` and 100 for `read(revised)`.
+        assert read(first)[0]["c"] == 100
+        assert read(first - timedelta(microseconds=1)) == []
+        assert read(revised)[0]["c"] == 101
         assert read(revised + timedelta(seconds=1))[0]["c"] == 101
         db.upsert_candles("BTCUSDT", "1min", [candle("99")], first - timedelta(seconds=1))
         assert read(None)[0]["c"] == 101
@@ -37,6 +49,17 @@ def test_corrections_are_retained_and_exclusive_cutoffs_select_old_knowledge(tmp
         with pytest.raises(sqlite3.IntegrityError):
             db.c.execute("DELETE FROM candle_vintages")
         assert not db.c.in_transaction
+    finally:
+        db.c.close()
+
+
+def test_compact_candles_keep_decimal_text_when_integer_encoding_is_inexact(tmp_path):
+    db = MarketDB(tmp_path / "market.db")
+    try:
+        db.upsert_candles("BTCUSDT", "1min", [candle("0.123456789")], START)
+        compact_candle_tables(db.c)
+        assert db.c.execute("SELECT c FROM candle_vintages").fetchone() == ("0.123456789",)
+        assert db.c.execute("SELECT typeof(c) FROM packed_candle_vintages").fetchone() == ("text",)
     finally:
         db.c.close()
 

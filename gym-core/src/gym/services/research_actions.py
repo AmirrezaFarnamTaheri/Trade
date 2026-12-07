@@ -192,12 +192,8 @@ def research_action(root, action, value=None, *, store="live", at=None):
     root.mkdir(parents=True, exist_ok=True)
     with ResearchLedger(root / "research.sqlite3") as ledger:
         if action == "tick":
-            db = _market_db(root)
-            try:
-                # One job per supervised worker: the worker deadline covers one replay, not every due job at once.
-                return ledger.run_due(db, at or now_utc().isoformat(), store=store, limit=1)
-            finally:
-                db.c.close()
+            return ledger.run_due(None, at or now_utc().isoformat(), store=store, limit=1,
+                                  open_market=lambda: _market_db(root))
         method = getattr(ledger, actions[action])
         return method() if action == "list" else method(value)
 

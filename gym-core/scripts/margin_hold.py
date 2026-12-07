@@ -14,8 +14,10 @@ fees and liquidation price instead.
 import argparse
 import glob
 import json
-import sqlite3
 import sys
+from pathlib import Path
+
+from gym.adapters.market_history import open_market_readonly
 
 ENTRY_FEE, EXIT_FEE, LOAN_FEE, PERIOD, FLOOR = 0.0025, 0.001, 0.00015, 14400, 0.15
 BAD = ("STALE", "CROSSED", "ZERO_SPREAD", "NON_FINITE", "NON_POSITIVE")
@@ -65,7 +67,7 @@ def hold(side, ratio, entry, path, exit_price, terms=None):
 def holds(root, t0, t1, terms=None):
     rules = max((json.load(open(f, encoding="utf-8")) for f in glob.glob(f"{root}/margin/*.json")),
                 key=lambda d: d.get("received_at", "") if d.get("kind") == "MARKETS" else "")["markets"]
-    db = sqlite3.connect(f"file:{root}/market.db?mode=ro", uri=True)
+    db = open_market_readonly(Path(root) / "market.db")
     rows = []
     for rule in rules:
         inst = "wallex:" + rule["symbol"]

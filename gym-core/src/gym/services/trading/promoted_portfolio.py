@@ -2,6 +2,8 @@
 
 Unifies the promoted research winners (Slow S1+S5 + Cost-Aware No-Trade Band + matched
 CASH and 40%-Slow+Cash controls) on one snapshot-consistent SelfFinancingLedger path.
+Each comparison arm owns its own account (`arm_account_id`); every strategy inside an arm shares
+that one account's cash and inventory, and no arm can draw on another's.
 Strictly read-only against market.db; TradingGYMExecutor remains DISARMED ($0 funded budget).
 """
 from __future__ import annotations
@@ -47,6 +49,31 @@ from ...domain.quant_v3_gates import (
 from ...domain.strategies.forward_signals import BASE_13_SYMBOLS
 from ..governance.records import EXPLORATORY_UNQUALIFIED
 from .portfolio_engine import HistoricalPortfolioLedger
+
+#: Every comparison arm owns exactly one account. The identity is derived from the arm name so a
+#: reader can name the account that produced an arm's cash, inventory and NAV without a new field.
+ACCOUNT_PREFIX = "reference-arm"
+
+
+def arm_account_id(arm_name: str) -> str:
+    """Return the one account identity an arm owns; every strategy inside the arm shares it."""
+    if not isinstance(arm_name, str) or not arm_name.strip():
+        raise ValueError("arm_name must be a non-empty string")
+    return f"{ACCOUNT_PREFIX}:{arm_name.strip()}"
+
+
+def _claim_account(ledger, arm_name: str, account_id: str, starting_cash: Decimal) -> None:
+    """Refuse an account another arm already opened or traded: arms never share cash or inventory."""
+    owner = getattr(ledger, "account_id", None)
+    if owner != account_id:
+        raise ValueError(
+            f"arm {arm_name!r} must run in its own account {account_id!r}, got {owner!r}"
+        )
+    if ledger.fills or Decimal(ledger.cash) != Decimal(starting_cash):
+        raise ValueError(
+            f"account {account_id!r} is already funded or has traded; "
+            "an arm may not inherit another arm's cash or inventory"
+        )
 
 
 def compute_dual_factor_fx_attribution(
@@ -186,11 +213,14 @@ def _simulate_reference_arm(
     enforce_spot_only_strategy(arm_name, leverage=1.0, short_allowed=False)
     by_start = {s: {b.ts_start: b for b in panel_1d.get(s, [])} for s in BASE_13_SYMBOLS}
     by_avail = {s: {b.ts_avail: b for b in panel_1d.get(s, [])} for s in BASE_13_SYMBOLS}
+    account_id = arm_account_id(arm_name)
     ledger = (ledger_factory or HistoricalPortfolioLedger)(
         starting_cash,
         fee_rate=Decimal(str(policy.leg_fee_rate)),
         fee_in_received_asset=True,
+        account_id=account_id,
     )
+    _claim_account(ledger, arm_name, account_id, starting_cash)
     ledger.pilot_constraints = pilot_constraints
     ledger.max_gross_weight = Decimal(str(policy.max_gross_weight))
     nav_by_date: dict[str, float] = {}

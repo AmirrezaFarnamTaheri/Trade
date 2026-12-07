@@ -2,7 +2,7 @@
 import json
 import re
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import timedelta
 from decimal import Decimal, localcontext
 from pathlib import Path
@@ -370,11 +370,12 @@ class ResearchLedger:
             self.conn.execute("INSERT INTO alerts VALUES(?,?)", (digest(event), _json(event)))
         return event
 
-    def run_due(self, db, at, *, store="live", limit=10, job_id=None):
+    def run_due(self, db, at, *, store="live", limit=10, job_id=None, open_market=None):
         now = parse_ts(at)
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("research tick limit must be 1..100")
-        if store not in ("live", "demo") or db.c.in_transaction:
+        if (store not in ("live", "demo") or (db is None) == (open_market is None)
+                or (db is not None and db.c.in_transaction)):
             raise ValueError("research tick requires a separate market read snapshot")
         if job_id is not None:
             _id(job_id)
@@ -423,7 +424,12 @@ class ResearchLedger:
                 self.conn.execute("INSERT INTO alerts VALUES(?,?)", (digest(started), _json(started)))
             try:
                 hypothesis = self._hypothesis(job["hypothesis_id"])
-                result, run_group = _scheduled_replay(db, job, hypothesis, end, store, self.path.parent)
+                if open_market is None:
+                    result, run_group = _scheduled_replay(db, job, hypothesis, end, store, self.path.parent)
+                else:
+                    market = open_market()
+                    with closing(market.c):
+                        result, run_group = _scheduled_replay(market, job, hypothesis, end, store, self.path.parent)
             except ValueError as error:
                 unavailable = isinstance(error, HypothesisUnavailable)
                 with self._write():

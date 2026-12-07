@@ -30,7 +30,8 @@ def candle_crosscheck(portal: DataPortal, symbol: str, start: datetime, end: dat
         trades = [trade for trade in trades if trade.ts_avail < as_of]
     internal = {b.start: b for b in trade_bars(symbol, spec, trades, end)}
     venue = {k["t"]: k for k in portal.venue_candles(symbol, resolution, start, end, as_of=as_of)
-             if k["v"] > 0 and k["t"] + spec.step <= k["fetched_at"] and (as_of is None or k["fetched_at"] < as_of)}
+             if k["v"] is not None and k["v"] > 0 and k["t"] + spec.step <= k["fetched_at"]
+             and (as_of is None or k["fetched_at"] < as_of)}
     rows = []
     for t in sorted(set(internal) | set(venue)):
         mine, theirs = internal.get(t), venue.get(t)

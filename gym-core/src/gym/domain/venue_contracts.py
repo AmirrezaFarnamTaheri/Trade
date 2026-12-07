@@ -206,3 +206,25 @@ def wallex_fee_schedule_from_structured(
         observed_at=observed_at or datetime.now(UTC),
         source="PUBLIC_STRUCTURED_FEE_VINTAGE",
     )
+
+
+# Every venue whose fee denomination this module has actually declared. The mapping is the single
+# source of the `fee_mode` spelling, so a caller cannot drift from the schedule it publishes.
+_DECLARED_FEE_SCHEDULES = {"wallex": wallex_l1_fee_schedule}
+
+
+def venue_fee_mode(venue: str, *, quote_asset: str = "USDT") -> str:
+    """Map a venue id to the `fee_mode` spelling of its declared fee denomination.
+
+    `"received"` means the venue debits the taker fee in the asset the fill receives — Wallex spot,
+    where `fee_in_received_asset` is True: base on a BUY, quote on a SELL. The answer is read from the
+    declared `FeeSchedule`, never from a second boolean kept here.
+
+    A venue with no declared schedule in this module resolves to `"quote"`. That is the conservative
+    default of the existing contract, not a claim about the venue's real convention: nothing here
+    verifies it, and a venue that debits in the received asset must declare a schedule first.
+    """
+    builder = _DECLARED_FEE_SCHEDULES.get((venue or "").strip().lower())
+    if builder is None:
+        return "quote"
+    return "received" if builder(quote_asset).fee_in_received_asset else "quote"

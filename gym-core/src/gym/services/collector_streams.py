@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 
 from ..adapters.positioned_publications import PositionedPublications
-from ..adapters.store import MarketDB, move_raw_days
+from ..adapters.store import MARKET_WAL_RETAIN_BYTES, MarketDB, move_raw_days
 from ..domain.model import iso, loads
 from .bybit_capture import BybitDepthCapture
 from .collector_tick import write_queued_observation
@@ -170,10 +170,24 @@ class _CollectorStreamsMixin:
 
     def _checkpoint_market_wal(self):
         uri = self.db_path.resolve().as_uri() + "?mode=rw"
-        with closing(sqlite3.connect(uri, uri=True, isolation_level=None, timeout=0)) as db:
+        wal = self.db_path.with_name(self.db_path.name + "-wal")
+        try:
+            wal_bytes = wal.stat().st_size
+        except FileNotFoundError:
+            wal_bytes = 0
+        truncate_busy = None
+        with self._wal_read_gate, closing(sqlite3.connect(uri, uri=True, isolation_level=None, timeout=0)) as db:
             busy, frames, checkpointed = db.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchone()
+            if wal_bytes >= 4 * MARKET_WAL_RETAIN_BYTES:
+                # Overlapping readers can starve a non-blocking checkpoint. Give SQLite a short
+                # reader gap without waiting on the event loop or holding a publication connection.
+                db.execute("PRAGMA busy_timeout=500")
+                truncate_busy = bool(db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0])
+            elif not busy and frames == checkpointed and wal_bytes > MARKET_WAL_RETAIN_BYTES:
+                truncate_busy = bool(db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0])
         self.status["market_wal_checkpoint"] = {
             "busy": bool(busy), "frames": frames, "checkpointed_frames": checkpointed,
+            "wal_bytes_before": wal_bytes, "truncate_busy": truncate_busy,
             "at": iso(_c().now_utc()),
         }
 
@@ -215,9 +229,9 @@ class _CollectorStreamsMixin:
     def measure_quality(self, now: datetime) -> dict:
         from ..adapters.store import MarketDB
         from .data_portal import quality_report
-        db = MarketDB(self.db_path, readonly=True)
+        db = MarketDB(self.db_path, readonly=True, history=False)
         try:
-            return quality_report(db, now - timedelta(hours=24))
+            return quality_report(db, now - timedelta(hours=24), read_gate=self._wal_read_gate)
         finally:
             db.c.close()
 
@@ -225,7 +239,7 @@ class _CollectorStreamsMixin:
         """Daily integrity sweep of yesterday's and today's closed segments (older days were checked before)."""
         from ..adapters.store import MarketDB, verify_segments
         roots = [self.seg.root] + ([self.archive[0]] if self.archive else [])
-        db = MarketDB(self.db_path, readonly=True)  # this runs on a worker thread
+        db = MarketDB(self.db_path, readonly=True, history=False)  # this runs on a worker thread
         try:
             report = verify_segments(db, roots, (now - timedelta(days=1)).strftime("%Y%m%d"))
         finally:
@@ -243,7 +257,7 @@ class _CollectorStreamsMixin:
         folder, keep = self.archive
         before = (now - timedelta(days=keep)).strftime("%Y%m%d")
         try:
-            db = MarketDB(self.db_path, readonly=True)
+            db = MarketDB(self.db_path, readonly=True, history=False)
             try:
                 moved = move_raw_days(self.seg.root, folder, before, db=db)
             finally:
@@ -279,8 +293,8 @@ class _CollectorStreamsMixin:
                     await self.fetch_candles(session, sym, "1min", now - timedelta(hours=2), now)
 
     async def run(self):
-        await self._maintain(self.recover_owned_raw, _c().now_utc())
         if self.demo:
+            await self._maintain(self.recover_owned_raw, _c().now_utc())
             async with _c().asyncio.TaskGroup() as tasks:
                 tasks.create_task(self._housekeeping())
                 tasks.create_task(self.loop_lag.run())
@@ -290,6 +304,7 @@ class _CollectorStreamsMixin:
             _c().aiohttp.ClientSession(timeout=_c().aiohttp.ClientTimeout(total=8), trust_env=False) as reference_session,
             _c().asyncio.TaskGroup() as tasks,
         ):
+            tasks.create_task(self._startup_raw_recovery())
             tasks.create_task(self._housekeeping())
             tasks.create_task(self.loop_lag.run())
             tasks.create_task(self._run_wallex())
@@ -297,6 +312,13 @@ class _CollectorStreamsMixin:
             for category in _c().global_feed.BYBIT_MARKETS:
                 tasks.create_task(self._run_bybit_reference(reference_session, category))
                 tasks.create_task(BybitDepthCapture(self, category).run(reference_session))
+
+    async def _startup_raw_recovery(self):
+        self.status["raw_recovery_running"] = True
+        try:
+            await self._maintain(self.recover_owned_raw, _c().now_utc())
+        finally:
+            self.status["raw_recovery_running"] = False
 
     async def _run_bybit_reference(self, session, category):
         delay = _c().BYBIT_REFERENCE_INTERVAL_S
@@ -352,7 +374,7 @@ class _CollectorStreamsMixin:
 
         db = MarketDB(self.db_path)
         try:
-            rows = recover_segments(db, self.seg.root, now, apply=True, owned_only=True)
+            rows = recover_segments(db, self.seg.root, now, apply=True, owned_only=True, read_gate=self._wal_read_gate)
         finally:
             db.c.close()
         if rows:

@@ -150,20 +150,19 @@ def test_dual_clock_nobitex_orderbook_parses_ts_event() -> None:
 
 
 def test_atomic_json_and_locked_jsonl_writer(tmp_path) -> None:
-    """append_jsonl_locked and write_json_atomic must leave clean files with no lingering lock/tmp artifacts."""
+    """commit_journal_record and write_json_atomic must leave clean files with no lingering lock/tmp artifacts."""
     import json
 
-    from gym.services.forward.champion_forward_journal import (
-        append_jsonl_locked,
-        write_json_atomic,
-    )
+    from gym.services.forward.champion_forward_journal import write_json_atomic
+    from gym.services.forward.io_utils import CommitOutcome, commit_journal_record
 
     jpath = tmp_path / "locked.jsonl"
-    append_jsonl_locked(jpath, {"slot": 1, "nav": 1000.0})
-    append_jsonl_locked(jpath, {"slot": 2, "nav": 1010.0})
+    assert commit_journal_record(jpath, {"slot_key": "s1", "nav": 1000.0}).outcome is CommitOutcome.APPENDED
+    assert commit_journal_record(jpath, {"slot_key": "s2", "nav": 1010.0}).outcome is CommitOutcome.APPENDED
     lines = [json.loads(ln) for ln in jpath.read_text(encoding="utf-8").splitlines()]
     assert len(lines) == 2 and lines[1]["nav"] == 1010.0
-    assert append_jsonl_locked(jpath, {"slot": 3, "nav": 1020.0}) is True
+    assert commit_journal_record(jpath, {"slot_key": "s3", "nav": 1020.0}).outcome is CommitOutcome.APPENDED
+    assert [json.loads(ln)["nav"] for ln in jpath.read_text(encoding="utf-8").splitlines()] == [1000.0, 1010.0, 1020.0]
 
     spath = tmp_path / "score.json"
     write_json_atomic(spath, {"paper_nav": 1010.0, "peak_nav": 1010.0})
@@ -193,23 +192,34 @@ def test_sql_as_of_cutoff_before_limit(tmp_path) -> None:
 def test_forward_account_pre_entry_jump_earns_zero_and_dedups_slot(tmp_path) -> None:
     """A price jump before entry must earn $0 and a duplicate slot_key must post only once."""
     from gym.services.forward.champion_forward_journal import (
-        append_jsonl_locked,
         score_champion_forward_journal,
+    )
+    from gym.services.forward.io_utils import (
+        CommitOutcome,
+        commit_journal_record,
+        read_jsonl_records,
     )
 
     jpath = tmp_path / "fwd.jsonl"
-    assert append_jsonl_locked(jpath, {
+    first = {
         "slot_key": "s1", "as_of": "2026-01-01T00:00:00+00:00",
         "blended_weights": {}, "live_quotes": {"BTCUSDT": {"nobitex_mid": 100.0}},
-    }) is True
-    assert append_jsonl_locked(jpath, {
+    }
+    second = {
         "slot_key": "s2", "as_of": "2026-01-01T12:00:00+00:00",
         "blended_weights": {"BTCUSDT": 1.0}, "live_quotes": {"BTCUSDT": {"nobitex_mid": 120.0}},
-    }) is True
-    assert append_jsonl_locked(jpath, {
+    }
+    assert commit_journal_record(jpath, first).outcome is CommitOutcome.APPENDED
+    assert commit_journal_record(jpath, second).outcome is CommitOutcome.APPENDED
+    # The same slot_key with a different payload is a conflict, not a silent overwrite: the slot posts once.
+    conflict = commit_journal_record(jpath, {
         "slot_key": "s2", "as_of": "2026-01-01T12:00:01+00:00",
         "blended_weights": {"BTCUSDT": 1.0}, "live_quotes": {"BTCUSDT": {"nobitex_mid": 120.0}},
-    }) is False
+    })
+    assert conflict.outcome is CommitOutcome.CONFLICT_DIFFERENT_PAYLOAD
+    assert conflict.conflict_slot_key == "s2"
+    rows, corrupt = read_jsonl_records(jpath)
+    assert corrupt == 0 and rows == [first, second]
 
     score = score_champion_forward_journal(jpath, tmp_path / "missing.db")
     assert score["unique_slots"] == 2

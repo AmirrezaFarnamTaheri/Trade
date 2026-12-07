@@ -42,9 +42,20 @@ def test_paper_command_publishes_and_retries_the_same_reconciled_result(tmp_path
     assert [row["fills"] for row in result["orders"]] == [2, 2]
     assert [row["filled_quanta"] for row in result["orders"]] == [200_000_000, 100_000_000]
     statement = result["statement"]
-    assert Decimal(statement["cash_quote"]) == Decimal("909.69")
-    assert Decimal(statement["nav_marked"]) == Decimal("1019.69")
-    assert Decimal(statement["posted_fees_quote"]) == Decimal("0.31")
+    assert Decimal(statement["cash_quote"]) == Decimal("909.89")
+    assert Decimal(statement["nav_marked"]) == Decimal("1019.67")
+    # Wallex takes its taker fee from the received asset, so the BUY fee is charged in base and only
+    # the SELL fee is in quote; `posted_fees_quote` therefore reports the quote leg alone.
+    assert [row["fee_asset"] for row in result["orders"]] == ["BTC", "USDT"]
+    assert Decimal(statement["posted_fees_quote"]) == Decimal("0.11")
+    # The complete cost is the new `fees` block, not a reinterpretation of the statement: the quote
+    # leg as posted, the base leg in its own quanta, and that base leg valued at the receipt's mark
+    # (0.002 BTC * 110 = 0.22 USDT, a whole quantum here, so the ceiling changes nothing).
+    fees = result["fees"]
+    assert Decimal(fees["posted_fees_quote"]) == Decimal("0.11") == Decimal(statement["posted_fees_quote"])
+    assert fees["posted_fees_base_quanta"] == 200_000
+    assert Decimal(fees["posted_fees_base_quote_quanta"]).scaleb(-6) == Decimal("0.22")
+    assert Decimal(fees["posted_fees_total_quote"]) == Decimal("0.33")
     assert statement["reconciliation_state"] == "RECONCILED"
     ledger = FinancialStore(tmp_path / "paper-pilot-demo" / "slots" / SLOT / "ledger.sqlite3")
     before = ledger.verify()
@@ -71,7 +82,10 @@ def test_retry_through_partial_fill_resumes_by_economic_id(tmp_path, monkeypatch
     result = run_receipt(tmp_path, payload, AT)
     store = FinancialStore(tmp_path / "ledger.sqlite3")
     done = store.verify()
-    assert Decimal(result["statement"]["posted_fees_quote"]) == Decimal("0.31")
+    assert Decimal(result["statement"]["posted_fees_quote"]) == Decimal("0.11")
+    # A resumed run values the same fee: the retry did not post the base fee twice or lose it.
+    assert result["fees"]["posted_fees_base_quanta"] == 200_000
+    assert Decimal(result["fees"]["posted_fees_total_quote"]) == Decimal("0.33")
     assert run_receipt(tmp_path, payload, AT) == result
     assert store.verify() == done
 

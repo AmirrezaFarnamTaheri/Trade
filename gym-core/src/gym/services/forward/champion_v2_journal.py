@@ -20,9 +20,10 @@ import numpy as np
 from ...adapters.candle_reader import load_keyed_candles, open_readonly_market_db
 from ...domain.convex_optimizer import (
     OptimizationProblem,
-    forecast_to_expected_return_bps,
     solve_convex_portfolio,
 )
+from ...domain.forecasts.expected_return import gross_horizon_return, horizon_vol_bps
+from ...domain.portfolio_policy import BookLimits, verify_combined_book
 from ...domain.strategies.forward_signals import (
     BASE_13_SYMBOLS,
     DEFENSIVE_METALS_CAPS,
@@ -323,15 +324,16 @@ def record_champion_v2_journal(
             active_slow = tuple(s for s in BASE_13_SYMBOLS if s in day_sigs)
             dated_rets = build_dated_returns_index(panel_13, BASE_13_SYMBOLS)
             cov_h = build_shrunk_horizon_cov(dated_rets, active_slow, latest_1d)
-            sqrt_h = math.sqrt(20.0)
             mu_gross = []
             for sym in active_slow:
                 sig = day_sigs[sym]
                 s1_v = max(-1.0, min(1.0, 0.80 * sig.s1_trend + 0.20 * day_acc.get(sym, 0.0))) if sig.s1_trend is not None else None
-                parts = [v for v in (s1_v, sig.s5_defensive_gold) if v is not None]
-                raw = sum(parts) / len(parts) if parts else 0.0
                 mu_gross.append(
-                    forecast_to_expected_return_bps(raw * 20.0, ic_prior=0.08, horizon_vol_bps=sig.yang_zhang_vol * sqrt_h * 10000.0) / 10000.0
+                    gross_horizon_return(
+                        s1_trend=s1_v,
+                        s5_defensive_gold=sig.s5_defensive_gold,
+                        horizon_vol_bps=horizon_vol_bps(sig.yang_zhang_vol, 20.0),
+                    )
                 )
             reserved_ign = min(0.45, sum(ignition_weight * v for v in ign_w.values()))
             adj_cur = tuple(max(0.0, (prev_blended.get(s, 0.0) - ignition_weight * ign_w.get(s, 0.0)) / max(slow_weight, 1e-6)) for s in active_slow)
@@ -360,15 +362,17 @@ def record_champion_v2_journal(
     if slot_key in seen_slots:
         return {"status": "ALREADY_RECORDED", "slot_key": slot_key, "as_of": now.isoformat()}
 
-    blended = {
-        s: round(min(0.40, slow_weight * slow_w.get(s, 0.0) + ignition_weight * ign_w.get(s, 0.0)), 4)
-        for s in all_syms
-        if slow_weight * slow_w.get(s, 0.0) + ignition_weight * ign_w.get(s, 0.0) > 0.0005
+    cluster_symbols = {
+        # The solver capped the slow book per cluster; the blend must not undo that.
+        name: tuple(active_slow[i] for i in idxs)
+        for name, idxs in build_cluster_groups(active_slow).items()
     }
-    gross = sum(blended.values())
-    if gross > 0.95 and gross > 0:
-        sc = 0.95 / gross
-        blended = {k: round(v * sc, 4) for k, v in blended.items()}
+    combined = verify_combined_book(
+        {s: slow_weight * slow_w.get(s, 0.0) + ignition_weight * ign_w.get(s, 0.0) for s in all_syms},
+        BookLimits(max_weight=0.40, max_gross=0.95, cash_buffer=0.05, dust=0.0005, weight_decimals=4,
+                   group_caps={name: (members, 0.40) for name, members in cluster_symbols.items()}),
+    )
+    blended = dict(combined.weights)
 
     all_trigs = trig0 + trig1
     nbx_2x_elig = [
@@ -393,6 +397,7 @@ def record_champion_v2_journal(
         "live_idle_usdt_pool_apr_pct": usdt_pool_apr,
         "blended_weights": blended,
         "cash_weight": round(max(0.0, 1.0 - sum(blended.values())), 4),
+        "combined_book_resize_reasons": list(combined.resize_reasons),
         "live_quotes": {k: quotes[k] for k in sorted(set(blended) | {"BTCUSDT", "ETHUSDT", "XAUTUSDT", "PAXGUSDT"}) if k in quotes},
         "gru_model_sha256": model_sha,
         "engine_digest": engine_digest,

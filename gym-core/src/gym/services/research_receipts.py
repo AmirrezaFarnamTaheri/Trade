@@ -24,6 +24,18 @@ class ReceiptState(StrEnum):
     FAILED = "FAILED"
 
 
+# A single evaluation and a matched comparison count their attempts in different stores. A receipt
+# reconciled against the wrong store would report a healthy registration as a dangling attempt, so
+# every receipt names the flow that opened it.
+RECEIPT_KINDS = ("evaluation", "comparison")
+
+
+def _kind(value: object) -> str:
+    if value not in RECEIPT_KINDS:
+        raise ValueError(f"unsupported receipt kind {value!r}")
+    return str(value)
+
+
 @dataclass(frozen=True, slots=True)
 class RegistrationReceipt:
     evaluation_id: str
@@ -32,11 +44,16 @@ class RegistrationReceipt:
     attempts_recorded: int
     updated_at: str
     reason: str | None = None
+    kind: str = "evaluation"
+
+    def __post_init__(self) -> None:
+        _kind(self.kind)
 
     def to_json(self) -> dict:
         return {
             "schema": "research-registration-receipt/1",
             "evaluation_id": self.evaluation_id,
+            "kind": self.kind,
             "state": self.state.value,
             "registered_at": self.registered_at,
             "attempts_recorded": self.attempts_recorded,
@@ -53,8 +70,8 @@ class RegistrationReceipt:
             attempts_recorded=int(body["attempts_recorded"]),
             updated_at=str(body["updated_at"]),
             reason=body.get("reason"),
+            kind=_kind(body.get("kind", "evaluation")),
         )
-
 
 def _receipt_dir(root: Path) -> Path:
     return Path(root) / "research-receipts"
@@ -80,25 +97,32 @@ def read_receipt(root: Path, evaluation_id: str) -> RegistrationReceipt | None:
     return RegistrationReceipt.from_json(json.loads(path.read_text(encoding="utf-8")))
 
 
-def pending_receipts(root: Path) -> tuple[RegistrationReceipt, ...]:
+def pending_receipts(root: Path, *, kind: str | None = None) -> tuple[RegistrationReceipt, ...]:
     directory = _receipt_dir(root)
     if not directory.is_dir():
         return ()
+    wanted = None if kind is None else _kind(kind)
     out: list[RegistrationReceipt] = []
     for path in sorted(directory.glob("*.json")):
         try:
             receipt = RegistrationReceipt.from_json(json.loads(path.read_text(encoding="utf-8")))
         except (ValueError, KeyError, json.JSONDecodeError):
             continue
+        if wanted is not None and receipt.kind != wanted:
+            continue
         if receipt.state is ReceiptState.PENDING:
             out.append(receipt)
     return tuple(out)
 
 
-def begin_registration(root: Path, evaluation_id: str, *, at: datetime | None = None) -> RegistrationReceipt:
+def begin_registration(root: Path, evaluation_id: str, *, at: datetime | None = None,
+                       kind: str = "evaluation") -> RegistrationReceipt:
     """Open a pending receipt before the registration or attempt writes begin (idempotent on retry)."""
+    kind = _kind(kind)
     existing = read_receipt(root, evaluation_id)
     if existing is not None:
+        if existing.kind != kind:
+            raise ValueError("a receipt cannot change the flow that opened it")
         return existing
     stamp = (at or datetime.now(UTC)).isoformat()
     receipt = RegistrationReceipt(
@@ -107,6 +131,7 @@ def begin_registration(root: Path, evaluation_id: str, *, at: datetime | None = 
         registered_at=stamp,
         attempts_recorded=0,
         updated_at=stamp,
+        kind=kind,
     )
     write_receipt(root, receipt)
     return receipt
@@ -130,6 +155,7 @@ def finalize_registration(
         attempts_recorded=attempts,
         updated_at=stamp,
         reason=None,
+        kind=prior.kind,
     )
     write_receipt(root, receipt)
     return receipt
@@ -145,6 +171,7 @@ def fail_registration(root: Path, evaluation_id: str, reason: str, *, at: dateti
         attempts_recorded=prior.attempts_recorded if prior else 0,
         updated_at=stamp,
         reason=reason,
+        kind=prior.kind if prior else "evaluation",
     )
     write_receipt(root, receipt)
     return receipt
@@ -185,13 +212,19 @@ def reconcile_receipts(
     record_attempt: Callable[[str], None],
     attempts: int = 1,
     evaluation_id: str | None = None,
+    kind: str | None = None,
 ) -> tuple[RegistrationReceipt, ...]:
-    """Reconcile all pending receipts or inspect and reconcile one named receipt."""
+    """Reconcile all pending receipts or inspect and reconcile one named receipt.
+
+    A ``kind`` restricts the pass to one flow. Both flows share one receipt directory, so without
+    it a comparison receipt would be converged against the single-evaluation attempt store.
+    """
     if evaluation_id is None:
-        receipts = pending_receipts(root)
+        receipts = pending_receipts(root, kind=kind)
     else:
         receipt = read_receipt(root, evaluation_id)
-        receipts = (receipt,) if receipt is not None else ()
+        wanted = None if kind is None else _kind(kind)
+        receipts = (receipt,) if receipt is not None and (wanted is None or receipt.kind == wanted) else ()
     return tuple(
         reconcile_receipt(
             root,

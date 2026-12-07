@@ -30,6 +30,32 @@ TICKS = 40
 LAG_BOUND_MS = WARN_P99_MS * (4 if os.environ.get("CI") else 1)
 
 
+def test_checkpoint_truncates_large_wal_after_research_reader_closes(tmp_path, monkeypatch):
+    from gym.services import collector_streams
+
+    path = tmp_path / "market.db"
+    db = MarketDB(path)
+    reader = MarketDB(path, readonly=True)
+    col = Collector(db, SegmentWriter(tmp_path / "raw", db), ["BTCUSDT"])
+    monkeypatch.setattr(collector_streams, "MARKET_WAL_RETAIN_BYTES", 1)
+    try:
+        reader.c.execute("BEGIN")
+        reader.c.execute("SELECT COUNT(*) FROM quality_events").fetchone()
+        db.add_quality(now_utc(), None, "TEST", "append during research")
+        col._checkpoint_market_wal()
+        status = col.status["market_wal_checkpoint"]
+        assert status["checkpointed_frames"] < status["frames"]
+        assert status["truncate_busy"] is True
+        reader.c.rollback()
+        col._checkpoint_market_wal()
+        assert col.status["market_wal_checkpoint"]["truncate_busy"] is False
+        assert path.with_name("market.db-wal").stat().st_size == 0
+    finally:
+        reader.c.close()
+        col.seg.close()
+        db.c.close()
+
+
 def test_market_publication_continues_while_checkpoint_worker_waits(tmp_path, monkeypatch):
     db = MarketDB(tmp_path / "market.db")
     col = Collector(db, SegmentWriter(tmp_path / "raw", db), ["BTCUSDT"])

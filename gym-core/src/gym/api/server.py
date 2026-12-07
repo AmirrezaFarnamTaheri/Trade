@@ -191,7 +191,7 @@ class _WorkspaceApi:
         return web.json_response(self.rules.check(inst, q.get("side", "BUY"), q.get("intent", "ENTRY"), at))
 
     def storage_report(self):
-        db = MarketDB(self.market_path, readonly=True)  # this runs off the loop thread; the collector's connection stays there
+        db = MarketDB(self.market_path, readonly=True, history=False)
         try:
             return storage_forecast(db, self.col.seg.root, now_utc())
         finally:
@@ -208,6 +208,8 @@ class _WorkspaceApi:
             "venue_validation": {"state": "EVIDENCE_ONLY" if self.venue_facts and self.venue_facts.facts(limit=1) else "NOT_CONFIGURED"},
             "quality": [dict(zip(("ts", "instrument", "flag", "detail"), r)) for r in self.col.db.quality(30)],
             "storage": await asyncio.to_thread(self.storage_report),
+            "market_wal_checkpoint": st.get("market_wal_checkpoint"),
+            "raw_recovery_running": bool(st.get("raw_recovery_running")),
             "shards": [{"shard": shard, "markets": s["markets"], "connected": shard in self.col.connected_shards,
                         "reconnects": s["reconnects"],
                         "last_frame_age_s": None if s["last_frame"] is None else round((now_utc() - s["last_frame"]).total_seconds(), 1)}

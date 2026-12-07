@@ -12,13 +12,17 @@ import pytest
 from gym.services.forward.champion_forward_journal import (
     _resolve_event_prices,
     _validate_live_quote,
-    append_jsonl_locked,
     score_champion_forward_journal,
 )
 from gym.services.forward.gru_engine import (
     CompactGRU,
     EnsembleGRU,
     GRUArtifactError,
+)
+from gym.services.forward.io_utils import (
+    CommitOutcome,
+    commit_journal_record,
+    read_jsonl_records,
 )
 from gym.services.forward.operational_health import run_operational_health_check
 from gym.services.offline_review_journal import OfflineReviewJournal
@@ -137,8 +141,10 @@ def test_os_released_lock_and_torn_tail_resilience(tmp_path: Path) -> None:
         "blended_weights": {},
         "live_quotes": {},
     }
-    assert append_jsonl_locked(journal, rec, timeout_s=2.0) is True
-    assert append_jsonl_locked(journal, rec, timeout_s=2.0) is False
+    assert commit_journal_record(journal, rec, timeout_s=2.0).outcome is CommitOutcome.APPENDED
+    # An identical replay is reported as such instead of being appended again: the slot posts once.
+    assert commit_journal_record(journal, rec, timeout_s=2.0).outcome is CommitOutcome.IDENTICAL_REPLAY
+    assert len(read_jsonl_records(journal)[0]) == 1
 
     # Append a torn trailing JSON line and ensure scorer survives and counts it
     with journal.open("a", encoding="utf-8") as fh:
@@ -291,12 +297,13 @@ def test_bounded_stderr_torn_tail_uri_and_model_shape(tmp_path: Path) -> None:
     assert len(tail_bytes) == MAX_STDERR
     assert tail_bytes.endswith(b"TAIL_MARKER_999")
 
-    # 2. append_jsonl_locked separates a torn tail lacking trailing newline
+    # 2. the commit contract separates a torn tail lacking trailing newline
     jpath = tmp_path / "torn.jsonl"
     jpath.write_text('{"corrupt_partial": ', encoding="utf-8")
-    assert append_jsonl_locked(jpath, {"slot_key": "s1", "ok": True}) is True
+    committed = {"slot_key": "s1", "ok": True}
+    assert commit_journal_record(jpath, committed).outcome is CommitOutcome.APPENDED
     rows, corrupt = read_jsonl_records(jpath)
-    assert corrupt == 1 and len(rows) == 1 and rows[0]["slot_key"] == "s1"
+    assert corrupt == 1 and rows == [committed]
 
     # 3. OfflineReviewJournal read_only handles '#' in filename via URI encoding
     hash_path = tmp_path / "reviews#local.sqlite3"

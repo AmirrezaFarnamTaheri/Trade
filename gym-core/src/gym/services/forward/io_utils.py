@@ -56,31 +56,6 @@ def write_json_atomic(path: Path, payload: dict) -> None:
     write_text_atomic(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
 
-
-
-def append_jsonl_locked(journal_path: Path, record: dict, *, timeout_s: float = 15.0) -> bool:
-    """Append one JSONL record under an OS-released lock with atomic slot_key deduplication.
-
-    Returns True if appended, False if an identical slot_key already existed in the journal.
-    """
-    with journal_lock(journal_path, timeout=timeout_s):
-        slot_key = record.get("slot_key")
-        if slot_key is not None and journal_path.is_file():
-            existing, _ = read_jsonl_records(journal_path)
-            if any(r.get("slot_key") == slot_key for r in existing):
-                return False
-        if journal_path.is_file() and journal_path.stat().st_size > 0:
-            with journal_path.open("rb+") as fh:
-                fh.seek(-1, os.SEEK_END)
-                if fh.read(1) != b"\n":
-                    fh.seek(0, os.SEEK_END)
-                    fh.write(b"\n")
-                    fh.flush()
-                    os.fsync(fh.fileno())
-        append_jsonl(journal_path, json.dumps(record, sort_keys=True))
-        return True
-
-
 class CommitOutcome(StrEnum):
     """Explicit outcome of one journal commit attempt (never inferred from absence of an exception)."""
 
@@ -121,6 +96,7 @@ def read_journal_head(journal_path: Path) -> str | None:
 
 
 def _append_records(journal_path: Path, records: list[dict]) -> None:
+    """Append under the caller's lock, first terminating a torn tail that lacks a trailing newline."""
     if journal_path.is_file() and journal_path.stat().st_size > 0:
         with journal_path.open("rb+") as fh:
             fh.seek(-1, os.SEEK_END)

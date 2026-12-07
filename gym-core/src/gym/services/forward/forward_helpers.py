@@ -1,6 +1,7 @@
 """Shared helpers for live prospective forward journals and the research dashboard."""
 from __future__ import annotations
 
+import json
 import math
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -8,18 +9,21 @@ from statistics import median
 
 import numpy as np
 
+from ...adapters.candle_reader import candle_instrument
+from ...adapters.market_history import CATALOG
 from ...domain.async_covariance import coarse_bar_shrunk_covariance_aligned
 from ...domain.convex_optimizer import (
     OptimizationProblem,
-    forecast_to_expected_return_bps,
     solve_convex_portfolio,
 )
+from ...domain.forecasts.expected_return import score_to_gross_return
 from ...domain.meta_gateway import (
     AdaptiveVoteGateway,
     LogisticVetoGateway,
     evaluate_shadow_veto,
     extract_gateway_features,
 )
+from ...domain.model import dec, iso
 from ...domain.paper_ledger import SelfFinancingLedger
 from ...domain.portfolio_diagnostics import portfolio_metrics
 from ...domain.strategies.forward_signals import (
@@ -45,6 +49,43 @@ COHORT_SYMBOLS = (
     "XAUTUSDT",
 )
 STRESS_REPLAY_START = datetime(2025, 11, 24, 0, 0, tzinfo=UTC)
+
+
+def displayed_depth_usdt(connection, symbol: str, *, as_of: datetime) -> Decimal:
+    """Read the latest qualifying Wallex top as of the journal's decision time."""
+    key = candle_instrument(connection, symbol)
+    if key is None or not connection.execute(
+        "SELECT 1 FROM sqlite_schema WHERE name='book_top' AND type IN ('table','view')",
+    ).fetchone():
+        return Decimal("0")
+    instrument = key[0]
+    clause = ("WHERE instrument_id=? AND ts_avail<=? AND bid IS NOT NULL AND ask IS NOT NULL "
+              "ORDER BY ts_avail DESC,rowid DESC LIMIT 1")
+    columns = "ts_avail,bid,ask,bid_qty,ask_qty,depth"
+    parameters = (instrument, iso(as_of))
+    row = connection.execute(f"SELECT {columns} FROM main.book_top {clause}", parameters).fetchone()
+    if connection.execute(
+        "SELECT 1 FROM sqlite_schema WHERE name=? AND type='table'", (CATALOG,),
+    ).fetchone():
+        archived_until, = connection.execute(
+            f"SELECT max(ends_at) FROM {CATALOG} WHERE table_name='book_top' AND instrument_id=?",
+            (instrument,),
+        ).fetchone()
+        if archived_until and (row is None or row[0] < archived_until):
+            row = connection.execute(f"SELECT {columns} FROM book_top {clause}", parameters).fetchone()
+    if not row:
+        return Decimal("0")
+    _, bid, ask, bq, aq, depth_raw = row
+    if depth_raw:
+        try:
+            depth = json.loads(depth_raw)
+            if isinstance(depth, list) and len(depth) == 2 and depth[0] and depth[1]:
+                values = [sum((dec(price) * dec(qty) for price, qty in side), Decimal(0)) for side in depth]
+                return min(values).quantize(Decimal("0.01"))
+        except (ValueError, TypeError, ArithmeticError):
+            pass
+    mid = (dec(bid) + dec(ask)) / Decimal(2)
+    return (mid * min(dec(bq or "0"), dec(aq or "0"))).quantize(Decimal("0.01"))
 
 
 def _daily_returns_map(nav_by_date: dict[str, float]) -> dict[str, float]:
@@ -156,9 +197,7 @@ def _solve_arm_targets(
                     shadow_outcomes.append((accept, sh_net))
             if not accept:
                 raw_score = 0.0
-        vol_h_bps = sig.yang_zhang_vol * sqrt_h * 10000.0
-        mu_bps = forecast_to_expected_return_bps(raw_score * 20.0, ic_prior=0.08, horizon_vol_bps=vol_h_bps)
-        mu_gross.append(mu_bps / 10000.0)
+        mu_gross.append(score_to_gross_return(raw_score, horizon_vol_bps=sig.yang_zhang_vol * sqrt_h * 10000.0))
 
     prob = OptimizationProblem(
         symbols=active_syms,

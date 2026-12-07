@@ -3,6 +3,7 @@ import asyncio
 import json
 import math
 import os
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -11,6 +12,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
+from ..adapters.market_history import open_market_readonly
 from ..adapters.run_store import load_verified_run, run_path
 from ..adapters.wallex_account_read import ReadUncertain, parse_account_json
 from ..domain.market_models import fields
@@ -46,6 +48,26 @@ async def _read_bounded_stderr(stream) -> bytes:
     return bytes(buf)
 
 
+async def _read_worker_chunk(stream, market_wal):
+    if market_wal is None:
+        return await stream.read(16384)
+    from ..adapters.store import MARKET_WAL_RETAIN_BYTES, MIN_FREE_BYTES
+
+    while True:
+        try:
+            return await asyncio.wait_for(stream.read(16384), 5)
+        except TimeoutError:
+            try:
+                wal_bytes = market_wal.stat().st_size
+            except FileNotFoundError:
+                continue
+            if wal_bytes > MARKET_WAL_RETAIN_BYTES and shutil.disk_usage(market_wal.parent).free < 2 * MIN_FREE_BYTES:
+                raise ResearchProcessFailure(
+                    "scheduled research interrupted to allow the market write log to checkpoint",
+                    terminated=True, status=504,
+                ) from None
+
+
 class ResearchProcessFailure(RuntimeError):
     def __init__(self, reason, *, terminated, status=503, exit_code=None, stderr_tail=""):
         """Capture whether a failed supervised calculation may have committed."""
@@ -74,7 +96,7 @@ def work_estimate(root, value) -> int | None:
     if not path.is_file():
         return None
     try:
-        conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+        conn = open_market_readonly(path)
         try:
             marks = ",".join("?" for _ in symbols)
             return conn.execute(f"SELECT count(*) FROM (SELECT 1 FROM book_top WHERE instrument_id IN ({marks}) "
@@ -185,13 +207,12 @@ async def calculate(root, action, value=None, *, store="live", at=None, timeout_
         if os.environ.get("GYM_RUST_KERNEL") == "1":
             environment["GYM_RUST_KERNEL"] = "1"
         worker_args = ()
-        if background:
-            if os.name == "nt":
-                candidate = windows_job()
-                worker_args = ("--background-job", candidate.__enter__())
-                job = candidate
-            else:
-                worker_args = ("--background",)
+        if os.name == "nt" and (background or action == "tick"):
+            candidate = windows_job(limited=background)
+            worker_args = ("--background-job" if background else "--owned-job", candidate.__enter__())
+            job = candidate
+        elif background:
+            worker_args = ("--background",)
         async with asyncio.timeout(timeout_seconds):
             process = await asyncio.create_subprocess_exec(
                 sys.executable, "-I", "-B", "-m", "gym.services.research_process",
@@ -205,7 +226,8 @@ async def calculate(root, action, value=None, *, store="live", at=None, timeout_
             stderr_task = asyncio.create_task(_read_bounded_stderr(process.stderr))
             raw = bytearray()
             try:
-                while chunk := await process.stdout.read(16384):
+                market_wal = Path(root) / "market.db-wal" if action == "tick" and store == "live" else None
+                while chunk := await _read_worker_chunk(process.stdout, market_wal):
                     if len(raw) + len(chunk) > MAX_OUTPUT + 4096:
                         raise ResearchProcessFailure("paper result exceeds delivery bound; inspect saved state", terminated=False, status=413)
                     raw.extend(chunk)
@@ -262,6 +284,8 @@ def main():
     match sys.argv[1:]:
         case ["--background-job", name] if os.name == "nt":
             join_windows_job(name)
+        case ["--owned-job", name] if os.name == "nt":
+            join_windows_job(name, background=False)
         case ["--background"] if os.name == "posix":
             limit_posix_worker()
         case []:

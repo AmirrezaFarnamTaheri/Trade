@@ -20,7 +20,7 @@ def limit_posix_worker():
 
 
 @contextmanager
-def windows_job():
+def windows_job(*, limited=True):
     """The supervisor owns the last handle, even when a venv redirector launches Python."""
     import ctypes as c
     from ctypes import wintypes as w
@@ -58,22 +58,25 @@ def windows_job():
         raise c.WinError(c.get_last_error())
     try:
         extended = ExtendedLimit()
-        # Kill on handle close, cap total commit and prohibit child creation.
-        extended.BasicLimitInformation.LimitFlags = 0x2000 | 0x0200 | 0x0008
+        # Always tie the real Python worker to the supervisor, even through the venv redirector.
+        extended.BasicLimitInformation.LimitFlags = 0x2000 | 0x0008
         extended.BasicLimitInformation.ActiveProcessLimit = 1
-        extended.JobMemoryLimit = MEMORY_BYTES
-        cpu = CpuLimit(0x1 | 0x4, CPU_RATE)
+        if limited:
+            extended.BasicLimitInformation.LimitFlags |= 0x0200
+            extended.JobMemoryLimit = MEMORY_BYTES
         if not set_info(job, 9, c.byref(extended), c.sizeof(extended)):
             raise c.WinError(c.get_last_error())
-        if not set_info(job, 15, c.byref(cpu), c.sizeof(cpu)):
-            raise c.WinError(c.get_last_error())
+        if limited:
+            cpu = CpuLimit(0x1 | 0x4, CPU_RATE)
+            if not set_info(job, 15, c.byref(cpu), c.sizeof(cpu)):
+                raise c.WinError(c.get_last_error())
         yield name
     finally:
         terminate(job, 1)
         close(job)
 
 
-def join_windows_job(name):
+def join_windows_job(name, *, background=True):
     import ctypes as c
     from ctypes import wintypes as w
 
@@ -94,7 +97,7 @@ def join_windows_job(name):
         raise c.WinError(c.get_last_error())
     try:
         process = current()
-        if not priority(process, 0x4000) or not assign(job, process):
+        if (background and not priority(process, 0x4000)) or not assign(job, process):
             raise c.WinError(c.get_last_error())
     finally:
         close(job)

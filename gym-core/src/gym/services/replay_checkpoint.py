@@ -4,7 +4,7 @@ from dataclasses import asdict
 from datetime import timedelta
 from decimal import Decimal
 
-from ..adapters.run_store import load_verified_run
+from ..adapters.run_store import load_verified_run, run_path
 from ..domain.bars import BarSpec
 from ..domain.market_models import fields, instant
 from ..domain.model import iso
@@ -43,7 +43,7 @@ def checkpoint_replay(registry, db, request, *, resume=False):
     if saved and (saved["kind"] not in ("REPLAY_CHECKPOINT", "PORTFOLIO_CHECKPOINT") or saved["engine_digest"] != _engine_digest()):
         raise ValueError("checkpoint engine is unavailable or changed")
     run_id = saved["run_id"] if saved else request["run_id"]
-    if saved and saved["kind"] == "PORTFOLIO_CHECKPOINT" or not (registry.root / "runs" / (str(run_id) + ".json")).exists():
+    if saved and saved["kind"] == "PORTFOLIO_CHECKPOINT" or not run_path(registry.root / "runs", str(run_id)).exists():
         return portfolio_checkpoint(registry, db, request, saved=saved)
     out = load_verified_run(registry.root / "runs", saved["run_id"] if saved else request["run_id"], store=registry.store)
     inputs = out["inputs"]

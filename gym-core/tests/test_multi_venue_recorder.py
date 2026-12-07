@@ -46,10 +46,13 @@ def test_multi_venue_db_persistence_and_wallex_nobitex_arb_comparison(tmp_path):
     # Mock Wallex market.db with BTCUSDT bid at 100500 (50 bps above Nobitex ask)
     wlx_db = tmp_path / "market.db"
     wcon = sqlite3.connect(wlx_db)
-    wcon.execute("CREATE TABLE instruments (instrument_id INTEGER PRIMARY KEY, symbol TEXT)")
-    wcon.execute("CREATE TABLE book_top (instrument_id INTEGER, ts_avail TEXT, bid TEXT, ask TEXT)")
-    wcon.execute("INSERT INTO instruments VALUES (1, 'BTCUSDT')")
-    wcon.execute("INSERT INTO book_top VALUES (1, '2026-11-24T12:00:00Z', '100500', '100600')")
+    wcon.execute("CREATE TABLE book_top (instrument_id TEXT, ts_avail TEXT, bid TEXT, ask TEXT)")
+    wcon.execute("CREATE INDEX book_top_avail ON book_top(instrument_id, ts_avail)")
+    wcon.executemany("INSERT INTO book_top VALUES (?, ?, ?, ?)", [
+        ("wallex:BTCUSDT", "2026-11-24T12:00:00Z", "100500", "100600"),
+        ("bybit:BTCUSDT", "2026-11-24T12:00:01Z", "99000", "100000"),
+        ("wallex:BTCUSDT", "2026-11-24T11:59:59Z", "98000", "99000"),
+    ])
     wcon.commit()
     wcon.close()
 

@@ -104,6 +104,18 @@ class ComparisonPlan:
         }
 
 
+def window_already_seen(
+    window: tuple[datetime, datetime],
+    consumed_windows: Iterable[tuple[datetime, datetime]],
+) -> bool:
+    """True when a candidate window overlaps any window whose data was already inspected.
+
+    One owner for the reuse rule: the comparison freeze and the qualification gate both ask this.
+    """
+    start, end = window
+    return any(seen_start < end and seen_end > start for seen_start, seen_end in consumed_windows)
+
+
 def check_comparison_inputs(
     plan: ComparisonPlan,
     *,
@@ -131,9 +143,8 @@ def check_comparison_inputs(
     if plan.test_from < (candidate[0] if candidate else plan.test_from):
         reasons.append("WINDOW_STARTS_BEFORE_SAMPLE")
 
-    for start, end in consumed_windows:
-        if start < plan.test_to and end > plan.test_from:
-            reasons.append("WINDOW_ALREADY_SEEN")
+    if window_already_seen((plan.test_from, plan.test_to), consumed_windows):
+        reasons.append("WINDOW_ALREADY_SEEN")
 
     order = {"BAR_CLOSE": 0, "EXECUTABLE_DEPTH": 1, "QUEUE_REPLAY": 2}
     if order.get(available_fill_fidelity, -1) < order.get(plan.fill_fidelity, 99):

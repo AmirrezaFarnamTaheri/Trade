@@ -2,23 +2,57 @@
 import json
 import os
 import re
+import sqlite3
 import tempfile
 import threading
+from contextlib import closing, nullcontext
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+
+import zstandard as zstd
 
 from ..domain.model import iso, strict_loads
 from ..domain.strategy import digest
 
+RUN_INDEX = ".run-index.sqlite3"
+_COMPRESSED = ".json.zst"
+_VERIFIED_LIMIT = 16 * 1024 * 1024
 
-def run_path(root, run_id):
+
+def _plain_run_path(root, run_id):
     if not re.fullmatch(r"[0-9a-f]{16}", run_id):
         raise ValueError("run id must be 16 lowercase hex digits")
     return Path(root) / (run_id + ".json")
 
 
+def run_path(root, run_id):
+    plain = _plain_run_path(root, run_id)
+    packed = plain.with_suffix(_COMPRESSED)
+    return packed if packed.is_file() else plain
+
+
+def read_run_bytes(path, *, limit=None):
+    """Decode the original run bytes. Verified readers limit decompressed bytes."""
+    try:
+        source = path.open("rb")
+    except FileNotFoundError:
+        if path.suffix != ".json":
+            raise
+        path = path.with_suffix(_COMPRESSED)
+        source = path.open("rb")
+    with source:
+        if path.name.endswith(_COMPRESSED):
+            with zstd.ZstdDecompressor().stream_reader(source, read_across_frames=True) as decoded:
+                body = decoded.read() if limit is None else decoded.read(limit + 1)
+        else:
+            body = source.read() if limit is None else source.read(limit + 1)
+    if limit is not None and len(body) > limit:
+        raise ValueError("run source exceeds size bound")
+    return body
+
+
 def _same_run(path, text):
-    stored = path.read_text("utf-8")
+    stored = read_run_bytes(path).decode("utf-8")
     if stored == text:
         return True
     # Direct and scheduled workflows can serialize the same mapping in different key orders.
@@ -37,11 +71,17 @@ def save_run(out: dict, root: Path) -> Path:
         if not _same_run(path, text):
             raise ValueError(f"run {out['run_id']} already exists with different results")
         return path
+    compressed = (root / RUN_INDEX).is_file()
+    if compressed:
+        path = path.with_suffix(_COMPRESSED)
+    data = text.encode("utf-8")
+    if compressed:
+        data = zstd.ZstdCompressor(level=7).compress(data)
     temporary = None
     try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root, delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=root, delete=False) as f:
             temporary = Path(f.name)
-            f.write(text)
+            f.write(data)
             f.flush()
             os.fsync(f.fileno())
         try:
@@ -52,10 +92,18 @@ def save_run(out: dict, root: Path) -> Path:
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+    if compressed:
+        try:
+            row = run_index_row(path, out)
+            if row is not None:
+                with closing(sqlite3.connect(root / RUN_INDEX, timeout=1)) as db, db:
+                    db.execute("INSERT OR REPLACE INTO runs VALUES(?,?,?)", row)
+        except (sqlite3.Error, OSError):
+            pass  # The committed artifact remains readable while the index is unavailable.
     return path
 
 
-_RUN_FILE = re.compile(r"[0-9a-f]{16}\.json")
+_RUN_FILE = re.compile(r"[0-9a-f]{16}\.json(?:\.zst)?")
 _SUMMARIES: dict[str, tuple[int, dict, dict]] = {}  # run rows and filter metadata, valid while mtime matches
 _SUMMARY_LOCK = threading.Lock()
 RUN_FILTER_FIELDS = ("date_from", "date_to", "model", "fee_rate", "evidence_stage", "benchmark", "data_gaps", "status")
@@ -99,27 +147,69 @@ def _matches_run_filters(metadata, filters):
     return True
 
 
+def run_summary(record):
+    return ({"run_id": record["run_id"], "inputs": record["inputs"], "end": record["result"]["end"]},
+            _run_filter_metadata(record))
+
+
+def run_index_row(path, record):
+    if "inputs" not in record or not isinstance(record.get("result"), dict) or "end" not in record["result"]:
+        return None
+    summary = json.dumps(run_summary(record), ensure_ascii=False, default=str, separators=(",", ":")).encode()
+    return path.name, path.stat().st_mtime_ns, zstd.ZstdCompressor(level=7).compress(summary)
+
+
+def _read_index(db, path, stamp):
+    if db is None:
+        return None
+    try:
+        row = db.execute("SELECT summary FROM runs WHERE name=? AND mtime_ns=?", (path.name, stamp)).fetchone()
+        return json.loads(zstd.ZstdDecompressor().decompress(row[0])) if row else None
+    except (sqlite3.Error, ValueError, zstd.ZstdError):
+        return None  # The files are authoritative and the index can be rebuilt.
+
+
 def list_runs(root: Path, limit: int = 50, offset: int = 0, symbol: str | None = None, strategy: str | None = None,
               filters: dict | None = None) -> list[dict]:
     """Newest runs first, optionally filtered. Polled every few seconds: only changed files are parsed."""
     try:
         with os.scandir(root) as scan:  # DirEntry.stat() comes from the directory listing on Windows
-            entries = [entry for entry in scan if _RUN_FILE.fullmatch(entry.name)]
+            by_id = {}
+            for entry in scan:
+                if _RUN_FILE.fullmatch(entry.name):
+                    key = entry.name[:16]
+                    if key not in by_id or entry.name.endswith(_COMPRESSED):
+                        by_id[key] = entry
     except FileNotFoundError:
         return []
-    entries.sort(key=lambda entry: entry.stat().st_mtime_ns, reverse=True)
+    entries = []
+    for entry in by_id.values():
+        path = Path(entry.path)
+        try:
+            stamp = entry.stat().st_mtime_ns
+        except FileNotFoundError:
+            path = path.with_suffix(_COMPRESSED)
+            stamp = path.stat().st_mtime_ns
+        entries.append((path, stamp))
+    entries.sort(key=lambda row: row[1], reverse=True)
     if symbol is None and strategy is None and not filters:
         entries = entries[offset:offset + limit]
         offset = 0
     rows = []
-    with _SUMMARY_LOCK:
-        for entry in entries:
-            stamp, cached = entry.stat().st_mtime_ns, _SUMMARIES.get(entry.path)
+    index = root / RUN_INDEX
+    try:
+        db = sqlite3.connect(index.resolve().as_uri() + "?mode=ro", uri=True, timeout=1) if index.is_file() else None
+    except sqlite3.Error:
+        db = None
+    with _SUMMARY_LOCK, (closing(db) if db is not None else nullcontext()):
+        for path, stamp in entries:
+            cached = _SUMMARIES.get(str(path))
             if cached is None or cached[0] != stamp:
-                record = json.loads(Path(entry.path).read_text("utf-8"))
-                cached = (stamp, {"run_id": record["run_id"], "inputs": record["inputs"], "end": record["result"]["end"]},
-                          _run_filter_metadata(record))
-                _SUMMARIES[entry.path] = cached
+                summary = _read_index(db, path, stamp)
+                if summary is None:
+                    summary = run_summary(json.loads(read_run_bytes(path)))
+                cached = (stamp, *summary)
+                _SUMMARIES[str(path)] = cached
             inputs = cached[1]["inputs"]
             if ((symbol is None or inputs.get("symbol") == symbol or symbol in (inputs.get("symbols") or ()))
                     and (strategy is None or inputs.get("strategy") == strategy)
@@ -131,15 +221,15 @@ def list_runs(root: Path, limit: int = 50, offset: int = 0, symbol: str | None =
                 else:
                     break
         if len(_SUMMARIES) > 4 * len(entries) + 1000:  # forget deleted runs once the cache clearly outgrows the folder
-            for stale in _SUMMARIES.keys() - {entry.path for entry in entries}:
+            for stale in _SUMMARIES.keys() - {str(path) for path, _ in entries}:
                 del _SUMMARIES[stale]
     return rows
 
 
 def load_run(root: Path, run_id: str) -> dict:
     path = run_path(root, run_id)
-    record = json.loads(path.read_text("utf-8"))
-    evidence_path = path.with_suffix(".evidence.json")
+    record = json.loads(read_run_bytes(path))
+    evidence_path = root / (run_id + ".evidence.json")
     record["evidence"] = json.loads(evidence_path.read_text("utf-8")) if evidence_path.exists() else None
     record["capital_decisions"] = [
         json.loads(decision.read_text("utf-8"))
@@ -153,13 +243,10 @@ def load_verified_run(root, run_id, *, store):
     if type(run_id) is not str or store not in ("live", "demo"):
         raise ValueError("invalid run reference or store")
     path = run_path(root, run_id)
-    if path.is_symlink() or not path.is_file() or not 1 <= path.stat().st_size <= 16 * 1024 * 1024:
+    if path.is_symlink() or not path.is_file():
         raise ValueError("run source must be a bounded regular artifact")
     try:
-        with path.open("rb") as source:
-            raw = source.read(16 * 1024 * 1024 + 1)
-        if len(raw) > 16 * 1024 * 1024:
-            raise ValueError("run source exceeds size bound")
+        raw = read_run_bytes(path, limit=_VERIFIED_LIMIT)
         out = json.loads(raw)
         live_session = out["inputs"].get("kind") == "live-session"
         portfolio = out["inputs"].get("kind") == "portfolio"
@@ -177,7 +264,7 @@ def load_verified_run(root, run_id, *, store):
             from ..domain.performance import performance, sampled_drawdown
             out["performance"] = {k: v for k, v in performance(out, sampled_drawdown(out)).items() if k not in ("ledger", "trades")}
         return out
-    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError, KeyError, TypeError, AttributeError):
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError, KeyError, TypeError, AttributeError, zstd.ZstdError):
         raise ValueError("invalid run artifact structure") from None
 
 def record_decision(root, out, claim, cap, currency, note, now):

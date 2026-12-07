@@ -272,7 +272,8 @@ def test_watchlist_rejects_mixed_selectors_bad_dates_and_forged_revisions(tmp_pa
         research_action(tmp_path, "watchlist-read", {"watchlist_id": key})
 
 
-def test_monthly_liquid_spot_excludes_future_receipts():
+@pytest.mark.parametrize("vintage_view", [False, True])
+def test_monthly_liquid_spot_excludes_future_receipts(vintage_view):
     import sqlite3
 
     from gym.services.historical_universe import monthly_liquid_spot_manifest
@@ -291,6 +292,10 @@ def test_monthly_liquid_spot_excludes_future_receipts():
                 db.execute("INSERT INTO venue_candles VALUES (?, '1d', ?, '100', '10', ?)", (
                     instrument, iso(cutoff - timedelta(days=i)), iso(fetched),
                 ))
+        if vintage_view:
+            db.execute("ALTER TABLE venue_candles RENAME TO packed_candle_vintages")
+            db.execute("CREATE VIEW candle_vintages AS SELECT * FROM packed_candle_vintages")
+            db.execute("CREATE TABLE venue_candles AS SELECT * FROM candle_vintages WHERE 0")
         manifest = monthly_liquid_spot_manifest(db, cutoff)
         assert manifest["symbols"] == ["AAUSDT"]
         assert [row["prior_bars"] for row in manifest["markets"]] == [128, 127]

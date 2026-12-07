@@ -21,6 +21,13 @@ from .prospective_holdout import HOLDOUT_POLICY, consume_holdout
 from .prospective_inference import freeze_inference_plan, governed_inference
 from .reports import run_valuation
 from .research_protocol import _engine_digest
+from .research_receipts import (
+    ReceiptState,
+    begin_registration,
+    finalize_registration,
+    pending_receipts,
+    reconcile_receipts,
+)
 from .trial_ledger import TrialLedger
 
 REQUIRED = "symbol candidates selection_end test_from test_to resolution cash fee_rate"
@@ -118,6 +125,11 @@ def _register_comparison_locked(registry, request, now):
         body.update(trial_budget=maximum_trials, regime_policy=REGIME_POLICY, holdout_policy=HOLDOUT_POLICY)
     if inference_plan is not None:
         body["inference_plan"] = inference_plan
+    # The experiment registry and the trial ledger are separate databases. A crash between their
+    # commits would leave counted attempts with no registration, so the receipt opens before either
+    # write and is finalized after both; that makes the window recoverable instead of invisible.
+    registration_id = digest(body)
+    begin_registration(registry.root, registration_id, at=now, kind="comparison")
     # Serialize registrations so a second local window cannot reuse the same
     # held-out observations behind a different event identity.
     registry.conn.execute("BEGIN IMMEDIATE")
@@ -137,7 +149,7 @@ def _register_comparison_locked(registry, request, now):
         if record is None:
             from .trial_governance import check_registration_budget
 
-            check_registration_budget(registry.root, registry.store, now, digest(body))
+            check_registration_budget(registry.root, registry.store, now, registration_id)
             record = registry.append("PROSPECTIVE_COMPARE", None, {"configuration": body})
         # Count before commit; a failed ledger append cannot freeze an uncounted window.
         with TrialLedger(registry.root) as ledger:
@@ -154,11 +166,78 @@ def _register_comparison_locked(registry, request, now):
     except BaseException:
         registry.conn.rollback()
         raise
+
+    finalize_registration(registry.root, registration_id, attempts=len(frozen), at=now)
     return {**record, "authority": "PAPER_ONLY", "funded_authority": False,
             "independent_custody": False, "held_out": False,
             "limitations": ["Future window and configuration are frozen in a local append-only journal.",
                             "The same filesystem user can alter the ledger, data or clock; not independent certification."]}
 
+def reconcile_comparison_receipts(registry, *, registration_id=None):
+    """Converge comparison receipts left pending by a crash between the registry and trial ledger.
+
+    A retry reuses the same attempt identifiers, so converging a pending receipt never inflates the
+    counted attempts. A receipt whose registry commit never landed is reported rather than repaired:
+    the trial ledger is append-only, so its attempts cannot be withdrawn.
+    """
+    from ._journal_lock import journal_lock
+
+    def _record(identifier):
+        for event_id, encoded in registry.conn.execute(
+                "SELECT id,body FROM events WHERE kind='PROSPECTIVE_COMPARE'"):
+            prior = json.loads(encoded)
+            configuration = prior.get("configuration") or {}
+            if prior.get("store") == registry.store and digest(configuration) == identifier:
+                return {"id": event_id, **prior}
+        return None
+
+    def _attempt_ids(record):
+        return tuple(comparison_attempt_id(record, index)
+                     for index in range(len(record["configuration"]["candidates"])))
+
+    def _has_registration(identifier):
+        return _record(identifier) is not None
+
+    def _has_attempt(identifier):
+        record = _record(identifier)
+        if record is None:
+            raise ValueError("cannot inspect attempts for an unknown comparison")
+        with TrialLedger(registry.root) as ledger:
+            return all(ledger.conn.execute("SELECT 1 FROM trial_attempts WHERE attempt_id=?",
+                                           (attempt_id,)).fetchone() is not None
+                       for attempt_id in _attempt_ids(record))
+
+    def _record_attempt(identifier):
+        record = _record(identifier)
+        if record is None:
+            raise ValueError("cannot re-record attempts for an unknown comparison")
+        configuration = record["configuration"]
+        attempts = tuple(("prospective", candidate["config_hash"], attempt_id)
+                         for candidate, attempt_id in zip(configuration["candidates"],
+                                                          _attempt_ids(record), strict=True))
+        with TrialLedger(registry.root) as ledger:
+            if "trial_budget" in configuration:
+                ledger.preregister(symbol=configuration["symbol"], start=parse_ts(configuration["test_from"]),
+                                   end=parse_ts(configuration["test_to"]), hypothesis="prospective",
+                                   missing_rules_hash=digest(configuration["sample_policy"]),
+                                   regime_rules_hash=digest(configuration["regime_policy"]),
+                                   max_trials=configuration["trial_budget"])
+            ledger.record_group(symbol=configuration["symbol"], start=parse_ts(configuration["test_from"]),
+                                end=parse_ts(configuration["test_to"]), hypothesis="prospective",
+                                attempts=attempts)
+
+    identifiers = ([registration_id] if registration_id is not None
+                   else [receipt.evaluation_id for receipt in pending_receipts(registry.root, kind="comparison")])
+    with journal_lock(registry.root / "trial-registration"):
+        receipts = []
+        for identifier in identifiers:
+            record = _record(identifier)
+            receipts.extend(reconcile_receipts(
+                registry.root, has_registration=_has_registration, has_attempt=_has_attempt,
+                record_attempt=_record_attempt, kind="comparison", evaluation_id=identifier,
+                attempts=len(record["configuration"]["candidates"]) if record is not None else 1,
+            ))
+    return tuple(receipt.to_json() for receipt in receipts)
 
 def _decision_sample(outcome):
     return tuple((row["t"], row["bar_known"]["start"], row["bar_known"]["end"]) for row in outcome["decisions"])
@@ -170,6 +249,11 @@ def evaluate_comparison(registry, key, db, *, now):
     if record["kind"] != "PROSPECTIVE_COMPARE":
         raise ValueError("not a prospective comparison")
     config = record["configuration"]
+    # A restart converges this comparison's receipt before any decision. An unresolved receipt means
+    # the counted attempts and the registration disagree, so the evaluation must not proceed.
+    receipts = reconcile_comparison_receipts(registry, registration_id=digest(config))
+    if receipts and receipts[0]["state"] != ReceiptState.FINALIZED.value:
+        raise ValueError(f"registration receipt is unresolved: {receipts[0]['reason']}")
     if now < parse_ts(config["test_to"]):
         raise ValueError("future window has not completed")
     if any(event["kind"] == "PROSPECTIVE_ATTEMPT" for event in record["events"]):

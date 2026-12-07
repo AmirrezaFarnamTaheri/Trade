@@ -18,8 +18,8 @@ from gym.adapters import wallex
 from gym.adapters.store import MarketDB, SegmentWriter
 from gym.domain.model import iso, now_utc, parse_ts
 from gym.domain.strategies.forward_signals import BASE_13_SYMBOLS
-from gym.services.collector import Collector
 from gym.domain.strategies.rare_conviction_alts import IGNITION_18_CRYPTO
+from gym.services.collector import Collector
 
 DEFAULT_HOURLY_SYMBOLS: tuple[str, ...] = tuple(
     dict.fromkeys(BASE_13_SYMBOLS + IGNITION_18_CRYPTO + ("PAXGUSDT", "SLVONUSDT"))
@@ -45,15 +45,14 @@ def compute_catchup_window(
 
 def _latest_1h_by_symbol(db: MarketDB, symbols: tuple[str, ...]) -> dict[str, datetime | None]:
     out: dict[str, datetime | None] = {s: None for s in symbols}
-    placeholders = ",".join("?" * len(symbols))
-    rows = db.c.execute(
-        f"SELECT i.symbol, MAX(c.t) FROM venue_candles c "
-        f"JOIN instruments i ON i.instrument_id = c.instrument_id "
-        f"WHERE c.resolution = '1h' AND i.symbol IN ({placeholders}) "
-        f"GROUP BY i.symbol",
-        symbols,
-    ).fetchall()
-    for sym, tmax in rows:
+    for sym in symbols:
+        row = db.c.execute(
+            "SELECT t FROM venue_candles WHERE instrument_id=? AND resolution='1h' ORDER BY t DESC LIMIT 1",
+            ("wallex:" + sym,),
+        ).fetchone()
+        if row is None:
+            continue
+        tmax = row[0]
         if isinstance(tmax, (int, float)):
             out[sym] = datetime.fromtimestamp(tmax, UTC)
         elif tmax:

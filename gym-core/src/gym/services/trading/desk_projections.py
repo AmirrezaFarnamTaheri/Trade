@@ -312,16 +312,69 @@ def run_counterfactual_twins(request: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+FEE_TOTAL_COMPLETE = "COMPLETE"
+FEE_TOTAL_QUOTE_ONLY = "QUOTE_ONLY"
+_QUOTE_ONLY_REASON = (
+    "this slot predates the receipt's base-asset fee valuation, so the total is the quote leg only"
+)
+
+
+def _statement_fees(statement: dict[str, Any], fees: dict[str, Any] | None) -> dict[str, Any]:
+    """The complete posted-fee figure for one declared statement version.
+
+    `statement["posted_fees_quote"]` is only ever the quote `EXPENSE_FEE` total. On a venue whose
+    contract debits a BUY taker fee in the received (base) asset that single number under-reports
+    what the receipt cost, so `commands/paper_pilot.run_receipt` also publishes a `fees` block whose
+    `posted_fees_total_quote` is the quote leg plus the base leg valued at the receipt's own mark.
+
+    A slot that carries that block reports both numbers: the quote leg keeps exactly the meaning it
+    already had and the total is labelled `COMPLETE`, with the base quanta and the valuation rule
+    carried alongside so the desk can show why the total differs from the quote leg. A slot written
+    before the block existed reports the quote leg as the total but labels it `QUOTE_ONLY` with a
+    reason, so an older slot is never read as a complete cost and no stored slot is rewritten.
+    """
+    quote_leg = statement.get("posted_fees_quote")
+    block = fees if isinstance(fees, dict) else {}
+    total = block.get("posted_fees_total_quote")
+    if total is None:
+        return {
+            "posted_fees_quote": quote_leg,
+            "posted_fees_total_quote": quote_leg,
+            "posted_fees_total_scope": FEE_TOTAL_QUOTE_ONLY,
+            "posted_fees_total_reason": _QUOTE_ONLY_REASON,
+            "posted_fees_base_quanta": None,
+            "posted_fees_base_asset": None,
+            "posted_fees_base_quote_quanta": None,
+            "posted_fees_valuation_mark_quote": None,
+            "posted_fees_valuation_rule": None,
+        }
+    return {
+        "posted_fees_quote": quote_leg if quote_leg is not None else block.get("posted_fees_quote"),
+        "posted_fees_total_quote": total,
+        "posted_fees_total_scope": FEE_TOTAL_COMPLETE,
+        "posted_fees_total_reason": None,
+        "posted_fees_base_quanta": block.get("posted_fees_base_quanta"),
+        "posted_fees_base_asset": block.get("posted_fees_base_asset"),
+        "posted_fees_base_quote_quanta": block.get("posted_fees_base_quote_quanta"),
+        "posted_fees_valuation_mark_quote": block.get("valuation_mark_quote"),
+        "posted_fees_valuation_rule": block.get("valuation_rule"),
+    }
+
+
 def build_live_operations_projection(
     *,
     generation: dict[str, Any] | None,
     statement: dict[str, Any] | None,
     facts_obtained_at: str,
+    fees: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """C5: one immutable market generation plus a declared statement version, every field labelled.
 
     ``observed`` is something a receipt attests, ``provisional`` is valued from an aging mark,
     ``missing`` is unknown. A response never mixes two generations.
+
+    ``fees`` is the receipt's additive `fees` block, when the slot has one. Without it the fee total
+    is the quote leg and is labelled `QUOTE_ONLY` (see `_statement_fees`); a slot is never rewritten.
     """
     if generation is None:
         return {
@@ -363,7 +416,7 @@ def build_live_operations_projection(
             "stale_assets": statement.get("stale_assets", []),
             "reconciliation_state": statement.get("reconciliation_state"),
             "drawdown_state": statement.get("drawdown_state"),
-            "posted_fees_quote": statement.get("posted_fees_quote"),
+            **_statement_fees(statement, fees),
             "as_of": statement.get("as_of"),
         }
 

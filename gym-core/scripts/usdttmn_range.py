@@ -11,13 +11,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import sqlite3
 import sys
 from datetime import datetime, time
 from decimal import Decimal
 from pathlib import Path
 from statistics import median
 from zoneinfo import ZoneInfo
+
+from gym.adapters.market_history import open_market_readonly
 
 TEHRAN = ZoneInfo("Asia/Tehran")
 # Venue rule wallex-usdttmn-closure-2330-1130 (status REPORTED): the market is closed 23:30 to 11:30 Tehran.
@@ -55,7 +56,7 @@ def day_stats(quotes: list[tuple[datetime, Decimal, Decimal, Decimal, Decimal]],
 
 def load(db: Path) -> dict[str, list]:
     """Unflagged in-session USDTTMN quotes by Tehran date."""
-    connection = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+    connection = open_market_readonly(db)
     try:
         rows = connection.execute(
             "SELECT ts_avail, bid, ask, bid_qty, ask_qty FROM book_top "

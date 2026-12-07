@@ -73,6 +73,16 @@ class HistoricalPortfolioLedger(SelfFinancingLedger):
     """Adapt candle participation to the same decision contract as live quotes."""
 
     max_gross_weight = Decimal("0.95")
+    #: One comparison arm owns one account. A ledger built directly (audits, unit tests) stays unnamed
+    #: until an owner hands it an identity; `promoted_portfolio.arm_account_id` is that owner.
+    account_id = "REFERENCE_ACCOUNT_UNASSIGNED"
+
+    def __init__(self, *args, account_id=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if account_id is not None:
+            if not isinstance(account_id, str) or not account_id.strip():
+                raise ValueError("account_id must be a non-empty string")
+            self.account_id = account_id.strip()
 
     def execute_snapshot(self,snapshot):
         return settle_paper_plan(self,plan_rebalance(snapshot))
