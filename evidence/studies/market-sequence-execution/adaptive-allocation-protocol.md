@@ -1,0 +1,20 @@
+# Adaptive expert allocation and offline reinforcement learning
+
+## What this study borrows
+
+| Source | Implementation choice |
+|---|---|
+| [FinRL spot-style trading environment](https://github.com/AI4Finance-Foundation/FinRL/blob/master/finrl/meta/env_stock_trading/env_stocktrading.py) | Put inventory and cash in the state and compute cost at the trade. A policy proposes an exposure. A common accounting function owns the fill. |
+| [Qlib RL quick start](https://github.com/microsoft/qlib/blob/main/docs/component/rl/quickstart.rst) | Keep the market simulator, state encoding, action space and training separate. Evaluate every policy through the same simulator. |
+| [Freqtrade's look-ahead analysis](https://www.freqtrade.io/en/stable/lookahead-analysis/) | Recompute with future inputs replaced and verify that earlier signals and policy updates stay identical. |
+| [Helmbold et al., On-Line Portfolio Selection Using Multiplicative Updates](https://doi.org/10.1111/1467-9965.00058) | Adapt the blend of expert proposals using matured net expert returns. Compare with equal expert weights. This is a separate rule from the paper's exact algorithm. |
+| [Kumar et al., Conservative Q-Learning](https://arxiv.org/abs/2006.04779) and [Levine et al., Offline Reinforcement Learning](https://arxiv.org/abs/2005.01643) | Weak support for a state can make estimated action values unreliable. Require empirically supported states and otherwise hold. Use a simple tabular model, with no claim to implement CQL or infer actual outcomes of unsubmitted orders. |
+
+## Frozen design
+
+- Fit with BTCUSDT, ETHUSDT and XRPUSDT in July 2021–2022, select only in 2023, and report 2024–October 2026 on that panel and on two transfer panels. The first transfer panel is SOL/LINK, which was seen in the prior comparison. The additional transfer panel is ADA/LTC, fixed before loading its archives. All assets share dates and market conditions. Reserve test outcomes from fitting and selector configuration. 
+- Compare two separate clocks. Weekly decisions occur on Mondays at midnight UTC. Hourly decisions can hold inventory across hours, including overnight, so they test active allocation at an hourly clock. The holding decision can avoid paying another spread. At each clock use the last completed candle and wait one full five-minute interval before simulating a fill. Use small independent 100 USDT sleeves, long-only targets and a past one-hour quote-turnover cap. Model 30, 60 and 100 bp round-trip fee and fill costs. 
+- Benchmarks are cash, buy and hold, weekly consensus, and a fixed equal blend of cash, weekly buffer, weekly consensus and monthly volatility-scaled trend. Benchmark expert signals are shared across clocks. Fixed and learned expert blends have a 15 percentage point no-trade band. Portfolio drawdown uses marked sleeve balances at the respective cadence.
+- The adaptive expert blend updates per-asset log weights only after a prior period completes. It uses each expert's independently simulated fee-inclusive return and a ten-period memory half-life on the decision clock. Start with equal weights, compare sensitivity to rates 1 and 4 in validation and keep the validation choice. Cash is a full expert. 
+- The RL state encodes past completed strategy votes, the volatility-scaled exposure, recent momentum, and current exposure. The policy may hold or target 0%, 50%, or 100% weight. Estimate transitions and net log wealth changes for those actions from chronological training bars and a fee-aware small-order simulator. Use a 0.90 reward discount, compare minimum state counts 20 or 50 and downside penalties 0 or 0.5 in validation, and fall back to holding when the state lacks enough samples. Holdout policies keep the fitted action table fixed. 
+- Choose a candidate configuration by validation terminal return minus half its maximum drawdown, in percentage points. Report the full validation comparison even if cash or a fixed rule wins. Do not select on either transfer cohort. No change to a live schedule or funded execution. Opening trades and modeled costs do not establish bid/ask fill, size or real exchange settlement.

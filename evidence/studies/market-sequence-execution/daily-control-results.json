@@ -1,0 +1,84 @@
+{
+  "frozen_sha256": "fb33145f5fa3d504b82a1d7a43b5fc7a4c8967860b578ffbf0c2eee62fbe3ca1",
+  "test_manifest_sha256": "faaee18535266d975e6e3b3b681098b66cfa01e7f7f6715aeafd76ea9bb1da03",
+  "evidence": "BINANCE_HISTORICAL_BAR_HOLDOUT_COST_SCENARIOS",
+  "test_days": 731,
+  "results": {
+    "primary": {
+      "cash": {
+        "pnl_usdt": 0.0,
+        "return_pct": 0.0,
+        "pnl_2024_usdt": 0.0,
+        "pnl_2025_usdt": 0.0,
+        "maximum_daily_drawdown_pct": 0.0,
+        "mean_invested_fraction": 0.0,
+        "fills_including_close": 0
+      },
+      "daily_trend": {
+        "pnl_usdt": 250.8852169468787,
+        "return_pct": 83.62840564895957,
+        "pnl_2024_usdt": 265.7966437293567,
+        "pnl_2025_usdt": -14.911426782477974,
+        "maximum_daily_drawdown_pct": 38.973186994850664,
+        "mean_invested_fraction": 0.48581141997089106,
+        "fills_including_close": 194
+      },
+      "static_validation_exposure": {
+        "pnl_usdt": 199.41142397657228,
+        "return_pct": 66.47047465885743,
+        "pnl_2024_usdt": 240.90425898561125,
+        "pnl_2025_usdt": -41.49283500903897,
+        "maximum_daily_drawdown_pct": 34.65432233688984,
+        "mean_invested_fraction": 0.7347700043152794,
+        "fills_including_close": 6
+      },
+      "buy_and_hold": {
+        "pnl_usdt": 333.4514359892379,
+        "return_pct": 111.1504786630793,
+        "pnl_2024_usdt": 403.4120613634228,
+        "pnl_2025_usdt": -69.96062537418493,
+        "maximum_daily_drawdown_pct": 42.46969768442518,
+        "mean_invested_fraction": 1.0,
+        "fills_including_close": 6
+      }
+    },
+    "stress": {
+      "cash": {
+        "pnl_usdt": 0.0,
+        "return_pct": 0.0,
+        "pnl_2024_usdt": 0.0,
+        "pnl_2025_usdt": 0.0,
+        "maximum_daily_drawdown_pct": 0.0,
+        "mean_invested_fraction": 0.0,
+        "fills_including_close": 0
+      },
+      "daily_trend": {
+        "pnl_usdt": 200.81792293970398,
+        "return_pct": 66.939307646568,
+        "pnl_2024_usdt": 237.65487930854272,
+        "pnl_2025_usdt": -36.83695636883874,
+        "maximum_daily_drawdown_pct": 40.532311168995285,
+        "mean_invested_fraction": 0.4857839983328587,
+        "fills_including_close": 194
+      },
+      "static_validation_exposure": {
+        "pnl_usdt": 198.26504511286066,
+        "return_pct": 66.08834837095357,
+        "pnl_2024_usdt": 240.26924112600273,
+        "pnl_2025_usdt": -42.004196013142064,
+        "maximum_daily_drawdown_pct": 34.64528514769229,
+        "mean_invested_fraction": 0.7344860447032918,
+        "fills_including_close": 6
+      },
+      "buy_and_hold": {
+        "pnl_usdt": 331.553926048671,
+        "return_pct": 110.517975349557,
+        "pnl_2024_usdt": 402.3590492955134,
+        "pnl_2025_usdt": -70.80512324684241,
+        "maximum_daily_drawdown_pct": 42.46969768442518,
+        "mean_invested_fraction": 1.0,
+        "fills_including_close": 6
+      }
+    }
+  }
+}

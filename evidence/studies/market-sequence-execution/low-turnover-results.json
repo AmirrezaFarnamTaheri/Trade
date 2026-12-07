@@ -1,0 +1,1026 @@
+{
+  "evidence": "BINANCE_HISTORICAL_BAR_REPLAY",
+  "protocol_sha256": "204efdab46adf0bbc7ac7ad9e05cc7a85d97b818e60aea118e795eed76fb679d",
+  "script_sha256": "b65a47f95e8cb14df08454a597817ef5271e1bfbcac937d70e9de0d8593bf202",
+  "sources": {
+    "bars-development": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002",
+    "bars-test": "faaee18535266d975e6e3b3b681098b66cfa01e7f7f6715aeafd76ea9bb1da03",
+    "bars-extension": "1065479460970844817d03c0c9b2f93350f1dbe2c2aef67d95d3e9953ab09a9f",
+    "bars-transfer": "af6594b93c2b2cdf060511e14abd85e3e504b02c2b4e1ed6a2b728db7bebd443"
+  },
+  "market_panels": {
+    "reference": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "XRPUSDT"
+    ],
+    "transfer": [
+      "SOLUSDT",
+      "LINKUSDT"
+    ]
+  },
+  "costs": {
+    "30bp": [
+      0.001,
+      0.0005
+    ],
+    "60bp": [
+      0.001,
+      0.002
+    ],
+    "100bp": [
+      0.001,
+      0.004
+    ]
+  },
+  "regime_days": {
+    "down": 640,
+    "range": 462,
+    "up": 663
+  },
+  "sessions": 1765,
+  "results": {
+    "reference": {
+      "30bp": {
+        "cash": {
+          "pnl_usdt": 0.0,
+          "net_return_pct": 0.0,
+          "maximum_drawdown_pct": 0.0,
+          "return_2024_to_oct2026_pct": 0.0,
+          "late_maximum_drawdown_pct": 0.0,
+          "mean_invested_pct": 0.0,
+          "trades": 0,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.0,
+          "calendar_return_pct": {
+            "2022": 0.0,
+            "2023": 0.0,
+            "2024": 0.0,
+            "2025": 0.0,
+            "2026": 0.0
+          },
+          "regime_return_pct": {
+            "down": 0.0,
+            "range": 0.0,
+            "up": 0.0
+          }
+        },
+        "buy_hold": {
+          "pnl_usdt": 77.71236350030449,
+          "net_return_pct": 25.904121166768167,
+          "maximum_drawdown_pct": 66.25311505778751,
+          "return_2024_to_oct2026_pct": 66.64633318535664,
+          "late_maximum_drawdown_pct": 62.685742428170244,
+          "mean_invested_pct": 100.00008508509217,
+          "trades": 6,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 2.0705229486319565,
+          "calendar_return_pct": {
+            "2022": -63.788942464892216,
+            "2023": 108.64259487610735,
+            "2024": 138.99545997097763,
+            "2025": -9.525453262100037,
+            "2026": -22.931005127769467
+          },
+          "regime_return_pct": {
+            "down": -8.413842906461644,
+            "range": -59.195084798493625,
+            "up": 236.89737694859696
+          }
+        },
+        "half_hold": {
+          "pnl_usdt": 38.856181750152246,
+          "net_return_pct": 12.952060583384073,
+          "maximum_drawdown_pct": 45.37981319629777,
+          "return_2024_to_oct2026_pct": 28.682396092231556,
+          "late_maximum_drawdown_pct": 45.37981319629777,
+          "mean_invested_pct": 48.669004717689454,
+          "trades": 6,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 1.0806270711580703,
+          "calendar_return_pct": {
+            "2022": -31.89447123244602,
+            "2023": 28.88211372126055,
+            "2024": 59.81908752311411,
+            "2025": -6.130357810268117,
+            "2026": -14.224090876782592
+          },
+          "regime_return_pct": {
+            "down": 1.8883211637148012,
+            "range": -41.653390055340545,
+            "up": 90.00022886936124
+          }
+        },
+        "daily_30d": {
+          "pnl_usdt": 192.013560913116,
+          "net_return_pct": 64.00452030437201,
+          "maximum_drawdown_pct": 37.90524220657012,
+          "return_2024_to_oct2026_pct": 59.75807137631206,
+          "late_maximum_drawdown_pct": 37.90524220657012,
+          "mean_invested_pct": 50.50444232116737,
+          "trades": 478,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 153.08012325726995,
+          "calendar_return_pct": {
+            "2022": -28.7581244693939,
+            "2023": 44.097904399409686,
+            "2024": 57.454298153805674,
+            "2025": 9.136557584686411,
+            "2026": -7.031026118129679
+          },
+          "regime_return_pct": {
+            "down": -30.48156910949641,
+            "range": 4.004130720090937,
+            "up": 126.8324944895955
+          }
+        },
+        "weekly_buffer": {
+          "pnl_usdt": 460.70988157458896,
+          "net_return_pct": 153.569960524863,
+          "maximum_drawdown_pct": 36.92386728164353,
+          "return_2024_to_oct2026_pct": 137.27060014925422,
+          "late_maximum_drawdown_pct": 32.98998135048031,
+          "mean_invested_pct": 49.79819119341302,
+          "trades": 80,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 25.240964204066586,
+          "calendar_return_pct": {
+            "2022": -31.963218236760426,
+            "2023": 57.07610066518887,
+            "2024": 94.20827321520842,
+            "2025": 31.15834818604395,
+            "2026": -6.850556752487336
+          },
+          "regime_return_pct": {
+            "down": 9.97837119250633,
+            "range": -27.96793765643464,
+            "up": 220.08451944201565
+          }
+        },
+        "weekly_consensus": {
+          "pnl_usdt": 269.2066276129932,
+          "net_return_pct": 89.7355425376644,
+          "maximum_drawdown_pct": 32.43858312568345,
+          "return_2024_to_oct2026_pct": 66.06020947179248,
+          "late_maximum_drawdown_pct": 32.43858312568345,
+          "mean_invested_pct": 51.13145749733795,
+          "trades": 270,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 33.175019905967005,
+          "calendar_return_pct": {
+            "2022": -19.868998126188487,
+            "2023": 42.58785615021616,
+            "2024": 87.32710092882354,
+            "2025": 4.63786335651688,
+            "2026": -15.281919663757492
+          },
+          "regime_return_pct": {
+            "down": 18.16199308263977,
+            "range": -42.86793461336199,
+            "up": 181.05477044759044
+          }
+        },
+        "monthly_volatility": {
+          "pnl_usdt": 79.93542515047545,
+          "net_return_pct": 26.64514171682515,
+          "maximum_drawdown_pct": 24.959365135797352,
+          "return_2024_to_oct2026_pct": 14.512287431360082,
+          "late_maximum_drawdown_pct": 24.959365135797352,
+          "mean_invested_pct": 38.70264459307347,
+          "trades": 106,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 13.195585749084332,
+          "calendar_return_pct": {
+            "2022": -15.080853115024183,
+            "2023": 30.235931859503662,
+            "2024": 23.413505208351747,
+            "2025": -3.9695027650996972,
+            "2026": -3.3770650905760258
+          },
+          "regime_return_pct": {
+            "down": 14.383988289496097,
+            "range": -31.06320977321171,
+            "up": 60.60987375845435
+          }
+        }
+      },
+      "60bp": {
+        "cash": {
+          "pnl_usdt": 0.0,
+          "net_return_pct": 0.0,
+          "maximum_drawdown_pct": 0.0,
+          "return_2024_to_oct2026_pct": 0.0,
+          "late_maximum_drawdown_pct": 0.0,
+          "mean_invested_pct": 0.0,
+          "trades": 0,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.0,
+          "calendar_return_pct": {
+            "2022": 0.0,
+            "2023": 0.0,
+            "2024": 0.0,
+            "2025": 0.0,
+            "2026": 0.0
+          },
+          "regime_return_pct": {
+            "down": 0.0,
+            "range": 0.0,
+            "up": 0.0
+          }
+        },
+        "buy_hold": {
+          "pnl_usdt": 76.58092243995304,
+          "net_return_pct": 25.526974146651014,
+          "maximum_drawdown_pct": 66.25311505778751,
+          "return_2024_to_oct2026_pct": 66.39623863830512,
+          "late_maximum_drawdown_pct": 62.68574242817022,
+          "mean_invested_pct": 100.00017036912357,
+          "trades": 6,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 2.070165756506812,
+          "calendar_return_pct": {
+            "2022": -63.84315063485505,
+            "2023": 108.64259487610815,
+            "2024": 138.99545997097826,
+            "2025": -9.525453262099838,
+            "2026": -23.046666450739227
+          },
+          "regime_return_pct": {
+            "down": -8.41384290646159,
+            "range": -59.25617000089114,
+            "up": 236.39177808374203
+          }
+        },
+        "half_hold": {
+          "pnl_usdt": 38.29046121997652,
+          "net_return_pct": 12.763487073325507,
+          "maximum_drawdown_pct": 45.36103805127981,
+          "return_2024_to_oct2026_pct": 28.55038094255622,
+          "late_maximum_drawdown_pct": 45.36103805127981,
+          "mean_invested_pct": 48.63412385341893,
+          "trades": 6,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 1.0796662628052343,
+          "calendar_return_pct": {
+            "2022": -31.921575317427475,
+            "2023": 28.850358655401422,
+            "2024": 59.76804428749383,
+            "2025": -6.127083692346702,
+            "2026": -14.287702032106331
+          },
+          "regime_return_pct": {
+            "down": 1.8908028389116316,
+            "range": -41.67811296292855,
+            "up": 89.75880896929122
+          }
+        },
+        "daily_30d": {
+          "pnl_usdt": 91.8524886061764,
+          "net_return_pct": 30.617496202058803,
+          "maximum_drawdown_pct": 40.928014072881815,
+          "return_2024_to_oct2026_pct": 38.72064626891325,
+          "late_maximum_drawdown_pct": 40.928014072881815,
+          "mean_invested_pct": 50.52915550755795,
+          "trades": 479,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 152.2975596412745,
+          "calendar_return_pct": {
+            "2022": -31.938362304524247,
+            "2023": 38.343212485554524,
+            "2024": 49.16249536660915,
+            "2025": 4.841515078096692,
+            "2026": -11.294984745747294
+          },
+          "regime_return_pct": {
+            "down": -36.685036900530775,
+            "range": -1.3985171614529501,
+            "up": 109.22402381354689
+          }
+        },
+        "weekly_buffer": {
+          "pnl_usdt": 431.0054501692689,
+          "net_return_pct": 143.66848338975632,
+          "maximum_drawdown_pct": 37.30153524078521,
+          "return_2024_to_oct2026_pct": 131.74980584988054,
+          "late_maximum_drawdown_pct": 33.4305161577381,
+          "mean_invested_pct": 49.800750277531996,
+          "trades": 81,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 25.24575796345395,
+          "calendar_return_pct": {
+            "2022": -32.538198052097144,
+            "2023": 55.8554681351811,
+            "2024": 92.54881503181119,
+            "2025": 30.11360491903079,
+            "2026": -7.496999699843865
+          },
+          "regime_return_pct": {
+            "down": 8.971350983236558,
+            "range": -29.166867293324284,
+            "up": 215.6825496142964
+          }
+        },
+        "weekly_consensus": {
+          "pnl_usdt": 241.10930249328612,
+          "net_return_pct": 80.36976749776204,
+          "maximum_drawdown_pct": 33.22294377931003,
+          "return_2024_to_oct2026_pct": 60.95752202576132,
+          "late_maximum_drawdown_pct": 33.22294377931003,
+          "mean_invested_pct": 51.14493374092331,
+          "trades": 270,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 33.133927053244065,
+          "calendar_return_pct": {
+            "2022": -20.586605633541687,
+            "2023": 41.11029787185183,
+            "2024": 84.92831740378057,
+            "2025": 3.6253729723009442,
+            "2026": -16.007259322515786
+          },
+          "regime_return_pct": {
+            "down": 16.69270031750374,
+            "range": -43.916952420629684,
+            "up": 175.60586188454565
+          }
+        },
+        "monthly_volatility": {
+          "pnl_usdt": 72.63667776831102,
+          "net_return_pct": 24.212225922770347,
+          "maximum_drawdown_pct": 25.259386342562195,
+          "return_2024_to_oct2026_pct": 12.960462244177084,
+          "late_maximum_drawdown_pct": 25.259386342562195,
+          "mean_invested_pct": 38.69135496702963,
+          "trades": 106,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 13.172205991370587,
+          "calendar_return_pct": {
+            "2022": -15.238270922902075,
+            "2023": 29.7293004605246,
+            "2024": 22.695717310729346,
+            "2025": -4.313694345838337,
+            "2026": -3.7840062696430365
+          },
+          "regime_return_pct": {
+            "down": 13.772684219795316,
+            "range": -31.4358601361717,
+            "up": 59.231617934338665
+          }
+        }
+      },
+      "100bp": {
+        "cash": {
+          "pnl_usdt": 0.0,
+          "net_return_pct": 0.0,
+          "maximum_drawdown_pct": 0.0,
+          "return_2024_to_oct2026_pct": 0.0,
+          "late_maximum_drawdown_pct": 0.0,
+          "mean_invested_pct": 0.0,
+          "trades": 0,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.0,
+          "calendar_return_pct": {
+            "2022": 0.0,
+            "2023": 0.0,
+            "2024": 0.0,
+            "2025": 0.0,
+            "2026": 0.0
+          },
+          "regime_return_pct": {
+            "down": 0.0,
+            "range": 0.0,
+            "up": 0.0
+          }
+        },
+        "buy_hold": {
+          "pnl_usdt": 75.07759338167722,
+          "net_return_pct": 25.025864460559077,
+          "maximum_drawdown_pct": 66.25311505778751,
+          "return_2024_to_oct2026_pct": 66.06277924223633,
+          "late_maximum_drawdown_pct": 62.68574242817022,
+          "mean_invested_pct": 100.00028448075595,
+          "trades": 6,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 2.0696894992501815,
+          "calendar_return_pct": {
+            "2022": -63.9151762311999,
+            "2023": 108.64259487610775,
+            "2024": 138.99545997097724,
+            "2025": -9.52545326209978,
+            "2026": -23.200881548032427
+          },
+          "regime_return_pct": {
+            "down": -8.41384290646161,
+            "range": -59.337333008857506,
+            "up": 235.71764626393445
+          }
+        },
+        "half_hold": {
+          "pnl_usdt": 37.53879669083858,
+          "net_return_pct": 12.512932230279517,
+          "maximum_drawdown_pct": 45.33602867808011,
+          "return_2024_to_oct2026_pct": 28.374710804110805,
+          "late_maximum_drawdown_pct": 45.33602867808011,
+          "mean_invested_pct": 48.5876991692164,
+          "trades": 6,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 1.0783873224736893,
+          "calendar_return_pct": {
+            "2022": -31.95758811560009,
+            "2023": 28.808127029285057,
+            "2024": 59.70012199001389,
+            "2025": -6.122723638156802,
+            "2026": -14.372404396768923
+          },
+          "regime_return_pct": {
+            "down": 1.8940961000272205,
+            "range": -41.710944325842235,
+            "up": 89.4376957893837
+          }
+        },
+        "daily_30d": {
+          "pnl_usdt": -10.511387578093036,
+          "net_return_pct": -3.503795859364345,
+          "maximum_drawdown_pct": 44.87368348039637,
+          "return_2024_to_oct2026_pct": 14.985643097485891,
+          "late_maximum_drawdown_pct": 44.87368348039637,
+          "mean_invested_pct": 50.5612381560116,
+          "trades": 478,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 151.248281153247,
+          "calendar_return_pct": {
+            "2022": -35.95049208964565,
+            "2023": 31.023987989744683,
+            "2024": 38.77900925272974,
+            "2025": -0.5828877569098001,
+            "2026": -16.659002977290605
+          },
+          "regime_return_pct": {
+            "down": -44.07537097439752,
+            "range": -8.14799971671082,
+            "up": 87.85315762144894
+          }
+        },
+        "weekly_buffer": {
+          "pnl_usdt": 393.1976254822289,
+          "net_return_pct": 131.06587516074296,
+          "maximum_drawdown_pct": 37.80097809452735,
+          "return_2024_to_oct2026_pct": 124.58560492108046,
+          "late_maximum_drawdown_pct": 34.01260749273507,
+          "mean_invested_pct": 49.804196503235175,
+          "trades": 80,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 25.252278624037448,
+          "calendar_return_pct": {
+            "2022": -33.29666254225623,
+            "2023": 54.24330819652239,
+            "2024": 90.3582470389006,
+            "2025": 28.732739484773884,
+            "2026": -8.352376451776466
+          },
+          "regime_return_pct": {
+            "down": 7.644009886974623,
+            "range": -30.73346329878852,
+            "up": 209.90063817549878
+          }
+        },
+        "weekly_consensus": {
+          "pnl_usdt": 205.86178403291285,
+          "net_return_pct": 68.62059467763761,
+          "maximum_drawdown_pct": 34.28219813633492,
+          "return_2024_to_oct2026_pct": 54.411724592535734,
+          "late_maximum_drawdown_pct": 34.28219813633492,
+          "mean_invested_pct": 51.162898109885404,
+          "trades": 270,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 33.07974991459009,
+          "calendar_return_pct": {
+            "2022": -21.531732838068073,
+            "2023": 39.16700502305608,
+            "2024": 81.78385195208816,
+            "2025": 2.2936249295894218,
+            "2026": -16.962091296047767
+          },
+          "regime_return_pct": {
+            "down": 14.764505030620857,
+            "range": -45.284446407910494,
+            "up": 168.52964087897888
+          }
+        },
+        "monthly_volatility": {
+          "pnl_usdt": 63.14120322726751,
+          "net_return_pct": 21.04706774242251,
+          "maximum_drawdown_pct": 25.65655914472551,
+          "return_2024_to_oct2026_pct": 10.92805207115839,
+          "late_maximum_drawdown_pct": 25.65655914472551,
+          "mean_invested_pct": 38.67632998009682,
+          "trades": 106,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 13.14108012327021,
+          "calendar_return_pct": {
+            "2022": -15.447110992756595,
+            "2023": 29.05785290393581,
+            "2024": 21.747449347276373,
+            "2025": -4.76930503771743,
+            "2026": -4.323658191643586
+          },
+          "regime_return_pct": {
+            "down": 12.96392897184293,
+            "range": -31.928209670098585,
+            "up": 57.41543414539336
+          }
+        }
+      }
+    },
+    "transfer": {
+      "30bp": {
+        "cash": {
+          "pnl_usdt": 0.0,
+          "net_return_pct": 0.0,
+          "maximum_drawdown_pct": 0.0,
+          "return_2024_to_oct2026_pct": 0.0,
+          "late_maximum_drawdown_pct": 0.0,
+          "mean_invested_pct": 0.0,
+          "trades": 0,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.0,
+          "calendar_return_pct": {
+            "2022": 0.0,
+            "2023": 0.0,
+            "2024": 0.0,
+            "2025": 0.0,
+            "2026": 0.0
+          },
+          "regime_return_pct": {
+            "down": 0.0,
+            "range": 0.0,
+            "up": 0.0
+          }
+        },
+        "buy_hold": {
+          "pnl_usdt": -84.6498110816843,
+          "net_return_pct": -42.32490554084215,
+          "maximum_drawdown_pct": 85.02379179464204,
+          "return_2024_to_oct2026_pct": -15.079923912172244,
+          "late_maximum_drawdown_pct": 73.7683196522482,
+          "mean_invested_pct": 100.00008508509217,
+          "trades": 4,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 2.581758160462929,
+          "calendar_return_pct": {
+            "2022": -82.85670245683178,
+            "2023": 296.17181664581295,
+            "2024": 56.82352038925169,
+            "2025": -36.46807185482777,
+            "2026": -14.767124619334183
+          },
+          "regime_return_pct": {
+            "down": -30.158693117860246,
+            "range": -57.60105333091485,
+            "up": 94.76947324224759
+          }
+        },
+        "half_hold": {
+          "pnl_usdt": -42.32490554084217,
+          "net_return_pct": -21.16245277042108,
+          "maximum_drawdown_pct": 45.037028342609055,
+          "return_2024_to_oct2026_pct": -6.09933725479761,
+          "late_maximum_drawdown_pct": 43.20687378946193,
+          "mean_invested_pct": 35.676890084622144,
+          "trades": 4,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.979128519081713,
+          "calendar_return_pct": {
+            "2022": -41.42835122841587,
+            "2023": 43.34316758317951,
+            "2024": 22.983260186025213,
+            "2025": -18.808817667183085,
+            "2026": -5.9597467395615
+          },
+          "regime_return_pct": {
+            "down": -11.295618350571846,
+            "range": -39.145564750492255,
+            "up": 46.04806084343871
+          }
+        },
+        "daily_30d": {
+          "pnl_usdt": 489.65948275954725,
+          "net_return_pct": 244.82974137977362,
+          "maximum_drawdown_pct": 59.17980772004343,
+          "return_2024_to_oct2026_pct": 3.277919156986875,
+          "late_maximum_drawdown_pct": 59.17980772004343,
+          "mean_invested_pct": 48.25571522302724,
+          "trades": 302,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 107.01724291442302,
+          "calendar_return_pct": {
+            "2022": -43.284534296412225,
+            "2023": 488.70230293716406,
+            "2024": 51.25378996368766,
+            "2025": -15.65928297760365,
+            "2026": -19.04122563420444
+          },
+          "regime_return_pct": {
+            "down": -33.25143495979709,
+            "range": 120.04622929425115,
+            "up": 134.77337965888574
+          }
+        },
+        "weekly_buffer": {
+          "pnl_usdt": -88.35234415764688,
+          "net_return_pct": -44.17617207882344,
+          "maximum_drawdown_pct": 79.7640344880334,
+          "return_2024_to_oct2026_pct": 1.6893537351214016,
+          "late_maximum_drawdown_pct": 60.410158024485774,
+          "mean_invested_pct": 45.89857630608603,
+          "trades": 85,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 32.997837793582804,
+          "calendar_return_pct": {
+            "2022": -55.366143889471296,
+            "2023": 22.9928080698095,
+            "2024": 19.417421139194047,
+            "2025": -31.99479564048284,
+            "2026": 25.217678849274506
+          },
+          "regime_return_pct": {
+            "down": -28.057022466878067,
+            "range": -39.69996726146556,
+            "up": 28.680771867646705
+          }
+        },
+        "weekly_consensus": {
+          "pnl_usdt": 190.92367278085322,
+          "net_return_pct": 95.4618363904266,
+          "maximum_drawdown_pct": 47.41904530230675,
+          "return_2024_to_oct2026_pct": 1.181393883079096,
+          "late_maximum_drawdown_pct": 47.41904530230675,
+          "mean_invested_pct": 46.152475696685016,
+          "trades": 185,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 28.89082748683419,
+          "calendar_return_pct": {
+            "2022": -40.00699642258013,
+            "2023": 222.00358809895596,
+            "2024": 39.14680247452446,
+            "2025": -16.615299498103276,
+            "2026": -12.795066776892428
+          },
+          "regime_return_pct": {
+            "down": -6.98174094183509,
+            "range": -10.87947465557163,
+            "up": 135.78492228932464
+          }
+        },
+        "monthly_volatility": {
+          "pnl_usdt": 122.83847297357448,
+          "net_return_pct": 61.41923648678724,
+          "maximum_drawdown_pct": 28.173867378451657,
+          "return_2024_to_oct2026_pct": 6.075535898768836,
+          "late_maximum_drawdown_pct": 28.173867378451657,
+          "mean_invested_pct": 22.357958816592742,
+          "trades": 62,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 7.7858328800171455,
+          "calendar_return_pct": {
+            "2022": -17.702061772587307,
+            "2023": 84.90604057548512,
+            "2024": 28.157494019992924,
+            "2025": -14.126481857691742,
+            "2026": -3.6144406506225413
+          },
+          "regime_return_pct": {
+            "down": 4.62750913193779,
+            "range": -21.71114766257415,
+            "up": 97.06499014048171
+          }
+        }
+      },
+      "60bp": {
+        "cash": {
+          "pnl_usdt": 0.0,
+          "net_return_pct": 0.0,
+          "maximum_drawdown_pct": 0.0,
+          "return_2024_to_oct2026_pct": 0.0,
+          "late_maximum_drawdown_pct": 0.0,
+          "mean_invested_pct": 0.0,
+          "trades": 0,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.0,
+          "calendar_return_pct": {
+            "2022": 0.0,
+            "2023": 0.0,
+            "2024": 0.0,
+            "2025": 0.0,
+            "2026": 0.0
+          },
+          "regime_return_pct": {
+            "down": 0.0,
+            "range": 0.0,
+            "up": 0.0
+          }
+        },
+        "buy_hold": {
+          "pnl_usdt": -84.99534369505183,
+          "net_return_pct": -42.49767184752592,
+          "maximum_drawdown_pct": 85.02379179464204,
+          "return_2024_to_oct2026_pct": -15.207367748222033,
+          "late_maximum_drawdown_pct": 73.7683196522482,
+          "mean_invested_pct": 100.00017036912357,
+          "trades": 4,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 2.58279603607371,
+          "calendar_return_pct": {
+            "2022": -82.88236607590838,
+            "2023": 296.1718166458124,
+            "2024": 56.82352038925187,
+            "2025": -36.46807185482762,
+            "2026": -14.895037889040053
+          },
+          "regime_return_pct": {
+            "down": -30.15869311786046,
+            "range": -57.664524807964426,
+            "up": 94.47717288220414
+          }
+        },
+        "half_hold": {
+          "pnl_usdt": -42.49767184752591,
+          "net_return_pct": -21.248835923762954,
+          "maximum_drawdown_pct": 45.00529516483295,
+          "return_2024_to_oct2026_pct": -6.145397195440538,
+          "late_maximum_drawdown_pct": 43.180053630383355,
+          "mean_invested_pct": 35.644688154653586,
+          "trades": 4,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.978610888212228,
+          "calendar_return_pct": {
+            "2022": -41.44118303795423,
+            "2023": 43.28776603583107,
+            "2024": 22.96275783006527,
+            "2025": -18.795172463047262,
+            "2026": -6.005999798165551
+          },
+          "regime_return_pct": {
+            "down": -11.285535791373391,
+            "range": -39.16755633833109,
+            "up": 45.92418807641041
+          }
+        },
+        "daily_30d": {
+          "pnl_usdt": 382.4299706658338,
+          "net_return_pct": 191.2149853329169,
+          "maximum_drawdown_pct": 62.762063382292595,
+          "return_2024_to_oct2026_pct": -7.051934214511746,
+          "late_maximum_drawdown_pct": 62.762063382292595,
+          "mean_invested_pct": 48.268415865639454,
+          "trades": 301,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 108.18525637087146,
+          "calendar_return_pct": {
+            "2022": -45.38395729513475,
+            "2023": 473.65810376191814,
+            "2024": 46.484572673322155,
+            "2025": -18.59110130896864,
+            "2026": -22.057094940201583
+          },
+          "regime_return_pct": {
+            "down": -38.67691041727879,
+            "range": 112.35504539568511,
+            "up": 123.62847787905781
+          }
+        },
+        "weekly_buffer": {
+          "pnl_usdt": -94.11949561562935,
+          "net_return_pct": -47.05974780781468,
+          "maximum_drawdown_pct": 80.23823855662918,
+          "return_2024_to_oct2026_pct": -1.0481544560386302,
+          "late_maximum_drawdown_pct": 60.69729041238586,
+          "mean_invested_pct": 45.896540171766134,
+          "trades": 85,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 33.065429902026324,
+          "calendar_return_pct": {
+            "2022": -55.857667649982986,
+            "2023": 21.20117521557223,
+            "2024": 17.872709212899764,
+            "2025": -32.57346903821063,
+            "2026": 24.503000185326897
+          },
+          "regime_return_pct": {
+            "down": -29.020981849907468,
+            "range": -40.959284928039665,
+            "up": 26.329393040429782
+          }
+        },
+        "weekly_consensus": {
+          "pnl_usdt": 173.36606596447746,
+          "net_return_pct": 86.68303298223874,
+          "maximum_drawdown_pct": 48.198876648103685,
+          "return_2024_to_oct2026_pct": -1.3561750139131967,
+          "late_maximum_drawdown_pct": 48.198876648103685,
+          "mean_invested_pct": 46.15365918266554,
+          "trades": 184,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 28.854893347603845,
+          "calendar_return_pct": {
+            "2022": -40.54282069120985,
+            "2023": 218.29560503388473,
+            "2024": 38.0177900436909,
+            "2025": -17.271510465708438,
+            "2026": -13.606764333997523
+          },
+          "regime_return_pct": {
+            "down": -8.189503203882452,
+            "range": -12.2849796057789,
+            "up": 131.81340278952982
+          }
+        },
+        "monthly_volatility": {
+          "pnl_usdt": 119.21868807769948,
+          "net_return_pct": 59.60934403884974,
+          "maximum_drawdown_pct": 28.415402021582082,
+          "return_2024_to_oct2026_pct": 5.3627506987630635,
+          "late_maximum_drawdown_pct": 28.415402021582082,
+          "mean_invested_pct": 22.351556193210797,
+          "trades": 62,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 7.777538562007873,
+          "calendar_return_pct": {
+            "2022": -17.812858213730987,
+            "2023": 84.31782426231544,
+            "2024": 27.850926035372492,
+            "2025": -14.27176521745478,
+            "2026": -3.869911780342916
+          },
+          "regime_return_pct": {
+            "down": 4.282921975908649,
+            "range": -21.92862078853004,
+            "up": 96.04387111676094
+          }
+        }
+      },
+      "100bp": {
+        "cash": {
+          "pnl_usdt": 0.0,
+          "net_return_pct": 0.0,
+          "maximum_drawdown_pct": 0.0,
+          "return_2024_to_oct2026_pct": 0.0,
+          "late_maximum_drawdown_pct": 0.0,
+          "mean_invested_pct": 0.0,
+          "trades": 0,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.0,
+          "calendar_return_pct": {
+            "2022": 0.0,
+            "2023": 0.0,
+            "2024": 0.0,
+            "2025": 0.0,
+            "2026": 0.0
+          },
+          "regime_return_pct": {
+            "down": 0.0,
+            "range": 0.0,
+            "up": 0.0
+          }
+        },
+        "buy_hold": {
+          "pnl_usdt": -85.45444778492458,
+          "net_return_pct": -42.7272238924623,
+          "maximum_drawdown_pct": 85.02379179464204,
+          "return_2024_to_oct2026_pct": -15.377292862955038,
+          "late_maximum_drawdown_pct": 73.7683196522482,
+          "mean_invested_pct": 100.00028448075595,
+          "trades": 4,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 2.5841798728132512,
+          "calendar_return_pct": {
+            "2022": -82.91646494826712,
+            "2023": 296.17181664581284,
+            "2024": 56.823520389252025,
+            "2025": -36.46807185482762,
+            "2026": -15.065588915314532
+          },
+          "regime_return_pct": {
+            "down": -30.15869311786067,
+            "range": -57.7488584238848,
+            "up": 94.08743906881287
+          }
+        },
+        "half_hold": {
+          "pnl_usdt": -42.72722389246229,
+          "net_return_pct": -21.363611946231142,
+          "maximum_drawdown_pct": 44.963053757979765,
+          "return_2024_to_oct2026_pct": -6.206682772009131,
+          "late_maximum_drawdown_pct": 43.14434517015264,
+          "mean_invested_pct": 35.6018455733448,
+          "trades": 4,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 0.9779222087279691,
+          "calendar_return_pct": {
+            "2022": -41.45823247413354,
+            "2023": 43.2141172434583,
+            "2024": 22.93547818774524,
+            "2025": -18.777009625175044,
+            "2026": -6.067542139826432
+          },
+          "regime_return_pct": {
+            "down": -11.272121258687818,
+            "range": -39.19676174493433,
+            "up": 45.75945939359829
+          }
+        },
+        "daily_30d": {
+          "pnl_usdt": 268.5578628472059,
+          "net_return_pct": 134.27893142360296,
+          "maximum_drawdown_pct": 66.9471376490286,
+          "return_2024_to_oct2026_pct": -18.61742668053995,
+          "late_maximum_drawdown_pct": 66.9471376490286,
+          "mean_invested_pct": 48.277114838169936,
+          "trades": 300,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 109.36233189291636,
+          "calendar_return_pct": {
+            "2022": -48.05502460450719,
+            "2023": 454.1894723441849,
+            "2024": 41.295107013968526,
+            "2025": -22.29934616214542,
+            "2026": -25.872454149247957
+          },
+          "regime_return_pct": {
+            "down": -44.77627721608825,
+            "range": 102.37903472229081,
+            "up": 109.6244972643234
+          }
+        },
+        "weekly_buffer": {
+          "pnl_usdt": -101.34603267180098,
+          "net_return_pct": -50.67301633590049,
+          "maximum_drawdown_pct": 80.85298683504557,
+          "return_2024_to_oct2026_pct": -4.583597382191506,
+          "late_maximum_drawdown_pct": 61.07562640404402,
+          "mean_invested_pct": 45.893792008672946,
+          "trades": 85,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 33.15346401813222,
+          "calendar_return_pct": {
+            "2022": -56.5044446926541,
+            "2023": 18.854776744861866,
+            "2024": 15.842029179931206,
+            "2025": -33.335646894773355,
+            "2026": 23.555821687346047
+          },
+          "regime_return_pct": {
+            "down": -30.285731616310564,
+            "range": -42.59683988693668,
+            "up": 23.261396481462747
+          }
+        },
+        "weekly_consensus": {
+          "pnl_usdt": 150.7758468437586,
+          "net_return_pct": 75.3879234218793,
+          "maximum_drawdown_pct": 49.2736005664584,
+          "return_2024_to_oct2026_pct": -4.752890561650314,
+          "late_maximum_drawdown_pct": 49.2736005664584,
+          "mean_invested_pct": 46.163812734109094,
+          "trades": 183,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 28.817244418563252,
+          "calendar_return_pct": {
+            "2022": -41.24862477795611,
+            "2023": 213.42226496247417,
+            "2024": 36.53353869723741,
+            "2025": -18.13682570325943,
+            "2026": -14.783463806658792
+          },
+          "regime_return_pct": {
+            "down": -9.788851614240235,
+            "range": -14.183148159093061,
+            "up": 126.55147608044844
+          }
+        },
+        "monthly_volatility": {
+          "pnl_usdt": 114.4636836988156,
+          "net_return_pct": 57.23184184940779,
+          "maximum_drawdown_pct": 28.735480389273626,
+          "return_2024_to_oct2026_pct": 4.421295194611652,
+          "late_maximum_drawdown_pct": 28.735480389273626,
+          "mean_invested_pct": 22.34306379962357,
+          "trades": 62,
+          "blocked_rebalance_days": 0,
+          "turnover_multiple": 7.7665089514489125,
+          "calendar_return_pct": {
+            "2022": -17.95998919478793,
+            "2023": 83.53788266611473,
+            "2024": 27.443813302905482,
+            "2025": -14.46498571330055,
+            "2026": -4.208629736831481
+          },
+          "regime_return_pct": {
+            "down": 3.82610364937932,
+            "range": -22.2168408641788,
+            "up": 94.69211710938256
+          }
+        }
+      }
+    }
+  }
+}

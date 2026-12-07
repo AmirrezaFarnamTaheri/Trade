@@ -1,0 +1,40 @@
+{
+  "amendments": [
+    "Block a new decision in the same grid tick as an earlier order acknowledgement, which arrives after that decision clock. No selected validation or test case approached this boundary.",
+    "Set an explicit boosted-tree estimator seed. The serialized metadata changed and predictions were exactly identical in all three windows."
+  ],
+  "checks": {
+    "forecast": {
+      "artifact_byte_differences": [
+        "boosted_tree.joblib"
+      ],
+      "identical_result_metrics": true,
+      "original_freeze_sha256": "4251814a3547d70947567eff846f0c9ba20711c58b291c8ff933a5374c5b907f",
+      "verification_freeze_sha256": "8fa768bc0ef66acbea32746e7855166d7a9213488ca2ea0ebcf702b804aa6774",
+      "verification_sources": {
+        "protocol.md": "3ca5ae41965d536dd1af41e3057ff754e6118ac2cf8521eae1347ea9f1fb7412",
+        "forecasts.py": "e45aebf66850fc2815344cb5754009ec459193d970eee04606c87f960961b957",
+        "market_tape.py": "a3c08dbab9f31ee32c1635ec390693146aa45063e852958df273e7e7ced85431",
+        "replay.py": "8758b19f77b44430ca3ec45a106207aa86efb2e05b349740162a1fe6be6d4266",
+        "receipts.py": "86b8a75b6c32a06e83cfb3a9d175f7696e729ea89c38782f6ca6b973ce3fd5e1",
+        "sequence_models.py": "0ff3dc5495ccb077d29f338c7dd2175fbb09fda2f32d1f62d70fb6e80432fb5f"
+      },
+      "all_predictions_identical_in_train_validation_and_test": true
+    },
+    "timing": {
+      "artifact_byte_differences": [],
+      "identical_result_metrics": true,
+      "original_freeze_sha256": "2d672c7f39dfa3a1b53df129e84e7c6975d9e11a1b760278b800d61245a6fed6",
+      "verification_freeze_sha256": "8fdd777ffe9943e5ccb82ea0e93d3e5097797e81a7ddbbc53493bc443f132667",
+      "verification_sources": {
+        "protocol.md": "3ca5ae41965d536dd1af41e3057ff754e6118ac2cf8521eae1347ea9f1fb7412",
+        "replay.py": "8758b19f77b44430ca3ec45a106207aa86efb2e05b349740162a1fe6be6d4266",
+        "market_tape.py": "a3c08dbab9f31ee32c1635ec390693146aa45063e852958df273e7e7ced85431",
+        "order_timing.py": "b894a9552e94a91c11af85cbc53172a2c94f45642c843eea351bea9f47a921e2",
+        "receipts.py": "86b8a75b6c32a06e83cfb3a9d175f7696e729ea89c38782f6ca6b973ce3fd5e1"
+      }
+    }
+  },
+  "new_study_tests_passed": 7,
+  "existing_gru_and_margin_tests_passed": 40
+}

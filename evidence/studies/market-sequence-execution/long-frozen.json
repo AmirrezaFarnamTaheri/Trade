@@ -1,0 +1,383 @@
+{
+  "models": {
+    "ridge": {
+      "selected": {
+        "capacity": 100.0,
+        "validation_mae_bps": 37.7856066603898
+      },
+      "candidates": [
+        {
+          "capacity": 10.0,
+          "validation_mae_bps": 38.07750655748664
+        },
+        {
+          "capacity": 100.0,
+          "validation_mae_bps": 37.7856066603898
+        }
+      ],
+      "rank_threshold_bps": 12.16421890258789,
+      "cost_gate_candidates": [
+        {
+          "gate_bps": 30.055082611390045,
+          "orders": 106,
+          "pnl_usdt": -18.10177581113713
+        },
+        {
+          "gate_bps": 40.05508261139005,
+          "orders": 50,
+          "pnl_usdt": -4.628980128576421
+        },
+        {
+          "gate_bps": 50.05508261139005,
+          "orders": 34,
+          "pnl_usdt": -4.633565849347336
+        }
+      ],
+      "cost_gate": {
+        "gate_bps": 40.05508261139005,
+        "orders": 50,
+        "pnl_usdt": -4.628980128576421
+      },
+      "validation_rank_pnl_usdt": -516.2860092477741
+    },
+    "existing_gru": {
+      "selected": {
+        "epochs": 12,
+        "learning_rate": 0.001,
+        "validation_mae_bps": 36.393149054007075
+      },
+      "candidates": [
+        {
+          "epochs": 6,
+          "learning_rate": 0.002,
+          "validation_mae_bps": 36.43266601094224
+        },
+        {
+          "epochs": 12,
+          "learning_rate": 0.001,
+          "validation_mae_bps": 36.393149054007075
+        }
+      ],
+      "rank_threshold_bps": 4.188681865802676,
+      "cost_gate_candidates": [
+        {
+          "gate_bps": 30.055082611390045,
+          "orders": 1,
+          "pnl_usdt": -0.46555366202611914
+        },
+        {
+          "gate_bps": 40.05508261139005,
+          "orders": 0,
+          "pnl_usdt": 0.0
+        },
+        {
+          "gate_bps": 50.05508261139005,
+          "orders": 0,
+          "pnl_usdt": 0.0
+        }
+      ],
+      "cost_gate": {
+        "gate_bps": 40.05508261139005,
+        "orders": 0,
+        "pnl_usdt": 0.0
+      },
+      "validation_rank_pnl_usdt": -481.0843847117736
+    },
+    "stacked_gru": {
+      "selected": {
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "epochs": [
+          14,
+          11,
+          9
+        ],
+        "mae_bps": 36.29923554389083
+      },
+      "candidates": [
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.001,
+          "epochs": [
+            9,
+            10,
+            6
+          ],
+          "mae_bps": 36.33190795817155
+        },
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.0003,
+          "epochs": [
+            14,
+            17,
+            16
+          ],
+          "mae_bps": 36.3531263690368
+        },
+        {
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "epochs": [
+            14,
+            11,
+            9
+          ],
+          "mae_bps": 36.29923554389083
+        }
+      ],
+      "rank_threshold_bps": 3.9985571322942466,
+      "cost_gate_candidates": [
+        {
+          "gate_bps": 30.055082611390045,
+          "orders": 7,
+          "pnl_usdt": -3.88272795173779
+        },
+        {
+          "gate_bps": 40.05508261139005,
+          "orders": 1,
+          "pnl_usdt": 1.2151904617593523
+        },
+        {
+          "gate_bps": 50.05508261139005,
+          "orders": 0,
+          "pnl_usdt": 0.0
+        }
+      ],
+      "cost_gate": {
+        "gate_bps": 40.05508261139005,
+        "orders": 1,
+        "pnl_usdt": 1.2151904617593523
+      },
+      "validation_rank_pnl_usdt": -484.3296747202013
+    },
+    "cnn_gru": {
+      "selected": {
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "epochs": [
+          15,
+          5,
+          8
+        ],
+        "mae_bps": 36.30646343388822
+      },
+      "candidates": [
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.001,
+          "epochs": [
+            7,
+            5,
+            8
+          ],
+          "mae_bps": 36.37589286039202
+        },
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.0003,
+          "epochs": [
+            16,
+            11,
+            17
+          ],
+          "mae_bps": 36.389779873979165
+        },
+        {
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "epochs": [
+            15,
+            5,
+            8
+          ],
+          "mae_bps": 36.30646343388822
+        }
+      ],
+      "rank_threshold_bps": 5.1958518378951055,
+      "cost_gate_candidates": [
+        {
+          "gate_bps": 30.055082611390045,
+          "orders": 21,
+          "pnl_usdt": -1.7087345413748523
+        },
+        {
+          "gate_bps": 40.05508261139005,
+          "orders": 3,
+          "pnl_usdt": -0.6289718184475301
+        },
+        {
+          "gate_bps": 50.05508261139005,
+          "orders": 0,
+          "pnl_usdt": 0.0
+        }
+      ],
+      "cost_gate": {
+        "gate_bps": 50.05508261139005,
+        "orders": 0,
+        "pnl_usdt": 0.0
+      },
+      "validation_rank_pnl_usdt": -488.63151076729946
+    },
+    "boosted_tree": {
+      "selected": {
+        "capacity": 7,
+        "validation_mae_bps": 36.814444816383926
+      },
+      "candidates": [
+        {
+          "capacity": 7,
+          "validation_mae_bps": 36.814444816383926
+        },
+        {
+          "capacity": 15,
+          "validation_mae_bps": 36.92854983512579
+        }
+      ],
+      "rank_threshold_bps": 3.102094113794645,
+      "cost_gate_candidates": [
+        {
+          "gate_bps": 30.055082611390045,
+          "orders": 43,
+          "pnl_usdt": -5.931597939857198
+        },
+        {
+          "gate_bps": 40.05508261139005,
+          "orders": 21,
+          "pnl_usdt": 0.6632937150290363
+        },
+        {
+          "gate_bps": 50.05508261139005,
+          "orders": 9,
+          "pnl_usdt": -0.7028468771692875
+        }
+      ],
+      "cost_gate": {
+        "gate_bps": 40.05508261139005,
+        "orders": 21,
+        "pnl_usdt": 0.6632937150290363
+      },
+      "validation_rank_pnl_usdt": -618.2656609082012
+    },
+    "prior_day_trend": {
+      "rank_threshold_bps": 5.687247536156163,
+      "cost_gate_candidates": [
+        {
+          "gate_bps": 30.055082611390045,
+          "orders": 74,
+          "pnl_usdt": -26.335484862166766
+        },
+        {
+          "gate_bps": 40.05508261139005,
+          "orders": 33,
+          "pnl_usdt": -5.3894467798172485
+        },
+        {
+          "gate_bps": 50.05508261139005,
+          "orders": 16,
+          "pnl_usdt": -2.6941397604659567
+        }
+      ],
+      "cost_gate": {
+        "gate_bps": 50.05508261139005,
+        "orders": 16,
+        "pnl_usdt": -2.6941397604659567
+      },
+      "validation_rank_pnl_usdt": -374.27299362779536
+    }
+  },
+  "validation_selected_policy": "boosted_tree",
+  "coverage": {
+    "train": {
+      "BTCUSDT": {
+        "archive_bars": 315648,
+        "missing_bars": 446,
+        "zero_trade_bars": 28,
+        "planned_slots": 6564,
+        "eligible_slots": 6547
+      },
+      "ETHUSDT": {
+        "archive_bars": 315648,
+        "missing_bars": 446,
+        "zero_trade_bars": 28,
+        "planned_slots": 6564,
+        "eligible_slots": 6530
+      },
+      "XRPUSDT": {
+        "archive_bars": 315648,
+        "missing_bars": 446,
+        "zero_trade_bars": 28,
+        "planned_slots": 6564,
+        "eligible_slots": 5968
+      }
+    },
+    "validate": {
+      "BTCUSDT": {
+        "archive_bars": 52128,
+        "missing_bars": 16,
+        "zero_trade_bars": 14,
+        "planned_slots": 2148,
+        "eligible_slots": 2145
+      },
+      "ETHUSDT": {
+        "archive_bars": 52128,
+        "missing_bars": 16,
+        "zero_trade_bars": 14,
+        "planned_slots": 2148,
+        "eligible_slots": 2145
+      },
+      "XRPUSDT": {
+        "archive_bars": 52128,
+        "missing_bars": 16,
+        "zero_trade_bars": 14,
+        "planned_slots": 2148,
+        "eligible_slots": 2142
+      }
+    },
+    "policy": {
+      "BTCUSDT": {
+        "archive_bars": 52992,
+        "missing_bars": 0,
+        "zero_trade_bars": 0,
+        "planned_slots": 4368,
+        "eligible_slots": 4368
+      },
+      "ETHUSDT": {
+        "archive_bars": 52992,
+        "missing_bars": 0,
+        "zero_trade_bars": 0,
+        "planned_slots": 4368,
+        "eligible_slots": 4368
+      },
+      "XRPUSDT": {
+        "archive_bars": 52992,
+        "missing_bars": 0,
+        "zero_trade_bars": 0,
+        "planned_slots": 4368,
+        "eligible_slots": 4355
+      }
+    }
+  },
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "frozen_at": "2026-12-07T16:17:07.775369+00:00",
+  "artifacts": {
+    "ridge.joblib": "9cfeeeeeb01b59df943be59fa809e0d3855c041d4d26a97a4806669718ed44ef",
+    "existing_gru.json": "fe1ff52622b3e53f0dcd463d3bc933791099248fd34fff6e3650a21555dbef48",
+    "stacked_gru.npz": "8c395ba4d4de485617ff3a0e65787e2468793f702c0d68e2f2261f4aadc6b459",
+    "cnn_gru.npz": "e824f8c008a61f98943947fd7e77b8eeab0c9edfcecc8b9ce6943d8f324e2e91",
+    "boosted_tree.joblib": "282277657301e5ef9a96ccbb85e5c5f287afac8f667a1f93146a374ad9675c51",
+    "bars-development.json": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002"
+  },
+  "sources": {
+    "long-window-protocol.md": "2f838544d079a8efa06afb84001be30a16176304602d6b6e1736fc70f0aa6597",
+    "long_window.py": "ef54aae4314ff3b99205f321ad50dcfcf66b88775125c2ef4251c3b4370ed9ee",
+    "binance_bars.py": "a4d2bfc38db250e08b88e9f483236ace1c2d3c37d8cae81e07f128e639e4191b",
+    "forecasts.py": "e45aebf66850fc2815344cb5754009ec459193d970eee04606c87f960961b957",
+    "sequence_models.py": "0ff3dc5495ccb077d29f338c7dd2175fbb09fda2f32d1f62d70fb6e80432fb5f",
+    "receipts.py": "86b8a75b6c32a06e83cfb3a9d175f7696e729ea89c38782f6ca6b973ce3fd5e1"
+  }
+}

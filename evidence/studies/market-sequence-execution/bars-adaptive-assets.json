@@ -1,0 +1,554 @@
+{
+  "ADAUSDT-5m-2023-01": {
+    "normalized_sha256": "b38f651385bf4f3992333c1f8cf2f19fc30491c0ac69800efc5f10b16a08f663",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-01.zip",
+    "zip_sha256": "5598b410359e84e080064591f105aee7c4063da7c332dadd3e1c6dddcb078864"
+  },
+  "ADAUSDT-5m-2023-02": {
+    "normalized_sha256": "a3d59bdfc2bcade4dcec91f2e446e2e0c332991221899c08b49df1ec0d23c74a",
+    "rows": 8064,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-02.zip",
+    "zip_sha256": "3913e011dbd1c594fdb09c05cd7eaedaa8ad11d0a9a54adf922d85b1c683b8dd"
+  },
+  "ADAUSDT-5m-2023-03": {
+    "normalized_sha256": "c5189d6078540ae539caa0231efb1251a0848aa054f22847be484d00ce88777d",
+    "rows": 8912,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-03.zip",
+    "zip_sha256": "d6b5e5a82fb88d4de2e99fe5c2608d7f3b4f88df526283d8f92d437a172a3fd7"
+  },
+  "ADAUSDT-5m-2023-04": {
+    "normalized_sha256": "ff2a38d3539a390af39790aff0e52c3ac8b331c97c5d3739993dde8ef552f1ed",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-04.zip",
+    "zip_sha256": "f2101a32ae1ee839beff860a4ddd75c1388cfee530fd80c284bc03139944f867"
+  },
+  "ADAUSDT-5m-2023-05": {
+    "normalized_sha256": "472794a4ada0e79338708f1802687e38c39b35db2a954ad15661f3b4d8a0646d",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-05.zip",
+    "zip_sha256": "f06f1ca4a3b317f2d0868f3a04d87e7a3cdbbf21448920a75edede120ac469b9"
+  },
+  "ADAUSDT-5m-2023-06": {
+    "normalized_sha256": "28aaecb1e8b3af9787b56fa0e39b48f4486574c3f20aced69af497876d0a7b40",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-06.zip",
+    "zip_sha256": "85a8f8a10cdc1da237e9664e44ee79c2c88de2b0e35223d3737c7ec830e14ceb"
+  },
+  "ADAUSDT-5m-2023-07": {
+    "normalized_sha256": "cf2c2fd1a53a43544f498a7b126078837f9fa3a8e7f986d9c9a96d803853ca72",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-07.zip",
+    "zip_sha256": "39222ce82299842a17c0384631752fcc0b7f69c648d7970192fc3128f0113aa8"
+  },
+  "ADAUSDT-5m-2023-08": {
+    "normalized_sha256": "ae554aba6cd45869f227706f978c021400994a9426b48cc420af415dcf248de6",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-08.zip",
+    "zip_sha256": "5df97d82497743d62a4e86acf373c1fc0de56650b5bbb17b250571f3af3839f7"
+  },
+  "ADAUSDT-5m-2023-09": {
+    "normalized_sha256": "a7c16266fd15d451de303be713ab3e42af74c9effeb87f8e184096f46b5e9708",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-09.zip",
+    "zip_sha256": "e0824266440b734283c98f4fc434a506b19d390ccfe513944dbbefeb1f2c3d12"
+  },
+  "ADAUSDT-5m-2023-10": {
+    "normalized_sha256": "5a2aa06e8956967b4952dd0a279f6cd23a9acadef6d99882588cb6eda55d3cb5",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-10.zip",
+    "zip_sha256": "3237213e3d2a045a0e9df6eb0536443f12f5b40d1eee04ebc76eefc1febeaa5a"
+  },
+  "ADAUSDT-5m-2023-11": {
+    "normalized_sha256": "d43fcaa4f7da5639b36c39d8d1f6d6d45779402c12fe1dccffd603e13459e9d6",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-11.zip",
+    "zip_sha256": "406d47b3ba08de91dd7b41c01a7634d525aa8941a098e180bce26e48525aaf77"
+  },
+  "ADAUSDT-5m-2023-12": {
+    "normalized_sha256": "274981ce9ffedf01e4812758c38cff55ba399bceb65277e9ae29ae350a70269c",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2023-12.zip",
+    "zip_sha256": "a139b83b0b6a6a46eaefdcbab72ffa6365cedb1b2d2b4cd158bb92af6a915cc6"
+  },
+  "ADAUSDT-5m-2024-01": {
+    "normalized_sha256": "35d77ce82be390f12311f2f165f2ea97c09d95f2d84997149869d0a5029d5f69",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-01.zip",
+    "zip_sha256": "9b7754118f3d515f10b79a9a066e90953ca65b51b370155daced1452f6fc3da1"
+  },
+  "ADAUSDT-5m-2024-02": {
+    "normalized_sha256": "19a9ab2b1f6efdbff89f366e8499529f04e0fadc1863cee1097e7de0deab6689",
+    "rows": 8352,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-02.zip",
+    "zip_sha256": "21ab05df9e474ffb7fec761b64f81bc9241138a05f0ca9be6109a0cd3047c591"
+  },
+  "ADAUSDT-5m-2024-03": {
+    "normalized_sha256": "1684c979eaeb78d08036833923dc1f5047852d0e2ee71e286fba6f6a5e0e4f42",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-03.zip",
+    "zip_sha256": "9af2b230d15ea9ea475741677593dbdcfff7cac0cf7e6a5fc6aa450a78381a2c"
+  },
+  "ADAUSDT-5m-2024-04": {
+    "normalized_sha256": "e4acaf9faad6ecc73c004b198d557c9d31fb2efcba9eca56c1777ee6e669245e",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-04.zip",
+    "zip_sha256": "850c4d330ceab35712d873ca9ab5bf28a3ea704cf24ee925c48f034d3b68688c"
+  },
+  "ADAUSDT-5m-2024-05": {
+    "normalized_sha256": "606d766167da7b920780d7f28fe57190139abc39638541874fffa9faa29b13b1",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-05.zip",
+    "zip_sha256": "8c31285101148b35961ff62cd6fbe1185e7318f3be88697afb3fa8c8e22b403f"
+  },
+  "ADAUSDT-5m-2024-06": {
+    "normalized_sha256": "2af070e5340cbfc6ef5a3c2f0dd83e9bb4ed77e30de9713a2b778f9a1f0270ab",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-06.zip",
+    "zip_sha256": "bf5f3ca604986b6ad82ff2731b7f62ed435b3b60a34efc711fbff5fbd0359fa1"
+  },
+  "ADAUSDT-5m-2024-07": {
+    "normalized_sha256": "acce7bd134b62e8f29451998d63cda0716730c2ad925bc4495fb34a7fb44d97c",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-07.zip",
+    "zip_sha256": "6c241098526d5fdcf3707b15f68b693024edba0fab6a485842983947b36e3d10"
+  },
+  "ADAUSDT-5m-2024-08": {
+    "normalized_sha256": "2516e6959d126f672e82bf8c977fd81355181a6226e4ca8518e22c045096d62b",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-08.zip",
+    "zip_sha256": "2ad7c1a55f1dae2443d617237efba307291cdfe4a56cdcfeb0621d74943726eb"
+  },
+  "ADAUSDT-5m-2024-09": {
+    "normalized_sha256": "fe5beb6e28761f75109068fa6000de1ed78c623835a40ad30111b53e6c750c37",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-09.zip",
+    "zip_sha256": "fc50ab5db3e5a542b2fc17e25df14fcc4334f09fb9c06398d7c6c27aab2fbc87"
+  },
+  "ADAUSDT-5m-2024-10": {
+    "normalized_sha256": "8699485d7ceb64d3791469525a841fe2b3032836926b641ebb6850ddbe72cee6",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-10.zip",
+    "zip_sha256": "d08082af5085455b8e57c729ded69fb769e0cdc5ccd5aa996f2c9982cda6d672"
+  },
+  "ADAUSDT-5m-2024-11": {
+    "normalized_sha256": "bc661796e50fc946c1f205bf8d14bbba8d799b87923ef954193bbb3e97396720",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-11.zip",
+    "zip_sha256": "103c405c8727c8120868f9fa38c326bb9b447a2e55bfcc23206d0eba22019399"
+  },
+  "ADAUSDT-5m-2024-12": {
+    "normalized_sha256": "aea3d10572fbd3e32c3983390d56e921366d2c7daf83a2eca598045ef7702b1f",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2024-12.zip",
+    "zip_sha256": "a83d1900ce2a7dd480657d4544b07fde42018457e0e1919c332f7a239f7b0101"
+  },
+  "ADAUSDT-5m-2025-01": {
+    "normalized_sha256": "2dd0d2e6df93df6bb3ffc836d1d6891f1c01af95bc604395d140905518c96ec7",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-01.zip",
+    "zip_sha256": "9c407dbdbc4602c9cc890f345a208db2bfcbb81cdf41f8856606fbd31a0a160a"
+  },
+  "ADAUSDT-5m-2025-02": {
+    "normalized_sha256": "7152a263d86cee39a31c0e50fa67c672dcd46bea986281f0694ecd5cfb7e9909",
+    "rows": 8064,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-02.zip",
+    "zip_sha256": "eea34b152d2a255ef0d6614bc0e821a5f031fcc81647bc29f45e9405e1ca1f0f"
+  },
+  "ADAUSDT-5m-2025-03": {
+    "normalized_sha256": "5a873e16165fe0d08bfc23197ffa3d9d5aed32c9b7c5e20bb05a6275e7c3c5dc",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-03.zip",
+    "zip_sha256": "cd7bb06518ad5b5e747987ff40c6a446306da52be1d77d1428faee0a76a94cf9"
+  },
+  "ADAUSDT-5m-2025-04": {
+    "normalized_sha256": "5833dffbf588e9d0d7a22ecc41f682ed75e6c34e63ef7549a2ca369c799fcf1b",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-04.zip",
+    "zip_sha256": "b5dbd15bbd39d2f99b96adb96dee5cc2f142df7f551aa75e633e336609d28b3a"
+  },
+  "ADAUSDT-5m-2025-05": {
+    "normalized_sha256": "be2af0e6f4c53f24db202190ce262c6b72df37fff4cab77583b6d31ede480c52",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-05.zip",
+    "zip_sha256": "0df35776dc1af28e0ab0aa99ed982375b7dc7d337ce9e26443dc14a6a26ea54c"
+  },
+  "ADAUSDT-5m-2025-06": {
+    "normalized_sha256": "30e4084ae09b136eb239bd1f19909c399e552d26b8094e80bf02b3254a2d3cda",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-06.zip",
+    "zip_sha256": "774a59bcc0dc4b8959918fc919745ef67723117dc1aced76e6383fc67e35d11c"
+  },
+  "ADAUSDT-5m-2025-07": {
+    "normalized_sha256": "ed2027dc0566ad4046838817489b5fb195d5d92cb0baf36335c04675dff414f6",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-07.zip",
+    "zip_sha256": "f1c6d26e6f421bf12f91091f264375bfbf1a63e7d9c956ae067e7080908bca87"
+  },
+  "ADAUSDT-5m-2025-08": {
+    "normalized_sha256": "e7690d5f5e91cd5f16c2c1448e3f94cfc3b4319c29872b211c7cef1fa043e1ce",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-08.zip",
+    "zip_sha256": "73360170550be5fe18417a4548d7f6cda2afeae96df283d0891ee31d7fbd4833"
+  },
+  "ADAUSDT-5m-2025-09": {
+    "normalized_sha256": "b167ff966e31454abcefcefe1086936671c6556100809d281356ec266df72fd6",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-09.zip",
+    "zip_sha256": "ecc88a63c8b91bce304e8a2ca55e22e5b6f559b8659a4f189f3b28416bfde2ff"
+  },
+  "ADAUSDT-5m-2025-10": {
+    "normalized_sha256": "ced212592af16905352404c326b7709fdf86d404547572d4e2f7896969a82b8d",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-10.zip",
+    "zip_sha256": "f0c041afe8b3d38f019ba3405200182652e6402a688c09d43f6ca89298cf37ff"
+  },
+  "ADAUSDT-5m-2025-11": {
+    "normalized_sha256": "8dfe54d6abbff8ddb7e791eee0250e48fa1f93625c203f4a1af24b7065efbfbc",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-11.zip",
+    "zip_sha256": "41ab970a0d99d48a30f96b7042e65f65f91172cced3a14587285841c84c2f885"
+  },
+  "ADAUSDT-5m-2025-12": {
+    "normalized_sha256": "7bd216af6534360126f9a2317c34dd21653babc21bf2add9907c9810df19759e",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2025-12.zip",
+    "zip_sha256": "7754610e8d1a37d61444d58b35bb8d26824ae2f71de32d28c8cb22dc95595232"
+  },
+  "ADAUSDT-5m-2026-01": {
+    "normalized_sha256": "d1a9009220fcd3189481946928c1dc246f34ddd3862d41711a8bef031e7427b3",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-01.zip",
+    "zip_sha256": "68391863720c61bac85fcb6c38c35f638ef979fde823c8cefd4d434e19ff8a03"
+  },
+  "ADAUSDT-5m-2026-02": {
+    "normalized_sha256": "0e9152159c361590704b8104f5da86138cf99b6d3e881f184ed00a112be40f9f",
+    "rows": 8064,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-02.zip",
+    "zip_sha256": "f69fa0fd07cfc0e60183d2a922919f5bb44296541798842a1121109005ab1a82"
+  },
+  "ADAUSDT-5m-2026-03": {
+    "normalized_sha256": "788b2f4842b1048394d58d2168c3ca98151b664e833d6e927a58108181e2a422",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-03.zip",
+    "zip_sha256": "26efb11d61eda0591ffaf080b82b99e9cf9e3d327cd2369d87a012e8e8e2c57f"
+  },
+  "ADAUSDT-5m-2026-04": {
+    "normalized_sha256": "08773f706a268d8c3840e0d299cbe241a785471964ce507afd2cde4901480bc0",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-04.zip",
+    "zip_sha256": "f375d61db15fb4001a8f245279d250fb5e702551c1e81c120218e178bdc11e28"
+  },
+  "ADAUSDT-5m-2026-05": {
+    "normalized_sha256": "672abd290620c2fa125b293cd77045e6809993b22f61784bdf04b321a771f2a2",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-05.zip",
+    "zip_sha256": "6d12394a313dfc62b2a8b684ceb04b0ccdf6acced23c35971b3140e87e6d79f5"
+  },
+  "ADAUSDT-5m-2026-06": {
+    "normalized_sha256": "b852110df9f4aeb359eaf4ae4c418a885e80c51014dc412877d03f3d95eb2792",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-06.zip",
+    "zip_sha256": "3376e5bdaa28f14a990c8ca45873d2fc6a86856c92822a0b200394d7d915c356"
+  },
+  "ADAUSDT-5m-2026-07": {
+    "normalized_sha256": "188e324724c4840bad4af4c39eced8dd4ba4ae93f8cd22d24787def27d547214",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-07.zip",
+    "zip_sha256": "d0b95e6d90b14d4c7203dbcf1c7323699203a488fcd92e2ce3c3bfd5e6079e51"
+  },
+  "ADAUSDT-5m-2026-08": {
+    "normalized_sha256": "6099edb7e53a64c2e5f8580b5f59e74c019e88c86760270d6633a3c10f3f0c07",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-08.zip",
+    "zip_sha256": "dd2594a7664ec612778db76bbe9d6191284311712fa6e04c9713691db3421ed0"
+  },
+  "ADAUSDT-5m-2026-09": {
+    "normalized_sha256": "753aa6abc1ca86ad7ee9109a4eb0c6b956b64835d92a780cb28894bef878e0e2",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-09.zip",
+    "zip_sha256": "0a0ba2da525fb33761ccdbe3fedc9fc12e8bba7e1bff851a437cabdb85d2b69a"
+  },
+  "ADAUSDT-5m-2026-10": {
+    "normalized_sha256": "bfc5abac5659881aaa156cf6cc615eeea8620776c84a84be960cc21d1b472746",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ADAUSDT/5m/ADAUSDT-5m-2026-10.zip",
+    "zip_sha256": "0847062180025f8539c79885a2a1e6521bf3c6de3e591fb1dbcf32223c184818"
+  },
+  "LTCUSDT-5m-2023-01": {
+    "normalized_sha256": "88541230b40de46b20d19aabdc982ffe4c373bdaf0efe1e432463dd35f9e2130",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-01.zip",
+    "zip_sha256": "87378be78bee50b2c769cd0b3e5c3d58c954d9115dba8c335be2d3a21ee97dfb"
+  },
+  "LTCUSDT-5m-2023-02": {
+    "normalized_sha256": "15f805b6228f326d063677485c1ddaab709980fa97aec667fe4aef97b29f9894",
+    "rows": 8064,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-02.zip",
+    "zip_sha256": "7c9c1cb66334fa5a7fbd51b5b63641b112d1358337ae2d5a89c5c46f793a5faa"
+  },
+  "LTCUSDT-5m-2023-03": {
+    "normalized_sha256": "4085ea900740ac8df2100c8024679e16cbaf5059601ad0dc6ce405430be8af68",
+    "rows": 8912,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-03.zip",
+    "zip_sha256": "bcc0561746b7171bd5dacef5edfaa5e203733cf6fe6c48d9e1f5e8868a525ac3"
+  },
+  "LTCUSDT-5m-2023-04": {
+    "normalized_sha256": "394fc9e0e2afa42903b857dfabaf94bbb71243328c1cdc6af87a7013a94a7a2b",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-04.zip",
+    "zip_sha256": "0eb98a125bbc426672c737d52a84f5e34fb4f23e472365ef51c4b5b9148bb667"
+  },
+  "LTCUSDT-5m-2023-05": {
+    "normalized_sha256": "b9d39732ea622684b6cc667477171080f1254689cc4c8870a2bf1c3975c5cda9",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-05.zip",
+    "zip_sha256": "c537873f855170e2f6e057e5a37c75af154b69b57c4a5db9c84560a6b8466c74"
+  },
+  "LTCUSDT-5m-2023-06": {
+    "normalized_sha256": "e40977097955b9df55f09c2771e3a49ef5fc2ae8daad4d50996227705c03e459",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-06.zip",
+    "zip_sha256": "6da22d3f24bc9b0e5ba9e4eb89e6b581033d92843f3d1198f49b252c40ef677e"
+  },
+  "LTCUSDT-5m-2023-07": {
+    "normalized_sha256": "c2b1379df0be375706eaa0029131d0e67c548849d05561ebece5c5c3eafcc1f2",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-07.zip",
+    "zip_sha256": "4fd5204dfae5c2ebf3e0d9be2119336dfcc1d2b0ef991f9d47fff2c51bd459d0"
+  },
+  "LTCUSDT-5m-2023-08": {
+    "normalized_sha256": "b70d086cbf8aca7d2816c523a6b91e2fda374ed06d038adac288e241c644d83d",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-08.zip",
+    "zip_sha256": "885334ba53e6cd17b5ebc766c0cff296f0c17d0157b1744b9b7b6e3d58baaf8e"
+  },
+  "LTCUSDT-5m-2023-09": {
+    "normalized_sha256": "2ee0e4d5e8fd6d12c2135e2dc19c210a0e702e03eec13efc7f79bc6a3cffa5f9",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-09.zip",
+    "zip_sha256": "3c59d0475923d94e7dea3b6b9c44ef3d2d8b46defd09bf0b91244da5561a1170"
+  },
+  "LTCUSDT-5m-2023-10": {
+    "normalized_sha256": "7dd0becf4ab70051543458e123bb5126463a7554e0ce05c60cc63d90ada3bd84",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-10.zip",
+    "zip_sha256": "2523dc4257b528ef35cbe2f30550f23650a1d4390cf7e5ea6379680703057462"
+  },
+  "LTCUSDT-5m-2023-11": {
+    "normalized_sha256": "659d74eba286197d9cda9f8e0cfa18a6d132a1430eeb939cff0a895f086ec3c4",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-11.zip",
+    "zip_sha256": "1439266aacf8c3a485b58d78633d9813f0ed8e7474216052b3db25cfaedae3ea"
+  },
+  "LTCUSDT-5m-2023-12": {
+    "normalized_sha256": "f316973f04957c4fef91dd153410463f10ebe9ee4bcc2e7c9d49302d14f51baf",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2023-12.zip",
+    "zip_sha256": "96a3bf384872a70bbe1dd144a4e7fead8c3c0608715c399d20b7dbe2387c60d2"
+  },
+  "LTCUSDT-5m-2024-01": {
+    "normalized_sha256": "b29d676c117069ce5bba8ed44566e302ee2e5163efb09b22e03050df968375e0",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-01.zip",
+    "zip_sha256": "eadfbee48604a7e0e87efa5046ced9c224b1f7b59c47299c1be6fa3b4a231e80"
+  },
+  "LTCUSDT-5m-2024-02": {
+    "normalized_sha256": "c03b605e4f2a3aa609e604eb6dc56d25432b60d613f6e9e2d42b4a52d5ea0c18",
+    "rows": 8352,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-02.zip",
+    "zip_sha256": "22d0169e9531f1886b8200baf6f48ea5f11380a1bcc26366d4bd8e1ceb6bc8f5"
+  },
+  "LTCUSDT-5m-2024-03": {
+    "normalized_sha256": "6c05b14bad72d9d4363bb6942dc78ff5e9a20a12f3c2a9efac3af76bb96e503c",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-03.zip",
+    "zip_sha256": "b2e68fe82791bc4e31d2275729fa781d191fb0f46d738f208a8fc489e2c9c61d"
+  },
+  "LTCUSDT-5m-2024-04": {
+    "normalized_sha256": "86732c29f575dfcfa9a3852f62fd89a1e2285697c3f8b58b37e8573827ac0284",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-04.zip",
+    "zip_sha256": "e14f78477f8ff007ec8f6f8d08266482efc88a24d4550f17752d678d72662902"
+  },
+  "LTCUSDT-5m-2024-05": {
+    "normalized_sha256": "8040c4de23a72c7565b0a1efb0cd13a77f59cceee45c1a128609be70d8b9cb81",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-05.zip",
+    "zip_sha256": "eb80ea7ad14952c6638fe1bcaa946f216c901badc671325a37d49e9d84b79da2"
+  },
+  "LTCUSDT-5m-2024-06": {
+    "normalized_sha256": "d259f86025496bcca41a45e43005c7f47f3b4ad460b18e975e89551baac95e6f",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-06.zip",
+    "zip_sha256": "c09d83870a5f83ee5145d1ccdf55e12d665d8efdec2350d9d3f2faa6b13db3ff"
+  },
+  "LTCUSDT-5m-2024-07": {
+    "normalized_sha256": "516e8d95740a1c66a97c9539849842ec15a3476522143754baa661a833856e85",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-07.zip",
+    "zip_sha256": "444af5f36debac61fa284a879557b200297d67cac78fe6a2ce2bfe8ec96186a4"
+  },
+  "LTCUSDT-5m-2024-08": {
+    "normalized_sha256": "fcb86dfb3c7f0f8ef78a50a11190d1151a786bce5b310d6c73b14f202c3a9f74",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-08.zip",
+    "zip_sha256": "ed49794057f20c2156e218bc143bdbaea1eac85e158e68c1adda8cce457d711f"
+  },
+  "LTCUSDT-5m-2024-09": {
+    "normalized_sha256": "c6ed09e17af3958c3c281fe215d79b88df7cec8bd138c0e10f5effbe3111381f",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-09.zip",
+    "zip_sha256": "9aa447c200aba9c2148871d35fa3894d29c7709e08d8aa51e21a8df085d2d344"
+  },
+  "LTCUSDT-5m-2024-10": {
+    "normalized_sha256": "b8f4dcc5362c890641e7ff3af080bd9f0342cc079803e100fad8e6a17ca5c419",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-10.zip",
+    "zip_sha256": "2c2415e14e4bb7f0395a7da3c73fe095d928ffa1a437491aee892fc1cc1e1bc9"
+  },
+  "LTCUSDT-5m-2024-11": {
+    "normalized_sha256": "74e20f06ccb3c1a0759552b3f884ce39fe6bc4ea6de377bd1de601cef895b939",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-11.zip",
+    "zip_sha256": "ae0b30950b203ec38d7c7e4c329ce01a2c6cf6ea2af29dfb483ba75c5215f146"
+  },
+  "LTCUSDT-5m-2024-12": {
+    "normalized_sha256": "9012afd4e26ea99e3152978edf56783482fe8c69f45b5b17aa8444b650bbe017",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2024-12.zip",
+    "zip_sha256": "6108562ebab0abe1553de327fa3020cb158645ba61a539ceb55452c4e1127a2d"
+  },
+  "LTCUSDT-5m-2025-01": {
+    "normalized_sha256": "83744c8e89367dc847de92f690f20f43fcdf25e64dac33bbcd500f44d9ec8ee9",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-01.zip",
+    "zip_sha256": "e5e460e58aae18975496e0602ad10c267cf3de7ab16aa20c888c9e3119e98cf3"
+  },
+  "LTCUSDT-5m-2025-02": {
+    "normalized_sha256": "eca2ddc1f4f7eeb8f89a1591a071e41960698d393a7123270bbe82959598b25f",
+    "rows": 8064,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-02.zip",
+    "zip_sha256": "b69c935801221e3d2f991383a1f69b7d410151a50c43c457586a2e3d2a4b7765"
+  },
+  "LTCUSDT-5m-2025-03": {
+    "normalized_sha256": "84e1db969154f9a06a5343a4728e1711c5a76756504ce4468ad64386e8936e4f",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-03.zip",
+    "zip_sha256": "1d338d0ac319e647cf1c56a83a7eec4668e1585ea5ea0daffdf52593650d6f64"
+  },
+  "LTCUSDT-5m-2025-04": {
+    "normalized_sha256": "760bc88541740b3e867666c7fad27988aec3f68708ae92482f841676cd8b817e",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-04.zip",
+    "zip_sha256": "778aef06316011e145c99450adf85822b27b0faea1fa72bacc83e9847028556c"
+  },
+  "LTCUSDT-5m-2025-05": {
+    "normalized_sha256": "ab2583a9d39b29dfa50ff240ee14010eb7b0573c033237e838d0c6f9243f1791",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-05.zip",
+    "zip_sha256": "8127c2e9b8e2638f13c279fa9bce614c03dc2901cc47a3c9f22d885bef039894"
+  },
+  "LTCUSDT-5m-2025-06": {
+    "normalized_sha256": "28fd2fbe742f371924888448fd8e3e28d3c9b2d4da0b1cad3ebe64c832f7369c",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-06.zip",
+    "zip_sha256": "a9564726454f287454ee7735660a447e79f276571ee75b82c5251f8d1753ef3e"
+  },
+  "LTCUSDT-5m-2025-07": {
+    "normalized_sha256": "90853471929dd14424cc45db83f84a6e0e336ff5b38465a394c1c69601c55230",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-07.zip",
+    "zip_sha256": "b68ab6f93160d6604c813b3fa118f04f9ba8645a55185411add5edbe7dac2ebf"
+  },
+  "LTCUSDT-5m-2025-08": {
+    "normalized_sha256": "b8b9c916cc3d41641f2a7e94a35d8277f0cdb9f3e3362371170eae215a2e1d85",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-08.zip",
+    "zip_sha256": "cda5259b7e4b85d85a177b30dbb7451c91b2c926ebca08e70d096253293836d1"
+  },
+  "LTCUSDT-5m-2025-09": {
+    "normalized_sha256": "65fa8e3bb71c7bf508717e645d9a2a8048546b008ad3b4ae4a2865f0a657826f",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-09.zip",
+    "zip_sha256": "efba8fe1a34788ba8863fcb69c63af4ce63478699e0293a54191c8dec8c95874"
+  },
+  "LTCUSDT-5m-2025-10": {
+    "normalized_sha256": "5f9500421423c67f00ab816e1bd6e7454499778da180b75e5faafa9a449f0bfd",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-10.zip",
+    "zip_sha256": "59dd7e45482f48c9cc03b560683716fea8032534553537b6a7e6d3c9bc9e3f7a"
+  },
+  "LTCUSDT-5m-2025-11": {
+    "normalized_sha256": "2120df8810b704bbb70a5983106ee6ec4340b4fca0c548fd39b3a66f966de669",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-11.zip",
+    "zip_sha256": "acb44c36ae91eb2ccc1128d0b9b041c5f8080703f7035b88bc641d04c92fd93b"
+  },
+  "LTCUSDT-5m-2025-12": {
+    "normalized_sha256": "15e9d484bb7fd43b94820653305347f990b444bc97e9e3e8448c4749c4e6969f",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2025-12.zip",
+    "zip_sha256": "190dc3ec92ded4e80aa521c9836df649bdce5be7a4de57ef06d9ea0a361dce59"
+  },
+  "LTCUSDT-5m-2026-01": {
+    "normalized_sha256": "35ccdd68581cde8e3026f6533479231544ab038abaa5f38cb47b1f7ce00fac75",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-01.zip",
+    "zip_sha256": "5dd1d8d54c1dee367a8d96214e42b0519de3d749b4540bb39506aad626f0f30a"
+  },
+  "LTCUSDT-5m-2026-02": {
+    "normalized_sha256": "f1fa19d70f40155e6ae5b9795e8ea1eb49ec128893b57384583c29752bbf1c35",
+    "rows": 8064,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-02.zip",
+    "zip_sha256": "7e3098a3d650734669399b46d08c1421950dc557920ac270cf584428add4fd1c"
+  },
+  "LTCUSDT-5m-2026-03": {
+    "normalized_sha256": "d2f117e118839fcd24d59a134a75adac4be7e1b969b4124cc751b95b6db3e37a",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-03.zip",
+    "zip_sha256": "0e7c84a057a8ada5787dfa59318c446a964c19315819fb9fa415066f4463487a"
+  },
+  "LTCUSDT-5m-2026-04": {
+    "normalized_sha256": "bc80585e59d160931f1df10a27321d558e13d0bba21d3a95527bfb1dfd6db7d8",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-04.zip",
+    "zip_sha256": "2464aa60468318bded92c50293c88c16e37f928e5e1431257f6594e327e84a2a"
+  },
+  "LTCUSDT-5m-2026-05": {
+    "normalized_sha256": "eec8218f8ab479bc28798303ddb50cd9944fa7ba7f424789257bcdd2b06c6044",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-05.zip",
+    "zip_sha256": "d6a4f43e1b3880fffc6d1bc32b80d63378395be5cd2ca19518778b117dc46255"
+  },
+  "LTCUSDT-5m-2026-06": {
+    "normalized_sha256": "6e93fad10f3f569728d6d9487649863aa96219803d0e780d044ef764608df946",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-06.zip",
+    "zip_sha256": "614caaa3aaf87830a8349f548311c77c6b39ada7c66bbace23c5ec43db68cc2e"
+  },
+  "LTCUSDT-5m-2026-07": {
+    "normalized_sha256": "23dd0ea771963873d431fcf1ae5c4fb97876551e11a51b265cf3ba43e34a92ff",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-07.zip",
+    "zip_sha256": "84571b133e3aa9df40d2534fe1fa0ce2fec80504d329b4f2e5a5b31e3ba3186c"
+  },
+  "LTCUSDT-5m-2026-08": {
+    "normalized_sha256": "0b62f047b5cdb4acd51770420b8f1fbda0225314db91d430a527b7bbf5a17836",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-08.zip",
+    "zip_sha256": "9096564fa833a045cbfe1817820b7cf0d45f93e0bdf671cfd40e34aea4e9e58b"
+  },
+  "LTCUSDT-5m-2026-09": {
+    "normalized_sha256": "fd37021c26ecde2cd59959610a72d3941f295dbbd2a7f8e7a644d28af0ae40ce",
+    "rows": 8640,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-09.zip",
+    "zip_sha256": "0cff04ec86eeaf6b85c870961444c22717674ade41d1fae7b2b4c819d16d9c64"
+  },
+  "LTCUSDT-5m-2026-10": {
+    "normalized_sha256": "0dcb646d1d51fed6759f27f0156b9b46913555579d38e31770781792b2827e4a",
+    "rows": 8928,
+    "url": "https://data.binance.vision/data/spot/monthly/klines/LTCUSDT/5m/LTCUSDT-5m-2026-10.zip",
+    "zip_sha256": "f1e0c47fbf3b95131c3e44971805ee1af9071fbaae0f344bdbfc6a7d6a761379"
+  }
+}

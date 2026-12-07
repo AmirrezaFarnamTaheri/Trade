@@ -1,0 +1,142 @@
+{
+  "models": {
+    "raw_gru": {
+      "gate": {
+        "threshold_bps": 30.055082611388784,
+        "trades": 6,
+        "net_pnl": 0.7562565198972226
+      },
+      "cases": [
+        {
+          "threshold_bps": 30.055082611388784,
+          "trades": 6,
+          "net_pnl": 0.7562565198972226
+        },
+        {
+          "threshold_bps": 40.055082611388784,
+          "trades": 0,
+          "net_pnl": 0.0
+        },
+        {
+          "threshold_bps": 50.055082611388784,
+          "trades": 0,
+          "net_pnl": 0.0
+        }
+      ],
+      "rank_threshold_bps": 4.87410897049186,
+      "validation_mae_bps": 33.41895758311009
+    },
+    "strategy_gru": {
+      "gate": {
+        "threshold_bps": 40.055082611388784,
+        "trades": 0,
+        "net_pnl": 0.0
+      },
+      "cases": [
+        {
+          "threshold_bps": 30.055082611388784,
+          "trades": 1,
+          "net_pnl": -0.1930676473578341
+        },
+        {
+          "threshold_bps": 40.055082611388784,
+          "trades": 0,
+          "net_pnl": 0.0
+        },
+        {
+          "threshold_bps": 50.055082611388784,
+          "trades": 0,
+          "net_pnl": 0.0
+        }
+      ],
+      "rank_threshold_bps": 7.0575976286617355,
+      "validation_mae_bps": 33.66668488848425
+    },
+    "combined_gru": {
+      "gate": {
+        "threshold_bps": 30.055082611388784,
+        "trades": 9,
+        "net_pnl": 1.7390687641486924
+      },
+      "cases": [
+        {
+          "threshold_bps": 30.055082611388784,
+          "trades": 9,
+          "net_pnl": 1.7390687641486924
+        },
+        {
+          "threshold_bps": 40.055082611388784,
+          "trades": 2,
+          "net_pnl": 0.9683517327297331
+        },
+        {
+          "threshold_bps": 50.055082611388784,
+          "trades": 0,
+          "net_pnl": 0.0
+        }
+      ],
+      "rank_threshold_bps": 8.2817042781075,
+      "validation_mae_bps": 33.72132539159543
+    },
+    "combined_ridge": {
+      "gate": {
+        "threshold_bps": 50.055082611388784,
+        "trades": 131,
+        "net_pnl": -31.120270940874903
+      },
+      "cases": [
+        {
+          "threshold_bps": 30.055082611388784,
+          "trades": 844,
+          "net_pnl": -203.75984558536896
+        },
+        {
+          "threshold_bps": 40.055082611388784,
+          "trades": 283,
+          "net_pnl": -76.37704919782294
+        },
+        {
+          "threshold_bps": 50.055082611388784,
+          "trades": 131,
+          "net_pnl": -31.120270940874903
+        }
+      ],
+      "rank_threshold_bps": 17.224910736083984,
+      "validation_mae_bps": 36.12151388949166
+    }
+  },
+  "strategy_features": [
+    "daily_30d_target",
+    "weekly_buffer_target",
+    "weekly_consensus_target",
+    "monthly_volatility_target",
+    "30min_momentum_bps",
+    "2h_momentum_bps",
+    "30min_mean_deviation_bps",
+    "2h_breakout_bps",
+    "volume_surprise"
+  ],
+  "validation_winner": "cash",
+  "training_examples": 9829,
+  "validation_examples": 26096,
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "frozen_at": "2026-12-07T16:47:02.555684+00:00",
+  "artifacts": {
+    "raw_gru.json": "df35e7b397f332af3019f516d7b28c1615ab5385851701b21015c28e45ff2348",
+    "strategy_gru.json": "6a556f4da070fc63054b583ecd09ef9c7dd940c3db958bfeb1ea47b0680d81eb",
+    "combined_gru.json": "e36c890c6291dca4716b81799623c160b6d14168d43b92e8d6292dc8bdd414a3",
+    "combined_ridge.joblib": "9b7113aaff0de9ae2f251856e65e19398e5d08ad6671e1a0881e8d0a6c6fa67e",
+    "bars-development.json": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002"
+  },
+  "sources": {
+    "strategy_features.py": "b7f60055d2ce481a15231ceddfee3974fb209467357afc90a06ec375624e0386",
+    "low-turnover-protocol.md": "204efdab46adf0bbc7ac7ad9e05cc7a85d97b818e60aea118e795eed76fb679d",
+    "low_turnover.py": "b65a47f95e8cb14df08454a597817ef5271e1bfbcac937d70e9de0d8593bf202",
+    "long_window.py": "ef54aae4314ff3b99205f321ad50dcfcf66b88775125c2ef4251c3b4370ed9ee",
+    "binance_bars.py": "a4d2bfc38db250e08b88e9f483236ace1c2d3c37d8cae81e07f128e639e4191b"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "evidence": "PAPER_HISTORICAL_HOLDOUT",
+  "frozen_sha256": "2d672c7f39dfa3a1b53df129e84e7c6975d9e11a1b760278b800d61245a6fed6",
+  "test_tape_sha256": "0942c9dee5244d140e2276c5f9963456dcf9ff96564744ca9e38943ea0008d2b",
+  "outstanding_penalty_bps": 100,
+  "cases": {
+    "primary": {
+      "policies": {
+        "immediate": {
+          "parent_orders": 438,
+          "mean_cost_bps": 102.04981043715843,
+          "cost_usdt": 357.45786522880934,
+          "p95_cost_bps": 353.2104770411269,
+          "mean_completion": 0.9436324151541549,
+          "incomplete_parents": 46,
+          "fees_usdt": 43.023450970510396,
+          "cost_bps_by_day": [
+            51.14023616865006,
+            109.72858097191552,
+            146.78660271800877,
+            91.67274153170224,
+            58.279442070249075
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            0.0,
+            0.0
+          ]
+        },
+        "equal_slices": {
+          "parent_orders": 438,
+          "mean_cost_bps": 86.59995521250603,
+          "cost_usdt": 303.3456628740139,
+          "p95_cost_bps": 248.42088201142886,
+          "mean_completion": 0.8274212635899183,
+          "incomplete_parents": 133,
+          "fees_usdt": 37.687874732283746,
+          "cost_bps_by_day": [
+            55.241993262346014,
+            92.30206163676384,
+            115.37900392988334,
+            79.84143037955778,
+            53.80854088620384
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            -95.92709236872886,
+            -12.297312340862002
+          ]
+        },
+        "rl": {
+          "parent_orders": 438,
+          "mean_cost_bps": 94.6750128410086,
+          "cost_usdt": 331.62759558369083,
+          "p95_cost_bps": 316.50275463233805,
+          "mean_completion": 0.8876278746243513,
+          "incomplete_parents": 110,
+          "fees_usdt": 40.46388461029629,
+          "cost_bps_by_day": [
+            53.472412598525864,
+            100.60517503499432,
+            134.48490606533454,
+            85.8249536654114,
+            53.340212409387654
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            -44.292151014796275,
+            -7.368388275440667
+          ]
+        },
+        "distilled_tree": {
+          "parent_orders": 438,
+          "mean_cost_bps": 93.14862687896449,
+          "cost_usdt": 326.28018693972655,
+          "p95_cost_bps": 300.75471391435417,
+          "mean_completion": 0.8825549448957642,
+          "incomplete_parents": 115,
+          "fees_usdt": 40.22418935864745,
+          "cost_bps_by_day": [
+            54.31953822357631,
+            99.07252211408135,
+            129.06202380551204,
+            85.11210993956215,
+            55.516919396298405
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            -55.95991585711482,
+            -6.395440721050724
+          ]
+        }
+      },
+      "student_agreement_on_teacher_states": 0.6339648173207036
+    },
+    "stress": {
+      "policies": {
+        "immediate": {
+          "parent_orders": 438,
+          "mean_cost_bps": 111.0408164262354,
+          "cost_usdt": 388.95760223639627,
+          "p95_cost_bps": 350.1603494532429,
+          "mean_completion": 0.8943205675769481,
+          "incomplete_parents": 97,
+          "fees_usdt": 62.701478549727,
+          "cost_bps_by_day": [
+            64.09272674661689,
+            120.86402481661355,
+            151.58529881792293,
+            99.35523255051694,
+            68.71285454687829
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            0.0,
+            0.0
+          ]
+        },
+        "equal_slices": {
+          "parent_orders": 438,
+          "mean_cost_bps": 100.14339615272422,
+          "cost_usdt": 350.7877075552724,
+          "p95_cost_bps": 299.8137506352752,
+          "mean_completion": 0.7996484406688663,
+          "incomplete_parents": 175,
+          "fees_usdt": 56.05574729130781,
+          "cost_bps_by_day": [
+            66.32923979533207,
+            106.44278012059405,
+            131.5551901110815,
+            92.39483822169518,
+            64.98093678345259
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            -68.39203727446562,
+            -7.947752087782117
+          ]
+        },
+        "rl": {
+          "parent_orders": 438,
+          "mean_cost_bps": 102.95282992289879,
+          "cost_usdt": 360.62773606181264,
+          "p95_cost_bps": 307.4496534092452,
+          "mean_completion": 0.8277575125585509,
+          "incomplete_parents": 161,
+          "fees_usdt": 58.00361266466341,
+          "cost_bps_by_day": [
+            66.28829963123854,
+            110.19009124014333,
+            137.96482214794554,
+            93.08830711423889,
+            66.38154170388107
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            -50.17968778810969,
+            -6.480044561057645
+          ]
+        },
+        "distilled_tree": {
+          "parent_orders": 438,
+          "mean_cost_bps": 104.7838963516539,
+          "cost_usdt": 367.0412295380154,
+          "p95_cost_bps": 302.2562843729206,
+          "mean_completion": 0.836787456300665,
+          "incomplete_parents": 165,
+          "fees_usdt": 58.6589563456276,
+          "cost_bps_by_day": [
+            66.87219300110306,
+            110.99857153252042,
+            140.60199946254292,
+            95.88717111381506,
+            68.38222803794378
+          ],
+          "extra_cost_vs_immediate_day_bootstrap_usdt": [
+            -42.49346011922365,
+            -2.0632363076297633
+          ]
+        }
+      },
+      "student_agreement_on_teacher_states": 0.5795971410006497
+    }
+  },
+  "selected_tree_depth": 4,
+  "tree": "|--- time_step <= 0.50\n|   |--- spread_bucket <= 0.50\n|   |   |--- buy_side <= 0.50\n|   |   |   |--- class: 3\n|   |   |--- buy_side >  0.50\n|   |   |   |--- class: 3\n|   |--- spread_bucket >  0.50\n|   |   |--- depth_bucket <= 1.50\n|   |   |   |--- buy_side <= 0.50\n|   |   |   |   |--- class: 2\n|   |   |   |--- buy_side >  0.50\n|   |   |   |   |--- class: 2\n|   |   |--- depth_bucket >  1.50\n|   |   |   |--- class: 2\n|--- time_step >  0.50\n|   |--- remaining_bucket <= 2.50\n|   |   |--- spread_bucket <= 1.50\n|   |   |   |--- time_step <= 1.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- time_step >  1.50\n|   |   |   |   |--- class: 3\n|   |   |--- spread_bucket >  1.50\n|   |   |   |--- time_step <= 2.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- time_step >  2.50\n|   |   |   |   |--- class: 0\n|   |--- remaining_bucket >  2.50\n|   |   |--- depth_bucket <= 1.50\n|   |   |   |--- buy_side <= 0.50\n|   |   |   |   |--- class: 3\n|   |   |   |--- buy_side >  0.50\n|   |   |   |   |--- class: 1\n|   |   |--- depth_bucket >  1.50\n|   |   |   |--- relative_price_bucket <= 1.50\n|   |   |   |   |--- class: 3\n|   |   |   |--- relative_price_bucket >  1.50\n|   |   |   |   |--- class: 0\n"
+}

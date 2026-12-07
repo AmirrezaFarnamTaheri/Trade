@@ -1,0 +1,184 @@
+{
+  "models": {
+    "ridge": {
+      "selected": {
+        "complexity": 100.0,
+        "mae_bps": 27.471597918023843
+      },
+      "candidates": [
+        {
+          "complexity": 10.0,
+          "mae_bps": 27.625106800581737
+        },
+        {
+          "complexity": 100.0,
+          "mae_bps": 27.471597918023843
+        }
+      ],
+      "threshold_bps": -48.35991668701172,
+      "validation_trades": 21,
+      "validation_pnl": -6.924524834625275
+    },
+    "existing_gru": {
+      "selected": {
+        "epochs": 6,
+        "learning_rate": 0.002,
+        "mae_bps": 26.215445925905016
+      },
+      "candidates": [
+        {
+          "epochs": 6,
+          "learning_rate": 0.002,
+          "mae_bps": 26.215445925905016
+        },
+        {
+          "epochs": 12,
+          "learning_rate": 0.001,
+          "mae_bps": 26.21668917308294
+        }
+      ],
+      "threshold_bps": -45.80531373239645,
+      "validation_trades": 11,
+      "validation_pnl": -2.3190210564866995
+    },
+    "stacked_gru": {
+      "selected": {
+        "optimizer": "AdamW",
+        "learning_rate": 0.001,
+        "epochs": [
+          17,
+          17,
+          17
+        ],
+        "mae_bps": 24.79525168617704
+      },
+      "candidates": [
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.001,
+          "epochs": [
+            17,
+            17,
+            17
+          ],
+          "mae_bps": 24.79525168617704
+        },
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.0003,
+          "epochs": [
+            18,
+            18,
+            18
+          ],
+          "mae_bps": 25.856481697429555
+        },
+        {
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "epochs": [
+            18,
+            18,
+            17
+          ],
+          "mae_bps": 25.00788605845608
+        }
+      ],
+      "threshold_bps": -43.66519454480453,
+      "validation_trades": 20,
+      "validation_pnl": -6.313916316387047
+    },
+    "cnn_gru": {
+      "selected": {
+        "optimizer": "AdamW",
+        "learning_rate": 0.001,
+        "epochs": [
+          17,
+          18,
+          17
+        ],
+        "mae_bps": 25.681296198094508
+      },
+      "candidates": [
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.001,
+          "epochs": [
+            17,
+            18,
+            17
+          ],
+          "mae_bps": 25.681296198094508
+        },
+        {
+          "optimizer": "AdamW",
+          "learning_rate": 0.0003,
+          "epochs": [
+            18,
+            18,
+            18
+          ],
+          "mae_bps": 26.553686286719888
+        },
+        {
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "epochs": [
+            18,
+            18,
+            13
+          ],
+          "mae_bps": 25.745775868760298
+        }
+      ],
+      "threshold_bps": -42.278519369616426,
+      "validation_trades": 13,
+      "validation_pnl": -3.6985101113801693
+    },
+    "boosted_tree": {
+      "selected": {
+        "complexity": 15,
+        "mae_bps": 23.93619015510466
+      },
+      "candidates": [
+        {
+          "complexity": 7,
+          "mae_bps": 24.010539128133654
+        },
+        {
+          "complexity": 15,
+          "mae_bps": 23.93619015510466
+        }
+      ],
+      "threshold_bps": -39.70586188391782,
+      "validation_trades": 22,
+      "validation_pnl": -5.417021918292205
+    }
+  },
+  "n_train": 2915,
+  "n_validation": 155,
+  "numpy": "2.4.6",
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "frozen_at": "2026-12-07T11:57:10.335352+00:00",
+  "artifacts": {
+    "ridge.joblib": "9a0881595146c8763ebbd69e783911a6a589da8b2d4797586b77f25397b108b2",
+    "existing_gru.json": "05beba71358993a1d54d7bc46e55c67155e51f704babc989a23f94c6b89d78b1",
+    "stacked_gru.npz": "6ecfd40926c691d8d130533db7b128bd897f2571721699f267db359146aeb3ff",
+    "cnn_gru.npz": "2e054b8656d1ba6713ba48e5544dfa2a3b02f936e649d4285bdbd9ab34a0a8b8",
+    "boosted_tree.joblib": "b37e7ac43692e864a7954502e1c73510e96dd65d66f1d8b2ee6c24ba4d1a151f",
+    "train.npz": "764f7fa23410391547aeb9d3c4d836930a8ee13a21e28275836450f510b6d023",
+    "validation.npz": "c583a41bd1e04bd3c571ea79168369291e3d5fb56dd290505eaf803b86e349b5"
+  },
+  "sources": {
+    "protocol.md": "3ca5ae41965d536dd1af41e3057ff754e6118ac2cf8521eae1347ea9f1fb7412",
+    "forecasts.py": "3314e9ef23f26a0c80dbccb23193f91026a54a5634c41382b0a8a96b9505a1d4",
+    "market_tape.py": "a3c08dbab9f31ee32c1635ec390693146aa45063e852958df273e7e7ced85431",
+    "replay.py": "f28c9bbe9e9b2db1b7e1132afe75f55ead8b8dcd29d2db3c1d16bb73a2a24481",
+    "receipts.py": "86b8a75b6c32a06e83cfb3a9d175f7696e729ea89c38782f6ca6b973ce3fd5e1",
+    "sequence_models.py": "0ff3dc5495ccb077d29f338c7dd2175fbb09fda2f32d1f62d70fb6e80432fb5f"
+  }
+}

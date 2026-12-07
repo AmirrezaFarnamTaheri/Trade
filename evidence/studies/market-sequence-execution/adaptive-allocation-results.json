@@ -1,0 +1,1729 @@
+{
+  "evidence": "BINANCE_HISTORICAL_BAR_REPLAY",
+  "frozen_sha256": "29c3df24a4a16a78c8f0625c6a5d6fcc690e1c39a1b2aab3f2bf8511d33b6e1e",
+  "source_manifests": {
+    "bars-development": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002",
+    "bars-test": "faaee18535266d975e6e3b3b681098b66cfa01e7f7f6715aeafd76ea9bb1da03",
+    "bars-extension": "1065479460970844817d03c0c9b2f93350f1dbe2c2aef67d95d3e9953ab09a9f",
+    "bars-transfer": "af6594b93c2b2cdf060511e14abd85e3e504b02c2b4e1ed6a2b728db7bebd443",
+    "bars-adaptive-assets": "f872cb089bcc68e1df6f57ccf849caf4199b5468fb4e5d5ca1f2f16142bc565f"
+  },
+  "results": {
+    "weekly": {
+      "reference": {
+        "assets": [
+          "BTCUSDT",
+          "ETHUSDT",
+          "XRPUSDT"
+        ],
+        "slots_per_asset": 148,
+        "cost_cases": {
+          "30bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": 61.04337015181307,
+              "drawdown_pct": 62.16858342462861,
+              "pnl_usdt": 183.1301104554392,
+              "validation_objective": 29.959078439498768,
+              "trades": 6,
+              "turnover_over_average_equity": 1.3934600910467965,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 135.06487463416602,
+                "2025": -9.613530308938367,
+                "2026": -24.203057338555624
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": 66.88135372372759,
+              "drawdown_pct": 32.43232341404423,
+              "pnl_usdt": 200.64406117118278,
+              "validation_objective": 50.665192016705475,
+              "trades": 169,
+              "turnover_over_average_equity": 20.81305502557893,
+              "mean_exposure_pct": 51.908936859689625,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 94.68588262081792,
+                "2025": 3.9313326635284973,
+                "2026": -17.5241390853871
+              }
+            },
+            "equal_blend": {
+              "return_pct": 52.01620490904819,
+              "drawdown_pct": 19.69193930642714,
+              "pnl_usdt": 156.04861472714458,
+              "validation_objective": 42.17023525583462,
+              "trades": 81,
+              "turnover_over_average_equity": 7.179274684852109,
+              "mean_exposure_pct": 36.27163974589294,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 51.26772808593163,
+                "2025": 7.909203558634337,
+                "2026": -6.870962439430217
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": 52.21269376139466,
+              "drawdown_pct": 20.040046860550977,
+              "pnl_usdt": 156.63808128418395,
+              "validation_objective": 42.192670331119174,
+              "trades": 82,
+              "turnover_over_average_equity": 7.385870744087501,
+              "mean_exposure_pct": 37.73600984226857,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 51.454981801422676,
+                "2025": 8.362083765097017,
+                "2026": -7.255116295019137
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 241,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "60bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": 60.56096316942416,
+              "drawdown_pct": 62.16858342462861,
+              "pnl_usdt": 181.68288950827252,
+              "validation_objective": 29.47667145710986,
+              "trades": 6,
+              "turnover_over_average_equity": 1.3942717989470073,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 134.7129811092645,
+                "2025": -9.613530308938234,
+                "2026": -24.31680962869288
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": 61.38509229487734,
+              "drawdown_pct": 33.24425836574044,
+              "pnl_usdt": 184.15527688463203,
+              "validation_objective": 44.762963112007114,
+              "trades": 169,
+              "turnover_over_average_equity": 20.83286672391263,
+              "mean_exposure_pct": 51.90893685968964,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 91.89832656029802,
+                "2025": 2.8937882299491013,
+                "2026": -18.265940329984463
+              }
+            },
+            "equal_blend": {
+              "return_pct": 50.27614878693427,
+              "drawdown_pct": 19.896458739977586,
+              "pnl_usdt": 150.8284463608028,
+              "validation_objective": 40.32791941694548,
+              "trades": 81,
+              "turnover_over_average_equity": 7.185518506955919,
+              "mean_exposure_pct": 36.27163974589294,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 50.45010960425795,
+                "2025": 7.581984731488278,
+                "2026": -7.15511213488893
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": 50.464145513975176,
+              "drawdown_pct": 20.240917349763667,
+              "pnl_usdt": 151.39243654192552,
+              "validation_objective": 40.343686839093344,
+              "trades": 82,
+              "turnover_over_average_equity": 7.390812033651968,
+              "mean_exposure_pct": 37.687072831740224,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 50.56177694626507,
+                "2025": 8.064647338231246,
+                "2026": -7.52280445520258
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 241,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "100bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": 59.91999612310275,
+              "drawdown_pct": 62.16858342462861,
+              "pnl_usdt": 179.75998836930825,
+              "validation_objective": 28.835704410788445,
+              "trades": 6,
+              "turnover_over_average_equity": 1.3953540981407404,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 134.2454253700031,
+                "2025": -9.613530308938401,
+                "2026": -24.468479348875828
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": 54.342305440194316,
+              "drawdown_pct": 34.311207371351806,
+              "pnl_usdt": 163.02691632058293,
+              "validation_objective": 37.18670175451841,
+              "trades": 169,
+              "turnover_over_average_equity": 20.859982658598913,
+              "mean_exposure_pct": 51.90893685968964,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 88.24492713552299,
+                "2025": 1.527063701505016,
+                "2026": -19.243056091304535
+              }
+            },
+            "equal_blend": {
+              "return_pct": 47.987931791456816,
+              "drawdown_pct": 20.168361746220132,
+              "pnl_usdt": 143.96379537437048,
+              "validation_objective": 37.90375091834675,
+              "trades": 81,
+              "turnover_over_average_equity": 7.193888538392216,
+              "mean_exposure_pct": 36.271639745892934,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 49.367152081784084,
+                "2025": 7.147640464187011,
+                "2026": -7.532612321555221
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": 48.04009708954349,
+              "drawdown_pct": 20.50680914987967,
+              "pnl_usdt": 144.12029126863047,
+              "validation_objective": 37.78669251460365,
+              "trades": 82,
+              "turnover_over_average_equity": 7.397948145334318,
+              "mean_exposure_pct": 37.661354342208384,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 49.38000812434231,
+                "2025": 7.581790352199547,
+                "2026": -7.881233266879395
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 241,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          }
+        }
+      },
+      "prior_transfer": {
+        "assets": [
+          "SOLUSDT",
+          "LINKUSDT"
+        ],
+        "slots_per_asset": 148,
+        "cost_cases": {
+          "30bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -14.688303001595859,
+              "drawdown_pct": 71.55108692903049,
+              "pnl_usdt": -29.37660600319171,
+              "validation_objective": -50.46384646611111,
+              "trades": 4,
+              "turnover_over_average_equity": 1.576311602972514,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 62.02252671257775,
+                "2025": -36.729925212674075,
+                "2026": -16.778635451763947
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -5.529103097541855,
+              "drawdown_pct": 47.678145624733915,
+              "pnl_usdt": -11.058206195083699,
+              "validation_objective": -29.368175909908814,
+              "trades": 104,
+              "turnover_over_average_equity": 18.155489748533856,
+              "mean_exposure_pct": 49.9978699663615,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 26.330255296299953,
+                "2025": -17.431311723590415,
+                "2026": -9.431895287853076
+              }
+            },
+            "equal_blend": {
+              "return_pct": -2.030820171036485,
+              "drawdown_pct": 36.244925968765784,
+              "pnl_usdt": -4.0616403420729625,
+              "validation_objective": -20.153283155419377,
+              "trades": 57,
+              "turnover_over_average_equity": 7.239787190640548,
+              "mean_exposure_pct": 31.261351250185854,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 16.996300915063966,
+                "2025": -19.697022191870715,
+                "2026": 4.276318833581194
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -3.70860441748857,
+              "drawdown_pct": 36.6964511120914,
+              "pnl_usdt": -7.417208834977146,
+              "validation_objective": -22.05682997353427,
+              "trades": 55,
+              "turnover_over_average_equity": 7.049241597835736,
+              "mean_exposure_pct": 31.77754792422009,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 16.954488607886,
+                "2025": -18.574881983375146,
+                "2026": 1.1142093108625017
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 138,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "60bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -14.94385502011536,
+              "drawdown_pct": 71.55108692903049,
+              "pnl_usdt": -29.88771004023073,
+              "validation_objective": -50.7193984846306,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5775976258318,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 61.77997801989412,
+                "2025": -36.729925212674054,
+                "2026": -16.90352994583344
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -8.277515556584515,
+              "drawdown_pct": 48.4722343624035,
+              "pnl_usdt": -16.555031113169036,
+              "validation_objective": -32.51363273778627,
+              "trades": 104,
+              "turnover_over_average_equity": 18.175459387951328,
+              "mean_exposure_pct": 50.00204739600647,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 24.920712837469196,
+                "2025": -18.09722297924773,
+                "2026": -10.351561661138387
+              }
+            },
+            "equal_blend": {
+              "return_pct": -3.098538124607042,
+              "drawdown_pct": 36.58272779830194,
+              "pnl_usdt": -6.197076249214092,
+              "validation_objective": -21.38990202375801,
+              "trades": 57,
+              "turnover_over_average_equity": 7.2462623113508835,
+              "mean_exposure_pct": 31.261351250185854,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 16.47599376010578,
+                "2025": -19.975124573537563,
+                "2026": 3.9606288164576675
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -4.7267909644274075,
+              "drawdown_pct": 36.978003214416475,
+              "pnl_usdt": -9.453581928854817,
+              "validation_objective": -23.215792571635646,
+              "trades": 55,
+              "turnover_over_average_equity": 7.049339130212026,
+              "mean_exposure_pct": 31.756848878231114,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 16.449687290786507,
+                "2025": -18.848211125691495,
+                "2026": 0.8171391041482456
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 138,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "100bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -15.283403220020686,
+              "drawdown_pct": 71.55108692903049,
+              "pnl_usdt": -30.566806440041375,
+              "validation_objective": -51.05894668453593,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5793123523991008,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 61.457707147344465,
+                "2025": -36.72992521267406,
+                "2026": -17.070055937925886
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -11.82264982089758,
+              "drawdown_pct": 49.51500661929783,
+              "pnl_usdt": -23.645299641795162,
+              "validation_objective": -36.58015313054649,
+              "trades": 104,
+              "turnover_over_average_equity": 18.202361599888352,
+              "mean_exposure_pct": 50.00785630767174,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 23.06689618552489,
+                "2025": -18.97625004166985,
+                "2026": -11.569219803443854
+              }
+            },
+            "equal_blend": {
+              "return_pct": -4.50350548011198,
+              "drawdown_pct": 37.03395977327541,
+              "pnl_usdt": -9.007010960223965,
+              "validation_objective": -23.020485366749686,
+              "trades": 57,
+              "turnover_over_average_equity": 7.254934481020065,
+              "mean_exposure_pct": 31.261351250185854,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 15.786092341621005,
+                "2025": -20.344302506382917,
+                "2026": 3.54143694317941
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -6.064789168540418,
+              "drawdown_pct": 37.35044841032982,
+              "pnl_usdt": -12.12957833708083,
+              "validation_objective": -24.740013373705327,
+              "trades": 55,
+              "turnover_over_average_equity": 7.049463679745311,
+              "mean_exposure_pct": 31.729200710607365,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 15.781540302296637,
+                "2025": -19.210191982372727,
+                "2026": 0.4228437428037468
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 138,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          }
+        }
+      },
+      "new_transfer": {
+        "assets": [
+          "ADAUSDT",
+          "LTCUSDT"
+        ],
+        "slots_per_asset": 148,
+        "cost_cases": {
+          "30bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -45.78806651368238,
+              "drawdown_pct": 78.51152388643847,
+              "pnl_usdt": -91.57613302736476,
+              "validation_objective": -85.04382845690162,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5921698940445683,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 38.98248166314582,
+                "2025": -39.22752830767337,
+                "2026": -35.81582923511238
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -12.469439115771252,
+              "drawdown_pct": 48.775830624599095,
+              "pnl_usdt": -24.938878231542503,
+              "validation_objective": -36.8573544280708,
+              "trades": 117,
+              "turnover_over_average_equity": 20.960484267027272,
+              "mean_exposure_pct": 42.664782889738326,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 24.75681910286438,
+                "2025": -22.37558898315418,
+                "2026": -9.614846416182498
+              }
+            },
+            "equal_blend": {
+              "return_pct": -9.168755354945546,
+              "drawdown_pct": 40.59939712920776,
+              "pnl_usdt": -18.33751070989109,
+              "validation_objective": -29.468453919549425,
+              "trades": 58,
+              "turnover_over_average_equity": 7.95550956561103,
+              "mean_exposure_pct": 28.210425867853985,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 18.37618152248337,
+                "2025": -18.792140488441166,
+                "2026": -5.512822706527254
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -8.132735623230014,
+              "drawdown_pct": 38.906478793883046,
+              "pnl_usdt": -16.265471246460038,
+              "validation_objective": -27.58597502017154,
+              "trades": 55,
+              "turnover_over_average_equity": 7.463884859455241,
+              "mean_exposure_pct": 28.36325430245912,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 16.53431707688473,
+                "2025": -16.739895957969033,
+                "2026": -5.3174383150086495
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 114,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "60bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -45.95045888797229,
+              "drawdown_pct": 78.51152388643847,
+              "pnl_usdt": -91.90091777594458,
+              "validation_objective": -85.20622083119153,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5937260274876266,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 38.77442405586569,
+                "2025": -39.227528307673396,
+                "2026": -35.91215365346889
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -15.381639412033277,
+              "drawdown_pct": 49.91394831247155,
+              "pnl_usdt": -30.76327882406656,
+              "validation_objective": -40.338613568269054,
+              "trades": 117,
+              "turnover_over_average_equity": 21.011685813149356,
+              "mean_exposure_pct": 42.662148911981994,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 23.284319512280604,
+                "2025": -23.223716120465877,
+                "2026": -10.601614222765699
+              }
+            },
+            "equal_blend": {
+              "return_pct": -10.2284343940919,
+              "drawdown_pct": 40.97607665317644,
+              "pnl_usdt": -20.45686878818381,
+              "validation_objective": -30.716472720680123,
+              "trades": 58,
+              "turnover_over_average_equity": 7.966618600483766,
+              "mean_exposure_pct": 28.21225059352996,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 17.846778947201656,
+                "2025": -19.160856079554257,
+                "2026": -5.767789933855616
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -9.119597127240485,
+              "drawdown_pct": 39.23384993292712,
+              "pnl_usdt": -18.239194254480964,
+              "validation_objective": -28.736522093704046,
+              "trades": 55,
+              "turnover_over_average_equity": 7.468214756866464,
+              "mean_exposure_pct": 28.346146061122298,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 16.025360354355,
+                "2025": -17.04582283428826,
+                "2026": -5.576725374370872
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 114,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "100bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -46.16622724185947,
+              "drawdown_pct": 78.51152388643848,
+              "pnl_usdt": -92.33245448371895,
+              "validation_objective": -85.4219891850787,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5958008995416226,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 38.497980980057164,
+                "2025": -39.227528307673396,
+                "2026": -36.04058621127753
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -19.12381351279897,
+              "drawdown_pct": 51.39624742280371,
+              "pnl_usdt": -38.24762702559795,
+              "validation_objective": -44.82193722420082,
+              "trades": 117,
+              "turnover_over_average_equity": 21.07384565583182,
+              "mean_exposure_pct": 42.6651058307342,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 21.343737561969277,
+                "2025": -24.3409319161519,
+                "2026": -11.906815506813295
+              }
+            },
+            "equal_blend": {
+              "return_pct": -11.621674860013032,
+              "drawdown_pct": 41.475039121802894,
+              "pnl_usdt": -23.24334972002606,
+              "validation_objective": -32.35919442091448,
+              "trades": 58,
+              "turnover_over_average_equity": 7.981488804430569,
+              "mean_exposure_pct": 28.21471593957787,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 17.144827526365503,
+                "2025": -19.649892214037234,
+                "2026": -6.106357794088835
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -10.416548367986135,
+              "drawdown_pct": 39.66713398585887,
+              "pnl_usdt": -20.833096735972276,
+              "validation_objective": -30.25011536091557,
+              "trades": 55,
+              "turnover_over_average_equity": 7.4740112350132275,
+              "mean_exposure_pct": 28.323287493942175,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 15.351201437094852,
+                "2025": -17.450935849210513,
+                "2026": -5.920821742752224
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 114,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "hourly": {
+      "reference": {
+        "assets": [
+          "BTCUSDT",
+          "ETHUSDT",
+          "XRPUSDT"
+        ],
+        "slots_per_asset": 24816,
+        "cost_cases": {
+          "30bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": 61.043370151812915,
+              "drawdown_pct": 64.52291381587392,
+              "pnl_usdt": 183.13011045543874,
+              "validation_objective": 28.781913243875955,
+              "trades": 6,
+              "turnover_over_average_equity": 1.3908063676939861,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 133.81076025722516,
+                "2025": -9.561359396140134,
+                "2026": -23.840456781470465
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": 66.88135372372753,
+              "drawdown_pct": 36.38852775328333,
+              "pnl_usdt": 200.64406117118256,
+              "validation_objective": 48.687089847085865,
+              "trades": 169,
+              "turnover_over_average_equity": 20.7802906968055,
+              "mean_exposure_pct": 51.90880375500567,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 93.88687686151984,
+                "2025": 4.4235715449203905,
+                "2026": -17.574639379646417
+              }
+            },
+            "equal_blend": {
+              "return_pct": 51.00022766176622,
+              "drawdown_pct": 24.549721943446446,
+              "pnl_usdt": 153.00068298529862,
+              "validation_objective": 38.725366690042996,
+              "trades": 96,
+              "turnover_over_average_equity": 7.731938178091122,
+              "mean_exposure_pct": 37.19724096729636,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 46.742061779588575,
+                "2025": 10.614866734384453,
+                "2026": -6.9728995173917285
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": 47.34985847114157,
+              "drawdown_pct": 24.020984601208895,
+              "pnl_usdt": 142.0495754134247,
+              "validation_objective": 35.339366170537126,
+              "trades": 89,
+              "turnover_over_average_equity": 7.437021609869424,
+              "mean_exposure_pct": 36.91973836241428,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 46.21258559639052,
+                "2025": 8.049576245648637,
+                "2026": -6.7300169363840645
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "60bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": 60.56096316942381,
+              "drawdown_pct": 64.52291381587389,
+              "pnl_usdt": 181.68288950827144,
+              "validation_objective": 28.29950626148686,
+              "trades": 6,
+              "turnover_over_average_equity": 1.391604482292768,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 133.46074414905559,
+                "2025": -9.561359396141345,
+                "2026": -23.954753244530437
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": 61.38509229487765,
+              "drawdown_pct": 37.11638953316222,
+              "pnl_usdt": 184.15527688463294,
+              "validation_objective": 42.82689752829654,
+              "trades": 169,
+              "turnover_over_average_equity": 20.798835095924908,
+              "mean_exposure_pct": 51.90880375500567,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 91.11169591789967,
+                "2025": 3.3806465675644937,
+                "2026": -18.316017333560886
+              }
+            },
+            "equal_blend": {
+              "return_pct": 49.10817785493906,
+              "drawdown_pct": 24.677996798474446,
+              "pnl_usdt": 147.32453356481722,
+              "validation_objective": 36.76917945570183,
+              "trades": 96,
+              "turnover_over_average_equity": 7.740054206356196,
+              "mean_exposure_pct": 37.197240967296366,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 45.829750967827465,
+                "2025": 10.2451883803107,
+                "2026": -7.253893908708897
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": 45.58443756340789,
+              "drawdown_pct": 24.14647137880136,
+              "pnl_usdt": 136.75331269022365,
+              "validation_objective": 33.51120187400721,
+              "trades": 89,
+              "turnover_over_average_equity": 7.4444521631647955,
+              "mean_exposure_pct": 36.91962215228932,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 45.34876198004931,
+                "2025": 7.717207301529672,
+                "2026": -7.0137934370191
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "100bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": 59.91999612310315,
+              "drawdown_pct": 64.52291381587384,
+              "pnl_usdt": 179.75998836930944,
+              "validation_objective": 27.65853921516623,
+              "trades": 6,
+              "turnover_over_average_equity": 1.392668635219863,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 132.99568290572932,
+                "2025": -9.561359396140045,
+                "2026": -24.10714852860908
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": 54.34230544019454,
+              "drawdown_pct": 38.073159946774005,
+              "pnl_usdt": 163.0269163205836,
+              "validation_objective": 35.30572546680753,
+              "trades": 169,
+              "turnover_over_average_equity": 20.82426885649568,
+              "mean_exposure_pct": 51.90880375500567,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 87.47449511715959,
+                "2025": 2.0068406335140843,
+                "2026": -19.29257454468174
+              }
+            },
+            "equal_blend": {
+              "return_pct": 46.62356813250261,
+              "drawdown_pct": 24.848660610547935,
+              "pnl_usdt": 139.87070439750784,
+              "validation_objective": 34.19923782722864,
+              "trades": 96,
+              "turnover_over_average_equity": 7.750931329795047,
+              "mean_exposure_pct": 37.19724096729636,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 44.62258771140346,
+                "2025": 9.75482571190014,
+                "2026": -7.627216296014394
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": 43.26442531626784,
+              "drawdown_pct": 24.3134670623286,
+              "pnl_usdt": 129.7932759488035,
+              "validation_objective": 31.10769178510354,
+              "trades": 89,
+              "turnover_over_average_equity": 7.454413781756626,
+              "mean_exposure_pct": 36.919467581482714,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 44.20536136923943,
+                "2025": 7.276046511910406,
+                "2026": -7.390786708173913
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          }
+        }
+      },
+      "prior_transfer": {
+        "assets": [
+          "SOLUSDT",
+          "LINKUSDT"
+        ],
+        "slots_per_asset": 24816,
+        "cost_cases": {
+          "30bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -14.688303001595582,
+              "drawdown_pct": 76.0352145464776,
+              "pnl_usdt": -29.37660600319117,
+              "validation_objective": -52.70591027483438,
+              "trades": 4,
+              "turnover_over_average_equity": 1.579030162173639,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 59.23824680838927,
+                "2025": -36.20522400477735,
+                "2026": -16.019960091952857
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -2.543504353796777,
+              "drawdown_pct": 49.422887701692275,
+              "pnl_usdt": -5.087008707593554,
+              "validation_objective": -27.254948204642915,
+              "trades": 104,
+              "turnover_over_average_equity": 18.208690474370414,
+              "mean_exposure_pct": 49.75552829473373,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 27.47683531638163,
+                "2025": -15.933554552275787,
+                "2026": -9.059605699792183
+              }
+            },
+            "equal_blend": {
+              "return_pct": -1.8146487477331164,
+              "drawdown_pct": 37.3340640614561,
+              "pnl_usdt": -3.6292974954662327,
+              "validation_objective": -20.481680778461165,
+              "trades": 69,
+              "turnover_over_average_equity": 8.254817641381486,
+              "mean_exposure_pct": 31.05245342185406,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 13.530277781450572,
+                "2025": -17.0303050815244,
+                "2026": 4.235464116882048
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -3.395194608564567,
+              "drawdown_pct": 38.275246457950786,
+              "pnl_usdt": -6.790389217129132,
+              "validation_objective": -22.53281783753996,
+              "trades": 69,
+              "turnover_over_average_equity": 8.280501263874246,
+              "mean_exposure_pct": 31.021069009796264,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 13.640432824344595,
+                "2025": -18.59846182327185,
+                "2026": 4.431914392575731
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "60bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -14.94385502011485,
+              "drawdown_pct": 76.03521454647746,
+              "pnl_usdt": -29.887710040229706,
+              "validation_objective": -52.96146229335358,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5803068514953629,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 58.99986619939597,
+                "2025": -36.20522400477686,
+                "2026": -16.145993168352458
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -5.413202575133791,
+              "drawdown_pct": 50.17302458233972,
+              "pnl_usdt": -10.82640515026759,
+              "validation_objective": -30.499714866303652,
+              "trades": 104,
+              "turnover_over_average_equity": 18.22811671743009,
+              "mean_exposure_pct": 49.7604237237924,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 26.01907685942264,
+                "2025": -16.62009983318645,
+                "2026": -9.981275208614782
+              }
+            },
+            "equal_blend": {
+              "return_pct": -3.0404464396939,
+              "drawdown_pct": 37.64011143574493,
+              "pnl_usdt": -6.08089287938779,
+              "validation_objective": -21.860502157566366,
+              "trades": 69,
+              "turnover_over_average_equity": 8.263526903352952,
+              "mean_exposure_pct": 31.052927940319186,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 12.916597975259748,
+                "2025": -17.332840769922807,
+                "2026": 3.872314413620792
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -4.68949563913259,
+              "drawdown_pct": 38.57371225709615,
+              "pnl_usdt": -9.378991278265175,
+              "validation_objective": -23.976351767680665,
+              "trades": 69,
+              "turnover_over_average_equity": 8.290964527738662,
+              "mean_exposure_pct": 31.017881752346465,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 12.929319380419702,
+                "2025": -18.897091499572593,
+                "2026": 4.063308164317592
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "100bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -15.283403220019265,
+              "drawdown_pct": 76.03521454647739,
+              "pnl_usdt": -30.566806440038533,
+              "validation_objective": -53.30101049325796,
+              "trades": 4,
+              "turnover_over_average_equity": 1.582009104098813,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 58.68313339820202,
+                "2025": -36.2052240047768,
+                "2026": -16.314037270219185
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -9.113224262600806,
+              "drawdown_pct": 51.158345203152635,
+              "pnl_usdt": -18.22644852520162,
+              "validation_objective": -34.69239686417713,
+              "trades": 104,
+              "turnover_over_average_equity": 18.25429088446164,
+              "mean_exposure_pct": 49.76721504034758,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 24.102385830255102,
+                "2025": -17.526196499635738,
+                "2026": -11.201722306742868
+              }
+            },
+            "equal_blend": {
+              "return_pct": -4.650727264330213,
+              "drawdown_pct": 38.04562593074093,
+              "pnl_usdt": -9.301454528660429,
+              "validation_objective": -23.673540229700677,
+              "trades": 69,
+              "turnover_over_average_equity": 8.275191710669858,
+              "mean_exposure_pct": 31.05356708375377,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 12.103690831702307,
+                "2025": -17.734327122599968,
+                "2026": 3.390067606129943
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -6.277784513537554,
+              "drawdown_pct": 38.976846013366405,
+              "pnl_usdt": -12.555569027075109,
+              "validation_objective": -25.766207520220757,
+              "trades": 69,
+              "turnover_over_average_equity": 8.30270234087753,
+              "mean_exposure_pct": 31.018480244021614,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 12.115686306026197,
+                "2025": -19.295583848938147,
+                "2026": 3.5807059277598086
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          }
+        }
+      },
+      "new_transfer": {
+        "assets": [
+          "ADAUSDT",
+          "LTCUSDT"
+        ],
+        "slots_per_asset": 24816,
+        "cost_cases": {
+          "30bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -45.788066513682054,
+              "drawdown_pct": 80.73913806369853,
+              "pnl_usdt": -91.57613302736411,
+              "validation_objective": -86.15763554553132,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5962122206304794,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 41.25604052592229,
+                "2025": -43.105231630063265,
+                "2026": -32.544784426487375
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -16.089232898882923,
+              "drawdown_pct": 53.997611372620824,
+              "pnl_usdt": -32.17846579776585,
+              "validation_objective": -43.08803858519333,
+              "trades": 123,
+              "turnover_over_average_equity": 21.992688194071555,
+              "mean_exposure_pct": 42.34422443669291,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 25.08012945053619,
+                "2025": -23.508607924325208,
+                "2026": -12.296524358777095
+              }
+            },
+            "equal_blend": {
+              "return_pct": -5.4985225427041655,
+              "drawdown_pct": 41.846173534593454,
+              "pnl_usdt": -10.997045085408331,
+              "validation_objective": -26.421609310000893,
+              "trades": 69,
+              "turnover_over_average_equity": 8.627791334541785,
+              "mean_exposure_pct": 28.71546568773395,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 23.662654996917066,
+                "2025": -20.913887568273303,
+                "2026": -3.372708966695459
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -6.849144703139698,
+              "drawdown_pct": 42.64655433824578,
+              "pnl_usdt": -13.6982894062794,
+              "validation_objective": -28.17242187226259,
+              "trades": 67,
+              "turnover_over_average_equity": 8.600603529917496,
+              "mean_exposure_pct": 28.369591964876612,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 23.727404213570424,
+                "2025": -21.49510103971013,
+                "2026": -4.098768014529419
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "60bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -45.9504588879723,
+              "drawdown_pct": 80.7391380636987,
+              "pnl_usdt": -91.90091777594459,
+              "validation_objective": -86.32002791982165,
+              "trades": 4,
+              "turnover_over_average_equity": 1.597763295540507,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 41.04457938740986,
+                "2025": -43.10523163006364,
+                "2026": -32.646017866567625
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -18.70518304671035,
+              "drawdown_pct": 54.81763301671949,
+              "pnl_usdt": -37.41036609342069,
+              "validation_objective": -46.113999555070095,
+              "trades": 123,
+              "turnover_over_average_equity": 22.021514395409366,
+              "mean_exposure_pct": 42.38255962719537,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 23.666336033794376,
+                "2025": -24.326310108929295,
+                "2026": -13.130673821081928
+              }
+            },
+            "equal_blend": {
+              "return_pct": -6.70789367414949,
+              "drawdown_pct": 42.22539929497145,
+              "pnl_usdt": -13.415787348298977,
+              "validation_objective": -27.820593321635215,
+              "trades": 69,
+              "turnover_over_average_equity": 8.640443265580474,
+              "mean_exposure_pct": 28.71546568773395,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 23.020035875205448,
+                "2025": -21.273817899735892,
+                "2026": -3.6725954473141975
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -8.038818556678928,
+              "drawdown_pct": 43.01961635756517,
+              "pnl_usdt": -16.077637113357866,
+              "validation_objective": -29.54862673546151,
+              "trades": 67,
+              "turnover_over_average_equity": 8.612766817075169,
+              "mean_exposure_pct": 28.369725486006576,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 23.100580369992873,
+                "2025": -21.85977196322956,
+                "2026": -4.397385939254317
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          },
+          "100bp": {
+            "cash": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            },
+            "buy_hold": {
+              "return_pct": -46.166227241859595,
+              "drawdown_pct": 80.73913806369859,
+              "pnl_usdt": -92.33245448371918,
+              "validation_objective": -86.53579627370888,
+              "trades": 4,
+              "turnover_over_average_equity": 1.5998313955842147,
+              "mean_exposure_pct": 100.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 40.76361408982485,
+                "2025": -43.1052316300629,
+                "2026": -32.78099578667491
+              }
+            },
+            "weekly_consensus": {
+              "return_pct": -22.16724589418837,
+              "drawdown_pct": 55.90223515756758,
+              "pnl_usdt": -44.33449178837674,
+              "validation_objective": -50.11836347297216,
+              "trades": 122,
+              "turnover_over_average_equity": 21.96407434070659,
+              "mean_exposure_pct": 42.469002655751204,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 21.676627071914247,
+                "2025": -25.41986510858838,
+                "2026": -14.230659384030842
+              }
+            },
+            "equal_blend": {
+              "return_pct": -8.296245616833996,
+              "drawdown_pct": 42.727175806968546,
+              "pnl_usdt": -16.592491233668,
+              "validation_objective": -29.65983352031827,
+              "trades": 69,
+              "turnover_over_average_equity": 8.657382939395639,
+              "mean_exposure_pct": 28.71546568773395,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 22.168581878114544,
+                "2025": -21.751227071878752,
+                "2026": -4.0709711761234395
+              }
+            },
+            "adaptive_blend": {
+              "return_pct": -9.600815236804294,
+              "drawdown_pct": 43.513386025128234,
+              "pnl_usdt": -19.20163047360859,
+              "validation_objective": -31.35750824936841,
+              "trades": 67,
+              "turnover_over_average_equity": 8.62910095182068,
+              "mean_exposure_pct": 28.369946939741347,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 22.270272530493695,
+                "2025": -22.343463744368762,
+                "2026": -4.79371521792743
+              }
+            },
+            "offline_rl": {
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "pnl_usdt": 0.0,
+              "validation_objective": 0.0,
+              "trades": 0,
+              "turnover_over_average_equity": 0.0,
+              "mean_exposure_pct": 0.0,
+              "unsupported_decisions": 0,
+              "returns_by_year": {
+                "2024": 0.0,
+                "2025": 0.0,
+                "2026": 0.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

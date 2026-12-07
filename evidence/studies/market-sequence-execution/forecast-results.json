@@ -1,0 +1,699 @@
+{
+  "evidence": "PAPER_HISTORICAL_HOLDOUT",
+  "frozen_sha256": "4251814a3547d70947567eff846f0c9ba20711c58b291c8ff933a5374c5b907f",
+  "test_tape_sha256": "0942c9dee5244d140e2276c5f9963456dcf9ff96564744ca9e38943ea0008d2b",
+  "n_test": 163,
+  "cash_pnl_usdt": 0,
+  "models": {
+    "ridge": {
+      "mae_bps": 76.41499524174887,
+      "profit_auc": 0.6702741702741702,
+      "cases": {
+        "primary_80": {
+          "pnl_usdt": -7.299755318587945,
+          "cash_pnl_usdt": -73.50870987455157,
+          "signals": 16,
+          "skipped_held_inventory": 5,
+          "attempted": 11,
+          "entered": 11,
+          "closed": 10,
+          "entry_partial": 9,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 66.20895455596363,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 1.8732679098889602,
+          "spread_and_depth_usdt": 3.7616344252000253,
+          "entry_cost_usdt": 756.7972968749,
+          "max_slot_drawdown_usdt": 7.299755318587945,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -1.8867238200872443,
+            -3.053251188571906,
+            0.0,
+            -2.3597803099287944,
+            0.0
+          ]
+        },
+        "stress_80": {
+          "pnl_usdt": -7.282194064077199,
+          "cash_pnl_usdt": -40.3191935622572,
+          "signals": 16,
+          "skipped_held_inventory": 5,
+          "attempted": 11,
+          "entered": 11,
+          "closed": 10,
+          "entry_partial": 10,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 33.03699949818,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 2.2531443360094006,
+          "spread_and_depth_usdt": 3.2038846840500184,
+          "entry_cost_usdt": 582.9020106260999,
+          "max_slot_drawdown_usdt": 7.282194064077199,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -1.8937032298568077,
+            -3.541503731016199,
+            0.0,
+            -1.8469871032041922,
+            0.0
+          ]
+        },
+        "primary_40": {
+          "pnl_usdt": -3.616697807029407,
+          "cash_pnl_usdt": -43.40119824826972,
+          "signals": 16,
+          "skipped_held_inventory": 5,
+          "attempted": 11,
+          "entered": 11,
+          "closed": 10,
+          "entry_partial": 8,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 39.78450044124032,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 1.0521620511675,
+          "spread_and_depth_usdt": 1.7447569394500029,
+          "entry_cost_usdt": 426.1292140752,
+          "max_slot_drawdown_usdt": 3.616697807029407,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -1.0618877529888202,
+            -1.5021316522717427,
+            0.0,
+            -1.0526784017688442,
+            0.0
+          ]
+        },
+        "primary_160": {
+          "pnl_usdt": -12.70550509166424,
+          "cash_pnl_usdt": -78.91445964762787,
+          "signals": 16,
+          "skipped_held_inventory": 5,
+          "attempted": 11,
+          "entered": 11,
+          "closed": 10,
+          "entry_partial": 10,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 66.20895455596363,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 2.9306534909125497,
+          "spread_and_depth_usdt": 6.189964120600042,
+          "entry_cost_usdt": 1165.9241733728002,
+          "max_slot_drawdown_usdt": 12.70550509166424,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -3.4753094594666614,
+            -5.984157523659789,
+            0.0,
+            -3.246038108537789,
+            0.0
+          ]
+        }
+      },
+      "difference_vs_ridge_95_day_bootstrap_usdt": [
+        0.0,
+        0.0
+      ]
+    },
+    "existing_gru": {
+      "mae_bps": 78.01978831114758,
+      "profit_auc": 0.7070707070707071,
+      "cases": {
+        "primary_80": {
+          "pnl_usdt": -2.908568242741749,
+          "cash_pnl_usdt": -2.908568242741749,
+          "signals": 6,
+          "skipped_held_inventory": 0,
+          "attempted": 6,
+          "entered": 6,
+          "closed": 6,
+          "entry_partial": 6,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.86880057805515,
+          "spread_and_depth_usdt": 2.056685922299967,
+          "entry_cost_usdt": 335.3919570872,
+          "max_slot_drawdown_usdt": 2.908568242741749,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.6019241315600041,
+            0.0,
+            -2.0480222303817524,
+            -0.2586218807999927
+          ]
+        },
+        "stress_80": {
+          "pnl_usdt": -2.3283413265841766,
+          "cash_pnl_usdt": -2.3283413265841766,
+          "signals": 6,
+          "skipped_held_inventory": 0,
+          "attempted": 6,
+          "entered": 6,
+          "closed": 6,
+          "entry_partial": 6,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.7649206278514,
+          "spread_and_depth_usdt": 1.4128051262999826,
+          "entry_cost_usdt": 192.2040713836,
+          "max_slot_drawdown_usdt": 2.3283413265841766,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.3537824222000019,
+            0.0,
+            -1.8053368327841746,
+            -0.16922207160000013
+          ]
+        },
+        "primary_40": {
+          "pnl_usdt": -1.6149118130688418,
+          "cash_pnl_usdt": -1.6149118130688418,
+          "signals": 6,
+          "skipped_held_inventory": 0,
+          "attempted": 6,
+          "entered": 6,
+          "closed": 6,
+          "entry_partial": 5,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.55852577729689,
+          "spread_and_depth_usdt": 1.010205078100011,
+          "entry_cost_usdt": 215.4858654831,
+          "max_slot_drawdown_usdt": 1.6149118130688418,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.38089966327000013,
+            0.0,
+            -1.0483537786388464,
+            -0.18565837115999528
+          ]
+        },
+        "primary_160": {
+          "pnl_usdt": -2.9469351481329493,
+          "cash_pnl_usdt": -2.9469351481329493,
+          "signals": 6,
+          "skipped_held_inventory": 0,
+          "attempted": 6,
+          "entered": 6,
+          "closed": 6,
+          "entry_partial": 6,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.87546166913036,
+          "spread_and_depth_usdt": 2.103137094399959,
+          "entry_cost_usdt": 337.97144476719996,
+          "max_slot_drawdown_usdt": 2.9469351481329493,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.6019241315600041,
+            0.0,
+            -2.0863891357729525,
+            -0.2586218807999927
+          ]
+        }
+      },
+      "difference_vs_ridge_95_day_bootstrap_usdt": [
+        -0.20548568205294337,
+        9.24070499112295
+      ]
+    },
+    "stacked_gru": {
+      "mae_bps": 78.02103143074709,
+      "profit_auc": 0.7157287157287158,
+      "cases": {
+        "primary_80": {
+          "pnl_usdt": -2.051418512889965,
+          "cash_pnl_usdt": -2.051418512889965,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 5,
+          "entry_partial": 5,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.66178176649,
+          "spread_and_depth_usdt": 0.9500706499999625,
+          "entry_cost_usdt": 255.39227200000002,
+          "max_slot_drawdown_usdt": 2.051418512889965,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.6019241315600041,
+            0.0,
+            -1.1908725005299683,
+            -0.2586218807999927
+          ]
+        },
+        "stress_80": {
+          "pnl_usdt": -1.8230614079999832,
+          "cash_pnl_usdt": -1.8230614079999832,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 5,
+          "entry_partial": 5,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.6006093779999999,
+          "spread_and_depth_usdt": 0.8365368499999839,
+          "entry_cost_usdt": 150.91448499999998,
+          "max_slot_drawdown_usdt": 1.8230614079999832,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.3537824222000019,
+            0.0,
+            -1.3000569141999812,
+            -0.16922207160000013
+          ]
+        },
+        "primary_40": {
+          "pnl_usdt": -1.3436624708899867,
+          "cash_pnl_usdt": -1.3436624708899867,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 5,
+          "entry_partial": 4,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.45481221889999995,
+          "spread_and_depth_usdt": 0.6142134000000077,
+          "entry_cost_usdt": 175.4862677,
+          "max_slot_drawdown_usdt": 1.3436624708899867,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.38089966327000013,
+            0.0,
+            -0.7771044364599913,
+            -0.18565837115999528
+          ]
+        },
+        "primary_160": {
+          "pnl_usdt": -2.051418512889965,
+          "cash_pnl_usdt": -2.051418512889965,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 5,
+          "entry_partial": 5,
+          "unresolved": 0,
+          "unresolved_mark_usdt": 0.0,
+          "unresolved_stale_marks": 0,
+          "fees_usdt": 0.66178176649,
+          "spread_and_depth_usdt": 0.9500706499999625,
+          "entry_cost_usdt": 255.39227200000002,
+          "max_slot_drawdown_usdt": 2.051418512889965,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            0.0,
+            -0.6019241315600041,
+            0.0,
+            -1.1908725005299683,
+            -0.2586218807999927
+          ]
+        }
+      },
+      "difference_vs_ridge_95_day_bootstrap_usdt": [
+        0.6516640477988407,
+        9.845009563597118
+      ]
+    },
+    "cnn_gru": {
+      "mae_bps": 78.4620840811408,
+      "profit_auc": 0.6897546897546898,
+      "cases": {
+        "primary_80": {
+          "pnl_usdt": -1.4023872264453345,
+          "cash_pnl_usdt": -67.61134178240897,
+          "signals": 5,
+          "skipped_held_inventory": 2,
+          "attempted": 3,
+          "entered": 3,
+          "closed": 2,
+          "entry_partial": 3,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 66.20895455596363,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.45829175268513,
+          "spread_and_depth_usdt": 0.6394249798999923,
+          "entry_cost_usdt": 209.9790701355,
+          "max_slot_drawdown_usdt": 1.4023872264453345,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.41912695084896257,
+            -0.6019241315600041,
+            0.0,
+            -0.38133614403636784,
+            0.0
+          ]
+        },
+        "stress_80": {
+          "pnl_usdt": -1.1414696257816068,
+          "cash_pnl_usdt": -34.178469123961605,
+          "signals": 5,
+          "skipped_held_inventory": 2,
+          "attempted": 3,
+          "entered": 3,
+          "closed": 2,
+          "entry_partial": 3,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 33.03699949818,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.5118971216036001,
+          "spread_and_depth_usdt": 0.4127051259000041,
+          "entry_cost_usdt": 144.95251892100003,
+          "max_slot_drawdown_usdt": 1.1414696257816068,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.5507853017616071,
+            -0.3537824222000019,
+            0.0,
+            -0.23690190181999782,
+            0.0
+          ]
+        },
+        "primary_40": {
+          "pnl_usdt": -0.7956811819109078,
+          "cash_pnl_usdt": -40.580181623151226,
+          "signals": 5,
+          "skipped_held_inventory": 2,
+          "attempted": 3,
+          "entered": 3,
+          "closed": 2,
+          "entry_partial": 2,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 39.78450044124032,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.2593401306418,
+          "spread_and_depth_usdt": 0.35096284384999876,
+          "entry_cost_usdt": 119.9846148389,
+          "max_slot_drawdown_usdt": 0.7956811819109078,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.2097385598812238,
+            -0.38089966327000013,
+            0.0,
+            -0.2050429587596838,
+            0.0
+          ]
+        },
+        "primary_160": {
+          "pnl_usdt": -1.8218674957795216,
+          "cash_pnl_usdt": -68.03082205174314,
+          "signals": 5,
+          "skipped_held_inventory": 2,
+          "attempted": 3,
+          "entered": 3,
+          "closed": 2,
+          "entry_partial": 3,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 66.20895455596363,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.66588220063976,
+          "spread_and_depth_usdt": 0.8061552269500041,
+          "entry_cost_usdt": 289.97949530510004,
+          "max_slot_drawdown_usdt": 1.8218674957795216,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.8386072201831496,
+            -0.6019241315600041,
+            0.0,
+            -0.38133614403636784,
+            0.0
+          ]
+        }
+      },
+      "difference_vs_ridge_95_day_bootstrap_usdt": [
+        1.4675968692382817,
+        10.327139315046939
+      ]
+    },
+    "boosted_tree": {
+      "mae_bps": 79.46924029690453,
+      "profit_auc": 0.5930735930735931,
+      "cases": {
+        "primary_80": {
+          "pnl_usdt": -1.6049191923391941,
+          "cash_pnl_usdt": -26.663634264890746,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 4,
+          "entry_partial": 5,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 25.058715072551554,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.55578244659028,
+          "spread_and_depth_usdt": 1.5502203021999748,
+          "entry_cost_usdt": 226.9639319227,
+          "max_slot_drawdown_usdt": 1.6049191923391941,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.5284702075589642,
+            0.0,
+            0.0,
+            -1.0764489847802299,
+            0.0
+          ]
+        },
+        "stress_80": {
+          "pnl_usdt": -1.2709351755378027,
+          "cash_pnl_usdt": -13.670688965545807,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 4,
+          "entry_partial": 5,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 12.399753790008004,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.5916758462550001,
+          "spread_and_depth_usdt": 0.8888244021999885,
+          "entry_cost_usdt": 154.6130812046,
+          "max_slot_drawdown_usdt": 1.2709351755378027,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.6200562379616095,
+            0.0,
+            0.0,
+            -0.6508789375761932,
+            0.0
+          ]
+        },
+        "primary_40": {
+          "pnl_usdt": -0.8096304136985264,
+          "cash_pnl_usdt": -25.868345486250078,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 4,
+          "entry_partial": 4,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 25.058715072551554,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.34868319770869,
+          "spread_and_depth_usdt": 0.7562855219499909,
+          "entry_cost_usdt": 146.964280122,
+          "max_slot_drawdown_usdt": 0.8096304136985264,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.3190818165912255,
+            0.0,
+            0.0,
+            -0.4905485971073009,
+            0.0
+          ]
+        },
+        "primary_160": {
+          "pnl_usdt": -2.0627663670645813,
+          "cash_pnl_usdt": -27.121481439616133,
+          "signals": 5,
+          "skipped_held_inventory": 0,
+          "attempted": 5,
+          "entered": 5,
+          "closed": 4,
+          "entry_partial": 5,
+          "unresolved": 1,
+          "unresolved_mark_usdt": 25.058715072551554,
+          "unresolved_stale_marks": 1,
+          "fees_usdt": 0.77003398562012,
+          "spread_and_depth_usdt": 1.7634017213499789,
+          "entry_cost_usdt": 309.54384477229996,
+          "max_slot_drawdown_usdt": 2.0627663670645813,
+          "winning_trades": 0,
+          "day_blocks_unix": [
+            20790,
+            20791,
+            20792,
+            20793,
+            20794
+          ],
+          "pnl_by_day": [
+            -0.9479504768931513,
+            0.0,
+            0.0,
+            -1.11481589017143,
+            0.0
+          ]
+        }
+      },
+      "difference_vs_ridge_95_day_bootstrap_usdt": [
+        1.2833313251485645,
+        10.518007178243998
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "static_allocation_2023": {
+    "BTCUSDT": 0.663013698630137,
+    "ETHUSDT": 0.6082191780821918,
+    "XRPUSDT": 0.5616438356164384
+  },
+  "lookback_days": 30,
+  "frozen_at": "2026-12-07T16:17:21.097975+00:00",
+  "artifacts": {
+    "bars-development.json": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002"
+  },
+  "sources": {
+    "daily-control-protocol.md": "86b75136b6ac49d75b497b7e020ca76fff47d0ec63103abd298e9719fe9b35a2",
+    "daily_control.py": "f0f2e5acb467ca0f24b37ec61f3a5078c4d814f809c4f13f385eff5443f66569",
+    "long_window.py": "ef54aae4314ff3b99205f321ad50dcfcf66b88775125c2ef4251c3b4370ed9ee",
+    "binance_bars.py": "a4d2bfc38db250e08b88e9f483236ace1c2d3c37d8cae81e07f128e639e4191b"
+  }
+}

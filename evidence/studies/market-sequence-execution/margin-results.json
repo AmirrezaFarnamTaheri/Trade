@@ -1,0 +1,101 @@
+{
+  "catalogue_counts": {
+    "REPLAY": 404,
+    "PREVIEW": 67,
+    "MARKETS": 6,
+    "CREDIT_REPLAY": 3,
+    "CREDIT_PACKAGES": 1
+  },
+  "paired_heldout_previews": 0,
+  "latest_preview_by_market": {
+    "BTCUSDT": "2026-11-06T14:20:38.516990Z",
+    "ETHUSDT": "2026-11-06T14:22:27.967672Z",
+    "XRPUSDT": "2026-11-06T15:56:57.302787Z"
+  },
+  "forensic_cases_on_a_different_window": [
+    {
+      "previous_receipt": "4adee6ed84554f5e",
+      "preview_receipt": "87f4839983759703",
+      "window_start": "2026-11-06T14:20:38.516990+00:00",
+      "symbol": "BTCUSDT",
+      "side": "short",
+      "credit_coefficient": "2.0",
+      "collateral_usdt": "100",
+      "state": "CLOSED",
+      "observations": 861,
+      "paper_pnl_usdt": "-0.3258940755160",
+      "extension_periods": 0,
+      "fees_by_currency": {
+        "USDT": "0.6996260320160",
+        "BTC": "4E-7"
+      },
+      "data_digest": "fd887937581871b9aad9564d26f69f622c5db623f7aeccdddaa86222e5b10e7b",
+      "limitations": [
+        "Paper simulation only; no position, loan, order, transfer or wallet change is submitted.",
+        "Credit ratio is Wallex risk_coef, not a generic futures leverage switch. Loan and fees retain their returned currencies.",
+        "Entry fills at the requested limit only after an observed qualified quote crosses it with sufficient top quantity; price improvement is omitted.",
+        "Initial preview warning/liquidation prices use bid/ask trigger proxies. Venue mark rules, funding repricing, protection and execution are not certified.",
+        "Opening fee is charged once; extension fees accrue at each returned extend_time boundary. Base fees on shorts are modeled as additional base debt.",
+        "Exit fee rate is an explicit paper assumption. A closed-market trigger or insufficient observed depth cannot settle a position.",
+        "Unobserved intraperiod excursions and missed liquidations are unknown. Paper results do not establish venue settlement or profitability.",
+        "Saved receipt hashes identify local copies; they are not independent authentication of venue terms or account eligibility."
+      ]
+    },
+    {
+      "previous_receipt": "b76fb5b17a0376fe",
+      "preview_receipt": "daf0470e3e6b4e83",
+      "window_start": "2026-11-06T14:22:27.967672+00:00",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "credit_coefficient": "2.0",
+      "collateral_usdt": "100",
+      "state": "CLOSED",
+      "observations": 974,
+      "paper_pnl_usdt": "-1.6232491527236",
+      "extension_periods": 0,
+      "fees_by_currency": {
+        "USDT": "0.7009223067236",
+        "ETH": "0.00001344"
+      },
+      "data_digest": "d9eaaeb44b585a565763ad847759e0c1c18c3fb00f0d3fd99f978535d28f5e35",
+      "limitations": [
+        "Paper simulation only; no position, loan, order, transfer or wallet change is submitted.",
+        "Credit ratio is Wallex risk_coef, not a generic futures leverage switch. Loan and fees retain their returned currencies.",
+        "Entry fills at the requested limit only after an observed qualified quote crosses it with sufficient top quantity; price improvement is omitted.",
+        "Initial preview warning/liquidation prices use bid/ask trigger proxies. Venue mark rules, funding repricing, protection and execution are not certified.",
+        "Opening fee is charged once; extension fees accrue at each returned extend_time boundary. Base fees on shorts are modeled as additional base debt.",
+        "Exit fee rate is an explicit paper assumption. A closed-market trigger or insufficient observed depth cannot settle a position.",
+        "Unobserved intraperiod excursions and missed liquidations are unknown. Paper results do not establish venue settlement or profitability.",
+        "Saved receipt hashes identify local copies; they are not independent authentication of venue terms or account eligibility."
+      ]
+    },
+    {
+      "previous_receipt": "8e3c515b0680a65f",
+      "preview_receipt": "351cdaea5d0afffe",
+      "window_start": "2026-11-06T14:25:28.586726+00:00",
+      "symbol": "XRPUSDT",
+      "side": "long",
+      "credit_coefficient": "2.0",
+      "collateral_usdt": "100",
+      "state": "CLOSED",
+      "observations": 681,
+      "paper_pnl_usdt": "-3.360444649417261889947985366",
+      "extension_periods": 0,
+      "fees_by_currency": {
+        "XRP": "0.5",
+        "USDT": "0.2268664217723550932032552699036858216570020656529205345810208805156666085961026355740275254473507379109529379557502302083074089743908812622881461387222816754188"
+      },
+      "data_digest": "efb7914d6d646ffe44859679350cfdd5b793ad3564be48791ded9a4335c9757e",
+      "limitations": [
+        "Paper simulation only; no position, loan, order, transfer or wallet change is submitted.",
+        "Credit ratio is Wallex risk_coef, not a generic futures leverage switch. Loan and fees retain their returned currencies.",
+        "Entry fills at the requested limit only after an observed qualified quote crosses it with sufficient top quantity; price improvement is omitted.",
+        "Initial preview warning/liquidation prices use bid/ask trigger proxies. Venue mark rules, funding repricing, protection and execution are not certified.",
+        "Opening fee is charged once; extension fees accrue at each returned extend_time boundary. Base fees on shorts are modeled as additional base debt.",
+        "Exit fee rate is an explicit paper assumption. A closed-market trigger or insufficient observed depth cannot settle a position.",
+        "Unobserved intraperiod excursions and missed liquidations are unknown. Paper results do not establish venue settlement or profitability.",
+        "Saved receipt hashes identify local copies; they are not independent authentication of venue terms or account eligibility."
+      ]
+    }
+  ]
+}
