@@ -1,0 +1,193 @@
+{
+  "scope": "development replay through shared paper planning and settlement",
+  "signal_venue": "Binance public spot archive",
+  "execution": "five-minute opening price proxy plus a modeled spread and fees",
+  "clock": "Monday 00:00 UTC",
+  "start": "2023-01-01",
+  "ends_exclusively": "2024-01-01",
+  "source_manifest_sha256": "01942d05c10131b6a113ec2a3b5e7abee34f84dc3d956ef90dc7946759a5f002",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "XRPUSDT"
+  ],
+  "per_asset_start_usdt": 100.0,
+  "arms": {
+    "cash": {
+      "fills": 0,
+      "ending_marked_nav": "300.0",
+      "return_pct": 0.0,
+      "marked_drawdown_pct": 0.0,
+      "accounts": {
+        "BTCUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 0,
+          "fills": 0,
+          "ending_cash": "100.0",
+          "ending_units": "0",
+          "ending_marked_nav": "100.0",
+          "fee_quote_equivalent": "0",
+          "modeled_spread_quote": "0",
+          "turnover_quote": "0",
+          "skipped": {}
+        },
+        "ETHUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 0,
+          "fills": 0,
+          "ending_cash": "100.0",
+          "ending_units": "0",
+          "ending_marked_nav": "100.0",
+          "fee_quote_equivalent": "0",
+          "modeled_spread_quote": "0",
+          "turnover_quote": "0",
+          "skipped": {}
+        },
+        "XRPUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 0,
+          "fills": 0,
+          "ending_cash": "100.0",
+          "ending_units": "0",
+          "ending_marked_nav": "100.0",
+          "fee_quote_equivalent": "0",
+          "modeled_spread_quote": "0",
+          "turnover_quote": "0",
+          "skipped": {}
+        }
+      }
+    },
+    "buy_hold": {
+      "fills": 3,
+      "ending_marked_nav": "625.2261587986803855",
+      "return_pct": 108.40871959956013,
+      "marked_drawdown_pct": 22.14386986641457,
+      "accounts": {
+        "BTCUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 1,
+          "fills": 1,
+          "ending_cash": "0.00011688341875",
+          "ending_units": "0.00600773625",
+          "ending_marked_nav": "254.02871322919375",
+          "fee_quote_equivalent": "0.09999988311658125",
+          "modeled_spread_quote": "0.04997495408125",
+          "turnover_quote": "99.99988311658125",
+          "skipped": {}
+        },
+        "ETHUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 1,
+          "fills": 1,
+          "ending_cash": "0.0000117353710",
+          "ending_units": "0.08318758914",
+          "ending_marked_nav": "189.8232757662628",
+          "fee_quote_equivalent": "0.0999999882646290",
+          "modeled_spread_quote": "0.0499750066290",
+          "turnover_quote": "99.9999882646290",
+          "skipped": {}
+        },
+        "XRPUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 1,
+          "fills": 1,
+          "ending_cash": "2.2263595E-9",
+          "ending_units": "294.62990545971",
+          "ending_marked_nav": "181.3741698032238355",
+          "fee_quote_equivalent": "0.0999999999977736405",
+          "modeled_spread_quote": "0.0499750124926405",
+          "turnover_quote": "99.9999999977736405",
+          "skipped": {}
+        }
+      }
+    },
+    "weekly_consensus": {
+      "fills": 51,
+      "ending_marked_nav": "429.4714228658317429480",
+      "return_pct": 43.15714095527725,
+      "marked_drawdown_pct": 21.840048987629878,
+      "accounts": {
+        "BTCUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 14,
+          "fills": 14,
+          "ending_cash": "0.00029941937410090",
+          "ending_units": "0.00402065075",
+          "ending_marked_nav": "170.00780705905910090",
+          "fee_quote_equivalent": "0.63141377648189450",
+          "modeled_spread_quote": "0.31568203369630",
+          "turnover_quote": "631.41377648189450",
+          "skipped": {}
+        },
+        "ETHUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 20,
+          "fills": 20,
+          "ending_cash": "0.00000121377639235",
+          "ending_units": "0.06861958941",
+          "ending_marked_nav": "156.58098370077309235",
+          "fee_quote_equivalent": "0.96728769835636375",
+          "modeled_spread_quote": "0.48361907854845",
+          "turnover_quote": "967.28769835636375",
+          "skipped": {}
+        },
+        "XRPUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 17,
+          "fills": 17,
+          "ending_cash": "34.1446440214058336980",
+          "ending_units": "111.66014958511",
+          "ending_marked_nav": "102.8826321059995496980",
+          "fee_quote_equivalent": "0.8873473400133605115",
+          "modeled_spread_quote": "0.4436574198199075",
+          "turnover_quote": "887.3473400133605115",
+          "skipped": {}
+        }
+      }
+    },
+    "equal_blend": {
+      "fills": 24,
+      "ending_marked_nav": "410.2637139174955688895",
+      "return_pct": 36.75457130583186,
+      "marked_drawdown_pct": 11.840971509955423,
+      "accounts": {
+        "BTCUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 7,
+          "fills": 7,
+          "ending_cash": "49.75624999405672840",
+          "ending_units": "0.00232799956",
+          "ending_marked_nav": "148.19240562928152840",
+          "fee_quote_equivalent": "0.22616625158806870",
+          "modeled_spread_quote": "0.11307061512550",
+          "turnover_quote": "226.16625158806870",
+          "skipped": {}
+        },
+        "ETHUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 8,
+          "fills": 8,
+          "ending_cash": "51.05353930318302490",
+          "ending_units": "0.03785767006",
+          "ending_marked_nav": "137.43982088299522490",
+          "fee_quote_equivalent": "0.20569578243426455",
+          "modeled_spread_quote": "0.10283569991435",
+          "turnover_quote": "205.69578243426455",
+          "skipped": {}
+        },
+        "XRPUSDT": {
+          "decisions": 52,
+          "target_changes_proposed": 9,
+          "fills": 9,
+          "ending_cash": "38.7687803920749795895",
+          "ending_units": "139.47808156781",
+          "ending_marked_nav": "124.6314874052188155895",
+          "fee_quote_equivalent": "0.2499138125569889495",
+          "modeled_spread_quote": "0.1249416533061285",
+          "turnover_quote": "249.9138125569889495",
+          "skipped": {}
+        }
+      }
+    }
+  }
+}
