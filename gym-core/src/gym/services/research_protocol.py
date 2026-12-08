@@ -24,6 +24,7 @@ from .research_observations import (
     REFERENCE_FIELDS,
     EvidenceUnavailable,
     identifier,
+    numeric_value,
     require_usable,
     select_observation,
     validate_evidence,
@@ -419,6 +420,15 @@ class ResearchProtocol:
         return result
 
     def screen(self, request):
+        if self.conn.in_transaction:
+            raise ValueError("screen requires its own read snapshot")
+        self.conn.execute("BEGIN")
+        try:
+            return self._screen(request)
+        finally:
+            self.conn.rollback()
+
+    def _screen(self, request):
         fields(request, "source_id series kind unit as_of descending limit max_age_seconds")
         cutoff = parse_ts(request["as_of"]) if type(request["as_of"]) is str else None
         if cutoff is None or cutoff > instant(self.clock()):
@@ -448,19 +458,23 @@ class ResearchProtocol:
             try:
                 selected = select_observation(candidates)
                 if "evidence" in selected:
-                    require_usable(selected, at=cutoff, usage="RESEARCH_READ")
+                    resolved = self.resolve_observation({key: selected[key] for key in REFERENCE_FIELDS}, cutoff)
+                    if resolved["status"] != "AVAILABLE_DECLARED":
+                        raise EvidenceUnavailable(resolved["reason"], resolved["related_ids"])
+                    selected = resolved["observation"]
                 latest[subject] = selected
             except EvidenceUnavailable as error:
                 quarantined.append({"subject": subject, "reason": error.reason, "observation_ids": list(error.observation_ids)})
         eligible = [body for body in latest.values()
                     if (cutoff - parse_ts(body.get("measured_at", body["published_at"]))).total_seconds() <= request["max_age_seconds"]]
         numeric = request["kind"] != "NEWS"
-        ranked = sorted(eligible, key=lambda row: (_number(row["value"]) if numeric else row["published_at"], row["subject"]), reverse=request["descending"])
+        ranked = sorted(eligible, key=lambda row: (numeric_value(row) if numeric else row["published_at"], row["subject"]), reverse=request["descending"])
         return {"authority": "PAPER_ONLY", "funded_authority": False, "as_of": iso(cutoff),
                 "matching_observations": len(rows), "subjects": len(by_subject), "stale_subjects": len(latest) - len(eligible),
                 "quarantined_subjects": quarantined,
                 "rows": ranked[:request["limit"]], "source_authenticity_verified": False,
                 "ranking": "NUMERIC_VALUE" if numeric else "PUBLICATION_TIME",
+                "declared_numeric_scales_applied": True,
                 "limitation": "Ranks one supplied source/series/kind/unit using the latest known vintage per subject. "
                               "Freshness uses measurement time when supplied, otherwise publication time. "
                               "Missing, future and stale observations are not scored or synthesized; no trade is recommended."}

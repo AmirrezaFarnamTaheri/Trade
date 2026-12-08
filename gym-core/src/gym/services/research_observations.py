@@ -213,6 +213,11 @@ def scaled_value(row):
         return _number(row["value"]) * (Decimal(10) ** evidence["measure"]["scale"])
 
 
+def numeric_value(row):
+    """Normalize typed units while preserving explicitly untyped legacy arithmetic."""
+    return scaled_value(row) if "evidence" in row else _number(row["value"])
+
+
 def reconcile_evidence(protocol, references, as_of, *, consumed_at=None, usage="RESEARCH_READ"):
     """Compare named source chains without inventing a trust rank or combining unlike contexts."""
     if type(references) is not list or not 1 <= len(references) <= 16:
