@@ -140,6 +140,12 @@ def test_stationary_bootstrap_wraps_contiguous_blocks_and_reports_exact_sample_c
     assert result == {"simulations": 500, "mean_block": 2, "sharpe_per_period": pytest.approx([mean / sd] * 2),
                       "total_return": pytest.approx([compounded] * 2), "probability_sharpe_positive": 1.0,
                       "sharpe_status":"AVAILABLE", "defined_sharpe_draws":500,"undefined_sharpe_draws":0}
+    # A nonconstant sample with exactly zero mean has a defined zero Sharpe.
+    # It contributes no strictly positive outcomes, unlike an undefined draw.
+    balanced = metrics._bootstrap([-.1, .1, -.2, .2, -.3, .3, -.4, .4])
+    assert balanced["sharpe_status"] == "AVAILABLE" and balanced["undefined_sharpe_draws"] == 0
+    assert balanced["sharpe_per_period"] == [0, 0]
+    assert balanced["probability_sharpe_positive"] == 0
 
 
 def test_stationary_bootstrap_percentiles_sort_a_known_empirical_distribution(monkeypatch):
