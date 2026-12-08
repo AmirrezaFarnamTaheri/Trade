@@ -66,6 +66,40 @@ def test_source_chain_restatement_beats_late_old_receipt_and_keeps_history(tmp_p
             ledger.conn.execute("DELETE FROM observations")
 
 
+@pytest.mark.parametrize("value", ["100", "100.000"])
+def test_equal_material_corroboration_does_not_invent_supersession(tmp_path, value):
+    clock = {"at": START}
+    with ResearchProtocol(tmp_path, clock=lambda: clock["at"]) as ledger:
+        row = fact()
+        original = add(ledger, row)
+        clock["at"] += timedelta(seconds=1)
+        corroboration = copy.deepcopy(row)
+        corroboration["value"] = value
+        corroboration["evidence"]["document"]["locator"] = "fixture:alternate-copy"
+        copy_id = add(ledger, corroboration)
+        historical = ledger.resolve_observation(reference(row), START)
+        assert historical["status"] == "AVAILABLE_DECLARED"
+        assert historical["observation"]["observation_id"] == original
+        current = ledger.resolve_observation(reference(row), clock["at"])
+        assert set(current["observation"]["corroborating_ids"]) == {original, copy_id}
+        assert len(ledger.observation_history(reference(row), START)["rows"]) == 1
+        assert not historical["funded_authority"] and not historical["rights_verified"]
+
+
+@pytest.mark.parametrize("value", ["100", "70"])
+def test_explicit_restatement_still_blocks_the_original_at_consumption(tmp_path, value):
+    clock = {"at": START}
+    with ResearchProtocol(tmp_path, clock=lambda: clock["at"]) as ledger:
+        row = fact()
+        original = add(ledger, row)
+        clock["at"] += timedelta(seconds=1)
+        restatement = add(ledger, revision(row, original, clock["at"], value=value))
+        result = ledger.resolve_observation(reference(row), START)
+        assert result["reason"] == "SUPERSEDED_AT_CONSUMPTION"
+        assert set(result["related_ids"]) == {original, restatement}
+        assert result["observation"] is None
+
+
 def test_foreign_revision_cannot_override_trusted_chain_and_sources_must_reconcile(tmp_path):
     clock = {"at": START}
     with ResearchProtocol(tmp_path, clock=lambda: clock["at"]) as ledger:

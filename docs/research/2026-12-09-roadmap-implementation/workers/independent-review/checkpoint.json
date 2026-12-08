@@ -3,7 +3,7 @@
   "worker": "independent-review",
   "date": "2026-12-09",
   "baseline_sha": "0bae8915672cb0c879d1bd4af493da574371758e",
-  "status": "IN_PROGRESS",
+  "status": "CHECKPOINTED",
   "scope": [
     "finance safety and canonical posting",
     "observation quarantine",
@@ -28,14 +28,14 @@
     "Report the review scope and remaining limits",
     "Keep financial authority false and protected evaluation gates unchanged"
   ],
-  "implementation": "IN_PROGRESS",
-  "tests": "IN_PROGRESS",
+  "implementation": "SCOPED_FIX_COMPLETE",
+  "tests": "PASSED_SCOPED",
   "review": "IN_PROGRESS",
-  "ci": "FAILED_PREVIOUS_HEAD",
+  "ci": "REMOTE_REPAIRED_HEAD_NOT_OBSERVED",
   "host": "UNKNOWN",
   "authority": "NOT_GRANTED",
-  "last_action": "Re-injected axe after document reload; explicit AXE_PATH failures now fail closed. Node syntax and Git diff checks passed.",
-  "next_action": "Commit the focused harness repair for remote Chrome/axe CI; continue independent financial and evidence boundary review.",
+  "last_action": "Resumed interrupted dirty diff without replacing it. Repaired evidence consumption preserves current unsuperseded corroborator membership. Combined independent contract suite passed 175 tests; 288-case/864-scenario cash oracle readback exactly matched its preserved script and result digests.",
+  "next_action": "Commit corroboration fix and original counterexample; complete scoped review report and hand off to coordinator for integration and remote CI.",
   "commands": [
     {
       "command": "git worktree add -b rnd/independent-review-2026-12-09 /workspace/scratch/a3b28978b659/independent-review 0bae8915",
@@ -62,11 +62,48 @@
       "command": "node /opt/codex/cua_node/lib/node_modules/playwright/cli.js install chromium --only-shell",
       "exit_code": 1,
       "result": "Download endpoints returned HTTP 403/400; browser test cannot run on this host."
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src <shared-venv>/bin/python -m pytest -q tests/test_roadmap_financial_contracts.py tests/test_workflow_oms.py tests/test_financial_store.py tests/test_liquidity_ladder.py tests/test_evidence_semantics.py tests/test_evidence_consumers.py tests/test_investment_thesis.py tests/test_task_value.py tests/test_workbench_cli.py --basetemp=/workspace/scratch/a3b28978b659/pytest-independent --durations=8",
+      "exit_code": 0,
+      "result": "135 passed in 1.83s"
+    },
+    {
+      "command": "pytest tests/test_evidence_semantics.py -k \"corroboration_does_not or explicit_restatement_still\" before repair",
+      "exit_code": 1,
+      "result": "2 failed, 2 passed, 22 deselected; full decisive output preserved in evidence-before.txt"
+    },
+    {
+      "command": "pytest including nonexistent tests/test_research_actions.py",
+      "exit_code": 4,
+      "result": "No tests ran; corrected test selection follows."
+    },
+    {
+      "command": "ruff check src/gym/services/research_protocol.py tests/test_evidence_semantics.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src <shared-venv>/bin/python -m pytest -q tests/test_roadmap_financial_contracts.py tests/test_workflow_oms.py tests/test_financial_store.py tests/test_liquidity_ladder.py tests/test_evidence_semantics.py tests/test_evidence_consumers.py tests/test_investment_thesis.py tests/test_task_value.py tests/test_workbench_cli.py tests/test_research_protocol.py tests/test_research_series.py tests/test_research_diagnostics.py --basetemp=/workspace/scratch/a3b28978b659/pytest-independent-final --durations=8",
+      "exit_code": 0,
+      "result": "175 passed in 2.38s; after corroboration fix"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src <shared-venv>/bin/python ../docs/research/2026-12-09-roadmap-implementation/workers/independent-review/check_cash_conservation.py",
+      "exit_code": 0,
+      "result": "288 synthetic cases, 864 scenarios; saved result and script digests match exactly"
+    },
+    {
+      "command": "ruff check src/gym/services/research_protocol.py tests/test_evidence_semantics.py; python scripts/complexity_ratchet.py; node --check tests/browser_smoke.cjs; git diff --check",
+      "exit_code": 0,
+      "result": "Lint/syntax/diff passed; 0 functions above 20 and 0 complexity problems"
     }
   ],
   "limitations": [
     "This local checkpoint becomes durable only when committed and published by the coordinator.",
     "A passing local Chromium test is not a passing rerun of the original GitHub Chrome job.",
     "Local real-browser validation is BLOCKED by the absent Chromium binary; remote CI on the repaired head remains required."
+  ],
+  "commits": [
+    "6488bfea0bf00ef88cbacc297d4efd9aa66215c5"
   ]
 }

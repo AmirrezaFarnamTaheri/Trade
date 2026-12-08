@@ -411,7 +411,11 @@ class ResearchProtocol:
                 current = select_observation(self.observation_history(reference, consumed)["rows"])
                 if current is not None:
                     require_usable(current, at=consumed, usage=usage)
-                    if current["observation_id"] != selected["observation_id"]:
+                    # Equal material copies can change the deterministic hash
+                    # representative without withdrawing the original claim.
+                    # Only currently unsuperseded candidates are corroborators.
+                    current_ids = current.get("corroborating_ids", [current["observation_id"]])
+                    if selected["observation_id"] not in current_ids:
                         raise EvidenceUnavailable("SUPERSEDED_AT_CONSUMPTION", [selected["observation_id"], current["observation_id"]])
         except EvidenceUnavailable as error:
             result.update(reason=error.reason, related_ids=list(error.observation_ids))

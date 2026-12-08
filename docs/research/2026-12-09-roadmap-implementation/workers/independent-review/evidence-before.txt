@@ -1,0 +1,54 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+_____ test_equal_material_corroboration_does_not_invent_supersession[100] ______
+
+tmp_path = PosixPath('/workspace/scratch/a3b28978b659/pytest-independent-before/test_equal_material_corroborat0')
+value = '100'
+
+    @pytest.mark.parametrize("value", ["100", "100.000"])
+    def test_equal_material_corroboration_does_not_invent_supersession(tmp_path, value):
+        clock = {"at": START}
+        with ResearchProtocol(tmp_path, clock=lambda: clock["at"]) as ledger:
+            row = fact()
+            original = add(ledger, row)
+            clock["at"] += timedelta(seconds=1)
+            corroboration = copy.deepcopy(row)
+            corroboration["value"] = value
+            corroboration["evidence"]["document"]["locator"] = "fixture:alternate-copy"
+            copy_id = add(ledger, corroboration)
+            historical = ledger.resolve_observation(reference(row), START)
+>           assert historical["status"] == "AVAILABLE_DECLARED"
+E           AssertionError: assert 'UNAVAILABLE' == 'AVAILABLE_DECLARED'
+E             
+E             - AVAILABLE_DECLARED
+E             + UNAVAILABLE
+
+tests/test_evidence_semantics.py:81: AssertionError
+___ test_equal_material_corroboration_does_not_invent_supersession[100.000] ____
+
+tmp_path = PosixPath('/workspace/scratch/a3b28978b659/pytest-independent-before/test_equal_material_corroborat1')
+value = '100.000'
+
+    @pytest.mark.parametrize("value", ["100", "100.000"])
+    def test_equal_material_corroboration_does_not_invent_supersession(tmp_path, value):
+        clock = {"at": START}
+        with ResearchProtocol(tmp_path, clock=lambda: clock["at"]) as ledger:
+            row = fact()
+            original = add(ledger, row)
+            clock["at"] += timedelta(seconds=1)
+            corroboration = copy.deepcopy(row)
+            corroboration["value"] = value
+            corroboration["evidence"]["document"]["locator"] = "fixture:alternate-copy"
+            copy_id = add(ledger, corroboration)
+            historical = ledger.resolve_observation(reference(row), START)
+>           assert historical["status"] == "AVAILABLE_DECLARED"
+E           AssertionError: assert 'UNAVAILABLE' == 'AVAILABLE_DECLARED'
+E             
+E             - AVAILABLE_DECLARED
+E             + UNAVAILABLE
+
+tests/test_evidence_semantics.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_evidence_semantics.py::test_equal_material_corroboration_does_not_invent_supersession[100]
+FAILED tests/test_evidence_semantics.py::test_equal_material_corroboration_does_not_invent_supersession[100.000]
+2 failed, 2 passed, 22 deselected in 0.17s
