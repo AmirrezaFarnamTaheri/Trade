@@ -1,0 +1,13 @@
+{
+  "initiative_id": "W10",
+  "run_id": "external-innovation-2026-12-09",
+  "sequence": 1,
+  "actor": "windows_ownership/external_innovation",
+  "baseline_sha": "1b15cf9b835573945d4c566190bae26c30c2df3b",
+  "branch": "rnd/evidence-vertical-2026-12-09",
+  "status": "IN_PROGRESS",
+  "last_completed": "Received scoped external reuse mandate; no framework adoption or experiment run yet.",
+  "next_action": "Pin official source/license identity for the fifteen candidates; freeze a bounded two-asset portfolio conformance protocol before running installed cvxpy/skfolio comparators.",
+  "acceptance": ["Fresh primary-source identity and license evidence or explicit unknown for all fifteen candidates", "Version and rights limits explicit", "Analytic and external conformance compared under fixed units, costs and constraints", "Negative controls retained", "No broad dependency installation or financial-writer replacement"],
+  "limits": ["Public software licensing does not establish dataset or service entitlements", "Synthetic conformance is not prospective portfolio efficacy", "Timing and memory from one environment are descriptive only"]
+}

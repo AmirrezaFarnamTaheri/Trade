@@ -1,0 +1,916 @@
+{
+  "schema": "external-reuse-review/1",
+  "observed_date_utc": "2026-12-09",
+  "scope": "Fifteen named workbook candidates; exact source snapshots rather than unbounded adoption",
+  "candidate_count": 15,
+  "candidates": [
+    {
+      "candidate_key": "QuantConnect/Lean",
+      "name": "LEAN",
+      "decision": "DEFER",
+      "license": "Apache-2.0",
+      "proposed_use": "Isolated multi-asset lifecycle comparator",
+      "fit": "A second full trading engine would overlap the existing financial journal and execution authority.",
+      "gate": "One pinned instrument/account lifecycle, exact fee/rounding/settlement/late-fill conformance and licensed data before any adapter.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "QuantConnect/Lean",
+        "url": "https://github.com/QuantConnect/Lean",
+        "default_branch": "master",
+        "description": "Lean Algorithmic Trading Engine by QuantConnect (Python, C#)",
+        "steward": "QuantConnect",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T19:26:13Z",
+        "license_metadata": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "homepage": "https://lean.io"
+      },
+      "observed_default_branch_head": {
+        "sha": "58c3d0e53eae4e39b51afab36c58bba6a5fdd680",
+        "url": "https://github.com/QuantConnect/Lean/commit/58c3d0e53eae4e39b51afab36c58bba6a5fdd680",
+        "committed_at": "2026-12-08T14:54:21Z",
+        "tree_sha": "ac51fc869db0ef792c2fcf00b3bf09ede11b5313",
+        "commit_message": "Reject Binance and Bybit day orders that would stay open past midnight UTC (#10276)"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "6faed93d21a1a9551b11434e87c9000a393d73f2",
+        "size": 10737,
+        "url": "https://github.com/QuantConnect/Lean/blob/58c3d0e53eae4e39b51afab36c58bba6a5fdd680/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/QuantConnect/Lean/58c3d0e53eae4e39b51afab36c58bba6a5fdd680/LICENSE"
+      },
+      "readme_source": {
+        "path": "readme.md",
+        "sha": "b352780b83e4da76837cdac623d3d36597639852",
+        "size": 11001,
+        "url": "https://github.com/QuantConnect/Lean/blob/58c3d0e53eae4e39b51afab36c58bba6a5fdd680/readme.md",
+        "download_url": "https://raw.githubusercontent.com/QuantConnect/Lean/58c3d0e53eae4e39b51afab36c58bba6a5fdd680/readme.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "nautechsystems/nautilus_trader",
+      "name": "NautilusTrader",
+      "decision": "INVESTIGATE",
+      "license": "LGPL-3.0 family; exact distribution obligations not adjudicated",
+      "proposed_use": "Bounded deterministic event/lifecycle comparator",
+      "fit": "Potential W06 comparison without replacing custody or the canonical ledger.",
+      "gate": "Pinned isolated event adapter, replay/ordering/UNKNOWN-order and Decimal-unit parity; library integration/license review.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "nautechsystems/nautilus_trader",
+        "url": "https://github.com/nautechsystems/nautilus_trader",
+        "default_branch": "develop",
+        "description": "Production-grade Rust-native trading engine with deterministic event-driven architecture",
+        "steward": "nautechsystems",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T14:12:38Z",
+        "license_metadata": {
+          "key": "lgpl-3.0",
+          "name": "GNU Lesser General Public License v3.0",
+          "spdx_id": "LGPL-3.0",
+          "url": "https://api.github.com/licenses/lgpl-3.0",
+          "node_id": "MDc6TGljZW5zZTEy"
+        },
+        "homepage": "https://nautilustrader.io"
+      },
+      "observed_default_branch_head": {
+        "sha": "663695d39621a249858e2e05c64b1e2035d5b803",
+        "url": "https://github.com/nautechsystems/nautilus_trader/commit/663695d39621a249858e2e05c64b1e2035d5b803",
+        "committed_at": "2026-12-08T12:57:11Z",
+        "tree_sha": "47e30e9ab80ea4f7995e36b8cf3dc638898d03f0",
+        "commit_message": "Introduce nautilus-pyo3-stubgen crate"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "5550e2db15f239ea8d3cf54bfa3b035eab8d3174",
+        "size": 7651,
+        "url": "https://github.com/nautechsystems/nautilus_trader/blob/663695d39621a249858e2e05c64b1e2035d5b803/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/nautechsystems/nautilus_trader/663695d39621a249858e2e05c64b1e2035d5b803/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "e8de825e16fa013a77eced2bf53c6516ce016ff1",
+        "size": 40772,
+        "url": "https://github.com/nautechsystems/nautilus_trader/blob/663695d39621a249858e2e05c64b1e2035d5b803/README.md",
+        "download_url": "https://raw.githubusercontent.com/nautechsystems/nautilus_trader/663695d39621a249858e2e05c64b1e2035d5b803/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "hummingbot/hummingbot",
+      "name": "Hummingbot",
+      "decision": "ADAPT_IDEAS_ONLY",
+      "license": "Apache-2.0",
+      "proposed_use": "Connector conformance cases and controller responsibility separation",
+      "fit": "Reuse design lessons only; existing venue adapters retain financial ownership.",
+      "gate": "Actual permitted venue need, source-specific parsing and failure matrix; no inherited live keys or autonomous execution.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "hummingbot/hummingbot",
+        "url": "https://github.com/hummingbot/hummingbot",
+        "default_branch": "master",
+        "description": "Open source software that helps you create and deploy high-frequency crypto trading bots",
+        "steward": "hummingbot",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T14:26:11Z",
+        "license_metadata": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "homepage": "https://hummingbot.org"
+      },
+      "observed_default_branch_head": {
+        "sha": "3351adad0a09f6a57a202219d3e52fe794672421",
+        "url": "https://github.com/hummingbot/hummingbot/commit/3351adad0a09f6a57a202219d3e52fe794672421",
+        "committed_at": "2026-11-18T13:29:45Z",
+        "tree_sha": "7fd2418fdf5a269c910410bad2da3ebeb7ba19c4",
+        "commit_message": "Merge pull request #8574 from hummingbot/staging"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "e998fcfee5d9d1ba105679b6a755d10fa68cdc97",
+        "size": 11352,
+        "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/hummingbot/hummingbot/3351adad0a09f6a57a202219d3e52fe794672421/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "20dadd44364c91a25448716ebb92e142797794da",
+        "size": 16992,
+        "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/README.md",
+        "download_url": "https://raw.githubusercontent.com/hummingbot/hummingbot/3351adad0a09f6a57a202219d3e52fe794672421/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "freqtrade/freqtrade",
+      "name": "Freqtrade",
+      "decision": "DEFER",
+      "license": "GPL-3.0 family; exact distribution obligations not adjudicated",
+      "proposed_use": "Independent candle-research and lookahead-analysis comparator",
+      "fit": "Candle backtesting does not identify queue fills or replace the event ledger.",
+      "gate": "Same bars, fees, causal window and strategy definition; isolated report exchange and license review.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "freqtrade/freqtrade",
+        "url": "https://github.com/freqtrade/freqtrade",
+        "default_branch": "develop",
+        "description": "Free, open source crypto trading bot",
+        "steward": "freqtrade",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T12:13:41Z",
+        "license_metadata": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "homepage": "https://www.freqtrade.io"
+      },
+      "observed_default_branch_head": {
+        "sha": "6aba2974846362a729021d053a48f0366fbfd50f",
+        "url": "https://github.com/freqtrade/freqtrade/commit/6aba2974846362a729021d053a48f0366fbfd50f",
+        "committed_at": "2026-12-08T12:05:28Z",
+        "tree_sha": "f8955a312c7cfb373da3361f9a89b5abc9b2684a",
+        "commit_message": "feat(telegram): make \"cancel\" button stand out"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "9cecc1d4669ee8af2ca727a5d8cde10cd8b2d7cc",
+        "size": 35141,
+        "url": "https://github.com/freqtrade/freqtrade/blob/6aba2974846362a729021d053a48f0366fbfd50f/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/freqtrade/freqtrade/6aba2974846362a729021d053a48f0366fbfd50f/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "f88aabad7bb9471a713cd26de504cd42b2b82018",
+        "size": 12772,
+        "url": "https://github.com/freqtrade/freqtrade/blob/6aba2974846362a729021d053a48f0366fbfd50f/README.md",
+        "download_url": "https://raw.githubusercontent.com/freqtrade/freqtrade/6aba2974846362a729021d053a48f0366fbfd50f/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "lballabio/QuantLib",
+      "name": "QuantLib",
+      "decision": "INVESTIGATE",
+      "license": "BSD-3-Clause-style license with contributor/third-party notices; GitHub SPDX NOASSERTION",
+      "proposed_use": "Cash-flow/curve/valuation oracle for a selected instrument",
+      "fit": "Useful only when calendars, day count, curve or optionality exceed the transparent finite DCF model.",
+      "gate": "Closed-form and holder-rights cases, exact conventions and serialization; no general engine installation before an instrument need.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "lballabio/QuantLib",
+        "url": "https://github.com/lballabio/QuantLib",
+        "default_branch": "master",
+        "description": "The QuantLib C++ library",
+        "steward": "lballabio",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T15:24:04Z",
+        "license_metadata": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "homepage": "http://quantlib.org"
+      },
+      "observed_default_branch_head": {
+        "sha": "105d26b885d9af73a1931d9ec627ed805fffa41a",
+        "url": "https://github.com/lballabio/QuantLib/commit/105d26b885d9af73a1931d9ec627ed805fffa41a",
+        "committed_at": "2026-12-08T15:23:44Z",
+        "tree_sha": "4f0e165924689622cce7a5448983faafa00ffa75",
+        "commit_message": "Avoid error in Visual C++ 2019"
+      },
+      "license_source": {
+        "path": "LICENSE.TXT",
+        "sha": "5de1dcd0883dcdba810b9b6146ee177f68c403bd",
+        "size": 9024,
+        "url": "https://github.com/lballabio/QuantLib/blob/105d26b885d9af73a1931d9ec627ed805fffa41a/LICENSE.TXT",
+        "download_url": "https://raw.githubusercontent.com/lballabio/QuantLib/105d26b885d9af73a1931d9ec627ed805fffa41a/LICENSE.TXT"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "6f6c9ca80df9415e62b6a09971b3b31190e2941d",
+        "size": 2968,
+        "url": "https://github.com/lballabio/QuantLib/blob/105d26b885d9af73a1931d9ec627ed805fffa41a/README.md",
+        "download_url": "https://raw.githubusercontent.com/lballabio/QuantLib/105d26b885d9af73a1931d9ec627ed805fffa41a/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "cvxgrp/cvxportfolio",
+      "name": "Cvxportfolio",
+      "decision": "INVESTIGATE",
+      "license": "GPL-3.0-or-later (README declaration)",
+      "proposed_use": "Cost-aware constrained portfolio-control comparator",
+      "fit": "Potential W07 oracle; creates no authority to rebalance.",
+      "gate": "Match return/cost periodicity, cash, leverage, liabilities and infeasibility before comparison; isolate dependency/license boundary.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "cvxgrp/cvxportfolio",
+        "url": "https://github.com/cvxgrp/cvxportfolio",
+        "default_branch": "master",
+        "description": "Portfolio optimization and back-testing.",
+        "steward": "cvxgrp",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-04-27T14:11:17Z",
+        "license_metadata": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "homepage": "https://www.cvxportfolio.com"
+      },
+      "observed_default_branch_head": {
+        "sha": "351c782b9b8b395c1a5f886b77e0d55f1bc9396e",
+        "url": "https://github.com/cvxgrp/cvxportfolio/commit/351c782b9b8b395c1a5f886b77e0d55f1bc9396e",
+        "committed_at": "2026-04-27T14:01:55Z",
+        "tree_sha": "d91be65db60f6d01b4b44a950754b96b2afa80a0",
+        "commit_message": "[auto commit] ndx100_daily reconciliation & execution on 2026-04-27"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "53d1f3d01864c35841739c55aeba9700657627b7",
+        "size": 35150,
+        "url": "https://github.com/cvxgrp/cvxportfolio/blob/351c782b9b8b395c1a5f886b77e0d55f1bc9396e/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/cvxgrp/cvxportfolio/351c782b9b8b395c1a5f886b77e0d55f1bc9396e/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.rst",
+        "sha": "5ad5b8e4968ae76bba5c26ec81c9c90b05c31407",
+        "size": 13720,
+        "url": "https://github.com/cvxgrp/cvxportfolio/blob/351c782b9b8b395c1a5f886b77e0d55f1bc9396e/README.rst",
+        "download_url": "https://raw.githubusercontent.com/cvxgrp/cvxportfolio/351c782b9b8b395c1a5f886b77e0d55f1bc9396e/README.rst"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "dcajasn/Riskfolio-Lib",
+      "name": "Riskfolio-Lib",
+      "decision": "DEFER",
+      "license": "BSD-3-Clause",
+      "proposed_use": "Additional risk-estimator/optimization challenger",
+      "fit": "Overlaps already installed skfolio/cvxpy verification tools; incremental benefit unestablished.",
+      "gate": "A risk measure absent from current verified comparators and paired conformance/maintenance evidence.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "dcajasn/Riskfolio-Lib",
+        "url": "https://github.com/dcajasn/Riskfolio-Lib",
+        "default_branch": "master",
+        "description": "Portfolio Optimization in Python",
+        "steward": "dcajasn",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-11-04T03:11:18Z",
+        "license_metadata": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "homepage": "https://portfoliooptimization.org"
+      },
+      "observed_default_branch_head": {
+        "sha": "344b899eb72e5636330647f08e3c5d88a8f71a84",
+        "url": "https://github.com/dcajasn/Riskfolio-Lib/commit/344b899eb72e5636330647f08e3c5d88a8f71a84",
+        "committed_at": "2026-11-04T03:11:11Z",
+        "tree_sha": "5df1b4ecf6340f07782cea317ca87123dd4610fe",
+        "commit_message": "Version 7.4.1"
+      },
+      "license_source": {
+        "path": "LICENSE.txt",
+        "sha": "4c041489b7cd925cb6f5c7af1616ba4188557da8",
+        "size": 1486,
+        "url": "https://github.com/dcajasn/Riskfolio-Lib/blob/344b899eb72e5636330647f08e3c5d88a8f71a84/LICENSE.txt",
+        "download_url": "https://raw.githubusercontent.com/dcajasn/Riskfolio-Lib/344b899eb72e5636330647f08e3c5d88a8f71a84/LICENSE.txt"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "970e45b47c97415518a23fe57d344d63ac89bdf8",
+        "size": 17589,
+        "url": "https://github.com/dcajasn/Riskfolio-Lib/blob/344b899eb72e5636330647f08e3c5d88a8f71a84/README.md",
+        "download_url": "https://raw.githubusercontent.com/dcajasn/Riskfolio-Lib/344b899eb72e5636330647f08e3c5d88a8f71a84/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "skfolio/skfolio",
+      "name": "skfolio",
+      "decision": "RETAIN_VERIFICATION_ONLY",
+      "license": "BSD-3-Clause",
+      "proposed_use": "Installed independent allocation and chronological-validation oracle",
+      "fit": "Already a verification dependency. This work runs a bounded comparison without adding it to runtime.",
+      "gate": "Analytic weights, covariance convention, constraint/cost/failure parity, finite JSON exchange. Tested version is 1.15.5, not current HEAD.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "skfolio/skfolio",
+        "url": "https://github.com/skfolio/skfolio",
+        "default_branch": "main",
+        "description": "Python library for portfolio optimization and risk models, built on scikit-learn",
+        "steward": "skfolio",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-04T01:03:35Z",
+        "license_metadata": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "homepage": "https://skfolio.org"
+      },
+      "observed_default_branch_head": {
+        "sha": "c2333a11dc5654476aeb43f79c9ceb3c5ea1a409",
+        "url": "https://github.com/skfolio/skfolio/commit/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409",
+        "committed_at": "2026-12-02T18:31:11Z",
+        "tree_sha": "055e4ecc4123f1d7b3ca9f003f53422749be9fb3",
+        "commit_message": "v1.15.10 [skip ci]"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "96b2a96a077c8daad196a2fc093e585942f67101",
+        "size": 1526,
+        "url": "https://github.com/skfolio/skfolio/blob/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/skfolio/skfolio/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.rst",
+        "sha": "b97fb02a06653bd7a44524cb518b20ec6bdc4047",
+        "size": 28403,
+        "url": "https://github.com/skfolio/skfolio/blob/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409/README.rst",
+        "download_url": "https://raw.githubusercontent.com/skfolio/skfolio/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409/README.rst"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "microsoft/qlib",
+      "name": "Qlib",
+      "decision": "INVESTIGATE",
+      "license": "MIT",
+      "proposed_use": "Selected research workflow, factor and data-interface patterns",
+      "fit": "Potential W03/W08 reuse; packaged data and automated search do not confer point-in-time validity.",
+      "gate": "Rights, restatement/universe/corporate-action vintages, unsafe deserialization and full trial-family accounting.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "microsoft/qlib",
+        "url": "https://github.com/microsoft/qlib",
+        "default_branch": "main",
+        "description": "Qlib is an AI-oriented Quant investment platform that aims to use AI tech to empower Quant Research, from exploring ideas to implementing productions. Qlib supports diverse ML modeling paradigms, including supervised learning, market dynamics modeling, and RL, and is now equipped with https://github.com/microsoft/RD-Agent to automate R&D process.",
+        "steward": "microsoft",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-07T05:08:49Z",
+        "license_metadata": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "homepage": "https://qlib.readthedocs.io/en/latest/"
+      },
+      "observed_default_branch_head": {
+        "sha": "8a165037314818e6d6b93dc165841e5582063a74",
+        "url": "https://github.com/microsoft/qlib/commit/8a165037314818e6d6b93dc165841e5582063a74",
+        "committed_at": "2026-12-07T05:07:10Z",
+        "tree_sha": "a1abaa4a3428eaa3b1508644676abb1d4bbbfea1",
+        "commit_message": "fix(security): add optional restricted Serializable loading (#2416)"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+        "size": 1141,
+        "url": "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/microsoft/qlib/8a165037314818e6d6b93dc165841e5582063a74/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "a6963f6e40bd9ebee7dd2b5c88df94fe73a67dd4",
+        "size": 44277,
+        "url": "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md",
+        "download_url": "https://raw.githubusercontent.com/microsoft/qlib/8a165037314818e6d6b93dc165841e5582063a74/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "OpenBB-finance/OpenBB",
+      "name": "OpenBB / Open Data Platform",
+      "decision": "INVESTIGATE_WITH_STEWARDSHIP_GATE",
+      "license": "Apache-2.0 at pinned current source; earlier V4 releases retain AGPL",
+      "proposed_use": "Narrow read-only provider facade",
+      "fit": "Potential W03 ingress only; repository moved to OpenBQ during an announced stewardship transition.",
+      "gate": "Version-specific license, provider entitlements, source clocks/units/conflicts, integration ownership and maintained adapter; no dependency on assumed commercial continuity.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "openbq-org/OpenBB",
+        "url": "https://github.com/openbq-org/OpenBB",
+        "default_branch": "develop",
+        "description": "Open Data Platform for analysts, quants and AI agents.",
+        "steward": "openbq-org",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-11-29T20:31:11Z",
+        "license_metadata": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "homepage": "https://openbb.co",
+        "redirected_from": "OpenBB-finance/OpenBB"
+      },
+      "observed_default_branch_head": {
+        "sha": "97d575ea360144bafb71e986040f27f9df5d6cef",
+        "url": "https://github.com/openbq-org/OpenBB/commit/97d575ea360144bafb71e986040f27f9df5d6cef",
+        "committed_at": "2026-11-29T20:30:53Z",
+        "tree_sha": "10b3ef202105e01ae127cfdee2e576f3d7318739",
+        "commit_message": "fix(federal_reserve): point Atlanta Fed fetchers at the moved data files (#7822)"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "8e8cca33304520693be306cad3b55cba0c358676",
+        "size": 11476,
+        "url": "https://github.com/openbq-org/OpenBB/blob/97d575ea360144bafb71e986040f27f9df5d6cef/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/openbq-org/OpenBB/97d575ea360144bafb71e986040f27f9df5d6cef/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "50b697682036bd8de1ace483ed7ded872add87e7",
+        "size": 10591,
+        "url": "https://github.com/openbq-org/OpenBB/blob/97d575ea360144bafb71e986040f27f9df5d6cef/README.md",
+        "download_url": "https://raw.githubusercontent.com/openbq-org/OpenBB/97d575ea360144bafb71e986040f27f9df5d6cef/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "Farama-Foundation/Gymnasium",
+      "name": "Gymnasium",
+      "decision": "ADAPT_INTERFACE_ONLY",
+      "license": "MIT",
+      "proposed_use": "Research-only environment contract and termination/truncation semantics",
+      "fit": "Useful W09 API boundary after exact state/DP conformance; an interface is not financial correctness.",
+      "gate": "Debt, inventory, unavailable exits and settlement survive termination/truncation; guard/action support tests.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "Farama-Foundation/Gymnasium",
+        "url": "https://github.com/Farama-Foundation/Gymnasium",
+        "default_branch": "main",
+        "description": "A standard API for single-agent reinforcement learning environments, with popular reference environments and related utilities (formerly Gym)",
+        "steward": "Farama-Foundation",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T20:01:49Z",
+        "license_metadata": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "homepage": "https://gymnasium.farama.org"
+      },
+      "observed_default_branch_head": {
+        "sha": "87e6a07ddda432501f58c50c830cd0c6bb68f19b",
+        "url": "https://github.com/Farama-Foundation/Gymnasium/commit/87e6a07ddda432501f58c50c830cd0c6bb68f19b",
+        "committed_at": "2026-12-08T19:41:35Z",
+        "tree_sha": "14a8172ce3c0624c5696a8937cbdd8807e44514a",
+        "commit_message": "Update the tradefloor entry with its registered environment ids (#1901)"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "ac10bf443756cdc02724943ac09021092ce9e737",
+        "size": 1104,
+        "url": "https://github.com/Farama-Foundation/Gymnasium/blob/87e6a07ddda432501f58c50c830cd0c6bb68f19b/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/Farama-Foundation/Gymnasium/87e6a07ddda432501f58c50c830cd0c6bb68f19b/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "24941e853bd257be6c37a9be8c8c13f1dd07a74d",
+        "size": 7257,
+        "url": "https://github.com/Farama-Foundation/Gymnasium/blob/87e6a07ddda432501f58c50c830cd0c6bb68f19b/README.md",
+        "download_url": "https://raw.githubusercontent.com/Farama-Foundation/Gymnasium/87e6a07ddda432501f58c50c830cd0c6bb68f19b/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "DLR-RM/stable-baselines3",
+      "name": "Stable-Baselines3",
+      "decision": "DEFER_UNTIL_RL1_JUSTIFIED",
+      "license": "MIT",
+      "proposed_use": "Matched-budget reference learner",
+      "fit": "Add only if tabular/DP and simple control leave a supported sequential gap; avoids immediate PyTorch stack expansion.",
+      "gate": "Fixed observations/action support, seeds/budget, net reward, masks, OOD fallback and independent evaluation; no execution permission.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "DLR-RM/stable-baselines3",
+        "url": "https://github.com/DLR-RM/stable-baselines3",
+        "default_branch": "master",
+        "description": "PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms. ",
+        "steward": "DLR-RM",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-11-28T12:50:20Z",
+        "license_metadata": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "homepage": "https://stable-baselines3.readthedocs.io"
+      },
+      "observed_default_branch_head": {
+        "sha": "95a40163c78037363c0390263869236a85814dc8",
+        "url": "https://github.com/DLR-RM/stable-baselines3/commit/95a40163c78037363c0390263869236a85814dc8",
+        "committed_at": "2026-11-28T12:50:16Z",
+        "tree_sha": "b6d61f430aa4baf4422295ab20097090ec920910",
+        "commit_message": "Remove Python 3.10 support, add 3.14 support (#2302)"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "0951e29b4f9a29265d8f805f8fbba6e948030b17",
+        "size": 1075,
+        "url": "https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/DLR-RM/stable-baselines3/95a40163c78037363c0390263869236a85814dc8/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "b98b4ade7933a994f78842f192494b42543a8102",
+        "size": 16229,
+        "url": "https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/README.md",
+        "download_url": "https://raw.githubusercontent.com/DLR-RM/stable-baselines3/95a40163c78037363c0390263869236a85814dc8/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "pytorch/rl",
+      "name": "TorchRL",
+      "decision": "DEFER",
+      "license": "MIT",
+      "proposed_use": "Advanced replay/loss tooling for demonstrated scale requirements",
+      "fit": "Overlaps reference learners; no measured throughput or capability need.",
+      "gate": "A reproducible need beyond simpler tools, pinned tensor semantics, checkpoint compatibility and cost comparison.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "pytorch/rl",
+        "url": "https://github.com/pytorch/rl",
+        "default_branch": "main",
+        "description": "A modular, primitive-first, python-first PyTorch library for Reinforcement Learning.",
+        "steward": "pytorch",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T18:07:20Z",
+        "license_metadata": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "homepage": "https://pytorch.org/rl"
+      },
+      "observed_default_branch_head": {
+        "sha": "0645ec16fa5d36c79b69d1b5e54979a40dd6dce4",
+        "url": "https://github.com/pytorch/rl/commit/0645ec16fa5d36c79b69d1b5e54979a40dd6dce4",
+        "committed_at": "2026-12-07T15:31:30Z",
+        "tree_sha": "0e8196b8c61b0178e961607041f3fbae37bc3b86",
+        "commit_message": "[CI] Resolve Python 3.15 wheel dependencies from PyPI (#4828)"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "426ba7a3fc3dacaa7bed9159c49b5a989654a14a",
+        "size": 1098,
+        "url": "https://github.com/pytorch/rl/blob/0645ec16fa5d36c79b69d1b5e54979a40dd6dce4/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/pytorch/rl/0645ec16fa5d36c79b69d1b5e54979a40dd6dce4/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "faecdb3b1c64e952fc8c237142877a59dc743430",
+        "size": 27307,
+        "url": "https://github.com/pytorch/rl/blob/0645ec16fa5d36c79b69d1b5e54979a40dd6dce4/README.md",
+        "download_url": "https://raw.githubusercontent.com/pytorch/rl/0645ec16fa5d36c79b69d1b5e54979a40dd6dce4/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "AI4Finance-Foundation/FinRL",
+      "name": "FinRL",
+      "decision": "DEFER",
+      "license": "MIT",
+      "proposed_use": "Research examples and environment assumptions to challenge",
+      "fit": "Current README points to FinRL-X evolution; examples are not qualified financial semantics or TradingGYM efficacy.",
+      "gate": "Audit exact selected environment's costs, actions, accounting, splits and invalid inputs; preserve local guarded environment/oracle.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "AI4Finance-Foundation/FinRL",
+        "url": "https://github.com/AI4Finance-Foundation/FinRL",
+        "default_branch": "master",
+        "description": "FinRL®:  Financial Reinforcement Learning. 🔥",
+        "steward": "AI4Finance-Foundation",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T00:33:51Z",
+        "license_metadata": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "homepage": "https://finrl.ai"
+      },
+      "observed_default_branch_head": {
+        "sha": "d08e638dc7cafd374a631d48573ad354b37687ad",
+        "url": "https://github.com/AI4Finance-Foundation/FinRL/commit/d08e638dc7cafd374a631d48573ad354b37687ad",
+        "committed_at": "2026-11-27T07:14:50Z",
+        "tree_sha": "43c16c5084bad8ddcfc0e6f341ee9d9e25a913c7",
+        "commit_message": "Merge pull request #1491 from jellyfishing2346/fix/bug-backlog"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "cbeb60a100b33079b5c90102fb89b4f9f229437c",
+        "size": 1093,
+        "url": "https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL/d08e638dc7cafd374a631d48573ad354b37687ad/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "50e026b2c8715f4683f548afde0d782da777fc9e",
+        "size": 23178,
+        "url": "https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md",
+        "download_url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL/d08e638dc7cafd374a631d48573ad354b37687ad/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    },
+    {
+      "candidate_key": "google/or-tools",
+      "name": "OR-Tools",
+      "decision": "INVESTIGATE",
+      "license": "Apache-2.0",
+      "proposed_use": "Budgeted research acquisition and scheduling with complementarity",
+      "fit": "Useful only after a real recurring task and value/cost observations exist.",
+      "gate": "Exact small-instance exhaustive optimum vs greedy/cheap-first, integer/cost bounds, input-output serialization and no fabricated task utility.",
+      "source_status": "VERIFIED_PRIMARY_METADATA_AND_PINNED_LICENSE_README",
+      "repository": {
+        "repo": "google/or-tools",
+        "url": "https://github.com/google/or-tools",
+        "default_branch": "main",
+        "description": "Google's Operations Research tools:",
+        "steward": "google",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-08T18:13:34Z",
+        "license_metadata": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "homepage": "https://developers.google.com/optimization/"
+      },
+      "observed_default_branch_head": {
+        "sha": "6b4900eb5561e54f80301be6c135ba9e27cdf2b8",
+        "url": "https://github.com/google/or-tools/commit/6b4900eb5561e54f80301be6c135ba9e27cdf2b8",
+        "committed_at": "2026-12-08T12:33:39Z",
+        "tree_sha": "89adacc524467e5266218ba0e10b0c1f25586ea2",
+        "commit_message": "[flatzinc] Support negative index bases in ortools_inverse (#5776)"
+      },
+      "license_source": {
+        "path": "LICENSE",
+        "sha": "faa716304ebe60f0f22a999429635f2a959e51f9",
+        "size": 12419,
+        "url": "https://github.com/google/or-tools/blob/6b4900eb5561e54f80301be6c135ba9e27cdf2b8/LICENSE",
+        "download_url": "https://raw.githubusercontent.com/google/or-tools/6b4900eb5561e54f80301be6c135ba9e27cdf2b8/LICENSE"
+      },
+      "readme_source": {
+        "path": "README.md",
+        "sha": "37cab24c9ab957d9f417f7a966b3cbcebe7de56a",
+        "size": 5902,
+        "url": "https://github.com/google/or-tools/blob/6b4900eb5561e54f80301be6c135ba9e27cdf2b8/README.md",
+        "download_url": "https://raw.githubusercontent.com/google/or-tools/6b4900eb5561e54f80301be6c135ba9e27cdf2b8/README.md"
+      },
+      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
+      "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
+      "unverified": [
+        "package supply-chain/provenance beyond retrieved metadata",
+        "runtime lifecycle conformance except the separately reported installed skfolio probe",
+        "true maintenance burden and future stewardship",
+        "empirical task utility",
+        "provider and dataset entitlements"
+      ]
+    }
+  ],
+  "important_changes": [
+    {
+      "candidate": "OpenBB",
+      "finding": "Original repository URL redirects to openbq-org/OpenBB. Pinned root LICENSE explicitly declares Apache-2.0; GitHub detected-license field is NOASSERTION. Current official docs say V5 changed licensing while V4 retains AGPL. Official site announces OpenBQ stewardship and a separate FINOS Workspace route.",
+      "sources": [
+        "https://openbb.co/",
+        "https://github.com/OpenBB-finance/openbb-docs/blob/main/content-odp/python/faqs/license.mdx",
+        "https://github.com/openbq-org/OpenBB/blob/97d575ea360144bafb71e986040f27f9df5d6cef/LICENSE"
+      ]
+    },
+    {
+      "candidate": "FinRL",
+      "finding": "Pinned README describes FinRL-to-FinRL-X evolution. Treat successor and original environment semantics as separate integration candidates.",
+      "source": "https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md"
+    }
+  ],
+  "limitations": [
+    "HEAD pins are current-source identities, not a claim that those commits are stable releases or tested here.",
+    "Repository steward names identify the observed GitHub namespace, not verified support commitments.",
+    "Open-source software license terms do not grant rights to connected datasets, service accounts or trading operations.",
+    "No broad framework installation or runtime adoption occurred."
+  ]
+}
