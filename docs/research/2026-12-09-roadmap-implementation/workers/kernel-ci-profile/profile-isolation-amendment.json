@@ -51,5 +51,17 @@
     "before": "gym-core/tests/test_liquidity_ladder.py",
     "after": "gym-core/tests/property_stateful/test_liquidity_ladder.py"
   },
-  "qualification": "No full-CI property skip was introduced: both complete jobs install verification; minimal local invocation skips only the optional property module."
+  "qualification": "No full-CI property skip was introduced: both complete jobs install verification; minimal local invocation skips only the optional property module.",
+  "committed_delta_check_amendment": {
+    "prior_commit": "395b717d3bebcd2bd5320f972cb26b2a6e976896",
+    "prior_claim_scope": "The earlier git diff --check inspected the then-tracked working-tree diff; it did not inspect the newly untracked property file, and a clean-tree invocation would be vacuous.",
+    "observed_committed_delta_issue": "git diff --check 395b717d^ 395b717d reports a new blank line at EOF in tests/property_stateful/test_liquidity_ladder.py.",
+    "repair": "Remove only the surplus terminal blank line. No function, decorator, assertion, generated range or test budget changed.",
+    "module_ast_unchanged": true,
+    "decorated_body_excluding_terminal_separator_unchanged": true,
+    "validation": "PASS: git diff --cached --check for the staged follow-up; git diff --check 395b717d^ HEAD for the combined committed delta after the follow-up.",
+    "tests_rerun": false,
+    "reason_no_rerun": "Whitespace-only source correction; the prior two dependency-profile execution results remain applicable.",
+    "committed_delta_check_exit_code": 0
+  }
 }
