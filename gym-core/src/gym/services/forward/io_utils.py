@@ -8,6 +8,7 @@ import os
 import platform
 from pathlib import Path
 
+from ...adapters.atomic_text import write_text
 from ...adapters.snapshot_io import read_jsonl_records as read_jsonl_records
 from ...adapters.snapshot_io import readonly_snapshot as readonly_snapshot
 from .._journal_lock import append_jsonl, journal_lock
@@ -43,14 +44,9 @@ def semantic_engine_digest(manifest: dict | None = None) -> str:
 
 
 def write_text_atomic(path: Path, text: str) -> None:
-    """Atomically write UTF-8 text via temp file + fsync + os.replace."""
+    """Publish through the common unique-temp, fsync and replace primitive."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + f".tmp.{os.getpid()}")
-    with tmp.open("w", encoding="utf-8") as fh:
-        fh.write(text)
-        fh.flush()
-        os.fsync(fh.fileno())
-    os.replace(tmp, path)
+    write_text(path, text)
 
 
 def write_json_atomic(path: Path, payload: dict) -> None:
