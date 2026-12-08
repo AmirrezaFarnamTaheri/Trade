@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-08T23:05:57.388044+00:00",
+  "source_parent_commit": "7a48e075c36bacf04671604ce811f3f5f770f27a",
+  "file_sha256": {
+    "gym-core/src/gym/services/experiment_registry.py": "df711c2f9dc1089ebe9fbb688a842eea62ce0a6f26286249784dd588e7d24d21",
+    "gym-core/tests/test_experiment_census.py": "e7f87cd0e7476bcc0ce5f35361169b5e24a4ba1caffd3d953798334e59446703"
+  },
+  "baseline_new_tests": {
+    "failed": 11,
+    "note": "Includes expected absence of newly introduced diagnostic fields as well as demonstrated behavioral defects."
+  },
+  "candidate_targeted_and_preservation_tests": {
+    "passed": 96,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint_exit_code": 0,
+  "complexity_maximum": 20,
+  "complexity_exit_code": 0,
+  "remote_ci": "NOT_OBSERVED",
+  "installed_registry_contents": "NOT_OBSERVED"
+}

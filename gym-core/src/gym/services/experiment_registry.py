@@ -59,6 +59,8 @@ class ExperimentRegistry:
         self.conn.close()
 
     def append(self, kind, parent, value):
+        if type(value) is not dict or set(value) & {"id", "kind", "parent", "store", "recorded_at", "seq", "events"}:
+            raise ValueError("registry values cannot override reserved identity fields")
         body = {"kind": kind, "parent": parent, "store": self.store, "recorded_at": iso(now_utc()), **value}
         key = digest(body)
         self.conn.execute("INSERT INTO events(id,kind,parent,body) VALUES(?,?,?,?)", (key, kind, parent, json.dumps(body, default=str, allow_nan=False)))
@@ -87,6 +89,27 @@ class ExperimentRegistry:
             "SELECT id FROM events WHERE kind='EXPERIMENT' AND json_extract(body,'$.store')=? ORDER BY seq DESC LIMIT 50", (self.store,))],
             "funded_authority": False, "independent_custody": False}
 
+    def _result_census(self, through):
+        # A stray result must not close some other registered attempt. Resolve
+        # registration before choosing the latest matching outcome; otherwise a
+        # newer wrong-parent observation can hide a valid earlier negative result.
+        scoped = """WITH results AS (
+            SELECT seq,parent,body FROM events WHERE kind='RESULT' AND seq<=?
+            AND json_extract(body,'$.store')=?), eligible AS (
+            SELECT r.seq,r.body FROM results r JOIN events a
+            ON a.id=json_extract(r.body,'$.attempt_id') AND a.kind='ATTEMPT'
+            AND a.parent IS r.parent AND a.seq<r.seq AND json_extract(a.body,'$.store')=?) """
+        args = (through, self.store, self.store)
+        states = dict(self.conn.execute(scoped + """, latest AS (
+            SELECT MAX(seq) AS seq FROM eligible GROUP BY json_extract(body,'$.attempt_id'))
+            SELECT json_extract(e.body,'$.state'),COUNT(*) FROM eligible e JOIN latest l ON e.seq=l.seq
+            GROUP BY json_extract(e.body,'$.state')""", args))
+        observations = dict(self.conn.execute(scoped + "SELECT json_extract(body,'$.state'),COUNT(*) FROM results GROUP BY json_extract(body,'$.state')", args))
+        unlinked = self.conn.execute(scoped + "SELECT COUNT(*) FROM results r LEFT JOIN eligible e ON r.seq=e.seq WHERE e.seq IS NULL", args).fetchone()[0]
+        repeated = self.conn.execute(scoped + "SELECT COUNT(*) FROM (SELECT 1 FROM eligible GROUP BY json_extract(body,'$.attempt_id') HAVING COUNT(*)>1)", args).fetchone()[0]
+        return {"terminal_states": states, "result_observations_by_state": observations,
+                "unlinked_result_records": unlinked, "repeated_result_attempts": repeated}
+
     def progress(self, request):
         fields(request, "limit")
         limit = request["limit"]
@@ -96,17 +119,18 @@ class ExperimentRegistry:
         try:
             through = self.conn.execute("SELECT COALESCE(MAX(seq),0) FROM events WHERE json_extract(body,'$.store')=?", (self.store,)).fetchone()[0]
             counts = dict(self.conn.execute("SELECT kind,COUNT(*) FROM events WHERE seq<=? AND json_extract(body,'$.store')=? GROUP BY kind", (through, self.store)))
-            states = dict(self.conn.execute("""WITH latest AS (
-                SELECT MAX(seq) AS seq FROM events WHERE kind='RESULT' AND seq<=? AND json_extract(body,'$.store')=?
-                GROUP BY json_extract(body,'$.attempt_id'))
-                SELECT json_extract(e.body,'$.state'),COUNT(*) FROM events e JOIN latest l ON e.seq=l.seq
-                GROUP BY json_extract(e.body,'$.state')""", (through, self.store)))
-            rows = self.conn.execute("SELECT id,body FROM events WHERE kind='RESULT' AND seq<=? AND json_extract(body,'$.store')=? ORDER BY seq DESC LIMIT ?", (through, self.store, limit)).fetchall()
+            census = self._result_census(through)
+            states = census["terminal_states"]
+            rows = self.conn.execute("SELECT seq,id,body FROM events WHERE kind='RESULT' AND seq<=? AND json_extract(body,'$.store')=? ORDER BY seq DESC LIMIT ?", (through, self.store, limit)).fetchall()
             samples, ready, traded, unavailable = [], 0, 0, 0
-            for key, encoded in rows:
+            for seq, key, encoded in rows:
                 receipt = self.read_record(key, encoded)
                 run_id = receipt.get("run_id")
-                row = {"attempt_id": receipt["attempt_id"], "state": receipt["state"], "run_id": run_id, "reason": receipt.get("reason")}
+                registered = self.conn.execute("""SELECT 1 FROM events WHERE kind='ATTEMPT' AND id=?
+                    AND parent IS ? AND seq<? AND json_extract(body,'$.store')=?""",
+                    (receipt["attempt_id"], receipt["parent"], seq, self.store)).fetchone() is not None
+                row = {"attempt_id": receipt["attempt_id"], "state": receipt["state"], "run_id": run_id,
+                       "reason": receipt.get("reason"), "registered_attempt": registered}
                 if run_id:
                     try:
                         out = load_verified_run(self.root / "runs", run_id, store=self.store)
@@ -117,8 +141,8 @@ class ExperimentRegistry:
                         fills = result.get("fills", 0)
                         row.update(verification="VERIFIED_NATIVE", symbol=out["inputs"]["symbol"], strategy=out["inputs"]["strategy"],
                                    ready=is_ready, fills=fills, net_quote=result.get("end", {}).get("net"), quote=result.get("quote"))
-                        ready += is_ready
-                        traded += fills > 0
+                        ready += is_ready and registered
+                        traded += fills > 0 and registered
                     except (ValueError, OSError):
                         row["verification"] = "UNAVAILABLE_OR_CHANGED"
                         unavailable += 1
@@ -126,11 +150,11 @@ class ExperimentRegistry:
             at = self.conn.execute("SELECT json_extract(body,'$.recorded_at') FROM events WHERE seq=?", (through,)).fetchone()
             return {"schema": "campaign-progress/1", "store": self.store, "as_of": iso(now_utc()), "through": through,
                     "last_recorded_progress": at[0] if at else None, "defined_experiments": counts.get("EXPERIMENT", 0),
-                    "registered_attempts": counts.get("ATTEMPT", 0), "terminal_states": states,
+                    "registered_attempts": counts.get("ATTEMPT", 0), **census,
                     "completed": states.get("COMPLETED", 0), "unreported_attempts": max(0, counts.get("ATTEMPT", 0) - sum(states.values())),
                     "verified_sample": {"results_sampled": len(samples), "ready_runs": ready, "traded_runs": traded, "unavailable_runs": unavailable, "rows": samples},
                     "process_liveness": "UNKNOWN", "processes": process_status(self.root, store=self.store), "funded_authority": False,
-                    "scope": "Journal-wide counts retain repeated trials and failures. Readiness/trades are verified only for the bounded newest result sample, not extrapolated to the campaign. Saved RUNNING/progress timestamps do not prove a process is alive. External/frozen campaign definitions not registered here are outside these counts."}
+                    "scope": "Terminal states match registered attempts in the same store and parent experiment. All result observations, including historical failures, repeated outcomes and unlinked records, are counted separately; observations are not independent trials. Readiness/trades cover registered records in the bounded newest result sample only. Progress timestamps do not prove liveness. External/frozen campaigns not registered here are outside these counts."}
         finally:
             self.conn.rollback()
 

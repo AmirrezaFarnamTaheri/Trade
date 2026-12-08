@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "worker": "trial-census",
+  "baseline_sha": "7a48e075c36bacf04671604ce811f3f5f770f27a",
+  "status": "REVIEW_PENDING",
+  "sequence": 2,
+  "timestamp_utc": "2026-12-08T23:05:57.388310+00:00",
+  "last_completed": "Reproduced original regressions and repaired registered-attempt matching/envelope identity. 96 targeted and protected-gate preservation tests passed; lint and complexity pass.",
+  "next_action": "Coordinator review/cherry-pick and integrated remote CI. Source-integrity investigation proceeds separately.",
+  "owned_files": [
+    "gym-core/src/gym/services/experiment_registry.py",
+    "gym-core/tests/test_experiment_census.py"
+  ],
+  "protected_scope_unchanged": [
+    "holdout criteria",
+    "prospective checkpoint date",
+    "trial budget rules",
+    "financial authorization"
+  ]
+}
