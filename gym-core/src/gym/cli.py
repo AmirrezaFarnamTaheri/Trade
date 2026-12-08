@@ -79,6 +79,7 @@ from .commands.research import (
     summary_cmd,
     technical_report_cmd,
 )
+from .commands.workbench import add_workbench_arguments, workbench_cmd
 from .domain.bars import FIXED_RESOLUTIONS, RESOLUTIONS
 from .domain.model import InstrumentId, now_utc, parse_ts
 from .services.collector import parse_asset_count
@@ -122,6 +123,7 @@ def main(argv=None):
     p.add_argument("--data", default=str(default_data_root()),
                    help="data directory (defaults to repository data/ in source checkouts)")
     sub = p.add_subparsers(dest="cmd", required=True)
+    add_workbench_arguments(sub)
     reference = sub.add_parser("reference-portfolio", aliases=["astra-paper"], help="replay the daily spot portfolio and controls")
     reference.add_argument("--lookback-days", dest="days", type=int, help="calendar lookback from the latest decision (inclusive cutoff)")
     reference.add_argument("--compare-retries", action="store_true", help="compare six-hourly residual fills against a matched opening-only paper account")
@@ -532,6 +534,7 @@ def main(argv=None):
     commands["market-paper-terms"] = market_paper_terms_cmd
     commands["shadow-portfolio"] = shadow_portfolio_cmd
     commands["operator-review"] = operator_review_cmd
+    commands["workbench"] = workbench_cmd
     if args.cmd in commands:
         try:
             return commands[args.cmd](args)
