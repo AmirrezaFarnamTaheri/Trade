@@ -9,17 +9,19 @@
   "workstreams": [
     {
       "id": "W01",
-      "status": "REVIEW_PENDING",
+      "status": "FINAL_CI_PENDING",
       "implementation": "CI defects repaired; publication receipts retained",
-      "next": "Full final-head CI, including corrected Chrome accessibility stage",
+      "next": "Observe full final-head CI with the corrected verification profile; merge and installed-host qualification remain separate gates.",
       "evidence": [
         "workers/publication-security/report.md",
-        "workers/independent-review/report.md"
+        "workers/independent-review/report.md",
+        "workers/full-validation/report.md",
+        "workers/kernel-ci-profile/report.md"
       ]
     },
     {
       "id": "W02",
-      "status": "REVIEW_PENDING",
+      "status": "IMPLEMENTED_SCOPED_FINAL_CI_PENDING",
       "implementation": "Canonical exact spot postings; strict terms; immutable unsupported-fill quarantine; architecture ownership decisions",
       "next": "Integrated CI and exact supported-scope review; specialized products remain outside qualified scope",
       "evidence": [
@@ -29,7 +31,7 @@
     },
     {
       "id": "W03",
-      "status": "REVIEW_PENDING",
+      "status": "IMPLEMENTED_SCOPED_REAL_EVIDENCE_BLOCKED",
       "implementation": "Structured facts with source-scoped revisions, receipt/public clocks, conflicts, current use rights and scaled consumers",
       "next": "Real adjudicated sources, actual entitlement and authenticity; general financial-document extraction is not implemented",
       "evidence": [
@@ -59,7 +61,7 @@
     },
     {
       "id": "W06",
-      "status": "REVIEW_PENDING",
+      "status": "SUPPORTED_SCOPE_IMPLEMENTED_FINAL_CI_PENDING",
       "implementation": "Existing supported paper lifecycle preserved and tested; strict external-fact translation and reconciliation strengthened",
       "next": "Final integrated CI; actual venue fees/fills/depth and unsupported instrument lifecycle remain unknown",
       "evidence": [
@@ -79,7 +81,7 @@
     },
     {
       "id": "W08",
-      "status": "REVIEW_PENDING",
+      "status": "RECOVERY_IMPLEMENTED_PROSPECTIVE_BLOCKED",
       "implementation": "Transactional checkpoint snapshots/CAS/recovery; full trial census repair; protected protocols preserved",
       "next": "Final CI, separately authorized reviewers/custody and new permitted prospective cohort; no holdout reuse",
       "evidence": [
@@ -90,7 +92,7 @@
     },
     {
       "id": "W09",
-      "status": "REVIEW_PENDING",
+      "status": "FROZEN_STUDY_COMPLETE_NO_ADOPTION",
       "implementation": "Frozen RL0/RL1 study complete, independently reconstructed; negative/mixed result retained; no adoption",
       "next": "Stop escalation on current evidence; real action support and RL2/RL3 prospective studies remain gated",
       "evidence": [
@@ -100,7 +102,7 @@
     },
     {
       "id": "W10",
-      "status": "REVIEW_PENDING",
+      "status": "REVIEW_COMPLETE_CONFORMANCE_FAILED_SCOPED",
       "implementation": "Fifteen external candidates pinned/reviewed; frozen conformance experiment retained with two failed tolerance gates",
       "next": "No runtime replacement; any adapter needs selected task, permissions and fresh conformance/economics",
       "evidence": [
@@ -196,10 +198,11 @@
     "run_id": 48187019224,
     "status": "REPAIR_REQUIRED",
     "failure": "Kernel job omitted existing verification group; Hypothesis import failed during collection before tests ran.",
-    "next": "Add locked verification group to native job and qualify final head.",
+    "next": "Publish the repaired source and observe all applicable jobs at the final head.",
     "local_repair_commit": "10e7f88ac0c5c9bd2e185cf60b12ad1bf26605b5",
-    "repair_validation": "Clean profile reproduced collection error; repaired locked verification profile passed45 affected tests with0skips."
+    "repair_validation": "Clean profile reproduced collection error; repaired locked verification profile passed 45 affected tests with zero skips. After unchanged property-test isolation, the minimal developer profile passed 23 ordinary liquidity tests with one explicit optional-module skip; full verification still passed 45 with zero skips."
   },
   "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114/checks",
-  "status_scope": "Repository snapshot before final hosted run. Living Page and GitHub checks carry later provider observations; immutable failed/unfinished worker receipts remain historical."
+  "status_scope": "Repository snapshot before final hosted run. Living Page and GitHub checks carry later provider observations; immutable failed/unfinished worker receipts remain historical.",
+  "prepublication_head_observed": "69ac97942e79aa3ccfd17e6ddc7f4702ab03186c"
 }
