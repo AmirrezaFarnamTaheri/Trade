@@ -23,6 +23,7 @@ The general `data/` ignore rule accidentally covered the published `agents/10-va
 - Downloaded the official Gitleaks 8.24.3 Linux x64 release; archive SHA-256 `9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c` matches its official release checksum.
 - Baseline scan: 179 findings; exact match to the CI fingerprint set.
 - Repaired scan of the same range through the parent implementation checkpoint: zero findings, four commits and about 69.19 MB scanned.
+- Full reachable history at `4f6b7851eef83d1b88540794ced9c9b519c5686e`: **776 commits, 184,282,666 bytes, zero unignored findings, exit 0**.
 - `git ls-files -ci --exclude-standard`: empty.
 - `test_regressions_safety_boundaries.py::test_no_tracked_file_is_also_ignored`: 1 passed.
 - Positive control in a separate disposable Git repository: a new opaque synthetic detector fixture at the **same historical path and line 669**, with the complete new ignore file copied in, remains detected (`generic-api-key`, scanner exit 2). Thus an unrelated new commit cannot inherit a historical exception.

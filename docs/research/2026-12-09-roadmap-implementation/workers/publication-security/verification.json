@@ -32,5 +32,14 @@
     "Remote integrated CI must run after cherry-pick",
     "Installed host evidence not implied",
     "PDF provenance discrepancy not adjudicated"
-  ]
+  ],
+  "full_history_scan": {
+    "source_commit": "4f6b7851eef83d1b88540794ced9c9b519c5686e",
+    "gitleaks_version": "8.24.3",
+    "log_opts": "HEAD",
+    "exit_code": 0,
+    "unignored_findings": 0,
+    "commits_scanned": 776,
+    "bytes_scanned": 184282666
+  }
 }
