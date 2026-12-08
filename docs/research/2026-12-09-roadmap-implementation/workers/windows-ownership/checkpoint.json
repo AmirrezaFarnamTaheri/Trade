@@ -38,9 +38,18 @@
     "lint": "PASS",
     "native_windows": "NOT_RUN"
   },
-  "artifact_sha256": {
-    "gym-core/src/gym/adapters/secret_store.py": "1dad3583a63d9c35232e6c8ea90774eb579b3372efaa9435bcf8b826d6d6566b",
-    "gym-core/tests/test_secret_store.py": "ec91fcd73fd57c479d2750e14f165e65c0310c0906628fb0c79823169c761985",
-    "gym-core/tests/test_secret_store_contracts.py": "cfbf2072486c32ee82b6a7d9572d1648d7db2350346b4dc26cd8d20c4ca0d5ad"
-  }
+  "artifact_sha256": [
+    {
+      "path": "gym-core/src/gym/adapters/secret_store.py",
+      "sha256": "1dad3583a63d9c35232e6c8ea90774eb579b3372efaa9435bcf8b826d6d6566b"
+    },
+    {
+      "path": "gym-core/tests/test_secret_store.py",
+      "sha256": "ec91fcd73fd57c479d2750e14f165e65c0310c0906628fb0c79823169c761985"
+    },
+    {
+      "path": "gym-core/tests/test_secret_store_contracts.py",
+      "sha256": "cfbf2072486c32ee82b6a7d9572d1648d7db2350346b4dc26cd8d20c4ca0d5ad"
+    }
+  ]
 }

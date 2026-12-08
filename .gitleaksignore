@@ -188,3 +188,8 @@ e0ae38553c884e09348199fb5a7156b5cb49e0ca:evidence/studies/v3-adaptive-engine/ven
 8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1639
 8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1674
 8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1683
+
+# Three verified Windows source/test digests in the first roadmap checkpoint.
+761d78b3c2c383218ebebc2a985ac29687ba7b02:docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/checkpoint.json:generic-api-key:42
+761d78b3c2c383218ebebc2a985ac29687ba7b02:docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/checkpoint.json:generic-api-key:43
+761d78b3c2c383218ebebc2a985ac29687ba7b02:docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/checkpoint.json:generic-api-key:44
