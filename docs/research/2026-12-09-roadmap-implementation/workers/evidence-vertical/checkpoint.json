@@ -1,0 +1,45 @@
+{
+  "initiative_id": "W03 and W05",
+  "run_id": "evidence-vertical-2026-12-09",
+  "sequence": 2,
+  "actor": "windows_ownership/evidence_vertical",
+  "baseline_sha": "fb1d24a3",
+  "branch": "rnd/evidence-vertical-2026-12-09",
+  "status": "CHECKPOINTED",
+  "last_completed": "W03 candidate implemented and tested: 56 tests passed, lint and complexity ratchet passed; schema v2 preserves old observation body identities and unknown receipts.",
+  "next_action": "Root reviews/cherry-picks W03 increment; worker implements read-only investment_thesis service and independent synthetic DCF oracle tests.",
+  "intended_files": [
+    "gym-core/src/gym/services/research_protocol.py",
+    "gym-core/src/gym/services/research_observations.py",
+    "gym-core/src/gym/services/investment_thesis.py",
+    "gym-core/tests/test_evidence_semantics.py",
+    "gym-core/tests/test_investment_thesis.py"
+  ],
+  "acceptance": [
+    "Do not replace receipt history or legacy source identity",
+    "Source revisions cannot cross authority chains",
+    "Equal-vintage material conflicts abstain",
+    "Typed dimensions, expiry, withdrawals and declared rights are enforced",
+    "DCF is bounded, source-linked, dimensionally checked and explicitly hypothetical",
+    "No financial writer, order, promotion or claim of empirical task utility"
+  ],
+  "limits": [
+    "Actual pilot source authenticity and usage rights are unknown",
+    "Synthetic test fixtures do not establish prospective task utility",
+    "Root owns CLI composition"
+  ],
+  "timestamp_utc": "2026-12-08T22:58:08.900544+00:00",
+  "tests": {
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0,
+    "lint": "PASS",
+    "complexity_ratchet": "PASS",
+    "independent_review": "PENDING"
+  },
+  "artifact_sha256": {
+    "gym-core/src/gym/services/research_protocol.py": "54eea18aebdfecfc40a3105ddd9af281b0d3bbd708f02d6bcc24481c9f8322ba",
+    "gym-core/src/gym/services/research_observations.py": "ea2bb272e6f0ab78070d43a05c43ca22a594f23c763910160f81e619f16cfe79",
+    "gym-core/tests/test_evidence_semantics.py": "1317bb293dd18e92f8643e92bf608ed755f864caa4116a0ac4153e4845119a08"
+  }
+}

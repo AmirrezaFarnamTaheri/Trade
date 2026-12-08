@@ -20,6 +20,15 @@ from ..domain.strategy import digest
 from .paper import paper
 from .reports import economic_report
 from .research_grounding import MetricUnavailable, _number, resolve_run_metric
+from .research_observations import (
+    REFERENCE_FIELDS,
+    EvidenceUnavailable,
+    identifier,
+    require_usable,
+    select_observation,
+    validate_evidence,
+    validate_supersession,
+)
 
 
 def _engine_digest():
@@ -45,14 +54,14 @@ class ResearchProtocol:
             tables = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if version == 0 and tables:
                 raise ValueError("refusing an existing unversioned protocol database")
-            if version not in (0, 1):
+            if version not in (0, 1, 2):
                 raise ValueError("unsupported protocol schema")
             if not version:
                 execute_schema(self.conn, """
                     CREATE TABLE evaluations(id TEXT PRIMARY KEY, body TEXT NOT NULL, registered_at TEXT NOT NULL,
                         state TEXT NOT NULL CHECK(state IN ('REGISTERED','CONSUMED','EVALUATED','INCOMPLETE','FAILED')), result TEXT);
                     CREATE TABLE outcomes(run_id TEXT PRIMARY KEY, body TEXT NOT NULL, resolved_at TEXT);
-                    CREATE TABLE observations(id TEXT PRIMARY KEY,body TEXT NOT NULL,known_at TEXT NOT NULL);
+                    CREATE TABLE observations(id TEXT PRIMARY KEY,body TEXT NOT NULL,known_at TEXT NOT NULL,received_at TEXT);
                     CREATE TRIGGER retain_observation BEFORE DELETE ON observations
                         BEGIN SELECT RAISE(ABORT,'retain observation'); END;
                     CREATE TRIGGER frozen_observation BEFORE UPDATE ON observations
@@ -65,7 +74,12 @@ class ResearchProtocol:
                         BEGIN SELECT RAISE(ABORT,'retain outcome'); END;
                     CREATE TRIGGER resolved_outcome BEFORE UPDATE ON outcomes WHEN OLD.resolved_at IS NOT NULL
                         BEGIN SELECT RAISE(ABORT,'resolved outcome is immutable'); END;
-                    PRAGMA user_version=1;""")
+                    PRAGMA user_version=2;""")
+            elif version == 1:
+                # Preserve old bodies, IDs and conservative known_at gates. The
+                # original receipt time was not stored, so never invent it.
+                self.conn.execute("ALTER TABLE observations ADD COLUMN received_at TEXT")
+                self.conn.execute("PRAGMA user_version=2")
             tables = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             triggers = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
             if tables != {"evaluations", "outcomes", "observations"} or triggers != {"frozen_evaluation", "retain_evaluation", "retain_outcome", "resolved_outcome", "retain_observation", "frozen_observation"}:
@@ -260,7 +274,7 @@ class ResearchProtocol:
 
     def _prepare_observation(self, row, origin, now):
         names = "source_id series subject kind unit value published_at revision_at"
-        optional = ("measured_at", "confirmed_at", "unit_epoch", "components")
+        optional = ("measured_at", "confirmed_at", "unit_epoch", "components", "evidence")
         fields(row, names + " " + " ".join(k for k in optional if type(row) is dict and k in row))
         for key in ("source_id", "series", "subject", "unit", "kind"):
             if type(row[key]) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/%-]{0,95}", row[key]):
@@ -306,6 +320,9 @@ class ResearchProtocol:
                     total += _number(component["value"])
                 if total != _number(row["value"]):
                     raise ValueError("components must reconcile exactly to the numeric value in its declared unit")
+        if "evidence" in row:
+            evidence, context_id = validate_evidence(row)
+            row = {**row, "evidence": evidence, "context_id": context_id}
         body = {**row, "published_at": iso(published), "revision_at": iso(revised), "store": self.store,
                 "source_authenticity_verified": False, "rights_verified": False, "origin": origin}
         known = iso(max(now, published, revised or published, confirmed or published))
@@ -322,35 +339,84 @@ class ResearchProtocol:
         prepared = [self._prepare_observation(row, origin, now) for row in rows]
         with self._write():
             for key, body, known in prepared:
-                self.conn.execute("INSERT OR IGNORE INTO observations VALUES(?,?,?)", (key, body, known))
+                decoded = json.loads(body)
+                parents = {}
+                for parent_id in decoded.get("evidence", {}).get("supersedes", []):
+                    parent = self.conn.execute("SELECT body FROM observations WHERE id=?", (parent_id,)).fetchone()
+                    if parent is not None:
+                        parents[parent_id] = json.loads(parent[0])
+                        if digest(parents[parent_id]) != parent_id:
+                            raise ValueError("observation digest mismatch")
+                validate_supersession(decoded, parents)
+                self.conn.execute("INSERT OR IGNORE INTO observations VALUES(?,?,?,?)", (key, body, known, iso(now)))
         return {"authority": "PAPER_ONLY", "funded_authority": False, "imported_ids": [key for key, _, _ in prepared],
                 "limitation": "Native receipt time prevents backdating knowledge. Source labels, content authenticity and rights remain unverified."}
 
-    def observation(self, reference, as_of):
-        """Latest known value for one exact source/series/subject/kind/unit reference."""
-        fields(reference, "source_id series subject kind unit")
-        for value in reference.values():
-            if type(value) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/%-]{0,95}", value):
-                raise ValueError("invalid observation reference")
+    def observation_history(self, reference, as_of, *, availability="RECEIVED"):
+        """Immutable receipt history or explicitly unverified public-time reconstruction."""
+        fields(reference, " ".join(REFERENCE_FIELDS) + (" context_id" if type(reference) is dict and "context_id" in reference else ""))
+        for key, value in reference.items():
+            identifier(value, key)
+        if availability not in ("RECEIVED", "PUBLIC_INFORMATION"):
+            raise ValueError("availability must be RECEIVED or PUBLIC_INFORMATION")
         cutoff = instant(as_of)
         if cutoff > instant(self.clock()):
             raise ValueError("observation cutoff is in the future")
-        row = self.conn.execute("""SELECT id,body,known_at FROM observations WHERE known_at<=?
-            AND json_extract(body,'$.store')=? AND json_extract(body,'$.source_id')=?
+        rows = self.conn.execute("""SELECT id,body,known_at,received_at FROM observations
+            WHERE json_extract(body,'$.store')=? AND json_extract(body,'$.source_id')=?
             AND json_extract(body,'$.series')=? AND json_extract(body,'$.subject')=?
             AND json_extract(body,'$.kind')=? AND json_extract(body,'$.unit')=?
-            ORDER BY coalesce(json_extract(body,'$.measured_at'),json_extract(body,'$.published_at')) DESC,
-            json_extract(body,'$.published_at') DESC,
-            coalesce(json_extract(body,'$.revision_at'),json_extract(body,'$.published_at')) DESC,
-            known_at DESC,id DESC LIMIT 1""",
-            (iso(cutoff), self.store, *(reference[k] for k in ("source_id", "series", "subject", "kind", "unit")))).fetchone()
-        if row is None:
-            return None
-        key, raw, known = row
-        body = json.loads(raw)
-        if digest(body) != key:
-            raise ValueError("observation digest mismatch")
-        return {**body, "observation_id": key, "known_at": known}
+            ORDER BY known_at,id LIMIT 2001""", (self.store, *(reference[k] for k in REFERENCE_FIELDS))).fetchall()
+        if len(rows) > 2000:
+            raise ValueError("observation history exceeds 2000 matching rows; narrow the series")
+        visible = []
+        for key, raw, known, received in rows:
+            body = json.loads(raw)
+            if digest(body) != key:
+                raise ValueError("observation digest mismatch")
+            public = max(body["published_at"], body["revision_at"] or body["published_at"],
+                         body.get("confirmed_at", body["published_at"]))
+            available_at = known if availability == "RECEIVED" else public
+            if available_at <= iso(cutoff) and ("context_id" not in reference or body.get("context_id") == reference["context_id"]):
+                visible.append({**body, "observation_id": key, "known_at": known, "received_at": received})
+        return {"as_of": iso(cutoff), "availability": availability, "rows": visible,
+                "source_authenticity_verified": False, "rights_verified": False,
+                "limitation": "Public-time reconstruction uses declared publication clocks, not installation knowledge or verified entitlements."}
+
+    def observation(self, reference, as_of):
+        """Latest unambiguous received observation; material conflicts cannot be hash-ranked."""
+        selected = select_observation(self.observation_history(reference, as_of)["rows"])
+        if selected is not None and "evidence" in selected:
+            require_usable(selected, at=instant(as_of), usage="RESEARCH_READ")
+        return selected
+
+    def resolve_observation(self, reference, as_of, *, consumed_at=None, usage="RESEARCH_READ", availability="RECEIVED"):
+        """Resolve typed evidence for a declared use, returning an explicit abstention on missing/conflicting data."""
+        cutoff = instant(as_of)
+        consumed = instant(self.clock() if consumed_at is None else consumed_at)
+        if not cutoff <= consumed <= instant(self.clock()):
+            raise ValueError("consumption must be between the cutoff and the current clock")
+        history = self.observation_history(reference, cutoff, availability=availability)
+        result = {"status": "UNAVAILABLE", "reason": None, "observation": None, "related_ids": [],
+                  "as_of": iso(cutoff), "consumed_at": iso(consumed), "availability": availability,
+                  "source_authenticity_verified": False, "rights_verified": False,
+                  "funded_authority": False, "order_submitted": False}
+        try:
+            selected = select_observation(history["rows"])
+            if selected is None:
+                raise EvidenceUnavailable("MISSING_EVIDENCE")
+            require_usable(selected, at=consumed, usage=usage)
+            if availability == "RECEIVED" and consumed > cutoff:
+                current = select_observation(self.observation_history(reference, consumed)["rows"])
+                if current is not None:
+                    require_usable(current, at=consumed, usage=usage)
+                    if current["observation_id"] != selected["observation_id"]:
+                        raise EvidenceUnavailable("SUPERSEDED_AT_CONSUMPTION", [selected["observation_id"], current["observation_id"]])
+        except EvidenceUnavailable as error:
+            result.update(reason=error.reason, related_ids=list(error.observation_ids))
+        else:
+            result.update(status="AVAILABLE_DECLARED", observation=selected)
+        return result
 
     def screen(self, request):
         fields(request, "source_id series kind unit as_of descending limit max_age_seconds")
@@ -364,28 +430,35 @@ class ResearchProtocol:
         for name in ("source_id", "series", "kind", "unit"):
             if type(request[name]) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/%-]{0,95}", request[name]):
                 raise ValueError("invalid screen label")
-        rows = self.conn.execute("""SELECT id,body,known_at FROM observations WHERE known_at<=?
+        rows = self.conn.execute("""SELECT id,body,known_at,received_at FROM observations WHERE known_at<=?
             AND json_extract(body,'$.store')=? AND json_extract(body,'$.source_id')=?
             AND json_extract(body,'$.series')=? AND json_extract(body,'$.kind')=? AND json_extract(body,'$.unit')=?
             ORDER BY known_at,id LIMIT 2001""", (iso(cutoff), self.store, *(request[k] for k in ("source_id", "series", "kind", "unit")))).fetchall()
         if len(rows) > 2000:
             raise ValueError("screen exceeds 2000 matching observations")
-        latest = {}
-        for key, raw, known in rows:
+        by_subject = {}
+        for key, raw, known, received in rows:
             body = json.loads(raw)
             if digest(body) != key:
                 raise ValueError("observation digest mismatch")
             subject = body["subject"]
-            vintage = (body.get("measured_at", body["published_at"]), body["published_at"],
-                       body["revision_at"] or body["published_at"], known, key)
-            if subject not in latest or vintage > latest[subject][0]:
-                latest[subject] = vintage, {**body, "observation_id": key, "known_at": known}
-        eligible = [body for _, body in latest.values()
+            by_subject.setdefault(subject, []).append({**body, "observation_id": key, "known_at": known, "received_at": received})
+        latest, quarantined = {}, []
+        for subject, candidates in by_subject.items():
+            try:
+                selected = select_observation(candidates)
+                if "evidence" in selected:
+                    require_usable(selected, at=cutoff, usage="RESEARCH_READ")
+                latest[subject] = selected
+            except EvidenceUnavailable as error:
+                quarantined.append({"subject": subject, "reason": error.reason, "observation_ids": list(error.observation_ids)})
+        eligible = [body for body in latest.values()
                     if (cutoff - parse_ts(body.get("measured_at", body["published_at"]))).total_seconds() <= request["max_age_seconds"]]
         numeric = request["kind"] != "NEWS"
         ranked = sorted(eligible, key=lambda row: (_number(row["value"]) if numeric else row["published_at"], row["subject"]), reverse=request["descending"])
         return {"authority": "PAPER_ONLY", "funded_authority": False, "as_of": iso(cutoff),
-                "matching_observations": len(rows), "subjects": len(latest), "stale_subjects": len(latest) - len(eligible),
+                "matching_observations": len(rows), "subjects": len(by_subject), "stale_subjects": len(latest) - len(eligible),
+                "quarantined_subjects": quarantined,
                 "rows": ranked[:request["limit"]], "source_authenticity_verified": False,
                 "ranking": "NUMERIC_VALUE" if numeric else "PUBLICATION_TIME",
                 "limitation": "Ranks one supplied source/series/kind/unit using the latest known vintage per subject. "
