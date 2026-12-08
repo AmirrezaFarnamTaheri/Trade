@@ -30,12 +30,12 @@
   ],
   "implementation": "SCOPED_FIX_COMPLETE",
   "tests": "PASSED_SCOPED",
-  "review": "IN_PROGRESS",
+  "review": "SCOPED_REVIEW_COMPLETED",
   "ci": "REMOTE_REPAIRED_HEAD_NOT_OBSERVED",
   "host": "UNKNOWN",
   "authority": "NOT_GRANTED",
-  "last_action": "Resumed interrupted dirty diff without replacing it. Repaired evidence consumption preserves current unsuperseded corroborator membership. Combined independent contract suite passed 175 tests; 288-case/864-scenario cash oracle readback exactly matched its preserved script and result digests.",
-  "next_action": "Commit corroboration fix and original counterexample; complete scoped review report and hand off to coordinator for integration and remote CI.",
+  "last_action": "Committed corroboration repair; completed independent review and reproduced the 288-case/864-scenario cash receipt byte identities. Final evidence is ready for coordinator integration.",
+  "next_action": "Coordinator cherry-picks corroboration fix and review receipts, verifies combined source and repaired-head Chrome/axe CI; keep installed-host and authority unknown.",
   "commands": [
     {
       "command": "git worktree add -b rnd/independent-review-2026-12-09 /workspace/scratch/a3b28978b659/independent-review 0bae8915",
@@ -101,9 +101,12 @@
   "limitations": [
     "This local checkpoint becomes durable only when committed and published by the coordinator.",
     "A passing local Chromium test is not a passing rerun of the original GitHub Chrome job.",
-    "Local real-browser validation is BLOCKED by the absent Chromium binary; remote CI on the repaired head remains required."
+    "Local real-browser validation is BLOCKED by the absent Chromium binary; remote CI on the repaired head remains required.",
+    "This is a scoped cross-worker review, not an all-files audit or authorized independent human review.",
+    "Later RL CLI additions and previously authored recovery/census code are excluded from this reviewer scope."
   ],
   "commits": [
-    "6488bfea0bf00ef88cbacc297d4efd9aa66215c5"
+    "6488bfea0bf00ef88cbacc297d4efd9aa66215c5",
+    "8edb458778b6fd412c0e9a7696f440354ec1af53"
   ]
 }
