@@ -56,14 +56,24 @@ class TradeFillTerms:
     def __post_init__(self) -> None:
         if self.side not in {"BUY", "SELL"}:
             raise ValueError("trade fill requires BUY or SELL side")
-        if not self.order_id or not self.fill_id:
-            raise ValueError("order_id and fill_id required")
+        if any(not isinstance(value, str) or not value.strip() or len(value) > 128
+               for value in (self.order_id, self.fill_id)):
+            raise ValueError("bounded order_id and fill_id required")
+        if any(type(scale) is not AssetScaleSpec for scale in (self.base, self.quote, self.fee_asset)):
+            raise ValueError("typed base, quote and fee asset scales required")
         if self.base.asset == self.quote.asset:
             raise ValueError("base and quote assets must differ")
         if any(type(q) is not int or q <= 0 for q in (self.base_quanta, self.quote_quanta)):
             raise ValueError("positive base and quote fill quanta required")
         if type(self.fee_quanta) is not int:
             raise ValueError("exact signed integer fee_quanta required")
+        if type(self.unsettled) is not bool:
+            raise ValueError("unsettled must be a boolean")
+        if self.proceeds_key is not None and (
+            self.side != "SELL" or not isinstance(self.proceeds_key, str)
+            or not self.proceeds_key.strip() or len(self.proceeds_key) > 256
+        ):
+            raise ValueError("a bounded proceeds key requires a sale")
 
 
 def opening_balance_postings(scale: AssetScaleSpec, quanta: int) -> tuple[JournalPosting, JournalPosting]:

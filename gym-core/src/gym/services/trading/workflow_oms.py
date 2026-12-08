@@ -27,6 +27,7 @@ from ...domain.accounting.order_attempt import (
     maker_order_ids,
 )
 from ...domain.accounting.sale_proceeds import sale_proceeds_account
+from ...domain.accounting.templates import TradeFillTerms, spot_fill_postings
 from ...domain.bars import qualified
 from ...domain.execution.feasibility import OrderFeasibilityEnvelope
 from ...domain.execution.maker_quote_planner import (
@@ -72,36 +73,17 @@ class SpotFill:
             raise ValueError("positive integer fill quanta required")
         if type(self.fee_asset) is not AssetScaleSpec or type(self.fee_quanta) is not int:
             raise ValueError("exact signed fee quanta required")
+        if type(self.unsettled) is not bool:
+            raise ValueError("unsettled must be a boolean")
 
 
 def _spot_fill_postings(order_id, terms, fill):
-    buy = terms.side == "BUY"
-    sent, received = (terms.quote, terms.base) if buy else (terms.base, terms.quote)
-    spent, acquired = (fill.quote_quanta, fill.base_quanta) if buy else (fill.base_quanta, fill.quote_quanta)
     gated = sale_proceeds_account(terms, order_id)
-    target = C.CLEARING_UNSETTLED if gated is not None or fill.unsettled else C.ASSET_AVAILABLE
-    target_key = gated.sub_key if gated is not None else fill.fill_id if fill.unsettled else ""
-    postings = [
-        *transfer(sent, spent, C.RESERVATION_HOLD, C.CLEARING_EXCHANGE_SWAP,
-                  source_key=order_id, destination_key=fill.fill_id),
-        *transfer(received, acquired, C.CLEARING_EXCHANGE_SWAP, target,
-                  source_key=fill.fill_id, destination_key=target_key),
-    ]
-    fee_asset, fee = fill.fee_asset, fill.fee_quanta
-    if fee_asset.asset in {sent.asset, received.asset} and fee_asset not in (sent, received):
-        raise ValueError("fill fee scale differs from the admitted contract")
-    if fee > 0:
-        if fee_asset == received:
-            if fee > acquired:
-                raise ValueError("fee exceeds this fill's received quanta")
-            source, key = target, target_key
-        else:
-            source, key = C.RESERVATION_HOLD, order_id
-        postings.extend(transfer(fee_asset, fee, source, C.EXPENSE_FEE, source_key=key))
-    if fee < 0:
-        postings.extend(transfer(fee_asset, -fee, C.INCOME_REBATE, C.CLEARING_UNSETTLED,
-                                 destination_key=f"rebate:{fill.fill_id}"))
-    return tuple(postings)
+    return spot_fill_postings(TradeFillTerms(
+        order_id, fill.fill_id, terms.side, terms.base, terms.quote,
+        fill.base_quanta, fill.quote_quanta, fill.fee_asset, fill.fee_quanta,
+        fill.unsettled, gated.sub_key if gated is not None else None,
+    ))
 
 
 def maker_midpoint(bid, ask):
@@ -257,11 +239,21 @@ class WorkflowOMS:
         return self._record(evidence_id, event, (), at)
 
     def fill(self, order_id: str, fill: SpotFill, *, at: datetime, lot_events=()):
-        attempt = self.store.attempt(self.scope, order_id)
-        if attempt is None:
-            raise ValueError("fill references an unadmitted order")
+        if type(fill) is not SpotFill:
+            raise ValueError("typed spot fill required")
         event = OrderEvent(order_id, OrderEventKind.FILL, fill.base_quanta)
-        postings = _spot_fill_postings(order_id, attempt.terms, fill)
+        attempt = self.store.attempt(self.scope, order_id)
+        try:
+            if attempt is None:
+                raise ValueError("fill references an unadmitted order")
+            postings = _spot_fill_postings(order_id, attempt.terms, fill)
+        except ValueError:
+            # A syntactically valid observed fill can violate our pinned contract.
+            # Preserve it and freeze admission even when no valid posting exists.
+            self.store.quarantine_observation(self._observation(
+                "fill:" + fill.fill_id, event, (), at, evidence=asdict(fill),
+            ))
+            raise
         return self._record("fill:" + fill.fill_id, event, postings, at, evidence=asdict(fill), lot_events=lot_events)
 
     def settle(self, evidence_id, event: OrderEvent, residual: Mapping[AssetScaleSpec, int], *, at: datetime):
@@ -284,6 +276,10 @@ class WorkflowOMS:
                                              source_key=order_id, destination_key=target_key))
 
     def _record(self, evidence_id, event, postings, at, *, evidence=None, lot_events=()):
+        command = self._observation(evidence_id, event, postings, at, evidence=evidence, lot_events=lot_events)
+        return self.store.commit_transaction(command, committed_at=at)
+
+    def _observation(self, evidence_id, event, postings, at, *, evidence=None, lot_events=()):
         transaction = AccountingTransaction(self.scope, "evidence:" + evidence_id, event.kind.value,
                                             postings, lot_events=lot_events, order_event=event)
         body = asdict(event)
@@ -292,4 +288,4 @@ class WorkflowOMS:
             del body["barrier_trigger_sha256"]
         payload = json.dumps({"simulation": True, "effect": evidence, **body}, default=str,
                              sort_keys=True, separators=(",", ":")).encode("ascii")
-        return self.store.commit_transaction(ObservedFactCommand(transaction, evidence_id, payload, at), committed_at=at)
+        return ObservedFactCommand(transaction, evidence_id, payload, at)

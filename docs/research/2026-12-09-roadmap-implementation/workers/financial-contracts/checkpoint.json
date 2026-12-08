@@ -1,0 +1,46 @@
+{
+  "initiative_id": [
+    "W02",
+    "W06",
+    "W07"
+  ],
+  "run_id": "roadmap-implementation-2026-12-09",
+  "sequence": 2,
+  "actor": "financial-contracts",
+  "base_sha": "a51d8a94",
+  "branch": "rnd/financial-contracts-2026-12-09",
+  "status": "CHECKPOINTED",
+  "last_completed_action": "Implemented strict fill contracts, canonical template reuse and durable untranslated-fact quarantine; 156 targeted tests passed; broader 41 passed and one disk-capacity-blocked failure.",
+  "exact_next_action": "Coordinator reviews/publishes increment 1; implement readonly dated-liquidity projection under W07 in services/treasury/liquidity_ladder.py.",
+  "intended_files": [
+    "gym-core/src/gym/services/trading/workflow_oms.py",
+    "gym-core/src/gym/domain/accounting/",
+    "gym-core/src/gym/adapters/persistence/",
+    "gym-core/src/gym/services/treasury/",
+    "gym-core/tests/test_workflow_oms.py",
+    "gym-core/tests/test_financial_store.py"
+  ],
+  "acceptance": [
+    "Exact nonfinite/fractional/type rejection before ordinary mutation",
+    "Unknown and cancel holds retained across replay",
+    "Authentic discrepancies are retained without admitting new risk",
+    "Independent financial oracle and adverse-event regression tests",
+    "No inferred ownership, leverage or real financial authority"
+  ],
+  "external_gates": [
+    "Native CI",
+    "real venue qualification",
+    "actual owner liabilities and rights",
+    "independent human authorization"
+  ],
+  "timestamp_utc": "2026-12-08T22:54:43.564932+00:00",
+  "test_results": {
+    "baseline_passed": 120,
+    "targeted_passed": 156,
+    "broader_passed": 41,
+    "broader_blocked": 1,
+    "blocked_reason": "Existing DiskLow guard: 4975 MiB free",
+    "ruff": "PASS",
+    "complexity": "0 problems"
+  }
+}
