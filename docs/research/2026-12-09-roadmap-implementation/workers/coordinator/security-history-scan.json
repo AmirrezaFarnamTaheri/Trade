@@ -1,0 +1,16 @@
+{
+  "schema": "integration-history-scan/1",
+  "source_head": "75895ec8677182ee194194e8a9d617b8c55e0463",
+  "scanner": "Gitleaks8.24.3",
+  "scanner_sha256": "e18325d568268b6efb6cd0cc721f8bea5667f4cd1c8d03618ab61987f41269ad",
+  "command": "gitleaks detect --source . --redact --exit-code 2 --report-format json --log-opts='--no-merges HEAD'",
+  "exit_code": 0,
+  "commits_scanned": 810,
+  "bytes_scanned_approx": 185550592,
+  "unignored_findings": 0,
+  "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "log_sha256": "6dcfca6e093c4eb244f2200eba772bc59782d21b35e66b5cce85f6ebaa7a403b",
+  "scope": "All non-merge commit ancestry reachable from the pinned integration head; original narrow fingerprint dispositions retained. This is not a scan of unrelated local worker branches or credential custody.",
+  "tracked_ignored_files": [],
+  "final_live_gate": "Hosted security audit at current PR head is separate."
+}
