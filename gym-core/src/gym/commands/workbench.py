@@ -11,7 +11,7 @@ from .common import _strict_offline_json
 def add_workbench_arguments(sub):
     workbench = sub.add_parser("workbench", help="local read-only research and recoverable investigation tools")
     actions = workbench.add_subparsers(dest="workbench_action", required=True)
-    for action in ("task-value", "liquidity", "thesis-fixture"):
+    for action in ("task-value", "liquidity", "thesis-fixture", "rl-study"):
         parser = actions.add_parser(action)
         parser.add_argument("input", type=Path, help="bounded strict JSON input")
     for action in ("checkpoint-start", "checkpoint", "evidence-import", "thesis"):
@@ -98,6 +98,10 @@ def workbench_cmd(args):
         from ..domain.task_value import evaluate_task_value
 
         result = evaluate_task_value(_input(args))
+    elif action == "rl-study":
+        from ..services.rl_challenger import evaluate_rl_study
+
+        result = evaluate_rl_study(_input(args))
     else:
         from ..services.treasury.liquidity_io import evaluate_liquidity_body
 

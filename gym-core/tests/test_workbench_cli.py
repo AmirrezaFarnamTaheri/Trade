@@ -63,3 +63,22 @@ def test_liquidity_fixture_and_strict_json_refusal(tmp_path, capsys):
     bad.write_text('{"schema":"a","schema":"b"}')
     assert main(["workbench", "liquidity", str(bad)]) == 2
     assert "duplicate" in capsys.readouterr().err
+
+
+def test_rl_cli_keeps_small_smoke_distinct_from_registered_study(tmp_path, capsys):
+    request = {"schema": "tradinggym-rl-study/1", "training_seeds": [3], "training_episodes": 16,
+               "evaluation_seed": 901, "evaluation_paths": 8, "q_epochs": 2,
+               "spec": {"horizon": 3, "initial_inventory": 2}}
+    path = write(tmp_path / "rl.json", request)
+    assert main(["workbench", "rl-study", path]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["schema"] == request["schema"]
+    assert not result["funded_authority"]
+    assert result["registered_default_profile"] is False
+    assert result["unique_evaluation_path_units"] == 40
+    assert result["episode_policy_record_count"] == 320
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["rl.json"]
+    request["evaluation_seed"] = 3
+    write(tmp_path / "rl.json", request)
+    assert main(["workbench", "rl-study", path]) == 2
+    assert "disjoint" in capsys.readouterr().err
