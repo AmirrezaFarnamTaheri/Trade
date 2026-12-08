@@ -1,0 +1,54 @@
+{
+  "schema": "kernel-ci-profile-checkpoint/1",
+  "status": "CHECKPOINTED",
+  "baseline_sha": "8edd76e048ce53842eecf94cb6d807d645178c8d",
+  "failed_remote_head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+  "failed_run_id": 48187019224,
+  "failed_job_id": 147904797058,
+  "failure": "ModuleNotFoundError: hypothesis collecting tests/test_liquidity_ladder.py; no tests executed",
+  "original_ci_exit_code": 2,
+  "remote_python": "3.11.15",
+  "local_python": "3.11.18",
+  "local_uv": "0.13.9",
+  "remote_uv": "0.11.23",
+  "attempts": [
+    {
+      "command": "uv sync --locked --group dev --group research",
+      "status": "PASSED",
+      "exit_code": 0
+    },
+    {
+      "command": "Initial checkpoint write used repository-relative docs path from gym-core",
+      "status": "FAILED",
+      "result": "FileNotFoundError; corrected path in this amendment. The reproduction command still executed and its original log is retained."
+    },
+    {
+      "command": "uv run --no-sync pytest -q --collect-only tests/test_liquidity_ladder.py",
+      "status": "FAILED_EXPECTED_REPRODUCTION",
+      "exit_code": 2,
+      "result": "Missing hypothesis at collection, matching remote failure."
+    },
+    {
+      "command": "uv sync --locked --group dev --group research --group verification",
+      "status": "PASSED",
+      "exit_code": 0,
+      "result": "Installed 17 locked verification packages including Hypothesis 6.170.23; runtime dependencies and lock unchanged."
+    },
+    {
+      "command": "uv run --no-sync pytest -q -ra tests/test_liquidity_ladder.py tests/test_external_conformance.py --basetemp=/workspace/scratch/a3b28978b659/pytest-kernel-profile",
+      "status": "PASSED",
+      "exit_code": 0,
+      "result": "45 passed in 4.42s; zero skips."
+    },
+    {
+      "command": "git diff --check; git diff --exit-code -- gym-core/pyproject.toml gym-core/uv.lock",
+      "status": "PASSED",
+      "exit_code": 0,
+      "result": "Whitespace valid; no dependency declaration or lock modification."
+    }
+  ],
+  "last_completed": "Clean dev+research reproduction failed at the same Hypothesis import. The existing verification group then installed successfully and 45 affected tests passed; only the kernel workflow installation profile changed.",
+  "next_action": "Coordinator cherry-picks this commit and observes full remote rust-kernel CI on the repaired head. Original failed run stays failed.",
+  "remote_repaired_ci": "UNOBSERVED",
+  "financial_authority": false
+}

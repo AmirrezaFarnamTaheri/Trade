@@ -1,0 +1,62 @@
+{
+  "schema": "kernel-ci-profile-verification/1",
+  "status": "LOCAL_PROFILE_REPAIR_VALIDATED_REMOTE_PENDING",
+  "baseline_sha": "8edd76e048ce53842eecf94cb6d807d645178c8d",
+  "failed_remote_head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+  "failed_run_id": 48187019224,
+  "failed_job_id": 147904797058,
+  "failure_stage": "PYTEST_COLLECTION",
+  "failure": "Missing hypothesis package in dev+research profile",
+  "remote_exit_code": 2,
+  "local_before_exit_code": 2,
+  "local_after": {
+    "passed": 45,
+    "skipped": 0,
+    "failed": 0,
+    "elapsed_seconds": 4.42
+  },
+  "ci_profile_before": [
+    "dev",
+    "research"
+  ],
+  "ci_profile_after": [
+    "dev",
+    "research",
+    "verification"
+  ],
+  "installed_locked_hypothesis_version": "6.170.23",
+  "runtime_dependencies_changed": false,
+  "lockfile_changed": false,
+  "test_guards_or_floors_changed": false,
+  "tests_skipped_to_pass": false,
+  "workflow_before_sha256": "d0aa3d23881d421480f7cef8f0ec5c67c3d642fb6e644b49cac2e34be3554138",
+  "workflow_after_sha256": "10c6474c82c28499f5856f43dadb8afb2e83951257bd46c9b4daa9143c1ae0d1",
+  "artifacts": [
+    {
+      "path": "local-after.log",
+      "sha256": "33dabacd6e732e5d4ccdc3f386e7e564b7acaa99bff358cc1e31fddf6e1fdaba",
+      "bytes": 99
+    },
+    {
+      "path": "local-before.log",
+      "sha256": "b713eae65f3a299dd1f167c4b531314a6740dfd6b3de3484207f86cee17daf2c",
+      "bytes": 1004
+    },
+    {
+      "path": "original-ci-failure.txt",
+      "sha256": "a410560f91635a12a34fe0d35aaf2857c84cd681be8c7d974dc5b3deab0ac62e",
+      "bytes": 1501
+    }
+  ],
+  "local_runtime": {
+    "python": "3.11.18",
+    "uv": "0.13.9"
+  },
+  "remote_runtime": {
+    "python": "3.11.15",
+    "uv": "0.11.23"
+  },
+  "scope": "Reproduced exact collection failure using same locked dependency groups; tested affected module and optional oracle under repaired groups. This fresh environment did not rebuild the native kernel; full native run in workers/full-validation is separate earlier evidence, and repaired-head remote execution is still required.",
+  "remote_repaired_ci": "UNOBSERVED",
+  "financial_authority": false
+}

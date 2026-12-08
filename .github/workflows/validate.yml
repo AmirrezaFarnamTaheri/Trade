@@ -333,7 +333,9 @@ jobs:
           version: "0.11.23"
       - run: cargo fmt --manifest-path ../executor/exec-kernel-py/Cargo.toml --check
       - run: cargo clippy --locked --manifest-path ../executor/exec-kernel-py/Cargo.toml -- -D warnings
-      - run: uv sync --locked --group dev --group research
+      # The whole suite includes test-only property and external-oracle checks.
+      # Match the Python job's verification profile before installing the kernel.
+      - run: uv sync --locked --group dev --group research --group verification
       - run: uvx --from "maturin>=1.7,<2" maturin build --locked --release -m ../executor/exec-kernel-py/Cargo.toml -o dist
       - run: uv pip install --no-deps dist/*.whl
       - name: Whole suite on the Rust kernel
