@@ -93,7 +93,7 @@ def test_artifact_mutation_before_checkpoint_rolls_back_every_snapshot(tmp_path)
         assert conn.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0] == 0
 
 
-@pytest.mark.parametrize("path", ["../escape.txt", "/absolute", "a/../escape", "a\\escape", "a//b", "C:drive", "trailing."])
+@pytest.mark.parametrize("path", ["../escape.txt", "/absolute", "a/../escape", "a\\escape", "a//b", "C:drive", "trailing.", ".", "NUL.txt", "line\nbreak"])
 def test_artifact_path_traversal_and_nonportable_paths_are_rejected(tmp_path, path):
     head = ledger.start(tmp_path, charter())["head_sha256"]
     with pytest.raises(ValueError, match="path"):
@@ -296,5 +296,26 @@ def test_invalid_commands_dimensions_and_nonfinite_protocol_are_refused(tmp_path
         ledger.checkpoint(tmp_path, req, artifact_root=tmp_path)
     req = request(head, commands=[command("PASSED", 2)])
     with pytest.raises(ValueError, match="disagree"):
+        ledger.checkpoint(tmp_path, req, artifact_root=tmp_path)
+    assert ledger.resume(tmp_path)["head_sequence"] == 0
+
+
+def test_frozen_protocol_distinguishes_boolean_and_numeric_values(tmp_path):
+    original = charter()
+    original["protocol"]["enabled"] = False
+    head = ledger.start(tmp_path, original)["head_sha256"]
+    changed = copy.deepcopy(original)
+    changed["protocol"]["enabled"] = 0
+    with pytest.raises(ledger.CheckpointConflict, match="frozen"):
+        ledger.start(tmp_path, changed)
+    assert ledger.resume(tmp_path)["head_sha256"] == head
+
+
+@pytest.mark.parametrize("field,value", [("status", []), ("status", True), ("dimensions", {"implementation": []})])
+def test_invalid_status_shapes_are_validation_errors(tmp_path, field, value):
+    head = ledger.start(tmp_path, charter())["head_sha256"]
+    req = request(head)
+    req[field] = value
+    with pytest.raises(ValueError):
         ledger.checkpoint(tmp_path, req, artifact_root=tmp_path)
     assert ledger.resume(tmp_path)["head_sequence"] == 0

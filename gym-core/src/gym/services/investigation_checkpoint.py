@@ -39,7 +39,10 @@ class CheckpointCorruption(ValueError):
 
 
 def _encode(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    try:
+        return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError) as error:
+        raise ValueError("investigation payload must contain finite JSON values") from error
 
 
 def _digest(value):
@@ -73,7 +76,7 @@ def _portable_path(value):
     _text(value, "artifact path", 512)
     path = PurePosixPath(value)
     reserved = {"CON", "PRN", "AUX", "NUL", *(f"{prefix}{n}" for prefix in ("COM", "LPT") for n in range(1, 10))}
-    if (path.is_absolute() or path.as_posix() != value or any(c in value for c in '\\<>:"|?*') or any(ord(c) < 32 for c in value)
+    if (not path.parts or path.is_absolute() or path.as_posix() != value or any(c in value for c in '\\<>:"|?*') or any(ord(c) < 32 for c in value)
             or any(part in (".", "..") or part.endswith((".", " ")) or part.split(".")[0].upper() in reserved for part in path.parts)):
         raise ValueError("artifact path must be portable and relative without traversal")
     return path
@@ -114,10 +117,10 @@ def _request(value):
         _text(value[key], key)
     _hash(value["expected_previous_sha256"], "previous checkpoint hash")
     _hash(value["head_sha"], "source head commit", commit=True)
-    if value["status"] not in _STATES:
+    if type(value["status"]) is not str or value["status"] not in _STATES:
         raise ValueError("invalid checkpoint status")
     dimensions = value["dimensions"]
-    if type(dimensions) is not dict or set(dimensions) != _DIMENSIONS or any(v not in _DIMENSION_STATES for v in dimensions.values()):
+    if type(dimensions) is not dict or set(dimensions) != _DIMENSIONS or any(type(v) is not str or v not in _DIMENSION_STATES for v in dimensions.values()):
         raise ValueError("record all six qualification dimensions separately")
     artifacts = value["artifacts"]
     if type(artifacts) is not list or len(artifacts) > 16:
@@ -224,7 +227,9 @@ def _history(conn):
         expected = {item["sha256"] for record in records[1:] for item in record["request"]["artifacts"]}
         if {row[0] for row in conn.execute("SELECT sha256 FROM artifacts")} != expected:
             raise CheckpointCorruption("unreferenced artifact snapshot outside the checkpoint chain")
-    except (KeyError, TypeError, json.JSONDecodeError) as error:
+    except (KeyError, TypeError, ValueError) as error:
+        if isinstance(error, CheckpointCorruption):
+            raise
         raise CheckpointCorruption("malformed investigation history") from error
     return records
 
@@ -247,7 +252,7 @@ def start(root, charter):
     with _db(root, create=True, write=True) as conn:
         records = _history(conn)
         if records:
-            if records[0]["charter"] != charter:
+            if _digest(records[0]["charter"]) != _digest(charter):
                 raise CheckpointConflict("the investigation charter is already frozen")
             return _receipt(records[0], records[-1], idempotent=True)
         record = _append(conn, {"kind": "CHARTER", "sequence": 0, "previous_sha256": None,
