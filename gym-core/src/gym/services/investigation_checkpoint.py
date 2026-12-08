@@ -196,6 +196,11 @@ def _attempts(records):
             if old is not None and (old["outcome"] != "STARTED" or item["outcome"] == "STARTED" or old["command"] != item["command"]):
                 raise ValueError("command attempt is already terminal or its command changed")
             attempts[item["attempt_id"]] = item
+        request = record["request"]
+        if request["status"] == "ACCEPTED_SCOPED" and (
+                any(request["dimensions"][key] != "PASSED" for key in ("implementation", "tests", "review"))
+                or not request["artifacts"] or any(value["outcome"] == "STARTED" for value in attempts.values())):
+            raise ValueError("scoped acceptance requires implementation/tests/review PASSED, artifacts, and no unfinished attempts")
     return attempts
 
 
@@ -243,7 +248,7 @@ def _append(conn, record, request_id):
 def _receipt(record, latest, *, idempotent):
     return {"record": record, "record_sha256": record["sha256"], "head_sha256": latest["sha256"],
             "head_sequence": latest["sequence"], "idempotent": idempotent,
-            "funded_authority": False, "independent_custody": False}
+            "funded_authority": False, "independent_custody": False, "qualification_statuses_are_self_reported": True}
 
 
 def start(root, charter):
@@ -319,7 +324,7 @@ def _resume(conn, expected_baseline_sha, expected_head_sha256):
     return {"schema": "investigation-checkpoint/1", "charter": records[0]["charter"], "head_sha256": records[-1]["sha256"],
             "head_sequence": records[-1]["sequence"], "latest": records[-1], "history": records,
             "attempts": list(attempts.values()), "unfinished_attempt_ids": [key for key, value in attempts.items() if value["outcome"] == "STARTED"],
-            "funded_authority": False, "independent_custody": False, "process_liveness": "UNKNOWN",
+            "funded_authority": False, "independent_custody": False, "process_liveness": "UNKNOWN", "qualification_statuses_are_self_reported": True,
             "scope": "Self-reported local evidence. Preserve an external head anchor and copy/export the verified store to approved durable storage. Hashes alone cannot detect an unanchored rollback or establish independent custody."}
 
 

@@ -1,0 +1,33 @@
+{
+  "source_commit": "0518d27229ee12e24e040539c732cf48ce523a8b",
+  "interrupted_process_exit": 73,
+  "head_before_interrupt": "44c3484fe5739e3cc2b5d6b00dd9a64880ef452f214b8407b4ec5b9d223a84e0",
+  "head_after_interrupt": "44c3484fe5739e3cc2b5d6b00dd9a64880ef452f214b8407b4ec5b9d223a84e0",
+  "final_head": "2f4a6b3c81d6f4849cd11801f1fc050750fa1fb2e48c210b57477341d8ac5695",
+  "original_store_and_working_files_deleted": true,
+  "restored_artifact_sha256": "219c30e2ad5c9aa70b00c7350a445cdf2436b002a08f4b5930f1cfb9a3a8ea41",
+  "idempotent_retry": true,
+  "export": {
+    "destination": "/workspace/scratch/a3b28978b659/recovery-evaluation/docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/export",
+    "head_sha256": "2f4a6b3c81d6f4849cd11801f1fc050750fa1fb2e48c210b57477341d8ac5695",
+    "head_sequence": 2,
+    "artifact_snapshots": 1,
+    "database_sha256": "a5f29407c6de3bd33fdfe04a41a6d8fd2032b4d283869f8e47cececd2be591f7",
+    "funded_authority": false,
+    "independent_custody": false,
+    "durable_upload_verified": false
+  },
+  "independent_reconstruction": {
+    "verifier": "stdlib SQLite + canonical JSON/SHA-256; no application imports",
+    "records_verified": 3,
+    "artifact_snapshots_verified": 1,
+    "command_outcomes": [
+      "STARTED",
+      "FAILED"
+    ],
+    "head_sha256": "2f4a6b3c81d6f4849cd11801f1fc050750fa1fb2e48c210b57477341d8ac5695",
+    "result": "PASS_SCOPED",
+    "independent_human_review": false
+  },
+  "scope": "Synthetic local interruption and recovery only; no human review, durable remote receipt, holdout custody, host qualification or financial authority implied."
+}

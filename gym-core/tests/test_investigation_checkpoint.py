@@ -319,3 +319,40 @@ def test_invalid_status_shapes_are_validation_errors(tmp_path, field, value):
     with pytest.raises(ValueError):
         ledger.checkpoint(tmp_path, req, artifact_root=tmp_path)
     assert ledger.resume(tmp_path)["head_sequence"] == 0
+
+
+@pytest.mark.parametrize("missing", ["implementation", "tests", "review", "artifact", "unfinished"])
+def test_scoped_acceptance_requires_review_evidence_and_no_unfinished_attempts(tmp_path, missing):
+    source, state = tmp_path / "source", tmp_path / "state"
+    spec = artifact(source / "review.txt", b"Synthetic independent review receipt")
+    head = ledger.start(state, charter())["head_sha256"]
+    if missing == "unfinished":
+        head = ledger.checkpoint(state, request(head, key="begin", commands=[command()]), artifact_root=source)["head_sha256"]
+    req = request(head, artifacts=[spec])
+    req["status"] = "ACCEPTED_SCOPED"
+    req["dimensions"].update(implementation="PASSED", tests="PASSED", review="PASSED")
+    if missing in ("implementation", "tests", "review"):
+        req["dimensions"][missing] = "UNKNOWN"
+    if missing == "artifact":
+        req["artifacts"] = []
+    with pytest.raises(ValueError, match="scoped acceptance requires"):
+        ledger.checkpoint(state, req, artifact_root=source)
+    assert ledger.resume(state)["head_sha256"] == head
+
+
+def test_scoped_acceptance_stays_separate_from_host_and_financial_authority(tmp_path):
+    source, state = tmp_path / "source", tmp_path / "state"
+    spec = artifact(source / "review.txt", b"Synthetic local review evidence")
+    head = ledger.start(state, charter())["head_sha256"]
+    req = request(head, artifacts=[spec])
+    req["status"] = "ACCEPTED_SCOPED"
+    req["dimensions"].update(implementation="PASSED", tests="PASSED", review="PASSED")
+    accepted = ledger.checkpoint(state, req, artifact_root=source)
+    assert accepted["funded_authority"] is False
+    assert accepted["qualification_statuses_are_self_reported"] is True
+    later = ledger.checkpoint(state, request(accepted["head_sha256"], key="new-work", commands=[command()]), artifact_root=source)
+    # A later open attempt does not rewrite a previously accepted local scope.
+    resumed = ledger.resume(state, expected_head_sha256=later["head_sha256"])
+    assert resumed["history"][1]["request"]["status"] == "ACCEPTED_SCOPED"
+    assert resumed["history"][1]["request"]["dimensions"]["host"] == "UNKNOWN"
+    assert resumed["unfinished_attempt_ids"] == ["attempt-1"]
