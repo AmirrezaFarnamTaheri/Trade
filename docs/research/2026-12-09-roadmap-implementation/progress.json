@@ -5,7 +5,7 @@
   "branch": "research/complete-investigation-2026-12-08",
   "pr": 114,
   "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
-  "status": "REVIEW_PENDING",
+  "status": "SCOPED_IMPLEMENTATION_AND_LOCAL_VALIDATION_COMPLETE_FINAL_CI_PENDING",
   "workstreams": [
     {
       "id": "W01",
@@ -152,5 +152,54 @@
     "rl_and_recovery": "89 tests; all retained RL outcomes and recovery artifacts independently reproduced",
     "authorized_human_approval": "UNOBSERVED",
     "all_files_semantic_audit": false
-  }
+  },
+  "local_full_validation": {
+    "status": "PASSED",
+    "source_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+    "public_source_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+    "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+    "each_mode": {
+      "main_tests_passed": 3369,
+      "subtests_passed": 35,
+      "skipped_windows_only": 11,
+      "failures": 0
+    },
+    "coverage_percent": {
+      "domain": 93.9132,
+      "core": 88.5365,
+      "forward_listed": 72.9133
+    },
+    "report": "workers/full-validation/report.md"
+  },
+  "traceability": {
+    "recommendation_count": 133,
+    "capability_count": 28,
+    "completion_percentage": null,
+    "report": "workers/qualification-traceability/recommendation-traceability.md",
+    "explicitly_unimplemented": [
+      "INV-04 general financial-statement extraction/adjudication",
+      "RISK-03 full legal-claim/common-dependency registry",
+      "DATA-08 comprehensive model knowledge/contamination assay"
+    ],
+    "rule": "Path existence and partial implementation do not satisfy every original acceptance criterion.",
+    "recommendation_dispositions": {
+      "partial": 71,
+      "preserved_boundaries": 9,
+      "bounded_experiments_complete": 9,
+      "externally_blocked": 18,
+      "deferred": 23,
+      "unimplemented_broader_features": 3
+    }
+  },
+  "current_remote_ci": {
+    "head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+    "run_id": 48187019224,
+    "status": "REPAIR_REQUIRED",
+    "failure": "Kernel job omitted existing verification group; Hypothesis import failed during collection before tests ran.",
+    "next": "Add locked verification group to native job and qualify final head.",
+    "local_repair_commit": "10e7f88ac0c5c9bd2e185cf60b12ad1bf26605b5",
+    "repair_validation": "Clean profile reproduced collection error; repaired locked verification profile passed45 affected tests with0skips."
+  },
+  "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114/checks",
+  "status_scope": "Repository snapshot before final hosted run. Living Page and GitHub checks carry later provider observations; immutable failed/unfinished worker receipts remain historical."
 }

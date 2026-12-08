@@ -1,0 +1,25 @@
+{
+  "schema": "rust-validation-scope/1",
+  "command": "cargo test --locked --workspace --all-targets",
+  "observed_exit_code": 0,
+  "result_groups": 62,
+  "passed": 257,
+  "failed": 0,
+  "ignored": 1,
+  "toolchain": "1.96.0",
+  "run_source_commit": null,
+  "source_commit_limit": "Exact invocation-head SHA was not retained; native source/contracts/locks are unchanged across the implementation interval.",
+  "unchanged_scope": [
+    "executor",
+    "Cargo.toml",
+    "Cargo.lock",
+    "contracts",
+    ".cargo"
+  ],
+  "baseline": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+  "compared_head": "10e7f88ac0c5c9bd2e185cf60b12ad1bf26605b5",
+  "executor_tree": "b4bc05cf8128ae60377ac4acb87a93e9d5f4fb85",
+  "log_sha256": "3c4880755cc3f7cdd0f26785b59d8229b5d2cfbbe30b5301042bff9a6797da36",
+  "log_bytes": 34516,
+  "installed_host_qualified": false
+}

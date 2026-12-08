@@ -1,21 +1,21 @@
 {
   "schema": "coordinator-checkpoint/2",
-  "updated_at_utc": "2026-12-08T23:23:00.555283+00:00",
-  "status": "REVIEW_PENDING",
-  "source_head": "0375f5497643be430153517e78a3bb25f1ac79b2",
-  "last_completed": "Integrated scoped implementations, two independent review packages and documented smoke examples; full validation is registered and running on a separate pinned worktree.",
-  "next_action": "Observe full validation; publish exact commits, verify final remote tree and required CI; retain external blockers.",
+  "updated_at_utc": "2026-12-08T23:34:32.149956+00:00",
+  "status": "CHECKPOINTED",
+  "source_head": "10e7f88ac0c5c9bd2e185cf60b12ad1bf26605b5",
+  "last_completed": "Full default/native suites and coverage passed at pinned source; both independent reviews reconstructed their scopes; crosswalk complete; hosted dependency-profile failure reproduced and repaired.",
+  "next_action": "Publish exact remaining commits; verify source/artifact readback and all required jobs at the final PR head. Preserve source/host/owner/prospective distinctions.",
   "dimensions": {
     "implementation": "PASSED",
-    "tests": "IN_PROGRESS",
+    "tests": "PASSED",
     "review": "PASSED",
     "ci": "IN_PROGRESS",
     "host": "BLOCKED",
     "authority": "BLOCKED"
   },
   "local_store": "/workspace/scratch/a3b28978b659/coordinator-checkpoint",
-  "export": "workers/coordinator/recovery-01",
-  "external_anchor_sha256": "a5cbb626920bf6b0b30e81407a15766fb8bc23cf71bd7d1270cbf09ef5411dc0",
+  "export": "workers/coordinator/recovery-02",
+  "external_anchor_sha256": "47d77bce3e52fa3d7f9fcd7ef07722fcbb4e0511fadfcf0dca1b4744f2c18194",
   "durable_upload_verified": false,
   "unfinished_attempt_ids": [
     "final-publication-readback",
@@ -23,5 +23,11 @@
   ],
   "snapshot_count": 6,
   "original_worker_checkpoints": "Retained as historical intermediate receipts; do not infer completion from an old next_action.",
-  "publication": "Authenticated GitHub object API; exact tree verification and expected-head lease; local-source trailers preserve mapping."
+  "publication": "Authenticated GitHub object API; exact tree verification and expected-head lease; local-source trailers preserve mapping.",
+  "snapshot_count_this_increment": 9,
+  "authoritative_live_receipts": [
+    "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114/checks",
+    "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26"
+  ],
+  "snapshot_semantics": "This immutable export predates final remote checks. Later provider receipts on the Page/PR may close the recorded unfinished observations without rewriting this historical checkpoint."
 }

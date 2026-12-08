@@ -1,0 +1,201 @@
+{
+  "schema": "exact-tree-publication-ledger/1",
+  "observed_remote_head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+  "mappings": [
+    {
+      "remote_sha": "f8a2f4dc8f78b403abc5ea32ab98c8cb67ae93e9",
+      "local_sha": "a51d8a94fc7e5483ebc9a2c8fe7449a34901d5ce",
+      "tree_sha": "a73f526ae15ad0ae2150e721e66a87d9bd087d95",
+      "message": "docs: checkpoint TradingGYM roadmap implementation mandate and baseline",
+      "mapping_basis": "Retained backup branch and exact Git tree equality; initial remote commit has no trailer."
+    },
+    {
+      "remote_sha": "761d78b3c2c383218ebebc2a985ac29687ba7b02",
+      "local_sha": "fb1d24a31ece14ed65c52eb1fd810c197e6fffde",
+      "tree_sha": "ec44e87cdba0ae7ab51914faaecf7396aec5b54d",
+      "message": "fix: bind new Windows key files to the current user owner"
+    },
+    {
+      "remote_sha": "4bf32302d2d0e7e29cf4c6ceab61561d92247375",
+      "local_sha": "fcd0a60ccaa0397e2d3b042e6ae7e35625c200a2",
+      "tree_sha": "57a1a30d5c51ddcb311ab6e707dc4e94f4a8574c",
+      "message": "fix: preserve unsupported spot-fill evidence and unify exact posting contracts"
+    },
+    {
+      "remote_sha": "0dc6ed9ef6c4f6126b960ef43b536e92c571f24d",
+      "local_sha": "eba889b2465ef219337edeac379858e03bd6e726",
+      "tree_sha": "1bf094414e7a816497951ebbe1eea6d8806a2d02",
+      "message": "fix(ci): adjudicate publication scan findings and preserve archived protocol tracking"
+    },
+    {
+      "remote_sha": "b88f0ecfada38c42ba5ea25eb0afc16c46df8f63",
+      "local_sha": "e9eb86e56155d8212903e685c6ed26fa13708101",
+      "tree_sha": "7b1ae2bc2a3656702fe050fc049632c7f6d305ae",
+      "message": "docs: record publication security verification and recovery checkpoint"
+    },
+    {
+      "remote_sha": "6beefa29db540e62ee648408e7bd24e01cd3ec75",
+      "local_sha": "1352230ade2350c5404c8a102fc644a848ae71f2",
+      "tree_sha": "6bf5656f8e34446ead0cc7f34e7a2bbf839f9cbb",
+      "message": "docs: preserve full-history security scan receipt"
+    },
+    {
+      "remote_sha": "ee1d1a3bb00d92da223865d8b984db5cc2dbf6e7",
+      "local_sha": "c79b048ca35a2d52448c3bac7896474e48f4d690",
+      "tree_sha": "1838ae488c794e6e6c200248990bcf8598b87fd9",
+      "message": "fix(ci): distinguish checkpoint file digests from credential fields"
+    },
+    {
+      "remote_sha": "83c0b788e09dbf181fb0531f0ab95374aae73122",
+      "local_sha": "94d358fa68f7689fe61250a40eaf34d3c1e53fcc",
+      "tree_sha": "ca9303be25026c26a90c0a0c496e21e9378ac969",
+      "message": "refactor: share failure-safe atomic publication across research journals"
+    },
+    {
+      "remote_sha": "6271daa0acaf99051b8069613b89395afc9a01fc",
+      "local_sha": "d55925ec5716a325be0e9250ab82f661b81d4cd7",
+      "tree_sha": "8740bcbd01b02f312c37485e7ee076b1d846e8e6",
+      "message": "feat(research): compare paired task quality and complete declared costs"
+    },
+    {
+      "remote_sha": "d67402914bc470efd5e28f9a6046378746f7827b",
+      "local_sha": "9b25194ffe25fa9b6433a8859f71f888340bf5b6",
+      "tree_sha": "4589f828328dee69ea8b0529005b1c1a6e863443",
+      "message": "feat: preserve source-scoped evidence revisions and quarantine conflicts"
+    },
+    {
+      "remote_sha": "0f5be2e8c37f1e575116a4f15172fe79c3d1077c",
+      "local_sha": "40af4cd0c91dd0425810dab20f26ead7fb93d864",
+      "tree_sha": "e857cc680e341760746a40e6750c96180a3bcc0c",
+      "message": "feat(research): add transactional recoverable investigation checkpoints"
+    },
+    {
+      "remote_sha": "68763d5f8e7ec49e1883826548199178f6c45937",
+      "local_sha": "72c4f1c27574c1007383445c24c7988b68179e7f",
+      "tree_sha": "d10e4a8b5e4fb6b550a722134a8fded0f268888a",
+      "message": "feat: add exact dated liquidity scenarios over scoped journal evidence"
+    },
+    {
+      "remote_sha": "f3de2d36654d72f5f33c61e5b8baac33ace57bba",
+      "local_sha": "1446c1af4b0b06882e2aa5f7ec91046b613e07f1",
+      "tree_sha": "1181b557e6f2f5ab3a27ef8dd19eb326e5c1e144",
+      "message": "feat: add evidence-backed read-only thesis scenarios and invalidation"
+    },
+    {
+      "remote_sha": "771da5780d0edcf1c9759d2a6923641feec074b3",
+      "local_sha": "7d89a287476c828dae0df0c83dbe44fd30305001",
+      "tree_sha": "d490d8b1e40d442ea191e0070dc3b4f76e4d3138",
+      "message": "fix(research): preserve exact protocol identity and reject malformed checkpoints"
+    },
+    {
+      "remote_sha": "c0d91afc7e2daaa58feee119a495bdafca0ae35f",
+      "local_sha": "1849e1538122ebeb7420b3553f604011a44a9105",
+      "tree_sha": "63157c525ba1bedb6b0a421c6d660c4a3a8f5c33",
+      "message": "feat(research): gate scoped acceptance and preserve independent recovery drill"
+    },
+    {
+      "remote_sha": "a04feb95b5bbf7874ffbd30162446e2b26b81005",
+      "local_sha": "2d32688c44f18846ce222a38045d05b0902caae7",
+      "tree_sha": "e852726039919763352685407956b1ad5ca76008",
+      "message": "feat(cli): expose research scenarios and recovery workbench"
+    },
+    {
+      "remote_sha": "07425900b06d6c30bde3845b6322619142416614",
+      "local_sha": "9e825405e5879113baccf3788f6bb4a9f2c8457c",
+      "tree_sha": "2938ec2f80dc42b38373fe8dbcfd0c403e42a1a9",
+      "message": "fix(research): enforce evidence units and consumption rights in shared diagnostics"
+    },
+    {
+      "remote_sha": "ea2c2f91d631c7ec9fdf2e94967478d1cebdbcac",
+      "local_sha": "8db0c48b45f4fb39901eafa9649654753e16470a",
+      "tree_sha": "65f894e1b16ee9135491762972c6b1b7ae0133e0",
+      "message": "fix(research): keep orphan outcomes out of registered trial completion counts"
+    },
+    {
+      "remote_sha": "cb3dec7cf583ebbaccc6b44b44162f438867af23",
+      "local_sha": "3af245b0fca9311aadc2423418ffa30c4936b0a1",
+      "tree_sha": "c20c56571ba04aaa6ba11dd4e278c8657ab0d442",
+      "message": "docs: freeze bounded RL liquidation challenger protocol before evaluation"
+    },
+    {
+      "remote_sha": "aea70f58e1d894b082241c567cdf97bec2fc66e0",
+      "local_sha": "45002d92d141a8ebf12449feb4d08305f26ea2b0",
+      "tree_sha": "e99a042ad77b29eb065977bb33fa314077323abb",
+      "message": "docs: reconcile delivered PDF credentials with verified original source identities"
+    },
+    {
+      "remote_sha": "e77ebba5ce6873f9bae1c17602288021e413d1a5",
+      "local_sha": "3f744a78e5e19753eca60556664cfa95603177c4",
+      "tree_sha": "e42e289c6e3c492c1ee4b366f13cca53421bc116",
+      "message": "docs: pin external research candidates and freeze conformance protocol"
+    },
+    {
+      "remote_sha": "600e44e5a34b248a78ffed1f14f6c28c5426ecc1",
+      "local_sha": "0bae8915672cb0c879d1bd4af493da574371758e",
+      "tree_sha": "197ea94b72359a9425c7121563a41a0932e0fbc9",
+      "message": "feat: add isolated exact inventory RL challenger with matched control baselines"
+    },
+    {
+      "local_sha": "23a40f1c251ee37fd3f1da238d1ee4c21ccd429e",
+      "remote_sha": "68414cc0cd8bf1a7db575f83af69ddc09e9c2983",
+      "tree_sha": "b0a0cfbfceb522b3eb761dac247a7f0eb4df9190",
+      "message": "research: retain frozen RL liquidation results and negative-control evidence"
+    },
+    {
+      "local_sha": "b310dd3ece3d97ebc1a0853e6ddecce719d1772b",
+      "remote_sha": "fe42d7cf79bb38275f451988583fc528e67a6dc4",
+      "tree_sha": "2e6deae55ae89b1dd9d1b8d2da6081aa9cf8b93c",
+      "message": "research: preserve external conformance failures and reuse decisions"
+    },
+    {
+      "local_sha": "f7ccc0bbad4503888f974b4c40385b99ffee3a5c",
+      "remote_sha": "d763ab33e5b546c1bf6e25a8ff0849564d581799",
+      "tree_sha": "6b6a72348a862b30aca65a8dcebaa96881ef3516",
+      "message": "fix: restore accessibility audit library after browser reload"
+    },
+    {
+      "local_sha": "c8110c54eab6d32d550c27ff616037b81a631125",
+      "remote_sha": "b2de76205f282f95c1789fc8eeba39ea040829cf",
+      "tree_sha": "bde123bdfd09207b8c7211441e51ecf15a16615c",
+      "message": "feat(cli): expose bounded synthetic RL studies with explicit trial counts"
+    },
+    {
+      "local_sha": "9b7eea4e441a506a17bad0988734003812cc792b",
+      "remote_sha": "74aee4d4916ab0bab26f9b5a0b7a254439f75c82",
+      "tree_sha": "0e0e2e2403d865aa9ef2bdb06dbe79249d6a1b4d",
+      "message": "fix: label RL debt diagnostics as hypothetical without settlement"
+    },
+    {
+      "local_sha": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "remote_sha": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+      "tree_sha": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "message": "fix(research): retain unsuperseded corroborating evidence at consumption"
+    },
+    {
+      "local_sha": "81187aab2731c2e1e0ddc7d9b2061c090e1b57a0",
+      "remote_sha": "aaa5d6bcd5d9f1ee62291db280d0908182c7e39f",
+      "tree_sha": "cacd8e415045c3b7d0194d48394fea6fca693610",
+      "message": "docs: preserve independent finance and evidence review receipts"
+    },
+    {
+      "local_sha": "137ccf86279bbc9577f987d7dd407ef04c4c54c2",
+      "remote_sha": "63e2736e5127d0fff885500502db21700c5d9a85",
+      "tree_sha": "a41bc007cb635111ba7b7d03475204ada3df776c",
+      "message": "docs: map native host and authority gates to explicit unobserved evidence"
+    },
+    {
+      "local_sha": "0375f5497643be430153517e78a3bb25f1ac79b2",
+      "remote_sha": "b8ef64e551fbee555a626f908d3e4f5bfe49f934",
+      "tree_sha": "5c6c267d8fe87120c3032e57900c264060a13593",
+      "message": "review: independently reconstruct frozen RL and recovery evidence"
+    },
+    {
+      "local_sha": "0895f15af021489ee3d2bd41fc3710ce15f52d61",
+      "remote_sha": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+      "tree_sha": "29d00bf68ed1cdff7d5384c4c8d914962687ecf5",
+      "message": "docs: connect roadmap contracts to executable workflows and recoverable integration evidence"
+    }
+  ],
+  "rule": "Every remote tree was checked against the local tree before expected-head fast-forward. Later remote mappings can be reconstructed from Local-Source-Commit trailers.",
+  "final_live_status": "Read current PR114 head and checks; this ledger is an immutable publication checkpoint, not a self-referential final-head claim."
+}
