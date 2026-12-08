@@ -1,0 +1,74 @@
+"""Frozen information parity, trajectory counting and reproducibility witnesses."""
+
+import pytest
+
+from gym.services.rl_challenger import SCHEMA, evaluate_rl_study
+
+
+def request():
+    return {"schema": SCHEMA, "training_seeds": [3], "training_episodes": 16,
+            "evaluation_seed": 901, "evaluation_paths": 8, "q_epochs": 2,
+            "spec": {"horizon": 3, "initial_inventory": 2}}
+
+
+@pytest.fixture(scope="module")
+def study():
+    return evaluate_rl_study(request())
+
+
+def test_shared_observations_and_complete_fit_census(study):
+    trials = study["trial_census"]
+    assert len(trials) == 3
+    assert {row["algorithm"] for row in trials} == {"Q", "EMPIRICAL_DP", "EMPIRICAL_MPC"}
+    assert len({row["training_observation_sha256"] for row in trials}) == 1
+    assert {row["training_observations"] for row in trials} == {48}
+    assert all(row["value_updates"] <= row["update_budget"] and not row["selected"] for row in trials)
+    assert not study["registered_default_profile"] and not study["funded_authority"]
+    for row in study["training_runs"][0]["observations"]:
+        assert set(row) == {"episode", "state", "action", "filled", "next", "reward"}
+        assert row["state"][4] != 3 and row["next"][4] != 3
+
+
+def test_policy_records_never_inflate_independent_trajectory_units(study):
+    assert study["unique_evaluation_path_units"] == 5 * 8
+    assert study["episode_policy_record_count"] == 5 * 8 * 8
+    assert len({row["path_id"] for row in study["evaluation_paths"]}) == 40
+    assert all(row["independent_path_units"] == 8 for row in study["paired_comparisons"])
+    assert all(row["constraint_violations"] == 0 for row in study["episode_policy_records"])
+
+
+def test_unseen_support_and_terminal_risk_are_retained(study):
+    fitted = {"Q", "EMPIRICAL_DP", "EMPIRICAL_MPC"}
+    shifted = [row for row in study["episode_policy_records"] if row["case"] == "unseen_liquidity_state" and row["policy"] in fitted]
+    assert all(row["unsupported_steps"] >= 1 for row in shifted)
+    halted = [row for row in study["episode_policy_records"] if row["case"] == "terminal_halt" and row["policy"] == "WAIT"]
+    assert all(row["remaining_inventory"] == 2 and row["remaining_debt"] == 253 for row in halted)
+    assert all(row["cash_before_debt"] == 0 and row["terminal_marked_inventory"] == 190 for row in halted)
+    protected = [row for row in study["episode_policy_records"] if row["case"] == "protected_inventory"]
+    assert all(row["remaining_inventory"] >= 1 for row in protected)
+
+
+def test_no_final_path_can_select_or_change_the_frozen_fits(study):
+    rerun = evaluate_rl_study({**request(), "evaluation_seed": 902})
+    assert study["trial_census"] == rerun["trial_census"]
+    assert study["policy_freeze_before_final_paths_sha256"] == rerun["policy_freeze_before_final_paths_sha256"]
+    assert study["evaluation_paths"] != rerun["evaluation_paths"]
+    same = evaluate_rl_study(request())
+    assert study["episode_policy_records"] == same["episode_policy_records"]
+    assert study["paired_comparisons"] == same["paired_comparisons"]
+
+
+def test_q_selects_only_observed_state_action_pairs(study):
+    artifact = study["training_runs"][0]
+    supported = {(tuple(row["state"]), row["action"]) for row in artifact["observations"]}
+    assert all((tuple(state), action) in supported for state, action in artifact["policies"]["Q"])
+
+
+@pytest.mark.parametrize("changes", [
+    {"training_seeds": [3, 3]}, {"evaluation_seed": 3}, {"training_seeds": [True]},
+    {"training_episodes": 0}, {"evaluation_paths": True}, {"q_epochs": 0},
+    {"schema": "unknown"}, {"live": True}, {"spec": {"initial_inventory": 1.5}},
+])
+def test_invalid_or_leaky_protocol_is_rejected_before_fitting(changes):
+    with pytest.raises(ValueError):
+        evaluate_rl_study({**request(), **changes})
