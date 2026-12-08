@@ -1,0 +1,186 @@
+{
+  "schema": "independent-rl-recovery-review/1",
+  "as_of_user_date": "2026-12-09",
+  "recorded_at_utc": "2026-12-08T23:20:03.669892+00:00",
+  "reviewed_source_head": "36b6940d741bacb60d818e5fb806ef88dc4c8b7e",
+  "original_registered_source_commit": "5356e0f83770d793ec99c13bcee4d74adca07eae",
+  "parent_integrated_source_head": "9b7eea4e",
+  "status": "ACCEPTED_SCOPED",
+  "scope": "Independent software and retained synthetic evidence review only",
+  "implementation_and_reviewer_authors_distinct": true,
+  "independent_authorized_human_approval": "UNOBSERVED",
+  "funded_authority": false,
+  "registered_study_rerun": false,
+  "original_frozen_source_checks": [
+    {
+      "path": "gym-core/src/gym/domain/rl_inventory.py",
+      "frozen_expected_sha256": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef",
+      "frozen_commit_observed_sha256": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef",
+      "current_sha256": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef",
+      "current_matches_frozen": true
+    },
+    {
+      "path": "gym-core/src/gym/services/rl_challenger.py",
+      "frozen_expected_sha256": "c5cf1d319bddb1328b456a258aa76ade06f97d6af25f76ad20f1805421aab68e",
+      "frozen_commit_observed_sha256": "c5cf1d319bddb1328b456a258aa76ade06f97d6af25f76ad20f1805421aab68e",
+      "current_sha256": "ba863d384e60f0a8e9764aa347d992c5269668e0e7bda844d49da22bbe2b1850",
+      "current_matches_frozen": false
+    },
+    {
+      "path": "gym-core/tests/test_rl_inventory.py",
+      "frozen_expected_sha256": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f",
+      "frozen_commit_observed_sha256": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f",
+      "current_sha256": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f",
+      "current_matches_frozen": true
+    },
+    {
+      "path": "gym-core/tests/test_rl_challenger.py",
+      "frozen_expected_sha256": "2eb07fee821b23f0eb872c2b46d872c23e602ec0820ff1e89771db5bb0be52e1",
+      "frozen_commit_observed_sha256": "2eb07fee821b23f0eb872c2b46d872c23e602ec0820ff1e89771db5bb0be52e1",
+      "current_sha256": "53cd063e44799cd9f17f84c34f1dd2e41fab0ca85c110d06170de6eeb0c7c846",
+      "current_matches_frozen": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/protocol.json",
+      "frozen_expected_sha256": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54",
+      "frozen_commit_observed_sha256": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54",
+      "current_sha256": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54",
+      "current_matches_frozen": true
+    }
+  ],
+  "publication_order_checks": {
+    "protocol_precedes_registered_implementation": true,
+    "implementation_precedes_retained_results": true,
+    "trusted_timestamp_or_independent_custody_established": false
+  },
+  "fresh_replay_byte_identical_to_prior_review_receipt": true,
+  "tests": {
+    "total_passed": 89,
+    "rl_contracts_passed": 45,
+    "recovery_contracts_passed": 40,
+    "independent_checker_controls_passed": 4,
+    "failed": 0,
+    "checker_after_valid_prefix_control_strengthening_passed": 4,
+    "checker_ruff": "PASS",
+    "diff_check": "PASS"
+  },
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python -m pytest -q tests/test_rl_inventory.py tests/test_rl_challenger.py tests/test_investigation_checkpoint.py ../docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/test_review_evidence.py --basetemp=<workspace>/pytest-independent-rl-recovery-final",
+      "cwd": "gym-core",
+      "exit_code": 0,
+      "result": "89 passed in0.95s"
+    },
+    {
+      "command": "python -I docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/review_evidence.py --output <fresh-output-path>",
+      "cwd": "repository root",
+      "exit_code": 0,
+      "result": "Independent replay reproduced original review receipt byte for byte"
+    },
+    {
+      "command": "ruff check <independent review script and tests>",
+      "exit_code": 1,
+      "result": "Initial checker-test lint found missing explicit check=False in expected-failure subprocess invocation; corrected separately"
+    },
+    {
+      "command": "pytest -q <independent checker tests>; ruff check <independent checker files>; git diff --check",
+      "exit_code": 0,
+      "result": "4 checker controls passed after strengthening valid-prefix rollback test; lint/diff passed"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "gym-core/src/gym/domain/rl_inventory.py",
+      "bytes": 8421,
+      "sha256": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef"
+    },
+    {
+      "path": "gym-core/src/gym/services/rl_challenger.py",
+      "bytes": 18018,
+      "sha256": "ba863d384e60f0a8e9764aa347d992c5269668e0e7bda844d49da22bbe2b1850"
+    },
+    {
+      "path": "gym-core/tests/test_rl_inventory.py",
+      "bytes": 6313,
+      "sha256": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f"
+    },
+    {
+      "path": "gym-core/tests/test_rl_challenger.py",
+      "bytes": 4711,
+      "sha256": "53cd063e44799cd9f17f84c34f1dd2e41fab0ca85c110d06170de6eeb0c7c846"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/protocol.json",
+      "bytes": 5318,
+      "sha256": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54"
+    },
+    {
+      "path": "gym-core/src/gym/services/investigation_checkpoint.py",
+      "bytes": 19436,
+      "sha256": "b47ddd3a056c7207eb83e2325f621c3bcc18786729f29711ac68ebb1c485ee21"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/registered-result.json.gz",
+      "bytes": 120153,
+      "sha256": "0361ac2b1281c7316d1b70be58ed82a3eefd6d3ac9a58eb441f86369e82bc7f1"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/registered-run-receipt.json",
+      "bytes": 508,
+      "sha256": "d62774983c3db4dd73886559e32f74315b5428c3fdd9f762dfcea6a464b80507"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/registered-summary.json",
+      "bytes": 61444,
+      "sha256": "665cdacd77b8af729e403beecac44a73fc0962e69cc746c32e0728c2e97d1ce0"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/terminal-debt-basis-amendment.json",
+      "bytes": 1613,
+      "sha256": "655ed26fb3417ab014db25f77457935f4d4d3adaa09d3f00e702f6c48a21fedd"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/export/investigation.sqlite3",
+      "bytes": 32768,
+      "sha256": "a5f29407c6de3bd33fdfe04a41a6d8fd2032b4d283869f8e47cececd2be591f7"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/export/history.json",
+      "bytes": 8328,
+      "sha256": "d2792c975f29b98b7e7a8941c5e7e46c7c459fda7b3758324cd68d4f39c67e52"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/receipt.json",
+      "bytes": 1642,
+      "sha256": "74d4071c4ab03a10e6a82010ceaaabd81aec500189e5dac2ce9c5357da36503c"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/review_evidence.py",
+      "bytes": 15954,
+      "sha256": "a3e3d4400785c198301f6fc3042c305d8be1e5708a4d516645129d2465edddca"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/test_review_evidence.py",
+      "bytes": 3122,
+      "sha256": "57e016b8ae52afbd6bcec9df511ec33c95202a46257616f072f9a65436f45e9f"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/replay-result.json",
+      "bytes": 1424,
+      "sha256": "a4586933a486bffc7a028519ee7d9c9688b2a9718694d984af9c80f35341a03d"
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/validation-tests.txt",
+      "bytes": 179,
+      "sha256": "784db2a052fee31a563384786cd4dd1a5d0b8c335e7d82d2a00f53279277d4e6"
+    }
+  ],
+  "remaining_gates": [
+    "Full integrated final-head CI",
+    "Actual action support and calibrated market data",
+    "Protected prospective evidence and independent custody",
+    "Owner facts, licensed data rights and product utility",
+    "Installed host and operator qualification",
+    "Independent authorized financial approval"
+  ]
+}
