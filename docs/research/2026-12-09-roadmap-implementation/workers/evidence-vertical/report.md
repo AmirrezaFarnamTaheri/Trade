@@ -29,4 +29,30 @@ The first W03 run passed **55 tests** across the evidence semantics, observation
 
 No actual source entitlement, source authenticity, model training right, protected evaluation access separation, full primary-document parser, or prospective task improvement is established by these changes. Protected evaluations keep their existing engine identity gate; changing source code does not silently rebind an old registered protocol. W03 as a whole remains subject to those gates.
 
-W05 composition is the next increment and is not complete at this checkpoint.
+## W05 implemented scope
+
+`gym.services.investment_thesis.evaluate_thesis(protocol, request)` composes the existing observation journal in a single read snapshot. It requires a source-linked annual holder-distributable cash-flow fact, strictly positive share count, common-equity holder-rights declaration, matching subject and claim ID, explicit currencies/units, declared usage rights, freshness and expiry. It refuses to interpret issuer revenue as holder cash flow or silently annualize another reporting period. Other legal claim families remain unsupported.
+
+The request defines up to sixteen named, finite annual DCF scenarios, each with one through thirty growth assumptions, discount rate, bounded terminal multiple and an explicit assumption basis. Scenarios have no calibrated probabilities or confidence claims. The output separates their per-share estimates from market mark and account NAV, which remain null because neither was supplied or calculated. Every projected cash flow links back to the three observation IDs. Full workflow-cost assumptions are reported separately from issuer cash flows; unknown costs produce abstention instead of assumed zero.
+
+Source conflicts, stale/expired/withdrawn/missing support and unknown rights return `ABSTAIN`; declared numeric invalidation rules can return `INVALIDATED`. Successful arithmetic returns `HYPOTHETICAL_REVIEW`, with authenticity, usage rights, holder rights, financial authority and promotion authority all explicitly unverified/false. A `synthetic=false` input cannot promote those statuses. The service performs no mutation after opening its read snapshot and has no financial-writer, order or promotion dependency.
+
+## Runnable synthetic case
+
+`synthetic-thesis-case.json` contains complete observations and a request. Its clock is deliberately fixed to a historical synthetic fixture and must only be injected into a **demo** store. Production reads continue to use their real clock; never backdate a live receipt to make this example appear received earlier.
+
+```python
+from gym.domain.model import parse_ts
+from gym.services.investment_thesis import evaluate_thesis
+from gym.services.research_protocol import ResearchProtocol
+
+with ResearchProtocol(demo_directory, store="demo", clock=lambda: parse_ts(case["fixture_clock"])) as protocol:
+    protocol.ingest_observations({"observations": case["observations"]})
+    report = evaluate_thesis(protocol, case["request"])
+```
+
+The checked-in `synthetic-thesis-report.json` is the reproduced output. Its flat two-year case uses 100 USD of annual holder cash flow, 10 shares, a 10% discount assumption and no terminal value. A separately specified rational oracle gives `2100/121` USD per share. This is hypothetical arithmetic, not a financial recommendation or evidence of predictive quality.
+
+The final combined validation passed **79 tests**, with no failures or skips, across `test_investment_thesis.py`, `test_evidence_semantics.py`, `test_observation_vintages.py`, `test_research_series.py` and `test_research_protocol.py`. Lint passed and the complexity ratchet reported zero functions above 20. Adversarial cases include string booleans, nonexistent calibration, NaN, zero shares, wrong units/currency/claim class, revenue substitution, stale/current restatements, invalidation and explicit no-authority output. Root integration and independent review remain pending.
+
+W05 as a workstream remains blocked on a selected owner task, actual permitted source documents and verified entitlements, independently reviewed extraction and holder claims, and prospective comparison against a maintained manual workflow. The service and synthetic demonstration do not close those gates.

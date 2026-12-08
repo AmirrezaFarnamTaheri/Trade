@@ -1,0 +1,228 @@
+{
+  "schema": "synthetic-thesis-case/1",
+  "fixture_clock": "2026-10-29T09:00:00+00:00",
+  "store": "demo",
+  "observations": [
+    {
+      "source_id": "issuer",
+      "series": "holder-cashflow",
+      "subject": "synthetic-equity",
+      "kind": "FUNDAMENTAL",
+      "unit": "USD",
+      "value": "100",
+      "published_at": "2026-10-29T09:00:00+00:00",
+      "revision_at": null,
+      "measured_at": "2026-10-29T09:00:00+00:00",
+      "evidence": {
+        "reporting_context": {
+          "taxonomy": "synthetic-example",
+          "concept": "HolderDistributableCashFlow",
+          "period_start": "2025-10-29T09:00:00+00:00",
+          "period_end": "2026-10-29T09:00:00+00:00",
+          "basis": "DURATION",
+          "dimensions": {
+            "scope": "equity-holders",
+            "claim_id": "synthetic-equity:common"
+          }
+        },
+        "measure": {
+          "kind": "MONEY",
+          "currency": "USD",
+          "scale": 0
+        },
+        "document": {
+          "uri": "urn:tradinggym:synthetic:cashflow",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "fixture:cash-flow-1",
+          "authority": "ISSUER"
+        },
+        "rights": {
+          "status": "DECLARED_ALLOWED",
+          "uses": [
+            "RESEARCH_READ",
+            "DERIVE",
+            "DISPLAY"
+          ],
+          "basis": "Synthetic test fixture; no real source entitlement asserted",
+          "expires_at": null
+        },
+        "revision": 0,
+        "supersedes": [],
+        "status": "ACTIVE",
+        "expires_at": "2026-11-28T09:00:00+00:00"
+      }
+    },
+    {
+      "source_id": "issuer",
+      "series": "shares",
+      "subject": "synthetic-equity",
+      "kind": "FUNDAMENTAL",
+      "unit": "shares",
+      "value": "10",
+      "published_at": "2026-10-29T09:00:00+00:00",
+      "revision_at": null,
+      "measured_at": "2026-10-29T09:00:00+00:00",
+      "evidence": {
+        "reporting_context": {
+          "taxonomy": "synthetic-example",
+          "concept": "SharesOutstanding",
+          "period_start": "2026-10-29T09:00:00+00:00",
+          "period_end": "2026-10-29T09:00:00+00:00",
+          "basis": "INSTANT",
+          "dimensions": {
+            "scope": "equity-holders",
+            "claim_id": "synthetic-equity:common"
+          }
+        },
+        "measure": {
+          "kind": "SHARES",
+          "currency": null,
+          "scale": 0
+        },
+        "document": {
+          "uri": "urn:tradinggym:synthetic:cashflow",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "fixture:cash-flow-1",
+          "authority": "ISSUER"
+        },
+        "rights": {
+          "status": "DECLARED_ALLOWED",
+          "uses": [
+            "RESEARCH_READ",
+            "DERIVE",
+            "DISPLAY"
+          ],
+          "basis": "Synthetic test fixture; no real source entitlement asserted",
+          "expires_at": null
+        },
+        "revision": 0,
+        "supersedes": [],
+        "status": "ACTIVE",
+        "expires_at": "2026-11-28T09:00:00+00:00"
+      }
+    },
+    {
+      "source_id": "issuer",
+      "series": "holder-rights",
+      "subject": "synthetic-equity",
+      "kind": "NEWS",
+      "unit": "text",
+      "value": "Synthetic common-equity residual-claim declaration; no legal entitlement asserted.",
+      "published_at": "2026-10-29T09:00:00+00:00",
+      "revision_at": null,
+      "evidence": {
+        "reporting_context": {
+          "taxonomy": "synthetic-example",
+          "concept": "CommonEquityResidualClaim",
+          "period_start": "2026-10-29T09:00:00+00:00",
+          "period_end": "2026-10-29T09:00:00+00:00",
+          "basis": "INSTANT",
+          "dimensions": {
+            "scope": "equity-holders",
+            "claim_id": "synthetic-equity:common"
+          }
+        },
+        "measure": {
+          "kind": "TEXT",
+          "currency": null,
+          "scale": 0
+        },
+        "document": {
+          "uri": "urn:tradinggym:synthetic:cashflow",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "fixture:cash-flow-1",
+          "authority": "ISSUER"
+        },
+        "rights": {
+          "status": "DECLARED_ALLOWED",
+          "uses": [
+            "RESEARCH_READ",
+            "DERIVE",
+            "DISPLAY"
+          ],
+          "basis": "Synthetic test fixture; no real source entitlement asserted",
+          "expires_at": null
+        },
+        "revision": 0,
+        "supersedes": [],
+        "status": "ACTIVE",
+        "expires_at": "2026-11-28T09:00:00+00:00"
+      }
+    }
+  ],
+  "request": {
+    "thesis_id": "synthetic-common-equity-review",
+    "subject": "synthetic-equity",
+    "claim_id": "synthetic-equity:common",
+    "as_of": "2026-10-29T09:00:00+00:00",
+    "expires_at": "2026-10-30T09:00:00+00:00",
+    "synthetic": true,
+    "claim_kind": "COMMON_EQUITY",
+    "cashflow_reference": {
+      "source_id": "issuer",
+      "series": "holder-cashflow",
+      "subject": "synthetic-equity",
+      "kind": "FUNDAMENTAL",
+      "unit": "USD"
+    },
+    "shares_reference": {
+      "source_id": "issuer",
+      "series": "shares",
+      "subject": "synthetic-equity",
+      "kind": "FUNDAMENTAL",
+      "unit": "shares"
+    },
+    "holder_rights_reference": {
+      "source_id": "issuer",
+      "series": "holder-rights",
+      "subject": "synthetic-equity",
+      "kind": "NEWS",
+      "unit": "text"
+    },
+    "scenarios": [
+      {
+        "name": "flat-two-years",
+        "currency": "USD",
+        "growth_rates": [
+          "0",
+          "0"
+        ],
+        "discount_rate": "0.1",
+        "terminal_multiple": "0",
+        "assumption_basis": "Synthetic two-year finite cash-flow scenario with no terminal value.",
+        "calibration_id": null
+      }
+    ],
+    "invalidation_rules": [
+      {
+        "reference": {
+          "source_id": "issuer",
+          "series": "holder-cashflow",
+          "subject": "synthetic-equity",
+          "kind": "FUNDAMENTAL",
+          "unit": "USD"
+        },
+        "operator": "LT",
+        "threshold": "80",
+        "unit": "USD",
+        "reason": "Declared holder cash flow below the scenario's minimum support."
+      }
+    ],
+    "max_age_seconds": 31622400,
+    "workflow_costs": {
+      "status": "DECLARED_SCENARIO",
+      "currency": "USD",
+      "data": "0",
+      "compute": "1",
+      "labor": "2",
+      "other": "0",
+      "basis": "Synthetic workflow-cost assumptions; not observed expenses."
+    }
+  },
+  "expected": {
+    "status": "HYPOTHETICAL_REVIEW",
+    "per_share_exact_fraction": "2100/121",
+    "workflow_cost_total": "3",
+    "authority": false
+  }
+}
