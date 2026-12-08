@@ -1,0 +1,29 @@
+{
+  "schema": "tradinggym-public-source-recovery/1",
+  "status": "COMPLETE_SCOPED_RECOVERY",
+  "baseline_integration_commit": "617b36b4e5a9aee535454c71acd99958286c7a1b",
+  "local_provenance_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "required_public_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+  "required_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "fresh_repository_has_alternates": false,
+  "baseline_generator_exit_code": 1,
+  "baseline_failure_preserved": "public-recovery-before.txt",
+  "next_action": "Coordinator reviews and integrates this focused recovery amendment, then verifies publication readback. Later evidence changes still require scoped semantic review.",
+  "financial_authority": false,
+  "fixed_generator_exit_code": 0,
+  "only_present_commit_ids": [
+    "67a030c660d41e9c4339807fa0317f7c73f36e23"
+  ],
+  "local_provenance_object_absent": true,
+  "amendment": "public-recovery-amendment.json",
+  "negative_controls_passed": [
+    "wrong recorded tree refuses before output changes",
+    "unavailable public object refuses without fallback"
+  ],
+  "unchanged_record_counts": {
+    "recommendations": 133,
+    "capabilities": 28,
+    "evidence_paths": 118
+  },
+  "repeat_regeneration_byte_identical": true
+}

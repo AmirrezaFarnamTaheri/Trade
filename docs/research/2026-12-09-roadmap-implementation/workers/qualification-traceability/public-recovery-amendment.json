@@ -1,0 +1,88 @@
+{
+  "schema": "tradinggym-public-source-recovery-amendment/1",
+  "baseline_integration_commit": "617b36b4e5a9aee535454c71acd99958286c7a1b",
+  "original_local_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "public_retrieval_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+  "verified_git_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "object_repository": "Fresh independent Git repository; fetched the public source commit from GitHub at depth 1 and fetched the 120 required public blobs directly. No local clone, shared objects, or alternates.",
+  "remote_url": "https://github.com/AmirrezaFarnamTaheri/Trade.git",
+  "only_present_commit_ids": [
+    "67a030c660d41e9c4339807fa0317f7c73f36e23"
+  ],
+  "local_provenance_object_absent_before_and_after": true,
+  "git_lazy_fetch_disabled_during_validation": true,
+  "checks": {
+    "baseline_generator_failed_without_local_commit": true,
+    "fixed_generator_uses_only_public_commit": true,
+    "all_133_recommendation_decisions_identical": true,
+    "all_28_capability_decisions_identical": true,
+    "all_118_evidence_file_sha256_and_size_records_identical": true,
+    "both_original_register_sha256_and_size_records_identical": true,
+    "wrong_expected_tree_refused_before_outputs_change": true,
+    "unavailable_public_ref_refused_without_local_or_HEAD_fallback": true,
+    "repeat_regeneration_byte_identical": true
+  },
+  "exit_codes": {
+    "baseline": 1,
+    "fixed": 0,
+    "wrong_tree": 1,
+    "missing_public_object": 1,
+    "repeat": 0
+  },
+  "original_artifacts": [
+    {
+      "path": "recommendation-traceability.json",
+      "sha256": "3e22791b4b36f5ac74b08e4cf0a7f8f4f4cf162b063790f630a93d4d7dacbeeb"
+    },
+    {
+      "path": "recommendation-traceability.md",
+      "sha256": "735cbe810ef93fccfa231a271c1d393a640e5b9b6c4a2d7ea0c56dc328f14584"
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "e30ff2d4c4135aab8628410296e44daf1a8e2173f663c79fe2edda48f20ba018"
+    },
+    {
+      "path": "validation.json",
+      "sha256": "d263018452fdc0b511deb131eac75b5597b8a8aa9ee0285b68abf4aaf87e24e3"
+    }
+  ],
+  "regenerated_artifacts": [
+    {
+      "path": "recommendation-traceability.json",
+      "sha256": "12aea46b257302b1cb1f4f288dfab52b260ad3dc57b1c60669bfb4388621dd74",
+      "bytes": 196800
+    },
+    {
+      "path": "recommendation-traceability.md",
+      "sha256": "b7c7cb03962133685bd0bbc4dc4163ef6af2f32bf79d3f5d58d2813c8f451e7f",
+      "bytes": 93505
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "615e970ec69103773a1170baaed80ef733c2821aa9fa41522648116419f998b8",
+      "bytes": 39985
+    },
+    {
+      "path": "validation.json",
+      "sha256": "b774f03006fc7febb0f6ca34188ee1f1ad0a359cd0f13a0254bf652197115b80",
+      "bytes": 1035
+    }
+  ],
+  "scope": "Generator retrieval/provenance metadata and recovery documentation only. Original decisions, source bytes, research outcomes, authority and runtime behavior unchanged.",
+  "full_runtime_tests_rerun": false,
+  "funded_authority": false,
+  "recovery_commands": [
+    "git init <independent-directory>",
+    "git -C <independent-directory> remote add origin https://github.com/AmirrezaFarnamTaheri/Trade.git",
+    "git -C <independent-directory> -c protocol.version=2 fetch --filter=blob:none --depth=1 origin 67a030c660d41e9c4339807fa0317f7c73f36e23",
+    "Fetch the 120 required blob objects from the same public remote; copy only the generator and mapping inputs into the independent directory.",
+    "Unset inherited Git object-directory overrides; set GIT_NO_LAZY_FETCH=1 and GIT_NO_REPLACE_OBJECTS=1 for the validation process.",
+    "Confirm the only commit object is the public source and that the original local commit is absent; run the generator.",
+    "Compare every original recommendation and capability row, source hash, and evidence manifest entry; exercise wrong-tree and missing-public-object controls; restore inputs and repeat for byte identity."
+  ],
+  "evidence_logs": {
+    "baseline_failure": "public-recovery-before.txt",
+    "successful_regeneration": "public-recovery-after.txt"
+  }
+}

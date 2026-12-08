@@ -1,0 +1,1 @@
+{"recommendations": 133, "capabilities": 28, "pinned_paths": 118, "all_structural_checks_passed": true}

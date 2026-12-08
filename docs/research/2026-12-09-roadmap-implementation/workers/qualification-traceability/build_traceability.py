@@ -124,7 +124,7 @@ def make_markdown(body):
         "",
         "## Reproduction and interruption recovery",
         "",
-        "Run `python docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/build_traceability.py` from a checkout retaining the pinned Git object. The generator verifies exact original ID sets, unique complete manual rows, workstream/evidence references, original acceptance text and all pinned file bytes. A missing object or path fails rather than substituting current HEAD.",
+        "Run `python docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/build_traceability.py` from a checkout containing the pinned public commit `67a030c660d41e9c4339807fa0317f7c73f36e23`. A shallow checkout may first need `git fetch origin 67a030c660d41e9c4339807fa0317f7c73f36e23`. The generator reads Git objects from that public commit and verifies its exact recorded tree. The original local commit is retained only as provenance and need not exist in the clone. The generator verifies exact original ID sets, unique complete manual rows, workstream/evidence references, original acceptance text and all pinned file bytes. A missing object or path fails rather than substituting current HEAD or an unpublished local object.",
         "",
         "Resume from `checkpoint.json`, both explicit decision input files and `traceability-inputs.json`. Review changed source semantics before creating a new snapshot; never automatically promote statuses because tests exist or a later branch is green. Keep originals and failed experiments; append amendments and validate durable publication readback through the coordinator.",
         "",
@@ -134,9 +134,14 @@ def make_markdown(body):
 
 def main():
     config = json.loads((HERE / "traceability-inputs.json").read_text(encoding="utf-8"))
-    ref = config["source_commit"]
+    local_provenance = config["source_commit"]
+    equivalence = config["publication_equivalence"]
+    assert local_provenance == equivalence["local_sha"], "local provenance disagrees with publication mapping"
+    # Authenticated publication preserves the tree but changes commit metadata.
+    # A fresh clone therefore needs only the public commit, not worker objects.
+    ref = equivalence["remote_sha"]
     tree = subprocess.check_output(["git", "rev-parse", f"{ref}^{{tree}}"], cwd=REPO).decode().strip()
-    assert tree == config["publication_equivalence"]["tree_sha"], "public-source mapping does not match local source tree"
+    assert tree == equivalence["tree_sha"], "public source does not match the recorded exact tree"
     source_files = {}
     originals = {}
     for name in ("S-recommendations.json", "K-project-capability-gaps.json"):
@@ -174,7 +179,8 @@ def main():
             row["top_level_definition_count"] = sum(isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
                                                      for node in tree.body)
         files.append(row)
-    body = {"schema": "tradinggym-implementation-traceability/1", "source_commit": ref,
+    body = {"schema": "tradinggym-implementation-traceability/1", "source_commit": local_provenance,
+            "source_retrieval_commit": ref,
             "public_source_commit": config["publication_equivalence"]["remote_sha"],
             "publication_equivalence": config["publication_equivalence"],
             "as_of_user_date": config["as_of_user_date"], "original_sources": source_files,
@@ -186,7 +192,8 @@ def main():
                 "prospective_benefit", "independent_authorized_approval", "funded_account_authority")},
             "recommendations": recs, "capabilities": caps, "evidence_groups": groups}
     write_json("recommendation-traceability.json", body)
-    write_json("source-manifest.json", {"schema": "tradinggym-traceability-sources/1", "source_commit": ref, "files": files})
+    write_json("source-manifest.json", {"schema": "tradinggym-traceability-sources/1", "source_commit": local_provenance,
+                                       "source_retrieval_commit": ref, "files": files})
     (HERE / "recommendation-traceability.md").write_text(make_markdown(body), encoding="utf-8")
     checks = {"exact_recommendation_id_set": len(recs) == 133, "exact_capability_id_set": len(caps) == 28,
               "all_original_priorities_retained_and_acceptance_verification_refs_resolve": True,
@@ -195,7 +202,8 @@ def main():
               "no_original_acceptance_marked_fully_satisfied": all(not row["all_original_acceptance_criteria_satisfied"] for row in recs + caps),
               "no_financial_authority_granted": all(not row["funded_authority"] for row in recs + caps)}
     assert all(checks.values())
-    write_json("validation.json", {"schema": "tradinggym-traceability-validation/1", "source_commit": ref,
+    write_json("validation.json", {"schema": "tradinggym-traceability-validation/1", "source_commit": local_provenance,
+                                   "source_retrieval_commit": ref,
                                    "checks": checks, "recommendation_count": len(recs), "capability_count": len(caps),
                                    "unique_pinned_evidence_paths": len(files),
                                    "recommendation_scope_counts": dict(Counter(row["scope_state"] for row in recs)),

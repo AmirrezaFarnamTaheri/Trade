@@ -1,6 +1,7 @@
 {
   "schema": "tradinggym-traceability-validation/1",
   "source_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "source_retrieval_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
   "checks": {
     "exact_recommendation_id_set": true,
     "exact_capability_id_set": true,
