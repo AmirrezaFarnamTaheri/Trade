@@ -1,0 +1,162 @@
+{
+  "schema": "full-validation-receipt/1",
+  "status": "PASSED_SCOPED",
+  "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "source_paths_unchanged": true,
+  "tests": {
+    "default": {
+      "primary_test_cases_passed": 3369,
+      "subtests_passed": 35,
+      "skipped_primary_test_cases": 11,
+      "primary_case_count": 3380,
+      "failures": 0,
+      "errors": 0,
+      "junit_passed_entries": 3404,
+      "junit_total_entries": 3415,
+      "pytest_seconds": 246.39,
+      "wrapper_elapsed_seconds": 248.458,
+      "console_summary": "3369 passed, 11 skipped, 3 warnings, 35 subtests passed in 246.39s (0:04:06)",
+      "skip_reasons": {
+        "DPAPI is Windows-only": 5,
+        "Manifest byte binding requires native Windows PowerShell": 1,
+        "Windows Job Objects are only available on Windows": 1,
+        "Windows PowerShell publication self-check requires Windows": 2,
+        "Windows scheduled-task tools": 2
+      }
+    },
+    "kernel": {
+      "primary_test_cases_passed": 3369,
+      "subtests_passed": 35,
+      "skipped_primary_test_cases": 11,
+      "primary_case_count": 3380,
+      "failures": 0,
+      "errors": 0,
+      "junit_passed_entries": 3404,
+      "junit_total_entries": 3415,
+      "pytest_seconds": 162.79,
+      "wrapper_elapsed_seconds": 164.568,
+      "console_summary": "3369 passed, 11 skipped, 3 warnings, 35 subtests passed in 162.79s (0:02:42)",
+      "skip_reasons": {
+        "DPAPI is Windows-only": 5,
+        "Manifest byte binding requires native Windows PowerShell": 1,
+        "Windows Job Objects are only available on Windows": 1,
+        "Windows PowerShell publication self-check requires Windows": 2,
+        "Windows scheduled-task tools": 2
+      }
+    }
+  },
+  "coverage": {
+    "domain": {
+      "covered_lines": 13269,
+      "num_statements": 14129,
+      "missing_lines": 860,
+      "percent": 93.91322811239296,
+      "floor": 93,
+      "gate_exit_code": 0,
+      "file_count": 121
+    },
+    "core": {
+      "covered_lines": 39953,
+      "num_statements": 45126,
+      "missing_lines": 5173,
+      "percent": 88.53654212649027,
+      "floor": 86,
+      "gate_exit_code": 0,
+      "file_count": 388
+    },
+    "forward_listed": {
+      "covered_lines": 891,
+      "num_statements": 1222,
+      "missing_lines": 331,
+      "percent": 72.91325695581014,
+      "floor": 50,
+      "gate_exit_code": 0,
+      "file_count": 5
+    }
+  },
+  "coverage_basis": "Line coverage from default run only; exact existing workflow include sets and floors unchanged.",
+  "coverage_json_sha256": "4cb885525191e246f15375e9c3ab10978fa3e33545e2c8e48eb4ddc3008a54f6",
+  "coverage_data_sha256": "affe3fa95568972aa8148dc22ea9eb4d668a638af3582ee56dd58efba40e6396",
+  "runtime_identity_ref": "runtime-identity.json",
+  "attempt_receipts": "*-started.json and *-result.json record all 9 executed commands; checkpoint.json preserves current status.",
+  "count_amendment_ref": "test-count-basis-amendment.json",
+  "logs": [
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/complexity-core.log",
+      "retained_path": "evidence/complexity-core.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/complexity-ratchet.log",
+      "retained_path": "evidence/complexity-ratchet.log",
+      "sha256": "2320f43b083454f0ddb89cc245a9764ee99f7457681d2309b9c469852ae87bd2",
+      "bytes": 33
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-core.log",
+      "retained_path": "evidence/coverage-core.log",
+      "sha256": "69a9cd8a9e12b122cdf59392131bf6c83e7360c2f745921e76f48a16f1cc541a",
+      "bytes": 3
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-domain.log",
+      "retained_path": "evidence/coverage-domain.log",
+      "sha256": "19faf9370b2585efc3d55af3f3aa37369cdf74d4a7b772d03f6e589aa20faa6c",
+      "bytes": 9375
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-forward.log",
+      "retained_path": "evidence/coverage-forward.log",
+      "sha256": "c6ebc76be5dc1f8b433f8d6fd9bd85cd9325086038442db8614bb799fec6fd85",
+      "bytes": 3
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-json.log",
+      "retained_path": "evidence/coverage-json.log",
+      "sha256": "51cc13724c24e4f0c64cd7a258d7f5beb44a37546553b76e8b560d1ab0d4b6ab",
+      "bytes": 88
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/python-default.log",
+      "retained_path": "evidence/python-default.log",
+      "sha256": "f9709851e428efedc223b00756b0524ed415c386241463d0b898c24d4a88dc80",
+      "bytes": 5470
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/python-kernel.log",
+      "retained_path": "evidence/python-kernel.log",
+      "sha256": "25cc77f3f75a87a169cc69147766d0df9c75834244b9c5688a8824e6caf04fa3",
+      "bytes": 5470
+    },
+    {
+      "source_path": "/workspace/scratch/a3b28978b659/full-validation-logs/ruff.log",
+      "retained_path": "evidence/ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    }
+  ],
+  "all_command_exit_codes": {
+    "complexity-core": 0,
+    "complexity-ratchet": 0,
+    "coverage-core": 0,
+    "coverage-domain": 0,
+    "coverage-forward": 0,
+    "coverage-json": 0,
+    "python-default": 0,
+    "python-kernel": 0,
+    "ruff": 0
+  },
+  "financial_authority": false,
+  "externally_authorized_human_review": false,
+  "installed_host_qualification": "UNOBSERVED",
+  "remote_ci_qualification": "NOT_CLAIMED_BY_LOCAL_EXECUTION",
+  "limits": [
+    "Both suites exercise the same cohort under different backends; their counts overlap.",
+    "11 skips per run are Windows-only checks, not passes.",
+    "No browser, live venue, real money, actual owner data, external evaluator authorization or prospective alpha claim is established.",
+    "The coordinator may later change source; this receipt applies only to the pinned source above.",
+    "Full Rust-workspace verification is separate evidence held by the coordinator."
+  ]
+}

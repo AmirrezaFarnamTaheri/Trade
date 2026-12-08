@@ -1,0 +1,33 @@
+{
+  "schema": "validation-runtime-identity/1",
+  "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "python_executable": "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+  "python_executable_sha256": "b8c56091244cc8a0ad37f60d3ecf4d7a2ca4a9127bb4bcb4c396a26e8ea46b68",
+  "native_package_origin": "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/lib/python3.11/site-packages/exec_kernel/__init__.py",
+  "native_binaries": [
+    {
+      "path": "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/lib/python3.11/site-packages/exec_kernel/exec_kernel.abi3.so",
+      "sha256": "bdd67b5d0cfeea51e1ec6114fcd4c6886dfe0707469e64fe88fd5ee852f5f7f4",
+      "bytes": 621072
+    }
+  ],
+  "files": [
+    {
+      "path": "gym-core/uv.lock",
+      "sha256": "cda8fb101819c3a73b78b2964ea15e28c6bbeb250a395537ed8a9a70126f73bb",
+      "bytes": 579622
+    },
+    {
+      "path": "gym-core/pyproject.toml",
+      "sha256": "ca3400192fa191a2680891d3481f7af55a5db62b9fc57dbbbe53f9bd3581f73c",
+      "bytes": 1285
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "sha256": "d0aa3d23881d421480f7cef8f0ec5c67c3d642fb6e644b49cac2e34be3554138",
+      "bytes": 21173
+    }
+  ],
+  "runtime_change_for_validation": "Installed only coverage==7.6.10 via uv pip --no-deps; no environment sync, no runtime dependency or lock modification."
+}

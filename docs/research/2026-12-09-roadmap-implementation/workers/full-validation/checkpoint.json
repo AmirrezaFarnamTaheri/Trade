@@ -1,0 +1,355 @@
+{
+  "attempts": {
+    "complexity-core": {
+      "attempt_id": "complexity-core",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/ruff",
+        "check",
+        "--isolated",
+        "--select",
+        "C901",
+        "--config",
+        "lint.mccabe.max-complexity=20",
+        "src/gym/domain/sim.py"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 0.009,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:21:33.644223+00:00",
+      "head_unchanged": true,
+      "log_bytes": 19,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/complexity-core.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:21:33.634807+00:00",
+      "status": "PASSED"
+    },
+    "complexity-ratchet": {
+      "attempt_id": "complexity-ratchet",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+        "scripts/complexity_ratchet.py"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 0.099,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:21:33.749892+00:00",
+      "head_unchanged": true,
+      "log_bytes": 33,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/complexity-ratchet.log",
+      "log_sha256": "2320f43b083454f0ddb89cc245a9764ee99f7457681d2309b9c469852ae87bd2",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:21:33.650134+00:00",
+      "status": "PASSED"
+    },
+    "coverage-core": {
+      "attempt_id": "coverage-core",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--format=total",
+        "--fail-under=86"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 2.08,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:25:48.117733+00:00",
+      "head_unchanged": true,
+      "log_bytes": 3,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-core.log",
+      "log_sha256": "69a9cd8a9e12b122cdf59392131bf6c83e7360c2f745921e76f48a16f1cc541a",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:25:46.036874+00:00",
+      "status": "PASSED"
+    },
+    "coverage-domain": {
+      "attempt_id": "coverage-domain",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--include=src/gym/domain/*",
+        "--precision=2",
+        "--fail-under=93"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 0.76,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:25:46.029517+00:00",
+      "head_unchanged": true,
+      "log_bytes": 9375,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-domain.log",
+      "log_sha256": "19faf9370b2585efc3d55af3f3aa37369cdf74d4a7b772d03f6e589aa20faa6c",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:25:45.269288+00:00",
+      "status": "PASSED"
+    },
+    "coverage-forward": {
+      "attempt_id": "coverage-forward",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--include=src/gym/services/forward/champion_forward_journal.py,src/gym/services/forward/champion_forward_scorer.py,src/gym/services/forward/champion_v2_journal.py,src/gym/services/forward/operational_health.py,src/gym/services/forward/gru_engine.py",
+        "--format=total",
+        "--fail-under=50"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 0.137,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:25:48.260219+00:00",
+      "head_unchanged": true,
+      "log_bytes": 3,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-forward.log",
+      "log_sha256": "c6ebc76be5dc1f8b433f8d6fd9bd85cd9325086038442db8614bb799fec6fd85",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:25:48.123324+00:00",
+      "status": "PASSED"
+    },
+    "coverage-json": {
+      "attempt_id": "coverage-json",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "-o",
+        "/workspace/scratch/a3b28978b659/full-validation-logs/coverage.json"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 3.239,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:25:45.263045+00:00",
+      "head_unchanged": true,
+      "log_bytes": 88,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/coverage-json.log",
+      "log_sha256": "51cc13724c24e4f0c64cd7a258d7f5beb44a37546553b76e8b560d1ab0d4b6ab",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:25:42.024194+00:00",
+      "status": "PASSED"
+    },
+    "python-default": {
+      "attempt_id": "python-default",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--source=src/gym",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--basetemp=/workspace/scratch/a3b28978b659/pytest-full-default",
+        "--junitxml=/workspace/scratch/a3b28978b659/full-validation-logs/default.junit.xml"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 248.458,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:25:42.014334+00:00",
+      "head_unchanged": true,
+      "junit_sha256": "bf898c60109f2586e1443224ca8629700515db3b7fd7779f600b41139b4817e0",
+      "log_bytes": 5470,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/python-default.log",
+      "log_sha256": "f9709851e428efedc223b00756b0524ed415c386241463d0b898c24d4a88dc80",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:21:33.556240+00:00",
+      "status": "PASSED",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 3404,
+        "skip_reasons": {
+          "DPAPI is Windows-only": 5,
+          "Manifest byte binding requires native Windows PowerShell": 1,
+          "Windows Job Objects are only available on Windows": 1,
+          "Windows PowerShell publication self-check requires Windows": 2,
+          "Windows scheduled-task tools": 2
+        },
+        "skipped": 11,
+        "tests": 3415
+      }
+    },
+    "python-kernel": {
+      "attempt_id": "python-kernel",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--basetemp=/workspace/scratch/a3b28978b659/pytest-full-kernel",
+        "--junitxml=/workspace/scratch/a3b28978b659/full-validation-logs/kernel.junit.xml"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 164.568,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/kernel.coverage",
+        "GYM_RUST_KERNEL": "1",
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-kernel"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:24:18.126780+00:00",
+      "head_unchanged": true,
+      "junit_sha256": "9cde799cbfdf21e77b9bc502ae417221d4c2fad645b08722e01aed7010e59e40",
+      "log_bytes": 5470,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/python-kernel.log",
+      "log_sha256": "25cc77f3f75a87a169cc69147766d0df9c75834244b9c5688a8824e6caf04fa3",
+      "profile": "kernel",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:21:33.558677+00:00",
+      "status": "PASSED",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 3404,
+        "skip_reasons": {
+          "DPAPI is Windows-only": 5,
+          "Manifest byte binding requires native Windows PowerShell": 1,
+          "Windows Job Objects are only available on Windows": 1,
+          "Windows PowerShell publication self-check requires Windows": 2,
+          "Windows scheduled-task tools": 2
+        },
+        "skipped": 11,
+        "tests": 3415
+      }
+    },
+    "ruff": {
+      "attempt_id": "ruff",
+      "command": [
+        "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/ruff",
+        "check",
+        "src",
+        "tests"
+      ],
+      "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+      "elapsed_seconds": 0.071,
+      "environment": {
+        "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+        "GYM_RUST_KERNEL": null,
+        "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+        "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+      },
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-08T23:21:33.628664+00:00",
+      "head_unchanged": true,
+      "log_bytes": 19,
+      "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/ruff.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "profile": "default",
+      "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+      "started_at_utc": "2026-12-08T23:21:33.556999+00:00",
+      "status": "PASSED"
+    }
+  },
+  "branch_at_execution": "DETACHED",
+  "code_baseline": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "code_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "count_interpretation_ref": "test-count-basis-amendment.json",
+  "date": "2026-12-09",
+  "dependencies": {
+    "coverage": "7.6.10",
+    "cvxpy": "1.9.4",
+    "exec-kernel": "0.2.0",
+    "hypothesis": "6.170.23",
+    "numpy": "2.4.6",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "scipy": "1.17.1",
+    "skfolio": "1.15.5"
+  },
+  "externally_authorized_human_review": false,
+  "financial_authority": false,
+  "host": "UNOBSERVED",
+  "last_updated_at_utc": "2026-12-08T23:25:48.270497+00:00",
+  "next_action": "Coordinator integrates these receipts, observes final-head remote CI, and keeps Windows installed-host and financial-authority gates separate.",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "protocol": {
+    "default": "Full pytest suite under coverage7.6.10",
+    "floor_source": ".github/workflows/validate.yml",
+    "floors": {
+      "core": 86,
+      "domain": 93,
+      "forward_listed": 50
+    },
+    "isolated": [
+      "basetemp",
+      "TMPDIR",
+      "COVERAGE_FILE",
+      "logs",
+      "JUnit outputs"
+    ],
+    "kernel": "Full pytest suite under GYM_RUST_KERNEL=1",
+    "no_floor_changes": true,
+    "on_failure": "Preserve original log and report to coordinator; no silent rerun"
+  },
+  "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]",
+  "retained_logs_manifest": "verification.json",
+  "schema": "full-validation-checkpoint/1",
+  "source_paths_unchanged": true,
+  "status": "PASSED_SCOPED",
+  "user_timezone": "Asia/Tehran"
+}
