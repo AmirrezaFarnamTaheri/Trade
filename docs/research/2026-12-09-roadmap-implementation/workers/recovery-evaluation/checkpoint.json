@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "worker": "recovery-evaluation",
+  "baseline_sha": "1352230a",
+  "branch": "rnd/recovery-evaluation-2026-12-09",
+  "status": "IN_PROGRESS",
+  "sequence": 2,
+  "timestamp_utc": "2026-12-08T22:59:43.238553+00:00",
+  "last_completed": "Implemented immutable charter, transactional BLOB snapshots, verified hash chain, expected-head CAS, idempotent request identities, command attempts, independent qualification dimensions and verified export. 27 tests pass, including actual process death and concurrent processes; lint and complexity ceiling pass.",
+  "next_action": "Commit service/tests; independently reconstruct exported DB and preserve recovery drill receipt.",
+  "owned_files": [
+    "gym-core/src/gym/services/investigation_checkpoint.py",
+    "gym-core/tests/test_investigation_checkpoint.py",
+    "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation"
+  ],
+  "acceptance": [
+    "Immutable charter and hash chain",
+    "CAS and idempotent requests",
+    "Artifact content recoverable after working files change",
+    "Concurrent/process interruption survives without accepted partial state",
+    "Explicit separate qualification dimensions and custody limits"
+  ]
+}
