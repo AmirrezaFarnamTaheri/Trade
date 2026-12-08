@@ -1,0 +1,13 @@
+{
+  "initiative_id": "W02/W04/W08",
+  "run_id": "roadmap-implementation-2026-12-09",
+  "actor": "coordinator",
+  "baseline_sha": "761d78b3c2c383218ebebc2a985ac29687ba7b02",
+  "status": "IN_PROGRESS",
+  "last_completed": "Integrated first financial and publication repairs; root-selected 53 tests passed and 5 native tests skipped. Recomputed three newly flagged checkpoint digests, changed manifest shape, and retained exact historical exceptions.",
+  "next_action": "Publish repaired integration commits; wire checkpoint, task-value, thesis and liquidity APIs through the workbench CLI; run full required validation on integrated code.",
+  "changes": ["Forward atomic publication reuses existing unique-temporary primitive", "Paired task cost/quality comparison with explicit missing inputs"],
+  "tests": {"atomic_task_value_journal": "25 passed after correcting a missing import found by the initial regression run", "new_features": "CLI integration pending"},
+  "remaining_external_gates": ["Owner task selection and actual budget", "Actual task evidence and rights", "Installed-host qualification", "Protected prospective evidence", "Financial authority"],
+  "publication": "Authenticated GitHub object API; exact local/remote tree equality and expected-head lease; ordinary shell push has no credentials"
+}

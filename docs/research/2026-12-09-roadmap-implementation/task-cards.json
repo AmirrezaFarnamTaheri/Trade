@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_FACTS_REQUIRED",
+  "selection": null,
+  "cards": [
+    {
+      "id": "THESIS_MONITOR",
+      "decision": "Which existing thesis needs review after new permitted evidence?",
+      "baseline": "Manual source review using the same evidence cutoff and rubric",
+      "candidate": "Source-linked read-only thesis monitor with revision/conflict/expiry handling",
+      "scope": "One permitted issuer/claim family; synthetic conformance first",
+      "quality_metrics": ["Material numeric/claim accuracy", "Contradiction and invalidation recall", "Unsupported claim rate", "Correct abstention"],
+      "paired_measurements": ["Elapsed minutes", "Review minutes", "Predeclared normalized quality"],
+      "owner": null,
+      "actual_recurring_tasks": null,
+      "licensed_sources": null,
+      "budget_and_currency": null,
+      "quality_floor": null,
+      "maximum_quality_loss": null,
+      "stop_rule": "Stop adoption if inputs/rights remain unknown, any material unsupported claim survives review, quality misses its predeclared floor, or full cost is not justified."
+    },
+    {
+      "id": "DATED_LIQUIDITY",
+      "decision": "Can each liability be paid by its due time from accessible funds in the correct ownership and currency scope?",
+      "baseline": "Manual dated cash ladder and known obligations using identical inputs",
+      "candidate": "Read-only available-cash, receivable, transfer and liability scenarios",
+      "scope": "Explicit owner/account/currency; no implicit FX, custody transfer or execution",
+      "quality_metrics": ["Missed-deadline detection", "No double-spending or inappropriate owner pooling", "Encumbrance and access correctness", "Traceable scenario assumptions"],
+      "paired_measurements": ["Elapsed minutes", "Reconciliation errors", "Predeclared normalized quality"],
+      "owner": null,
+      "actual_recurring_tasks": null,
+      "licensed_sources": null,
+      "budget_and_currency": null,
+      "quality_floor": null,
+      "maximum_quality_loss": null,
+      "stop_rule": "Stop adoption if liabilities/access/ownership cannot be verified or an independent ladder disagrees; later receipts do not erase earlier missed deadlines."
+    }
+  ],
+  "cost_requirements": ["labor", "data", "compute", "operations", "review", "incidents", "migration", "capital/opportunity cost"],
+  "unknown_policy": "Unknown values stay null. Explicit zero is a declaration that requires task-specific justification. Synthetic fixtures establish arithmetic and workflow only.",
+  "evidence_requirements": ["Frozen rubric before paired task review", "Same cutoff and permitted evidence", "Independent-unit identifiers for reused cases", "Source of every measured cost", "Separate observed costs and assumptions", "Owner decision with stop/pivot/continue rationale"]
+}
