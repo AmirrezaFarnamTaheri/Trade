@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "run_id": "roadmap-implementation-2026-12-09",
+  "baseline_sha": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+  "branch": "research/complete-investigation-2026-12-08",
+  "pr": 114,
+  "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
+  "status": "IN_PROGRESS",
+  "workstreams": [
+    {"id":"W01","status":"IN_PROGRESS","next":"Repair and qualify actual CI failures; independent review and remote CI remain required."},
+    {"id":"W02","status":"IN_PROGRESS","next":"Map existing financial contracts to roadmap acceptance and repair demonstrated gaps."},
+    {"id":"W03","status":"NOT_STARTED","next":"Inspect evidence semantics, revision authority, rights and evaluation interfaces."},
+    {"id":"W04","status":"NOT_STARTED","next":"Prepare comparable task cards and economics inputs; actual owner facts remain unknown."},
+    {"id":"W05","status":"NOT_STARTED","next":"Implement one reproducible read-only vertical after evidence contract review."},
+    {"id":"W06","status":"NOT_STARTED","next":"Validate full paper lifecycle using existing OMS and independent adversarial fixtures."},
+    {"id":"W07","status":"NOT_STARTED","next":"Validate dated liquidity, liability, ownership and portfolio constraints."},
+    {"id":"W08","status":"NOT_STARTED","next":"Complete recoverable trial/evaluation tooling while preserving protected cohorts."},
+    {"id":"W09","status":"NOT_STARTED","next":"Build frozen isolated RL0/RL1 challenger with exact baseline and independent validation."},
+    {"id":"W10","status":"NOT_STARTED","next":"Pin and evaluate relevant external candidates without installing unnecessary engines."},
+    {"id":"W11","status":"BLOCKED","next":"Implement available qualification checks; installed Windows host and operator evidence unavailable."},
+    {"id":"W12","status":"BLOCKED","next":"Requires qualified scope, actual rights, economics and separately approved financial authority."}
+  ],
+  "unknowns": ["actual owner task and budget", "licensed data rights", "installed-host qualification", "prospective efficacy", "independent human reviewer authorization", "financial account authority"],
+  "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately."
+}
