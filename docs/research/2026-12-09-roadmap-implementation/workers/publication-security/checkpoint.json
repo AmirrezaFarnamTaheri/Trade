@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "worker": "publication-security",
+  "baseline_sha": "a51d8a94",
+  "status": "REVIEW_PENDING",
+  "sequence": 3,
+  "timestamp_utc": "2026-12-08T22:54:13.027814+00:00",
+  "branch": "rnd/publication-security-2026-12-09",
+  "last_completed": "All 179 findings individually adjudicated, exact ignore exclusions and narrow data exception added, scanner cleared, positive-control detector preserved, tracked-ignore regression passed.",
+  "next_action": "Commit, scan final HEAD including new reports, write verification receipt, hand off to coordinator.",
+  "scope": [
+    ".gitleaksignore",
+    ".gitignore",
+    ".github/workflows/validate.yml",
+    "docs/research/2026-12-09-roadmap-implementation/workers/publication-security"
+  ],
+  "acceptance": [
+    "Pinned gitleaks PR range passes without broad suppression",
+    "No tracked ignored files",
+    "Historical evidence preserved and native security gates retained"
+  ],
+  "open_questions": [
+    "remote integrated CI not yet executed",
+    "executive PDF digest discrepancy remains separate"
+  ]
+}

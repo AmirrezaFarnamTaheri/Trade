@@ -1,0 +1,4 @@
+# This published protocol is evidence, while any other local data stays ignored.
+!data/
+data/*
+!data/protocol.md
