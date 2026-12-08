@@ -97,7 +97,7 @@ def _sid_text(sid) -> str:
 
 
 def _protect(path: Path) -> None:
-    """Protected DACL granting only this user full access: no inherited ACEs from the profile folder."""
+    """Bind a new file to TokenUser with a protected, single-user DACL."""
     if os.name != "nt":
         os.chmod(path, 0o600)
         return
@@ -106,11 +106,14 @@ def _protect(path: Path) -> None:
         wintypes.LPCWSTR, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p]
     advapi32.SetFileSecurityW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, ctypes.c_void_p]
     descriptor = ctypes.c_void_p()
+    sid = _current_sid()
+    # TokenOwner can be Administrators for an elevated process. A DACL alone does
+    # not change that default owner, which _check_owner deliberately refuses.
     if not advapi32.ConvertStringSecurityDescriptorToSecurityDescriptorW(
-            f"D:P(A;;FA;;;{_current_sid()})", 1, ctypes.byref(descriptor), None):
-        raise OSError("cannot build the key file DACL")
+            f"O:{sid}D:P(A;;FA;;;{sid})", 1, ctypes.byref(descriptor), None):
+        raise OSError("cannot build the key file owner and DACL")
     try:
-        if not advapi32.SetFileSecurityW(str(path), _DACL | _PROTECTED_DACL, descriptor):
+        if not advapi32.SetFileSecurityW(str(path), _OWNER | _DACL | _PROTECTED_DACL, descriptor):
             raise OSError("cannot protect the key file")
     finally:
         kernel32.LocalFree(descriptor)
@@ -146,9 +149,13 @@ def _seal(path: Path, secret: str, purpose: str) -> Path:
     _refuse_links(tmp)
     tmp.unlink(missing_ok=True)
     tmp.touch()
-    _protect(tmp)  # the DACL is in place before any ciphertext is written, and moves with the rename
-    tmp.write_bytes(_crypt(secret.encode(), True, purpose))
-    os.replace(tmp, path)
+    try:
+        _protect(tmp)  # owner and DACL move with the rename; apply before writing ciphertext
+        _check_owner(tmp)
+        tmp.write_bytes(_crypt(secret.encode(), True, purpose))
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
     return path
 
 

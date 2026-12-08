@@ -1,0 +1,46 @@
+{
+  "initiative_id": "W01/INT-03 and W11",
+  "run_id": "windows-ownership-2026-12-09",
+  "sequence": 2,
+  "actor": "windows_ownership",
+  "baseline_sha": "a51d8a94",
+  "branch": "rnd/windows-ownership-2026-12-09",
+  "status": "REVIEW_PENDING",
+  "last_completed": "Explicit TokenUser owner assignment and fail-closed seal path implemented. Six security-boundary cases passed; broader CI contract selection passed 14 cases with 11 platform/tool-specific skips. Lint and diff whitespace check passed.",
+  "next_action": "Coordinator reviews and cherry-picks this worktree commit, publishes to PR114 and verifies the native Windows job on the integrated head.",
+  "intended_files": [
+    "gym-core/src/gym/adapters/secret_store.py",
+    "gym-core/tests/test_secret_store.py",
+    "gym-core/tests/test_secret_store_contracts.py"
+  ],
+  "acceptance": [
+    "Current process user owns newly sealed files",
+    "Protected DACL contains only current-user full-access ACE",
+    "Foreign owner remains refused before decryption",
+    "Purpose binding, migration and ciphertext-only storage remain intact",
+    "Protection failure occurs before encryption or replacement"
+  ],
+  "limits": [
+    "Linux executor cannot run native Windows DPAPI/ACL tests; remote Windows CI must validate native behavior."
+  ],
+  "timestamp_utc": "2026-12-08T22:53:09.704978+00:00",
+  "tests": {
+    "targeted": {
+      "passed": 6,
+      "skipped": 5,
+      "failed": 0
+    },
+    "ci_contract_selection_linux": {
+      "passed": 14,
+      "skipped": 11,
+      "failed": 0
+    },
+    "lint": "PASS",
+    "native_windows": "NOT_RUN"
+  },
+  "artifact_sha256": {
+    "gym-core/src/gym/adapters/secret_store.py": "1dad3583a63d9c35232e6c8ea90774eb579b3372efaa9435bcf8b826d6d6566b",
+    "gym-core/tests/test_secret_store.py": "ec91fcd73fd57c479d2750e14f165e65c0310c0906628fb0c79823169c761985",
+    "gym-core/tests/test_secret_store_contracts.py": "cfbf2072486c32ee82b6a7d9572d1648d7db2350346b4dc26cd8d20c4ca0d5ad"
+  }
+}
