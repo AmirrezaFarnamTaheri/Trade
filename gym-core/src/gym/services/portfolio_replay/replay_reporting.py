@@ -105,7 +105,7 @@ class _ReplayReportingMixin:
                                    "WHERE instrument_id=? AND valid_from<? AND (valid_to IS NULL OR valid_to>?) "
                                    "ORDER BY valid_from, rowid", (self.portal.instrument_key(s), iso(t1), iso(t0))).fetchall()
                     for s in self.symbols}
-        fx_tops = _fx_tops(self.portal, t0, t1, "portfolio FX") if quote == "TMN" and self.portal.venue == "wallex" else []
+        fx_tops = _fx_tops(self.portal, t0, t1, "portfolio FX", observation_limit=self.observation_limit) if quote == "TMN" and self.portal.venue == "wallex" else []
         valuation = curve_valuation(quote, self.curve, t0, t1, fx_tops, self.rules_for)
         if self.multicurrency:
             valuation["conversion"] = {

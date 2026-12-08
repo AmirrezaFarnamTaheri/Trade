@@ -11,11 +11,36 @@ function ConvertFrom-HexBytes([string]$Hex, [int]$Length) {
     return ,$bytes
 }
 
-function Test-ManifestSignature([string]$Manifest, [string]$Signature, [string]$PublicKey) {
+function Read-ManifestBytes([string]$Manifest) {
+    if ([string]::IsNullOrWhiteSpace($Manifest)) { throw 'Manifest path is required.' }
+    $item = Get-Item -LiteralPath $Manifest
+    if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Regular bounded manifest file required.'
+    }
+    # Deny write/delete sharing while obtaining the snapshot. All later consumers
+    # receive these bytes, never a second read of the mutable staging path.
+    $stream = [IO.File]::Open($item.FullName, 'Open', 'Read', 'Read')
+    try {
+        if ($stream.Length -lt 1 -or $stream.Length -gt 4096) { throw 'Regular bounded manifest file required.' }
+        $bytes = New-Object byte[] ([int]$stream.Length)
+        $offset = 0
+        while ($offset -lt $bytes.Length) {
+            $count = $stream.Read($bytes, $offset, $bytes.Length - $offset)
+            if ($count -eq 0) { throw 'Incomplete manifest snapshot.' }
+            $offset += $count
+        }
+        return ,$bytes
+    } finally { $stream.Dispose() }
+}
+
+function Test-ManifestSignatureBytes([byte[]]$ManifestBytes, [string]$Signature, [string]$PublicKey) {
     Set-StrictMode -Version Latest
     $ErrorActionPreference = 'Stop'
-    foreach ($path in @($Manifest, $Signature, $PublicKey)) {
-        if ([string]::IsNullOrWhiteSpace($path)) { throw 'Manifest, signature, and key paths are required.' }
+    if ($null -eq $ManifestBytes -or $ManifestBytes.Length -lt 1 -or $ManifestBytes.Length -gt 4096) {
+        throw 'Bounded manifest snapshot is required.'
+    }
+    foreach ($path in @($Signature, $PublicKey)) {
+        if ([string]::IsNullOrWhiteSpace($path)) { throw 'Signature and key paths are required.' }
         $item = Get-Item -LiteralPath $path
         if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 4096) {
             throw 'Regular bounded manifest, signature and key files required.'
@@ -33,7 +58,11 @@ function Test-ManifestSignature([string]$Manifest, [string]$Signature, [string]$
     $ecdsa = [Security.Cryptography.ECDsa]::Create($parameters)
     try {
         $sig = ConvertFrom-HexBytes ([IO.File]::ReadAllText($Signature).Trim()) 64
-        $data = [IO.File]::ReadAllBytes($Manifest)
-        return $ecdsa.VerifyData($data, $sig, [Security.Cryptography.HashAlgorithmName]::SHA256)
+        return $ecdsa.VerifyData($ManifestBytes, $sig, [Security.Cryptography.HashAlgorithmName]::SHA256)
     } finally { $ecdsa.Dispose() }
+}
+
+function Test-ManifestSignature([string]$Manifest, [string]$Signature, [string]$PublicKey) {
+    $snapshot = Read-ManifestBytes $Manifest
+    return Test-ManifestSignatureBytes -ManifestBytes $snapshot -Signature $Signature -PublicKey $PublicKey
 }

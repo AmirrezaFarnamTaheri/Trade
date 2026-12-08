@@ -7,27 +7,17 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
-from statistics import NormalDist
+from statistics import mean, stdev
 
+from .quant_v3_gates import compute_deflated_sharpe_ratio
 from .statistical_inference import sequential_e_process
 
-_EULER = 0.5772156649015329
-_NORM = NormalDist()
 
-
-def deflated_sharpe_probability(sharpe: float, n_obs: int, n_trials: int, *, skew: float = 0.0, kurt: float = 3.0) -> float:
-    """Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio probability P(SR > SR*)."""
-    if n_obs < 3 or n_trials < 1:
-        return 0.0
-    if n_trials == 1:
-        sr_star = 0.0
-    else:
-        z1 = _NORM.inv_cdf(1.0 - 1.0 / n_trials)
-        z2 = _NORM.inv_cdf(1.0 - 1.0 / (n_trials * math.e))
-        sr_star = ((1.0 - _EULER) * z1 + _EULER * z2) / math.sqrt(max(1.0, n_obs - 1.0))
-    denom_sq = max(1e-12, 1.0 - skew * sharpe + ((kurt - 1.0) / 4.0) * sharpe * sharpe)
-    z = (sharpe - sr_star) * math.sqrt(n_obs - 1.0) / math.sqrt(denom_sq)
-    return _NORM.cdf(z)
+def deflated_sharpe_probability(sharpe: float, n_obs: int, n_trials: int, *, skew: float = 0.0,
+                               kurt: float = 3.0, trial_sharpe_variance: float | None = None) -> float:
+    """Compatibility name for the canonical, explicitly parameterized DSR."""
+    return compute_deflated_sharpe_ratio(sharpe, n_obs, n_trials, skew=skew, kurtosis=kurt,
+                                        trial_sharpe_variance=trial_sharpe_variance)
 
 
 @dataclass(frozen=True)
@@ -36,6 +26,8 @@ class PowerSimulationResult:
     dsr_pass_rate: float
     e_process_pass_rate: float | None
     meets_80pct_power: bool
+    joint_pass_rate: float
+    undefined_dsr_replications: int = 0
 
 
 def simulate_joint_gate_power(
@@ -49,35 +41,65 @@ def simulate_joint_gate_power(
     e_lower_bound: float | None = None,
     e_threshold: float = 20.0,
     seed: int = 42,
+    trial_sharpe_variance: float | None = None,
 ) -> PowerSimulationResult:
-    """Date-clustered block-bootstrap power simulation verifying >= 80% probability of clearing DSR/e-process."""
-    if len(daily_block_returns) < 5 or horizon_steps < 5:
+    """Conditional IID resampling of supplied block returns; count simultaneous success.
+
+    Trial dispersion is an explicit scenario assumption, never estimated from
+    sample length. A supplied e-process bound must be justified independently of
+    these historical observations. This simulation establishes no market power.
+    DSR uses Gaussian moment assumptions; zero-dispersion draws cannot pass and
+    any undefined draw makes the power target unavailable for acceptance.
+    """
+    if len(daily_block_returns) < 5 or type(horizon_steps) is not int or horizon_steps < 5:
         raise ValueError("need >= 5 historical return blocks and horizon_steps >= 5")
+    if type(replications) is not int or replications < 1:
+        raise ValueError("replications must be a positive integer")
+    if not all(math.isfinite(x) for x in [*daily_block_returns, edge_bps_per_step, dsr_threshold, e_threshold]):
+        raise ValueError("power simulation inputs must be finite")
+    if not 0 < dsr_threshold <= 1 or e_threshold <= 1:
+        raise ValueError("invalid probability or e-process threshold")
+    if e_lower_bound is not None and (not math.isfinite(e_lower_bound) or not 0 < e_lower_bound <= 1):
+        raise ValueError("the independently justified loss-floor magnitude must be finite and in (0, 1]")
+    compute_deflated_sharpe_ratio(0.0, horizon_steps, n_trials, trial_sharpe_variance=trial_sharpe_variance)
     rng = random.Random(seed)
-    mean_hist = sum(daily_block_returns) / len(daily_block_returns)
+    mean_hist = mean(daily_block_returns)
     centered = [r - mean_hist for r in daily_block_returns]
+    if not all(math.isfinite(x) for x in centered):
+        raise ValueError("centered block returns must remain finite")
     shift = edge_bps_per_step / 10000.0
 
     dsr_passes = 0
     e_passes = 0
+    joint_passes = 0
+    undefined_dsr = 0
     for _ in range(replications):
         sample = [rng.choice(centered) + shift for _ in range(horizon_steps)]
-        mean_s = sum(sample) / horizon_steps
-        var_s = sum((x - mean_s) ** 2 for x in sample) / max(1, horizon_steps - 1)
-        std_s = math.sqrt(max(var_s, 1e-12))
-        sr = mean_s / std_s
-        dsr = deflated_sharpe_probability(sr, horizon_steps, n_trials)
-        if dsr >= dsr_threshold:
+        mean_s, std_s = mean(sample), stdev(sample)
+        if not math.isfinite(mean_s) or not math.isfinite(std_s):
+            raise ValueError("resampled moments must remain finite")
+        if std_s == 0:
+            undefined_dsr += 1
+            dsr_ok = False
+        else:
+            dsr = deflated_sharpe_probability(mean_s / std_s, horizon_steps, n_trials,
+                                             trial_sharpe_variance=trial_sharpe_variance)
+            dsr_ok = dsr >= dsr_threshold
+        e_ok = True
+        if dsr_ok:
             dsr_passes += 1
         if e_lower_bound is not None:
             e_res = sequential_e_process(sample, lower_bound=e_lower_bound, alpha=1.0 / e_threshold)
-            if e_res.get("rejected_null"):
+            e_ok = bool(e_res.get("rejected_null"))
+            if e_ok:
                 e_passes += 1
+        joint_passes += int(dsr_ok and e_ok)
 
     dsr_rate = dsr_passes / replications
     e_rate = (e_passes / replications) if e_lower_bound is not None else None
-    meets = dsr_rate >= 0.80 and (e_rate is None or e_rate >= 0.80)
-    return PowerSimulationResult(replications, dsr_rate, e_rate, meets)
+    joint_rate = joint_passes / replications
+    return PowerSimulationResult(replications, dsr_rate, e_rate, not undefined_dsr and joint_rate >= 0.80,
+                                 joint_rate, undefined_dsr)
 
 
 @dataclass(frozen=True)
@@ -98,9 +120,13 @@ def run_path_preserving_placebo(
     seed: int = 42,
 ) -> PlaceboTestResult:
     """Keep real market return path intact and circularly shift signals across days (500+ replications)."""
-    n = min(len(real_returns), len(signal_positions))
-    if n < 5:
+    n = len(real_returns)
+    if n != len(signal_positions) or n < 5:
         raise ValueError("need >= 5 aligned observations for placebo test")
+    if type(replications) is not int or replications < 1:
+        raise ValueError("replications must be a positive integer")
+    if not all(math.isfinite(x) for x in [*real_returns, *signal_positions]):
+        raise ValueError("placebo returns and positions must be finite")
     rets = real_returns[:n]
     sigs = signal_positions[:n]
     observed = sum(r * s for r, s in zip(rets, sigs, strict=True))

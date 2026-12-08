@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from fractions import Fraction
 
-from ..meta_combiner import DecayedShrinkageCombiner
+from ..meta_combiner import DecayedShrinkageCombiner, bounded_proportional_allocation
 
 
 class AllocationParadigm(StrEnum):
@@ -174,26 +174,7 @@ class MetaAllocator:
         return {eid: v / tot for eid, v in tilts.items()}
 
     def _project_bounds(self, weights: dict[str, float]) -> dict[str, Fraction]:
-        if not weights:
-            return {}
-        n = len(weights)
-        # Preserve abstention when active count * max_weight < 1
-        max_total = min(Fraction(1), Fraction(n) * self._max_w)
-        out = dict.fromkeys(weights, self._min_w)
-        remaining = max(Fraction(0), max_total - sum(out.values()))
-        unfilled = {k: max(1e-9, v) for k, v in weights.items()}
-        room = self._max_w - self._min_w
-        while remaining > 0 and unfilled:
-            tot = sum(unfilled.values())
-            shares = {k: remaining * Fraction(str(round(v / tot, 8))) for k, v in unfilled.items()}
-            capped = [k for k, s in shares.items() if s > room]
-            if not capped:
-                for k, s in shares.items():
-                    out[k] += s
-                remaining = Fraction(0)
-                break
-            for k in capped:
-                del unfilled[k]
-                out[k] = self._max_w
-                remaining -= room
-        return {k: min(self._max_w, v) for k, v in out.items()}
+        if any(not math.isfinite(value) or value < 0 for value in weights.values()):
+            raise ValueError("allocation scores must be finite and nonnegative")
+        scores = {name: Fraction(str(value)) for name, value in weights.items()}
+        return bounded_proportional_allocation(scores, floor=self._min_w, cap=self._max_w)

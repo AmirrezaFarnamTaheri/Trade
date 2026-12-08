@@ -1,6 +1,6 @@
 """Verify multidimensional QualificationRecord, strategy qualification gates, benchmarks, and 8-mode degradation."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from gym.adapters.persistence.financial_store import (
     FinancialStore,
@@ -29,7 +29,7 @@ from gym.services.governance.qualification import (
 
 def _evidence(**overrides) -> QualificationEvidenceInput:
     n = 120
-    stamps = tuple(f"2026-01-{(i % 28) + 1:02d}T{i % 24:02d}:00:00Z" for i in range(n))
+    stamps = tuple((datetime(2026, 1, 1, tzinfo=UTC) + timedelta(hours=i)).isoformat() for i in range(n))
     ret = tuple(0.0020 + (0.0005 if i % 3 == 0 else -0.0003) for i in range(n))
     ctrl = tuple(0.0002 for _ in range(n))
     base = {
@@ -70,7 +70,9 @@ def test_strategy_qualification_and_multidimensional_gates():
     assert rec.eligible_for_paper_allocator and not rec.eligible_for_custody_consideration
 
     ok = evaluate_strategy_qualification(_evidence())
-    assert ok["verdict"] == "QUALIFIED"
+    assert ok["verdict"] == "NOT_ESTABLISHED"
+    assert ok["diagnostic_status"] == "CHECKS_PASSED_UNBOUND"
+    assert not ok["independent_final_evidence"]
     assert ok["r16_conditional_edge_bps"] > ok["r16_unconditional_edge_bps"] > 0
     assert not ok["funded_authority"]
 

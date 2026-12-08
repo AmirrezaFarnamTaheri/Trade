@@ -15,13 +15,21 @@ from .portfolio_replay.replay_helpers import (  # noqa: F401
     MAX_MARKETS,
     MAX_MULTICURRENCY_BOOK_OBSERVATIONS,
     MAX_OBSERVATIONS,
-    _check_request,
     _market_summaries,
     _ReconcilingCashBook,
     _rule_timeline,
     fx_rebalance_limits,
     validate_mixed_exposure_policy,
 )
+from .portfolio_replay.replay_helpers import (
+    _check_request as _check_request_impl,
+)
+
+
+def _check_request(*args, **kwargs):
+    """Compatibility adapter; the replay helper receives its limit explicitly."""
+    kwargs.setdefault("observation_limit", MAX_OBSERVATIONS)
+    return _check_request_impl(*args, **kwargs)
 
 
 def portfolio_currency_inputs(venue, opening, valuation_symbol):
@@ -81,8 +89,9 @@ def _portfolio(portal, symbols, t0, t1, *, resolution, cash, cost, strategy_id, 
         raise ValueError("intent capture requires spot market orders without carried remainders or venue stops")
     if valuation_symbol is not None and (funding_legs is not None or margin_plans is not None):
         raise ValueError("opening funding routes and margin receipts require Wallex terms")
+    observation_limit = MAX_OBSERVATIONS
     _check_request(portal, symbols, t0, t1, cost, rules_mode, universe_selection,
-                   multicurrency=cash_by_currency is not None)
+                   multicurrency=cash_by_currency is not None, observation_limit=observation_limit)
     if rank_gate is not None:
         step = BarSpec(resolution).step
         if resolution == "session" or ((t1 - t0) // step + 2) * len(symbols) > 100_000:
@@ -95,4 +104,5 @@ def _portfolio(portal, symbols, t0, t1, *, resolution, cash, cost, strategy_id, 
                    universe_selection=universe_selection, booked_accounting=booked_accounting,
                    cash_by_currency=cash_by_currency, dynamic_routes=dynamic_routes, funding_legs=funding_legs,
                    fx_rebalance=fx_rebalance, margin_plans=margin_plans,
-                   rank_gate=rank_gate, valuation_symbol=valuation_symbol, intent_sink=intent_sink).run()
+                   rank_gate=rank_gate, valuation_symbol=valuation_symbol, intent_sink=intent_sink,
+                   observation_limit=observation_limit).run()

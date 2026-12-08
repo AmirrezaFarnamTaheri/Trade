@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from ...domain.bars import qualified
 from ...domain.model import book_top, iso, now_utc
+from ...domain.portfolio.meta_allocator import AllocationParadigm
 from ...domain.strategy import digest
 from ..governance.qualification import FAMILY_NULL_BENCHMARKS, QualificationRecord
 
@@ -16,23 +16,6 @@ TWIN_MODES = (
     "ALTERNATE_VENUE",
     "BUFFER_EDGE_VS_CENTER",
     "NO_RISK_OVERLAY",
-)
-
-_SECRET_KEYS = frozenset({
-    "api_key",
-    "apikey",
-    "authorization",
-    "cookie",
-    "credential",
-    "passphrase",
-    "password",
-    "private_key",
-    "secret",
-    "token",
-    "x_gym_token",
-})
-_SECRET_VALUE_RE = re.compile(
-    r"(?:Bearer\s+[A-Za-z0-9._-]+|sk-[A-Za-z0-9]{12,}|ghp_[A-Za-z0-9]{16,}|-----BEGIN[^-]+PRIVATE KEY-----)"
 )
 
 SPECIALIST_DESK_REGISTRY: tuple[dict[str, str], ...] = (
@@ -69,25 +52,25 @@ SPECIALIST_DESK_REGISTRY: tuple[dict[str, str], ...] = (
 )
 
 
-def _scrub_value(key: str | None, value: Any) -> Any:
-    if key is not None and key.lower() in _SECRET_KEYS:
-        return "[REDACTED]"
-    if isinstance(value, str):
-        return _SECRET_VALUE_RE.sub("[REDACTED]", value)
-    if isinstance(value, dict):
-        return {str(k): _scrub_value(str(k), v) for k, v in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [_scrub_value(None, item) for item in value]
-    return value
-
-
 def sanitize_incident_bundle(payload: dict[str, Any]) -> dict[str, Any]:
-    """Redact credentials/secrets from any incident export and bind deterministic digest (G29)."""
+    """Export only service-owned fields; arbitrary caller text is never certified safe.
+
+    Version 1 recursively exported unknown caller fields behind a key denylist.
+    Version 2 deliberately excludes their names and values, including free text,
+    headers and nested credential variants. This does not inspect native custody.
+    """
     if not isinstance(payload, dict):
         raise ValueError("incident payload must be an object")
-    clean = _scrub_value(None, payload)
-    clean["funded_authority"] = False
-    clean["schema"] = "tradinggym-incident-bundle/1"
+    clean = {
+        "schema": "tradinggym-incident-bundle/2",
+        "source": "LOCAL_DESK_SERVICE",
+        "funded_authority": False,
+        "order_submitted": False,
+        "custody_state": "NOT_OBSERVED",
+        "input_policy": "ARBITRARY_REQUEST_FIELDS_EXCLUDED",
+        "request_fields_omitted": len(payload),
+        "free_text_included": False,
+    }
     return {**clean, "bundle_sha256": digest(clean)}
 
 
@@ -126,9 +109,9 @@ def build_strategies_projection() -> dict[str, Any]:
             strategy_id=entry["strategy_id"],
             family_id=entry["family_id"],
             research_evidence="EXPLORATORY",
-            prospective_evidence="NONE",
-            economic_qualification="UNQUALIFIED",
-            operational_integration="VERIFIED",
+            prospective_evidence="NOT_STARTED",
+            economic_qualification="NOT_ESTABLISHED",
+            operational_integration="IMPLEMENTED",
             host_certification="PENDING",
             owner_authorization="DISARMED",
         )
@@ -137,6 +120,7 @@ def build_strategies_projection() -> dict[str, Any]:
             "benchmarks": list(FAMILY_NULL_BENCHMARKS[entry["family_id"]]),
             "eligible_for_paper_allocator": rec.eligible_for_paper_allocator,
             "eligible_for_custody_consideration": rec.eligible_for_custody_consideration,
+            "runtime_evidence": None,
             "qualification": {
                 "research_evidence": rec.research_evidence,
                 "prospective_evidence": rec.prospective_evidence,
@@ -150,7 +134,8 @@ def build_strategies_projection() -> dict[str, Any]:
         "schema": "desk-strategies/1",
         "funded_authority": False,
         "specialists": rows,
-        "meta_allocator_paradigms": ["MVO_SHRINKAGE", "HRP", "HERC", "NCO", "EQUAL_RISK"],
+        "meta_allocator_paradigms": [mode.value for mode in AllocationParadigm],
+        "catalog_evidence": "SOURCE_IMPLEMENTATION_ONLY",
     }
 
 
@@ -194,11 +179,14 @@ def build_operations_projection(col, rules) -> dict[str, Any]:
             "rule": "WITHDRAWAL_HALTED remains locally spendable/closable on-venue while blocked as transfer source.",
         },
         "hedged_margin": {
-            "ws8a_paper_ready": True,
+            "ws8a_paper_ready": None,
             "ws8b_margin_authority_enabled": False,
-            "tmn_borrow_stress_paper_ready": True,
+            "tmn_borrow_stress_paper_ready": None,
             "margin_authority_enabled": False,
             "ipc_contract": "spot-only active; margin compiled-disabled",
+            "paper_capability": "IMPLEMENTED",
+            "paper_readiness": "UNKNOWN",
+            "runtime_evidence": None,
         },
         "custody": {
             "authority_state": "Disarmed",
@@ -210,6 +198,8 @@ def build_operations_projection(col, rules) -> dict[str, Any]:
 
 
 def _bounded_float(raw: Any, name: str, lo: float, hi: float, default: float) -> float:
+    if isinstance(raw, bool):
+        raise ValueError(f"{name} must be a number")
     val = default if raw is None else float(raw)
     if not lo <= val <= hi:
         raise ValueError(f"{name} must be between {lo} and {hi}")
@@ -217,7 +207,7 @@ def _bounded_float(raw: Any, name: str, lo: float, hi: float, default: float) ->
 
 
 def run_counterfactual_twins(request: dict[str, Any]) -> dict[str, Any]:
-    """Compute all 5 counterfactual twins and multi-shock Stress Lab scenarios (G27, G28)."""
+    """Illustrative arithmetic only, with every input and fixed coefficient disclosed."""
     if not isinstance(request, dict):
         raise ValueError("twins request must be an object")
     gross_bps = _bounded_float(request.get("gross_edge_bps"), "gross_edge_bps", -5000.0, 5000.0, 18.0)
@@ -227,14 +217,24 @@ def run_counterfactual_twins(request: dict[str, Any]) -> dict[str, Any]:
     buffer_delta = _bounded_float(request.get("buffer_edge_bps"), "buffer_edge_bps", -2000.0, 2000.0, 1.5)
     overlay_save = _bounded_float(request.get("risk_overlay_save_bps"), "risk_overlay_save_bps", -2000.0, 2000.0, 3.0)
 
-    stress = request.get("stress") or {}
+    stress = request.get("stress")
+    if stress is None:
+        stress = {}
+    if not isinstance(stress, dict):
+        raise ValueError("stress must be an object")
     fee_mult = _bounded_float(stress.get("fee_multiplier"), "fee_multiplier", 0.5, 10.0, 1.0)
     spread_mult = _bounded_float(stress.get("spread_multiplier"), "spread_multiplier", 0.5, 10.0, 1.0)
     fill_mult = _bounded_float(stress.get("fill_prob_multiplier"), "fill_prob_multiplier", 0.0, 1.0, 1.0)
-    delay_bars = int(_bounded_float(stress.get("delay_bars"), "delay_bars", 0.0, 20.0, 0.0))
+    delay = _bounded_float(stress.get("delay_bars"), "delay_bars", 0.0, 20.0, 0.0)
+    if delay != int(delay):
+        raise ValueError("delay_bars must be a whole number")
+    delay_bars = int(delay)
     crash_shock = _bounded_float(stress.get("crash_shock_bps"), "crash_shock_bps", -5000.0, 0.0, 0.0)
     depeg_bps = _bounded_float(stress.get("usdt_depeg_bps"), "usdt_depeg_bps", -5000.0, 5000.0, 0.0)
-    outage_penalty = 10.0 if bool(stress.get("venue_outage")) else 0.0
+    outage = stress.get("venue_outage", False)
+    if not isinstance(outage, bool):
+        raise ValueError("venue_outage must be a boolean")
+    outage_penalty = 10.0 if outage else 0.0
 
     baseline_net = gross_bps - cost_bps
     stressed_cost = cost_bps * fee_mult * (0.5 + 0.5 * spread_mult)
@@ -248,20 +248,42 @@ def run_counterfactual_twins(request: dict[str, Any]) -> dict[str, Any]:
         "BUFFER_EDGE_VS_CENTER": round(baseline_net + buffer_delta, 4),
         "NO_RISK_OVERLAY": round(baseline_net - overlay_save, 4),
     }
+    assumptions = {
+        "gross_edge_bps": gross_bps,
+        "cost_bps": cost_bps,
+        "delay_decay_bps": delay_decay,
+        "alt_venue_edge_bps": alt_venue_delta,
+        "buffer_edge_bps": buffer_delta,
+        "risk_overlay_save_bps": overlay_save,
+    }
+    stress_inputs = {
+        "fee_multiplier": fee_mult,
+        "spread_multiplier": spread_mult,
+        "fill_prob_multiplier": fill_mult,
+        "delay_bars": delay_bars,
+        "crash_shock_bps": crash_shock,
+        "usdt_depeg_bps": depeg_bps,
+        "venue_outage": outage,
+    }
+    coefficients = {
+        "cost_fixed_weight": 0.5, "cost_spread_weight": 0.5,
+        "crash_weight": 0.1, "depeg_weight": 0.05, "outage_penalty_bps": 10.0,
+    }
+    inputs = {"assumptions": assumptions, "stress_inputs": stress_inputs,
+              "coefficients": coefficients, "model_version": "illustrative-arithmetic/1"}
+    defaulted = [key for key in assumptions if request.get(key) is None]
+    defaulted += ["stress." + key for key in stress_inputs if key not in stress or stress[key] is None]
     return {
         "schema": "desk-counterfactual-twins/1",
+        "mode": "ILLUSTRATIVE_ARITHMETIC",
+        "evidence_status": "SYNTHETIC_ASSUMPTIONS",
+        "data_lineage": None,
+        **inputs,
+        "defaulted_inputs": defaulted,
+        "assumptions_sha256": digest(inputs),
         "funded_authority": False,
         "read_only": True,
         "baseline_net_bps": round(baseline_net, 4),
         "stressed_net_bps": round(stressed_net, 4),
-        "stress_inputs": {
-            "fee_multiplier": fee_mult,
-            "spread_multiplier": spread_mult,
-            "fill_prob_multiplier": fill_mult,
-            "delay_bars": delay_bars,
-            "crash_shock_bps": crash_shock,
-            "usdt_depeg_bps": depeg_bps,
-            "venue_outage": bool(stress.get("venue_outage")),
-        },
         "twins_net_bps": twins,
     }

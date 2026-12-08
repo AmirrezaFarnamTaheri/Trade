@@ -1,15 +1,14 @@
 """Prospective live forward shadow journal for the v2 Champion Ensemble (parallel to frozen v1 Champion).
 
-Combines strictly verified v2 winners:
+Combines experimental v2 components; no qualification or coverage is implied:
 - 1d Core: BASE_13_S1_S5 (XAUT) + ACCEL_BLEND_20 + 11A Multi-Issuer Metals Reserve (XAUT/PAXG/SLVON)
-- 2h Ignition: 50/50 Phase-Invariant Twin Book (0h + 1h) + Frozen 11-feat Coiled-Spring Path-PnL GRU + Conformal/DD Governor
+- 2h Ignition: 50/50 Twin Book (0h + 1h) + Frozen 11-feat Path-PnL GRU + Score-Rank/DD Governor
 - Portfolio & Execution: Joint Single-ADMM Cross-Sleeve Netting + Live Nobitex<->Wallex Entry Guard & Exit Rebate telemetry
 Read-only against market.db / multi_venue_quotes.sqlite3; DISARMED; never touches v1 mix-journal.jsonl or v1 champion journal.
 """
 from __future__ import annotations
 
 import hashlib
-import json
 import math
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -43,9 +42,13 @@ from .admm_helpers import (
 )
 from .champion_forward_journal import (
     _latest_live_quotes,
-    compute_cohort_id,
     load_stitched_1h_panel,
     score_champion_forward_journal,
+)
+from .evidence_contract import (
+    build_forward_contract,
+    freeze_registration,
+    resolve_registered_fee,
 )
 from .forward_helpers import _extract_11feat_coiled_spring_dataset
 from .gru_engine import EnsembleGRU
@@ -53,9 +56,9 @@ from .io_utils import (
     append_jsonl_locked,
     read_jsonl_records,
     readonly_snapshot,
-    write_json_atomic,
+    semantic_engine_digest,
+    semantic_engine_manifest,
 )
-from .leader_forward_journal import _package_engine_digest
 
 
 def _resample_2h_phase_closed(
@@ -104,7 +107,8 @@ def train_and_freeze_v2_gru(db_path: Path, model_path: Path, *, as_of: datetime 
         "episodes": len(keep),
         "task": "regression_exact_path_pnl",
         "seq_len": 36,
-        "seed_conformal_scores": recent_preds,
+        "seed_score_history": recent_preds,
+        "score_rank_status": "RAW_FORECAST_PERCENTILE_HEURISTIC_NO_COVERAGE_GUARANTEE",
         "symbols": list(IGNITION_18_CRYPTO),
     }
     model.save_json(model_path, metadata=meta)
@@ -173,7 +177,7 @@ def _score_phase_v2_triggers(
             ])
         pred_ret = float(model.predict(np.asarray([seq], dtype=np.float64))[0])
         lev, col_f = select_leverage_and_collateral(
-            pred_ret, score_is_return=True, base_prob=0.0, use_conformal=True,
+            pred_ret, score_is_return=True, base_prob=0.0, use_score_rank=True,
             recent_scores=recent_scores, in_dd_throttle=in_dd_throttle,
         )
         triggers.append({
@@ -204,10 +208,12 @@ def _latest_nobitex_usdt_pool_apr(multi_venue_db: Path | None) -> float | None:
         con.close()
 
 
-def _load_v2_state(journal_path: Path) -> tuple[set[str], dict[str, float], list[float]]:
+def _load_v2_state(journal_path: Path, cohort_id: str | None = None) -> tuple[set[str], dict[str, float], list[float]]:
     rows, _ = read_jsonl_records(journal_path)
     seen, last_w, scores = set(), {}, []
     for item in rows:
+        if cohort_id is not None and item.get("cohort_id") != cohort_id:
+            continue
         if item.get("slot_key"):
             seen.add(str(item["slot_key"]))
         if isinstance(item.get("blended_weights"), dict):
@@ -227,61 +233,47 @@ def record_champion_v2_journal(
     registration_path: Path | None = None,
     slow_weight: float = 0.70,
     ignition_weight: float = 0.30,
+    leg_fee_bps: float | None = None,
     as_of: datetime | None = None,
 ) -> dict:
     """Record an idempotent live shadow snapshot of the Unified v2 Champion Ensemble (parallel to v1)."""
     if journal_path.name in ("mix-journal.jsonl", "champion-ensemble-journal.jsonl"):
         raise ValueError(f"refusing to touch protected journal {journal_path.name}")
+    leg_fee_bps = resolve_registered_fee(registration_path, leg_fee_bps)
     now = as_of or datetime.now(UTC)
     if not model_path.is_file():
+        if registration_path.is_file():
+            raise ValueError("registered model is missing; restore its exact bytes before resuming the cohort")
         train_and_freeze_v2_gru(db_path, model_path, as_of=now)
 
     model, meta = EnsembleGRU.load_json(model_path)
     model_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()
-    engine_digest = _package_engine_digest()
-    cohort_id = compute_cohort_id("champion-v2-forward-journal/1", model_sha, engine_digest, slow_weight, ignition_weight)
+    manifest = semantic_engine_manifest()
+    engine_digest = semantic_engine_digest(manifest)
     all_syms = tuple(dict.fromkeys(BASE_13_SYMBOLS + IGNITION_18_CRYPTO + tuple(DEFENSIVE_METALS_CAPS)))
-    reg_engine_drift = False
-
-    if registration_path is not None and registration_path.exists():
-        existing_reg = json.loads(registration_path.read_text(encoding="utf-8"))
-        reg_sha = existing_reg.get("gru_model_sha256")
-        if reg_sha and reg_sha != model_sha:
-            raise ValueError(f"v2 model sha256 mismatch vs registration: {model_sha} != {reg_sha}")
-        reg_digest = existing_reg.get("engine_digest")
-        if reg_digest and reg_digest != engine_digest:
-            reg_engine_drift = True
-    elif registration_path is not None and not registration_path.exists():
-        reg = {
-            "schema": "prospective-champion-v2-registration/1",
-            "strategy_id": "CHAMPION_V2_70_ACCEL_METALS_30_TWIN_GRU11_PATHPNL_CONFORMAL_JOINT_ADMM",
-            "registered_at": now.isoformat(),
-            "selection_end": now.date().isoformat() + "T00:00:00+00:00",
-            "engine_digest": engine_digest,
-            "cohort_id": cohort_id,
-            "gru_model_path": str(model_path),
-            "gru_model_sha256": model_sha,
-            "slow_weight": slow_weight,
-            "ignition_weight": ignition_weight,
-            "components": [
-                "1d BASE_13_S1_S5 (XAUT) + ACCEL_BLEND_20",
-                "1d 11A Multi-Issuer Metals Reserve (XAUT<=25%, PAXG<=15%, SLVON<=10%)",
-                "2h 50/50 Twin-Phase (0h + 1h) IGN18 + 11-feat Coiled-Spring GRU (Exact Path-PnL)",
-                "Conformal Top-33% Rank Gate + 5% Equity-Curve DD Leverage Governor",
-                "Joint Single-ADMM Cross-Sleeve Netting & 40% Sector Cluster Caps",
-                "Live Nobitex<->Wallex Fair-Value Entry Guard & Exit Rebate Telemetry",
-            ],
-            "funded_authority": False,
-            "executor_state": "DISARMED",
-        }
-        write_json_atomic(registration_path, reg)
-
-    seen_slots, prev_blended, live_scores = _load_v2_state(journal_path)
-    seed_scores = [float(x) for x in (meta.get("seed_conformal_scores") or [])]
-    conformal_hist = (seed_scores + live_scores)[-100:]
-    prev_score = score_champion_forward_journal(journal_path, db_path) if journal_path.is_file() else {"paper_nav": 1000.0, "peak_nav": 1000.0}
-    cur_nav = float(prev_score.get("paper_nav", 1000.0))
-    peak_nav = float(prev_score.get("peak_nav", max(1000.0, cur_nav)))
+    contract = build_forward_contract(
+        journal_schema="champion-v2-forward-journal/2", model_sha=model_sha, engine_digest=engine_digest,
+        slow_weight=slow_weight, ignition_weight=ignition_weight, slow_universe=BASE_13_SYMBOLS,
+        ignition_universe=IGNITION_18_CRYPTO, all_symbols=all_syms, gold_symbol="XAUTUSDT",
+        db_path=db_path, multi_venue_db=multi_venue_db, leg_fee_bps=leg_fee_bps,
+    )
+    receipt = freeze_registration(registration_path, contract=contract, manifest=manifest,
+                                  now=now, model_path=model_path, model_meta=meta)
+    cohort_id = receipt["cohort_id"]
+    seen_slots, prev_blended, live_scores = _load_v2_state(journal_path, cohort_id)
+    legacy_score_history = "seed_score_history" not in meta and "seed_conformal_scores" in meta
+    seed_scores = [float(x) for x in (meta.get("seed_score_history", meta.get("seed_conformal_scores")) or [])]
+    score_rank_history = (seed_scores + live_scores)[-100:]
+    prev_score = score_champion_forward_journal(
+        journal_path, db_path, cohort_id=cohort_id, allow_mixed_cohorts=False,
+    ) if seen_slots else {"paper_nav": 1000.0, "peak_nav": 1000.0}
+    if prev_score.get("paper_nav") is None or prev_score.get("peak_nav") is None:
+        return {"status": "PRIOR_ACCOUNTING_UNAVAILABLE", "as_of": now.isoformat(), "cohort_id": cohort_id,
+                "evidence_status": prev_score.get("evidence_status"),
+                "valuation_status": prev_score.get("valuation_status"), "executor_state": "DISARMED",
+                "executor_state_scope": "VIRTUAL_PAPER_ONLY", "installed_executor_state": "UNOBSERVED"}
+    cur_nav = float(prev_score["paper_nav"])
+    peak_nav = float(prev_score["peak_nav"])
     in_dd = peak_nav > 0.0 and ((peak_nav - cur_nav) / peak_nav >= 0.05)
 
     con = open_readonly_market_db(db_path)
@@ -296,7 +288,7 @@ def record_champion_v2_journal(
                 default=None,
             )
             if max_2h is not None:
-                early_slot = f"{now.date().isoformat()}|{max_2h.isoformat()}"
+                early_slot = f"{cohort_id}|{now.date().isoformat()}|{max_2h.isoformat()}"
                 if early_slot in seen_slots:
                     return {"status": "ALREADY_RECORDED", "slot_key": early_slot, "as_of": now.isoformat()}
 
@@ -311,8 +303,8 @@ def record_champion_v2_journal(
             latest_1d = elig[-1]
             daily_breadth = extract_daily_breadth(sigs_13)
 
-            ts0, trig0, iw0 = _score_phase_v2_triggers(p2h_0, daily_breadth, model, conformal_hist, in_dd, phase_tag="0h")
-            ts1, trig1, iw1 = _score_phase_v2_triggers(p2h_1, daily_breadth, model, conformal_hist, in_dd, phase_tag="1h")
+            ts0, trig0, iw0 = _score_phase_v2_triggers(p2h_0, daily_breadth, model, score_rank_history, in_dd, phase_tag="0h")
+            ts1, trig1, iw1 = _score_phase_v2_triggers(p2h_1, daily_breadth, model, score_rank_history, in_dd, phase_tag="1h")
             ign_w = {s: 0.5 * iw0.get(s, 0.0) + 0.5 * iw1.get(s, 0.0) for s in set(iw0) | set(iw1)}
 
             day_sigs = sigs_13[latest_1d]
@@ -353,7 +345,7 @@ def record_champion_v2_journal(
         con.close()
 
     latest_2h = max((t for t in (ts0, ts1) if t is not None), default=latest_1d)
-    slot_key = f"{now.date().isoformat()}|{latest_2h.isoformat()}"
+    slot_key = f"{cohort_id}|{now.date().isoformat()}|{latest_2h.isoformat()}"
     if slot_key in seen_slots:
         return {"status": "ALREADY_RECORDED", "slot_key": slot_key, "as_of": now.isoformat()}
 
@@ -376,13 +368,17 @@ def record_champion_v2_journal(
     usdt_pool_apr = _latest_nobitex_usdt_pool_apr(multi_venue_db)
 
     record = {
-        "schema": "champion-v2-forward-journal/1",
+        "schema": "champion-v2-forward-journal/2",
         "slot_key": slot_key,
         "as_of": now.isoformat(),
+        "recorded_at": datetime.now(UTC).isoformat(),
+        "capture_mode": "LIVE_CAPTURE" if as_of is None else "CALLER_SUPPLIED_AS_OF",
         "signal_1d_bar": latest_1d.isoformat(),
         "signal_2h_bar": latest_2h.isoformat(),
         "daily_breadth": round(day_br or 0.0, 4),
         "dd_leverage_governor_active": in_dd,
+        "score_rank_status": "RAW_FORECAST_PERCENTILE_HEURISTIC_NO_COVERAGE_GUARANTEE",
+        "score_rank_history_source": "LEGACY_RAW_FORECAST_SCORE_HISTORY" if legacy_score_history else "SEED_SCORE_HISTORY",
         "slow_weights": slow_w,
         "metals_reserve": {k: round(v, 4) for k, v in res_m.items() if v > 0},
         "ignition_triggers": all_trigs,
@@ -390,15 +386,15 @@ def record_champion_v2_journal(
         "live_idle_usdt_pool_apr_pct": usdt_pool_apr,
         "blended_weights": blended,
         "cash_weight": round(max(0.0, 1.0 - sum(blended.values())), 4),
-        "live_quotes": {k: quotes[k] for k in sorted(set(blended) | {"BTCUSDT", "ETHUSDT", "XAUTUSDT", "PAXGUSDT"}) if k in quotes},
+        "live_quotes": quotes,
         "gru_model_sha256": model_sha,
         "engine_digest": engine_digest,
-        "cohort_id": cohort_id,
-        "registration_engine_drift": reg_engine_drift,
+        **receipt,
+        "registration_engine_drift": False,
         "executor_state": "DISARMED",
     }
-    append_jsonl_locked(journal_path, record)
-    return {"status": "RECORDED", **record}
+    appended = append_jsonl_locked(journal_path, record)
+    return {"status": "RECORDED" if appended else "ALREADY_RECORDED", **record}
 
 
 def _merge_twin_schedules(

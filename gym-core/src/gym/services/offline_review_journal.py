@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -49,6 +50,18 @@ PRAGMA user_version=1;
 
 class ReviewUnsafe(ValueError):
     """Invalid offline review, forged ticket or corrupted persistence."""
+
+
+def parse_ticket_cursor(cursor: str | None) -> tuple[int, int] | None:
+    """Snapshot upper rowid and exclusive continuation; not an authority token."""
+    if cursor is None:
+        return None
+    if not isinstance(cursor, str) or not re.fullmatch(r"[1-9][0-9]{0,18}:[1-9][0-9]{0,18}", cursor):
+        raise ValueError("invalid offline review cursor")
+    snapshot, before = (int(value) for value in cursor.split(":"))
+    if not before <= snapshot <= 2**63 - 1:
+        raise ValueError("invalid offline review cursor")
+    return snapshot, before
 
 
 def _canonical(ticket: dict) -> dict:
@@ -242,6 +255,54 @@ class OfflineReviewJournal:
                 "SELECT preview_sha256 FROM ticket_previews ORDER BY rowid"
             )
         ]
+
+    def ticket_page(self, *, limit: int = 100, cursor: str | None = None) -> dict:
+        """Newest first, stable membership while new previews append.
+
+        The cursor anchors the initial append-only preview set. Reviews are the
+        current states at each page read. Canonical bytes and hash-chain checks
+        are unchanged; full-history verification is deliberately retained.
+        """
+        if type(limit) is not int or not 1 <= limit <= 500:
+            raise ValueError("offline review limit must be between 1 and 500")
+        position = parse_ticket_cursor(cursor)
+        self.conn.execute("SAVEPOINT offline_page")
+        try:
+            self._verify_snapshot()
+            snapshot = position[0] if position else self.conn.execute(
+                "SELECT COALESCE(MAX(rowid),0) FROM ticket_previews"
+            ).fetchone()[0]
+            before = position[1] if position else None
+            total = self.conn.execute(
+                "SELECT COUNT(*) FROM ticket_previews WHERE rowid<=?", (snapshot,)
+            ).fetchone()[0]
+            rows = self.conn.execute(
+                "SELECT p.rowid,p.preview_sha256,r.sequence,r.decision,r.reviewed_at "
+                "FROM ticket_previews p LEFT JOIN ticket_review_events r "
+                "ON r.preview_sha256=p.preview_sha256 "
+                "WHERE p.rowid<=? AND (? IS NULL OR p.rowid<?) "
+                "ORDER BY p.rowid DESC LIMIT ?", (snapshot, before, before, limit + 1)
+            ).fetchall()
+            more = len(rows) > limit
+            page = rows[:limit]
+            tickets = [
+                {"preview_sha256": key,
+                 "state": "PREVIEWED" if decision is None else (
+                     "ACKNOWLEDGED_OFFLINE" if decision == "ACKNOWLEDGE" else "REJECTED_OFFLINE"),
+                 "mode": "DRY_RUN", "funded_authority": False,
+                 "tier1_approval": False, "order_submitted": False}
+                for _, key, _, decision, _ in page
+            ]
+            reviews = [
+                {"sequence": seq, "preview_sha256": key, "decision": decision,
+                 "reviewed_at": at, "tier1_approval": False, "funded_authority": False}
+                for _, key, seq, decision, at in page if decision is not None
+            ]
+            return {"tickets": tickets, "reviews": reviews, "order": "NEWEST_FIRST",
+                    "total_tickets": total, "truncated": more,
+                    "next_cursor": f"{snapshot}:{page[-1][0]}" if more else None}
+        finally:
+            self.conn.execute("RELEASE offline_page")
 
     def review_events(self) -> list[dict]:
         self._verify()

@@ -134,7 +134,8 @@ def test_hindsight_dp_ceiling_pava_and_outcome_model():
 def test_signal_gatekeeper_power_placebo_causality_and_mix_v2(tmp_path):
     # Power simulation with strong synthetic edge clears >= 80% power
     hist = [0.001, -0.001, 0.002, -0.002, 0.0005, -0.0005, 0.0015, -0.0015]
-    pwr = simulate_joint_gate_power(hist, edge_bps_per_step=15.0, horizon_steps=120, n_trials=5, replications=100, e_lower_bound=0.02)
+    pwr = simulate_joint_gate_power(hist, edge_bps_per_step=15.0, horizon_steps=120, n_trials=5,
+                                   replications=100, e_lower_bound=0.02, trial_sharpe_variance=0.001)
     assert pwr.meets_80pct_power is True
 
     # Planted synthetic alpha passes path-preserving placebo on a non-periodic return path

@@ -3,11 +3,15 @@ beat taking every proposal, net of costs, on days it never saw?
 
 The "proposal" is the simplest base: every symbol-day is a candidate 5-day hold. The model may only gate
 (veto or rank); it sizes nothing and places nothing. Fit and every selection choice use days before the split;
-the later days are scored once. Pass needs all three registered marks:
+the later days are scored once. The historical descriptive marks were:
 
   1. gated mean net return beats the ungated mean on the scored days;
   2. calibration honest: |predicted - observed win rate| <= 0.10 in every populated decile, >= 5 populated;
-  3. the gated mean's lower 95% confidence bound is above zero.
+  3. the gated mean's IID normal approximation is above zero.
+
+Overlapping five-close outcomes invalidate treating that IID approximation as a
+qualification confidence bound. This runner reports exploratory diagnostics only;
+an independent dependence-aware evaluation contract is required for qualification.
 
 Research only (PRODUCT.md 2026-11-14): needs `uv sync --group research`. Deterministic: no sampling, fixed solver.
 Every gated decision row is written out as a decision receipt.
@@ -114,8 +118,9 @@ def honest_deciles(pairs: list[tuple[float, int]], width: float = 0.10, need: in
 
 
 def mean_lcb(values: list[float]):
-    """Mean and its one-sided 95% lower confidence bound (normal approximation; returns are overlapping,
-    so this understates the variance -- stated as a limit, not hidden)."""
+    """Mean and an IID normal lower approximation; not a valid bound for overlapping labels."""
+    if not values or not all(math.isfinite(v) for v in values):
+        raise ValueError("descriptive returns must be nonempty and finite")
     n = len(values)
     mean = sum(values) / n
     sd = math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1)) if n > 1 else 0.0
@@ -156,13 +161,14 @@ def main(argv: list[str]) -> int:
     for decile, count, predicted, observed in deciles:
         print(f"  {decile}    {count:6}   {predicted:.3f}      {observed:.3f}")
     print(f"ungated: n {len(rows)}, mean net {100 * ungated_mean:.3f}%")
-    print(f"gated:   n {len(gated)}, mean net {100 * gated_mean:.3f}%, lower 95% bound {100 * gated_lcb:.3f}%")
-    marks = {"gated_beats_ungated": gated_mean > ungated_mean, "calibration_honest": calibration_ok,
-             "gated_lcb_above_zero": gated_lcb > 0}
+    print(f"gated:   n {len(gated)}, mean net {100 * gated_mean:.3f}%, IID normal lower approximation {100 * gated_lcb:.3f}%")
+    marks = {"gated_beats_ungated_descriptively": gated_mean > ungated_mean, "calibration_decile_check": calibration_ok,
+             "iid_approximation_above_zero": gated_lcb > 0}
     for name, passed in marks.items():
         print(f"{name}: {'pass' if passed else 'FAIL'}")
-    print("overlapping 5-day labels understate the confidence-bound variance; the bound is optimistic")
-    print(f"logistic-entry-gate VERDICT: {'PASS' if all(marks.values()) else 'FAIL'}")
+    print("overlapping 5-day outcomes do not justify IID normal uncertainty; no qualified confidence bound is available")
+    print(f"descriptive checks: {'MET' if all(marks.values()) else 'NOT_MET'}")
+    print("logistic-entry-gate VERDICT: NOT_ESTABLISHED (dependence-aware independent evaluation required)")
     return 0
 
 

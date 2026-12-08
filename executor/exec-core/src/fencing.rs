@@ -23,6 +23,8 @@ pub struct DbCustodyHead {
 pub enum FencingVerdict {
     Fresh,
     StaleAnchorTooOld,
+    InvalidClock,
+    FutureDatedAnchor,
     AuthorityEpochRegression,
     AnchorDbMismatchCoRollback,
     InvalidSignature,
@@ -75,7 +77,14 @@ pub fn verify_anchor_and_fencing(
     {
         return FencingVerdict::AnchorDbMismatchCoRollback;
     }
-    if now_ms.saturating_sub(anchor.signed_at_ms) > max_anchor_age_ms {
+    if now_ms < 0 || anchor.signed_at_ms < 0 || max_anchor_age_ms < 0 {
+        return FencingVerdict::InvalidClock;
+    }
+    if anchor.signed_at_ms > now_ms {
+        return FencingVerdict::FutureDatedAnchor;
+    }
+    // Both timestamps are nonnegative and ordered, so subtraction cannot overflow.
+    if now_ms - anchor.signed_at_ms > max_anchor_age_ms {
         return FencingVerdict::StaleAnchorTooOld;
     }
     FencingVerdict::Fresh

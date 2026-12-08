@@ -20,7 +20,7 @@ SCOPE = {
     "src/gym/domain/performance.py": ["expected_max_sharpe"],
 }
 TESTS = ["tests/test_simulation.py", "tests/test_stop_wire_contract.py", "tests/test_honest_sharpe.py",
-         "tests/test_mutation_contracts.py"]
+         "tests/test_mutation_contracts.py", "tests/test_followthrough_mutation_contracts.py"]
 RUNNER = "python -B -m pytest -x -q -p no:cacheprovider " + " ".join(TESTS)
 TIMING = {"test_time_base": 2.0, "test_time_multiplier": 2.0}
 

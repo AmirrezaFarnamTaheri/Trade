@@ -7,7 +7,7 @@ from aiohttp import web
 
 from ..domain.market_models import fields
 from ..domain.model import now_utc, strict_loads
-from ..services.offline_review_journal import OfflineReviewJournal
+from ..services.offline_review_journal import OfflineReviewJournal, parse_ticket_cursor
 from . import finish
 
 
@@ -15,6 +15,11 @@ def install(app, path):
     lock = asyncio.Lock()
 
     async def read(request):
+        cursor = request.query.get("cursor")
+        try:
+            parse_ticket_cursor(cursor)
+        except ValueError:
+            return web.json_response({"error": "invalid cursor"}, status=400)
         raw_limit = request.query.get("limit")
         limit = 500
         if raw_limit is not None:
@@ -23,20 +28,17 @@ def install(app, path):
             except ValueError:
                 return web.json_response({"error": "invalid limit"}, status=400)
         result = {"state": "NOT_CONFIGURED", "authority": "OFFLINE_ONLY",
-                  "tickets": [], "reviews": []}
+                  "funded_authority": False, "order_submitted": False,
+                  "tickets": [], "reviews": [], "order": "NEWEST_FIRST",
+                  "total_tickets": 0, "truncated": False, "next_cursor": None}
         if path is not None and path.is_file():
             def _load_snapshot():
                 with OfflineReviewJournal(path, read_only=True) as journal:
-                    journal.conn.execute("BEGIN DEFERRED")
-                    tickets = journal.tickets()
-                    reviews = journal.review_events()
-                    return tickets[:limit], reviews[:limit], len(tickets) > limit or len(reviews) > limit
+                    return journal.ticket_page(limit=limit, cursor=cursor)
 
             try:
-                tickets, reviews, truncated = await asyncio.to_thread(_load_snapshot)
-                result.update(state="OFFLINE_ONLY", tickets=tickets, reviews=reviews)
-                if truncated:
-                    result["truncated"] = True
+                page = await asyncio.to_thread(_load_snapshot)
+                result.update(state="OFFLINE_ONLY", **page)
             except (ValueError, OSError, sqlite3.Error):
                 return web.json_response({"error": "offline journal unavailable"}, status=503)
         return web.json_response(result)

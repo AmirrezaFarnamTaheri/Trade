@@ -146,6 +146,11 @@ _WORKFLOW_READER = ContextVar("workflow_reader", default=None)
 class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
     """Commit durable events in a process-safe transaction."""
 
+    @staticmethod
+    def _persist_lots(db, scope, seq, events, changed):
+        """Retain the public fault-injection seam as an explicit replay dependency."""
+        return _write_lots(db, scope, seq, events, changed)
+
     def __init__(self, path: Path):
         self.path = Path(path)
         if self.path.is_symlink() or (self.path.exists() and not self.path.is_file()):

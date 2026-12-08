@@ -136,14 +136,22 @@ def select_leverage_and_collateral(
     *,
     score_is_return: bool,
     base_prob: float,
-    use_conformal: bool,
+    use_score_rank: bool | None = None,
+    use_conformal: bool | None = None,
     recent_scores: list[float],
     in_dd_throttle: bool,
 ) -> tuple[float, float]:
-    """Map ignition score -> (leverage, collateral_frac) with optional conformal & drawdown scaling."""
+    """Map score to an advisory scenario using empirical score ranks and drawdown.
+
+    Raw forecast percentiles are not conformal residual calibration and imply no
+    coverage guarantee. ``use_conformal`` is a legacy keyword alias only.
+    """
+    if use_score_rank is not None and use_conformal is not None and use_score_rank != use_conformal:
+        raise ValueError("conflicting score-rank and legacy flag values")
+    use_rank = use_score_rank if use_score_rank is not None else bool(use_conformal)
     if score is None:
         return 1.0, 0.30
-    if use_conformal and len(recent_scores) >= 30:
+    if use_rank and len(recent_scores) >= 30:
         s_sorted = sorted(recent_scores[-100:])
         q67 = s_sorted[int(0.67 * (len(s_sorted) - 1))]
         q33 = s_sorted[int(0.33 * (len(s_sorted) - 1))]

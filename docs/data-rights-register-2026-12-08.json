@@ -1,0 +1,680 @@
+{
+  "schema": "data-rights-evidence-register/1",
+  "date": "2026-12-08",
+  "repository_base_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "scope": "Nine observed source/dataset families and the first three inputs named by the frozen checkpoint; no actual raw checkpoint dataset or future holdout was consumed.",
+  "first_checkpoint_trace_targets": [
+    "DATA-01",
+    "DATA-02",
+    "DATA-03"
+  ],
+  "trace_result": "SOURCE_AND_INTENDED_USE_IDENTIFIED_ACQUISITION_BOUND_GRANTS_NOT_ESTABLISHED",
+  "runtime_data_directory_in_remediation_checkout": true,
+  "terms_review_sources": [
+    {
+      "source_url": "https://github.com/binance/binance-public-data/blob/d3357a5c33bac92b60f2afb7f28a63991f099bcd/TERMS_AND_CONDITIONS.md",
+      "moving_reference_url": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+      "accessed_date": "2026-12-08",
+      "provider_tool": "GitHub fetch/fetch_file plus primary web retrieval",
+      "commit": "d3357a5c33bac92b60f2afb7f28a63991f099bcd",
+      "git_blob_sha1": "d47bf55acfd83456d6fe57b31f400b42bda83c19",
+      "bytes": 9807,
+      "title": "TERMS_AND_CONDITIONS.md",
+      "declared_version": "1.0",
+      "declared_updated_date": "2026-08-26",
+      "provider_modified_date": "2026-10-16T13:57:55Z",
+      "sha256_of_decoded_tool_text": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+      "hash_scope": "Exact UTF-8 bytes verified against Git blob SHA-1; current publication only, not a retained dataset acquisition receipt",
+      "governing_rights_for_historical_downloads": "UNKNOWN",
+      "id": "TERMS-BINANCE-2026-12-08"
+    }
+  ],
+  "retained_replay_manifest": {
+    "path": "evidence/studies/portfolio-execution/replay_manifest.json",
+    "kind": "artifact_integrity_manifest",
+    "sha256": "8ec731cf6cef922e8609ca6b9d001b5f95b295d70ea7bb366d52f5905be84e61",
+    "bytes": 2323,
+    "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+    "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/portfolio-execution/replay_manifest.json"
+  },
+  "retained_replay_artifact_checks": [
+    {
+      "path": "evidence/studies/portfolio-execution/capacity_bounded_optimizer.csv",
+      "sha256": "72197a0b7b3f0f9b2be3d28bde01baa79d6608bf735f2c15e409f56d7437232e",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/capacity_bounded_resets.csv",
+      "sha256": "1941a46848558bac5cfec958873d013cf78c2d22bb1cd6ad5664545e87c7247c",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/capacity_matched_exposure.csv",
+      "sha256": "e4bb9c167b0d14cd56a15785d729a4f6498194e8bccc2177e519ee7516d83736",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/entry_and_crash_controls.csv",
+      "sha256": "cd52cdcec56c904eaadb461f469c0932078a1749d0ef899f571319664341c7cf",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/exposure_matched_volatility.csv",
+      "sha256": "e3b589adbc4d2e987a195a8ddcfddf33e8b45b9bd011a34f2729066fe8b26fef",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/global_reference_first_receipts.json",
+      "sha256": "f61fc18f5bf9dc8aeb3c0bbeb3e9cfabaa80923cf891cfe96800bb1b4509f3c6",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/lot_checked_preview_receipt.json",
+      "sha256": "5cae80b191f2abbfde13dcf7b5357f179b9530113272c987ac8b2f7615bf7228",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/maker_side_asymmetry.csv",
+      "sha256": "c7a5e7cec1e3640925eb1877497a33cad201a30792b65b0aa9aa8bd087b82aea",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/reference_shadow_enrollment.json",
+      "sha256": "f9c25758257a0e99e9e63535d52c68edc9f804d13468a6c1d54bbc91e53b622e",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/capacity_bounded_optimizer.py",
+      "sha256": "65906ae5c0685377881ea38829546d5bff62c5bf4c2e28838b49242b8e9ff60d",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/capacity_matched_exposure.py",
+      "sha256": "df64c321d343c65694e85e7ed61f393fe33f49b9b85fa98b8810b78dcb549cf0",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/capture_global_reference.py",
+      "sha256": "9501a7019a919e380fd99206bb9320627dd7d261f83ac6ac24dadcb3504f029d",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/clustered_risk_budget.py",
+      "sha256": "c6aa97a578db8c73ae0de7c893d12e391542be3ea21b0cc58e494ccda5b604c1",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/entry_and_crash_controls.py",
+      "sha256": "3db2e07af69be3ae72b021b7f354281e3a5c13c082249f8874794660c3711c80",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/exposure_matched_volatility.py",
+      "sha256": "8f5f5d92554ebc5e102e6137615b4f7fafb2e7728d64989c2ea1ea7136701934",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/ledger_migration_ablation.py",
+      "sha256": "54218aa596c1d52707b91b836c1a3fe54afa06323ca4d0e523873d2f721bedac",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/maker_execution_replay.py",
+      "sha256": "010fe33f0e01df5fd13180b559afc313dff0ef26300a761c7c90face291dce3e",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/maker_side_asymmetry.py",
+      "sha256": "3effbf6c309738d4b78bcd727d3b2f1edcaf0832d0052417de4e7733bc9a1df9",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/monthly_universe_replay.py",
+      "sha256": "9825a04c02a33e07c9d88207cbdec546789077d4c7dd4ed413321d749f0a683b",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/replay_paths.py",
+      "sha256": "338bb7e3c43bc5819bb891cf8bceb79f196814f96bd53bfb53ebb2e2711bf85d",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/replays/volatility_efficiency_replay.py",
+      "sha256": "b6dd468b5065954d74f96050e4630f956c3495f8f83b9e9d056ecaa018306777",
+      "matches_retained_manifest": true
+    },
+    {
+      "path": "evidence/studies/portfolio-execution/v3_members.csv",
+      "sha256": "b858a7b73b08ebbb7fce99bc25db2767aa9e52162d49772ec602411b1fb4e053",
+      "matches_retained_manifest": true
+    }
+  ],
+  "rights_clearance_count": 0,
+  "funded_authority": false,
+  "records": [
+    {
+      "id": "DATA-01",
+      "provider": "Wallex",
+      "dataset_family": "Historical candle observations and their vintages",
+      "logical_locator": "data/live/market.db: candle history; exact export not supplied",
+      "checkpoint_or_research_role": "First checkpoint trace target: G2 development and 24 November 2025\u201323 November 2026 historical diagnostic window; also paper journal continuity",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [
+        {
+          "value": "2026-11-28T16:51:07.915462Z",
+          "meaning": "Derived universe as-of time, not the date governing acquisition rights"
+        }
+      ],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": null,
+      "documented_intended_use": "Local research, historical diagnostics and preregistered paper observation under the recorded product scope",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "docs/2027-02-08-checkpoint-protocol.md",
+          "kind": "frozen_checkpoint_definition",
+          "sha256": "f89d69ab0fb49b0adabd3ead6b7847047d868d071f6bbbab61c5a251d7e6b8f6",
+          "bytes": 7037,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+        },
+        {
+          "path": "gym-core/docs/trial-log.md",
+          "kind": "registered_intent_and_historical_trial_record",
+          "sha256": "614e87bd26addbde0ff1f36d895d0e21ffa1a8a721f4b40a763d35a1d61d57be",
+          "bytes": 34142,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/trial-log.md"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/wallex.py",
+          "kind": "provider_adapter",
+          "sha256": "c086f11f59237923a9898afa0d6c7827b87c9901908f68f6169172aa975da800",
+          "bytes": 4536,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/wallex.py"
+        },
+        {
+          "path": "evidence/studies/portfolio-execution/prospective_universe_manifest.json",
+          "kind": "derived_universe_manifest",
+          "sha256": "c63f6efd079f24d356b35ed4dcd3819482770b56875458821f2e101c9300f6f1",
+          "bytes": 48469,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/portfolio-execution/prospective_universe_manifest.json"
+        }
+      ],
+      "notes": [
+        "The universe manifest carries input digests and an as-of time; it does not identify a complete checkpoint database export or confer rights.",
+        "The remediation checkout has no raw runtime data directory. No raw candle history or held-out sample was loaded or scored for this inventory."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false
+    },
+    {
+      "id": "DATA-02",
+      "provider": "Wallex",
+      "dataset_family": "Archived order books, trades and raw depth segments",
+      "logical_locator": "data/live/market.db: book_top/trades, with related raw segments; exact pin/export not supplied",
+      "checkpoint_or_research_role": "Second checkpoint trace target: G1 depth observation and G2 execution-cost/depth inputs",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": null,
+      "documented_intended_use": "Local public-feed observation and paper execution research",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "docs/2027-02-08-checkpoint-protocol.md",
+          "kind": "frozen_checkpoint_definition",
+          "sha256": "f89d69ab0fb49b0adabd3ead6b7847047d868d071f6bbbab61c5a251d7e6b8f6",
+          "bytes": 7037,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/wallex.py",
+          "kind": "provider_adapter",
+          "sha256": "c086f11f59237923a9898afa0d6c7827b87c9901908f68f6169172aa975da800",
+          "bytes": 4536,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/wallex.py"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/wallex_public_feeds.py",
+          "kind": "provider_adapter",
+          "sha256": "a725842383d046e793d1799deb1c774c4e1441d6450a8e002287864782167610",
+          "bytes": 5629,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/wallex_public_feeds.py"
+        }
+      ],
+      "notes": [
+        "The checkpoint names these observations, but exact segment pins, acquisition records and provider permission receipts are absent from this reviewed packet.",
+        "A source field for receipt time or a segment digest is an integrity/provenance mechanism, not a governing terms record."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false
+    },
+    {
+      "id": "DATA-03",
+      "provider": "Nobitex",
+      "dataset_family": "Public quote, depth and associated market-reference observations",
+      "logical_locator": "data/live/multi_venue_quotes.sqlite3; exact snapshot not supplied",
+      "checkpoint_or_research_role": "Third checkpoint trace target: G1 secondary-venue observation and G2 comparative execution diagnostics",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": null,
+      "documented_intended_use": "Local public-feed observation and paper venue comparisons",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "docs/2027-02-08-checkpoint-protocol.md",
+          "kind": "frozen_checkpoint_definition",
+          "sha256": "f89d69ab0fb49b0adabd3ead6b7847047d868d071f6bbbab61c5a251d7e6b8f6",
+          "bytes": 7037,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+        },
+        {
+          "path": "gym-core/scripts/record_multi_venue_quotes.py",
+          "kind": "acquisition_code_not_a_download_receipt",
+          "sha256": "8464aae8fd3c709c011345b4d0cfd8e17c248832e5a3038319e874e1c4ac83a9",
+          "bytes": 18804,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/record_multi_venue_quotes.py"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/nobitex.py",
+          "kind": "provider_adapter",
+          "sha256": "40351b4dda6efdbcff494016a1c1a5a34c31d193aae4ed773d51c6ff24b85675",
+          "bytes": 13554,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/nobitex.py"
+        }
+      ],
+      "notes": [
+        "The downloader and database schema show an intended acquisition path, not the actual acquisition history of a retained snapshot.",
+        "API access and modeled fee or rebate assumptions establish neither data rights nor account-tier fee entitlement."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false
+    },
+    {
+      "id": "DATA-04",
+      "provider": "Binance Vision",
+      "dataset_family": "Monthly spot daily-candle archives",
+      "logical_locator": "data/binance-public/1d/*-1d-*.zip",
+      "checkpoint_or_research_role": "Historical ranking and consumed research windows; spot input to the separately registered funding-forward study",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": "TERMS-BINANCE-2026-12-08",
+      "documented_intended_use": "Local historical research and the recorded paper-study definitions",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "gym-core/docs/trial-log.md",
+          "kind": "registered_intent_and_historical_trial_record",
+          "sha256": "614e87bd26addbde0ff1f36d895d0e21ffa1a8a721f4b40a763d35a1d61d57be",
+          "bytes": 34142,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/trial-log.md"
+        },
+        {
+          "path": "gym-core/scripts/binance_archive.py",
+          "kind": "acquisition_code_not_a_download_receipt",
+          "sha256": "d03ac708de0bc40f3305eb516739a3f56bc32dca0cfdc63111db90041b508905",
+          "bytes": 5176,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/binance_archive.py"
+        },
+        {
+          "path": "gym-core/scripts/long_history_study.py",
+          "kind": "historical_research_source",
+          "sha256": "dc4e060dd06cdf9fb14ace27bd166f6baa721e6aeb34533c204b1f1b4bb06f9a",
+          "bytes": 34631,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/long_history_study.py"
+        }
+      ],
+      "notes": [
+        "Download code compares each fetched archive with the provider's CHECKSUM, then caches it; it does not persist an acquisition-bound terms or agreement receipt.",
+        "The current terms review is not substituted for the terms applicable to each earlier download."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false
+    },
+    {
+      "id": "DATA-05",
+      "provider": "Binance Vision",
+      "dataset_family": "Monthly USD-M perpetual funding archives",
+      "logical_locator": "data/binance-public/funding/*-fundingRate-*.zip",
+      "checkpoint_or_research_role": "Separately registered funding-confirmed-trend-forward study; the frozen protocol requires monthly files covering 8 February 2027 before scoring",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": "TERMS-BINANCE-2026-12-08",
+      "documented_intended_use": "Local historical funding research and a future preregistered paper-study evaluation",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "docs/2027-02-08-checkpoint-protocol.md",
+          "kind": "frozen_checkpoint_definition",
+          "sha256": "f89d69ab0fb49b0adabd3ead6b7847047d868d071f6bbbab61c5a251d7e6b8f6",
+          "bytes": 7037,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+        },
+        {
+          "path": "gym-core/docs/trial-log.md",
+          "kind": "registered_intent_and_historical_trial_record",
+          "sha256": "614e87bd26addbde0ff1f36d895d0e21ffa1a8a721f4b40a763d35a1d61d57be",
+          "bytes": 34142,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/trial-log.md"
+        },
+        {
+          "path": "gym-core/scripts/binance_archive.py",
+          "kind": "acquisition_code_not_a_download_receipt",
+          "sha256": "d03ac708de0bc40f3305eb516739a3f56bc32dca0cfdc63111db90041b508905",
+          "bytes": 5176,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/binance_archive.py"
+        },
+        {
+          "path": "gym-core/scripts/funding_filter.py",
+          "kind": "registered_study_source",
+          "sha256": "a1b489056857e2cc1c67366f7d6906b2a5fa156d220113a3605af3a8a5b359e0",
+          "bytes": 6999,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/funding_filter.py"
+        }
+      ],
+      "notes": [
+        "No future monthly archive was acquired or scored. An incomplete funding record cannot satisfy G2 early.",
+        "Exact retained archive digests and acquisition-bound grants remain unavailable in this packet."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false
+    },
+    {
+      "id": "DATA-06",
+      "provider": "Yahoo Finance and underlying market-data suppliers",
+      "dataset_family": "Daily benchmark proxies for metals, energy, equities and BTC",
+      "logical_locator": "data/yahoo/*.json from the chart endpoint used in passive_mix.py",
+      "checkpoint_or_research_role": "Historical passive-multi-asset-mix benchmark; proxies are not venue token or executable-book prices",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": null,
+      "documented_intended_use": "Local historical benchmark analysis and recorded paper research",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "gym-core/docs/trial-log.md",
+          "kind": "registered_intent_and_historical_trial_record",
+          "sha256": "614e87bd26addbde0ff1f36d895d0e21ffa1a8a721f4b40a763d35a1d61d57be",
+          "bytes": 34142,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/trial-log.md"
+        },
+        {
+          "path": "gym-core/scripts/passive_mix.py",
+          "kind": "acquisition_and_benchmark_source",
+          "sha256": "104da6eea64a703d09b5f1ca6067b1f7498f7af1eba9c45d032b970004676fb0",
+          "bytes": 4909,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/passive_mix.py"
+        }
+      ],
+      "notes": [
+        "The script caches derived daily closes, without a terms version, applicable supplier grant or acquisition receipt.",
+        "No current Yahoo or upstream supplier grant was verified for the retained files; rights remain UNKNOWN."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false
+    },
+    {
+      "id": "DATA-07",
+      "provider": "Bybit",
+      "dataset_family": "Public spot and linear reference snapshots",
+      "logical_locator": "evidence/studies/portfolio-execution/global_reference_first_receipts.json; later runtime observations not supplied",
+      "checkpoint_or_research_role": "Reference/shadow research outside the first three checkpoint trace targets",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [
+        {
+          "value": "2026-11-28T18:43:18.632533Z",
+          "meaning": "Recorded spot excerpt observation time; no attached terms receipt"
+        },
+        {
+          "value": "2026-11-28T18:43:22.670161Z",
+          "meaning": "Recorded linear excerpt observation time; no attached terms receipt"
+        }
+      ],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": null,
+      "documented_intended_use": "Local reference-market comparisons and zero-authority shadow observations",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/adapters/global_feed.py",
+          "kind": "provider_adapter",
+          "sha256": "388155d81bfdffc42513afe9118de0615c09e4361d86c296dadf70fe4d9e3932",
+          "bytes": 4312,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/global_feed.py"
+        },
+        {
+          "path": "evidence/studies/portfolio-execution/global_reference_first_receipts.json",
+          "kind": "retained_observation_excerpt",
+          "sha256": "f61fc18f5bf9dc8aeb3c0bbeb3e9cfabaa80923cf891cfe96800bb1b4509f3c6",
+          "bytes": 3295,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/portfolio-execution/global_reference_first_receipts.json"
+        },
+        {
+          "path": "evidence/studies/portfolio-execution/reference_shadow_enrollment.json",
+          "kind": "shadow_enrollment",
+          "sha256": "f9c25758257a0e99e9e63535d52c68edc9f804d13468a6c1d54bbc91e53b622e",
+          "bytes": 451,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/portfolio-execution/reference_shadow_enrollment.json"
+        }
+      ],
+      "notes": [
+        "The retained excerpt has observable receipt times and a byte hash. It does not establish rights for a complete future feed or for redistribution.",
+        "No acquisition-bound legal terms or separate agreement accompanies these recorded observations."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false,
+      "retained_excerpt_sha256": "f61fc18f5bf9dc8aeb3c0bbeb3e9cfabaa80923cf891cfe96800bb1b4509f3c6"
+    },
+    {
+      "id": "DATA-08",
+      "provider": "AbanTether",
+      "dataset_family": "Public reference quotes",
+      "logical_locator": "Recorder output in data/live/multi_venue_quotes.sqlite3; exact rows/snapshot not supplied",
+      "checkpoint_or_research_role": "Additional cross-venue reference research; not a substitute for the named Nobitex checkpoint input",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": null,
+      "documented_intended_use": "Local reference comparison under the existing public-observation scope",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "gym-core/scripts/record_multi_venue_quotes.py",
+          "kind": "acquisition_code_not_a_download_receipt",
+          "sha256": "8464aae8fd3c709c011345b4d0cfd8e17c248832e5a3038319e874e1c4ac83a9",
+          "bytes": 18804,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/record_multi_venue_quotes.py"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/abantether.py",
+          "kind": "provider_adapter",
+          "sha256": "95181a3a7d026f8dab2f5b12d9635fa6cca91abb865201c4ffb8e24b052ce624",
+          "bytes": 5123,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/abantether.py"
+        }
+      ],
+      "notes": [
+        "Source support proves only that a read path exists. Actual retained observations and their governing permission are not established by this inventory."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false
+    },
+    {
+      "id": "DATA-09",
+      "provider": "Locally fitted TradingGYM models; upstream market providers",
+      "dataset_family": "Frozen GRU model lineages and derived paper outputs",
+      "logical_locator": "data/live/models/gru-ignition-v1.json and gru-ignition-v2-pathpnl.json, as named in registrations",
+      "checkpoint_or_research_role": "Registered research continuity; model identity does not establish untouched evidence, calibrated performance or upstream use rights",
+      "exact_underlying_artifact_sha256": "UNKNOWN",
+      "exact_underlying_artifact_version": "UNKNOWN",
+      "acquisition_date": "UNKNOWN",
+      "observed_receipt_times": [],
+      "governing_terms_version_at_acquisition": "UNKNOWN",
+      "governing_terms_snapshot_sha256": "UNKNOWN",
+      "owner_agreement_or_entitlement_receipt": "UNKNOWN",
+      "current_publication_review_id": null,
+      "documented_intended_use": "Local fitted-model inference for the recorded paper lineages",
+      "rights_for_internal_analysis": "UNKNOWN",
+      "rights_for_model_training_or_derived_output": "UNKNOWN",
+      "rights_for_redistribution": "UNKNOWN",
+      "rights_for_commercial_or_live_use": "UNKNOWN",
+      "retention_rights": "UNKNOWN",
+      "applicable_attribution_and_other_obligations": "UNKNOWN",
+      "owner_rights_approval": "UNKNOWN",
+      "rights_status": "ACQUISITION_AND_USE_GRANT_NOT_ESTABLISHED",
+      "evidence": [
+        {
+          "path": "evidence/forward/champion-v1-registration.json",
+          "kind": "frozen_model_registration",
+          "sha256": "4342bced2f7a4b2daaba2bd17bfac83d2acfd791abba6c091cb0b7ef71cc7070",
+          "bytes": 1939,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/forward/champion-v1-registration.json"
+        },
+        {
+          "path": "evidence/forward/champion-v2-registration.json",
+          "kind": "frozen_model_registration",
+          "sha256": "17368ad343155341b4db561b74e234a237d48b5419a585e8b3c7545aab98685a",
+          "bytes": 1070,
+          "hash_scope": "Exact tracked document/source/receipt bytes; not an unidentified underlying runtime dataset",
+          "source_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/forward/champion-v2-registration.json"
+        }
+      ],
+      "notes": [
+        "Registration-declared model hashes are retained below as claims; the corresponding weight files were not read or rehashed in this inventory.",
+        "Repository source licensing does not resolve rights in the upstream training data or derived model outputs."
+      ],
+      "next_evidence": "Bind the exact archive/export hash and acquisition time to the terms then in force or a separate grant, then record intended use, retention/derived/distribution obligations and the responsible owner's rights decision.",
+      "funded_authority": false,
+      "claimed_model_digests": [
+        {
+          "registration": "evidence/forward/champion-v1-registration.json",
+          "model_path": "..\\data\\live\\models\\gru-ignition-v1.json",
+          "declared_sha256": "fed742c13eecf79de3410c7e8a2b594d784b52c5e48be149aad6e6d35d1ddb61",
+          "verification": "REGISTRATION_FIELD_ONLY_WEIGHT_BYTES_NOT_CHECKED"
+        },
+        {
+          "registration": "evidence/forward/champion-v2-registration.json",
+          "model_path": "..\\data\\live\\models\\gru-ignition-v2-pathpnl.json",
+          "declared_sha256": "e6f05aaf64e0479fe768ec3ba1361ae8ce9a5759e4efa64b139f80bc2e5f1b56",
+          "verification": "REGISTRATION_FIELD_ONLY_WEIGHT_BYTES_NOT_CHECKED"
+        }
+      ]
+    }
+  ]
+}

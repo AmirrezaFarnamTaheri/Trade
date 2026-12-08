@@ -32,6 +32,15 @@ def resolution_timedelta(resolution: str) -> timedelta:
     return mapping[resolution]
 
 
+def complete_bucket_clock(bars: list[BarPoint], start: datetime, count: int, step: timedelta) -> bool:
+    """Require every distinct expected child clock and its causal closed state."""
+    end = start + count * step
+    return (len(bars) == count
+            and {bar.ts_start for bar in bars} == {start + i * step for i in range(count)}
+            and len({bar.symbol for bar in bars}) == 1
+            and all(bar.clock_complete and bar.ts_start + step <= bar.ts_avail <= end for bar in bars))
+
+
 def build_bar_points_from_rows(
     symbol: str,
     resolution: str,
@@ -98,7 +107,7 @@ def resample_hourly_to_bucket(
     stale_age = 0
     for b_start in sorted(buckets):
         sub = buckets[b_start]
-        complete = len(sub) == hours and all(x.clock_complete for x in sub)
+        complete = complete_bucket_clock(sub, b_start, hours, timedelta(hours=1))
         nz = sum(1 for x in sub if x.volume > 0)
         nz_frac = nz / len(sub)
         vol = sum(x.volume for x in sub)
@@ -152,7 +161,7 @@ def resample_1min_to_minutes(
     stale_age = 0
     for b_start in sorted(buckets):
         sub = buckets[b_start]
-        complete = len(sub) >= max(1, int(0.8 * minutes)) and all(x.clock_complete for x in sub)
+        complete = complete_bucket_clock(sub, b_start, minutes, timedelta(minutes=1))
         nz = sum(1 for x in sub if x.volume > 0)
         nz_frac = nz / len(sub)
         vol = sum(x.volume for x in sub)

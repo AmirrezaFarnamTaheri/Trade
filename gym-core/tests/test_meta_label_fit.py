@@ -101,3 +101,21 @@ def test_scaling_is_fitted_inside_each_calibration_training_fold(tmp_path):
     assert model.cv == fit.calibration_folds(train)
     probabilities = model.predict_proba([train[-1][0]])[0]
     assert len(probabilities) == 2 and all(0 <= value <= 1 for value in probabilities)
+
+
+def test_positive_iid_approximation_never_qualifies_overlapping_outcomes(tmp_path, monkeypatch, capsys):
+    np = pytest.importorskip("numpy")
+    from types import SimpleNamespace
+
+    train = [([0.0] * len(fit.FEATURES), 1, 0.02, "A", "2024-01-01", "2024-01-06")] * 1000
+    held = [([0.0] * len(fit.FEATURES), 1, 0.02, "A", "2025-01-01", "2025-01-06")] * 50
+    held += [([0.0] * len(fit.FEATURES), 0, -0.01, "B", "2025-01-01", "2025-01-06")] * 50
+    probabilities = np.asarray([[0.1, 0.9]] * 50 + [[0.9, 0.1]] * 50)
+    monkeypatch.setattr(fit, "load", lambda *a: (train, held))
+    monkeypatch.setattr(fit, "fit_model", lambda *a: SimpleNamespace(predict_proba=lambda *a: probabilities))
+    monkeypatch.setattr(fit, "honest_deciles", lambda *a: (True, []))
+    assert fit.main(["--receipts", str(tmp_path / "synthetic.csv")]) == 0
+    text = capsys.readouterr().out
+    assert "descriptive checks: MET" in text
+    assert "VERDICT: NOT_ESTABLISHED" in text
+    assert "VERDICT: PASS" not in text

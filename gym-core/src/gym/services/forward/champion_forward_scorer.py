@@ -2,22 +2,17 @@
 from __future__ import annotations
 
 import math
-import sys
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 from statistics import median
 
-from ...adapters.candle_reader import open_readonly_market_db
 from ...domain.model import parse_ts
-from .io_utils import read_jsonl_records, readonly_snapshot
+from .evidence_contract import event_contract_status, paper_fee_policy, valid_contract
+from .io_utils import read_jsonl_records, semantic_engine_digest
 
 DEFAULT_MAX_QUOTE_AGE_S = 1800.0
 MAX_FILL_QUOTE_AGE_S = 30.0
 iter_valid_jsonl_records = read_jsonl_records
-
-
-def _cfj():
-    return sys.modules[__package__ + ".champion_forward_journal"]
 
 
 def _extract_fresh_venue_mid(
@@ -44,6 +39,13 @@ def _extract_fresh_venue_mid(
         return None
     if age_s > max_quote_age_s or age_s < 0:
         return None
+    event_ts = q.get(f"{venue}_event_ts")
+    if event_ts:
+        try:
+            if not 0 <= (ev_ts - parse_ts(event_ts)).total_seconds() <= max_quote_age_s:
+                return None
+        except (TypeError, ValueError):
+            return None
     return mid
 
 
@@ -54,9 +56,11 @@ def _resolve_event_prices(
     *,
     max_quote_age_s: float = DEFAULT_MAX_QUOTE_AGE_S,
 ) -> dict[str, float]:
-    """Resolve strictly causal, route-consistent, non-stale prices at ev_ts."""
-    from bisect import bisect_right
+    """Use recorded, causal, fresh quotes only.
 
+    ``bar_marks`` is retained for caller compatibility but deliberately ignored:
+    bare mutable candle values do not prove their availability at an old event.
+    """
     px: dict[str, float] = {}
     for sym, q in (rec.get("live_quotes") or {}).items():
         if not isinstance(q, dict):
@@ -68,13 +72,6 @@ def _resolve_event_prices(
             if mid is not None:
                 px[sym] = mid
                 break
-    for sym, series in bar_marks.items():
-        if sym in px or not series:
-            continue
-        ts_only = [t for t, _ in series]
-        pos = bisect_right(ts_only, ev_ts) - 1
-        if pos >= 0:
-            px[sym] = series[pos][1]
     return px
 
 
@@ -180,13 +177,12 @@ def _rebalance_forward_event(
 def _collect_cohort_summary(
     events: list[tuple[datetime, dict]],
     cohort_engine_digest: str | None,
+    cohort_id: str | None = None,
 ) -> tuple[list[tuple[datetime, dict]], dict]:
-    if cohort_engine_digest is not None:
-        kept = [(ts, r) for ts, r in events if r.get("engine_digest") == cohort_engine_digest]
-        incompat = len(events) - len(kept)
-    else:
-        kept = events
-        incompat = 0
+    kept = [(ts, r) for ts, r in events
+            if (cohort_engine_digest is None or r.get("engine_digest") == cohort_engine_digest)
+            and (cohort_id is None or r.get("cohort_id") == cohort_id)]
+    incompat = len(events) - len(kept)
     digests = sorted({str(r["engine_digest"]) for _, r in kept if r.get("engine_digest")})
     models = sorted({str(r["gru_model_sha256"]) for _, r in kept if r.get("gru_model_sha256")})
     cohorts = sorted({str(r["cohort_id"]) for _, r in kept if r.get("cohort_id")})
@@ -206,41 +202,112 @@ def _collect_cohort_summary(
     return kept, meta
 
 
+def _deduplicate_cohort_events(events):
+    """Deduplicate only inside an already selected cohort and expose conflicts."""
+    deduped, seen_slots, conflicting_slots = [], {}, False
+    for event in events:
+        _, record = event
+        if record.get("slot_key") is not None:
+            key = (record.get("cohort_id"), str(record["slot_key"]))
+            if key in seen_slots:
+                conflicting_slots |= record != seen_slots[key]
+                continue
+            seen_slots[key] = record
+        deduped.append(event)
+    return deduped, conflicting_slots
+
+
+def _observation_evidence(events, cohort_meta, *, conflicting_slots, corrupt_lines, fee_override, max_quote_age_s):
+    """Validate immutable contracts against the scorer and requested policies."""
+    current_engine_digest = semantic_engine_digest()
+    issues = sorted({event_contract_status(r) for _, r in events} - {"RECORDED_CONTRACT_BOUND"})
+    if conflicting_slots:
+        issues.append("CONFLICTING_SLOT_RECORDS")
+    if corrupt_lines:
+        issues.append("CORRUPT_JOURNAL_LINES")
+    if cohort_meta["cohort_mixed"]:
+        issues.append("MIXED_COHORTS")
+    for _, record in events:
+        contract = record.get("forward_contract")
+        if valid_contract(contract):
+            if contract["engine_digest"] != current_engine_digest:
+                issues.append("SCORER_ENGINE_MISMATCH")
+            if fee_override is not None and fee_override != float(contract["fee_policy"]["leg_fee_bps"]):
+                issues.append("REGISTERED_FEE_OVERRIDE")
+            if max_quote_age_s != float(contract["max_mark_age_s"]):
+                issues.append("REGISTERED_MARK_POLICY_OVERRIDE")
+    return {"evidence_status": "RECORDED_CONTRACT_BOUND" if not issues else "UNQUALIFIED_OBSERVATIONS",
+            "evidence_issues": sorted(set(issues)), "scorer_engine_digest": current_engine_digest}
+
+
+def _observed_spreads(events):
+    """Summarize only finite nonnegative spread observations from the receipts."""
+    nbx_spreads, wlx_spreads = [], []
+    for _, record in events:
+        for quote in (record.get("live_quotes") or {}).values():
+            if not isinstance(quote, dict):
+                continue
+            for venue, spreads in (("nobitex", nbx_spreads), ("wallex", wlx_spreads)):
+                try:
+                    value = float(quote[f"{venue}_spread_bps"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if math.isfinite(value) and value >= 0:
+                    spreads.append(value)
+    return nbx_spreads, wlx_spreads
+
+
 def score_champion_forward_journal(
     journal_path: Path,
     db_path: Path,
     *,
-    leg_fee_bps: float = 0.0,
+    leg_fee_bps: float | None = None,
     max_quote_age_s: float = DEFAULT_MAX_QUOTE_AGE_S,
     allow_mixed_cohorts: bool = True,
     cohort_engine_digest: str | None = None,
+    cohort_id: str | None = None,
 ) -> dict:
-    """Event-by-event forward shadow account: deduplicates slots, never credits pre-entry moves, tracks cohorts & post-rebalance NAV."""
+    """Replay immutable journal observations under explicit paper assumptions.
+
+    ``db_path`` is an API compatibility argument. It is never opened while scoring.
+    Unknown legacy fees and stale held-position marks cannot produce a qualified
+    net NAV. The retained e-process is a diagnostic calculation only.
+    """
+    if not math.isfinite(max_quote_age_s) or max_quote_age_s <= 0:
+        raise ValueError("max_quote_age_s must be finite and positive")
+    fee_override = float(paper_fee_policy(leg_fee_bps)["leg_fee_bps"]) if leg_fee_bps is not None else None
+    base = {"qualified_for_inference": False, "funded_authority": False,
+            "inference_status": "DIAGNOSTIC_ONLY_UNRATIFIED_SEQUENTIAL_PROTOCOL",
+            "e_process_is_valid_e_value": False, "mark_source": "IMMUTABLE_RECORDED_QUOTES",
+            "score_time_database_reads": False}
     if not journal_path.is_file():
-        return {"status": "NO_JOURNAL", "observations": 0, "paper_nav": 1000.0, "e_process": 1.0}
+        return {"status": "NO_JOURNAL", "observations": 0, "paper_nav": 1000.0, "e_process": 1.0,
+                "evidence_status": "NO_EVIDENCE", **base}
     raw_rows, corrupt_lines = iter_valid_jsonl_records(journal_path)
     if not raw_rows:
-        return {"status": "EMPTY_JOURNAL", "observations": 0, "corrupt_lines": corrupt_lines, "paper_nav": 1000.0, "e_process": 1.0}
+        return {"status": "EMPTY_JOURNAL", "observations": 0, "corrupt_lines": corrupt_lines,
+                "paper_nav": 1000.0, "e_process": 1.0, "evidence_status": "NO_EVIDENCE", **base}
 
-    seen_slots: set[str] = set()
-    events: list[tuple[datetime, dict]] = []
-    for r in sorted(raw_rows, key=lambda x: parse_ts(x["as_of"])):
-        sk = r.get("slot_key")
-        if sk is not None:
-            if sk in seen_slots:
-                continue
-            seen_slots.add(str(sk))
-        events.append((parse_ts(r["as_of"]), r))
-
-    events, cohort_meta = _collect_cohort_summary(events, cohort_engine_digest)
+    try:
+        events = sorted(((parse_ts(r["as_of"]), r) for r in raw_rows), key=lambda x: x[0])
+    except (KeyError, TypeError, ValueError):
+        return {"status": "INVALID_EVENT_CLOCK", "paper_nav": None, "peak_nav": None, "e_process": None,
+                "observations": len(raw_rows), "evidence_status": "INVALID_EVENT_CLOCK", **base}
+    # Filter before deduplication: an old cohort's same signal slot must not hide a
+    # new cohort, nor supply its optimizer or governor with prior state.
+    events, cohort_meta = _collect_cohort_summary(events, cohort_engine_digest, cohort_id)
+    events, conflicting_slots = _deduplicate_cohort_events(events)
+    evidence = {**_observation_evidence(events, cohort_meta, conflicting_slots=conflicting_slots,
+                                       corrupt_lines=corrupt_lines, fee_override=fee_override,
+                                       max_quote_age_s=max_quote_age_s), **base}
+    issues = evidence["evidence_issues"]
     if events and not allow_mixed_cohorts and cohort_meta["cohort_label"] != "CLEAN_SINGLE_COHORT":
         return {
             "status": "COHORT_MISMATCH",
             "observations": len(raw_rows),
             "corrupt_lines": corrupt_lines,
-            "paper_nav": 1000.0,
-            "e_process": 1.0,
-            **cohort_meta,
+            "paper_nav": None, "peak_nav": None, "e_process": None,
+            **cohort_meta, **evidence,
         }
     if not events:
         return {
@@ -249,29 +316,13 @@ def score_champion_forward_journal(
             "corrupt_lines": corrupt_lines,
             "paper_nav": 1000.0,
             "e_process": 1.0,
-            **cohort_meta,
+            **cohort_meta, **evidence,
         }
+    if not allow_mixed_cohorts and issues:
+        return {"status": "EVIDENCE_UNQUALIFIED", "observations": len(raw_rows), "corrupt_lines": corrupt_lines,
+                "paper_nav": None, "peak_nav": None, "e_process": None, **cohort_meta, **evidence}
 
-    nbx_spreads, wlx_spreads = [], []
-    for _, r in events:
-        for q in (r.get("live_quotes") or {}).values():
-            if "nobitex_spread_bps" in q:
-                nbx_spreads.append(float(q["nobitex_spread_bps"]))
-            if "wallex_spread_bps" in q:
-                wlx_spreads.append(float(q["wallex_spread_bps"]))
-
-    all_syms = sorted({s for _, r in events for s in (r.get("blended_weights") or {})})
-    bar_marks: dict[str, list[tuple[datetime, float]]] = {}
-    if len(events) >= 2 and all_syms and db_path.is_file():
-        con = open_readonly_market_db(db_path)
-        try:
-            with readonly_snapshot(con):
-                since_iso = (events[0][0] - timedelta(days=2)).isoformat()
-                for sym in all_syms:
-                    bars = _cfj().load_keyed_candles(con, sym, "1d", limit=5000, since_iso=since_iso)
-                    bar_marks[sym] = [(b.ts_avail, b.close) for b in bars if b.close > 0]
-        finally:
-            con.close()
+    nbx_spreads, wlx_spreads = _observed_spreads(events)
 
     cash = 1000.0
     units: dict[str, float] = {}
@@ -284,13 +335,24 @@ def score_champion_forward_journal(
     e_val = 1.0
     prev_day: str | None = None
     prev_day_nav = 1000.0
+    missing_mark_events = []
+    unvalued_holdings: set[str] = set()
+    fees_known = True
+    fee_assumptions: set[float] = set()
+    missing_fee_records = 0
 
     used_depth = {}
     for ev_ts, rec in events:
-        px_map = _resolve_event_prices(rec, bar_marks, ev_ts, max_quote_age_s=max_quote_age_s)
+        px_map = _resolve_event_prices(rec, {}, ev_ts, max_quote_age_s=max_quote_age_s)
         last_known_px.update(px_map)
         nav = cash + sum(u * last_known_px[s] for s, u in units.items() if s in last_known_px)
-        unpriced.update(s for s, u in units.items() if u > 0 and s not in last_known_px)
+        missing = {s for s, u in units.items() if u > 1e-12 and s not in px_map}
+        if missing:
+            unpriced.update(missing)
+            unvalued_holdings.update(missing)
+            missing_mark_events.append({"as_of": ev_ts.isoformat(), "slot_key": rec.get("slot_key"),
+                                        "symbols": sorted(missing), "rebalance_skipped": True})
+            continue
         peak_nav = max(peak_nav, nav)
 
         day_str = ev_ts.date().isoformat()
@@ -302,11 +364,26 @@ def score_champion_forward_journal(
             prev_day_nav = nav
         prev_day = day_str
 
-        targets = {s: float(w) for s, w in (rec.get("blended_weights") or {}).items()}
-        executable = _resolve_event_prices(rec, {}, ev_ts, max_quote_age_s=max_quote_age_s)
-        cash, ev_fees, ev_fills = _rebalance_forward_event(cash, units, targets, executable, nav, leg_fee_bps, unpriced,
+        try:
+            targets = {s: float(w) for s, w in (rec.get("blended_weights") or {}).items()}
+            if any(not math.isfinite(w) or w < 0 for w in targets.values()):
+                raise ValueError("invalid target")
+        except (AttributeError, TypeError, ValueError):
+            return {"status": "INVALID_TARGET_WEIGHTS", "paper_nav": None, "peak_nav": None, "e_process": None,
+                    "observations": len(raw_rows), **cohort_meta, **evidence}
+        contract = rec.get("forward_contract")
+        registered_fee = float(contract["fee_policy"]["leg_fee_bps"]) if valid_contract(contract) else None
+        event_fee = fee_override if fee_override is not None else registered_fee
+        if event_fee is None:
+            missing_fee_records += 1
+        else:
+            fee_assumptions.add(event_fee)
+        cash, ev_fees, ev_fills = _rebalance_forward_event(cash, units, targets, px_map, nav,
+            event_fee if event_fee is not None else 0.0, unpriced,
             execution_book=(rec.get("live_quotes") or {}, ev_ts, max_quote_age_s, used_depth),
         )
+        if ev_fills and event_fee is None:
+            fees_known = False
         total_fees += ev_fees
         fills += ev_fills
         # Re-mark post-rebalance NAV so terminal cash + inventory_value always reflects final rebalance fees.
@@ -315,6 +392,9 @@ def score_champion_forward_journal(
 
     days = sorted({ts.date().isoformat() for ts, _ in events})
     latest_rec = events[-1][1]
+    accounting_complete = not missing_mark_events and fees_known
+    fee_status = ("MISSING_LEGACY_FEE_POLICY" if missing_fee_records else
+                  "EXPLICIT_EXPLORATORY_ASSUMPTION" if fee_override is not None else "REGISTERED_PAPER_ASSUMPTION")
     return {
         "status": "TRACKING",
         "observations": len(raw_rows),
@@ -323,21 +403,32 @@ def score_champion_forward_journal(
         "forward_days": len(days),
         "first_day": days[0],
         "latest_day": days[-1],
-        "paper_nav": round(nav, 2),
-        "peak_nav": round(peak_nav, 2),
-        "cash_usdt": round(cash, 2),
-        "cum_ret_pct": round((nav / 1000.0 - 1.0) * 100.0, 2),
-        "e_process": round(e_val, 4),
+        "paper_nav": round(nav, 2) if accounting_complete else None,
+        "peak_nav": round(peak_nav, 2) if accounting_complete else None,
+        "cash_usdt": round(cash, 2) if fees_known else None,
+        "cum_ret_pct": round((nav / 1000.0 - 1.0) * 100.0, 2) if accounting_complete else None,
+        "e_process": round(e_val, 4) if accounting_complete else None,
+        "last_marked_nav": round(nav, 2),
+        "last_marked_nav_basis": "STALE_OR_INCOMPLETE_PATH_DIAGNOSTIC" if missing_mark_events else
+                                 "GROSS_ZERO_FEE_DIAGNOSTIC" if not fees_known else "REGISTERED_OR_EXPLICIT_PAPER_ASSUMPTION",
+        "valuation_status": "PROVISIONAL_STALE_MARKS" if missing_mark_events else "COMPLETE_RECORDED_MARKS",
+        "accounting_status": "COMPLETE_PAPER_ACCOUNTING" if accounting_complete else "PROVISIONAL_ACCOUNTING",
+        "unvalued_holdings": sorted(unvalued_holdings),
+        "missing_mark_events": missing_mark_events,
+        "fee_policy_status": fee_status,
+        "fee_assumptions_bps": sorted(fee_assumptions),
+        "missing_fee_policy_records": missing_fee_records,
+        "actual_account_fees_verified": False,
         "fills": fills,
         "fill_model": "FRESH_SIDE_AND_DISPLAYED_SIZE",
-        "total_fees_usdt": round(total_fees, 2),
+        "total_fees_usdt": round(total_fees, 2) if fees_known else None,
         "unpriced_symbols": sorted(unpriced),
-        "latest_cash_weight": latest_rec.get("cash_weight", 1.0),
+        "latest_cash_weight": latest_rec.get("cash_weight"),
         "latest_blended_weights": latest_rec.get("blended_weights", {}),
         "latest_ignition_triggers": latest_rec.get("ignition_triggers", []),
         "median_live_nobitex_spread_bps": round(median(nbx_spreads), 2) if nbx_spreads else None,
         "median_live_wallex_spread_bps": round(median(wlx_spreads), 2) if wlx_spreads else None,
         "backtest_assumption_nbx_allin_bps": 16.0,
         "backtest_assumption_wlx_allin_bps": 25.0,
-        **cohort_meta,
+        **cohort_meta, **evidence,
     }

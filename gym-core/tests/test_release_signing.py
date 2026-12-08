@@ -58,3 +58,31 @@ def test_helpers_are_refused_when_they_differ_from_the_kept_bundle_manifest(tmp_
     other.write_bytes(b"MZ unlisted")
     with pytest.raises(ReadUncertain, match="does not match"):
         _check_bundle(other)
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Manifest byte binding requires native Windows PowerShell")
+def test_native_signature_and_retention_use_the_acquired_snapshot_when_staging_changes(tmp_path):
+    private, public = tmp_path / "update.key", tmp_path / "update.pub"
+    keygen(private, public, PHRASE)
+    manifest = tmp_path / "bundle.sha256"
+    original = ("a" * 64 + "  gym-executor.exe\n").encode("ascii")
+    manifest.write_bytes(original)
+    signature = sign(manifest, private, PHRASE)
+    retained = tmp_path / "retained.sha256"
+
+    def quoted(path):
+        return "'" + str(path).replace("'", "''") + "'"
+
+    command = f"""
+        . {quoted(SCRIPT)}
+        $snapshot = Read-ManifestBytes {quoted(manifest)}
+        [IO.File]::WriteAllText({quoted(manifest)}, ('b' * 64) + '  gym-executor.exe' + "`n")
+        if (-not (Test-ManifestSignatureBytes -ManifestBytes $snapshot -Signature {quoted(signature)} -PublicKey {quoted(public)})) {{ throw 'Original snapshot did not verify.' }}
+        if (Test-ManifestSignature {quoted(manifest)} {quoted(signature)} {quoted(public)}) {{ throw 'Changed staging manifest verified.' }}
+        [IO.File]::WriteAllBytes({quoted(retained)}, $snapshot)
+    """
+    result = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", command],
+                            capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    assert retained.read_bytes() == original
+    assert manifest.read_bytes() != original

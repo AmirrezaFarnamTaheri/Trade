@@ -6,7 +6,6 @@ Never touches v1 mix-journal.jsonl.
 from __future__ import annotations
 
 import hashlib
-import json
 import math
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -19,12 +18,23 @@ from ...domain.model import dec, parse_ts
 from ...domain.strategies.forward_signals import BASE_13_SYMBOLS
 from ...domain.strategies.rare_conviction_alts import IGNITION_18_CRYPTO
 from ...domain.strategy_sleeves import compute_slow_sleeves
-from ...domain.timeframe_panel import BarPoint, resample_hourly_to_bucket
+from ...domain.timeframe_panel import (
+    BarPoint,
+    complete_bucket_clock,
+    resample_hourly_to_bucket,
+)
 from .admm_helpers import (
     build_dated_returns_index,
     build_shrunk_horizon_cov,
     extract_daily_breadth,
     solve_s1_s5_admm_weights,
+)
+from .evidence_contract import (
+    build_forward_contract,
+    canonical_digest,
+    exact_decimal,
+    freeze_registration,
+    resolve_registered_fee,
 )
 from .forward_helpers import _extract_2h_breakout_sequences
 from .gru_engine import EnsembleGRU
@@ -32,9 +42,12 @@ from .io_utils import (
     append_jsonl_locked,
     read_jsonl_records,
     readonly_snapshot,
-    write_json_atomic,
+    semantic_engine_digest,
+    semantic_engine_manifest,
 )
-from .leader_forward_journal import _package_engine_digest
+from .io_utils import (
+    write_json_atomic as write_json_atomic,
+)
 
 DEFAULT_MAX_QUOTE_AGE_S = 1800.0
 MAX_FUTURE_SKEW_S = 60.0
@@ -43,8 +56,10 @@ iter_valid_jsonl_records = read_jsonl_records
 
 
 def compute_cohort_id(schema: str, model_sha: str, engine_digest: str, slow_w: float, ign_w: float) -> str:
-    raw = f"{schema}|{model_sha}|{engine_digest}|{slow_w:.4f}|{ign_w:.4f}".encode()
-    return hashlib.sha256(raw).hexdigest()[:16]
+    """Legacy helper without lossy rounding; new writers bind the full contract."""
+    return canonical_digest({"schema": schema, "model_sha": model_sha, "engine_digest": engine_digest,
+                             "slow_weight": exact_decimal(slow_w, name="slow_weight", maximum="1"),
+                             "ignition_weight": exact_decimal(ign_w, name="ignition_weight", maximum="1")})
 
 
 def _validate_live_quote(
@@ -92,6 +107,7 @@ def _resample_1min_to_1h(bars_1m: list[BarPoint], *, as_of: datetime | None = No
         grp = sorted(buckets[h_start], key=lambda x: x.ts_start)
         if len(grp) < 55:
             continue
+        complete = complete_bucket_clock(grp, h_start, 60, timedelta(minutes=1))
         vol = sum(x.volume for x in grp)
         out.append(
             BarPoint(
@@ -104,10 +120,10 @@ def _resample_1min_to_1h(bars_1m: list[BarPoint], *, as_of: datetime | None = No
                 close=grp[-1].close,
                 volume=vol,
                 bar_source="stitched_1min",
-                clock_complete=True,
+                clock_complete=complete,
                 nonzero_volume_fraction=sum(1 for x in grp if x.volume > 0) / len(grp),
                 last_trade_age_bars=0,
-                entry_eligible=(vol > 0.0),
+                entry_eligible=(complete and vol > 0.0),
                 mark_status="LIVE" if vol > 0.0 else "STALE_MARK",
             )
         )
@@ -386,11 +402,13 @@ def _score_live_2h_ignition(
     return latest_ts, triggers[:3], ign_weights
 
 
-def _load_last_journal_state(journal_path: Path) -> tuple[set[str], dict[str, float]]:
+def _load_last_journal_state(journal_path: Path, cohort_id: str | None = None) -> tuple[set[str], dict[str, float]]:
     rows, _ = read_jsonl_records(journal_path)
     seen_slots: set[str] = set()
     last_weights: dict[str, float] = {}
     for item in rows:
+        if cohort_id is not None and item.get("cohort_id") != cohort_id:
+            continue
         if item.get("slot_key"):
             seen_slots.add(str(item["slot_key"]))
         if isinstance(item.get("slow_weights"), dict):
@@ -408,13 +426,17 @@ def record_champion_ensemble_journal(
     gold_symbol: str = "XAUTUSDT",
     slow_weight: float = 0.70,
     ignition_weight: float = 0.30,
+    leg_fee_bps: float | None = None,
     as_of: datetime | None = None,
 ) -> dict:
     """Record an idempotent live shadow snapshot of the Champion Ensemble (Slow Core + 2h GRU-Ignition)."""
     if journal_path.name == "mix-journal.jsonl":
         raise ValueError("refusing to touch v1 control mix-journal.jsonl")
+    leg_fee_bps = resolve_registered_fee(registration_path, leg_fee_bps)
     now = as_of or datetime.now(UTC)
     if not model_path.is_file():
+        if registration_path.is_file():
+            raise ValueError("registered model is missing; restore its exact bytes before resuming the cohort")
         train_and_freeze_gru_ignition(db_path, model_path, as_of=now, gold_symbol=gold_symbol)
 
     model, model_meta = EnsembleGRU.load_json(model_path)
@@ -423,39 +445,18 @@ def record_champion_ensemble_journal(
     slow_syms = tuple(gold_symbol if s == "XAUTUSDT" else s for s in BASE_13_SYMBOLS)
     all_syms = tuple(dict.fromkeys(slow_syms + IGNITION_18_CRYPTO))
 
-    engine_digest = _package_engine_digest()
-    cohort_id = compute_cohort_id("champion-forward-journal/1", model_sha, engine_digest, slow_weight, ignition_weight)
-    reg_engine_drift = False
-    if registration_path is not None and registration_path.exists():
-        existing_reg = json.loads(registration_path.read_text(encoding="utf-8"))
-        reg_sha = existing_reg.get("gru_model_sha256")
-        if reg_sha and reg_sha != model_sha:
-            raise ValueError(f"model sha256 mismatch vs registration: {model_sha} != {reg_sha}")
-        reg_digest = existing_reg.get("engine_digest")
-        if reg_digest and reg_digest != engine_digest:
-            reg_engine_drift = True
-    elif registration_path is not None and not registration_path.exists():
-        reg = {
-            "schema": "prospective-champion-registration/1",
-            "strategy_id": f"CHAMPION_70_S1S5_{gold_symbol}_30_GRU_IGN18_2H",
-            "registered_at": now.isoformat(),
-            "selection_end": now.date().isoformat() + "T00:00:00+00:00",
-            "engine_digest": engine_digest,
-            "cohort_id": cohort_id,
-            "gru_model_path": str(model_path),
-            "gru_model_sha256": model_sha,
-            "gru_model_meta": model_meta,
-            "slow_weight": slow_weight,
-            "ignition_weight": ignition_weight,
-            "slow_universe": list(slow_syms),
-            "ignition_universe": list(IGNITION_18_CRYPTO),
-            "execution_policy": "SIDE_ASYMMETRIC_ROUTER (Nobitex -30% primary, passive BUY / smart-taker SELL)",
-            "funded_authority": False,
-            "executor_state": "DISARMED",
-        }
-        write_json_atomic(registration_path, reg)
-
-    seen_slots, prev_slow = _load_last_journal_state(journal_path)
+    manifest = semantic_engine_manifest()
+    engine_digest = semantic_engine_digest(manifest)
+    contract = build_forward_contract(
+        journal_schema="champion-forward-journal/2", model_sha=model_sha, engine_digest=engine_digest,
+        slow_weight=slow_weight, ignition_weight=ignition_weight, slow_universe=slow_syms,
+        ignition_universe=IGNITION_18_CRYPTO, all_symbols=all_syms, gold_symbol=gold_symbol,
+        db_path=db_path, multi_venue_db=multi_venue_db, leg_fee_bps=leg_fee_bps,
+    )
+    receipt = freeze_registration(registration_path, contract=contract, manifest=manifest,
+                                  now=now, model_path=model_path, model_meta=model_meta)
+    cohort_id = receipt["cohort_id"]
+    seen_slots, prev_slow = _load_last_journal_state(journal_path, cohort_id)
     con = open_readonly_market_db(db_path)
     try:
         with readonly_snapshot(con):
@@ -490,7 +491,7 @@ def record_champion_ensemble_journal(
         con.close()
 
     slot_ts = latest_2h or latest_1d
-    slot_key = f"{now.date().isoformat()}|{slot_ts.isoformat()}"
+    slot_key = f"{cohort_id}|{now.date().isoformat()}|{slot_ts.isoformat()}"
     if slot_key in seen_slots:
         return {"status": "ALREADY_RECORDED", "slot_key": slot_key, "as_of": now.isoformat()}
 
@@ -505,9 +506,11 @@ def record_champion_ensemble_journal(
         blended = {k: round(v * sc, 4) for k, v in blended.items()}
 
     record = {
-        "schema": "champion-forward-journal/1",
+        "schema": "champion-forward-journal/2",
         "slot_key": slot_key,
         "as_of": now.isoformat(),
+        "recorded_at": datetime.now(UTC).isoformat(),
+        "capture_mode": "LIVE_CAPTURE" if as_of is None else "CALLER_SUPPLIED_AS_OF",
         "signal_1d_bar": latest_1d.isoformat(),
         "signal_2h_bar": latest_2h.isoformat() if latest_2h else None,
         "daily_breadth": round(daily_breadth.get(latest_1d.date().isoformat(), 0.0), 4),
@@ -519,14 +522,13 @@ def record_champion_ensemble_journal(
         "live_quotes": quotes,
         "gru_model_sha256": model_sha,
         "engine_digest": engine_digest,
-        "cohort_id": cohort_id,
-        "registration_engine_drift": reg_engine_drift,
+        **receipt,
+        "registration_engine_drift": False,
         "executor_state": "DISARMED",
     }
 
-    append_jsonl_locked(journal_path, record)
-
-    return {"status": "RECORDED", **record}
+    appended = append_jsonl_locked(journal_path, record)
+    return {"status": "RECORDED" if appended else "ALREADY_RECORDED", **record}
 
 
 from .champion_forward_scorer import (  # noqa: E402, F401

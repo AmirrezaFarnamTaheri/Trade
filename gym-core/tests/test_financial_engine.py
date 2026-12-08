@@ -55,7 +55,8 @@ def test_venue_contracts_and_nav_reference():
     assert usdt_sched.effective_rates(T0, zero_fee=True) == (Decimal(0), Decimal(0))
 
     nav = NavReference("SPYONUSDT", "SPY", Decimal("600"), Decimal("1.0002"), Decimal("1"), Decimal("1"), T0, True)
-    assert nav.fair_quote_price() == Decimal("600.1200")
+    # USD per token divided by USD per USDT yields USDT per token.
+    assert nav.fair_quote_price() == Decimal("600") / Decimal("1.0002")
 
     top = _top("BTCUSDT", 0, "100000", "100020", "1.5", "2.0", depth=(((Decimal("100000"), Decimal("1.5")),), ((Decimal("100020"), Decimal("2.0")),)))
     qs = QuoteSnapshot.from_book_top("wallex", top)

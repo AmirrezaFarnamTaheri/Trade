@@ -8,10 +8,11 @@ import json
 import os
 import re
 import shutil
-import sys
+import sqlite3
 from datetime import datetime, timedelta
 from itertools import groupby
 from pathlib import Path
+from typing import Protocol
 from uuid import uuid4
 
 import zstandard as zstd
@@ -21,10 +22,20 @@ from ..domain.model import (
     iso,
     parse_ts,
 )
+from .storage_policy import MIN_FREE_BYTES
 
 
-def _store():
-    return sys.modules[__package__ + ".store"]
+class _ArchiveStore(Protocol):
+    """Manifest operations required by raw archive helpers, independent of the DB facade."""
+
+    c: sqlite3.Connection
+    schema_version: int
+
+    def add_segment(self, *args, **kwargs): ...
+
+    def add_quality(self, *args, **kwargs): ...
+
+    def segment_manifest(self, since=""): ...
 
 
 class DiskLow(RuntimeError):
@@ -80,11 +91,14 @@ class SegmentWriter:
     leaves a visible unclosed row instead of an unlisted file.
     """
 
-    def __init__(self, root: Path, db: _store().MarketDB, flush_s: float = 2.0):
+    def __init__(self, root: Path, db: _ArchiveStore, flush_s: float = 2.0):
         self.root, self.db = root, db
         self.seq, self.f, self.w, self.hour = 0, None, None, None
         self._owner = None
         self._manifest_open = False
+
+    def _minimum_free_bytes(self):
+        return MIN_FREE_BYTES
 
     def _open(self, hour: str):
         self.close()
@@ -95,7 +109,7 @@ class SegmentWriter:
         d = self.root / hour[:8]
         d.mkdir(parents=True, exist_ok=True)
         free = shutil.disk_usage(d).free
-        if free < _store().MIN_FREE_BYTES:
+        if free < self._minimum_free_bytes():
             raise DiskLow(f"only {free // 2**20} MiB free for {self.root}; move old day folders with "
                           "`gymctl raw-move` (or free space) before collecting again")
         n = 0
@@ -207,7 +221,7 @@ class SegmentWriter:
         self.w = self.f = self.hour = None
 
 
-def move_raw_days(raw: Path, target: Path, before: str, *, db: _store().MarketDB | None = None) -> list[str]:
+def move_raw_days(raw: Path, target: Path, before: str, *, db: _ArchiveStore | None = None) -> list[str]:
     """Move whole raw/YYYYMMDD day folders strictly before `before` (never today's) to `target`.
 
     Refuses everything if any destination day exists, so a move never merges or overwrites.
@@ -240,7 +254,7 @@ def move_raw_days(raw: Path, target: Path, before: str, *, db: _store().MarketDB
 COMPACT_BUCKETS = {"1s": 19, "1min": 16}  # ISO prefix length that identifies the bucket
 
 
-def compact_quotes(db: _store().MarketDB, before: datetime, bucket: str, now: datetime) -> int:
+def compact_quotes(db: _ArchiveStore, before: datetime, bucket: str, now: datetime) -> int:
     """Keep only the last quote row per market and bucket before `before`; returns rows removed.
 
     Replays over compacted time see one quote per bucket. The raw archive still holds every frame,
@@ -270,7 +284,7 @@ def _unregistered_segments(root: Path, known: set[str], since: str = "") -> list
                   for item in day.glob("*.jsonl.zst") if f"{day.name}/{item.name}" not in known)
 
 
-def verify_segments(db: _store().MarketDB, roots: list[Path], since: str = "") -> dict:
+def verify_segments(db: _ArchiveStore, roots: list[Path], since: str = "") -> dict:
     """Re-hash closed raw segments against the manifest; `roots` are the raw folder and any archive folders.
 
     `unclosed` lists rows opened but never completed (the live file, or a crash tail with no hash yet);
@@ -291,7 +305,7 @@ def verify_segments(db: _store().MarketDB, roots: list[Path], since: str = "") -
             report["missing"].append(seg_id)
             continue
         with open(path, "rb") as f:
-            digest = _store().hashlib.file_digest(f, "sha256").hexdigest()
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
         report["checked"] += 1
         if digest != sha or path.stat().st_size != size:
             report["mismatched"].append(seg_id)
@@ -307,7 +321,7 @@ def _segment_file(root, name):
     return candidate
 
 
-def storage_forecast(db: _store().MarketDB, raw: Path, now: datetime) -> dict:
+def storage_forecast(db: _ArchiveStore, raw: Path, now: datetime, *, floor_bytes: int = MIN_FREE_BYTES) -> dict:
     """Free space on the archive volume and how long until collection stops at the floor, from the last day's growth."""
     since = iso(now - timedelta(hours=24))
     written = db.c.execute("SELECT coalesce(sum(bytes), 0), min(closed_at) FROM segments WHERE closed_at >= ?", (since,)).fetchone()
@@ -315,8 +329,8 @@ def storage_forecast(db: _store().MarketDB, raw: Path, now: datetime) -> dict:
     per_hour = written[0] / hours if hours else None
     probe = raw if raw.exists() else raw.parent
     free = shutil.disk_usage(probe).free
-    return {"free_bytes": free, "floor_bytes": _store().MIN_FREE_BYTES, "growth_bytes_per_hour": round(per_hour) if per_hour else None,
-            "hours_to_floor": round(max(0, free - _store().MIN_FREE_BYTES) / per_hour, 1) if per_hour else None}
+    return {"free_bytes": free, "floor_bytes": floor_bytes, "growth_bytes_per_hour": round(per_hour) if per_hour else None,
+            "hours_to_floor": round(max(0, free - floor_bytes) / per_hour, 1) if per_hour else None}
 
 
 def iter_segment(path: Path):
@@ -397,7 +411,7 @@ def _seal_prefix(source, destination, expected):
             os.fsync(output.fileno())
         if destination.exists():
             with destination.open("rb") as old, stage.open("rb") as new:
-                if _store().hashlib.file_digest(old, "sha256").digest() != _store().hashlib.file_digest(new, "sha256").digest():
+                if hashlib.file_digest(old, "sha256").digest() != hashlib.file_digest(new, "sha256").digest():
                     raise ValueError("conflicting sealed crash-tail recovery")
         else:
             os.replace(stage, destination)
@@ -436,7 +450,7 @@ def _register_recovery(db, seg_id, path, row, prefix, now):
         path = dest
         row["sealed_relpath"] = alias
     with path.open("rb") as stream:
-        digest = _store().hashlib.file_digest(stream, "sha256").hexdigest()
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
     db.c.execute("BEGIN IMMEDIATE")
     try:
         db.add_segment(seg_id, path, first or 0, last or 0, digest, path.stat().st_size, now, sealed_relpath=alias)
@@ -479,7 +493,7 @@ def _recover_tail(db, path, seg_id, now, apply):
     prefix = _scan_prefix(path)
     count, first, last, complete = prefix[:4]
     with path.open("rb") as stream:
-        sha = _store().hashlib.file_digest(stream, "sha256").hexdigest()
+        sha = hashlib.file_digest(stream, "sha256").hexdigest()
     row = {"seg_id": seg_id, "records": count, "seq_from": first, "seq_to": last, "complete": complete,
            "bytes": path.stat().st_size, "sha256": sha}
     if apply:
@@ -487,7 +501,7 @@ def _recover_tail(db, path, seg_id, now, apply):
     return row
 
 
-def recover_segments(db: _store().MarketDB, root: Path, now: datetime, *, apply: bool = False, owned_only=False) -> list[dict]:
+def recover_segments(db: _ArchiveStore, root: Path, now: datetime, *, apply: bool = False, owned_only=False) -> list[dict]:
     """Seal the verified crash prefix and retain the original raw evidence."""
     manifest = {seg_id: digest for seg_id, digest, _, _, _ in db.segment_manifest()}
     unregistered = [name for name in _unregistered_segments(root, set(manifest)) if not name.endswith(".recovered.jsonl.zst")]

@@ -1,18 +1,8 @@
-"""Instant zero-wait gate evaluation with zero candle-close illusions (spec §4–§7).
+"""Exploratory checkpoint diagnostics, with no qualification or execution authority.
 
-Resolves all backtest caveats:
-- G1-Instant: Live collector /api/health (connected, 40 markets, 2 shards, 0s lag, L2 depth5 rows)
-  + live Nobitex rows in multi_venue_quotes.sqlite3.
-- G2-Instant (Strict Dual Verification):
-  1. Candidate A (Hourly 22-month Dev vs 365d Sealed Holdout): strictly causal next-bar open execution
-     (no bar-close bounce), deducting exact fees + conservative spread directly from daily Sharpe/DSR returns.
-  2. Candidate A (Tick-Level Real Order-Book Adversarial Replay): replays real archived book_top + trades
-     prints through simulate_passive_orders(..., duplicate_print_mode="adversarial_lower_bound") with
-     post_only=True, real queue ahead, exact Wallex L1 received-asset fees, and compulsory deadline unwind.
-     Candidate A passes G2-Instant ONLY if BOTH hourly sealed holdout AND tick-level adversarial replay pass.
-  3. Candidate B (4-Year Horizon-Matched Convex L1 Allocation): 365d sealed holdout + Purged CPCV/PBO
-     + 500-run placebo + causality check.
-- G3-Instant: Safety/authority boundary check (DISARMED invariant).
+The frozen document supplies the historical window and registered trial count.
+It does not establish a fresh holdout, an empirical trial-Sharpe variance, venue
+fee entitlement, elapsed prospective evidence, or installed executor state.
 """
 from __future__ import annotations
 
@@ -26,6 +16,7 @@ import urllib.request
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
+from statistics import mean, stdev
 
 from gym.adapters.candle_reader import open_readonly_market_db
 from gym.domain.async_covariance import (
@@ -57,8 +48,14 @@ from gym.domain.statistical_inference import pbo_rank_logit
 from gym.domain.tca_markout import FillRecord, compute_fill_markouts
 from gym.domain.venue_contracts import wallex_l1_fee_schedule
 from gym.domain.volatility_models import OhlcBar, yang_zhang_volatility
+from gym.services.governance.checkpoint_2027_02_08 import (
+    HOLDOUT_END,
+    HOLDOUT_START,
+    REGISTERED_TRIALS,
+)
 
-HOLDOUT_CUTOFF = datetime(2025, 11, 24, 0, 0, tzinfo=UTC)
+HOLDOUT_CUTOFF = datetime.combine(HOLDOUT_START, datetime.min.time(), UTC)
+HOLDOUT_STOP = datetime.combine(HOLDOUT_END + timedelta(days=1), datetime.min.time(), UTC)
 CRYPTO_4YR = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT")
 
 
@@ -68,42 +65,110 @@ def _load_candles(con: sqlite3.Connection, symbol: str, resolution: str, *, limi
         return []
     rows = con.execute(
         "SELECT t, o, h, l, c FROM venue_candles "
-        "WHERE instrument_id = ? AND resolution = ? ORDER BY t DESC LIMIT ?",
-        (inst[0], resolution, limit),
+        "WHERE instrument_id = ? AND resolution = ? AND julianday(t) < julianday(?) "
+        "ORDER BY julianday(t) DESC LIMIT ?",
+        (inst[0], resolution, HOLDOUT_STOP.isoformat(), limit),
     ).fetchall()
     rows.reverse()
     out = []
     for ts_s, o, h, lo, c in rows:
-        if None not in (o, h, lo, c) and float(o) > 0 and float(c) > 0:
-            out.append((parse_ts(ts_s), float(o), float(h), float(lo), float(c)))
+        try:
+            prices = tuple(float(v) for v in (o, h, lo, c))
+            stamp = parse_ts(ts_s)
+        except (ValueError, TypeError, OverflowError):
+            continue
+        if (all(math.isfinite(v) and v > 0 for v in prices)
+                and prices[2] <= min(prices[0], prices[3])
+                and prices[1] >= max(prices[0], prices[3]) and stamp < HOLDOUT_STOP):
+            out.append((stamp, *prices))
     return out
 
 
-def _metrics(returns: list[float], *, periods_per_year: float = 365.0, n_trials: int = 21) -> dict:
+def _metrics(returns: list[float], *, periods_per_year: float = 365.0,
+             n_trials: int = REGISTERED_TRIALS,
+             trial_sharpe_variance: float | None = None) -> dict:
+    """Describe returns; DSR needs the actual trial census's empirical variance."""
     n = len(returns)
+    unavailable = {"n": n, "ann_sharpe": None, "dsr": None, "ret_pct": None,
+                   "max_dd_pct": None, "dsr_status": "UNAVAILABLE", "status": "INVALID_RETURNS"}
+    if (not math.isfinite(periods_per_year) or periods_per_year <= 0
+            or any(not math.isfinite(r) or r <= -1 for r in returns)):
+        return unavailable
     if n < 5:
-        return {"n": n, "ann_sharpe": 0.0, "dsr": 0.0, "ret_pct": 0.0, "max_dd_pct": 0.0}
-    mean_r = sum(returns) / n
-    var_r = sum((r - mean_r) ** 2 for r in returns) / (n - 1)
-    std_r = math.sqrt(max(var_r, 1e-12))
-    sr = mean_r / std_r
-    dsr = deflated_sharpe_probability(sr, n, n_trials)
+        return {**unavailable, "status": "INSUFFICIENT_OBSERVATIONS"}
+    try:
+        # statistics uses exact-ratio accumulation for floats. Repeated decimal
+        # returns must have zero variance, without flooring real small variation.
+        mean_r = mean(returns)
+        std_r = stdev(returns)
+    except ArithmeticError:
+        return unavailable
+    if not math.isfinite(mean_r) or not math.isfinite(std_r):
+        return unavailable
+    sr = mean_r / std_r if std_r > 0 else None
+    if sr is not None and not math.isfinite(sr * math.sqrt(periods_per_year)):
+        return unavailable
+    dsr = None
+    dsr_status = "UNAVAILABLE_TRIAL_SHARPE_VARIANCE"
+    if sr is None:
+        dsr_status = "UNDEFINED_ZERO_RETURN_VARIANCE"
+    elif trial_sharpe_variance is not None:
+        # The four local configurations are not a substitute for the 21-trial census.
+        dsr = deflated_sharpe_probability(sr, n, n_trials, trial_sharpe_variance=trial_sharpe_variance)
+        dsr_status = "EXPLORATORY_EMPIRICAL_VARIANCE_SUPPLIED"
     cum, peak, max_dd = 1.0, 1.0, 0.0
     for r in returns:
         cum *= (1.0 + r)
+        if not math.isfinite(cum):
+            return unavailable
         peak = max(peak, cum)
         max_dd = max(max_dd, (peak - cum) / peak)
     return {
         "n": n,
-        "ann_sharpe": round(sr * math.sqrt(periods_per_year), 3),
-        "dsr": round(dsr, 4),
+        "ann_sharpe": round(sr * math.sqrt(periods_per_year), 3) if sr is not None else None,
+        "dsr": round(dsr, 4) if dsr is not None else None,
+        "dsr_status": dsr_status,
+        "status": "DESCRIPTIVE_ONLY",
         "ret_pct": round((cum - 1.0) * 100.0, 2),
         "max_dd_pct": round(max_dd * 100.0, 2),
     }
 
 
-def check_g1_instant(wallex_db: Path, multi_venue_db: Path) -> dict:
-    """Immediate live health + depth5 + multi-venue recorder verification."""
+def _finite_number(value: object) -> bool:
+    return type(value) in (float, int) and math.isfinite(value)
+
+
+def _fresh_clock(event: str, available: str, as_of: datetime, max_age_s: float) -> bool:
+    try:
+        te, ta = parse_ts(event), parse_ts(available)
+        return te <= ta <= as_of and 0 <= (as_of - te).total_seconds() <= max_age_s
+    except (ValueError, TypeError, OverflowError, AttributeError):
+        return False
+
+
+def _depth5_valid(raw: str) -> bool:
+    """Require five positive, ordered, noncrossed levels on both stored sides."""
+    try:
+        sides = json.loads(raw)
+        if not isinstance(sides, list) or len(sides) != 2 or any(len(side) < 5 for side in sides):
+            return False
+        parsed = [[(Decimal(str(p)), Decimal(str(q))) for p, q in side[:5]] for side in sides]
+        if any(not p.is_finite() or not q.is_finite() or p <= 0 or q <= 0 for side in parsed for p, q in side):
+            return False
+        bids, asks = parsed
+        return (bids[0][0] < asks[0][0]
+                and all(bids[i][0] > bids[i + 1][0] for i in range(4))
+                and all(asks[i][0] < asks[i + 1][0] for i in range(4)))
+    except (ValueError, TypeError, ArithmeticError, KeyError):
+        return False
+
+
+def check_g1_instant(wallex_db: Path, multi_venue_db: Path, *,
+                     as_of: datetime | None = None, max_age_s: float = 120.0) -> dict:
+    """Bounded snapshot diagnostic; historical non-null rows cannot prove freshness."""
+    as_of = as_of or datetime.now(UTC)
+    if as_of.tzinfo is None or not _finite_number(max_age_s) or max_age_s < 0:
+        raise ValueError("a zoned cutoff and nonnegative finite maximum age are required")
     link_file = Path(os.environ.get("LOCALAPPDATA", "")) / "TradingGYM" / "workspace-link.txt"
     health_ok = False
     shards = 0
@@ -115,7 +180,7 @@ def check_g1_instant(wallex_db: Path, multi_venue_db: Path) -> dict:
         if m:
             try:
                 h = json.loads(urllib.request.urlopen(f"{m.group(1)}/api/health", timeout=3).read().decode("utf-8"))
-                health_ok = bool(h.get("connected"))
+                health_ok = h.get("connected") is True
                 shard_list = h.get("shards") or []
                 shards = len(shard_list)
                 markets = sum(int(s.get("markets", 0)) for s in shard_list)
@@ -124,10 +189,16 @@ def check_g1_instant(wallex_db: Path, multi_venue_db: Path) -> dict:
                 pass
 
     depth5_rows = 0
+    reasons = []
     if wallex_db.exists():
         con = open_readonly_market_db(wallex_db)
         try:
-            depth5_rows = int(con.execute("SELECT COUNT(*) FROM book_top WHERE depth IS NOT NULL").fetchone()[0])
+            rows = con.execute("SELECT ts_event, ts_avail, depth FROM book_top "
+                               "WHERE depth IS NOT NULL ORDER BY rowid DESC LIMIT 512").fetchall()
+            depth5_rows = sum(_fresh_clock(te, ta, as_of, max_age_s) and _depth5_valid(depth)
+                              for te, ta, depth in rows)
+        except sqlite3.Error:
+            reasons.append("DEPTH_SCHEMA_OR_READ_UNAVAILABLE")
         finally:
             con.close()
 
@@ -135,11 +206,23 @@ def check_g1_instant(wallex_db: Path, multi_venue_db: Path) -> dict:
     if multi_venue_db.exists():
         mcon = open_readonly_market_db(multi_venue_db)
         try:
-            nbx_rows = int(mcon.execute("SELECT COUNT(*) FROM venue_quotes WHERE venue='nobitex'").fetchone()[0])
+            rows = mcon.execute("SELECT ts_event, ts_avail, bid, ask, bid_qty, ask_qty FROM venue_quotes "
+                                "WHERE venue='nobitex' ORDER BY rowid DESC LIMIT 512").fetchall()
+            for te, ta, b, a, bq, aq in rows:
+                try:
+                    prices = [Decimal(str(v)) for v in (b, a, bq, aq)]
+                    nbx_rows += int(_fresh_clock(te, ta, as_of, max_age_s)
+                                    and all(v.is_finite() and v > 0 for v in prices)
+                                    and prices[0] < prices[1])
+                except (ValueError, TypeError, ArithmeticError):
+                    continue
+        except sqlite3.Error:
+            reasons.append("NOBITEX_SCHEMA_OR_READ_UNAVAILABLE")
         finally:
             mcon.close()
 
-    passed = health_ok and markets >= 40 and shards >= 2 and depth5_rows > 0 and nbx_rows > 0
+    zero_lag = _finite_number(lag_s) and lag_s == 0
+    passed = health_ok and zero_lag and markets >= 40 and shards >= 2 and depth5_rows > 0 and nbx_rows > 0
     return {
         "gate": "G1-Instant",
         "passed": passed,
@@ -149,120 +232,195 @@ def check_g1_instant(wallex_db: Path, multi_venue_db: Path) -> dict:
         "lag_s": lag_s,
         "depth5_rows": depth5_rows,
         "nobitex_rows": nbx_rows,
+        "as_of": as_of.isoformat(),
+        "max_observation_age_s": max_age_s,
+        "zero_lag_satisfied": zero_lag,
+        "reasons": reasons,
+        "evidence_status": "SNAPSHOT_DIAGNOSTIC_ONLY",
+        "qualification": "NOT_ESTABLISHED",
     }
 
 
 def eval_candidate_a_hourly_causal(con: sqlite3.Connection) -> dict:
-    """Strictly causal next-bar open execution + exact fee/spread deduction in daily returns."""
-    series: dict[str, dict[datetime, tuple[float, float]]] = {}
+    """Self-financing, next-open replay with explicit assumed costs and terminal inventory.
+
+    Each fixed sleeve starts with 1/N cash. A prior close's decision trades at the
+    next open. Holdings already owned earn the intervening price change. Fees
+    change cash/units once; daily returns compound the resulting marked equity.
+    The holdout begins at its opening mark before pending trades, and the final
+    observed bar closes the valuation interval without fictional liquidation.
+    """
+    series: dict[str, dict[datetime, tuple[Decimal, Decimal]]] = {}
     for coin in DUAL_QUOTED_COINS:
-        for q in ("TMN", "USDT"):
-            sym = f"{coin}{q}"
-            rows = _load_candles(con, sym, "1h", limit=20000)
-            series[sym] = {t: (o, c) for t, o, _, _, c in rows}
-
-    all_ts = sorted({t for d in series.values() for t in d})
-    aligned = [t for t in all_ts if sum(1 for c in DUAL_QUOTED_COINS if t in series[f"{c}TMN"] and t in series[f"{c}USDT"]) >= 5]
+        for quote in ("TMN", "USDT"):
+            rows = _load_candles(con, f"{coin}{quote}", "1h", limit=20000)
+            series[f"{coin}{quote}"] = {
+                t: (Decimal(str(o)), Decimal(str(c))) for t, o, _, _, c in rows
+                if t < HOLDOUT_STOP and all(math.isfinite(v) and v > 0 for v in (o, c))
+            }
+    active = [c for c in DUAL_QUOTED_COINS if series[f"{c}TMN"] and series[f"{c}USDT"]]
+    if len(active) < 5:
+        return {"status": "INSUFFICIENT_HOURLY_DATA", "aligned_hours": 0, "hourly_passes": False}
+    aligned = sorted(set.intersection(*(set(series[f"{c}{q}"]) for c in active for q in ("TMN", "USDT"))))
     if len(aligned) < 200:
-        return {"status": "INSUFFICIENT_HOURLY_DATA", "aligned_hours": len(aligned)}
+        return {"status": "INSUFFICIENT_HOURLY_DATA", "aligned_hours": len(aligned), "hourly_passes": False}
 
-    # Conservative round-trip execution cost: 26 bps Wallex taker + 25 bps full spread = 51 bps taker,
-    # or 20 bps Wallex maker + 10 bps adverse drift = 30 bps maker
-    wlx_maker_cost_dec = 0.0030
-    nbx_maker_cost_dec = 0.0020
-    dev_daily: dict[str, float] = {}
-    hold_daily: dict[str, float] = {}
-    dev_wlx_bps = hold_wlx_bps = hold_nbx_bps = 0.0
-    dev_trades = hold_trades = 0
+    initial = Decimal(1) / Decimal(len(DUAL_QUOTED_COINS))
+    costs = {"wallex": Decimal("0.0015"), "nobitex": Decimal("0.0010")}
+    sleeve_cash = dict.fromkeys(DUAL_QUOTED_COINS, initial)
+    sleeve_cash[DUAL_QUOTED_COINS[-1]] = Decimal(1) - initial * (len(DUAL_QUOTED_COINS) - 1)
+    states = {venue: {c: {"cash": sleeve_cash[c], "units": Decimal(0), "entry_cost": Decimal(0)}
+                       for c in DUAL_QUOTED_COINS} for venue in costs}
+    signals = {c: KalmanBasisFilter(z_entry=2.5, round_trip_usdt_maker_bps=45.0) for c in active}
+    pending = dict.fromkeys(active, "")
+    held_bars = dict.fromkeys(active, 0)
+    factors: dict[str, dict[str, Decimal]] = {venue: {} for venue in costs}
+    previous_equity = dict.fromkeys(costs, Decimal(1))
+    fees_paid = dict.fromkeys(costs, Decimal(0))
+    realized_pnl = dict.fromkeys(costs, Decimal(0))
+    ledger: list[dict] = []
     btc_pos: list[float] = []
     btc_ret: list[float] = []
+    dev_trades = hold_trades = 0
+    opening_holdout = None
+    prior_t = None
 
-    for coin in DUAL_QUOTED_COINS:
-        kf = KalmanBasisFilter(z_entry=2.5, round_trip_usdt_maker_bps=45.0)
-        holding = False
-        pending_enter = False
-        pending_exit = False
-        entry_px = 0.0
-        held_bars = 0
-        prev_open: float | None = None
-
-        for t in aligned:
-            st, su = f"{coin}TMN", f"{coin}USDT"
-            if t not in series[st] or t not in series[su]:
-                continue
-            o_usdt, c_usdt = series[su][t]
-            _, c_tmn = series[st][t]
-            is_hold = t >= HOLDOUT_CUTOFF
-            dk = t.date().isoformat()
-            bucket = hold_daily if is_hold else dev_daily
-
-            # 1. Execute any decision decided at prior bar t-1 at current bar's OPEN (strictly causal!)
-            fee_hit = 0.0
-            if pending_enter and not holding:
-                holding = True
-                entry_px = o_usdt
-                held_bars = 0
-                fee_hit -= (wlx_maker_cost_dec / 2.0) / len(DUAL_QUOTED_COINS)
-            elif pending_exit and holding:
-                gross = (o_usdt - entry_px) / entry_px
-                net_wlx_bps = (gross - wlx_maker_cost_dec) * 10000.0
-                net_nbx_bps = (gross - nbx_maker_cost_dec) * 10000.0
-                if is_hold:
-                    hold_wlx_bps += net_wlx_bps
-                    hold_nbx_bps += net_nbx_bps
+    for t in aligned:
+        quotes: dict[str, BookTop] = {}
+        for coin in active:
+            for quote in ("TMN", "USDT"):
+                close = series[f"{coin}{quote}"][t][1]
+                sym = f"{coin}{quote}"
+                quotes[sym] = BookTop(sym, t, close * Decimal("0.9995"), close * Decimal("1.0005"),
+                                      Decimal("10"), Decimal("10"), frozenset())
+        if opening_holdout is None and t >= HOLDOUT_CUTOFF:
+            opening_equity = {
+                venue: sum((state["cash"] + state["units"] * series[f"{coin}USDT"][t][0]
+                            if state["units"] else state["cash"]
+                            for coin, state in states[venue].items()), Decimal(0))
+                for venue in costs
+            }
+            opening_holdout = {
+                "at": t.isoformat(), "prior_marked_equity": str(previous_equity["wallex"]),
+                "prior_mark_at": prior_t.isoformat() if prior_t else None,
+                "marked_equity_before_trades_by_venue": {v: str(e) for v, e in opening_equity.items()},
+                "basis": "current open before pending trades; pre-cutoff interval excluded",
+                "inventory": {c: str(v["units"]) for c, v in states["wallex"].items() if v["units"]},
+                "state_carried_from_development": bool(prior_t and prior_t < HOLDOUT_CUTOFF),
+            }
+            for venue in costs:
+                if prior_t is not None and prior_t < HOLDOUT_CUTOFF and t == HOLDOUT_CUTOFF:
+                    day = prior_t.date().isoformat()
+                    factors[venue][day] *= opening_equity[venue] / previous_equity[venue]
+                previous_equity[venue] = opening_equity[venue]
+        for coin in active:
+            price, close = series[f"{coin}USDT"][t]
+            was_holding = states["wallex"][coin]["units"] > 0
+            if coin == "BTC" and prior_t is not None and HOLDOUT_CUTOFF <= prior_t < t < HOLDOUT_STOP:
+                btc_pos.append(float(was_holding))
+                btc_ret.append(float(price / series[f"{coin}USDT"][prior_t][0] - 1))
+            action = pending[coin]
+            if action == "SELL" and was_holding:
+                if t >= HOLDOUT_CUTOFF:
                     hold_trades += 1
                 else:
-                    dev_wlx_bps += net_wlx_bps
                     dev_trades += 1
-                fee_hit -= (wlx_maker_cost_dec / 2.0) / len(DUAL_QUOTED_COINS)
-                holding = False
-            pending_enter = False
-            pending_exit = False
-
-            # 2. Mark realized open-to-open return NET of fees
-            if prev_open is not None and prev_open > 0:
-                ret = (o_usdt - prev_open) / prev_open
-                pos = 1.0 if holding else 0.0
-                if coin == "BTC" and is_hold:
-                    btc_pos.append(pos)
-                    btc_ret.append(ret)
-                bucket[dk] = bucket.get(dk, 0.0) + (pos * ret) / len(DUAL_QUOTED_COINS) + fee_hit
-            prev_open = o_usdt
-
-            # 3. Compute signal at bar t CLOSE -> schedules execution at bar t+1 OPEN
-            quotes: dict[str, BookTop] = {}
-            for peer in DUAL_QUOTED_COINS:
-                if t in series[f"{peer}TMN"] and t in series[f"{peer}USDT"]:
-                    ppt = Decimal(str(series[f"{peer}TMN"][t][1]))
-                    ppu = Decimal(str(series[f"{peer}USDT"][t][1]))
-                    quotes[f"{peer}TMN"] = BookTop(f"{peer}TMN", t, ppt * Decimal("0.9995"), ppt * Decimal("1.0005"), Decimal("10"), Decimal("10"), frozenset())
-                    quotes[f"{peer}USDT"] = BookTop(f"{peer}USDT", t, ppu * Decimal("0.9995"), ppu * Decimal("1.0005"), Decimal("10"), Decimal("10"), frozenset())
-            est = leave_one_out_fx_interval(coin, quotes, t, max_skew_seconds=5.0, min_peers=4)
-            if est.fx_center is None:
+            for venue, fee_rate in costs.items():
+                state = states[venue][coin]
+                if action == "BUY" and not state["units"]:
+                    spent = state["cash"]
+                    units = spent / (price * (1 + fee_rate))
+                    fee = units * price * fee_rate
+                    state.update(cash=Decimal(0), units=units, entry_cost=spent)
+                    delta = -spent
+                elif action == "SELL" and state["units"]:
+                    units = state["units"]
+                    fee = units * price * fee_rate
+                    delta = units * price - fee
+                    realized_pnl[venue] += delta - state["entry_cost"]
+                    state.update(cash=state["cash"] + delta, units=Decimal(0), entry_cost=Decimal(0))
+                else:
+                    continue
+                fees_paid[venue] += fee
+                ledger.append({"venue": venue, "coin": coin, "at": t.isoformat(), "side": action,
+                               "units": str(units), "price": str(price), "fee": str(fee), "cash_delta": str(delta)})
+            if action == "BUY" and not was_holding:
+                held_bars[coin] = 0
+            pending[coin] = ""
+            estimate = leave_one_out_fx_interval(coin, quotes, t, max_skew_seconds=5.0, min_peers=4)
+            if estimate.fx_center is None:
                 continue
-            out = kf.update(as_of=t, coin_tmn_mid=Decimal(str(c_tmn)), coin_usdt_mid=Decimal(str(c_usdt)), peer_fx_center=est.fx_center)
-            if not holding and out.forecast_usdt_leg > 0:
-                pending_enter = True
-            elif holding:
-                held_bars += 1
-                if out.z_score <= 0.0 or held_bars >= 48:
-                    pending_exit = True
+            out = signals[coin].update(as_of=t, coin_tmn_mid=series[f"{coin}TMN"][t][1],
+                                       coin_usdt_mid=close, peer_fx_center=estimate.fx_center)
+            if not states["wallex"][coin]["units"] and out.forecast_usdt_leg > 0:
+                pending[coin] = "BUY"
+            elif states["wallex"][coin]["units"]:
+                held_bars[coin] += 1
+                if out.z_score <= 0 or held_bars[coin] >= 48:
+                    pending[coin] = "SELL"
+        for venue in costs:
+            equity = sum((state["cash"] + state["units"] * series[f"{coin}USDT"][t][0]
+                          if state["units"] else state["cash"] for coin, state in states[venue].items()), Decimal(0))
+            day = t.date().isoformat()
+            factors[venue][day] = factors[venue].get(day, Decimal(1)) * equity / previous_equity[venue]
+            previous_equity[venue] = equity
+        prior_t = t
 
-    dev_m = _metrics([dev_daily[k] for k in sorted(dev_daily)])
-    hold_m = _metrics([hold_daily[k] for k in sorted(hold_daily)])
-    placebo_p = round(run_path_preserving_placebo(btc_ret, btc_pos, replications=500).p_value, 4) if len(btc_ret) >= 20 else None
+    # Value the final owned interval at its close, including any terminal stock.
+    # The final close's pending signal cannot trade outside the observed window.
+    last_t = aligned[-1]
+    if "BTC" in active and HOLDOUT_CUTOFF <= last_t < HOLDOUT_STOP:
+        last_open, last_close = series["BTCUSDT"][last_t]
+        btc_pos.append(float(states["wallex"]["BTC"]["units"] > 0))
+        btc_ret.append(float(last_close / last_open - 1))
+    for venue in costs:
+        close_equity = sum((state["cash"] + state["units"] * series[f"{coin}USDT"][last_t][1]
+                            if state["units"] else state["cash"]
+                            for coin, state in states[venue].items()), Decimal(0))
+        factors[venue][last_t.date().isoformat()] *= close_equity / previous_equity[venue]
+        previous_equity[venue] = close_equity
+
+    def split_returns(venue: str, holdout: bool) -> list[float]:
+        return [float(factor - 1) for day, factor in sorted(factors[venue].items())
+                if (day >= HOLDOUT_START.isoformat()) == holdout]
+
+    dev_returns, hold_returns = split_returns("wallex", False), split_returns("wallex", True)
+    dev_m, hold_m = _metrics(dev_returns), _metrics(hold_returns)
+    placebo_p = (run_path_preserving_placebo(btc_ret, btc_pos, replications=500).p_value
+                 if len(btc_ret) >= 20 else None)
+    hold_times = [t for t in aligned if HOLDOUT_CUTOFF <= t < HOLDOUT_STOP]
+    expected_hours = int((HOLDOUT_STOP - HOLDOUT_CUTOFF).total_seconds() // 3600)
+    complete = (len(hold_times) == expected_hours and hold_times[0] == HOLDOUT_CUTOFF
+                and hold_times[-1] == HOLDOUT_STOP - timedelta(hours=1)
+                and all(b - a == timedelta(hours=1) for a, b in zip(hold_times, hold_times[1:])))
+    terminal = {}
+    for venue in costs:
+        terminal[venue] = {
+            "cash": str(sum((s["cash"] for s in states[venue].values()), Decimal(0))),
+            "marked_equity": str(previous_equity[venue]), "fees_paid": str(fees_paid[venue]),
+            "realized_pnl": str(realized_pnl[venue]),
+            "inventory": {c: {"units": str(s["units"]), "mark": str(series[f"{c}USDT"][last_t][1]),
+                              "entry_cash": str(s["entry_cost"])} for c, s in states[venue].items() if s["units"]},
+            "marked_at": (last_t + timedelta(hours=1)).isoformat(), "mark_basis": "final observed bar close",
+            "liquidation_performed": False,
+        }
+    hold_net = math.prod(1 + r for r in hold_returns) - 1
     return {
-        "status": "OK",
-        "aligned_hours": len(aligned),
-        "dev_trades": dev_trades,
-        "holdout_trades": hold_trades,
-        "dev_wlx_net_bps": round(dev_wlx_bps, 2),
-        "holdout_wlx_net_bps": round(hold_wlx_bps, 2),
-        "holdout_nbx_net_bps": round(hold_nbx_bps, 2),
-        "dev_metrics": dev_m,
-        "holdout_metrics": hold_m,
-        "holdout_placebo_p": placebo_p,
-        "hourly_passes": hold_m["dsr"] >= 0.95 and hold_wlx_bps > 0 and (placebo_p is not None and placebo_p < 0.05),
+        "schema": "instant-hourly-diagnostic/2", "status": "OK", "qualification": "NOT_ESTABLISHED",
+        "aligned_hours": len(aligned), "active_coins": active,
+        "holdout_start": HOLDOUT_CUTOFF.isoformat(), "holdout_stop_exclusive": HOLDOUT_STOP.isoformat(),
+        "holdout_clock_complete": complete, "opening_holdout": opening_holdout,
+        "dev_trades": dev_trades, "holdout_trades": hold_trades,
+        "dev_wlx_net_bps": 10000 * (math.prod(1 + r for r in dev_returns) - 1),
+        "holdout_wlx_net_bps": 10000 * hold_net,
+        "holdout_nbx_net_bps": 10000 * (math.prod(1 + r for r in split_returns("nobitex", True)) - 1),
+        "net_bps_definition": "compounded portfolio equity return from opening mark before trades to final bar close; includes marked open inventory",
+        "dev_metrics": dev_m, "holdout_metrics": hold_m, "holdout_placebo_p": placebo_p,
+        "cost_assumptions": {"scope": "scenario, not verified account fees or executable depth",
+                             "per_side_cash_fee_rate": {v: str(r) for v, r in costs.items()}},
+        "terminal": terminal, "cashflow_ledger": ledger,
+        "hourly_passes": bool(complete and _finite_number(hold_m.get("dsr")) and hold_m["dsr"] >= 0.95
+                              and hold_net > 0 and _finite_number(placebo_p) and 0 <= placebo_p < 0.05),
     }
 
 
@@ -389,16 +547,21 @@ def eval_candidate_a_orderbook_adversarial(con: sqlite3.Connection, *, lookback_
         "filled_entries": total_filled_entries,
         "net_usdt_adversarial": round(float(total_net_usdt), 4),
         "markout_5m_coverage": round(mk_cov, 4),
-        "orderbook_passes": total_filled_entries >= 3 and total_net_usdt > 0,
+        "profitable_l1_replay_diagnostic": total_filled_entries >= 3 and total_net_usdt > 0,
+        "orderbook_passes": False,
+        "qualification": "NOT_ESTABLISHED",
+        "limitations": ["L1 exit prices do not establish executable depth for full liquidation",
+                        "independent overlapping order probes do not establish shared cash feasibility",
+                        "historical replay does not establish a fresh prospective cohort"],
     }
 
 
 def eval_candidate_b_sealed_holdout(con: sqlite3.Connection) -> dict:
-    """Instant 4-year multi-asset Convex L1 replay with 365-day sealed holdout & Purged CPCV/PBO."""
+    """Historical allocation diagnostic restricted to the frozen end date."""
     candles_by_sym: dict[str, dict[datetime, tuple[float, float, float, float]]] = {}
     for sym in CRYPTO_4YR:
         rows = _load_candles(con, sym, "1d", limit=3000)
-        candles_by_sym[sym] = {t: (o, h, lo, c) for t, o, h, lo, c in rows}
+        candles_by_sym[sym] = {t: (o, h, lo, c) for t, o, h, lo, c in rows if t < HOLDOUT_STOP}
     common = sorted(set.intersection(*(set(d.keys()) for d in candles_by_sym.values())))
     if len(common) < 200:
         return {"status": "INSUFFICIENT_DATA"}
@@ -451,10 +614,18 @@ def eval_candidate_b_sealed_holdout(con: sqlite3.Connection) -> dict:
 
     primary = returns_by_cfg["ra_1.5"]
     dev_rets = [r for d, r in zip(dates_eval, primary, strict=True) if d < HOLDOUT_CUTOFF]
-    hold_rets = [r for d, r in zip(dates_eval, primary, strict=True) if d >= HOLDOUT_CUTOFF]
+    hold_rets = [r for d, r in zip(dates_eval, primary, strict=True) if HOLDOUT_CUTOFF <= d < HOLDOUT_STOP]
     dev_m, hold_m, full_m = _metrics(dev_rets), _metrics(hold_rets), _metrics(primary)
     pbo_val = pbo_rank_logit(returns_by_cfg, n_groups=6, n_test_groups=2, embargo=5).get("pbo")
-    placebo = run_path_preserving_placebo(mkt_primary, pos_primary, replications=500)
+    hold_market = [r for d, r in zip(dates_eval, mkt_primary, strict=True) if HOLDOUT_CUTOFF <= d < HOLDOUT_STOP]
+    hold_positions = [p for d, p in zip(dates_eval, pos_primary, strict=True) if HOLDOUT_CUTOFF <= d < HOLDOUT_STOP]
+    placebo_p = (run_path_preserving_placebo(hold_market, hold_positions, replications=500).p_value
+                 if len(hold_market) >= 20 else None)
+    hold_times = [d for d in dates_eval if HOLDOUT_CUTOFF <= d < HOLDOUT_STOP]
+    expected_days = (HOLDOUT_STOP - HOLDOUT_CUTOFF).days
+    complete = (len(hold_times) == expected_days and hold_times[0] == HOLDOUT_CUTOFF
+                and hold_times[-1] == HOLDOUT_STOP - timedelta(days=1)
+                and all(b - a == timedelta(days=1) for a, b in zip(hold_times, hold_times[1:])))
     btc_closes = [candles_by_sym["BTCUSDT"][d][3] for d in common[:150]]
 
     def _stateful_ewmac(ps: list[float]) -> list[float]:
@@ -469,9 +640,17 @@ def eval_candidate_b_sealed_holdout(con: sqlite3.Connection) -> dict:
         "holdout_365d_metrics": hold_m,
         "full_metrics": full_m,
         "cpcv_pbo": round(float(pbo_val), 4) if pbo_val is not None else None,
-        "placebo_p": round(placebo.p_value, 4),
+        "placebo_p": round(placebo_p, 4) if placebo_p is not None else None,
         "causality_ok": causal_ok,
-        "passes_g2_instant": full_m["dsr"] >= 0.95 and hold_m["ann_sharpe"] > 0 and causal_ok and (pbo_val is not None and pbo_val < 0.50),
+        "holdout_start": HOLDOUT_CUTOFF.isoformat(),
+        "holdout_stop_exclusive": HOLDOUT_STOP.isoformat(),
+        "holdout_clock_complete": complete,
+        "qualification": "NOT_ESTABLISHED",
+        "pbo_scope": "exploratory grid comparison including the historical evaluation window",
+        "passes_g2_instant": bool(complete and _finite_number(hold_m.get("dsr")) and hold_m["dsr"] >= 0.95
+                                  and _finite_number(hold_m.get("ann_sharpe")) and hold_m["ann_sharpe"] > 0
+                                  and causal_ok is True and _finite_number(pbo_val) and 0 <= pbo_val < 0.50
+                                  and _finite_number(placebo_p) and 0 <= placebo_p < 0.05),
     }
 
 
@@ -484,56 +663,60 @@ def write_instant_report(
     *,
     g3: dict | None = None,
 ) -> None:
-    a_pass = bool(cand_a_h.get("hourly_passes") and cand_a_ob.get("orderbook_passes"))
-    b_pass = bool(cand_b.get("passes_g2_instant"))
-    g2_pass = a_pass or b_pass
-    g3_status = str(g3.get("status", "UNKNOWN")) if isinstance(g3, dict) and g3.get("status") in ("PASS", "FAIL") else "UNKNOWN"
-    g3_detail = (
-        str(g3.get("detail", "Typed G3 receipt verified"))
-        if g3_status in ("PASS", "FAIL") and isinstance(g3, dict)
-        else "No fresh typed G3 safety-suite receipt provided (never assumed PASS)"
-    )
+    a_pass = cand_a_h.get("hourly_passes") is True and cand_a_ob.get("orderbook_passes") is True
+    b_pass = cand_b.get("passes_g2_instant") is True
+    g3_status = "UNVERIFIED_RECEIPT" if isinstance(g3, dict) else "UNKNOWN"
     lines = [
-        "# Instant Zero-Wait Gate Verification Packet (Caveats Resolved)",
-        "",
-        f"**Evaluated (UTC):** `{datetime.now(UTC).isoformat()}` · **Mode:** Strictly Causal Next-Bar Open + Real Order-Book Adversarial Replay · **Executor:** `DISARMED` (`$0` funded budget).",
-        "",
-        "## Gate Summary",
-        "",
-        "| Gate | Instant Counterpart | Status | Key Evidence |",
-        "| --- | --- | --- | --- |",
-        f"| **G1-Instant** | Live `/api/health` + L2 depth5 + Nobitex recorder | **{'PASS' if g1['passed'] else 'FAIL'}** | `connected={g1['collector_connected']}`, `{g1['markets']}` mkts / `{g1['shards']}` shards, `lag={g1['lag_s']}s`, `depth5={g1['depth5_rows']}`, `nobitex={g1['nobitex_rows']}` |",
-        f"| **G2-Instant** | Causal next-bar holdout + real order-book `adversarial_lower_bound` + CPCV/PBO + Placebo + DSR | **{'PASS' if g2_pass else 'NOT_MET'}** | Cand. A hourly=`{cand_a_h.get('hourly_passes')}`, orderbook=`{cand_a_ob.get('orderbook_passes')}`; Cand. B=`{b_pass}` |",
-        f"| **G3-Instant** | Safety/authority boundaries & `DISARMED` invariant | **{g3_status}** | {g3_detail} |",
-        "| **G4** | Explicit owner sign-off | **OPEN** | Never auto-armed |",
-        "",
-        "## Candidate A — Dual Check (Causal Next-Bar Hourly + Tick-Level Order-Book Adversarial)",
-        "",
-        "### A1. 22-Month Causal Next-Bar Open Hourly Replay (Fees & Spread Deducted Inside Sharpe/DSR)",
-        "",
-        f"- **Aligned Hours:** `{cand_a_h.get('aligned_hours')}` · **Dev Trades:** `{cand_a_h.get('dev_trades')}` · **Holdout Trades:** `{cand_a_h.get('holdout_trades')}` · **Holdout Placebo p:** `{cand_a_h.get('holdout_placebo_p')}`",
-        f"- **Dev (`<= 2025-11-23`):** Wallex Net `{cand_a_h.get('dev_wlx_net_bps')} bps`, Ann. Sharpe `{cand_a_h.get('dev_metrics', {}).get('ann_sharpe')}`, DSR `{cand_a_h.get('dev_metrics', {}).get('dsr')}`",
-        f"- **Sealed Holdout (`>= 2025-11-24`):** Wallex Net `{cand_a_h.get('holdout_wlx_net_bps')} bps`, Nobitex `-30%` Net `{cand_a_h.get('holdout_nbx_net_bps')} bps`, Ann. Sharpe `{cand_a_h.get('holdout_metrics', {}).get('ann_sharpe')}`, DSR `{cand_a_h.get('holdout_metrics', {}).get('dsr')}`",
-        "",
-        "### A2. Real Order-Book + Trades Replay (`duplicate_print_mode='adversarial_lower_bound'`, `post_only=True`)",
-        "",
-        f"- **Lookback:** `{cand_a_ob.get('lookback_hours')}h` · **Signals:** `{cand_a_ob.get('signals')}` · **Filled Entries:** `{cand_a_ob.get('filled_entries')}` · **5m Markout Cov.:** `{cand_a_ob.get('markout_5m_coverage')}`",
-        f"- **Net Proceeds After Compulsory Unwind (USDT):** **`{cand_a_ob.get('net_usdt_adversarial')}`** · **Order-Book Pass:** **`{cand_a_ob.get('orderbook_passes')}`**",
-        "",
-        "## Candidate B — 4-Year Convex L1 Allocation (365-Day Sealed Holdout + Purged CPCV/PBO)",
-        "",
+        "# Exploratory checkpoint diagnostics", "",
+        "**Qualification: NOT_ESTABLISHED. Funded authority: none.**", "",
+        f"Evaluated UTC: `{datetime.now(UTC).isoformat()}`.",
+        "This packet describes replay and snapshot checks. It is not a ratified checkpoint decision, "
+        "a fresh holdout receipt, or evidence of installed executor state.", "",
+        f"Historical evaluation window: `{HOLDOUT_START}` through `{HOLDOUT_END}` inclusive. "
+        f"Registered trial count: `{REGISTERED_TRIALS}`. DSR is unavailable without the actual census's "
+        "empirical per-period Sharpe variance; no substitute variance is assumed.", "",
+        "## Diagnostic summary", "",
+        "| Diagnostic | Result | Interpretation |", "|---|---|---|",
+        f"| Feed snapshot | {'CHECKS_MET' if g1.get('passed') is True else 'NOT_MET'} | "
+        f"Connected={g1.get('collector_connected')}; markets={g1.get('markets')}; shards={g1.get('shards')}; "
+        f"lag={g1.get('lag_s')}s; fresh valid depth5 rows={g1.get('depth5_rows')}; "
+        f"fresh valid Nobitex rows={g1.get('nobitex_rows')} |",
+        f"| Candidate A | {'CHECKS_MET' if a_pass else 'NOT_MET'} | Hourly={cand_a_h.get('hourly_passes')}; "
+        f"book replay={cand_a_ob.get('orderbook_passes')}; scenario costs are explicit assumptions |",
+        f"| Candidate B | {'CHECKS_MET' if b_pass else 'NOT_MET'} | Requires complete fixed window, "
+        "holdout DSR, positive holdout Sharpe, placebo, causality and bounded PBO |",
+        f"| Safety-suite receipt | **{g3_status}** | A supplied status does not establish freshness, "
+        "source binding, or installed-host qualification |",
+        "| Owner checkpoint decision | OPEN | The dated decision and policy reconciliation remain separate |", "",
+        "## Candidate A — self-financing next-open scenario", "",
+        "Prior holdings earn the interval price change. Pending decisions then trade at the current open. "
+        "Cash and units pay each assumed fee once; daily equity returns compound. Portfolio net basis points "
+        "are distinct from a sum of unweighted trade returns.", "",
+        f"- Aligned hours: {cand_a_h.get('aligned_hours')}; complete fixed holdout clock: "
+        f"{cand_a_h.get('holdout_clock_complete')}.",
+        f"- Development closed trades: {cand_a_h.get('dev_trades')}; holdout closed trades: "
+        f"{cand_a_h.get('holdout_trades')}; holdout placebo p: {cand_a_h.get('holdout_placebo_p')}.",
+        f"- Wallex scenario holdout portfolio net: {cand_a_h.get('holdout_wlx_net_bps')} bps; "
+        f"Nobitex scenario: {cand_a_h.get('holdout_nbx_net_bps')} bps.",
+        f"- Cost assumptions: `{json.dumps(cand_a_h.get('cost_assumptions', {}), sort_keys=True)}`.",
+        f"- Opening holdout state: `{json.dumps(cand_a_h.get('opening_holdout'), sort_keys=True)}`.",
+        f"- Terminal cash, marked holdings and realized P&L: `{json.dumps(cand_a_h.get('terminal', {}), sort_keys=True)}`.",
+        "Open holdings remain explicit. Marked inventory is not assumed to be liquidated at executable depth.", "",
+        "## Candidate A — order-book diagnostic limitations", "",
+        f"L1 modeled net: {cand_a_ob.get('net_usdt_adversarial')} USDT; filled entries: "
+        f"{cand_a_ob.get('filled_entries')}; five-minute markout coverage: {cand_a_ob.get('markout_5m_coverage')}.",
+        "L1 prices and independent order probes do not prove full-quantity closeout or shared cash feasibility. "
+        "This path cannot pass qualification.", "",
+        "## Candidate B — fixed-window historical allocation replay", "",
     ]
-    if cand_b.get("status") == "OK":
-        dm, hm, fm = cand_b["dev_metrics"], cand_b["holdout_365d_metrics"], cand_b["full_metrics"]
-        lines += [
-            f"- **Causality:** `{cand_b['causality_ok']}` · **Purged CPCV PBO:** `{cand_b['cpcv_pbo']}` · **500-Run Placebo p:** `{cand_b['placebo_p']}`",
-            "",
-            "| Split | Days | Ann. Sharpe | DSR (`N=21`) | Return (%) | MaxDD (%) |",
-            "| --- | ---: | ---: | ---: | ---: | ---: |",
-            f"| Dev (`<= 2025-11-23`) | {dm['n']} | {dm['ann_sharpe']} | {dm['dsr']} | {dm['ret_pct']}% | {dm['max_dd_pct']}% |",
-            f"| **Sealed Holdout (`365d`)** | {hm['n']} | {hm['ann_sharpe']} | {hm['dsr']} | {hm['ret_pct']}% | {hm['max_dd_pct']}% |",
-            f"| Full (`4yr`) | {fm['n']} | {fm['ann_sharpe']} | {fm['dsr']} | {fm['ret_pct']}% | {fm['max_dd_pct']}% |",
-        ]
+    for label, metrics in (("Development", cand_b.get("dev_metrics", {})),
+                           ("Historical holdout", cand_b.get("holdout_365d_metrics", {})),
+                           ("Full descriptive window", cand_b.get("full_metrics", {}))):
+        lines.append(f"- {label}: `{json.dumps(metrics, sort_keys=True)}`.")
+    lines += [f"- Holdout clock complete: {cand_b.get('holdout_clock_complete')}; "
+              f"holdout placebo p: {cand_b.get('placebo_p')}; exploratory PBO: {cand_b.get('cpcv_pbo')}.",
+              "", "No fresh sealed evaluation, elapsed prospective result, account fee entitlement, "
+              "owner ratification, or installed execution state is inferred from this report."]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
