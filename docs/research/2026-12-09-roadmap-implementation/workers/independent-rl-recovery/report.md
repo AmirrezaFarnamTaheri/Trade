@@ -64,3 +64,19 @@ python -I docs/research/2026-12-09-roadmap-implementation/workers/independent-rl
 The script refuses to overwrite an existing output. Run its four adversarial controls explicitly with pytest; the directory is an evidence package outside the application's default test collection. The 85 application contracts remain in `gym-core/tests/test_rl_inventory.py`, `test_rl_challenger.py`, and `test_investigation_checkpoint.py`.
 
 Remaining requirements are full integrated final-head CI, remote artifact readback, permitted real action/outcome support, market calibration, protected prospective evidence, actual owner and data-rights facts, installed-host/operator qualification, and independent authorized approval. RL2/RL3 and funded operation remain blocked. A new research hypothesis must receive a new protocol and run identity; this review does not authorize consuming protected cohorts or overwriting the negative benchmark.
+
+## Append-only public-source and fresh-checkout readback amendment
+
+The historical worker commit IDs above identify the original investigation. Authenticated publication creates different remote commit objects with the same verified file trees; a fresh GitHub checkout need not contain the worker objects. For the frozen RL implementation, use published commit [`600e44e5a34b248a78ffed1f14f6c28c5426ecc1`](https://github.com/AmirrezaFarnamTaheri/Trade/commit/600e44e5a34b248a78ffed1f14f6c28c5426ecc1). All five entries in `../rl-challenger/implementation-freeze.json` were independently hashed from that public commit and match exactly. Worker commit `5356e0f8` remains original provenance; it is not a required Git lookup for reproduction.
+
+The named artifacts were retrieved afresh from public branch head `f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8` into a GitHub-only partial/shallow repository with no local object alternates. Its only cached commit objects were that public head and the explicitly fetched public frozen-source pin. The original worker commits `5356e0f8`, `0518d272` and `36b6940d` were absent. Both the standard-library RL/recovery replay and `verify_store.py` passed there, reproducing the retained results and the exact three-record/one-snapshot recovery head. No policy was retrained or original receipt rewritten.
+
+`public-source-readback.json` records the source-pin mapping, five frozen-file hashes, eight artifact readbacks, commands, public commit identities and remaining limits. This closes remote readback for those specific retained bytes at the observed public head. It does not retroactively change the earlier receipt's `remote_durability_verified: false`, prove indefinite availability, establish independent custody or grant authority.
+
+The replay and store verifier do not resolve Git commit IDs or execute historical command strings embedded in the saved database. Historical absolute paths are retained evidence, not portable commands to run. A new optional `recovery_drill.py` invocation obtains its current checkout's `HEAD`; it does not require the original worker commit. Use an ordinary Python interpreter with assertions enabled for the retained store verifier. For a shallow checkout, fetch the public frozen-source commit explicitly before inspecting its five files:
+
+```sh
+git fetch origin 600e44e5a34b248a78ffed1f14f6c28c5426ecc1
+```
+
+The retained-artifact replay itself needs only the checked-out evidence files and a fresh output path; it does not need that historical source fetch or application dependencies.

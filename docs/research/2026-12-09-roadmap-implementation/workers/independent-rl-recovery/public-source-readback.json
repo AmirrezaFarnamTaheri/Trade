@@ -1,0 +1,189 @@
+{
+  "schema": "public-source-recovery-amendment/1",
+  "as_of_user_date": "2026-12-09",
+  "recorded_at_utc": "2026-12-08T23:46:31.621945+00:00",
+  "status": "PASS_SCOPED_PUBLIC_READBACK",
+  "repository_url": "https://github.com/AmirrezaFarnamTaheri/Trade.git",
+  "observed_public_branch": "research/complete-investigation-2026-12-08",
+  "observed_public_head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+  "integration_worktree_baseline": "617b36b4e5a9aee535454c71acd99958286c7a1b",
+  "retrieval": {
+    "method": "Fresh GitHub-only partial/shallow repository: branch-head fetch plus explicit published source-pin fetch; sparse checkout of reviewed files",
+    "local_shared_objects_or_alternates": false,
+    "cached_commit_objects": [
+      "600e44e5a34b248a78ffed1f14f6c28c5426ecc1",
+      "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8"
+    ],
+    "historical_worker_objects_absent": [
+      "5356e0f83770d793ec99c13bcee4d74adca07eae",
+      "0518d27229ee12e24e040539c732cf48ce523a8b",
+      "36b6940d741bacb60d818e5fb806ef88dc4c8b7e"
+    ],
+    "prior_interrupted_clone": "No HEAD/pack objects existed when resumed; original incomplete directory preserved and completed with explicit public fetches"
+  },
+  "frozen_rl_source": {
+    "historical_worker_commit": "5356e0f83770d793ec99c13bcee4d74adca07eae",
+    "integration_local_commit": "0bae8915672cb0c879d1bd4af493da574371758e",
+    "public_commit": "600e44e5a34b248a78ffed1f14f6c28c5426ecc1",
+    "public_tree_sha": "197ea94b72359a9425c7121563a41a0932e0fbc9",
+    "all_five_declared_hashes_match": true,
+    "files": [
+      {
+        "path": "gym-core/src/gym/domain/rl_inventory.py",
+        "expected_sha256": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef",
+        "public_pin_observed_sha256": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef"
+      },
+      {
+        "path": "gym-core/src/gym/services/rl_challenger.py",
+        "expected_sha256": "c5cf1d319bddb1328b456a258aa76ade06f97d6af25f76ad20f1805421aab68e",
+        "public_pin_observed_sha256": "c5cf1d319bddb1328b456a258aa76ade06f97d6af25f76ad20f1805421aab68e"
+      },
+      {
+        "path": "gym-core/tests/test_rl_inventory.py",
+        "expected_sha256": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f",
+        "public_pin_observed_sha256": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f"
+      },
+      {
+        "path": "gym-core/tests/test_rl_challenger.py",
+        "expected_sha256": "2eb07fee821b23f0eb872c2b46d872c23e602ec0820ff1e89771db5bb0be52e1",
+        "public_pin_observed_sha256": "2eb07fee821b23f0eb872c2b46d872c23e602ec0820ff1e89771db5bb0be52e1"
+      },
+      {
+        "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/protocol.json",
+        "expected_sha256": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54",
+        "public_pin_observed_sha256": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54"
+      }
+    ]
+  },
+  "scripts": {
+    "review_evidence.py": "Standard-library artifact replay; no Git lookup, application import or fitting",
+    "verify_store.py": "Standard-library SQLite/JSON/hash verification; no Git lookup or execution of historical command strings",
+    "recovery_drill.py": "For a new optional drill, records current git rev-parse HEAD; no lookup of historical worker commits. New drill was not run during this readback."
+  },
+  "fresh_public_replay": {
+    "command": "python -I <workers>/independent-rl-recovery/review_evidence.py --output <new-output>",
+    "exit_code": 0,
+    "output_matches_retained_receipt": true,
+    "output_sha256": "a4586933a486bffc7a028519ee7d9c9688b2a9718694d984af9c80f35341a03d",
+    "rl": {
+      "status": "PASS",
+      "registered_fits": 9,
+      "observed_training_transitions": 3840,
+      "independent_generated_path_units": 640,
+      "replayed_policy_path_records": 8960,
+      "exact_true_model_values": {
+        "nominal": "2494996413/62500000",
+        "fee_shock": "-329654601/2500000",
+        "terminal_halt": "39373/6250",
+        "unseen_liquidity_state": "-255106/15625",
+        "protected_inventory": "-733266359/62500000"
+      },
+      "paired_comparisons_checked": 20,
+      "summaries_checked": 70,
+      "new_training_runs": 0,
+      "raw_result_sha256": "d5e39e806d5a600c29d293e71c158ad7018cb39e40c4620de4663ee976191449",
+      "funded_authority": false
+    },
+    "recovery": {
+      "status": "PASS",
+      "records": 3,
+      "snapshot_count": 1,
+      "head_sha256": "2f4a6b3c81d6f4849cd11801f1fc050750fa1fb2e48c210b57477341d8ac5695",
+      "command_outcomes": [
+        "STARTED",
+        "FAILED"
+      ],
+      "application_imported": false,
+      "original_receipt_keys": [
+        "export",
+        "final_head",
+        "head_after_interrupt",
+        "head_before_interrupt",
+        "idempotent_retry",
+        "independent_reconstruction",
+        "interrupted_process_exit",
+        "original_store_and_working_files_deleted",
+        "restored_artifact_sha256",
+        "scope",
+        "source_commit"
+      ],
+      "remote_durability_verified": false
+    }
+  },
+  "fresh_public_store_verification": {
+    "command": "python -I <workers>/recovery-evaluation/verify_store.py <workers>/recovery-evaluation/drill/export/investigation.sqlite3 2f4a6b3c81d6f4849cd11801f1fc050750fa1fb2e48c210b57477341d8ac5695",
+    "exit_code": 0,
+    "result": {
+      "verifier": "stdlib SQLite + canonical JSON/SHA-256; no application imports",
+      "records_verified": 3,
+      "artifact_snapshots_verified": 1,
+      "command_outcomes": [
+        "STARTED",
+        "FAILED"
+      ],
+      "head_sha256": "2f4a6b3c81d6f4849cd11801f1fc050750fa1fb2e48c210b57477341d8ac5695",
+      "result": "PASS_SCOPED",
+      "independent_human_review": false
+    }
+  },
+  "artifact_readbacks": [
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/registered-result.json.gz",
+      "bytes": 120153,
+      "public_head_sha256": "0361ac2b1281c7316d1b70be58ed82a3eefd6d3ac9a58eb441f86369e82bc7f1",
+      "matches_integration_worktree": true
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/registered-run-receipt.json",
+      "bytes": 508,
+      "public_head_sha256": "d62774983c3db4dd73886559e32f74315b5428c3fdd9f762dfcea6a464b80507",
+      "matches_integration_worktree": true
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/implementation-freeze.json",
+      "bytes": 1232,
+      "public_head_sha256": "4c59029d8bd69626685655dfc2d0e3ffff974a3b158905cd289b65527b9c925b",
+      "matches_integration_worktree": true
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/review_evidence.py",
+      "bytes": 15954,
+      "public_head_sha256": "a3e3d4400785c198301f6fc3042c305d8be1e5708a4d516645129d2465edddca",
+      "matches_integration_worktree": true
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/independent-rl-recovery/replay-result.json",
+      "bytes": 1424,
+      "public_head_sha256": "a4586933a486bffc7a028519ee7d9c9688b2a9718694d984af9c80f35341a03d",
+      "matches_integration_worktree": true
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/verify_store.py",
+      "bytes": 2562,
+      "public_head_sha256": "0155413ff4fa8afb6fc23462f578ff80b3fb783ed8c3805873ae4241d6610ab9",
+      "matches_integration_worktree": true
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/export/investigation.sqlite3",
+      "bytes": 32768,
+      "public_head_sha256": "a5f29407c6de3bd33fdfe04a41a6d8fd2032b4d283869f8e47cececd2be591f7",
+      "matches_integration_worktree": true
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/export/history.json",
+      "bytes": 8328,
+      "public_head_sha256": "d2792c975f29b98b7e7a8941c5e7e46c7c459fda7b3758324cd68d4f39c67e52",
+      "matches_integration_worktree": true
+    }
+  ],
+  "historical_receipts_modified": false,
+  "registered_training_runs_added": 0,
+  "retained_export_remote_readback_verified": true,
+  "independent_custody_established": false,
+  "financial_authority": false,
+  "limits": [
+    "This checks the named public commits and artifact bytes at observation time; future repository availability is not guaranteed.",
+    "Original worker SHA and absolute historical command fields remain provenance, not fresh-clone lookup or execution prerequisites.",
+    "No real market support, prospective efficacy, licensed data rights, installed host or independent authorized approval is established."
+  ]
+}
