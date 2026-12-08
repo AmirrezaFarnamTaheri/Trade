@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-12-08T23:08:59.184159+00:00",
+  "amends": "registered-run-receipt.json stored_result_readback_matches",
+  "cause": "Native Python result contains tuple state keys; JSON represents them as arrays/lists. Native tuple/list equality is false although serialized artifact bytes and values are preserved. No model or evaluation result changed.",
+  "compressed_digest_matches_receipt": true,
+  "uncompressed_digest_matches_receipt": true,
+  "canonical_json_roundtrip_is_byte_exact": true,
+  "reparsed_values_roundtrip_matches": true,
+  "registered_run_count": 1,
+  "training_or_evaluation_rerun": false
+}

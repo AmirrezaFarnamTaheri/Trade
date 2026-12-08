@@ -1,13 +1,13 @@
 {
   "initiative_id": "W09",
   "run_id": "W09-RL0-RL1-LIQUIDATION-01",
-  "sequence": 2,
+  "sequence": 3,
   "actor": "financial-contracts",
   "baseline_sha": "a6e47831f8f49fd8d7c189300b79e51d9fe086ea",
   "branch": "rnd/financial-contracts-2026-12-09",
-  "status": "CHECKPOINTED",
-  "last_completed_action": "Implemented pure integer financial environment, same-data Q/DP/MPC study and 43 passing oracle/guard/reproducibility tests. Source hashes frozen before registered run.",
-  "next_action": "Commit implementation, then execute registered default request once and save immutable results or failure receipt before any change.",
+  "status": "REVIEW_PENDING",
+  "last_completed_action": "One frozen registered run completed: 9 fits, 640 unique final paths, 8960 policy-path records; all raw data and negative/mixed results saved. Source tests 43 passed; readback tuple/list comparison amended with byte/hash/normalized-value checks.",
+  "next_action": "Independent reviewer verifies frozen financial and DP witnesses plus source/artifact identities; coordinator integrates readonly CLI and final-head tests. No tuning/rerun from final outcomes.",
   "external_gates": [
     "permitted real action/outcome dataset",
     "observed action support",
@@ -15,5 +15,18 @@
     "protected independent shadow",
     "financial authority"
   ],
-  "historical_artifacts_mutated": false
+  "historical_artifacts_mutated": false,
+  "timestamp_utc": "2026-12-08T23:10:33.739537+00:00",
+  "implementation_commit": "5356e0f83770d793ec99c13bcee4d74adca07eae",
+  "registered_run_count": 1,
+  "artifact_sha256": {
+    "implementation-freeze.json": "4c59029d8bd69626685655dfc2d0e3ffff974a3b158905cd289b65527b9c925b",
+    "protocol.json": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54",
+    "registered-run-receipt.json": "d62774983c3db4dd73886559e32f74315b5428c3fdd9f762dfcea6a464b80507",
+    "registered-request.json": "078c6ebfaf1f06f4199c9e0093f5db3ca3eb03d34f7854be75e91ad7e801bfa4",
+    "report.md": "bd9eef015b1650d5e83d6d6479ca8f927e99a217d0340da6023268cf5e75818d",
+    "registered-result.json.gz": "0361ac2b1281c7316d1b70be58ed82a3eefd6d3ac9a58eb441f86369e82bc7f1",
+    "registered-summary.json": "665cdacd77b8af729e403beecac44a73fc0962e69cc746c32e0728c2e97d1ce0",
+    "registered-readback-amendment.json": "74f3bc50d3e3e659a65eaa28e5451634dff6466846b9bd3ea3fe168ad33fec42"
+  }
 }

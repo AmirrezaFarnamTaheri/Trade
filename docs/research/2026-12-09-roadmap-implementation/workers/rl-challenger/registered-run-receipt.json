@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-08T23:08:38.945452+00:00",
+  "source_commit": "5356e0f83770d793ec99c13bcee4d74adca07eae",
+  "compressed_sha256": "0361ac2b1281c7316d1b70be58ed82a3eefd6d3ac9a58eb441f86369e82bc7f1",
+  "uncompressed_sha256": "d5e39e806d5a600c29d293e71c158ad7018cb39e40c4620de4663ee976191449",
+  "compressed_bytes": 120153,
+  "uncompressed_bytes": 3933384,
+  "registered_fits": 9,
+  "unique_evaluation_path_units": 640,
+  "episode_policy_records": 8960,
+  "stored_result_readback_matches": false
+}
