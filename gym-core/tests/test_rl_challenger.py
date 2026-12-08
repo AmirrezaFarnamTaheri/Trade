@@ -2,7 +2,8 @@
 
 import pytest
 
-from gym.services.rl_challenger import SCHEMA, evaluate_rl_study
+from gym.domain.rl_inventory import InventorySpec
+from gym.services.rl_challenger import SCHEMA, _rollout, evaluate_rl_study
 
 
 def request():
@@ -46,6 +47,22 @@ def test_unseen_support_and_terminal_risk_are_retained(study):
     assert all(row["cash_before_debt"] == 0 and row["terminal_marked_inventory"] == 190 for row in halted)
     protected = [row for row in study["episode_policy_records"] if row["case"] == "protected_inventory"]
     assert all(row["remaining_inventory"] >= 1 for row in protected)
+
+
+@pytest.mark.parametrize("cash", [0, 300])
+def test_terminal_debt_diagnostics_never_perform_a_repayment(cash, study):
+    spec = InventorySpec(horizon=1, initial_inventory=1, initial_cash_quanta=cash)
+    row = _rollout(spec, "nominal", "debt-basis", {"markets": [0, 0], "fill_digits": [0]},
+                   "WAIT", None, None, retain_trace=True)
+    assert row["cash_before_debt"] == row["trace"][-1]["next"][2] == cash
+    assert row["gross_debt"] == 251
+    assert row["cash_after_debt"] == max(0, cash - 251)
+    assert row["remaining_debt"] == max(0, 251 - cash)
+    assert row["debt_settlement_performed"] is False
+    assert study["debt_settlement_performed"] is False
+    assert row["terminal_debt_diagnostic_basis"] == study["terminal_debt_diagnostic_basis"] == (
+        "HYPOTHETICAL_FULL_CASH_REPAYMENT_WITHOUT_SETTLEMENT"
+    )
 
 
 def test_no_final_path_can_select_or_change_the_frozen_fits(study):

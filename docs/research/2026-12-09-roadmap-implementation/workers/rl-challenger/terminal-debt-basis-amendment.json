@@ -1,0 +1,29 @@
+{
+  "schema": "tradinggym-rl-report-amendment/1",
+  "as_of_user_date": "2026-12-09",
+  "timestamp_utc": "2026-12-08T23:13:36.200817+00:00",
+  "trigger": "Independent reviewer identified ambiguity in terminal debt diagnostic field names",
+  "reviewer": "windows_ownership",
+  "original_registered_source_commit": "5356e0f83770d793ec99c13bcee4d74adca07eae",
+  "original_registered_run_count": 1,
+  "original_artifact_hashes_unchanged": {
+    "compressed_sha256": "0361ac2b1281c7316d1b70be58ed82a3eefd6d3ac9a58eb441f86369e82bc7f1",
+    "raw_sha256": "d5e39e806d5a600c29d293e71c158ad7018cb39e40c4620de4663ee976191449"
+  },
+  "debt_settlement_performed": false,
+  "terminal_debt_diagnostic_basis": "HYPOTHETICAL_FULL_CASH_REPAYMENT_WITHOUT_SETTLEMENT",
+  "field_meanings": {
+    "cash_before_debt": "Actual modeled terminal cash; no repayment has been posted",
+    "gross_debt": "Full initial debt plus accrued interest; no repayment has been posted",
+    "cash_after_debt": "Hypothetical cash left if all possible cash repaid gross debt; max(0,cash_before_debt-gross_debt)",
+    "remaining_debt": "Hypothetical shortfall after applying available cash; max(0,gross_debt-cash_before_debt)"
+  },
+  "changes": "Additive basis labels at study and episode levels and explicit limitations; existing arithmetic and learned policies unchanged",
+  "registered_experiment_rerun": false,
+  "validation": {
+    "rl_tests_passed": 45,
+    "ruff": "PASS",
+    "complexity_ratchet": "PASS",
+    "targeted_cases": "Zero cash and excess cash retain actual cash/gross debt while reporting hypothetical post-repayment diagnostics"
+  }
+}

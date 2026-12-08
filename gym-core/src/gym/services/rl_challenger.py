@@ -216,6 +216,8 @@ def _rollout(spec, case, path_id, path, name, seed, policy, *, retain_trace):
     initial_wealth = spec.initial_cash_quanta + spec.initial_inventory * PRICES[path["markets"][0]] - spec.initial_debt_quanta
     row = {"case": case, "path_id": path_id, "policy": name, "training_seed": seed,
            "utility": marked_value(spec, state) - initial_wealth,
+           "debt_settlement_performed": False,
+           "terminal_debt_diagnostic_basis": "HYPOTHETICAL_FULL_CASH_REPAYMENT_WITHOUT_SETTLEMENT",
            "cash_before_debt": state.cash_quanta, "cash_after_debt": max(0, state.cash_quanta - debt),
            "gross_debt": debt, "remaining_debt": max(0, debt - state.cash_quanta),
            "remaining_inventory": state.inventory, "terminal_marked_inventory": state.inventory * PRICES[state.market],
@@ -323,6 +325,8 @@ def evaluate_rl_study(request):
             "implementation_sha256": source_hashes,
             "request_sha256": _digest(config), "evidence_kind": "SYNTHETIC_MECHANISM_ONLY",
             "status": "RESEARCH_ONLY_NO_PROMOTION", "funded_authority": False,
+            "debt_settlement_performed": False,
+            "terminal_debt_diagnostic_basis": "HYPOTHETICAL_FULL_CASH_REPAYMENT_WITHOUT_SETTLEMENT",
             "registered_default_profile": config == DEFAULT_REQUEST and spec == InventorySpec(),
             "policy_freeze_before_final_paths_sha256": policy_freeze, "training_runs": artifacts,
             "trial_census": freeze, "evaluation_paths": paths, "episode_policy_records": rows,
@@ -333,5 +337,6 @@ def evaluate_rl_study(request):
                             "DP/MPC uses structural pooling of observed market-action outcomes unavailable to a naive tabular Q state representation.",
                             "Fees/impact are exact modeled cash costs; inventory and shortfall penalties are noncash objective choices.",
                             "Terminal marks are not liquidation proceeds; inventory, interest and unpaid debt survive horizon end.",
+                            "cash_after_debt and remaining_debt describe hypothetical full-cash repayment; cash_before_debt and gross_debt remain the actual modeled balances, with no settlement transition.",
                             "Unknown model support uses abstention and a constant-mark fallback approximation, not an identified return.",
                             "Real offline support, calibrated queue/impact/financing data, protected shadow and independent promotion remain BLOCKED."]}

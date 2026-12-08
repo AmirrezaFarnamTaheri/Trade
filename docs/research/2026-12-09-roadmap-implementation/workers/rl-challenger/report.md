@@ -78,3 +78,11 @@ Returns are JSON-serializable. They include request/source identities, source da
 ## Recoverable handoff
 
 Read `checkpoint.json`, this report, `protocol.json`, `implementation-freeze.json`, and the two persistence receipts before resuming. Verify both compressed and decompressed hashes and the exact code/request identity. Review the deterministic financial/DP witnesses, then integrate the callable into the read-only CLI and run final-head gates. Do not silently repeat or select away this run, retune from final paths, or call the workstream financially qualified.
+
+## Append-only reviewer clarification: terminal debt diagnostics (2026-12-09)
+
+Independent review identified an ambiguity in two report fields. `cash_after_debt` and `remaining_debt` are **hypothetical** diagnostics: they show cash surplus and debt shortfall if available cash were applied to the gross obligation. The environment has no repayment transition. `cash_before_debt` and `gross_debt` are the actual modeled balances, and all gross debt remains outstanding at the horizon. Neither terminal inventory marks nor the hypothetical diagnostics discharge a claim.
+
+The current callable adds `debt_settlement_performed: false` and `terminal_debt_diagnostic_basis: HYPOTHETICAL_FULL_CASH_REPAYMENT_WITHOUT_SETTLEMENT` at study and episode level, with the explicit basis in limitations. All existing arithmetic, policies and outcome comparisons are unchanged. The original registered result, request, summary, protocol and receipts remain byte-identical; `terminal-debt-basis-amendment.json` records their interpretation and rechecked result hashes. There was no registered-study rerun or retuning.
+
+A focused independent assertion now checks both zero-cash and surplus-cash paths: actual cash is never deducted and gross debt is never reduced. The combined RL tests now pass **45/45**, with Ruff and the complexity ratchet passing. These are non-default QA witnesses, not additional registered fits.
