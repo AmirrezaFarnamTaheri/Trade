@@ -1,6 +1,6 @@
 {
   "schema": "external-reuse-review/1",
-  "observed_date_utc": "2026-12-09",
+  "observed_date_utc": "2026-12-08",
   "scope": "Fifteen named workbook candidates; exact source snapshots rather than unbounded adoption",
   "candidate_count": 15,
   "candidates": [
@@ -61,7 +61,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "DEFER"
     },
     {
       "candidate_key": "nautechsystems/nautilus_trader",
@@ -120,7 +121,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "INVESTIGATE"
     },
     {
       "candidate_key": "hummingbot/hummingbot",
@@ -179,7 +181,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "ADAPT"
     },
     {
       "candidate_key": "freqtrade/freqtrade",
@@ -238,7 +241,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "DEFER"
     },
     {
       "candidate_key": "lballabio/QuantLib",
@@ -297,7 +301,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "INVESTIGATE"
     },
     {
       "candidate_key": "cvxgrp/cvxportfolio",
@@ -356,7 +361,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "INVESTIGATE"
     },
     {
       "candidate_key": "dcajasn/Riskfolio-Lib",
@@ -415,7 +421,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "DEFER"
     },
     {
       "candidate_key": "skfolio/skfolio",
@@ -465,7 +472,7 @@
         "url": "https://github.com/skfolio/skfolio/blob/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409/README.rst",
         "download_url": "https://raw.githubusercontent.com/skfolio/skfolio/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409/README.rst"
       },
-      "research_maturity": "M1_SOURCE_REVIEW; LOCAL_BENEFIT_UNESTABLISHED",
+      "research_maturity": "M2_BOUNDED_SYNTHETIC_PROBE_EXECUTED; PREREGISTERED_CONFORMANCE_FAILED; UTILITY_UNESTABLISHED",
       "source_and_data_rights": "SOFTWARE_LICENSE_REVIEW_ONLY; DATA_ENTITLEMENTS_UNKNOWN",
       "operational_installation": "NOT_INSTALLED_BY_THIS_WORK",
       "unverified": [
@@ -474,7 +481,11 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "ADAPT",
+      "runtime_adoption": "REJECT_CURRENT_CONFIGURATION_AS_DIRECT_NATIVE_REPLACEMENT",
+      "evidence_artifact": "conformance-result-complete.json",
+      "observed_limit": "The installed 1.15.5 configuration exceeded the frozen 1e-5 weight tolerance; native cash/infeasibility semantics also differ. No solver or tolerance retuning occurred."
     },
     {
       "candidate_key": "microsoft/qlib",
@@ -533,7 +544,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "INVESTIGATE"
     },
     {
       "candidate_key": "OpenBB-finance/OpenBB",
@@ -593,7 +605,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "INVESTIGATE"
     },
     {
       "candidate_key": "Farama-Foundation/Gymnasium",
@@ -652,7 +665,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "ADAPT"
     },
     {
       "candidate_key": "DLR-RM/stable-baselines3",
@@ -711,7 +725,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "DEFER"
     },
     {
       "candidate_key": "pytorch/rl",
@@ -770,7 +785,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "DEFER"
     },
     {
       "candidate_key": "AI4Finance-Foundation/FinRL",
@@ -785,7 +801,7 @@
         "repo": "AI4Finance-Foundation/FinRL",
         "url": "https://github.com/AI4Finance-Foundation/FinRL",
         "default_branch": "master",
-        "description": "FinRL®:  Financial Reinforcement Learning. 🔥",
+        "description": "FinRL\u00ae:  Financial Reinforcement Learning. \ud83d\udd25",
         "steward": "AI4Finance-Foundation",
         "archived": false,
         "disabled": false,
@@ -829,7 +845,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "DEFER"
     },
     {
       "candidate_key": "google/or-tools",
@@ -888,7 +905,8 @@
         "true maintenance burden and future stewardship",
         "empirical task utility",
         "provider and dataset entitlements"
-      ]
+      ],
+      "action_class": "INVESTIGATE"
     }
   ],
   "important_changes": [
@@ -912,5 +930,6 @@
     "Repository steward names identify the observed GitHub namespace, not verified support commitments.",
     "Open-source software license terms do not grant rights to connected datasets, service accounts or trading operations.",
     "No broad framework installation or runtime adoption occurred."
-  ]
+  ],
+  "observation_date_note": "User-facing investigation date is 2026-12-09 Asia/Tehran; primary retrieval occurred on 2026-12-08 UTC. Exact per-request timestamps were not retained."
 }

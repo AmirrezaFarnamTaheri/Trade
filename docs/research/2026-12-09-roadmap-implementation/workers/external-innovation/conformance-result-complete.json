@@ -1,0 +1,603 @@
+{
+  "schema": "external-portfolio-conformance/1",
+  "protocol_id": "W10-two-asset-conformance-2026-12-09-v1",
+  "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+  "input_digest": "b5ca39882bc27b479f301aefcec6dac1e92c910bc4296580875410d2094ae105",
+  "recorded_at_utc": "2026-12-08T23:09:03.996990+00:00",
+  "versions": {
+    "cvxpy": "1.9.4",
+    "skfolio": "1.15.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "clarabel": "0.11.1"
+  },
+  "installed_source_sha256": {
+    "problem.py": "8b5b14bd5e0dd4598e77bc4a7a2497449cd640716636a7a7bc3f8fa8a9062c0f",
+    "_mean_risk.py": "71f04b8cfffbd8b9f8c2fecab92a900a9a9fd9fdf136c901b634c59da7be065c",
+    "_risk_budgeting.py": "d35aae50fa7377070a3e317c15120b9c149bd2309ace727755d8a683e78bac10"
+  },
+  "platform": {
+    "python": "3.11.18",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "positive_conformance_pass": false,
+  "all_preregistered_checks_pass": false,
+  "acceptance_checks": {
+    "fold_1_weights": false,
+    "fold_1_constraints": true,
+    "fold_1_roundtrip": true,
+    "fold_1_causal_slice": true,
+    "fold_1_cost_conversion": true,
+    "fold_1_cost_negative_control": true,
+    "fold_2_weights": false,
+    "fold_2_constraints": true,
+    "fold_2_roundtrip": true,
+    "fold_2_causal_slice": true,
+    "fold_2_cost_conversion": true,
+    "fold_2_cost_negative_control": true,
+    "infeasible_external_budget": true,
+    "different_native_cash_semantics_observed": true,
+    "nonfinite_inputs_refused": true,
+    "zero_variance_refusals_observed": true,
+    "malformed_candidates_refused": true
+  },
+  "failed_checks": [
+    "fold_1_weights",
+    "fold_2_weights"
+  ],
+  "folds": [
+    {
+      "fold": {
+        "train": [
+          0,
+          20
+        ],
+        "evaluation": [
+          20,
+          28
+        ]
+      },
+      "training_digest": "92632682deac6d4aaa45c17cacc175d838ebb3d291de96a3f5083978ce74dc09",
+      "covariance_ddof1": [
+        [
+          0.00010526315789473686,
+          -6.619339579385184e-23
+        ],
+        [
+          -6.619339579385184e-23,
+          0.00042105263157894745
+        ]
+      ],
+      "native_status": "READY",
+      "cvxpy_status": "optimal",
+      "weights": {
+        "cvxpy_minimum_variance": [
+          0.7999999028386137,
+          0.20000009716138653
+        ],
+        "skfolio_minimum_variance": [
+          0.8000105161428019,
+          0.19998948385719792
+        ],
+        "skfolio_risk_parity": [
+          0.6666731475537322,
+          0.3333268524462677
+        ],
+        "native_risk_parity": [
+          0.666666666666,
+          0.333333333333
+        ],
+        "native_equal_baseline": [
+          0.5,
+          0.5
+        ]
+      },
+      "analytic_reference": {
+        "minimum_variance": [
+          "4/5",
+          "1/5"
+        ],
+        "risk_parity": [
+          "2/3",
+          "1/3"
+        ]
+      },
+      "maximum_weight_errors": {
+        "cvxpy_minimum_variance": 9.71613865197174e-08,
+        "skfolio_minimum_variance": 1.0516142802091677e-05,
+        "skfolio_risk_parity": 6.480887065618557e-06,
+        "native_risk_parity": 6.66577903984944e-13
+      },
+      "all_weight_errors_within_1e_5": false,
+      "constraint_residuals": {
+        "cvxpy_minimum_variance": {
+          "sum_minus_one": 2.220446049250313e-16,
+          "minimum": 0.20000009716138653,
+          "maximum": 0.7999999028386137
+        },
+        "skfolio_minimum_variance": {
+          "sum_minus_one": -1.1102230246251565e-16,
+          "minimum": 0.19998948385719792,
+          "maximum": 0.8000105161428019
+        },
+        "skfolio_risk_parity": {
+          "sum_minus_one": -1.1102230246251565e-16,
+          "minimum": 0.3333268524462677,
+          "maximum": 0.6666731475537322
+        },
+        "native_risk_parity": {
+          "sum_minus_one": -9.99866855977416e-13,
+          "minimum": 0.333333333333,
+          "maximum": 0.666666666666
+        },
+        "native_equal_baseline": {
+          "sum_minus_one": 0.0,
+          "minimum": 0.5,
+          "maximum": 0.5
+        }
+      },
+      "future_slice_mutation_weight_error": 0.0,
+      "causal_slice_check_pass": true,
+      "roundtrip": {
+        "cvxpy_minimum_variance": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.79999990283861366",
+              "0.20000009716138653"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "a75787e06080ae3de85ae415509b84dbb6cc6f0aa470348d018d1e48a43d5c76",
+          "max_weight_error": 0.0
+        },
+        "skfolio_minimum_variance": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.80001051614280194",
+              "0.19998948385719792"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "769d27de805a6b58f7041c9bb993d2a528fe13140c9205ba87a5c130570ce5e4",
+          "max_weight_error": 0.0
+        },
+        "skfolio_risk_parity": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.66667314755373219",
+              "0.33332685244626770"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "0572a6512476b99f23239b9377d1606ea1959677199fa55c92289913fc8eb354",
+          "max_weight_error": 0.0
+        },
+        "native_risk_parity": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.66666666666600005",
+              "0.33333333333300003"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "d0d78b1c4f10a6de746b3aae0aa6e4e11a377df5453eff2920f8072f6c9e527f",
+          "max_weight_error": 0.0
+        },
+        "native_equal_baseline": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.50000000000000000",
+              "0.50000000000000000"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "03b21ce4aaec5e92d5c7632c3893aec50220a5d9d39836888ee702cc97ed38bb",
+          "max_weight_error": 0.0
+        }
+      },
+      "cost_convention": {
+        "evaluation_bars": 8,
+        "one_off_rate": 0.001,
+        "converted_per_bar_rate": 0.000125,
+        "intended_arithmetic_cost": 0.0009999999999999998,
+        "observed_arithmetic_cost": 0.0010000000000000009,
+        "unconverted_negative_control_cost": 0.007999999999999997,
+        "unconverted_multiple": 7.999999999999998,
+        "conversion_pass": true,
+        "negative_control_detected": true,
+        "scope": "linear per-period return diagnostic; not self-financing ledger P&L or realized venue fees"
+      },
+      "measurements": {
+        "cvxpy_minimum": {
+          "elapsed_seconds": 0.01789551100000608,
+          "python_allocation_peak_bytes": 639698,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        },
+        "skfolio_minimum": {
+          "elapsed_seconds": 0.02739472999996906,
+          "python_allocation_peak_bytes": 325445,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        },
+        "skfolio_parity": {
+          "elapsed_seconds": 0.02292255399993337,
+          "python_allocation_peak_bytes": 255372,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        },
+        "native_parity": {
+          "elapsed_seconds": 0.0009979070000554202,
+          "python_allocation_peak_bytes": 13256,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        }
+      }
+    },
+    {
+      "fold": {
+        "train": [
+          0,
+          28
+        ],
+        "evaluation": [
+          28,
+          36
+        ]
+      },
+      "training_digest": "e48168ba2080a3a146d3d30f07dff99c725f97d9e96ed3f0590c79aff9bbe19f",
+      "covariance_ddof1": [
+        [
+          0.00010370370370370366,
+          -4.6580537780858703e-23
+        ],
+        [
+          -4.6580537780858703e-23,
+          0.00041481481481481464
+        ]
+      ],
+      "native_status": "READY",
+      "cvxpy_status": "optimal",
+      "weights": {
+        "cvxpy_minimum_variance": [
+          0.7999999023343479,
+          0.20000009766565197
+        ],
+        "skfolio_minimum_variance": [
+          0.8000103967007964,
+          0.1999896032992035
+        ],
+        "skfolio_risk_parity": [
+          0.6666362772505557,
+          0.3333637227494442
+        ],
+        "native_risk_parity": [
+          0.666666666666,
+          0.333333333333
+        ],
+        "native_equal_baseline": [
+          0.5,
+          0.5
+        ]
+      },
+      "analytic_reference": {
+        "minimum_variance": [
+          "4/5",
+          "1/5"
+        ],
+        "risk_parity": [
+          "2/3",
+          "1/3"
+        ]
+      },
+      "maximum_weight_errors": {
+        "cvxpy_minimum_variance": 9.766565212121492e-08,
+        "skfolio_minimum_variance": 1.0396700796500014e-05,
+        "skfolio_risk_parity": 3.0389416110887524e-05,
+        "native_risk_parity": 6.66577903984944e-13
+      },
+      "all_weight_errors_within_1e_5": false,
+      "constraint_residuals": {
+        "cvxpy_minimum_variance": {
+          "sum_minus_one": -1.1102230246251565e-16,
+          "minimum": 0.20000009766565197,
+          "maximum": 0.7999999023343479
+        },
+        "skfolio_minimum_variance": {
+          "sum_minus_one": 0.0,
+          "minimum": 0.1999896032992035,
+          "maximum": 0.8000103967007964
+        },
+        "skfolio_risk_parity": {
+          "sum_minus_one": 0.0,
+          "minimum": 0.3333637227494442,
+          "maximum": 0.6666362772505557
+        },
+        "native_risk_parity": {
+          "sum_minus_one": -9.99866855977416e-13,
+          "minimum": 0.333333333333,
+          "maximum": 0.666666666666
+        },
+        "native_equal_baseline": {
+          "sum_minus_one": 0.0,
+          "minimum": 0.5,
+          "maximum": 0.5
+        }
+      },
+      "future_slice_mutation_weight_error": 0.0,
+      "causal_slice_check_pass": true,
+      "roundtrip": {
+        "cvxpy_minimum_variance": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.79999990233434792",
+              "0.20000009766565197"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "f1e64b9378015f514aea677557246e2b1fb440dd8a7b9e119dc16c69b086f430",
+          "max_weight_error": 0.0
+        },
+        "skfolio_minimum_variance": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.80001039670079643",
+              "0.19998960329920351"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "4e01fee17d77cffc3ffa5005c1c6a34f5ed0b536b23334de4e4dd27dae644fa0",
+          "max_weight_error": 0.0
+        },
+        "skfolio_risk_parity": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.66663627725055574",
+              "0.33336372274944420"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "b684409a3c2cc71de6dbc04e89b21758189bfed473efe6418a139ccdfb3b3e1b",
+          "max_weight_error": 0.0
+        },
+        "native_risk_parity": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.66666666666600005",
+              "0.33333333333300003"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "d0d78b1c4f10a6de746b3aae0aa6e4e11a377df5453eff2920f8072f6c9e527f",
+          "max_weight_error": 0.0
+        },
+        "native_equal_baseline": {
+          "record": {
+            "schema": "external-weights/1",
+            "assets": [
+              "AUSD",
+              "BUSD"
+            ],
+            "weights": [
+              "0.50000000000000000",
+              "0.50000000000000000"
+            ],
+            "protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+            "authority": "NONE"
+          },
+          "sha256": "03b21ce4aaec5e92d5c7632c3893aec50220a5d9d39836888ee702cc97ed38bb",
+          "max_weight_error": 0.0
+        }
+      },
+      "cost_convention": {
+        "evaluation_bars": 8,
+        "one_off_rate": 0.001,
+        "converted_per_bar_rate": 0.000125,
+        "intended_arithmetic_cost": 0.001,
+        "observed_arithmetic_cost": 0.0010000000000000009,
+        "unconverted_negative_control_cost": 0.007999999999999997,
+        "unconverted_multiple": 7.9999999999999964,
+        "conversion_pass": true,
+        "negative_control_detected": true,
+        "scope": "linear per-period return diagnostic; not self-financing ledger P&L or realized venue fees"
+      },
+      "measurements": {
+        "cvxpy_minimum": {
+          "elapsed_seconds": 0.0082209720001174,
+          "python_allocation_peak_bytes": 80574,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        },
+        "skfolio_minimum": {
+          "elapsed_seconds": 0.020406653999998525,
+          "python_allocation_peak_bytes": 190447,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        },
+        "skfolio_parity": {
+          "elapsed_seconds": 0.023823036000067077,
+          "python_allocation_peak_bytes": 241047,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        },
+        "native_parity": {
+          "elapsed_seconds": 0.0007296070000393229,
+          "python_allocation_peak_bytes": 16248,
+          "scope": "single call after imports; Python allocations only, excludes native solver memory"
+        }
+      }
+    }
+  ],
+  "negative_controls": {
+    "infeasible_full_investment": {
+      "cvxpy": {
+        "kind": "RETURNED",
+        "value": {
+          "status": "infeasible",
+          "weights": null
+        },
+        "warnings": []
+      },
+      "skfolio": {
+        "kind": "REJECTED",
+        "error_type": "ConvexOptimizationError",
+        "message": "Solver 'CLARABEL' reports that the optimization problem is infeasible: no solution satisfies all constraints. Review the constraints and input data",
+        "warnings": []
+      },
+      "native_cash_retention": {
+        "status": "READY",
+        "weights": {
+          "AUSD": "0.400000000000",
+          "BUSD": "0.400000000000"
+        },
+        "risk_contribution_error": null
+      },
+      "interpretation": "Different feasible sets: native retains cash; external full-investment constraint is infeasible. Direct replacement is not equivalent."
+    },
+    "nonfinite_input": {
+      "skfolio": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "Input X contains NaN.\nEmpiricalMu does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimator",
+        "warnings": []
+      },
+      "native": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "allocation requires positive finite closed prices",
+        "warnings": []
+      }
+    },
+    "zero_variance": {
+      "skfolio": {
+        "kind": "REJECTED",
+        "error_type": "NonPositiveVarianceError",
+        "message": "The following assets indices have a non positive variance: [np.int64(0), np.int64(1)]",
+        "warnings": []
+      },
+      "native": {
+        "kind": "RETURNED",
+        "value": {
+          "status": "ZERO_VARIANCE",
+          "weights": {
+            "AUSD": "0",
+            "BUSD": "0"
+          },
+          "risk_contribution_error": null
+        },
+        "warnings": []
+      },
+      "interpretation": "A mathematical solution does not establish a qualified allocation when observed variance is degenerate."
+    },
+    "serialized_candidates": {
+      "nonfinite_string": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "claim values must be bounded finite decimal strings",
+        "warnings": []
+      },
+      "nonfinite_number": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "external candidate numbers must be finite",
+        "warnings": []
+      },
+      "numeric_float": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "claim values must be bounded finite decimal strings",
+        "warnings": []
+      },
+      "duplicate_key": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "duplicate external candidate field",
+        "warnings": []
+      },
+      "authority_escalation": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "unsupported external candidate scope",
+        "warnings": []
+      },
+      "wrong_protocol": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "external candidate is not bound to the frozen protocol",
+        "warnings": []
+      },
+      "excess_budget": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "candidate violates bounded numerical budget",
+        "warnings": []
+      },
+      "insufficient_budget": {
+        "kind": "REJECTED",
+        "error_type": "ValueError",
+        "message": "candidate violates bounded numerical budget",
+        "warnings": []
+      }
+    }
+  },
+  "decision": "RETAIN_AS_VERIFICATION_ONLY; DO_NOT_REPLACE_NATIVE_FINANCIAL_POLICY",
+  "funded_authority": false,
+  "empirical_task_utility": "NOT_ESTABLISHED",
+  "limits": [
+    "Repeated synthetic patterns and overlapping training windows are not independent samples",
+    "No inference of predictive benefit, market fill realism, capacity or funded safety",
+    "Timing is descriptive, not a comparative benchmark",
+    "JSON interchange validates numbers but does not confer financial authority",
+    "External budget/cash and degenerate-data semantics differ from the native policy.",
+    "Observed timing and Python allocation peaks are not throughput or total-memory benchmarks."
+  ]
+}

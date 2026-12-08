@@ -1,13 +1,67 @@
 {
   "initiative_id": "W10",
   "run_id": "external-innovation-2026-12-09",
-  "sequence": 1,
+  "sequence": 5,
   "actor": "windows_ownership/external_innovation",
   "baseline_sha": "1b15cf9b835573945d4c566190bae26c30c2df3b",
   "branch": "rnd/evidence-vertical-2026-12-09",
-  "status": "IN_PROGRESS",
-  "last_completed": "Received scoped external reuse mandate; no framework adoption or experiment run yet.",
-  "next_action": "Pin official source/license identity for the fifteen candidates; freeze a bounded two-asset portfolio conformance protocol before running installed cvxpy/skfolio comparators.",
-  "acceptance": ["Fresh primary-source identity and license evidence or explicit unknown for all fifteen candidates", "Version and rights limits explicit", "Analytic and external conformance compared under fixed units, costs and constraints", "Negative controls retained", "No broad dependency installation or financial-writer replacement"],
-  "limits": ["Public software licensing does not establish dataset or service entitlements", "Synthetic conformance is not prospective portfolio efficacy", "Timing and memory from one environment are descriptive only"]
+  "status": "SCOPED_REVIEW_COMPLETE_CONFORMANCE_FAILED_ADOPTION_BLOCKED",
+  "last_completed": "All 15 source identities reviewed. Frozen external conformance executed and retained failure:15of17 gates pass,2weight gates fail. Finite interchange/authority/overwrite/version boundaries tested.21tests pass,0skipped;Ruffpass. Report and artifact manifest written.",
+  "next_action": "Root integrate this scoped increment; retain current runtime policy. Any further solver/configuration study requires a newly committed protocol, preserved original failures and a concrete unmet research need.",
+  "acceptance": [
+    "Fresh primary-source identity and license evidence or explicit unknown for all fifteen candidates",
+    "Version and rights limits explicit",
+    "Analytic and external conformance compared under fixed units, costs and constraints",
+    "Negative controls retained",
+    "No broad dependency installation or financial-writer replacement"
+  ],
+  "limits": [
+    "Public software licensing does not establish dataset or service entitlements",
+    "Synthetic conformance is not prospective portfolio efficacy",
+    "Timing and memory from one environment are descriptive only"
+  ],
+  "recorded_at_utc": "2026-12-08T23:11:17.808068+00:00",
+  "frozen_protocol_sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+  "attempts": [
+    {
+      "attempt": 0,
+      "exit_code": 1,
+      "result_artifact": null,
+      "stderr": "NOT_RECOVERED_FROM_TOOL_OUTPUT",
+      "cause": "UNKNOWN; incorrect strict_json_loads import found and changed to existing strict_loads"
+    },
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "result_artifact": "conformance-result-initial.json",
+      "result_sha256": "798534d2a0351cbd341490869e2b9b1b90899f6f05a753afc26f9700178ddd3a",
+      "stdout_stderr": "conformance-attempt-01.log",
+      "outcome": "EXPERIMENT_COMPLETED_CONFORMANCE_FAILED"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "result_artifact": "conformance-result-complete.json",
+      "result_sha256": "094047ab27a4202448e4932684ea200c0fa5feac359756ff2aa1bec5c77b2658",
+      "stdout_stderr": "conformance-attempt-02.log",
+      "outcome": "EXPERIMENT_COMPLETED_CONFORMANCE_FAILED",
+      "change_from_prior": "Added serialization negative controls, budget-bound decoding, and explicit gate aggregation; fitting protocol unchanged."
+    }
+  ],
+  "validation": {
+    "command": "PYTHONPATH=$PWD/src python -m pytest -q tests/test_external_conformance.py --basetemp=/workspace/scratch/a3b28978b659/pytest-external-innovation",
+    "passed": 21,
+    "skipped": 0,
+    "seconds": 1.47,
+    "ruff": "PASS"
+  },
+  "manifest_sha256": "ce5c4ec1e555c59ffd1c0ac688553cb645fe8e2448d92be1d7d3ea2cc5ffccea",
+  "unresolved": [
+    "Observed skfolio weight tolerance failure; cause not diagnosed",
+    "External equality budget differs from native cash-retention semantics",
+    "Dataset and provider rights unknown",
+    "Prospective user-task utility unknown",
+    "Runtime semantic conformance of other fourteen candidates unexecuted",
+    "Supply chain wheel-to-tag equivalence and ongoing support commitments unverified"
+  ]
 }
