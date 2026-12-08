@@ -1,9 +1,9 @@
-"""Standing arm-ready preflight (owner decision on arming): READY or BLOCKED with reasons. It never arms anything.
+"""Workspace arm-readiness diagnostic: READY or BLOCKED with reasons. It never arms anything.
 
-Arming itself does not exist yet: it needs the privileged executor path and an owner-set policy. This report is
-the checklist that path will require, computed from evidence available today, so the gap is always visible.
-A READY result is not permission; only the future privileged approval can arm, and only against a policy file
-whose hash is bound into the arm record.
+Native approval is implemented by the privileged executor. This workspace report cannot establish its actual
+installed state, responsive STOP gate, reconciled account or owner approval; those need service-side evidence.
+A READY result is not permission. Native approval must verify the owner policy and current evidence, and bind
+the exact policy file hash into the arm record.
 
 Policy file: <data root>/live/arm-policy.json, chosen by the owner from contracts/arm-policy/ with
 `gymctl arm-policy set <option>` (see docs/arming-policy.md):
@@ -39,7 +39,7 @@ from ..domain.promoted_strategies import SlowCorePolicy
 POLICY = "arm-policy.json"
 OBSERVATION_FRESH = timedelta(minutes=5)
 # ADR 0007 starting values: a first funded probe risks pocket money, never the account. The owner can change
-# every number from the workspace; nothing arms until the separate privileged approval path exists and is used.
+# every number from the workspace; this diagnostic never arms, and native approval requires its own current evidence.
 DEFAULT_POLICY = {"schema": 1, "venue": "wallex", "quote_asset": "USDT", "symbols": ["BTCUSDT"],
                   "loss_cap_quote": "50", "max_order_quote": "10", "max_orders_per_day": 10,
                   "kill": {"max_loss_quote": "20", "stale_data_seconds": 120, "max_open_orders": 2},
@@ -307,11 +307,11 @@ def preflight(root: Path, now: datetime) -> dict:
     blocked = [i["item"] for i in items if not i["ok"]]
     return {"as_of": now.isoformat(), "state": "BLOCKED" if blocked else "READY", "blocked_by": blocked,
             "items": items, "policy_sha256": policy_digest, "arms": False, "funded_authority": False,
-            "note": "READY is a checklist result, not permission. Arming needs the privileged path and an owner click."}
+            "note": "READY is a workspace checklist result, not permission. Native approval requires current service-side evidence and an authenticated owner decision."}
 
 
 def arm_record(policy_bytes: bytes, approver: str, runtime_epoch: int, armed_at_ms: int, expires_days: int) -> dict:
-    """The arm record the privileged path will issue (exec_core::arming): canonical text and its SHA-256 digest.
+    """Canonical arm-record text and digest shared with the native exec_core::arming implementation.
     Shown on the approval screen so the owner sees exactly which policy file and window an approval binds."""
     expires_at_ms = armed_at_ms + expires_days * 86_400_000
     canonical = (f"TGARM1\npolicy_sha256={hashlib.sha256(policy_bytes).hexdigest()}\napprover={approver}\n"
