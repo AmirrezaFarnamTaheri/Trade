@@ -1,0 +1,13 @@
+{
+  "initiative_id": "W09",
+  "run_id": "W09-RL0-RL1-LIQUIDATION-01",
+  "sequence": 1,
+  "actor": "financial-contracts",
+  "baseline_sha": "a6e47831f8f49fd8d7c189300b79e51d9fe086ea",
+  "branch": "rnd/financial-contracts-2026-12-09",
+  "status": "IN_PROGRESS",
+  "last_completed_action": "Read the original frozen RL protocol and negative result; froze a separate constrained liquidation protocol before training/evaluation.",
+  "next_action": "Implement exact finite environment and independent RL0 oracle tests, then same-data Q/DP/MPC study under frozen budgets.",
+  "external_gates": ["permitted real action/outcome dataset", "observed action support", "simulator calibration", "protected independent shadow", "financial authority"],
+  "historical_artifacts_mutated": false
+}

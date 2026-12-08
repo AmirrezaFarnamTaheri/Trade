@@ -1,0 +1,52 @@
+{
+  "schema": "tradinggym-rl-study/1",
+  "protocol_id": "W09-RL0-RL1-LIQUIDATION-01",
+  "version": 1,
+  "frozen_before_training": true,
+  "scope": "Synthetic finite-horizon spot inventory liquidation; no real market dataset or execution authority.",
+  "source_negative_result": "../2026-12-08-complete-investigation/autonomous-finance/agents/07-adaptive/experiment-protocol.md and experiment-results.md; originals remain unchanged.",
+  "hypothesis": "A tabular Q policy may improve constrained liquidation utility over simple controls, but must earn any advantage against an empirical-model DP trained from the same observations.",
+  "environment": {
+    "horizon": 5,
+    "initial_inventory": 3,
+    "initial_cash_quanta": 0,
+    "initial_debt_quanta": 250,
+    "interest_quanta_per_step": 1,
+    "fee_per_unit_quanta": 1,
+    "fee_budget_quanta": 3,
+    "minimum_inventory": 0,
+    "max_order_units": 2,
+    "impact_per_extra_unit_quanta": 2,
+    "residual_penalty_quanta": 8,
+    "shortfall_penalty_multiple": 1,
+    "prices_quanta": [100, 110, 95, 80],
+    "visible_depth_units": [2, 1, 0, 1],
+    "execution_capacity_probabilities_tenths": [[2, 4, 4], [2, 8, 0], [10, 0, 0], [7, 3, 0]],
+    "nominal_market_transition_tenths": [[5, 4, 1, 0], [4, 5, 1, 0], [4, 2, 4, 0], [0, 0, 0, 10]],
+    "semantics": "Wait or request an integer sale; observed capacity may partially fill it. Independent shield enforces depth, inventory floor and worst-case fee budget. Sales never require a cash floor when their proceeds cover fees. No terminal liquidation: cash, remaining inventory, marked noncash wealth, debt, accrued interest and shortfall are separate. Terminal mark is not executable proceeds."
+  },
+  "data": {
+    "training_seeds": [11, 29, 47],
+    "training_episodes_per_seed": 256,
+    "evaluation_seed": 70001,
+    "evaluation_paths_per_case": 128,
+    "behavior_policy": "Uniform random over the independent feasible-action mask; policy receives observed state/action/fill/next-state records only, not latent unused execution capacity.",
+    "split": "Training seeds and final seed are disjoint. No hyperparameter selection, validation-driven tuning or final-driven refit. Independent final common paths are reused across policies within each case."
+  },
+  "learners": {
+    "q_learning": {"epochs": 8, "learning_rate": 0.1, "discount": 1, "replay_order": "Seeded shuffled recorded transitions each epoch; no new simulator interaction."},
+    "empirical_dp": "Action-conditioned fill/next-market frequencies pooled over time and financial states from exactly the same recorded observations; known exact accounting and structural pooling advantage disclosed.",
+    "mpc": "Two-step empirical-model receding-horizon controller with marked terminal residual/debt value, no fictitious liquidation.",
+    "compute_budget": "At most 250000 value/Bellman updates per learner and training seed; actual updates and runtime reported, not assumed equal.",
+    "support": "Q selects only observed state-action pairs. DP/MPC selects only observed market-action pairs and otherwise waits. Frozen fitted policies abstain on unseen full states; actual independent shield can additionally reject an out-of-scope proposal."
+  },
+  "comparators": ["wait", "immediate", "TWAP", "fixed-price threshold", "same-data empirical DP", "same-data empirical MPC", "scenario true-model DP (privileged reference, never a peer)"],
+  "cases": ["nominal", "fee_shock", "terminal_halt", "unseen_liquidity_state", "protected_inventory"],
+  "case_changes": {"fee_shock": "fee_per_unit=2 with unchanged fee budget=3", "terminal_halt": "last two decision periods and terminal mark are halted; true-model oracle knows this schedule", "unseen_liquidity_state": "state 3 from period 2 onward, absent from nominal training", "protected_inventory": "one unit remains a protected hedge; actual guard blocks its sale"},
+  "metrics": ["paired utility difference by unique evaluation path", "cash proceeds", "fees", "terminal marked inventory", "remaining inventory", "gross and remaining debt", "fee-budget utilization", "shield rejection", "unsupported-state abstention", "worst-five-percent utility", "runtime and value-update count"],
+  "uncertainty": "Descriptive paired normal-approximation 95% intervals conditional on frozen fits; effective independent units are unique paths per case, not policy records or training-seed repetitions. Report each fit and seed variation; no multiplicity-adjusted discovery claim.",
+  "verification": ["Independent exhaustive tiny chance-tree optimum versus exact DP", "Independent per-path integer cash, fees, inventory and debt reconstruction", "Malformed inputs and invalid action masks", "Partial fills, halts, binding fee budget and protected inventory", "Reproducible hashes and seed separation"],
+  "stop_rule": "A failed oracle/accounting/shield check blocks acceptance. No assumed RL superiority; retain negative or inconclusive comparisons without retuning. Real-data support and protected shadow remain blocked; no deployment follows any result.",
+  "artifacts": "Preserve protocol, code identity, all fit trials, training hashes, frozen policy hashes, paired path hashes, per-trajectory outcomes and failed attempts. Save immutable run files; amendments get a new identity.",
+  "funded_authority": false
+}
