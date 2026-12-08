@@ -1,0 +1,25 @@
+{
+  "schema": "tradinggym-traceability-publication-checks/1",
+  "scanner": "Gitleaks8.24.3",
+  "original_unpublished_commit": "017c5e5893d80b9a820ce88a1677423fe7950d1b",
+  "initial_result": {
+    "exit_code": 2,
+    "findings": 3,
+    "classification": "Three copies of the same manually authored PORT-10 prose row; no credential material."
+  },
+  "resolution": "Simplified slash-separated treasury prose in the source row and regenerated JSON/Markdown before publication. No rule disablement or ignore entry added. The unpublished crosswalk commit is amended.",
+  "working_tree_scan_after_rewrite": {
+    "exit_code": 0,
+    "unignored_findings": 0
+  },
+  "ruff_generator_check": {
+    "exit_code": 0
+  },
+  "host_dossier_validation": {
+    "source_hashes_verified": 15,
+    "null_unobserved_template_sections": 11
+  },
+  "limitations": [
+    "This receipt describes bounded publication/structure checks, not installed-host qualification or semantic completion."
+  ]
+}

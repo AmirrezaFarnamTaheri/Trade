@@ -1,0 +1,31 @@
+{
+  "schema": "tradinggym-traceability-validation/1",
+  "source_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "checks": {
+    "exact_recommendation_id_set": true,
+    "exact_capability_id_set": true,
+    "all_original_priorities_retained_and_acceptance_verification_refs_resolve": true,
+    "all_rows_have_unique_manual_disposition_and_remaining_gate": true,
+    "all_evidence_paths_exist_at_pinned_commit": true,
+    "no_original_acceptance_marked_fully_satisfied": true,
+    "no_financial_authority_granted": true
+  },
+  "recommendation_count": 133,
+  "capability_count": 28,
+  "unique_pinned_evidence_paths": 118,
+  "recommendation_scope_counts": {
+    "PARTIAL": 71,
+    "BLOCKED": 18,
+    "DEFERRED": 23,
+    "EXPERIMENT": 9,
+    "BOUNDARY": 9,
+    "UNIMPLEMENTED": 3
+  },
+  "capability_scope_counts": {
+    "BLOCKED": 2,
+    "PARTIAL": 25,
+    "EXPERIMENT": 1
+  },
+  "fresh_implementation_tests_run": false,
+  "host_qualification": "UNOBSERVED"
+}
