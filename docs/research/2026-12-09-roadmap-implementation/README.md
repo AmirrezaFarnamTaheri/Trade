@@ -27,6 +27,35 @@ Implementation, local validation, independent review, remote CI, merge, installe
 
 ## Current evidence
 
-At start, PR #114 is open and unmerged. Validate run `48171732937` failed four jobs: secret scanning, Windows key-file ownership contracts, and the same tracked/ignored publication artifact in Python and kernel suites. These are the first repair targets. Prior local passing receipts do not substitute for CI on the updated head.
+The implementation provides executable research workflows, financial-contract repairs and recoverable investigation records. It does not close the owner, rights, prospective, installed-host or authority gates by assumption. [progress.json](progress.json) is the current machine-readable tracker; individual worker checkpoints are retained historical observations, including failures and unfinished attempts.
 
-See `progress.json` for the machine-readable tracker and each worker's report for exact acceptance evidence and remaining limits.
+| Work delivered | Evidence and usage |
+|---|---|
+| Exact fill validation, canonical posting construction, immutable unsupported-fill quarantine and preserved reconciliation holds | [Financial contracts and liquidity report](workers/financial-contracts/report.md), [independent finance/evidence review](workers/independent-review/report.md) |
+| Source-scoped revisions, conflict quarantine, receipt/public-information clocks, current per-use rights and scaled evidence consumers | [Evidence and thesis report](workers/evidence-vertical/report.md); documented compatibility behavior and remaining authenticity/entitlement limits |
+| Source-backed synthetic thesis scenarios, dated liquidity scenarios, paired task-value calculation and bounded RL command interface | [Workbench guide and runnable examples](workbench.md), [owner task cards](task-cards.json) |
+| Atomic research checkpoints with artifact snapshots, CAS, interruption recovery, exact typed protocol identity and retained command outcomes | [Recovery report](workers/recovery-evaluation/report.md), [independent reconstruction](workers/independent-rl-recovery/report.md), coordinator exports under `workers/coordinator/` |
+| Correct registered-attempt census without discarding orphan, repeated or negative observations | [Trial census report](workers/trial-census/report.md) |
+| Frozen RL0/RL1 liquidation study with exact DP oracle, matched-observation controls, simple baselines, halts, partial fills and explicit hypothetical debt diagnostics | [Registered RL study](workers/rl-challenger/report.md); all nine fits, 640 independent path units and 8,960 policy/path observations retained; no adoption on negative/mixed evidence |
+| Fifteen pinned external candidates and a bounded solver comparison | [External assessment](workers/external-innovation/report.md); 15/17 frozen checks pass and two weight-tolerance checks fail, so runtime replacement is not justified |
+| Twelve architecture decisions and all thirteen study-to-regression mappings | [Architecture decisions](architecture-decisions.md), [research-to-test map](research-to-test-map.md) |
+| Native host/authority qualification dossier with exact existing scripts and explicit missing evidence | [Host dossier](workers/host-authority/dossier.md), [unobserved evidence template](workers/host-authority/evidence-template.json) |
+| Corrected source-file identity reconciliation | [Source-integrity amendment](workers/source-integrity/report.md); original PDF and archive recovered and verified without rewriting historical receipts |
+
+### Validation and publication
+
+At the original baseline, Validate run `48171732937` failed four jobs. The first implementation tranche repaired the secret-scan/publication findings, tracked-ignore conflict and Windows key-file ownership contracts. On published head `6271daa0acaf99051b8069613b89395afc9a01fc`, Python tests/coverage, the native-kernel suite, Windows Edge, security/dependency audits, Rust Linux/Windows, critical mutation, SBOM and cross-runner encrypted restore passed. The overall run failed at the Chrome accessibility harness because a page reload discarded the injected audit library. The fix and original failure are preserved in the independent review package; qualification requires the subsequent final-head CI receipt.
+
+Local full-suite validation is pinned separately from ongoing documentation so edits cannot change the code under test. Existing coverage floors, financial guards, protected evaluation thresholds and frozen sources are retained. The final validation report must identify test counts, skips, interpreter/native environment, exact source tree and any later source differences. A skipped Windows SCM or installed-host test stays open.
+
+Commits are published incrementally to the existing PR through the authenticated GitHub connector, using exact local/remote tree equality and an expected-head fast-forward lease. `Local-Source-Commit` trailers preserve the relationship when authenticated remote commit metadata changes the commit ID. No force-push, merge, deployed service or financial operation is part of this implementation pass.
+
+### Source amendment and research decisions
+
+The receipt-matching executive PDF is 64,619 bytes. The supplied 89,605-byte PDF contains that complete original plus a 24,986-byte incremental Content Credentials attachment. All eight decoded page streams, layout text and 72 DPI RGB renders agree. The receipt combined the post-augmentation size with the original digest; that narrow inconsistency is now explained. Credential signer trust and the augmentation actor remain unverified. The original archive's 855 members and all 854 payload-manifest records were rechecked successfully.
+
+The RL and external experiments are completed research records with negative or mixed results. Their stopping rules prevent automatic escalation to more elaborate learning or replacement frameworks. Real offline action support, market calibration, prospective efficacy and a justified new decision question would be needed for further research stages. Neither a toy result nor a catalogue entry grants operational or financial readiness.
+
+### Explicit external dependencies
+
+The owner/task selection, actual liabilities/accounts/currencies, permitted data and claim rights, real costs and budget, prospective outcomes, independent authorized review/custody, installed Windows host/operator/venue evidence and financial scope approval remain unknown or blocked. Specialized derivative, DeFi, tax and broader-market semantics require their own product dossiers. The roadmap can stop at useful read-only research or evaluation capability; financial operation is not an inevitable milestone.

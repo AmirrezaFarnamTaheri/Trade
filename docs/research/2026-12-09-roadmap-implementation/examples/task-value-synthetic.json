@@ -1,0 +1,20 @@
+{
+  "task_family": "thesis-monitor",
+  "currency": "USD",
+  "period": "synthetic-month-1",
+  "evidence_basis": "SYNTHETIC",
+  "quality_floor": "0.8",
+  "max_quality_loss": "0",
+  "baseline_costs": {
+    "hourly_labor": "60", "data": "0", "compute": "0", "operations": "0",
+    "review": "0", "incidents": "0", "migration": "0", "capital": "0"
+  },
+  "candidate_costs": {
+    "hourly_labor": "60", "data": "0", "compute": "2", "operations": "0",
+    "review": "1", "incidents": "0", "migration": "0", "capital": "0"
+  },
+  "tasks": [
+    {"task_id": "case-1", "independent_unit": "issuer-1", "evidence_ref": "fixture:case-1",
+     "baseline_minutes": "10", "candidate_minutes": "4", "baseline_quality": "0.9", "candidate_quality": "0.9"}
+  ]
+}

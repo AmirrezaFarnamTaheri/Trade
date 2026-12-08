@@ -5,21 +5,152 @@
   "branch": "research/complete-investigation-2026-12-08",
   "pr": 114,
   "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
-  "status": "IN_PROGRESS",
+  "status": "REVIEW_PENDING",
   "workstreams": [
-    {"id":"W01","status":"IN_PROGRESS","next":"Repair and qualify actual CI failures; independent review and remote CI remain required."},
-    {"id":"W02","status":"IN_PROGRESS","next":"Map existing financial contracts to roadmap acceptance and repair demonstrated gaps."},
-    {"id":"W03","status":"NOT_STARTED","next":"Inspect evidence semantics, revision authority, rights and evaluation interfaces."},
-    {"id":"W04","status":"NOT_STARTED","next":"Prepare comparable task cards and economics inputs; actual owner facts remain unknown."},
-    {"id":"W05","status":"NOT_STARTED","next":"Implement one reproducible read-only vertical after evidence contract review."},
-    {"id":"W06","status":"NOT_STARTED","next":"Validate full paper lifecycle using existing OMS and independent adversarial fixtures."},
-    {"id":"W07","status":"NOT_STARTED","next":"Validate dated liquidity, liability, ownership and portfolio constraints."},
-    {"id":"W08","status":"NOT_STARTED","next":"Complete recoverable trial/evaluation tooling while preserving protected cohorts."},
-    {"id":"W09","status":"NOT_STARTED","next":"Build frozen isolated RL0/RL1 challenger with exact baseline and independent validation."},
-    {"id":"W10","status":"NOT_STARTED","next":"Pin and evaluate relevant external candidates without installing unnecessary engines."},
-    {"id":"W11","status":"BLOCKED","next":"Implement available qualification checks; installed Windows host and operator evidence unavailable."},
-    {"id":"W12","status":"BLOCKED","next":"Requires qualified scope, actual rights, economics and separately approved financial authority."}
+    {
+      "id": "W01",
+      "status": "REVIEW_PENDING",
+      "implementation": "CI defects repaired; publication receipts retained",
+      "next": "Full final-head CI, including corrected Chrome accessibility stage",
+      "evidence": [
+        "workers/publication-security/report.md",
+        "workers/independent-review/report.md"
+      ]
+    },
+    {
+      "id": "W02",
+      "status": "REVIEW_PENDING",
+      "implementation": "Canonical exact spot postings; strict terms; immutable unsupported-fill quarantine; architecture ownership decisions",
+      "next": "Integrated CI and exact supported-scope review; specialized products remain outside qualified scope",
+      "evidence": [
+        "architecture-decisions.md",
+        "workers/financial-contracts/report.md"
+      ]
+    },
+    {
+      "id": "W03",
+      "status": "REVIEW_PENDING",
+      "implementation": "Structured facts with source-scoped revisions, receipt/public clocks, conflicts, current use rights and scaled consumers",
+      "next": "Real adjudicated sources, actual entitlement and authenticity; general financial-document extraction is not implemented",
+      "evidence": [
+        "workers/evidence-vertical/report.md",
+        "workers/independent-review/report.md"
+      ]
+    },
+    {
+      "id": "W04",
+      "status": "BLOCKED",
+      "implementation": "Two task cards and paired quality/full-cost evaluator are executable",
+      "next": "Actual owner, recurring task, baseline, budget, rubric, licensed materials and decision required",
+      "evidence": [
+        "task-cards.json",
+        "workbench.md"
+      ]
+    },
+    {
+      "id": "W05",
+      "status": "BLOCKED",
+      "implementation": "Synthetic evidence-backed thesis and exact dated-liquidity verticals implemented and independently checked",
+      "next": "Chosen permitted real workflow, adjudicated claim evidence and prospective quality/cost benefit",
+      "evidence": [
+        "workers/evidence-vertical/report.md",
+        "workers/financial-contracts/report.md"
+      ]
+    },
+    {
+      "id": "W06",
+      "status": "REVIEW_PENDING",
+      "implementation": "Existing supported paper lifecycle preserved and tested; strict external-fact translation and reconciliation strengthened",
+      "next": "Final integrated CI; actual venue fees/fills/depth and unsupported instrument lifecycle remain unknown",
+      "evidence": [
+        "workers/financial-contracts/report.md",
+        "workers/independent-review/report.md"
+      ]
+    },
+    {
+      "id": "W07",
+      "status": "BLOCKED",
+      "implementation": "Exact dated liquidity, explicit conditional receipts/transfers and persistent missed deadlines; existing portfolio guards preserved",
+      "next": "Actual liabilities/access/owner/currency facts, wider product semantics and empirical marginal-allocation benefit",
+      "evidence": [
+        "workers/financial-contracts/report.md",
+        "workers/independent-review/cash-conservation-receipt.json"
+      ]
+    },
+    {
+      "id": "W08",
+      "status": "REVIEW_PENDING",
+      "implementation": "Transactional checkpoint snapshots/CAS/recovery; full trial census repair; protected protocols preserved",
+      "next": "Final CI, separately authorized reviewers/custody and new permitted prospective cohort; no holdout reuse",
+      "evidence": [
+        "workers/recovery-evaluation/report.md",
+        "workers/trial-census/report.md",
+        "workers/independent-rl-recovery/report.md"
+      ]
+    },
+    {
+      "id": "W09",
+      "status": "REVIEW_PENDING",
+      "implementation": "Frozen RL0/RL1 study complete, independently reconstructed; negative/mixed result retained; no adoption",
+      "next": "Stop escalation on current evidence; real action support and RL2/RL3 prospective studies remain gated",
+      "evidence": [
+        "workers/rl-challenger/report.md",
+        "workers/independent-rl-recovery/report.md"
+      ]
+    },
+    {
+      "id": "W10",
+      "status": "REVIEW_PENDING",
+      "implementation": "Fifteen external candidates pinned/reviewed; frozen conformance experiment retained with two failed tolerance gates",
+      "next": "No runtime replacement; any adapter needs selected task, permissions and fresh conformance/economics",
+      "evidence": [
+        "workers/external-innovation/report.md"
+      ]
+    },
+    {
+      "id": "W11",
+      "status": "BLOCKED",
+      "implementation": "Native qualification dossier and exact scripts/source identities prepared; Windows key-owner repair implemented",
+      "next": "Actual installed host, SCM/access drill, artifact identity, owner/operator/venue evidence and recovery qualification",
+      "evidence": [
+        "workers/host-authority/dossier.md"
+      ]
+    },
+    {
+      "id": "W12",
+      "status": "DEFERRED",
+      "implementation": "Existing native authority mechanisms preserved; evidence fields explicitly unobserved",
+      "next": "Separately authorized owner/account/instrument/venue/artifact/budget/expiry scope after prerequisite qualification",
+      "evidence": [
+        "workers/host-authority/evidence-template.json"
+      ]
+    }
   ],
-  "unknowns": ["actual owner task and budget", "licensed data rights", "installed-host qualification", "prospective efficacy", "independent human reviewer authorization", "financial account authority"],
-  "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately."
+  "unknowns": [
+    "actual owner, recurring task and budget",
+    "licensed source and model-use rights",
+    "adjudicated real document authenticity and claim semantics",
+    "permitted venue-specific fees/fills/depth and capacity",
+    "installed-host and operator qualification",
+    "prospective efficacy and protected evaluation outcomes",
+    "independent authorized human approval and custody",
+    "financial account authority",
+    "external compatibility API callers",
+    "specialized derivatives, DeFi, tax and broader-market lifecycle scope"
+  ],
+  "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately.",
+  "updated_date": "2026-12-09",
+  "user_timezone": "Asia/Tehran",
+  "implementation_head_observed": "0375f5497643be430153517e78a3bb25f1ac79b2",
+  "local_full_validation_source": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "merge_status": "NOT_MERGED",
+  "installed_host_status": "UNOBSERVED",
+  "financial_authority": "NOT_GRANTED",
+  "independent_review": {
+    "kind": "CROSS_AGENT_SCOPED_SOURCE_AND_RECONSTRUCTION",
+    "finance_and_evidence": "175 targeted tests; 288 cash cases / 864 scenarios",
+    "rl_and_recovery": "89 tests; all retained RL outcomes and recovery artifacts independently reproduced",
+    "authorized_human_approval": "UNOBSERVED",
+    "all_files_semantic_audit": false
+  }
 }
