@@ -1,0 +1,72 @@
+{
+  "schema": "roadmap-worker-checkpoint/1",
+  "worker": "independent-review",
+  "date": "2026-12-09",
+  "baseline_sha": "0bae8915672cb0c879d1bd4af493da574371758e",
+  "status": "IN_PROGRESS",
+  "scope": [
+    "finance safety and canonical posting",
+    "observation quarantine",
+    "dated liquidity",
+    "evidence and thesis consumers",
+    "task value",
+    "workbench CLI",
+    "Chrome browser smoke failure"
+  ],
+  "excluded_independent_review": [
+    "investigation checkpoint implementation",
+    "trial census changes previously authored by this worker"
+  ],
+  "intended_files": [
+    "gym-core/tests/browser_smoke.cjs",
+    "focused demonstrated defect fixes and regression tests",
+    "docs/research/2026-12-09-roadmap-implementation/workers/independent-review/"
+  ],
+  "acceptance": [
+    "Preserve actual remote browser failure separately from any passing rerun",
+    "Fix only demonstrated defects with focused regression evidence",
+    "Report the review scope and remaining limits",
+    "Keep financial authority false and protected evaluation gates unchanged"
+  ],
+  "implementation": "IN_PROGRESS",
+  "tests": "IN_PROGRESS",
+  "review": "IN_PROGRESS",
+  "ci": "FAILED_PREVIOUS_HEAD",
+  "host": "UNKNOWN",
+  "authority": "NOT_GRANTED",
+  "last_action": "Re-injected axe after document reload; explicit AXE_PATH failures now fail closed. Node syntax and Git diff checks passed.",
+  "next_action": "Commit the focused harness repair for remote Chrome/axe CI; continue independent financial and evidence boundary review.",
+  "commands": [
+    {
+      "command": "git worktree add -b rnd/independent-review-2026-12-09 /workspace/scratch/a3b28978b659/independent-review 0bae8915",
+      "exit_code": 0
+    },
+    {
+      "command": "github.fetch_workflow_job_logs repo=AmirrezaFarnamTaheri/Trade job_id=147888342493",
+      "result": "Job failed at browser_smoke.cjs:817 with ReferenceError: axe is not defined; tests and coverage had passed."
+    },
+    {
+      "command": "node --check gym-core/tests/browser_smoke.cjs",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "chromium --version",
+      "exit_code": 127,
+      "result": "Wrapper exists but /usr/lib/chromium/chromium is absent."
+    },
+    {
+      "command": "node /opt/codex/cua_node/lib/node_modules/playwright/cli.js install chromium --only-shell",
+      "exit_code": 1,
+      "result": "Download endpoints returned HTTP 403/400; browser test cannot run on this host."
+    }
+  ],
+  "limitations": [
+    "This local checkpoint becomes durable only when committed and published by the coordinator.",
+    "A passing local Chromium test is not a passing rerun of the original GitHub Chrome job.",
+    "Local real-browser validation is BLOCKED by the absent Chromium binary; remote CI on the repaired head remains required."
+  ]
+}

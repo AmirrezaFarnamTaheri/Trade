@@ -236,7 +236,12 @@ function assertPortfolioEntryPoints(receipt) {
   assert.equal(routes.length, 9);
   // Axe scans each view in both languages and themes. Critical violations fail; serious ones are reported.
   let axeSource = null;
-  try { axeSource = fs.readFileSync(process.env.AXE_PATH || require.resolve('axe-core/axe.min.js'), 'utf8'); } catch {}
+  if (process.env.AXE_PATH) {
+    // CI explicitly requests this audit: a missing library must not skip it.
+    axeSource = fs.readFileSync(process.env.AXE_PATH, 'utf8');
+  } else {
+    try { axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch {}
+  }
   const accessibility = {};
   async function display(theme, language) {
     await evaluate(`(() => {
@@ -632,6 +637,8 @@ function assertPortfolioEntryPoints(receipt) {
     document.querySelector('#tab-compare').click();`);
   await send('Page.reload');
   await until(() => evaluate('document.querySelector("#compare-fee")?.value === "0.001" && !document.querySelector("#comparison-fields")?.disabled'), 'persisted research inputs');
+  // Reload creates a new global object; later populated-Desk audits need axe in this document too.
+  if (axeSource) await evaluate(axeSource + '; true');
   const theme = await evaluate('document.documentElement.dataset.theme');
   await evaluate('document.querySelector("#theme-toggle").click()');
   assert.notEqual(await evaluate('document.documentElement.dataset.theme'), theme);
