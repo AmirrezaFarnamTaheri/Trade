@@ -1,0 +1,77 @@
+{
+  "kind": "synthetic warm-cache bounded microbenchmark",
+  "python": "3.11.18",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "samples": [
+    {
+      "records": 10000,
+      "journal_bytes": 558890,
+      "journal_read_median_ms": 16.645,
+      "latest_quote_median_ms": 0.573,
+      "query_plan": [
+        [
+          2,
+          0,
+          0,
+          "CO-ROUTINE m"
+        ],
+        [
+          8,
+          2,
+          214,
+          "SCAN venue_quotes USING COVERING INDEX idx_venue_quotes_venue_sym_ts"
+        ],
+        [
+          42,
+          0,
+          82,
+          "SCAN m"
+        ],
+        [
+          45,
+          0,
+          45,
+          "SEARCH q USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ]
+    },
+    {
+      "records": 100000,
+      "journal_bytes": 5688890,
+      "journal_read_median_ms": 127.801,
+      "latest_quote_median_ms": 5.497,
+      "query_plan": [
+        [
+          2,
+          0,
+          0,
+          "CO-ROUTINE m"
+        ],
+        [
+          8,
+          2,
+          214,
+          "SCAN venue_quotes USING COVERING INDEX idx_venue_quotes_venue_sym_ts"
+        ],
+        [
+          42,
+          0,
+          82,
+          "SCAN m"
+        ],
+        [
+          45,
+          0,
+          45,
+          "SEARCH q USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic narrow rows and warm filesystem caches; unrelated root suite may share CPU.",
+    "No end-to-end throughput, retention, recovery, network or concurrent-writer claim.",
+    "Growth illustrates full-history query/read cost; no evidence current deployment breaches SLO."
+  ]
+}

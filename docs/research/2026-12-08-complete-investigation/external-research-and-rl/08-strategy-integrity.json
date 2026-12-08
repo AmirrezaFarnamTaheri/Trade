@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-08T14:57:02.079708+00:00",
+  "baseline_sha256": "7d9e559e73d3f95905cf92074c34eb8657fbd551774b2de00714e8a2e610e5d1",
+  "recommendation_count": 8,
+  "assessment_fields_each": 17,
+  "score_axes_each": 16,
+  "source_records": 21,
+  "proposed_hypotheses": 9,
+  "unknown_source_references": 0,
+  "experiment_rows": 100,
+  "main_repository_mutated_by_G6": false
+}

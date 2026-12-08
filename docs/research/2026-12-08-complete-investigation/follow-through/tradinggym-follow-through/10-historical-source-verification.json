@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "CURRENT_LINK_CORRECTED": 2,
+    "HISTORICAL_SOURCE_VERIFIED": 59,
+    "RUNTIME_ARTIFACT_REFERENCE_RETAINED": 1
+  },
+  "protected_files_unchanged": 163,
+  "unique_source_blobs": 28
+}

@@ -1,0 +1,172 @@
+{
+  "baseline": {
+    "verdict": "QUALIFIED",
+    "failures": [],
+    "funded_authority": false,
+    "r06_common_sample_count": 120,
+    "spa": {
+      "schema": "hansen-spa/1",
+      "status": "DIAGNOSTIC_ONLY",
+      "periods": 120,
+      "candidates": 3,
+      "simulations": 199,
+      "mean_block_length": 4,
+      "statistic": 120.8996690182714,
+      "p_lower": 0.005,
+      "p_consistent": 0.005,
+      "p_upper": 0.005,
+      "independent_final_evidence": false
+    },
+    "cost_surfaces_bps": {
+      "16": 19.666666666666707,
+      "40": 19.666666666666707,
+      "65": 17.666666666666664
+    }
+  },
+  "no_common_timestamps": {
+    "verdict": "QUALIFIED",
+    "failures": [],
+    "funded_authority": false,
+    "r06_common_sample_count": 0,
+    "spa": {
+      "schema": "hansen-spa/1",
+      "status": "DIAGNOSTIC_ONLY",
+      "periods": 120,
+      "candidates": 3,
+      "simulations": 199,
+      "mean_block_length": 4,
+      "statistic": 120.8996690182714,
+      "p_lower": 0.005,
+      "p_consistent": 0.005,
+      "p_upper": 0.005,
+      "independent_final_evidence": false
+    },
+    "cost_surfaces_bps": {
+      "16": 19.666666666666707,
+      "40": 19.666666666666707,
+      "65": 17.666666666666664
+    }
+  },
+  "empty_stress_cost_curves": {
+    "verdict": "QUALIFIED",
+    "failures": [],
+    "funded_authority": false,
+    "r06_common_sample_count": 120,
+    "spa": {
+      "schema": "hansen-spa/1",
+      "status": "DIAGNOSTIC_ONLY",
+      "periods": 120,
+      "candidates": 3,
+      "simulations": 199,
+      "mean_block_length": 4,
+      "statistic": 120.8996690182714,
+      "p_lower": 0.005,
+      "p_consistent": 0.005,
+      "p_upper": 0.005,
+      "independent_final_evidence": false
+    },
+    "cost_surfaces_bps": {
+      "16": null,
+      "40": 19.666666666666707,
+      "65": null
+    }
+  },
+  "all_benchmarks_strictly_dominate": {
+    "verdict": "QUALIFIED",
+    "failures": [],
+    "funded_authority": false,
+    "r06_common_sample_count": 120,
+    "spa": {
+      "status": "INSUFFICIENT_VARIATION",
+      "periods": 120
+    },
+    "cost_surfaces_bps": {
+      "16": 19.666666666666707,
+      "40": 19.666666666666707,
+      "65": 17.666666666666664
+    }
+  },
+  "nan_gate_probabilities": {
+    "verdict": "QUALIFIED",
+    "failures": [],
+    "funded_authority": false,
+    "r06_common_sample_count": 120,
+    "spa": {
+      "schema": "hansen-spa/1",
+      "status": "DIAGNOSTIC_ONLY",
+      "periods": 120,
+      "candidates": 3,
+      "simulations": 199,
+      "mean_block_length": 4,
+      "statistic": 120.8996690182714,
+      "p_lower": 0.005,
+      "p_consistent": 0.005,
+      "p_upper": 0.005,
+      "independent_final_evidence": false
+    },
+    "cost_surfaces_bps": {
+      "16": 19.666666666666707,
+      "40": 19.666666666666707,
+      "65": 17.666666666666664
+    }
+  },
+  "mismatched_benchmark_lengths": {
+    "verdict": "QUALIFIED",
+    "failures": [],
+    "funded_authority": false,
+    "r06_common_sample_count": 120,
+    "spa": null,
+    "cost_surfaces_bps": {
+      "16": 19.666666666666707,
+      "40": 19.666666666666707,
+      "65": 17.666666666666664
+    }
+  },
+  "treasury_qualification": {
+    "exception": "ValueError",
+    "message": "Hansen SPA requires at least 2 candidates"
+  },
+  "treasury_transfer_overcommit": {
+    "source_balance": 500,
+    "target_buffer": 200,
+    "available_transfer_budget": 300,
+    "proposed_total_including_fees": 420,
+    "proposed_transfers": [
+      {
+        "to": "dest-a",
+        "amount": 200,
+        "fee": 10
+      },
+      {
+        "to": "dest-b",
+        "amount": 200,
+        "fee": 10
+      }
+    ],
+    "spendable_after_buffers": 400
+  },
+  "meta_allocator_budget": {
+    "weight_sum": "50000001/50000000",
+    "cash_abstention": "-1/50000000",
+    "weights": {
+      "engine-0": "16666667/100000000",
+      "engine-1": "16666667/100000000",
+      "engine-2": "16666667/100000000",
+      "engine-3": "16666667/100000000",
+      "engine-4": "16666667/100000000",
+      "engine-5": "16666667/100000000"
+    }
+  },
+  "dsr_published_example": {
+    "inputs": {
+      "per_period_sharpe": 0.15811388300841897,
+      "n_obs": 1250,
+      "trials": 100,
+      "skew": -3,
+      "kurtosis": 10,
+      "trial_sharpe_variance": 0.002
+    },
+    "canonical_performance_dsr": 0.9003968344493904,
+    "quant_v3_dsr": 0.972476
+  }
+}

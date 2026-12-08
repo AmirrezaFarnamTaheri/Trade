@@ -1,0 +1,16 @@
+{
+  "scope": "Prior completed local follow-through; reports and evidence already delivered. No new remote action or funded qualification. Git-backed source patch/bundle remain separate and are not duplicated here.",
+  "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "separate_repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "accepted_receipt": "prior-pass-summary/17-accepted-verification.json",
+  "prior_native_files": {
+    "follow_through_report": "libfile_5e264ceb84788191933628bbe0aa66b0",
+    "follow_through_evidence": "libfile_3ae361cb1af0819183a1936fa373afb8",
+    "research_report": "libfile_2e40b0ba549881919d091ec8a38960e5",
+    "research_evidence": "libfile_2750003894f8819199146af7b7bfdb95",
+    "audit_report": "libfile_eff649ade17c81919dec82ba7c784316"
+  },
+  "prior_ledger_record_scope": "157 overlapping finding/roadmap/research/experiment records;48 scoped closures and109 conditional/open",
+  "checkpoint_unchanged": "2027-02-08",
+  "remote_status": "Earlier GitHub write rejected by approval tool; no remote branch, PR, merge or remote CI claimed."
+}

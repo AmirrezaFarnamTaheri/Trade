@@ -1,0 +1,225 @@
+{
+  "verified_count": 38,
+  "commit_map": {
+    "docs/architecture/2026-11-25-last-42-commits-review.md": "97dd9c843cbe166823bd0e130be87195262b85b8",
+    "docs/architecture/2026-11-26-post-repair-and-experiment-review.md": "113528c9ed5c3e27112115699c845b380b0a46dd",
+    "docs/architecture/2026-11-26-review-through-a5e4086.md": null,
+    "docs/architecture/astra-review/market-extension/REPORT.md": null,
+    "docs/architecture/codebase-structure-review.md": "6f2abe50d28773cd92a3d542c33056d0ceaf35dc",
+    "docs/architecture/ensemble-gateway-design-review.md": "c2eec08b2ab63f61be26f59b390527bff65b1784",
+    "docs/architecture/ensemble-gateway-design.md": "c2eec08b2ab63f61be26f59b390527bff65b1784"
+  },
+  "invalid_anchors": [],
+  "missing": [
+    {
+      "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+      "line": 50,
+      "target": "../../gym-core/src/gym/services/experiments/champion_v2_journal.py#L349",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_journal.py",
+      "commit": "113528c9ed5c3e27112115699c845b380b0a46dd",
+      "requested_commit": "113528c",
+      "normalized_path": "gym-core/src/gym/services/experiments/champion_v2_journal.py",
+      "blob_sha1": "5b23b48dbec6a9bea7b1ac9919e60e69faeea83f"
+    },
+    {
+      "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+      "line": 56,
+      "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L45",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "commit": "113528c9ed5c3e27112115699c845b380b0a46dd",
+      "requested_commit": "113528c",
+      "normalized_path": "gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "blob_sha1": "9e9432b1c2f7a54078f92e497603ab3fa18e51c4"
+    },
+    {
+      "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+      "line": 58,
+      "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L89",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "commit": "113528c9ed5c3e27112115699c845b380b0a46dd",
+      "requested_commit": "113528c",
+      "normalized_path": "gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "blob_sha1": "9e9432b1c2f7a54078f92e497603ab3fa18e51c4"
+    },
+    {
+      "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+      "line": 60,
+      "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L148",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "commit": "113528c9ed5c3e27112115699c845b380b0a46dd",
+      "requested_commit": "113528c",
+      "normalized_path": "gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "blob_sha1": "9e9432b1c2f7a54078f92e497603ab3fa18e51c4"
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 9,
+      "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L102",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 9,
+      "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L186",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 10,
+      "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L526",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/champion_forward_journal.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 10,
+      "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L627",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/champion_forward_journal.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 11,
+      "target": "../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py#L118",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 12,
+      "target": "../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py#L153",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 13,
+      "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L294",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 14,
+      "target": "../../gym-core/src/gym/services/experiments/cross_layer_diagnostic_study.py#L399",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/cross_layer_diagnostic_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/cross_layer_diagnostic_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 15,
+      "target": "../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py#L181",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 16,
+      "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L186",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+      "line": 25,
+      "target": "../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py#L124",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py",
+      "commit": null,
+      "requested_commit": "a5e4086",
+      "normalized_path": "gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/astra-review/market-extension/REPORT.md",
+      "line": 22,
+      "target": "../../../../gym-core/src/gym/services/experiments/admm_helpers.py",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/astra-review/market-extension/../../../../gym-core/src/gym/services/experiments/admm_helpers.py",
+      "commit": null,
+      "requested_commit": "ea90c98",
+      "normalized_path": "gym-core/src/gym/services/experiments/admm_helpers.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/astra-review/market-extension/REPORT.md",
+      "line": 22,
+      "target": "../../../../gym-core/src/gym/services/promoted_portfolio.py",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/astra-review/market-extension/../../../../gym-core/src/gym/services/promoted_portfolio.py",
+      "commit": null,
+      "requested_commit": "ea90c98",
+      "normalized_path": "gym-core/src/gym/services/promoted_portfolio.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/astra-review/market-extension/REPORT.md",
+      "line": 22,
+      "target": "../../../../gym-core/src/gym/services/experiments/champion_v2_journal.py",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/astra-review/market-extension/../../../../gym-core/src/gym/services/experiments/champion_v2_journal.py",
+      "commit": null,
+      "requested_commit": "ea90c98",
+      "normalized_path": "gym-core/src/gym/services/experiments/champion_v2_journal.py",
+      "blob_sha1": null
+    },
+    {
+      "path": "docs/architecture/ensemble-gateway-design-review.md",
+      "line": 65,
+      "target": "../../gym-core/scripts/evaluate_candidates.py#L54",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/scripts/evaluate_candidates.py",
+      "commit": "c2eec08b2ab63f61be26f59b390527bff65b1784",
+      "requested_commit": "c2eec08",
+      "normalized_path": "gym-core/scripts/evaluate_candidates.py",
+      "blob_sha1": "0b6baa2755c39f2c196090f84164caba0f7063e7"
+    },
+    {
+      "path": "docs/architecture/ensemble-gateway-design-review.md",
+      "line": 65,
+      "target": "../../gym-core/scripts/evaluate_candidates.py#L279",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/scripts/evaluate_candidates.py",
+      "commit": "c2eec08b2ab63f61be26f59b390527bff65b1784",
+      "requested_commit": "c2eec08",
+      "normalized_path": "gym-core/scripts/evaluate_candidates.py",
+      "blob_sha1": "0b6baa2755c39f2c196090f84164caba0f7063e7"
+    },
+    {
+      "path": "docs/architecture/ensemble-gateway-design.md",
+      "line": 17,
+      "target": "../../gym-core/scripts/evaluate_candidates.py",
+      "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/scripts/evaluate_candidates.py",
+      "commit": "c2eec08b2ab63f61be26f59b390527bff65b1784",
+      "requested_commit": "c2eec08",
+      "normalized_path": "gym-core/scripts/evaluate_candidates.py",
+      "blob_sha1": "0b6baa2755c39f2c196090f84164caba0f7063e7"
+    }
+  ]
+}

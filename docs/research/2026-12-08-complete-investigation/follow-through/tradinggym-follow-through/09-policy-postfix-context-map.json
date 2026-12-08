@@ -1,0 +1,32 @@
+[
+  {
+    "id": 2419,
+    "function": "PortfolioPolicy._base_weights",
+    "original": "        if self.description[\"method\"] == \"hierarchical-risk-parity\":",
+    "stripped_matches": 2
+  },
+  {
+    "id": 2437,
+    "function": "PortfolioPolicy._base_weights",
+    "original": "        if self.description[\"method\"] == \"risk-parity\":",
+    "stripped_matches": 2
+  },
+  {
+    "id": 2486,
+    "function": "PortfolioPolicy._capped",
+    "original": "                    if corr >= self.rates[\"correlation_limit\"]:",
+    "stripped_matches": 1
+  },
+  {
+    "id": 2500,
+    "function": "PortfolioPolicy._volatility_scaled",
+    "original": "                        for i in range(n) for j in range(n)), Decimal(0))",
+    "stripped_matches": 1
+  },
+  {
+    "id": 2504,
+    "function": "PortfolioPolicy._volatility_scaled",
+    "original": "            raise _Status(\"DEGENERATE_COVARIANCE\")",
+    "stripped_matches": 2
+  }
+]

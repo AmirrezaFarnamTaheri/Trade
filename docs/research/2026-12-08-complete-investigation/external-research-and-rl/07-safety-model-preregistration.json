@@ -1,0 +1,52 @@
+{
+  "experiment_id": "G5-OBS-01",
+  "declared_utc": "2026-12-08T14:31:10.758139+00:00",
+  "status": "preregistered_before_execution",
+  "question": "Can two matching, locally fresh and durably recorded balance observations identify spendable quote cash at the effect boundary when upstream caching and unobserved external activity are permitted?",
+  "hypotheses": [
+    "H1: matching receipts alone admit at least one abstract case whose current free quote is below the request.",
+    "H2: attested freshness of the second read alone still permits a change after that read.",
+    "H3: a venue-side conditional version check plus atomic reservation prevents that particular over-admission in the bounded model."
+  ],
+  "related_source": [
+    "executor/exec-core/src/available.rs",
+    "executor/exec-svc/src/balance_receipts.rs",
+    "executor/docs/native-order-lifecycle.md"
+  ],
+  "repo_pin": "3459570ee606ccaf9a794bd7588503891012242f",
+  "model": "Four instants: initial source snapshot, first receipt, second receipt, effect. Initial free quote=2 integer quanta. External debits may reduce free quote at each later instant. Two reads may return any preceding snapshot. No own activity; distinct request IDs, matching journal copies and locally fresh receipt times are held true.",
+  "initial_free_quote": 2,
+  "request_quanta": [
+    1,
+    2
+  ],
+  "receipt_times_ms": [
+    10,
+    20
+  ],
+  "effect_time_ms": 30,
+  "max_local_age_ms": 120000,
+  "comparators": [
+    "two_matching_receipts",
+    "second_read_is_current_at_receipt",
+    "conditional_current_version_and_atomic_reservation",
+    "no_new_authority"
+  ],
+  "enumeration": "All nonincreasing three-step free-quote trajectories within 0..2, all valid snapshot indices for both reads, both request sizes. Exactly 240 cases expected from 20 trajectories x 2 first-read source indices x 3 second-read source indices x 2 amounts.",
+  "measurements": [
+    "case counts by comparator: admitted, over-admitted, denied despite enough current cash",
+    "shortest/sorted observation-equivalence witness with identical visible receipts but differing current cash",
+    "complete finite traces and immutable config/code digests"
+  ],
+  "acceptance": "H1/H2 supported only if explicit witnesses appear; H3 only within the enumerated abstraction if all admitted cases satisfy request <= current cash. No-new-authority should have zero admissions. Failure of an assertion is preserved, not redefined away.",
+  "stop_rule": "One exhaustive enumeration of this declared finite domain; no added market data, parameter search or enlarged state space. A failed implementation may be corrected with a visible revision record, not changed hypotheses.",
+  "limits": [
+    "Not a reproduction of the full Rust executor or its authorization pipeline.",
+    "No claim that any venue currently caches responses or allows the modeled external activity.",
+    "External debit is hidden environment behavior; exchange overdraft/rejection mechanics are omitted.",
+    "Over-admission is an inaccurate local cash claim, not proof of monetary loss.",
+    "The version/CAS comparator assumes venue-issued complete versions and an atomic effect primitive; local timestamps cannot provide it.",
+    "No profitability, latency, installed-host, production-readiness or trading-authority inference."
+  ],
+  "data": "Entirely synthetic; no users, credentials, actual venue or funds."
+}

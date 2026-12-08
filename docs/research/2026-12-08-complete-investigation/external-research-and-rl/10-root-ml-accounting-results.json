@@ -1,0 +1,14 @@
+{
+  "scope": "Independent arithmetic recomputation of long-if-positive strategy from saved forecast rows; no model refit, no market evidence, no independent paper replication",
+  "forecast_rows": 614400,
+  "forecast_groups": 768,
+  "checked_evaluation_rows": 3840,
+  "maximum_absolute_error_bps_per_step": 9.414691248821327e-14,
+  "terminal_liquidation_included": true,
+  "stationary_linear_10bps_full_minus_slow_mean": -1.1447824636515012,
+  "input_sha256": {
+    "06-ml-experiment-forecasts.csv.gz": "dd6d2f541f36e58a1629c8abe6650a70a99c165ef722925f334f53e9ddcc5e43",
+    "06-ml-experiment-results.csv": "f44db8a4912f1f38f69cc6f976640c86a125bdbe1ce4ffb5ee5efb480a1141d8"
+  },
+  "limits": "Only the positive-threshold policy is recomputed; hysteresis, training fitting and calibration are source-read rather than independently reconstructed."
+}

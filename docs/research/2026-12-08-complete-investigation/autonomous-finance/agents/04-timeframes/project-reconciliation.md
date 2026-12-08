@@ -1,0 +1,52 @@
+# Read-only project reconciliation: timeframes and frequency economics
+
+## Scope and independence boundary
+
+The independent baseline was frozen at 2026-12-08T17:13:21.990562+00:00 with SHA256 `f9e2b052e112276197ddb583f2213d9a742b4be33b1af4e74294aa69c917c842`. Root then explicitly authorized read-only reconciliation. The original source tree is `Trade` at `3459570ee606ccaf9a794bd7588503891012242f`; the separate, unmerged repair tree is `Trade-follow-through` at `3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a`. Both heads were read directly with Git. No project imports, tests, files, branches, financial authority or deployment were changed by this specialist.
+
+All observations below are source inspection or inherited evidence, not proof of present installed behavior. File hashes, paths and exact claim scopes are preserved in project-evidence.json. The frozen baseline and experiment protocol remain unchanged.
+
+## Findings by capability
+
+| Capability | Original main | Separate unmerged repairs | Remaining target / evidence gap |
+|---|---|---|---|
+| Observation vs availability clocks | `BarPoint` records start and availability; `Snapshot` supplies closed bars and qualified quote time; streaming bar consolidation exists [P01,P02,P06] | `complete_bucket_clock` verifies exact expected distinct starts, single symbol and causal child closure; tests include missing, duplicates, incomplete, early and late children [P01,P14] | Preserve these semantics across exchange calendars, auction states, holidays, revised releases and non-bar events; distinguish coverage from safe synthetic padding |
+| Prediction, expiry and order clocks | `DirectionalForecast` has horizon and decay; `TargetIntent` has decision/expiry; maker/arbitrage proposals have specialized lifetimes/skew limits [P05,P06] | No claim that repair work establishes all eight clocks as one normalized lifecycle | Extend existing contracts with consistent units and explicit observation/lookback/decision/execution/holding/settlement/rebalance mappings; avoid an unrelated replacement protocol |
+| Strategy families | Versioned paper strategies cover several trend, reversion, momentum, breakout and cross-market hypotheses; slow sleeves have explicit 128-bar warmup and EWMAC components [P03] | Repairs do not independently validate economic families | Family names and a configurable timeframe do not establish an asset/horizon edge. Require forecast target/decay, net baseline and eligibility per family |
+| No-trade behavior | `SlowS1Trend` already implements a hysteresis band; `PortfolioPolicy` has cadence, drift threshold and cost-aware options [P03,P10] | Bounded multiperiod challenger labels glide/cash-glide/hold as heuristic candidates with no optimality certificate [P10] | Calibrate economic thresholds to conditional benefit, costs and uncertainty. A configured EMA basis-point band is not automatically expected return or an optimal control boundary |
+| Slow/fast hierarchy | `MultiModalForecastGraph` explicitly separates slow parent targets and fast timing/skew; exact 2x2 attribution is implemented [P04] | Scientific labeling improves elsewhere but does not confer forecast validity | Preserve design and test incremental signal and execution contributions independently; include correlated feature errors, unfilled residuals and common capital |
+| Costs | Opt-in public-print square-root impact proxies, historical hourly spreads/fees and paper postfill penalties with causal cutoffs and no funded authority [P07] | Existing source is already cautious; do not describe the cost model as absent | Actual instrument/account fees, executable depth, fill/latency distributions, financing and calibrated size/urgency error bands remain empirical inputs |
+| Execution timing | Immediate, passive and opportunistic arms with deadlines, residual quantities and markout facilities [P08] | Carry exit correction adds finite-depth residual/debt honesty [P12] | Research fill models cannot establish live completion, priority, cancellation or protective exits; do not silently extrapolate available liquidity |
+| Capacity | Explicit refusal states and `MODELED_ESTIMATE` based on public-print proxies/paper edge [P09] | No observed funded capacity added by inspected repairs | Capacity requires measured scale-dependent net benefits, opportunity decay, participation, reserve and stress exits; do not turn proxy fit quality into alpha proof |
+| Microstructure interpretation | Legacy weighted-mid and volume-bucket calculations exist [P11] | Weighted-mid and observed-aggressor imbalance are labeled unvalidated; unknown-side volume is included consistently in VWAP [P11] | Higher-frequency research must use these as observed features, with separate forecast, toxicity and execution validation |
+| Carry and terminal state | Original carry code includes modeled renewal and liquidation assumptions [P12] | Comparisons use a common stopping time and preserve partial/unavailable liquidation and residual debt; initial full ask acquisition remains an explicit assumption [P12] | Extend cash-flow timing, actual contract terms, liquidity and stress before claiming net carry; debt/funding never vanish because a horizon ends |
+| Operational HFT readiness | Bar APIs and microstructure functions exist; documentation states research/paper and funded DISARMED, zero funded-loss budget, unqualified one-shot source path and open cancel/protective-exit transport [P02,P11,P13] | Local verification does not supply direct-feed/co-location/latency or installed funded qualification [P15] | Genuine HFT feasibility is NOT ESTABLISHED. Research may continue, but higher loop frequency cannot substitute for measured competition, capital and authority prerequisites |
+
+## What the repository already does well
+
+This inspection changes the implementation recommendation substantially while leaving the independent target intact. Multi-timeframe concepts are present in code. The appropriate next work is to normalize semantics, qualify evidence and connect existing boundaries, not add another generic “multi-timeframe engine.” Several source paths explicitly distinguish modeled research from funded capability. The exact-clock repair and truthful microstructure labels are valuable because they narrow what a result can legitimately claim.
+
+The existing slow/fast graph is close to the desired decomposition: slow economic targets, faster execution information and independent attribution. Its arithmetic decomposition is exact; that does not make the component forecasts empirically causal, independent or useful. A 2x2 experiment still needs matched starting state, data, costs, order completion and capital budgets.
+
+The configured trend hysteresis and cost-aware allocation fields are also useful starting baselines. Their existence is not a measured optimum. Extending them should begin with a fixed, cost-aware rule and a no-action comparator, then add learned control only if chronological net evidence improves on those baselines. TF-CAD-01 demonstrates why the comparison matters without claiming current parameters are good or bad.
+
+## Main vs repairs vs proposals must remain distinct
+
+The exact clock repair is present in the separate local repair tree, not original main. The inherited `17-accepted-verification.json` binds that repair head and records 3,098 default Python passes and 3,116 kernel-mode passes, plus explicit remaining native Windows, real-browser and same-head remote-CI gates. This specialist read the receipt and selected test/source files; it did not rerun the suites. The receipt is evidence of scoped software checks, not financial returns, venue access, installed-host qualification or new financial authority [P14,P15].
+
+The multiperiod repair evaluates bounded candidate trajectories and explicitly sets `optimality_certified=False`. It should be compared with hold/cash and, where a coherent mathematical objective exists, a trustworthy solver; it should not be renamed into an optimal controller because it has multiple periods [P10].
+
+The README mentions a lot-scoped `MultiHorizonBook` research lineage. That class was not found in current inspected Python sources. The unmerged historical source index instead pins `multi_horizon_book.py` to `97dd9c843cbe166823bd0e130be87195262b85b8` and labels source existence as historical verification. Historical reports' leveraged or multi-horizon performance claims are not adopted here, and current implementation is not inferred from them [P13,P16].
+
+## Concrete extension seams
+
+1. Add a versioned economic-clock specification at the existing `DirectionalForecast`/`TargetIntent`/strategy registry seam, retaining compatibility adapters. Require explicit mapping from bar count to elapsed/calendar time and from forecast net/gross units to instrument cash flows.
+2. Generalize the existing causal availability and exact-clock gates to exchange sessions and asynchronous data, with refused or partial coverage states. Avoid UTC-grid assumptions for every market.
+3. Evaluate cadence and thresholds as frozen hypothesis variants with identical information and cash/hold/simple-rule baselines. Preserve all trial counts. A cost-aware policy may choose cash and must retain that result.
+4. Extend the existing cost/capacity diagnostics with measured residual and uncertainty by size, urgency and instrument. Keep public-print proxy labels and no-authority fields until actual evidence exists.
+5. Preserve slow parent vs fast execution control and the 2x2 attribution interface. Add shared resource reservation and portfolio exposure checks at the existing authority boundary; do not let an overlay independently overwrite strategic holdings.
+6. Use a venue-specific HFT feasibility dossier only after allowed research data exist. The dossier should identify cost/latency/capacity unknowns and an economic stop condition before any specialized infrastructure investment.
+
+## Unresolved facts
+
+No actual user mandate, residency, jurisdiction, instrument eligibility, account fee tier, cash resources, infrastructure budget, broker/venue approval, negotiated data rights, authenticated execution sample or live tail-latency distribution was established. Existing operating descriptions in documentation were not independently observed on an installed host. No protected prospective cohort was inspected or consumed. External venue examples are illustrative mechanics, not accessible-market recommendations.

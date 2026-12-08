@@ -1,0 +1,374 @@
+[
+  {
+    "path": "docs/README.md",
+    "line": 29,
+    "target": "../gym-core/src/gym/services/experiments/README.md",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/../gym-core/src/gym/services/experiments/README.md"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 29,
+    "target": "../../gym-core/src/gym/services/experiments/unified_book_helpers.py#L29",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/unified_book_helpers.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 29,
+    "target": "../../gym-core/src/gym/services/experiments/ensemble_study.py#L115",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/ensemble_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 29,
+    "target": "../../gym-core/src/gym/services/experiments/ignition_upgrade_ablation_study.py#L69",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/ignition_upgrade_ablation_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 37,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L35",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 37,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_journal.py#L127",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 45,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L395",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 49,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L431",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 55,
+    "target": "../../gym-core/src/gym/domain/multi_horizon_book.py#L265",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/domain/multi_horizon_book.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 63,
+    "target": "../../gym-core/src/gym/services/experiments/ensemble_study.py#L279",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/ensemble_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 63,
+    "target": "../../gym-core/src/gym/services/experiments/ensemble_study.py#L356",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/ensemble_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 69,
+    "target": "../../gym-core/src/gym/services/experiments/ignition_upgrade_ablation_study.py#L147",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/ignition_upgrade_ablation_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 69,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_verification.py#L332",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_verification.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 69,
+    "target": "../../gym-core/src/gym/domain/ignition_upgrades.py#L135",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/domain/ignition_upgrades.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 81,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_verification.py#L113",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_verification.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 81,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_journal.py#L69",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 81,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_journal.py#L306",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 87,
+    "target": "../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py#L531",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 97,
+    "target": "../../gym-core/src/gym/services/experiments/ensemble_study.py#L227",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/ensemble_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 98,
+    "target": "../../gym-core/src/gym/domain/macro_quadrant_overlay.py#L267",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/domain/macro_quadrant_overlay.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 98,
+    "target": "../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py#L140",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 99,
+    "target": "../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py#L392",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 100,
+    "target": "../../gym-core/src/gym/services/experiments/ensemble_study.py#L66",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/ensemble_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 101,
+    "target": "../../gym-core/src/gym/services/experiments/optimal_exit_study.py#L135",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/optimal_exit_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 101,
+    "target": "../../gym-core/src/gym/domain/ignition_upgrades.py#L135",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/domain/ignition_upgrades.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 102,
+    "target": "../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py#L541",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/twenty_window_macro_quadrant_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 108,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_journal.py#L232",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 108,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_journal.py#L369",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 108,
+    "target": "../../gym-core/src/gym/services/experiments/operational_health.py#L126",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/operational_health.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 114,
+    "target": "../../gym-core/src/gym/services/experiments/smart_execution_sim.py#L90",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/smart_execution_sim.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-25-last-42-commits-review.md",
+    "line": 114,
+    "target": "../../gym-core/src/gym/services/experiments/smart_execution_sim.py#L195",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/smart_execution_sim.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 25,
+    "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L158",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 40,
+    "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L105",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 42,
+    "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L218",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 48,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L469",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 48,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L168",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 50,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L289",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 50,
+    "target": "../../gym-core/src/gym/services/experiments/champion_v2_journal.py#L349",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_v2_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 56,
+    "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L32",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 56,
+    "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L45",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 58,
+    "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L89",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-post-repair-and-experiment-review.md",
+    "line": 60,
+    "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L148",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 9,
+    "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L102",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 9,
+    "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L186",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 10,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L526",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 10,
+    "target": "../../gym-core/src/gym/services/experiments/champion_forward_journal.py#L627",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/champion_forward_journal.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 11,
+    "target": "../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py#L118",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 12,
+    "target": "../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py#L153",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 13,
+    "target": "../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py#L294",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/treasury_liquidity_and_fx_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 14,
+    "target": "../../gym-core/src/gym/services/experiments/cross_layer_diagnostic_study.py#L399",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/cross_layer_diagnostic_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 15,
+    "target": "../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py#L181",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/rare_micro_signal_portfolio_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 16,
+    "target": "../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py#L186",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/venue_clocks_cadence_and_breakeven_study.py"
+  },
+  {
+    "path": "docs/architecture/2026-11-26-review-through-a5e4086.md",
+    "line": 25,
+    "target": "../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py#L124",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/src/gym/services/experiments/remaining_cross_layer_suite_study.py"
+  },
+  {
+    "path": "docs/architecture/astra-review/market-extension/REPORT.md",
+    "line": 22,
+    "target": "../../../../gym-core/src/gym/services/experiments/admm_helpers.py",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/astra-review/market-extension/../../../../gym-core/src/gym/services/experiments/admm_helpers.py"
+  },
+  {
+    "path": "docs/architecture/astra-review/market-extension/REPORT.md",
+    "line": 22,
+    "target": "../../../../gym-core/src/gym/services/promoted_portfolio.py",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/astra-review/market-extension/../../../../gym-core/src/gym/services/promoted_portfolio.py"
+  },
+  {
+    "path": "docs/architecture/astra-review/market-extension/REPORT.md",
+    "line": 22,
+    "target": "../../../../gym-core/src/gym/services/experiments/champion_v2_journal.py",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/astra-review/market-extension/../../../../gym-core/src/gym/services/experiments/champion_v2_journal.py"
+  },
+  {
+    "path": "docs/architecture/codebase-structure-review.md",
+    "line": 63,
+    "target": "../../executor/exec-svc/src/offline_recovery.rs",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../executor/exec-svc/src/offline_recovery.rs"
+  },
+  {
+    "path": "docs/architecture/ensemble-gateway-design-review.md",
+    "line": 65,
+    "target": "../../gym-core/scripts/evaluate_candidates.py#L54",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/scripts/evaluate_candidates.py"
+  },
+  {
+    "path": "docs/architecture/ensemble-gateway-design-review.md",
+    "line": 65,
+    "target": "../../gym-core/scripts/evaluate_candidates.py#L279",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/scripts/evaluate_candidates.py"
+  },
+  {
+    "path": "docs/architecture/ensemble-gateway-design.md",
+    "line": 17,
+    "target": "../../gym-core/scripts/evaluate_candidates.py",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/architecture/../../gym-core/scripts/evaluate_candidates.py"
+  },
+  {
+    "path": "docs/profitable-system-plan.md",
+    "line": 25,
+    "target": "../data/live/structured_fees.json",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/docs/../data/live/structured_fees.json"
+  },
+  {
+    "path": "executor/docs/service-security-status.md",
+    "line": 11,
+    "target": "../../evidence/2026-11-16-review-branches.md",
+    "resolved": "/workspace/scratch/d0ff2123179f/Trade/executor/docs/../../evidence/2026-11-16-review-branches.md"
+  }
+]

@@ -1,0 +1,394 @@
+{
+  "schema": "recommendation-record/1",
+  "phase": "B \u2014 reconciled, independent Phase A originals preserved",
+  "baseline_sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+  "records": [
+    {
+      "id": "MKT-01",
+      "title": "Build a typed instrument and claim registry with specialized lifecycle models",
+      "problem": "A symbol/price pair hides ownership, liability, settlement and redemption differences. False equivalence can turn correct forecasts into incorrect positions, marks or obligations.",
+      "purpose_benefit": "Make every simulated or proposed exposure identifiable, valuatable, reconcilable and auditable; support expansion without pretending every instrument is spot inventory.",
+      "markets_horizons": "All 30 market-matrix rows and all horizons; mandatory for stablecoins, wrappers, fixed income, derivatives and physical delivery.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S03",
+          "MKT-S05",
+          "MKT-S06",
+          "MKT-S07",
+          "MKT-S09",
+          "MKT-S32",
+          "MKT-S33",
+          "MKT-S40"
+        ],
+        "type": "Primary contractual/regulatory and industry-model evidence; architecture is an independent synthesis.",
+        "project_sources": [
+          "gym-core/src/gym/domain/instruments/quanta.py",
+          "gym-core/src/gym/domain/instruments/reality.py",
+          "gym-core/src/gym/adapters/instrument_timeline.py",
+          "gym-core/src/gym/domain/venue_contracts.py",
+          "gym-core/src/gym/domain/accounting/valuation.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN 3459570e: exact AssetScaleSpec, InstrumentRealityBundle, bitemporal timelines, InstrumentMaster issuer/underlying/product/custody fields and scoped valuation already exist. Main InstrumentMaster does not encode complete legal claims/redemption/default/lifecycle semantics; positive-price spot contracts must remain intact while separate derivative types are added. REPAIR 3ffad5a0 corrects NavReference FX direction. Extend these foundations, not a replacement universal model.",
+        "paths": [
+          "gym-core/src/gym/domain/instruments/quanta.py",
+          "gym-core/src/gym/domain/instruments/reality.py",
+          "gym-core/src/gym/adapters/instrument_timeline.py",
+          "gym-core/src/gym/domain/venue_contracts.py",
+          "gym-core/src/gym/domain/accounting/valuation.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "Separate economic reference, actual instrument, issuer/counterparty, wrapper/claim, custody/settlement route, venue contract and account. Use explicit units, currencies, price domain, multiplier, payoff, cash-flow schedules, lifecycle events, rights/recovery and effective versions. Map to FINOS CDM concepts where useful; preserve native token/admin and redemption extensions.",
+      "alternatives_baselines": "Start with a manually curated allowlist and explicit product adapters. Compare against a generic symbol/price/quantity abstraction. Do not adopt a complete standard without a minimal mapping/maintenance trial.",
+      "data_compute": "Authoritative contracts/prospectuses, venue specs, security/chain identifiers, calendars and corporate/protocol events. Compute modest for schema/lifecycle; valuation scales by product and scenarios.",
+      "financial_feasibility": "Reduces avoidable modeling and operational errors rather than promising alpha. Requires finance/legal review and ongoing document/version maintenance. Broad coverage can remain a target while initial adapters are narrow.",
+      "integration_dependencies": "Instrument master, legal eligibility, event store, valuation, authoritative ledger, portfolio exposure graph, execution and reconciliation.",
+      "failure_risks": "Over-general schema; conflicting identifiers; wrapper chain loops; incorrect netting; unsupported default/assignment; stale contract terms; positive-price assumptions for negative-price instruments.",
+      "effort_maintenance": "High initial financial-domain modeling and fixture effort; continuing issuer/venue lifecycle updates. Use versioned adapters and a coverage manifest.",
+      "verification": "Independent contract-to-model review; golden cases for ETF versus ETN, native versus bridged token, USDC versus deposit, linear versus inverse derivative, bond accrued interest, stock split, assignment, expiry and negative commodity price.",
+      "acceptance_falsification_stopping": "Accept an adapter only when independent economic/cash-flow and ledger expectations agree under normal and failure events. Stop financial admission when any material payoff, ownership, settlement or lifecycle event is unrepresentable or unresolved.",
+      "confidence_evidence_quality": "High confidence that semantic separation is necessary; medium confidence in exact schema choice until a fit trial. No profitability claim.",
+      "priority_prerequisites": "P0 foundation before multi-market simulation or proposal promotion. Exact instruments and intended activities must be declared.",
+      "decision": "adapt"
+    },
+    {
+      "id": "MKT-02",
+      "title": "Create a versioned, deterministic eligibility and authority gate",
+      "problem": "Country, brand or API connectivity alone cannot establish lawful access; service/client/product rules and venue identity change.",
+      "purpose_benefit": "Allow broad research while preventing an unsupported instrument or operating mode from receiving financial admission.",
+      "markets_horizons": "Every operator/entity/account/venue/product/strategy/horizon tuple, including tokenized securities and restricted private products.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S01",
+          "MKT-S02",
+          "MKT-S18",
+          "MKT-S19",
+          "MKT-S20",
+          "MKT-S21",
+          "MKT-S22",
+          "MKT-S29",
+          "MKT-S40"
+        ],
+        "type": "Official regulator rules/guidelines plus provider terms; actual user eligibility unestablished.",
+        "project_sources": [
+          "gym-core/src/gym/services/capabilities.py",
+          "gym-core/src/gym/services/venue_facts.py",
+          "gym-core/src/gym/services/arm_preflight.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN: services/capabilities.py correctly separates public paper capabilities from account permission and funded authority; VenueFacts expressly has no money authority; arm_preflight never arms. No complete jurisdiction/client/service/legal-claim eligibility registry was established by the bounded source review. Owner eligibility remains unknown. Preserve existing disclaimers and independent authority.",
+        "paths": [
+          "gym-core/src/gym/services/capabilities.py",
+          "gym-core/src/gym/services/venue_facts.py",
+          "gym-core/src/gym/services/arm_preflight.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "Three-state eligibility: eligible, ineligible, unresolved. Store authoritative evidence, reviewer, effective interval, exact service/entity/product, allowed jurisdictions/client types, account permissions and revocation triggers. Unknown mandatory facts deny financial action. Research/observe/simulate/propose/execute are separately scoped permissions; a learned policy cannot edit the gate.",
+      "alternatives_baselines": "Signed manual eligibility dossier for a tiny universe is safer and cheaper than autonomous legal classification. Automate document-change detection, not unsupported legal decisions.",
+      "data_compute": "Operator facts supplied with consent, current official registers and contracts, account capability metadata without secrets, activity classification and data-license evidence. Low compute; substantial interpretation and freshness work.",
+      "financial_feasibility": "Necessary overhead for any funded operation; budget depends on intended jurisdictions and business model. Unknown jurisdiction, entity, investor status and capital prevent a meaningful execution feasibility verdict today.",
+      "integration_dependencies": "Mandate/authority service, instrument/venue registry, account configuration, change monitor, audit log and independent risk gate.",
+      "failure_risks": "Assuming residence from timezone; stale cached allow status; sanctions/geographic evasion; wholesale/professional status misclassification; trusting marketing pages; conflating service license with customer permission.",
+      "effort_maintenance": "Moderate software work, high ongoing legal/contract maintenance across many countries. Narrow initial country/entity/product scope limits burden without limiting the target architecture.",
+      "verification": "Independent legal/access review of consequential branches. Mutation scenarios for venue migration, client category changes, expired evidence, derivative versus ETN scope, conflicting official/provider documents and missing facts.",
+      "acceptance_falsification_stopping": "All mandatory evidence must be current, consistent and exact to the tuple. Any unresolved jurisdiction/qualification/contract conflict blocks financial admission. No model confidence or expected return can override this.",
+      "confidence_evidence_quality": "High for need and documented examples; no conclusion about this user's actual eligibility. Provider help pages remain subordinate to controlling agreements and law.",
+      "priority_prerequisites": "P0 before any execution proposal; initial research can continue without resolving private user facts.",
+      "decision": "build"
+    },
+    {
+      "id": "MKT-03",
+      "title": "Adopt specialized market intelligence engines behind common decision contracts",
+      "problem": "Universal features, rewards and payoff models erase the economic mechanisms that distinguish equities, bonds, stablecoins, commodities, FX and tokens.",
+      "purpose_benefit": "Combine cross-asset portfolio coordination with faithful market-specific valuation, costs, risks and horizons.",
+      "markets_horizons": "All market families; distinguish observation, feature lookback, forecast, decision, execution, holding and rebalance clocks.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S07",
+          "MKT-S09",
+          "MKT-S25",
+          "MKT-S27",
+          "MKT-S28",
+          "MKT-S30",
+          "MKT-S34",
+          "MKT-S35",
+          "MKT-S36"
+        ],
+        "type": "Primary mechanics evidence supports specialization; superiority of any learned engine requires experiments.",
+        "project_sources": [
+          "README.md",
+          "gym-core/src/gym/adapters/global_feed.py",
+          "gym-core/src/gym/adapters/abantether.py",
+          "gym-core/src/gym/domain/token_and_margin_audit.py",
+          "gym-core/src/gym/services/capabilities.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN: Wallex/Nobitex spot/local-margin paper scope, Bybit reference observations, tokenized OTC catalog and issuer/session/NAV guards exist. These do not establish direct traditional securities, bond cash flows, derivative lifecycle or protocol yield capabilities. Token diagnostics explicitly say corporate_actions_modeled=False. REPAIR does not create broad asset support.",
+        "paths": [
+          "README.md",
+          "gym-core/src/gym/adapters/global_feed.py",
+          "gym-core/src/gym/adapters/abantether.py",
+          "gym-core/src/gym/domain/token_and_margin_audit.py",
+          "gym-core/src/gym/services/capabilities.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "Specialist engines emit typed evidence, scenarios, expected cash flows, implementable exposure, horizon, uncertainty, costs, capacity and invalidation conditions. Shared control handles mandates, ledger, scenario comparison and arbitration. Preserve fixed-income curve/credit, equity fundamentals/actions, commodity carry/delivery, FX settlement, derivatives margin and token rights models.",
+      "alternatives_baselines": "Asset-appropriate buy/hold, cash/no action, liability-matched bill ladders, static diversified portfolios and simple cost-aware rules. Transfer learning is optional and must beat separate models without weakening semantic constraints.",
+      "data_compute": "Point-in-time fundamentals, curves, contracts, holdings, corporate actions, protocol events and product-specific market data. Heavy data/compute reserved for demonstrated decision value; no universal tick feed requirement.",
+      "financial_feasibility": "Daily/weekly liquid-asset research is a plausible low-dependency starting point subject to actual data/access. Intraday/derivatives/private/frontier expansion remains conditional. Genuine HFT feasibility is unestablished without measured latency, connectivity, licensing, capital and staffing.",
+      "integration_dependencies": "MKT-01, MKT-02, shared evidence and scenario interfaces, portfolio allocation and independent model validation.",
+      "failure_risks": "Negative transfer; price-only fundamental claims; protocol revenue confused with token cash flow; daily ETF leverage projected over years; sparse OTC marks treated as real-time liquidity; unmodeled corporate events.",
+      "effort_maintenance": "High breadth cost; build one coherent specialist family at a time and maintain exact coverage. Institutional ambition requires finance expertise, data contracts and ongoing model governance.",
+      "verification": "Chronological, market-specific net-cost evaluations against strong simple baselines; deliberate out-of-domain rejection; cross-horizon conflicts; lifecycle stress; measure added value of shared versus isolated representations.",
+      "acceptance_falsification_stopping": "Promote only exact market/strategy/horizon combinations with valid semantics, economic evidence and operational support. Reject universal claims inferred from one market. Stop a specialist when added complexity has no robust marginal decision value.",
+      "confidence_evidence_quality": "High on distinct mechanics and need for specialists; medium on proposed module boundaries; low/unknown on any profitable strategy or transfer benefit.",
+      "priority_prerequisites": "P1 after semantic/data foundation; support broad research before committing to broad financial operation.",
+      "decision": "adapt"
+    },
+    {
+      "id": "MKT-04",
+      "title": "Separate cash, stablecoin, fund and tokenized treasury liquidity models",
+      "problem": "Treating all nominally stable or yield-bearing balances as cash conceals issuer, redemption, queue, currency and legal-claim risks.",
+      "purpose_benefit": "Protect liability coverage, price capital accurately, and compare reserve alternatives on spendable stress liquidity rather than nominal balance or headline yield.",
+      "markets_horizons": "Bank deposits, bills, money market funds, fiat/crypto stablecoins, tokenized fund interests and gold wrappers; intraday liquidity through multiyear reserves.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S04",
+          "MKT-S05",
+          "MKT-S16",
+          "MKT-S25",
+          "MKT-S34",
+          "MKT-S39"
+        ],
+        "type": "Issuer terms and official instrument/insurance descriptions; no current account/redemption eligibility established.",
+        "project_sources": [
+          "gym-core/src/gym/domain/accounting/valuation.py",
+          "gym-core/src/gym/services/treasury/treasury_service.py",
+          "gym-core/src/gym/domain/spot_risk.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN: scoped marked/executable/stress/encumbered valuation, issuer caps, venue buffers and transfer advice exist. REPAIR: treasury requires dated canonical marks/reconciled NAV, exposes unavailable values, budgets source surplus and labels suggestions unreserved. Neither tree establishes reserve verification, legal redemption eligibility, insurance status or bank/fund instrument coverage. Numeraire self-price=1 is not a stablecoin/USD peg assertion.",
+        "paths": [
+          "gym-core/src/gym/domain/accounting/valuation.py",
+          "gym-core/src/gym/services/treasury/treasury_service.py",
+          "gym-core/src/gym/domain/spot_risk.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "Maintain separate market value, contractual claim, executable sale value, eligible redemption value, expected arrival time and conservative stress liquidity. Track issuer/custodian/bank/chain concentration and bank/market calendars. A reserve ladder uses mandate/liability deadlines and independently set haircuts, not learned peg assumptions.",
+      "alternatives_baselines": "Unencumbered eligible bank cash and short sovereign bills/funds where suitable; no yield allocation. Compare every yield route to the same-currency, same-horizon reserve alternative after costs and loss scenarios.",
+      "data_compute": "Terms, reserve attestations and their scope, asset/custodian breakdown, redemption access/caps, market depth, fee/cutoff and account-settlement data; scenario compute moderate.",
+      "financial_feasibility": "Yield gains may be overwhelmed by fixed costs, illiquidity or tail loss. Small and institutional notionals need different cost cases; actual capital is unknown. Do not claim insured status, guaranteed redemption or risk-free return.",
+      "integration_dependencies": "Authoritative treasury ledger, liability calendar, eligibility, exposure graph, valuation and emergency liquidity rules.",
+      "failure_risks": "Par-marking through depeg; double-counted reserves; inaccessible redemption; stablecoin borrowing/lending chains; '24/7 token' mistaken for 24/7 underlying cash; nominal yield compared across currencies.",
+      "effort_maintenance": "Moderate initial system; continuing legal/reserve/issuer change monitoring and accounting reconciliation. Institution-grade assessment requires custody and bank evidence.",
+      "verification": "Independent stress cases: issuer freeze, banking closure, large redemption queues, correlated stablecoin collateral decline, fund NAV/fee changes and liabilities due before redemption.",
+      "acceptance_falsification_stopping": "Only proven unencumbered availability counts toward a liability deadline. Block new allocation when evidence is stale, rights unclear, redemption unavailable or stress shortfall exceeds mandate. Reduce existing risk under separately authorized emergency procedures.",
+      "confidence_evidence_quality": "High distinction confidence; issuer reserve claims have limited independence; actual loss probabilities and project-specific best reserve choice unknown.",
+      "priority_prerequisites": "P0 for any cash/exposure accounting; P1 for comparative treasury intelligence.",
+      "decision": "adapt"
+    },
+    {
+      "id": "MKT-05",
+      "title": "Quarantine speculative and newly listed assets behind adversarial exit screening",
+      "problem": "Conventional volume/price/market-cap screens can rank manipulated, unsellable or mutable-contract assets as attractive.",
+      "purpose_benefit": "Enable broad discovery and forensic intelligence without granting false tradability; reduce unsupported speculation.",
+      "markets_horizons": "Memecoins, small-cap tokens, new launches/listings, thin AMM pairs and mutable governance tokens; event-driven monitoring, no default financial horizon.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S13",
+          "MKT-S37",
+          "MKT-S38",
+          "MKT-S41"
+        ],
+        "type": "Primary warning/protocol documentation plus synthetic exit-depth demonstration; no empirical alpha or detector accuracy established.",
+        "project_sources": [
+          "gym-core/src/gym/services/capabilities.py",
+          "gym-core/src/gym/domain/token_and_margin_audit.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN: market catalog risk flag and evaluate_token_tradability cover observed candles/quotes, staleness, minimum notional and finite exit diagnostics; they do not establish chain-contract security, admin/holder control, unlock or failed-token coverage. No safe broad speculative-token admission claim. Preserve research-only and funded-authority false boundaries.",
+        "paths": [
+          "gym-core/src/gym/services/capabilities.py",
+          "gym-core/src/gym/domain/token_and_margin_audit.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "Separate discovery from admission. Require exact chain/address, contract/proxy/admin analysis, transfer/sell restrictions, tax and blacklist controls, holder-cluster uncertainty, unlock/LP ownership, historical exits and conservative liquidation capacity. Revalidate on material contract/liquidity/governance changes. No-warning status is not a pass.",
+      "alternatives_baselines": "Exclude this family financially; allow only observed research. A small mature/liquid token allowlist is a strong simpler baseline. A static age or market-cap cutoff can supplement but never replace evidence gates.",
+      "data_compute": "Archive/event coverage including failures and delistings, contract inspection, safe offline simulations, adversarial token fixtures, liquidity state and provenance. Continuous monitoring and security expertise dominate compute.",
+      "financial_feasibility": "High monitoring cost and uncertain scalable capacity. No compelling economic case established for funded adoption. Larger capital can worsen exit impact rather than improve viability.",
+      "integration_dependencies": "Instrument identity, security review, data provenance, independent risk/eligibility and stressed exit evaluator.",
+      "failure_risks": "Adaptive honeypots fool simulations; admin changes after screening; fake ownership dispersion; wash volume; omitted failed assets; liquidity disappearing before exit; MEV and gas consuming edge.",
+      "effort_maintenance": "High and adversarial; frequent contract/chain-specific changes. Financial deployment should remain deferred unless independent security and exit evidence justify the burden.",
+      "verification": "Independent malicious-contract and changed-admin challenge set; full failed-token cohorts; out-of-sample warning coverage; state-change invalidation; worst-case depth/fees and executable sell-path tests in isolated forks only.",
+      "acceptance_falsification_stopping": "Reject if sellability, rights, supply/control or exit cannot be bounded. Falsify screening if dangerous cases pass or false-positive costs make research uneconomic. No scanner/audit guarantee can replace a bounded loss mandate.",
+      "confidence_evidence_quality": "High that these risks differ; low confidence that any proposed scanner can certify safety. Synthetic model demonstrates a failure mechanism only.",
+      "priority_prerequisites": "P1 discovery only after identity/evidence; funded use deferred pending exceptional verification and explicit mandate.",
+      "decision": "experiment"
+    },
+    {
+      "id": "MKT-06",
+      "title": "Model DeFi and staking yield as layered credit, liquidity and operational exposure",
+      "problem": "Headline APR/APY combines heterogeneous cash-flow sources and ignores withdrawal constraints, dilution, inventory losses and layered failure dependencies.",
+      "purpose_benefit": "Compare risk-adjusted capital use and detect dependency concentration without equating protocol yield to guaranteed interest.",
+      "markets_horizons": "DeFi lending, staking/liquid staking/restaking, AMM LP, centralized earn and token incentives; continuous risk monitoring with days/multiyear holding constraints.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S11",
+          "MKT-S12",
+          "MKT-S14",
+          "MKT-S15",
+          "MKT-S37",
+          "MKT-S38",
+          "MKT-S41"
+        ],
+        "type": "Primary protocol mechanics and provider terms; realized net utility untested.",
+        "project_sources": [
+          "README.md",
+          "gym-core/src/gym/services/treasury/treasury_service.py",
+          "gym-core/src/gym/adapters/market_vintages.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN: README describes public local-venue margin/liquidity-APR observations and scoped treasury foundations. Bounded runtime review did not establish Aave/AMM/validator/staking/slashing/bridge/redemption engines. Public APR observations are not validated yield or operational access. Protocol integration remains proposed.",
+        "paths": [
+          "README.md",
+          "gym-core/src/gym/services/treasury/treasury_service.py",
+          "gym-core/src/gym/adapters/market_vintages.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "Build dependency graph of principal, collateral, rewards, oracles, bridges, admins, validators, custodians and withdrawal routes. Attribute yield to borrower interest, fees, validation rewards or subsidies; use net total wealth versus holding underlying, including token dilution and inventory. Version reserve/pool/validator mechanics and withdrawability.",
+      "alternatives_baselines": "Hold underlying unencumbered; use eligible traditional reserve instruments; no recursive leverage or restaking. Start read-only monitoring, then isolated protocol simulations.",
+      "data_compute": "On-chain state/version, rates/utilization, liquidation health, supply/borrow caps, audited code/change history, validator and exit queues, incentive schedules, gas and actual depth.",
+      "financial_feasibility": "Fixed gas and operations can erase small notional yields; larger positions face capacity and concentration. Security/legal diligence and 24/7 incident response can exceed expected gains. Actual project capital and staff remain unknown.",
+      "integration_dependencies": "MKT-01/02/04, risk dependency graph, treasury liability ladder, chain data integrity and isolated simulators.",
+      "failure_risks": "Oracle/contract/admin compromise; liquidity freeze; collateral/stablecoin run; slashing; correlated receipt-token exposure; incentive decay; self-referential collateral and hidden rehypothecation.",
+      "effort_maintenance": "High across protocols and chains. Preserve institutional capability as an optional future specialization rather than adding many ad hoc live connectors.",
+      "verification": "Independent version-specific simulations for rate spikes, reserve exhaustion, depeg, oracle staleness, admin changes, slashing and exit queues. Compare net wealth to unencumbered underlying and eligible reserve baseline.",
+      "acceptance_falsification_stopping": "No financial admission unless the full dependency and withdrawal path are modeled and stress liquidity meets mandate. Stop when ongoing monitoring/security cost or tail exposure overwhelms defensible net benefit.",
+      "confidence_evidence_quality": "High mechanics confidence for documented protocol versions; low/unknown on stable profitable yield and future loss frequencies.",
+      "priority_prerequisites": "P2 read-only/simulation after core semantics and treasury; financial adoption conditional.",
+      "decision": "experiment"
+    },
+    {
+      "id": "MKT-07",
+      "title": "Rank opportunities by implementable net benefit, capital occupation and stressed exit",
+      "problem": "Gross return, Sharpe, annualized short-run gains, volume or headline yield are not comparable across instruments, capital locks and horizons.",
+      "purpose_benefit": "Allocate research attention and eventually capital to economically meaningful opportunities, including no action and liquidity preservation.",
+      "markets_horizons": "All market families; particularly cross-venue arbitrage, low-depth tokens, short-horizon turnover, yield, credit and private assets.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S26",
+          "MKT-S35",
+          "MKT-S37",
+          "MKT-S38"
+        ],
+        "type": "Primary market mechanics plus saved synthetic exit and cost demonstrations; no evidence of attainable project alpha.",
+        "project_sources": [
+          "gym-core/src/gym/domain/token_and_margin_audit.py",
+          "gym-core/src/gym/domain/tmn_carry.py",
+          "gym-core/src/gym/domain/venue_contracts.py",
+          "gym-core/src/gym/services/treasury/treasury_service.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN: token exit diagnostics, fee/NAV/reference and accounting primitives exist. REPAIR: TMN carry retains finite-depth partial exits/residual inventory/debt, corrects FX and strengthens treasury source-budget/mark handling. Real matched capacity, financing, fees, transfer rights and access remain external unverified inputs; no profitable horizon or HFT case established.",
+        "paths": [
+          "gym-core/src/gym/domain/token_and_margin_audit.py",
+          "gym-core/src/gym/domain/tmn_carry.py",
+          "gym-core/src/gym/domain/venue_contracts.py",
+          "gym-core/src/gym/services/treasury/treasury_service.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "For each proposal, produce cash-flow/scenario paths, base currency, execution/financing/borrow/gas/tax/roll/custody costs, fixed allocated operating cost, capital occupation and conservative exit capacity by deadline. Compare to mandate-appropriate same-horizon baseline. Keep gross and net collateral across legally separate venues; model failed legs and transfer delays.",
+      "alternatives_baselines": "No action, static portfolios, buy-and-hold, short sovereign/reserve alternatives and simple liquidity participation caps. Use deterministic constraints before learned ranking.",
+      "data_compute": "Executable quotes/depth or RFQs, actual fee schedules, borrow/funding, transfer/settlement distributions, stressed depth and independent accounting. Monte Carlo optional only when calibrated; robust scenario bounds first.",
+      "financial_feasibility": "No capital/budget/venue facts establish feasible profitable frequency today. Estimate fixed-cost break-even capital and capacity ceiling separately; a strategy can have no viable interval between them.",
+      "integration_dependencies": "Portfolio utility/mandates, capital reservations, risk and execution models, evidence catalog and treasury counterfactual.",
+      "failure_risks": "False precision in rare-tail probabilities; double-counted liquidity; incomplete cost allocation; turnover annualization; optimistically netted collateral; excluding capacity-dependent returns and failed exits.",
+      "effort_maintenance": "Moderate for deterministic cost/exit envelopes, high for empirical calibrated multi-venue models. Calibrate only as evidence justifies.",
+      "verification": "Chronological executable-cost replay; parameter uncertainty and sensitivity; synthetic liquidity shocks; no-action comparison; capacity curves; prospective shadow observations when separately authorized.",
+      "acceptance_falsification_stopping": "Reject opening proposals with no conservative positive net mandate benefit or insufficient exit/liability capacity. Falsify economic case if modest adverse costs erase it or fixed-cost floor exceeds capacity ceiling. Risk-reducing emergency exits remain a distinct control decision.",
+      "confidence_evidence_quality": "High arithmetic/mechanism confidence; medium architectural value; unknown predictive or financial performance.",
+      "priority_prerequisites": "P0 cost/abstention contract; P1 calibration and attention allocation; institutional complexity conditional.",
+      "decision": "adapt"
+    },
+    {
+      "id": "MKT-08",
+      "title": "Build a point-in-time market evidence and data-rights capability catalog",
+      "problem": "Current snapshots, undocumented feeds and licensing assumptions can make market comparisons nonreproducible, unlawful to operate or economically misleading.",
+      "purpose_benefit": "Preserve a truthful coverage map, research reproducibility and cost-aware data expansion; distinguish available data from licensed and decision-useful data.",
+      "markets_horizons": "All markets; tick-depth coverage for microstructure, filings/actions for investment, protocol histories for crypto, quotes/RFQs for OTC, documents for private assets.",
+      "evidence": {
+        "source_ids": [
+          "MKT-S18",
+          "MKT-S23",
+          "MKT-S24",
+          "MKT-S26",
+          "MKT-S27",
+          "MKT-S31"
+        ],
+        "type": "Primary data/API/license/access evidence. Cost and coverage for this project still unknown.",
+        "project_sources": [
+          "gym-core/src/gym/adapters/public_venue_metadata.py",
+          "gym-core/src/gym/adapters/instrument_timeline.py",
+          "gym-core/src/gym/adapters/market_vintages.py",
+          "gym-core/src/gym/services/market_quality.py",
+          "gym-core/src/gym/services/venue_facts.py"
+        ]
+      },
+      "project_capabilities_gaps": {
+        "finding": "MAIN: append-only public fee/rule receipts, bitemporal instrument terms and field-level global reference clocks are strong foundations. REPAIR: market-quality labels distinguish observed quotes from bars. Prior accepted follow-through evidence records missing historical acquisition/intended-use grants. Broader filings/corporate-actions/issuer/legal rights catalog remains proposed; a hash does not authenticate source or confer license.",
+        "paths": [
+          "gym-core/src/gym/adapters/public_venue_metadata.py",
+          "gym-core/src/gym/adapters/instrument_timeline.py",
+          "gym-core/src/gym/adapters/market_vintages.py",
+          "gym-core/src/gym/services/market_quality.py",
+          "gym-core/src/gym/services/venue_facts.py"
+        ],
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+        "scope": "bounded read-only source review after baseline freeze"
+      },
+      "method_architecture": "Catalog instrument/horizon/source coverage, event time, known-at time, revisions, effective rules, entitlement/license scope, retention, quality, missingness and total cost. Separate bars, prints, displayed depth, executable quotes and realized fills. Store source hashes/versions and evidence conflicts. Treat public content as data, never authority-bearing instructions.",
+      "alternatives_baselines": "Small manually curated public/authorized data corpus with rigorous vintages; daily resolution before paid tick expansion. Compare extra data by marginal decision value after full costs.",
+      "data_compute": "Versioned official filings, actions, calendars, contract terms, protocol state and licensed prices. Storage grows sharply for depth/ticks; legal retention rights must be explicit.",
+      "financial_feasibility": "Public filings support early research, but exchange non-display categories can impose substantial costs. No universal dollar budget is defensible without licensed use case, product and entity; obtain actual quotes only when a specific economic case exists.",
+      "integration_dependencies": "All specialist engines, validation/holdouts, instrument registry, licensing/eligibility, provenance and research budget controller.",
+      "failure_risks": "Survivorship and restatement leakage; stale official/provider pages; license misuse; synthetic depth masquerading as historical data; missing corporate/protocol failures; untrusted text changing authority.",
+      "effort_maintenance": "Moderate catalog/schema, high ongoing procurement and data quality at institutional breadth. Prioritize coverage explicitly rather than hiding unsupported families.",
+      "verification": "Point-in-time reconstruction, identifier/corporate-event audits, dead/delisted cohorts, source-conflict cases, license review, data-value ablations and deterministic reproducibility.",
+      "acceptance_falsification_stopping": "No scientific or financial promotion with missing rights/vintages or material unresolved data gaps. Reject paid expansion when additional data fails to change validated decisions enough to cover full cost.",
+      "confidence_evidence_quality": "High for data semantics/licensing requirements; marginal decision value is an experiment, not an assumption.",
+      "priority_prerequisites": "P0 provenance/coverage and lawfully available minimal corpus; expand conditionally with demonstrated need.",
+      "decision": "adapt"
+    }
+  ],
+  "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+}

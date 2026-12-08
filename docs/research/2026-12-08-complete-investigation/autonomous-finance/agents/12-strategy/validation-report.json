@@ -1,0 +1,24 @@
+{
+  "schema": "strategy-artifact-validation/1",
+  "validated_utc": "2026-12-08T18:17:55.289000+00:00",
+  "recommendations": 14,
+  "fields_per_record": 19,
+  "sources": 25,
+  "baseline_hash": "bc0b9ca22dce914185d969ac2aa53b6c8c03f6fdb4c224bd2ddc727f0cf2bc7f",
+  "baseline_unchanged": true,
+  "opportunities": 14,
+  "roadmap_gates": 12,
+  "futures": 6,
+  "rejected_deferred": 16,
+  "cross_review": 27,
+  "verdict_counts": {
+    "narrowed": 8,
+    "unresolved": 2,
+    "failed": 12,
+    "supported": 5
+  },
+  "question_coverage": 30,
+  "errors": [],
+  "result": "PASS",
+  "scope": "Schema/provenance checks only, not economic or financial readiness."
+}

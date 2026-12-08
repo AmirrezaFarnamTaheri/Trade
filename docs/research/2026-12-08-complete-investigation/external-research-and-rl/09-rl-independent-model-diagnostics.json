@@ -1,0 +1,50 @@
+[
+  {
+    "source": "existing",
+    "horizon": 200,
+    "initial_actions_by_signal": {
+      "(0, 1)": 2,
+      "(1, 1)": 28,
+      "(1, 2)": 2
+    },
+    "stationary_drift_min": -0.0017652663826426445,
+    "stationary_drift_max": 0.0014080824826764498,
+    "mean_abs_stationary_drift": 0.0006386519808993173
+  },
+  {
+    "source": "existing",
+    "horizon": 5000,
+    "initial_actions_by_signal": {
+      "(0, 1)": 15,
+      "(1, 2)": 16,
+      "(1, 1)": 1
+    },
+    "stationary_drift_min": -0.0017652663826426445,
+    "stationary_drift_max": 0.0014080824826764498,
+    "mean_abs_stationary_drift": 0.0006386519808993173
+  },
+  {
+    "source": "uniform",
+    "horizon": 200,
+    "initial_actions_by_signal": {
+      "(1, 1)": 28,
+      "(1, 2)": 2,
+      "(0, 1)": 2
+    },
+    "stationary_drift_min": -0.002060646340882014,
+    "stationary_drift_max": 0.002108283076878467,
+    "mean_abs_stationary_drift": 0.000671940887947837
+  },
+  {
+    "source": "uniform",
+    "horizon": 5000,
+    "initial_actions_by_signal": {
+      "(1, 2)": 13,
+      "(0, 1)": 18,
+      "(1, 1)": 1
+    },
+    "stationary_drift_min": -0.002060646340882014,
+    "stationary_drift_max": 0.002108283076878467,
+    "mean_abs_stationary_drift": 0.000671940887947837
+  }
+]

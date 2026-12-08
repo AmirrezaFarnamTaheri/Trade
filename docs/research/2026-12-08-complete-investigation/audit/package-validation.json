@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "source_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "tracked_worktree_clean": true,
+  "all_1651_source_hashes_rechecked": true,
+  "frozen_outside_in_sha256": "9ff9d9a008077afd33209745edbc126c913e90f0051cbb16af27d0d88ab668fc",
+  "findings": 32,
+  "severity_counts": {
+    "P1": 7,
+    "P2": 21,
+    "P3": 4
+  },
+  "validated_source_locations": 98,
+  "source_coverage": {
+    "mechanical_only": 1354,
+    "semantic_targeted": 70,
+    "semantic_full": 214,
+    "search_only": 13
+  },
+  "semantic_file_union": 284,
+  "module_assessments": 44,
+  "domain_records": 28,
+  "roadmap_items": 28,
+  "executive_answers": 40,
+  "mapped_deliverables": 46,
+  "strict_json_files_checked": 50,
+  "csv_files_checked": 23,
+  "audit_python_files_parsed": 24,
+  "scope": "Consistency and provenance of the audit package only; no extra product qualification or funded authority inferred."
+}

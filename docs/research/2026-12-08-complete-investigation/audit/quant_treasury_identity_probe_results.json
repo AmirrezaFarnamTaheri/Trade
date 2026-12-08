@@ -1,0 +1,40 @@
+{
+  "priced": {
+    "issuer_utilization": {
+      "TETHER": "1"
+    },
+    "breached_issuers": [
+      "TETHER"
+    ]
+  },
+  "missing_mark": {
+    "issuer_utilization": {
+      "TETHER": "0"
+    },
+    "breached_issuers": []
+  },
+  "zero_nav": {
+    "issuer_utilization": {
+      "TETHER": "0"
+    },
+    "breached_issuers": []
+  },
+  "semantic_digest_closure": {
+    "excluded_dependencies": [
+      {
+        "changed_path": "services/forward/forward_helpers.py",
+        "digest_unchanged": true
+      },
+      {
+        "changed_path": "adapters/candle_reader.py",
+        "digest_unchanged": true
+      },
+      {
+        "changed_path": "adapters/snapshot_io.py",
+        "digest_unchanged": true
+      }
+    ],
+    "included_control_change_detected": true,
+    "scope": "isolated copies only; source unchanged"
+  }
+}

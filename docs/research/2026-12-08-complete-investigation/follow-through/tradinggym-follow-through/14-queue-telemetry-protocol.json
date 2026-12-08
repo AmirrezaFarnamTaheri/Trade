@@ -1,0 +1,59 @@
+{
+  "schema": "queue-telemetry-protocol/1",
+  "as_of": "2026-12-08",
+  "task": "Read-only workload measurement before any scheduler-learning decision",
+  "inputs": "Existing research_jobs rows: id/state/created_at/started_at/finished_at; exclude request/outcome payloads",
+  "query_semantics": "One explicit as-of cutoff; future rows excluded; malformed/inconsistent clocks refuse; unfinished intervals right-censored at cutoff",
+  "metrics": [
+    "queue wait duration and censoring",
+    "peak simultaneously queued jobs",
+    "peak running jobs",
+    "arrival count and state counts",
+    "fraction of observed horizon with queue waiting",
+    "missing utility/computation-cost evidence"
+  ],
+  "event_order": "Interval end precedes start at equal timestamp; half-open intervals",
+  "missing_contract": "No job utility, mandatory coverage, compute quota, or practical improvement threshold is inferred from timestamps. Learning decision remains NOT_ESTABLISHED.",
+  "synthetic_oracles": [
+    {
+      "name": "empty",
+      "expected": {
+        "arrivals": 0,
+        "peak_queued": 0,
+        "peak_running": 0
+      }
+    },
+    {
+      "name": "no_contention",
+      "expected": {
+        "arrivals": 2,
+        "peak_queued": 0,
+        "peak_running": 1
+      }
+    },
+    {
+      "name": "queued_overlap",
+      "expected": {
+        "arrivals": 3,
+        "peak_queued": 2,
+        "peak_running": 1,
+        "queue_area_job_seconds": 10,
+        "queued_union_seconds": 8
+      }
+    },
+    {
+      "name": "right_censor",
+      "expected": {
+        "arrivals": 1,
+        "censored_waits": 1,
+        "queue_area_job_seconds": 6
+      }
+    },
+    {
+      "name": "future_and_invalid",
+      "expected": "Future arrivals omitted; finish before start refuses"
+    }
+  ],
+  "actual_workload_available": false,
+  "automatic_scheduler_or_authority_changes": false
+}

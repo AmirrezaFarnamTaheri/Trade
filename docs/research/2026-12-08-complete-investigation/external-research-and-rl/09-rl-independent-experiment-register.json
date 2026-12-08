@@ -1,0 +1,95 @@
+{
+  "status": "complete",
+  "as_of": "2026-12-08",
+  "experiments": [
+    {
+      "id": "RL2-E1",
+      "title": "Objective-matched finite-horizon control, independent behavior and fixed-detector comparison",
+      "status": "executed",
+      "question": "Does correct horizon/terminal accounting or an alternative behavior stream overturn RL1 fixed-Q/control interpretation, and can a simple detector improve a frozen policy under the registered shift?",
+      "config": "09-rl-independent-experiment-config.json",
+      "config_sha256": "7f10379447b55f2ad057b2fe3cc506306b9fa91b92e7bb9c7fc37f5500a7a8f9",
+      "code": "09-rl-independent-experiments.py",
+      "code_sha256": "a6462425698586754b20d8a610ea17281231adad5fef8731aa4801cf54d1cb69",
+      "input": "02-rl-experiment-results.json",
+      "input_sha256": "1649535e6d802292199a80dbc17c56c032f88bffbf4a6bbd980ea89eb5aff5d7",
+      "baselines": [
+        "flat",
+        "myopic true immediate reward",
+        "follow signal",
+        "reused RL1 fixed Q and immediate policy",
+        "uniform-stream fixed Q and immediate policy",
+        "discounted fitted DP on each dataset",
+        "finite fitted DP on each dataset",
+        "exact true-model finite DP",
+        "fixed controller plus registered CUSUM"
+      ],
+      "unique_logged_training_transitions": 1280000,
+      "q_updates_across_two_cost_fits": 2560000,
+      "training_seeds": 32,
+      "exact_evaluation_seed_cells": 384,
+      "policies_per_exact_cell": 12,
+      "sampled_detector_episodes": 64,
+      "policies_per_detector_episode": 4,
+      "failed_runs": 0,
+      "result_based_retuning": 0,
+      "measurement_scope": "arbitrary additive synthetic reward units; terminal closure cost included; no venue model or real market data",
+      "uncertainty": "Exact policy expectation in first subexperiment; seed bootstrap covers fitted-policy variability only. Detector bootstrap covers assigned training seed and simulated episode variability, conditional on two fixed scenarios. No simultaneous familywise coverage claimed.",
+      "acceptance": "Exact finite oracle weakly dominates all candidates for the matching true DGP; all cells reported; methodological findings only.",
+      "verification": {
+        "max_matrix_vs_recursion_or_bellman_error": 2.220446049250313e-16,
+        "comparisons": 48
+      },
+      "negative_results": [
+        "Fitted finite DP loses against flat at cost0.30 through spurious estimated long-run drift.",
+        "All frozen trained policies with active trading lose under shifted persistence0.55 at cost0.12.",
+        "CUSUM has9/32 stationary false alarms and reduces stationary reward relative to fixed control.",
+        "Uniform-stream fixed Q is worse than original exploratory-Q stream in the favorable moderate-cost cell."
+      ],
+      "limitations": [
+        "Fixed Q remains discounted and time-unaware; no claim that finite-horizon Q or tuned Q is intrinsically inferior.",
+        "Fitted control has correct exogenous factorization; structural-model information is an explicit task advantage.",
+        "CUSUM knows the alternative distribution and has irreversible flat fallback valid only in the toy.",
+        "Hypothetical detection exactly after step2000 is classified one boundary too late; no saved alarm occurs there, so numerical results unchanged."
+      ],
+      "root_reproduction": "10-root-rl2-reproduction.json; substantive JSON equal excluding runtime, all162 raw files byte-identical and NPZ arrays identical."
+    },
+    {
+      "id": "RL2-E2",
+      "title": "Exact shield-propensity pushforward, unsupported logs and structural replay",
+      "status": "executed",
+      "question": "Which action/proposal sampling variable and evidence route identify policy value?",
+      "config": "09-rl-independent-experiment-config.json",
+      "code": "09-rl-independent-experiments.py",
+      "method": "Exact Fraction arithmetic and a1000-row population with fixed frequencies; no Monte Carlo selection. Separate1000-row unsupported logs and two-step structural price-taking calculation.",
+      "results": {
+        "target": 1.8,
+        "valid_raw_proposal_IS": 1.8,
+        "valid_admitted_IS": 1.8,
+        "wrong_mixed_label_IS": 2.5,
+        "wrong_normalized_value": 1.8518518518518519,
+        "raw_per_draw_variance": 3.8933333333333335,
+        "admitted_per_draw_variance": 3.24,
+        "unsupported_ESS": null,
+        "unsupported_target_interval": [
+          -1,
+          1
+        ],
+        "structural_net_no_impact": 2.6,
+        "structural_net_impact_counterexample": -1.4
+      },
+      "acceptance": "Both correct ratios equal exact value, mixed-label ratio differs; unsupported action gives explicit nonidentification and null ESS; structural replay value is conditional on its assumptions.",
+      "limits": "Admitted action sufficient for outcomes, fixed known shield and full support in supported example. Price-taking example assumes full immediate fills and known fees, includes terminal closure and does not model actual venues.",
+      "failed_runs": 0,
+      "result_based_retuning": 0,
+      "replication": "Root isolated rerun reproduces all substantive values and raw files."
+    }
+  ],
+  "proposed_not_executed": [
+    "Uncertainty-aware/shrunk finite controller following high-cost negative result",
+    "Unknown-shift and recovery detector stress",
+    "Measured queue contention/simple scheduler/bandit comparison",
+    "Bounded structural allocation with robust MPC and learned residual",
+    "Belief-state fixed-parent execution after fidelity gate"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema": "project-evidence/1",
+  "as_of_utc": "2026-12-08T17:20:58.051667+00:00",
+  "source_records": [
+    {
+      "id": "INV-P01",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/fair_price.py",
+      "relative_path": "gym-core/src/gym/services/fair_price.py",
+      "sha256": "2b79928acbcd1ca5eacef5072cdc425afe978ecac5248572050e462aef95e57b",
+      "line_count": 151,
+      "supported_claim": "Causal append-only public fair-price journal explicitly marks observations non-executable and unauthenticated; no funded authority.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P02",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/venue_contracts.py",
+      "relative_path": "gym-core/src/gym/domain/venue_contracts.py",
+      "sha256": "ebede61ecdfbc56caabf3c3078d47f43ba375c7d316da45d68fc53a3de26553b",
+      "line_count": 208,
+      "supported_claim": "InstrumentMaster has issuer/product/calendar/custody fields; NavReference maps underlying prices/share ratio/FX but lacks full holder-rights or issuer-solvency evidence. Main uses multiplication for documented USD/USDT basis.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P03",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/forecasts/proposals.py",
+      "relative_path": "gym-core/src/gym/domain/forecasts/proposals.py",
+      "sha256": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b",
+      "line_count": 186,
+      "supported_claim": "ThesisForecast contains event probability, calibration reference, event payoff/false-positive loss, expected barrier time and barrier spec; it is not the proposed full long-term thesis contract.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P04",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/lot_projection.py",
+      "relative_path": "gym-core/src/gym/domain/accounting/lot_projection.py",
+      "sha256": "8003e89ca8747f71881ff2f8a971b70d4346debceecf8e8f8418209cd51dc2b3",
+      "line_count": 136,
+      "supported_claim": "LotIdentity/ThesisLot preserve thesis IDs and exact lot attribution, not documentary investment reasoning.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P05",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_grounding.py",
+      "relative_path": "gym-core/src/gym/services/research_grounding.py",
+      "sha256": "c394aad71dd0e614d57acad0eb66c00a970e7854b6ec7a7070a5199ae9849349",
+      "line_count": 98,
+      "supported_claim": "Numeric artifact checks allow VALUE/DIFFERENCE/RATIO for matched inputs/units, while reporting semantic grounding and source authenticity unverified.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P06",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/strategies/defensive_macro.py",
+      "relative_path": "gym-core/src/gym/domain/strategies/defensive_macro.py",
+      "sha256": "65431f386f173a9af3e3fc6d7c25bf73c4c9ba1746cfb174697ecc8ba0a680df",
+      "line_count": 158,
+      "supported_claim": "Contains price-return factor projections, stablecoin-depeg target adjustments and offline TMN carry stress; not macroeconomic release/vintage or company-statement analysis.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P07",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/scripts/token_premium.py",
+      "relative_path": "gym-core/scripts/token_premium.py",
+      "sha256": "4ad087728873d64542722856cc9e05fbc1b342ac854deb4e92878c66155b8c75",
+      "line_count": 51,
+      "supported_claim": "Descriptive token-underlying proxy comparison explicitly warns midnight UTC versus NY close timing differs; not intrinsic valuation or executable arbitrage proof.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P08",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/market_vintages.py",
+      "relative_path": "gym-core/src/gym/adapters/market_vintages.py",
+      "sha256": "4768123b361e342ad3876c53f179374597f498cede28fdae4ba7d045eaeaa36d",
+      "line_count": 117,
+      "supported_claim": "Bitemporal instrument records and field-level market reference vintages supply useful causal storage patterns; available field groups are price/funding/open interest, not macroeconomic/statements.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P09",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/forecasts/decision_frame.py",
+      "relative_path": "gym-core/src/gym/domain/forecasts/decision_frame.py",
+      "sha256": "5cf6ca20064aa8c66838a66e05297d430ade6b061b94715c9ed06e0b06ec7602",
+      "line_count": 103,
+      "supported_claim": "Immutable content-addressed decision headers include observation, ledger, working order, reality, policy and other state references.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P10",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/valuation.py",
+      "relative_path": "gym-core/src/gym/domain/accounting/valuation.py",
+      "sha256": "d31978034151b3c19ee465b8d53622563ecc703d72092224e9888c5f90094a19",
+      "line_count": 212,
+      "supported_claim": "Exact simulated-account mark/liability valuation and P&L waterfall; not a claim-specific fundamental fair-value estimate.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P11",
+      "tree": "unmerged_repairs",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/venue_contracts.py",
+      "relative_path": "gym-core/src/gym/domain/venue_contracts.py",
+      "sha256": "2e1fbaa2a9fa242e4c3945e46446c51ed86df95ec26a6c4be64b7593c7bb4db7",
+      "line_count": 216,
+      "supported_claim": "Separate repair divides by USD/USDT and validates positive finite Decimal inputs and aware observation time; still not a full valuation/thesis subsystem.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P12",
+      "tree": "unmerged_repairs",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/strategies/defensive_macro.py",
+      "relative_path": "gym-core/src/gym/domain/strategies/defensive_macro.py",
+      "sha256": "19df8d2c2c161478747d33cddf47a34a8295c20010d2bd3b91624c7578002e5a",
+      "line_count": 164,
+      "supported_claim": "Separate repair distinguishes mark-based survival from executable complete exit and debt resolution; no new statement/macro thesis ingestion.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P13",
+      "tree": "unmerged_repairs",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/docs/data-dependency-rights-2026-12-08.md",
+      "relative_path": "docs/data-dependency-rights-2026-12-08.md",
+      "sha256": "bf86e21f16120367a54d3e6e0e734e2c3ef672876abdd13a2494c2edd2d06591",
+      "line_count": 90,
+      "supported_claim": "Dated rights inventory states acquisition-bound grants remain UNKNOWN for examined checkpoint data. It does not declare universal rights clearance.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    },
+    {
+      "id": "INV-P14",
+      "tree": "main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_ledger.py",
+      "relative_path": "gym-core/src/gym/services/research_ledger.py",
+      "sha256": "165db69e111909a4ed5199a57c69136a5fdfe5f77c4836fac7b9ba8c12e34625",
+      "line_count": 511,
+      "supported_claim": "Persistent paper hypothesis/job/report/alert ledger explicitly grants no execution authority; useful research workflow foundation.",
+      "verification_scope": "Read-only source inspection; not complete runtime/system verification."
+    }
+  ],
+  "negative_search": {
+    "terms": [
+      "InvestmentThesis",
+      "class .*Thesis",
+      "companyfacts",
+      "ALFRED",
+      "FRED",
+      "EDGAR",
+      "DCF",
+      "free.cash.flow",
+      "terminal.value",
+      "balance.sheet",
+      "income.statement"
+    ],
+    "roots": [
+      "gym-core/src",
+      "gym-core/scripts",
+      "contracts"
+    ],
+    "globs": [
+      "*.py",
+      "*.json"
+    ],
+    "finding": "Only existing ThesisForecast/ThesisLot definitions matched relevant thesis search. No dedicated fundamental statement/EDGAR/ALFRED/DCF subsystem located in this bounded search. Absence of search matches is not proof of absence everywhere."
+  }
+}

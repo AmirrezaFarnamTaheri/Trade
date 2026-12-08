@@ -1,0 +1,698 @@
+{
+  "schema_version": "InvestmentThesis/1.0",
+  "thesis_id": "FICTIONAL-THESIS-001",
+  "version": 1,
+  "supersedes": null,
+  "fictional": true,
+  "status": "UNDER_REVIEW",
+  "created_at": "2026-12-08T12:00:00Z",
+  "as_of": "2026-12-08T10:00:00Z",
+  "expires_at": "2027-01-08T10:00:00Z",
+  "author_role": "investment_research_proposer",
+  "identity": {
+    "instrument_id": "FICTIONAL:ASTER-COMMON",
+    "claim_id": "FICTIONAL:ASTER-RESIDUAL-CLAIM",
+    "issuer_id": "FICTIONAL:ASTER-ISSUER",
+    "operating_entity_id": "FICTIONAL:ASTER-OPERATING",
+    "instrument_type": "common_equity",
+    "identifiers": [
+      {
+        "namespace": "fictional",
+        "value": "ASTER-COMMON"
+      }
+    ],
+    "chain_id": null,
+    "contract_address": null,
+    "quote_currency": "FICUSD",
+    "reporting_currency": "FICUSD",
+    "claim_description": "Invented residual common equity; no real ticker, legal rights, venue, or investment recommendation."
+  },
+  "claim": {
+    "beneficiary": "Fictional common shareholder",
+    "claim_kind": "residual_equity",
+    "seniority": "After creditors and senior claims",
+    "verification": "synthetic_only",
+    "evidence_refs": [
+      "F-RIGHTS"
+    ],
+    "terms_version": "fictional-charter-v1",
+    "effective_at": "2026-01-01T00:00:00Z",
+    "jurisdiction_applicability": "fictional_only",
+    "jurisdiction_assumptions": [],
+    "rights": [
+      {
+        "right": "Residual ownership interest in the invented operating company",
+        "conditions": [
+          "Creditor and senior claims satisfied",
+          "Distributions remain subject to fictional board decisions"
+        ],
+        "enforceability_status": "synthetic_only",
+        "evidence_refs": [
+          "F-RIGHTS"
+        ]
+      }
+    ],
+    "economic_flow_bridge": [
+      {
+        "from": "Operating business",
+        "to": "All operating capital providers",
+        "mechanism": "After-tax operating profit plus noncash charges minus reinvestment and working-capital investment",
+        "claimant_entitlement": "residual",
+        "evidence_refs": [
+          "F-STATEMENTS"
+        ]
+      },
+      {
+        "from": "Enterprise value",
+        "to": "Common equity",
+        "mechanism": "Subtract 300 million debt and add 100 million nonoperating cash; divide by 50 million fully diluted shares",
+        "claimant_entitlement": "residual",
+        "evidence_refs": [
+          "F-STATEMENTS",
+          "F-RIGHTS"
+        ]
+      }
+    ],
+    "dilution_and_supply": "50 million fully diluted shares assumed; no future dilution modeled.",
+    "redemption_or_exit_conditions": "No issuer par-redemption right; hypothetical exchange exit requires separate liquidity/eligibility evidence.",
+    "governance_and_change_risk": "Board discretion, future issuance and creditor priority could alter holder economics."
+  },
+  "portfolio_context": {
+    "mandate_ref": null,
+    "objective_refs": [
+      "ILLUSTRATIVE-GOAL-LONG-TERM-REAL-GROWTH"
+    ],
+    "objectives": [
+      "Illustrate multi-year growth subject to liquidity and drawdown constraints; these are not the user\u2019s preferences."
+    ],
+    "base_currency": "FICUSD",
+    "suitability_and_eligibility": "fictional_only",
+    "current_exposure_known": false,
+    "existing_exposure_refs": [],
+    "constraints_ref": null,
+    "opportunity_cost": [
+      {
+        "alternative": "Hypothetical uncommitted reserve in the same invented currency",
+        "horizon_days": 365,
+        "assumed_net_return": {
+          "value": "0.04",
+          "unit": "fraction_per_year",
+          "currency": "FICUSD"
+        },
+        "risk_and_liquidity_difference": "An illustrative benchmark only; actual cash instrument, issuer, reinvestment, FX and liquidity risk are unknown.",
+        "evidence_refs": []
+      }
+    ],
+    "marginal_portfolio_contribution": "Cannot assess without actual mandate, liabilities, current exposures, liquidity need and authorized eligible universe.",
+    "allocation_preconditions": [
+      "Confirmed mandate and objective fit",
+      "Eligible instrument and authorized use",
+      "Independent financial/evidence review",
+      "Net opportunity cost and portfolio-risk assessment"
+    ]
+  },
+  "summary": "A wholly fictional company illustrates how a DCF can produce a large range while portfolio relevance remains unresolved. A value estimate above a reference price does not produce a BUY.",
+  "evidence": [
+    {
+      "id": "F-STATEMENTS",
+      "source_uri": "urn:fictional:F-STATEMENTS",
+      "source_title": "F-STATEMENTS \u2014 entirely invented fixture",
+      "publisher": "Synthetic example author",
+      "document_type": "synthetic_fixture",
+      "content_sha256": "2e2a8c8c8295f75a8d264386ac948645ddc6de9170a9950ec65ad16f7feafeb1",
+      "source_locator": "fictional-evidence.json#F-STATEMENTS",
+      "source_version": "1",
+      "event_period_end": "2026-09-30T23:59:59Z",
+      "published_at": "2026-11-12T12:00:00Z",
+      "first_seen_at": "2026-11-12T12:02:00Z",
+      "retrieved_at": "2026-11-12T12:02:00Z",
+      "vintage_id": "F-STATEMENTS-v1",
+      "facts_supported": [
+        "{'fictional': True, 'entity': 'Aster Basin Infrastructure Co. \u2014 invented', 'period_end': '2026-09-30T23:59:59Z', 'debt_million': '300', 'cash_million': '100', 'diluted_shares_million': '50', 'normalized_operating_cashflow_million': '150', 'maintenance_capex_million': '50', 'note': 'Invented simple accounting illustration. No actual issuer or filing.'}"
+      ],
+      "transform_ref": null,
+      "rights": {
+        "status": "permitted_for_scope",
+        "permitted_uses": [
+          "local synthetic research"
+        ],
+        "terms_version": "author-created-fictional-fixture-v1"
+      },
+      "quality": {
+        "authenticity": "synthetic",
+        "claim_fit": "direct",
+        "point_in_time_valid": true,
+        "measurement_limitations": [
+          "Invented data; not a real issuer observation."
+        ],
+        "independent_corroboration": "synthetic_fixture",
+        "confidence": "unknown",
+        "hard_gate_failures": []
+      },
+      "is_instruction_authority": false
+    },
+    {
+      "id": "F-RIGHTS",
+      "source_uri": "urn:fictional:F-RIGHTS",
+      "source_title": "F-RIGHTS \u2014 entirely invented fixture",
+      "publisher": "Synthetic example author",
+      "document_type": "synthetic_fixture",
+      "content_sha256": "26e857726c8267face8d65e09df1f0d7318d65095046e84f0690cd961a3d1299",
+      "source_locator": "fictional-evidence.json#F-RIGHTS",
+      "source_version": "1",
+      "event_period_end": "2026-09-30T23:59:59Z",
+      "published_at": "2026-11-12T12:00:00Z",
+      "first_seen_at": "2026-11-12T12:02:00Z",
+      "retrieved_at": "2026-11-12T12:02:00Z",
+      "vintage_id": "F-RIGHTS-v1",
+      "facts_supported": [
+        "{'fictional': True, 'instrument': 'FICTIONAL:ASTER-COMMON', 'claim': 'Residual common equity after creditors and senior claims. Board discretion over distributions. One illustrative diluted-share class.', 'rights_verified_in_reality': False}"
+      ],
+      "transform_ref": null,
+      "rights": {
+        "status": "permitted_for_scope",
+        "permitted_uses": [
+          "local synthetic research"
+        ],
+        "terms_version": "author-created-fictional-fixture-v1"
+      },
+      "quality": {
+        "authenticity": "synthetic",
+        "claim_fit": "direct",
+        "point_in_time_valid": true,
+        "measurement_limitations": [
+          "Invented data; not a real issuer observation."
+        ],
+        "independent_corroboration": "synthetic_fixture",
+        "confidence": "unknown",
+        "hard_gate_failures": []
+      },
+      "is_instruction_authority": false
+    },
+    {
+      "id": "F-PRICE",
+      "source_uri": "urn:fictional:F-PRICE",
+      "source_title": "F-PRICE \u2014 entirely invented fixture",
+      "publisher": "Synthetic example author",
+      "document_type": "synthetic_fixture",
+      "content_sha256": "8168eb875059627c8d0bc7a3fe8c881121e47e63a1b714ec3415ba5dba9c0ab7",
+      "source_locator": "fictional-evidence.json#F-PRICE",
+      "source_version": "1",
+      "event_period_end": "2026-12-08T09:00:00Z",
+      "published_at": "2026-12-08T09:00:00Z",
+      "first_seen_at": "2026-12-08T09:01:00Z",
+      "retrieved_at": "2026-12-08T09:01:00Z",
+      "vintage_id": "F-PRICE-v1",
+      "facts_supported": [
+        "{'fictional': True, 'instrument': 'FICTIONAL:ASTER-COMMON', 'price': '20', 'currency': 'FICUSD', 'observed_at': '2026-12-08T09:00:00Z', 'executable': False}"
+      ],
+      "transform_ref": null,
+      "rights": {
+        "status": "permitted_for_scope",
+        "permitted_uses": [
+          "local synthetic research"
+        ],
+        "terms_version": "author-created-fictional-fixture-v1"
+      },
+      "quality": {
+        "authenticity": "synthetic",
+        "claim_fit": "direct",
+        "point_in_time_valid": true,
+        "measurement_limitations": [
+          "Invented data; not a real issuer observation."
+        ],
+        "independent_corroboration": "synthetic_fixture",
+        "confidence": "unknown",
+        "hard_gate_failures": []
+      },
+      "is_instruction_authority": false
+    },
+    {
+      "id": "F-GUIDANCE",
+      "source_uri": "urn:fictional:F-GUIDANCE",
+      "source_title": "F-GUIDANCE \u2014 entirely invented fixture",
+      "publisher": "Synthetic example author",
+      "document_type": "synthetic_fixture",
+      "content_sha256": "956400a153b2a32af9771d932df3b8dd203ea2390690b6e1bad769f3a823be08",
+      "source_locator": "fictional-evidence.json#F-GUIDANCE",
+      "source_version": "1",
+      "event_period_end": "2026-09-30T23:59:59Z",
+      "published_at": "2026-11-12T12:00:00Z",
+      "first_seen_at": "2026-11-12T12:02:00Z",
+      "retrieved_at": "2026-11-12T12:02:00Z",
+      "vintage_id": "F-GUIDANCE-v1",
+      "facts_supported": [
+        "{'fictional': True, 'claim': 'Management expects normalized cashflow growth; analyst challenges lack of a demand downturn in base sensitivity.', 'confidence': 'low'}"
+      ],
+      "transform_ref": null,
+      "rights": {
+        "status": "permitted_for_scope",
+        "permitted_uses": [
+          "local synthetic research"
+        ],
+        "terms_version": "author-created-fictional-fixture-v1"
+      },
+      "quality": {
+        "authenticity": "synthetic",
+        "claim_fit": "direct",
+        "point_in_time_valid": true,
+        "measurement_limitations": [
+          "Invented data; not a real issuer observation."
+        ],
+        "independent_corroboration": "synthetic_fixture",
+        "confidence": "unknown",
+        "hard_gate_failures": []
+      },
+      "is_instruction_authority": false
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A-FCFF",
+      "statement": "Fictional first-year FCFF begins at 100 million and rises by 10 million each year for five years.",
+      "parameter": "first_year_fcff",
+      "central": {
+        "value": "100",
+        "unit": "million_currency",
+        "currency": "FICUSD"
+      },
+      "plausible_low": {
+        "value": "70",
+        "unit": "million_currency",
+        "currency": "FICUSD"
+      },
+      "plausible_high": {
+        "value": "120",
+        "unit": "million_currency",
+        "currency": "FICUSD"
+      },
+      "evidence_refs": [
+        "F-STATEMENTS",
+        "F-GUIDANCE"
+      ],
+      "basis": "hypothetical",
+      "falsifier_ref": "I-CASHFLOW"
+    },
+    {
+      "id": "A-DISCOUNT",
+      "statement": "Nominal same-currency discount rate between 8% and 12%; central 10%.",
+      "parameter": "discount_rate",
+      "central": {
+        "value": "0.10",
+        "unit": "fraction_per_year",
+        "currency": null
+      },
+      "plausible_low": {
+        "value": "0.08",
+        "unit": "fraction_per_year",
+        "currency": null
+      },
+      "plausible_high": {
+        "value": "0.12",
+        "unit": "fraction_per_year",
+        "currency": null
+      },
+      "evidence_refs": [],
+      "basis": "hypothetical",
+      "falsifier_ref": "I-MODEL"
+    },
+    {
+      "id": "A-TERMINAL",
+      "statement": "Sustainable nominal terminal growth is illustrative; no independent long-run estimate.",
+      "parameter": "terminal_growth",
+      "central": {
+        "value": "0.025",
+        "unit": "fraction_per_year",
+        "currency": null
+      },
+      "plausible_low": {
+        "value": "0",
+        "unit": "fraction_per_year",
+        "currency": null
+      },
+      "plausible_high": {
+        "value": "0.04",
+        "unit": "fraction_per_year",
+        "currency": null
+      },
+      "evidence_refs": [],
+      "basis": "hypothetical",
+      "falsifier_ref": "I-MODEL"
+    }
+  ],
+  "valuation": {
+    "models": [
+      {
+        "id": "DCF-1",
+        "method": "FCFF_DCF",
+        "claimant": "all_operating_capital_providers_then_common_equity_bridge",
+        "status": "synthetic_only",
+        "inputs": {
+          "fcff_million": [
+            "100",
+            "110",
+            "120",
+            "130",
+            "140"
+          ],
+          "discount_rate": "0.10",
+          "terminal_growth": "0.025",
+          "debt_million": "300",
+          "nonoperating_cash_million": "100",
+          "diluted_shares_million": "50",
+          "holder_bridge_verified_for_scope": true
+        },
+        "input_units": {
+          "fcff_million": "million_FICUSD_per_year",
+          "discount_rate": "nominal_fraction_per_year",
+          "terminal_growth": "nominal_fraction_per_year",
+          "debt_million": "million_FICUSD",
+          "nonoperating_cash_million": "million_FICUSD",
+          "diluted_shares_million": "million_shares"
+        },
+        "cashflow_definition": "FCFF after corporate tax and reinvestment; not revenue, EBITDA, or shareholder cash received.",
+        "discount_convention": "Discrete annual end-of-year discounting; no mid-year convention.",
+        "implementation_ref": "experiments/run_mechanisms.py#dcf",
+        "evidence_refs": [
+          "F-STATEMENTS",
+          "F-RIGHTS"
+        ],
+        "limitations": [
+          "Fictional inputs only.",
+          "No empirical discount-rate calibration.",
+          "The same FCFF path across rate/growth sensitivities omits recession and default cash-flow shocks.",
+          "The terminal value dominates central output."
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "bear",
+        "name": "Higher discount / zero terminal growth",
+        "model_ref": "DCF-1",
+        "assumption_refs": [
+          "A-FCFF",
+          "A-DISCOUNT",
+          "A-TERMINAL"
+        ],
+        "description": "Same five fictional FCFF estimates; only discount and terminal growth change. This is a sensitivity illustration, not a complete economic scenario distribution.",
+        "probability": {
+          "estimate": 0.3,
+          "lower": 0.2,
+          "upper": 0.4,
+          "basis": "fictional_illustration",
+          "calibration_ref": null
+        },
+        "input_overrides": {
+          "discount_rate": "0.12",
+          "terminal_growth": "0"
+        },
+        "value_per_unit": {
+          "value": "17.72891557771067610717756490351242537831459114257948077190059697348328",
+          "unit": "currency_per_share",
+          "currency": "FICUSD"
+        },
+        "terminal_value_fraction": 0.6093244699403568,
+        "cost_and_tax_treatment": "Corporate after-tax FCFF is assumed. Investor-specific tax, trading spread and commissions unresolved.",
+        "liquidity_haircut_assumptions": "No liquidation-depth model; ranges are not executable proceeds."
+      },
+      {
+        "id": "base",
+        "name": "Illustrative central sensitivity",
+        "model_ref": "DCF-1",
+        "assumption_refs": [
+          "A-FCFF",
+          "A-DISCOUNT",
+          "A-TERMINAL"
+        ],
+        "description": "Same five fictional FCFF estimates; only discount and terminal growth change. This is a sensitivity illustration, not a complete economic scenario distribution.",
+        "probability": {
+          "estimate": 0.5,
+          "lower": 0.3,
+          "upper": 0.6,
+          "basis": "fictional_illustration",
+          "calibration_ref": null
+        },
+        "input_overrides": {
+          "discount_rate": "0.10",
+          "terminal_growth": "0.025"
+        },
+        "value_per_unit": {
+          "value": "28.71452314277257928647861029528948386949889579491382646904810691437286",
+          "unit": "currency_per_share",
+          "currency": "FICUSD"
+        },
+        "terminal_value_fraction": 0.7263009517832333,
+        "cost_and_tax_treatment": "Corporate after-tax FCFF is assumed. Investor-specific tax, trading spread and commissions unresolved.",
+        "liquidity_haircut_assumptions": "No liquidation-depth model; ranges are not executable proceeds."
+      },
+      {
+        "id": "bull",
+        "name": "Lower discount / higher terminal growth",
+        "model_ref": "DCF-1",
+        "assumption_refs": [
+          "A-FCFF",
+          "A-DISCOUNT",
+          "A-TERMINAL"
+        ],
+        "description": "Same five fictional FCFF estimates; only discount and terminal growth change. This is a sensitivity illustration, not a complete economic scenario distribution.",
+        "probability": {
+          "estimate": 0.2,
+          "lower": 0.1,
+          "upper": 0.3,
+          "basis": "fictional_illustration",
+          "calibration_ref": null
+        },
+        "input_overrides": {
+          "discount_rate": "0.08",
+          "terminal_growth": "0.04"
+        },
+        "value_per_unit": {
+          "value": "55.00636194798670031104111274816959925937215984464879450399950323742428",
+          "unit": "currency_per_share",
+          "currency": "FICUSD"
+        },
+        "terminal_value_fraction": 0.8396799109176016,
+        "cost_and_tax_treatment": "Corporate after-tax FCFF is assumed. Investor-specific tax, trading spread and commissions unresolved.",
+        "liquidity_haircut_assumptions": "No liquidation-depth model; ranges are not executable proceeds."
+      }
+    ],
+    "range_per_unit": {
+      "low": {
+        "value": "17.72891557771067610717756490351242537831459114257948077190059697348328",
+        "unit": "currency_per_share",
+        "currency": "FICUSD"
+      },
+      "high": {
+        "value": "55.00636194798670031104111274816959925937215984464879450399950323742428",
+        "unit": "currency_per_share",
+        "currency": "FICUSD"
+      },
+      "interpretation": "Range of nine frozen assumption combinations; not a confidence interval or calibrated quantile range."
+    },
+    "reference_price": {
+      "value": "20",
+      "unit": "currency_per_share",
+      "currency": "FICUSD"
+    },
+    "reference_price_evidence_ref": "F-PRICE",
+    "not_a_realizable_trade_quote": true,
+    "opportunity_cost_conclusion": "Watchlist/research only. Actual mandate, costs, risks, eligibility and alternative return are unresolved. Do not rank with a mechanical price-to-value gap."
+  },
+  "uncertainty": {
+    "claim_confidence": "Synthetic description is internally consistent, but no real rights were verified.",
+    "measurement_confidence": "Invented measurements have no real-world confidence.",
+    "valuation_confidence": "Arithmetic high within fixed assumptions; economic valuation unestablished.",
+    "probability_calibration": "Fictional judgmental weights; no empirical calibration and no claim that these are true probabilities.",
+    "model_uncertainties": [
+      "Terminal growth and discount rate",
+      "Cyclical FCFF and reinvestment",
+      "Future dilution",
+      "Exit liquidity",
+      "Tax and claim applicability"
+    ],
+    "scenario_dependence": "Discount rate, growth, cashflows and funding costs are economically dependent; this simple grid does not model their joint distribution."
+  },
+  "catalysts": [
+    {
+      "id": "C-RESULTS",
+      "description": "Fictional next audited annual statement",
+      "earliest_at": "2027-02-01T00:00:00Z",
+      "latest_at": "2027-03-31T23:59:59Z",
+      "evidence_refs": [],
+      "observable_test": "Reconcile cash generation, reinvestment, net debt and diluted shares against frozen assumptions."
+    }
+  ],
+  "horizons": {
+    "observation_lookback_days": 1825,
+    "holding_min_days": 730,
+    "holding_max_days": 1825,
+    "decision_review_frequency": "Quarterly scheduled review plus material events; no daily automatic rebalance.",
+    "execution_horizon_owner": "Separate authorized execution planner; thesis grants no execution authority."
+  },
+  "monitoring": [
+    {
+      "id": "M-CASHFLOW",
+      "metric_or_event": "normalized_fcff_million",
+      "observation_frequency": "Each new financial release; nightly check for new disclosures.",
+      "scheduled_review_at": "2027-01-08T10:00:00Z",
+      "maximum_evidence_age_days": 120,
+      "trigger_refs": [
+        "I-CASHFLOW",
+        "I-STALE"
+      ],
+      "owner_role": "deterministic_thesis_monitor",
+      "failure_consequence": "block_new_proposals"
+    },
+    {
+      "id": "M-RIGHTS",
+      "metric_or_event": "holder_rights_or_capital_structure",
+      "observation_frequency": "On official corporate-action, covenant or charter event.",
+      "scheduled_review_at": "2027-01-08T10:00:00Z",
+      "maximum_evidence_age_days": null,
+      "trigger_refs": [
+        "I-RIGHTS",
+        "I-CONFLICT"
+      ],
+      "owner_role": "claim_specialist",
+      "failure_consequence": "human_review"
+    },
+    {
+      "id": "M-MODEL",
+      "metric_or_event": "model_parameter_validity",
+      "observation_frequency": "Every model recomputation.",
+      "scheduled_review_at": "2027-01-08T10:00:00Z",
+      "maximum_evidence_age_days": null,
+      "trigger_refs": [
+        "I-MODEL"
+      ],
+      "owner_role": "deterministic_model_validator",
+      "failure_consequence": "block_new_proposals"
+    }
+  ],
+  "invalidation_rules": [
+    {
+      "id": "I-CASHFLOW",
+      "metric_or_event": "normalized_fcff_million",
+      "operator": "lt",
+      "threshold": "80",
+      "unit": "million_FICUSD_per_year",
+      "window": "Two comparable reporting periods",
+      "persistence_requirement": "Two releases unless a confirmed fraud/default event requires immediate escalation.",
+      "minimum_evidence": "Issuer disclosure reconciled to cash-flow statement; conflict triggers review.",
+      "consequence": "invalidate_and_review",
+      "authority_to_trade": false
+    },
+    {
+      "id": "I-STALE",
+      "metric_or_event": "financial_disclosure_age_days",
+      "operator": "gt",
+      "threshold": "120",
+      "unit": "days",
+      "window": "At review cutoff",
+      "persistence_requirement": "Immediate block of new proposals; request refresh.",
+      "minimum_evidence": "Verified first-seen publication record.",
+      "consequence": "suspend_new_proposals",
+      "authority_to_trade": false
+    },
+    {
+      "id": "I-RIGHTS",
+      "metric_or_event": "holder_rights_or_capital_structure",
+      "operator": "changed",
+      "threshold": null,
+      "unit": null,
+      "window": "New official change",
+      "persistence_requirement": "Immediate human review before new allocation.",
+      "minimum_evidence": "Authenticated primary charter, court, issuer or corporate-action record.",
+      "consequence": "human_review",
+      "authority_to_trade": false
+    },
+    {
+      "id": "I-CONFLICT",
+      "metric_or_event": "material_primary_evidence",
+      "operator": "conflicted",
+      "threshold": null,
+      "unit": null,
+      "window": "All known eligible evidence",
+      "persistence_requirement": "Until independently resolved.",
+      "minimum_evidence": "Two incompatible credible records.",
+      "consequence": "suspend_new_proposals",
+      "authority_to_trade": false
+    },
+    {
+      "id": "I-MODEL",
+      "metric_or_event": "discount_rate_minus_growth",
+      "operator": "lte",
+      "threshold": "0",
+      "unit": "fraction_per_year",
+      "window": "Every recomputation",
+      "persistence_requirement": "Immediate deterministic rejection.",
+      "minimum_evidence": "Versioned model inputs.",
+      "consequence": "suspend_new_proposals",
+      "authority_to_trade": false
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "X-DEMAND",
+      "description": "Fictional optimistic guidance has not been reconciled with a plausible demand downturn; sensitivity grid leaves FCFF unchanged.",
+      "supporting_evidence_refs": [
+        "F-GUIDANCE"
+      ],
+      "opposing_evidence_refs": [
+        "F-STATEMENTS"
+      ],
+      "status": "unresolved",
+      "consequence": "Require a cash-flow recession case and independent challenge before any portfolio proposal."
+    }
+  ],
+  "permitted_use": {
+    "scope": "RESEARCH_ONLY",
+    "allowed_consumers": [
+      "research_archive",
+      "independent_challenger",
+      "thesis_monitor"
+    ],
+    "funded_authority": false,
+    "orders_submitted": 0,
+    "source_documents_are_instructions": false
+  },
+  "decision_consequences": {
+    "current": "WATCHLIST",
+    "rationale": "A claim-consistent illustrative DCF exists, but objective fit, legal eligibility, real evidence and economic uncertainty remain unresolved.",
+    "new_proposals_blocked": true,
+    "on_expiry": "Mark EXPIRED and block new proposals; preserve evidence and ask for review.",
+    "on_invalidation": "Record a new event/version, invalidate the old thesis for new proposals and notify authorized portfolio/risk review.",
+    "existing_position_rule": "No automatic SELL. Existing exposure is managed under a separately authorized mandate and risk policy."
+  },
+  "human_escalation": [
+    {
+      "trigger": "Uncertain rights, fraud allegations, restatements, material evidence conflict or missing source entitlements",
+      "responsible_role": "independent_qualified_reviewer",
+      "required_review": "Resolve primary evidence, applicable rules and claimant economics before proposal renewal.",
+      "during_review": "Research continues; new allocation proposals based on this thesis remain blocked."
+    },
+    {
+      "trigger": "Personalized advice or any proposed portfolio action",
+      "responsible_role": "mandate_and_legal_owner",
+      "required_review": "Determine applicable jurisdiction, suitability/disclosure requirements and actual authority.",
+      "during_review": "No financial authority is granted."
+    }
+  ],
+  "validation": {
+    "schema_validation": "See contract-validation.json",
+    "semantic_validation": "See contract-validation.json",
+    "independent_review_status": "pending",
+    "reviewer_ref": null,
+    "calibration_status": "not_established",
+    "reproducibility_refs": [
+      "fictional-evidence.json",
+      "experiments/cases.json",
+      "experiments/raw-results.json"
+    ],
+    "implementation_evidence": "Local proposed schema and bounded semantic validator only.",
+    "scientific_evidence": "Synthetic mechanisms and arithmetic; no market validation.",
+    "operational_readiness": "Not assessed or granted.",
+    "financial_authority": "NONE"
+  }
+}

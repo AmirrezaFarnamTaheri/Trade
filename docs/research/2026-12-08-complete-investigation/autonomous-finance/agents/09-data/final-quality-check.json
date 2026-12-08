@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-12-08T18:06:26.253661+00:00",
+  "baseline_unchanged": true,
+  "source_ids_unique": true,
+  "recommendation_ids_unique": true,
+  "all_17_substantive_fields_present": true,
+  "recommendation_decisions_valid": true,
+  "source_count": 35,
+  "recommendation_count": 11,
+  "experiment_all_planned_checks_pass": true,
+  "experiment_stable_rerun": true,
+  "inspected_eight_files_identical_between_snapshots": true,
+  "source_files_still_match": true,
+  "git_heads_still_match": true,
+  "repo_mutations_by_agent": false,
+  "project_code_executed": false,
+  "protected_cohorts_consumed": false,
+  "limitations": [
+    "Independent external validator challenge pending at this specialist completion; internal separate oracle is not personnel independence.",
+    "Synthetic source versions, identities and rights are assumed truthful.",
+    "No LLM, Qlib, OpenBB or OR-Tools runtime performance tested.",
+    "Earlier accepted repair receipt was read, not rerun."
+  ]
+}

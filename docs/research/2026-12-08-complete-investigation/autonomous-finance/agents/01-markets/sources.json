@@ -1,0 +1,633 @@
+[
+  {
+    "id": "MKT-S01",
+    "title": "Markets in Crypto-Assets Regulation (MiCA)",
+    "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica",
+    "evidence_tier": "A1 \u2014 official regulator current register guidance",
+    "publication_date": "undated; register last update displayed 2026-11-05",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn965098701search0",
+    "supports": [
+      "MiCA provides separate registers for cryptoasset whitepapers, ART/EMT issuers, CASPs and non-compliant entities.",
+      "Register inclusion of a cryptoasset whitepaper does not mean competent-authority review or approval."
+    ],
+    "limitations": [
+      "Not evidence that any particular user, venue, or service is authorized.",
+      "Displayed register integration timeline and last update require freshness checks when operationalized."
+    ]
+  },
+  {
+    "id": "MKT-S02",
+    "title": "MiCA Article 109 \u2014 Register of crypto-asset white papers, issuers, and service providers",
+    "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-109-register-crypto-asset-white",
+    "evidence_tier": "A1 \u2014 official published regulatory text",
+    "publication_date": "underlying MiCA Regulation 2023; page undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn965098701search1",
+    "supports": [
+      "CASP register fields include service categories and host Member States, so authorization cannot safely be reduced to a venue-level boolean."
+    ],
+    "limitations": [
+      "Legal classification and cross-border eligibility still depend on the exact activity, asset, entity, and customer."
+    ]
+  },
+  {
+    "id": "MKT-S03",
+    "title": "Statement on Tokenized Securities",
+    "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
+    "evidence_tier": "A2 \u2014 SEC staff statement, expressly not a rule or Commission action",
+    "publication_date": "2026-01-28",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn965098701search2",
+    "supports": [
+      "Issuer-sponsored and unaffiliated-third-party tokenization can confer different ownership and exposure structures.",
+      "Technology format does not remove applicable securities-law obligations; staff discusses security entitlements and synthetic/security-based-swap structures."
+    ],
+    "limitations": [
+      "Staff views have no legal force or effect.",
+      "The document makes assumptions about compliance with state law, transfer validity, and governing documents; those cannot be assumed for an actual token."
+    ]
+  },
+  {
+    "id": "MKT-S04",
+    "title": "Circle USDC Terms",
+    "url": "https://www.circle.com/legal/usdc-terms",
+    "evidence_tier": "A3 \u2014 issuer contractual terms; issuer claims are not independent reserve verification",
+    "publication_date": "2026-10-15",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn965098701search3",
+    "supports": [
+      "These terms cover holders outside the EEA and distinguish Circle Mint users from other holders.",
+      "Direct redemption requires eligible Circle Mint access and compliance with conditions.",
+      "USDC itself conveys no reserve interest yield and has no deposit-insurance protection; secondary-market price can differ from one USD."
+    ],
+    "limitations": [
+      "Different EEA terms require separate review.",
+      "No evidence that the project or any user qualifies for direct redemption.",
+      "Reserve-quality assertions remain issuer evidence until independently reconciled."
+    ]
+  },
+  {
+    "id": "MKT-S05",
+    "title": "PAX Gold Terms and Conditions",
+    "url": "https://www.paxos.com/terms-and-conditions/pax-gold-terms-conditions",
+    "evidence_tier": "A3 \u2014 issuer contractual terms",
+    "publication_date": "2026-12-07",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn965098701search4",
+    "supports": [
+      "Terms characterize PAXG as fractional ownership of segregated allocated London Good Delivery gold.",
+      "Physical allocated-gold redemption requires an account and at least 430 PAXG plus fees per bar, with further diligence possible."
+    ],
+    "limitations": [
+      "Physical possession, token transfer, custody and enforceable rights are distinct.",
+      "No independent custody verification or user eligibility established."
+    ]
+  },
+  {
+    "id": "MKT-S06",
+    "title": "Investor Bulletin: Exchange Traded Notes (ETNs)",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-50",
+    "evidence_tier": "A2 \u2014 SEC investor education",
+    "publication_date": "2015; exact day not retrieved",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn562838081search0",
+    "supports": [
+      "ETNs expose holders to issuer credit and formula-linked payoff; ETF fund-share ownership is a different legal structure."
+    ],
+    "limitations": [
+      "Do not generalize its ETF description to every commodity trust or exchange-traded product."
+    ]
+  },
+  {
+    "id": "MKT-S07",
+    "title": "New T+1 Settlement Cycle \u2014 What Investors Need To Know",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin",
+    "evidence_tier": "A2 \u2014 SEC investor education",
+    "publication_date": "2024; exact day not retrieved",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn562838081search2",
+    "supports": [
+      "Applicable U.S. securities transactions moved to one-business-day settlement from 2024-05-28."
+    ],
+    "limitations": [
+      "Not a universal rule for all assets, markets, primary issuances, or accounts."
+    ]
+  },
+  {
+    "id": "MKT-S08",
+    "title": "Delivery of WTI futures",
+    "url": "https://www.cmegroup.com/education/courses/introduction-to-crude-oil/crude-oil-fundamentals/delivery-of-wti-futures",
+    "evidence_tier": "A3 \u2014 exchange education",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn562838081search4",
+    "supports": [
+      "WTI futures have physical delivery obligations linked to Cushing, Oklahoma."
+    ],
+    "limitations": [
+      "Use rulebook and broker deadlines for actual expiry and delivery, not abbreviated educational wording."
+    ]
+  },
+  {
+    "id": "MKT-S09",
+    "title": "Special Executive Report 8595",
+    "url": "https://www.cmegroup.com/notices/ser/2020/05/SER-8595.pdf",
+    "evidence_tier": "A3 \u2014 official exchange technical notice",
+    "publication_date": "2020-05; exact day not retrieved",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn562838081search7",
+    "supports": [
+      "CL and HCL contracts support negative trading and settlement prices."
+    ],
+    "limitations": [
+      "Historical notice supports a design edge case; current specifications still need versioned confirmation."
+    ]
+  },
+  {
+    "id": "MKT-S10",
+    "title": "Customer Advisory: Eight Things You Should Know Before Trading Forex",
+    "url": "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CustomerAdvisory_MustKnowForex.html",
+    "evidence_tier": "A2 \u2014 CFTC investor advisory",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn562838081search6",
+    "supports": [
+      "Retail OTC forex involves a dealer counterparty and account-contract-specific rights, financing and withdrawal risks."
+    ],
+    "limitations": [
+      "Advisory is U.S.-focused; do not generalize eligibility or cited loss percentages globally."
+    ]
+  },
+  {
+    "id": "MKT-S11",
+    "title": "Aave Protocol Risks",
+    "url": "https://aave.com/docs/resources/risks",
+    "evidence_tier": "A3 \u2014 protocol technical risk documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn375559516search2",
+    "supports": [
+      "Smart-contract, oracle, collateral, liquidity and liquidation risks are distinct.",
+      "At full reserve utilization, withdrawals wait for available liquidity."
+    ],
+    "limitations": [
+      "Protocol disclosure is not independent assurance; parameters are market/version/time-specific."
+    ]
+  },
+  {
+    "id": "MKT-S12",
+    "title": "Aave V3 Liquidity Pool",
+    "url": "https://aave.com/docs/aave-v3/concepts/liquidity-pool",
+    "evidence_tier": "A3 \u2014 versioned protocol technical documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn375559516search1",
+    "supports": [
+      "Withdrawal is constrained by unborrowed liquidity and collateral health; supply is a protocol exposure, not instantly available cash."
+    ],
+    "limitations": [
+      "Aave V3 mechanics must not be blindly transferred to V4 or unrelated protocols."
+    ]
+  },
+  {
+    "id": "MKT-S13",
+    "title": "What are token warnings?",
+    "url": "https://support.uniswap.org/hc/en-us/articles/8723118437133-What-are-token-warnings",
+    "evidence_tier": "A3 \u2014 interface provider technical disclosure",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn375559516search3",
+    "supports": [
+      "Warnings cover malicious contracts, impersonators, sell fees, honeypots and concentrated ownership.",
+      "Warnings are non-exhaustive; third-party accuracy and currentness are not guaranteed and newer tokens may lack data."
+    ],
+    "limitations": [
+      "No warning is not evidence that a token is safe or sellable."
+    ]
+  },
+  {
+    "id": "MKT-S14",
+    "title": "Ethereum staking",
+    "url": "https://ethereum.org/staking/?lang=en",
+    "evidence_tier": "A3 \u2014 protocol ecosystem technical documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn375559516search6",
+    "supports": [
+      "Staking methods differ in operational, counterparty and contract exposure; validator penalties and slashing are possible."
+    ],
+    "limitations": [
+      "Current protocol rules and service-specific conditions require separate versioning."
+    ]
+  },
+  {
+    "id": "MKT-S15",
+    "title": "Staking withdrawals",
+    "url": "https://ethereum.org/staking/withdrawals/",
+    "evidence_tier": "A3 \u2014 protocol ecosystem technical documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn375559516search7",
+    "supports": [
+      "Exit and withdrawal timing depends on queues and validator credentials; pooled services have their own rules."
+    ],
+    "limitations": [
+      "Secondary trading of a staking token is not the same as underlying validator withdrawal."
+    ]
+  },
+  {
+    "id": "MKT-S16",
+    "title": "OUSG product details",
+    "url": "https://ondo.finance/ousg",
+    "evidence_tier": "A3 \u2014 issuer product documentation",
+    "publication_date": "undated; accessed 2026-12-08",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn375559516search9",
+    "supports": [
+      "OUSG describes limited partnership interests and eligibility for accredited-investor qualified purchasers.",
+      "Issuer describes instant stablecoin and daily USD paths, with product-specific minima and conditions."
+    ],
+    "limitations": [
+      "Marketing claims are not a complete offering document or guaranteed stress redemption.",
+      "No project/user eligibility is established; do not describe the token as direct ownership of Treasury bills."
+    ]
+  },
+  {
+    "id": "MKT-S17",
+    "title": "Coinbase International Exchange account getting started",
+    "url": "https://help.coinbase.com/en/international-exchange/getting-started/getting-started-with-your-international-exchange-account",
+    "evidence_tier": "A3 \u2014 venue access documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn532070457search0",
+    "supports": [
+      "Legacy international institutional product eligibility depends on non-U.S. status, incorporation, principal operations and onboarding."
+    ],
+    "limitations": [
+      "Potentially stale after October 2026 migration; cannot be used as sole current venue specification."
+    ]
+  },
+  {
+    "id": "MKT-S18",
+    "title": "Coinbase International Exchange and Deribit Integration Institutional FAQs",
+    "url": "https://help.coinbase.com/en/international-exchange/deribit/coinbase-faqs",
+    "evidence_tier": "A3 \u2014 venue migration notice",
+    "publication_date": "undated; effective 2026-10-01",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn532070457search4",
+    "supports": [
+      "Coinbase says perpetuals formerly powered by International Exchange migrated to Deribit effective 2026-10-01.",
+      "Products remain subject to eligibility and onboarding."
+    ],
+    "limitations": [
+      "A familiar UI or API brand is not a permanent underlying venue/counterparty identity; successor contract and account terms must be verified."
+    ]
+  },
+  {
+    "id": "MKT-S19",
+    "title": "Kraken Derivatives eligibility requirements",
+    "url": "https://support.kraken.com/articles/360023786632-kraken-derivatives-eligibility",
+    "evidence_tier": "A3 \u2014 venue access terms/support",
+    "publication_date": "2026-07-28",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn532070457search5",
+    "supports": [
+      "Different Kraken U.S. and non-U.S. offerings have distinct geographical and verification conditions; UK/Australian access has professional/wholesale branches."
+    ],
+    "limitations": [
+      "Account and product applicability must be verified; country lists change."
+    ]
+  },
+  {
+    "id": "MKT-S20",
+    "title": "Kraken Derivatives eligibility requirements for clients in the EEA",
+    "url": "https://support.kraken.com/articles/derivatives-eligibility-requirements-eea",
+    "evidence_tier": "A3 \u2014 venue access terms/support",
+    "publication_date": "2025-12-10",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn532070457search6",
+    "supports": [
+      "EEA new futures customers require verification, a knowledge/experience questionnaire and tax-identification information."
+    ],
+    "limitations": [
+      "This is one provider's product-specific requirement, not proof of a user's legal eligibility."
+    ]
+  },
+  {
+    "id": "MKT-S21",
+    "title": "FCA Handbook COBS 22 restrictions",
+    "url": "https://handbook.fca.org.uk/handbook/cobs22",
+    "evidence_tier": "A1 \u2014 official regulator rules",
+    "publication_date": "relevant rule effective 2026-01-01",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn532070457search8",
+    "supports": [
+      "UK retail restrictions distinguish cryptoasset derivatives and non-UK-RIE crypto ETNs."
+    ],
+    "limitations": [
+      "Read exact scope/exceptions and current rules for the operator and distribution activity."
+    ]
+  },
+  {
+    "id": "MKT-S22",
+    "title": "Information for firms looking to offer crypto exchange traded notes",
+    "url": "https://www.fca.org.uk/news/statements/information-firms-offer-crypto-exchange-traded-notes",
+    "evidence_tier": "A2 \u2014 official FCA explanatory statement",
+    "publication_date": "2025-10-27; updated 2026-02-06",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn532070457search9",
+    "supports": [
+      "Certain crypto ETNs on the Official List and a UK Recognised Investment Exchange became available to retail consumers under conditions; firm permissions and promotion rules still apply."
+    ],
+    "limitations": [
+      "Does not authorize retail crypto derivatives generally."
+    ]
+  },
+  {
+    "id": "MKT-S23",
+    "title": "NYSE Proprietary Market Data Pricing Guide",
+    "url": "https://www.nyse.com/publicdocs/nyse/data/NYSE_Market_Data_Pricing.pdf",
+    "evidence_tier": "A3 \u2014 exchange data-pricing policy",
+    "publication_date": "2026-10-09",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn949806705search7",
+    "supports": [
+      "Non-display pricing is product/category dependent and additional to other applicable fees."
+    ],
+    "limitations": [
+      "No license cost for this project can be inferred without its actual use category, provider agreement and products."
+    ]
+  },
+  {
+    "id": "MKT-S24",
+    "title": "NYSE Proprietary Market Data Comprehensive Policy Package",
+    "url": "https://www.nyse.com/publicdocs/nyse/data/NYSE_Proprietary_Market_Data_Comprehensive_Policy_Package.pdf",
+    "evidence_tier": "A3 \u2014 exchange data-license policy",
+    "publication_date": "2022 copyright; version freshness to verify",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn949806705search6",
+    "supports": [
+      "Non-display use can include algorithmic trading, risk, portfolio management and investment analysis."
+    ],
+    "limitations": [
+      "Older retrieved policy must be reconciled to current agreement before commercial budgeting or usage."
+    ]
+  },
+  {
+    "id": "MKT-S25",
+    "title": "Money Market Funds: Investor Bulletin",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated-12",
+    "evidence_tier": "A2 \u2014 SEC investor education",
+    "publication_date": "2024-11-04",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn949806705search2",
+    "supports": [
+      "Money market fund shares differ from bank deposit accounts, are not FDIC-insured, and vary by government/prime/tax-exempt and institutional/retail structure."
+    ],
+    "limitations": [
+      "Actual fund prospectus and current rules determine NAV and redemption fee behavior."
+    ]
+  },
+  {
+    "id": "MKT-S26",
+    "title": "What Is TRACE and How Can It Help Me?",
+    "url": "https://syndication.finra.org/content/what-trace-and-how-can-it-help-me",
+    "evidence_tier": "A2 \u2014 official FINRA investor education",
+    "publication_date": "2023-08-17",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn949806705search0",
+    "supports": [
+      "TRACE provides reported fixed-income transaction details, not a guarantee of current executable liquidity."
+    ],
+    "limitations": [
+      "Do not reuse historical reporting-time statements as current operational deadlines."
+    ]
+  },
+  {
+    "id": "MKT-S27",
+    "title": "EDGAR Application Programming Interfaces",
+    "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "evidence_tier": "A2 \u2014 SEC technical documentation",
+    "publication_date": "2024-06-06",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn949806705search3",
+    "supports": [
+      "Public submissions/XBRL APIs require no authentication; the aggregate facts API covers non-custom taxonomy, entity-wide facts.",
+      "Frames use last-filed facts aligned to requested periods, which cannot substitute for point-in-time research vintages."
+    ],
+    "limitations": [
+      "Use original filing accessions and known-at times to avoid restatement leakage; custom/segment facts may require original filings."
+    ]
+  },
+  {
+    "id": "MKT-S28",
+    "title": "Investor Bulletin: Non-traded REITs",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-89",
+    "evidence_tier": "A2 \u2014 SEC investor education",
+    "publication_date": "undated in retrieved excerpt",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn384591505search0",
+    "supports": [
+      "Listed and non-traded REITs have materially different exit and valuation properties; non-traded redemption programs may be limited or discontinued."
+    ],
+    "limitations": [
+      "Check actual prospectus and updated product terms; not every non-traded structure has identical provisions."
+    ]
+  },
+  {
+    "id": "MKT-S29",
+    "title": "Private Placements under Regulation D \u2014 Updated Investor Bulletin",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/private-placements-under-regulation-d-updated-investor-bulletin",
+    "evidence_tier": "A2 \u2014 SEC investor education",
+    "publication_date": "2022-08-17; updated 2026-09-21",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn384591505search1",
+    "supports": [
+      "Private placements can combine restricted resale, limited disclosures and indefinite illiquidity; investor eligibility depends on the exemption."
+    ],
+    "limitations": [
+      "U.S. example only; do not infer global private-market eligibility or suitability."
+    ]
+  },
+  {
+    "id": "MKT-S30",
+    "title": "Characteristics and Risks of Standardized Options",
+    "url": "https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document",
+    "evidence_tier": "A3 \u2014 clearing organization disclosure documentation",
+    "publication_date": "2024-06-03 version shown on official page",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn384591505search2",
+    "supports": [
+      "Options require contract-specific characteristics and risks documentation; disclosure versions change with market and settlement rules."
+    ],
+    "limitations": [
+      "Only landing-page content reviewed; no comprehensive claim about every options contract or current broker permission."
+    ]
+  },
+  {
+    "id": "MKT-S31",
+    "title": "2026 Global Market Accessibility Review",
+    "url": "https://www.msci.com/downloads/web/msci-com/indexes/index-resources/market-classification/MSCI%202026%20GLOBAL%20MARKET%20ACCESSIBILITY%20REVIEW%20REPORT.pdf",
+    "evidence_tier": "A3 \u2014 index provider original methodology/research",
+    "publication_date": "2026-06",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn384591505search6",
+    "supports": [
+      "Institutional accessibility assessment separately examines foreign ownership, capital inflows/outflows and operational framework."
+    ],
+    "limitations": [
+      "Methodology is not a legal authorization or a measure of a particular user's access."
+    ]
+  },
+  {
+    "id": "MKT-S32",
+    "title": "FINOS Common Domain Model \u2014 Product Model",
+    "url": "https://cdm.finos.org/docs/product-model/",
+    "evidence_tier": "A3 \u2014 primary open standard documentation",
+    "publication_date": "undated; unversioned page accessed 2026-12-08",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn469579484search0",
+    "supports": [
+      "Composable assets, payouts, economic terms and settlement terms demonstrate a common schema with product-specific structures."
+    ],
+    "limitations": [
+      "Schema adoption does not prove valuation, accounting, venue coverage, legal enforceability or operational readiness."
+    ]
+  },
+  {
+    "id": "MKT-S33",
+    "title": "FINOS Common Domain Model \u2014 Process Model",
+    "url": "https://cdm.finos.org/docs/process-model/",
+    "evidence_tier": "A3 \u2014 primary open standard documentation",
+    "publication_date": "undated; unversioned page accessed 2026-12-08",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn469579484search1",
+    "supports": [
+      "Post-trade lifecycle coverage includes securities, contractual products, FX, settlement, exercise and margin-related processes."
+    ],
+    "limitations": [
+      "A target mapping candidate, not an already integrated implementation."
+    ]
+  },
+  {
+    "id": "MKT-S34",
+    "title": "Understanding Pricing and Interest Rates",
+    "url": "https://www.treasurydirect.gov/marketable-securities/understanding-pricing/",
+    "evidence_tier": "A2 \u2014 official sovereign issuer technical education",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn469579484search4",
+    "supports": [
+      "Treasury bill economics involve discount/par purchase and face-value maturity payments; quotation convention differs from a coupon or bank APY."
+    ],
+    "limitations": [
+      "No purchase eligibility, future auction yield, tax conclusion, or secondary-market liquidity guaranteed."
+    ]
+  },
+  {
+    "id": "MKT-S35",
+    "title": "Foreign exchange risks \u2014 Basel consolidated guidelines RMA 20",
+    "url": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/rma/20",
+    "evidence_tier": "A1 \u2014 official prudential guidance",
+    "publication_date": "2026-01-01; based on 2013 guidance",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn469579484search8",
+    "supports": [
+      "FX settlement creates distinct principal, replacement-cost and liquidity risks; payment-versus-payment links final currency transfers."
+    ],
+    "limitations": [
+      "Bank supervisory guidance supplies design principles, not a user's direct access to PvP infrastructure."
+    ]
+  },
+  {
+    "id": "MKT-S36",
+    "title": "Updated Investor Bulletin: Leveraged and Inverse ETFs",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+    "evidence_tier": "A2 \u2014 SEC investor education",
+    "publication_date": "2023-08-29",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn469579484search9",
+    "supports": [
+      "Daily leveraged/inverse objectives do not imply the same multiple of multi-day underlying returns."
+    ],
+    "limitations": [
+      "Inspect each prospectus; product designs can differ."
+    ]
+  },
+  {
+    "id": "MKT-S37",
+    "title": "Uniswap v2 Pricing",
+    "url": "https://developers.uniswap.org/docs/protocols/v2/concepts/pricing",
+    "evidence_tier": "A3 \u2014 primary protocol technical documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn584828332search1",
+    "supports": [
+      "Constant-product reserves determine execution price; naive current-price execution is vulnerable to front-running."
+    ],
+    "limitations": [
+      "V2 model does not represent concentrated-liquidity, hook-based, RFQ, fee-on-transfer or adversarial token behavior generally."
+    ]
+  },
+  {
+    "id": "MKT-S38",
+    "title": "Uniswap Fees",
+    "url": "https://developers.uniswap.org/docs/get-started/concepts/fees",
+    "evidence_tier": "A3 \u2014 primary protocol technical documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn584828332search0",
+    "supports": [
+      "Uniswap v2 documentation specifies a 0.30% swap fee and explains version-specific fee mechanics."
+    ],
+    "limitations": [
+      "Use exact pool/version parameters for operational modeling; fees alone do not describe complete execution costs."
+    ]
+  },
+  {
+    "id": "MKT-S39",
+    "title": "Deposit Insurance At A Glance",
+    "url": "https://www.fdic.gov/deposit-insurance/deposit-insurance-glance-brochure-english.pdf",
+    "evidence_tier": "A1 \u2014 official deposit-insurance authority",
+    "publication_date": "undated in retrieved excerpt",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn584828332search8",
+    "supports": [
+      "Deposit insurance covers qualifying deposits at insured banks, not mutual funds, crypto, stocks or bonds; Treasuries have a different government backing."
+    ],
+    "limitations": [
+      "Coverage depends on legal ownership/account category and limits; no user account coverage verified."
+    ]
+  },
+  {
+    "id": "MKT-S40",
+    "title": "Guidelines on qualification of crypto-assets as financial instruments",
+    "url": "https://www.esma.europa.eu/sites/default/files/2025-03/ESMA75453128700-1323_Guidelines_on_the_conditions_and_criteria_for_the_qualification_of_CAs_as_FIs.pdf",
+    "evidence_tier": "A1 \u2014 official regulatory guidelines",
+    "publication_date": "2025-03; exact day not retrieved",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn584828332search10",
+    "supports": [
+      "Technology format/tokenization should not determine whether an asset is classified as a financial instrument."
+    ],
+    "limitations": [
+      "Apply exact facts, national implementation and competent-authority interpretation; not a universal asset classification."
+    ]
+  },
+  {
+    "id": "MKT-S41",
+    "title": "Uniswap Protocols Overview",
+    "url": "https://developers.uniswap.org/docs/protocols/overview",
+    "evidence_tier": "A3 \u2014 primary protocol technical documentation",
+    "publication_date": "undated",
+    "access_date": "2026-12-08",
+    "retrieval_ref": "turn584828332search2",
+    "supports": [
+      "V2 constant-product, V3 concentrated-liquidity and V4 hook-capable pool designs require version-specific integrations."
+    ],
+    "limitations": [
+      "A simplified V2 mechanism demonstration cannot establish actual V3/V4 or malicious-contract execution outcomes."
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-08T18:01:37.963192+00:00",
+  "reviewer": "root; separate read-only source inspection following specialist09 finding",
+  "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "claims": [
+    "ResearchProtocol freezes actual receipt and exact observation keys, validates dates/units and orders measurement/publication/revision before receipt.",
+    "Source authenticity and rights flags explicitly remain false.",
+    "One selected tied row is not a general conflict-resolution mechanism.",
+    "Derived series require declared units/epochs and alignment; conversion uses an explicit factor.",
+    "TrialLedger appends invocation/family attempts with mutation guards; source checks do not prove external evaluator access isolation."
+  ],
+  "files": [
+    {
+      "path": "gym-core/src/gym/services/research_protocol.py",
+      "main_sha256": "43c386b0a3b3a7f00c67b041de9ebfd0f7512472f4e51eff5078127da8708744",
+      "repair_sha256": "43c386b0a3b3a7f00c67b041de9ebfd0f7512472f4e51eff5078127da8708744",
+      "same_bytes": true
+    },
+    {
+      "path": "gym-core/src/gym/services/research_actions.py",
+      "main_sha256": "a3b4f4820f77d95dc4ca931da59e7044f9b5c6a3c97fb43dac8ca1dbbb9f0dc5",
+      "repair_sha256": "a3b4f4820f77d95dc4ca931da59e7044f9b5c6a3c97fb43dac8ca1dbbb9f0dc5",
+      "same_bytes": true
+    },
+    {
+      "path": "gym-core/src/gym/services/trial_ledger.py",
+      "main_sha256": "a5dd3d01e275a7ea2d19e73f8e4e2d6ef24dd3e8b77133cfde6fe6361ac8a363",
+      "repair_sha256": "a5dd3d01e275a7ea2d19e73f8e4e2d6ef24dd3e8b77133cfde6fe6361ac8a363",
+      "same_bytes": true
+    }
+  ],
+  "project_executed": false,
+  "protected_data_read": false,
+  "source_modified": false
+}

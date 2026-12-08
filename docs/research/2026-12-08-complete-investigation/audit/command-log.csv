@@ -1,0 +1,18 @@
+id,command_or_tool,status,result,limit
+V01,git rev-parse HEAD; git status --short,Completed,Audited SHA; clean checkout,Local source pin; no production state claim
+V02,UV_PROJECT_ENVIRONMENT=<audit>/.venv uv sync --locked --group dev --group research --group verification,Completed,Python3.11.18 and46locked packages,Environment outside source
+V03,python -m pytest -q -p no:cacheprovider --junitxml=<audit>/pytest-results.xml,"Completed,initial environment-limited","2462passed,89failed,11errors,28skipped,35subtests",100outcomes attributable to5GiB disk guard on4.9GB/tmp; not code defects
+V04,TMPDIR=<audit>/test-tmp python -m pytest -q -p no:cacheprovider --basetemp=<audit>/test-tmp/full-suite --junitxml=<audit>/pytest-workspace-results.xml,Completed,"2562passed,28skipped,3warnings,35subtests;164.13s",Guard unchanged;18kernel+10Windows skips
+V05,ruff check src tests; python scripts/complexity_ratchet.py,Completed,All checks pass;0functions above20;0ratchet problems,Lint/complexity not correctness proof
+V06,python quant_probes.py,Completed and root repeated,Q01-Q04counterexamples and published DSR comparison,Synthetic fixtures;no funded authority
+V07,python root-reproduce.py,Completed,Instant gates and3quant suites repeated;results inroot-reproductions,No source writes; not real market observations
+V08,python root-security-probes.py,Completed,S01 original Python;E02 source-derived signed arithmetic trace,E02not native Rust execution
+V09,python quant_multiperiod_probe.py,Reviewer completed,Q11cost-blind deferred helper;see actual filename inpackage,No current orchestration caller found
+V10,node isolated browser smoke; isolated Playwright browser install,"Attempted,blocked",Missing Chromium executable;CDN403Site Unavailable,No local real-browser verification claim
+V11,node 02-desk-render-probe.cjs,Completed,EN/FApopulated strings/DOMcontract,"Not visual,keyboard,screen-reader or axe test"
+V12,cargo test --locked --workspace --all-targets,Not locally executed,cargo/rustc unavailable,Exact-SHA GitHubCI inspected instead
+V13,GitHub connector: exact-head run/job logs and mutation ZIP,Completed,Push46877534731success;scheduled47811604209failure;artifact digest verified,Remote CI distinctly attributed
+V14,python scripts/evidence_index.py --verify,Completed with missing-receipt result,12private host receipt paths unavailable inclean checkout,Not proof oftampering
+V15,inventory.py; architecture metrics; public replay hashes,Completed,"1,651 files inventoried; 1,016 parse checks passed; 22 of 22 replay-manifest files match","Mechanical coverage and receipt consistency, not full semantic review or source authenticity"
+V16,python root-additional-probes.py,Completed,ARCH-07 route; Q12 FX; Q13 exit depth; Q14 covariance; RO-01 manifest-binding model independently repeated,"Synthetic inputs only; RO-01 is not Windows execution, Q14 is not the active forward covariance path"
+V17,python 12-data-quality-probes.py,Completed,D01 future-only quotes and expired instrument rule both report eligibility,Read-only diagnostics; no funded admission or real future-dated market observation

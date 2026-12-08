@@ -1,0 +1,7 @@
+scenario,name,kind,data,cpu,storage,inference_gpu,monitoring_security,professional_validation,connectivity_hardware,paid_fte,owner_hours,nonlabor_annual_usd,paid_labor_annual_usd,owner_labor_annual_usd,recurring_cash_usd,recurring_full_usd,setup_cash_usd,setup_full_usd,levelized_full_usd,runway_cash_usd,setup_plus_runway_cash_usd
+E0,Research-only,non_trading,1200,1200,600,1200,600,1200,0,0,600,6000.0,0.0,36000.0,6000.0,42000.0,2000.0,9200.0,45066.666666666664,6000.0,8000.0
+E1,Decision support and portfolio intelligence,non_trading,7200,2400,1200,2400,2400,8400,0,0,800,24000.0,0.0,60000.0,24000.0,84000.0,6000.0,24000.0,92000.0,24000.0,30000.0
+E2,Lower-turnover paper and shadow research,non_trading,9600,4800,2400,3600,3600,12000,0,0,1200,36000.0,0.0,90000.0,36000.0,126000.0,12000.0,48000.0,142000.0,54000.0,66000.0
+E3,Conditional lower-turnover operation,conditional_trading,12000,6000,2400,3600,6000,30000,12000,0.75,600,72000.0,90000.0,60000.0,162000.0,222000.0,60000.0,120000.0,262000.0,243000.0,303000.0
+E4,Conditional intraday / 24x7 operation,conditional_trading,48000,24000,12000,12000,18000,42000,24000,8,0,180000.0,1200000.0,0.0,1380000.0,1380000.0,300000.0,300000.0,1480000.0,2070000.0,2370000.0
+E5,Conditional HFT / capital-intensive institutional frontier,conditional_trading,240000,120000,60000,60000,120000,180000,420000,12,0,1200000.0,2400000.0,0.0,3600000.0,3600000.0,1000000.0,1000000.0,3933333.3333333335,7200000.0,8200000.0

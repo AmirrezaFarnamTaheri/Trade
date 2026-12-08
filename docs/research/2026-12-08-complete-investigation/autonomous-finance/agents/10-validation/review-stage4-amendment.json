@@ -1,0 +1,67 @@
+{
+  "at_utc": "2026-12-08T18:16:52.250833+00:00",
+  "stage": "final DATA-X1 / ECON-X01 independent review",
+  "initial_manifest_sha256": "5e88d67b8ee676d93428f00b40a2a628279e7ffa6ff827560eae86e2d896f986",
+  "initial_completion_sha256": "23e72b099610977d1b552a64c124860a26457bfa5b37ad080b2922892685e05b",
+  "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a",
+  "prior_staged_record": {
+    "id": "VAL-CR27",
+    "original_author": "09-data / 11-economics pending",
+    "original_claim_id": "next-wave studies",
+    "claim": "Later data-value/economics studies will be independently reviewed after delivery.",
+    "evidence": [],
+    "reviewer_procedure_and_independent_reasoning": "No paths released as of initial handoff; do not infer acceptance from other study results.",
+    "result": "Unreviewed at this checkpoint.",
+    "correction_or_qualification": "Root may reactivate this reviewer for staged review.",
+    "remaining_risk": "No review conclusion or financial readiness for unavailable later studies.",
+    "verdict": "unresolved",
+    "status": "awaiting_evidence_release",
+    "financial_readiness_established": false
+  },
+  "replacement_claims": [
+    "VAL-CR27",
+    "VAL-CR28",
+    "VAL-CR29",
+    "VAL-CR30",
+    "VAL-CR31",
+    "VAL-CR32",
+    "VAL-CR33",
+    "VAL-CR34",
+    "VAL-CR35"
+  ],
+  "recommendation_changes": {
+    "new": [
+      "VAL-10",
+      "VAL-11"
+    ],
+    "amended": [
+      "VAL-01",
+      "VAL-03",
+      "VAL-06",
+      "VAL-09"
+    ]
+  },
+  "new_source_count": 0,
+  "new_model_fits": 0,
+  "new_random_draws": 0,
+  "protected_data_access": false,
+  "originals_changed": false,
+  "review_result_paths": [
+    "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/data.json",
+    "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/economics.json"
+  ],
+  "verdict_counts": {
+    "supported": 21,
+    "narrowed": 10,
+    "failed": 4
+  },
+  "remaining_substantive_unknowns_not_review_queue": [
+    "Actual grounding and historical provenance",
+    "Learned research utility",
+    "Arbitrary adaptive financial confirmation",
+    "Empirical alpha and capacity",
+    "Owner resources/access/mandate",
+    "Dynamic solvency and staffing",
+    "Institutional isolation and financial authority"
+  ]
+}

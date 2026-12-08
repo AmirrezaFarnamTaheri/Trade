@@ -1,0 +1,277 @@
+{
+  "captured_utc": "2026-12-08T17:40:11.987731+00:00",
+  "files": [
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/run-002-console.txt",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/run-002-console.txt",
+      "sha256": "d66c3f73a49b6bbc253583b3cfc14dcc2abce201a6df90a633779b2cf722a315",
+      "copy_matches": true,
+      "bytes": 1906
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/run_study.py",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/run_study.py",
+      "sha256": "70dba976517a48d1bb559030017dcfcdd08166af612e910b6e8d77fe332cde4d",
+      "copy_matches": true,
+      "bytes": 7723
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/oracle.py",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/oracle.py",
+      "sha256": "9289f6cd8189c7d6a4cbb4debdd375778a26b4ea5eff56f6a16c38e20db9cd1a",
+      "copy_matches": true,
+      "bytes": 4816
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/cases.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/cases.json",
+      "sha256": "70aa7767b86942869bf62fe8b130b6a551c029e3ed715662bdae03473df07ec8",
+      "copy_matches": true,
+      "bytes": 4494
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/run-001-console.txt",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/run-001-console.txt",
+      "sha256": "d66c3f73a49b6bbc253583b3cfc14dcc2abce201a6df90a633779b2cf722a315",
+      "copy_matches": true,
+      "bytes": 1906
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/protocol-freeze.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/protocol-freeze.json",
+      "sha256": "b7388bd998885cd3c1bee547bbbb6926a910d900bc78b5a4325a8e0452c8001e",
+      "copy_matches": true,
+      "bytes": 372
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/protocol.md",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/protocol.md",
+      "sha256": "4ab9abdfe643663b57efbe8ed4e379bbf4671a2b88d0d56b8dc4b44a8d36d02d",
+      "copy_matches": true,
+      "bytes": 6125
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/rerun-comparison.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/rerun-comparison.json",
+      "sha256": "d57a9798b9e442e848a26aacc13524f6ae864cf9ba1c9c176bffa7b030c45048",
+      "copy_matches": true,
+      "bytes": 266
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/code-freeze.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/code-freeze.json",
+      "sha256": "6070bf3f2b75ddc288da70b8af4556a8a81e72e43c8a2a68accd7c84b6236877",
+      "copy_matches": true,
+      "bytes": 340
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/implementation.py",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/implementation.py",
+      "sha256": "e63746c332faab689aac4de6e152aeebb6d3845b20270dc6b27614d57fc54e9e",
+      "copy_matches": true,
+      "bytes": 9117
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-002/raw-results.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-002/raw-results.json",
+      "sha256": "0332341a43dcdd3eecbdc5be82baf19fb950919c860b9da1ae4be6605e1d66d2",
+      "copy_matches": true,
+      "bytes": 16160
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-002/reservation-checks.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-002/reservation-checks.json",
+      "sha256": "2ecb44ba569b6413780ecd6b0afcf005ce77fb204be6d7170ede01be7a85ba28",
+      "copy_matches": true,
+      "bytes": 1931
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-002/run-metadata.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-002/run-metadata.json",
+      "sha256": "359873bae1a543fa4b39d2e33ee19abee45dd00edf0c2793849324e9edc2b079",
+      "copy_matches": true,
+      "bytes": 1686
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-002/oracle-results.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-002/oracle-results.json",
+      "sha256": "17e72b59c92492777ecf6b92bf5e71dc143ed5f6bc099ec64644b3ebc1f747f6",
+      "copy_matches": true,
+      "bytes": 8619
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-002/conservation.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-002/conservation.json",
+      "sha256": "c99102c81356d82bdfb0e51fc83835195a70dd7c4ceb9cc6e257c24d6b309488",
+      "copy_matches": true,
+      "bytes": 422
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-002/comparisons.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-002/comparisons.json",
+      "sha256": "4fd095a90db161a0d777aee9ea6d9a361d6469d56193117f347823582f6cc1c0",
+      "copy_matches": true,
+      "bytes": 36879
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-002/summary.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-002/summary.json",
+      "sha256": "712afb2e3981622c465cff74fdfaf8531c9cee5b3242f27c35a8611ecb3688a6",
+      "copy_matches": true,
+      "bytes": 1884
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/raw-results.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/raw-results.json",
+      "sha256": "0332341a43dcdd3eecbdc5be82baf19fb950919c860b9da1ae4be6605e1d66d2",
+      "copy_matches": true,
+      "bytes": 16160
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/reservation-checks.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/reservation-checks.json",
+      "sha256": "2ecb44ba569b6413780ecd6b0afcf005ce77fb204be6d7170ede01be7a85ba28",
+      "copy_matches": true,
+      "bytes": 1931
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/run-metadata.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/run-metadata.json",
+      "sha256": "fe1e961d3fbb4dc8d84a65ef64f95daf310d1ecf4cab6b81210e5a6e05efdb6d",
+      "copy_matches": true,
+      "bytes": 1686
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/oracle-results.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/oracle-results.json",
+      "sha256": "17e72b59c92492777ecf6b92bf5e71dc143ed5f6bc099ec64644b3ebc1f747f6",
+      "copy_matches": true,
+      "bytes": 8619
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/conservation.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/conservation.json",
+      "sha256": "c99102c81356d82bdfb0e51fc83835195a70dd7c4ceb9cc6e257c24d6b309488",
+      "copy_matches": true,
+      "bytes": 422
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/comparisons.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/comparisons.json",
+      "sha256": "4fd095a90db161a0d777aee9ea6d9a361d6469d56193117f347823582f6cc1c0",
+      "copy_matches": true,
+      "bytes": 36879
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/summary.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/summary.json",
+      "sha256": "712afb2e3981622c465cff74fdfaf8531c9cee5b3242f27c35a8611ecb3688a6",
+      "copy_matches": true,
+      "bytes": 1884
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/__pycache__/implementation.cpython-312.pyc",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/__pycache__/implementation.cpython-312.pyc",
+      "sha256": "8c9cf593a8421efda8e2dc0c46a8836efbc6949460128d5ca212336b27fd80c2",
+      "copy_matches": true,
+      "bytes": 12891
+    },
+    {
+      "study": "execution",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/__pycache__/oracle.cpython-312.pyc",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/__pycache__/oracle.cpython-312.pyc",
+      "sha256": "e216b06b5bb4db50f97605297e261fd9699697d42d0239af55f524185afbe9b0",
+      "copy_matches": true,
+      "bytes": 6198
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/cross-review-claims.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/cross-review-claims.json",
+      "sha256": "c35151e39598f1693029b3e3c34b6e8ddd02ec23545666989cfc1f71c89343f1",
+      "copy_matches": true,
+      "bytes": 2783
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/fictional-evidence.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/fictional-evidence.json",
+      "sha256": "62f0c57199a766e5283e823ab603daad9e692edaa93d57562088a3d55cd8fb9b",
+      "copy_matches": true,
+      "bytes": 1096
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/contract-validation.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/contract-validation.json",
+      "sha256": "66905a447e73461e46a2f65b2a52368c94ec44540252ce74a370ef1abc12b1b1",
+      "copy_matches": true,
+      "bytes": 4698
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/thesis_contract.py",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/thesis_contract.py",
+      "sha256": "e9606f3bddbdd38f65135bb61783d858a347980b2a37ff2d8bb26d4705425ae3",
+      "copy_matches": true,
+      "bytes": 10363
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/InvestmentThesis.fictional-example.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/InvestmentThesis.fictional-example.json",
+      "sha256": "8222223bdc3bbd7697e55ce79544639029b4e0fcfaa7ecbef6527cdd25130e51",
+      "copy_matches": true,
+      "bytes": 26989
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/project-source-evidence.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/project-source-evidence.json",
+      "sha256": "0879f2a1c6a3533e9c39181004be4a6f42bb116afe38ac67cbdc994ed0112a3a",
+      "copy_matches": true,
+      "bytes": 10450
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/InvestmentThesis.schema.json",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/InvestmentThesis.schema.json",
+      "sha256": "89b42c5e7165121dfaca469f8a903a83342d5e2db5d116a6394fffd8df6e5e9f",
+      "copy_matches": true,
+      "bytes": 39309
+    },
+    {
+      "study": "investment-contract",
+      "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/project-reconciliation.md",
+      "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/project-reconciliation.md",
+      "sha256": "69028e1f215939c30a72615600ba92ee7b27ab5602d49eb0f97a4011550c358b",
+      "copy_matches": true,
+      "bytes": 7991
+    }
+  ]
+}

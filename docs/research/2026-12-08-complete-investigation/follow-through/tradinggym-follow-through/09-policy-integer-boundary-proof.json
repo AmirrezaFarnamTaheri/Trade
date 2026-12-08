@@ -1,0 +1,12 @@
+{
+  "id": 2212,
+  "changed_thresholds": [
+    1000000,
+    1000001
+  ],
+  "accepted_lookback_min": 3,
+  "accepted_lookback_max": 500,
+  "complete_candidate_n_bound": 577,
+  "solutions": [],
+  "proof": "Only product1,000,001 could change behavior. For n>577 the minimum allowed lookback3 already exceeds that product; every n1..577 is enumerated and none yields integer lookback3..500. n0 always has product0. The comparison is identical for all accepted integer lengths/lookbacks."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "final-investigation-recovery/1",
+  "status": "COMPLETE_RESEARCH_AND_LOCAL_HANDOFF",
+  "updated_at_utc": "2026-12-08T18:27:08.738250+00:00",
+  "all_twelve_specialists_complete": true,
+  "active_specialists": [],
+  "recommendations": 133,
+  "brief_sections": 25,
+  "deliverables": 19,
+  "final_questions": 30,
+  "scoped_study_records": 13,
+  "scope": "Research, design, isolated synthetic studies, independent challenge and prior-pass reconciliation complete. External facts and financial qualification remain explicit open gates.",
+  "primary_report": "TradingGYM-Autonomous-Financial-Intelligence-Report.pdf",
+  "registers": "TradingGYM-Investigation-Registers.xlsx",
+  "verification": "S-final-verification.json",
+  "recovery": "README.md",
+  "independence": "Twelve frozen specialist baselines; shared model family/workspace, root retained prior context. No claim of institutional independence.",
+  "prior_passes": "S-prior-pass-index.json",
+  "authority_changed": false,
+  "repository_source_changed": false,
+  "protected_evaluation_consumed": false
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "strategy-alternative-futures/1",
+  "as_of": "2026-12-08",
+  "selection_rule": "Conditional dominance under unknown owner/demand/alpha; no invented weighted numeric score or forced progression to Q-E",
+  "records": [
+    {
+      "id": "Q-A",
+      "title": "Investment intelligence and thesis monitoring",
+      "intended_user_hypothesis": "Investor/analyst with recurring research decisions; no specific customer identified",
+      "problem": "Fragmented evidence, stale assumptions and high verification effort",
+      "value_mechanism": "Equal-or-better source/decision quality with less review effort and timely material-event detection",
+      "coherent_architecture": "Evidence/identity store, thesis and valuation objects, portfolio relevance, narrow retrieval/extraction and review interface",
+      "economic_model": "Verified reusable time/quality value minus rights, inference, integration and support; commercial price/demand unknown",
+      "authority": "Read-only monitoring and proposals; no implied advisory or trading grant",
+      "strong_baselines": "Manual analyst workflow, incumbent financial workspace and alerts",
+      "decisive_evidence": "Blinded actual tasks; source/time/contradiction errors; prospective material events; repeated use and adoption friction",
+      "falsification_stopping": "Errors negate time savings, poor recurrence or superior incumbent total cost",
+      "option_preservation": "Reusable facts and thesis contracts can support Q-B/C/E/F; A can be the final destination",
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-02",
+        "STRAT-08",
+        "STRAT-12"
+      ],
+      "observed_customers": "None established",
+      "commercial_validation": "UNRESOLVED"
+    },
+    {
+      "id": "Q-B",
+      "title": "Portfolio and liquidity decision system",
+      "intended_user_hypothesis": "Owner with accounts, goals and obligations; entity/persona unknown",
+      "problem": "Investment decisions and cash needs are planned separately",
+      "value_mechanism": "Improved mandate fulfillment, accessible cash, financing/implementation efficiency and explanations",
+      "coherent_architecture": "Canonical financial view, liability calendar, scenario valuation, static/robust allocation, no-trade bands and optional external execution adapter",
+      "economic_model": "Measured incremental mandate utility, net financing and workflow savings after all costs; eligible tax features conditional",
+      "authority": "Initially proposals and paper/shadow; bounded real actions require separate owner/host/economic qualification",
+      "strong_baselines": "Static allocation, cash ladder, broker reports and existing treasury tools",
+      "decisive_evidence": "Reconciled actual data, dated shortfall/stress comparisons and prospective forecast/workflow outcomes",
+      "falsification_stopping": "Unreliable account/obligation data or benefit requiring unacceptable new risk",
+      "option_preservation": "Supports Q-C/E when justified; valuable endpoint independent of alpha",
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-03",
+        "STRAT-08",
+        "STRAT-09",
+        "STRAT-10",
+        "STRAT-12"
+      ],
+      "observed_customers": "None established",
+      "commercial_validation": "UNRESOLVED"
+    },
+    {
+      "id": "Q-C",
+      "title": "Research and allocation orchestration for specialist engines",
+      "intended_user_hypothesis": "Quantitative team with multiple validated strategies and real coordination need; unobserved",
+      "problem": "Duplicated research infrastructure and competing capital requests",
+      "value_mechanism": "Lower research/integration cost and better cross-horizon resource coordination",
+      "coherent_architecture": "Native ledger/proposals/leases generalized, external engine conformance adapters, independent evaluator, deterministic allocator and sleeve attribution",
+      "economic_model": "Coordination and productivity value plus independently validated sleeve contributions; platform does not manufacture alpha",
+      "authority": "Research/paper orchestration first; each executor retains exact scoped authority",
+      "strong_baselines": "Thin allocator over existing platforms, separate accounts and static budgets",
+      "decisive_evidence": "Two or more realistic decision streams; common-cost comparisons, capital/attribution correctness and measured reduced work",
+      "falsification_stopping": "Only one policy exists, conflicts rare or adapters recreate entire engines",
+      "option_preservation": "Shared contracts keep engine exit/migration possible and permit Q-E later",
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-04",
+        "STRAT-06",
+        "STRAT-08",
+        "STRAT-10",
+        "STRAT-14"
+      ],
+      "observed_customers": "None established",
+      "commercial_validation": "UNRESOLVED"
+    },
+    {
+      "id": "Q-D",
+      "title": "Execution and transition intelligence",
+      "intended_user_hypothesis": "Owner/platform with existing eligible order flow; flow not established",
+      "problem": "Unmeasured implementation shortfall, funding and residual inventory",
+      "value_mechanism": "Improve execution at fixed intended exposure/urgency and reveal obligations",
+      "coherent_architecture": "Order/intention data store, market-specific cost model, schedule benchmark, transition planner and reconciler",
+      "economic_model": "Verified shortfall/financing improvement times relevant flow minus data/connectivity/review costs; do not generate demand by churning",
+      "authority": "Diagnostics and shadow first; separately qualified bounded child execution",
+      "strong_baselines": "Broker default/algo, simple TWAP/VWAP-like schedules and immediate/no-action alternatives",
+      "decisive_evidence": "Actual order lifecycle, comparable completion/risk, cost attribution and capacity at intended size",
+      "falsification_stopping": "Too little flow, unidentified counterfactual fills or gains vanish under adverse selection/fees",
+      "option_preservation": "Can be independent component used by Q-B/C/E",
+      "recommendation_ids": [
+        "STRAT-05",
+        "STRAT-08",
+        "STRAT-10",
+        "STRAT-11",
+        "STRAT-12"
+      ],
+      "observed_customers": "None established",
+      "commercial_validation": "UNRESOLVED"
+    },
+    {
+      "id": "Q-E",
+      "title": "Bounded autonomous multi-market financial management",
+      "intended_user_hypothesis": "Explicit mandate owner with eligible capital, accounts and operating capacity; all unknown",
+      "problem": "Many interacting decisions across research, portfolios, liquidity and execution",
+      "value_mechanism": "Durable incremental mandate utility and lower manual burden within independent control",
+      "coherent_architecture": "Hybrid strategic/tactical/execution hierarchy, specialized market models, one financial truth per real authority domain, independent treasury/risk/reconciliation/evaluation",
+      "economic_model": "Net value must cover data, labor, continuity, capital risk and capacity constraints; returns not promised",
+      "authority": "Capability/account/market-specific grants; no autonomous permission expansion or self-promotion",
+      "strong_baselines": "Q-B/C with human review, simpler automation, passive/static mandate portfolio",
+      "decisive_evidence": "Prospective decision advantage plus separately evidenced host/venue/recovery/coverage/rights/owner gates",
+      "falsification_stopping": "Autonomy worsens outcomes/recovery burden, weak edge, capacity below cost floor or no valid authority",
+      "option_preservation": "E is conditional branch, not forced completion of A/B/C/F",
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-04",
+        "STRAT-05",
+        "STRAT-07",
+        "STRAT-08",
+        "STRAT-10",
+        "STRAT-11"
+      ],
+      "observed_customers": "None established",
+      "commercial_validation": "UNRESOLVED"
+    },
+    {
+      "id": "Q-F",
+      "title": "Financial research evaluation and reproducibility infrastructure",
+      "intended_user_hypothesis": "Researchers/reviewers with repeated validation burden; not observed customers",
+      "problem": "Invalid experiments, hidden trials and difficult independent review",
+      "value_mechanism": "Fewer false promotions, faster verification and reusable conformance evidence",
+      "coherent_architecture": "Trial/provenance ledger, economic-case packets, strong baselines, independent recomputation, protected evaluator and reusable adapters",
+      "economic_model": "Reviewer/time/error value minus support/integration; software business needs real adoption and rights",
+      "authority": "Research-only; evaluation cannot authorize funds",
+      "strong_baselines": "Existing maintained frameworks plus version control and disciplined human process",
+      "decisive_evidence": "Blind planted-error task set, reperformability, reviewer effort and actual repeat use",
+      "falsification_stopping": "Commodity tools match value at lower cost or users do not adopt",
+      "option_preservation": "Useful shared capability even if alpha/trading product is abandoned",
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-08",
+        "STRAT-10",
+        "STRAT-12",
+        "STRAT-14"
+      ],
+      "observed_customers": "None established",
+      "commercial_validation": "UNRESOLVED"
+    }
+  ],
+  "central_provenance": {
+    "file": "agents/12-strategy/Q-alternative-futures.json",
+    "sha256": "806c15acee9939986134ab85a7656f3551861f5bb7a5339815f1a5d0b620f139"
+  }
+}

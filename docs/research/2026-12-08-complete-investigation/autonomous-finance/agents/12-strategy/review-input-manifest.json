@@ -1,0 +1,79 @@
+[
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/N-independent-review-amendments.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/N-independent-review-amendments.md",
+    "bytes": 14711,
+    "sha256": "68b1846d7ced532bd977c40806b4e22943833579456654405566d4ed9de9cb3d",
+    "captured_utc": "2026-12-08T18:08:48.019850+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/N-practical-experiments-and-reproducibility.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/N-practical-experiments-and-reproducibility.md",
+    "bytes": 9316,
+    "sha256": "fb1aecc18f68dd4c23ee41944b30f0a465ebd5b1133ffdc673a5346f359bb8e9",
+    "captured_utc": "2026-12-08T18:08:48.019916+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/30-final-questions.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/30-final-questions.md",
+    "bytes": 20967,
+    "sha256": "357edc02efd49d7a3738b0a1ba8fda531c7e884b6a0808cbbc1429ea68d4c22f",
+    "captured_utc": "2026-12-08T18:08:48.020021+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/K-project-capability-gap-analysis.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/K-project-capability-gap-analysis.md",
+    "bytes": 21738,
+    "sha256": "1ec65c59456cd8013f5a3381a5ee5d0ac585afa81eb6dfe0f877b188e14631a4",
+    "captured_utc": "2026-12-08T18:08:48.020132+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/report.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/agents__09-data__report.md",
+    "bytes": 29969,
+    "sha256": "954e9538f17ba91e8a614da44388bfe56a51b5570fa0b572806905dde5a59a48",
+    "captured_utc": "2026-12-08T18:08:48.020250+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/report.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/agents__11-economics__report.md",
+    "bytes": 38030,
+    "sha256": "f129cd5fbba4cf5aa78be0f38ae000fa5864567525ebf4e10c783699196fb527",
+    "captured_utc": "2026-12-08T18:08:48.020456+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/assumptions.json",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/agents__11-economics__assumptions.json",
+    "bytes": 8501,
+    "sha256": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+    "captured_utc": "2026-12-08T18:08:48.020495+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/results.json",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/agents__11-economics__results__results.json",
+    "bytes": 17744,
+    "sha256": "ce5cc50d0f066953f2ee595425bb68a37972734ccd3e3dcff0081179b3ed57fe",
+    "captured_utc": "2026-12-08T18:08:48.020570+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/oracle-report.json",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/agents__11-economics__results__oracle-report.json",
+    "bytes": 1167,
+    "sha256": "be0d97ce8ce590ca2a96d4697919de8c3562f1b1fca87d3667e6e378b9fab549",
+    "captured_utc": "2026-12-08T18:08:48.020602+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/report.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/agents__03-architecture__report.md",
+    "bytes": 26149,
+    "sha256": "3ec497159bb9c6ec68be769603bad6b9cb76ee5fd60cafa04c91cb95ceb228e5",
+    "captured_utc": "2026-12-08T18:08:48.020703+00:00"
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/report.md",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/agents__10-validation__report.md",
+    "bytes": 25633,
+    "sha256": "61cb16f74afcff50c809e43e900dfab8f5b7fcbb2f053e9bf9cc927b1fe69efd",
+    "captured_utc": "2026-12-08T18:08:48.020824+00:00"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "full_semantic_files": 23,
+  "targeted_semantic_files": 7,
+  "full_file_lines": 4049,
+  "finding_ids": [
+    "Q12",
+    "Q13",
+    "Q14"
+  ],
+  "severity_counts": {
+    "P2": 3
+  },
+  "offline_probe_result_keys": [
+    "nav_basis_direction",
+    "tmn_thin_exit",
+    "hy_psd_repair_residual"
+  ],
+  "tracked_source_mutations": false,
+  "broad_tests_rerun": false,
+  "external_funded_authority_exercised": false
+}

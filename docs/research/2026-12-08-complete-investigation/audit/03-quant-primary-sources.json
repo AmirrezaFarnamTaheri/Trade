@@ -1,0 +1,33 @@
+[
+  {
+    "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality",
+    "authors": [
+      "David H. Bailey",
+      "Marcos Lopez de Prado"
+    ],
+    "url": "https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+    "retrieved": "2026-12-08",
+    "relevance": "Q02 published formula and1250-observation numerical example; canonical implementation compared offline",
+    "web_refs": [
+      "turn671850093view1",
+      "turn645843573view1"
+    ],
+    "parent_citation_requirement": "Open source in parent before citing final chat."
+  },
+  {
+    "title": "Dealing with the Inventory Risk: A Solution to the Market Making Problem",
+    "authors": [
+      "Olivier Gueant",
+      "Charles-Albert Lehalle",
+      "Joaquin Fernandez-Tapia"
+    ],
+    "url": "https://arxiv.org/pdf/1105.3115",
+    "retrieved": "2026-12-08",
+    "relevance": "Section4/page11 asymptotic quote formula includes arrival intensity, logarithmic and square-root terms; maker heuristic label assessment only",
+    "web_refs": [
+      "turn671850093view0",
+      "turn645843573view0"
+    ],
+    "parent_citation_requirement": "Open source in parent before citing final chat."
+  }
+]

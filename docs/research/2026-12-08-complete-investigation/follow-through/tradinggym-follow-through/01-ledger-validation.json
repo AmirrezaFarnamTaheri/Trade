@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "source_items": 157,
+  "counts": {
+    "audit_roadmap": 28,
+    "audit_finding": 32,
+    "research_recommendation": 78,
+    "prospective_experiment": 19
+  },
+  "all_source_ids_covered": true,
+  "all_audit_findings_mapped": true,
+  "verification_dependencies": 15,
+  "unproved_completions": 0,
+  "historical_sources_mutated": false,
+  "implementation_changes_owned_by_this_reviewer": false
+}

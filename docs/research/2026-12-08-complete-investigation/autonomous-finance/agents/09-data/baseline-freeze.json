@@ -1,0 +1,16 @@
+{
+  "schema": "independent-baseline-freeze/1",
+  "agent": "09-data",
+  "sha256": "9609bc35863d3ef9350b4ee736837a8ed5619b64612537d2f982be9aeded4d02",
+  "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/independent-baseline.md",
+  "frozen_utc": "2026-12-08T17:55:44.454564+00:00",
+  "inputs": [
+    "00-investigation-brief.md",
+    "00-recommendation-schema.json",
+    "primary sources DATA-S01 through DATA-S25"
+  ],
+  "project_reports_inspected": false,
+  "peer_reports_inspected": false,
+  "experiment_results_inspected": false,
+  "amendment_policy": "Never edit frozen baseline; later amendments and read-only reconciliation separate."
+}

@@ -1,0 +1,5 @@
+{
+  "reason": "Supervised workers deliberately use python-I; the preserved prior-audit editable install points to originalTrade and ignores PYTHONPATH. A dedicated venv now installs the current worktree source through its actual site-packages path without modifying the prior audit environment.",
+  "site": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/default-venv/lib/python3.11/site-packages",
+  "source": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src"
+}

@@ -1,0 +1,1665 @@
+{
+  "source_sha256": "69c0fd1784307ee301296643f2a6c6c3d45778a8f7e2611625eb97ae9c878af2",
+  "python_decimal_context": "Context(prec=28, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999, capitals=1, clamp=0, flags=[Inexact, Rounded], traps=[InvalidOperation, DivisionByZero, Overflow])",
+  "witness_script_sha256": "b779570b463d42d6c11ae5197e337c0b7d50f552c4d70283e7c1ab4b5a588b08",
+  "receipts": [
+    {
+      "id": 2815,
+      "description": "Invalid liquidity rate retains rejection but changes diagnostic name",
+      "patch_sha256": "fabfa21bf8c6d4b0d8037fb47b3595d78c7d6d19b865b528bdcb187f37e81b0e",
+      "mutated_source_sha256": "b91e4f9fdb60f2e6adf1815b30aa78985ed1126b97aa75ac7ac19dd936542602",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "liquidity_margin must be less than one"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "XXliquidity_marginXX must be less than one"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 2817,
+      "description": "Zero market lifetime retains rejection but changes diagnostic name",
+      "patch_sha256": "74d0864c74806965db9f0de241bf3dc3e2d04d66dbe61ae93f9add090e25166d",
+      "mutated_source_sha256": "7cc973baa9c668f57bd0239d5fcbef8f5eb90d98fcfd762a05264c4df914520d",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "max_age must be positive integer seconds, at most 366 days"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "XXmax_ageXX must be positive integer seconds, at most 366 days"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 2841,
+      "description": "64-character decimal boundaries and offset/remainder examples",
+      "patch_sha256": "c9f9843b9f02e2fb3dc58c2d78c1135e057ab2f8cdb981cf8c55af7b9915973a",
+      "mutated_source_sha256": "d32e4d53dff185ecda2e868b4d61a4fdf26e3920e3e5981f24ef2e9e6673b0db",
+      "baseline": {
+        "result": "RETURN",
+        "value": [
+          {
+            "result": "RETURN",
+            "value": {
+              "market": "BTCUSDT",
+              "side": "long",
+              "risk_coef": "0.00000000000000000000000000000000000000000000000000000000010001",
+              "open_price": "100",
+              "collateral": "100"
+            }
+          },
+          {
+            "result": "RETURN",
+            "value": {
+              "market": "BTCUSDT",
+              "side": "long",
+              "risk_coef": "1000000000000000000000000000000000000000000000000000000000010000",
+              "open_price": "100",
+              "collateral": "100"
+            }
+          },
+          {
+            "result": "RETURN",
+            "value": {
+              "market": "BTCUSDT",
+              "side": "long",
+              "risk_coef": "1.4",
+              "open_price": "100",
+              "collateral": "100"
+            }
+          },
+          {
+            "result": "RAISE",
+            "exception": "ValueError",
+            "message": "credit ratio is outside this market's minimum, maximum or step"
+          }
+        ]
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": [
+          {
+            "result": "RETURN",
+            "value": {
+              "market": "BTCUSDT",
+              "side": "long",
+              "risk_coef": "0.00000000000000000000000000000000000000000000000000000000010001",
+              "open_price": "100",
+              "collateral": "100"
+            }
+          },
+          {
+            "result": "RETURN",
+            "value": {
+              "market": "BTCUSDT",
+              "side": "long",
+              "risk_coef": "1000000000000000000000000000000000000000000000000000000000010000",
+              "open_price": "100",
+              "collateral": "100"
+            }
+          },
+          {
+            "result": "RETURN",
+            "value": {
+              "market": "BTCUSDT",
+              "side": "long",
+              "risk_coef": "1.4",
+              "open_price": "100",
+              "collateral": "100"
+            }
+          },
+          {
+            "result": "RAISE",
+            "exception": "ValueError",
+            "message": "credit ratio is outside this market's minimum, maximum or step"
+          }
+        ]
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 2892,
+      "description": "Zero preview price still conflicts with already-positive requested price",
+      "patch_sha256": "3fda37213cfe14785d08c342a0f430b117b0a7ce68ef525b3f2af9d7e00fe774",
+      "mutated_source_sha256": "d32b50d0e9c4d895a1a52356df8408e4a1273f2ddd805d800b03e10f311fbf10",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "open_price must be positive and finite"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "margin preview does not match its request"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 2913,
+      "description": "Zero preview collateral still conflicts with already-positive requested collateral",
+      "patch_sha256": "1921c137edcf82b2a219d4b1dc3773fcefcf1db2715b17283f1803d17b02b858",
+      "mutated_source_sha256": "604ff98a87d05a2ab92cea0982ad237d4241474f6973929d897ceed3c2a11a35",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "collateral must be positive and finite"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "margin collateral echo or currency mismatch"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 2935,
+      "description": "Zero echoed protection still conflicts with positive requested stop",
+      "patch_sha256": "9b3b150df1d750cd96ff3b951044d55ace22b4f009d2ad132fda6936ce1877c1",
+      "mutated_source_sha256": "647be134650d9ee7c6c20a36f444de9feb0c59b461bc1be53ff15469a4b57e53",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "stop_loss must be positive and finite"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "margin protection echo mismatch"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 2945,
+      "description": "Zero extension period retains rejection but changes diagnostic name",
+      "patch_sha256": "1cf0ea2c1bf523e28d2fbadd93f3eaa8bfe27725fad48b85f763599aa9d2180f",
+      "mutated_source_sha256": "edc303e4fd9c561e577bbed88a7de62308ef27adb94c0a6e38e9d626b1d45a3d",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "extend_time must be positive integer seconds, at most 366 days"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "XXextend_timeXX must be positive integer seconds, at most 366 days"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 2947,
+      "description": "Zero preview lifetime retains rejection but changes diagnostic name",
+      "patch_sha256": "3f9d7e1370614acba7abaf9382d8d830cab3d9634a1739b28a2aa4991148a325",
+      "mutated_source_sha256": "f56656c989d80d078314fbb32867278e85cef6cc8949abb9ae9900ed29d66e25",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "max_age must be positive integer seconds, at most 366 days"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "XXmax_ageXX must be positive integer seconds, at most 366 days"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 2952,
+      "description": "Preview price already validated and matched before repeated parse",
+      "patch_sha256": "22a69fb928333d671cf5fbb08207798024722886da9a17ab1633c13786f34f56",
+      "mutated_source_sha256": "7207046558171a2fe6e4fc149b44e7fb44d1c04f40a41f3eec2ae66560a8394b",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "extend_fee": {
+            "currency": "USDT",
+            "value": "0"
+          },
+          "collateral": {
+            "currency": "USDT",
+            "value": "100"
+          },
+          "open_fee": {
+            "currency": "USDT",
+            "value": "0"
+          },
+          "risk_coef": "2",
+          "max_age": 1000,
+          "liquidity_price": "60",
+          "extend_time": 100,
+          "open_price": "100",
+          "trade_fee": {
+            "currency": "USDT",
+            "value": "0"
+          },
+          "loan": {
+            "currency": "USDT",
+            "value": "200"
+          },
+          "call_price": "70",
+          "side": "long",
+          "market": "BTCUSDT"
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "extend_fee": {
+            "currency": "USDT",
+            "value": "0"
+          },
+          "collateral": {
+            "currency": "USDT",
+            "value": "100"
+          },
+          "open_fee": {
+            "currency": "USDT",
+            "value": "0"
+          },
+          "risk_coef": "2",
+          "max_age": 1000,
+          "liquidity_price": "60",
+          "extend_time": 100,
+          "open_price": "100",
+          "trade_fee": {
+            "currency": "USDT",
+            "value": "0"
+          },
+          "loan": {
+            "currency": "USDT",
+            "value": "200"
+          },
+          "call_price": "70",
+          "side": "long",
+          "market": "BTCUSDT"
+        }
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 3037,
+      "description": "Exact fill then malformed unused tail; a valid finer-scale tail is also characterized",
+      "patch_sha256": "38c1b8ebb25d029fe9c20e1f8b41c7ae46953180dac614b061a6d24b61c36205",
+      "mutated_source_sha256": "b5be565c8f3a741cb2702c89d2a7f656d5f1dfe1fd6c41617eb9d74f989b4f33",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "invalid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "120",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "120",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "1.0",
+                "walked_notional_quote": "220",
+                "modeled_exit_fee_quote": "0"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "valid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "120",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "120",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "1.0",
+                "walked_notional_quote": "220",
+                "modeled_exit_fee_quote": "0"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "invalid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": null,
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "INVALID_DEPTH",
+                "required_base": "2",
+                "liquidation_value_quote": null,
+                "mid_value_quote": null,
+                "gap_to_mid_quote": null,
+                "walked_notional_quote": null,
+                "modeled_exit_fee_quote": null
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "valid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "120.00",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "120.00",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "1.00",
+                "walked_notional_quote": "220.00",
+                "modeled_exit_fee_quote": "0.00"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3039,
+      "description": "Exact fill then malformed unused tail; a valid finer-scale tail is also characterized",
+      "patch_sha256": "6cf62233f900e7087d58c211063ef9487023110eb199ad002a529787587b6aa9",
+      "mutated_source_sha256": "d253a38a8f673e6b1b11b19c9328f300df4f5d1c14f61e1c2bd47d2472c82f17",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "invalid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "120",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "120",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "1.0",
+                "walked_notional_quote": "220",
+                "modeled_exit_fee_quote": "0"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "valid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "120",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "120",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "1.0",
+                "walked_notional_quote": "220",
+                "modeled_exit_fee_quote": "0"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "invalid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": null,
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "INVALID_DEPTH",
+                "required_base": "2",
+                "liquidation_value_quote": null,
+                "mid_value_quote": null,
+                "gap_to_mid_quote": null,
+                "walked_notional_quote": null,
+                "modeled_exit_fee_quote": null
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "valid_unused_tail": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "120.00",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "120.00",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "1.00",
+                "walked_notional_quote": "220.00",
+                "modeled_exit_fee_quote": "0.00"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3067,
+      "description": "Open short public replay has base debt and zero quote debt",
+      "patch_sha256": "fdcd23190f3f226e04eff439022bae25dcdf88d6bfe699cb3a458113bd6fa40f",
+      "mutated_source_sha256": "3add49103ee2542cb5ffd90e18a950fcfe4542e02db6cba5b154ec368ef4ea64",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "300",
+          "base_units": "0",
+          "debt_quote": "0",
+          "debt_base": "2",
+          "equity_quote": "119",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:01.000000Z",
+            "status": "FRESH",
+            "liquidation": {
+              "status": "AVAILABLE",
+              "required_base": "2",
+              "liquidation_value_quote": "119",
+              "mid_value_quote": "121.0",
+              "gap_to_mid_quote": "2.0",
+              "walked_notional_quote": "181",
+              "modeled_exit_fee_quote": "0"
+            },
+            "valuation_model": "depth-walk-liquidation/1"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "300",
+          "base_units": "0",
+          "debt_quote": "0",
+          "debt_base": "2",
+          "equity_quote": "119",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:01.000000Z",
+            "status": "FRESH",
+            "liquidation": {
+              "status": "AVAILABLE",
+              "required_base": "2",
+              "liquidation_value_quote": "119",
+              "mid_value_quote": "121.0",
+              "gap_to_mid_quote": "2.0",
+              "walked_notional_quote": "181",
+              "modeled_exit_fee_quote": "0"
+            },
+            "valuation_model": "depth-walk-liquidation/1"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 3073,
+      "description": "Open short public replay has base debt and zero quote debt",
+      "patch_sha256": "444ffc447bf79bf78836bc6ac6c47e9b78ee8abb78b6a5dc52c63e5216df5ff3",
+      "mutated_source_sha256": "48d7d0d9703ee84565b7ea9248d6529090d330ff134429f68da8d5d6c52e6dfa",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "300",
+          "base_units": "0",
+          "debt_quote": "0",
+          "debt_base": "2",
+          "equity_quote": "119",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:01.000000Z",
+            "status": "FRESH",
+            "liquidation": {
+              "status": "AVAILABLE",
+              "required_base": "2",
+              "liquidation_value_quote": "119",
+              "mid_value_quote": "121.0",
+              "gap_to_mid_quote": "2.0",
+              "walked_notional_quote": "181",
+              "modeled_exit_fee_quote": "0"
+            },
+            "valuation_model": "depth-walk-liquidation/1"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "300",
+          "base_units": "0",
+          "debt_quote": "0",
+          "debt_base": "2",
+          "equity_quote": "119",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:01.000000Z",
+            "status": "FRESH",
+            "liquidation": {
+              "status": "AVAILABLE",
+              "required_base": "2",
+              "liquidation_value_quote": "119",
+              "mid_value_quote": "121.0",
+              "gap_to_mid_quote": "2.0",
+              "walked_notional_quote": "181",
+              "modeled_exit_fee_quote": "0"
+            },
+            "valuation_model": "depth-walk-liquidation/1"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 3109,
+      "description": "Zero edit delay retains rejection but changes diagnostic name",
+      "patch_sha256": "f6e4f4a2b7862c8bf98b092728ffc2862f58af2303f5340a2b64a26e4c1dabe2",
+      "mutated_source_sha256": "0d961000023430a2e7b0654f272a8ecc8669c24ec275e2d29abc413a2267df56",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "after_open_seconds must be positive integer seconds, at most 366 days"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "XXafter_open_secondsXX must be positive integer seconds, at most 366 days"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3146,
+      "description": "Temporary collateral object is overwritten by amount before request validation",
+      "patch_sha256": "1f69e6fa6fc2036abae4300ec02e7549c0dc459e2f7afd2c05a391390f072f8e",
+      "mutated_source_sha256": "6878ce162e3edcf9f0d13e8ef5fd2cc53398268db99c01a217f820d92d49acff",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "100",
+          "base_units": "2",
+          "debt_quote": "200",
+          "debt_base": "0",
+          "equity_quote": "98",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "100",
+          "base_units": "2",
+          "debt_quote": "200",
+          "debt_base": "0",
+          "equity_quote": "98",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 3154,
+      "description": "Unit exit fee retains rejection but changes diagnostic name",
+      "patch_sha256": "3bc173050393c9401af49a51f52a99ddfdb3312f095135d475e2f9e6a9e23dbd",
+      "mutated_source_sha256": "05e1b8e3a9441020a04717967aac0bae90d0c2827463308523947cc2e8f6ba8f",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "exit_fee_rate must be less than one"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "XXexit_fee_rateXX must be less than one"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3157,
+      "description": "Zero holding duration retains rejection but changes diagnostic name",
+      "patch_sha256": "27c24b6358b9ab19235b56916d9d720f299a543fd505e2719b6dba2ada189e8e",
+      "mutated_source_sha256": "d5ba8a5c64accca32fee6c2acca0cc659bcf619949d7c70ea40f12199352d064",
+      "baseline": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "holding_seconds must be positive integer seconds, at most 366 days"
+      },
+      "mutant": {
+        "result": "RAISE",
+        "exception": "ValueError",
+        "message": "XXholding_secondsXX must be positive integer seconds, at most 366 days"
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3174,
+      "description": "Accepted one-third base quantity has different last digit/output length under precision161",
+      "patch_sha256": "bbd80d3a8c3c108f8497f9abc5447c400f186cc7da31c411eebc310b26b21d6c",
+      "mutated_source_sha256": "379f5cbc9ce0d3f379038e1a32f400137ba57215bc48c6d3103bec2caee76829",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "3",
+            "gross_base_quantity": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+          },
+          "cash_quote": "100",
+          "base_units": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "debt_quote": "1",
+          "debt_base": "0",
+          "equity_quote": "99.9666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "3"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "3",
+            "gross_base_quantity": "0.33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+          },
+          "cash_quote": "100",
+          "base_units": "0.33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "debt_quote": "1",
+          "debt_base": "0",
+          "equity_quote": "99.96666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "3"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3202,
+      "description": "First expired observation increments fresh counter then exits loop",
+      "patch_sha256": "bbb3bf1e5ec033f572e2f7d239a137ee707a65bc04c01979450105e9ce5768f0",
+      "mutated_source_sha256": "798a7cce96a9aab2445771d4272f829bab8bc2bd536c3445a39d2cc7eaaa76bc",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "state": "ENTRY_PENDING",
+          "entry": null,
+          "cash_quote": "100",
+          "base_units": "0",
+          "debt_quote": "0",
+          "debt_base": "0",
+          "equity_quote": null,
+          "extension_periods": 0,
+          "fees_by_currency": {},
+          "mark": {
+            "at": null,
+            "status": "UNAVAILABLE"
+          },
+          "events": [],
+          "nonfills": {
+            "SIGNAL_ORDER_EXPIRED": 1
+          }
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "state": "ENTRY_PENDING",
+          "entry": null,
+          "cash_quote": "100",
+          "base_units": "0",
+          "debt_quote": "0",
+          "debt_base": "0",
+          "equity_quote": null,
+          "extension_periods": 0,
+          "fees_by_currency": {},
+          "mark": {
+            "at": null,
+            "status": "UNAVAILABLE"
+          },
+          "events": [],
+          "nonfills": {
+            "SIGNAL_ORDER_EXPIRED": 1
+          }
+        }
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 3257,
+      "description": "Exactly zero cash retains numeric equity but changes zero scale",
+      "patch_sha256": "2b21dc467fc195768ba461aa7435933fe196b554d9e24df2f04f588c02751d5b",
+      "mutated_source_sha256": "424b435648318870ae8f79d028ab4ebc0f4d78f1dc43d031d0928fb465ef4340",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "state": "CLOSED",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "0.00",
+          "base_units": "0",
+          "debt_quote": "0.00",
+          "debt_base": "0",
+          "equity_quote": "0.00",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0.00"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:01.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            },
+            {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "action": "PAPER_LIQUIDATION",
+              "price": "150.00"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "state": "CLOSED",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "0",
+          "base_units": "0",
+          "debt_quote": "0.00",
+          "debt_base": "0",
+          "equity_quote": "0.00",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0.00"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:01.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            },
+            {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "action": "PAPER_LIQUIDATION",
+              "price": "150.00"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3258,
+      "description": "Zero or subunit cash reconciles economically but changes zero scale",
+      "patch_sha256": "a5b44560ef82aeb8cd043b3b100dba920e4def9d3c7435851da30ce77e9badd3",
+      "mutated_source_sha256": "9c0b3005d4c95fac91ca241121f7499420c4f531aa2a43411b42d365aefa37ec",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "zero": {
+            "state": "CLOSED",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "0.00",
+            "base_units": "0",
+            "debt_quote": "0.00",
+            "debt_base": "0",
+            "equity_quote": "0.00",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0.00"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              },
+              {
+                "at": "2026-12-08T12:00:01.000000Z",
+                "action": "PAPER_LIQUIDATION",
+                "price": "150.00"
+              }
+            ],
+            "nonfills": {}
+          },
+          "subunit": {
+            "state": "CLOSED",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "0.50",
+            "base_units": "0",
+            "debt_quote": "0",
+            "debt_base": "0",
+            "equity_quote": "0.50",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0.00"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              },
+              {
+                "at": "2026-12-08T12:00:01.000000Z",
+                "action": "PAPER_LIQUIDATION",
+                "price": "149.75"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "zero": {
+            "state": "CLOSED",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "0",
+            "base_units": "0",
+            "debt_quote": "0.00",
+            "debt_base": "0",
+            "equity_quote": "0.00",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0.00"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              },
+              {
+                "at": "2026-12-08T12:00:01.000000Z",
+                "action": "PAPER_LIQUIDATION",
+                "price": "150.00"
+              }
+            ],
+            "nonfills": {}
+          },
+          "subunit": {
+            "state": "CLOSED",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "0.50",
+            "base_units": "0",
+            "debt_quote": "0.00",
+            "debt_base": "0",
+            "equity_quote": "0.50",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0.00"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              },
+              {
+                "at": "2026-12-08T12:00:01.000000Z",
+                "action": "PAPER_LIQUIDATION",
+                "price": "149.75"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "strict_output_equal": false
+    },
+    {
+      "id": 3346,
+      "description": "Initial closed flag never read before overwritten or short-circuited",
+      "patch_sha256": "2da9811958230b2d2be70795047463b3f3b6da5e70cab0ebc8e6e38458ec5178",
+      "mutated_source_sha256": "185d45ac0aca0d359dd864d88fb94d8a8c11acb2fa947e0551caa44b87d01d18",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "empty": {
+            "state": "ENTRY_PENDING",
+            "entry": null,
+            "cash_quote": "100",
+            "base_units": "0",
+            "debt_quote": "0",
+            "debt_base": "0",
+            "equity_quote": null,
+            "extension_periods": 0,
+            "fees_by_currency": {},
+            "mark": {
+              "at": null,
+              "status": "UNAVAILABLE"
+            },
+            "events": [],
+            "nonfills": {}
+          },
+          "open": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "98",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "expired": {
+            "state": "ENTRY_PENDING",
+            "entry": null,
+            "cash_quote": "100",
+            "base_units": "0",
+            "debt_quote": "0",
+            "debt_base": "0",
+            "equity_quote": null,
+            "extension_periods": 0,
+            "fees_by_currency": {},
+            "mark": {
+              "at": null,
+              "status": "UNAVAILABLE"
+            },
+            "events": [],
+            "nonfills": {
+              "SIGNAL_ORDER_EXPIRED": 1
+            }
+          }
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "empty": {
+            "state": "ENTRY_PENDING",
+            "entry": null,
+            "cash_quote": "100",
+            "base_units": "0",
+            "debt_quote": "0",
+            "debt_base": "0",
+            "equity_quote": null,
+            "extension_periods": 0,
+            "fees_by_currency": {},
+            "mark": {
+              "at": null,
+              "status": "UNAVAILABLE"
+            },
+            "events": [],
+            "nonfills": {}
+          },
+          "open": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "98",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "expired": {
+            "state": "ENTRY_PENDING",
+            "entry": null,
+            "cash_quote": "100",
+            "base_units": "0",
+            "debt_quote": "0",
+            "debt_base": "0",
+            "equity_quote": null,
+            "extension_periods": 0,
+            "fees_by_currency": {},
+            "mark": {
+              "at": null,
+              "status": "UNAVAILABLE"
+            },
+            "events": [],
+            "nonfills": {
+              "SIGNAL_ORDER_EXPIRED": 1
+            }
+          }
+        }
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 3441,
+      "description": "Strict input cutoff makes one-microsecond quote age positive",
+      "patch_sha256": "0c167353637a2002ee93676311a4ed62e04b400952f786dfa5bb3293efbdb6c8",
+      "mutated_source_sha256": "3b92b191a0112bf7225b34e3e972772bbfba59fdbc609529b7aa008d9f259ca8",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "100",
+          "base_units": "2",
+          "debt_quote": "200",
+          "debt_base": "0",
+          "equity_quote": "98",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "state": "OPEN",
+          "entry": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "price": "100",
+            "gross_base_quantity": "2"
+          },
+          "cash_quote": "100",
+          "base_units": "2",
+          "debt_quote": "200",
+          "debt_base": "0",
+          "equity_quote": "98",
+          "extension_periods": 0,
+          "fees_by_currency": {
+            "USDT": "0"
+          },
+          "mark": {
+            "at": "2026-12-08T12:00:00.000000Z",
+            "status": "FRESH"
+          },
+          "events": [
+            {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "action": "PAPER_OPEN",
+              "price": "100"
+            }
+          ],
+          "nonfills": {}
+        }
+      },
+      "strict_output_equal": true
+    },
+    {
+      "id": 3457,
+      "description": "Initial liquidation value unused when disabled and overwritten when enabled",
+      "patch_sha256": "2950049773d335c33616146435bb5ec45799adf2353965b7124de84c85211899",
+      "mutated_source_sha256": "4f23329c92894c20e5cd54f28c621972487d39ec557dd9a0117d0abac3347bc2",
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "disabled": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "98",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "enabled": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "300",
+            "base_units": "0",
+            "debt_quote": "0",
+            "debt_base": "2",
+            "equity_quote": "119",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "119",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "2.0",
+                "walked_notional_quote": "181",
+                "modeled_exit_fee_quote": "0"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "disabled": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "100",
+            "base_units": "2",
+            "debt_quote": "200",
+            "debt_base": "0",
+            "equity_quote": "98",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "status": "FRESH"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          },
+          "enabled": {
+            "state": "OPEN",
+            "entry": {
+              "at": "2026-12-08T12:00:00.000000Z",
+              "price": "100",
+              "gross_base_quantity": "2"
+            },
+            "cash_quote": "300",
+            "base_units": "0",
+            "debt_quote": "0",
+            "debt_base": "2",
+            "equity_quote": "119",
+            "extension_periods": 0,
+            "fees_by_currency": {
+              "USDT": "0"
+            },
+            "mark": {
+              "at": "2026-12-08T12:00:01.000000Z",
+              "status": "FRESH",
+              "liquidation": {
+                "status": "AVAILABLE",
+                "required_base": "2",
+                "liquidation_value_quote": "119",
+                "mid_value_quote": "121.0",
+                "gap_to_mid_quote": "2.0",
+                "walked_notional_quote": "181",
+                "modeled_exit_fee_quote": "0"
+              },
+              "valuation_model": "depth-walk-liquidation/1"
+            },
+            "events": [
+              {
+                "at": "2026-12-08T12:00:00.000000Z",
+                "action": "PAPER_OPEN",
+                "price": "100"
+              }
+            ],
+            "nonfills": {}
+          }
+        }
+      },
+      "strict_output_equal": true
+    }
+  ],
+  "source_restored": true,
+  "shared_source_unchanged": true
+}

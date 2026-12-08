@@ -1,0 +1,39 @@
+path,status,notes
+README.md,full,Recorded full source/document read by root
+PRODUCT.md,full,Recorded full source/document read by root
+SECURITY.md,full,Recorded full source/document read by root
+executor/README.md,full,Recorded full source/document read by root
+Cargo.toml,full,Recorded full source/document read by root
+gym-core/pyproject.toml,full,Recorded full source/document read by root
+contracts/v1/README.md,full,Recorded full source/document read by root
+docs/2027-02-08-checkpoint-protocol.md,full,Recorded full source/document read by root
+gym-core/src/gym/services/trading/desk_projections.py,full,Recorded full source/document read by root
+gym-core/src/gym/api/desk.py,full,Recorded full source/document read by root
+executor/exec-core/src/fencing.rs,full,Recorded full source/document read by root
+gym-core/src/gym/services/alerts.py,full,Recorded full source/document read by root
+.github/workflows/validate.yml,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+scripts/windows/Install-ChampionJournals.ps1,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/native_runtime.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/vault_submit.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/native_effect.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/native_admission.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/service_account.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/owner_evidence.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/arm_control.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/vault_arm.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/windows_pipe.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-svc/src/lib.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-store/src/lib.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-core/src/spot_lifecycle.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-core/src/stop_modes.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-ipc/src/margin_v3.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+executor/exec-core/tests/spot_lifecycle_c01_c15.rs,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+gym-core/src/gym/services/encrypted_backup.py,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+gym-core/src/gym/services/research_backup.py,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+gym-core/scripts/instant_gate_check.py,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+gym-core/src/gym/services/forward/champion_forward_scorer.py,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+gym-core/src/gym/services/governance/qualification.py,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+gym-core/src/gym/domain/quant_v3_gates.py,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+gym-core/src/gym/domain/performance.py,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+evidence/INDEX.json,targeted,Targeted sections/control flow inspected; no full-file semantic claim
+evidence/studies/v3-adaptive-engine/venue-clocks-cadence-and-breakeven-receipt.json,targeted,Targeted sections/control flow inspected; no full-file semantic claim

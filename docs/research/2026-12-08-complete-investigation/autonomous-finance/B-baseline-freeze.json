@@ -1,0 +1,27 @@
+{
+  "schema": "independent-target-freeze/1",
+  "frozen_at_utc": "2026-12-08T17:00:57.594757+00:00",
+  "target_path": "B-independent-target-capability-model.md",
+  "target_sha256": "a1ad33b2612fbbb83f2df69792dd3a17182970c920b83a75e08877d5e319281a",
+  "inputs": [
+    {
+      "path": "agents/01-markets/independent-baseline.md",
+      "sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+      "freeze_record": "agents/01-markets/baseline-freeze.json"
+    },
+    {
+      "path": "agents/02-portfolio/independent-baseline.md",
+      "sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+      "freeze_record": "agents/02-portfolio/baseline-freeze.json"
+    },
+    {
+      "path": "agents/03-architecture/independent-baseline.md",
+      "sha256": "468e96334ac9498e4a21f8684b8b4b09eb40d5b744baf72ed2ab3e1bc4b8b0af",
+      "freeze_record": "agents/03-architecture/baseline-freeze.json"
+    }
+  ],
+  "specialist_independence": "Three fresh-context specialists received only new brief and own primary research before freeze; no repository, prior reports or other agent conclusions.",
+  "coordinator_independence_limitation": "Root retains previous project knowledge. Consolidation is transparent, not blinded.",
+  "reconciliation_release": "Specialists may now inspect the original main and separately unmerged repair worktree read-only, preserving all independent baselines.",
+  "amendment_rule": "Do not edit baseline; qualify through separate dated amendment."
+}

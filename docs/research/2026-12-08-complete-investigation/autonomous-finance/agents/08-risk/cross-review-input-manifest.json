@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/cross-review-claims.json",
+    "sha256": "4f3fbe6c1757b1115f58b4519acfdc74cd4c75bcf52055343f69679740e0a074"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/report.md",
+    "sha256": "d77b36460d6a0b544e53a4733ec592195eba1b3c84a650cc9affee526e0a0bef"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/sources.json",
+    "sha256": "f1f6c51792d872b00070dcf58b2640423102fb90fd297283dfca486be5484659"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/cross-review-claims.json",
+    "sha256": "c35151e39598f1693029b3e3c34b6e8ddd02ec23545666989cfc1f71c89343f1"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/sources.json",
+    "sha256": "d4e3b66ef30f2f1d4c563181ba7aae10e8cc552282fdbb87195979d4967cf23c"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/InvestmentThesis.schema.json",
+    "sha256": "89b42c5e7165121dfaca469f8a903a83342d5e2db5d116a6394fffd8df6e5e9f"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/thesis_contract.py",
+    "sha256": "e9606f3bddbdd38f65135bb61783d858a347980b2a37ff2d8bb26d4705425ae3"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/contract-validation.json",
+    "sha256": "66905a447e73461e46a2f65b2a52368c94ec44540252ce74a370ef1abc12b1b1"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/project-reconciliation.md",
+    "sha256": "69028e1f215939c30a72615600ba92ee7b27ab5602d49eb0f97a4011550c358b"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/autonomy-model.md",
+    "sha256": "66c6235b09c60414f1ecf9430d2dcd62f0fb171ca72f50ccef8d3472e9264473"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/contracts.md",
+    "sha256": "d5b7263c8240de8100d2b34ed955c1aa1d88d71c001f58a537d3be479f80894c"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/project-reconciliation.md",
+    "sha256": "8eba13aa49c93b23f1be3739f434f51697c3768562aa0090c717bcd484606912"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/report.md",
+    "sha256": "23c7a29152d0621291c92cd7f1876847f841f13f2ef1beb9f2924f5e0075eb2b"
+  },
+  {
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-risk.json",
+    "sha256": "e8e43eace0b07e2e3fa91cd0faade5c5ee96fd4e4bc79eb9e4d8ed745f5f25c4"
+  }
+]

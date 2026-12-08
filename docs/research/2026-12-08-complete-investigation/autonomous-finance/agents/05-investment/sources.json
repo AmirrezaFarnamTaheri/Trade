@@ -1,0 +1,514 @@
+{
+  "schema": "investment-sources/1",
+  "sources": [
+    {
+      "id": "INV-S01",
+      "title": "SEC EDGAR Application Programming Interfaces",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn305870975search0",
+      "supported_claims": [
+        "Submissions metadata and XBRL facts are available via public JSON APIs; facts/frames have stated scope and period conventions."
+      ],
+      "limitations": [
+        "API documentation is not validation of individual issuer filings; companyfacts is not a complete footnote extraction; historical replay requires availability filtering."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S02",
+      "title": "FRED API Real-Time Periods",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn305870975search5",
+      "supported_claims": [
+        "ALFRED real-time periods retrieve what was known at historical dates; the default represents present knowledge and revisions can change values."
+      ],
+      "limitations": [
+        "Date granularity does not itself prove intraday release or system-ingestion time; source-series rights may vary."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S03",
+      "title": "Damodaran: Estimating Terminal Value",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/termvalapproaches.htm",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn161538606search2",
+      "supported_claims": [
+        "Stable-growth terminal value depends on cash-flow claimant and corresponding discount rate; sustainable perpetual assumptions are required."
+      ],
+      "limitations": [
+        "Teaching framework; no estimated asset valuation or replicated investment performance."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S04",
+      "title": "CFA: Fixed-Income Bond Valuation Prices and Yields",
+      "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/fixed-income-bond-valuation-prices-and-yields",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn161538606search6",
+      "supported_claims": [
+        "Bond valuation discounts contractual cash flows; realized return equals YTM only under stated holding, payment and reinvestment assumptions."
+      ],
+      "limitations": [
+        "Curriculum synopsis; does not price a live instrument or establish credit quality."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "2026 curriculum"
+    },
+    {
+      "id": "INV-S05",
+      "title": "CME: What is Contango and Backwardation",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-ferrous-metals/what-is-contango-and-backwardation",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn161538606search8",
+      "supported_claims": [
+        "Commodity forward-curve relationships involve storage, financing, insurance and convenience yield."
+      ],
+      "limitations": [
+        "Introductory exchange education; carry opportunities still require instrument, delivery, funding and transaction-cost analysis."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S06",
+      "title": "Ethereum staking documentation",
+      "url": "https://ethereum.org/staking/?lang=en",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn287796032search0",
+      "supported_claims": [
+        "Staking compensates validation, with operational penalties/slashing and additional service/smart-contract/counterparty risks for abstraction layers."
+      ],
+      "limitations": [
+        "Official community documentation, not independent code audit or realized-return evidence; parameters and upgrade status can change."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S07",
+      "title": "Uniswap Developers: Fees",
+      "url": "https://developers.uniswap.org/docs/get-started/concepts/fees",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn861550984search5",
+      "supported_claims": [
+        "Current developer page reports protocol fees active across versions from December 2025 and TokenJar/Firepit collection tied to UNI burning."
+      ],
+      "limitations": [
+        "Documentation claim, not independent on-chain replication; per-pool and chain state must be verified; burning is not an enforceable pro-rata dividend."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record",
+      "additional_retrieval_references": [
+        "turn505890130view2"
+      ]
+    },
+    {
+      "id": "INV-S08",
+      "title": "Circle USDC Terms",
+      "url": "https://www.circle.com/legal/usdc-terms",
+      "retrieved_at_utc": "2026-12-08T17:13:36.977285+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn861550984search0",
+      "supported_claims": [
+        "Non-EEA terms condition direct redemption on eligibility and registration of Circle Mint; reserve interest is not payable merely for holding USDC."
+      ],
+      "limitations": [
+        "Issuer legal terms; EEA arrangements differ; applicability to user is unknown; reserves/solvency and actual redemption are not independently validated."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked before production collection. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S09",
+      "title": "SEC Updated Investor Bulletin: ETFs",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn344013017search0",
+      "supported_claims": [
+        "ETF market price can differ from NAV; disclosure includes holdings, NAV, premium/discount and spreads."
+      ],
+      "limitations": [
+        "US investor education; not legal eligibility for this owner or a valuation of a particular fund."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S10",
+      "title": "Nareit FFO discussion and definition",
+      "url": "https://www.reit.com/nareit/advocacy/policy/ffo-discussion-paper",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn344013017search4",
+      "supported_claims": [
+        "Nareit describes FFO as an operating performance measure, not cash flow or dividend-paying ability."
+      ],
+      "limitations": [
+        "Industry standard-setting perspective; accounting and non-GAAP reconciliations vary and must be checked in actual filings."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S11",
+      "title": "Ondo OUSG overview",
+      "url": "https://docs.ondo.finance/qualified-access-products/ousg/overview",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn505890130view0",
+      "supported_claims": [
+        "Issuer describes tokenized exposure to a portfolio of Treasury/fund assets and stablecoin liquidity with limits on instant mint/redemption."
+      ],
+      "limitations": [
+        "Issuer documentation/marketing, not a signed subscription contract, insolvency analysis, eligibility decision or independent proof of reserves. No quoted APY is used."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S12",
+      "title": "CFA: Evaluating Quality of Financial Reports",
+      "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/evaluating-quality-financial-reports",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn475023311search1",
+      "supported_claims": [
+        "Financial-report evaluation examines business/industry, policy choices, changes in statements, cash-flow versus earnings, risk disclosures and management incentives."
+      ],
+      "limitations": [
+        "Curriculum synopsis; this investigation does not perform an actual company audit or validate a fraud detector."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "2026 curriculum"
+    },
+    {
+      "id": "INV-S13",
+      "title": "BLS: Using seasonally adjusted and unadjusted CPI data",
+      "url": "https://www.bls.gov/cpi/seasonal-adjustment/using-seasonally-adjusted-data.htm",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn505890130view3",
+      "supported_claims": [
+        "Seasonally adjusted CPI histories are revised; adjusted and unadjusted series serve different purposes."
+      ],
+      "limitations": [
+        "Methodological support only. No current inflation level or future release is inferred; a separate seasonal page showed a forward 2027 heading and was not treated as an observed release."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S14",
+      "title": "Kenneth French Data Library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/data_library.html",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn475023311search5",
+      "supported_claims": [
+        "Original research library publishes factor/portfolio data and historical data cuts with methodological changes."
+      ],
+      "limitations": [
+        "Data existence is not independent confirmation of profitable factor implementation; definitions, revisions, source rights and transaction costs remain material."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S15",
+      "title": "Aave Protocol Risks",
+      "url": "https://aave.com/docs/resources/risks",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn219197843search1",
+      "supported_claims": [
+        "Protocol documentation identifies collateral/liquidity/oracle risks and adjustable parameters affecting lending and liquidation."
+      ],
+      "limitations": [
+        "Protocol claims are not a security guarantee, independent audit, or current state verification; no account or contract call was made."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S16",
+      "title": "AAVE Token: buyback program",
+      "url": "https://aave.com/docs/ecosystem/aave",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn505890130view1",
+      "supported_claims": [
+        "Current documentation describes use of protocol revenue for AAVE buybacks; acquired tokens go to the ecosystem reserve for governance-approved programs rather than being burned."
+      ],
+      "limitations": [
+        "No independent on-chain or execution replication. A buyback to treasury is not automatically cancellation of supply or a cash distribution to every holder."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S17",
+      "title": "ESMA 2023 Guidelines on MiFID II suitability requirements",
+      "url": "https://www.esma.europa.eu/sites/default/files/2023-04/ESMA35-43-3172_Guidelines_on_certain_aspects_of_the_MiFID_II_suitability_requirements.pdf",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn404462714search7",
+      "supported_claims": [
+        "The guidelines address suitability and include automated or semi-automated client-facing advice/portfolio management in robo-advice scope."
+      ],
+      "limitations": [
+        "Illustrative jurisdiction-specific official guidance; no conclusion that MiFID II applies to owner, product or instrument. Full legal analysis is outside scope."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "2023"
+    },
+    {
+      "id": "INV-S18",
+      "title": "SEC staff guidance announcement on robo-advisers",
+      "url": "https://www.sec.gov/news/press-release/2017-52",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn404462714search0",
+      "supported_claims": [
+        "SEC staff guidance discusses disclosure, suitability and compliance obligations for robo-advisers under the relevant US investment-adviser framework."
+      ],
+      "limitations": [
+        "Historical official guidance accessed currently, not a comprehensive statement of current law or a determination of registration or jurisdiction for this owner."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S19",
+      "title": "CFA: Curve-Based and Empirical Fixed-Income Risk Measures",
+      "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/curve-based-and-empirical-fixed-income-risk-measures",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn161538606search7",
+      "supported_claims": [
+        "Curve-based sensitivity, effective duration/convexity and key-rate duration address uncertain cash flows and maturity-specific rate shifts."
+      ],
+      "limitations": [
+        "Curriculum framework. Linear/quadratic sensitivities are not exact for arbitrary large/nonparallel shocks and must be supplemented by full repricing."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "2026 curriculum"
+    },
+    {
+      "id": "INV-S20",
+      "title": "FRED API series vintage dates",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/series_vintagedates.html",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn305870975search7",
+      "supported_claims": [
+        "Vintage dates identify new or revised observations; historical release versions can be requested."
+      ],
+      "limitations": [
+        "Date-level API fields do not guarantee exact intraday tradable availability."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S21",
+      "title": "Ethereum staking withdrawals",
+      "url": "https://ethereum.org/staking/withdrawals/",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn287796032search2",
+      "supported_claims": [
+        "Withdrawal behavior depends on credential type and queue; pooled-service holders must understand provider-specific treatment."
+      ],
+      "limitations": [
+        "Documentation only, changing protocol parameters; no validator, staking product or user eligibility has been assessed."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S22",
+      "title": "Circle Europe redemption policy",
+      "url": "https://www.circle.com/legal/mica-redemption-policy",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn861550984search2",
+      "supported_claims": [
+        "Issuer policy distinguishes EEA redemption arrangements and the allocation of issuer/redemption relationships."
+      ],
+      "limitations": [
+        "Issuer legal policy, not individualized advice. Do not apply non-EEA terms universally or infer owner residence from timezone."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S23",
+      "title": "EIA petroleum publication differences",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=1398&t=6",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn219197843search10",
+      "supported_claims": [
+        "Weekly petroleum estimates prioritize timeliness and have a smaller respondent scope; monthly/annual publications have different comprehensiveness and revision treatment."
+      ],
+      "limitations": [
+        "US petroleum only; global and commodity-specific coverage requires additional sources. No current balance estimate was computed."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S24",
+      "title": "BIS: Covered interest parity lost",
+      "url": "https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn225095630search0",
+      "supported_claims": [
+        "Original BIS analysis explains cross-currency basis through hedging demand and constraints on balance-sheet arbitrage."
+      ],
+      "limitations": [
+        "Authors empirical findings are not independently replicated; 2016 evidence is not a forecast of the current basis or a guarantee of profitable carry."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S25",
+      "title": "Ethereum JSON-RPC API",
+      "url": "https://ethereum.org/developers/docs/apis/json-rpc/",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn225095630search1",
+      "supported_claims": [
+        "State queries support explicit block parameters including latest, safe and finalized, enabling versioned chain observations."
+      ],
+      "limitations": [
+        "Node trust, chain-specific finality, reorganizations, indexing and off-chain entity labels require separate validation."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S26",
+      "title": "SEC Money Market Funds Investor Bulletin",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated-12?page=2",
+      "retrieved_at_utc": "2026-12-08T17:20:28.608452+00:00",
+      "as_of_date": "2026-12-08",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn225095630search5",
+      "supported_claims": [
+        "Money market funds invest in short-duration instruments but differ from insured deposits; applicable rules can allow exceptional redemption suspension and liquidation."
+      ],
+      "limitations": [
+        "US investor education; no instrument or eligibility recommendation and no assumption about cash protections in another jurisdiction."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Publicly readable; source reuse/API rights must be checked for each production use. No full source reproduction.",
+      "publication_or_version_date": "Not independently pinned unless stated in source title/record"
+    },
+    {
+      "id": "INV-S27",
+      "title": "Arelle official documentation",
+      "url": "https://arelle.org/arelle/documentation/",
+      "retrieved_at_utc": "2026-12-08T17:23:34.090535+00:00",
+      "as_of_date": "2026-12-08",
+      "publication_or_version_date": "Not pinned; current official documentation accessed",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn631869822search0",
+      "supported_claims": [
+        "Arelle provides XBRL/Inline XBRL processing and validation through CLI, Python API and other interfaces."
+      ],
+      "limitations": [
+        "Tool documentation is capability evidence, not an installed/pinned compatibility test or proof of factual issuer truth. No integration was performed."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Check exact software artifact license and data rights separately before integration."
+    },
+    {
+      "id": "INV-S28",
+      "title": "QuantLib official documentation",
+      "url": "https://www.quantlib.org/docs.shtml",
+      "retrieved_at_utc": "2026-12-08T17:23:34.090535+00:00",
+      "as_of_date": "2026-12-08",
+      "publication_or_version_date": "Not pinned; current official documentation accessed",
+      "source_type": "primary_official_or_original_author",
+      "retrieval_reference": "turn631869822search4",
+      "supported_claims": [
+        "QuantLib official documentation links its reference manual and term-structure/curve construction resources, supporting evaluation as a financial-model library candidate."
+      ],
+      "limitations": [
+        "No version, license closure, wrapper compatibility, instrument coverage or model output was validated here. Adoption remains conditional on scoped tests."
+      ],
+      "evidence_status": "documentary_evidence_not_independent_replication",
+      "rights": "Check exact software artifact license and data rights separately before integration."
+    }
+  ],
+  "source_count": 28,
+  "scope": "Primary documentary checks and methodological evidence; no live account, market performance, on-chain state or source-rights clearance."
+}

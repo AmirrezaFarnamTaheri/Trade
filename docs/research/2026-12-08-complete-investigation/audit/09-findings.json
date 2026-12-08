@@ -1,0 +1,106 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "status": "complete",
+  "scope": "Additional previously mechanical-only runtime boundary review; original ARCH-01 through ARCH-06 are not recounted.",
+  "findings": [
+    {
+      "id": "ARCH-07",
+      "title": "Offline review queue omits every newly saved preview after the first 500",
+      "domain": [
+        "R",
+        "C",
+        "N",
+        "Q"
+      ],
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "affected_component": "Active authenticated GET /api/offline-ticket-reviews and Operations offline review UI; OFFLINE_ONLY paper preview workflow.",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/services/offline_review_journal.py",
+          "start_line": 235,
+          "end_line": 255,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/offline_review_journal.py#L235-L255"
+        },
+        {
+          "path": "gym-core/src/gym/api/offline_reviews.py",
+          "start_line": 17,
+          "end_line": 39,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/offline_reviews.py#L17-L39"
+        },
+        {
+          "path": "gym-core/src/gym/ui/operations.js",
+          "start_line": 61,
+          "end_line": 65,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/operations.js#L61-L65"
+        },
+        {
+          "path": "gym-core/src/gym/ui/operator-events.js",
+          "start_line": 9,
+          "end_line": 27,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/operator-events.js#L9-L27"
+        }
+      ],
+      "expected_behavior": "Newly recorded paper previews remain visible and reviewable through the normal UI, with bounded stable pagination over retained history and an explicit truncation/continuation state.",
+      "actual_behavior": "Journal ticket order is ascending insertion order. API returns the first at most 500 tickets without a cursor/offset. UI takes the last 100 of that old prefix and does not display the truncation signal. The actual authenticated route returned HTTP 200 with tickets 1-500 and omitted ticket 501 even though all previews were valid and unexpired. Saving a later preview therefore refreshes a queue that cannot include it.",
+      "root_cause": "Backend prefix truncation and frontend latest-tail assumptions do not share an ordering and pagination contract; append-only history makes the threshold permanent for subsequent previews.",
+      "impact": "Normal UI acknowledgment/rejection of newly saved paper previews becomes unavailable after 500 lifetime records; the UI presents old history while successful writes continue. No loss of stored records, funded-order impact, native review impact, or deployed threshold crossing was demonstrated.",
+      "downstream_components": "Offline paper preview save -> journal record -> queue refresh -> review buttons. Protected native review uses a separate route and journal.",
+      "existing_mitigations": [
+        "Records remain persisted in the canonical append-only journal.",
+        "CLI/direct review by a known preview digest remains possible.",
+        "Responses explicitly retain authority=OFFLINE_ONLY, funded_authority=false and order_submitted=false.",
+        "The API sets truncated=true, although the current UI ignores it."
+      ],
+      "recommended_resolution": "Define a bounded newest/pending ticket page with stable continuation, update UI ordering and paging together, and surface truncation. Preserve canonical preview bytes, immutable history, integrity verification and OFFLINE_ONLY authority.",
+      "alternative_resolutions": [
+        "Immediate containment: return a documented newest bounded window and align UI slicing/order; this restores new-preview visibility but does not replace full history pagination.",
+        "Use a separate pending-review query plus an explicitly paginated history view."
+      ],
+      "implementation_complexity": "Low-medium; ordering and UI are small, but stable pagination and journal verification semantics need coordinated characterization.",
+      "dependencies": [
+        "OfflineReviewJournal ordering/verification owner",
+        "offline_reviews API response contract",
+        "Operations offline review UI"
+      ],
+      "acceptance_criteria": [
+        "With at least 501 valid previews, the newest saved preview is visible and reviewable in the normal UI.",
+        "Stable cursor traversal visits all retained history without dropping or duplicating records while new records append.",
+        "Both reviewed and unreviewed histories preserve correct state, and truncation/continuation is visible.",
+        "Canonical bytes, append-only triggers and integrity checks remain intact.",
+        "No response or review operation gains funded authority; native review remains separate."
+      ],
+      "residual_risk": "A newest-window containment alone still leaves old records undiscoverable; pagination must account for concurrent appends. Full-history integrity verification cost is a separate concern not benchmarked in this probe.",
+      "reachability": "Production source route is installed as GET and POST /api/offline-ticket-reviews; UI invokes GET after successful saves and generates review buttons only from returned ticket rows.",
+      "demonstrated_vs_inferred": "Demonstrated: actual authenticated aiohttp route excludes unexpired ticket 501 and returns truncated=true. Source-confirmed: UI slices the returned prefix, ignores truncation and offers no cursor. Python-equivalent slicing was checked; no fresh real-browser test or deployed data volume was asserted.",
+      "reproduction": {
+        "command": "PYTHONPATH=/workspace/scratch/d0ff2123179f/Trade/gym-core/src /workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/09-offline-review-probe.py",
+        "exit_code": 0,
+        "artifacts": [
+          "09-offline-review-probe.py",
+          "09-offline-review-results.json"
+        ],
+        "fixture": "501 unique canonical previews generated by original prepare_preview_from_json. Fixture inserts canonical bytes into an isolated SQLite journal; actual read route and original journal verification run under the original guard middleware with a synthetic token. All previews were unexpired during GET. No real credentials or native/venue operation.",
+        "observed": {
+          "kind": "actual aiohttp route with synthetic canonical SQLite fixture",
+          "created_previews": 501,
+          "previews_unexpired_during_request": true,
+          "ui_slice_method": "Python equivalent of current JS slice(-100).reverse(); not browser validation",
+          "http_status": 200,
+          "returned_tickets": 500,
+          "truncated": true,
+          "oldest_in_response": true,
+          "newest_in_response": false,
+          "newest_in_current_ui_slice": false,
+          "response_first_matches_insertion_1": true,
+          "response_last_matches_insertion_500": true,
+          "authority": "OFFLINE_ONLY",
+          "state": "OFFLINE_ONLY"
+        }
+      }
+    }
+  ],
+  "coverage": "44 full-file semantic reads; exact paths in 09-coverage.csv. No additional targeted/search-only rows counted."
+}

@@ -1,0 +1,235 @@
+{
+  "scope": "Offline constructed regression fixtures, not market validation",
+  "repo": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+  "nav": {
+    "actual": "125",
+    "dimensional_expected": "125"
+  },
+  "allocation": {
+    "weights": {
+      "engine-0": "1/6",
+      "engine-1": "1/6",
+      "engine-2": "1/6",
+      "engine-3": "1/6",
+      "engine-4": "1/6",
+      "engine-5": "1/6"
+    },
+    "cash": "0",
+    "weight_sum": "1"
+  },
+  "treasury": {
+    "transfer_debits": 300,
+    "source_budget": 300,
+    "transfers": [
+      {
+        "transfer_id": "treasury-2a1af9c655b42a6189b04e02",
+        "from_scope": {
+          "environment": "paper",
+          "venue_id": "source",
+          "account_id": "account"
+        },
+        "to_scope": {
+          "environment": "paper",
+          "venue_id": "dest-a",
+          "account_id": "account"
+        },
+        "scale": {
+          "asset": "USDT",
+          "atomic_exponent": 0
+        },
+        "amount_quanta": 200,
+        "fee_quanta": 10,
+        "expected_settlement_seconds": 1800,
+        "blocked_reason": null
+      },
+      {
+        "transfer_id": "treasury-13d926604a58d19b0be695d9",
+        "from_scope": {
+          "environment": "paper",
+          "venue_id": "source",
+          "account_id": "account"
+        },
+        "to_scope": {
+          "environment": "paper",
+          "venue_id": "dest-b",
+          "account_id": "account"
+        },
+        "scale": {
+          "asset": "USDT",
+          "atomic_exponent": 0
+        },
+        "amount_quanta": 80,
+        "fee_quanta": 10,
+        "expected_settlement_seconds": 1800,
+        "blocked_reason": null
+      }
+    ],
+    "missing_mark_utilization": {
+      "TETHER": null
+    },
+    "zero_nav_utilization": {
+      "TETHER": null
+    }
+  },
+  "carry": {
+    "symbol": "USDTTMN",
+    "status": "LIQUIDATED_PARTIAL",
+    "initial_collateral_tmn": "1000",
+    "final_levered_equity_tmn": null,
+    "final_unlevered_1x_equity_tmn": null,
+    "excess_over_1x_tmn": null,
+    "total_extend_fees_tmn": "0",
+    "total_roll_fees_tmn": "0",
+    "roll_count": 0,
+    "warning_events": 1,
+    "liquidation_price_tmn": "58.82352941176470588235294118",
+    "liquidation_fill_price_tmn": "10",
+    "exit_reason": "LIQUIDATED",
+    "comparison_at": "2026-12-08 00:00:01+00:00",
+    "liquidation_status": "PARTIAL",
+    "filled_base_qty": "1",
+    "residual_base_qty": "19",
+    "exit_proceeds_tmn": "10",
+    "exit_fee_tmn": "0",
+    "cash_after_debt_tmn": "0",
+    "remaining_debt_tmn": "990",
+    "unlevered_liquidation_status": "PARTIAL",
+    "unlevered_residual_base_qty": "9",
+    "unlevered_cash_tmn": "10",
+    "schema_version": 2,
+    "entry_assumption": "ASSUMED_FULL_INITIAL_ASK_ENTRY_NOT_EXECUTION_QUALIFIED",
+    "renewal_assumption": "ASSUMED_DEBT_RENEWAL_WITH_MODELED_FEES_NOT_EXECUTED_CLOSE_REOPEN",
+    "funded_authority": false
+  },
+  "multiperiod": {
+    "zero_cost": {
+      "horizon": 3,
+      "steps": [
+        {
+          "step_idx": 0,
+          "weights": [
+            0.041666666666666664
+          ],
+          "expected_return": 4.166666666666667e-06,
+          "variance_penalty": 6.944444444444445e-07,
+          "transaction_cost": 0.0,
+          "net_utility": 3.4722222222222224e-06
+        },
+        {
+          "step_idx": 1,
+          "weights": [
+            0.08333333333333334
+          ],
+          "expected_return": 8.333333333333335e-06,
+          "variance_penalty": 2.7777777777777783e-06,
+          "transaction_cost": 0.0,
+          "net_utility": 5.5555555555555575e-06
+        },
+        {
+          "step_idx": 2,
+          "weights": [
+            0.125
+          ],
+          "expected_return": 1.25e-05,
+          "variance_penalty": 6.25e-06,
+          "transaction_cost": 0.0,
+          "net_utility": 6.25e-06
+        }
+      ],
+      "total_utility": 1.527777777777778e-05,
+      "first_step_weights": [
+        0.041666666666666664
+      ],
+      "selected_candidate": "FORECAST_GLIDE",
+      "candidate_utilities": [
+        [
+          "HOLD_CURRENT",
+          0.0
+        ],
+        [
+          "CASH_GLIDE",
+          0.0
+        ],
+        [
+          "FORECAST_GLIDE",
+          1.527777777777778e-05
+        ]
+      ],
+      "method": "BOUNDED_HEURISTIC_COMPARISON",
+      "optimality_certified": false,
+      "funded_authority": false
+    },
+    "cost_16bps": {
+      "horizon": 3,
+      "steps": [
+        {
+          "step_idx": 0,
+          "weights": [
+            0.0
+          ],
+          "expected_return": 0.0,
+          "variance_penalty": 0.0,
+          "transaction_cost": 0.0,
+          "net_utility": 0.0
+        },
+        {
+          "step_idx": 1,
+          "weights": [
+            0.0
+          ],
+          "expected_return": 0.0,
+          "variance_penalty": 0.0,
+          "transaction_cost": 0.0,
+          "net_utility": 0.0
+        },
+        {
+          "step_idx": 2,
+          "weights": [
+            0.0
+          ],
+          "expected_return": 0.0,
+          "variance_penalty": 0.0,
+          "transaction_cost": 0.0,
+          "net_utility": 0.0
+        }
+      ],
+      "total_utility": 0.0,
+      "first_step_weights": [
+        0.0
+      ],
+      "selected_candidate": "HOLD_CURRENT",
+      "candidate_utilities": [
+        [
+          "HOLD_CURRENT",
+          0.0
+        ],
+        [
+          "CASH_GLIDE",
+          0.0
+        ],
+        [
+          "FORECAST_GLIDE",
+          -0.00018472222222222222
+        ]
+      ],
+      "method": "BOUNDED_HEURISTIC_COMPARISON",
+      "optimality_certified": false,
+      "funded_authority": false
+    }
+  },
+  "covariance": {
+    "relative_frobenius_change": 1.6340713074490432e-16,
+    "reported_trace_norm": 0.0,
+    "actual_difference_trace_norm": 1.0558973557979724e-17,
+    "raw_min_eigenvalue": 0.00022817852446707675
+  },
+  "code_sha256": {
+    "gym-core/src/gym/domain/venue_contracts.py": "2e1fbaa2a9fa242e4c3945e46446c51ed86df95ec26a6c4be64b7593c7bb4db7",
+    "gym-core/src/gym/domain/tmn_carry.py": "e5e4ae556a392a1bb6ff942d289b830d3644ecd3043213ed3bef5aecaaec8403",
+    "gym-core/src/gym/domain/async_covariance.py": "47a26033dd1cd1738b2a59d387b450f8e1249edb07cb4a385255b669948439a8",
+    "gym-core/src/gym/domain/meta_combiner.py": "1d4a2a991f3b477cf65b61b1115569d456ab10724d32c78d337681aa267ff134",
+    "gym-core/src/gym/domain/portfolio/meta_allocator.py": "f0d3a89fbf0bbd6af7c093e22b56983a0f673a83a1ba01f6736e87c21df467f4",
+    "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py": "ef1f0c5ca78d4b7b709a5d94c1b6c6252c0aa409ebd04831266a066966d3931d",
+    "gym-core/src/gym/services/treasury/treasury_service.py": "be4b2ef97d22f0ceb1d32935632b5be6df8383638da57569f9449d71e51eb294"
+  }
+}

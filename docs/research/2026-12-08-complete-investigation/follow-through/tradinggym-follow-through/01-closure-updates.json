@@ -1,0 +1,1929 @@
+{
+  "AUDIT-R01": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Unsupported instant/boolean promotion is contained; stale/depth/window/holdout fixtures cannot qualify.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R02": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Self-financing cash/unit replay reconciles signed entry/exit gaps, fees and retained terminal inventory against independent synthetic accounting.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R03": {
+    "status": "OWNER_POLICY_DECISION_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "A concrete diagnostic/qualification ownership contract is written. Competing elapsed versus zero-wait owner statements cannot be ratified by an agent.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R04": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "New cohorts require explicit registered fees and immutable captured marks; old missing contracts stay legacy/unqualified.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R05": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Complete code/config/runtime identity and unique complete child-clock checks are implemented; cohort state is isolated.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R06": {
+    "status": "LOCAL_IMPLEMENTATION_COMPLETE_PLATFORM_APPROVAL_BLOCKED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json",
+      "tradinggym-follow-through/17-accepted-verification.json",
+      "tradinggym-follow-through/19-remote-approval-block.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Implementation and relevant local tests are complete. Native Windows and real browser/remote CI acceptance remain unexecuted. GitHub create_tree for the prepared review branch was rejected by the approval layer with only the message user rejected MCP tool call; no branch or remote CI was created.",
+    "acceptance_outcome": "PLATFORM_VERIFICATION_NOT_ESTABLISHED"
+  },
+  "AUDIT-R07": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Incident export is schema allowlisted and tested with nested synthetic secret canaries.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R08": {
+    "status": "LOCAL_IMPLEMENTATION_COMPLETE_PLATFORM_APPROVAL_BLOCKED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/12-cargo-audit-after.json",
+      "tradinggym-follow-through/12-gitleaks-history-retry.log",
+      "tradinggym-follow-through/12-kernel-audit-before.json",
+      "tradinggym-follow-through/12-pip-audit.json",
+      "tradinggym-follow-through/17-accepted-verification.json",
+      "tradinggym-follow-through/19-remote-approval-block.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Implementation and relevant local tests are complete. Native Windows and real browser/remote CI acceptance remain unexecuted. GitHub create_tree for the prepared review branch was rejected by the approval layer with only the message user rejected MCP tool call; no branch or remote CI was created.",
+    "acceptance_outcome": "PLATFORM_VERIFICATION_NOT_ESTABLISHED"
+  },
+  "AUDIT-R09": {
+    "status": "COMPLETE_HISTORICAL_MUTATION_TRIAGE",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/09-final-mutation-ledger.json",
+      "tradinggym-follow-through/09-final-mutation-ledger.csv",
+      "tradinggym-follow-through/09-final-mutation-summary.json",
+      "tradinggym-follow-through/09-mutation-remediation.md",
+      "tradinggym-follow-through/09-critical-source-final/results.json",
+      "tradinggym-follow-through/17-accepted-verification.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Every one of1425 historical survivor/timeout IDs has exact provenance and an individual semantic disposition.1369 IDs were behaviorally rerun;56 exact diagnostic AST edits were reviewed statically.1252 contract kills,4 harmful controlled timeouts,37 scoped/general proofs,1 superseded edit and131 characterized observable/conditional differences are retained. The final53-mutant critical gate passes. This is not a new all-module sweep or100% kill score.",
+    "acceptance_outcome": "HISTORICAL_COHORT_TRIAGE_COMPLETE_WITH_RECORDED_LIMITS"
+  },
+  "AUDIT-R10": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Malformed or dominated evidence refuses, raw claims remain unqualified, canonical DSR and true joint-event accounting are exercised.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R11": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Advisory budget, valuation and rounding defects are repaired; multi-period output remains a bounded candidate comparison without optimality certification.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R12": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "All seven named reverse facade lookups are removed; fresh-process imports and existing parity contracts pass.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R13": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/10-documentation-verification.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Current subject ownership and all historical source mappings are verified without rewriting protected history or choosing owner policy.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R14": {
+    "status": "SYNTHETIC_RESTORE_VERIFIED_OWNER_RECOVERY_UNOBSERVED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-governance-restore-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Local synthetic restore/governance checks pass; owner data/key custody and representative owner recovery remain unobserved.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R15": {
+    "status": "FRESH_INDEPENDENT_OBSERVATIONS_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Forward accounting and provenance are repaired. No new prospective market cohort or independent custody is fabricated.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R16": {
+    "status": "PERMITTED_MATCHED_MARKET_EVIDENCE_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Time/fee/FX/depth semantics are repaired; actual matched quotes, fees, capacity and intervention evidence remain inputs.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R17": {
+    "status": "REGISTER_COMPLETE_GOVERNING_DATA_GRANTS_UNKNOWN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Dated software/data inventory is complete. Nine data families and three checkpoint inputs are traced; no unverified acquisition grant is declared cleared.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R18": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Authenticated future/negative/rollback/boundary/overflow fencing cases pass native Rust.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R19": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Retirement review is complete: no further runtime path has sufficient consumer/parity evidence for safe deletion; compatibility paths are retained.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R20": {
+    "status": "FUTURE_DATE_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The fixed 8 February 2027 review cannot be performed on 8 December 2026; the protocol and zero funded-loss authority remain unchanged.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R21": {
+    "status": "PROTOTYPE_COMPLETE_REAL_USER_TASK_STUDY_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Reproducible report variants and study protocol are complete; no actual participant/task observation is invented.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R22": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The fixed external-engine trial completed with a negative adoption result, preserved source freeze and explained semantic discrepancies.",
+    "acceptance_outcome": "NEGATIVE_ADOPTION_DECISION"
+  },
+  "AUDIT-R23": {
+    "status": "SEPARATE_AUTHORITY_AND_CAPABILITY_PREREQUISITES_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "General audit follow-through does not supply capital authorization, native cancel transport, venue eligibility or installed-host qualification.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "AUDIT-R24": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Unsupported expansion remains rejected; new work is confined to bounded remedies, diagnostics and recorded experiments.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R25": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Future inputs and expired/ambiguous instrument rules refuse in diagnostic cutoff fixtures.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R26": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "FX direction and finite carry liquidation are repaired with explicit remaining holdings/debt and unqualified financing assumptions.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R27": {
+    "status": "COMPLETE_SCOPED_WORK",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/12-kernel-focused.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Covariance repair converges or refuses within declared dimensions/tolerances; independent spectral oracles pass.",
+    "acceptance_outcome": "SCOPED_ACCEPTANCE_SATISFIED"
+  },
+  "AUDIT-R28": {
+    "status": "LOCAL_IMPLEMENTATION_COMPLETE_PLATFORM_APPROVAL_BLOCKED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/17-accepted-verification.json",
+      "tradinggym-follow-through/19-remote-approval-block.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Implementation and relevant local tests are complete. Native Windows and real browser/remote CI acceptance remain unexecuted. GitHub create_tree for the prepared review branch was rejected by the approval layer with only the message user rejected MCP tool call; no branch or remote CI was created.",
+    "acceptance_outcome": "PLATFORM_VERIFICATION_NOT_ESTABLISHED"
+  },
+  "FINDING-E01": {
+    "status": "FUNDED_LIFECYCLE_AND_AUTHORITY_PREREQUISITES_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-governance-restore-tests.xml",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Read-only/synthetic verification does not create missing native cancel transport, actual principal/venue receipts or capital authority.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "FINDING-Q01": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Accepted containment alternative implemented and verified: missing, invalid, dominated or merely caller-asserted evidence cannot become qualified. Even diagnostically passing packets remain NOT_ESTABLISHED/unbound. Artifact-bound R01\u2013R18 acceptance and independent prospective qualification remain unestablished.",
+    "acceptance_outcome": "CONTAINMENT_VERIFIED_QUALIFICATION_NOT_ESTABLISHED"
+  },
+  "FINDING-Q05": {
+    "status": "NET_EDGE_NOT_ESTABLISHED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "No independent sustainable net edge is established; repaired accounting and synthetic fixtures do not create fresh independent market evidence.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "FINDING-SG-02": {
+    "status": "CONTAINED_OWNER_POLICY_RECONCILIATION_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Unratified raw diagnostics cannot qualify; only the owner can reconcile competing policy definitions.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "FINDING-SG-03": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-SG-07": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-SG-08": {
+    "status": "RIGHTS_REGISTER_COMPLETE_DATA_GRANTS_UNKNOWN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Exact acquisition-bound terms and intended-use entitlement are unavailable; broader reuse is not marked cleared.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "FINDING-ARCH-01": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-ARCH-02": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-ARCH-03": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-ARCH-06": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-ARCH-07": {
+    "status": "LOCAL_IMPLEMENTATION_COMPLETE_PLATFORM_APPROVAL_BLOCKED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json",
+      "tradinggym-follow-through/17-accepted-verification.json",
+      "tradinggym-follow-through/19-remote-approval-block.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Implementation and relevant local tests are complete. Native Windows and real browser/remote CI acceptance remain unexecuted. GitHub create_tree for the prepared review branch was rejected by the approval layer with only the message user rejected MCP tool call; no branch or remote CI was created.",
+    "acceptance_outcome": "PLATFORM_VERIFICATION_NOT_ESTABLISHED"
+  },
+  "FINDING-D01": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-E02": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-O01": {
+    "status": "LOCAL_AUDITS_AND_TRIAGE_COMPLETE_REMOTE_VERIFICATION_BLOCKED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/09-mutation-remediation.md",
+      "tradinggym-follow-through/09-reconstruction-receipt.json",
+      "tradinggym-follow-through/12-cargo-audit-after.json",
+      "tradinggym-follow-through/12-gitleaks-history-retry.log",
+      "tradinggym-follow-through/12-kernel-audit-before.json",
+      "tradinggym-follow-through/12-pip-audit.json",
+      "tradinggym-follow-through/09-final-mutation-summary.json",
+      "tradinggym-follow-through/19-gitleaks-final-head.log",
+      "tradinggym-follow-through/19-remote-approval-block.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Local final-source tests,full-history scan,lockfile audits and all1425 historical mutant dispositions are complete. Scan independence and platform workflow changes are implemented, but same-head remote CI did not run because publication was rejected. Full new all-module weekly mutation enumeration is not claimed.",
+    "acceptance_outcome": "LOCAL_ASSURANCE_COMPLETE_REMOTE_WORKFLOW_UNVERIFIED"
+  },
+  "FINDING-Q02": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q03": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q06": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q07": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q08": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/07-architecture-remediation.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q09": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q10": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q12": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q13": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q14": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/12-kernel-focused.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-RO-01": {
+    "status": "LOCAL_IMPLEMENTATION_COMPLETE_PLATFORM_APPROVAL_BLOCKED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/17-accepted-verification.json",
+      "tradinggym-follow-through/19-remote-approval-block.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Implementation and relevant local tests are complete. Native Windows and real browser/remote CI acceptance remain unexecuted. GitHub create_tree for the prepared review branch was rejected by the approval layer with only the message user rejected MCP tool call; no branch or remote CI was created.",
+    "acceptance_outcome": "PLATFORM_VERIFICATION_NOT_ESTABLISHED"
+  },
+  "FINDING-S01": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-SG-06": {
+    "status": "OWNERSHIP_DOCUMENTED_TASK_VALUE_UNMEASURED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/10-documentation-verification.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Dated decision ownership and expansion conditions are explicit. Measured recurring task value and owner choices remain unobserved.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "FINDING-ARCH-04": {
+    "status": "LOCAL_IMPLEMENTATION_COMPLETE_PLATFORM_APPROVAL_BLOCKED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json",
+      "tradinggym-follow-through/17-accepted-verification.json",
+      "tradinggym-follow-through/19-remote-approval-block.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Implementation and relevant local tests are complete. Native Windows and real browser/remote CI acceptance remain unexecuted. GitHub create_tree for the prepared review branch was rejected by the approval layer with only the message user rejected MCP tool call; no branch or remote CI was created.",
+    "acceptance_outcome": "PLATFORM_VERIFICATION_NOT_ESTABLISHED"
+  },
+  "FINDING-ARCH-05": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/10-documentation-verification.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q04": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+    "acceptance_outcome": "SCOPED_FIX_VERIFIED"
+  },
+  "FINDING-Q11": {
+    "status": "COMPLETE_SCOPED_FIX",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Accepted quarantine/labeling alternative implemented and verified: a cost-aware bounded trajectory heuristic with explicit comparator and no global optimality claim. A global constrained-optimization certificate is not established.",
+    "acceptance_outcome": "BOUNDED_HEURISTIC_VERIFIED_GLOBAL_OPTIMALITY_NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P01": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P02": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P03": {
+    "status": "TELEMETRY_PREREQUISITE_READY_LEARNING_DEFERRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/14-queue-telemetry-verification.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Queue contention can now be measured with the standalone read-only extractor. No representative workload or task utility was available, so no learner is selected.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P04": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/05-forward-data-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P05": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P06": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P07": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P08": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P09": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P10": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P11": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P12": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml",
+      "tradinggym-research/02-rl-experiment-results.json",
+      "tradinggym-research/09-rl-independent-experiment-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P13": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P14": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P15": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P16": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL-P17": {
+    "status": "COMPLETE_REJECTED_SCOPE_DECISION",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The recommendation is to reject this expansion. No learned admission authority or wholesale financial-framework replacement is owed or introduced.",
+    "acceptance_outcome": "REJECTION_PRESERVED"
+  },
+  "RESEARCH-RL-P18": {
+    "status": "COMPLETE_REJECTED_SCOPE_DECISION",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The recommendation is to reject this expansion. No learned admission authority or wholesale financial-framework replacement is owed or introduced.",
+    "acceptance_outcome": "REJECTION_PRESERVED"
+  },
+  "RESEARCH-FIN-R01": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R02": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R03": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R04": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R05": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/12-kernel-focused.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R06": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R07": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R08": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R09": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-FIN-R10": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-ENG-P01": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-ENG-P02": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-ENG-P03": {
+    "status": "COMPLETE_NEGATIVE_COMPONENT_TRIAL",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "A fixed six-case, two-engine trial was executed twice per case; source/license and receipt differences are preserved. Adoption criteria failed and the component was not adopted.",
+    "acceptance_outcome": "DO_NOT_ADOPT_UNMODIFIED"
+  },
+  "RESEARCH-ENG-P04": {
+    "status": "COMPLETE_PRESERVATION_REVIEW",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/12-kernel-focused.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The existing independent oracles or accepted recovery boundary remain intact; no broader operational capability is inferred.",
+    "acceptance_outcome": "BOUNDARY_PRESERVED"
+  },
+  "RESEARCH-ENG-P05": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-ENG-P06": {
+    "status": "COMPLETE_OWNERSHIP_AND_RETIREMENT_REVIEW",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/10-documentation-verification.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Module/table writer ownership and source navigation are documented; no unproven redundant runtime was deleted.",
+    "acceptance_outcome": "SCOPED_DOCUMENTATION_ACCEPTANCE_SATISFIED"
+  },
+  "RESEARCH-ENG-P07": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-ENG-P08": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log",
+      "tradinggym-research/07-safety-model-results.json",
+      "tradinggym-research/07-safety-model-preregistration.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-ENG-P09": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-ENG-P10": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-restore-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/12-cargo-audit-after.json",
+      "tradinggym-follow-through/12-gitleaks-history-retry.log",
+      "tradinggym-follow-through/12-kernel-audit-before.json",
+      "tradinggym-follow-through/12-pip-audit.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G3-R1": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G3-R2": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G3-R3": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G3-R4": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G3-R5": {
+    "status": "NAMING_AND_VWAP_FIX_COMPLETE_EMPIRICAL_FEATURE_VALUE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/10b-microstructure-labels.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Weighted-mid and VPIN-like labels are clarified; unknown-side VWAP bias is corrected with an independent fixture. Predictive feature value still needs supported market labels and untouched evaluation.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G3-R6": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G3-R7": {
+    "status": "COMPLETE_SCOPED_CLOSEOUT_REPAIR",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Finite exit liquidity, unresolved debt, fees and common stopping-time comparison are exercised. Entry/renewal assumptions remain explicitly unqualified.",
+    "acceptance_outcome": "SCOPED_CLOSEOUT_FIX_VERIFIED"
+  },
+  "RESEARCH-G3-R8": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-01": {
+    "status": "LOCAL_CONFORMANCE_COMPLETE_FULL_MODEL_CONTRACT_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/13-gru-conformance-results.json",
+      "tradinggym-follow-through/13-gru-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Thirty-two synthetic actual-implementation comparisons verify a bounded GRU representation mapping. Preprocessing/output semantics are still external to the production format, and real feature/label availability remains unproved.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-02": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-03": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-04": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-05": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-06": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-07": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-G4-08": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R01": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/10-documentation-verification.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R02": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log",
+      "tradinggym-research/07-safety-model-results.json",
+      "tradinggym-research/07-safety-model-preregistration.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R03": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R04": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R05": {
+    "status": "COMPLETE_PRESERVATION_REVIEW",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-governance-restore-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/12-kernel-focused.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The existing independent oracles or accepted recovery boundary remain intact; no broader operational capability is inferred.",
+    "acceptance_outcome": "BOUNDARY_PRESERVED"
+  },
+  "RESEARCH-SAF-R06": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R07": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R08": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/12-cargo-audit-after.json",
+      "tradinggym-follow-through/12-gitleaks-history-retry.log",
+      "tradinggym-follow-through/12-kernel-audit-before.json",
+      "tradinggym-follow-through/12-pip-audit.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-SAF-R09": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P01": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P02": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P03": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P04": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P05": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P06": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/08-portable-report.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P07": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-STR-P08": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL2-P01": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml",
+      "tradinggym-research/02-rl-experiment-results.json",
+      "tradinggym-research/09-rl-independent-experiment-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL2-P02": {
+    "status": "LOCAL_PREREQUISITES_COMPLETE_BROADER_ACCEPTANCE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-research/09-rl-independent-experiment-results.json",
+      "tradinggym-research/10-root-rl2-reproduction.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Relevant local fixes/contracts/prototypes are completed by the linked receipts. The original task-specific empirical, complete-path or user acceptance is still required.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL2-P03": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL2-P04": {
+    "status": "READ_ONLY_TELEMETRY_READY_ACTUAL_WORKLOAD_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/14-queue-telemetry-verification.json",
+      "tradinggym-follow-through/14-queue-telemetry.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "A read-only queue timestamp extractor and independent synthetic/SQLite oracles are complete; actual contention, utility, mandatory coverage and compute costs remain unmeasured.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL2-P05": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL2-P06": {
+    "status": "DEFERRED_BY_STATED_PREREQUISITES",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "This is a conditional future research proposal. Its required data/task/model/benefit evidence has not been supplied; no speculative implementation is counted as completion.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "RESEARCH-RL2-P07": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X01": {
+    "status": "SCOPED_TEMPORAL_FIXTURES_COMPLETE",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Explicit diagnostic cutoffs, captured immutable forward marks and missing-vintage refusal pass. This does not establish historical availability for every proposed dataset.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X02": {
+    "status": "SCOPED_MONEY_FIXTURES_COMPLETE",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Independent FX, rounding, kernel, cash, fee and residual-debt fixtures pass. Actual venue/account rules and every future active-path equivalence remain separately bounded.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X03": {
+    "status": "SCOPED_STATISTICAL_CONTRACT_FIXES_COMPLETE",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "True simultaneous gate counts, canonical DSR assumptions and descriptive/unqualified labels are fixed; real null/bounds/trial-family provenance is absent.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X04": {
+    "status": "PROTOTYPE_COMPLETE_USER_STUDY_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Five synthetic report scenarios and before/plain/after variants are reproducible; real task outcomes and usefulness criterion are missing.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X05": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/12-kernel-focused.xml"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X06": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X07": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X08": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X09": {
+    "status": "PREREQUISITE_DEPENDENT_NOT_EXECUTED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Related local remedies are evidence for their stated scope only; original empirical/authority acceptance remains open.",
+    "acceptance_outcome": "NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X10": {
+    "status": "OUTCOME_MONITORING_EXPERIMENT_REQUIRES_TASK_DATA",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "A real outcome-aware comparison needs causal resolved labels, false-alarm and fallback costs. No arbitrary synthetic success is substituted for that experiment.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X11": {
+    "status": "COMPLETE_NEGATIVE_ADOPTION_EXPERIMENT",
+    "whole_item_complete": true,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The frozen external-engine trial is complete; its negative adoption conclusion is a completed experiment outcome.",
+    "acceptance_outcome": "DO_NOT_ADOPT_UNMODIFIED"
+  },
+  "EXPERIMENT-X12": {
+    "status": "TELEMETRY_READY_ACTUAL_QUEUE_STUDY_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/14-queue-telemetry-verification.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Read-only contention/wait instrumentation is verified on independent synthetic data; actual utility and contention must precede an adaptive comparison.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X13": {
+    "status": "PRIOR_SYNTHETIC_EXPERIMENT_COMPLETE_NEW_TASK_CONDITIONAL",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/04-signed-gap-regressions.xml",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json",
+      "tradinggym-research/02-rl-experiment-results.json",
+      "tradinggym-research/09-rl-independent-experiment-results.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Earlier exact control/RL experiments remain completed evidence; a new comparative task still needs a qualified shared environment, objective and independent data.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X14": {
+    "status": "PRIOR_IDENTIFICATION_FIXTURES_COMPLETE_REAL_LOGS_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-research/09-rl-independent-experiment-results.json",
+      "tradinggym-research/10-root-rl2-reproduction.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Earlier exact rational support/OPE fixtures remain completed; substantive policy evaluation requires actual behavior/filter/outcome support.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X15": {
+    "status": "LOCAL_CLAIM_AND_BYTES_FIXES_COMPLETE_HOST_SCOPE_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/04-governance-restore-tests.xml",
+      "tradinggym-follow-through/04-instant-and-statistical-remediation.md",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/10-documentation-verification.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/12-browser-startup-probe.json",
+      "tradinggym-follow-through/12-cargo-audit-after.json",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-gitleaks-history-retry.log",
+      "tradinggym-follow-through/12-kernel-audit-before.json",
+      "tradinggym-follow-through/12-pip-audit.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Local claims, fencing and immutable-byte fixes are exercised within their scopes. Windows/actual installed identity and recovery claims need separate receipts.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X16": {
+    "status": "CONSENTED_USER_OBSERVATIONS_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/03-desk-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/12-browser-startup-probe.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Technical report/UI fixtures and study protocols are available; intended users and independent comprehension observations are absent.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X17": {
+    "status": "SCOPED_CONSERVATION_SCENARIOS_COMPLETE_EXTERNAL_TERMS_OPEN",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/02-financial-after.json",
+      "tradinggym-follow-through/02-financial-remediation-results.json",
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/10-documentation-rights.json"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Budget, custody, FX and finite-closeout stress fixtures preserve obligations; actual issuer/settlement/financing conditions are not invented.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X18": {
+    "status": "MEASURED_ASSISTANCE_COMPARISON_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/05-forward-data-results.json",
+      "tradinggym-follow-through/05-forward-test-results.xml",
+      "tradinggym-follow-through/07-architecture-remediation.json",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/10-documentation-rights.json",
+      "tradinggym-follow-through/11-engine-conformance.md"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "Evidence handling is reproducible and checkpointed, but a frozen mini-project plus valid-findings/reviewer-time comparator has not been observed.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  },
+  "EXPERIMENT-X19": {
+    "status": "INDEPENDENT_FAULT_CORPUS_AND_BUDGET_REQUIRED",
+    "whole_item_complete": false,
+    "completion_receipts": [
+      "tradinggym-follow-through/04-final-root-tests.xml",
+      "tradinggym-follow-through/06-operations-remediation.md",
+      "tradinggym-follow-through/08-portable-report.json",
+      "tradinggym-follow-through/11-engine-conformance.md",
+      "tradinggym-follow-through/11-engine-conformance/comparison.json",
+      "tradinggym-follow-through/12-chaos-report.json",
+      "tradinggym-follow-through/12-rust-workspace-patched.log"
+    ],
+    "follow_through_reviewed": true,
+    "closure_scope": "The bounded model and conformance traces are inputs; the proposed untouched-family diagnosis experiment requires its own independent corpus and fixed budget.",
+    "acceptance_outcome": "BROADER_ACCEPTANCE_NOT_ESTABLISHED"
+  }
+}

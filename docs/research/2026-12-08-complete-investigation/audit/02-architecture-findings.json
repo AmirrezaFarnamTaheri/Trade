@@ -1,0 +1,563 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "scope": "Architecture subaudit; independently reproduced/source-confirmed findings only",
+  "findings": [
+    {
+      "id": "ARCH-01",
+      "title": "Desk counterfactual arithmetic is presented without synthetic assumptions or lineage",
+      "domain": [
+        "R",
+        "C",
+        "H"
+      ],
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "affected_component": "Active generic Desk UI -> POST /api/desk/twins -> run_counterfactual_twins; no protected order transport.",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/services/trading/desk_projections.py",
+          "start_line": 219,
+          "end_line": 267,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/desk_projections.py#L219-L267"
+        },
+        {
+          "path": "gym-core/src/gym/ui/desk-workspace.js",
+          "start_line": 58,
+          "end_line": 75,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/desk-workspace.js#L58-L75"
+        },
+        {
+          "path": "gym-core/src/gym/ui/index.html",
+          "start_line": 125,
+          "end_line": 125,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/index.html#L125-L125"
+        },
+        {
+          "path": "DESIGN.md",
+          "start_line": 210,
+          "end_line": 221,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/DESIGN.md#L210-L221"
+        }
+      ],
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "expected_behavior": "Identify an illustrative calculation and every assumption, or bind evidence to a pinned strategy/frame/replay and data/fidelity.",
+      "actual_behavior": "Empty request yields baseline12 and five arithmetic variants; UI hardcodes gross18/cost6 without displaying them. Both EN/FA render evidence-looking net-bps results.",
+      "root_cause": "Standalone hardcoded calculations and research labels bypass canonical replay/evidence semantics.",
+      "impact": "Operator/research interpretation; no demonstrated funded-capital impact.",
+      "downstream_components": "Active generic Desk UI -> POST /api/desk/twins -> run_counterfactual_twins; no protected order transport.",
+      "existing_mitigations": [
+        "funded_authority=false",
+        "Read-only calculation",
+        "Global DISARMED interface"
+      ],
+      "recommended_resolution": "Immediately disclose illustrative mode and all assumptions; then route genuine counterfactuals through existing reference scenarios with explicit lineage.",
+      "alternative_resolutions": [
+        "Remove the generic calculator and link the existing pinned reference replay comparison."
+      ],
+      "implementation_complexity": "Low for truthful labeling; medium for replay integration.",
+      "dependencies": [
+        "Existing desk_reference/reference_scenarios contract",
+        "EN/FA translation keys"
+      ],
+      "acceptance_criteria": [
+        "Empty stores show illustrative/unknown status, never implied strategy evidence.",
+        "Every result includes all assumptions or pinned strategy/frame/source/time/fidelity.",
+        "Tests assert actual labels, not only five table rows."
+      ],
+      "residual_risk": "Modeled outputs still require calibrated costs, liquidity and independent research validity.",
+      "reproduction": {
+        "command": "PYTHONPATH=Trade/gym-core/src tradinggym-audit/.venv/bin/python tradinggym-audit/02-architecture-probes.py",
+        "artifacts": [
+          "02-architecture-probes.py",
+          "02-architecture-probe-results.json",
+          "02-desk-render-probe.cjs",
+          "02-desk-render-results.json"
+        ],
+        "observed": "baseline_net_bps=12; ui_defaults stressed_net_bps=-55.5; NO_TRADE0,DELAYED7.5,ALTERNATE_VENUE10,BUFFER13.5,NO_RISK_OVERLAY9"
+      }
+    },
+    {
+      "id": "ARCH-02",
+      "title": "Desk allocator and integration catalog diverges from implementations and evidence",
+      "domain": [
+        "B",
+        "R",
+        "S"
+      ],
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "affected_component": "Active GET /api/desk/strategies and operations; documentation capability matrix.",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/services/trading/desk_projections.py",
+          "start_line": 120,
+          "end_line": 153,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/desk_projections.py#L120-L153"
+        },
+        {
+          "path": "gym-core/src/gym/services/trading/desk_projections.py",
+          "start_line": 181,
+          "end_line": 207,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/desk_projections.py#L181-L207"
+        },
+        {
+          "path": "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+          "start_line": 14,
+          "end_line": 18,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/portfolio/meta_allocator.py#L14-L18"
+        },
+        {
+          "path": "docs/architecture/tradinggym-v5.1-implementation.md",
+          "start_line": 18,
+          "end_line": 20,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/architecture/tradinggym-v5.1-implementation.md#L18-L20"
+        }
+      ],
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "expected_behavior": "Advertised allocator values match authoritative accepted enum; observed/qualified/integrated states identify evidence.",
+      "actual_behavior": "Advertises MVO_SHRINKAGE/HRP/HERC/NCO/EQUAL_RISK; enum implements STATIC_EQUAL/EQUAL_RISK_CONTRIBUTION/BLACK_LITTERMAN_UNCERTAINTY/OPPORTUNITY_CONDITIONED. Integration VERIFIED is unconditional; paper-ready flags return without a collector.",
+      "root_cause": "Independent hardcoded metadata in documentation, projection and domain.",
+      "impact": "Misleading capability discovery and operational trust; qualification/owner gates still conservative.",
+      "downstream_components": "Active GET /api/desk/strategies and operations; documentation capability matrix.",
+      "existing_mitigations": [
+        "EXPLORATORY/NONE/UNQUALIFIED/PENDING/DISARMED remain",
+        "No funded authority"
+      ],
+      "recommended_resolution": "Derive supported paradigms from domain metadata and separate implementation descriptors from runtime evidence and authorization.",
+      "alternative_resolutions": [
+        "Remove unsupported catalog entries and label static readiness statements as design assertions."
+      ],
+      "implementation_complexity": "Low-medium.",
+      "dependencies": [
+        "Owner of allocator enum",
+        "Evidence receipt/status contract"
+      ],
+      "acceptance_criteria": [
+        "Every advertised mode instantiates successfully.",
+        "No integration VERIFIED without evidence reference.",
+        "Unavailable observations are UNKNOWN/PENDING."
+      ],
+      "residual_risk": "Implemented capability is not deployed qualification or economic validity.",
+      "reproduction": {
+        "artifacts": [
+          "02-architecture-probe-results.json"
+        ],
+        "observed": "actual_meta_allocator_paradigms differs from strategies.meta_allocator_paradigms; operations(None,None) returns paper_ready=true"
+      }
+    },
+    {
+      "id": "ARCH-03",
+      "title": "Extracted helpers retain hidden facade back-pointers and import-order coupling",
+      "domain": [
+        "B",
+        "C",
+        "X"
+      ],
+      "classification": "Potential risk",
+      "severity": "P2",
+      "confidence": "verified",
+      "affected_component": "Active facade-owned helper paths; established CLI imports facade first. Failure demonstrated for standalone helper reuse, not current CLI.",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/services/collector_catalog.py",
+          "start_line": 19,
+          "end_line": 43,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/collector_catalog.py#L19-L43"
+        },
+        {
+          "path": "gym-core/src/gym/services/collector_streams.py",
+          "start_line": 20,
+          "end_line": 25,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/collector_streams.py#L20-L25"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/segments.py",
+          "start_line": 26,
+          "end_line": 27,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/segments.py#L26-L27"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/persistence/store_replay.py",
+          "start_line": 129,
+          "end_line": 130,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/persistence/store_replay.py#L129-L130"
+        },
+        {
+          "path": "gym-core/src/gym/services/portfolio_replay/replay_helpers.py",
+          "start_line": 25,
+          "end_line": 27,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/portfolio_replay/replay_helpers.py#L25-L27"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+          "start_line": 19,
+          "end_line": 20,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_scorer.py#L19-L20"
+        },
+        {
+          "path": "gym-core/src/gym/commands/account_maintenance.py",
+          "start_line": 14,
+          "end_line": 15,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/commands/account_maintenance.py#L14-L15"
+        }
+      ],
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "expected_behavior": "Intended public extracted helpers are independently importable or document explicit injected dependencies; import graph reflects required owners.",
+      "actual_behavior": "Fresh-process parse_asset_count('2') raises KeyError gym.services.collector unless facade imported first. Seven modules use sys.modules back-pointers.",
+      "root_cause": "Mechanical extraction retained reverse ownership of constants, imported libraries and injected globals.",
+      "impact": "Refactor fragility, initialization coupling and incomplete static dependency closure; no production incident reproduced.",
+      "downstream_components": "Active facade-owned helper paths; established CLI imports facade first. Failure demonstrated for standalone helper reuse, not current CLI.",
+      "existing_mitigations": [
+        "Established entrypoints import facade",
+        "Eager cycle guard exists",
+        "Public compatibility behavior retained"
+      ],
+      "recommended_resolution": "Extract leaf policy/constants; directly import libraries; pass narrow clock/IO dependencies; keep compatibility exports at facade.",
+      "alternative_resolutions": [
+        "Keep helper private and document facade-only contract as a temporary compatibility stage."
+      ],
+      "implementation_complexity": "Medium; patch-by-patch with characterization.",
+      "dependencies": [
+        "Existing monkeypatch/injection tests",
+        "Scientific identity/versioning policy"
+      ],
+      "acceptance_criteria": [
+        "Fresh-process intended public imports work.",
+        "No new dynamic facade dependencies.",
+        "Frozen numerical outputs and authority boundaries unchanged."
+      ],
+      "residual_risk": "Other dynamic imports require explicit source manifests; graph tests alone never prove runtime closure.",
+      "reproduction": {
+        "artifacts": [
+          "02-architecture-probe-results.json"
+        ],
+        "observed": "standalone import returncode1 KeyError; facade-first returncode0 stdout2"
+      }
+    },
+    {
+      "id": "ARCH-04",
+      "title": "Desk result strings bypass English/Persian translation",
+      "domain": [
+        "R",
+        "C",
+        "Q"
+      ],
+      "classification": "Confirmed defect",
+      "severity": "P3",
+      "confidence": "verified",
+      "affected_component": "Active Desk overview and generated twins result; localized controls surround English-only output.",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/ui/desk-workspace.js",
+          "start_line": 9,
+          "end_line": 20,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/desk-workspace.js#L9-L20"
+        },
+        {
+          "path": "gym-core/src/gym/ui/desk-workspace.js",
+          "start_line": 75,
+          "end_line": 75,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/desk-workspace.js#L75-L75"
+        },
+        {
+          "path": "gym-core/src/gym/ui/workspace-config.js",
+          "start_line": 1043,
+          "end_line": 1051,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/workspace-config.js#L1043-L1051"
+        },
+        {
+          "path": "gym-core/src/gym/ui/workspace-overview.js",
+          "start_line": 7,
+          "end_line": 9,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/ui/workspace-overview.js#L7-L9"
+        },
+        {
+          "path": "gym-core/tests/browser_smoke.cjs",
+          "start_line": 237,
+          "end_line": 268,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/browser_smoke.cjs#L237-L268"
+        },
+        {
+          "path": "gym-core/tests/browser_smoke.cjs",
+          "start_line": 771,
+          "end_line": 788,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/browser_smoke.cjs#L771-L788"
+        }
+      ],
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "expected_behavior": "Both initial render and subsequent language switches localize result labels without losing focus/drafts.",
+      "actual_behavior": "Node execution of real JS with EN/FA translations retains English Custody, Markets qualified, table headers, Baseline net, Stressed net, Twin mode and Net bps.",
+      "root_cause": "Dynamic HTML literals bypass common translation attributes/render keys; smoke only counts rows.",
+      "impact": "Bilingual operator comprehension and consistency; visual RTL/accessibility severity remains unverified.",
+      "downstream_components": "Active Desk overview and generated twins result; localized controls surround English-only output.",
+      "existing_mitigations": [
+        "Controls translated",
+        "dir=ltr on numerical inputs",
+        "aria-live result container"
+      ],
+      "recommended_resolution": "Use common translation keys and language-change rendering; scan opened/populated Desk states in browser.",
+      "alternative_resolutions": [
+        "Centralize result rendering through an existing translated table helper."
+      ],
+      "implementation_complexity": "Low.",
+      "dependencies": [
+        "Translation owner",
+        "Actual browser runtime for visual/keyboard/axe acceptance"
+      ],
+      "acceptance_criteria": [
+        "Both render-before-switch and switch-before-render localize all human labels.",
+        "Populated Desk panels included in EN/FA light/dark keyboard/accessibility smoke."
+      ],
+      "residual_risk": "Node DOM stub cannot verify layout, browser accessibility tree, contrast or screen-reader behavior.",
+      "reproduction": {
+        "artifacts": [
+          "02-desk-render-results.json",
+          "02-browser-smoke.log",
+          "02-browser-install.log"
+        ],
+        "observed": "English labels in both languages; real browser unavailable after launcher and download failures"
+      }
+    },
+    {
+      "id": "ARCH-05",
+      "title": "Canonical documentation and historical source links were not migrated",
+      "domain": [
+        "S",
+        "X"
+      ],
+      "classification": "Confirmed defect",
+      "severity": "P3",
+      "confidence": "verified",
+      "affected_component": "Developer navigation in current documentation; historical review relative-source links.",
+      "evidence": [
+        {
+          "path": "docs/README.md",
+          "start_line": 29,
+          "end_line": 29,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/README.md#L29-L29"
+        },
+        {
+          "path": "executor/docs/service-security-status.md",
+          "start_line": 11,
+          "end_line": 11,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/docs/service-security-status.md#L11-L11"
+        }
+      ],
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "expected_behavior": "Current operating links resolve; historical citations resolve at reviewed commits and preserve evidence.",
+      "actual_behavior": "Current docs link deleted experiments README; executor security doc links moved evidence. Mechanical scan has62 candidates, largely historical references, not62 current defects.",
+      "root_cause": "Source/evidence restructuring lacks canonical-link and historical-commit migration rules.",
+      "impact": "Onboarding friction and reduced audit traceability.",
+      "downstream_components": "Developer navigation in current documentation; historical review relative-source links.",
+      "existing_mitigations": [
+        "Evidence archives retained",
+        "Commit history available",
+        "Current repo source retrievable"
+      ],
+      "recommended_resolution": "Fix current navigation and add commit-pinned historical reference index; check current docs with explicit runtime evidence exceptions.",
+      "alternative_resolutions": [
+        "Add a canonical redirect/index document for relocated evidence without editing immutable receipts."
+      ],
+      "implementation_complexity": "Low.",
+      "dependencies": [
+        "Reviewed commit mapping",
+        "Evidence hash preservation"
+      ],
+      "acceptance_criteria": [
+        "Zero unexplained canonical-doc missing targets.",
+        "Historical citations retain original reviewed commit/path.",
+        "No audit evidence content/hash rewritten."
+      ],
+      "residual_risk": "Historical line numbers may require manual resolution; runtime data links can remain conditional.",
+      "reproduction": {
+        "artifacts": [
+          "02-document-link-candidates.json"
+        ],
+        "observed": "docs/README.md29 and executor/docs/service-security-status.md11 paths absent; archive location exists"
+      }
+    },
+    {
+      "id": "ARCH-06",
+      "title": "Offline dashboard computes current venue basis from incomparable latest observations",
+      "domain": [
+        "R",
+        "D",
+        "N"
+      ],
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "affected_component": "Active offline research dashboard generator and Live Multi-Venue Observatory chart; no protected execution path.",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/services/forward/research_dashboard.py",
+          "start_line": 106,
+          "end_line": 138,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/research_dashboard.py#L106-L138"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/research_dashboard.py",
+          "start_line": 203,
+          "end_line": 219,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/research_dashboard.py#L203-L219"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/dashboard_charts_js.py",
+          "start_line": 487,
+          "end_line": 499,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/dashboard_charts_js.py#L487-L499"
+        },
+        {
+          "path": "gym-core/scripts/build_research_dashboard.py",
+          "start_line": 1,
+          "end_line": 35,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/build_research_dashboard.py#L1-L35"
+        }
+      ],
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "expected_behavior": "Compare observations on an explicit as-of clock with age, maximum skew and quality; disclose source times or mark basis unavailable.",
+      "actual_behavior": "Independently MAX(id) per venue/symbol; drops timestamps. Synthetic2020 Nobitex midpoint100 and2026 Wallex midpoint200 yield -5000bps without freshness metadata.",
+      "root_cause": "Latest-row aggregation omits a comparable-snapshot contract and projection discards source clocks.",
+      "impact": "Misleading cross-venue opportunity and current quality interpretation; deployed stale display not observed.",
+      "downstream_components": "Active offline research dashboard generator and Live Multi-Venue Observatory chart; no protected execution path.",
+      "existing_mitigations": [
+        "Offline-generated dashboard",
+        "DISARMED label",
+        "No proven order consumer"
+      ],
+      "recommended_resolution": "Require per-venue freshness/skew/quality, carry timestamp/status to UI and suppress incomparable basis.",
+      "alternative_resolutions": [
+        "Remove basis metric until timestamp-compatible source observations exist."
+      ],
+      "implementation_complexity": "Low-medium.",
+      "dependencies": [
+        "Explicit quote-age/skew policy per cadence",
+        "Dashboard as-of clock"
+      ],
+      "acceptance_criteria": [
+        "Old/fresh and excessive-skew pairs produce unavailable comparison.",
+        "Qualified simultaneous pairs retain correct arithmetic.",
+        "Build time is separate from quote time."
+      ],
+      "residual_risk": "Comparable quotes do not establish executable liquidity, fees, funded inventory or settlement mobility.",
+      "reproduction": {
+        "artifacts": [
+          "02-architecture-probes.py",
+          "02-architecture-probe-results.json"
+        ],
+        "observed": "asynchronous_dashboard_spreads[0].nbx_vs_wlx_basis_bps=-5000.0; source timestamps omitted"
+      }
+    }
+  ],
+  "strengths": [
+    {
+      "id": "ARCH-S01",
+      "classification": "Confirmed strength",
+      "title": "Measured inward domain boundary and enforced SQL ownership",
+      "evidence": [
+        {
+          "path": "gym-core/tests/test_architecture.py",
+          "start_line": 17,
+          "end_line": 100,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_architecture.py#L17-L100"
+        },
+        {
+          "path": "gym-core/tests/test_import_boundaries.py",
+          "start_line": 1,
+          "end_line": 77,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_import_boundaries.py#L1-L77"
+        }
+      ],
+      "evidence_artifact": "02-architecture-remeasurement.json",
+      "qualification": "Static boundary; not all runtime behavior or dynamic imports."
+    },
+    {
+      "id": "ARCH-S02",
+      "classification": "Confirmed strength",
+      "title": "Durable simulated financial owner uses transactional writes and consistent snapshots",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+          "start_line": 146,
+          "end_line": 180,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/persistence/financial_store.py#L146-L180"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+          "start_line": 207,
+          "end_line": 280,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/persistence/financial_store.py#L207-L280"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/sqlite_migrations.py",
+          "start_line": 1,
+          "end_line": 28,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/sqlite_migrations.py#L1-L28"
+        }
+      ],
+      "qualification": "Architecture/source finding. Financial correctness, crash and concurrency execution results belong to quant/root workstreams."
+    },
+    {
+      "id": "ARCH-S03",
+      "classification": "Confirmed strength",
+      "title": "Reference Desk exposes verified simulated lineage and does not grant funded authority",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/api/desk_reference.py",
+          "start_line": 22,
+          "end_line": 92,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/desk_reference.py#L22-L92"
+        },
+        {
+          "path": "gym-core/src/gym/services/trading/account_twin.py",
+          "start_line": 40,
+          "end_line": 100,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/account_twin.py#L40-L100"
+        }
+      ],
+      "qualification": "Does not repair generic Desk provenance and does not establish deployed custody state."
+    },
+    {
+      "id": "ARCH-S04",
+      "classification": "Confirmed strength",
+      "title": "Worker processes and job ownership bound local research load",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/services/research_process.py",
+          "start_line": 159,
+          "end_line": 257,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/research_process.py#L159-L257"
+        },
+        {
+          "path": "gym-core/src/gym/services/research_jobs.py",
+          "start_line": 173,
+          "end_line": 244,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/research_jobs.py#L173-L244"
+        }
+      ],
+      "qualification": "POSIX/Windows limits exist in source; installed Windows acceptance not reproduced."
+    },
+    {
+      "id": "ARCH-S05",
+      "classification": "Confirmed strength",
+      "title": "Frozen scientific boundaries and optional Rust bridge retain explicit semantic contracts",
+      "evidence": [
+        {
+          "path": "docs/adr/0005-shared-execution-kernel.md",
+          "start_line": 1,
+          "end_line": 86,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/adr/0005-shared-execution-kernel.md#L1-L86"
+        },
+        {
+          "path": "gym-core/tests/test_architecture.py",
+          "start_line": 17,
+          "end_line": 32,
+          "commit_pinned_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_architecture.py#L17-L32"
+        }
+      ],
+      "qualification": "Exact bridge does not replace contextual rounding by default; parity and independent oracles must survive consolidation."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "MKT-CR01",
+    "claim": "A token can confer direct/indirect ownership or synthetic third-party exposure; ownership and default rights must be explicit.",
+    "source_ids": [
+      "MKT-S03",
+      "MKT-S40"
+    ],
+    "requested_reviewer": "Legal/instrument reviewer",
+    "review_question": "Check SEC staff status, ESMA scope, exact rights and limits; do not treat taxonomy as law for a specific token.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR02",
+    "claim": "Eligibility is exact entity/client/product/service/jurisdiction dependent; current UK retail derivative and qualifying cETN branches differ.",
+    "source_ids": [
+      "MKT-S01",
+      "MKT-S02",
+      "MKT-S19",
+      "MKT-S20",
+      "MKT-S21",
+      "MKT-S22"
+    ],
+    "requested_reviewer": "Independent legal/access reviewer",
+    "review_question": "Verify controlling current rules and account terms. No owner jurisdiction or eligibility may be inferred.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR03",
+    "claim": "Stablecoin, deposit, money market fund, bill and tokenized fund balances have distinct claims and liquidity.",
+    "source_ids": [
+      "MKT-S04",
+      "MKT-S16",
+      "MKT-S25",
+      "MKT-S34",
+      "MKT-S39"
+    ],
+    "requested_reviewer": "Treasury and financial-risk reviewer",
+    "review_question": "Review reserve/claim/account assumptions, not merely nominal price stability.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR04",
+    "claim": "Coinbase documentation describes an October 2026 venue migration while older pages persist; evidence freshness must be reconciled.",
+    "source_ids": [
+      "MKT-S17",
+      "MKT-S18"
+    ],
+    "requested_reviewer": "Execution/operations reviewer",
+    "review_question": "Open both primary documents independently, verify effective scope and avoid claiming actual account migration or current legal counterparty without agreements.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR05",
+    "claim": "No-warning or passing sell simulation does not certify speculative-token safety.",
+    "source_ids": [
+      "MKT-S13",
+      "MKT-S37",
+      "MKT-S41"
+    ],
+    "requested_reviewer": "Security/scientific reviewer",
+    "review_question": "Challenge false negatives, mutable/admin behavior, simulation state and failed-token universe.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR06",
+    "claim": "The saved AMM and yield examples demonstrate capacity/cost mechanisms only.",
+    "source_ids": [
+      "MKT-S37",
+      "MKT-S38"
+    ],
+    "requested_reviewer": "Independent experimental reviewer",
+    "review_question": "Recompute results; check formula, units, fee convention, limitations and no implied empirical alpha.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR07",
+    "claim": "Common control interfaces should coexist with specialized payoff/lifecycle/valuation models; universal model claims require separate evidence.",
+    "source_ids": [
+      "MKT-S07",
+      "MKT-S09",
+      "MKT-S32",
+      "MKT-S33",
+      "MKT-S36"
+    ],
+    "requested_reviewer": "Architecture and validation reviewer",
+    "review_question": "Assess boundaries and standards fit, distinguish economic invariants from implementation preference.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR08",
+    "claim": "Data rights, public API vintages, transaction prints and executable quotes are separate capability gates.",
+    "source_ids": [
+      "MKT-S23",
+      "MKT-S24",
+      "MKT-S26",
+      "MKT-S27"
+    ],
+    "requested_reviewer": "Data/scientific reviewer",
+    "review_question": "Verify current license scope, filing-known-at handling and lack of executable evidence from trades.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR09",
+    "claim": "No actual capital, access, cost or latency facts establish feasible profitable multi-market operation or HFT.",
+    "source_ids": [],
+    "requested_reviewer": "Economics and microstructure reviewer",
+    "review_question": "Check no capital inference; retain conditional institutional ambition without presenting feasibility as achieved.",
+    "status": "UNREVIEWED \u2014 independent cross-review required",
+    "evidence_phase": "A"
+  },
+  {
+    "id": "MKT-CR10",
+    "claim": "Original NavReference multiplies USD per USDT; separate unmerged repair divides, matching dimensional oracle in the saved three-input probe.",
+    "requested_reviewer": "Independent financial correctness reviewer",
+    "review_question": "Recompute USD/token divided by USD/USDT, verify exact commits/hashes and that repair is unmerged. Do not treat source probe as market validation.",
+    "status": "UNREVIEWED \u2014 central independent review requested",
+    "evidence_phase": "B",
+    "files": [
+      "experiments/project-nav-probe.py",
+      "experiments/project-nav-probe-results.json"
+    ]
+  }
+]

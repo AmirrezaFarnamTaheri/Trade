@@ -1,0 +1,176 @@
+{
+  "scope": "Explicit owner, market, operational and product evidence requirements; not unfinished investigation calculations.",
+  "specialist_provenance": "agents/12-strategy/open-questions.json",
+  "content": {
+    "schema": "strategy-open-questions/1",
+    "records": [
+      {
+        "id": "OQ-01",
+        "question": "Who is the decision owner, and is the intended output a private tool, research service, advisory product or funded operation?",
+        "recommendation_ids": [
+          "STRAT-01",
+          "STRAT-08",
+          "STRAT-12"
+        ],
+        "gate": "P-01",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-02",
+        "question": "Which repeated task is costly enough to solve, and what is its current feasible human/software baseline?",
+        "recommendation_ids": [
+          "STRAT-02",
+          "STRAT-03",
+          "STRAT-12"
+        ],
+        "gate": "P-01",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-03",
+        "question": "What goals, liabilities, emergency needs, currencies, horizon and acceptable loss/shortfall tradeoffs define the mandate?",
+        "recommendation_ids": [
+          "STRAT-01",
+          "STRAT-03"
+        ],
+        "gate": "P-01",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-04",
+        "question": "Which jurisdictions, legal entities, account types and instrument permissions actually apply?",
+        "recommendation_ids": [
+          "STRAT-09",
+          "STRAT-11"
+        ],
+        "gate": "P-10",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-05",
+        "question": "What capital, trade flow and operating/living reserves are available, and which balances can move by each deadline?",
+        "recommendation_ids": [
+          "STRAT-03",
+          "STRAT-05",
+          "STRAT-08"
+        ],
+        "gate": "P-10",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-06",
+        "question": "What licenses permit the exact research, retention, derived data, training, display and redistribution uses?",
+        "recommendation_ids": [
+          "STRAT-02",
+          "STRAT-10",
+          "STRAT-11"
+        ],
+        "gate": "P-03",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-07",
+        "question": "Which historical sources supply genuine publication/receipt/revision/context metadata and independently reliable source authority?",
+        "recommendation_ids": [
+          "STRAT-01",
+          "STRAT-02"
+        ],
+        "gate": "P-03",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-08",
+        "question": "What observed fees, financing, fills, cancellation latencies, queues and stressed exits define actual capacity?",
+        "recommendation_ids": [
+          "STRAT-05",
+          "STRAT-08",
+          "STRAT-11"
+        ],
+        "gate": "P-05",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-09",
+        "question": "Who controls evaluation criteria, confirmation access, model promotion and financial grants independently of hypothesis generation?",
+        "recommendation_ids": [
+          "STRAT-06",
+          "STRAT-07",
+          "STRAT-14"
+        ],
+        "gate": "P-08",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-10",
+        "question": "What exact artifact and controls are installed on the intended host, and what native/browser/CI/venue/recovery evidence exists?",
+        "recommendation_ids": [
+          "STRAT-07",
+          "STRAT-10"
+        ],
+        "gate": "P-09",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-11",
+        "question": "Which named trained operators, backups, accounting/reconciliation and incident roles can sustain the service envelope?",
+        "recommendation_ids": [
+          "STRAT-07",
+          "STRAT-08"
+        ],
+        "gate": "P-09",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-12",
+        "question": "Does a selected thesis/liquidity/research task show repeated quality-adjusted benefit after verification, support and license cost?",
+        "recommendation_ids": [
+          "STRAT-02",
+          "STRAT-03",
+          "STRAT-12"
+        ],
+        "gate": "P-04",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-13",
+        "question": "Can a real research queue estimate dependencies and decision consequences well enough to beat fixed or cheap-first queues?",
+        "recommendation_ids": [
+          "STRAT-06"
+        ],
+        "gate": "P-07",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-14",
+        "question": "Are any forecasts/adaptive controllers incrementally useful after realistic costs, selection effects and the strongest simple baseline?",
+        "recommendation_ids": [
+          "STRAT-08",
+          "STRAT-13"
+        ],
+        "gate": "P-08",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-15",
+        "question": "Do debt, pensions, private commitments, human income or other nontraded exposures materially change portfolio decisions?",
+        "recommendation_ids": [
+          "STRAT-01",
+          "STRAT-03",
+          "STRAT-09"
+        ],
+        "gate": "P-04",
+        "status": "UNRESOLVED; not inferred"
+      },
+      {
+        "id": "OQ-16",
+        "question": "What evidence would cause the owner to choose Q-A/B/C/D/F or stop instead of pursuing Q-E?",
+        "recommendation_ids": [
+          "STRAT-08",
+          "STRAT-12"
+        ],
+        "gate": "P-01",
+        "status": "UNRESOLVED; not inferred"
+      }
+    ]
+  }
+}

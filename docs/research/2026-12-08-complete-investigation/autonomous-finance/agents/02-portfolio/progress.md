@@ -1,0 +1,6 @@
+# Progress
+
+- 2026-12-08T16:52:21.094829+00:00: Mandate created. Independence boundary active. Full brief read is in progress. Repository and prior reports uninspected.
+- 2026-12-08T16:55:12.112731+00:00: Complete new brief read. Independent baseline frozen before any project reading. SHA256 21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf. Primary-source research and preregistered synthetic experiment preparation continue.
+- 2026-12-08T16:59:56.562864+00:00: Protocol frozen; synthetic LP experiment completed. LP / independent vertex enumeration / rational dual certificate agree to2.1e-14. All five fixed-plan stress replays fail at least one declared constraint. Twenty-one primary/official sources recorded; no repository reading. Official QuantLib/Riskfolio/skfolio assessment being assembled.
+- 2026-12-08T17:07:36.486036+00:00: Phase B targeted read-only reconciliation complete after root release. Final report, reconciliation, typed contracts,23 source records,12 full17-field recommendations, official technology matrix, synthetic experiment and source probe saved. Independent baseline and protocol hashes reverified unchanged. Independent reviewer challenge pending assignment10. No source/repository writes or financial actions. Handoff ready.

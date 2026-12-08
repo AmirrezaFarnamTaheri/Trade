@@ -1,0 +1,32 @@
+{
+  "F-STATEMENTS": {
+    "fictional": true,
+    "entity": "Aster Basin Infrastructure Co. \u2014 invented",
+    "period_end": "2026-09-30T23:59:59Z",
+    "debt_million": "300",
+    "cash_million": "100",
+    "diluted_shares_million": "50",
+    "normalized_operating_cashflow_million": "150",
+    "maintenance_capex_million": "50",
+    "note": "Invented simple accounting illustration. No actual issuer or filing."
+  },
+  "F-RIGHTS": {
+    "fictional": true,
+    "instrument": "FICTIONAL:ASTER-COMMON",
+    "claim": "Residual common equity after creditors and senior claims. Board discretion over distributions. One illustrative diluted-share class.",
+    "rights_verified_in_reality": false
+  },
+  "F-PRICE": {
+    "fictional": true,
+    "instrument": "FICTIONAL:ASTER-COMMON",
+    "price": "20",
+    "currency": "FICUSD",
+    "observed_at": "2026-12-08T09:00:00Z",
+    "executable": false
+  },
+  "F-GUIDANCE": {
+    "fictional": true,
+    "claim": "Management expects normalized cashflow growth; analyst challenges lack of a demand downturn in base sensitivity.",
+    "confidence": "low"
+  }
+}

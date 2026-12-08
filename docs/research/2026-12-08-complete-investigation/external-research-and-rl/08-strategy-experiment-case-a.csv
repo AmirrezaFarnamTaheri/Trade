@@ -1,0 +1,7 @@
+prior_p,prior_value,perfect_posterior_value,r_information_bits,z_information_bits,r_gross_evsi,r_net_evsi,z_net_evsi,entropy_selected,evsi_selected,entropy_terminal_net_value,evsi_terminal_net_value
+0.05,0.0,0.2,0.28639695711595625,4.0,0.2,0.0,-0.2,Z,stop,-0.2,0.0
+0.2,0.0,0.8,0.7219280948873623,4.0,0.8,0.6,-0.2,Z,R,-0.2,0.6
+0.4,0.0,1.6,0.9709505944546686,4.0,1.6,1.4,-0.2,Z,R,-0.2,1.4
+0.6,1.2,2.4,0.9709505944546686,4.0,1.2,1.0,-0.2,Z,R,1.0,2.2
+0.8,2.6,3.2,0.7219280948873623,4.0,0.6,0.4,-0.2,Z,R,2.4,3.0
+0.95,3.65,3.8,0.28639695711595625,4.0,0.15,-0.05,-0.2,Z,stop,3.45,3.65

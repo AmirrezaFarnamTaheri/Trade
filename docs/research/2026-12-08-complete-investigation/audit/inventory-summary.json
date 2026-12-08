@@ -1,0 +1,71 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "tracked_files": 1651,
+  "tracked_bytes": 53806672,
+  "physical_text_lines": 689327,
+  "purposes": {
+    "configuration_or_other": 32,
+    "ci_or_repository_configuration": 5,
+    "documentation": 60,
+    "historical_or_design_evidence": 423,
+    "cross_language_contract": 19,
+    "research_evidence": 130,
+    "rust_source": 63,
+    "test_or_fixture": 423,
+    "tooling_or_operational_script": 98,
+    "active_python_or_ui": 398
+  },
+  "mechanical_checks": {
+    "": 635,
+    "parse_pass": 1016
+  },
+  "by_top_level": {
+    "(root)": {
+      "files": 10,
+      "bytes": 40341,
+      "lines": 1155
+    },
+    ".github": {
+      "files": 5,
+      "bytes": 21911,
+      "lines": 481
+    },
+    "External Reviewers": {
+      "files": 4,
+      "bytes": 772391,
+      "lines": 4268
+    },
+    "contracts": {
+      "files": 19,
+      "bytes": 37033,
+      "lines": 493
+    },
+    "docs": {
+      "files": 432,
+      "bytes": 40781261,
+      "lines": 474099
+    },
+    "evidence": {
+      "files": 151,
+      "bytes": 3576856,
+      "lines": 43471
+    },
+    "executor": {
+      "files": 127,
+      "bytes": 1027941,
+      "lines": 28608
+    },
+    "gym-core": {
+      "files": 875,
+      "bytes": 7393924,
+      "lines": 134073
+    },
+    "scripts": {
+      "files": 28,
+      "bytes": 155014,
+      "lines": 2679
+    }
+  },
+  "parse_errors": [],
+  "limitations": "Physical lines include generated evidence; successful parsing is not semantic review. Coverage ledgers must be merged separately. No inferred dead code or unsupported manual coverage."
+}

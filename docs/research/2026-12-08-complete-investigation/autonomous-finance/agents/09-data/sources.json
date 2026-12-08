@@ -1,0 +1,327 @@
+[
+  {
+    "id": "DATA-S01",
+    "title": "ALFRED real-time periods",
+    "url": "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+    "source_type": "Official data documentation",
+    "supported_claim": "Real-time periods permit historical-as-known queries; defaults use today. Retrieval date is not original availability.",
+    "retrieval_ref": "turn354175133search0",
+    "retrieved_utc": "2026-12-08T17:54:14.335806+00:00"
+  },
+  {
+    "id": "DATA-S02",
+    "title": "SEC EDGAR APIs",
+    "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "source_type": "Official regulator technical documentation",
+    "supported_claim": "Company concepts separate measurement units. Frames select last-filed facts close to a requested calendar period; API aggregation omits custom and non-entity-wide contexts.",
+    "retrieval_ref": "turn354175133search5",
+    "retrieved_utc": "2026-12-08T17:54:14.335814+00:00"
+  },
+  {
+    "id": "DATA-S03",
+    "title": "Qlib releases",
+    "url": "https://github.com/microsoft/qlib/releases",
+    "source_type": "Official repository release record",
+    "supported_claim": "v0.9.8 displayed as newest official release at retrieval; pin actual artifact and distinguish source/docs versions.",
+    "retrieval_ref": "turn354175133search6",
+    "retrieved_utc": "2026-12-08T17:54:14.335816+00:00"
+  },
+  {
+    "id": "DATA-S04",
+    "title": "Qlib PIT documentation",
+    "url": "https://qlib.readthedocs.io/en/latest/advanced/PIT.html",
+    "source_type": "Official documentation",
+    "supported_claim": "Publication-date and report-period linked version storage; documented quarterly/annual scope and optimization limitation. Latest docs report 0.9.8.dev11.",
+    "retrieval_ref": "turn657669640view2",
+    "retrieved_utc": "2026-12-08T17:54:14.335817+00:00"
+  },
+  {
+    "id": "DATA-S05",
+    "title": "Qlib license",
+    "url": "https://github.com/microsoft/qlib/blob/main/LICENSE",
+    "source_type": "Official repository license",
+    "supported_claim": "MIT license; release-specific source pin still required.",
+    "retrieval_ref": "turn354175133search7",
+    "retrieved_utc": "2026-12-08T17:54:14.335818+00:00"
+  },
+  {
+    "id": "DATA-S06",
+    "title": "Qlib repository overview",
+    "url": "https://github.com/microsoft/qlib",
+    "source_type": "Official repository",
+    "supported_claim": "Modular quantitative research platform with supervised, dynamics and RL research workflows. Unreleased source artifact-loading migrations distinguished from tags.",
+    "retrieval_ref": "turn657669640view1",
+    "retrieved_utc": "2026-12-08T17:54:14.335819+00:00"
+  },
+  {
+    "id": "DATA-S07",
+    "title": "OpenBB V5 release",
+    "url": "https://github.com/openbq-org/OpenBB/releases",
+    "source_type": "Official repository release record",
+    "supported_claim": "openbb-v5.0.0, September 30 2026; software licensing transition to Apache-2.0 and breaking packaging/provider changes.",
+    "retrieval_ref": "turn573342801search0",
+    "retrieved_utc": "2026-12-08T17:54:14.335822+00:00"
+  },
+  {
+    "id": "DATA-S08",
+    "title": "OpenBB V5 licensing FAQ",
+    "url": "https://github.com/OpenBB-finance/openbb-docs/blob/main/content-odp/python/faqs/license.mdx",
+    "source_type": "Official documentation",
+    "supported_claim": "V5 Apache-2.0; older V4 releases retain AGPL-3.0-only. Provider returned data has separate terms.",
+    "retrieval_ref": "turn354175133search8",
+    "retrieved_utc": "2026-12-08T17:54:14.335823+00:00"
+  },
+  {
+    "id": "DATA-S09",
+    "title": "OpenBB V5 provider architecture",
+    "url": "https://docs.openbb.co/odp/python/extensions/providers",
+    "source_type": "Official documentation",
+    "supported_claim": "Provider-owned namespaces/connectors; OpenBB does not host data; coverage/rates/terms depend on source.",
+    "retrieval_ref": "turn354175133search9",
+    "retrieved_utc": "2026-12-08T17:54:14.335824+00:00"
+  },
+  {
+    "id": "DATA-S10",
+    "title": "OR-Tools releases",
+    "url": "https://github.com/google/or-tools/releases",
+    "source_type": "Official repository release record",
+    "supported_claim": "v9.15 release, build 9.15.6755, January 12 2026; use pinned build.",
+    "retrieval_ref": "turn573342801search4",
+    "retrieved_utc": "2026-12-08T17:54:14.335825+00:00"
+  },
+  {
+    "id": "DATA-S11",
+    "title": "OR-Tools CP-SAT solver",
+    "url": "https://developers.google.com/optimization/cp/cp_solver/",
+    "source_type": "Official documentation",
+    "supported_claim": "Constraints use integer representation; status differentiates optimal, feasible, infeasible, invalid and unknown.",
+    "retrieval_ref": "turn573342801search5",
+    "retrieved_utc": "2026-12-08T17:54:14.335826+00:00"
+  },
+  {
+    "id": "DATA-S12",
+    "title": "OR-Tools overview",
+    "url": "https://developers.google.com/optimization",
+    "source_type": "Official documentation",
+    "supported_claim": "Combinatorial optimization, routing, flows, integer/linear/constraint programming; choose appropriate solver backend.",
+    "retrieval_ref": "turn573342801search8",
+    "retrieved_utc": "2026-12-08T17:54:14.335827+00:00"
+  },
+  {
+    "id": "DATA-S13",
+    "title": "Generalization in Adaptive Data Analysis and Holdout Reuse",
+    "url": "https://arxiv.org/abs/1506.02629",
+    "source_type": "Original research; NeurIPS 2015",
+    "supported_claim": "Adaptive reuse may overfit holdouts. Thresholdout reduces released information with calibrated mechanisms; iid assumptions cannot be automatically transferred to financial time series. Raw relevant pages inspected with alphaXiv.",
+    "retrieval_ref": "turn258085105search5",
+    "retrieved_utc": "2026-12-08T17:54:14.335828+00:00"
+  },
+  {
+    "id": "DATA-S14",
+    "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+    "url": "https://arxiv.org/abs/2404.16130",
+    "source_type": "Original research preprint",
+    "supported_claim": "Evidence concerns global question summarization and answer comprehensiveness/diversity, not truth of extracted financial entities or market alpha.",
+    "retrieval_ref": "turn258085105academia6",
+    "retrieved_utc": "2026-12-08T17:54:14.335828+00:00"
+  },
+  {
+    "id": "DATA-S15",
+    "title": "Smart Predict then Optimize",
+    "url": "https://arxiv.org/abs/1710.08005",
+    "source_type": "Original research",
+    "supported_claim": "Decision-focused loss connects predictions to objective/constraints; illustrative portfolio experiments do not establish this project's alpha.",
+    "retrieval_ref": "turn258085105search2",
+    "retrieved_utc": "2026-12-08T17:54:14.335829+00:00"
+  },
+  {
+    "id": "DATA-S16",
+    "title": "W3C PROV-O",
+    "url": "https://www.w3.org/TR/prov-o/",
+    "source_type": "W3C Recommendation",
+    "supported_claim": "Entity, activity, agent, use and derivation vocabulary supplies interoperable lineage; truth/rights/authorization require additional policy.",
+    "retrieval_ref": "turn499519226search0",
+    "retrieved_utc": "2026-12-08T17:54:14.335830+00:00"
+  },
+  {
+    "id": "DATA-S17",
+    "title": "OpenFIGI API documentation",
+    "url": "https://www.openfigi.com/api/documentation",
+    "source_type": "Official API documentation",
+    "supported_claim": "Identifier mapping supports venue/currency/security type filters; includeUnlistedEquities required to include unlisted/delisted equities. Current lookup is not historical mapping proof.",
+    "retrieval_ref": "turn499519226search1",
+    "retrieved_utc": "2026-12-08T17:54:14.335831+00:00"
+  },
+  {
+    "id": "DATA-S18",
+    "title": "GLEIF Level 2 data",
+    "url": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom",
+    "source_type": "Official identifier documentation",
+    "supported_claim": "Direct/ultimate accounting consolidation parent relationships with reporting exceptions; historical/current records. Missing parent does not establish absence of exposure.",
+    "retrieval_ref": "turn499519226search2",
+    "retrieved_utc": "2026-12-08T17:54:14.335831+00:00"
+  },
+  {
+    "id": "DATA-S19",
+    "title": "Qlib PIT collector README at v0.9.8",
+    "url": "https://github.com/microsoft/qlib/blob/v0.9.8/scripts/data_collector/pit/README.md",
+    "source_type": "Official versioned source; retrieved via Context7",
+    "supported_claim": "Normalizer may use report publication dates or 45/90 calendar-day offsets when missing. Such estimates must be labeled inferred availability, not verified historical timestamps.",
+    "retrieval_ref": "context7:q1",
+    "retrieved_utc": "2026-12-08T17:54:14.335832+00:00"
+  },
+  {
+    "id": "DATA-S20",
+    "title": "Indirect Prompt Injection",
+    "url": "https://arxiv.org/abs/2302.12173",
+    "source_type": "Original research",
+    "supported_claim": "Untrusted retrieved text can redirect LLM-integrated application behavior; source evidence cannot grant command authority.",
+    "retrieval_ref": "turn484656238academia6",
+    "retrieved_utc": "2026-12-08T17:55:44.454043+00:00"
+  },
+  {
+    "id": "DATA-S21",
+    "title": "A Tutorial on Bayesian Optimization",
+    "url": "https://arxiv.org/abs/1807.02811",
+    "source_type": "Original academic tutorial",
+    "supported_claim": "Costly evaluation allocation using uncertainty and acquisition functions; modeling assumptions and dimension limits require scrutiny.",
+    "retrieval_ref": "turn484656238academia7",
+    "retrieved_utc": "2026-12-08T17:55:44.454054+00:00"
+  },
+  {
+    "id": "DATA-S22",
+    "title": "XBRL 2.1 specification",
+    "url": "https://www.xbrl.org/Specification/XBRL-2.1/REC-2003-12-31/XBRL-2.1-REC-2003-12-31%2Bcorrected-errata-2013-02-20.html",
+    "source_type": "Official standard",
+    "supported_claim": "Financial fact contexts identify entity, period and scenario; units distinguish currency quantities and ratios.",
+    "retrieval_ref": "turn484656238search3",
+    "retrieved_utc": "2026-12-08T17:55:44.454056+00:00"
+  },
+  {
+    "id": "DATA-S23",
+    "title": "OR-Tools repository and license",
+    "url": "https://github.com/google/or-tools",
+    "source_type": "Official repository",
+    "supported_claim": "Apache-2.0 software license; solver/backend dependency licensing remains version-specific.",
+    "retrieval_ref": "turn484656238search5",
+    "retrieved_utc": "2026-12-08T17:55:44.454057+00:00"
+  },
+  {
+    "id": "DATA-S24",
+    "title": "Summoning the Oracle to Slay It",
+    "url": "https://aclanthology.org/2026.emnlp-main.510/",
+    "source_type": "Original EMNLP 2026 paper",
+    "supported_claim": "Parametric look-ahead risk and an empirically studied attenuation method. Not proof of complete decontamination.",
+    "retrieval_ref": "turn771826734search1",
+    "retrieved_utc": "2026-12-08T17:55:44.454058+00:00"
+  },
+  {
+    "id": "DATA-S25",
+    "title": "Does Training on Future Data Pay?",
+    "url": "https://arxiv.org/abs/2609.20554",
+    "source_type": "Original research preprint, abstract inspected",
+    "supported_claim": "Future-trained model exposure violated the information boundary but did not uniformly inflate measured performance in these time-series model comparisons. Do not equate any leakage mechanically with higher returns.",
+    "retrieval_ref": "turn771826734academia9",
+    "retrieved_utc": "2026-12-08T17:55:44.454059+00:00"
+  },
+  {
+    "id": "DATA-S26",
+    "title": "TradingGYM ResearchProtocol implementation",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_protocol.py",
+    "source_type": "Local primary project source",
+    "supported_claim": "Immutable observations, source labels, actual receipt clocks, revision ordering and consume-before-read paper evaluation. No source authenticity, rights or independent final evidence claim.",
+    "sha256": "43c386b0a3b3a7f00c67b041de9ebfd0f7512472f4e51eff5078127da8708744",
+    "retrieved_utc": "2026-12-08T18:01:36.795335+00:00"
+  },
+  {
+    "id": "DATA-S27",
+    "title": "TradingGYM candle reader",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/candle_reader.py",
+    "source_type": "Local primary project source",
+    "supported_claim": "Instrument-keyed reads separate closed-bar as_of from knowledge_as_of vintage selection; current canonical symbol resolution is not general historical entity mapping.",
+    "sha256": "01a4b97f6e993eff585b47af0a354f44546b092b0873106823de85e31456ab15",
+    "retrieved_utc": "2026-12-08T18:01:36.795376+00:00"
+  },
+  {
+    "id": "DATA-S28",
+    "title": "TradingGYM trial ledger",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/trial_ledger.py",
+    "source_type": "Local primary project source",
+    "supported_claim": "Append-only trial attempts and family/multiplicity hooks; research question uses declared symbol/window/hypothesis.",
+    "sha256": "a5dd3d01e275a7ea2d19e73f8e4e2d6ef24dd3e8b77133cfde6fe6361ac8a363",
+    "retrieved_utc": "2026-12-08T18:01:36.795397+00:00"
+  },
+  {
+    "id": "DATA-S29",
+    "title": "TradingGYM numeric grounding and explicit conversions",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_actions.py",
+    "source_type": "Local primary project source",
+    "supported_claim": "Native artifact numeric claims, timestamp-aligned derived arithmetic and explicit unit epochs/conversion factors; no claim of prose or economic semantics validation.",
+    "sha256": "a3b4f4820f77d95dc4ca931da59e7044f9b5c6a3c97fb43dac8ca1dbbb9f0dc5",
+    "retrieved_utc": "2026-12-08T18:01:36.795437+00:00"
+  },
+  {
+    "id": "DATA-S30",
+    "title": "TradingGYM custody protocol",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/docs/independent-custody-protocol.md",
+    "source_type": "Local primary project specification",
+    "supported_claim": "Same-account local ledger is accident prevention; genuinely independent evaluation requires separately controlled access; existing two-trial program remains untouched.",
+    "sha256": "1b69c7d4df2a14b90722d4b1e5951d3ef9a619b7bed2947c22cee3c02ca50845",
+    "retrieved_utc": "2026-12-08T18:01:36.795574+00:00"
+  },
+  {
+    "id": "DATA-S31",
+    "title": "Accepted unmerged repair verification receipt",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+    "source_type": "Local prior verification receipt; not rerun here",
+    "supported_claim": "Correct accepted receipt is pinned to 3ffad5a; local gates recorded passing, native Windows/browser/remote CI open, funded_authority=false.",
+    "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+    "retrieved_utc": "2026-12-08T18:01:36.795594+00:00"
+  },
+  {
+    "id": "DATA-S32",
+    "title": "Independent validator investment prototype challenge",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+    "source_type": "Local independent peer experiment evidence",
+    "supported_claim": "Prototype05 late-old and conflict cases and weak proposed schema checks. Do not attribute prototype behavior to main. Also distinguishes original and repaired venue unit conversion.",
+    "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866",
+    "retrieved_utc": "2026-12-08T18:01:36.795624+00:00"
+  },
+  {
+    "id": "DATA-S33",
+    "title": "TradingGYM bounded research queue",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_jobs.py",
+    "source_type": "Local primary project source",
+    "supported_claim": "Allowlisted local worker queue with capacity/idempotency/state bounds; no expected decision-value prioritizer observed in inspected module.",
+    "sha256": "f60480065b26bf40bc60dc740c27a47997eabc4a622fd4c8dfbce64d077dc21e",
+    "retrieved_utc": "2026-12-08T18:01:36.795641+00:00"
+  },
+  {
+    "id": "DATA-S34",
+    "title": "TradingGYM numeric research grounding",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_grounding.py",
+    "source_type": "Local primary project source",
+    "supported_claim": "Allowlisted native numeric claims, units/input match, zero denominator refusal; explicitly semantic_grounding_verified=false.",
+    "sha256": "c394aad71dd0e614d57acad0eb66c00a970e7854b6ec7a7070a5199ae9849349",
+    "retrieved_utc": "2026-12-08T18:01:36.795685+00:00"
+  },
+  {
+    "id": "DATA-S35",
+    "title": "DATA-X1 registered synthetic experiment",
+    "url": null,
+    "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/summary.json",
+    "source_type": "Local preregistered synthetic experiment",
+    "supported_claim": "Exact finite model and fixture results only. Protocol/config/code/oracles/raw outputs archived nearby; no market validation.",
+    "sha256": "e9acbd0d3292deb706da7b6cb061e0e02f719c12be28e0c100708d607c50f8d0",
+    "retrieved_utc": "2026-12-08T18:01:36.795797+00:00"
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "date": "2026-12-08",
+  "source_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repository_head": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repository_working_tree_clean": true,
+  "reviewers": {
+    "general": 6,
+    "dedicated_rl": 2
+  },
+  "source_records": 232,
+  "distinct_nonempty_urls": 224,
+  "recommendations": 78,
+  "assessment_fields_each": 17,
+  "score_axes_each": 16,
+  "coverage": {
+    "general": 13,
+    "rl": 16,
+    "questions": 27,
+    "missing": 0
+  },
+  "proposed_experiments": 19,
+  "frozen_baselines": {
+    "02-rl-independent-baseline.md": {
+      "expected": "48af42b6d8d42c46f40f2afa24bf5e875191c32b32eaea6c32cbea20877ad8e5",
+      "actual": "48af42b6d8d42c46f40f2afa24bf5e875191c32b32eaea6c32cbea20877ad8e5",
+      "match": true
+    },
+    "03-quant-independent-baseline.md": {
+      "expected": "7f48a09683ce1e37c8448274c525ec784d52ae978da9c0ce938a00d379a058ce",
+      "actual": "7f48a09683ce1e37c8448274c525ec784d52ae978da9c0ce938a00d379a058ce",
+      "match": true
+    },
+    "04-engineering-independent-baseline.md": {
+      "expected": "d026d5827781b43a10e59cf79f4083e45c2b741023623b299bc8fb5025a6398f",
+      "actual": "d026d5827781b43a10e59cf79f4083e45c2b741023623b299bc8fb5025a6398f",
+      "match": true
+    },
+    "05-microstructure-independent-baseline.md": {
+      "expected": "f4551f9473bb6e6282b474e4e2d72f050c1ba9e0c7e515423eee42ac055dadce",
+      "actual": "f4551f9473bb6e6282b474e4e2d72f050c1ba9e0c7e515423eee42ac055dadce",
+      "match": true
+    },
+    "06-ml-independent-baseline.md": {
+      "expected": "18d499438dcfc4644f90f795b2f17b5dbd1818b7613d26189fb1d31efbf3f6eb",
+      "actual": "18d499438dcfc4644f90f795b2f17b5dbd1818b7613d26189fb1d31efbf3f6eb",
+      "match": true
+    },
+    "07-safety-independent-baseline.md": {
+      "expected": "662a9b119c4c503e1eed446968f1e1a4e6174910f11e9b243f575effd979ed09",
+      "actual": "662a9b119c4c503e1eed446968f1e1a4e6174910f11e9b243f575effd979ed09",
+      "match": true
+    },
+    "08-strategy-independent-baseline.md": {
+      "expected": "7d9e559e73d3f95905cf92074c34eb8657fbd551774b2de00714e8a2e610e5d1",
+      "actual": "7d9e559e73d3f95905cf92074c34eb8657fbd551774b2de00714e8a2e610e5d1",
+      "match": true
+    },
+    "09-rl-independent-baseline.md": {
+      "expected": "e1ea401ba8f74c778671531783aee89551ee13235ad9ebb05700e77ba3d66a55",
+      "actual": "e1ea401ba8f74c778671531783aee89551ee13235ad9ebb05700e77ba3d66a55",
+      "match": true
+    }
+  },
+  "rl2_raw_files": 162,
+  "payload_json_files_parsed": 62,
+  "payload_jsonl_records_parsed": 2040,
+  "reader_pdf": {
+    "file": "TradingGYM-Research-and-RL-Report.pdf",
+    "pages": 41,
+    "extracted_characters": 114146,
+    "required_text_present": true,
+    "text_outside_page_bounds": [],
+    "visual_check": "Cover, architecture, result figure, RL table, final answers and source navigation inspected in rendered pages; see 21-pdf-review.md."
+  },
+  "local_narrative_links_checked": 8,
+  "missing_local_narrative_links": [],
+  "limitations": "Release integrity and within-scope review checks; not full-system testing, market validation, customer research, legal certification or deployed readiness."
+}

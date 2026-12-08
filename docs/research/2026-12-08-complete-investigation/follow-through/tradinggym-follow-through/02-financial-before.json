@@ -1,0 +1,183 @@
+{
+  "scope": "Offline constructed regression fixtures, not market validation",
+  "repo": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+  "nav": {
+    "actual": "80.0",
+    "dimensional_expected": "125"
+  },
+  "allocation": {
+    "weights": {
+      "engine-0": "16666667/100000000",
+      "engine-1": "16666667/100000000",
+      "engine-2": "16666667/100000000",
+      "engine-3": "16666667/100000000",
+      "engine-4": "16666667/100000000",
+      "engine-5": "16666667/100000000"
+    },
+    "cash": "-1/50000000",
+    "weight_sum": "50000001/50000000"
+  },
+  "treasury": {
+    "transfer_debits": 420,
+    "source_budget": 300,
+    "transfers": [
+      {
+        "transfer_id": "treasury-usdt-source-to-dest-a-1796688000",
+        "from_scope": {
+          "environment": "paper",
+          "venue_id": "source",
+          "account_id": "account"
+        },
+        "to_scope": {
+          "environment": "paper",
+          "venue_id": "dest-a",
+          "account_id": "account"
+        },
+        "scale": {
+          "asset": "USDT",
+          "atomic_exponent": 0
+        },
+        "amount_quanta": 200,
+        "fee_quanta": 10,
+        "expected_settlement_seconds": 1800,
+        "blocked_reason": null
+      },
+      {
+        "transfer_id": "treasury-usdt-source-to-dest-b-1796688000",
+        "from_scope": {
+          "environment": "paper",
+          "venue_id": "source",
+          "account_id": "account"
+        },
+        "to_scope": {
+          "environment": "paper",
+          "venue_id": "dest-b",
+          "account_id": "account"
+        },
+        "scale": {
+          "asset": "USDT",
+          "atomic_exponent": 0
+        },
+        "amount_quanta": 200,
+        "fee_quanta": 10,
+        "expected_settlement_seconds": 1800,
+        "blocked_reason": null
+      }
+    ],
+    "missing_mark_utilization": {
+      "TETHER": "0"
+    },
+    "zero_nav_utilization": {
+      "TETHER": "0"
+    }
+  },
+  "carry": {
+    "symbol": "USDTTMN",
+    "status": "LIQUIDATED",
+    "initial_collateral_tmn": "1000",
+    "final_levered_equity_tmn": "0",
+    "final_unlevered_1x_equity_tmn": "100",
+    "excess_over_1x_tmn": "-100",
+    "total_extend_fees_tmn": "0",
+    "total_roll_fees_tmn": "0",
+    "roll_count": 0,
+    "warning_events": 1,
+    "liquidation_price_tmn": "58.82352941176470588235294118",
+    "liquidation_fill_price_tmn": "10"
+  },
+  "multiperiod": {
+    "zero_cost": {
+      "horizon": 3,
+      "steps": [
+        {
+          "step_idx": 0,
+          "weights": [
+            0.041666666666666664
+          ],
+          "expected_return": 4.166666666666667e-06,
+          "variance_penalty": 6.944444444444445e-07,
+          "transaction_cost": 0.0,
+          "net_utility": 3.4722222222222224e-06
+        },
+        {
+          "step_idx": 1,
+          "weights": [
+            0.08333333333333334
+          ],
+          "expected_return": 8.333333333333335e-06,
+          "variance_penalty": 2.7777777777777783e-06,
+          "transaction_cost": 0.0,
+          "net_utility": 5.5555555555555575e-06
+        },
+        {
+          "step_idx": 2,
+          "weights": [
+            0.125
+          ],
+          "expected_return": 1.25e-05,
+          "variance_penalty": 6.25e-06,
+          "transaction_cost": 0.0,
+          "net_utility": 6.25e-06
+        }
+      ],
+      "total_utility": 1.527777777777778e-05,
+      "first_step_weights": [
+        0.041666666666666664
+      ]
+    },
+    "cost_16bps": {
+      "horizon": 3,
+      "steps": [
+        {
+          "step_idx": 0,
+          "weights": [
+            0.041666666666666664
+          ],
+          "expected_return": 4.166666666666667e-06,
+          "variance_penalty": 6.944444444444445e-07,
+          "transaction_cost": 6.666666666666667e-05,
+          "net_utility": -6.319444444444444e-05
+        },
+        {
+          "step_idx": 1,
+          "weights": [
+            0.08333333333333334
+          ],
+          "expected_return": 8.333333333333335e-06,
+          "variance_penalty": 2.7777777777777783e-06,
+          "transaction_cost": 6.666666666666668e-05,
+          "net_utility": -6.111111111111112e-05
+        },
+        {
+          "step_idx": 2,
+          "weights": [
+            0.125
+          ],
+          "expected_return": 1.25e-05,
+          "variance_penalty": 6.25e-06,
+          "transaction_cost": 6.666666666666666e-05,
+          "net_utility": -6.0416666666666653e-05
+        }
+      ],
+      "total_utility": -0.00018472222222222222,
+      "first_step_weights": [
+        0.041666666666666664
+      ]
+    }
+  },
+  "covariance": {
+    "relative_frobenius_change": 0.15894695038571752,
+    "reported_trace_norm": 0.0,
+    "actual_difference_trace_norm": 0.010312568728554235,
+    "raw_min_eigenvalue": 0.00022817852446707675
+  },
+  "code_sha256": {
+    "gym-core/src/gym/domain/venue_contracts.py": "ebede61ecdfbc56caabf3c3078d47f43ba375c7d316da45d68fc53a3de26553b",
+    "gym-core/src/gym/domain/tmn_carry.py": "264810210db3daec8a450781092abc9bb9e7e85d27d46615648ab23b6abf4aef",
+    "gym-core/src/gym/domain/async_covariance.py": "dff1ced0d50c91d3cff83f2d2238a0b28cf6db109b62087f9351c864b42f401b",
+    "gym-core/src/gym/domain/meta_combiner.py": "6fe5c74854f7ff179c39f81aa59184fd05708e47bc31d083ef82a20aff6ce449",
+    "gym-core/src/gym/domain/portfolio/meta_allocator.py": "7f98bfcd02a8ec7475bbdb98dcf2604c1f44fe382fd81c86cb34173982077c2c",
+    "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py": "a761feff74c4d839a4b208450b4d81432cf293fe9e6e98e41e4edd30542344de",
+    "gym-core/src/gym/services/treasury/treasury_service.py": "29d990eaace1fe6c53d885c0968c5e8308dd524a4726ab2c874549870409b6b8"
+  }
+}

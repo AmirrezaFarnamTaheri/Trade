@@ -1,0 +1,12 @@
+{
+  "schema": "independent-baseline-freeze/1",
+  "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/independent-baseline.md",
+  "sha256": "b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f",
+  "frozen_utc": "2026-12-08T17:37:42.889372+00:00",
+  "project_inspection": "UNINSPECTED",
+  "prior_reports_inspected": false,
+  "other_specialists_inspected": false,
+  "root_conclusions_inspected": false,
+  "immutable": true,
+  "amendments": "separate files only"
+}

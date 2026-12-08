@@ -1,0 +1,232 @@
+{
+  "status": "proposed; none of these user/product studies executed",
+  "threshold_note": "Numeric acceptance floors are proposed preregistration design targets, not observed effects or universal safety/economic requirements. Real task/loss and smallest worthwhile effect must be fixed before collecting evaluation outcomes; never retrospectively relax them.",
+  "hypotheses": [
+    {
+      "id": "H-STR1",
+      "title": "A narrow decision packet improves a repeated task",
+      "hypothesis": "An extension of the existing portable report improves correct interpretation or completion time for the owner's recurring research decision.",
+      "baseline": "Current report/workflow; also a plain checklist if it is the user's real alternative.",
+      "method": "Counterbalanced matched tasks; independent answer key; separate pilot tasks from untouched evaluation; owner N-of-1 establishes only owner usefulness.",
+      "data": "At least 12 matched synthetic/redacted task pairs spanning units, provenance, unsupported size, stale data and authority; intended users recruited only with authorization/consent.",
+      "metrics": [
+        "critical misclassification rate",
+        "all-task accuracy",
+        "median completion time",
+        "confidence on wrong answers",
+        "maintenance hours"
+      ],
+      "acceptance": "Proposed pilot target: no observed critical misconception and either at least 20% lower median time at noninferior correctness or at least 20 percentage-point accuracy improvement without more than 10% extra median time. Not a safety certification or population estimate.",
+      "failure": "Improvement disappears on untouched tasks, errors shift to important cases, or only subjective liking improves.",
+      "stop": "Maximum 32 build/protocol hours before first owner test; stop generalization if a second genuine use does not occur during the predeclared task window.",
+      "novelty": "Known task-based evaluation adapted to existing local artifact.",
+      "sources": [
+        "STR02",
+        "STR03",
+        "STR90"
+      ],
+      "recommendation": "STR-P01"
+    },
+    {
+      "id": "H-STR2",
+      "title": "A local conformance corpus solves an external maintainer problem",
+      "hypothesis": "A finite trace pack helps a target maintainer diagnose financial-semantic disagreement faster than their existing tests/docs.",
+      "baseline": "Current engine/connector tests and documentation; G2 trace comparison where relevant.",
+      "method": "Predeclare ten synthetic cases and independent expected outcomes; compare native and one pinned engine; then test diagnosis by a user unfamiliar with corpus implementation.",
+      "data": "Ten rights-cleared traces covering denomination, fee asset, late revision, partial fill, cancel/fill ordering and terminal obligations; one independently identified real integration issue if available.",
+      "metrics": [
+        "mandatory-semantic agreement",
+        "known-fault detection and false positives",
+        "time to correct cause",
+        "maintainer assistance minutes",
+        "repeat use"
+      ],
+      "acceptance": "All mandatory outcomes either agree or reject with an explained incompatibility; no silently wrong financial state. At least one external user correctly resolves a real discrepancy and requests a second case before product expansion. This demonstrates use, not a market.",
+      "failure": "Only seeded toy faults are found, a maintainer cannot interpret without author help, or existing tool performs equally with less burden.",
+      "stop": "Cap first corpus/comparator at 100 hours; no additional venue until first task is useful; stop if required rights or semantic model cannot be established.",
+      "novelty": "Known conformance methods; potentially underserved local coverage remains a hypothesis.",
+      "sources": [
+        "STR04",
+        "STR05",
+        "STR90"
+      ],
+      "recommendation": "STR-P02"
+    },
+    {
+      "id": "H-STR3",
+      "title": "Decision-based data selection beats extra-feed accumulation",
+      "hypothesis": "A small data bundle selected by a stated decision, cost and expiry reduces held-out decision loss more than selecting the most informational or fashionable single feed.",
+      "baseline": "No new data, cheapest validity repair, fixed/expert ranking and individually selected feeds.",
+      "method": "Register candidate streams/bundles and acquisition model before selection; replay identical decisions with deleted/added evidence; hold evaluation decisions aside; assess prior/range sensitivity.",
+      "data": "Representative existing decisions and provenance; measured acquisition/maintenance time; rights-cleared feeds; do not infer missing history.",
+      "metrics": [
+        "incremental decision loss",
+        "abstention/coverage",
+        "maintenance and compute cost",
+        "decisions whose choice changes",
+        "ranking sensitivity"
+      ],
+      "acceptance": "The chosen bundle has positive net benefit under predeclared loss/cost assumptions and remains preferable across the justified sensitivity range; otherwise retain simpler/no-data choice. Financial units may be replaced by task-time/error vector without forced monetization.",
+      "failure": "Only prediction scores improve, selection/evaluation information is reused, or unsupported priors determine the ranking.",
+      "stop": "No purchase until useful decision horizon and allowed use are established; cap initial worksheet/audit at 24 hours; one candidate bundle per research option.",
+      "novelty": "Established VOI plus complementary/expiring inputs; no novel theorem.",
+      "sources": [
+        "STR08",
+        "STR09",
+        "STR91"
+      ],
+      "recommendation": "STR-P03"
+    },
+    {
+      "id": "H-STR4",
+      "title": "Explicit branch options improve use of owner time",
+      "hypothesis": "Budgeted branches with expiry and alternatives produce more completed consequential decisions per owner-hour than continuing all promising directions.",
+      "baseline": "Existing two-active-trial governance and manual research choices; worker FIFO unchanged.",
+      "method": "One fixed option window with all branch estimates logged before outcomes; independent review of continue/stop decisions; do not use trial count as utility.",
+      "data": "Actual owner time, job wait/runtime, failures, maintenance and research-decision records; no invented opportunity wage.",
+      "metrics": [
+        "completed consequential decisions per hour",
+        "forecast-to-actual effort ratio",
+        "abandoned work preserved",
+        "maintenance share",
+        "violations of precommitted stopping rules"
+      ],
+      "acceptance": "At least one documented reallocation/termination follows decisive evidence, total actual effort stays within cap, and planned essential monitoring is not degraded; require a later matched period before claiming productivity effect.",
+      "failure": "Only metadata volume increases or caps induce renaming/splitting trials; no scarce resource was binding.",
+      "stop": "Stop allocator engineering if queues rarely contend or manual review consumes less effort than automation; retain existing safeguards.",
+      "novelty": "Known research-portfolio practice; existing local governance refinement.",
+      "sources": [
+        "STR01",
+        "STR90",
+        "STR91"
+      ],
+      "recommendation": "STR-P04"
+    },
+    {
+      "id": "H-STR5",
+      "title": "Failure regions are more useful than one nominal winner",
+      "hypothesis": "For one financial/research decision, explicit model failure regions improve held-out decision loss or comprehension over a simple nominal ranking.",
+      "baseline": "Nominal winner, conservative fixed bounds and current report.",
+      "method": "Freeze baseline/actions/constraints, justified scenario ranges and evaluation cases; compare robust/satisficing decisions with simple sensitivity; report all tested regions.",
+      "data": "One rights-cleared trace/problem, cost and availability bounds, untouched evaluation scenarios justified separately.",
+      "metrics": [
+        "regret or declared decision loss",
+        "feasible coverage",
+        "worst acceptable loss",
+        "time to understand",
+        "compute/review cost"
+      ],
+      "acceptance": "At equal hard constraints, the new process clears a predeclared task-specific loss reduction after total cost and does not rely on unsupported scenario probabilities; improvement must survive sensitivity to scenario construction.",
+      "failure": "More scenarios change no decisions, worst-case rules always abstain without useful trade-off, or users misinterpret scenario fraction as probability.",
+      "stop": "Cap narrow pilot 160 hours; no broader laboratory if simple bounds match it; no model family added solely to fill a comparison matrix.",
+      "novelty": "Established robust decision methods; local evidence-aware interaction is a proposed adaptation.",
+      "sources": [
+        "STR06",
+        "STR07",
+        "STR90"
+      ],
+      "recommendation": "STR-P05"
+    },
+    {
+      "id": "H-STR6",
+      "title": "Selective prompts reduce critical misinterpretation without blanket friction",
+      "hypothesis": "A targeted independent-judgment/comparator prompt helps users reject an unsupported recommendation more than adding explanatory prose everywhere.",
+      "baseline": "Current interface, concise explanation-only variant and no-model-advice checklist.",
+      "method": "Matched counterbalanced tasks; deliberately wrong advice in synthetic cases; prespecify critical error and false-confidence measures; analyze expertise/language separately only if sample permits.",
+      "data": "At least 12 task pairs from H-STR1 plus response confidence/time; intended users with consent, no funded actions.",
+      "metrics": [
+        "critical errors on wrong-advice cases",
+        "overall accuracy",
+        "false confidence",
+        "time and perceived burden"
+      ],
+      "acceptance": "Proposed pilot target: at least 20 percentage-point improvement on critical classifications with no more than 10% median time increase and no decline in overall correctness; follow with separate evaluation if promising.",
+      "failure": "Preference increases while performance falls, only high-expertise users benefit, or prompted users learn task cues rather than the underlying distinction.",
+      "stop": "Do not add universal approval steps; stop a prompt if burden dominates or confidence becomes more miscalibrated.",
+      "novelty": "Known cognitive-forcing prior art; transfer to local evidence/authority task untested.",
+      "sources": [
+        "STR02",
+        "STR90"
+      ],
+      "recommendation": "STR-P06"
+    },
+    {
+      "id": "H-STR7",
+      "title": "An existing-tool workflow can replace local ownership",
+      "hypothesis": "For one representative noncustodial workflow, an existing engine/data tool with thin local semantics achieves the same valid output at lower lifecycle effort.",
+      "baseline": "Current native workflow and a plain notebook/spreadsheet.",
+      "method": "Pin tool, dataset and semantic contract; record setup/troubleshooting/user steps; replay a provider-schema/version-change fixture; include export/rollback; compare full ownership cost over explicit horizon.",
+      "data": "Same representative inputs, mandatory exact outcomes, time logs, dependency/license manifests and allowed data uses.",
+      "metrics": [
+        "semantic parity",
+        "setup and migration hours",
+        "maintenance exercise hours",
+        "task time",
+        "failure and exit effort"
+      ],
+      "acceptance": "All mandatory semantics pass; prospective measured workflow effort improves at least 20% after migration in the chosen horizon, or unique required capability is demonstrated within budget. The 20% floor is a proposed planning target, not a measured benefit.",
+      "failure": "Invasive fork, second orchestration platform, silent temporal degradation, new paid/network assumptions or unverified rights.",
+      "stop": "Cap first comparator 80 hours; if no advantage, keep native and archive adapter experiment.",
+      "novelty": "Conventional build/adopt comparison applied to whole workflow.",
+      "sources": [
+        "STR16",
+        "STR90"
+      ],
+      "recommendation": "STR-P07"
+    },
+    {
+      "id": "H-STR8",
+      "title": "The observatory fallback is independently valuable",
+      "hypothesis": "After separating trading success from tool value, at least one continued product branch has a repeat user task whose benefit exceeds its maintenance burden.",
+      "baseline": "No further build: archive reproducible evidence, use existing tools/manual process.",
+      "method": "At a declared strategic review, compare F1–F7 against actual objectives, task evidence, resource cost and hard prerequisites; do not infer commercial value from research achievements.",
+      "data": "Owner goals, observed repeat use, effort and actual external pilot commitments if later authorized; no hypothetical willingness-to-pay treated as fact.",
+      "metrics": [
+        "repeat completed tasks",
+        "maintenance hours",
+        "user assistance burden",
+        "verified prerequisites",
+        "actual commitments rather than compliments"
+      ],
+      "acceptance": "Choose a narrow branch only when its repeated benefit or explicitly funded scientific/educational objective justifies its observed costs; an external product needs repeated external use beyond one author-assisted session.",
+      "failure": "Only sunk cost, report count, stars or enthusiasm justify continuation; paid support/data obligations exceed capacity.",
+      "stop": "Select local minimal maintenance or no further platform build at the option deadline when evidence is absent; write reopening condition and retain artifacts.",
+      "novelty": "Known business validation/no-build discipline; critical correction to automatic observatory fallback.",
+      "sources": [
+        "STR01",
+        "STR03",
+        "STR90"
+      ],
+      "recommendation": "STR-P08"
+    },
+    {
+      "id": "H-STR9",
+      "title": "Use a conformance failure to request the smallest missing observation bundle",
+      "hypothesis": "For ambiguous local trace failures, a counterexample-directed request for a minimal rights-permitted observation bundle reduces time to a correct diagnosis versus static all-data collection or a greedy single-query policy.",
+      "baseline": "Fixed diagnostic checklist, all-available-data inspection and one-step net-EVSI query selection.",
+      "method": "Predeclare a finite offline trace family with independently known causes and query costs; compare query policies on held-out faults; preserve representative random/falsification cases so focused querying does not hide model error.",
+      "data": "Synthetic or authorized recorded traces with missing fee/timing/denomination fields; finite allowed read-only queries; no live exchange probing, reset oracle or funded action.",
+      "metrics": [
+        "correct diagnosis rate",
+        "cost/time per diagnosed fault",
+        "unresolved cases",
+        "misspecification detection",
+        "queries and bundles used"
+      ],
+      "acceptance": "At equal diagnostic accuracy and hard boundaries, proposed pilot target at least 20% lower median query/review cost on untouched fault families; no gain accepted if any forbidden authority or fabricated availability is required.",
+      "failure": "Ground-truth oracle unavailable outside toy setup, hypotheses exploit generator cues, or fixed checklist matches performance.",
+      "stop": "One bounded 40–80-hour pilot only after useful P02 corpus and P03 data model; stop if missingness cannot be independently adjudicated.",
+      "novelty": "Potentially differentiating project combination, not established scientific novelty. Strong prior art in active automata learning, counterexample refinement, conformance testing and VOI; new advantage remains to be demonstrated.",
+      "sources": [
+        "STR04",
+        "STR05",
+        "STR08",
+        "STR17",
+        "STR18",
+        "STR19",
+        "STR91"
+      ],
+      "recommendation": "STR-P02 / STR-P03 / STR-P05"
+    }
+  ]
+}

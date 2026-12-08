@@ -1,0 +1,250 @@
+{
+  "schema": "independent-completion-review/1",
+  "date": "2026-12-08",
+  "owner": "/root/desk_remediation",
+  "status": "COMPLETE_WITH_WORDING_REFINEMENTS",
+  "scope": "Bounded consistency review of completion flags and final-report claims against preserved original acceptance and saved receipts; no new code audit.",
+  "root_files_edited": false,
+  "source_item_count": 157,
+  "whole_item_complete_count": 47,
+  "whole_item_complete_ids": [
+    "AUDIT-R01",
+    "AUDIT-R02",
+    "AUDIT-R04",
+    "AUDIT-R05",
+    "AUDIT-R07",
+    "AUDIT-R10",
+    "AUDIT-R11",
+    "AUDIT-R12",
+    "AUDIT-R13",
+    "AUDIT-R18",
+    "AUDIT-R19",
+    "AUDIT-R22",
+    "AUDIT-R24",
+    "AUDIT-R25",
+    "AUDIT-R26",
+    "AUDIT-R27",
+    "FINDING-Q01",
+    "FINDING-SG-03",
+    "FINDING-SG-07",
+    "FINDING-ARCH-01",
+    "FINDING-ARCH-02",
+    "FINDING-ARCH-03",
+    "FINDING-ARCH-06",
+    "FINDING-D01",
+    "FINDING-E02",
+    "FINDING-Q02",
+    "FINDING-Q03",
+    "FINDING-Q06",
+    "FINDING-Q07",
+    "FINDING-Q08",
+    "FINDING-Q09",
+    "FINDING-Q10",
+    "FINDING-Q12",
+    "FINDING-Q13",
+    "FINDING-Q14",
+    "FINDING-S01",
+    "FINDING-ARCH-05",
+    "FINDING-Q04",
+    "FINDING-Q11",
+    "RESEARCH-RL-P17",
+    "RESEARCH-RL-P18",
+    "RESEARCH-ENG-P03",
+    "RESEARCH-ENG-P04",
+    "RESEARCH-ENG-P06",
+    "RESEARCH-G3-R7",
+    "RESEARCH-SAF-R05",
+    "EXPERIMENT-X11"
+  ],
+  "update_ledger_flag_mismatches": [],
+  "missing_completion_receipts": [],
+  "forced_flag_changes": [],
+  "corrections": [
+    {
+      "id": "COMPLETION-01",
+      "kind": "WORDING_PRECISION",
+      "severity": "medium",
+      "targets": [
+        "01-closure-updates.json:FINDING-Q01.closure_scope",
+        "01-remaining-ledger.json:FINDING-Q01.closure_scope"
+      ],
+      "current": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+      "replacement": "Malformed and dominated inputs refuse, and the Treasury single-benchmark path is supported. The audit's explicit containment alternative is complete: even passing caller-supplied diagnostics remain NOT_ESTABLISHED / CHECKS_PASSED_UNBOUND. Artifact-bound R01–R18 acceptance and independent custody are not established by this wrapper.",
+      "reason": "The original acceptance includes executable evidence and persisted references for every R01–R18 requirement. The receipt explicitly implements the permitted unqualified containment alternative. Name that alternative so the whole-item disposition cannot be read as full qualification evidence.",
+      "evidence": [
+        "04-governance-remediation.md",
+        "15-independent-integration-review.json"
+      ],
+      "flag_change_required": false,
+      "resolution": "APPLIED_BY_ROOT_IN_CLOSURE_UPDATES_VERIFIED_LEDGER_REGEN_PENDING",
+      "observed_closure_scope": "Accepted containment alternative implemented and verified: missing, invalid, dominated or merely caller-asserted evidence cannot become qualified. Even diagnostically passing packets remain NOT_ESTABLISHED/unbound. Artifact-bound R01–R18 acceptance and independent prospective qualification remain unestablished.",
+      "observed_acceptance_outcome": "CONTAINMENT_VERIFIED_QUALIFICATION_NOT_ESTABLISHED"
+    },
+    {
+      "id": "COMPLETION-02",
+      "kind": "WORDING_PRECISION",
+      "severity": "medium",
+      "targets": [
+        "01-closure-updates.json:FINDING-Q11.closure_scope",
+        "01-remaining-ledger.json:FINDING-Q11.closure_scope"
+      ],
+      "current": "The specific unsafe or misleading behavior is repaired or explicitly contained by the linked implementation and regression receipts. Broader empirical/product qualification is separate.",
+      "replacement": "The audit's explicit heuristic/quarantine alternative is complete: costs select among bounded candidate trajectories including no trade, and the output remains deferred and uncertified. This closes the misleading optimizer claim; it does not establish a general multi-period optimum or a local/global optimality certificate.",
+      "reason": "Original acceptance mentions an independent optimization oracle, while the actual approved alternative and receipt are a three-candidate cost-aware heuristic without optimality certification. The final report already communicates this correctly; the item-level closure should do so too.",
+      "evidence": [
+        "02-financial-remediation.md",
+        "02-financial-remediation-results.json"
+      ],
+      "flag_change_required": false,
+      "resolution": "APPLIED_BY_ROOT_IN_CLOSURE_UPDATES_VERIFIED_LEDGER_REGEN_PENDING",
+      "observed_closure_scope": "Accepted quarantine/labeling alternative implemented and verified: a cost-aware bounded trajectory heuristic with explicit comparator and no global optimality claim. A global constrained-optimization certificate is not established.",
+      "observed_acceptance_outcome": "BOUNDED_HEURISTIC_VERIFIED_GLOBAL_OPTIMALITY_NOT_ESTABLISHED"
+    },
+    {
+      "id": "COMPLETION-03",
+      "kind": "REPORT_EVIDENCE_SCOPE",
+      "severity": "low",
+      "targets": [
+        "18-final-report-template.md:section 4 Desk paragraph"
+      ],
+      "current": "English and Persian generated labels preserve drafts and keyboard focus under the tested interactions.",
+      "replacement": "The Node contract harness verifies English and Persian generated labels, draft preservation and focus identity. Browser layout, keyboard interaction and accessibility claims require a successful platform receipt.",
+      "reason": "desk_followthrough_contract.cjs models activeElement and focus; its own success message explicitly excludes browser layout/axe. The available native startup receipt fails before CDP. If later same-head remote browser evidence passes, replace the second sentence with that exact observed scope rather than retaining a stale blocker.",
+      "evidence": [
+        "03-desk-remediation.md",
+        "12-browser-startup-probe.json",
+        "Trade-follow-through/gym-core/tests/desk_followthrough_contract.cjs"
+      ],
+      "flag_change_required": false,
+      "conditional_on": "No later successful same-head browser/platform receipt at final publication.",
+      "resolution": "RETAIN_EXPLICIT_NODE_HARNESS_SCOPE_UNTIL_ACTUAL_BROWSER_RECEIPT"
+    }
+  ],
+  "preserved_decisions": [
+    "X11/R22/ENG-P03: completed bounded negative adoption experiment; no parity, engine adoption, durable restart or market-benefit claim.",
+    "R19: completed available-evidence retirement review with zero proven-dead runtime implementations; uncertain compatibility surfaces remain.",
+    "RL-P17/RL-P18: completed rejection/preservation decisions do not create an obligation to implement the rejected scope.",
+    "Q01 and Q11: permitted contained alternatives can count as completed scoped dispositions, provided the alternative and its evidence ceiling are explicit."
+  ],
+  "open_boundary_checks": [
+    {
+      "key": "AUDIT-R03",
+      "status": "OWNER_POLICY_DECISION_REQUIRED",
+      "whole_item_complete": false,
+      "remaining_dependency": "Owner must ratify policy choice; elapsed reliability cannot be generated retrospectively.",
+      "acceptance_criteria": "Two reviewers reach the same decision on fixed packets; stale/empty depth/poor placebo/out-of-window samples refuse",
+      "closure_scope": "A concrete diagnostic/qualification ownership contract is written. Competing elapsed versus zero-wait owner statements cannot be ratified by an agent."
+    },
+    {
+      "key": "AUDIT-R06",
+      "status": "IMPLEMENTED_AWAITING_FINAL_PLATFORM_RECEIPTS",
+      "whole_item_complete": false,
+      "remaining_dependency": "Actual browser/accessibility execution and human comprehension need their respective environments/participants.",
+      "acceptance_criteria": "Empty state cannot show verified integration; every advertised mode instantiates; EN/FA results update; mismatched venue clocks refuse comparison; previews 500, 501 and later remain reachable while preserving canonical bytes, hashes and append-only history",
+      "closure_scope": "Local implementation and relevant tests are complete; final browser/Windows/remote CI evidence is still being obtained."
+    },
+    {
+      "key": "AUDIT-R08",
+      "status": "IMPLEMENTED_AWAITING_FINAL_PLATFORM_RECEIPTS",
+      "whole_item_complete": false,
+      "remaining_dependency": "Fresh remote same-head CI evidence is needed after a reviewed patch reaches that execution context.",
+      "acceptance_criteria": "Fresh same-head pip/cargo audits run even if a separate scan fails; no broad evidence/history exclusion",
+      "closure_scope": "Local implementation and relevant tests are complete; final browser/Windows/remote CI evidence is still being obtained."
+    },
+    {
+      "key": "AUDIT-R09",
+      "status": "MUTATION_RECONSTRUCTION_COMPLETE_SEMANTIC_CLOSURE_RUNNING",
+      "whole_item_complete": false,
+      "remaining_dependency": "A survivor is not a defect count; full fresh mutation evidence needs the exact runner/config/dependencies and enough runtime.",
+      "acceptance_criteria": "Each survivor has exact provenance and semantic disposition; non-equivalent high-risk survivors killed or gated",
+      "closure_scope": "All 1,425 historical survivor/timeout diffs reconstructed; individual isolated reruns and independent semantic oracle closure are active."
+    },
+    {
+      "key": "AUDIT-R14",
+      "status": "SYNTHETIC_RESTORE_VERIFIED_OWNER_RECOVERY_UNOBSERVED",
+      "whole_item_complete": false,
+      "remaining_dependency": "Representative owner-data/key recovery and off-machine scope require available evidence and existing owner policy; prior declined expansion stays declined.",
+      "acceptance_criteria": "Exact source/data/journal receipt, excluded credentials, recovered key path and operator steps verified",
+      "closure_scope": "Local synthetic restore/governance checks pass; owner data/key custody and representative owner recovery remain unobserved."
+    },
+    {
+      "key": "AUDIT-R15",
+      "status": "FRESH_INDEPENDENT_OBSERVATIONS_REQUIRED",
+      "whole_item_complete": false,
+      "remaining_dependency": "Adequate genuinely fresh observations, untouched evaluation and independent custodian cannot be fabricated or substituted with synthetic data.",
+      "acceptance_criteria": "Independent same-packet reproduction; adequate preregistered observation/power; net benchmark comparison and capacity stress; honest inconclusive outcome",
+      "closure_scope": "Forward accounting and provenance are repaired. No new prospective market cohort or independent custody is fabricated."
+    },
+    {
+      "key": "AUDIT-R16",
+      "status": "PERMITTED_MATCHED_MARKET_EVIDENCE_REQUIRED",
+      "whole_item_complete": false,
+      "remaining_dependency": "Actual matched books, applicable fees, capacity and intervention evidence need permitted observations.",
+      "acceptance_criteria": "Matched samples have declared clock/freshness/coverage; sparse samples refuse inference; all-in costs trace to allowed evidence",
+      "closure_scope": "Time/fee/FX/depth semantics are repaired; actual matched quotes, fees, capacity and intervention evidence remain inputs."
+    },
+    {
+      "key": "AUDIT-R17",
+      "status": "REGISTER_COMPLETE_GOVERNING_DATA_GRANTS_UNKNOWN",
+      "whole_item_complete": false,
+      "remaining_dependency": "Missing acquisition terms, intended use and actual agreements require source records; public availability proves no entitlement.",
+      "acceptance_criteria": "All proposed external/live/commercial reuse has documented applicable rights; unresolved use remains blocked",
+      "closure_scope": "Dated software/data inventory is complete. Nine data families and three checkpoint inputs are traced; no unverified acquisition grant is declared cleared."
+    },
+    {
+      "key": "AUDIT-R20",
+      "status": "FUTURE_DATE_REQUIRED",
+      "whole_item_complete": false,
+      "remaining_dependency": "The future fixed-date evidence decision cannot honestly be completed on 8 December 2026.",
+      "acceptance_criteria": "Fixed-date review occurs even if prerequisites are incomplete; missing prerequisites block PASS. Decision references the exact commit and evidence packet; funded authority remains zero even after PASS",
+      "closure_scope": "The fixed 8 February 2027 review cannot be performed on 8 December 2026; the protocol and zero funded-loss authority remain unchanged."
+    },
+    {
+      "key": "AUDIT-R21",
+      "status": "PROTOTYPE_COMPLETE_REAL_USER_TASK_STUDY_REQUIRED",
+      "whole_item_complete": false,
+      "remaining_dependency": "Real repeated-task observations and predeclared usefulness criterion are required; original R15/R20 dependency is not a prerequisite to a read-only formative test.",
+      "acceptance_criteria": "Predeclared improvement over manual/simple baseline and acceptable maintenance burden",
+      "closure_scope": "Reproducible report variants and study protocol are complete; no actual participant/task observation is invented."
+    },
+    {
+      "key": "AUDIT-R23",
+      "status": "SEPARATE_AUTHORITY_AND_CAPABILITY_PREREQUISITES_REQUIRED",
+      "whole_item_complete": false,
+      "remaining_dependency": "User continuation of review/local fixes does not create capital authorization, private account access or installed-host qualification.",
+      "acceptance_criteria": "Every independent hard gate passes; new explicit capital authorization and bounded loss budget; no inherited permission",
+      "closure_scope": "General audit follow-through does not supply capital authorization, native cancel transport, venue eligibility or installed-host qualification."
+    },
+    {
+      "key": "AUDIT-R28",
+      "status": "IMPLEMENTED_AWAITING_FINAL_PLATFORM_RECEIPTS",
+      "whole_item_complete": false,
+      "remaining_dependency": "Disposable Windows interleaving and existing negative updater tests are needed before operational release use.",
+      "acceptance_criteria": "A synthetic staging-file mutation between phases cannot make selected hashes differ from signed or retained bytes; wrong keys and tampering still refuse without production publication",
+      "closure_scope": "Local implementation and relevant tests are complete; final browser/Windows/remote CI evidence is still being obtained."
+    }
+  ],
+  "limits": [
+    "Source items overlap; 47 scoped dispositions are not 47 completed empirical studies or 47 original acceptance conjunctions.",
+    "Policy/mutation final receipts and remote platform gates are still being assembled by their owners; placeholders and in-progress statuses must be refreshed from actual final receipts.",
+    "This check does not repeat the technical audit or reverify every referenced receipt; it checks claim consistency using original item text, explicit receipt limitations and already independently reviewed work."
+  ],
+  "input_sha256": {
+    "01-closure-updates.json": "0cb13951822e5334dc4110dbc7b4e2a9fa786f38b6ca294a3166b62c73d8a9ce",
+    "01-remaining-ledger.json": "9ec4adf4aeaa595643bdac21aedc78cdc5773705cc1d86523974887b5afe88df",
+    "18-final-report-template.md": "6b9ab7e7f2fe87e1c957bddb122a4263da09b231ad4372299d9ca57a3c90b915",
+    "04-governance-remediation.md": "3322cee59d169d3cb9a6928112ff47311b5c86b14f5ba395cc4ac051170d5434",
+    "02-financial-remediation.md": "1b3334b394b7fb8490150ea1e835272f5d0328aba5f665175a78d2efc013c200",
+    "02-financial-remediation-results.json": "1112eda56040709ef0535642b87a55935306f5c0327acc2fa74754a0b24b4fd6",
+    "03-desk-remediation.md": "e864a36e73254a29c3a85c3912f30a104f30f86cda764d6560611a845afdbfdd",
+    "05-forward-data-results.json": "164ce4b8934f7ac908867299bea5990dc258879d5927a8fb01352301464d5263",
+    "07-architecture-remediation.json": "3886c867edde0d9ec26d9c66c59c057b79a616cfb2b2040df37a8ed1a55e4d8e",
+    "10-documentation-rights.md": "c1a1bfeaf58e345bfe589a6e5a3f8bbf59a2cba672424ecc36d8f297ef5b5758",
+    "15-independent-integration-review.json": "5c76e36a41c698251c2ce1a525c95c3454a8942799a940e14ca143b7c2246075"
+  },
+  "post_review_update": {
+    "source": "01-closure-updates.json",
+    "sha256": "0cb13951822e5334dc4110dbc7b4e2a9fa786f38b6ca294a3166b62c73d8a9ce",
+    "detail": "Root applied explicit containment/heuristic alternatives and distinct acceptance_outcome; child independently reread the exact two entries. Root will regenerate ledger with final CI/mutation statuses."
+  }
+}

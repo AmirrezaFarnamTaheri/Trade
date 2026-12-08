@@ -1,0 +1,9 @@
+{
+  "status": "PASSED",
+  "deterministic_cases": 5,
+  "presentations": 15,
+  "identical_summary_checks": 15,
+  "hash_bound_files": 30,
+  "generation_repetitions": 2,
+  "browser_or_user_validation": false
+}

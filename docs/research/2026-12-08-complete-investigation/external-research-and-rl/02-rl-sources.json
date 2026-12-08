@@ -1,0 +1,862 @@
+{
+  "status": "complete_scoped_RL1_snapshot",
+  "created_at": "2026-12-08",
+  "track": "reinforcement_learning_adaptive_systems",
+  "sources": [
+    {
+      "id": "RL001",
+      "title": "Reinforcement Learning: An Introduction",
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ],
+      "date": "2018",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "venue": "MIT Press",
+      "type": "textbook",
+      "read_depth": "Foundational textbook reference; not read in full in this session. Official page retrieval attempted; taxonomy also uses inspected primary papers and implementations.",
+      "main_claim": "Unifies bandits, dynamic programming, temporal-difference learning, policy gradients and function approximation.",
+      "limitations": "Reference theory does not establish financial applicability.",
+      "replication": "Not a financial empirical claim",
+      "conflict": "Book authors"
+    },
+    {
+      "id": "RL002",
+      "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+      "authors": [
+        "Aviral Kumar",
+        "Aurick Zhou",
+        "George Tucker",
+        "Sergey Levine"
+      ],
+      "date": "2020-08-19",
+      "url": "https://arxiv.org/abs/2006.04779",
+      "venue": "NeurIPS 2020; retrieved arXiv v3",
+      "type": "primary research",
+      "read_depth": "Primary selected pages 1–5 inspected; retrieved additional selected pages saved locally",
+      "main_claim": "Conservative value regularization can mitigate offline action extrapolation; lower bounds require specified sampling/representation and penalty assumptions.",
+      "limitations": "Tabular/approximation assumptions; benchmark control environments, not financial deployment; conservative estimates are not unconditional safety certificates.",
+      "replication": "Not independently reproduced here",
+      "conflict": "Algorithm authors; Berkeley/Google affiliations"
+    },
+    {
+      "id": "RL003",
+      "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+      "authors": [
+        "Ilya Kostrikov",
+        "Ashvin Nair",
+        "Sergey Levine"
+      ],
+      "date": "2021-10-12",
+      "url": "https://arxiv.org/abs/2110.06169",
+      "venue": "ICLR 2022; retrieved arXiv v1",
+      "type": "primary research",
+      "read_depth": "Primary selected pages 1–6 inspected; additional returned pages saved",
+      "main_claim": "Expectile value learning and advantage-weighted extraction avoid querying unseen actions during value training and support trajectory stitching.",
+      "limitations": "Optimality is constrained by dataset support; favorable D4RL results do not demonstrate financial alpha or support under venue shifts.",
+      "replication": "Not independently reproduced here",
+      "conflict": "Algorithm authors"
+    },
+    {
+      "id": "RL004",
+      "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+      "authors": [
+        "Rishabh Agarwal",
+        "Max Schwarzer",
+        "Pablo Samuel Castro",
+        "Aaron Courville",
+        "Marc G. Bellemare"
+      ],
+      "date": "2021",
+      "url": "https://arxiv.org/abs/2108.13264",
+      "venue": "NeurIPS 2021",
+      "type": "primary methodological study",
+      "read_depth": "Primary selected evaluation, interval, benchmark and appendix pages inspected; raw selection retained",
+      "main_claim": "Few-run point estimates and aggregate metrics can yield fragile algorithm comparisons; interval estimates and robust aggregate summaries improve interpretation.",
+      "limitations": "Atari/control benchmark structure differs from serially dependent financial histories; seed replication cannot create market independence.",
+      "replication": "Methods inform this study; published benchmark results not reproduced",
+      "conflict": "Framework and algorithm research authors"
+    },
+    {
+      "id": "RL005",
+      "title": "Constrained Policy Optimization",
+      "authors": [
+        "Joshua Achiam",
+        "David Held",
+        "Aviv Tamar",
+        "Pieter Abbeel"
+      ],
+      "date": "2017",
+      "url": "https://arxiv.org/abs/1705.10528",
+      "venue": "ICML 2017",
+      "type": "primary research",
+      "read_depth": "Primary selected pages 1–3 inspected; further selected theorem/experiment pages saved",
+      "main_claim": "Trust-region constrained policy search targets near satisfaction of expected discounted cost constraints.",
+      "limitations": "Expected constraints are not pathwise financial invariants; implementation approximations and model assumptions matter.",
+      "replication": "Not reproduced",
+      "conflict": "Algorithm authors"
+    },
+    {
+      "id": "RL006",
+      "title": "Safe Reinforcement Learning via Shielding",
+      "authors": [
+        "Mohammed Alshiekh",
+        "Roderick Bloem",
+        "Rüdiger Ehlers",
+        "Bettina Könighofer",
+        "Scott Niekum",
+        "Ufuk Topcu"
+      ],
+      "date": "2017-09-03",
+      "url": "https://arxiv.org/abs/1708.08611",
+      "venue": "AAAI 2018; retrieved arXiv v2",
+      "type": "primary research",
+      "read_depth": "Primary selected pages 1–4 inspected; further selected technical pages saved",
+      "main_claim": "Preemptive legal-action restriction or postposed action correction can enforce temporal-logic safety specifications under an environment abstraction.",
+      "limitations": "Guarantees depend on abstraction fidelity and specification; not guarantees against market loss, exchange dishonesty or all operational failures.",
+      "replication": "Concept illustrated by local negative fixture, not paper reproduction",
+      "conflict": "Method authors"
+    },
+    {
+      "id": "RL007",
+      "title": "Doubly Robust Off-policy Value Evaluation for Reinforcement Learning",
+      "authors": [
+        "Nan Jiang",
+        "Lihong Li"
+      ],
+      "date": "2016",
+      "url": "https://proceedings.mlr.press/v48/jiang16.html",
+      "venue": "ICML 2016, PMLR48",
+      "type": "primary research",
+      "read_depth": "Primary selected PDF introduction, IS/DR equations and sample-independence requirements inspected",
+      "main_claim": "Sequential DR combines a model with importance weighting and can lower variance under support and independence conditions.",
+      "limitations": "Long-horizon weights and misspecification remain consequential; estimator unbiasedness is not a guarantee under missing overlap.",
+      "replication": "Not replicated; local E2 proves separate elementary support counterexample",
+      "conflict": "University/Microsoft research authors"
+    },
+    {
+      "id": "RL008",
+      "title": "Deep Hedging",
+      "authors": [
+        "Hans Buehler",
+        "Lukas Gonon",
+        "Josef Teichmann",
+        "Ben Wood"
+      ],
+      "date": "2018-02-08",
+      "url": "https://arxiv.org/abs/1802.03042",
+      "venue": "Retrieved arXiv v1; later Quantitative Finance article",
+      "type": "primary research",
+      "read_depth": "Primary selected introduction, formulation and Heston experiment discussion inspected",
+      "main_claim": "Neural hedging policies can optimize convex risk objectives with market frictions; numerical Heston examples compare frictionless reference and transaction-cost strategies.",
+      "limitations": "Scenario generator dependence; simulation result not exchange-validated performance; requires instruments/hedging data not established for project.",
+      "replication": "Not reproduced",
+      "conflict": "Authors disclose views not necessarily JPMorgan's"
+    },
+    {
+      "id": "RL009",
+      "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+      "authors": [
+        "Lili Chen",
+        "Kevin Lu",
+        "Aravind Rajeswaran",
+        "Kimin Lee",
+        "Aditya Grover",
+        "Michael Laskin",
+        "Pieter Abbeel",
+        "Aravind Srinivas",
+        "Igor Mordatch"
+      ],
+      "date": "2021-06-24",
+      "url": "https://arxiv.org/abs/2106.01345",
+      "venue": "NeurIPS2021; retrieved arXivv2",
+      "type": "primary research",
+      "read_depth": "Primary selected architecture, problem statement and Atari comparison/seed table inspected",
+      "main_claim": "Return-conditioned autoregressive models learn policies from trajectory datasets without conventional TD optimization.",
+      "limitations": "Benchmark-specific, only three seeds in inspected Atari table; desired return conditioning does not identify attainable financial returns or unsupported action effects.",
+      "replication": "Not reproduced",
+      "conflict": "Algorithm authors"
+    },
+    {
+      "id": "RL010",
+      "title": "Mastering Diverse Domains through World Models",
+      "authors": [
+        "Danijar Hafner",
+        "Jurgis Pasukonis",
+        "Jimmy Ba",
+        "Timothy Lillicrap"
+      ],
+      "date": "2024-04-17",
+      "url": "https://arxiv.org/abs/2301.04104",
+      "venue": "Retrieved arXivv2; published version not independently checked",
+      "type": "primary research",
+      "read_depth": "Primary selected introduction, benchmark domains and world-model/actor-critic architecture inspected",
+      "main_claim": "DreamerV3 learns latent dynamics and trains actor/critic through imagined trajectories across diverse benchmark domains.",
+      "limitations": "Games/control success does not validate intervention dynamics in nonstationary financial markets; no financial replication here.",
+      "replication": "Not reproduced",
+      "conflict": "Algorithm authors; Google DeepMind/University of Toronto affiliations"
+    },
+    {
+      "id": "RL011",
+      "title": "The Evolution of Reinforcement Learning in Quantitative Finance: A Survey",
+      "authors": [
+        "Nikolaos Pippas",
+        "Elliot A. Ludvig",
+        "Cagatay Turkay"
+      ],
+      "date": "2025-05-06",
+      "url": "https://arxiv.org/abs/2408.10932",
+      "venue": "Retrieved arXivv3; ACM manuscript contains placeholder DOI",
+      "type": "survey",
+      "read_depth": "Primary selected survey introduction, formulation and references inspected; not a full systematic re-review of167papers",
+      "main_claim": "Maps financial RL applications and limitations and records earlier RL/control, multiagent and bandit financial approaches.",
+      "limitations": "Secondary synthesis; some framing favors RL without proving superior latency or constraint handling; not accepted as empirical proof.",
+      "replication": "No independent reproduction of underlying167papers",
+      "conflict": "Pippas discloses HSBC Asset Management employment and partial research funding"
+    },
+    {
+      "id": "RL012",
+      "title": "Certifying Reward Alignment in Portfolio Reinforcement Learning",
+      "authors": [
+        "Matin Tavakoli",
+        "Seyedreza Tavakoli",
+        "Faezeh Salmani",
+        "Amir Amini",
+        "Mohammad Hosein Rohban",
+        "Gholamali Aminian",
+        "Ali Habibnia"
+      ],
+      "date": "2026-10-25",
+      "url": "https://arxiv.org/abs/2610.34153",
+      "venue": "Retrieved arXivv2 states acceptance at IAFM workshop, ICAIF2026; venue assertion not independently confirmed",
+      "type": "recent primary preprint/workshop paper",
+      "read_depth": "Primary selected abstract, prior-art discussion, reward calibration, finite-state assumptions and residual theorem inspected via alphaXiv; arXiv web open unavailable",
+      "main_claim": "Audits whether reward and critic implement a specified terminal mean-variance equilibrium; separates fitted objective alignment from realized performance.",
+      "limitations": "Exogenous finite-state and conditional independence/wealth-independent policy assumptions; authors report historical alignment without improved realized investment performance; unreplicated recent evidence.",
+      "replication": "Not reproduced",
+      "conflict": "Algorithm authors; finance laboratory affiliations"
+    },
+    {
+      "id": "RL013",
+      "title": "Unstable Gains: Multiplicity-Aware Evaluation of Financial Deep Reinforcement Learning",
+      "authors": [
+        "Przemysław Grądzki"
+      ],
+      "date": "2026-12",
+      "url": "https://doi.org/10.1016/j.jfds.2026.100205",
+      "venue": "The Journal of Finance and Data Science",
+      "type": "recent primary article, screened only",
+      "read_depth": "Search-indexed abstract, introduction and conclusion only; DOI open inaccessible and alphaXiv returned empty text",
+      "main_claim": "Reports instability and multiplicity-sensitive comparisons in repeated financial DRL training runs.",
+      "limitations": "Methods/full text not retrieved; do not rely on exact sample counts, effect sizes or generalization claims; bibliographic timing is December2026.",
+      "replication": "Not reproduced",
+      "conflict": "Not established from accessible excerpts"
+    },
+    {
+      "id": "RL020",
+      "title": "Gymnasium",
+      "authors": [
+        "Farama Foundation"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/Farama-Foundation/Gymnasium",
+      "source_path": "gymnasium/core.py",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Primary Env/step/reset source inspected; LICENSE read",
+      "main_claim": "Single-agent environment API distinguishes terminated and truncated and exposes reproducible reset.",
+      "limitations": "Integrate thin research adapter; API correctness cannot establish economic fidelity.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL021",
+      "title": "Stable-Baselines3",
+      "authors": [
+        "Antonin Raffin and contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/DLR-RM/stable-baselines3",
+      "source_path": "stable_baselines3/ppo/ppo.py",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Primary PPO constructor and train loop selected text inspected; LICENSE read",
+      "main_claim": "Modular PPO implementation with rollout/actor-critic, clipping and training diagnostics.",
+      "limitations": "Integrate reference runner; implementation correctness and Atari/control benchmarks do not establish financial benefit.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL022",
+      "title": "CleanRL",
+      "authors": [
+        "CleanRL contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/vwxyzjn/cleanrl",
+      "source_path": "cleanrl/ppo.py",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Primary PPO script, configuration, GAE and optimization loop inspected; LICENSE read",
+      "main_claim": "Single-file explicit training pipeline supports audit and reproduction.",
+      "limitations": "Adapt for differential algorithm checks; not a production orchestration library.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL023",
+      "title": "Ray RLlib",
+      "authors": [
+        "Ray contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://docs.ray.io/en/latest/rllib/index.html",
+      "source_path": "README.rst",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official RLlib docs inspected; alphaXiv requested PPO source path failed; peer current commit metadata supplied",
+      "main_claim": "Distributed RL components and training ecosystem.",
+      "limitations": "Defer until profiling demonstrates scale requirement; increases scheduling, serialization and dependency complexity.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "Apache-2.0 (engineering-track API metadata)",
+      "current_status": "Docs identify Ray2.61.0; engineering track API commit a4843380ead07095e11cff09b51ef0835de49d6a dated2026-12-08"
+    },
+    {
+      "id": "RL024",
+      "title": "TorchRL",
+      "authors": [
+        "PyTorch contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/pytorch/rl",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read",
+      "main_claim": "Composable TensorDict environments, collectors, replay buffers and losses.",
+      "limitations": "Defer/optional later for custom offline/recurrent workflows; duplicates a second trainer if added prematurely.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL025",
+      "title": "FinRL",
+      "authors": [
+        "AI4Finance Foundation"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/AI4Finance-Foundation/FinRL",
+      "source_path": "finrl/meta/env_stock_trading/env_stocktrading.py",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Primary stock environment constructor and step inspected; peer README transition findings",
+      "main_claim": "Stock env uses bounded continuous proposals, share scaling, costs and account-value rewards.",
+      "limitations": "Adapt benchmark ideas, not authoritative accounting; source assumptions differ from fractional spot/queue execution.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT (engineering-track API metadata)",
+      "current_status": "Peer API commit d08e638dc7cafd374a631d48573ad354b37687ad dated2026-11-27; peer README read says FinRL->FinRL-X transition"
+    },
+    {
+      "id": "RL026",
+      "title": "FinRL-Meta",
+      "authors": [
+        "AI4Finance Foundation"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/AI4Finance-Foundation/FinRL-Meta",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read",
+      "main_claim": "Environment/benchmark layer within FinRL ecosystem.",
+      "limitations": "Adapt schema ideas; upstream production-oriented claims for successor are not evidence of local operational fitness.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL027",
+      "title": "TensorTrade",
+      "authors": [
+        "TensorTrade contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/tensortrade-org/tensortrade",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read",
+      "main_claim": "Composable trading feeds, action/reward schemes, environments; retrieved README targets Python3.12+.",
+      "limitations": "Defer wholesale integration; duplicate financial semantics and environment validation burden.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "Apache-2.0",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL028",
+      "title": "Qlib",
+      "authors": [
+        "Microsoft and contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/microsoft/qlib",
+      "source_path": "qlib/rl/order_execution/simulator_simple.py",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Primary simple order simulator constructor/step/done inspected",
+      "main_claim": "Single-asset order execution separates requested quantity, bounded execution, remaining position and metrics.",
+      "limitations": "Adapt decomposition; this simple simulator is not queue/latency/impact-grounded venue truth.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT (source header and peer API)",
+      "current_status": "Peer API commit8a165037314818e6d6b93dc165841e5582063a74 dated2026-12-07; exact source read default branch may differ"
+    },
+    {
+      "id": "RL029",
+      "title": "ABIDES",
+      "authors": [
+        "ABIDES/JPMorgan contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/jpmorganchase/abides-jpmc-public",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read",
+      "main_claim": "Message/latency discrete-event simulation with core/markets/Gym layers and stylized agents.",
+      "limitations": "Adapt as separate agent-based stress lab; Nasdaq-oriented defaults require venue-specific recalibration.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "BSD-3-Clause",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL030",
+      "title": "PettingZoo",
+      "authors": [
+        "Farama Foundation"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/Farama-Foundation/PettingZoo",
+      "source_path": "pettingzoo/utils/env.py",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Primary AECEnv source and LICENSE read",
+      "main_claim": "Multi-agent agent-by-agent and related APIs encode episode and agent lifecycle.",
+      "limitations": "Defer until a genuine Markov-game experiment; multiple components alone do not require MARL.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL031",
+      "title": "PureJaxRL (JAX family representative)",
+      "authors": [
+        "Chris Lu and contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/luchris429/purejaxrl",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read",
+      "main_claim": "Whole training/environment pipeline in JAX enables JIT/vectorized benchmark workloads.",
+      "limitations": "Defer until vectorizable simulator exists; author speedups not reproduced and do not transfer to Python Decimal/event IO.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "Apache-2.0",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL032",
+      "title": "d3rlpy",
+      "authors": [
+        "Takuma Seno and contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/takuseno/d3rlpy",
+      "source_path": "d3rlpy/algos/qlearning/iql.py",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Primary IQL configuration/objectives and LICENSE read",
+      "main_claim": "Offline/online RL implementations including IQL with expectile and advantage weighting.",
+      "limitations": "Experiment after supported decision logs; algorithm library cannot repair missing actions or hidden confounding.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL033",
+      "title": "Acme",
+      "authors": [
+        "Google DeepMind contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/google-deepmind/acme",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read",
+      "main_claim": "Reference agents and composable building blocks for local/distributed RL research.",
+      "limitations": "Defer; verify installed compatibility and maintenance cadence; a research framework is not a financial runtime.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "Apache-2.0",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL034",
+      "title": "Dopamine",
+      "authors": [
+        "Dopamine authors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/google/dopamine",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read; maintenance note directly observed",
+      "main_claim": "Compact benchmark RL implementations including distributional families; explicitly best-effort maintenance.",
+      "limitations": "Use as research reference only; reject as default new project trainer pending maintenance requirements.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "Apache-2.0",
+      "current_status": "Official README explicitly states best-effort maintenance mode"
+    },
+    {
+      "id": "RL035",
+      "title": "RL4CO",
+      "authors": [
+        "AI4CO contributors"
+      ],
+      "date": "source retrieved 2026-12-08",
+      "url": "https://github.com/ai4co/rl4co",
+      "source_path": "README.md",
+      "venue": "official repository/documentation",
+      "type": "software primary source",
+      "read_depth": "Official README and LICENSE read",
+      "main_claim": "TorchRL/Lightning/Hydra-based combinatorial-optimization benchmark framework.",
+      "limitations": "Defer until combinatorial problem complexity beats exact/heuristic scheduling; no direct trading-alpha evidence.",
+      "replication": "Selected static inspection only; no framework training/runtime benchmarks reproduced",
+      "conflict": "Project-maintainer descriptions; performance claims not independently replicated",
+      "license": "MIT",
+      "current_status": "Current source retrieved; exact release/maintenance cadence unverified unless separately noted"
+    },
+    {
+      "id": "RL014",
+      "title": "Optimal Execution of Portfolio Transactions",
+      "authors": [
+        "Robert Almgren",
+        "Neil Chriss"
+      ],
+      "date": "2001; accessible preprint dated1999-04-08",
+      "url": "https://doi.org/10.21314/JOR.2001.041",
+      "venue": "Journal of Risk",
+      "type": "primary research",
+      "read_depth": "Primary publisher abstract and indexed first-page preprint read; original NYU PDF fetch failed; no detailed theorem verification",
+      "main_claim": "Explicitly optimizes execution cost versus volatility risk under a linear permanent/temporary impact model.",
+      "limitations": "Restrictive model; not a calibrated queue/latency/partial-fill model for project venues.",
+      "replication": "Not replicated; proposed classical baseline",
+      "conflict": "Authors with academic/industry affiliations"
+    },
+    {
+      "id": "RL015",
+      "title": "A New Algorithm for Non-stationary Contextual Bandits: Efficient, Optimal and Parameter-free",
+      "authors": [
+        "Yifang Chen",
+        "Chung-Wei Lee",
+        "Haipeng Luo",
+        "Chen-Yu Wei"
+      ],
+      "date": "2019",
+      "url": "https://proceedings.mlr.press/v99/chen19b.html",
+      "venue": "COLT2019, PMLR99",
+      "type": "primary theoretical research",
+      "read_depth": "Primary selected pages1–2 and formal-setting excerpt inspected",
+      "main_claim": "Dynamic-regret guarantees adapt to distribution variation and switches, under contextual-bandit and ERM-oracle assumptions.",
+      "limitations": "Not a theorem for inventory/resource-transition MDPs or arbitrary delayed financial rewards; efficient means relative to oracle.",
+      "replication": "Not reproduced; local bandit is a much simpler baseline, not this algorithm",
+      "conflict": "Method authors"
+    },
+    {
+      "id": "RL018",
+      "title": "Risk-Sensitive and Robust Decision-Making: a CVaR Optimization Approach",
+      "authors": [
+        "Yinlam Chow",
+        "Aviv Tamar",
+        "Shie Mannor",
+        "Marco Pavone"
+      ],
+      "date": "2015",
+      "url": "https://stanfordasl.github.io/wp-content/papercite-data/pdf/Chow.Tamar.Mannor.Pavone.NIPS15.pdf",
+      "venue": "NeurIPS2015",
+      "type": "primary theoretical research",
+      "read_depth": "Primary selected formulation, augmented-state and bounded-approximation introduction inspected",
+      "main_claim": "Relates CVaR of trajectory cost to budgeted worst-case transition perturbations and proposes augmented-state approximate value iteration.",
+      "limitations": "Requires specified MDP/uncertainty structure; static trajectory CVaR differs from local per-step penalties and does not guarantee no loss.",
+      "replication": "Not reproduced",
+      "conflict": "Method authors"
+    },
+    {
+      "id": "RL019",
+      "title": "Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping",
+      "authors": [
+        "Andrew Y. Ng",
+        "Daishi Harada",
+        "Stuart Russell"
+      ],
+      "date": "1999",
+      "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf",
+      "venue": "ICML1999",
+      "type": "primary theoretical research",
+      "read_depth": "Primary author-page/first-page indexed text inspected; alphaXiv PDF extraction was garbled, so proof not claimed as read",
+      "main_claim": "Potential-based transition shaping preserves optimal policies under appropriate conditions; arbitrary bonuses can change policies.",
+      "limitations": "Finite-horizon endpoint/discount conditions matter; objective alignment is not economic optimality.",
+      "replication": "Telescoping reasoning explained; no paper empirical replication",
+      "conflict": "Method authors"
+    },
+    {
+      "id": "RL-C01",
+      "title": "gym-core/src/gym/services/adaptive_twap.py",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/adaptive_twap.py",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Selected lines1–150 read",
+      "main_claim": "Causal prior quotes/prints, explicit paper-only authority, unknown-queue nonfill, unequal completion NOT_COMPARABLE.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "988b946b90bd16db2b2b4876a139a0fbdb6ed28ffa049173ca2da6119b8afee9"
+    },
+    {
+      "id": "RL-C02",
+      "title": "gym-core/src/gym/domain/rebalance_planner.py",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/rebalance_planner.py",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Selected types/validation lines1–155 and function inventory",
+      "main_claim": "Immutable spot snapshots and deterministic quote/limit/unleveraged checks; not end-to-end execution proof.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "65abba46df570066e70bf9295fe0608ad701a9266a50ac3fc6ba8e2c80e1919f"
+    },
+    {
+      "id": "RL-C03",
+      "title": "gym-core/src/gym/services/trading/capital_arbiter.py",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/capital_arbiter.py",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Full short source read",
+      "main_claim": "Scoped simulated capital leases reserve via accounting postings and proposal admission command.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "91b7ec4409ab5b87403d89478d78e7924edaf52fbc76cf66d7ae3bfc6feaa73f"
+    },
+    {
+      "id": "RL-C04",
+      "title": "gym-core/src/gym/services/trading/executor_contract.py",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/executor_contract.py",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Full short source read",
+      "main_claim": "Numeric ticket comparison validates exact quantities/bounds and returns disarmed/no funded authority.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "f9018a4132f6f416a38311af91e90dc8343f29c3c27b65bfcca71ebf486071f1"
+    },
+    {
+      "id": "RL-C05",
+      "title": "gym-core/src/gym/domain/meta_combiner.py",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/meta_combiner.py",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Full short source read",
+      "main_claim": "Ordered realized outcomes, decay/shrinkage, bounded weights and abstention cash reserve.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "6fe5c74854f7ff179c39f81aa59184fd05708e47bc31d083ef82a20aff6ce449"
+    },
+    {
+      "id": "RL-C06",
+      "title": "gym-core/src/gym/services/research_jobs.py",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/research_jobs.py",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Selected queue/store source lines1–140",
+      "main_claim": "Allowlisted durable jobs, capacity16, idempotency, interruption semantics and FIFO claim.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "f60480065b26bf40bc60dc740c27a47997eabc4a622fd4c8dfbce64d077dc21e"
+    },
+    {
+      "id": "RL-C07",
+      "title": "gym-core/src/gym/services/trial_governance.py",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trial_governance.py",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Selected registration/budget/release fields lines30–118 plus function inventory",
+      "main_claim": "Existing active-trial budget and release/family evidence seams.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "a5e88d01872465fca30533856fa92fd6e224bec75c99be179a931eebe39a1f26"
+    },
+    {
+      "id": "RL-C08",
+      "title": "gym-core/pyproject.toml",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/pyproject.toml",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Dependency lines and scoped text search",
+      "main_claim": "Minimal dependencies/research optional NumPy/sklearn; scoped search found no named RL/Gymnasium implementation.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "ca3400192fa191a2680891d3481f7af55a5db62b9fc57dbbbe53f9bd3581f73c"
+    },
+    {
+      "id": "RL-C09",
+      "title": "executor/exec-core/src/execution_admission.rs",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-core/src/execution_admission.rs",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Selected lines1–180 read; authority.rs also read",
+      "main_claim": "Pure advisory checks never grant funded authority and booleans are not authenticated capabilities.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "01bade1b883d16878cab8333fcb54061f962619d3649daedb7d976fe090775ac"
+    },
+    {
+      "id": "RL-C10",
+      "title": "executor/exec-svc/src/native_admission.rs",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "repository snapshot2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-svc/src/native_admission.rs",
+      "venue": "project repository",
+      "type": "primary code/static inspection",
+      "read_depth": "Keyword/function inventory only, not full service audit",
+      "main_claim": "Native service appears to check runtime/credential context, quote freshness, available assets and gate admission; behavior not verified here.",
+      "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+      "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+      "conflict": "Project-authored implementation",
+      "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "file_sha256": "150726058a5ec1f30ef8e3577d88f3a568b09752d7e7566e617e2e9142f8d431"
+    }
+  ],
+  "tool_limitations": [
+    "alphaXiv DOI retrieval for RL013 returned empty content; direct web DOI access failed.",
+    "Direct arXiv web open for RL012 failed; primary selected text was available via alphaXiv.",
+    "RLlib requested source path not found through alphaXiv; used official docs.",
+    "Most framework default-branch source reads are not commit-pinned; pin/license/dependency recheck required before adoption.",
+    "Ng–Harada–Russell PDF extracted as garbled text in both alphaXiv and web; readable primary author/indexed summary used, proof not claimed as inspected.",
+    "Original NYU Almgren–Chriss PDF fetch failed; publisher/primary preprint first page retrieved through web.",
+    "No full systematic search or replication of the167papers in the finance survey; no deep RL framework runtime benchmark."
+  ],
+  "search_log": [
+    {
+      "date": "2026-12-08",
+      "tool": "alphaXiv discover_papers",
+      "scope": "Single broad discovery request across foundational/recent RL, finance, offline OPE, constrained safety, execution, bandits and world models;18ranked leads returned.",
+      "raw_scratch": "02-rl-discovery-raw.json"
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "alphaXiv answer_pdf_queries",
+      "scope": "Targeted primary selected-page reads: CQL, IQL, evaluation, CPO, shielding, reward alignment, DR-OPE, Deep Hedging, Decision Transformer, survey, Dreamer, nonstationary bandits, CVaR control, shaping, execution.",
+      "raw_scratch": "02-rl-primary-*"
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "official web search/open",
+      "scope": "Verification/discovery for evaluation/OPE, recent finance methodology, RLlib docs, primary control/bandit/risk/shaping publications; inaccessible pages recorded.",
+      "raw_scratch": "02-rl-foundation-search.json and02-rl-primary-web2.json"
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "alphaXiv GitHub file reader",
+      "scope": "Selected official framework implementations/READMEs and13LICENSEfiles; failed RLlib source path fell back to official docs.",
+      "raw_scratch": "02-rl-framework-*"
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "local read-only code inspection",
+      "scope": "Exact repository SHA verification; scoped RL dependency/policy search; selected source files and separate Rust admission/source inventory.",
+      "raw_scratch": "02-rl-code-evidence.json"
+    }
+  ],
+  "last_updated": "2026-12-08",
+  "integrity": {
+    "baseline_sha256": "48af42b6d8d42c46f40f2afa24bf5e875191c32b32eaea6c32cbea20877ad8e5",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "no_prior_audit_used": true,
+    "financial_performance_replication": false,
+    "raw_third_party_reading_text_excluded_from_deliverable": true
+  }
+}

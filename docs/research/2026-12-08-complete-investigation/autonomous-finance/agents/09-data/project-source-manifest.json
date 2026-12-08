@@ -1,0 +1,37 @@
+{
+  "read_only": true,
+  "raw_protected_data_read": false,
+  "code_executed": false,
+  "snapshots": [
+    {
+      "snapshot": "Trade",
+      "expected_head": "3459570ee606ccaf9a794bd7588503891012242f",
+      "observed_head": "3459570ee606ccaf9a794bd7588503891012242f",
+      "files": {
+        "gym-core/src/gym/services/research_protocol.py": "43c386b0a3b3a7f00c67b041de9ebfd0f7512472f4e51eff5078127da8708744",
+        "gym-core/src/gym/services/holdout_ledger.py": "b0aeffe0551c716a335f9f6e2eb2abffb8dbf1988b3038ee57e65b2ea1fab75b",
+        "gym-core/src/gym/services/trial_ledger.py": "a5dd3d01e275a7ea2d19e73f8e4e2d6ef24dd3e8b77133cfde6fe6361ac8a363",
+        "gym-core/src/gym/services/research_grounding.py": "c394aad71dd0e614d57acad0eb66c00a970e7854b6ec7a7070a5199ae9849349",
+        "gym-core/src/gym/services/research_actions.py": "a3b4f4820f77d95dc4ca931da59e7044f9b5c6a3c97fb43dac8ca1dbbb9f0dc5",
+        "gym-core/src/gym/services/research_jobs.py": "f60480065b26bf40bc60dc740c27a47997eabc4a622fd4c8dfbce64d077dc21e",
+        "gym-core/src/gym/adapters/candle_reader.py": "01a4b97f6e993eff585b47af0a354f44546b092b0873106823de85e31456ab15",
+        "gym-core/docs/independent-custody-protocol.md": "1b69c7d4df2a14b90722d4b1e5951d3ef9a619b7bed2947c22cee3c02ca50845"
+      }
+    },
+    {
+      "snapshot": "Trade-follow-through",
+      "expected_head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "observed_head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "files": {
+        "gym-core/src/gym/services/research_protocol.py": "43c386b0a3b3a7f00c67b041de9ebfd0f7512472f4e51eff5078127da8708744",
+        "gym-core/src/gym/services/holdout_ledger.py": "b0aeffe0551c716a335f9f6e2eb2abffb8dbf1988b3038ee57e65b2ea1fab75b",
+        "gym-core/src/gym/services/trial_ledger.py": "a5dd3d01e275a7ea2d19e73f8e4e2d6ef24dd3e8b77133cfde6fe6361ac8a363",
+        "gym-core/src/gym/services/research_grounding.py": "c394aad71dd0e614d57acad0eb66c00a970e7854b6ec7a7070a5199ae9849349",
+        "gym-core/src/gym/services/research_actions.py": "a3b4f4820f77d95dc4ca931da59e7044f9b5c6a3c97fb43dac8ca1dbbb9f0dc5",
+        "gym-core/src/gym/services/research_jobs.py": "f60480065b26bf40bc60dc740c27a47997eabc4a622fd4c8dfbce64d077dc21e",
+        "gym-core/src/gym/adapters/candle_reader.py": "01a4b97f6e993eff585b47af0a354f44546b092b0873106823de85e31456ab15",
+        "gym-core/docs/independent-custody-protocol.md": "1b69c7d4df2a14b90722d4b1e5951d3ef9a619b7bed2947c22cee3c02ca50845"
+      }
+    }
+  ]
+}

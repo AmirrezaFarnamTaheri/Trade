@@ -1,0 +1,16 @@
+{
+  "kind": "actual aiohttp route with synthetic canonical SQLite fixture",
+  "created_previews": 501,
+  "previews_unexpired_during_request": true,
+  "ui_slice_method": "Python equivalent of current JS slice(-100).reverse(); not browser validation",
+  "http_status": 200,
+  "returned_tickets": 500,
+  "truncated": true,
+  "oldest_in_response": true,
+  "newest_in_response": false,
+  "newest_in_current_ui_slice": false,
+  "response_first_matches_insertion_1": true,
+  "response_last_matches_insertion_500": true,
+  "authority": "OFFLINE_ONLY",
+  "state": "OFFLINE_ONLY"
+}

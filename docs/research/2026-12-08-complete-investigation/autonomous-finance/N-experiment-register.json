@@ -1,0 +1,183 @@
+{
+  "schema": "experiment-register/1",
+  "status": "COMPLETE_STUDY_INVENTORY_REVIEW_QUALIFICATIONS_IN_CLAIM_REGISTER",
+  "count": 13,
+  "pooling_warning": "Do not sum case, episode, comparison or seed counts into a sample size for real-market inference. Multiple methods and cost levels reuse the same paths.",
+  "studies": [
+    {
+      "id": "MKT-MECHANISMS",
+      "owner": "01-markets",
+      "question": "How do finite AMM depth and fixed yield costs alter apparent opportunities?",
+      "classification": "Illustrative, not formally preregistered",
+      "artifacts": [
+        "agents/01-markets/experiments/"
+      ],
+      "scale": "3 constant-product AMM cases and 2 fixed-cost yield cases",
+      "result": "Finite liquidity and fixed costs can invalidate headline opportunity/yield comparisons.",
+      "review": "agents/08-risk/cross-review.json",
+      "qualification": "Constructed mechanisms, no calibrated fees, real pools, returns or account access."
+    },
+    {
+      "id": "MKT-NAV-PROBE",
+      "owner": "01-markets",
+      "question": "Does base-currency valuation respect the USD/USDT dimensional conversion?",
+      "classification": "Read-only paired project probe",
+      "artifacts": [
+        "agents/01-markets/experiments/"
+      ],
+      "scale": "3 stated basis values; copied original and separate repaired class",
+      "result": "At 0.8 USD per USDT, USD100 is125 USDT. The original inspected path yields80; separate repair yields125.",
+      "review": "agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "qualification": "Scoped exact source comparison, not a claim about all valuation paths or installed software."
+    },
+    {
+      "id": "PORT-EXP-01",
+      "owner": "02-portfolio",
+      "question": "Can dated joint allocation outperform independent sleeves and capital-time ranking within a finite model?",
+      "classification": "Frozen synthetic protocol",
+      "artifacts": [
+        "agents/02-portfolio/experiments/cross_horizon/"
+      ],
+      "scale": "100 initial CU; dated liabilities/reserves; finite LP plus independent vertex and rational dual expressions; five fixed-plan stresses",
+      "result": "Base LP terminal cash 60.7010526 versus fixed allocation 59.65 and feasible ranking 59.556; independent maximum sleeves infeasible. All five fixed-plan stresses fail at least one constraint.",
+      "review": "agents/10-validation/review-results/authority-portfolio.json",
+      "qualification": "Base optimum independently confirmed. Delayed-B exposure/receivable state incomplete; negative reservation accepted; incompatible-owner/protected-hedge labels do not exercise general guards. Stress-known reoptimization is clairvoyant."
+    },
+    {
+      "id": "ARCH-EXP-01",
+      "owner": "03-architecture",
+      "question": "Does atomic capital admission prevent modeled concurrent oversubscription?",
+      "classification": "Frozen synthetic protocol",
+      "artifacts": [
+        "agents/03-architecture/experiment/"
+      ],
+      "scale": "17 fixed cases;5,000 generated attempts over50 seeds;6 interleavings",
+      "result": "Registered cases reproduce; naive oversubscription in4/6 schedules vs0/6 guarded.",
+      "review": "agents/10-validation/review-results/authority-portfolio.json",
+      "qualification": "Malformed fills and incomplete unresolved-reservation replay defeat general safety/recovery claims. In-memory integer spot model, not an installed financial kernel."
+    },
+    {
+      "id": "TF-CAD-01",
+      "owner": "04-timeframes",
+      "question": "How do action cadence and no-trade regions interact with cost and signal persistence?",
+      "classification": "Frozen synthetic protocol",
+      "artifacts": [
+        "agents/04-timeframes/experiment/"
+      ],
+      "scale": "5 scenarios ×24 shared innovation sequences ×6 one-way cost levels ×7 policies =5,040 cases;120 scenario-path instances",
+      "result": "At5bps one-way cost, persistent-signal meanPnL: minute sign−0.862692,24-step sign+0.368168,hysteresis+0.443698. Several other scenarios favor abstention.",
+      "review": "agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "qualification": "Trade-tape accounting independently reconstructed. No annualization, market alpha, observed fill capacity or proof of value from more frequent observation."
+    },
+    {
+      "id": "INV-EXP-01",
+      "owner": "05-investment",
+      "question": "How do historical vintages, valuation assumptions and thesis constraints affect analysis?",
+      "classification": "Frozen synthetic protocol after permitted source inspection; before implementation/run",
+      "artifacts": [
+        "agents/05-investment/experiments/"
+      ],
+      "scale": "21 fixed cases;9 DCF sensitivity cells;15 original contract checks",
+      "result": "Registered vintage cases and DCF arithmetic reproduce; wrong latest-now lookup differs in4/5 cases. DCF grid17.7289–55.0064/share, central28.7145,72.63%terminal component.",
+      "review": "agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "qualification": "Sensitivity range is not a confidence interval. Independent semantic-vintage and adversarial schema cases fail; general grounding/PIT readiness rejected. No orders generated."
+    },
+    {
+      "id": "RL-CONTROL-01",
+      "owner": "07-adaptive",
+      "question": "Does selected Q-learning improve on same-data estimated-model control in a bounded trading task?",
+      "classification": "Frozen synthetic protocol; preserved pre-fit v1 failure and separately frozen v2 amendment",
+      "artifacts": [
+        "agents/07-adaptive/experiment-output-v2/",
+        "agents/07-adaptive/experiment-protocol.md",
+        "agents/07-adaptive/experiment-amendment-v2.md"
+      ],
+      "scale": "15Q fits;1global rate selected using1,024 validation episodes;4×4,096 final paired paths;573,440 episode-policy records",
+      "result": "Q mean nominal0.81206 vsestimated-DP0.82896; all20 case×training-seed paired intervals favor estimated-DP. Faster adaptation helps reversal but hurts stationary performance.",
+      "review": "agents/10-validation/review-results/adaptive.json",
+      "qualification": "Independent recursion/rollout verifies core results. Reserve provably slack; purchase-only gate and guaranteed terminal exit; true-model oracle knows shifts. No general RL verdict or real-market utility."
+    },
+    {
+      "id": "EXE-EXP-01",
+      "owner": "06-execution",
+      "question": "What execution, fee, cancellation and queue outcomes are identifiable under explicitly stated data?",
+      "classification": "Frozen synthetic protocol and code",
+      "artifacts": [
+        "agents/06-execution/experiment/"
+      ],
+      "scale": "17 outcomes;244 author exact field comparisons;3unsupported requests;reviewer70fields plus12cancel prefixes",
+      "result": "Same public queue trace admits0or2own fills; delayed fill keeps101.101USD reserved; one residualX changes+1.498 to−18.502USD asmark100→80.",
+      "review": "agents/10-validation/review-results/execution-risk.json",
+      "qualification": "Exact bounded mechanics, not venue conformance. Negative price and inconsistent cumulative-fill probes expose missing general intake/hold enforcement."
+    },
+    {
+      "id": "RISK-EXP01",
+      "owner": "08-risk",
+      "question": "Can a solvent marked book fail dated cash and collateral obligations?",
+      "classification": "Frozen synthetic protocol",
+      "artifacts": [
+        "agents/08-risk/experiments/"
+      ],
+      "scale": "135,000 synthetic USD initial book; 8 assets; 13 scenarios × 2 policies; 52 stage ledgers",
+      "result": "S06 positive equity 67,900 yet at least 20,300 shortfall; S12 same-wealth prepositioning reduces this to 8,300. S11 retains 37,300 gross unpaid liabilities.",
+      "review": "agents/10-validation/review-results/execution-risk.json",
+      "qualification": "Exact conservation and optimistic-liquidity bounds independently confirmed. Scenarios manually specify common impairments; no calibrated probabilities or generic dependency engine."
+    },
+    {
+      "id": "ROOT-EXP-01",
+      "owner": "root",
+      "question": "Does lower aggregate forecast error guarantee better cost-aware decision utility?",
+      "classification": "Frozen constructed counterexample",
+      "artifacts": [
+        "experiments/ROOT-EXP-01/"
+      ],
+      "scale": "100 unit-notional opportunities;5roundtripcosts;5policies;25cases",
+      "result": "A RMSE4.7434 vsB15.8398,but at5bps complete roundtrip cost additive net score590vs950. At0costAwins1090vs1000;at1,10,20costthey tie.",
+      "review": "agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "qualification": "Exact counterexample independently confirmed; additive scores are not portfolio returns. B does not dominate; hindsight bound is not investable."
+    },
+    {
+      "id": "VAL-EXP-01",
+      "owner": "10-validation",
+      "question": "How do cumulative false alarms and late-change detection differ under repeated marginal tests and fixed error budgets?",
+      "classification": "Frozen synthetic protocol and code",
+      "artifacts": [
+        "agents/10-validation/monitoring-protocol.md",
+        "agents/10-validation/monitoring-output/"
+      ],
+      "scale": "200 monitoring times; 50,000 shared innovation sequences; 3 means × 3 rules = 450,000 scenario-rule records",
+      "result": "Null first-alarm rates 99.992% naive, 4.744% finite Bonferroni, 4.912% alpha spending. Moderate late-shift conditional detection 78.49% versus 6.22% for the two controlled rules.",
+      "review": "N-root-independent-monitoring-review.json",
+      "qualification": "Root independently reconstructs all existing records and analytical formulas. Known-variance iid normal assumptions, no restart, no financial utility; intervention costs are stipulated abstract units."
+    },
+    {
+      "id": "DATA-X1",
+      "owner": "09-data",
+      "question": "How do semantic historical facts, complementary research acquisition and isolated confirmation affect decisions?",
+      "classification": "Frozen synthetic protocol, manual expectations and implementation",
+      "artifacts": [
+        "agents/09-data/experiment/"
+      ],
+      "scale": "19 semantic cases; 190 permutation/duplicate checks; 128 acquisition subsets over 32 states; 40,000 Monte Carlo observations; 4,000 repetitions of 20 null candidates; 11 typed evidence-gate cases",
+      "result": "Strict fixture 19/19; complementary optimum net utility 1.60 versus greedy 0.65 and cheap-first 1.29. Leaked confirmation false promotion 45.275% versus independent confirmation 2.95% and Bonferroni 3.65%.",
+      "review": "agents/10-validation/cross-review-ledger.json",
+      "qualification": "Finite trusted-metadata fixtures, known sensor dependencies and fixed iid null family. No actual source authenticity, protected evaluator, LLM invocation, pretraining cure or market return. Final independent review scope is in the claim ledger."
+    },
+    {
+      "id": "ECON-X01",
+      "owner": "11-economics",
+      "question": "When do full costs, reserves and stressed capacity leave a feasible capital interval under stipulated gross edge?",
+      "classification": "Frozen hypothetical economic scenario model and exact oracle",
+      "artifacts": [
+        "agents/11-economics/experiment-registration.md",
+        "agents/11-economics/experiment-freeze.json",
+        "agents/11-economics/assumptions.json",
+        "agents/11-economics/results/"
+      ],
+      "scale": "6 scope budgets; 30 capital rows; 21 base frontiers; 756 fixed sensitivity frontiers; 360 reserve cases; 27 collateral cases; author exact oracle 9,863 checks",
+      "result": "Lower-turnover example requires 29.21% gross benchmark-relative edge on active equity at $1m total equity versus 4.235% at $10m. At assumed 5% edge, modeled equity interval is $7.84m–$15.63m. 587 of 756 chosen sensitivity frontiers are infeasible.",
+      "review": "agents/10-validation/cross-review-ledger.json",
+      "qualification": "Pre-tax hypothetical planning arithmetic; edge, budgets, liquidity and staffing are inputs, not forecasts or owner recommendations. Sensitivity frequencies are not probabilities. Annual capital/capacity screens and separately dated collateral scenarios are distinct. Final independent review scope is in the claim ledger."
+    }
+  ]
+}

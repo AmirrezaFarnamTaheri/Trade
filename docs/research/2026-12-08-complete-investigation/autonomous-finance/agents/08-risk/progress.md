@@ -1,0 +1,11 @@
+# Progress
+
+2026-12-08T17:35:44.895423+00:00 — Mandate preserved. Complete brief and recommendation schema are being read. Independent Phase A underway; no repository or prior conclusions inspected. Next: freeze first-principles baseline after primary-source review, register synthetic stress fixture, then execute exact accounting/oracle comparisons.
+
+2026-12-08T17:37:42.889372+00:00 — Independent baseline FROZEN; SHA256 b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f. Six primary references registered. Awaiting root reconciliation release while proceeding with synthetic fixture.
+
+## 2026-12-08 — Post-study completion checkpoint
+The frozen RISK-EXP01 study completed all 26 registered runs. Same-author independent-formulation oracle and stateful engine agree on all cases, with no invariant failures. Assignment10 independently reconstructed all 26 runs/52 stage ledgers and confirmed collateral/debt, late cure and finite-depth shortfalls. Its route-bound check found exact terminal minimum shortfalls for S06 (20300), S11 (37300), and S12 (8300) within the fixture; no general optimizer claim. Issuer and bridge impairments are manually declared scenario conditions, not demonstrated automatic dependency propagation. Source review, project reconciliation, recommendations and final manifest remain in progress. Frozen artifacts remain unchanged.
+
+## 2026-12-08T17:59:15.770041+00:00 — COMPLETE
+Completed report.md (4517 words), recommendations.json/.md (12 recommendations; all17 substantive fields), sources.json (41 primary records), project-reconciliation.md and20-file source manifest, cross-review.json (18 claims:16 supported,2 narrowed;1 failed source-title component), experiment report with all26 registered runs and independent review receipt.23 fixed external mechanism cases were independently recalculated; no new financial experiment was added.97 bounded artifact/hash/completeness checks passed with zero failures. Frozen baseline/protocol/config/code unchanged. No project modifications, imports, account calls, credentials, trades, policy changes or deployment. Source DISARMED/uncertified; installed host UNOBSERVED; funded authority absent. Negatives and material external requirements are retained; no optional follow-up experiments remain.

@@ -1,0 +1,79 @@
+{
+  "source_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "source_file": "/workspace/scratch/d0ff2123179f/Trade/gym-core/scripts/instant_gate_check.py",
+  "scope": "synthetic isolated probes; no real account, no network, no source changes",
+  "stale_g1": {
+    "fixture": "10-day lag; one non-null empty depth object; one Nobitex row",
+    "actual": {
+      "gate": "G1-Instant",
+      "passed": true,
+      "collector_connected": true,
+      "shards": 2,
+      "markets": 40,
+      "lag_s": 864000,
+      "depth5_rows": 1,
+      "nobitex_rows": 1
+    },
+    "expected": "FAIL under stated current/zero-lag/depth5 contract"
+  },
+  "hourly_entry_gap": {
+    "fixture": "five equal-weight assets; enter only after 100->200 open gap; all later prices 200",
+    "actual_holdout_daily_returns": [
+      0.9985000000000002,
+      0.0,
+      -0.0015,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual_holdout_metrics": {
+      "n": 9,
+      "ann_sharpe": 6.358,
+      "dsr": 0.1698,
+      "ret_pct": 99.55,
+      "max_dd_pct": 0.15
+    },
+    "actual_closed_trade_net_bps_sum": -150.0,
+    "expected_gross_investment_return": 0.0,
+    "expected_daily_return_sum_after_same_cost_assumptions": -0.003,
+    "actual_daily_return_sum": 0.9970000000000002,
+    "unearned_pre_entry_return": 1.0000000000000002,
+    "expected_compounded_return_pct_same_daily_costs": -0.299774999999991,
+    "assertion": "daily performance incorrectly includes a 100% pre-entry gain while closed trades lose fees"
+  },
+  "candidate_b_gate_omissions": {
+    "fixture": "holdout DSR=0.01; placebo p=0.99; full DSR=0.99; positive holdout Sharpe",
+    "actual": {
+      "status": "OK",
+      "dev_metrics": {
+        "n": 365,
+        "ann_sharpe": 3.0,
+        "dsr": 0.99,
+        "ret_pct": 30.0,
+        "max_dd_pct": 10.0
+      },
+      "holdout_365d_metrics": {
+        "n": 100,
+        "ann_sharpe": 0.01,
+        "dsr": 0.01,
+        "ret_pct": 0.01,
+        "max_dd_pct": 10.0
+      },
+      "full_metrics": {
+        "n": 365,
+        "ann_sharpe": 3.0,
+        "dsr": 0.99,
+        "ret_pct": 30.0,
+        "max_dd_pct": 10.0
+      },
+      "cpcv_pbo": 0.1,
+      "placebo_p": 0.99,
+      "causality_ok": true,
+      "passes_g2_instant": true
+    },
+    "expected": "FAIL under checkpoint's DSR>=0.95 and placebo p<0.05 requirements"
+  }
+}

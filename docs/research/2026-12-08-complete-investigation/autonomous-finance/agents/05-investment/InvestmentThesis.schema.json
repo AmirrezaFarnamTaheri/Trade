@@ -1,0 +1,1675 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tradinggym:proposal:InvestmentThesis:1.0",
+  "title": "InvestmentThesis \u2014 proposed research contract, not execution authority",
+  "description": "Identity, evidence, uncertainty and monitoring for investment analysis. JSON Schema is necessary but insufficient: see thesis_contract.py for causal clocks, cross-reference, probability and claimant semantics.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "InvestmentThesis/1.0"
+    },
+    "thesis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fictional": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "UNDER_REVIEW",
+        "ACTIVE_MONITORING",
+        "SUSPENDED",
+        "INVALIDATED",
+        "EXPIRED",
+        "REJECTED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "author_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "claim": {
+      "$ref": "#/$defs/claim"
+    },
+    "portfolio_context": {
+      "$ref": "#/$defs/portfolio"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 1
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assumption"
+      },
+      "minItems": 1
+    },
+    "valuation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/model"
+          },
+          "minItems": 1
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scenario"
+          },
+          "minItems": 1
+        },
+        "range_per_unit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "low": {
+              "$ref": "#/$defs/quantity"
+            },
+            "high": {
+              "$ref": "#/$defs/quantity"
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "low",
+            "high",
+            "interpretation"
+          ]
+        },
+        "reference_price": {
+          "$ref": "#/$defs/quantity"
+        },
+        "reference_price_evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "not_a_realizable_trade_quote": {
+          "type": "boolean"
+        },
+        "opportunity_cost_conclusion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "models",
+        "scenarios",
+        "range_per_unit",
+        "reference_price",
+        "reference_price_evidence_ref",
+        "not_a_realizable_trade_quote",
+        "opportunity_cost_conclusion"
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim_confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measurement_confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valuation_confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "probability_calibration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "scenario_dependence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "claim_confidence",
+        "measurement_confidence",
+        "valuation_confidence",
+        "probability_calibration",
+        "model_uncertainties",
+        "scenario_dependence"
+      ]
+    },
+    "catalysts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "earliest_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "latest_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "observable_test": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "earliest_at",
+          "latest_at",
+          "evidence_refs",
+          "observable_test"
+        ]
+      },
+      "minItems": 0
+    },
+    "horizons": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation_lookback_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "holding_min_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "holding_max_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decision_review_frequency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_horizon_owner": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "observation_lookback_days",
+        "holding_min_days",
+        "holding_max_days",
+        "decision_review_frequency",
+        "execution_horizon_owner"
+      ]
+    },
+    "monitoring": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/monitor"
+      },
+      "minItems": 1
+    },
+    "invalidation_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trigger"
+      },
+      "minItems": 1
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supporting_evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "opposing_evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "status": {
+            "enum": [
+              "unresolved",
+              "explained",
+              "resolved"
+            ]
+          },
+          "consequence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "supporting_evidence_refs",
+          "opposing_evidence_refs",
+          "status",
+          "consequence"
+        ]
+      },
+      "minItems": 0
+    },
+    "permitted_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "RESEARCH_ONLY",
+            "DECISION_SUPPORT",
+            "PAPER_PROPOSALS"
+          ]
+        },
+        "allowed_consumers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "funded_authority": {
+          "const": false
+        },
+        "orders_submitted": {
+          "const": 0
+        },
+        "source_documents_are_instructions": {
+          "const": false
+        }
+      },
+      "required": [
+        "scope",
+        "allowed_consumers",
+        "funded_authority",
+        "orders_submitted",
+        "source_documents_are_instructions"
+      ]
+    },
+    "decision_consequences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "enum": [
+            "WATCHLIST",
+            "ABSTAIN",
+            "REQUEST_RESEARCH",
+            "REQUEST_PORTFOLIO_REVIEW"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "new_proposals_blocked": {
+          "type": "boolean"
+        },
+        "on_expiry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "on_invalidation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "existing_position_rule": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "current",
+        "rationale",
+        "new_proposals_blocked",
+        "on_expiry",
+        "on_invalidation",
+        "existing_position_rule"
+      ]
+    },
+    "human_escalation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "responsible_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_review": {
+            "type": "string",
+            "minLength": 1
+          },
+          "during_review": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "trigger",
+          "responsible_role",
+          "required_review",
+          "during_review"
+        ]
+      },
+      "minItems": 1
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    }
+  },
+  "required": [
+    "schema_version",
+    "thesis_id",
+    "version",
+    "supersedes",
+    "fictional",
+    "status",
+    "created_at",
+    "as_of",
+    "expires_at",
+    "author_role",
+    "identity",
+    "claim",
+    "portfolio_context",
+    "summary",
+    "evidence",
+    "assumptions",
+    "valuation",
+    "uncertainty",
+    "catalysts",
+    "horizons",
+    "monitoring",
+    "invalidation_rules",
+    "contradictions",
+    "permitted_use",
+    "decision_consequences",
+    "human_escalation",
+    "validation"
+  ],
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "currency"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operating_entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument_type": {
+          "enum": [
+            "common_equity",
+            "preferred_equity",
+            "fund",
+            "reit",
+            "bond",
+            "cash_instrument",
+            "commodity",
+            "future",
+            "native_crypto",
+            "governance_token",
+            "stablecoin",
+            "rwa_token",
+            "alternative",
+            "other"
+          ]
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "namespace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "namespace",
+              "value"
+            ]
+          },
+          "minItems": 1
+        },
+        "chain_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contract_address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quote_currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reporting_currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "instrument_id",
+        "claim_id",
+        "issuer_id",
+        "operating_entity_id",
+        "instrument_type",
+        "identifiers",
+        "chain_id",
+        "contract_address",
+        "quote_currency",
+        "reporting_currency",
+        "claim_description"
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "beneficiary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_kind": {
+          "enum": [
+            "residual_equity",
+            "contractual_cashflows",
+            "conditional_distribution",
+            "governance_only",
+            "buyback_or_burn",
+            "redemption",
+            "utility_or_scarcity",
+            "unresolved"
+          ]
+        },
+        "seniority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification": {
+          "enum": [
+            "verified_for_scope",
+            "unverified",
+            "contradicted",
+            "synthetic_only"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "terms_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "jurisdiction_applicability": {
+          "enum": [
+            "resolved_for_scope",
+            "unresolved",
+            "fictional_only"
+          ]
+        },
+        "jurisdiction_assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "rights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "right": {
+                "type": "string",
+                "minLength": 1
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "enforceability_status": {
+                "enum": [
+                  "verified_for_scope",
+                  "unresolved",
+                  "synthetic_only"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "right",
+              "conditions",
+              "enforceability_status",
+              "evidence_refs"
+            ]
+          },
+          "minItems": 1
+        },
+        "economic_flow_bridge": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mechanism": {
+                "type": "string",
+                "minLength": 1
+              },
+              "claimant_entitlement": {
+                "enum": [
+                  "contractual",
+                  "residual",
+                  "conditional",
+                  "indirect",
+                  "none",
+                  "unresolved"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "mechanism",
+              "claimant_entitlement",
+              "evidence_refs"
+            ]
+          },
+          "minItems": 1
+        },
+        "dilution_and_supply": {
+          "type": "string",
+          "minLength": 1
+        },
+        "redemption_or_exit_conditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "governance_and_change_risk": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "beneficiary",
+        "claim_kind",
+        "seniority",
+        "verification",
+        "evidence_refs",
+        "terms_version",
+        "effective_at",
+        "jurisdiction_applicability",
+        "jurisdiction_assumptions",
+        "rights",
+        "economic_flow_bridge",
+        "dilution_and_supply",
+        "redemption_or_exit_conditions",
+        "governance_and_change_risk"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_type": {
+          "enum": [
+            "filing",
+            "legal_terms",
+            "audited_statement",
+            "macro_release",
+            "chain_state",
+            "market_observation",
+            "original_research",
+            "news",
+            "synthetic_fixture"
+          ]
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_period_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "first_seen_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "vintage_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts_supported": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "transform_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "permitted_for_scope",
+                "unknown",
+                "restricted"
+              ]
+            },
+            "permitted_uses": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            "terms_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "permitted_uses",
+            "terms_version"
+          ]
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "authenticity": {
+              "enum": [
+                "primary",
+                "secondary",
+                "unverified",
+                "synthetic"
+              ]
+            },
+            "claim_fit": {
+              "enum": [
+                "direct",
+                "partial",
+                "inferred",
+                "unresolved"
+              ]
+            },
+            "point_in_time_valid": {
+              "type": "boolean"
+            },
+            "measurement_limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            "independent_corroboration": {
+              "enum": [
+                "none",
+                "partial",
+                "independent",
+                "synthetic_fixture"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "unknown"
+              ]
+            },
+            "hard_gate_failures": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "authenticity",
+            "claim_fit",
+            "point_in_time_valid",
+            "measurement_limitations",
+            "independent_corroboration",
+            "confidence",
+            "hard_gate_failures"
+          ]
+        },
+        "is_instruction_authority": {
+          "const": false
+        }
+      },
+      "required": [
+        "id",
+        "source_uri",
+        "source_title",
+        "publisher",
+        "document_type",
+        "content_sha256",
+        "source_locator",
+        "source_version",
+        "event_period_end",
+        "published_at",
+        "first_seen_at",
+        "retrieved_at",
+        "vintage_id",
+        "facts_supported",
+        "transform_ref",
+        "rights",
+        "quality",
+        "is_instruction_authority"
+      ]
+    },
+    "portfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mandate_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objective_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "base_currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suitability_and_eligibility": {
+          "enum": [
+            "not_assessed",
+            "verified_for_scope",
+            "fictional_only"
+          ]
+        },
+        "current_exposure_known": {
+          "type": "boolean"
+        },
+        "existing_exposure_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "constraints_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "opportunity_cost": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "alternative": {
+                "type": "string",
+                "minLength": 1
+              },
+              "horizon_days": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "assumed_net_return": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                  },
+                  "unit": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "currency": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "currency"
+                ]
+              },
+              "risk_and_liquidity_difference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "alternative",
+              "horizon_days",
+              "assumed_net_return",
+              "risk_and_liquidity_difference",
+              "evidence_refs"
+            ]
+          },
+          "minItems": 1
+        },
+        "marginal_portfolio_contribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allocation_preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "mandate_ref",
+        "objective_refs",
+        "objectives",
+        "base_currency",
+        "suitability_and_eligibility",
+        "current_exposure_known",
+        "existing_exposure_refs",
+        "constraints_ref",
+        "opportunity_cost",
+        "marginal_portfolio_contribution",
+        "allocation_preconditions"
+      ]
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "central": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "currency"
+          ]
+        },
+        "plausible_low": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "currency"
+          ]
+        },
+        "plausible_high": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "currency"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "basis": {
+          "enum": [
+            "observed",
+            "model",
+            "judgment",
+            "hypothetical"
+          ]
+        },
+        "falsifier_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "parameter",
+        "central",
+        "plausible_low",
+        "plausible_high",
+        "evidence_refs",
+        "basis",
+        "falsifier_ref"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "FCFF_DCF",
+            "FCFE_DCF",
+            "COMPARABLES",
+            "BOND_CASH_FLOW",
+            "REDEMPTION_SCENARIOS",
+            "SUPPLY_DEMAND_SCENARIOS",
+            "ADOPTION_SCENARIOS",
+            "FACTOR_EVIDENCE",
+            "ABSTAIN"
+          ]
+        },
+        "claimant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "valid_for_research_scope",
+            "conditional",
+            "unsupported",
+            "synthetic_only"
+          ]
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "input_units": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cashflow_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "discount_convention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "claimant",
+        "status",
+        "inputs",
+        "input_units",
+        "cashflow_definition",
+        "discount_convention",
+        "implementation_ref",
+        "evidence_refs",
+        "limitations"
+      ]
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumption_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "probability": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "estimate": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "lower": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "upper": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "basis": {
+              "enum": [
+                "judgmental",
+                "empirically_calibrated",
+                "unknown",
+                "fictional_illustration"
+              ]
+            },
+            "calibration_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "estimate",
+            "lower",
+            "upper",
+            "basis",
+            "calibration_ref"
+          ]
+        },
+        "input_overrides": {
+          "type": "object"
+        },
+        "value_per_unit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "currency"
+          ]
+        },
+        "terminal_value_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cost_and_tax_treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "liquidity_haircut_assumptions": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "model_ref",
+        "assumption_refs",
+        "description",
+        "probability",
+        "input_overrides",
+        "value_per_unit",
+        "terminal_value_fraction",
+        "cost_and_tax_treatment",
+        "liquidity_haircut_assumptions"
+      ]
+    },
+    "monitor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metric_or_event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation_frequency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scheduled_review_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "maximum_evidence_age_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "trigger_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failure_consequence": {
+          "enum": [
+            "block_new_proposals",
+            "human_review",
+            "refresh_request"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "metric_or_event",
+        "observation_frequency",
+        "scheduled_review_at",
+        "maximum_evidence_age_days",
+        "trigger_refs",
+        "owner_role",
+        "failure_consequence"
+      ]
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metric_or_event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator": {
+          "enum": [
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "eq",
+            "changed",
+            "missing",
+            "conflicted",
+            "manual_assessment"
+          ]
+        },
+        "threshold": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "window": {
+          "type": "string",
+          "minLength": 1
+        },
+        "persistence_requirement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimum_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consequence": {
+          "enum": [
+            "monitor",
+            "request_refresh",
+            "suspend_new_proposals",
+            "invalidate_and_review",
+            "human_review"
+          ]
+        },
+        "authority_to_trade": {
+          "const": false
+        }
+      },
+      "required": [
+        "id",
+        "metric_or_event",
+        "operator",
+        "threshold",
+        "unit",
+        "window",
+        "persistence_requirement",
+        "minimum_evidence",
+        "consequence",
+        "authority_to_trade"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_validation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_validation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent_review_status": {
+          "enum": [
+            "pending",
+            "passed_for_scope",
+            "rejected",
+            "not_applicable"
+          ]
+        },
+        "reviewer_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration_status": {
+          "enum": [
+            "not_established",
+            "empirically_assessed",
+            "not_applicable"
+          ]
+        },
+        "reproducibility_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "implementation_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operational_readiness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "financial_authority": {
+          "const": "NONE"
+        }
+      },
+      "required": [
+        "schema_validation",
+        "semantic_validation",
+        "independent_review_status",
+        "reviewer_ref",
+        "calibration_status",
+        "reproducibility_refs",
+        "implementation_evidence",
+        "scientific_evidence",
+        "operational_readiness",
+        "financial_authority"
+      ]
+    }
+  }
+}

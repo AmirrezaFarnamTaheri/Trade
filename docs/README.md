@@ -35,3 +35,7 @@ Top-level governance, architecture decisions, and system specifications. Start w
 - [Current source owners](current-ownership.md#current-source-owners) — Collection, storage, trading, portfolio, forward evidence, governance, and compatibility boundaries
 - [executor/README.md](../executor/README.md) — Rust protected executor (`DISARMED / NOT CERTIFIED`)
 - [evidence/README.md](../evidence/README.md) — Dated quantitative studies, forward records, offline dashboard, and archive
+
+## Completed independent investigations
+
+The [8 December 2026 report collection](research/2026-12-08-complete-investigation/README.md) contains the full audit, external research and RL, local repair follow-through, autonomous-finance investigation, complete evidence archives, and accepted verification receipts.

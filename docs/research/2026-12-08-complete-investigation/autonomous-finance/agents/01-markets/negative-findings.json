@@ -1,0 +1,57 @@
+[
+  {
+    "id": "MKT-N01",
+    "finding": "Actual operator jurisdiction, legal entity, qualification, capital, accounts and data rights remain unknown.",
+    "consequence": "No financial-admission verdict or funded economic claim."
+  },
+  {
+    "id": "MKT-N02",
+    "finding": "Current primary venue documentation can coexist with stale onboarding pages after migration.",
+    "consequence": "Version/conflict handling is necessary; no brand-level allowlist."
+  },
+  {
+    "id": "MKT-N03",
+    "finding": "No evidence supports stablecoin = insured cash or tokenized asset = direct underlying ownership.",
+    "consequence": "Require exact legal-claim and redemption models."
+  },
+  {
+    "id": "MKT-N04",
+    "finding": "No evidence certifies new-token sellability from listing, warning absence or a single simulation.",
+    "consequence": "Quarantine and bounded-risk research; no scanner safety guarantee."
+  },
+  {
+    "id": "MKT-N05",
+    "finding": "No current executable quotes or historical trade observations were acquired.",
+    "consequence": "No empirical transaction-cost, profitability or capacity estimate."
+  },
+  {
+    "id": "MKT-N06",
+    "finding": "No project-specific market-data license cost or permissions were established.",
+    "consequence": "Cost tiers are requirements; actual budget awaits exact use case."
+  },
+  {
+    "id": "MKT-N07",
+    "finding": "Synthetic AMM/yield results are mechanisms under explicit assumptions.",
+    "consequence": "Cannot be generalized to actual pools, V3/V4, net profitable yield or strategy performance."
+  },
+  {
+    "id": "MKT-N08",
+    "finding": "No universal operating horizon or valuation model fits all instruments.",
+    "consequence": "Specialization and exact coverage declarations are mandatory."
+  },
+  {
+    "id": "MKT-N09",
+    "finding": "Original main and unmerged repairs are materially different; the FX direction correction is not on inspected main.",
+    "consequence": "Keep commit attribution exact and integrate only through established review; no silent repair or merge performed."
+  },
+  {
+    "id": "MKT-N10",
+    "finding": "Broad traditional and on-chain instrument lifecycle/eligibility support was not established by bounded runtime inspection.",
+    "consequence": "Treat as target gaps rather than asserting no prototype exists anywhere."
+  },
+  {
+    "id": "MKT-N11",
+    "finding": "Current quote-numeraire self-price of one is mathematically correct; it alone does not assert USD parity.",
+    "consequence": "Do not invent a stablecoin valuation defect; add wider currency/redemption semantics separately."
+  }
+]

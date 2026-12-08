@@ -1,0 +1,494 @@
+{
+  "schema": "risk-deliverable-verification/1",
+  "at_utc": "2026-12-08T17:58:50.772609+00:00",
+  "scope": "Completeness, source/hash consistency, retained registered results and links only. No added experiments, project imports or operational certification.",
+  "check_count": 97,
+  "failure_count": 0,
+  "checks": [
+    {
+      "check": "independent baseline unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "registered file unchanged: protocol.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "registered file unchanged: fixture.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "registered file unchanged: create_fixture.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "registered file unchanged: engine.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "registered file unchanged: oracle.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "registered file unchanged: verify.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "41 unique primary source records",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "source support and applicability fields complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "12 unique recommendations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-01 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-02 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-03 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-04 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-05 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-06 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-07 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-08 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-09 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-10 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-11 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "RISK-12 all17 substantive fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "18 unique claim reviews",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "ten market plus five investment reviews complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review source references resolve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "review qualifications and external requirements retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "review disposition totals match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all26 registered stress runs present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "recorded exact engine/oracle agreement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "negative deadline results preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "independent risk review retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "independent reviewer receipt source unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "23 existing-case arithmetic reviews match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "arithmetic input unchanged: markets_config",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "arithmetic input unchanged: markets_results",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "arithmetic input unchanged: investment_cases",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "arithmetic input unchanged: investment_results",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "arithmetic input unchanged: nav_main",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "arithmetic input unchanged: nav_repair",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "20 project/evidence artifacts retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P04",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P05",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P06",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P07",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P08",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P09",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P11",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P12",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P13",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P14",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P16",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P17",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P18",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P19",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "project artifact unchanged: RISK-P20",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "separate repair is not ancestor of main",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "recorded project trees clean",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: cross-review-claims.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: report.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: sources.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: cross-review-claims.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: sources.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: InvestmentThesis.schema.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: thesis_contract.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: contract-validation.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: project-reconciliation.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: autonomy-model.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: contracts.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: project-reconciliation.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: report.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cross-review input unchanged: execution-risk.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/report.md"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/independent-review-receipt.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-reconciliation.md"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/independent-baseline.md"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/baseline-freeze.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/sources.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-source-manifest.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-reconciliation.md"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/protocol.md"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/verification.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/independent-review-receipt.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-source-manifest.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-reconciliation.md"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review-input-manifest.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review/arithmetic-review.json"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/recommendations.md"
+    },
+    {
+      "check": "report.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/recommendations.json"
+    },
+    {
+      "check": "project-reconciliation.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-source-manifest.json"
+    },
+    {
+      "check": "project-reconciliation.md sandbox target exists",
+      "passed": true,
+      "detail": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review/arithmetic-review.json"
+    }
+  ]
+}

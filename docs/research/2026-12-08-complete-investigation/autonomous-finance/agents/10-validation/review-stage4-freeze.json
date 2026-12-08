@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-12-08T18:13:33.617775+00:00",
+  "stage": "post-inspection reviewer plan/code before first execution",
+  "author_results_already_inspected": true,
+  "new_financial_trials_authorized": false,
+  "files": {
+    "review-stage4-protocol.md": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904",
+    "review_data.py": "3a5fedc2e9d33cc31701c149c689c2c869346cbe9c074a78274d8f4144c787ca",
+    "review_economics.py": "6876db4388663fc4d8b381d2fa910bb15878d7d76a0d1323f7896f878e5329c2",
+    "review-input-manifest-stage4.json": "cafac14a0311f10ef6c22c80449b8dbebc8c5bd36abcb4b38e53c3bd25062123"
+  }
+}

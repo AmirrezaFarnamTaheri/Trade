@@ -1,0 +1,1079 @@
+{
+  "schema": "market-asset-timeframe-strategy-map/1",
+  "as_of": "2026-12-08",
+  "status": "COMPLETE_DESIGN_COVERAGE_WITH_SCOPED_INDEPENDENT_SOURCE_AND_MECHANISM_REVIEWS",
+  "interpretation": "Thirty market specialization records and twenty-five representative strategy/horizon combinations. These are design and research feasibility assessments, not market return forecasts or user eligibility decisions.",
+  "market_specializations": [
+    {
+      "id": "MX01",
+      "family": "BTC/ETH and liquid native crypto spot",
+      "claim": "Native network asset; CEX balance additionally depends on custody/account rights.",
+      "intelligence": "Network security/adoption/supply, regime, momentum and microstructure; no automatic corporate DCF.",
+      "candidate_horizons": "Seconds for execution monitoring; minutes to weeks tactical; months/years thesis.",
+      "data_and_operational_requirements": "Venue-specific trades/depth, fees, deposits/withdrawals, chain state, custody reconciliation; distinguish native/wrapped coins.",
+      "principal_costs_and_risks": "Spread/impact, custody and venue failure, FX/stablecoin denomination, continuous staffing.",
+      "access_requirements": "Exact venue/entity/product permission and lawful custody path.",
+      "abstention_condition": "Unreconciled balances, disabled exits or reliable depth too small for intended position.",
+      "source_ids": [],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Existing public spot observation and paper foundations; funded authority false."
+    },
+    {
+      "id": "MX02",
+      "family": "Large/mid-cap L1, L2, governance and utility tokens",
+      "claim": "Rights vary; governance or utility alone does not establish a claim on protocol cash flows.",
+      "intelligence": "Token-specific value accrual, issuance, unlocks, treasury, governance/admin controls, usage and competitive ecosystem.",
+      "candidate_horizons": "Event monitoring; days/weeks tactical; quarters/years conditional thesis.",
+      "data_and_operational_requirements": "Supply/vintage, contract/address identity, fee recipients, unlock contracts, treasury and governance records.",
+      "principal_costs_and_risks": "Dilution, adoption failure, correlated ecosystem exposure, subsidy dependence, migration.",
+      "access_requirements": "Legal asset classification and venue permissions; network and contract eligibility.",
+      "abstention_condition": "Protocol revenue is treated as tokenholder income without an enforceable mechanism; material supply/control unknown.",
+      "source_ids": [
+        "MKT-S13",
+        "MKT-S40"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Curated venue token coverage and market risk flags; no complete token-rights/value-accrual engine established."
+    },
+    {
+      "id": "MX03",
+      "family": "Memecoins and thin speculative tokens",
+      "claim": "Often no enforceable cash flow; speculative transfer value and contract-dependent rights.",
+      "intelligence": "Adversarial contract screening, holder/control concentration, manipulative activity, executable exit and position limits.",
+      "candidate_horizons": "Event/seconds surveillance; no default holding horizon or admission until measurable exit.",
+      "data_and_operational_requirements": "Bytecode/proxy/admin changes, transfer simulation, reserve/depth history, cluster uncertainty, fees, failed tokens/delistings.",
+      "principal_costs_and_risks": "Honeypots, confiscatory sell tax, LP removal, MEV, fabricated volume and complete loss.",
+      "access_requirements": "Legitimate access plus a specific bounded speculative mandate; no geographic circumvention.",
+      "abstention_condition": "Unverifiable sellability; hidden upgrade/blacklist/fee powers; invalid price/depth; unacceptable stressed exit.",
+      "source_ids": [
+        "MKT-S13",
+        "MKT-S37",
+        "MKT-S41"
+      ],
+      "provisional_research_feasibility": "Q",
+      "project_reconciliation": "Venue-level price/exit diagnostics only; no adversarial contract/holder-control engine established."
+    },
+    {
+      "id": "MX04",
+      "family": "New launches and newly listed tokens",
+      "claim": "Provisional identity and unsettled market/rights; ticker collisions common.",
+      "intelligence": "Separate launch mechanics, vesting, allocations, admin powers, listing auction/price discovery and data sufficiency.",
+      "candidate_horizons": "Immediate monitoring; research quarantine until explicit evidence gates pass, no arbitrary age alone.",
+      "data_and_operational_requirements": "Pre-launch terms and addresses, complete early-chain/venue events, pool changes and historical failed listings.",
+      "principal_costs_and_risks": "Adverse selection, initial concentration, front-running, unreliable historical comparisons.",
+      "access_requirements": "Listing is not approval; instrument/legal/access checks remain independent.",
+      "abstention_condition": "No reliable identity, immutable/controlled lifecycle model, historical cohort or exit mechanism.",
+      "source_ids": [
+        "MKT-S01",
+        "MKT-S13"
+      ],
+      "provisional_research_feasibility": "Q",
+      "project_reconciliation": "Public listing/catalog observation exists; new-token forensic and unbiased failed-cohort admission not established."
+    },
+    {
+      "id": "MX05",
+      "family": "Fiat-backed stablecoins",
+      "claim": "Issuer redemption rights subject to token, entity, holder and jurisdiction terms; not bank cash.",
+      "intelligence": "Reserve composition/maturity/concentration, redemption capacity, price deviation and funding utility.",
+      "candidate_horizons": "Seconds/minutes depeg monitoring; hours/days redemption; liquidity planning across days/months.",
+      "data_and_operational_requirements": "Reserve/attestation dates and scope, legal terms, mint/redeem permissions/caps, native versus bridged identity, banking calendars.",
+      "principal_costs_and_risks": "Issuer/custody/bank failure, freezes, depeg, redemption delay, liquidity and currency mismatch.",
+      "access_requirements": "Verify direct versus intermediary redemption and actual account eligibility.",
+      "abstention_condition": "Peg assumption substitutes for market mark; redemption route inaccessible; reserve/legal evidence stale or conflicting.",
+      "source_ids": [
+        "MKT-S04",
+        "MKT-S25",
+        "MKT-S39"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "USDT quote/cash conventions, depeg scenarios and treasury scaffold; issuer/reserve/redemption model not established."
+    },
+    {
+      "id": "MX06",
+      "family": "Crypto-collateralized and algorithmic stablecoins",
+      "claim": "Collateral/algorithm/governance-dependent claim, not a uniform reserve-backed dollar.",
+      "intelligence": "Collateral haircuts, liquidation capacity, oracle design, reflexive incentives and run scenarios.",
+      "candidate_horizons": "Continuous stress monitoring; holding horizon must fit liquidation/redemption uncertainty.",
+      "data_and_operational_requirements": "Collateral positions, liquidation auctions, admin/governance changes, mint/burn and fallback rules.",
+      "principal_costs_and_risks": "Collateral correlation, endogenous backing, oracle failure, run dynamics and contagion.",
+      "access_requirements": "Legal classification plus exact protocol/chain eligibility.",
+      "abstention_condition": "Stability depends on unbounded new buyers or endogenous collateral without survivable run stress.",
+      "source_ids": [
+        "MKT-S11",
+        "MKT-S40"
+      ],
+      "provisional_research_feasibility": "Q",
+      "project_reconciliation": "Dedicated collateral/algorithmic-stablecoin mechanics not established in inspected runtime."
+    },
+    {
+      "id": "MX07",
+      "family": "Gold-backed tokens",
+      "claim": "Product-specific fractional allocated ownership or issuer claim; never infer from 'gold-backed'.",
+      "intelligence": "Gold exposure plus custody, allocation, title, redemption and wrapper basis.",
+      "candidate_horizons": "Seconds/days wrapper monitoring; months/years allocation; physical redemption separate.",
+      "data_and_operational_requirements": "Bar/attestation provenance, custodian, legal terms, minimum redemption, fees and vault/delivery conditions.",
+      "principal_costs_and_risks": "Token/custodian/issuer risk, tracking basis, transfer freeze, physical delivery cost and access.",
+      "access_requirements": "Eligible issuer account, jurisdiction and delivery feasibility.",
+      "abstention_condition": "Claim or custody unverified; assume small token holdings can obtain physical gold on demand.",
+      "source_ids": [
+        "MKT-S05"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Gold-token/reference and metals strategy scope exists; legal title/custody/redemption integration not established."
+    },
+    {
+      "id": "MX08",
+      "family": "Tokenized Treasury, fund and other RWA interests",
+      "claim": "May be fund/LP shares, debt, beneficial entitlement or direct security; underlying assets are not automatically owned by tokenholder.",
+      "intelligence": "Underlying valuation and credit plus legal wrapper, NAV timing, reserve buffers and redemption liquidity.",
+      "candidate_horizons": "Event/day monitoring; days/months treasury; quarters/years underlying-dependent.",
+      "data_and_operational_requirements": "Offering docs, register/transfer restrictions, fund holdings, NAV vintage, counterparties and redemption cutoffs.",
+      "principal_costs_and_risks": "Layered fees, off-chain insolvency, stale NAV, gates, stablecoin and smart-contract dependency.",
+      "access_requirements": "Investor qualification and eligible country; exact offering/transfer permissions.",
+      "abstention_condition": "Token transferability assumed to imply unrestricted fund redemption or direct asset ownership.",
+      "source_ids": [
+        "MKT-S03",
+        "MKT-S16",
+        "MKT-S29",
+        "MKT-S40"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Tokenized fund/ETF catalog and supplied OTC/NAV guard scaffolds; custody eligibility false, full rights and redemption absent."
+    },
+    {
+      "id": "MX09",
+      "family": "Tokenized equities and synthetic reference tokens",
+      "claim": "Issuer-sponsored share, security entitlement and third-party synthetic payoff are distinct.",
+      "intelligence": "Underlying research plus wrapper/legal/recovery, corporate-action/dividend/voting treatment and basis.",
+      "candidate_horizons": "Underlying horizon; token liquidity and off-hours dislocation monitored separately.",
+      "data_and_operational_requirements": "Authoritative securityholder/entitlement records, prospectus/payoff, custody, corporate actions and oracle/session rules.",
+      "principal_costs_and_risks": "Third-party default, missing rights, off-hours price uncertainty, basis and collateral risk.",
+      "access_requirements": "Financial-instrument and distribution rules; exact client category and issuer/venue permissions.",
+      "abstention_condition": "No documented legal claim or corporate-action mapping; underlying ticker used as sole identity.",
+      "source_ids": [
+        "MKT-S03",
+        "MKT-S40"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Underlying/issuer/product metadata and tokenized reference diagnostics; complete ownership/corporate-action lifecycle absent."
+    },
+    {
+      "id": "MX10",
+      "family": "Crypto futures/perpetuals, linear and inverse",
+      "claim": "Derivative obligation; no native-coin ownership implied; collateral may be another risk asset.",
+      "intelligence": "Basis/funding/carry, trend, inventory and hedge research with liquidation-aware path model.",
+      "candidate_horizons": "Seconds to weeks trading; longer hedge only with funding/margin scenarios.",
+      "data_and_operational_requirements": "Contract multipliers, linear/inverse/quanto payoff, mark/index, funding windows, margin tiers, expiry/ADL/insurance rules.",
+      "principal_costs_and_risks": "Funding, liquidation, collateral depeg, gap/venue risk; posted margin is not a universal loss bound.",
+      "access_requirements": "Per-product jurisdiction/account checks and current venue/counterparty, including migrations.",
+      "abstention_condition": "Unknown liquidation/payoff or insufficient independent collateral/liquidity; stale access evidence.",
+      "source_ids": [
+        "MKT-S18",
+        "MKT-S19",
+        "MKT-S20",
+        "MKT-S21"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Local margin paper and selected Bybit linear references; general perpetual/futures account/lifecycle support not established."
+    },
+    {
+      "id": "MX11",
+      "family": "Exchange/OTC/DeFi options",
+      "claim": "Contingent rights and obligations defined by strike, exercise, expiry and settlement.",
+      "intelligence": "Volatility surface, skew, greeks, dispersion/tail hedges; explicit nonlinear scenario P&L.",
+      "candidate_horizons": "Seconds execution; days/months option horizon; strategic hedges with roll budgets.",
+      "data_and_operational_requirements": "Contract-specific style, assignment, settlement, surface quotes, borrow/dividends, rates and collateral.",
+      "principal_costs_and_risks": "Wide spreads, vol/smile shifts, assignment, pin/gap risk, margin and model misspecification.",
+      "access_requirements": "Options permissions, documentation, client qualification and venue eligibility.",
+      "abstention_condition": "Cannot represent exercise/assignment or settle resulting positions; prices/surface too unreliable.",
+      "source_ids": [
+        "MKT-S30"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Options valuation/exercise/assignment capability not established in inspected runtime."
+    },
+    {
+      "id": "MX12",
+      "family": "DeFi collateralized lending",
+      "claim": "Supply/receipt-token claim on protocol liquidity; borrowing creates debt against collateral.",
+      "intelligence": "Rates/utilization, bad debt, collateral and liquidation capacity, governance/oracle security.",
+      "candidate_horizons": "Continuous health monitoring; days/months holding subject to withdrawal liquidity.",
+      "data_and_operational_requirements": "Reserve-specific parameters/version, oracle freshness, debt/supply, caps, admins, audits and change history.",
+      "principal_costs_and_risks": "Contract/oracle loss, blocked withdrawals, rate spikes, collateral depeg and recursive leverage.",
+      "access_requirements": "Legal/mandate eligibility and exact protocol/chain/asset allowlist.",
+      "abstention_condition": "Withdrawal stress fails; unknown oracle/admin dependency; circular collateral or uncompensated risk.",
+      "source_ids": [
+        "MKT-S11",
+        "MKT-S12"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "DeFi collateralized lending engine not established; local-venue APR observations are a different scope."
+    },
+    {
+      "id": "MX13",
+      "family": "Native staking, liquid staking and restaking",
+      "claim": "Protocol rewards, validator exposure or layered receipt claims; not fixed interest.",
+      "intelligence": "Reward source, validator reliability/concentration, penalty/slashing, token dilution and exit queue.",
+      "candidate_horizons": "Continuous operations; weeks/months allocations matching exit conditions.",
+      "data_and_operational_requirements": "Protocol version, validator state, credentials/withdrawal mechanics, provider terms, receipt conversion and secondary depth.",
+      "principal_costs_and_risks": "Slashing, downtime, queue delay, derivative discount, extra smart contracts and correlated restaking loss.",
+      "access_requirements": "Provider/account/geographic eligibility and exact delegation/custody authority.",
+      "abstention_condition": "Protocol exit confused with token sale; reward subsidy or compounded risks unmodeled.",
+      "source_ids": [
+        "MKT-S14",
+        "MKT-S15"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Validator/staking/slashing/withdrawal engine not established."
+    },
+    {
+      "id": "MX14",
+      "family": "AMM liquidity provision and incentive yield",
+      "claim": "Position-dependent claims on pool reserves and fees; concentrated positions can change composition.",
+      "intelligence": "Fee income versus adverse selection, inventory/impermanent loss, range and rebalancing costs.",
+      "candidate_horizons": "Blocks/seconds monitoring; days/months position life if mandate supports active operations.",
+      "data_and_operational_requirements": "Versioned pool math, active liquidity, ticks/hooks, trades, reward emissions, oracle and LP ownership.",
+      "principal_costs_and_risks": "Inventory convexity, MEV/adverse selection, out-of-range capital, gas and subsidy decay.",
+      "access_requirements": "Exact pool/asset/hook security and lawful access.",
+      "abstention_condition": "Reported APR ignores inventory loss/rebalance costs; custom hooks or mutable fees unmodeled.",
+      "source_ids": [
+        "MKT-S37",
+        "MKT-S38",
+        "MKT-S41"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Version-specific AMM liquidity-provision/inventory/MEV engine not established."
+    },
+    {
+      "id": "MX15",
+      "family": "Centralized lending and 'earn' products",
+      "claim": "Contractual claim on platform/borrower; ownership, rehypothecation and priority are agreement-specific.",
+      "intelligence": "Counterparty balance sheet, collateral, liabilities, reserve quality and withdrawal terms.",
+      "candidate_horizons": "Days/months, subject to locks and liquidity liabilities.",
+      "data_and_operational_requirements": "Full contract, audited statements where available, custody/rehypothecation chain and withdrawal observations.",
+      "principal_costs_and_risks": "Credit/default, runs/gates, hidden leverage, maturity mismatch and weak disclosure.",
+      "access_requirements": "Legal product availability and appropriate mandate; platform access alone insufficient.",
+      "abstention_condition": "No reliable borrower/priority/collateral information or inability to model stressed recovery.",
+      "source_ids": [
+        "MKT-S04",
+        "MKT-S29"
+      ],
+      "provisional_research_feasibility": "Q",
+      "project_reconciliation": "Public platform yield observations described; credit, contract/priority and withdrawal-risk qualification unestablished."
+    },
+    {
+      "id": "MX16",
+      "family": "Cross-exchange/cross-chain arbitrage and basis",
+      "claim": "Multiple legal claims, balances and contingent transfers; economic offset does not make settlement atomic.",
+      "intelligence": "Net spread after funding/transfer/hedge costs and failure scenarios, capital reservation and timing.",
+      "candidate_horizons": "Seconds/minutes for legs; hours/days transfer and reconciliation; opportunity half-life specific.",
+      "data_and_operational_requirements": "Both books, transfer status, chain finality/bridges, margin, fees, rate limits and balance proofs.",
+      "principal_costs_and_risks": "Leg failure, stranded assets, bridge/security risk, reorgs, withdrawal halt and duplicate orders.",
+      "access_requirements": "Every venue/chain/asset route independently eligible; no bypass of restrictions.",
+      "abstention_condition": "Assumes instant free transfer, atomicity across unrelated ledgers or shared collateral without proof.",
+      "source_ids": [
+        "MKT-S35",
+        "MKT-S18"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Multi-venue advisory/replay and repaired treasury source budgets exist; cross-chain atomicity/operating ability not established."
+    },
+    {
+      "id": "MX17",
+      "family": "Developed-market listed equities",
+      "claim": "Residual ownership through direct or intermediated securities holdings; actual voting/corporate rights matter.",
+      "intelligence": "Statements, quality/value/profitability, sector, catalysts, momentum and event studies.",
+      "candidate_horizons": "Intraday when licensed depth/economics support it; days/years research and allocation.",
+      "data_and_operational_requirements": "Point-in-time filings, prices/actions/delistings, calendars/halts, borrow and ownership registry.",
+      "principal_costs_and_risks": "Spread/impact, withholding/taxes, financing, borrow recall, corporate-action and gap risk.",
+      "access_requirements": "Broker market/short-sale permissions, residence/service eligibility, data rights.",
+      "abstention_condition": "Restatement leakage, missing delistings/actions, insufficient borrow or inability to settle.",
+      "source_ids": [
+        "MKT-S07",
+        "MKT-S27"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Token/reference research is not direct listed-equity brokerage or corporate-action support."
+    },
+    {
+      "id": "MX18",
+      "family": "Plain equity/bond index ETFs",
+      "claim": "Shares in a particular fund with prospectus-defined assets/strategy; not direct ownership of every constituent.",
+      "intelligence": "Look-through factors, fund fees/tracking, holdings concentration, liquidity and NAV/basis.",
+      "candidate_horizons": "Intraday execution; monthly/quarterly or longer portfolio decisions.",
+      "data_and_operational_requirements": "Prospectus, holdings vintages, NAV/iNAV where available, actions, creations/redemptions and tax domicile.",
+      "principal_costs_and_risks": "Fund expenses, tracking/basis, underlying illiquidity, securities lending and tax/currency leakage.",
+      "access_requirements": "Exact fund/share class and broker/distribution eligibility; creation privileges not assumed.",
+      "abstention_condition": "Treats all ETPs as equivalent or ignores underlying exposures and concentrated wrappers.",
+      "source_ids": [
+        "MKT-S06",
+        "MKT-S07"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Tokenized ETF metadata/underlying references exist; direct fund-share trading/rights not established."
+    },
+    {
+      "id": "MX19",
+      "family": "Leveraged/inverse and single-stock ETFs",
+      "claim": "Fund exposure with reset and path-dependent compounding objectives.",
+      "intelligence": "Path-dependent P&L, rebalancing, financing and volatility scenarios.",
+      "candidate_horizons": "Daily objective where specified; multi-day use only with explicit path model.",
+      "data_and_operational_requirements": "Exact prospectus/reset, holdings/swaps, costs and stress paths.",
+      "principal_costs_and_risks": "Volatility drag/amplification, tracking, concentration, financing and sudden losses.",
+      "access_requirements": "Complex-product permissions and mandate-specific suitability.",
+      "abstention_condition": "Applies stated daily multiple to long-term underlying return without path simulation.",
+      "source_ids": [
+        "MKT-S36"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Specific leveraged RWA tokens excluded by existing OTC guard; full path-specific leveraged fund modeling not established."
+    },
+    {
+      "id": "MX20",
+      "family": "ETNs and structured notes",
+      "claim": "Issuer debt/payoff obligation linked to a reference; not underlying asset portfolio ownership.",
+      "intelligence": "Payoff decomposition, issuer credit, calls, caps, barriers, redemption and indicative value.",
+      "candidate_horizons": "Instrument-defined days/years; liquidity often differs from reference market.",
+      "data_and_operational_requirements": "Term sheet, guarantor/priority, maturity/calls, valuation inputs, dealer quotes and issuer notices.",
+      "principal_costs_and_risks": "Credit/default, embedded fees, issuer calls, illiquidity and payoff discontinuities.",
+      "access_requirements": "Jurisdiction/client/distribution eligibility and ability to understand exact payoff.",
+      "abstention_condition": "Reference index substituted for note payoff or issuer credit/recovery omitted.",
+      "source_ids": [
+        "MKT-S06"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Structured-note/ETN payoff, issuer default and call lifecycle not established."
+    },
+    {
+      "id": "MX21",
+      "family": "Sovereign bills, nominal and inflation-linked bonds",
+      "claim": "Sovereign payment claims with currency, maturity and possibly inflation indexation.",
+      "intelligence": "Yield curve, duration/convexity, inflation, reinvestment, fiscal/currency risk and liability matching.",
+      "candidate_horizons": "Days/months liquidity ladders; years liabilities; intraday rates research institutionally conditional.",
+      "data_and_operational_requirements": "Cash-flow schedules, discount/day-count conventions, auctions, yield curves, inflation lags and executable quotes.",
+      "principal_costs_and_risks": "Rates/inflation/FX moves, spread, rollover, tax and settlement funding.",
+      "access_requirements": "Actual broker/direct-issuer eligibility and denomination mandate.",
+      "abstention_condition": "Yield conventions mixed; maturity cash flow mistaken for immediately spendable balance.",
+      "source_ids": [
+        "MKT-S34",
+        "MKT-S39"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Bond ETF references exist; direct bill/bond/inflation-linked contractual cash-flow engines not established."
+    },
+    {
+      "id": "MX22",
+      "family": "Corporate, municipal and emerging sovereign debt",
+      "claim": "Debt claims with seniority, covenants, callability, restructuring and jurisdiction-specific recovery.",
+      "intelligence": "Credit/default/recovery, spread and curve, optionality, fundamentals and tax where relevant.",
+      "candidate_horizons": "Weeks/years investment; short-horizon relative value only with executable dealer access.",
+      "data_and_operational_requirements": "Offering docs, issuer financials, ratings/history, covenants, cash flows, TRACE/trades plus RFQs, actions/defaults.",
+      "principal_costs_and_risks": "Dealer spread, minimum lots, sparse prices, concentration, default/recovery and currency.",
+      "access_requirements": "Bond/account/market eligibility, local tax/ownership and settlement access.",
+      "abstention_condition": "Reported trades treated as current fills; missing default/call/covenant lifecycle or stale marks.",
+      "source_ids": [
+        "MKT-S26",
+        "MKT-S07"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Corporate/municipal/emerging bond covenant/default/quote lifecycle not established."
+    },
+    {
+      "id": "MX23",
+      "family": "Bank deposits and money market fund shares",
+      "claim": "Bank deposit claim with conditional insurance versus redeemable fund share; neither identical to stablecoin.",
+      "intelligence": "Liquidity ladder, institution/fund exposure, net yield, insurance coverage, NAV and redemption conditions.",
+      "candidate_horizons": "Daily treasury; weeks/months maturities and planned cash needs.",
+      "data_and_operational_requirements": "Bank/fund identity and terms, insured ownership categories, fund portfolio, fees, redemption cutoffs and calendars.",
+      "principal_costs_and_risks": "Uninsured bank exposure, fund NAV/credit/liquidity fees, inflation and currency mismatch.",
+      "access_requirements": "Eligible institution/account/fund share class and legal coverage assessment.",
+      "abstention_condition": "All assets labeled cash; insurance assumed for fund/crypto holdings or emergency liquidity encumbered.",
+      "source_ids": [
+        "MKT-S25",
+        "MKT-S39"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "USDT/TMN single-quote balances and treasury buffers exist; bank-deposit/fund eligibility/insurance/redemption models absent."
+    },
+    {
+      "id": "MX24",
+      "family": "Spot FX, forwards, swaps and NDFs",
+      "claim": "Two-currency payment commitments or dealer contract; cash-settled NDF differs from delivery.",
+      "intelligence": "Macro/rates/carry, relative value, liabilities, forward points and cross-currency basis.",
+      "candidate_horizons": "Seconds execution; days/months trading/hedging; years currency policy.",
+      "data_and_operational_requirements": "Base/quote units, value dates/holidays, rate curves, fixing sources, dealer spreads, netting/PvP eligibility.",
+      "principal_costs_and_risks": "Funding/roll, devaluation, convertibility, counterparty and principal settlement risk.",
+      "access_requirements": "Product-specific regulated dealer/broker access and capital-control/legal eligibility.",
+      "abstention_condition": "Inverts pair convention, assumes all pairs settle identically, ignores dealer or fixing/settlement risk.",
+      "source_ids": [
+        "MKT-S10",
+        "MKT-S35"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "USDT/TMN conversion/carry diagnostics exist; repair corrects FX units and finite exits. Broad spot/forward/NDF lifecycle unestablished."
+    },
+    {
+      "id": "MX25",
+      "family": "Energy/agriculture/metal commodity futures",
+      "claim": "Standardized derivative with contract-specific delivery/cash settlement, size and expiry.",
+      "intelligence": "Supply/demand, inventories/weather/seasonality, curve/carry, hedging and trend.",
+      "candidate_horizons": "Seconds execution; days/months contracts; long-term rolling allocation explicitly modeled.",
+      "data_and_operational_requirements": "Rulebook versions, notice/expiry, broker deadlines, roll calendars, inventories and position limits.",
+      "principal_costs_and_risks": "Margin variation, negative prices, roll/basis, delivery/storage obligations, seasonal liquidity.",
+      "access_requirements": "Futures permissions, position/account constraints and delivery capability or enforceable pre-expiry exit.",
+      "abstention_condition": "Log-return-only model crosses zero; physical delivery unmanageable or contract roll missing.",
+      "source_ids": [
+        "MKT-S08",
+        "MKT-S09"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Commodity/fund/token references exist; physical delivery/roll/negative-price derivative models not established."
+    },
+    {
+      "id": "MX26",
+      "family": "Physical/allocated precious metals and commodity trusts",
+      "claim": "Physical ownership or allocated/unallocated custody claim versus fund/trust shares; title differs.",
+      "intelligence": "Real-rate/FX/macro supply-demand exposure plus custody/insurance/storage and wrapper basis.",
+      "candidate_horizons": "Months/years allocation; execution/redemption days with physical frictions.",
+      "data_and_operational_requirements": "Title/serial/assay, vault/custody contracts, insurance, delivery and fund/trust prospectus.",
+      "principal_costs_and_risks": "Storage/insurance, bid/ask, assay/transport, custody failure, tax and FX.",
+      "access_requirements": "Lawful purchase/custody/delivery; exact wrapper/broker eligibility.",
+      "abstention_condition": "Physical possession or insured/segregated title inferred from a price-tracking product name.",
+      "source_ids": [
+        "MKT-S05",
+        "MKT-S06"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Gold token and commodity reference scope does not establish physical title, allocated custody or delivery."
+    },
+    {
+      "id": "MX27",
+      "family": "Listed REITs and REIT funds",
+      "claim": "Listed equity/fund claim on property businesses or mortgage portfolios, not direct property title.",
+      "intelligence": "Property rents/occupancy, debt/refinancing, NAV and cash-flow quality; mortgage REITs need separate credit/rates model.",
+      "candidate_horizons": "Days tactical; quarters/years investment with equity liquidity.",
+      "data_and_operational_requirements": "Financials, property/lease/debt schedules, distributions, holdings and corporate actions.",
+      "principal_costs_and_risks": "Leverage/rate/refinancing, sector/geographic concentration, tenant default and distributions from capital.",
+      "access_requirements": "Broker/fund permissions; tax and domicile context.",
+      "abstention_condition": "Equates distribution yield with recurring economic income or all REIT business models.",
+      "source_ids": [
+        "MKT-S28",
+        "MKT-S27"
+      ],
+      "provisional_research_feasibility": "R",
+      "project_reconciliation": "Dedicated listed property/mortgage REIT fundamentals/lifecycle not established."
+    },
+    {
+      "id": "MX28",
+      "family": "Private funds, non-traded REITs, private credit/VC, collectibles",
+      "claim": "Document-specific limited interests, credit or physical title with capital calls, locks and transfer restrictions.",
+      "intelligence": "Diligence, cash-flow/recovery scenarios, stale valuation adjustment, liquidity budgets and ownership/IP.",
+      "candidate_horizons": "Quarterly/yearly review; multi-year commitment; no assumed continuous market.",
+      "data_and_operational_requirements": "Audited reports, legal contracts, fees/calls, valuations and comparable transactions, title/custody provenance.",
+      "principal_costs_and_risks": "Indefinite illiquidity, manager/valuation bias, capital calls, concentration and legal/enforcement cost.",
+      "access_requirements": "Investor qualification and lawful offer/transfer; explicit illiquidity mandate.",
+      "abstention_condition": "Used for near-term liabilities; manufactured daily prices or unverified rights/disclosures.",
+      "source_ids": [
+        "MKT-S28",
+        "MKT-S29"
+      ],
+      "provisional_research_feasibility": "S",
+      "project_reconciliation": "Dedicated private/illiquid capital-call/transfer/right valuation not established."
+    },
+    {
+      "id": "MX29",
+      "family": "Emerging/frontier/local equities and funds",
+      "claim": "Local securities or foreign wrapper with ownership, capital-flow and custody conditions.",
+      "intelligence": "Local fundamentals/macro/FX, governance, foreign-investor room and access-adjusted diversification.",
+      "candidate_horizons": "Days/weeks tactical where supported; months/years allocation.",
+      "data_and_operational_requirements": "Local filings/languages, actions, FX/settlement calendars, foreign ownership room and custody restrictions.",
+      "principal_costs_and_risks": "Trading halts, market closure, trapped capital, currency controls, sparse liquidity and governance.",
+      "access_requirements": "Actual investor qualification, ownership caps and capital movement rules; local counsel where needed.",
+      "abstention_condition": "Index inclusion treated as permission; ability to exit/repatriate cannot be established.",
+      "source_ids": [
+        "MKT-S31"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "Local crypto venue scope does not establish local/frontier equities, foreign ownership or capital-repatriation permissions."
+    },
+    {
+      "id": "MX30",
+      "family": "Equity-index and rates futures; securities financing",
+      "claim": "Derivative/financing obligations with margin, deliverables or settlement; not cash holdings.",
+      "intelligence": "Hedges, basis/carry, curve, duration and roll with independent financing model.",
+      "candidate_horizons": "Seconds execution; days/months hedges; strategic overlay with rollover plan.",
+      "data_and_operational_requirements": "Contracts, multipliers, settlement marks, delivery baskets/cheapest-to-deliver where relevant, borrow/repo terms.",
+      "principal_costs_and_risks": "Margin calls, basis, financing/roll, collateral concentration and settlement failures.",
+      "access_requirements": "Clearing/broker financing permissions, eligible collateral and institutional agreements as required.",
+      "abstention_condition": "Cash-like return series substitutes for collateral/margin/roll obligations.",
+      "source_ids": [
+        "MKT-S32",
+        "MKT-S33"
+      ],
+      "provisional_research_feasibility": "I",
+      "project_reconciliation": "General index/rates futures and securities-financing lifecycle support not established."
+    }
+  ],
+  "strategy_horizon_combinations": [
+    {
+      "id": "M01",
+      "market_instrument": "Liquid listed equities and index/rate futures; direct exchange order book",
+      "strategy_hypothesis": "Inventory-controlled market making and microstructure relative value",
+      "observation_frequency": "Every relevant quote/order/trade event",
+      "feature_lookback": "Milliseconds to sessions; independent calibration history",
+      "prediction_horizon": "Subsecond to seconds",
+      "decision_frequency": "Event-driven, bounded by venue/order limits",
+      "execution_horizon_latency": "Signal-relative subsecond budget; measured tail latency, queue priority and cancel acknowledgement",
+      "holding_time": "Seconds to minutes, sometimes intraday inventory",
+      "settlement_rebalance": "Session/auction and clearing calendars; futures margin and expiry distinct from position horizon",
+      "data_requirements": "Sequenced order-level feed, own acknowledgements/fills, clock synchronization, matching rules and gap recovery",
+      "turnover_cost_capacity": "Very high messages and potential turnover; adverse selection, queue loss, fees/rebates, infrastructure and low per-trade edge; capacity limited by queue/depth and unwind",
+      "operational_feasibility_gate": "Conditional research only until direct-feed rights, broker/venue access, certified order path, latency distributions, realistic fills, capital and independent controls are verified",
+      "source_ids": [
+        "S05",
+        "S06",
+        "S11",
+        "S12",
+        "S13",
+        "S15"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M02",
+      "market_instrument": "Liquid crypto spot on centralized venues",
+      "strategy_hypothesis": "Inventory-aware quoting; short-lived order-flow hypotheses",
+      "observation_frequency": "Book/trade events, typically faster than portfolio decisions",
+      "feature_lookback": "Seconds to sessions; multiple liquidity states",
+      "prediction_horizon": "Seconds to a few minutes",
+      "decision_frequency": "Event-driven quotes with minimum useful lifetime",
+      "execution_horizon_latency": "Venue-relative measured network/gateway tail latency; child orders seconds or less if supported",
+      "holding_time": "Seconds to hours, bounded inventory",
+      "settlement_rebalance": "Venue account fills differ from withdrawal/on-chain finality; 24/7 monitoring where market operates continuously",
+      "data_requirements": "Book sequence recovery, trades with side uncertainty, fee tiers, order-state stream, inventory and venue health",
+      "turnover_cost_capacity": "High turnover; maker fees are not the complete cost; adverse selection, cancel races, cross-venue fragmentation; displayed depth constrains size",
+      "operational_feasibility_gate": "No claim that cloud API access competes with faster firms; abstain on stale books, unreconciled orders or uncertain fees; authorized availability must be established",
+      "source_ids": [
+        "S05",
+        "S16",
+        "S17"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M03",
+      "market_instrument": "Institutional FX spot/electronic liquidity venues",
+      "strategy_hypothesis": "Very short-horizon liquidity provision or relative value",
+      "observation_frequency": "Executable quote streams and order events",
+      "feature_lookback": "Milliseconds to sessions",
+      "prediction_horizon": "Subsecond to minutes",
+      "decision_frequency": "Event-driven under bilateral/venue constraints",
+      "execution_horizon_latency": "Measured venue-specific latency; credit and executable quote semantics",
+      "holding_time": "Seconds to intraday",
+      "settlement_rebalance": "Currency cutoffs, settlement dates, netting/PvP and holiday mismatch",
+      "data_requirements": "Executable vs indicative quotes, credit/access agreements, last-look or matching rules where applicable, currency settlement calendars",
+      "turnover_cost_capacity": "Spread capture competes with adverse selection, rejection/last-look risk and credit usage; notional capacity is not simply screen volume",
+      "operational_feasibility_gate": "Research feasibility requires actual venue/credit structure, access and settlement safeguards; no institutional access inferred",
+      "source_ids": [
+        "S06",
+        "S20"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M04",
+      "market_instrument": "Liquid BTC/ETH or other independently qualified major crypto spot",
+      "strategy_hypothesis": "Intraday trend, breakout or reversion as competing hypotheses",
+      "observation_frequency": "Trades/quotes at seconds; 1–5 minute causal bars for features",
+      "feature_lookback": "Minutes to days",
+      "prediction_horizon": "5 minutes to 4 hours",
+      "decision_frequency": "1–30 minutes, plus risk events",
+      "execution_horizon_latency": "Seconds to minutes; urgency no faster than validated forecast needs",
+      "holding_time": "Minutes to one or several sessions",
+      "settlement_rebalance": "Spot account bookkeeping, withdrawal availability and stablecoin quote risk separated; cash rebalance as needed",
+      "data_requirements": "Closed bars with receipt times, spreads/depth, fees, outages, point-in-time instrument eligibility",
+      "turnover_cost_capacity": "Moderate to high turnover; plausible gross signal must exceed two-sided friction; growing size increases impact and liquidation difficulty",
+      "operational_feasibility_gate": "Begin with bar/execution consistency and fixed/cost-aware baselines; intraday feasibility requires observed net economics, not popular-asset label",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S04",
+        "S16",
+        "S17"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M05",
+      "market_instrument": "Liquid equity-index, government-rate or commodity futures",
+      "strategy_hypothesis": "Intraday trend/reversion and scheduled-event positioning",
+      "observation_frequency": "Tick/book plus session-aware minute bars",
+      "feature_lookback": "Intraday to weeks",
+      "prediction_horizon": "Minutes to same session",
+      "decision_frequency": "Minutes or selected events",
+      "execution_horizon_latency": "Seconds to tens of minutes; include auction and release windows",
+      "holding_time": "Intraday to overnight if explicitly budgeted",
+      "settlement_rebalance": "Daily variation, expiry/roll and product sessions; short holding does not erase margin calls",
+      "data_requirements": "Contract multiplier, tick, roll mapping, executable book, session/limit state and margin timeline",
+      "turnover_cost_capacity": "Spread/fees, impact and variation liquidity; futures volume at one maturity does not transfer automatically to another",
+      "operational_feasibility_gate": "Require contract-specific controls and margin/roll simulation; daily trend evidence does not validate intraday variant",
+      "source_ids": [
+        "S04",
+        "S07",
+        "S13",
+        "S15"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M06",
+      "market_instrument": "Listed equity/ETF auction or closing execution",
+      "strategy_hypothesis": "Execution improvement and auction imbalance research",
+      "observation_frequency": "Auction/status feed, quote events",
+      "feature_lookback": "Minutes to sessions; historical auction calibration",
+      "prediction_horizon": "Until a specific auction/close",
+      "decision_frequency": "At permitted order-entry/cancel deadlines",
+      "execution_horizon_latency": "Seconds/minutes to the named auction; completion and uncertainty explicit",
+      "holding_time": "Execution overlay may serve months/years of ownership",
+      "settlement_rebalance": "Security settlement separate; parent mandate rebalance can be monthly or event-driven",
+      "data_requirements": "Auction rules, imbalance updates, cutoff times, own order acceptance, ETF underlying context",
+      "turnover_cost_capacity": "Auction participation and impact, imbalance risk, incomplete execution and close-price benchmark bias",
+      "operational_feasibility_gate": "No retrospective close fill from a signal computed at that close; ETF NAV is not a guaranteed executable market price",
+      "source_ids": [
+        "S04",
+        "S13",
+        "S14",
+        "S22"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M07",
+      "market_instrument": "Liquid equities or compatible listed instruments in pairs/baskets",
+      "strategy_hypothesis": "Mean reversion/statistical relative value, contingent on relationship persistence",
+      "observation_frequency": "Intraday risk monitoring; daily/asynchronous corporate events",
+      "feature_lookback": "Months to years for relationship estimation; causal rolling windows",
+      "prediction_horizon": "Days to weeks",
+      "decision_frequency": "Daily or threshold/event-driven",
+      "execution_horizon_latency": "Minutes to hours for both legs with residual-risk limits",
+      "holding_time": "Days to weeks",
+      "settlement_rebalance": "Borrow recalls, financing, settlement and corporate actions; relationship review separate from trade cadence",
+      "data_requirements": "Point-in-time universe, splits/dividends, actual borrow availability/cost, hedge ratio, leg quotes",
+      "turnover_cost_capacity": "Two-leg gross turnover, borrow, spread and legging risk; capacity limited by scarcer leg and unwind under correlation breakdown",
+      "operational_feasibility_gate": "Require out-of-sample relationship stability and short authority; statistical pairs are not riskless arbitrage",
+      "source_ids": [
+        "S09",
+        "S10",
+        "S14"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M08",
+      "market_instrument": "Liquid crypto spot swing sleeve",
+      "strategy_hypothesis": "Trend/momentum and defensive cash allocation",
+      "observation_frequency": "Minute/hour surveillance; daily or multi-hour signal closes",
+      "feature_lookback": "Weeks to months",
+      "prediction_horizon": "Several days to weeks",
+      "decision_frequency": "Daily or 4–24 hourly threshold checks",
+      "execution_horizon_latency": "Minutes to hours, bounded participation",
+      "holding_time": "Days to months, subject to thesis/risk exit",
+      "settlement_rebalance": "Spot/quote-asset/custody risk and transfer lockup persist; weekly/monthly sleeve capital review",
+      "data_requirements": "Clean bars, market/asset history, fees/depth, delistings, stablecoin exposure and incident data",
+      "turnover_cost_capacity": "Lower turnover can help costs; severe gaps/venue failure and common crypto beta dominate; capacity depends on exits",
+      "operational_feasibility_gate": "Operationally simpler than subsecond activity if data/permission exist; no claim of current positive expectancy",
+      "source_ids": [
+        "S01",
+        "S07",
+        "S16",
+        "S17"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M09",
+      "market_instrument": "Equities and equity ETFs; cross-sectional baskets",
+      "strategy_hypothesis": "Value, quality, momentum and other explicit factor hypotheses",
+      "observation_frequency": "Daily prices and publication-time fundamentals; event alerts",
+      "feature_lookback": "Months to multiple years",
+      "prediction_horizon": "Weeks to quarters",
+      "decision_frequency": "Weekly/monthly or material corporate event",
+      "execution_horizon_latency": "Hours/days for basket, participation constrained",
+      "holding_time": "Weeks to quarters",
+      "settlement_rebalance": "Corporate-action/settlement schedules and dividend/cash flows; mandate rebalance distinct from signal refresh",
+      "data_requirements": "Survivorship-free security identifiers, filings release time, estimates vintage, borrow if short, total returns",
+      "turnover_cost_capacity": "Turnover, spread/impact, financing and taxes where applicable; small names can determine capacity",
+      "operational_feasibility_gate": "Compare equal-weight/benchmark/low-turnover factor baselines; new data or fit must justify marginal cost",
+      "source_ids": [
+        "S01",
+        "S10",
+        "S14",
+        "S22"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M10",
+      "market_instrument": "Eligible mid/large crypto altcoins; cross-sectional baskets",
+      "strategy_hypothesis": "Relative momentum or token-specific event hypotheses",
+      "observation_frequency": "Continuous incident alerts; hourly/daily research updates",
+      "feature_lookback": "Months where history exists, with explicit short-history uncertainty",
+      "prediction_horizon": "Days to weeks",
+      "decision_frequency": "Daily/weekly, with eligibility override",
+      "execution_horizon_latency": "Minutes to hours and exposure caps",
+      "holding_time": "Days to weeks",
+      "settlement_rebalance": "Unlock/listing/delisting, transfers and stablecoin settlement; capital review weekly",
+      "data_requirements": "Point-in-time listings, token supply/unlocks, holder/venue concentration, executable depth and suspicious volume flags",
+      "turnover_cost_capacity": "Higher spread/impact and correlated exits than headline volume implies; capacity limited by stressed liquidation and concentration",
+      "operational_feasibility_gate": "Exclude ambiguous identity, unverified contract or exit feasibility from executable universe; never extrapolate major-coin evidence",
+      "source_ids": [
+        "S01",
+        "S10",
+        "S17"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M11",
+      "market_instrument": "Diversified listed equity-index, bond, FX and commodity futures",
+      "strategy_hypothesis": "Medium-term time-series momentum/trend",
+      "observation_frequency": "Daily official/market data plus intraday risk/margin alerts",
+      "feature_lookback": "Typically months to a year as hypotheses; sensitivity required",
+      "prediction_horizon": "Weeks to months",
+      "decision_frequency": "Daily/weekly signal check; threshold trade",
+      "execution_horizon_latency": "Hours/days as capacity requires",
+      "holding_time": "Weeks to months",
+      "settlement_rebalance": "Contract roll, expiry/delivery, daily cash variation and multi-session calendar",
+      "data_requirements": "Contract-level history, roll rules, multipliers, cross-currency accounting, margin and realized costs",
+      "turnover_cost_capacity": "Lower alpha turnover but unavoidable roll; financing/collateral and trend reversals; capacity varies sharply by contract",
+      "operational_feasibility_gate": "Historical paper establishes a family and horizons, not a current implementable return; spot proxies require separate tests",
+      "source_ids": [
+        "S01",
+        "S07",
+        "S15"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M12",
+      "market_instrument": "FX forwards/futures or specifically permitted funded spot positions",
+      "strategy_hypothesis": "Carry and macro relative value",
+      "observation_frequency": "Daily curve/forward points; intraday risk and financing changes",
+      "feature_lookback": "Months/years across policy and stress regimes",
+      "prediction_horizon": "Weeks to quarters",
+      "decision_frequency": "Weekly/monthly and rate/credit events",
+      "execution_horizon_latency": "Hours/days, executable quote conventions",
+      "holding_time": "Weeks to quarters",
+      "settlement_rebalance": "Two currency calendars, maturity rolls, PvP/settlement and funding liquidity",
+      "data_requirements": "Forward curves, interest rates, collateral agreement, credit exposure, spot/forward executable quotes",
+      "turnover_cost_capacity": "Carry can be offset by depreciation, funding, roll and tail losses; capacity constrained by credit and liquidity",
+      "operational_feasibility_gate": "Cash funding, settlement and instrument permissions must be specified; no quoted yield treated as guaranteed return",
+      "source_ids": [
+        "S08",
+        "S20"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M13",
+      "market_instrument": "Commodity calendar spreads, futures basis and related physical-linked instruments",
+      "strategy_hypothesis": "Relative value/carry/seasonality with contract-specific economics",
+      "observation_frequency": "Daily curve and inventory releases; intraday margin/risk",
+      "feature_lookback": "Multiple seasonal cycles where available",
+      "prediction_horizon": "Weeks to months",
+      "decision_frequency": "Daily/weekly or inventory/weather event",
+      "execution_horizon_latency": "Minutes to days across legs",
+      "holding_time": "Weeks to months",
+      "settlement_rebalance": "First notice, last trade, storage/delivery and roll calendars dominate",
+      "data_requirements": "Contract curves, delivery terms, inventory release vintages, geography/quality basis, two-leg books",
+      "turnover_cost_capacity": "Roll, delivery optionality, calendar-spread liquidity and margin; physical capacity/transport cannot be inferred from a price chart",
+      "operational_feasibility_gate": "Avoid unplanned delivery; financial futures hypothesis distinct from physical arbitrage requiring real logistics",
+      "source_ids": [
+        "S08",
+        "S15"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M14",
+      "market_instrument": "Crypto spot plus perpetual or dated futures on individually qualified venues",
+      "strategy_hypothesis": "Basis/funding capture or hedge; net carry hypothesis",
+      "observation_frequency": "Frequent margin/book surveillance; funding-rate and index events",
+      "feature_lookback": "Days to months including adverse funding and dislocation periods",
+      "prediction_horizon": "Hours to weeks",
+      "decision_frequency": "Funding/hedge threshold events, not mechanically every quote",
+      "execution_horizon_latency": "Leg execution seconds to minutes with explicit unhedged timeout",
+      "holding_time": "Hours to weeks",
+      "settlement_rebalance": "Continuous vs scheduled accrual, mark index, collateral and withdrawal clocks are instrument-specific",
+      "data_requirements": "Funding formulas/history, index constituents, both books, fees, margin/liquidation and collateral haircuts",
+      "turnover_cost_capacity": "Two legs, entry/exit, basis widening, funding reversal, hedge rebalance, collateral/venue default; capacity limited by scarcer leg and margin reserve",
+      "operational_feasibility_gate": "No generic eight-hour rule; quoted annualized funding cannot be assumed persistent or investable; no leverage authorization",
+      "source_ids": [
+        "S08",
+        "S16",
+        "S18"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M15",
+      "market_instrument": "Stablecoins and their issuer redemption or exchange markets",
+      "strategy_hypothesis": "Liquidity management and conditional peg/relative-value opportunities",
+      "observation_frequency": "Continuous depeg/redemption/venue alerts; daily reserve/issuer review",
+      "feature_lookback": "Stress episodes, issuer histories and legal documents",
+      "prediction_horizon": "Hours to months depending on redemption mechanism",
+      "decision_frequency": "Threshold/event-driven; slow reserve selection",
+      "execution_horizon_latency": "Seconds on exchange, potentially much longer for actual redemption/transfer",
+      "holding_time": "Hours to months",
+      "settlement_rebalance": "Issuer redemption, bank hours, chain finality and withdrawal status separate from venue ledger",
+      "data_requirements": "Actual redemption eligibility/terms, issuer/reserve evidence, book depth, chain congestion, concentration",
+      "turnover_cost_capacity": "Spread may compensate credit/redemption/exit risk; fees/transfer delays and capital immobilization; arbitrage capacity requires real redemption rights",
+      "operational_feasibility_gate": "Cash-equivalent treatment prohibited without mandate-specific risk/claim assessment; no user redemption eligibility inferred",
+      "source_ids": [
+        "S17",
+        "S20"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M16",
+      "market_instrument": "Single equities and sectors around earnings/corporate events",
+      "strategy_hypothesis": "Event-driven thesis, earnings/fundamental surprise and post-event drift",
+      "observation_frequency": "Timestamped filings/news as released plus price/liquidity surveillance",
+      "feature_lookback": "Several reporting cycles, comparable event cohorts",
+      "prediction_horizon": "Minutes to months; separate surprise and fundamental-repricing hypotheses",
+      "decision_frequency": "Event-driven and later thesis reviews",
+      "execution_horizon_latency": "Seconds/minutes only with true release feed; otherwise deliberate later execution",
+      "holding_time": "Minutes to weeks/months",
+      "settlement_rebalance": "Halts, auctions, corporate-action effective dates and settlement",
+      "data_requirements": "Original release timestamps, contemporaneous expectations, corrections, licensing, halt states and execution quotes",
+      "turnover_cost_capacity": "Fast event reaction is latency-sensitive; slower drift still pays spread/gap and adverse selection; sample size and multiple testing limit confidence",
+      "operational_feasibility_gate": "Do not backdate revised filings/news or confuse release date with delivery time; slow decision-support may be feasible before event trading",
+      "source_ids": [
+        "S02",
+        "S10",
+        "S13",
+        "S14",
+        "S23"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M17",
+      "market_instrument": "Rates, FX, broad equity/commodity instruments under macro scenarios",
+      "strategy_hypothesis": "Macro/fundamental tactical allocation or event risk reduction",
+      "observation_frequency": "Release-time data and daily monitoring; fast risk alerts",
+      "feature_lookback": "Multiple cycles with historical vintages",
+      "prediction_horizon": "Days to quarters",
+      "decision_frequency": "Weekly/monthly and scheduled surprise/invalidation events",
+      "execution_horizon_latency": "Hours/days unless independently qualified event execution",
+      "holding_time": "Weeks to quarters",
+      "settlement_rebalance": "Currency/contract settlement, central-bank calendar and roll rules",
+      "data_requirements": "Data vintages, release time, policy decisions, yield curves, inflation/currency exposure, causal scenarios",
+      "turnover_cost_capacity": "Forecast uncertainty, revisions, crowding, financing and cross-asset correlations; low decision frequency does not remove gap risk",
+      "operational_feasibility_gate": "Daily vintage systems support historical macro reasoning, not automatically a subsecond news edge",
+      "source_ids": [
+        "S08",
+        "S15",
+        "S20",
+        "S23"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M18",
+      "market_instrument": "Exchange-listed equity/index/FX/commodity or crypto options",
+      "strategy_hypothesis": "Volatility relative value, convexity hedges and explicitly bounded carry",
+      "observation_frequency": "Underlying/options quote surface and risk monitoring; event alerts",
+      "feature_lookback": "Weeks/years for vol dynamics and event cohorts",
+      "prediction_horizon": "Intraday to option maturity; separate delta/vega/theta horizons",
+      "decision_frequency": "Risk-band hedge events plus scheduled portfolio decisions",
+      "execution_horizon_latency": "Seconds to hours for hedges; leg/market liquidity dependent",
+      "holding_time": "Hours to months, contract expiry hard boundary",
+      "settlement_rebalance": "Exercise style, assignment, expiry cutoffs, settlement and margin calendars",
+      "data_requirements": "Full surface, bid/ask/size, corporate actions, Greeks/model uncertainty, hedge costs and exercise/assignment state",
+      "turnover_cost_capacity": "Option spread, nonlinear risk, dynamic hedge turnover, margin and jump losses; capacity joint across option and hedge",
+      "operational_feasibility_gate": "Do not market a short-volatility premium as income without tail obligations; verify contract-specific permissions and independent scenario controls",
+      "source_ids": [
+        "S04",
+        "S08",
+        "S19"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M19",
+      "market_instrument": "Government/corporate bonds, bond ETFs and credit instruments",
+      "strategy_hypothesis": "Duration/curve/credit value, liability matching and tactical relative value",
+      "observation_frequency": "Daily curves, issuer events; executable RFQ/quote monitoring as needed",
+      "feature_lookback": "Years and multiple credit/rate regimes",
+      "prediction_horizon": "Months to years",
+      "decision_frequency": "Monthly/quarterly or material credit/liability event",
+      "execution_horizon_latency": "Hours/days; RFQ liquidity can differ from displayed/evaluated marks",
+      "holding_time": "Months to years",
+      "settlement_rebalance": "Coupons, accrual, maturity, settlement, calls/default and collateral calendars",
+      "data_requirements": "Clean/dirty price convention, curve/credit data, executable liquidity, issuer terms and cash-flow schedules",
+      "turnover_cost_capacity": "Spread/impact, dealer/RFQ costs, duration/convexity, calls/credit events; instrument size and stressed marketability constrain capacity",
+      "operational_feasibility_gate": "Evaluated/stale valuation cannot authorize fill; bond ETF liquidity/claim differs from direct bond; liabilities determine horizon",
+      "source_ids": [
+        "S08",
+        "S14",
+        "S22"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M20",
+      "market_instrument": "Diversified equity/bond/commodity ETFs or other permitted strategic vehicles",
+      "strategy_hypothesis": "Strategic allocation, long-term growth, inflation/liability risk control",
+      "observation_frequency": "Daily holdings/risk and event alerts; slower research updates",
+      "feature_lookback": "Multi-year samples with estimation uncertainty and scenarios",
+      "prediction_horizon": "Years, explicitly mandate-defined",
+      "decision_frequency": "Quarterly/annual review and tolerance-band events",
+      "execution_horizon_latency": "Hours/days with tax and liquidity budget",
+      "holding_time": "Years, with explicit thesis/mandate exits",
+      "settlement_rebalance": "Security settlement, distributions and liabilities; rebalance monthly/quarterly or drift threshold",
+      "data_requirements": "Total-return histories, fund structure/fees/tracking, tax lots if relevant, currency exposures and actual mandate",
+      "turnover_cost_capacity": "Low turnover still incurs spreads, fund expenses, tracking and taxes; capacity often broader but not unlimited",
+      "operational_feasibility_gate": "Begin with simple static/equal-weight/mandate benchmark; do not make high-frequency alpha a dependency of long-term intelligence",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S14",
+        "S22"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M21",
+      "market_instrument": "Cash, short government bills, bank deposits or money-market instruments where permitted",
+      "strategy_hypothesis": "Capital preservation, maturity/liquidity ladder and opportunity-cost benchmark",
+      "observation_frequency": "Daily availability, rates and counterparty/issuer alerts",
+      "feature_lookback": "Current terms plus stress and liability history",
+      "prediction_horizon": "Days to months or required liquidity date",
+      "decision_frequency": "At maturity, liability changes, yield thresholds or credit events",
+      "execution_horizon_latency": "Account/provider-specific dealing/settlement windows",
+      "holding_time": "Overnight to months",
+      "settlement_rebalance": "Maturity, redemption windows, bank cutoffs and usable-cash dates are binding",
+      "data_requirements": "Issuer/custody terms, eligible access, current yields, fees, currency and withdrawal constraints",
+      "turnover_cost_capacity": "Switching friction, early withdrawal/market value, credit and inflation/currency risk; liquid reserves cannot be double-allocated",
+      "operational_feasibility_gate": "Cash benchmark must use the mandate currency and actual permissible liquid instrument; stablecoins not automatically the cash leg",
+      "source_ids": [
+        "S03",
+        "S20"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M22",
+      "market_instrument": "Decentralized AMM positions, especially concentrated-liquidity ranges",
+      "strategy_hypothesis": "Inventory/range management and fee-versus-adverse-rebalancing hypothesis",
+      "observation_frequency": "Block/state events, oracle and pool liquidity monitoring",
+      "feature_lookback": "Blocks to months of pool state and volatility/flow",
+      "prediction_horizon": "Blocks to days/weeks",
+      "decision_frequency": "Block/event or range-band thresholds",
+      "execution_horizon_latency": "Transaction inclusion/finality, gas and sequencer/network conditions; not CEX queue latency",
+      "holding_time": "Hours to weeks, position composition changes continuously",
+      "settlement_rebalance": "Chain finality, approvals, lockups, claims and bridge settlement if used",
+      "data_requirements": "Pool state, range liquidity, fee mechanics, simulation, contract/security status and oracle dependencies",
+      "turnover_cost_capacity": "Gas/reposition costs, toxic flow/MEV, changing inventory, out-of-range inactivity and contract/bridge risk; depth not token market cap",
+      "operational_feasibility_gate": "Research-only until contract/chain-specific audit, exit/finality and permission constraints verified; v3 mechanics not universal to all DEXs",
+      "source_ids": [
+        "S21"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M23",
+      "market_instrument": "New listings, memecoins and very thin speculative tokens",
+      "strategy_hypothesis": "Eligibility/risk surveillance first; any trading hypothesis must survive exit feasibility",
+      "observation_frequency": "Contract/listing/holder/venue events plus executable depth",
+      "feature_lookback": "Often too little credible history; explicit insufficient-evidence state",
+      "prediction_horizon": "Minutes to days is possible exposure, not a justified forecast",
+      "decision_frequency": "Eligibility override and conditional research; no default autonomous entry",
+      "execution_horizon_latency": "Exit may be unavailable regardless of nominal candle interval",
+      "holding_time": "Uncertain; avoid a required holding horizon dependent on imaginary liquidity",
+      "settlement_rebalance": "Unlocks, ownership/transfer restrictions, chain/venue finality and possible withdrawal shutdown",
+      "data_requirements": "Verified token identity/contract behavior, holder concentration, transfer/sell ability, suspicious activity and stressed liquidation",
+      "turnover_cost_capacity": "Nonlinear slippage, manipulation, apparent-volume unreliability and complete loss of exit; capacity can be zero",
+      "operational_feasibility_gate": "Default research/avoid until credible data, legal/access eligibility and adverse exit evidence; generic momentum or HFT labels confer no feasibility",
+      "source_ids": [
+        "S10",
+        "S17",
+        "S21"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M24",
+      "market_instrument": "Listed REITs and other real-asset investment vehicles",
+      "strategy_hypothesis": "Fundamental value, income/cash-flow and strategic diversification",
+      "observation_frequency": "Daily market risk; periodic financial/property/issuer updates",
+      "feature_lookback": "Multiple years and cycles",
+      "prediction_horizon": "Years",
+      "decision_frequency": "Quarterly/annual and material thesis changes",
+      "execution_horizon_latency": "Hours/days for listed instruments; direct property has entirely different dealing horizon",
+      "holding_time": "Years",
+      "settlement_rebalance": "Distributions, corporate actions and listed-security settlement; direct assets require separate title/closing model",
+      "data_requirements": "Issuer statements, leverage/refinancing, asset valuations, liquidity, total-return and mandate liabilities",
+      "turnover_cost_capacity": "Market spread plus issuer leverage/refinancing/property-cycle risk; exchange liquidity does not remove underlying illiquidity",
+      "operational_feasibility_gate": "Keep listed exposure distinct from directly owned property; valuation uncertainty and liquidity mandate determine feasibility",
+      "source_ids": [
+        "S14",
+        "S22"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    },
+    {
+      "id": "M25",
+      "market_instrument": "Gold/commodity-backed tokens and tokenized real-world claims",
+      "strategy_hypothesis": "Underlying exposure plus issuer/claim/redemption assessment",
+      "observation_frequency": "Market/risk alerts; periodic reserve/legal updates",
+      "feature_lookback": "Underlying history plus issuer/token-specific history",
+      "prediction_horizon": "Days to years, depending on mandate",
+      "decision_frequency": "Daily/weekly tactical or quarterly strategic",
+      "execution_horizon_latency": "Venue liquidity and redemption/transfer windows",
+      "holding_time": "Days to years",
+      "settlement_rebalance": "Issuer redemption/title rights, custody, chain finality and underlying market calendar may disagree",
+      "data_requirements": "Reserve/custody/claim documents, redemption access, tracking basis, fees and actual book depth",
+      "turnover_cost_capacity": "Spread/impact, tracking/issuer/custody and redemption costs; underlying gold liquidity is not the token exit capacity",
+      "operational_feasibility_gate": "Do not treat a token ticker as interchangeable with allocated physical metal, ETF or futures; issuer rights and exit evidence mandatory",
+      "source_ids": [
+        "S17",
+        "S21",
+        "S22"
+      ],
+      "evidence_status": "Representative design hypothesis; source semantics cited; no market return or user eligibility established.",
+      "financial_authority": "NONE: investigation/research only"
+    }
+  ],
+  "provenance": [
+    "agents/01-markets/market-specialization-matrix.json",
+    "agents/04-timeframes/market-instrument-horizon-strategy-matrix.json"
+  ],
+  "review_scope": "Representative design assessments. Read S-source-corrections.md and agents/08-risk/cross-review.json for scoped market source reviews; these do not verify every possible market/product/account combination or qualify owner access."
+}

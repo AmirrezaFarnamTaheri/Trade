@@ -1,0 +1,48 @@
+{
+  "scope": "Bounded content-pattern scan of canonical archive text entries; no values emitted, no assurance of exhaustive secret detection. No code executed.",
+  "text_entries_scanned": 6899,
+  "findings": [],
+  "pdf_inventory": [
+    {
+      "archive": "TradingGYM-Complete-Research-Package.zip",
+      "member": "TradingGYM-Research-and-RL-Report.pdf"
+    },
+    {
+      "archive": "TradingGYM-Follow-Through-Evidence.zip",
+      "member": "tradinggym-follow-through/TradingGYM-Follow-Through-Report.pdf"
+    },
+    {
+      "archive": "TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "member": "TradingGYM-Autonomous-Financial-Intelligence-Report.pdf"
+    },
+    {
+      "archive": "TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "member": "TradingGYM-Executive-Decision-Brief.pdf"
+    },
+    {
+      "archive": "TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "member": "figures/economic-frontier.pdf"
+    },
+    {
+      "archive": "TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "member": "figures/financial-architecture.pdf"
+    },
+    {
+      "archive": "TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "member": "figures/rl-comparison.pdf"
+    },
+    {
+      "archive": "TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "member": "figures/treasury-shortfall.pdf"
+    }
+  ],
+  "patterns": [
+    "github_token",
+    "aws_access_key",
+    "openai_project_key",
+    "slack_token",
+    "private_key_block",
+    "publisher_raw_xml"
+  ],
+  "status": "NO_PATTERN_HITS"
+}

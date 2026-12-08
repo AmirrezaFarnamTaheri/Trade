@@ -1,0 +1,156 @@
+{
+  "schema": "execution-technology-review/1",
+  "as_of": "2026-12-08",
+  "not_a_performance_benchmark": true,
+  "engines": [
+    {
+      "engine": "LEAN / QuantConnect",
+      "decision": "integrate",
+      "scope": "Candidate research and multi-asset lifecycle benchmark, with separately qualified adapters. No replacement of authority, reservations or reconciliation.",
+      "verified_interfaces": [
+        "QCAlgorithm and order events/tickets",
+        "Algorithm Framework ExecutionModel and PortfolioTargetCollection",
+        "Configurable fill/slippage/fee/brokerage models",
+        "Corporate-action events and data-normalization conventions"
+      ],
+      "sources": [
+        "EXE-S09",
+        "EXE-S10",
+        "EXE-S11",
+        "EXE-S12"
+      ],
+      "license": "Core source Apache-2.0 at observed master LICENSE; data, cloud service and dependency terms are separate.",
+      "version_assumption": "Official v2 docs and mutable master license observed 2026-12-08. No current release/commit installed or runtime claim.",
+      "documented_limits": [
+        "Pre-built backtest fill models assume complete fills; partial fills require customization.",
+        "Corporate-action timing/cash handling and normalization differ across backtest, paper and live contexts."
+      ],
+      "inferred_integration_limits": [
+        "A shared strategy API does not make modeled fills true venue facts.",
+        "Broker/account eligibility, settlement, cash reservations and cross-strategy authority must be qualified independently."
+      ],
+      "adopt_adapt_integrate_defer_replace": {
+        "adopt": "Typed target and event-interface concepts where compatible.",
+        "adapt": "Fill/fee/settlement/lifecycle models to an exact instrument contract.",
+        "integrate": "Offline benchmark process and eventually a separately qualified adapter.",
+        "defer": "Funded operation, broad migration and cross-asset completeness claims.",
+        "replace": "Do not replace authoritative ledger or independent gate; no evidence supports wholesale replacement."
+      },
+      "next_acceptance_gate": "Pin one engine commit/container, data schema and brokerage model; run frozen unit/currency/partial-order/lifecycle cases and reconcile every mismatch without rewriting expected economics.",
+      "review_mode": "Documentation/source review only in this assignment."
+    },
+    {
+      "engine": "NautilusTrader",
+      "decision": "experiment",
+      "scope": "Strong event-driven execution research candidate, conditionally adapted behind the existing financial boundaries. The tested 1.221.0 configuration is not an unchanged replacement.",
+      "verified_interfaces": [
+        "BacktestEngine / BacktestNode; actors, strategies, execution algorithms and adapters",
+        "Fill models, historical data streams and configurable consumption behavior in current docs",
+        "Live routing, event/cache state and reconciliation interfaces"
+      ],
+      "sources": [
+        "EXE-S08",
+        "EXE-S13",
+        "EXE-S14",
+        "EXE-S15",
+        "EXE-S16",
+        "EXE-P08",
+        "EXE-P09",
+        "EXE-P10"
+      ],
+      "license": "Observed develop Cargo workspace declares LGPL-3.0-only; README notes optional HyperSync MPL-2.0 code. Prior pinned 1.221.0 package metadata declares LGPL-3.0-or-later. These component/version declarations must not be conflated.",
+      "version_assumption": "Current /latest docs describe newer v2-context APIs; official README says stable Python remains 1.x. Develop Cargo0.70.0 is a Rust workspace declaration, not a Python release. Prior runtime evidence applies exactly to nautilus-trader==1.221.0.",
+      "documented_limits": [
+        "Historical books are immutable; consumption/queue controls have explicit modeling assumptions.",
+        "Current live docs distinguish simulation from transport/timing/reconciliation and say persistence capture does not itself gate dispatch on durable commit.",
+        "Multiple clients for one venue do not automatically provide complete account isolation."
+      ],
+      "inferred_integration_limits": [
+        "Current documentation controls cannot repair or characterize the old pinned experiment retrospectively.",
+        "A fee-convention mismatch may be correct for another venue; it is a semantic fit failure, not proof the engine is intrinsically wrong."
+      ],
+      "prior_pinned_receipt_result": "1.221.0/L2_MBP/built-in MakerTakerFeeModel/500ms queued insertion-cancellation/six frozen traces: gross immediate and partial IOC fills agree in shared cases, quote fees differ from native received-asset fees; exact cancel trace fills before queued cancellation; native atomic component lacks that resting cancel lifecycle; continuation is not durable restart. Reviewed receipts and frozen source hashes, not rerun by this specialist.",
+      "adopt_adapt_integrate_defer_replace": {
+        "adopt": "Event-domain ideas and typed value discipline after contract review.",
+        "adapt": "Only pinned component/fee/latency/queue semantics through independently checked adapters.",
+        "integrate": "A future isolated current-version conformance challenger.",
+        "defer": "Unqualified live transport and any migration justified only by speed or feature claims.",
+        "replace": "Reject unmodified replacement by the exact tested1.221.0 configuration; no blanket engine rejection."
+      },
+      "next_acceptance_gate": "Pin a release, wheel/container, optional features and source hashes; explicitly define fees, sequencing and persistence-before-send; challenge crash and ambiguous-order recovery without real accounts.",
+      "review_mode": "Current docs/source review plus independent inspection of prior pinned runtime receipts."
+    },
+    {
+      "engine": "Hummingbot",
+      "decision": "adapt",
+      "scope": "Candidate crypto connector and bounded execution-controller patterns; preserve a separate portfolio authority and economic ledger.",
+      "verified_interfaces": [
+        "ControllerBase / MarketDataProvider / ExecutorActions",
+        "ExecutorOrchestrator and position/TWAP/arbitrage/XEMM/LP executors",
+        "Gateway Router/AMM/CLMM interfaces"
+      ],
+      "sources": [
+        "EXE-S17",
+        "EXE-S18",
+        "EXE-S19",
+        "EXE-S20",
+        "EXE-S21"
+      ],
+      "license": "Core Hummingbot master LICENSE is Apache-2.0. Gateway/connector/dependency/build licenses must be checked separately.",
+      "version_assumption": "Current unversioned docs and mutable master source observed 2026-12-08; no latest-release assertion or installed runtime. Pages reference multiple v2 feature milestones.",
+      "documented_limits": [
+        "Current client quickstart says V2 controllers do not support paper-trade connectors.",
+        "New Gateway connector page and older exchanges/gateway migration page diverge in migration status."
+      ],
+      "inferred_integration_limits": [
+        "Controller multiplicity does not prove shared capital isolation, portfolio-level arbitration or authoritative PnL.",
+        "Stopping an executor is not evidence that an external order, on-chain LP claim or inventory is closed.",
+        "Connector support/maintenance is specific to exact exchange/chain and version."
+      ],
+      "adopt_adapt_integrate_defer_replace": {
+        "adopt": "Connector abstraction and explicit controller/executor separation as design references.",
+        "adapt": "One offline-tested connector/executor contract after exact semantics review.",
+        "integrate": "Only through approved-intent and event translation boundaries if a safe isolated harness exists.",
+        "defer": "V2-controller paper/live rollout until its testing path is independently supported; do not connect live to work around missing paper support.",
+        "replace": "Do not replace portfolio mandate, risk gate, reconciliation or ledger."
+      },
+      "next_acceptance_gate": "Pin exact Hummingbot/Gateway/connector builds; demonstrate account-free offline replay for selected executor, ambiguous cancellation, residual exposure and token/gas accounting.",
+      "review_mode": "Documentation/source review only; no connector, wallet or network trading API used."
+    },
+    {
+      "engine": "Freqtrade",
+      "decision": "integrate",
+      "scope": "Isolated crypto candle-strategy and dry-run research comparator, especially slower hypotheses; not a microstructure simulator.",
+      "verified_interfaces": [
+        "IStrategy dataframe populate methods and callbacks",
+        "Backtesting, finer timeframe-detail and dry-run workflows",
+        "Lookahead/recursive analysis utilities and strategy/result/config export"
+      ],
+      "sources": [
+        "EXE-S22",
+        "EXE-S23",
+        "EXE-S24"
+      ],
+      "license": "Observed develop metadata declares GPL-3.0-only; intended distribution/linking and dependencies need license review. Process separation is not asserted to remove obligations.",
+      "version_assumption": "stable docs and develop pyproject observed 2026-12-08; source requires Python>=3.12. No current release/commit installed; branch metadata is not package-release evidence.",
+      "documented_limits": [
+        "Candle tests assume requested-price fills inside high/low without slippage and prescribed intrabar event order.",
+        "populate methods receive full backtest history; strategy authors must prevent future-data leakage.",
+        "Smaller detail timeframe mitigates aggregation assumptions but does not recover hidden queue events."
+      ],
+      "inferred_integration_limits": [
+        "Dry-run observations do not prove market impact, funding realism or live queue completion.",
+        "The bot database/report is an analytical projection unless independently reconciled against actual facts."
+      ],
+      "adopt_adapt_integrate_defer_replace": {
+        "adopt": "Research export and explicit bias-check practices.",
+        "adapt": "Only strategies/models whose timing semantics are fully declared.",
+        "integrate": "Separate reproducible candle benchmark with common data/cost contract.",
+        "defer": "Tick/sub-second, queue-sensitive execution and cross-asset authority expansion.",
+        "replace": "Do not use as replacement for exact resource or settlement state."
+      },
+      "next_acceptance_gate": "Pin runtime/data; confirm information timing and cost assumptions; compare same hypotheses to no-action and simple rules, then evaluate execution separately.",
+      "review_mode": "Documentation/source review only."
+    }
+  ]
+}

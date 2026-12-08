@@ -1,0 +1,16 @@
+{
+  "schema": "investment-package-verification/1",
+  "at_utc": "2026-12-08T17:32:00.061059+00:00",
+  "baseline_hash_verified": true,
+  "frozen_experiment_inputs_verified": true,
+  "all_recommendation_required_fields_present": true,
+  "required_fields_including_id_title": 19,
+  "source_count": 28,
+  "recommendation_count": 12,
+  "experiment_cases": 21,
+  "experiment_sensitivity_rows": 9,
+  "contract_checks": 15,
+  "source_json_valid": true,
+  "independent_review": "pending",
+  "verification_scope": "Artifact consistency and retained scoped results; not a new market or production validation."
+}

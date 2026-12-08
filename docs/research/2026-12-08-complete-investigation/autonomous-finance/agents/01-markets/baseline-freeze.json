@@ -1,0 +1,10 @@
+{
+  "assignment": "01-markets",
+  "file": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/independent-baseline.md",
+  "sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+  "frozen_at_utc": "2026-12-08T17:00:15.154318+00:00",
+  "research_as_of": "2026-12-08",
+  "scope": "Independent first-principles target capability model: markets, instruments, ownership/claim semantics, eligibility, specialization, lifecycle, risk/capacity, data and abstention. No repository, prior reports, other agents conclusions or remediation material read.",
+  "status": "FROZEN; append-only amendments in independent-baseline-amendments.md; original must not be modified",
+  "evidence_boundary": "Model drafted independently from task brief and public primary sources. Project reconciliation has not begun."
+}

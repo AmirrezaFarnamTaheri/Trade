@@ -1,0 +1,58 @@
+{
+  "schema": "specialist-completion/1",
+  "assignment": "05-investment",
+  "completed_at_utc": "2026-12-08T17:32:14.540273+00:00",
+  "status": "COMPLETE_FOR_BOUNDED_RESEARCH_SCOPE",
+  "report": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/report.md",
+  "manifest": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/artifact-manifest.json",
+  "source_count": 28,
+  "project_source_record_count": 14,
+  "recommendation_count": 12,
+  "recommendation_ids": [
+    "INV-01",
+    "INV-02",
+    "INV-03",
+    "INV-04",
+    "INV-05",
+    "INV-06",
+    "INV-07",
+    "INV-08",
+    "INV-09",
+    "INV-10",
+    "INV-11",
+    "INV-12"
+  ],
+  "substantive_fields_per_recommendation": 17,
+  "experiment_count": 1,
+  "experiment_cases": 21,
+  "experiment_sensitivity_rows": 9,
+  "contract_validation_checks": 15,
+  "negative_findings_count": 15,
+  "open_questions_count": 16,
+  "cross_review_claim_count": 5,
+  "all_local_expected_results_passed": true,
+  "independent_review_status": "PENDING_ROOT_COORDINATED_REVIEW",
+  "independence": {
+    "baseline_before_project_inspection": true,
+    "baseline_sha256": "c98fd7bd2dc35788e89a16ae40a564de95710109871811bd47f45a96e8302e83",
+    "experiment_protocol_before_execution": true,
+    "experiment_after_project_inspection": true,
+    "same_specialist_design_and_implementation": true,
+    "arithmetic_oracle_is_independent_formulation_not_independent_person": true
+  },
+  "operational_effects": {
+    "repository_sources_modified": false,
+    "account_data_accessed": false,
+    "credentials_accessed": false,
+    "orders_submitted": 0,
+    "funds_committed": 0,
+    "deployed": false,
+    "new_financial_authority": false
+  },
+  "limits": [
+    "No empirical financial validity, source-parser accuracy, suitability, eligibility, legal opinion, reserves, protocol security or funded readiness established.",
+    "Main and separate unmerged repairs distinguished.",
+    "Unknown owner objectives/capital/jurisdictions/eligibility remain unknown.",
+    "Only bounded primary documentary checks and local synthetic mechanisms were performed."
+  ]
+}

@@ -1,0 +1,757 @@
+scenario,gross_edge_hypothesis,per_side_cost_multiplier,liquidity_multiplier,labor_multiplier,surplus_per_total_equity,min_equity_usd,volume_cap_equity_usd,exit_cap_equity_usd,max_equity_usd,binding_capacity,arithmetic_feasible,reason
+E3,0,0.5,0.1,0.5,-0.00784,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,0.1,1,-0.00784,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,0.1,2,-0.00784,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,1,0.5,-0.00784,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,1,1,-0.00784,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,1,2,-0.00784,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,5,0.5,-0.00784,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,5,1,-0.00784,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,0.5,5,2,-0.00784,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,0.1,0.5,-0.01168,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,0.1,1,-0.01168,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,0.1,2,-0.01168,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,1,0.5,-0.01168,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,1,1,-0.01168,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,1,2,-0.01168,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,5,0.5,-0.01168,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,5,1,-0.01168,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,1,5,2,-0.01168,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,0.1,0.5,-0.019360000000000002,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,0.1,1,-0.019360000000000002,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,0.1,2,-0.019360000000000002,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,1,0.5,-0.019360000000000002,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,1,1,-0.019360000000000002,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,1,2,-0.019360000000000002,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,5,0.5,-0.019360000000000002,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,5,1,-0.019360000000000002,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,2,5,2,-0.019360000000000002,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,0.1,0.5,-0.0424,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,0.1,1,-0.0424,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,0.1,2,-0.0424,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,1,0.5,-0.0424,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,1,1,-0.0424,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,1,2,-0.0424,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,5,0.5,-0.0424,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,5,1,-0.0424,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0,5,5,2,-0.0424,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,0.5,0.1,0.5,0.00016000000000000042,918749999.9999976,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,0.1,1,0.00016000000000000042,1387499999.9999964,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,0.1,2,0.00016000000000000042,2324999999.999994,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,1,0.5,0.00016000000000000042,918749999.9999976,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,1,1,0.00016000000000000042,1387499999.9999964,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,1,2,0.00016000000000000042,2324999999.999994,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,5,0.5,0.00016000000000000042,918749999.9999976,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,5,1,0.00016000000000000042,1387499999.9999964,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,0.5,5,2,0.00016000000000000042,2324999999.999994,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.01,1,0.1,0.5,-0.0036799999999999997,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,0.1,1,-0.0036799999999999997,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,0.1,2,-0.0036799999999999997,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,1,0.5,-0.0036799999999999997,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,1,1,-0.0036799999999999997,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,1,2,-0.0036799999999999997,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,5,0.5,-0.0036799999999999997,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,5,1,-0.0036799999999999997,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1,5,2,-0.0036799999999999997,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,0.1,0.5,-0.011360000000000002,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,0.1,1,-0.011360000000000002,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,0.1,2,-0.011360000000000002,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,1,0.5,-0.011360000000000002,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,1,1,-0.011360000000000002,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,1,2,-0.011360000000000002,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,5,0.5,-0.011360000000000002,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,5,1,-0.011360000000000002,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,2,5,2,-0.011360000000000002,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,0.1,0.5,-0.0344,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,0.1,1,-0.0344,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,0.1,2,-0.0344,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,1,0.5,-0.0344,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,1,1,-0.0344,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,1,2,-0.0344,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,5,0.5,-0.0344,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,5,1,-0.0344,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,5,5,2,-0.0344,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,0.5,0.1,0.5,0.00816,18014705.88235294,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,0.5,0.1,1,0.00816,27205882.352941174,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,0.5,0.1,2,0.00816,45588235.294117644,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,0.5,1,0.5,0.00816,18014705.88235294,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,0.5,1,1,0.00816,27205882.352941174,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,0.5,1,2,0.00816,45588235.294117644,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,0.5,5,0.5,0.00816,18014705.88235294,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.02,0.5,5,1,0.00816,27205882.352941174,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.02,0.5,5,2,0.00816,45588235.294117644,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.02,1,0.1,0.5,0.00432,34027777.777777776,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,1,0.1,1,0.00432,51388888.88888889,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,1,0.1,2,0.00432,86111111.1111111,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,1,1,0.5,0.00432,34027777.777777776,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,1,1,1,0.00432,51388888.88888889,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,1,1,2,0.00432,86111111.1111111,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,1,5,0.5,0.00432,34027777.777777776,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.02,1,5,1,0.00432,51388888.88888889,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.02,1,5,2,0.00432,86111111.1111111,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.02,2,0.1,0.5,-0.00336,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,0.1,1,-0.00336,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,0.1,2,-0.00336,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,1,0.5,-0.00336,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,1,1,-0.00336,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,1,2,-0.00336,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,5,0.5,-0.00336,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,5,1,-0.00336,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,2,5,2,-0.00336,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,0.1,0.5,-0.026400000000000003,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,0.1,1,-0.026400000000000003,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,0.1,2,-0.026400000000000003,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,1,0.5,-0.026400000000000003,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,1,1,-0.026400000000000003,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,1,2,-0.026400000000000003,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,5,0.5,-0.026400000000000003,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,5,1,-0.026400000000000003,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,5,5,2,-0.026400000000000003,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,0.5,0.1,0.5,0.03216000000000001,4570895.522388059,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,0.5,0.1,1,0.03216000000000001,6902985.074626864,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,0.5,0.1,2,0.03216000000000001,11567164.179104475,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,0.5,1,0.5,0.03216000000000001,4570895.522388059,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,0.5,1,1,0.03216000000000001,6902985.074626864,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,0.5,1,2,0.03216000000000001,11567164.179104475,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,0.5,5,0.5,0.03216000000000001,4570895.522388059,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,0.5,5,1,0.03216000000000001,6902985.074626864,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,0.5,5,2,0.03216000000000001,11567164.179104475,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,1,0.1,0.5,0.02832000000000001,5190677.966101693,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,1,0.1,1,0.02832000000000001,7838983.050847455,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,1,0.1,2,0.02832000000000001,13135593.22033898,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,1,1,0.5,0.02832000000000001,5190677.966101693,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,1,1,1,0.02832000000000001,7838983.050847455,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,1,1,2,0.02832000000000001,13135593.22033898,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,1,5,0.5,0.02832000000000001,5190677.966101693,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,1,5,1,0.02832000000000001,7838983.050847455,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,1,5,2,0.02832000000000001,13135593.22033898,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,2,0.1,0.5,0.020640000000000002,7122093.023255813,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,2,0.1,1,0.020640000000000002,10755813.95348837,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,2,0.1,2,0.020640000000000002,18023255.813953485,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,2,1,0.5,0.020640000000000002,7122093.023255813,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,2,1,1,0.020640000000000002,10755813.95348837,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,2,1,2,0.020640000000000002,18023255.813953485,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,2,5,0.5,0.020640000000000002,7122093.023255813,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,2,5,1,0.020640000000000002,10755813.95348837,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,2,5,2,0.020640000000000002,18023255.813953485,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.05,5,0.1,0.5,-0.0023999999999999976,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,0.1,1,-0.0023999999999999976,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,0.1,2,-0.0023999999999999976,,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,1,0.5,-0.0023999999999999976,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,1,1,-0.0023999999999999976,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,1,2,-0.0023999999999999976,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,5,0.5,-0.0023999999999999976,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,5,1,-0.0023999999999999976,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.05,5,5,2,-0.0023999999999999976,,524999999.99999994,78125000.0,78125000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.1,0.5,0.1,0.5,0.07216,2037139.6895787138,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,0.5,0.1,1,0.07216,3076496.6740576494,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,0.5,0.1,2,0.07216,5155210.643015521,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,0.5,1,0.5,0.07216,2037139.6895787138,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,0.5,1,1,0.07216,3076496.6740576494,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,0.5,1,2,0.07216,5155210.643015521,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,0.5,5,0.5,0.07216,2037139.6895787138,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,0.5,5,1,0.07216,3076496.6740576494,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,0.5,5,2,0.07216,5155210.643015521,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,1,0.1,0.5,0.06832,2151639.344262295,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,1,0.1,1,0.06832,3249414.519906323,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,1,0.1,2,0.06832,5444964.8711943785,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,1,1,0.5,0.06832,2151639.344262295,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,1,1,1,0.06832,3249414.519906323,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,1,1,2,0.06832,5444964.8711943785,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,1,5,0.5,0.06832,2151639.344262295,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,1,5,1,0.06832,3249414.519906323,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,1,5,2,0.06832,5444964.8711943785,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,2,0.1,0.5,0.06064000000000002,2424142.480211081,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,2,0.1,1,0.06064000000000002,3660949.8680738774,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,2,0.1,2,0.06064000000000002,6134564.64379947,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,2,1,0.5,0.06064000000000002,2424142.480211081,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,2,1,1,0.06064000000000002,3660949.8680738774,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,2,1,2,0.06064000000000002,6134564.64379947,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,2,5,0.5,0.06064000000000002,2424142.480211081,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,2,5,1,0.06064000000000002,3660949.8680738774,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,2,5,2,0.06064000000000002,6134564.64379947,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,5,0.1,0.5,0.03760000000000001,3909574.4680851055,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,5,0.1,1,0.03760000000000001,5904255.319148934,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,5,0.1,2,0.03760000000000001,9893617.021276593,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.1,5,1,0.5,0.03760000000000001,3909574.4680851055,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,5,1,1,0.03760000000000001,5904255.319148934,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,5,1,2,0.03760000000000001,9893617.021276593,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,5,5,0.5,0.03760000000000001,3909574.4680851055,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,5,5,1,0.03760000000000001,5904255.319148934,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,5,5,2,0.03760000000000001,9893617.021276593,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,0.1,0.5,0.15216000000000002,966088.3280757096,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,0.1,1,0.15216000000000002,1458990.5362776024,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,0.1,2,0.15216000000000002,2444794.952681388,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.2,0.5,1,0.5,0.15216000000000002,966088.3280757096,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,1,1,0.15216000000000002,1458990.5362776024,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,1,2,0.15216000000000002,2444794.952681388,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,5,0.5,0.15216000000000002,966088.3280757096,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,5,1,0.15216000000000002,1458990.5362776024,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,0.5,5,2,0.15216000000000002,2444794.952681388,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,0.1,0.5,0.14832,991100.3236245954,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,0.1,1,0.14832,1496763.7540453074,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,0.1,2,0.14832,2508090.6148867314,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.2,1,1,0.5,0.14832,991100.3236245954,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,1,1,0.14832,1496763.7540453074,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,1,2,0.14832,2508090.6148867314,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,5,0.5,0.14832,991100.3236245954,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,5,1,0.14832,1496763.7540453074,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1,5,2,0.14832,2508090.6148867314,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,2,0.1,0.5,0.14064000000000002,1045221.8430034128,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,2,0.1,1,0.14064000000000002,1578498.2935153581,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.2,2,0.1,2,0.14064000000000002,2645051.194539249,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.2,2,1,0.5,0.14064000000000002,1045221.8430034128,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,2,1,1,0.14064000000000002,1578498.2935153581,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,2,1,2,0.14064000000000002,2645051.194539249,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,2,5,0.5,0.14064000000000002,1045221.8430034128,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,2,5,1,0.14064000000000002,1578498.2935153581,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,2,5,2,0.14064000000000002,2645051.194539249,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,5,0.1,0.5,0.11760000000000002,1249999.9999999998,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,5,0.1,1,0.11760000000000002,1887755.1020408159,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.2,5,0.1,2,0.11760000000000002,3163265.3061224483,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.2,5,1,0.5,0.11760000000000002,1249999.9999999998,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,5,1,1,0.11760000000000002,1887755.1020408159,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,5,1,2,0.11760000000000002,3163265.3061224483,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,5,5,0.5,0.11760000000000002,1249999.9999999998,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,5,5,1,0.11760000000000002,1887755.1020408159,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,5,5,2,0.11760000000000002,3163265.3061224483,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,0.1,0.5,0.23215999999999998,633184.011026878,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,0.1,1,0.23215999999999998,956237.077877326,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,0.1,2,0.23215999999999998,1602343.211578222,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.3,0.5,1,0.5,0.23215999999999998,633184.011026878,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,1,1,0.23215999999999998,956237.077877326,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,1,2,0.23215999999999998,1602343.211578222,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,5,0.5,0.23215999999999998,633184.011026878,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,5,1,0.23215999999999998,956237.077877326,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,0.5,5,2,0.23215999999999998,1602343.211578222,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,0.1,0.5,0.22832,643833.216538192,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,0.1,1,0.22832,972319.5515066574,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,0.1,2,0.22832,1629292.221443588,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.3,1,1,0.5,0.22832,643833.216538192,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,1,1,0.22832,972319.5515066574,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,1,2,0.22832,1629292.221443588,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,5,0.5,0.22832,643833.216538192,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,5,1,0.22832,972319.5515066574,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1,5,2,0.22832,1629292.221443588,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,0.1,0.5,0.22064,666243.654822335,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,0.1,1,0.22064,1006163.8868745468,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,0.1,2,0.22064,1686004.3509789703,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.3,2,1,0.5,0.22064,666243.654822335,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,1,1,0.22064,1006163.8868745468,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,1,2,0.22064,1686004.3509789703,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,5,0.5,0.22064,666243.654822335,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,5,1,0.22064,1006163.8868745468,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,2,5,2,0.22064,1686004.3509789703,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,0.1,0.5,0.1976,743927.1255060729,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,0.1,1,0.1976,1123481.7813765183,10499999.999999998,1562500.0,1562500.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,0.1,2,0.1976,1882591.093117409,10499999.999999998,1562500.0,1562500.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.3,5,1,0.5,0.1976,743927.1255060729,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,1,1,0.1976,1123481.7813765183,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,1,2,0.1976,1882591.093117409,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,5,0.5,0.1976,743927.1255060729,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,5,1,0.1976,1123481.7813765183,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,5,5,2,0.1976,1882591.093117409,524999999.99999994,78125000.0,78125000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0,0.5,0.1,0.5,-0.048,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,0.1,1,-0.048,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,0.1,2,-0.048,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,1,0.5,-0.048,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,1,1,-0.048,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,1,2,-0.048,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,5,0.5,-0.048,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,5,1,-0.048,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,0.5,5,2,-0.048,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,0.1,0.5,-0.083,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,0.1,1,-0.083,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,0.1,2,-0.083,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,1,0.5,-0.083,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,1,1,-0.083,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,1,2,-0.083,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,5,0.5,-0.083,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,5,1,-0.083,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,1,5,2,-0.083,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,0.1,0.5,-0.153,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,0.1,1,-0.153,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,0.1,2,-0.153,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,1,0.5,-0.153,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,1,1,-0.153,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,1,2,-0.153,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,5,0.5,-0.153,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,5,1,-0.153,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,2,5,2,-0.153,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,0.1,0.5,-0.363,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,0.1,1,-0.363,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,0.1,2,-0.363,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,1,0.5,-0.363,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,1,1,-0.363,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,1,2,-0.363,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,5,0.5,-0.363,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,5,1,-0.363,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0,5,5,2,-0.363,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,0.1,0.5,-0.040999999999999995,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,0.1,1,-0.040999999999999995,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,0.1,2,-0.040999999999999995,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,1,0.5,-0.040999999999999995,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,1,1,-0.040999999999999995,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,1,2,-0.040999999999999995,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,5,0.5,-0.040999999999999995,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,5,1,-0.040999999999999995,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,0.5,5,2,-0.040999999999999995,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,0.1,0.5,-0.076,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,0.1,1,-0.076,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,0.1,2,-0.076,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,1,0.5,-0.076,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,1,1,-0.076,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,1,2,-0.076,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,5,0.5,-0.076,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,5,1,-0.076,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1,5,2,-0.076,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,0.1,0.5,-0.146,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,0.1,1,-0.146,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,0.1,2,-0.146,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,1,0.5,-0.146,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,1,1,-0.146,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,1,2,-0.146,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,5,0.5,-0.146,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,5,1,-0.146,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,2,5,2,-0.146,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,0.1,0.5,-0.356,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,0.1,1,-0.356,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,0.1,2,-0.356,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,1,0.5,-0.356,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,1,1,-0.356,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,1,2,-0.356,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,5,0.5,-0.356,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,5,1,-0.356,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,5,5,2,-0.356,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,0.1,0.5,-0.034,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,0.1,1,-0.034,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,0.1,2,-0.034,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,1,0.5,-0.034,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,1,1,-0.034,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,1,2,-0.034,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,5,0.5,-0.034,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,5,1,-0.034,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,0.5,5,2,-0.034,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,0.1,0.5,-0.069,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,0.1,1,-0.069,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,0.1,2,-0.069,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,1,0.5,-0.069,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,1,1,-0.069,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,1,2,-0.069,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,5,0.5,-0.069,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,5,1,-0.069,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1,5,2,-0.069,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,0.1,0.5,-0.139,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,0.1,1,-0.139,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,0.1,2,-0.139,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,1,0.5,-0.139,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,1,1,-0.139,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,1,2,-0.139,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,5,0.5,-0.139,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,5,1,-0.139,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,2,5,2,-0.139,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,0.1,0.5,-0.349,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,0.1,1,-0.349,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,0.1,2,-0.349,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,1,0.5,-0.349,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,1,1,-0.349,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,1,2,-0.349,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,5,0.5,-0.349,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,5,1,-0.349,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,5,5,2,-0.349,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,0.1,0.5,-0.013000000000000001,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,0.1,1,-0.013000000000000001,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,0.1,2,-0.013000000000000001,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,1,0.5,-0.013000000000000001,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,1,1,-0.013000000000000001,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,1,2,-0.013000000000000001,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,5,0.5,-0.013000000000000001,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,5,1,-0.013000000000000001,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,0.5,5,2,-0.013000000000000001,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,0.1,0.5,-0.047999999999999994,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,0.1,1,-0.047999999999999994,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,0.1,2,-0.047999999999999994,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,1,0.5,-0.047999999999999994,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,1,1,-0.047999999999999994,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,1,2,-0.047999999999999994,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,5,0.5,-0.047999999999999994,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,5,1,-0.047999999999999994,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1,5,2,-0.047999999999999994,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,0.1,0.5,-0.11800000000000002,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,0.1,1,-0.11800000000000002,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,0.1,2,-0.11800000000000002,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,1,0.5,-0.11800000000000002,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,1,1,-0.11800000000000002,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,1,2,-0.11800000000000002,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,5,0.5,-0.11800000000000002,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,5,1,-0.11800000000000002,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,2,5,2,-0.11800000000000002,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,0.1,0.5,-0.328,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,0.1,1,-0.328,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,0.1,2,-0.328,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,1,0.5,-0.328,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,1,1,-0.328,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,1,2,-0.328,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,5,0.5,-0.328,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,5,1,-0.328,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,5,5,2,-0.328,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,0.5,0.1,0.5,0.021999999999999995,35454545.45454546,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.1,0.5,0.1,1,0.021999999999999995,62727272.72727274,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.1,0.5,0.1,2,0.021999999999999995,117272727.2727273,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.1,0.5,1,0.5,0.021999999999999995,35454545.45454546,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.1,0.5,1,1,0.021999999999999995,62727272.72727274,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.1,0.5,1,2,0.021999999999999995,117272727.2727273,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.1,0.5,5,0.5,0.021999999999999995,35454545.45454546,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.1,0.5,5,1,0.021999999999999995,62727272.72727274,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.1,0.5,5,2,0.021999999999999995,117272727.2727273,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.1,1,0.1,0.5,-0.012999999999999998,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,0.1,1,-0.012999999999999998,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,0.1,2,-0.012999999999999998,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,1,0.5,-0.012999999999999998,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,1,1,-0.012999999999999998,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,1,2,-0.012999999999999998,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,5,0.5,-0.012999999999999998,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,5,1,-0.012999999999999998,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1,5,2,-0.012999999999999998,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,0.1,0.5,-0.083,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,0.1,1,-0.083,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,0.1,2,-0.083,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,1,0.5,-0.083,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,1,1,-0.083,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,1,2,-0.083,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,5,0.5,-0.083,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,5,1,-0.083,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,2,5,2,-0.083,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,0.1,0.5,-0.293,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,0.1,1,-0.293,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,0.1,2,-0.293,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,1,0.5,-0.293,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,1,1,-0.293,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,1,2,-0.293,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,5,0.5,-0.293,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,5,1,-0.293,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,5,5,2,-0.293,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,0.5,0.1,0.5,0.092,8478260.869565217,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,0.5,0.1,1,0.092,15000000.0,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,0.5,0.1,2,0.092,28043478.260869566,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,0.5,1,0.5,0.092,8478260.869565217,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,0.5,1,1,0.092,15000000.0,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,0.5,1,2,0.092,28043478.260869566,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,0.5,5,0.5,0.092,8478260.869565217,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,0.5,5,1,0.092,15000000.0,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,0.5,5,2,0.092,28043478.260869566,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,1,0.1,0.5,0.057,13684210.52631579,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,1,0.1,1,0.057,24210526.315789472,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,1,0.1,2,0.057,45263157.89473684,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,1,1,0.5,0.057,13684210.52631579,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,1,1,1,0.057,24210526.315789472,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,1,1,2,0.057,45263157.89473684,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.2,1,5,0.5,0.057,13684210.52631579,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,1,5,1,0.057,24210526.315789472,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,1,5,2,0.057,45263157.89473684,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.2,2,0.1,0.5,-0.013000000000000006,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,0.1,1,-0.013000000000000006,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,0.1,2,-0.013000000000000006,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,1,0.5,-0.013000000000000006,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,1,1,-0.013000000000000006,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,1,2,-0.013000000000000006,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,5,0.5,-0.013000000000000006,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,5,1,-0.013000000000000006,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,2,5,2,-0.013000000000000006,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,0.1,0.5,-0.223,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,0.1,1,-0.223,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,0.1,2,-0.223,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,1,0.5,-0.223,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,1,1,-0.223,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,1,2,-0.223,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,5,0.5,-0.223,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,5,1,-0.223,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,5,5,2,-0.223,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,0.5,0.1,0.5,0.16199999999999998,4814814.814814815,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,0.5,0.1,1,0.16199999999999998,8518518.51851852,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,0.5,0.1,2,0.16199999999999998,15925925.925925927,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,0.5,1,0.5,0.16199999999999998,4814814.814814815,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,0.5,1,1,0.16199999999999998,8518518.51851852,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,0.5,1,2,0.16199999999999998,15925925.925925927,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,0.5,5,0.5,0.16199999999999998,4814814.814814815,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,0.5,5,1,0.16199999999999998,8518518.51851852,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,0.5,5,2,0.16199999999999998,15925925.925925927,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,1,0.1,0.5,0.12699999999999997,6141732.283464568,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,1,0.1,1,0.12699999999999997,10866141.732283467,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,1,0.1,2,0.12699999999999997,20314960.629921265,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,1,1,0.5,0.12699999999999997,6141732.283464568,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,1,1,1,0.12699999999999997,10866141.732283467,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,1,1,2,0.12699999999999997,20314960.629921265,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,1,5,0.5,0.12699999999999997,6141732.283464568,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,1,5,1,0.12699999999999997,10866141.732283467,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,1,5,2,0.12699999999999997,20314960.629921265,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,2,0.1,0.5,0.056999999999999974,13684210.526315795,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,2,0.1,1,0.056999999999999974,24210526.315789483,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,2,0.1,2,0.056999999999999974,45263157.89473686,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,2,1,0.5,0.056999999999999974,13684210.526315795,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,2,1,1,0.056999999999999974,24210526.315789483,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,2,1,2,0.056999999999999974,45263157.89473686,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,2,5,0.5,0.056999999999999974,13684210.526315795,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,2,5,1,0.056999999999999974,24210526.315789483,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,2,5,2,0.056999999999999974,45263157.89473686,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0.3,5,0.1,0.5,-0.153,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,0.1,1,-0.153,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,0.1,2,-0.153,,2085714.2857142857,1428571.4285714286,1428571.4285714286,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,1,0.5,-0.153,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,1,1,-0.153,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,1,2,-0.153,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,5,0.5,-0.153,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,5,1,-0.153,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.3,5,5,2,-0.153,,104285714.28571428,71428571.42857143,71428571.42857143,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,0.1,0.5,-0.041,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,0.1,1,-0.041,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,0.1,2,-0.041,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,1,0.5,-0.041,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,1,1,-0.041,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,1,2,-0.041,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,5,0.5,-0.041,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,5,1,-0.041,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,0.5,5,2,-0.041,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,0.1,0.5,-0.056,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,0.1,1,-0.056,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,0.1,2,-0.056,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,1,0.5,-0.056,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,1,1,-0.056,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,1,2,-0.056,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,5,0.5,-0.056,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,5,1,-0.056,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,1,5,2,-0.056,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,0.1,0.5,-0.086,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,0.1,1,-0.086,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,0.1,2,-0.086,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,1,0.5,-0.086,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,1,1,-0.086,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,1,2,-0.086,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,5,0.5,-0.086,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,5,1,-0.086,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,2,5,2,-0.086,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,0.1,0.5,-0.17600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,0.1,1,-0.17600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,0.1,2,-0.17600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,1,0.5,-0.17600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,1,1,-0.17600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,1,2,-0.17600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,5,0.5,-0.17600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,5,1,-0.17600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0,5,5,2,-0.17600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,0.1,0.5,-0.035,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,0.1,1,-0.035,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,0.1,2,-0.035,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,1,0.5,-0.035,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,1,1,-0.035,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,1,2,-0.035,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,5,0.5,-0.035,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,5,1,-0.035,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,0.5,5,2,-0.035,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,0.1,0.5,-0.05,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,0.1,1,-0.05,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,0.1,2,-0.05,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,1,0.5,-0.05,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,1,1,-0.05,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,1,2,-0.05,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,5,0.5,-0.05,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,5,1,-0.05,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1,5,2,-0.05,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,0.1,0.5,-0.08000000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,0.1,1,-0.08000000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,0.1,2,-0.08000000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,1,0.5,-0.08000000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,1,1,-0.08000000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,1,2,-0.08000000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,5,0.5,-0.08000000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,5,1,-0.08000000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,2,5,2,-0.08000000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,0.1,0.5,-0.17,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,0.1,1,-0.17,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,0.1,2,-0.17,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,1,0.5,-0.17,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,1,1,-0.17,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,1,2,-0.17,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,5,0.5,-0.17,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,5,1,-0.17,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,5,5,2,-0.17,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,0.1,0.5,-0.029,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,0.1,1,-0.029,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,0.1,2,-0.029,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,1,0.5,-0.029,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,1,1,-0.029,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,1,2,-0.029,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,5,0.5,-0.029,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,5,1,-0.029,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,0.5,5,2,-0.029,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,0.1,0.5,-0.044,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,0.1,1,-0.044,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,0.1,2,-0.044,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,1,0.5,-0.044,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,1,1,-0.044,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,1,2,-0.044,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,5,0.5,-0.044,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,5,1,-0.044,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1,5,2,-0.044,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,0.1,0.5,-0.07400000000000001,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,0.1,1,-0.07400000000000001,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,0.1,2,-0.07400000000000001,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,1,0.5,-0.07400000000000001,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,1,1,-0.07400000000000001,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,1,2,-0.07400000000000001,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,5,0.5,-0.07400000000000001,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,5,1,-0.07400000000000001,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,2,5,2,-0.07400000000000001,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,0.1,0.5,-0.164,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,0.1,1,-0.164,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,0.1,2,-0.164,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,1,0.5,-0.164,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,1,1,-0.164,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,1,2,-0.164,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,5,0.5,-0.164,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,5,1,-0.164,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,5,5,2,-0.164,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,0.1,0.5,-0.011,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,0.1,1,-0.011,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,0.1,2,-0.011,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,1,0.5,-0.011,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,1,1,-0.011,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,1,2,-0.011,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,5,0.5,-0.011,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,5,1,-0.011,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,0.5,5,2,-0.011,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,0.1,0.5,-0.026,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,0.1,1,-0.026,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,0.1,2,-0.026,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,1,0.5,-0.026,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,1,1,-0.026,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,1,2,-0.026,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,5,0.5,-0.026,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,5,1,-0.026,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1,5,2,-0.026,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,0.1,0.5,-0.056,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,0.1,1,-0.056,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,0.1,2,-0.056,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,1,0.5,-0.056,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,1,1,-0.056,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,1,2,-0.056,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,5,0.5,-0.056,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,5,1,-0.056,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,2,5,2,-0.056,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,0.1,0.5,-0.14600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,0.1,1,-0.14600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,0.1,2,-0.14600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,1,0.5,-0.14600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,1,1,-0.14600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,1,2,-0.14600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,5,0.5,-0.14600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,5,1,-0.14600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,5,5,2,-0.14600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,0.5,0.1,0.5,0.019000000000000003,126315789.47368419,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,0.5,0.1,1,0.019000000000000003,189473684.2105263,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,0.5,0.1,2,0.019000000000000003,315789473.6842105,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,0.5,1,0.5,0.019000000000000003,126315789.47368419,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,0.5,1,1,0.019000000000000003,189473684.2105263,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,0.5,1,2,0.019000000000000003,315789473.6842105,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,0.5,5,0.5,0.019000000000000003,126315789.47368419,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.1,0.5,5,1,0.019000000000000003,189473684.2105263,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.1,0.5,5,2,0.019000000000000003,315789473.6842105,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.1,1,0.1,0.5,0.004000000000000002,599999999.9999998,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,0.1,1,0.004000000000000002,899999999.9999996,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,0.1,2,0.004000000000000002,1499999999.9999993,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,1,0.5,0.004000000000000002,599999999.9999998,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,1,1,0.004000000000000002,899999999.9999996,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,1,2,0.004000000000000002,1499999999.9999993,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,5,0.5,0.004000000000000002,599999999.9999998,525000000.0,666666666.6666666,525000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,5,1,0.004000000000000002,899999999.9999996,525000000.0,666666666.6666666,525000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,1,5,2,0.004000000000000002,1499999999.9999993,525000000.0,666666666.6666666,525000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.1,2,0.1,0.5,-0.026,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,0.1,1,-0.026,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,0.1,2,-0.026,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,1,0.5,-0.026,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,1,1,-0.026,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,1,2,-0.026,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,5,0.5,-0.026,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,5,1,-0.026,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,2,5,2,-0.026,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,0.1,0.5,-0.11600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,0.1,1,-0.11600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,0.1,2,-0.11600000000000002,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,1,0.5,-0.11600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,1,1,-0.11600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,1,2,-0.11600000000000002,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,5,0.5,-0.11600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,5,1,-0.11600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,5,5,2,-0.11600000000000002,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,0.5,0.1,0.5,0.07900000000000001,30379746.83544303,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,0.5,0.1,1,0.07900000000000001,45569620.25316455,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,0.5,0.1,2,0.07900000000000001,75949367.08860758,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,0.5,1,0.5,0.07900000000000001,30379746.83544303,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,0.5,1,1,0.07900000000000001,45569620.25316455,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,0.5,1,2,0.07900000000000001,75949367.08860758,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,0.5,5,0.5,0.07900000000000001,30379746.83544303,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,0.5,5,1,0.07900000000000001,45569620.25316455,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,0.5,5,2,0.07900000000000001,75949367.08860758,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,1,0.1,0.5,0.064,37500000.0,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,1,0.1,1,0.064,56250000.0,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,1,0.1,2,0.064,93750000.0,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,1,1,0.5,0.064,37500000.0,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,1,1,1,0.064,56250000.0,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,1,1,2,0.064,93750000.0,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,1,5,0.5,0.064,37500000.0,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,1,5,1,0.064,56250000.0,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,1,5,2,0.064,93750000.0,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,2,0.1,0.5,0.034,70588235.29411764,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,2,0.1,1,0.034,105882352.94117646,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,2,0.1,2,0.034,176470588.2352941,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,2,1,0.5,0.034,70588235.29411764,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,2,1,1,0.034,105882352.94117646,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,2,1,2,0.034,176470588.2352941,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,2,5,0.5,0.034,70588235.29411764,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,2,5,1,0.034,105882352.94117646,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,2,5,2,0.034,176470588.2352941,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.2,5,0.1,0.5,-0.05600000000000001,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,0.1,1,-0.05600000000000001,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,0.1,2,-0.05600000000000001,,10500000.0,13333333.333333334,10500000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,1,0.5,-0.05600000000000001,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,1,1,-0.05600000000000001,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,1,2,-0.05600000000000001,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,5,0.5,-0.05600000000000001,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,5,1,-0.05600000000000001,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.2,5,5,2,-0.05600000000000001,,525000000.0,666666666.6666666,525000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.3,0.5,0.1,0.5,0.13899999999999998,17266187.050359715,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,0.5,0.1,1,0.13899999999999998,25899280.57553957,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,0.5,0.1,2,0.13899999999999998,43165467.625899285,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,0.5,1,0.5,0.13899999999999998,17266187.050359715,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,0.5,1,1,0.13899999999999998,25899280.57553957,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,0.5,1,2,0.13899999999999998,43165467.625899285,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,0.5,5,0.5,0.13899999999999998,17266187.050359715,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,0.5,5,1,0.13899999999999998,25899280.57553957,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,0.5,5,2,0.13899999999999998,43165467.625899285,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,1,0.1,0.5,0.12399999999999997,19354838.709677424,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,1,0.1,1,0.12399999999999997,29032258.064516135,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,1,0.1,2,0.12399999999999997,48387096.77419356,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,1,1,0.5,0.12399999999999997,19354838.709677424,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,1,1,1,0.12399999999999997,29032258.064516135,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,1,1,2,0.12399999999999997,48387096.77419356,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,1,5,0.5,0.12399999999999997,19354838.709677424,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,1,5,1,0.12399999999999997,29032258.064516135,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,1,5,2,0.12399999999999997,48387096.77419356,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,2,0.1,0.5,0.094,25531914.893617023,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,2,0.1,1,0.094,38297872.34042553,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,2,0.1,2,0.094,63829787.234042555,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,2,1,0.5,0.094,25531914.893617023,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,2,1,1,0.094,38297872.34042553,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,2,1,2,0.094,63829787.234042555,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,2,5,0.5,0.094,25531914.893617023,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,2,5,1,0.094,38297872.34042553,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,2,5,2,0.094,63829787.234042555,525000000.0,666666666.6666666,525000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,5,0.1,0.5,0.0039999999999999775,600000000.0000033,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,0.1,1,0.0039999999999999775,900000000.000005,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,0.1,2,0.0039999999999999775,1500000000.0000083,10500000.0,13333333.333333334,10500000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,1,0.5,0.0039999999999999775,600000000.0000033,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,1,1,0.0039999999999999775,900000000.000005,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,1,2,0.0039999999999999775,1500000000.0000083,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,5,0.5,0.0039999999999999775,600000000.0000033,525000000.0,666666666.6666666,525000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,5,1,0.0039999999999999775,900000000.000005,525000000.0,666666666.6666666,525000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.3,5,5,2,0.0039999999999999775,1500000000.0000083,525000000.0,666666666.6666666,525000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity

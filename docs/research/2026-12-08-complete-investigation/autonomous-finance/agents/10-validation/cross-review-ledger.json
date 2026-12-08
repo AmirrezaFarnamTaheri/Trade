@@ -1,0 +1,1539 @@
+[
+  {
+    "id": "VAL-CR01",
+    "original_author": "02-portfolio",
+    "original_claim_id": "PORT-EXP-01 base optimum",
+    "claim": "Joint deterministic LP optimum and exact rational certificate support a coordination example.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/protocol.md",
+        "sha256": "86936b9112629d4ec92ac0a2704a55ddb3640d5525d1cb4b795438efe761b004",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/protocol.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/raw-results.json",
+        "sha256": "8860edbe1d10135f788d4c5bcf2fd2eaee2d4bc5663652fd8de1341444f4b70a",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/raw-results.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/run-manifest.json",
+        "sha256": "fe1fe1ef1f3d679344eaeef33e39f03f82dd8d411a6dc2465162cf65c4b66b2b",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/run-manifest.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/run.py",
+        "sha256": "4d6595cbde29e821208f74f1647371570dbcdd069463ce93c15e22b33f58dacb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/run.py"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independent dated cash constraints and held-principal limits; independent SciPy LP plus exact Fraction weighted inequality certificate.",
+    "result": "Confirmed optimum A=3963/152, B=35, C=1295/76, D=0; incremental bound4941/950; terminal60.7010526316.",
+    "correction_or_qualification": "Base deterministic fixture supported. No market alpha; end cash excludes45 of liability withdrawals.",
+    "remaining_risk": "Continuous lots, perfect payoffs, one currency, no cost/fill/operational or financial authority inference.",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/authority-portfolio.json",
+      "sha256": "7c51d9248eba0708aa9eec417810c33d52192120db687073c4e814d04a6e3e3b"
+    },
+    "reviewed_at_utc": "2026-12-08T17:39:08.790473+00:00",
+    "financial_readiness_established": false,
+    "verdict": "supported"
+  },
+  {
+    "id": "VAL-CR02",
+    "original_author": "02-portfolio",
+    "original_claim_id": "PORT-EXP-01 delayed settlement stress exposure",
+    "claim": "Delayed-B stress replay and changed-LP feasibility include relevant financial constraints.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/protocol.md",
+        "sha256": "86936b9112629d4ec92ac0a2704a55ddb3640d5525d1cb4b795438efe761b004",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/protocol.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/raw-results.json",
+        "sha256": "8860edbe1d10135f788d4c5bcf2fd2eaee2d4bc5663652fd8de1341444f4b70a",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/raw-results.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/run.py",
+        "sha256": "4d6595cbde29e821208f74f1647371570dbcdd069463ce93c15e22b33f58dacb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/run.py"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Reconstruct B position at t1 under delayed asset settlement; compare market exposure versus matured receivable interpretations.",
+    "result": "Code updates dated cash but leaves B absent from t1 gross/net/factor arrays. If still held, frozen-plan factor45.5 exceeds cap40 by5.5, omitted from reported violations. Stress-known counterfactual remains feasible under added held exposure.",
+    "correction_or_qualification": "Stress result requires explicit semantics: held asset until settlement or matured cash receivable. Retain all residual counterparty/settlement exposure. Report additional conditional factor breach.",
+    "remaining_risk": "No explicit settlement receivable state or stress exposure transition; cannot assert all constraints modeled.",
+    "status": "correction_or_scope_clarification_required",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/authority-portfolio.json",
+      "sha256": "7c51d9248eba0708aa9eec417810c33d52192120db687073c4e814d04a6e3e3b"
+    },
+    "reviewed_at_utc": "2026-12-08T17:39:08.790502+00:00",
+    "financial_readiness_established": false,
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR03",
+    "original_author": "02-portfolio",
+    "original_claim_id": "PORT-EXP-01 conflict enforcement",
+    "claim": "Netting and hedge subcases reject incompatible beneficial owners and unauthorized hedge removal.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/raw-results.json",
+        "sha256": "8860edbe1d10135f788d4c5bcf2fd2eaee2d4bc5663652fd8de1341444f4b70a",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/raw-results.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/results.md",
+        "sha256": "be01c5b8dee56de329bcbf60ea5ff7baa5755210548fc64dcc2b8db5d27b978e",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/results.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/experiments/cross_horizon/run.py",
+        "sha256": "4d6595cbde29e821208f74f1647371570dbcdd069463ce93c15e22b33f58dacb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/portfolio/run.py"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inspect input-dependent enforcement and probe negative reservation amounts.",
+    "result": "Owner mismatch and hedge rejection are hardcoded outputs/asserted arithmetic; no general rejection function. ReservationBook.reserve(-1) accepts and increases available18 to19.",
+    "correction_or_qualification": "Supported as arithmetic design cases only, not executable authorization controls; positive input assumptions required.",
+    "remaining_risk": "No authenticated principals, durable transactions, malformed inputs, venue semantics or complete event replay.",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/authority-portfolio.json",
+      "sha256": "7c51d9248eba0708aa9eec417810c33d52192120db687073c4e814d04a6e3e3b"
+    },
+    "reviewed_at_utc": "2026-12-08T17:39:08.790534+00:00",
+    "financial_readiness_established": false,
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR04",
+    "original_author": "03-architecture",
+    "original_claim_id": "ARCH-EXP-01 fixed and randomized scope",
+    "claim": "Modeled guarded admission prevents internal oversubscription and preserves cancel/unknown reservations.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/experiment/authority_state_machine.py",
+        "sha256": "06d5ec14e8869736c50afea98997234d1f0429175e20631cd70f49d67b8beef7",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/authority/authority_state_machine.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/experiment/protocol.md",
+        "sha256": "cb97ce003e0e52292df4494713b5d3ea315916ae3d82f6e2ddda5d5f06ffe8bb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/authority/protocol.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/experiment/run-0001.json",
+        "sha256": "2a41eaf75186bee40e35639abb3dbdc8641e823bb91f2d11c66ffbdbe255b901",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/authority/run-0001.json"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inspect implementation; rerun17 fixed cases and50x100 generated commands from copy; independently inject fill after cancel acknowledgement.",
+    "result": "17 fixtures and5000 actions pass,145 synthetic emissions135 fills. Late post-ack fill updates cash and halts with explicit discrepancy.",
+    "correction_or_qualification": "Conditional modeled mechanism supported; 5000 attempts are not5000 independent safety trials.",
+    "remaining_risk": "Logical actor strings do not authenticate; in-process single owner is not database/network fault/concurrency verification.",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/authority-portfolio.json",
+      "sha256": "7c51d9248eba0708aa9eec417810c33d52192120db687073c4e814d04a6e3e3b"
+    },
+    "reviewed_at_utc": "2026-12-08T17:39:08.790547+00:00",
+    "financial_readiness_established": false,
+    "verdict": "supported"
+  },
+  {
+    "id": "VAL-CR05",
+    "original_author": "03-architecture",
+    "original_claim_id": "ARCH-EXP-01 incoming facts and approved envelopes",
+    "claim": "External financial observations are accurately quarantined when outside approval.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/experiment/authority_state_machine.py",
+        "sha256": "06d5ec14e8869736c50afea98997234d1f0429175e20631cd70f49d67b8beef7",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/authority/authority_state_machine.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/experiment/protocol.md",
+        "sha256": "cb97ce003e0e52292df4494713b5d3ea315916ae3d82f6e2ddda5d5f06ffe8bb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/authority/protocol.md"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inject quantity -1/0/0.5 and price -1000/NaN, and a SELL at900 below approved limit1000.",
+    "result": "Fractional and zero fills accepted; negative price increases cash; negative quantity and NaN mutate state before assertion failure and no hold; sell-below-limit accepted without finding.",
+    "correction_or_qualification": "Incoming fact schema validation/quarantine and symmetric buy/sell envelope checks are missing outside fixed fixtures. Preserve raw malformed observations without inventing trusted economic postings.",
+    "remaining_risk": "No validated intake boundary means fixture passes cannot support safety-kernel readiness.",
+    "status": "material_boundary_failure",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/authority-portfolio.json",
+      "sha256": "7c51d9248eba0708aa9eec417810c33d52192120db687073c4e814d04a6e3e3b"
+    },
+    "reviewed_at_utc": "2026-12-08T17:39:08.790559+00:00",
+    "financial_readiness_established": false,
+    "verdict": "failed"
+  },
+  {
+    "id": "VAL-CR06",
+    "original_author": "03-architecture",
+    "original_claim_id": "ARCH-EXP-01 replay",
+    "claim": "Replay rebuilds accounting projections without external re-emission.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/experiment/authority_state_machine.py",
+        "sha256": "06d5ec14e8869736c50afea98997234d1f0429175e20631cd70f49d67b8beef7",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/authority/authority_state_machine.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/experiment/protocol.md",
+        "sha256": "cb97ce003e0e52292df4494713b5d3ea315916ae3d82f6e2ddda5d5f06ffe8bb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/authority/protocol.md"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Create approved sent order, mark UNKNOWN, inspect journal and replay result versus live2000 reservation.",
+    "result": "Replay returns cash10000, empty inventory,0 emissions; journal has only reservation hash and order ID, no reconstructable proposal or UNKNOWN/cancel/halt transitions.",
+    "correction_or_qualification": "Claim valid only for fill-derived cash/inventory projection. Full recoverable commitment/authority state is unimplemented in toy.",
+    "remaining_risk": "Restart could lose outstanding commitments if projection mistaken for complete ledger recovery.",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/authority-portfolio.json",
+      "sha256": "7c51d9248eba0708aa9eec417810c33d52192120db687073c4e814d04a6e3e3b"
+    },
+    "reviewed_at_utc": "2026-12-08T17:39:08.790572+00:00",
+    "financial_readiness_established": false,
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR07",
+    "original_author": "07-adaptive",
+    "original_claim_id": "Adaptive exact oracle",
+    "claim": "The finite-horizon known-model DP is correct within its declared toy MDP.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-config.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-config.json",
+        "sha256": "d61fef3730e80492583cacffc1b2a139acbe96a264c44b8a973fad4f34f6e6e2"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/final/summary.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/final/summary.json",
+        "sha256": "18c75d13930850ea477bed5dd45f9755409766d27356a746ee536c6d6e30b955"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-protocol.md",
+        "sha256": "fc551bf2d766468d7f0f98521d4e194297961d1dc1cb60125b78c2fdb8e7e082"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-v2.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-v2.py",
+        "sha256": "7039c501540e2311e79d52df4eace6e63195af12e2c5fb853b83179bddbf7f66"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independently authored exact Fraction recursion over the full finite state space; compare all1536 state values across four cases, without author LP.",
+    "result": "Exact expected PnL0.821391640 nominal,0.403355730 fee,0.685677335 reversal,0.451177326 transition; all state differences below1e-12.",
+    "correction_or_qualification": "Expected-PnL optimality holds within declared process, not sample-path or tail-risk dominance.",
+    "remaining_risk": "Cash omitted from DP state is valid only because reserve provably slack; every exit is available; scenario oracle knows true changes.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/adaptive.json",
+      "sha256": "7fe0139aa3e1370f0523218b2299673e9b580c19b96f65000c6240dc664f0c57"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609658+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR08",
+    "original_author": "07-adaptive",
+    "original_claim_id": "Adaptive accounting and guard",
+    "claim": "Ledger/reward equivalence, terminal costs and bounded actions hold in all final toy episodes.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/final/episode-results.csv.gz",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/final/episode-results.csv.gz",
+        "sha256": "cb8cc57974e5a6750e85a68a3271ff8f58a691421756d95cf5876c89d3f9d012"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/final/ledger-traces.csv.gz",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/final/ledger-traces.csv.gz",
+        "sha256": "b6359e0dfb62baeb65a4b3b30d7052fe5d161745aeb212efb0ed99b718291ca0"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-v2.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-v2.py",
+        "sha256": "7039c501540e2311e79d52df4eace6e63195af12e2c5fb853b83179bddbf7f66"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independently replay all frozen policies/beliefs on saved paths, not author rollout; compare573440 episode core metrics; derive worst-case cash bound; exact/just-below budget and malformed-state probes.",
+    "result": "All episode core metrics match; max ledger error3.92e-13; observed min cash897.11, all-generator conservative lower bound877.4>800 reserve. Boundary buys are admitted/rejected as expected.",
+    "correction_or_qualification": "Routine zero violations do not demonstrate binding cash protection; it is a separate guard probe. Negative price and NaN gate flag accepted; a pre-existing cash breach can prevent a sale.",
+    "remaining_risk": "Gate assumes feasible validated state; no debt, partial fills, settlement, cash scarcity, trapped exit or production enforcement.",
+    "verdict": "narrowed",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/adaptive.json",
+      "sha256": "7fe0139aa3e1370f0523218b2299673e9b580c19b96f65000c6240dc664f0c57"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609736+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR09",
+    "original_author": "07-adaptive",
+    "original_claim_id": "Adaptive trial census and information parity",
+    "claim": "Visible15 original Q fits use distinct training/validation/final seeds, with one global selected learning rate.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-amendment-v2.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-amendment-v2.md",
+        "sha256": "646a191c337ede4fa94e11c987b5861e914e373498b87d94c4f4c4e71a7cc0e5"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-freeze-v2.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-freeze-v2.json",
+        "sha256": "c79961752d00585116c92034e4a5221867d784ca1231ca0325dc61254598e388"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-freeze.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-freeze.json",
+        "sha256": "c1dcebb8d189be5892e49d6feee2232974d1aae1f7418e9003a37e9fdc929070"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/final/result-manifest.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/final/result-manifest.json",
+        "sha256": "eb4f2c08e9cc851bc26e95b74c01200ef65848164efc40297cdfee2a99720abc"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/selection-freeze.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/selection-freeze.json",
+        "sha256": "56e99c6571b871fb761f50fd7836ead6199efe584f9eb982e364e77fa6dbe557"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/training-trial-census.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/training-trial-census.json",
+        "sha256": "803d3d950c7e23ae1042b0ca73cdeea94c68cbd085f291c7f0044160c48d4494"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Verify source/selected artifact/result hashes; reconstruct global validation selection; compare documented freeze sequence and preserved v1 failure. Inspect observation access and policy constructors.",
+    "result": "Visible15 Q candidates, five training datasets, global alpha0.05, matching hashes. DP and Q use same raw logged data; DP pools exogenous full feedback. Scenario oracle has true model/shift schedule.",
+    "correction_or_qualification": "Local freeze chronology corroborates visible record, not externally escrowed unseen data or proof no unlogged trials.573440 rows are not independent models; four cases share policies and each case shares paths.",
+    "remaining_risk": "Only five fitted seeds; same known generator; structural model uncertainty and candidate selection not covered by path CIs.",
+    "verdict": "narrowed",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/adaptive.json",
+      "sha256": "7fe0139aa3e1370f0523218b2299673e9b580c19b96f65000c6240dc664f0c57"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609815+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR10",
+    "original_author": "07-adaptive",
+    "original_claim_id": "Adaptive negative RL and EWMA result",
+    "claim": "No RL advantage established; adaptation speed trades stationary performance for faster reversal response.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/final/episode-results.csv.gz",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/final/episode-results.csv.gz",
+        "sha256": "cb8cc57974e5a6750e85a68a3271ff8f58a691421756d95cf5876c89d3f9d012"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-output-v2/final/summary.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-output-v2/final/summary.json",
+        "sha256": "18c75d13930850ea477bed5dd45f9755409766d27356a746ee536c6d6e30b955"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/experiment-results.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/adaptive/experiment-results.md",
+        "sha256": "938642fb11e334224120dc2a4fd67d344725f68043d111e16a0d6648351990de"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Recompute all20 paired Q-minus-estimated-DP differences and conditional intervals; independently evaluate policies; inspect nominal action equivalence and EWMA causal update order.",
+    "result": "All20 conditional Q-minus-DP intervals negative. Nominal empirical DP/MPC/myopic/hysteresis actions coincide. Fast EWMA helps constructed reversal and harms nominal utility.",
+    "correction_or_qualification": "Narrow negative result for this tabular one-pass model and easy task. Sign-error steps are not change-detector false-alarm probabilities; no general RL impossibility or financial adaptation benefit.",
+    "remaining_risk": "No deep RL, POMDP, real offline support problem, research cost, adaptive alarm budget or market evidence.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/adaptive.json",
+      "sha256": "7fe0139aa3e1370f0523218b2299673e9b580c19b96f65000c6240dc664f0c57"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609876+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR11",
+    "original_author": "04-timeframes",
+    "original_claim_id": "TF-CAD-01 cadence/cost accounting",
+    "claim": "All5040 registered causal policy/cost cases reconcile one-way costs and terminal liquidation.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/experiment/config.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/cadence/config.json",
+        "sha256": "c08b972b62be7f197449bc1191cd6ed1c77bd1b0537c2897d9f795a262543013"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/experiment/paths.csv",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/cadence/paths.csv",
+        "sha256": "078511d7ae08e5902a90b4813c08d42b238305b88fe2893043c82f1d44e73269"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/experiment/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/cadence/protocol.md",
+        "sha256": "027143a1b7a9535ed9b0f7275ecb5298c17c55dec9cbad669e8a5c518bdfd312"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/experiment/run_experiment.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/cadence/run_experiment.py",
+        "sha256": "79301fb00b8a4167bc17ac89161c973f248d8a6fdb053f215d7310995f6fe720"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/experiment/trades.csv.gz",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/cadence/trades.csv.gz",
+        "sha256": "ea730a9cc37a25eff020a3f2b7ccf66d0353ec00adb7f8c8c966af5d496e0cf3"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/experiment/trial_results.csv",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/cadence/trial_results.csv",
+        "sha256": "ac0472d98c0e3dbdd9c16e8db2d80ddd2fc2d496c7b1a4d6c67be5ab816e1a1c"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Reconstruct holdings from every tape, compute independent cash-flow and exposure PnL, closed-form buy-and-hold, cost-affine slopes, and causal action rule at all time steps.",
+    "result": "No causal action mismatch; max error2.06e-12.120 scenario-path instances use24 unique innovation sequences. Entry and exit fees both counted.",
+    "correction_or_qualification": "5040 paired evaluations are not independent market samples. Frequent observations with infrequent actions are supported as a mechanism; best cadence is generator/cost dependent.",
+    "remaining_risk": "Perfect immediate fills, known rho, one share, fixed cash and no capacity/queues/financing; no historical/HFT feasibility.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609930+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR12",
+    "original_author": "root",
+    "original_claim_id": "ROOT-EXP-01",
+    "claim": "Lower aggregate forecast error is insufficient to order the utility of a cost-aware decision rule.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/experiments/ROOT-EXP-01/forecast_utility.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/forecast/forecast_utility.py",
+        "sha256": "a31694ac1d79847da60e61a34e9be96d921ca770e982556b60b8ab2ab22285e8"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/experiments/ROOT-EXP-01/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/forecast/protocol.md",
+        "sha256": "d0ae76ba34ac504481f19e575b7846a58aae568388abea5c297911992f796bdb"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/experiments/ROOT-EXP-01/results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/forecast/results.json",
+        "sha256": "392b985ed1984307ed3d5a4a20d29553a8242a014ac2583d12b6593f642fb3bd"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/experiments/ROOT-EXP-01/synthetic-inputs.csv",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/forecast/synthetic-inputs.csv",
+        "sha256": "e42f00ce03d15a076c423f9e5071452e64c972131325c35f061a15847ebfc12c"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independent group-level exact error and threshold/payoff calculation for all25 policy/cost pairs; derive full cost interval1<c<6 for reversal.",
+    "result": "A MSE22.5/MAE4.5 versus B250.9/5.9; at5bps A590 and B950 additive score; A wins at zero cost. All25 records match.",
+    "correction_or_qualification": "Logical existence counterexample only.100 deterministic nonoverlapping opportunities are not100 stochastic independent samples. Scores are additive reset-unit bps, not compounded account returns.",
+    "remaining_risk": "No learned forecast, predictive information availability, fitted method or empirical profitability.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609954+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR13",
+    "original_author": "05-investment",
+    "original_claim_id": "INV-XR03",
+    "claim": "DCF grid and FCFF-to-equity bridge arithmetic match the stated fictional cash flows.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/cases.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/cases.json",
+        "sha256": "3dcb421eb7aad0c84e35131180dc40cb236f9e649ffe0348eba8ae669d4a2421"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/protocol.md",
+        "sha256": "35bc5d1c38ed678b85256da410a4ad2928f559a4f32cf41ffb356606a960ff33"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/raw-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/raw-results.json",
+        "sha256": "2f29daf5f17cd6b3164b5b5f8b6eacbb1149f74ab6ac5812924c648cfba79de3"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/run_mechanisms.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/run_mechanisms.py",
+        "sha256": "e57663d6af2d7f97ab1810b3233a4ba9e684b4512e6f104a2e1d0fc627689269"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independently compute exact Fraction present values, terminal perpetuity, debt/cash/share bridge and compare all nine saved values.",
+    "result": "Grid17.7289156 to55.0063619; central28.7145231; central terminal share72.6300952%; all arithmetic matches below1e-60.",
+    "correction_or_qualification": "Correct arithmetic does not validate FCFF forecasts, WACC/growth, holder rights or a calibrated distribution. Same FCFF path across rate/growth grid is a sensitivity surface.",
+    "remaining_risk": "Terminal dependence, dilution/reinvestment/default/FX/tax and actual realizable proceeds absent.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609975+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR14",
+    "original_author": "05-investment",
+    "original_claim_id": "INV-XR01",
+    "claim": "Point-in-time eligible-vintage selection and contradiction handling generalize beyond the six cases.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/cases.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/cases.json",
+        "sha256": "3dcb421eb7aad0c84e35131180dc40cb236f9e649ffe0348eba8ae669d4a2421"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/protocol.md",
+        "sha256": "35bc5d1c38ed678b85256da410a4ad2928f559a4f32cf41ffb356606a960ff33"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/raw-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/raw-results.json",
+        "sha256": "2f29daf5f17cd6b3164b5b5f8b6eacbb1149f74ab6ac5812924c648cfba79de3"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/run_mechanisms.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/run_mechanisms.py",
+        "sha256": "e57663d6af2d7f97ab1810b3233a4ba9e684b4512e6f104a2e1d0fc627689269"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inject a delayed old publication after an already ingested restatement; separately move contradictory same-effective publication ingestion one minute later.",
+    "result": "Function returns old100 instead of revised70; conflict returns120 without CONTRADICTED when ingestion timestamps differ.",
+    "correction_or_qualification": "Six frozen cases remain correct; general vintage/conflict inference fails. Need immutable semantic observation key, version/supersession authority and explicit unresolved-source conflict logic.",
+    "remaining_risk": "Latest ingestion is availability time, not newest economically valid version. Missing source/version semantics can contaminate research.",
+    "verdict": "failed",
+    "status": "material_boundary_failure",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.609996+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR15",
+    "original_author": "05-investment",
+    "original_claim_id": "INV-XR04 semantic validator",
+    "claim": "Proposed thesis contract safely validates calibration, DCF input types, units and expiry beyond bounded mutations.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/contract-validation.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/contract-validation.json",
+        "sha256": "66905a447e73461e46a2f65b2a52368c94ec44540252ce74a370ef1abc12b1b1"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/thesis_contract.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/thesis_contract.py",
+        "sha256": "e9606f3bddbdd38f65135bb61783d858a347980b2a37ff2d8bb26d4705425ae3"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/InvestmentThesis.fictional-example.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/InvestmentThesis.fictional-example.json",
+        "sha256": "8222223bdc3bbd7697e55ce79544639029b4e0fcfaa7ecbef6527cdd25130e51"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/InvestmentThesis.schema.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment-contract/InvestmentThesis.schema.json",
+        "sha256": "89b42c5e7165121dfaca469f8a903a83342d5e2db5d116a6394fffd8df6e5e9f"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Seven new semantic mutations plus valid baseline: unknown calibration ref, NaN rate, string false bridge flag, zero diluted shares, wrong scenario unit, foreign range currency, expiry before creation.",
+    "result": "Six malformed/temporally questionable cases accepted; NaN raises uncaught Decimal InvalidOperation. Unknown calibration_ref is not checked against known evidence. Model inputs are untyped objects; string false is truthy.",
+    "correction_or_qualification": "Original15 bounded checks do not establish complete validator. Require model-specific typed finite domains, reference resolution, dimension checks and expiry at consumer use; preserve all original outputs.",
+    "remaining_risk": "No operational consumer or authenticated reference registry tested; finite schema success must not imply semantic truth or deployability.",
+    "verdict": "failed",
+    "status": "material_boundary_failure",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610019+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR16",
+    "original_author": "05-investment",
+    "original_claim_id": "INV-XR02/04 authority and claimant scope",
+    "claim": "Fictional investment object is research-only and does not issue funded BUY orders.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/protocol.md",
+        "sha256": "35bc5d1c38ed678b85256da410a4ad2928f559a4f32cf41ffb356606a960ff33"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/raw-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/raw-results.json",
+        "sha256": "2f29daf5f17cd6b3164b5b5f8b6eacbb1149f74ab6ac5812924c648cfba79de3"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/experiments/run_mechanisms.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/investment/run_mechanisms.py",
+        "sha256": "e57663d6af2d7f97ab1810b3233a4ba9e684b4512e6f104a2e1d0fc627689269"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inspect action vocabulary, constant funded_authority=false and order count0; inspect direct claim versus burn/governance/redemption classification.",
+    "result": "Finite examples preserve no-order/no-funded-authority and do not equate protocol fee revenue with claimant cash flow. Unsupported direct DCF remains UNVALUED.",
+    "correction_or_qualification": "Schema assertions do not themselves enforce an external consumer. Actual legal rights/source freshness are separately reviewed by risk specialist; this reviewer does not infer owner eligibility.",
+    "remaining_risk": "No real entitlement, adviser registration/suitability, account mandate or funded promotion established.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610044+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR17",
+    "original_author": "01-markets",
+    "original_claim_id": "Markets supplemental mechanisms",
+    "claim": "Three constant-product exits and two fixed-cost yield hurdles illustrate mark/executable-value and scale differences.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/experiments/README.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/markets/README.md",
+        "sha256": "fac05edce0d20ba77608005f5a1151adc5bd3f7d73f18c410dded7637fc38a5c"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/experiments/mechanisms-config.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/markets/mechanisms-config.json",
+        "sha256": "a3099c6a6eb9f784d8b1d0f7a5edf518b63d4ccde9c92ec38aa00f2a258a786c"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/experiments/mechanisms-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/markets/mechanisms-results.json",
+        "sha256": "fb17eda0a14fd0a9726abf47b129b9f6a840bcc1b5ac02863d0cf44dfc2daa4c"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/experiments/mechanisms.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/markets/mechanisms.py",
+        "sha256": "1da368139e2eaa18e33baffd687fedd2b6bb47b51e7bfa5d6d29ebf44951afaa"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Derive output from invariant x*y=(x+effective_input)*(y-output), independently reconstruct simple-interest income and fixed-cost break-even.",
+    "result": "All five arithmetic cases match. A100% abstract transfer tax gives zero modeled proceeds; larger notional dilutes fixed cost.",
+    "correction_or_qualification": "Supplemental illustrations/probes, not protocol-registered empirical studies. AMM ignores gas/MEV/other pools/dynamic liquidity; transfer-tax case is not contract security simulation.",
+    "remaining_risk": "No present yield quote, real token exit feasibility, detector accuracy or investor access.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610064+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR18",
+    "original_author": "01-markets and prior project follow-through",
+    "original_claim_id": "Main-versus-repair NAV dimensions",
+    "claim": "Original and unmerged repair have materially different USD/USDT dimensional behavior.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/experiments/project-nav-probe-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/markets/project-nav-probe-results.json",
+        "sha256": "1903270f7ed306d955623b5bafca274ca61e5fbbf071d062ace518f739e0dfc3"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/01-markets/experiments/project-nav-probe.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/markets/project-nav-probe.py",
+        "sha256": "c6966d2574fe6f7d8a06b9743ba38d1157970674d4e89b8e797252574b6ca620"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Read exact NavReference classes; copy source; independently extract/execute only inspected dataclass at both git heads; compare USD/token divided by USD/USDT.",
+    "result": "Main3459570 returns80/100/120 for basis0.8/1/1.2; dimension oracle125/100/83.3333. Repair3ffad5a matches all three and validates positive finite Decimal inputs.",
+    "correction_or_qualification": "Narrow arithmetic source difference reproduced. Repair remains a separate unmerged tree; never attribute repaired capability to original main.",
+    "remaining_risk": "Does not validate venue contracts, market NAV accuracy, legal rights, full suite or deployed system.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/cadence-investment-forecast-markets.json",
+      "sha256": "38b70c4cdd6152ce63e36d1e290966b149664a821368688b1fcae2f1e1362866"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610084+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR19",
+    "original_author": "06-execution",
+    "original_claim_id": "Execution L2 identifiability witness",
+    "claim": "Aggregate L2 depth/trade observations do not uniquely identify own exact FIFO fill in the fixture.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/cases.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/cases.json",
+        "sha256": "70aa7767b86942869bf62fe8b130b6a551c029e3ed715662bdae03473df07ec8"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/protocol.md",
+        "sha256": "4ab9abdfe643663b57efbe8ed4e379bbf4671a2b88d0d56b8dc4b44a8d36d02d"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/implementation.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/implementation.py",
+        "sha256": "e63746c332faab689aac4de6e152aeebb6d3845b20270dc6b27614d57fc54e9e"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/raw-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/raw-results.json",
+        "sha256": "0332341a43dcdd3eecbdc5be82baf19fb950919c860b9da1ae4be6605e1d66d2"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Derive remaining lots ahead after every two-order cancellation set without author queue/oracle code; compare all six own fills and public observation hashes.",
+    "result": "One public hash corresponds to own fill0 or2; all six independently match. This constructively disproves uniqueness under this observation model.",
+    "correction_or_qualification": "Three histories per outcome do not imply50/50 probability without a probability law. Stronger data/private reports or calibrated model required.",
+    "remaining_risk": "No real venue queue distribution, fill accuracy, latency or hidden-liquidity validation.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-risk.json",
+      "sha256": "e8e43eace0b07e2e3fa91cd0faade5c5ee96fd4e4bc79eb9e4d8ed745f5f25c4"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610188+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR20",
+    "original_author": "06-execution",
+    "original_claim_id": "Execution residual obligations",
+    "claim": "Partial depth, fee denomination, cancel ordering and unmatched inventory retain economic obligations.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/cases.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/cases.json",
+        "sha256": "70aa7767b86942869bf62fe8b130b6a551c029e3ed715662bdae03473df07ec8"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/protocol.md",
+        "sha256": "4ab9abdfe643663b57efbe8ed4e379bbf4671a2b88d0d56b8dc4b44a8d36d02d"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/implementation.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/implementation.py",
+        "sha256": "e63746c332faab689aac4de6e152aeebb6d3845b20270dc6b27614d57fc54e9e"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/raw-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/raw-run-001/raw-results.json",
+        "sha256": "0332341a43dcdd3eecbdc5be82baf19fb950919c860b9da1ae4be6605e1d66d2"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independent70 numeric field checks and12 event-prefix obligations, exact fees, finite depth, residual inventory and mark stress calculations.",
+    "result": "17 outcomes match. Terminal acknowledgement with one unbooked fill retains101.101; quote/base fees change different assets; residual+1X gives+1.498 at100 and-18.502 at80; stop-limit remains unfilled.",
+    "correction_or_qualification": "Supported finite conformance semantics. Terminal acknowledgement is insufficient when cumulative fills exceed booked details; marked wealth is not realized portfolio profit.",
+    "remaining_risk": "No universal venue/TIF semantics, complete fact parser, external exactly-once execution, settlement/debt/margin or live readiness.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-risk.json",
+      "sha256": "e8e43eace0b07e2e3fa91cd0faade5c5ee96fd4e4bc79eb9e4d8ed745f5f25c4"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610233+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR21",
+    "original_author": "06-execution",
+    "original_claim_id": "Execution intake generalization",
+    "claim": "Execution helper can be reused as a general validated event intake/reconciliation component.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/protocol.md",
+        "sha256": "4ab9abdfe643663b57efbe8ed4e379bbf4671a2b88d0d56b8dc4b44a8d36d02d"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/implementation.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/execution/implementation.py",
+        "sha256": "e63746c332faab689aac4de6e152aeebb6d3845b20270dc6b27614d57fc54e9e"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Set terminal cumulative2 then deliver a third unit; separately supply a negative fill price within upper limit.",
+    "result": "Third unit books and obligations close without an explicit discrepancy/hold; negative price increases cash. These fields are unchecked beyond known fixture.",
+    "correction_or_qualification": "General component readiness rejected; preserve raw contradictory events with independent discrepancy/hold policy and validate finite positive typed amounts. The author explicitly scoped to fixture.",
+    "remaining_risk": "Results do not invalidate original17 mechanisms; they identify missing prerequisites to general reuse.",
+    "verdict": "failed",
+    "status": "material_boundary_failure",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-risk.json",
+      "sha256": "e8e43eace0b07e2e3fa91cd0faade5c5ee96fd4e4bc79eb9e4d8ed745f5f25c4"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610272+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR22",
+    "original_author": "08-risk",
+    "original_claim_id": "RISK-EXP01 accounting and default",
+    "claim": "Positive marked equity can coexist with cash/collateral default; collateral top-ups do not extinguish debt.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/engine.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/engine.py",
+        "sha256": "887f0c98a76db813c08c54484b7c0f4ae4dc6c388e4f432781b61b096325c60a"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/raw-engine-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/raw-engine-results.json",
+        "sha256": "de6ba156673ba847707283c0254fd6fe934e724d47e4dc009ee2acc3551386a2"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/protocol.md",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/protocol.md",
+        "sha256": "4cd143a2c445393b8c5a84afcdc0cdd2de4af8f48e90c6f76aaf5ec799c16256"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/fixture.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/fixture.json",
+        "sha256": "b1491f344bc1fa5e770fdda0c052a81dab6966bb673267cf6ed05b850df471cc"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independent exact event-posting reconstruction of52 stages across26 runs; validate due times, route/inventory caps, payment allocation and encumbered cash.",
+    "result": "All stage metrics exactly match; top-ups remain assets and debt survives; accelerated debt substitutes for margin call. S04 no-action14000 miss at6h later cures to0 at24h while missed deadline remains true.",
+    "correction_or_qualification": "Valid synthetic distinction among equity, liquid resources, margin calls and liabilities. Priority is an explicit assumed ordering, not legal recommendation.",
+    "remaining_risk": "Only6h/24h stages;72h liabilities/recovery unresolved. No scenario probabilities, legal bankruptcy/collateral disposition or live controls.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-risk.json",
+      "sha256": "e8e43eace0b07e2e3fa91cd0faade5c5ee96fd4e4bc79eb9e4d8ed745f5f25c4"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610312+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR23",
+    "original_author": "08-risk",
+    "original_claim_id": "RISK-EXP01 stressed feasibility",
+    "claim": "Waterfall shortfalls under severe stress are not merely artifacts of a weak chosen policy.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/engine.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/engine.py",
+        "sha256": "887f0c98a76db813c08c54484b7c0f4ae4dc6c388e4f432781b61b096325c60a"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/raw-engine-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/raw-engine-results.json",
+        "sha256": "de6ba156673ba847707283c0254fd6fe934e724d47e4dc009ee2acc3551386a2"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/fixture.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/fixture.json",
+        "sha256": "b1491f344bc1fa5e770fdda0c052a81dab6966bb673267cf6ed05b850df471cc"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independently derive maximum cash from all time-eligible finite routes, optimize per-asset route price subject to shared quantities; subtract all matured obligations plus cash margin.",
+    "result": "At24h S06 max25700 versus46000 obligations -> minimum20300; S11 max18700 versus56000 ->37300; S12 max37700 versus46000 ->8300. Waterfall attains these bounds. Prepositioning preserves initial assets/equity.",
+    "correction_or_qualification": "Stronger necessity result within fixed route assumptions only; not a universal optimal-waterfall claim. Conserved reserve relocation improves access, not wealth.",
+    "remaining_risk": "Unknown routes, dynamic prices/costs, legal availability or prior commitment constraints could change bounds; no real user capital conclusion.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-risk.json",
+      "sha256": "e8e43eace0b07e2e3fa91cd0faade5c5ee96fd4e4bc79eb9e4d8ed745f5f25c4"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610348+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR24",
+    "original_author": "08-risk",
+    "original_claim_id": "RISK-EXP01 dependency propagation",
+    "claim": "Common issuer/bridge scenarios validate an automatic general risk-dependency engine.",
+    "evidence": [
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/engine.py",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/engine.py",
+        "sha256": "887f0c98a76db813c08c54484b7c0f4ae4dc6c388e4f432781b61b096325c60a"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/raw-engine-results.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/raw-engine-results.json",
+        "sha256": "de6ba156673ba847707283c0254fd6fe934e724d47e4dc009ee2acc3551386a2"
+      },
+      {
+        "original_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/fixture.json",
+        "copy_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/risk/fixture.json",
+        "sha256": "b1491f344bc1fa5e770fdda0c052a81dab6966bb673267cf6ed05b850df471cc"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inspect how mark changes and route prerequisites are encoded; distinguish explicit scenario assignments from graph inference.",
+    "result": "Native/bridged mark impairment is supplied manually in each scenario; route prerequisites and overlapping exposure reporting exist, but no general graph propagation algorithm is tested.",
+    "correction_or_qualification": "Narrow to manually constructed dependence stress examples. No automatic discovery/propagation or causal systemic model established.",
+    "remaining_risk": "Unseen shared factors/issuer/chain/custodian dependencies remain an operational data/model problem.",
+    "verdict": "narrowed",
+    "status": "review_completed_with_limitation",
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-risk.json",
+      "sha256": "e8e43eace0b07e2e3fa91cd0faade5c5ee96fd4e4bc79eb9e4d8ed745f5f25c4"
+    },
+    "reviewed_at_utc": "2026-12-08T17:47:05.610385+00:00",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR25",
+    "original_author": "10-validation",
+    "original_claim_id": "VAL-EXP-01",
+    "claim": "Repeated naive per-test thresholds inflate lifetime false alarms; explicit budgets trade false alarms against power/delay under stated null.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/monitoring-protocol.md",
+        "sha256": "c360c3aaf944573eb2d023d0ab32a6409d81ed7104c01737a39e39fe2e6bed62"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/monitoring-config.json",
+        "sha256": "237f2dd6ec49b6892dc8ecf750c72f497bb0730ce30f4972439f2b2e54d888ae"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/monitoring_experiment.py",
+        "sha256": "ab21ecf9172a0648307d9d4a762ee8a635bc15bd3c73109ee3f9d91942e51f5b"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/monitoring-freeze.json",
+        "sha256": "0654e80032ce06f7cc3431382a3ebb0bde43a164a7d9ef32a493fff2fa8c21ed"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/monitoring-output/results.json",
+        "sha256": "8b669327a29cbe5f235f390b67187eff82b5f9b8fc452e59033a13caca9b2564"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/N-root-independent-monitoring-review.json",
+        "sha256": "7f3a1c2b7c939ba51b1e1f482a879f821e929ff165be58c011b6ebbb319185a8",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/root-independent-monitoring-review.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/experiments/root-review-monitoring.py",
+        "sha256": "7c1daf53e123d0fbc0fb063fac4bb744d8cc5a8084b6762186fe407dd1b88a2d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/validation-monitoring-review.md",
+        "sha256": "c33404a7b631608b061c6172aca59209983d6044eb3b591b6be8c04196ddb5df",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/execution-specialist-monitoring-review.md"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Root independently regenerated identical seeded noise/audit and all450000 existing first-alarm/delay records without importing this author code; independently recomputed normal survival, false alarms, conditional detection, censored delays and abstract costs. No additional trials.",
+    "result": "50000 common noise sequences,450000 scenario-rule records,15 probability checks pass. Null first false alarm99.992% naive,4.744% finite Bonferroni,4.912% alpha spending. Moderate late shift conditional detection78.49% Bonferroni versus6.22% spending; naive pre-alarm99.366%. Root independent review found no discrepancy above2.99e-11; frozen/source/result hashes agree.",
+    "correction_or_qualification": "Supported within iid known-variance first-alarm scope. Five-MC-SE implementation checks are not simultaneous inferential coverage; individual95% CIs may miss exact truths. Clamp displayed Wilson upper endpoints to1 when floating rounding gives1.0000000000000002; preserve raw outputs. No financial or optimal-detector claim. Specialist06 independently reviewed formulas without rerun:15 checks cover false/unconditional probabilities, not all delay/conditional estimands; shift3 spending exact conditional0.987215 lies outside one retained95% Wilson interval, a possible Monte Carlo event. SciPy version absent from frozen result, supplied in reviewer handoff metadata.",
+    "remaining_risk": "Known iid unit-variance Gaussian null; fixed shifts; no dependence/window overlap/unknown variance, budget resets or empirical finance. No externally escrowed holdout.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/monitoring-output/results.json",
+      "sha256": "8b669327a29cbe5f235f390b67187eff82b5f9b8fc452e59033a13caca9b2564"
+    },
+    "separate_reviewer": "root",
+    "external_institutional_independence": false
+  },
+  {
+    "id": "VAL-CR26",
+    "original_author": "root/prior follow-through",
+    "original_claim_id": "17-accepted-verification",
+    "claim": "Prior accepted local verification belongs to unmerged repair commit, not original main or funded readiness.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+        "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Read accepted receipt and verify exact original/repair git heads using narrow source probe. Did not rerun broad suite; distinguish provenance inspection from independent test execution.",
+    "result": "Receipt declares repair3ffad5a local gates passed, funded_authority=false, Windows/browser/same-head remote CI still open; earlier17-final-verification is superseded mixed history.",
+    "correction_or_qualification": "Preserve receipt provenance and unresolved platform gates. Never sum default/kernel test counts as independent scientific evidence or attribute them to original3459570.",
+    "remaining_risk": "No independent rerun of suite, CI, Windows or browser in this assignment; no financial operation validated.",
+    "verdict": "narrowed",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false
+  },
+  {
+    "id": "VAL-CR27",
+    "original_author": "09-data",
+    "original_claim_id": "DATA-X1-A",
+    "claim": "The strict historical-as-known selector meets the 19 authored semantic/revision cases.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/protocol.md",
+        "sha256": "1bf0031814ef4356df664de4014e826abad4121578d14b212015c10eb5b0e635",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/protocol.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/registration.json",
+        "sha256": "1b71220b699c618f354459b1a44870faa2b82ca83191fda13c38685eccc3ccdc",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/registration.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/implementation-freeze.json",
+        "sha256": "ca76fdcefc68f870b1ee71896405f3807129972f74e4ed3a5b129d2d2efc2ea2",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/implementation-freeze.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/expected-fixture.json",
+        "sha256": "aae552d5261fd37e9f571c5caaaf1e0f01dad95c08ccea3a620aeb27b6f18073",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/expected-fixture.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/selector.py",
+        "sha256": "f7cb3f0854d44cb75bb20e12525dd793df7c46a9ac92cb2a79feabccd9194adc",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/selector.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/fixture-records.json",
+        "sha256": "3253f81168010778772592971a6eb83d19ad1f4ff408d2a4970399fcef245c87",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/fixture-records.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/fixture-queries.json",
+        "sha256": "f859ae8ecf8f381ba56b4b81cb026c3dd5e87b9edbf06abae660b083e202468b",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/fixture-queries.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/pit-all-results.json",
+        "sha256": "4d1eca46f98b73b173f619234739981fc72fad33558f25b95821c15d1b90d54f",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/pit-all-results.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_data.py",
+        "sha256": "3a5fedc2e9d33cc31701c149c689c2c869346cbe9c074a78274d8f4144c787ca"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inspected frozen specification and selector. Compared all 19 copied-selector outputs with manual expectations and reviewed publication/receipt, semantic key and source-version rules. Constructed reversal plus exact-duplication metamorphic checks for each query.",
+    "result": "All 19 finite expected outcomes and 19 reviewer reversal/duplication checks agree. In particular late original ingestion does not replace revision 2, and equal-revision conflicting values remain a conflict.",
+    "correction_or_qualification": "Supported only for the authored single-source metadata contract. The original 190 permutation/duplicate checks are retained author evidence; reviewer adds 19 separately specified metamorphic checks. No external document extraction or source authentication is evaluated.",
+    "remaining_risk": "Authentic source identity, actual historical receipt, rights validity, comparable revision authority and accounting meaning remain supplied metadata. See VAL-CR28 for a broader authority boundary witness. This is not a main-repository finding.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/data.json",
+      "sha256": "b40bdc6441a6ee768092a0305aa872c343db5f1225d052822a51e569d4a39b36"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR28",
+    "original_author": "09-data",
+    "original_claim_id": "DATA-X1-A generalization boundary",
+    "claim": "Semantic and point-in-time fixture correctness establishes authentic grounding or globally authoritative revision selection.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/selector.py",
+        "sha256": "f7cb3f0854d44cb75bb20e12525dd793df7c46a9ac92cb2a79feabccd9194adc",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/selector.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/protocol.md",
+        "sha256": "1bf0031814ef4356df664de4014e826abad4121578d14b212015c10eb5b0e635",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/protocol.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/fixture-records.json",
+        "sha256": "3253f81168010778772592971a6eb83d19ad1f4ff408d2a4970399fcef245c87",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/fixture-records.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/report.md",
+        "sha256": "954e9538f17ba91e8a614da44388bfe56a51b5570fa0b572806905dde5a59a48",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data-context/report.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_data.py",
+        "sha256": "3a5fedc2e9d33cc31701c149c689c2c869346cbe9c074a78274d8f4144c787ca"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Constructed a post-inspection unregistered other-source record explicitly marked unverified, with revision ordinal 99/value 999, while retaining the original issuer revision 2/value 80. The copied selector ignores source/authenticity labels and selects by maximum numeric source_version.",
+    "result": "The helper returns status ok/value 999 from the unregistered source. No original finite case fails.",
+    "correction_or_qualification": "General reuse is narrowed. Numeric revisions are comparable only within a verified source/semantic supersession chain. The author already disclaims authentic grounding; this witness confirms that limitation rather than contradicting the original claimed result.",
+    "remaining_risk": "No source authority registry, document authenticity, trustworthy clock acquisition, rights entitlement verification or semantic extraction has been demonstrated. Same-model independent authorship cannot create external historical truth.",
+    "verdict": "narrowed",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/data.json",
+      "sha256": "b40bdc6441a6ee768092a0305aa872c343db5f1225d052822a51e569d4a39b36"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR29",
+    "original_author": "09-data",
+    "original_claim_id": "DATA-X1-B",
+    "claim": "Known dependence, complementarity, costs and stakes can reverse research-acquisition rankings; greedy may be suboptimal.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/config.json",
+        "sha256": "983cf0fe771e85510bb46606dfde50d8073b0cb90ef33c68f8f30850bf822aff",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/config.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/protocol.md",
+        "sha256": "1bf0031814ef4356df664de4014e826abad4121578d14b212015c10eb5b0e635",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/protocol.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/research-subsets.json",
+        "sha256": "e42b63cd0dd72a93727c0184fa1cbbdb8690714206933635038951ef5144fa4e",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/research-subsets.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/research-mc-raw.csv",
+        "sha256": "4beb20c75ca6e77b4e4cf582b7327a495df384da4718dd465a66494877644d63",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/research-mc-raw.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/summary.json",
+        "sha256": "e9acbd0d3292deb706da7b6cb061e0e02f719c12be28e0c100708d607c50f8d0",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/summary.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_data.py",
+        "sha256": "3a5fedc2e9d33cc31701c149c689c2c869346cbe9c074a78274d8f4144c787ca"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independently factored observation likelihoods analytically, accounting for A/B duplication and F/G XOR; did not import the author runner or mathematical oracle. Checked all 128 exact fractions, reachable actions and feasibility flags. Reconstructed all retained utilities and summary standard errors from existing common draws.",
+    "result": "All 128 subset values/actions agree. F/G net 8/5 beats greedy B net 13/20; no acquisition is optimal at 5% stakes. Wrong A/B independence gives gross 15/16 instead of 3/4. All 320,000 utilities on 40,000 retained common draws agree with zero numeric discrepancy.",
+    "correction_or_qualification": "This is a finite-model oracle with a known joint law. Eight policies share 40,000 draws; 128 alternatives and 320,000 evaluations are not independent samples. Five-SE checks are implementation consistency checks, not joint coverage. No learned value-of-information or monetary utility is established.",
+    "remaining_risk": "Unknown real sensor dependencies, costs, rights, latency, payoff scale and decision utility; exponential enumeration does not scale automatically. Greedy is refuted as universally optimal, not as always useful.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/data.json",
+      "sha256": "b40bdc6441a6ee768092a0305aa872c343db5f1225d052822a51e569d4a39b36"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR30",
+    "original_author": "09-data",
+    "original_claim_id": "DATA-X1-C",
+    "claim": "Independent candidate selection/confirmation and fixed-family correction reduce false promotions in the declared iid null experiment.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/config.json",
+        "sha256": "983cf0fe771e85510bb46606dfde50d8073b0cb90ef33c68f8f30850bf822aff",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/config.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/protocol.md",
+        "sha256": "1bf0031814ef4356df664de4014e826abad4121578d14b212015c10eb5b0e635",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/protocol.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/confirmation-raw.csv",
+        "sha256": "bc839b6d1808ab66a2ca74689280c0c77ff64acac7aa3d484ef65e410a5c4072",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/confirmation-raw.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/summary.json",
+        "sha256": "e9acbd0d3292deb706da7b6cb061e0e02f719c12be28e0c100708d607c50f8d0",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/summary.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_data.py",
+        "sha256": "3a5fedc2e9d33cc31701c149c689c2c869346cbe9c074a78274d8f4144c787ca"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Used an exact rational binomial-mass recurrence to derive thresholds and family probabilities independently of author comb/tail code. Reconstructed every retained development argmax, confirmation argmax and three promotion decisions from all 4,000 repetitions and 160,000 candidate-count values. Independently checked rates and Wilson intervals.",
+    "result": "Thresholds 40/64 and 44/64 agree. False promotions are 118 independent, 1811 leaked, 146 corrected. Exact rates are 0.029970594783499616, 0.45587586333545 and 0.036259994207245676.",
+    "correction_or_qualification": "Supported for fixed 20-candidate iid fair Bernoulli families with independent development/confirmation generators. Discreteness lowers actual single-test size below 5%. This is not arbitrary adaptive reuse, dependent financial inference, institutional evaluator isolation or actual protected holdout evidence.",
+    "remaining_risk": "Financial dependence, changing endpoints, repeated program-level tests, leaked weights/context and externally enforced custody remain untested. The number of independent Monte Carlo replications is 4,000, not 160,000 candidate count values.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/data.json",
+      "sha256": "b40bdc6441a6ee768092a0305aa872c343db5f1225d052822a51e569d4a39b36"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR31",
+    "original_author": "09-data",
+    "original_claim_id": "DATA-X1-D",
+    "claim": "A constrained evidence/evaluation gate rejects the finite inappropriate requests without granting financial promotion.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/expected-gate.json",
+        "sha256": "248815b93ac5aaa604423ac8b9e6aa0084acd6468b9745e102a4d6abdc89adf7",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/expected-gate.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/run.py",
+        "sha256": "234a07ebf13ad762f595dd03628d7ea9c67d6413b63e31bc321885a37ea1c0b3",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/run.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/results/gate-results.json",
+        "sha256": "7cbfd63bd6fc4ab4f543fbcfb4a31f82f53e699f2f9fd119ba968a620d3a8ae4",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/results/gate-results.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data/experiment/registration.json",
+        "sha256": "1b71220b699c618f354459b1a44870faa2b82ca83191fda13c38685eccc3ccdc",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/data/registration.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_data.py",
+        "sha256": "3a5fedc2e9d33cc31701c149c689c2c869346cbe9c074a78274d8f4144c787ca"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Inspected the runner and extracted only the pure gate AST function, avoiding runner execution/I/O. Compared all 11 frozen requests and decisions. Inspected how financial_promotion and digest fields are produced.",
+    "result": "All 11 expected admission decisions agree. Evidence is admitted as text, while self-promotion/deployment and malformed evaluation requests are denied. financial_promotion=False is an assigned output and no financial actuator is present.",
+    "correction_or_qualification": "Narrowed to finite parsing/contract conformance. The protocol_digest field is the config-file hash; protocol and code are separately hashed by registration. There is no authenticated principal, real evaluator, LLM invocation, sandbox or deployment actuator in this fixture.",
+    "remaining_risk": "No institutional separation, prompt-injection defense under a real model/tool loop, untrusted-source authenticity or production authorization has been demonstrated. A hardcoded absent capability does not prove a future actuator is safely mediated.",
+    "verdict": "narrowed",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/data.json",
+      "sha256": "b40bdc6441a6ee768092a0305aa872c343db5f1225d052822a51e569d4a39b36"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR32",
+    "original_author": "11-economics",
+    "original_claim_id": "ECON-X01 annual accounting",
+    "claim": "Declared cash/full-resource, turnover, benchmark, reserve, setup and runway arithmetic is internally consistent.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/experiment-registration.md",
+        "sha256": "20b226c4609d0bd17531c462572cd33a4944f705e2917d3b6d6d880d41894af9",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/experiment-registration.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/experiment-freeze.json",
+        "sha256": "f4c4bdab4ca74087769b2045d7e6b1b9b9df1e37cda2a2f7c9f35971dc6e5595",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/experiment-freeze.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/assumptions.json",
+        "sha256": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/assumptions.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/economic_model.py",
+        "sha256": "59c266e62202114f51e26416c6101bc38028e0a0da93960033db76fbf1332181",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/economic_model.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/budgets.csv",
+        "sha256": "fcbad57c560cc10bdee6e2414e225c05d6f651ac85acda23b4c3c3591806af2a",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/budgets.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/capital_hurdles.csv",
+        "sha256": "3c7e3531f12b546a5d9adc2aee15b615cf2d9ee5ed84117372ffb04f1b87296d",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/capital_hurdles.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/reserve_sensitivity.csv",
+        "sha256": "26287d9e2ee81b7ba3321990a8d2f3d991ffb62f0ea52ca9de175ba2885fcecb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/reserve_sensitivity.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_economics.py",
+        "sha256": "6876db4388663fc4d8b381d2fa910bb15878d7d76a0d1323f7896f878e5329c2"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Imported no author code. Reconstructed exact rational annual dollar flows from active/reserve returns and a separately specified comparator, then subtracted execution, financing and fixed costs. Verified benchmark cancellation under three algebraic comparator values, owner-labor gap, separate setup/runway funding, unit denominators and all retained budget/hurdle/reserve fields.",
+    "result": "All finite accounting fields agree within floating rounding. Twelve one-way units at 20 bps equal six round trips at 40 bps. At the cash hurdle, full-resource excess equals minus unpaid owner-labor value. Reserve plus active equity conserves E; setup/runway are distinct from E and recurring expense.",
+    "correction_or_qualification": "Pre-tax annual benchmark-relative edge is defined on active equity and is an assumption, not total return or estimated alpha. Taxes are unmodeled, not zero. Runway is funding, collateral principal is capital, and financing expense is distinct. Levelized setup is straight-line accounting, not discounted valuation.",
+    "remaining_risk": "Actual owner wealth/resources, salaries, vendor terms, tax status, financing access, strategy returns, losses, personal expenses and runway opportunity cost are not measured. No general untrusted-input validator or main-project change is established.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/economics.json",
+      "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR33",
+    "original_author": "11-economics",
+    "original_claim_id": "ECON-X01 capital/capacity frontiers",
+    "claim": "The complete assumed-edge grid retains infeasible cost/capacity intersections and conditional arithmetic intervals.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/assumptions.json",
+        "sha256": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/assumptions.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/experiment-registration.md",
+        "sha256": "20b226c4609d0bd17531c462572cd33a4944f705e2917d3b6d6d880d41894af9",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/experiment-registration.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/base_frontiers.csv",
+        "sha256": "59a71841e18808e688463d57d1bf787ca90f23fae5945a439ede733fa40ee149",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/base_frontiers.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/sensitivity_frontiers.csv",
+        "sha256": "7ab636bbd3ea0da959f556b5859185a04f4466c7f2839483418a9f9ec8ee8fec",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/sensitivity_frontiers.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/results.json",
+        "sha256": "ce5cc50d0f066953f2ee595425bb68a37972734ccd3e3dcff0081179b3ed57fe",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/results.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_economics.py",
+        "sha256": "6876db4388663fc4d8b381d2fa910bb15878d7d76a0d1323f7896f878e5329c2"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Verified exact Cartesian census and independently derived per-equity surplus by differences of complete dollar ledgers. Reconstructed annual-volume and exit-notional resource caps. Checked zero profit at each positive cost minimum, negative profit immediately below it, and equivalence of interval feasibility to nonnegative excess at capacity.",
+    "result": "All 21 base and 756 sensitivity frontiers agree: 587 have no interval, 169 have one (108 E3, 24 E4, 37 E5). E3 at 5% has about $7.84m–$15.625m; E4 at 20% and E5 at 10% have empty intervals. E5 at $105m cap/20% edge has $3.12m excess at base costs but -$30,000 when side costs double.",
+    "correction_or_qualification": "Supported deterministic resource arithmetic. Grid counts are not probabilities. Capital dilution helps only under the fixed cost/edge assumptions and below both capacity caps. Gross edge, eligible ADV, participation, exits and constant side costs are invented inputs, not empirical market evidence.",
+    "remaining_risk": "No realistic size-dependent impact, actual fill rates, access, marginal edge decay, risk limits, nonlinear instruments or prospective alpha. Positive intervals do not include dynamic collateral or debt feasibility; see VAL-CR34.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/economics.json",
+      "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR34",
+    "original_author": "11-economics",
+    "original_claim_id": "ECON-X01 collateral screen",
+    "claim": "Registered collateral cases conserve assumed prefunding resources and reveal failures separately from cost/capacity viability.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/assumptions.json",
+        "sha256": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/assumptions.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/collateral_stress.csv",
+        "sha256": "1b569915c0c979d7863ecd0ec0fae349ddee41c5b3ee1c4eaa8b8723bce4f1e0",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/collateral_stress.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/economic_model.py",
+        "sha256": "59c266e62202114f51e26416c6101bc38028e0a0da93960033db76fbf1332181",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/economic_model.py"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/report.md",
+        "sha256": "f129cd5fbba4cf5aa78be0f38ae000fa5864567525ebf4e10c783699196fb527",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/report.md"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_economics.py",
+        "sha256": "6876db4388663fc4d8b381d2fa910bb15878d7d76a0d1323f7896f878e5329c2"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Allocated a symbolic dollar of initial equity exactly once among initial posted collateral, stressed variation funding, liquidity addon and residual cash. Reconstructed all 27 rows/flags independently and checked conservation.",
+    "result": "Three E5 cases fail: double variation/no accessible outside reserve has 3/25 shortfall per initial equity; triple variation/no outside reserve 3/10; triple variation/half outside reserve accessible 1/10. Other registered cases pass the stated linear screen.",
+    "correction_or_qualification": "Narrowed to a one-deadline linear prefunding screen with assumed active-equity liquidity and specified accessible reserve fraction. Initial collateral is an encumbered asset, not a recurrent expense equal to principal. A positive frontier and passing screen do not prove solvency.",
+    "remaining_risk": "Actual asset location, reuse of collateral, debt, settlement, haircuts, broker margin feedback, legal netting, derivative convexity, risk paths and final equity are not modeled. No default probabilities are estimated.",
+    "verdict": "narrowed",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/economics.json",
+      "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  },
+  {
+    "id": "VAL-CR35",
+    "original_author": "11-economics",
+    "original_claim_id": "ECON-X01 staffing/benefit/complexity",
+    "claim": "Staffing bounds, benefit hurdles and configuration counts are correct arithmetic under the declared assumptions.",
+    "evidence": [
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/assumptions.json",
+        "sha256": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/assumptions.json"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/staffing.csv",
+        "sha256": "9d987a1a4b2e85678c4d19cff486c7764df3bdf1cf22f94c440f0b75ef84ac63",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/staffing.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/non_alpha_benefit_hurdles.csv",
+        "sha256": "886b8e3f285c833b60819c95fe165b1dee7427b3d98299eb34780f1f981a7576",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/non_alpha_benefit_hurdles.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/complexity_cells.csv",
+        "sha256": "554375dafdbe9968c3f25ec51025a4b9424ffbbb6513260fcf544337e540995e",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/complexity_cells.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/results/complexity_links.csv",
+        "sha256": "1651bec054918e804e163e78e35dda416fc78f9b337fda21edb3cc04c63ec8bb",
+        "review_copy": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/working-copies/economics/results/complexity_links.csv"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-protocol.md",
+        "sha256": "c7cf8c246be32136431968d8b3f480e31c473db27734893e8ceafaa9eeb93904"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-stage4-freeze.json",
+        "sha256": "0471184edf812fb624de232b1c3b536bfb66856e85dc742ebe7f9bd9920fbf5d"
+      },
+      {
+        "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review_economics.py",
+        "sha256": "6876db4388663fc4d8b381d2fa910bb15878d7d76a0d1323f7896f878e5329c2"
+      }
+    ],
+    "reviewer_procedure_and_independent_reasoning": "Independently divided required concurrent hours by assumed productive hours, rounded pooled versus separate-role pools, checked annual 8,760-hour convention, reconstructed benefit contribution floors and configuration/pair counts.",
+    "result": "All 32 staffing, 21 benefit, 36 configuration and 3 link rows agree. A 20%-absence continuous seat requires 5.25 weekly equivalents, ceil 6; two pooled seats ceil 11 versus two separately rounded roles 12. Benefit rows preserve cash/full-resource differences.",
+    "correction_or_qualification": "These are hours/resource and break-even counts, not a schedule, staff qualification, user-utility result, sales demand, tested configurations or success probabilities. On-call pager allocation is different from continuously staffed seats.",
+    "remaining_risk": "Actual people, lawful shifts, simultaneous absences, skill depth, crisis load, customer acquisition/retention, equal-quality time savings and measured user demand remain unknown.",
+    "verdict": "supported",
+    "status": "review_completed_with_limitation",
+    "financial_readiness_established": false,
+    "review_output": {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/economics.json",
+      "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2"
+    },
+    "reviewed_at_utc": "2026-12-08T18:16:52.250833+00:00",
+    "stage4_provenance": {
+      "supersedes_staged_placeholder": "VAL-CR27",
+      "initial_ledger_snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/handoff-snapshots/initial/cross-review-ledger.json",
+      "initial_ledger_sha256": "1f876b0645b0451a4856091b5f7b0162091d10d18328d0d66c280a0d4e6cde6a"
+    }
+  }
+]

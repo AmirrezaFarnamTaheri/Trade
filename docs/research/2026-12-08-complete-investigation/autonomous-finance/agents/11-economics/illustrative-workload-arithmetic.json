@@ -1,0 +1,42 @@
+{
+  "schema": "illustrative-workload-arithmetic/1",
+  "created_utc": "2026-12-08T18:12:15.946416+00:00",
+  "status": "Post-experiment explanatory arithmetic; not part of or amendment to frozen ECON-X01 scenario grid",
+  "all_unit_prices_and_workload_sizes_are_assumptions": true,
+  "gpu_cases": [
+    {
+      "trials": 100,
+      "gpu_hours_per_trial": 4,
+      "assumed_usd_per_gpu_hour": 4,
+      "cost_usd": 1600
+    },
+    {
+      "trials": 1000,
+      "gpu_hours_per_trial": 12,
+      "assumed_usd_per_gpu_hour": 4,
+      "cost_usd": 48000
+    },
+    {
+      "gpus": 8,
+      "annual_active_hours": 8760,
+      "assumed_usd_per_gpu_hour": 4,
+      "cost_usd": 280320
+    }
+  ],
+  "storage_case": {
+    "events_per_second": 10000,
+    "bytes_per_event": 200,
+    "seconds_per_year": 31536000,
+    "raw_decimal_tb": 63.072,
+    "excludes": [
+      "compression",
+      "event schema changes",
+      "active trading hours",
+      "indexes",
+      "derived features",
+      "replicas",
+      "backups",
+      "request and transfer charges"
+    ]
+  }
+}

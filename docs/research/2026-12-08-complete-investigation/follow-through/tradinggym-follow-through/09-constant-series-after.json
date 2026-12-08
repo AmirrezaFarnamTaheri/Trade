@@ -1,0 +1,31 @@
+{
+  "input": [
+    0.1,
+    0.1,
+    0.1
+  ],
+  "moments": [
+    0.1,
+    0.0,
+    0.0,
+    3.0
+  ],
+  "lo_factor": [
+    null,
+    0
+  ],
+  "lo_sharpe": null,
+  "bootstrap": {
+    "simulations": 500,
+    "mean_block": 1,
+    "sharpe_status": "UNAVAILABLE_DEGENERATE_RESAMPLES",
+    "defined_sharpe_draws": 0,
+    "undefined_sharpe_draws": 500,
+    "sharpe_per_period": null,
+    "total_return": [
+      0.3310000000000004,
+      0.3310000000000004
+    ],
+    "probability_sharpe_positive": null
+  }
+}

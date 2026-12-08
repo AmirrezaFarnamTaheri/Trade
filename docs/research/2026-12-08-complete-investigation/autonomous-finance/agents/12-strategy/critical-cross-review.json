@@ -1,0 +1,454 @@
+{
+  "schema": "strategy-consequential-claim-cross-review/1",
+  "as_of": "2026-12-08",
+  "reviewer": "specialist12, independent baseline frozen before read-only release",
+  "scope": "Strategic/integrative challenge, direct selected source reads, primary product/paper comparison and five exact economic headline recalculations. Other technical experiments assessed from independent validator evidence; not claimed rerun here.",
+  "claim_kind_note": "Some rows deliberately test a tempting extrapolation, not a claim actually endorsed by a careful author. Verdict failed applies to that stated extrapolation.",
+  "independence_limit": "Same model family and shared workspace; no independent institution, external escrow, real funds or host observation.",
+  "verdict_counts": {
+    "narrowed": 8,
+    "unresolved": 2,
+    "failed": 12,
+    "supported": 5
+  },
+  "records": [
+    {
+      "id": "STRAT-CR01",
+      "claim": "TradingGYM can realistically evolve into the complete system",
+      "claim_origin": "Central Q02 at initial snapshot",
+      "claim_kind": "strategic conclusion",
+      "verdict": "narrowed",
+      "review_method": "Compared frozen independent baseline, targeted main source and economics evidence.",
+      "reason": "Source foundations make architectural evolution plausible. Neither useful real decisions nor viable funded multi-market economics is established.",
+      "consequence_or_required_amendment": "Use plausible engineering path and unestablished economic viability; root accepted and amended Q02.",
+      "remaining_uncertainty": "Owner needs, resources, access, real performance, delivery capability.",
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S22",
+        "STRAT-S24"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR02",
+      "claim": "Unified AI trading/investment/portfolio platform is differentiated",
+      "claim_origin": "Potential interpretation of central Q19/strategic ambition",
+      "claim_kind": "competitive/product hypothesis",
+      "verdict": "unresolved",
+      "review_method": "Independent primary product comparison.",
+      "reason": "Aladdin, OpenBB, Kyriba and PortfolioAnalyst already describe substantial integrated scope. Feature aggregation does not establish a unique benefit.",
+      "consequence_or_required_amendment": "Test a specific task and total-cost/quality advantage against actual alternatives.",
+      "remaining_uncertainty": "No customers, competitive task trial, demand, retention or price evidence.",
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S02",
+        "STRAT-S03",
+        "STRAT-S04"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR03",
+      "claim": "Main contains no useful decision/economic/data foundations",
+      "claim_origin": "Possible overbroad gap interpretation",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Direct selected source reads at main commit3459570; head verified.",
+      "reason": "Scoped leases, exact capital-hour ranking, receipt-aware observation ordering, six qualifications and paper-only limits exist.",
+      "consequence_or_required_amendment": "Adapt and extend them; do not build duplicate generic cores. STRAT-01 changed to adapt after reconciliation.",
+      "remaining_uncertainty": "No exhaustive module audit or installed behavior verification.",
+      "evidence": [
+        "STRAT-S19"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR04",
+      "claim": "A source DISARMED default determines installed host state",
+      "claim_origin": "Potential source-to-host inference",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Compared source states to evidence availability.",
+      "reason": "Installed host was not observed. Defaults, an installed binary, a host certificate and owner grant are different propositions.",
+      "consequence_or_required_amendment": "Retain installed state UNOBSERVED; source policy and host evidence separate.",
+      "remaining_uncertainty": "Actual binary/version, permissions, environment and external venue state.",
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR05",
+      "claim": "Separate repairs are distinct from main and funded authority",
+      "claim_origin": "Central K evidence-state distinction",
+      "claim_kind": "reported scoped fact",
+      "verdict": "supported",
+      "review_method": "Independently ran read-only git rev-parse for both checkouts.",
+      "reason": "Main3459570ee606ccaf9a794bd7588503891012242f and repair3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a match central records; separate status is explicit.",
+      "consequence_or_required_amendment": "Preserve identities and accepted receipt limitations; no merge/deployment/readiness inference.",
+      "remaining_uncertainty": "Historical broad test receipt was not rerun by this specialist.",
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR06",
+      "claim": "Synthetic mechanism success establishes economic or funded readiness",
+      "claim_origin": "Potential interpretation of experiment count",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Reviewed N experiment/amendment records and evidence tiers.",
+      "reason": "Constructed payoffs, synthetic paths and finite machines can establish arithmetic/mechanisms but no true opportunity distribution, real fill capacity, legal eligibility or permission.",
+      "consequence_or_required_amendment": "Keep research completion independent of financial/economic/host gates.",
+      "remaining_uncertainty": "Real data, prospective outcomes and operations remain missing.",
+      "evidence": [
+        "STRAT-S20",
+        "STRAT-S22"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR07",
+      "claim": "Portfolio joint allocation has a verified optimum in the declared finite model",
+      "claim_origin": "Portfolio/validator and N amendments",
+      "claim_kind": "reported finite mathematical claim",
+      "verdict": "supported",
+      "review_method": "Reviewed independent LP/certificate account; did not rerun LP.",
+      "reason": "The exact certificate supports base arithmetic. Delayed-B lifecycle ambiguity and negative reservations defeat general safety interpretation, not the finite optimum.",
+      "consequence_or_required_amendment": "Preserve certified base; require held-asset/receivable transitions and real enforcement before reuse.",
+      "remaining_uncertainty": "Forecasted cash flows, stress probabilities and broad lifecycle validity.",
+      "evidence": [
+        "STRAT-S20"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR08",
+      "claim": "17 fixtures plus5000 attempts certify authority kernel and replay",
+      "claim_origin": "Generalized interpretation of architecture prototype",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Reviewed validator malformed-fill and UNKNOWN-reservation replay counterexamples.",
+      "reason": "Finite tests do not cover general input validation; replay lacks full commitment reconstruction.",
+      "consequence_or_required_amendment": "Reject production-safety/recovery claim, preserve atomic-admission scheduling result; repair only in separately versioned candidates.",
+      "remaining_uncertainty": "Actual project native path not tested by these toy probes.",
+      "evidence": [
+        "STRAT-S20"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR09",
+      "claim": "Isolated thesis late-ingestion failure also describes main ResearchProtocol",
+      "claim_origin": "Potential attribution of a prototype defect to main",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Directly inspected main observation SQL and compared prototype review.",
+      "reason": "Main orders measured/publication/revision before receipt, unlike the last-ingestion-wins helper. It still does not establish a full source/context/conflict model.",
+      "consequence_or_required_amendment": "Keep defect scoped to isolated helper; generalize main semantics rather than claim identical bug.",
+      "remaining_uncertainty": "All statement contexts, source authentication and arbitrary semantic supersession remain unproved.",
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20",
+        "STRAT-S21"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR10",
+      "claim": "Strict DATA-X1 conformance establishes grounded external financial facts",
+      "claim_origin": "Potential promotion of19/19 authored cases",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "narrowed",
+      "review_method": "Read data report and final independent data receipt.",
+      "reason": "Finite cases reproduce. Reviewer source-authority witness accepts explicitly unverified other-source revision99 over issuerrevision2; original model trusts source metadata.",
+      "consequence_or_required_amendment": "Describe as finite semantic/revision conformance under trusted metadata. Authenticate and compare revisions only inside valid source/semantic chains.",
+      "remaining_uncertainty": "Arbitrary document truth, rights, model interpretation and historical actual availability.",
+      "evidence": [
+        "STRAT-S21",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR11",
+      "claim": "Complementary evidence can defeat greedy or accuracy-only acquisition",
+      "claim_origin": "DATA-X1 finite decision comparison",
+      "claim_kind": "reported mechanism claim",
+      "verdict": "supported",
+      "review_method": "Reviewed exact distribution/formulas, Howard primary theory and final validator independent receipt.",
+      "reason": "Known toy law supports global F+G1.60 versus marginal greedy0.65 and cheap-first1.29. This is a counterexample to universal greedy sufficiency, not a practical scheduler score.",
+      "consequence_or_required_amendment": "Include dependency/bundle baselines, no acquisition, timing and full costs.",
+      "remaining_uncertainty": "Real joint law and utility calibration; large-scale tractability.",
+      "evidence": [
+        "STRAT-S10",
+        "STRAT-S21",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR12",
+      "claim": "Autonomous research scheduling is a scientifically novel TradingGYM method",
+      "claim_origin": "Potential novelty interpretation of information-value integration",
+      "claim_kind": "rejected priority claim",
+      "verdict": "failed",
+      "review_method": "Independent prior-art comparison to Howard1966 and decision-focused optimization.",
+      "reason": "Decision-dependent information value and downstream-loss learning are established. New integration may be useful but novelty has not been demonstrated.",
+      "consequence_or_required_amendment": "Label integration hypothesis; separate prior-art search and controlled comparison before a novelty claim.",
+      "remaining_uncertainty": "Precise novel proposition and full prior-art coverage.",
+      "evidence": [
+        "STRAT-S09",
+        "STRAT-S10"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR13",
+      "claim": "Fixed-family confirmation experiment validates arbitrary adaptive holdout use",
+      "claim_origin": "Possible extrapolation from DATA-X1 confirmation rates",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Reviewed experiment assumptions and final independent reconstruction.",
+      "reason": "The118/1811/146 counts concern a fixed20-candidate iid null family with known discrete testing. They do not prove valid repeated adaptive financial monitoring or enforce data custody.",
+      "consequence_or_required_amendment": "Preserve fixed-family finding and require actual evaluator access/feedback protocol for other uses.",
+      "remaining_uncertainty": "Dependent financial residuals, repeated reuse and actual protected identities.",
+      "evidence": [
+        "STRAT-S21",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR14",
+      "claim": "Fresh specialist reviewers provide full institutional evaluation independence",
+      "claim_origin": "Potential interpretation of multi-agent review",
+      "claim_kind": "scope qualification",
+      "verdict": "narrowed",
+      "review_method": "Reviewed baseline freezes, release sequence, shared-model/workspace limits and direct project disclaimers.",
+      "reason": "Separate context/authorship and alternative mathematics are useful challenge; common family, shared accessible workspace and no external escrow remain. Main explicitly reports independent_final_evidence=false.",
+      "consequence_or_required_amendment": "Report author, code-path, information, principal, organizational and promotion independence separately.",
+      "remaining_uncertainty": "External human/domain review, protected confirmation access and independent grant owner.",
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR15",
+      "claim": "Q-learning loses to matched estimated-DP in every registered case/seed",
+      "claim_origin": "Adaptive specialist/validator",
+      "claim_kind": "reported narrow comparative result",
+      "verdict": "supported",
+      "review_method": "Reviewed independently reconstructed episodes and exactDP values.",
+      "reason": "Paired negative result is supported in the small exogenous model and disclosed training budget. It does not settle harder execution/hedging or universal RL superiority/inferiority.",
+      "consequence_or_required_amendment": "Retain classical comparator; require a task where sequential complexity matters before further RL investment.",
+      "remaining_uncertainty": "Real opportunity dynamics, nonstationarity, support, constraints and utility.",
+      "evidence": [
+        "STRAT-S20"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR16",
+      "claim": "Zero reserve violations show binding liquidity safety",
+      "claim_origin": "Potential adaptive-simulation interpretation",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "narrowed",
+      "review_method": "Reviewed validator cash bound877.4 versus reserve800 and feasible-state caveats.",
+      "reason": "Reserve never binds in generated performance paths; separate boundary probes test only narrow refusal. Unavailable exit and real venue halt are not modeled.",
+      "consequence_or_required_amendment": "Do not count performance-path zeros as capital-scarcity or general risk evidence.",
+      "remaining_uncertainty": "Binding-liquidity trajectories and actual distressed-state recovery.",
+      "evidence": [
+        "STRAT-S20"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR17",
+      "claim": "Public L2 trace identifies exact own fills",
+      "claim_origin": "Tempting execution-model inference",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Reviewed constructive identical-observation/different-fill witness.",
+      "reason": "Six hidden FIFO histories produce zero or two own units with the same observations. Counts of histories are not fill probabilities.",
+      "consequence_or_required_amendment": "Retain bounds/uncertainty; require venue-specific observation model and actual order data.",
+      "remaining_uncertainty": "Distribution over hidden states, actual queue behavior and calibrated fill probabilities.",
+      "evidence": [
+        "STRAT-S14",
+        "STRAT-S20"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR18",
+      "claim": "Positive wealth or a capital-cost interval implies obligations can be met",
+      "claim_origin": "Potential treasury/economics interpretation",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Compared treasury dated bounds and separate economics collateral screen.",
+      "reason": "Marked wealth, accessible dated liquidity and solvency differ. Arithmetic annual intervals do not model dynamic margin, location, redemption and settlement.",
+      "consequence_or_required_amendment": "Report all three; do not net away principal or erase missed deadlines after a late receipt.",
+      "remaining_uncertainty": "Actual account routes, terms and stressed liquidity distributions.",
+      "evidence": [
+        "STRAT-S20",
+        "STRAT-S22",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR19",
+      "claim": "Five ECON headline and HFT cost-sensitivity arithmetic cases reproduce",
+      "claim_origin": "Economic report headline claims",
+      "claim_kind": "independent separate-author arithmetic check",
+      "verdict": "supported",
+      "review_method": "Wrote separate Fraction formula reconstruction from frozen assumptions; no author import, new scenario or parameter selection.",
+      "reason": "E3 5% floor462500000/59; E4 20%460000000/19; E5 10%900m; E5 20%56.25m; doubled cost1800000000/17>105m. Match reported arithmetic.",
+      "consequence_or_required_amendment": "Retain conditional floor/cap lesson with all assumptions and exact denominators.",
+      "remaining_uncertainty": "No actual edge, capacity, capital need, tax or operating ability established.",
+      "evidence": [
+        "STRAT-S22",
+        "headline-economics-review.json"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR20",
+      "claim": "Economic scenario intervals estimate capital the owner should deploy",
+      "claim_origin": "Potential interpretation of impressive dollar figures",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Inspected frozen assumptions and cost/capacity formulas.",
+      "reason": "Capital, edge, volume, participation, fees, staffing and reserves are hypothetical; no owner facts known. A chosen grid is not a probability distribution.",
+      "consequence_or_required_amendment": "Present hurdle/scenario labels adjacent to figures; never translate169/756 into likelihood or E3 range into capital advice.",
+      "remaining_uncertainty": "Actual mandate, eligibility, net edge, quotes, impact, demand and operational obligations.",
+      "evidence": [
+        "STRAT-S22",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR21",
+      "claim": "Annual frontier is a complete whole-business economic valuation",
+      "claim_origin": "Potential interpretation of full-resource cost",
+      "claim_kind": "scope qualification",
+      "verdict": "narrowed",
+      "review_method": "Reviewed annual accounting conventions and economics author follow-up.",
+      "reason": "Strategy equity excludes external setup/runway. Their yield differential, business borrowing, personal expenses, taxes, dated losses and NPV are not fully modeled.",
+      "consequence_or_required_amendment": "Keep annual strategy-equity arithmetic distinct from total owner/business wealth economics; author added clarification.",
+      "remaining_uncertainty": "All whole-owner cash flows and actual alternative yields.",
+      "evidence": [
+        "STRAT-S22",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR22",
+      "claim": "Saved hours and break-even subscriber counts validate a non-alpha business",
+      "claim_origin": "Potential interpretation of E1 benefit hurdles",
+      "claim_kind": "product/economic hypothesis",
+      "verdict": "unresolved",
+      "review_method": "Reviewed hurdle definitions against independent product alternatives.",
+      "reason": "840 hours or88 hypothetical subscribers are conditional arithmetic, not measured savings, customers, price acceptance or retention. Review time and support can erase benefit.",
+      "consequence_or_required_amendment": "Measure actual equivalent-quality task savings and adoption, including baseline and support rights.",
+      "remaining_uncertainty": "Target user and repetitive problem, willingness to adopt/pay, acquisition costs.",
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S02",
+        "STRAT-S03",
+        "STRAT-S04",
+        "STRAT-S22"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR23",
+      "claim": "Nominal staffing arithmetic proves continuous safe coverage",
+      "claim_origin": "Potential interpretation of ECON hours bounds",
+      "claim_kind": "scope qualification",
+      "verdict": "narrowed",
+      "review_method": "Inspected productive-hour denominator, separate-pool rounding and operational caveats.",
+      "reason": "One-seat5.25 weekly equivalents at stipulated absence is an arithmetic lower bound, not qualified people, legal shifts, crisis skill coverage or independent control.",
+      "consequence_or_required_amendment": "Use actual roster/coverage/recovery evidence at operating gate; low-turnover bounded service is a distinct option.",
+      "remaining_uncertainty": "Available staff, skill independence, local labor rules, concurrent incidents.",
+      "evidence": [
+        "STRAT-S22",
+        "STRAT-S25"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR24",
+      "claim": "OpenBB is generically AGPL so current adoption must use that classification",
+      "claim_origin": "Own pre-freeze landing-page source and version ambiguity",
+      "claim_kind": "source/version claim",
+      "verdict": "narrowed",
+      "review_method": "Independently opened official V5 license FAQ and release notes after reconciliation.",
+      "reason": "Marketing page says AGPL; V5-specific docs/release say Apache-2.0 and preserve V4 AGPL. Software license does not grant data rights.",
+      "consequence_or_required_amendment": "Bind exact version and review its license; use landing page for feature/category evidence only. Frozen baseline unchanged; source amendment appended.",
+      "remaining_uncertainty": "Installed package and intended distribution/provider rights still unknown.",
+      "evidence": [
+        "STRAT-S02",
+        "STRAT-S23"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR25",
+      "claim": "One paper investment-thesis workflow is universally the best first path",
+      "claim_origin": "Central Q24 initial sequencing",
+      "claim_kind": "strategic recommendation",
+      "verdict": "narrowed",
+      "review_method": "Compared six coherent futures and unknown owner problem.",
+      "reason": "Thesis and liquidity workflows are both plausible. Selecting one before defining the costly decision problem can waste effort; a useful research-evaluation endpoint may not need execution.",
+      "consequence_or_required_amendment": "Choose user/mandate baseline first; compare thesis versus liquidity tasks and let A/B/F remain valid endpoints. Root accepted amendment.",
+      "remaining_uncertainty": "Which workflow actually recurs and has measurable benefit.",
+      "evidence": [
+        "STRAT-S24",
+        "Q-alternative-futures.json"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR26",
+      "claim": "Boyd multi-period illustrative results show tradable forecast alpha",
+      "claim_origin": "Potential misuse of external optimization evidence",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Primary full-paper targeted reading via alphaXiv; author summary and PDFp64.",
+      "reason": "Authors exclude forecast generation and construct illustrative forecasts from realized returns plus noise.",
+      "consequence_or_required_amendment": "Cite as optimization/control framework only; require independent causal forecast evidence.",
+      "remaining_uncertainty": "No TradingGYM forecast result follows from paper.",
+      "evidence": [
+        "STRAT-S06"
+      ],
+      "financial_readiness_established": false
+    },
+    {
+      "id": "STRAT-CR27",
+      "claim": "Research completion means every practical/owner/financial question is resolved",
+      "claim_origin": "Potential final-publication interpretation",
+      "claim_kind": "rejected extrapolation",
+      "verdict": "failed",
+      "review_method": "Mapped roadmap gates and all30 questions.",
+      "reason": "Research can answer architecture and evidence questions while owner facts, rights, economics, prospective evidence, host readiness and grants remain unresolved.",
+      "consequence_or_required_amendment": "Declare investigation complete with explicit unresolved gates and stop criteria; do not convert publication into implementation or permission.",
+      "remaining_uncertainty": "User-specific inputs, external dependencies and future outcomes.",
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20",
+        "STRAT-S24",
+        "P-prioritized-roadmap.json"
+      ],
+      "financial_readiness_established": false
+    }
+  ]
+}

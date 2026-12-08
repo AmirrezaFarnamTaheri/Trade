@@ -1,0 +1,337 @@
+{
+  "schema": "source-registry/1",
+  "as_of": "2026-12-08",
+  "sources": [
+    {
+      "id": "ECON-S01",
+      "title": "The Arithmetic of Active Management",
+      "publisher_author": "William F. Sharpe / Stanford, Financial Analysts Journal 1991",
+      "url": "https://www.web.stanford.edu/~wfsharpe/art/active/active.htm",
+      "publication_or_effective_date": "1991-01",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121501+00:00",
+      "web_reference": "turn170102959search0",
+      "primary": true,
+      "scope_limit": "Primary author reprint retrieved through search; direct open failed. Supports benchmark/cost arithmetic, not impossibility of individual alpha."
+    },
+    {
+      "id": "ECON-S02",
+      "title": "Mutual Fund Flows and Performance in Rational Markets",
+      "publisher_author": "Jonathan B. Berk and Richard C. Green; NBER WP 9275 / JPE 2004",
+      "url": "https://www.nber.org/papers/w9275",
+      "publication_or_effective_date": "2002-10, published 2004",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121515+00:00",
+      "web_reference": "turn170102959search2",
+      "primary": true,
+      "scope_limit": "Primary research abstract retrieved through search; direct open failed. Decreasing returns are a theoretical model, not project capacity data."
+    },
+    {
+      "id": "ECON-S03",
+      "title": "Trading Costs",
+      "publisher_author": "Andrea Frazzini, Ronen Israel and Tobias J. Moskowitz / AQR",
+      "url": "https://www.aqr.com/insights/research/working-paper/trading-costs",
+      "publication_or_effective_date": "2018-08-23",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121516+00:00",
+      "web_reference": "turn895374891view1",
+      "primary": true,
+      "scope_limit": "Primary working-paper landing abstract; cost heterogeneity in institutional data. No numerical transfer to TradingGYM."
+    },
+    {
+      "id": "ECON-S04",
+      "title": "Cross-platform fee tiers",
+      "publisher_author": "Kraken Support",
+      "url": "https://support.kraken.com/articles/cross-platform-fee-tier-changes",
+      "publication_or_effective_date": "2026-10-30",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121518+00:00",
+      "web_reference": "turn558757949view0",
+      "primary": true,
+      "scope_limit": "Effective change July 9, 2026. Public table Tier1 spot maker0.40%, taker0.80%; exact account and product eligibility unverified."
+    },
+    {
+      "id": "ECON-S05",
+      "title": "Commissions Stocks",
+      "publisher_author": "Interactive Brokers",
+      "url": "https://www.interactivebrokers.com/en/pricing/commissions-stocks.php",
+      "publication_or_effective_date": "current page",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121533+00:00",
+      "web_reference": "turn558757949view1",
+      "primary": true,
+      "scope_limit": "US Pro tiered begins0.0035 USD/share, min0.35; fixed0.005/share, min1; fees and eligibility differ. Not a complete cost quote."
+    },
+    {
+      "id": "ECON-S06",
+      "title": "CME Group Fee List, effective June 1, 2026",
+      "publisher_author": "CME Group",
+      "url": "https://www.cmegroup.com/market-data/files/june-2026-market-data-fee-list.pdf",
+      "publication_or_effective_date": "2026-06-01",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121534+00:00",
+      "web_reference": "turn558757949view3",
+      "primary": true,
+      "scope_limit": "Page0 CME/CBOT/NYMEX/COMEX fees assessed per exchange. A1 basic1 app609 USD/month, premium2-3 apps1820, enterprise4+3640. Other pages concern distinct datasets; do not merge tables."
+    },
+    {
+      "id": "ECON-S07",
+      "title": "Data Licensing Policy Guidelines: Non-Display Use",
+      "publisher_author": "CME Group",
+      "url": "https://www.cmegroup.com/market-data/distributor/files/cme-group-data-licensing-policy-guidelines-and-non-display-licensing-faq-october-2024.pdf",
+      "publication_or_effective_date": "2024-10",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121535+00:00",
+      "web_reference": "turn446544143view2",
+      "primary": true,
+      "scope_limit": "Primary policy distinguishes automated trading, other non-display and applications; applicable categories can coexist. Final current contract review required."
+    },
+    {
+      "id": "ECON-S08",
+      "title": "Being On-Call",
+      "publisher_author": "Google Site Reliability Engineering; Andrea Spadaccini",
+      "url": "https://sre.google/sre-book/being-on-call/",
+      "publication_or_effective_date": "book chapter",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121536+00:00",
+      "web_reference": "turn895374891view0",
+      "primary": true,
+      "scope_limit": "Eight engineer example derives from two simultaneous on-call roles and25% on-call share. Not generic active-seat minimum nor financial regulation."
+    },
+    {
+      "id": "ECON-S09",
+      "title": "Price List - Trading; Physical Connectivity and Co-location",
+      "publisher_author": "Nasdaq Trader",
+      "url": "https://www.nasdaqtrader.com/trader.aspx?id=PriceListTrading2",
+      "publication_or_effective_date": "current page",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121536+00:00",
+      "web_reference": "turn895374891view4",
+      "primary": true,
+      "scope_limit": "10Gb exchange handoff11000 USD/month plus1100 installation. Space/power, ports, data and hardware separate. Illustrative selected service only."
+    },
+    {
+      "id": "ECON-S10",
+      "title": "AI cloud pricing",
+      "publisher_author": "Lambda",
+      "url": "https://lambda.com/pricing",
+      "publication_or_effective_date": "current page",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121537+00:00",
+      "web_reference": "turn895374891view3",
+      "primary": true,
+      "scope_limit": "PerGPUhour rates vary by GPU/instance size; a oneGPU H100 PCIe row3.79 USD/GPU/hour before applicable taxes. Rates, availability and region can change."
+    },
+    {
+      "id": "ECON-S11",
+      "title": "S3 Pricing",
+      "publisher_author": "Amazon Web Services",
+      "url": "https://aws.amazon.com/s3/pricing/",
+      "publication_or_effective_date": "current page",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121538+00:00",
+      "web_reference": "turn446544143view3",
+      "primary": true,
+      "scope_limit": "Storage, requests, retrieval and transfer have separate charging semantics. Exact regional0.023 rate not verified from primary extraction; no such current quote used."
+    },
+    {
+      "id": "ECON-S12",
+      "title": "Pricing / live data licensing",
+      "publisher_author": "Databento",
+      "url": "https://databento.com/pricing",
+      "publication_or_effective_date": "current page",
+      "retrieved_at_utc": "2026-12-08T17:59:23.121539+00:00",
+      "web_reference": "turn558757949view2",
+      "primary": true,
+      "scope_limit": "Direct extraction only JavaScript instructions; search excerpt includes stale transition language. No exact vendor plan quote accepted; negative source quality finding retained."
+    },
+    {
+      "id": "ECON-S13",
+      "title": "Scoped capital arbitration and lease lifecycle",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/capital.py",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "66255466bfc91c65927017a2365cae51581280fc3813091c351071e35247373f",
+      "scope_limit": "Main source; exact rank-first capital-time baseline and drain-only lease release, not estimated alpha or optimal dated capital allocation."
+    },
+    {
+      "id": "ECON-S14",
+      "title": "Pre-registration cost gate",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/cost_gate.py",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "0f59e77e1689e4a58284dfadfdb47fec39650994d9847e01817f4be3f7e9e5a3",
+      "scope_limit": "Main source; declared round-trip edge must exceed declared cost and two venue fees; no independent truth of gross edge."
+    },
+    {
+      "id": "ECON-S15",
+      "title": "Execution cost models",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution_costs.py",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "f18434dff707bd01ede29a58a8ba7956489a9bd507b7dd55db6c540333dfed0d",
+      "scope_limit": "Main source; bounded public-print impact proxy, dated profiles, explicit no funded authority and half-spread double-count guard."
+    },
+    {
+      "id": "ECON-S16",
+      "title": "Strategy capacity diagnostics",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/strategy_capacity.py",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "00fbedadfc6bae74b49b2e274b8d5a236062cc57ff35af16bcd50b6f1c8e501b",
+      "scope_limit": "Main source; modeled impact-eats-half-edge screening, unavailable conditions, explicitly not scalable alpha/funded capacity."
+    },
+    {
+      "id": "ECON-S17",
+      "title": "Counterfactual capacity curve",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution/capacity_curve.py",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "12a5299721f92baa51d45eef8bb8092c50728d8bdc5a0eae42f0efc74c5015d5",
+      "scope_limit": "Main source; per-notional gross edge and scaled replay grid are hypothetical inputs, not annual benchmark-relative edge estimates."
+    },
+    {
+      "id": "ECON-S18",
+      "title": "Dual-numeraire accounting",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/dual_numeraire.py",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "1acdb0dbdfbc9ab220c8b31acb90fbb79cd24c1137dbdc27117bb67b9092c1c7",
+      "scope_limit": "Main source; incremental operating cost deduction hook exists. Does not itself estimate full annual business cost."
+    },
+    {
+      "id": "ECON-S19",
+      "title": "Maker quote planner",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution/maker_quote_planner.py",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "b61aa931d5ece8a327ebed143837b467b9984be81a9d3acf1c31becd9c50c5ed",
+      "scope_limit": "Main source; operating_cost_quote and inventory penalty are joint-scenario planner inputs. Need avoid conflating risk penalties and cash costs."
+    },
+    {
+      "id": "ECON-S20",
+      "title": "Paper costs and strategy stops",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/docs/paper-costs-and-stops.md",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "a01d7fe0d814a2878d800de13c28d9addeefbbd10d3bb4e25d4883242f6c032b",
+      "scope_limit": "Main documentation; dated account fee evidence/fallback; start-of-run frozen fees do not reconstruct later tier changes."
+    },
+    {
+      "id": "ECON-S21",
+      "title": "Accepted separate local repair verification",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+      "scope_limit": "Primary project verification receipt for separate unmerged commit3ffad5a; all_local_gates_pass true, funded_authority false, platform/browser/remoteCI gates open. Not rerun by this specialist."
+    },
+    {
+      "id": "ECON-S22",
+      "title": "Independent challenge and amendments",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/N-independent-review-amendments.md",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "68b1846d7ced532bd977c40806b4e22943833579456654405566d4ed9de9cb3d",
+      "scope_limit": "Primary new investigation cross-review; narrows synthetic mechanism claims and prototype safety. Not empirical market evidence."
+    },
+    {
+      "id": "ECON-S23",
+      "title": "Portfolio economics and time-expanded capital findings",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/report.md",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "23c7a29152d0621291c92cd7f1876847f841f13f2ef1beb9f2924f5e0075eb2b",
+      "scope_limit": "Peer report read only after release; dated capital and netting conclusions qualified by central review."
+    },
+    {
+      "id": "ECON-S24",
+      "title": "Multi-timeframe economics",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/report.md",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "cca30c8d192da526db5b021119e959c9a5deb7a539e6458ee35d2693fb0d291a",
+      "scope_limit": "Peer report read only after release; frequency, capacity and HFT prerequisites, no empirically established capital interval."
+    },
+    {
+      "id": "ECON-S25",
+      "title": "Execution economics",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/report.md",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "3b6c27c32fa79bf7a2548979c98ba32a26b827564406108d530c00b01b41af08",
+      "scope_limit": "Peer report read only after release; obligation lifecycle, nonidentified queue, and capacity constraints; synthetic mechanics only."
+    },
+    {
+      "id": "ECON-S26",
+      "title": "Adaptive intelligence economics",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/report.md",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "337f3cf73d52ac75986d2d5398126f68ee2893eafe22eb219dba85c49e972fc8",
+      "scope_limit": "Peer report read only after release; tiny CPU timings are not total research/service cost evidence."
+    },
+    {
+      "id": "ECON-S27",
+      "title": "Treasury, risk and operational survival",
+      "publisher_author": "TradingGYM project or current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/report.md",
+      "retrieved_at_utc": "2026-12-08T18:04:22.972883+00:00",
+      "primary": true,
+      "source_type": "project_source_or_project_evidence",
+      "sha256": "8a2e4a72dcfc492d626e3d08112569a0d47a84aaf17505e49edf849a8f6a54dc",
+      "scope_limit": "Peer report read only after release; liquidity vs equity, encumbrance, deadlines; synthetic reserve sizes not recommendations."
+    },
+    {
+      "id": "ECON-S28",
+      "title": "Independent complete ECON-X01 dollar-ledger/Fraction review",
+      "publisher_author": "Independent specialist in current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/economics.json",
+      "snapshot_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/cross-review/validation-economics.json",
+      "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2",
+      "retrieved_at_utc": "2026-12-08T18:14:26.524773+00:00",
+      "primary": true,
+      "source_type": "independent_cross_review",
+      "scope_limit": "Separate specialist10 independently reconstructs1292 retained rows and756-cell grid;16278 checks; no non-rounding discrepancies. Financial and input-validation scope limits remain."
+    },
+    {
+      "id": "ECON-S29",
+      "title": "Independent economics headline arithmetic review",
+      "publisher_author": "Independent specialist in current investigation",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/headline-economics-review.json",
+      "snapshot_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics/cross-review/strategy-headline-economics.json",
+      "sha256": "712bf44c39914f8fb02c56f033681302f90893267be36e1e74a26aeda43abb93",
+      "retrieved_at_utc": "2026-12-08T18:14:26.524773+00:00",
+      "primary": true,
+      "source_type": "independent_cross_review",
+      "scope_limit": "Separate specialist12 reconstructs5 already-reported cases from frozen inputs without importing author code. Arithmetic only, no empirical capital/alpha/demand claim."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "ECON-X01",
+      "protocol": "experiment-registration.md",
+      "inputs": "assumptions.json",
+      "freeze": "experiment-freeze.json",
+      "outputs": "results/",
+      "evidence_class": "deterministic hypothetical mechanism arithmetic; independent review supports calculations, not real alpha/capacity/operations"
+    }
+  ]
+}

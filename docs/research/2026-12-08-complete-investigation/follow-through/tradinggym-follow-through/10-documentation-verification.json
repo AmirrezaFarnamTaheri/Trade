@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "status": "PASS",
+  "local_links_checked": 179,
+  "external_links_seen": 69,
+  "external_link_scope": "Historical source URLs are independently bound to verified Git blobs by the historical register; other external URLs are source citations, not a blanket network-availability check.",
+  "protected_files_unchanged": 163,
+  "csv_json_row_counts": {
+    "docs/historical-source-index": 62,
+    "docs/dependency-license-register-2026-12-08": 145,
+    "docs/data-rights-register-2026-12-08": 9
+  },
+  "dependency_manifest_hashes_verified": 12,
+  "retained_license_metadata_files_verified": 364,
+  "unique_data_provenance_sources_verified": 17,
+  "owned_file_sha256": {
+    "README.md": "e2279ce95e357323d2726c6f6702215106d26e0bd8ef0a88198120adb67ae552",
+    "docs/README.md": "82c6dadc21e3d3ec0efd680104fc912827d09b59170f77aebedc993e7032a154",
+    "gym-core/docs/README.md": "a5e61752018b5cd62e4a0ffaa7038b4216c4fc0eded2aa9672f03ccd7c3a29bf",
+    "executor/docs/service-security-status.md": "c047dca77a173a03a7502d43c9787a9ae1ebbd4b4b17d22a46f622fd0b872c3b",
+    "docs/current-ownership.md": "0812bc6bf548e3a31f3c4a496aedce3f8e07059d323aa3273374e192f9ffe02c",
+    "docs/historical-source-index.md": "f3d85ac82a6a87e0c823a93245c0c823d14e8cadcc0088e18c8fe93472fe0563",
+    "docs/data-dependency-rights-2026-12-08.md": "bf86e21f16120367a54d3e6e0e734e2c3ef672876abdd13a2494c2edd2d06591",
+    "docs/historical-source-index.json": "925163326de21156559c14c58c73504c4b51b5a811011ac9121ad134e54a1ea8",
+    "docs/historical-source-index.csv": "db65e5ca105d6387e7cb9fb07db50c339c8a6153a43dc51140a0e1869d32a2e4",
+    "docs/dependency-license-register-2026-12-08.json": "910f5fbd310b3f173fce1c43281e442ad02daa495e203635d302d32af424752c",
+    "docs/dependency-license-register-2026-12-08.csv": "fd952f6af4fb326ef7a4501176be9eb3c9e660843474b84e1dd13e2dd752cb99",
+    "docs/data-rights-register-2026-12-08.json": "9cb9401de0cad604fde88eea6d6294729f904144464d2fa6f556b547e6d94d1c",
+    "docs/data-rights-register-2026-12-08.csv": "d1e2c4426ef2e7dc7b2ca73b277ec88724408b77ab44fd43192dd3077a0d00b0"
+  },
+  "errors": []
+}

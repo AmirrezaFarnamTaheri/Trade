@@ -1,0 +1,116 @@
+{
+  "read_only": true,
+  "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "evidence": [
+    {
+      "id": "EXE-P01",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/sim.py",
+      "sha256": "c65ca2581b44ddb50123e19e265472162b1da9b87b9e928c27a072c18aa0e1ca",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "main 3459570: CashBook, market_order, SharedMarketReceipt, received-asset fees; inspected read-only"
+    },
+    {
+      "id": "EXE-P02",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/passive_execution.py",
+      "sha256": "76e8bde19a12dd32129f3239f8f689c68403abbca5f006d9431541510d0b24e1",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "main 3459570: displayed queue proxy, print capacity, fee and cancel/repeg scenarios; inspected read-only"
+    },
+    {
+      "id": "EXE-P03",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/orders.rs",
+      "sha256": "f2c246cd224fd83f0fae1a2be1d292244235ec1444ee4c68831d0ca3a612d701",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "main 3459570: lifecycle/effect/settlement/cancellation separation; inspected read-only"
+    },
+    {
+      "id": "EXE-P04",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/execution_admission.rs",
+      "sha256": "01bade1b883d16878cab8333fcb54061f962619d3649daedb7d976fe090775ac",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "main 3459570: pure admission advice never grants funded authority; inspected read-only"
+    },
+    {
+      "id": "EXE-P05",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/docs/native-order-lifecycle.md",
+      "sha256": "52166e96647f498301e64a77a656f7b531f1c820e866647ecd7697e7c7ac2510",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "main 3459570: documented unqualified host/disarmed status, manual LIMIT scope, 2027-02-08 checkpoint; documentation claim not host qualification"
+    },
+    {
+      "id": "EXE-P06",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/docs/adr/0005-shared-execution-kernel.md",
+      "sha256": "5e310cca6cf8c8829f96e6669df83517daf5f2044d90bda2580730d3f88ae32c",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "main 3459570: exact optional kernel bridge and pending default-engine/rounding decisions; documentation claim"
+    },
+    {
+      "id": "EXE-P07",
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/sim.py",
+      "sha256": "353e7cd1f7a43bffc72db3a494d93dcf0d487c9d9f259b6e06ed2f808d0a9037",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "separate unmerged repairs 3ffad5a: CashBook.post validates finite/nonnegative balance before mutation; static inspection only this turn"
+    },
+    {
+      "id": "EXE-P08",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance/comparison.json",
+      "sha256": "95324eaff0ec5bc8a0a50282b500e7f3f28cd26e9f7e37d84670cede215d5031",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "Prior pinned 1.221.0 six-case study: 24 completed processes, scoped fee/lifecycle mismatch and recovery limits; receipts reviewed, not re-executed by this specialist"
+    },
+    {
+      "id": "EXE-P09",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance/native-sim-frozen.py",
+      "sha256": "c65ca2581b44ddb50123e19e265472162b1da9b87b9e928c27a072c18aa0e1ca",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "Prior frozen native source reconstructed with recorded exact hash; not current repair source"
+    },
+    {
+      "id": "EXE-P10",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance/source-churn-recovery.json",
+      "sha256": "8fd15103f964b7e15d956059a35d074dea2d6a1c28e6f3901e1cc78911f48f7b",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "Prior reconstruction provenance; hash independently checked"
+    },
+    {
+      "id": "EXE-X01",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/experiment/raw-run-001/summary.json",
+      "sha256": "712afb2e3981622c465cff74fdfaf8531c9cee5b3242f27c35a8611ecb3688a6",
+      "read_at_utc": "2026-12-08T17:42:46.540910+00:00",
+      "supported_claim": "New frozen synthetic conformance study; 17 outcomes/244 exact fields and 3 unsupported requests; no market performance claim"
+    }
+  ],
+  "prior_source_hash_checks": [
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/sim.py",
+      "expected_sha256": "c65ca2581b44ddb50123e19e265472162b1da9b87b9e928c27a072c18aa0e1ca",
+      "actual_sha256": "353e7cd1f7a43bffc72db3a494d93dcf0d487c9d9f259b6e06ed2f808d0a9037",
+      "matches": false
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance/venv/lib/python3.11/site-packages/nautilus_trader/backtest/engine.pyx",
+      "expected_sha256": "3c28a019b73e7fbc32c32b76e44976bd1187d1378cbac7cbf4bd6c3f2f21c061",
+      "actual_sha256": "3c28a019b73e7fbc32c32b76e44976bd1187d1378cbac7cbf4bd6c3f2f21c061",
+      "matches": true
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance/venv/lib/python3.11/site-packages/nautilus_trader/backtest/models/fee.pyx",
+      "expected_sha256": "b545dbd66a221d9cbcb7e52dacd79650133ad28b08e40f02fe481f8928cbf7da",
+      "actual_sha256": "b545dbd66a221d9cbcb7e52dacd79650133ad28b08e40f02fe481f8928cbf7da",
+      "matches": true
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance/venv/lib/python3.11/site-packages/nautilus_trader-1.221.0.dist-info/licenses/LICENSE",
+      "expected_sha256": "ee907919ec88c9c017b1f8b608db20960b6598aefcc4fe58820bde955d65ed3c",
+      "actual_sha256": "ee907919ec88c9c017b1f8b608db20960b6598aefcc4fe58820bde955d65ed3c",
+      "matches": true
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance/native-sim-frozen.py",
+      "expected_sha256": "c65ca2581b44ddb50123e19e265472162b1da9b87b9e928c27a072c18aa0e1ca",
+      "actual_sha256": "c65ca2581b44ddb50123e19e265472162b1da9b87b9e928c27a072c18aa0e1ca",
+      "matches": true
+    }
+  ]
+}

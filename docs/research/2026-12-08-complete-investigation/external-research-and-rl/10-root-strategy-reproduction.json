@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "checks": [
+    {
+      "file": "08-strategy-experiment-case-a.csv",
+      "byte_identical": true,
+      "sha256": "b049214662d8d95b7cde4447fe7ca2606d7cc116e7bfba413cbc5bca50e34af9"
+    },
+    {
+      "file": "08-strategy-experiment-case-b.csv",
+      "byte_identical": true,
+      "sha256": "0b80032f36d48c3e2e1a16f655383431ca071dbb25764bf3d13566c478eeeedb"
+    },
+    {
+      "file": "08-strategy-experiment-case-c.csv",
+      "byte_identical": true,
+      "sha256": "4395859fe0e35d3f8d5a676ff52a848ac449f605a19dad3000a337b2bbbde7bd"
+    },
+    {
+      "file": "08-strategy-experiment-results.json",
+      "byte_identical": true,
+      "sha256": "c63a487d48215abd6a3ec46926ae5c087c052fdd9b18423bc31f37cbdfd41695"
+    }
+  ],
+  "interpretation": "Root read full preregistration/code/results, checked binary and XOR arithmetic, and independently reran an isolated copy. Exact synthetic existence counterexample; not local data value, scheduler ROI or market evidence."
+}

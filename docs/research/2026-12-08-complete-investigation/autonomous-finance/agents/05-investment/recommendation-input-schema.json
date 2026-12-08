@@ -1,0 +1,53 @@
+{
+  "schema": "recommendation-record/1",
+  "required": [
+    "id",
+    "title",
+    "problem",
+    "purpose_benefit",
+    "markets_horizons",
+    "evidence",
+    "project_capabilities_gaps",
+    "method_architecture",
+    "alternatives_baselines",
+    "data_compute",
+    "financial_feasibility",
+    "integration_dependencies",
+    "failure_risks",
+    "effort_maintenance",
+    "verification",
+    "acceptance_falsification_stopping",
+    "confidence_evidence_quality",
+    "priority_prerequisites",
+    "decision"
+  ],
+  "fields": {
+    "problem": "Underlying financial or technical problem",
+    "purpose_benefit": "Purpose and expected benefit",
+    "markets_horizons": "Markets, asset classes and horizons",
+    "evidence": "Scientific and practical evidence",
+    "project_capabilities_gaps": "Existing capabilities and gaps",
+    "method_architecture": "Proposed method and architecture",
+    "alternatives_baselines": "Alternative approaches and simpler baselines",
+    "data_compute": "Data and compute requirements",
+    "financial_feasibility": "Economic feasibility",
+    "integration_dependencies": "Integration and dependencies",
+    "failure_risks": "Risks and failure modes",
+    "effort_maintenance": "Implementation and maintenance",
+    "verification": "Scientific and operational verification",
+    "acceptance_falsification_stopping": "Acceptance, falsification and stopping",
+    "confidence_evidence_quality": "Confidence and evidence quality",
+    "priority_prerequisites": "Priority and prerequisites",
+    "decision": "Adopt/adapt/build/integrate/experiment/defer/reject"
+  },
+  "allowed_decisions": [
+    "adopt",
+    "adapt",
+    "build",
+    "integrate",
+    "experiment",
+    "defer",
+    "reject"
+  ],
+  "note": "During independent Phase A, project_capabilities_gaps must explicitly state UNINSPECTED. Reconcile only after baseline freeze. Preserve original agent records; normalize central records with traceable provenance."
+}

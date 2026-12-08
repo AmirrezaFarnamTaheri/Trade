@@ -1,0 +1,71 @@
+{
+  "status": "TECHNICAL_PROTOTYPE_COMPLETE_USEFULNESS_NOT_EVALUATED",
+  "owner": "/root/desk_remediation",
+  "scope": "R21 portable report technical prototype",
+  "owned_files": [
+    "gym-core/src/gym/services/portable_report.py",
+    "gym-core/src/gym/services/reports.py (paper_summary only)",
+    "gym-core/tests/test_portable_report.py"
+  ],
+  "goal": "Allow a reviewer to decide whether existing same-run paper evidence warrants another bounded research trial without inventing performance, qualification or comparator parity.",
+  "constraints": [
+    "Preserve allowlisted first-pre JSON and canonical digest",
+    "No scripts/network/forms; preserve style CSP hash and exact values",
+    "Economic report calculations remain owned and unchanged",
+    "No browser or real-user usefulness claim"
+  ],
+  "changed_files": [
+    "gym-core/src/gym/services/portable_report.py",
+    "gym-core/src/gym/services/reports.py (paper_summary only)",
+    "gym-core/tests/test_portable_report.py",
+    "gym-core/tests/portable_report_fixtures.py"
+  ],
+  "verification": [
+    {
+      "kind": "pytest",
+      "tests": 45,
+      "seconds": 1.5,
+      "status": "passed",
+      "log": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/08-portable-pytest.log",
+      "scope": "portable report, research diagnostics, and Desk/forward integration"
+    },
+    {
+      "kind": "ruff",
+      "files": 4,
+      "status": "passed"
+    },
+    {
+      "kind": "git_diff_check",
+      "status": "passed"
+    },
+    {
+      "kind": "artifact_reproduction",
+      "status": "passed",
+      "cases": 5,
+      "presentations": 15,
+      "identical_summary_checks": 15,
+      "hash_bound_files": 30,
+      "repetitions": 2
+    }
+  ],
+  "remaining": [
+    "Actual owner/user usefulness pilot and maintenance/time measurements",
+    "Rendered browser/accessibility verification in working browser environment",
+    "Independent baseline parity cannot be reconstructed from current reduced baseline records"
+  ],
+  "decisions": [
+    "Retained paper-summary/3; added versioned paper-review-context/1 without changing existing financial metric semantics.",
+    "economic_report/performance/run_valuation remain calculation owners; only selected scalar fields copied.",
+    "Same-asset reference requires recorded fingerprint, same symbol, current cutoff valuation and same terminal mark; even then independent parity stays NOT_ESTABLISHED and no uplift is asserted.",
+    "Cash reference requires recorded zero fills/net and equity equal to starting cash; modeled interest absent.",
+    "No arbitrary baseline names, private holdings, warnings, free-text notes or malformed numeric strings added to export.",
+    "Every actual report retains exact strings, first-pre summary JSON, canonical checksum, escaping, no scripts/network/forms and exact inline-style CSP hash."
+  ],
+  "artifacts": {
+    "examples": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/portable-report-examples/index.html",
+    "protocol": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/portable-report-examples/task-protocol.md",
+    "answer_key": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/portable-report-examples/answer-key.md",
+    "manifest": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/portable-report-examples/manifest.json"
+  },
+  "funded_authority": false
+}

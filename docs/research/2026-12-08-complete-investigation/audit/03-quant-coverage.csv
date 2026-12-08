@@ -1,0 +1,118 @@
+path,status,notes
+gym-core/pyproject.toml,inspected,full source read
+gym-core/src/gym/domain/quant_v3_gates.py,inspected,full source read
+gym-core/src/gym/services/governance/qualification.py,inspected,full source read
+gym-core/src/gym/domain/statistical_inference.py,inspected,full source read
+gym-core/src/gym/domain/multiple_testing.py,inspected,full source read
+gym-core/src/gym/services/treasury/treasury_service.py,inspected,full source read
+gym-core/src/gym/domain/accounting/double_entry_ledger.py,inspected,full source read
+gym-core/src/gym/domain/accounting/templates.py,inspected,full source read
+gym-core/src/gym/domain/accounting/valuation.py,inspected,full source read
+gym-core/src/gym/services/trading/capital_arbiter.py,inspected,full source read
+gym-core/src/gym/domain/portfolio/meta_allocator.py,inspected,full source read
+gym-core/src/gym/domain/meta_combiner.py,inspected,full source read
+gym-core/src/gym/domain/portfolio/paper_sizing.py,inspected,full source read
+gym-core/src/gym/domain/execution/queue_replay.py,inspected,full source read
+gym-core/src/gym/domain/execution/depth_replay.py,inspected,full source read
+gym-core/src/gym/services/l2_replay_inputs.py,inspected,full source read
+gym-core/src/gym/adapters/market_vintages.py,inspected,full source read
+gym-core/tests/test_qualification_gates.py,inspected,full source read
+gym-core/src/gym/domain/instruments/quanta.py,inspected,full source read
+gym-core/src/gym/services/governance/trial_multiplicity.py,inspected,full source/artifact read
+gym-core/src/gym/services/trading/desk_projections.py,partially_inspected,lines 80-170 read
+gym-core/tests/test_specialists_and_treasury.py,partially_inspected,100-220 and350-380 read; other caller locations searched
+gym-core/src/gym/domain/sim.py,partially_inspected,lines 1-300 read
+gym-core/src/gym/domain/performance.py,inspected,full1-605 source read; earlier365-379 gap completed
+gym-core/src/gym/adapters/persistence/financial_store.py,inspected,full source read
+gym-core/src/gym/domain/promoted_strategies.py,inspected,full source/artifact read
+gym-core/src/gym/domain/registry.py,inspected,full source/artifact read
+gym-core/src/gym/services/trading/portfolio_engine.py,inspected,full source/artifact read
+evidence/forward/champion-v1-forward-score.json,inspected,full source/artifact read
+evidence/forward/champion-v2-forward-score.json,inspected,full source/artifact read
+evidence/forward/operational-health.json,inspected,full source/artifact read
+gym-core/src/gym/services/prospective_inference.py,inspected,full source/artifact read
+gym-core/src/gym/services/prospective_release.py,inspected,full source/artifact read
+gym-core/src/gym/services/forward/gru_engine.py,inspected,full source/artifact read
+gym-core/src/gym/adapters/candle_reader.py,inspected,full source/artifact read
+gym-core/src/gym/services/strategy_audit.py,inspected,full source/artifact read
+evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md,inspected,full source/artifact read
+evidence/studies/portfolio-execution/REPORT.md,inspected,full source/artifact read
+evidence/studies/portfolio-execution/archived_inputs.json,inspected,full source/artifact read
+evidence/studies/portfolio-execution/replay_manifest.json,inspected,full source/artifact read
+gym-core/src/gym/services/trading/promoted_portfolio.py,inspected,lines1-583; full source now read
+gym-core/src/gym/domain/execution_schedule.py,partially_inspected,lines 1-240
+gym-core/src/gym/services/forward/champion_forward_scorer.py,inspected,full source read
+evidence/studies/portfolio-execution/v51-ledger-development-parity-one-year.json,mechanically_validated,366 transitions; all audit/v1 hashes equal; zero recorded differences; input data unavailable
+gym-core/scripts/record_champion_journal.py,inspected,full source read
+gym-core/scripts/record_champion_v2_journal.py,inspected,full source read
+gym-core/tests/test_gru_engine_and_prototypes.py,inspected,full source read
+gym-core/tests/test_forward_cohort_and_health.py,partially_inspected,lines 1-155
+gym-core/tests/test_causality_and_journal_invariants.py,partially_inspected,lines 1-250; 111-129 output truncated
+gym-core/src/gym/services/forward/champion_v2_journal.py,inspected,full1-424 source read
+gym-core/src/gym/services/forward/champion_forward_journal.py,inspected,full1-539 source read; middle220-409 completed
+docs/review-disposition.md,inspected,full source/artifact read
+docs/review-coverage.md,search_only,relevant research/accounting coverage search results
+docs/architecture/due-diligence-2026-11-26/research-data-review.md,partially_inspected,99-132 plus prior searches; initial report output truncated
+evidence/studies/portfolio-execution/capacity_bounded_optimizer.csv,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/capacity_bounded_resets.csv,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/capacity_matched_exposure.csv,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/entry_and_crash_controls.csv,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/exposure_matched_volatility.csv,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/global_reference_first_receipts.json,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/lot_checked_preview_receipt.json,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/maker_side_asymmetry.csv,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/reference_shadow_enrollment.json,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/capacity_bounded_optimizer.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/capacity_matched_exposure.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/capture_global_reference.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/clustered_risk_budget.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/entry_and_crash_controls.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/exposure_matched_volatility.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/ledger_migration_ablation.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/maker_execution_replay.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/maker_side_asymmetry.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/monthly_universe_replay.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/replay_paths.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/replays/volatility_efficiency_replay.py,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+evidence/studies/portfolio-execution/v3_members.csv,mechanically_validated,SHA-256 matches committed replay manifest; not a full semantic source read
+gym-core/src/gym/domain/convex_optimizer.py,inspected,full source/artifact read
+gym-core/src/gym/domain/covariance_models.py,inspected,full source/artifact read
+gym-core/src/gym/domain/risk_envelope.py,inspected,full source/artifact read
+gym-core/src/gym/domain/spot_risk.py,inspected,full source/artifact read
+gym-core/src/gym/services/forward/admm_helpers.py,inspected,full source/artifact read
+gym-core/src/gym/domain/target_portfolio.py,inspected,full source/artifact read
+gym-core/src/gym/domain/target_portfolio_planner.py,inspected,full source/artifact read
+gym-core/src/gym/domain/target_protocol.py,inspected,full source/artifact read
+gym-core/src/gym/domain/timeframe_panel.py,inspected,full source/artifact read
+gym-core/tests/verification_oracles/test_convex_oracle.py,inspected,full source/artifact read
+evidence/studies/ignition-and-ml/gru-prototypes.md,inspected,full source/artifact read
+evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md,inspected,full source/artifact read
+evidence/studies/v3-adaptive-engine/bellman-stopping-and-resurrection.md,inspected,full source/artifact read
+evidence/studies/ignition-and-ml/v2-champion-verification.md,inspected,full source/artifact read
+evidence/forward/champion-v1-registration.json,inspected,full source/artifact read
+evidence/forward/champion-v2-registration.json,inspected,full source/artifact read
+gym-core/src/gym/domain/strategy_sleeves.py,inspected,full source read
+gym-core/src/gym/services/forward/io_utils.py,inspected,full source read
+gym-core/src/gym/services/trading/reference_target_inputs.py,inspected,full source read
+gym-core/src/gym/services/trading/reference_target_schedule.py,inspected,full source read
+gym-core/src/gym/services/trading/reference_target_archive.py,inspected,full source read
+gym-core/src/gym/services/portfolio_replay/valuation.py,inspected,full source read
+gym-core/src/gym/domain/accounting/capital.py,inspected,full source read
+gym-core/src/gym/services/trading/account_twin.py,inspected,full source read
+gym-core/src/gym/adapters/persistence/capital_leases.py,inspected,full source read
+gym-core/src/gym/domain/accounting/reconciliation.py,inspected,full source read
+gym-core/src/gym/adapters/persistence/store_replay.py,partially_inspected,130-189 and367-485
+gym-core/tests/test_capital_arbiter.py,partially_inspected,1-160
+gym-core/src/gym/domain/strategies/maker_quoting.py,inspected,full253-line source read
+gym-core/src/gym/domain/strategies/relative_value_arb.py,inspected,full151-line source read
+gym-core/src/gym/domain/quoting_policy.py,inspected,full162-line source read
+gym-core/src/gym/domain/quote_hazard.py,inspected,full180-line source read
+gym-core/src/gym/domain/portfolio/multiperiod_challenger.py,inspected,full80-line source read; independent cost-invariance/dominated-cash probe
+gym-core/src/gym/domain/strategies/majors_swing.py,inspected,full266-line source read
+gym-core/src/gym/domain/strategies/defensive_macro.py,inspected,full158-line source read
+gym-core/src/gym/domain/strategies/rare_conviction_alts.py,inspected,full221-line source read
+gym-core/src/gym/domain/strategies/forward_signals.py,inspected,full245-line source read
+gym-core/src/gym/services/trading/market_workflows.py,partially_inspected,330-436: committed maker callback and arbitrage unwinder reach
+gym-core/src/gym/domain/execution/arbitrage_route_planner.py,partially_inspected,1-150 read plus search hits for freshness/scale/capital/recovery checks
+gym-core/src/gym/domain/execution/maker_quote_planner.py,search_only,contract/validation/scoring/lease search hits; full semantic review not completed by quant
+executor/exec-core/src/fencing.rs,inspected,Full82-line source read at root request; independently confirmed signed future-clock freshness gap; parent owns finding; native execution not performed

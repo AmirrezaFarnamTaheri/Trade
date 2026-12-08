@@ -1,0 +1,95 @@
+{
+  "exact_risk_ratio_exhaustive_corner_oracle": {
+    "cases": 100,
+    "corners_per_case": 64,
+    "mismatches": [],
+    "scope": "positive denominators; independent fractional fills"
+  },
+  "stitcher_quality_counterexamples": {
+    "input_minutes_per_hour": 55,
+    "hour_count": 2,
+    "hour_complete": [
+      true,
+      true
+    ],
+    "twohour_complete": true,
+    "twohour_entry_eligible": true,
+    "child_incomplete_one_of_60_becomes_complete": true
+  },
+  "cohort_gold_universe_change": {
+    "first_status": "RECORDED",
+    "second_status": "RECORDED",
+    "first_gold": "XAUTUSDT",
+    "second_gold": "PAXGUSDT",
+    "first_targets": {
+      "XAUTUSDT": 0.14
+    },
+    "second_targets": {
+      "PAXGUSDT": 0.14
+    },
+    "cohort_id_equal": true,
+    "registration_unchanged": true,
+    "registration_engine_drift": false,
+    "strict_scorer_status": "TRACKING",
+    "cohort_label": "CLEAN_SINGLE_COHORT",
+    "scope": "mocked data/optimizer outputs; real registration/model hash/cohort/append/scorer code"
+  },
+  "legacy_ADMM_independent_overlapping_groups_oracle": [
+    {
+      "case": 0,
+      "oracle_status": "optimal",
+      "converged": false,
+      "iterations": 400,
+      "splitting_residual": 2.2199493791841274e-07,
+      "utility_gap": 8.106462862089714e-10,
+      "weights": [
+        0.0,
+        0.3999997780050621,
+        0.10000022199493792,
+        0.0
+      ]
+    },
+    {
+      "case": 1,
+      "oracle_status": "optimal",
+      "converged": true,
+      "iterations": 32,
+      "splitting_residual": 9.021586045571128e-08,
+      "utility_gap": 6.715827026437804e-11,
+      "weights": [
+        0.29999992789140073,
+        0.15000003605429965,
+        0.10000003605429966,
+        0.0
+      ]
+    },
+    {
+      "case": 2,
+      "oracle_status": "optimal",
+      "converged": true,
+      "iterations": 39,
+      "splitting_residual": 9.040423862294311e-08,
+      "utility_gap": 3.598978060015412e-11,
+      "weights": [
+        0.39999999999810454,
+        0.049999909597656884,
+        0.10000009040423863,
+        0.2467618816076333
+      ]
+    },
+    {
+      "case": 3,
+      "oracle_status": "optimal",
+      "converged": true,
+      "iterations": 15,
+      "splitting_residual": 6.49587553469555e-08,
+      "utility_gap": -2.7955936177104235e-14,
+      "weights": [
+        0.0,
+        0.06493507109528773,
+        0.0,
+        0.28161229167155716
+      ]
+    }
+  ]
+}

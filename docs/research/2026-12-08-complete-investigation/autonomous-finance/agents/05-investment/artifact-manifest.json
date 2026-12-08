@@ -1,0 +1,174 @@
+{
+  "schema": "specialist-artifact-manifest/1",
+  "root": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment",
+  "created_at_utc": "2026-12-08T17:32:14.540273+00:00",
+  "file_count_excluding_manifest": 33,
+  "self_hash_excluded": true,
+  "files": [
+    {
+      "path": "InvestmentThesis.fictional-example.json",
+      "bytes": 26989,
+      "sha256": "8222223bdc3bbd7697e55ce79544639029b4e0fcfaa7ecbef6527cdd25130e51"
+    },
+    {
+      "path": "InvestmentThesis.schema.json",
+      "bytes": 39309,
+      "sha256": "89b42c5e7165121dfaca469f8a903a83342d5e2db5d116a6394fffd8df6e5e9f"
+    },
+    {
+      "path": "baseline-freeze.json",
+      "bytes": 600,
+      "sha256": "7a10ef650e6dde58c10dd3a240d2af1bdb2cd9349ba7b69a6a4bab38e910a6ed"
+    },
+    {
+      "path": "build_contract_artifacts.py",
+      "bytes": 26164,
+      "sha256": "4e38ba398ed522b30f31ece4bcfd2b64b040231b96cc9fff599817f0f1a93ed5"
+    },
+    {
+      "path": "build_recommendations.py",
+      "bytes": 36097,
+      "sha256": "c8b3a4f7bc7e50dd0003b84772497ac5ff39389cc920071acca4f6cb48db7570"
+    },
+    {
+      "path": "completion.json",
+      "bytes": 2164,
+      "sha256": "a18d3077aad8c76180c7611c8f8121c9dfd7c652841c78ba6ee70f8612df35ea"
+    },
+    {
+      "path": "contract-validation.json",
+      "bytes": 4698,
+      "sha256": "66905a447e73461e46a2f65b2a52368c94ec44540252ce74a370ef1abc12b1b1"
+    },
+    {
+      "path": "cross-review-claims.json",
+      "bytes": 2783,
+      "sha256": "c35151e39598f1693029b3e3c34b6e8ddd02ec23545666989cfc1f71c89343f1"
+    },
+    {
+      "path": "evidence-quality-rubric.json",
+      "bytes": 3885,
+      "sha256": "da164f7fcfadabf9f3c725dcda1a6e262a40a1a47f2cef20d60cc2982a15aa08"
+    },
+    {
+      "path": "experiments/README.md",
+      "bytes": 2455,
+      "sha256": "f24d66d468acd0eb0ff0803dce0aa6e311e8aff8ad1555211b448fa6acefd5f4"
+    },
+    {
+      "path": "experiments/cases.json",
+      "bytes": 3684,
+      "sha256": "3dcb421eb7aad0c84e35131180dc40cb236f9e649ffe0348eba8ae669d4a2421"
+    },
+    {
+      "path": "experiments/protocol-freeze.json",
+      "bytes": 341,
+      "sha256": "4fe6a485efaf5bd35524a6c6a28e046118475cc7e7c2900cecdc6db0bc138e6e"
+    },
+    {
+      "path": "experiments/protocol.md",
+      "bytes": 3762,
+      "sha256": "35bc5d1c38ed678b85256da410a4ad2928f559a4f32cf41ffb356606a960ff33"
+    },
+    {
+      "path": "experiments/raw-results.json",
+      "bytes": 14742,
+      "sha256": "2f29daf5f17cd6b3164b5b5f8b6eacbb1149f74ab6ac5812924c648cfba79de3"
+    },
+    {
+      "path": "experiments/run_mechanisms.py",
+      "bytes": 8834,
+      "sha256": "e57663d6af2d7f97ab1810b3233a4ba9e684b4512e6f104a2e1d0fc627689269"
+    },
+    {
+      "path": "fictional-evidence.json",
+      "bytes": 1096,
+      "sha256": "62f0c57199a766e5283e823ab603daad9e692edaa93d57562088a3d55cd8fb9b"
+    },
+    {
+      "path": "independent-baseline-amendments.md",
+      "bytes": 2046,
+      "sha256": "c0fdbb45665a0ed1c828e34cd77cf43b1c940e0f637fe2ddbe04edaadba6d03e"
+    },
+    {
+      "path": "independent-baseline.md",
+      "bytes": 12635,
+      "sha256": "c98fd7bd2dc35788e89a16ae40a564de95710109871811bd47f45a96e8302e83"
+    },
+    {
+      "path": "mandate.md",
+      "bytes": 1616,
+      "sha256": "e40f9ee5f9a072e80026ad34ae4347b800864a0e849308d61809f5311888b98c"
+    },
+    {
+      "path": "negative-findings.json",
+      "bytes": 5572,
+      "sha256": "d5f494574df95c37583e0904e156f881df98de08cb514667b1e81492a18fc3e8"
+    },
+    {
+      "path": "notes.md",
+      "bytes": 2065,
+      "sha256": "fb1c5fefa71353f638b7523cc1626d38a4572ad5e52d8addb8aab59989f39d93"
+    },
+    {
+      "path": "open-questions.md",
+      "bytes": 4239,
+      "sha256": "fcd81b726b341d14d0eae64addb67a76b9bbde1a0796018a1005778dc3bcc581"
+    },
+    {
+      "path": "progress.md",
+      "bytes": 1919,
+      "sha256": "eae1fdfef469a75ceb1e2f42c057e25b5ea873a1671e4a184bdd7b628b10ae63"
+    },
+    {
+      "path": "project-reconciliation.md",
+      "bytes": 7991,
+      "sha256": "69028e1f215939c30a72615600ba92ee7b27ab5602d49eb0f97a4011550c358b"
+    },
+    {
+      "path": "project-source-evidence.json",
+      "bytes": 10450,
+      "sha256": "0879f2a1c6a3533e9c39181004be4a6f42bb116afe38ac67cbdc994ed0112a3a"
+    },
+    {
+      "path": "recommendation-input-schema.json",
+      "bytes": 1961,
+      "sha256": "1e29c4138aad9e3b9fd2517f6ab5cf7156f02647708f60c72f32bc2450a27d27"
+    },
+    {
+      "path": "recommendations.json",
+      "bytes": 49171,
+      "sha256": "5027d82a8def4bcd4fbbb742109806792c1e286b3b0738aae2dfe39675d4f23c"
+    },
+    {
+      "path": "report.md",
+      "bytes": 57056,
+      "sha256": "6ac83e16c63fe78d7cb560ab0acd5c2a4d8b64261eec468b0f4182acf100e9d6"
+    },
+    {
+      "path": "research-workflow.json",
+      "bytes": 4757,
+      "sha256": "66cfad25f6396524ca25a5255a2a13d35c4872e0f6941996f43dff3579f36464"
+    },
+    {
+      "path": "runtime.json",
+      "bytes": 318,
+      "sha256": "762f4f3406c8e4bef923893e1b8952317ed5710d3a8828ff5840a290aafaa899"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 29687,
+      "sha256": "d4e3b66ef30f2f1d4c563181ba7aae10e8cc552282fdbb87195979d4967cf23c"
+    },
+    {
+      "path": "thesis_contract.py",
+      "bytes": 10363,
+      "sha256": "e9606f3bddbdd38f65135bb61783d858a347980b2a37ff2d8bb26d4705425ae3"
+    },
+    {
+      "path": "verification-summary.json",
+      "bytes": 600,
+      "sha256": "1a7cfde72bbf2d05378652bcd06c1e16eb2848d9c8127a426a08cc378f2c93e0"
+    }
+  ]
+}

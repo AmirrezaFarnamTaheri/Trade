@@ -1,0 +1,3097 @@
+{
+  "schema": "tradinggym-quant-module-scorecards/1",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "definitions": {
+    "0-2": "Fundamentally deficient for evaluated purpose",
+    "3-4": "Weak/substantially incomplete",
+    "5-6": "Functional with meaningful limits",
+    "7-8": "Strong and supported within stated scope",
+    "9": "Excellent",
+    "10": "Exceptional and independently verified",
+    "UNVERIFIED": "Insufficient direct evidence",
+    "N/A": "Dimension not applicable"
+  },
+  "no_aggregate_or_funded_readiness_inference": true,
+  "modules": [
+    {
+      "id": "QM01",
+      "module": "Exact accounting and valuation",
+      "source_scope": [
+        "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+        "gym-core/src/gym/domain/accounting/valuation.py",
+        "gym-core/src/gym/domain/accounting/templates.py"
+      ],
+      "readiness_stage": "Implemented in source; focused invariants reviewed",
+      "gate": "PASS",
+      "gate_scope": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted.",
+      "dimensions": {
+        "correctness": {
+          "score": 8,
+          "reason": "Per-asset exact postings balance; negative available/reserved and missing/stale marks are rejected.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted."
+        },
+        "architecture": {
+          "score": 8,
+          "reason": "Scope and valuation facts are explicit and separated from forecasts.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 8,
+          "reason": "Cashflows, liabilities, encumbrance and reconciliation suspense are distinct; no balancing residual hides P&L.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted."
+        },
+        "scientific_integrity": {
+          "score": "N/A",
+          "reason": "Ledger algebra does not establish a predictive hypothesis.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 8,
+          "reason": "Meaningful invariant and financial integration tests were read; parent owns execution.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted."
+        },
+        "documentation": {
+          "score": 7,
+          "reason": "Types and contracts explain intended invariants.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 5,
+          "reason": "Strong offline kernel; not proof of venue-reconciled operating capital.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "PASS is bounded algebra/design for simulated scoped accounts; full formal proof and funded operations are not asserted."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+            "gym-core/src/gym/domain/accounting/valuation.py",
+            "gym-core/src/gym/domain/accounting/templates.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM02",
+      "module": "Financial persistence and capital leases",
+      "source_scope": [
+        "gym-core/src/gym/adapters/persistence/financial_store.py",
+        "gym-core/src/gym/adapters/persistence/capital_leases.py",
+        "gym-core/src/gym/domain/accounting/capital.py",
+        "gym-core/tests/test_capital_arbiter.py"
+      ],
+      "readiness_stage": "Integration-test contracts reviewed",
+      "gate": "PASS",
+      "gate_scope": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here.",
+      "dimensions": {
+        "correctness": {
+          "score": 8,
+          "reason": "Atomic journal/projection replay, idempotent economic IDs and lease drain semantics are explicit.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here."
+        },
+        "architecture": {
+          "score": 8,
+          "reason": "One verified scoped store owns capital facts; proposals and observed facts differ.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 8,
+          "reason": "Reservations survive unsettled orders and late fills; residual returns to original lease.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here."
+        },
+        "scientific_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": 7,
+          "reason": "BEGIN IMMEDIATE, durable SQLite settings, verified replay and reopen/concurrency cases support recovery.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": 7,
+          "reason": "Central ownership reduces duplicated financial state; replay remains complex.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here."
+        },
+        "test_quality": {
+          "score": 8,
+          "reason": "Meaningful concurrent leases, late fill, expiry, reopen and third-fee-asset cases.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here."
+        },
+        "documentation": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 5,
+          "reason": "Offline integration evidence exists; live operational use unverified.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "Source and tests reviewed; parent runs suite. SQLite throughput, disaster recovery and hostile adapter behavior were not benchmarked here."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/persistence/financial_store.py",
+            "gym-core/src/gym/adapters/persistence/capital_leases.py",
+            "gym-core/src/gym/domain/accounting/capital.py",
+            "gym-core/tests/test_capital_arbiter.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM03",
+      "module": "Exact spot risk and fill envelope",
+      "source_scope": [
+        "gym-core/src/gym/domain/spot_risk.py",
+        "gym-core/src/gym/domain/risk_envelope.py",
+        "quant_governance_probe_results.json"
+      ],
+      "readiness_stage": "Independently validated finite mathematical fixtures",
+      "gate": "PASS",
+      "gate_scope": "Mathematical scenario envelope only; not empirical tail calibration or proof of capital-loss impossibility.",
+      "dimensions": {
+        "correctness": {
+          "score": 8,
+          "reason": "100×64 exact corner cases match independent enumeration; nonpositive denominators reject.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "Mathematical scenario envelope only; not empirical tail calibration or proof of capital-loss impossibility."
+        },
+        "architecture": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 8,
+          "reason": "Working/proposed orders and monotone breach reduction share the envelope.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "Mathematical scenario envelope only; not empirical tail calibration or proof of capital-loss impossibility."
+        },
+        "scientific_integrity": {
+          "score": 6,
+          "reason": "Bound algebra is supported, while shock magnitudes remain supplied assumptions.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "Mathematical scenario envelope only; not empirical tail calibration or proof of capital-loss impossibility."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 8,
+          "reason": "Independent exhaustive corners supplement repository tests.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "Mathematical scenario envelope only; not empirical tail calibration or proof of capital-loss impossibility."
+        },
+        "documentation": {
+          "score": 7,
+          "reason": "Risk assumptions and exact contracts are inspectable.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "Mathematical scenario envelope only; not empirical tail calibration or proof of capital-loss impossibility."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/spot_risk.py",
+            "gym-core/src/gym/domain/risk_envelope.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM04",
+      "module": "Normalized certified portfolio target",
+      "source_scope": [
+        "gym-core/src/gym/domain/target_portfolio.py",
+        "gym-core/src/gym/domain/target_portfolio_planner.py",
+        "gym-core/tests/verification_oracles/test_convex_oracle.py"
+      ],
+      "readiness_stage": "Source and independent-oracle design reviewed",
+      "gate": "PASS",
+      "gate_scope": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates.",
+      "dimensions": {
+        "correctness": {
+          "score": 8,
+          "reason": "Finite inputs, feasibility, KKT witness and relaxation-gap certificate precede CERTIFIED_TARGET.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates."
+        },
+        "architecture": {
+          "score": 8,
+          "reason": "Planner separates economic objective, constraints and witness verification.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 8,
+          "reason": "Locked holdings, fee/impact, issuer/factor/cash/turnover limits and gross-buy reserves explicit.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates."
+        },
+        "scientific_integrity": {
+          "score": 7,
+          "reason": "Mathematical objective is clear; expected-return/scenario estimates are not proven edge.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": 7,
+          "reason": "Appropriate canonical replacement for ad hoc allocation variants.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates."
+        },
+        "test_quality": {
+          "score": 8,
+          "reason": "Independent CVXPY feasible-set/objective/dual and perturbed-certificate tests.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates."
+        },
+        "documentation": {
+          "score": 7,
+          "reason": "Fallback HOLD_CURRENT_OR_MONOTONE_REDUCE is explicit.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "PASS is for bounded planner design; parent validates test execution. Forecast validity and all live execution authority remain separate gates."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/target_portfolio.py",
+            "gym-core/src/gym/domain/target_portfolio_planner.py",
+            "gym-core/tests/verification_oracles/test_convex_oracle.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM05",
+      "module": "Legacy ADMM and covariance research",
+      "source_scope": [
+        "gym-core/src/gym/domain/convex_optimizer.py",
+        "gym-core/src/gym/domain/covariance_models.py",
+        "quant_governance_probe_results.json"
+      ],
+      "readiness_stage": "Independently compared on four deterministic problems",
+      "gate": "PASS",
+      "gate_scope": "PASS covers tested objective/constraints only. One nonconverged flag was not a harmful objective counterexample; caller diagnostic loss is an improvement opportunity.",
+      "dimensions": {
+        "correctness": {
+          "score": 7,
+          "reason": "Four overlapping-group problems agree with independent CLARABEL within8.11e-10 objective gap.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "PASS covers tested objective/constraints only. One nonconverged flag was not a harmful objective counterexample; caller diagnostic loss is an improvement opportunity."
+        },
+        "architecture": {
+          "score": 5,
+          "reason": "Parallel optimization paths complicate canonical semantics.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "PASS covers tested objective/constraints only. One nonconverged flag was not a harmful objective counterexample; caller diagnostic loss is an improvement opportunity."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 6,
+          "reason": "Causal covariance methods exist; fixed shrinkage and expected-return priors require measured validation.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "PASS covers tested objective/constraints only. One nonconverged flag was not a harmful objective counterexample; caller diagnostic loss is an improvement opportunity."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": 5,
+          "reason": "Some callers ignore converged=False and residual diagnostics.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "PASS covers tested objective/constraints only. One nonconverged flag was not a harmful objective counterexample; caller diagnostic loss is an improvement opportunity."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": 5,
+          "reason": "Consolidation toward certified target planner is preferable.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "PASS covers tested objective/constraints only. One nonconverged flag was not a harmful objective counterexample; caller diagnostic loss is an improvement opportunity."
+        },
+        "test_quality": {
+          "score": 7,
+          "reason": "Meaningful independent oracle comparison; limited random/conditioning space.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "PASS covers tested objective/constraints only. One nonconverged flag was not a harmful objective counterexample; caller diagnostic loss is an improvement opportunity."
+        },
+        "documentation": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/convex_optimizer.py",
+            "gym-core/src/gym/domain/covariance_models.py",
+            "quant_governance_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM06",
+      "module": "Canonical performance and statistical inference",
+      "source_scope": [
+        "gym-core/src/gym/domain/performance.py",
+        "gym-core/src/gym/domain/statistical_inference.py",
+        "gym-core/src/gym/domain/multiple_testing.py"
+      ],
+      "readiness_stage": "Implemented and published-example cross-check",
+      "gate": "PASS",
+      "gate_scope": "Published formula agreement does not authenticate input curves, stationarity or a complete trial census.",
+      "dimensions": {
+        "correctness": {
+          "score": 7,
+          "reason": "Canonical DSR matches published example; HAC/Lo and valuation status distinguish assumptions.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "Published formula agreement does not authenticate input curves, stationarity or a complete trial census."
+        },
+        "architecture": {
+          "score": 6,
+          "reason": "Good central implementation diluted by divergent v3 helper Q02.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "Published formula agreement does not authenticate input curves, stationarity or a complete trial census."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 7,
+          "reason": "Multiple testing and dependence are surfaced; DSR alone cannot validate a strategy.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "Published formula agreement does not authenticate input curves, stationarity or a complete trial census."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": 6,
+          "reason": "Eliminate duplicate formulas to reduce divergent statistics.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "Published formula agreement does not authenticate input curves, stationarity or a complete trial census."
+        },
+        "test_quality": {
+          "score": 7,
+          "reason": "Published-example and independent comparisons meaningful.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "Published formula agreement does not authenticate input curves, stationarity or a complete trial census."
+        },
+        "documentation": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/performance.py",
+            "gym-core/src/gym/domain/statistical_inference.py",
+            "gym-core/src/gym/domain/multiple_testing.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM07",
+      "module": "Prospective trial, inference and release contracts",
+      "source_scope": [
+        "gym-core/src/gym/services/governance/trial_multiplicity.py",
+        "gym-core/src/gym/services/prospective_inference.py",
+        "gym-core/src/gym/services/prospective_release.py",
+        "gym-core/src/gym/services/strategy_audit.py"
+      ],
+      "readiness_stage": "Implemented in source and test design",
+      "gate": "BLOCKED",
+      "gate_scope": "BLOCKED for an actual qualification outcome until independent evidence/custody exists; deliberate refusal is a strength.",
+      "dimensions": {
+        "correctness": {
+          "score": 8,
+          "reason": "Frozen artifacts, regular common clocks, complete attempts and one terminal-consumption linkage are explicit.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "BLOCKED for an actual qualification outcome until independent evidence/custody exists; deliberate refusal is a strength."
+        },
+        "architecture": {
+          "score": 8,
+          "reason": "Separates evidence production from release authority.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "BLOCKED for an actual qualification outcome until independent evidence/custody exists; deliberate refusal is a strength."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 8,
+          "reason": "Incomplete trials count; dependence labels and independent-custody refusal prevent overclaiming.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "BLOCKED for an actual qualification outcome until independent evidence/custody exists; deliberate refusal is a strength."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 7,
+          "reason": "Future perturbation and receipt binding are substantive; no broad bias-proof claim.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "BLOCKED for an actual qualification outcome until independent evidence/custody exists; deliberate refusal is a strength."
+        },
+        "documentation": {
+          "score": 8,
+          "reason": "Limits and NOT_ESTABLISHED verdict are candid.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "BLOCKED for an actual qualification outcome until independent evidence/custody exists; deliberate refusal is a strength."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 4,
+          "reason": "A completed independent cohort is not present in reviewed evidence.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "BLOCKED for an actual qualification outcome until independent evidence/custody exists; deliberate refusal is a strength."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/trial_multiplicity.py",
+            "gym-core/src/gym/services/prospective_inference.py",
+            "gym-core/src/gym/services/prospective_release.py",
+            "gym-core/src/gym/services/strategy_audit.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM08",
+      "module": "R01–R18 wrapper and v3 statistics",
+      "source_scope": [
+        "gym-core/src/gym/services/governance/qualification.py",
+        "gym-core/src/gym/domain/quant_v3_gates.py",
+        "quant_probe_results.json"
+      ],
+      "readiness_stage": "Unit-tested helper with failing adversarial counterexamples",
+      "gate": "FAIL",
+      "gate_scope": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found.",
+      "dimensions": {
+        "correctness": {
+          "score": 3,
+          "reason": "Q01 malformed/dominated evidence qualifies; Q02 statistic crosses false threshold.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found."
+        },
+        "architecture": {
+          "score": 4,
+          "reason": "Duplicates stronger prospective contracts without consuming their receipts.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 2,
+          "reason": "Evidence presence and caller flags do not implement claimed qualification.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": 4,
+          "reason": "Treasury single-benchmark path raises an unrelated SPA candidate-count error.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": 4,
+          "reason": "Canonical consolidation preferred to another gate implementation.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found."
+        },
+        "test_quality": {
+          "score": 3,
+          "reason": "Happy-path/minimum-count tests omit malformed common-clock and NaN cases.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found."
+        },
+        "documentation": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 3,
+          "reason": "Exports/tests only found; no operational gate wiring demonstrated.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for scientific qualification only; funded_authority stays false and no current production caller was found."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/governance/qualification.py",
+            "gym-core/src/gym/domain/quant_v3_gates.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM09",
+      "module": "Market vintages, reference inputs and pinned L2",
+      "source_scope": [
+        "gym-core/src/gym/adapters/market_vintages.py",
+        "gym-core/src/gym/services/l2_replay_inputs.py",
+        "gym-core/src/gym/services/trading/reference_target_inputs.py",
+        "gym-core/src/gym/services/trading/reference_target_archive.py"
+      ],
+      "readiness_stage": "Implemented and validation paths reviewed",
+      "gate": "PASS",
+      "gate_scope": "PASS for reviewed read/validation contracts, not all collectors, market coverage, or the separate forward stitcher Q09.",
+      "dimensions": {
+        "correctness": {
+          "score": 8,
+          "reason": "Effective/known clocks, manifest/hash/sequence checks, continuous windows and exact instrument ordering enforced.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "PASS for reviewed read/validation contracts, not all collectors, market coverage, or the separate forward stitcher Q09."
+        },
+        "architecture": {
+          "score": 8,
+          "reason": "Bounded archived inputs and causal decision contracts support reproducibility.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "PASS for reviewed read/validation contracts, not all collectors, market coverage, or the separate forward stitcher Q09."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 7,
+          "reason": "Causality/provenance mechanics strong; original exchange truth remains unauthenticated.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "PASS for reviewed read/validation contracts, not all collectors, market coverage, or the separate forward stitcher Q09."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": 7,
+          "reason": "Stale/gapped/compacted/unavailable evidence explicitly refuses.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "PASS for reviewed read/validation contracts, not all collectors, market coverage, or the separate forward stitcher Q09."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 7,
+          "reason": "Relevant causal and hash validation tests exist; parent executes.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "PASS for reviewed read/validation contracts, not all collectors, market coverage, or the separate forward stitcher Q09."
+        },
+        "documentation": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 5,
+          "reason": "Committed data receipts exist, but current external data state is unverified.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "PASS for reviewed read/validation contracts, not all collectors, market coverage, or the separate forward stitcher Q09."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/adapters/market_vintages.py",
+            "gym-core/src/gym/services/l2_replay_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_inputs.py",
+            "gym-core/src/gym/services/trading/reference_target_archive.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM10",
+      "module": "Historical replay and research archives",
+      "source_scope": [
+        "gym-core/src/gym/services/trading/promoted_portfolio.py",
+        "gym-core/src/gym/services/trading/portfolio_engine.py",
+        "evidence/studies/portfolio-execution/REPORT.md",
+        "evidence/studies/portfolio-execution/replay_manifest.json"
+      ],
+      "readiness_stage": "Implemented; internal receipts mechanically verified",
+      "gate": "BLOCKED",
+      "gate_scope": "BLOCKED for independent historical regeneration and promotion; useful for explicitly exploratory comparisons.",
+      "dimensions": {
+        "correctness": {
+          "score": 7,
+          "reason": "Exact settlement and metadata exist; original large raw archives unavailable for regeneration.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "BLOCKED for independent historical regeneration and promotion; useful for explicitly exploratory comparisons."
+        },
+        "architecture": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 7,
+          "reason": "Cost/capacity sensitivities and before-state checks support paper accounting.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "BLOCKED for independent historical regeneration and promotion; useful for explicitly exploratory comparisons."
+        },
+        "scientific_integrity": {
+          "score": 5,
+          "reason": "Candle books are synthetic absent optional capacity; historical spec/quote overlap and reused selection limit validity.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "BLOCKED for independent historical regeneration and promotion; useful for explicitly exploratory comparisons."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 7,
+          "reason": "22 manifest hashes and366 paired transitions are consistent; not an independent fresh replay.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "BLOCKED for independent historical regeneration and promotion; useful for explicitly exploratory comparisons."
+        },
+        "documentation": {
+          "score": 8,
+          "reason": "Negative results, cost sensitivity and provenance gaps are recorded candidly.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "BLOCKED for independent historical regeneration and promotion; useful for explicitly exploratory comparisons."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 5,
+          "reason": "Research receipts exist, with incomplete raw-input portability.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "BLOCKED for independent historical regeneration and promotion; useful for explicitly exploratory comparisons."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/trading/promoted_portfolio.py",
+            "gym-core/src/gym/services/trading/portfolio_engine.py",
+            "evidence/studies/portfolio-execution/REPORT.md",
+            "evidence/studies/portfolio-execution/replay_manifest.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM11",
+      "module": "Champion scheduled journal and scorer",
+      "source_scope": [
+        "gym-core/src/gym/services/forward/champion_forward_journal.py",
+        "gym-core/src/gym/services/forward/champion_v2_journal.py",
+        "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+        "gym-core/src/gym/services/forward/io_utils.py"
+      ],
+      "readiness_stage": "Scheduled path in source; committed operational receipts",
+      "gate": "FAIL",
+      "gate_scope": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value.",
+      "dimensions": {
+        "correctness": {
+          "score": 4,
+          "reason": "Q06–Q09 affect fees, marks, identity and bar completeness.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "architecture": {
+          "score": 4,
+          "reason": "Parallel float scorer/config identity bypass stronger canonical contracts.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 3,
+          "reason": "Zero default fees and mutable fallback marks undermine net NAV/governor evidence.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "scientific_integrity": {
+          "score": 3,
+          "reason": "An immutable-looking cohort can change behavior; existing records are mixed and unfilled.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": 5,
+          "reason": "Locking/fresh quote checks exist, but evidence reproducibility fails historical revision.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": 4,
+          "reason": "Consolidate registration, mark and fee semantics with canonical pipeline.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "test_quality": {
+          "score": 5,
+          "reason": "Future-append tests miss historical-revision and full-config mutation counterexamples.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "documentation": {
+          "score": 5,
+          "reason": "Some mixed-cohort warnings correct; clean labels can still be false.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 4,
+          "reason": "Five-day committed receipts do not demonstrate an independent filled forward trial.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        },
+        "production_readiness": {
+          "score": 2,
+          "reason": "Unfit to authorize scientific advancement in current evidence path.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/champion_forward_journal.py",
+            "gym-core/src/gym/services/forward/champion_v2_journal.py",
+            "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+            "gym-core/src/gym/services/forward/io_utils.py"
+          ],
+          "uncertainty": "FAIL for trustworthy net prospective qualification; not a claim of live orders, funded losses or absence of all operational value."
+        }
+      }
+    },
+    {
+      "id": "QM12",
+      "module": "NumPy GRU implementation and ML research",
+      "source_scope": [
+        "gym-core/src/gym/services/forward/gru_engine.py",
+        "evidence/studies/ignition-and-ml/gru-prototypes.md",
+        "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+        "quant_evidence_probe_results.json"
+      ],
+      "readiness_stage": "Locally independently validated derivatives; experimental research",
+      "gate": "BLOCKED",
+      "gate_scope": "BLOCKED for alpha promotion; implementation math can be retained as research infrastructure.",
+      "dimensions": {
+        "correctness": {
+          "score": 8,
+          "reason": "58-parameter gradients per task match finite differences to<4.1e-10; artifact/normalizer validation exists.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "BLOCKED for alpha promotion; implementation math can be retained as research infrastructure."
+        },
+        "architecture": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 5,
+          "reason": "Predictive metrics do not establish incremental net portfolio benefit; paired uplift intervals include zero.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "BLOCKED for alpha promotion; implementation math can be retained as research infrastructure."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 8,
+          "reason": "Independent numerical derivative checks complement loading/prediction tests.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "BLOCKED for alpha promotion; implementation math can be retained as research infrastructure."
+        },
+        "documentation": {
+          "score": 8,
+          "reason": "Weak execution AUC and negative portfolio translation reported candidly.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "BLOCKED for alpha promotion; implementation math can be retained as research infrastructure."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 4,
+          "reason": "Experimental models and mixed forward cohorts; no independent mature result.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "BLOCKED for alpha promotion; implementation math can be retained as research infrastructure."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/forward/gru_engine.py",
+            "evidence/studies/ignition-and-ml/gru-prototypes.md",
+            "evidence/studies/ignition-and-ml/v2-champion-verification.md",
+            "quant_evidence_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM13",
+      "module": "Advisory TreasuryService",
+      "source_scope": [
+        "gym-core/src/gym/services/treasury/treasury_service.py",
+        "quant_probe_results.json",
+        "quant_treasury_identity_probe_results.json"
+      ],
+      "readiness_stage": "Implemented helper; counterexamples reproduced",
+      "gate": "FAIL",
+      "gate_scope": "FAIL before operational treasury integration; no current transfers or capital authority demonstrated.",
+      "dimensions": {
+        "correctness": {
+          "score": 4,
+          "reason": "Q03 aggregate transfer budget and Q10 unknown valuation cases fail.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "FAIL before operational treasury integration; no current transfers or capital authority demonstrated."
+        },
+        "architecture": {
+          "score": 4,
+          "reason": "Separate balance/mark math instead of consuming canonical valuation and leases.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "FAIL before operational treasury integration; no current transfers or capital authority demonstrated."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 3,
+          "reason": "Infeasible transfer plans and false-zero issuer utilization.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "FAIL before operational treasury integration; no current transfers or capital authority demonstrated."
+        },
+        "scientific_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": 5,
+          "reason": "Small helper can be consolidated.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "FAIL before operational treasury integration; no current transfers or capital authority demonstrated."
+        },
+        "test_quality": {
+          "score": 4,
+          "reason": "Existing positives miss multiple deficits, missing marks and nonpositiveNAV.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "FAIL before operational treasury integration; no current transfers or capital authority demonstrated."
+        },
+        "documentation": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 3,
+          "reason": "Test/export reach only found.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "FAIL before operational treasury integration; no current transfers or capital authority demonstrated."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/services/treasury/treasury_service.py",
+            "quant_probe_results.json",
+            "quant_treasury_identity_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM14",
+      "module": "Cross-specialist MetaAllocator",
+      "source_scope": [
+        "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+        "gym-core/src/gym/domain/meta_combiner.py",
+        "quant_probe_results.json"
+      ],
+      "readiness_stage": "Implemented helper and local counterexample",
+      "gate": "FAIL",
+      "gate_scope": "FAIL for exact output contract until Q04 fixed; not a failure of normalized certified target planning.",
+      "dimensions": {
+        "correctness": {
+          "score": 5,
+          "reason": "Q04 exact budget violation is small but reproducible.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for exact output contract until Q04 fixed; not a failure of normalized certified target planning."
+        },
+        "architecture": {
+          "score": 5,
+          "reason": "Canonical exact allocator already provides a better ownership point.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for exact output contract until Q04 fixed; not a failure of normalized certified target planning."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": 5,
+          "reason": "Cash can be slightly negative after independent rounding.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for exact output contract until Q04 fixed; not a failure of normalized certified target planning."
+        },
+        "scientific_integrity": {
+          "score": 4,
+          "reason": "Named heuristic allocation variants and fixed shrinkage lack nested OOS evidence.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for exact output contract until Q04 fixed; not a failure of normalized certified target planning."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 4,
+          "reason": "Two/three-engine checks miss six-way rounding.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for exact output contract until Q04 fixed; not a failure of normalized certified target planning."
+        },
+        "documentation": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 3,
+          "reason": "No current orchestration caller found.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "FAIL for exact output contract until Q04 fixed; not a failure of normalized certified target planning."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+            "gym-core/src/gym/domain/meta_combiner.py",
+            "quant_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM15",
+      "module": "Maker and relative-value specialist proposals",
+      "source_scope": [
+        "gym-core/src/gym/domain/strategies/maker_quoting.py",
+        "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+        "gym-core/src/gym/domain/quoting_policy.py",
+        "gym-core/src/gym/domain/quote_hazard.py"
+      ],
+      "readiness_stage": "Implemented in source; maker has committed-workflow caller",
+      "gate": "BLOCKED",
+      "gate_scope": "Full maker/arb planner internals not semantically read in this subreview; correctness, security and production claims UNVERIFIED. Fixed heuristics are not evidence of live failure.",
+      "dimensions": {
+        "correctness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "architecture": {
+          "score": 6,
+          "reason": "Proposals are separated from capital/route planners; downstream lease/age/scale checks matter.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "Full maker/arb planner internals not semantically read in this subreview; correctness, security and production claims UNVERIFIED. Fixed heuristics are not evidence of live failure."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 4,
+          "reason": "Model labels/constant volatility/provided failure probabilities are not calibrated market-making edge.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "Full maker/arb planner internals not semantically read in this subreview; correctness, security and production claims UNVERIFIED. Fixed heuristics are not evidence of live failure."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "documentation": {
+          "score": 5,
+          "reason": "GLFT optimal label overstates a heuristic; outcome-model Brier is in-sample descriptive.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "Full maker/arb planner internals not semantically read in this subreview; correctness, security and production claims UNVERIFIED. Fixed heuristics are not evidence of live failure."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 4,
+          "reason": "Maker integration exists but independent queue/markout/fill-quality evidence remains limited.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "Full maker/arb planner internals not semantically read in this subreview; correctness, security and production claims UNVERIFIED. Fixed heuristics are not evidence of live failure."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/maker_quoting.py",
+            "gym-core/src/gym/domain/strategies/relative_value_arb.py",
+            "gym-core/src/gym/domain/quoting_policy.py",
+            "gym-core/src/gym/domain/quote_hazard.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM16",
+      "module": "Majors, rare-alts and defensive-macro specialists",
+      "source_scope": [
+        "gym-core/src/gym/domain/strategies/majors_swing.py",
+        "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+        "gym-core/src/gym/domain/strategies/defensive_macro.py",
+        "gym-core/src/gym/domain/strategies/forward_signals.py"
+      ],
+      "readiness_stage": "Implemented experimental proposal controllers",
+      "gate": "BLOCKED",
+      "gate_scope": "Source read; no end-to-end specialist economic calibration was independently reproduced. Forecast priors and risk scenarios must remain labeled assumptions.",
+      "dimensions": {
+        "correctness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "architecture": {
+          "score": 6,
+          "reason": "Typed forecast/target/thesis proposals and explicit margin opt-in separate intent from execution.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "Source read; no end-to-end specialist economic calibration was independently reproduced. Forecast priors and risk scenarios must remain labeled assumptions."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 4,
+          "reason": "IC=.08, supplied calibrators, heuristic domain haircuts, factor projections and stress percentiles require empirical binding.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "Source read; no end-to-end specialist economic calibration was independently reproduced. Forecast priors and risk scenarios must remain labeled assumptions."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "documentation": {
+          "score": 6,
+          "reason": "Offline margin authority=false is explicit; optimal/conformal/quantile terminology needs precision.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "Source read; no end-to-end specialist economic calibration was independently reproduced. Forecast priors and risk scenarios must remain labeled assumptions."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 3,
+          "reason": "Source prototypes and prior negative studies are not qualified predictive models.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "Source read; no end-to-end specialist economic calibration was independently reproduced. Forecast priors and risk scenarios must remain labeled assumptions."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/strategies/majors_swing.py",
+            "gym-core/src/gym/domain/strategies/rare_conviction_alts.py",
+            "gym-core/src/gym/domain/strategies/defensive_macro.py",
+            "gym-core/src/gym/domain/strategies/forward_signals.py"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM17",
+      "module": "Deferred multi-period challenger",
+      "source_scope": [
+        "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+        "quant_multiperiod_probe_results.json"
+      ],
+      "readiness_stage": "Experimental; cost-blind counterexample verified",
+      "gate": "FAIL",
+      "gate_scope": "FAIL as a claimed optimizer; safe to retain as an explicitly named evaluated heuristic or retire.",
+      "dimensions": {
+        "correctness": {
+          "score": 3,
+          "reason": "Q11 trajectory ignores net costs when selecting allocations.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "FAIL as a claimed optimizer; safe to retain as an explicitly named evaluated heuristic or retire."
+        },
+        "architecture": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 3,
+          "reason": "Heuristic glide is described as solving a multi-period objective without doing so.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "FAIL as a claimed optimizer; safe to retain as an explicitly named evaluated heuristic or retire."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": 2,
+          "reason": "Existing test checks output shape only.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "FAIL as a claimed optimizer; safe to retain as an explicitly named evaluated heuristic or retire."
+        },
+        "documentation": {
+          "score": 4,
+          "reason": "Deferred status correct; solve claim inaccurate.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "FAIL as a claimed optimizer; safe to retain as an explicitly named evaluated heuristic or retire."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 2,
+          "reason": "Explicitly deferred and no orchestration caller found.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "FAIL as a claimed optimizer; safe to retain as an explicitly named evaluated heuristic or retire."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+            "quant_multiperiod_probe_results.json"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    },
+    {
+      "id": "QM18",
+      "module": "Versioned strategy catalog and historical lineages",
+      "source_scope": [
+        "gym-core/src/gym/domain/registry.py",
+        "gym-core/src/gym/domain/promoted_strategies.py",
+        "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+        "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+      ],
+      "readiness_stage": "Versioned paper catalog plus exploratory historical evidence",
+      "gate": "BLOCKED",
+      "gate_scope": "BLOCKED for alpha advancement. Per-strategy reported metrics are transcribed, not independently recomputed from missing original data.",
+      "dimensions": {
+        "correctness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "architecture": {
+          "score": 7,
+          "reason": "Validated params, deterministic config hashes and paper-only strategy declarations.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "BLOCKED for alpha advancement. Per-strategy reported metrics are transcribed, not independently recomputed from missing original data."
+        },
+        "code_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "financial_integrity": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scientific_integrity": {
+          "score": 4,
+          "reason": "No18-strategy DSR exceeds.95; some zero-signal methods lack applicable data; positive history remains exploratory.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "BLOCKED for alpha advancement. Per-strategy reported metrics are transcribed, not independently recomputed from missing original data."
+        },
+        "security": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "reliability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "performance": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "scalability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "test_quality": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "documentation": {
+          "score": 8,
+          "reason": "Failures/retirements and conditional reservations are preserved.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "BLOCKED for alpha advancement. Per-strategy reported metrics are transcribed, not independently recomputed from missing original data."
+        },
+        "usability": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        },
+        "operational_maturity": {
+          "score": 4,
+          "reason": "Reference catalog exists but is not a scientific qualification record.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "BLOCKED for alpha advancement. Per-strategy reported metrics are transcribed, not independently recomputed from missing original data."
+        },
+        "production_readiness": {
+          "score": "UNVERIFIED",
+          "reason": "This quantitative review did not independently establish this dimension for the whole module.",
+          "evidence": [
+            "gym-core/src/gym/domain/registry.py",
+            "gym-core/src/gym/domain/promoted_strategies.py",
+            "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+            "evidence/studies/v3-adaptive-engine/strategy-promotion-and-revivals.md"
+          ],
+          "uncertainty": "See coverage manifest and parent reviews; no inference from test count or mathematical correctness."
+        }
+      }
+    }
+  ]
+}

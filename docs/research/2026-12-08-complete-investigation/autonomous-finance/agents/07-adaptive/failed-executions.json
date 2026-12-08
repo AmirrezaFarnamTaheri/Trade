@@ -1,0 +1,12 @@
+[
+  {
+    "phase": "v1 verify",
+    "at_utc": "2026-12-08T17:21:25.029071+00:00",
+    "status": "failed",
+    "error": "OverflowError: Python integer 1000 out of bounds for int8",
+    "location": "gate scalar probe, cash - (desired - x) * price",
+    "training_or_validation_observed": false,
+    "final_results_observed": false,
+    "resolution": "Explicit cash/price float coercion in separately frozen v2; original retained."
+  }
+]

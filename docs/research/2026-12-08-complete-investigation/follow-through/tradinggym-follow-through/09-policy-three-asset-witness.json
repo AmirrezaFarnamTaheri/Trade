@@ -1,0 +1,6 @@
+{
+  "script_sha256": "bdafbe46e46d5b35ed0ed228a46b12ebee794f077e5eb2f9f2423b85627bd60c",
+  "found": null,
+  "searched": 5000,
+  "note": "Known exact sample covariance is(4*.003**2/3)*B*B^T. No production solver iteration is reproduced in this oracle."
+}

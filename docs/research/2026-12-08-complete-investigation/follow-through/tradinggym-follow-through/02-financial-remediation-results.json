@@ -1,0 +1,74 @@
+{
+  "status": "SCOPED_IMPLEMENTATION_AND_TARGETED_VERIFICATION_COMPLETE",
+  "date": "2026-12-08",
+  "agent": "financial_remediation",
+  "worktree": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+  "findings": {
+    "Q03": "RESOLVED_ADVISORY_BUDGET_CONSERVATION",
+    "Q04": "RESOLVED_EXACT_ALLOCATION",
+    "Q10": "RESOLVED_UNAVAILABLE_VALUATION",
+    "Q11": "COST_AWARE_BOUNDED_HEURISTIC_STILL_DEFERRED",
+    "Q12": "RESOLVED_DIMENSIONAL_CONVERSION",
+    "Q13": "RESOLVED_FINITE_EXIT_RESIDUALS_ENTRY_RENEWAL_REMAIN_ASSUMPTIONS",
+    "Q14": "RESOLVED_CONVERGE_OR_REFUSE_MAX_64_ASSETS"
+  },
+  "funded_authority": false,
+  "optimality_certified": false,
+  "market_validation_performed": false,
+  "source_sha256": {
+    "gym-core/src/gym/services/treasury/treasury_service.py": "be4b2ef97d22f0ceb1d32935632b5be6df8383638da57569f9449d71e51eb294",
+    "gym-core/src/gym/domain/meta_combiner.py": "1d4a2a991f3b477cf65b61b1115569d456ab10724d32c78d337681aa267ff134",
+    "gym-core/src/gym/domain/portfolio/meta_allocator.py": "f0d3a89fbf0bbd6af7c093e22b56983a0f673a83a1ba01f6736e87c21df467f4",
+    "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py": "ef1f0c5ca78d4b7b709a5d94c1b6c6252c0aa409ebd04831266a066966d3931d",
+    "gym-core/src/gym/domain/venue_contracts.py": "2e1fbaa2a9fa242e4c3945e46446c51ed86df95ec26a6c4be64b7593c7bb4db7",
+    "gym-core/src/gym/domain/tmn_carry.py": "e5e4ae556a392a1bb6ff942d289b830d3644ecd3043213ed3bef5aecaaec8403",
+    "gym-core/src/gym/domain/strategies/defensive_macro.py": "19df8d2c2c161478747d33cddf47a34a8295c20010d2bd3b91624c7578002e5a",
+    "gym-core/src/gym/domain/async_covariance.py": "47a26033dd1cd1738b2a59d387b450f8e1249edb07cb4a385255b669948439a8",
+    "gym-core/tests/test_followthrough_financial.py": "a82a67a19a034c282c93a4ccb227c8a99ffce6522bd8ce311e0137cdba2466e6",
+    "gym-core/tests/test_financial_engine.py": "2a9ed1e29c7db512bdeeb87ac3d4d76cc32b73dfd033bc165198a609809e7ca1",
+    "gym-core/tests/test_domain_regression_boundaries.py": "f8cf2f949ac067e1fd03d2c70eaeed4618d47dfa53923146b07fe2b2645b169f",
+    "gym-core/tests/test_specialists_and_treasury.py": "126849af8631ec5ea4d34550825bc8826f6e4c10d462e23cbaaef5047dc2d0f3"
+  },
+  "verification": {
+    "pytest": {
+      "passed": 134,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 1.44,
+      "log": "02-financial-pytest-04.log",
+      "files": [
+        "tests/test_followthrough_financial.py",
+        "tests/test_financial_engine.py",
+        "tests/test_domain_regression_boundaries.py",
+        "tests/test_specialists_and_treasury.py",
+        "tests/test_ensemble_and_meta_gateway.py",
+        "tests/test_quant_modeling.py",
+        "tests/test_v51_contracts.py"
+      ]
+    },
+    "ruff": {
+      "status": "PASS",
+      "log": "02-financial-ruff.log"
+    },
+    "diff_check": "PASS"
+  },
+  "receipts": {
+    "before": "02-financial-before.json",
+    "after": "02-financial-after.json",
+    "harness": "02-financial-probes.py",
+    "work_log": "02-financial-remediation.md"
+  },
+  "remaining": [
+    "Root cross-workstream integration and review",
+    "Authentic marks and venue evidence remain prerequisites for later qualification",
+    "Carry entry and renewal modeling assumptions remain unqualified",
+    "Multi-period research remains deferred without optimality or economic validation"
+  ],
+  "compatibility": [
+    "Legacy bare-price treasury calls report unavailable issuer utilization until canonical dated valuation is supplied",
+    "Carry result schema v2 has optional final equity and explicit residual inventory/debt",
+    "Corrected NAV conversion changes off-peg reference prices",
+    "Covariance dimensions above64 explicitly refuse",
+    "Multi-period output explicitly reports candidate comparison and no optimality"
+  ]
+}

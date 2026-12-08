@@ -1,0 +1,22 @@
+scenario,gross_edge_hypothesis,per_side_cost_multiplier,liquidity_multiplier,labor_multiplier,surplus_per_total_equity,min_equity_usd,volume_cap_equity_usd,exit_cap_equity_usd,max_equity_usd,binding_capacity,arithmetic_feasible,reason
+E3,0,1.0,1.0,1.0,-0.01168,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.01,1.0,1.0,1.0,-0.0036799999999999997,,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E3,0.02,1.0,1.0,1.0,0.00432,51388888.88888889,104999999.99999999,15625000.0,15625000.0,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E3,0.05,1.0,1.0,1.0,0.02832000000000001,7838983.050847455,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.1,1.0,1.0,1.0,0.06832,3249414.519906323,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.2,1.0,1.0,1.0,0.14832,1496763.7540453074,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E3,0.3,1.0,1.0,1.0,0.22832,972319.5515066574,104999999.99999999,15625000.0,15625000.0,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E4,0,1.0,1.0,1.0,-0.083,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.01,1.0,1.0,1.0,-0.076,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.02,1.0,1.0,1.0,-0.069,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.05,1.0,1.0,1.0,-0.047999999999999994,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.1,1.0,1.0,1.0,-0.012999999999999998,,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E4,0.2,1.0,1.0,1.0,0.057,24210526.315789472,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,False,fixed_cost_minimum_exceeds_assumed_capacity
+E4,0.3,1.0,1.0,1.0,0.12699999999999997,10866141.732283467,20857142.85714286,14285714.285714287,14285714.285714287,stressed_exit,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0,1.0,1.0,1.0,-0.056,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.01,1.0,1.0,1.0,-0.05,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.02,1.0,1.0,1.0,-0.044,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.05,1.0,1.0,1.0,-0.026,,105000000.0,133333333.33333333,105000000.0,annual_notional,False,nonpositive_variable_surplus; no finite capital repairs this hypothesis
+E5,0.1,1.0,1.0,1.0,0.004000000000000002,899999999.9999996,105000000.0,133333333.33333333,105000000.0,annual_notional,False,fixed_cost_minimum_exceeds_assumed_capacity
+E5,0.2,1.0,1.0,1.0,0.064,56250000.0,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"
+E5,0.3,1.0,1.0,1.0,0.12399999999999997,29032258.064516135,105000000.0,133333333.33333333,105000000.0,annual_notional,True,"arithmetic_interval_only; edge, fills, authorization and solvency unproven"

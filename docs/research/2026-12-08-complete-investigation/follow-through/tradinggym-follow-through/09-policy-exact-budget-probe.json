@@ -1,0 +1,18 @@
+{
+  "source": "unchanged PortfolioPolicy.weights public entrypoint",
+  "buffer": "0.00000000000100000000000000000000000000000000000000000000000001",
+  "buffer_length": 64,
+  "exact_budget": "0.99999999999899999999999999999999999999999999999999999999999999",
+  "report": {
+    "status": "READY",
+    "weights": {
+      "A": "0.333333333333",
+      "B": "0.333333333333",
+      "C": "0.333333333333"
+    },
+    "risk_contribution_error": null
+  },
+  "exact_weight_sum": "0.999999999999",
+  "exact_residual": "-1E-62",
+  "budget_conserved": false
+}

@@ -1,0 +1,624 @@
+{
+  "date": "2026-12-08",
+  "general_count": 13,
+  "rl_count": 16,
+  "question_count": 27,
+  "requirements": [
+    {
+      "id": "GEN-A",
+      "requirement": "Executive synthesis",
+      "artifacts": [
+        "TradingGYM-Research-Blueprint.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-B",
+      "requirement": "External knowledge and annotated literature",
+      "artifacts": [
+        "TradingGYM-Research-Blueprint.md",
+        "11-sources.json",
+        "03-quant-findings.md",
+        "06-ml-research.md",
+        "10-root-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-C",
+      "requirement": "External project benchmarking matrix",
+      "artifacts": [
+        "04-engineering-framework-matrix.csv",
+        "04-engineering-framework-matrix.json",
+        "02-rl-frameworks.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-D",
+      "requirement": "Independent capability and knowledge gap map",
+      "artifacts": [
+        "TradingGYM-Research-Blueprint.md",
+        "04-engineering-research.md",
+        "06-ml-research.md",
+        "07-safety-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-E",
+      "requirement": "Innovation and opportunity register",
+      "artifacts": [
+        "11-opportunities.json",
+        "11-opportunities.csv",
+        "08-strategy-recommendations.json"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-F",
+      "requirement": "Technical and financial proposals with full assessments",
+      "artifacts": [
+        "03-quant-recommendations.json",
+        "04-engineering-recommendations.json",
+        "05-microstructure-recommendations.json",
+        "06-ml-recommendations.json",
+        "07-safety-recommendations.json",
+        "08-strategy-recommendations.json"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-G",
+      "requirement": "Current/proposed architecture and migration",
+      "artifacts": [
+        "TradingGYM-Research-Blueprint.md",
+        "04-engineering-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-H",
+      "requirement": "Prioritized falsifiable research backlog",
+      "artifacts": [
+        "16-experiment-backlog.json",
+        "16-experiment-backlog.csv",
+        "16-experiment-backlog.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-I",
+      "requirement": "Build/adopt/integrate/exclude assessment",
+      "artifacts": [
+        "TradingGYM-Research-Blueprint.md",
+        "04-engineering-framework-matrix.csv",
+        "08-strategy-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-J",
+      "requirement": "Prioritized advancement roadmap",
+      "artifacts": [
+        "TradingGYM-Research-Blueprint.md",
+        "16-experiment-backlog.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-K",
+      "requirement": "Alternative coherent futures and opportunity costs",
+      "artifacts": [
+        "08-strategy-research.md",
+        "TradingGYM-Research-Blueprint.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-L",
+      "requirement": "Rejected ideas and failure lessons",
+      "artifacts": [
+        "TradingGYM-Research-Blueprint.md",
+        "02-rl-algorithms.md",
+        "06-ml-research.md",
+        "08-strategy-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "GEN-M",
+      "requirement": "Reproducibility and evidence package",
+      "artifacts": [
+        "README.md",
+        "PACKAGE-MANIFEST.json",
+        "10-root-reproduction-results.json",
+        "10-root-microstructure-reproduction.json",
+        "10-root-ml-accounting-results.json"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-1",
+      "requirement": "RL literature review",
+      "artifacts": [
+        "02-rl-research.md",
+        "02-rl-sources.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-2",
+      "requirement": "Algorithm and framework comparison",
+      "artifacts": [
+        "02-rl-algorithms.md",
+        "02-rl-frameworks.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-3",
+      "requirement": "Current-project RL capability gap",
+      "artifacts": [
+        "02-rl-research.md",
+        "02-rl-code-evidence.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-4",
+      "requirement": "Financial and nonfinancial subsystem opportunities",
+      "artifacts": [
+        "02-rl-research.md",
+        "02-rl-proposals.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-5",
+      "requirement": "Environment architectures",
+      "artifacts": [
+        "02-rl-environments.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-6",
+      "requirement": "State/action/transition/reward specifications",
+      "artifacts": [
+        "02-rl-environments.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-7",
+      "requirement": "Hybrid RL and classical modeling proposals",
+      "artifacts": [
+        "02-rl-research.md",
+        "02-rl-proposals.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-8",
+      "requirement": "Safe integration architecture",
+      "artifacts": [
+        "02-rl-environments.md",
+        "07-safety-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-9",
+      "requirement": "Independent experimental benchmarks",
+      "artifacts": [
+        "02-rl-experiments.py",
+        "02-rl-experiment-results.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-10",
+      "requirement": "Prioritized RL backlog",
+      "artifacts": [
+        "02-rl-experiment-register.json",
+        "16-experiment-backlog.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-11",
+      "requirement": "Data and compute requirements",
+      "artifacts": [
+        "02-rl-research.md",
+        "02-rl-proposals.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-12",
+      "requirement": "RL failure and risk register",
+      "artifacts": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-13",
+      "requirement": "RL build/adopt/integrate assessment",
+      "artifacts": [
+        "02-rl-frameworks.md",
+        "02-rl-proposals.json"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-14",
+      "requirement": "Phased RL roadmap",
+      "artifacts": [
+        "02-rl-research.md",
+        "09-rl-independent-research.md",
+        "TradingGYM-Research-Blueprint.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-15",
+      "requirement": "Rejected/unjustified RL uses",
+      "artifacts": [
+        "02-rl-algorithms.md",
+        "02-rl-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "RL-16",
+      "requirement": "Hybrid hypotheses and falsification",
+      "artifacts": [
+        "02-rl-research.md",
+        "02-rl-experiment-register.json",
+        "09-rl-independent-research.md"
+      ],
+      "missing_files": [],
+      "status": "SUBSTANTIVELY_REVIEWED",
+      "limitation": "Root reviewed the completed specialist and integrated content against this deliverable. This is a scope mapping, not exhaustive literature, independent market validation or production qualification."
+    },
+    {
+      "id": "Q-01",
+      "requirement": "What are the most valuable ideas discovered outside the project?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-02",
+      "requirement": "What important knowledge has the project failed to incorporate?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-03",
+      "requirement": "What established techniques should be adopted?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-04",
+      "requirement": "What existing techniques should be replaced, redesigned, or refined?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-05",
+      "requirement": "What financial and mathematical models could substantially improve the project?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-06",
+      "requirement": "Where could ML and DL provide genuine advantages?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-07",
+      "requirement": "Where would simpler methods outperform or be preferable to AI?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-08",
+      "requirement": "What novel research hypotheses emerged from the investigation?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-09",
+      "requirement": "What opportunities exist at the intersection of different disciplines?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-10",
+      "requirement": "What existing foundations have unrealized potential?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-11",
+      "requirement": "What additional data would provide the highest marginal value?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-12",
+      "requirement": "What approaches could improve research credibility and economic realism?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-13",
+      "requirement": "What could make the project substantially more reliable and maintainable?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-14",
+      "requirement": "What capabilities are unnecessary or counterproductive?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-15",
+      "requirement": "What should the project deliberately avoid?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-16",
+      "requirement": "What could differentiate it from established alternatives?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-17",
+      "requirement": "What fundamental assumptions should be reconsidered?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-18",
+      "requirement": "What would experts from other disciplines do differently?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-19",
+      "requirement": "What could be achieved by redesigning the project from first principles?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-20",
+      "requirement": "What is the greatest realistically achievable potential of this project?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-21",
+      "requirement": "What is the most ambitious scientifically defensible direction?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-22",
+      "requirement": "What is the best practical direction under realistic resource constraints?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-23",
+      "requirement": "What are the most important experiments to conduct next?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-24",
+      "requirement": "Which opportunities could fundamentally transform the project?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-25",
+      "requirement": "What should be the long-term scientific, technical, financial and product vision?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-26",
+      "requirement": "What important questions remain unanswered?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    },
+    {
+      "id": "Q-27",
+      "requirement": "What did this investigation itself potentially overlook?",
+      "artifacts": [
+        "14-final-questions.md"
+      ],
+      "missing_files": [],
+      "status": "ANSWER_REVIEWED",
+      "limitation": "Completed strategy and independent RL findings integrated; evidence limitations remain explicit."
+    }
+  ]
+}

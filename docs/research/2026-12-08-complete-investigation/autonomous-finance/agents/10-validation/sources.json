@@ -1,0 +1,100 @@
+[
+  {
+    "id": "VAL-S01",
+    "authors": "Federal Reserve / OCC / FDIC",
+    "title": "SR 26-2: Revised Guidance on Model Risk Management",
+    "version_date": "2026-04-17",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm",
+    "additional_url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+    "retrieved_as_of": "2026-12-08",
+    "source_type": "primary official",
+    "claim_supported": "Effective challenge, conceptual soundness, outcomes analysis and monitoring; supersedes SR 11-7.",
+    "limits": "Banking guidance, primarily organizations over $30bn; not prescriptive or enforceable standards; generative and agentic AI excluded by footnote 3. Use as institutional analogy, no assumed owner applicability.",
+    "web_refs": [
+      "turn464662699view0",
+      "turn922646737view3"
+    ],
+    "full_copyrighted_text_reproduced": false
+  },
+  {
+    "id": "VAL-S02",
+    "authors": "Henderson et al.",
+    "title": "Deep Reinforcement Learning that Matters",
+    "version_date": "2017 / AAAI 2018; arXiv v3 2019-01-30",
+    "url": "https://arxiv.org/abs/1709.06560",
+    "additional_url": "https://arxiv.org/pdf/1709.06560",
+    "retrieved_as_of": "2026-12-08",
+    "source_type": "primary academic",
+    "claim_supported": "RL stochastic variability, reproducibility and reporting requirements.",
+    "limits": "Benchmark RL methodology; no financial performance or project validation.",
+    "web_refs": [
+      "turn922646737view2"
+    ],
+    "full_copyrighted_text_reproduced": false
+  },
+  {
+    "id": "VAL-S03",
+    "authors": "Agarwal et al.",
+    "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+    "version_date": "NeurIPS 2021",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html",
+    "additional_url": "https://arxiv.org/abs/2108.13264",
+    "retrieved_as_of": "2026-12-08",
+    "source_type": "primary academic",
+    "claim_supported": "Finite training runs imply uncertainty; intervals and robust aggregation can change conclusions.",
+    "limits": "Benchmark task distributions and bootstrap assumptions cannot be imported uncritically into serially dependent financial returns.",
+    "web_refs": [
+      "turn922646737view0"
+    ],
+    "full_copyrighted_text_reproduced": false
+  },
+  {
+    "id": "VAL-S04",
+    "authors": "Bailey, Borwein, Lopez de Prado, Zhu",
+    "title": "The Probability of Backtest Overfitting",
+    "version_date": "Journal of Computational Finance 2016; author manuscript",
+    "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+    "additional_url": "https://doi.org/10.21314/jcf.2016.322",
+    "retrieved_as_of": "2026-12-08",
+    "source_type": "primary academic",
+    "claim_supported": "Strategy selection across a candidate family creates backtest overfitting; full selection process matters.",
+    "limits": "CSCV is not a guarantee of valid chronology, independent real-market confirmation, or economic feasibility.",
+    "web_refs": [
+      "turn464662699search37",
+      "turn464662699search42"
+    ],
+    "full_copyrighted_text_reproduced": false
+  },
+  {
+    "id": "VAL-S05",
+    "authors": "Dwork, Feldman, Hardt, Pitassi, Reingold, Roth",
+    "title": "The reusable holdout: Preserving validity in adaptive data analysis",
+    "version_date": "Science 2015-08-07",
+    "url": "https://research.ibm.com/publications/the-reusable-holdout-preserving-validity-in-adaptive-data-analysis",
+    "additional_url": "https://pubmed.ncbi.nlm.nih.gov/26250683/",
+    "retrieved_as_of": "2026-12-08",
+    "source_type": "primary academic",
+    "claim_supported": "Adaptive analysis can invalidate conventional holdout inference; specialized reusable holdout mechanisms require their own assumptions.",
+    "limits": "Does not mean unrestricted feedback is harmless; no mechanism from the paper is implemented in this review.",
+    "web_refs": [
+      "turn922646737view1"
+    ],
+    "full_copyrighted_text_reproduced": false
+  },
+  {
+    "id": "VAL-S06",
+    "authors": "Howard, Ramdas, McAuliffe, Sekhon",
+    "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+    "version_date": "Annals of Statistics 2021; retrieved arXiv v10 2026-11-23",
+    "url": "https://arxiv.org/abs/1810.08240",
+    "additional_url": "https://doi.org/10.1214/20-AOS1991",
+    "retrieved_as_of": "2026-12-08",
+    "source_type": "primary academic",
+    "claim_supported": "Time-uniform confidence sequences allow coverage across repeated observation times under stated process assumptions.",
+    "limits": "Not a guarantee under arbitrary nonstationarity or invalid observations; optional review experiment uses simpler Bonferroni/alpha spending.",
+    "web_refs": [
+      "turn464662699view1"
+    ],
+    "full_copyrighted_text_reproduced": false
+  }
+]

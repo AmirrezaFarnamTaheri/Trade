@@ -1,0 +1,58 @@
+{
+  "schema": "fallback-reconstruction-review/1",
+  "reviewed_at_utc": "2026-12-08T19:57:46.421561+00:00",
+  "status": "NO_MATERIAL_DESIGN_OR_INSTRUCTION_ISSUE_FOUND",
+  "scope": "Bounded read-only inspection of package-and-verify.py and HOW-TO-APPLY.md, plus direct Git-object comparisons of supplied code patch and mailbox. No project execution, Git worktree edits or remote writes.",
+  "source_hashes": {
+    "package-and-verify.py": "7480b7f771ae3d9b518c8feb79dcd376e1b4ce208f46beef05af226b531ab621",
+    "HOW-TO-APPLY.md": "2ea0b8bfe53db52a2db02058f2c78ffe02f7b62b9de902e3c720c54aa97800b4",
+    "TradingGYM-Code-Changes.patch": "6bef7dab46151a092c0affd355136a33bf09903ea58ddb8830ebf6ac4d90fd6b",
+    "TradingGYM-Code-Commits.mbox": "5781ac0eb1f77983fa9233fa5d6e2e099096814a4538c86e76b41592a54d48a3"
+  },
+  "base_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repair_head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "prior_code_commits": [
+    "4f42313eb19f699fca4246da575013a29a2e5413",
+    "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+  ],
+  "checks": [
+    {
+      "claim": "Patch includes both prior code commits",
+      "result": "SUPPORTED",
+      "evidence": "Supplied patch bytes exactly equal git diff --binary --full-index BASE REPAIR; Git history contains exactly the two named commits."
+    },
+    {
+      "claim": "Mailbox is a valid alternative to preserve prior commit messages/authors",
+      "result": "SUPPORTED",
+      "evidence": "Mailbox contains exactly both named commit envelopes; instructions explicitly say apply patch OR mailbox, not both."
+    },
+    {
+      "claim": "Report ZIP restores all new publication paths",
+      "result": "SUPPORTED_BY_DESIGN_PENDING_ROOT_EXECUTION",
+      "evidence": "Script captures docs/README.md and every file below the publication prefix, verifies every ZIP payload SHA256, then tests complete resulting Git tree equality with committed HEAD. An omitted additional publication change would make the equality assertion fail."
+    },
+    {
+      "claim": "Ignored archives are included when applying the handoff",
+      "result": "SUPPORTED",
+      "evidence": "Instructions and verification script explicitly use git add --force for publication paths. Instructions also stage all code additions/modifications/deletions via git add --all."
+    },
+    {
+      "claim": "Patch plus ZIP reconstruction proves the committed tree rather than only report presence",
+      "result": "SUPPORTED_BY_DESIGN_PENDING_ROOT_EXECUTION",
+      "evidence": "Temporary index starts at audited BASE, applies code patch with git apply --cached, adds force-staged report paths, then compares write-tree to actual HEAD tree. ZIP bytes are independently bound to the exact staged file bytes by per-file digest checks."
+    },
+    {
+      "claim": "Existing unrelated work is protected by application instructions",
+      "result": "SUPPORTED",
+      "evidence": "Instructions require a clean checkout at the exact base and explicitly say to review/integrate an advanced branch without resetting unrelated work."
+    },
+    {
+      "claim": "Report publication does not claim rerun remote CI or new financial qualification",
+      "result": "SUPPORTED",
+      "evidence": "Both files preserve scope of prior accepted tests; no remote CI pass/rerun claim is made. Checkpoint and financial-authority boundaries are explicit."
+    }
+  ],
+  "material_issues": [],
+  "execution_boundary": "At this review the publication worktree HEAD was still the repair head because root was staging the report commit. Reviewer did not execute packaging/reconstruction. Root must run package-and-verify.py after the final clean publication commit and retain its successful fallback-verification.json. The script enforces the clean-tree prerequisite.",
+  "recommendation": "Proceed with report commit, run the prepared reconstruction verifier, and report only the observed remote publication outcome."
+}

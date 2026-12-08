@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-08",
+  "purpose": "Root independently reopened consequential primary sources before synthesis; complements specialist selected-text reading, not additional independent studies.",
+  "records": [
+    {"source_id":"ROOT04","url":"https://proceedings.mlr.press/v51/russo16.html","web_ref":"turn958323980view0","read_depth":"Primary abstract and bibliographic record"},
+    {"source_id":"ROOT02","url":"https://mlanthology.org/uai/2018/callaway2018uai-learning/","web_ref":"turn958323980view1","read_depth":"Venue bibliographic abstract; selected primary PDF pages separately inspected"},
+    {"source_id":"ROOT03","url":"https://www.nist.gov/itl/ai-risk-management-framework","web_ref":"turn958323980view2","read_depth":"Official current framework status and voluntary scope"},
+    {"source_id":"RL007","url":"https://proceedings.mlr.press/v48/jiang16.html","web_ref":"turn217523914view0","read_depth":"Primary abstract and bibliographic record"},
+    {"source_id":"RL002","url":"https://arxiv.org/abs/2006.04779","web_ref":"turn217523914view1","read_depth":"Primary abstract/version record; specialist selected PDF methods separately inspected"},
+    {"source_id":"RL003","url":"https://arxiv.org/abs/2110.06169","web_ref":"turn217523914view2","read_depth":"Primary abstract/version record; specialist selected PDF methods separately inspected"},
+    {"source_id":"RL004","url":"https://arxiv.org/abs/2108.13264","web_ref":"turn217523914view3","read_depth":"Primary abstract/version record; specialist selected PDF evaluation sections separately inspected"}
+  ]
+}

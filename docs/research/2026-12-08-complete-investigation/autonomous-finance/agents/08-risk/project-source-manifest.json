@@ -1,0 +1,210 @@
+{
+  "at_utc": "2026-12-08T17:48:25.628975+00:00",
+  "main_head": {
+    "returncode": 0,
+    "stdout": "3459570ee606ccaf9a794bd7588503891012242f",
+    "stderr": ""
+  },
+  "repair_head": {
+    "returncode": 0,
+    "stdout": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "stderr": ""
+  },
+  "repair_ancestor_of_main": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "main_worktree": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "repair_worktree": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "id": "RISK-P01",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "c907c181e36db14db5b2890731df9c63e7495f652bf029f9cdc7d3acb4fcef92",
+      "claim_supported": "Scoped simulated/shadow per-commodity integer accounting, liability classes and balance invariants.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P02",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/valuation.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "d31978034151b3c19ee465b8d53622563ecc703d72092224e9888c5f90094a19",
+      "claim_supported": "Exact marks, separate assets/liabilities and encumbrances, unresolved/missing propagation; bid/ask marks not finite-depth cash.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P03",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/treasury/treasury_service.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "29d990eaace1fe6c53d885c0968c5e8308dd524a4726ab2c874549870409b6b8",
+      "claim_supported": "Original treasury buffers/status/issuer concentration and proposed transfer suggestions; static source gaps recorded.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P04",
+      "tree": "Trade-follow-through",
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/treasury/treasury_service.py",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "be4b2ef97d22f0ceb1d32935632b5be6df8383638da57569f9449d71e51eb294",
+      "claim_supported": "Unmerged stricter valuation/status validation, budget depletion, blocked transfers and non-reserved suggestions.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P05",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/capital.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "66255466bfc91c65927017a2365cae51581280fc3813091c351071e35247373f",
+      "claim_supported": "Scoped leases, rank-based allocator and drain-only expiry semantics.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P06",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/risk_envelope.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "2d76c5b03013d4b66278efec05cb90f0c247b8e0f5ce5e0a2712c7a5d4248da2",
+      "claim_supported": "Exact independent partial-fill risk envelope with seven named shocks; limited affine/ratio state model.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P07",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/reconciliation.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "60f029db7cf188f47ffadc5701e7d34f8c76f6bcfefffedd4e573e0754fa6c52",
+      "claim_supported": "Signed simulated reconciliation resolutions scoped to observation and source transaction.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P08",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/persistence/reconciliation_resolutions.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "b0c9737c2089c7df37219eb859a73d0e2a6068145fb0115b9037370345142e33",
+      "claim_supported": "Source-evidence joins, signed resolution clocks and reservation/suspense handling in simulated persistence.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P09",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/venue_contracts.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "ebede61ecdfbc56caabf3c3078d47f43ba375c7d316da45d68fc53a3de26553b",
+      "claim_supported": "Original NavReference multiplies basis defined as USD per USDT.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P10",
+      "tree": "Trade-follow-through",
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/venue_contracts.py",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "2e1fbaa2a9fa242e4c3945e46446c51ed86df95ec26a6c4be64b7593c7bb4db7",
+      "claim_supported": "Unmerged NavReference divides USD value by USD-per-USDT basis and adds input checks.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P11",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/execution_admission.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "01bade1b883d16878cab8333fcb54061f962619d3649daedb7d976fe090775ac",
+      "claim_supported": "Pure admission advice deliberately cannot confer funded authority.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P12",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/authority.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "a57359e642361e22a7854f0eecfee4f7407f6ff8d11f7f8b7c6ad7b790f89489",
+      "claim_supported": "Pure role permission floor is not authenticated capability.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P13",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/margin.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "98bd604b2e5e89b23a084ca8a218927f4403b3001eb21c21269f8679f04b9a52",
+      "claim_supported": "Compile-time margin authority false; debt ledger/watchdog model, not certified execution.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P14",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/contracts/v1/stop-wire-v1.md",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "98fff167d3f54231a57c210d5ffff5a10af35a704ff592d2285a1987bfb63042",
+      "claim_supported": "STOP mode wire semantics; ACK not cancel/exit; HALT also stops automatic exits.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P15",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/docs/service-security-status.md",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "bf8ef218387b03b77caea71c3ff9a79e2c5f9a623dcf68bb617e7a9cde0db505",
+      "claim_supported": "Source DISARMED/uncertified status and dated host history; current installed state unobserved.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P16",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/strategies/defensive_macro.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "65431f386f173a9af3e3fc6d7c25bf73c4c9ba1746cfb174697ecc8ba0a680df",
+      "claim_supported": "Original offline carry stress survival output.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P17",
+      "tree": "Trade-follow-through",
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/strategies/defensive_macro.py",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "19df8d2c2c161478747d33cddf47a34a8295c20010d2bd3b91624c7578002e5a",
+      "claim_supported": "Unmerged distinction between marked survival and complete executable exit/debt clearance.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P18",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/forecasts/proposals.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b",
+      "claim_supported": "Narrower typed ThesisForecast/TargetExposure/provenance proposal models.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P19",
+      "tree": "Trade",
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/lot_projection.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "8003e89ca8747f71881ff2f8a971b70d4346debceecf8e8f8418209cd51dc2b3",
+      "claim_supported": "Narrower immutable thesis-attributed lot and transfer accounting.",
+      "inspection": "read-only static source; no project imports or test-suite execution"
+    },
+    {
+      "id": "RISK-P20",
+      "tree": "prior accepted evidence",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+      "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+      "claim_supported": "Previously accepted local test counts and explicitly unresolved operational qualification; not independently rerun."
+    }
+  ],
+  "installed_host_state": "UNOBSERVED",
+  "financial_authority": "ABSENT from investigation; no policy/permission changes"
+}

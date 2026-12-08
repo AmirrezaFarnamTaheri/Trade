@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "exact_ids": 1425,
+  "duplicate_ids": 0,
+  "missing_ids": 0,
+  "untriaged_ids": 0,
+  "json_csv_row_parity": true,
+  "all_evidence_files_present": true,
+  "observed_contract_kills": 1252,
+  "controlled_harmful_timeouts": 4,
+  "equivalence_proofs": 37,
+  "superseded_by_repair": 1,
+  "characterized_observable_or_conditional_differences": 131,
+  "behaviorally_rerun_ids": 1369,
+  "static_diagnostic_only_ids": 56,
+  "cache_sha256": "312f6555f08c9f937c32027f62f9d2f948c02eaac17c76bde1d97359cc763b91",
+  "cache_unchanged": true,
+  "artifact_sha256": {
+    "09-final-mutation-ledger.json": "bac8388338c0dba7a064e6f8e749eee48bb11a6419753517972448c26f1d4357",
+    "09-final-mutation-ledger.csv": "9e6055585f160d6091381946d5bf733245a053e844ba4bbccd16358b05a56365",
+    "09-final-mutation-summary.json": "bddf3d9ce63a29d3fbb9e73fa46175b93ca88e6b17532187ef33776f675738de",
+    "09-mutation-remediation.md": "267a0a13167a486389dc40a77fa8b4b331c40ed6eb09141e88fe291b0c6e9954",
+    "09-mutation-remediation.json": "6fb2850a44ddad1a40ee4503aeda8dd16ada264eae42549be0381d3b3506623e",
+    "09-critical-final-verification.json": "d0cc32818bf28777c161ea7952911f45ed92d09471cfc722b3ac293a7b086d5c",
+    "09-residual-characterization/results.json": "ba193f1e8ecc73b4774026d6a1d9fab97c0a5fe39dcacaf2789fac4d5c60e812",
+    "09-policy-final-ledger.json": "73db17a504be4232fa0ce452c7bf5a44edbec7542172c18d41e65b638c3ae2c4",
+    "05-forward-data-results.json": "11c417accc8d63371692911718cec0f30f1e85b96f6959c15f219d3333e2c6ef",
+    "05-forward-engine-manifest.json": "3ca94e2cb2d3b296013c333420e497ac8677d980972f4e97dc5d479b92a58ad9"
+  },
+  "boundary": "Historical-cohort review and local repairs complete; retained solver, precision and conditional-path distinctions are not mislabeled kills/equivalence. Full fresh all-module mutation enumeration, remote CI, installed-host proof and prospective strategy qualification are separate."
+}

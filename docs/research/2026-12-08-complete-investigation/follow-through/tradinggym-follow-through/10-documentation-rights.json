@@ -1,0 +1,150 @@
+{
+  "status": "SCOPED_DOCUMENTATION_AND_RIGHTS_INVENTORY_COMPLETE",
+  "date": "2026-12-08",
+  "findings": {
+    "R13": "CURRENT_LINKS_AND_OWNERSHIP_COMPLETE",
+    "ARCH-05": "ALL_59_HISTORICAL_SOURCE_REFERENCES_VERIFIED_TWO_CURRENT_LINKS_FIXED_ONE_RUNTIME_EXCEPTION",
+    "SG-06": "DATED_SCOPE_AND_ACCEPTANCE_ROLES_CLARIFIED_NO_OWNER_POLICY_REWRITE",
+    "R17": "DATED_INVENTORY_COMPLETE_ACTUAL_GRANTS_OPEN",
+    "SG-08": "ACQUISITION_BOUND_DATASET_RIGHTS_UNKNOWN"
+  },
+  "changes": [
+    "README.md",
+    "docs/README.md",
+    "gym-core/docs/README.md",
+    "executor/docs/service-security-status.md (one link target)",
+    "docs/current-ownership.md",
+    "docs/historical-source-index.md/.csv/.json",
+    "docs/data-dependency-rights-2026-12-08.md",
+    "docs/data-rights-register-2026-12-08.csv/.json",
+    "docs/dependency-license-register-2026-12-08.csv/.json"
+  ],
+  "rights_register": {
+    "families": 9,
+    "first_checkpoint_inputs": [
+      "Wallex candles",
+      "Wallex order-book/trade archives",
+      "Nobitex quotes"
+    ],
+    "grants_established": 0,
+    "raw_holdout_read_or_scored": false
+  },
+  "verification": [
+    {
+      "counts": {
+        "CURRENT_LINK_CORRECTED": 2,
+        "HISTORICAL_SOURCE_VERIFIED": 59,
+        "RUNTIME_ARTIFACT_REFERENCE_RETAINED": 1
+      },
+      "protected_files_unchanged": 163,
+      "unique_source_blobs": 28
+    },
+    {
+      "entries": 145,
+      "ecosystems": {
+        "Python": 50,
+        "Python build declaration": 2,
+        "Cargo": 93
+      },
+      "license_statuses": {
+        "EXACT_INSTALLED_LICENSE_FILES_OBSERVED": 45,
+        "LOCKED_VERSION_NOT_INSTALLED": 3,
+        "LOCAL_REPOSITORY_LICENSE_OBSERVED": 8,
+        "DECLARED_BUILD_DEPENDENCY_NOT_INSTALLED": 2,
+        "EXACT_CACHED_CRATE_LICENSE_FILES_OBSERVED": 83,
+        "EXACT_CACHED_CRATE_MANIFEST_ONLY": 4
+      },
+      "unique_evidence_files": 364,
+      "license_files_observed": 228,
+      "cached_crate_archives_matching_lock": 87,
+      "evidence_archive_sha256": "522d446ba371b0a4ab9788d922489249c0d83e3d6155f1cee638281be28e0f9a",
+      "register_sha256": "910f5fbd310b3f173fce1c43281e442ad02daa495e203635d302d32af424752c"
+    },
+    {
+      "families": 9,
+      "checkpoint_trace_targets": 3,
+      "rights_grants_established": 0,
+      "tracked_replay_artifact_hashes_verified": 22,
+      "register_sha256": "9cb9401de0cad604fde88eea6d6294729f904144464d2fa6f556b547e6d94d1c",
+      "remaining": "Actual dataset acquisition, governing-grant and intended-use entitlement evidence; not additional local source inventory."
+    },
+    {
+      "date": "2026-12-08",
+      "status": "PASS",
+      "local_links_checked": 179,
+      "external_links_seen": 69,
+      "external_link_scope": "Historical source URLs are independently bound to verified Git blobs by the historical register; other external URLs are source citations, not a blanket network-availability check.",
+      "protected_files_unchanged": 163,
+      "csv_json_row_counts": {
+        "docs/historical-source-index": 62,
+        "docs/dependency-license-register-2026-12-08": 145,
+        "docs/data-rights-register-2026-12-08": 9
+      },
+      "dependency_manifest_hashes_verified": 12,
+      "retained_license_metadata_files_verified": 364,
+      "unique_data_provenance_sources_verified": 17,
+      "owned_file_sha256": {
+        "README.md": "e2279ce95e357323d2726c6f6702215106d26e0bd8ef0a88198120adb67ae552",
+        "docs/README.md": "82c6dadc21e3d3ec0efd680104fc912827d09b59170f77aebedc993e7032a154",
+        "gym-core/docs/README.md": "a5e61752018b5cd62e4a0ffaa7038b4216c4fc0eded2aa9672f03ccd7c3a29bf",
+        "executor/docs/service-security-status.md": "c047dca77a173a03a7502d43c9787a9ae1ebbd4b4b17d22a46f622fd0b872c3b",
+        "docs/current-ownership.md": "0812bc6bf548e3a31f3c4a496aedce3f8e07059d323aa3273374e192f9ffe02c",
+        "docs/historical-source-index.md": "f3d85ac82a6a87e0c823a93245c0c823d14e8cadcc0088e18c8fe93472fe0563",
+        "docs/data-dependency-rights-2026-12-08.md": "bf86e21f16120367a54d3e6e0e734e2c3ef672876abdd13a2494c2edd2d06591",
+        "docs/historical-source-index.json": "925163326de21156559c14c58c73504c4b51b5a811011ac9121ad134e54a1ea8",
+        "docs/historical-source-index.csv": "db65e5ca105d6387e7cb9fb07db50c339c8a6153a43dc51140a0e1869d32a2e4",
+        "docs/dependency-license-register-2026-12-08.json": "910f5fbd310b3f173fce1c43281e442ad02daa495e203635d302d32af424752c",
+        "docs/dependency-license-register-2026-12-08.csv": "fd952f6af4fb326ef7a4501176be9eb3c9e660843474b84e1dd13e2dd752cb99",
+        "docs/data-rights-register-2026-12-08.json": "9cb9401de0cad604fde88eea6d6294729f904144464d2fa6f556b547e6d94d1c",
+        "docs/data-rights-register-2026-12-08.csv": "d1e2c4426ef2e7dc7b2ca73b277ec88724408b77ab44fd43192dd3077a0d00b0"
+      },
+      "errors": []
+    },
+    {
+      "scoped_whitespace_checks": "PASS",
+      "receipt": "10-documentation-diff-check.json"
+    }
+  ],
+  "funded_authority": false,
+  "observed_link_candidates": {
+    "total": 62,
+    "historical_source_references": 59,
+    "current_links": 2,
+    "runtime_data_reference": 1
+  },
+  "primary_terms_receipt": "10-binance-terms-source-receipt.json",
+  "immutable_history_policy": "Do not modify historical reports, PRODUCT.md, checkpoint protocol, or retained scientific evidence.",
+  "rights_status": "Inventory complete for scope; acquisition-bound governing data grants remain UNKNOWN",
+  "source_sha256": {
+    "README.md": "e2279ce95e357323d2726c6f6702215106d26e0bd8ef0a88198120adb67ae552",
+    "docs/README.md": "82c6dadc21e3d3ec0efd680104fc912827d09b59170f77aebedc993e7032a154",
+    "gym-core/docs/README.md": "a5e61752018b5cd62e4a0ffaa7038b4216c4fc0eded2aa9672f03ccd7c3a29bf",
+    "executor/docs/service-security-status.md": "c047dca77a173a03a7502d43c9787a9ae1ebbd4b4b17d22a46f622fd0b872c3b",
+    "docs/current-ownership.md": "0812bc6bf548e3a31f3c4a496aedce3f8e07059d323aa3273374e192f9ffe02c",
+    "docs/historical-source-index.md": "f3d85ac82a6a87e0c823a93245c0c823d14e8cadcc0088e18c8fe93472fe0563",
+    "docs/data-dependency-rights-2026-12-08.md": "bf86e21f16120367a54d3e6e0e734e2c3ef672876abdd13a2494c2edd2d06591",
+    "docs/historical-source-index.json": "925163326de21156559c14c58c73504c4b51b5a811011ac9121ad134e54a1ea8",
+    "docs/historical-source-index.csv": "db65e5ca105d6387e7cb9fb07db50c339c8a6153a43dc51140a0e1869d32a2e4",
+    "docs/dependency-license-register-2026-12-08.json": "910f5fbd310b3f173fce1c43281e442ad02daa495e203635d302d32af424752c",
+    "docs/dependency-license-register-2026-12-08.csv": "fd952f6af4fb326ef7a4501176be9eb3c9e660843474b84e1dd13e2dd752cb99",
+    "docs/data-rights-register-2026-12-08.json": "9cb9401de0cad604fde88eea6d6294729f904144464d2fa6f556b547e6d94d1c",
+    "docs/data-rights-register-2026-12-08.csv": "d1e2c4426ef2e7dc7b2ca73b277ec88724408b77ab44fd43192dd3077a0d00b0"
+  },
+  "remaining_local_tasks": [],
+  "remaining_evidence_conditions": [
+    "Exact raw dataset identities and acquisition-bound terms/agreement/rights decisions",
+    "Owner checkpoint-policy reconciliation and future empirical/checkpoint evidence",
+    "Installed Windows and real browser/host qualification"
+  ],
+  "recovery_artifact_sha256": {
+    "10-historical-github-source-cache.json": "5c23c16c302244d8307d79080f32df56c41e73fd09c659abb80c8819c8905158",
+    "10-binance-terms-source-receipt.json": "3e4b00a8f8df6446eb9fdb86f45f150a30322b6d1f95c41317dbd3d501d6dedd",
+    "10-software-license-evidence.zip": "522d446ba371b0a4ab9788d922489249c0d83e3d6155f1cee638281be28e0f9a",
+    "10-build-source-index.py": "499b3901b48aa3fb40188361e5881b4903663bae5cca8aecffc797f9d8f5cfa6",
+    "10-build-license-register.py": "63c8f3b120216420dd4b57b8c7f1964169da711e523e55c055f589bafa03a320",
+    "10-build-data-register.py": "5a3def47a56963849e66ac9f2298956a0190195f70447f0c008de4f0c4316af0",
+    "10-verify-documentation.py": "710b5d33f5ce77ee86f9714e837d18ca880aa410e6e5e43fdd64d083c8cb29a0",
+    "10-documentation-verification.json": "d952e0917c47611ea68e5bfda2b35ef6fc32d6b095402e26f9a7cb48c1293b15"
+  },
+  "root_followup": "All13previously uncached conditional Cargo sources retrieved read-only with locked fetch; registers/evidence/owned-document verification regenerated. No lock or dataset grant changed."
+}

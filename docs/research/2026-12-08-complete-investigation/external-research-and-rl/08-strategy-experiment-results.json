@@ -1,0 +1,93 @@
+{
+  "classification": "exact synthetic existence counterexample; not empirical evidence",
+  "case_a": {
+    "central_p_0_4": {
+      "prior_p": 0.4,
+      "prior_value": 0.0,
+      "perfect_posterior_value": 1.6,
+      "r_information_bits": 0.9709505944546686,
+      "z_information_bits": 4.0,
+      "r_gross_evsi": 1.6,
+      "r_net_evsi": 1.4,
+      "z_net_evsi": -0.2,
+      "entropy_selected": "Z",
+      "evsi_selected": "R",
+      "entropy_terminal_net_value": -0.2,
+      "evsi_terminal_net_value": 1.4
+    },
+    "cells": 6,
+    "information_selected_irrelevant": 6,
+    "evsi_selected_relevant": 4,
+    "evsi_stopped": 2
+  },
+  "case_b": {
+    "myopic_choice": "stop",
+    "myopic_terminal_value": 0.5,
+    "joint_choice": "A+B",
+    "joint_terminal_net_value": 1.6,
+    "joint_net_improvement": 1.1,
+    "all_subsets": [
+      {
+        "studies": "stop",
+        "prior_value": 0.5,
+        "posterior_value": 0.5,
+        "gross_evsi": 0.0,
+        "cost": 0.0,
+        "net_evsi": 0.0,
+        "terminal_net_value": 0.5
+      },
+      {
+        "studies": "A",
+        "prior_value": 0.5,
+        "posterior_value": 0.5,
+        "gross_evsi": 0.0,
+        "cost": 0.2,
+        "net_evsi": -0.2,
+        "terminal_net_value": 0.3
+      },
+      {
+        "studies": "B",
+        "prior_value": 0.5,
+        "posterior_value": 0.5,
+        "gross_evsi": 0.0,
+        "cost": 0.2,
+        "net_evsi": -0.2,
+        "terminal_net_value": 0.3
+      },
+      {
+        "studies": "A+B",
+        "prior_value": 0.5,
+        "posterior_value": 2.0,
+        "gross_evsi": 1.5,
+        "cost": 0.4,
+        "net_evsi": 1.1,
+        "terminal_net_value": 1.6
+      }
+    ]
+  },
+  "case_c": {
+    "cells": 90,
+    "buy_cells": 24,
+    "stop_cells": 66
+  },
+  "checks": [
+    "probability normalization",
+    "closed-form/direct-enumeration agreement",
+    "irrelevant-observation independence",
+    "perfect-information bound",
+    "XOR single-study independence",
+    "all complementary subsets",
+    "expired-study cost"
+  ],
+  "hashes": {
+    "08-strategy-experiment.py": "ddccb07c4e374a05578dcd7d2897ef2c359f4970f336c9b79aa040953c3b6aec",
+    "08-strategy-experiment-preregistration.md": "8169725501b89b26d4f6d09d4e224b66a233b4f70b7cc310740096ee0c1a8ea6"
+  },
+  "limitations": [
+    "All priors, costs, perfect sensors, utilities and XOR dependency are constructed.",
+    "No empirical frequency, scheduler performance or product value is estimated.",
+    "No learned allocator, model misspecification experiment or causal market inference.",
+    "This rebuts universal entropy/greedy claims, not all information-based methods.",
+    "Bundle enumeration cost grows with the number of candidate studies."
+  ]
+}

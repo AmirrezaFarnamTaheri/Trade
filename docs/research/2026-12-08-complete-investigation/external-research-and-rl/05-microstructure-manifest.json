@@ -1,0 +1,113 @@
+{
+  "status": "COMPLETE",
+  "reviewer": "G3",
+  "as_of": "2026-12-08",
+  "repository_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "scope": "Independent external microstructure/execution/financial-economics specialist review with non-funded isolated synthetic experiment and read-only helper probes",
+  "files": [
+    {
+      "name": "05-microstructure-backlog.json",
+      "bytes": 14268,
+      "sha256": "ce03dbc1eb178b05f3e490abb77a613c1f575ee183e46622df6bb21eb22be68c"
+    },
+    {
+      "name": "05-microstructure-backlog.md",
+      "bytes": 5598,
+      "sha256": "762f5e526939d4c089f48224289e28a00e5eb8f0b9be393c04f3620a5565151c"
+    },
+    {
+      "name": "05-microstructure-capacity-frontier.csv",
+      "bytes": 6691,
+      "sha256": "252724877062599dba696e005978d2f14cad84ce8435c25d70d5afe93e4feaf6"
+    },
+    {
+      "name": "05-microstructure-code-probe-results.json",
+      "bytes": 3293,
+      "sha256": "f39bc15df2782ac169a0c5a07e826c7680d01f1d44d2a2aacc924a75a70430b3"
+    },
+    {
+      "name": "05-microstructure-code-probes.py",
+      "bytes": 4674,
+      "sha256": "c40fee70991469fafe694111b477d2b0e4cae8bdab30e70d05fb1ccf4b3bc7b6"
+    },
+    {
+      "name": "05-microstructure-experiment-config.json",
+      "bytes": 5688,
+      "sha256": "a267366cdd129b10973ea8ae262eac8e9c31f57f8d1c982a19fc11e5196054a2"
+    },
+    {
+      "name": "05-microstructure-experiment-config.sha256",
+      "bytes": 107,
+      "sha256": "9feb840cf9a3476fbdb837ca2e895f3f8cb78eec8ea4e0b9508b463e00aac539"
+    },
+    {
+      "name": "05-microstructure-experiment-results.json",
+      "bytes": 9147,
+      "sha256": "627d900f5394157930aa1b182a5e940e4db01f3349774222d35704b723ad51b6"
+    },
+    {
+      "name": "05-microstructure-experiment.py",
+      "bytes": 21978,
+      "sha256": "45ab53783024aa83211d4bd48450a256cec3c62128ab96e26114b1836a285897"
+    },
+    {
+      "name": "05-microstructure-independent-baseline.md",
+      "bytes": 11868,
+      "sha256": "f4551f9473bb6e6282b474e4e2d72f050c1ba9e0c7e515423eee42ac055dadce"
+    },
+    {
+      "name": "05-microstructure-independent-baseline.sha256",
+      "bytes": 108,
+      "sha256": "6f364d095919e8c3d1862ab51f479a460db21249794c4ff05891ffd8fdfd2e29"
+    },
+    {
+      "name": "05-microstructure-per-seed.csv",
+      "bytes": 5192157,
+      "sha256": "9ba3e62ef630b992cf23f49c9f1c21114ad0894e77e0d8a54e1e764e18435b97"
+    },
+    {
+      "name": "05-microstructure-progress.md",
+      "bytes": 2138,
+      "sha256": "f5e1b1494a2814ac4530b877704aa904bb091672e9ba2dae02ac9d07d9e4cec0"
+    },
+    {
+      "name": "05-microstructure-recommendations.json",
+      "bytes": 57566,
+      "sha256": "f88190d85a83fc3cf0b400801a2922f042e9214fad3608b339e502f7cd4093b5"
+    },
+    {
+      "name": "05-microstructure-recommendations.md",
+      "bytes": 46195,
+      "sha256": "7075756d4169ab88a0016530c29c730dbd1e4fb7bceba960759b43e92d52603a"
+    },
+    {
+      "name": "05-microstructure-research.md",
+      "bytes": 35513,
+      "sha256": "a8028fe1fc1c5b1b9e0aedfb5b775ba2b9c3c86b649e3f750260b9bfc90def45"
+    },
+    {
+      "name": "05-microstructure-result-interpretation.json",
+      "bytes": 6072,
+      "sha256": "40d8b3c2f7b1850c27d92aa8051bbfae747d83a8b39a8302514fa55a8fabea58"
+    },
+    {
+      "name": "05-microstructure-scenario-summary.csv",
+      "bytes": 285510,
+      "sha256": "c56cb97dd88a0c1c5612a129e5d2862cd71670863450930728c027ada66dc80d"
+    },
+    {
+      "name": "05-microstructure-sources.json",
+      "bytes": 34749,
+      "sha256": "9cbd3ae047512c52b0c3ce8776d52f19f0ca412cab7a29a1762125e51872c036"
+    },
+    {
+      "name": "05-microstructure-validation.json",
+      "bytes": 517,
+      "sha256": "713533a6c2a8963b7952b63ef8820b1756a8d782b93e5f44e2a814ba2075cdb5"
+    }
+  ],
+  "excluded": "All 05-microstructure-raw-* retrieval caches; no full papers/abstract dumps distributed",
+  "validation_file": "05-microstructure-validation.json",
+  "root_reproduction": "Root reported byte-identical results; see root-owned 10-root-microstructure-reproduction.json",
+  "source_evidence_count_note": "18 records includes M17 insufficiently read and unused; not 18 independently verified empirical findings."
+}

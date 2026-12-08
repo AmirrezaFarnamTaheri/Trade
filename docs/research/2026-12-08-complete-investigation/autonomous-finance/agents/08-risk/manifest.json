@@ -1,0 +1,331 @@
+{
+  "schema": "risk-investigation-artifact-manifest/1",
+  "status": "COMPLETE",
+  "completed_at_utc": "2026-12-08T17:59:15.770041+00:00",
+  "as_of": "2026-12-08",
+  "assignment": "08 financial risk, treasury, custody, operational resilience and independent authority/source review",
+  "root": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk",
+  "report_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/report.md",
+  "source_registry_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/sources.json",
+  "recommendations_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/recommendations.json",
+  "cross_review_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review.json",
+  "experiment_protocol_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/protocol.md",
+  "experiment_results_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/raw-engine-results.json",
+  "experiment_report_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/report.md",
+  "independent_review_receipt_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/independent-review-receipt.json",
+  "counts": {
+    "primary_sources": 41,
+    "recommendations": 12,
+    "substantive_fields_each": 17,
+    "project_evidence_artifacts": 20,
+    "claim_reviews": 18,
+    "supported_reviews": 16,
+    "narrowed_reviews": 2,
+    "failed_source_title_components": 1,
+    "registered_experiments": 1,
+    "registered_scenarios": 13,
+    "registered_policies": 2,
+    "registered_runs": 26,
+    "independently_reconstructed_stage_ledgers": 52,
+    "fixed_cross_review_arithmetic_cases": 23,
+    "artifact_checks": 97,
+    "artifact_check_failures": 0,
+    "listed_files": 37
+  },
+  "independence": {
+    "baseline_sha256": "b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f",
+    "baseline_frozen_before_project_or_peer_inspection": true,
+    "same_author_oracle": "Independent cumulative-flow formulation; explicitly not separate investigator",
+    "external_reviewer": "assignment10 on copied frozen artifacts; all26runs/52stage ledgers exactly reconstructed",
+    "source_review": "independent primary-source inspection after baseline freeze"
+  },
+  "scope_state": {
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "separate_unmerged_repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "source_policy": "DISARMED / uncertified as inspected",
+    "installed_host": "UNOBSERVED",
+    "actual_user_eligibility": "UNDETERMINED",
+    "financial_authority": "NONE conferred; no permission changes",
+    "actions_excluded": [
+      "project imports or modifications",
+      "account/venue calls",
+      "credentials",
+      "real trades or funds",
+      "deployment"
+    ]
+  },
+  "key_negatives": [
+    "Four WATERFALL and seven NO_ACTION cases miss deadlines",
+    "Joint shortfall20300 despite marked equity67900",
+    "Same-wealth prepositioning reduces but leaves8300shortfall",
+    "Acceleration leaves37300unpaid debt with51000residual assets and zero cash",
+    "Early misses remain despite later cure",
+    "MKT-S18 institutional title incorrect for user-FAQ URL",
+    "Proposed thesis validator requires input/reference/use-time hardening",
+    "Dependency impairments manually specified; no general automatic propagation demonstrated"
+  ],
+  "limitations_file": "open-issues.md",
+  "negative_results_file": "negative-results.md",
+  "immutability_policy": "Original frozen baseline/protocol/code/fixture/results and review receipts are preserved. Future corrections use separate amendments, not silent replacement. Manifest excludes its own hash.",
+  "files": [
+    {
+      "path": "artifact-verification.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/artifact-verification.json",
+      "bytes": 13453,
+      "sha256": "5fff0520479f018c71c94bc322ba859487525fafc78f4ca4196ca4d18e7f34c4",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "baseline-freeze.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/baseline-freeze.json",
+      "bytes": 514,
+      "sha256": "3fa30a98d1ea7a6deb9922f1b919862ff2e987cbd384c02fcc240d5156baf70e",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "cross-review/arithmetic-review.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review/arithmetic-review.json",
+      "bytes": 19295,
+      "sha256": "2ee80c1e1d197ffe29e03fc46a61a0dad7fcf07633051e97e2553b053e51cae7",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "cross-review/arithmetic-review.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review/arithmetic-review.py",
+      "bytes": 6637,
+      "sha256": "5db982cc724031c7ee7efc54335ca0850498d213fe9898edb334903d44c28f8c",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "cross-review-input-manifest.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review-input-manifest.json",
+      "bytes": 3002,
+      "sha256": "796d4890dda8ad06684a33b499a58ea56305f249ca5bd03fc2508da530ca4dd6",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "cross-review.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/cross-review.json",
+      "bytes": 37851,
+      "sha256": "129a7fee9a95ec8459eddf2ea67bbadd06a2559875d877b3f8eadbd1eff5c349",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "experiments/create_fixture.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/create_fixture.py",
+      "bytes": 4304,
+      "sha256": "ffe74afbabebe1e1467493a275b00e50a7ffd1434fae023b7a7836c804161e10",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/engine.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/engine.py",
+      "bytes": 7800,
+      "sha256": "887f0c98a76db813c08c54484b7c0f4ae4dc6c388e4f432781b61b096325c60a",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/fixture.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/fixture.json",
+      "bytes": 6603,
+      "sha256": "b1491f344bc1fa5e770fdda0c052a81dab6966bb673267cf6ed05b850df471cc",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/independent-review-receipt.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/independent-review-receipt.json",
+      "bytes": 27200,
+      "sha256": "b4fa1a02040a598439c37b631ec35540e6e2f21699b6c25dcd7293526290af66",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/oracle.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/oracle.py",
+      "bytes": 5337,
+      "sha256": "575c7efa266104277ce23be538aa583394415bf44633879ca23995ef71185f19",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/protocol-freeze.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/protocol-freeze.json",
+      "bytes": 871,
+      "sha256": "c24851f0c84be875e34c39e2f0f46cc75220383c497d00b35f95f58e99601c74",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/protocol.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/protocol.md",
+      "bytes": 6399,
+      "sha256": "4cd143a2c445393b8c5a84afcdc0cdd2de4af8f48e90c6f76aaf5ec799c16256",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/raw-engine-results.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/raw-engine-results.json",
+      "bytes": 124462,
+      "sha256": "de6ba156673ba847707283c0254fd6fe934e724d47e4dc009ee2acc3551386a2",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/raw-oracle-results.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/raw-oracle-results.json",
+      "bytes": 64174,
+      "sha256": "40d76e92d2e12575a58f14f81458215896950037a1825caf3fe6aa84df9a0b5c",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/report.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/report.md",
+      "bytes": 9796,
+      "sha256": "4252f31d869ac6083530fcd63d87594c5831702bbe0ca5278e18397c63e29330",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "experiments/summary.csv",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/summary.csv",
+      "bytes": 4528,
+      "sha256": "f482151f96abcf43dfd50e75889ad6bbdcaf0bae926378ef10093081b2fe52d9",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/summary.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/summary.json",
+      "bytes": 17620,
+      "sha256": "31cbc45f0acf17b637acdceb764b8106cc99c40e46bfea264fb7289d670446b1",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/verification.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/verification.json",
+      "bytes": 15883,
+      "sha256": "c9bac3f3e3d44ce1960e21ac66a2c7173e840659f7fb00966c111656ea72a508",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "experiments/verify.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/experiments/verify.py",
+      "bytes": 2651,
+      "sha256": "2702057f863ce0f29a013243decdc71befd4db25b82ec6c5cf32edc2999ac2a4",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "independent-baseline.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/independent-baseline.md",
+      "bytes": 14541,
+      "sha256": "b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f",
+      "frozen_or_original_result": true
+    },
+    {
+      "path": "mandate.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/mandate.md",
+      "bytes": 2296,
+      "sha256": "863329ad844ce6c757e3af10828cbed29b60cb72b175c43d11915da18a1ce09f",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "negative-results.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/negative-results.md",
+      "bytes": 5714,
+      "sha256": "409d365b363cf6b05ba80eab9bfb9bb729f0700058336b2fa276654e47854cfc",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "notes.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/notes.md",
+      "bytes": 1519,
+      "sha256": "4ec7daf9ef45525b91fe91b64c8635b944aeefb942ca83b8c8fef6e87419088a",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "open-issues.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/open-issues.md",
+      "bytes": 3392,
+      "sha256": "314b3aec5ae25ba1e40b94ad1249fb2085657c41f0302bdf1d14270ab0305f7b",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "progress.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/progress.md",
+      "bytes": 2297,
+      "sha256": "453acd943c56f6ae9bdab26296b1f88150a8e877c57e58083471ae392b31a87b",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "project-reconciliation.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-reconciliation.md",
+      "bytes": 9592,
+      "sha256": "03bb2245d15c949d1bf09b7deeb0b9029f4094a3b084f9db3c96e2e073a3668d",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "project-source-manifest.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/project-source-manifest.json",
+      "bytes": 10901,
+      "sha256": "bcc197ac2d4162e9290bda64d3a20898a3cc618ec65c1517f49782087f2075a6",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "recommendations.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/recommendations.json",
+      "bytes": 36493,
+      "sha256": "448964446e7c604962d789a1b89a7118141be7300fbdf5814f4e848acd4d4c77",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "recommendations.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/recommendations.md",
+      "bytes": 38271,
+      "sha256": "5eb82b3114ba4256f6de7827fa915622bdab13e85df302bc1021fefb716a613c",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "report.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/report.md",
+      "bytes": 38135,
+      "sha256": "8a2e4a72dcfc492d626e3d08112569a0d47a84aaf17505e49edf849a8f6a54dc",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "sources.json",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/sources.json",
+      "bytes": 34463,
+      "sha256": "6ab5bd8efd411704eb821cb1136d971e47420ffa8f0f04614553baf5db487662",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "verify_deliverables.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/verify_deliverables.py",
+      "bytes": 5246,
+      "sha256": "b79e8b68c02d363a9ef9c9b3a3857fc9346a3fb9cc933686b5290304d6003b1b",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "write_cross_review.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/write_cross_review.py",
+      "bytes": 18297,
+      "sha256": "4060dcd8f4fbd7c6a954808de24cab15704eb6744bdf5f80ddea33d2fe4cfff1",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "write_experiment_report.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/write_experiment_report.py",
+      "bytes": 9063,
+      "sha256": "324a1e0afb534b11d550b8d3500354a851b5c80812ae072e0b6ffca8f8b57263",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "write_recommendations.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/write_recommendations.py",
+      "bytes": 32351,
+      "sha256": "d849412ee10c7a6166a26d217e47ee365b155b7f6c9488667f6ca1dc3ab41bef",
+      "frozen_or_original_result": false
+    },
+    {
+      "path": "write_sources.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/write_sources.py",
+      "bytes": 17394,
+      "sha256": "6f1ded2d36eb82a75eac62c1e2afc95af28db894a35b2129d547f0b9f24ac14d",
+      "frozen_or_original_result": false
+    }
+  ]
+}

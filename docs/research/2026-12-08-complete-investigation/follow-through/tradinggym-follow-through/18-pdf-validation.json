@@ -1,0 +1,60 @@
+{
+  "pdf_pages": 10,
+  "pdf_sha256": "bbbd8b9602b71ffc9e25db3654c9b88eb8419dd9144ccb5bbf3c8614e5187944",
+  "all_pages_have_text": true,
+  "geometry_errors": 0,
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 3507,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 2,
+      "text_chars": 3873,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 3,
+      "text_chars": 3938,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 4,
+      "text_chars": 3860,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 5,
+      "text_chars": 4157,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 6,
+      "text_chars": 2507,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 7,
+      "text_chars": 2910,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 8,
+      "text_chars": 2813,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 9,
+      "text_chars": 2858,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 10,
+      "text_chars": 3824,
+      "out_of_page_or_margin_blocks": []
+    }
+  ],
+  "visual_review": "Title,verification androadmap tables inspected; finalroadmapID column narrowed to8% andallfinal-page geometry rechecked",
+  "unresolved_template_tokens": false
+}

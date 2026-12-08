@@ -1,0 +1,35 @@
+{
+  "scope": "No credentials or real accounts. Source tree unchanged.",
+  "S01_executed_original_python_function": {
+    "input": {
+      "api_key": "SYNTHETIC_API_KEY",
+      "client_secret": "SYNTHETIC_CLIENT_SECRET",
+      "access_token": "SYNTHETIC_ACCESS_TOKEN",
+      "headers": {
+        "X-API-Key": "SYNTHETIC_HEADER_KEY"
+      }
+    },
+    "output": {
+      "api_key": "[REDACTED]",
+      "client_secret": "SYNTHETIC_CLIENT_SECRET",
+      "access_token": "SYNTHETIC_ACCESS_TOKEN",
+      "headers": {
+        "X-API-Key": "SYNTHETIC_HEADER_KEY"
+      },
+      "funded_authority": false,
+      "schema": "tradinggym-incident-bundle/1",
+      "bundle_sha256": "562e45180fee63c8b9075da4907eb10163c556bc547d0727eccde12a8576594a"
+    }
+  },
+  "E02_mathematical_trace_NOT_executed_Rust": {
+    "source": "executor/exec-core/src/fencing.rs:49-82",
+    "preconditions": "Correctly authenticated anchor; matching database head and epoch; allowed off-db epoch",
+    "now_ms": 1000000,
+    "signed_at_ms": 2000000,
+    "max_anchor_age_ms": 10000,
+    "signed_i64_saturating_sub": -1000000,
+    "age_greater_than_max": false,
+    "source_control_flow_consequence": "Fresh",
+    "limitation": "This is a source-derived arithmetic trace corroborated by two reviewers, not native Rust execution; no service caller found."
+  }
+}

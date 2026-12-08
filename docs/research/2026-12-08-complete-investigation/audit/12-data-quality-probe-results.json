@@ -1,0 +1,52 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "scope": "Synthetic in-memory input; original source functions; no live data/network/source changes",
+  "future_only_quotes": {
+    "actual": {
+      "symbol": "BTCUSDT",
+      "as_of": "2026-12-08T12:00:00.000000Z",
+      "status": "ELIGIBLE",
+      "blockers": [],
+      "warnings": [],
+      "observed_days": 1,
+      "gapped_days": 0,
+      "total_quotes": 20,
+      "min_bars_required": 20,
+      "as_of_vintage_count": 1,
+      "funded_authority": false
+    },
+    "calendar": {
+      "symbol": "BTCUSDT",
+      "days": 1,
+      "freshness_status": "FRESH",
+      "latest_quote_age_seconds": -1200.0,
+      "calendar": [
+        {
+          "date": "2026-12-08",
+          "quotes": 20,
+          "clean_quotes": 20,
+          "trades": 0,
+          "anomalies": {},
+          "completeness_status": "OBSERVED"
+        }
+      ]
+    },
+    "expected": "BLOCKED: zero quotes available at cutoff; future latest quote cannot be FRESH"
+  },
+  "expired_only_instrument_spec": {
+    "actual": {
+      "symbol": "BTCUSDT",
+      "as_of": "2026-12-08T12:00:00.000000Z",
+      "status": "ELIGIBLE",
+      "blockers": [],
+      "warnings": [],
+      "observed_days": 1,
+      "gapped_days": 0,
+      "total_quotes": 20,
+      "min_bars_required": 20,
+      "as_of_vintage_count": 1,
+      "funded_authority": false
+    },
+    "expected": "BLOCKED: no instrument specification whose valid interval contains cutoff"
+  }
+}

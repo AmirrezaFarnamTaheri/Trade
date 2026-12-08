@@ -1,0 +1,43 @@
+{
+  "main_head": "3459570ee606ccaf9a794bd7588503891012242f",
+  "separate_unmerged_repair_head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "installed_host_state": "UNOBSERVED",
+  "sources": [
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/capital.py",
+      "sha256": "66255466bfc91c65927017a2365cae51581280fc3813091c351071e35247373f",
+      "bytes": 8156,
+      "read_scope": "selected semantic source ranges only; no project execution or protected data read"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/trading/capital_arbiter.py",
+      "sha256": "91b7ec4409ab5b87403d89478d78e7924edaf52fbc76cf66d7ae3bfc6feaa73f",
+      "bytes": 3568,
+      "read_scope": "selected semantic source ranges only; no project execution or protected data read"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_protocol.py",
+      "sha256": "43c386b0a3b3a7f00c67b041de9ebfd0f7512472f4e51eff5078127da8708744",
+      "bytes": 25723,
+      "read_scope": "selected semantic source ranges only; no project execution or protected data read"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/governance/qualification.py",
+      "sha256": "c4fa266fd885bb27ab6ba2a75b686af4eeb70f9d3f71ee4b1d7ef33809323fcd",
+      "bytes": 11753,
+      "read_scope": "selected semantic source ranges only; no project execution or protected data read"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/dual_numeraire.py",
+      "sha256": "1acdb0dbdfbc9ab220c8b31acb90fbb79cd24c1137dbdc27117bb67b9092c1c7",
+      "bytes": 3673,
+      "read_scope": "selected semantic source ranges only; no project execution or protected data read"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/dual_numeraire.py",
+      "sha256": "1acdb0dbdfbc9ab220c8b31acb90fbb79cd24c1137dbdc27117bb67b9092c1c7",
+      "bytes": 3673,
+      "read_scope": "selected semantic source ranges only; no project execution or protected data read"
+    }
+  ]
+}

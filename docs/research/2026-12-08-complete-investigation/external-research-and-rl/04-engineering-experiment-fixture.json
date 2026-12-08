@@ -1,0 +1,125 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "dataset": "synthetic-only",
+    "content_sha256": "690a8cd366d5370af32628ce2ff859d1bf39b56593ba125fedaab1d533739671",
+    "clock": "integer synthetic time",
+    "availability_meaning": "first usable local receipt of this version",
+    "data_rights": {
+      "research": "synthetic self-created",
+      "redistribution": "synthetic self-created"
+    },
+    "instrument": "SYNTH/TMN",
+    "quote_quantum": "1 TMN",
+    "fixture_not_venue_data": true
+  },
+  "rows": [
+    {
+      "id": "bar0-v0",
+      "event_close": 10,
+      "available_at": 11,
+      "revision": 0,
+      "value": 100
+    },
+    {
+      "id": "bar1-v0",
+      "event_close": 20,
+      "available_at": 21,
+      "revision": 0,
+      "value": 101
+    },
+    {
+      "id": "bar1-v1",
+      "event_close": 20,
+      "available_at": 45,
+      "revision": 1,
+      "value": 200
+    },
+    {
+      "id": "bar2-v0",
+      "event_close": 30,
+      "available_at": 31,
+      "revision": 0,
+      "value": 102
+    },
+    {
+      "id": "bar2-v1",
+      "event_close": 30,
+      "available_at": 40,
+      "revision": 1,
+      "value": 202
+    },
+    {
+      "id": "bar3-v0",
+      "event_close": 40,
+      "available_at": 60,
+      "revision": 0,
+      "value": 103
+    }
+  ],
+  "events": [
+    {
+      "event_id": "reserve-1",
+      "kind": "reserve",
+      "quote_unit": "TMN",
+      "quote_exponent": 0,
+      "amount_tmn": 5050
+    },
+    {
+      "event_id": "fill-a",
+      "kind": "fill",
+      "quote_unit": "TMN",
+      "quote_exponent": 0,
+      "notional_tmn": 2000,
+      "fee_tmn": 2,
+      "base_units": 2,
+      "venue_event_time": 22
+    },
+    {
+      "event_id": "cancel-request-1",
+      "kind": "cancel_request",
+      "quote_unit": "TMN",
+      "quote_exponent": 0
+    },
+    {
+      "event_id": "cancel-ack-1",
+      "kind": "cancel_ack",
+      "quote_unit": "TMN",
+      "quote_exponent": 0
+    },
+    {
+      "event_id": "fill-b",
+      "kind": "fill",
+      "quote_unit": "TMN",
+      "quote_exponent": 0,
+      "notional_tmn": 1000,
+      "fee_tmn": 1,
+      "base_units": 1,
+      "venue_event_time": 23
+    },
+    {
+      "event_id": "fill-a",
+      "kind": "fill",
+      "quote_unit": "TMN",
+      "quote_exponent": 0,
+      "notional_tmn": 2000,
+      "fee_tmn": 2,
+      "base_units": 2,
+      "venue_event_time": 22
+    },
+    {
+      "event_id": "reconcile-1",
+      "kind": "reconcile_final",
+      "quote_unit": "TMN",
+      "quote_exponent": 0,
+      "confirmed_base_units": 3
+    }
+  ],
+  "assumptions": [
+    "One instrument, one order, spot-only, no margin, no clock skew.",
+    "Fill event identifiers are stable in the fixture, scoped to this source/order.",
+    "Reconciliation fence supplies externally trustworthy cumulative fills.",
+    "Accepted cancel does not undo prior fills delivered later.",
+    "This is an isolated contract model, not an execution of TradingGYM."
+  ]
+}

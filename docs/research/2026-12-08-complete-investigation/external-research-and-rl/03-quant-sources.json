@@ -1,0 +1,547 @@
+{
+  "track": "quantitative finance, statistics, portfolio, risk and microstructure",
+  "created": "2026-12-08",
+  "status": "complete_g1_checkpoint",
+  "sources": [
+    {
+      "id": "FIN001",
+      "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
+      "authors": [
+        "Victor DeMiguel",
+        "Lorenzo Garlappi",
+        "Raman Uppal"
+      ],
+      "date": "2009 (advance access 2007)",
+      "url": "https://doi.org/10.1093/rfs/hhm075",
+      "doi": "10.1093/rfs/hhm075",
+      "venue": "Review of Financial Studies 22(5)",
+      "type": "peer-reviewed empirical/theoretical",
+      "read_depth": "Primary paper abstract and author SSRN record verified; full text unavailable through attempted URLs. No full empirical replication claimed.",
+      "main_claim": "No one of 14 allocation rules consistently surpassed 1/N over seven historical datasets in the reported metrics.",
+      "limitations": "Historical datasets and modeled rules/costs; not a theorem that equal weight is optimal; large required sample lengths depend on calibrated model assumptions.",
+      "replication": "Not replicated; synthetic E1 tests a narrower mechanism.",
+      "conflict": "No conflict identified in text reviewed.",
+      "status": "active"
+    },
+    {
+      "id": "FIN002",
+      "title": "Honey, I Shrunk the Sample Covariance Matrix",
+      "authors": [
+        "Olivier Ledoit",
+        "Michael Wolf"
+      ],
+      "date": "2004 (working paper November 2003)",
+      "url": "https://www.econ.uzh.ch/dam/jcr:ffffffff-961c-1dd9-ffff-ffffb4762fbf/honey.pdf",
+      "doi": null,
+      "venue": "Journal of Portfolio Management 30(4)",
+      "type": "peer-reviewed methodological/empirical",
+      "read_depth": "Primary author-university PDF opened; shrinkage target and active tracking-error setup selected passages inspected.",
+      "main_claim": "Covariance shrinkage can reduce estimation error that is amplified by portfolio optimization.",
+      "limitations": "Constant-correlation target and model-generated forecast experiment must not be conflated with a discovered alpha; E1 uses different scaled-identity shrinkage.",
+      "replication": "Independent E1 planned with a standard shrinkage estimator; not a paper replication.",
+      "conflict": "First author employed by Credit Suisse First Boston at working-paper date.",
+      "status": "active"
+    },
+    {
+      "id": "FIN003",
+      "title": "Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps",
+      "authors": [
+        "Ravi Jagannathan",
+        "Tongshu Ma"
+      ],
+      "date": "2003",
+      "url": "https://doi.org/10.1111/1540-6261.00580",
+      "doi": "10.1111/1540-6261.00580",
+      "venue": "Journal of Finance",
+      "type": "peer-reviewed mathematical/empirical",
+      "read_depth": "Primary publisher and author-university abstracts; NBER full PDF fetch failed",
+      "main_claim": "Nonnegative constraints can regularize noisy portfolio weights; the sample covariance can be competitive under those constraints.",
+      "limitations": "Not a universal equivalence for all mandates; selected abstract does not establish local net performance.",
+      "relevance": "Contradiction to automatic preference for a more elaborate covariance estimator.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN004",
+      "title": "Optimization of Conditional Value-at-Risk",
+      "authors": [
+        "R. Tyrrell Rockafellar",
+        "Stanislav Uryasev"
+      ],
+      "date": "2000",
+      "url": "https://doi.org/10.21314/JOR.2000.038",
+      "doi": "10.21314/JOR.2000.038",
+      "venue": "Journal of Risk 2(3)",
+      "type": "peer-reviewed mathematical",
+      "read_depth": "Author bibliography and publisher abstract; author-linked PDF retrieval attempted",
+      "main_claim": "A convex auxiliary-variable representation supports scenario-based CVaR optimization.",
+      "limitations": "Optimization cannot supply missing tail scenarios or reliable tail probabilities from tiny samples.",
+      "relevance": "Tail-risk objective candidate after scenario integrity, never a substitute for hard exposure limits.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN005",
+      "title": "Multi-Period Trading via Convex Optimization",
+      "authors": [
+        "Stephen Boyd",
+        "Enzo Busseti",
+        "Steven Diamond",
+        "Ronald N. Kahn",
+        "Kwangmoo Koh",
+        "Peter Nystrup",
+        "Jan Speth"
+      ],
+      "date": "2017",
+      "url": "https://web.stanford.edu/~boyd/papers/cvx_portfolio.html",
+      "doi": "10.1561/2400000023",
+      "venue": "Foundations and Trends in Optimization 3(1)",
+      "type": "peer-reviewed tutorial",
+      "read_depth": "Primary selected arXiv pages incl objective, self-financing, uncertainty, costs and multiperiod design",
+      "main_claim": "Trade optimization can combine expected return, risk, transaction/holding costs, holdings and trading constraints; receding-horizon planning executes the first decision.",
+      "limitations": "Forecasts supplied, not established; simulated mechanics approximate live trading.",
+      "relevance": "Direct theoretical comparator for current ADMM objective and possible MPC extension.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "Author investment-industry affiliations disclosed; efficacy claims treated as evidence to test.",
+      "status": "active"
+    },
+    {
+      "id": "FIN006",
+      "title": "Building Diversified Portfolios that Outperform Out of Sample",
+      "authors": [
+        "Marcos López de Prado"
+      ],
+      "date": "2016",
+      "url": "https://doi.org/10.3905/jpm.2016.42.4.059",
+      "doi": "10.3905/jpm.2016.42.4.059",
+      "venue": "Journal of Portfolio Management 42(4)",
+      "type": "peer-reviewed methodological",
+      "read_depth": "Primary publisher abstract plus repository HRP source inspected, not complete paper",
+      "main_claim": "Hierarchical allocation avoids requiring inverse covariance and showed favorable variance in author's simulations.",
+      "limitations": "No universal superiority; covariance structure and clustering can change; not a turnover/capacity optimizer.",
+      "relevance": "Preserve HRP as comparator, require comparative evidence before preferred status.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "Author investment-industry affiliations disclosed; efficacy claims treated as evidence to test.",
+      "status": "active"
+    },
+    {
+      "id": "FIN007",
+      "title": "Robust Portfolio Selection Problems",
+      "authors": [
+        "Donald Goldfarb",
+        "Garud Iyengar"
+      ],
+      "date": "2003",
+      "url": "https://doi.org/10.1287/moor.28.1.1.14260",
+      "doi": "10.1287/moor.28.1.1.14260",
+      "venue": "Mathematics of Operations Research 28(1)",
+      "type": "peer-reviewed mathematical",
+      "read_depth": "Primary publisher abstract and author publication list",
+      "main_claim": "Structured parameter uncertainty can yield tractable second-order-cone portfolio problems.",
+      "limitations": "Uncertainty-set specification and estimation assumptions matter; wide sets can make allocation excessively conservative.",
+      "relevance": "Adapt explicit uncertainty budgets after cost/risk calibration.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN008",
+      "title": "Global Portfolio Optimization",
+      "authors": [
+        "Fischer Black",
+        "Robert Litterman"
+      ],
+      "date": "1992",
+      "url": "https://people.duke.edu/~charvey/Teaching/BA453_2006/Black_Litterman_Global_Portfolio_Optimization_1992.pdf",
+      "doi": null,
+      "venue": "Financial Analysts Journal 48(5)",
+      "type": "peer-reviewed methodological",
+      "read_depth": "Primary first-page indexed text; scanned PDF body not OCR-readable",
+      "main_claim": "Equilibrium prior returns can be combined with subjective views and their confidence.",
+      "limitations": "Equilibrium proxy and view uncertainty require defensible inputs; no plug-in alpha.",
+      "relevance": "Defer standard market-cap prior for venue-specific token universes; explicit benchmark prior may be preferable.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN009",
+      "title": "A Test for Superior Predictive Ability",
+      "authors": [
+        "Peter Reinhard Hansen"
+      ],
+      "date": "2005",
+      "url": "https://doi.org/10.1198/073500105000000063",
+      "doi": "10.1198/073500105000000063",
+      "venue": "Journal of Business & Economic Statistics 23(4)",
+      "type": "peer-reviewed mathematical/empirical",
+      "read_depth": "Primary publisher/author abstract; complete paper not obtained",
+      "main_claim": "Studentization and sample-dependent null improve power relative to the reality check in studied settings.",
+      "limitations": "Dependence/bootstrap assumptions and complete candidate universe required; code naming is not proof of calibration.",
+      "relevance": "Preserve diagnostic-only status; calibrate local implementation under null dependence.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN010",
+      "title": "The Probability of Backtest Overfitting",
+      "authors": [
+        "David H. Bailey",
+        "Jonathan M. Borwein",
+        "Marcos López de Prado",
+        "Qiji Jim Zhu"
+      ],
+      "date": "2015 working manuscript; later journal publication",
+      "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+      "doi": null,
+      "venue": "Journal of Computational Finance (manuscript version retrieved)",
+      "type": "peer-reviewed paper manuscript",
+      "read_depth": "Primary author PDF: abstract, definitions and partition/rank discussion; corrected erroneous initial ID retrieval",
+      "main_claim": "CSCV examines selection instability through out-of-sample rank of in-sample winners.",
+      "limitations": "Not a fresh independent market realization or posterior chance of future loss; symmetry and trial universe matter.",
+      "relevance": "Current purged CPCV 6/2 split should be labeled an adapted diagnostic, not silently equated with original CSCV.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN011",
+      "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality",
+      "authors": [
+        "David H. Bailey",
+        "Marcos López de Prado"
+      ],
+      "date": "2014-07-31",
+      "url": "https://davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+      "doi": null,
+      "venue": "Journal of Portfolio Management 40(5)",
+      "type": "peer-reviewed methodological",
+      "read_depth": "Primary author PDF selected pages 6-14: trial variance, effective independent trials, skew/kurtosis, expected maximum",
+      "main_claim": "DSR adjusts Sharpe threshold using trial count/dispersion and selected-return moments.",
+      "limitations": "Relies on estimated trial population; unlogged analyst decisions and dependent returns complicate interpretation.",
+      "relevance": "Local simplified n-only threshold needs explicit name/assumptions or full dispersion/calibration.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "Author investment-industry affiliations disclosed; efficacy claims treated as evidence to test.",
+      "status": "active"
+    },
+    {
+      "id": "FIN012",
+      "title": "... and the Cross-Section of Expected Returns",
+      "authors": [
+        "Campbell R. Harvey",
+        "Yan Liu",
+        "Heqing Zhu"
+      ],
+      "date": "2016 journal; 2014 NBER manuscript",
+      "url": "https://www.nber.org/papers/w20592",
+      "doi": null,
+      "venue": "Review of Financial Studies / NBER",
+      "type": "peer-reviewed empirical/methodological",
+      "read_depth": "Primary NBER abstract; full PDF fetch failed",
+      "main_claim": "Large factor searches require multiple-testing-aware evidence rather than conventional single-test thresholds.",
+      "limitations": "A fixed t>3 is not a universal project-specific threshold; empirical model assumptions and publication selection apply.",
+      "relevance": "Trial census and precommitted comparison family.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN013",
+      "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+      "authors": [
+        "Steven R. Howard",
+        "Aaditya Ramdas",
+        "Jon McAuliffe",
+        "Jasjeet Sekhon"
+      ],
+      "date": "2021 (arXiv v9 2022)",
+      "url": "https://arxiv.org/abs/1810.08240",
+      "doi": "10.1214/20-AOS1991",
+      "venue": "Annals of Statistics 49(2)",
+      "type": "peer-reviewed mathematical",
+      "read_depth": "alphaXiv selected primary pages 1-6,19,22,28,47; conditional assumptions and normal mixture proposition inspected",
+      "main_claim": "Time-uniform bounds permit optional stopping when specified conditional supermartingale/mgf/moment assumptions hold.",
+      "limitations": "Not a universal cure for dependent financial returns; validity is conditional on the null, filtration and variance/moment assumptions, and is distinct from multiplicity across hypotheses.",
+      "replication": "Independent Gaussian normal-mixture and bounded-betting synthetic tests planned.",
+      "conflict": "Some authors affiliated with Voleon; no result-specific conflict established.",
+      "status": "active"
+    },
+    {
+      "id": "FIN014",
+      "title": "Conformal Prediction Beyond Exchangeability",
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "date": "2023",
+      "url": "https://arxiv.org/abs/2202.13415",
+      "doi": "10.1214/23-AOS2276",
+      "venue": "Annals of Statistics 51(2)",
+      "type": "peer-reviewed mathematical",
+      "read_depth": "Selected primary pages 1,3-5,8,15-21,32,40-42 via alphaXiv; theorem and weighting restrictions read",
+      "main_claim": "Coverage loss can be bounded by weighted distributional discrepancies; exchangeability violations need explicit treatment.",
+      "limitations": "Bounds can be vacuous; fixed weights and swap distributions matter; no unconditional local market guarantee.",
+      "relevance": "Predictive residual calibration and abstention experiment, not score-percentile branding.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN015",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "authors": [
+        "Isaac Gibbs",
+        "Emmanuel Candès"
+      ],
+      "date": "2021",
+      "url": "https://arxiv.org/abs/2106.00170",
+      "doi": null,
+      "venue": "NeurIPS 2021",
+      "type": "peer-reviewed conference",
+      "read_depth": "Selected primary pages 1-7,9-10,14-17,19; update, Proposition4.1 and extreme-quantile convention inspected",
+      "main_claim": "Feedback on interval mistakes can control long-run empirical miscoverage under broad shifts.",
+      "limitations": "Long-run frequency is not conditional/local coverage; response lag and infinite sets can make validity unhelpful.",
+      "relevance": "E2 independently tests a simple adaptation, with coverage-width and infinite-set reporting.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN016",
+      "title": "Does Academic Research Destroy Stock Return Predictability?",
+      "authors": [
+        "R. David McLean",
+        "Jeffrey Pontiff"
+      ],
+      "date": "2016",
+      "url": "https://gwern.net/doc/economics/2016-mclean.pdf",
+      "doi": null,
+      "venue": "Journal of Finance 71(1)",
+      "type": "peer-reviewed empirical; primary paper mirrored externally",
+      "read_depth": "Abstract and indexed first-page primary text",
+      "main_claim": "Published stock-return predictors often weaken out of sample and after publication in authors' sample.",
+      "limitations": "Historical US cross-sectional stocks; observed decay is not a forecast of local crypto edges.",
+      "relevance": "Require prospective replication and alpha decay assumptions, not library-of-anomalies promotion.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN017",
+      "title": "The bias of IID resampled backtests for rolling-window mean-variance portfolios",
+      "authors": [
+        "Andrew Paskaramoorthy",
+        "Terence van Zyl",
+        "Tim Gebbie"
+      ],
+      "date": "2025-05-09",
+      "url": "https://arxiv.org/abs/2505.06383",
+      "doi": null,
+      "venue": "arXiv",
+      "type": "preprint",
+      "read_depth": "alphaXiv selected primary text: assumptions, bias derivation, simulation/empirical discussion and conclusions",
+      "main_claim": "Destroying train/test temporal dependence can bias rolling portfolio estimates; under their settings bias can be modest relative to estimation noise, so blanket prohibitions overstate what is known.",
+      "limitations": "Analytic study primarily one risky asset with known constant covariance and stationary latent AR(1) mean; no blanket justification for shuffling across regime shifts, tuning a deployment policy, or counting resamples as new independent data.",
+      "replication": "No independent replication; read as counterevidence and research design caution.",
+      "conflict": "No conflict declaration identified in selected text.",
+      "status": "active"
+    },
+    {
+      "id": "FIN018",
+      "title": "Decision-Induced Ranking Explains Prediction Inflation and Excessive Turnover in SPO-Based Portfolio Optimization",
+      "authors": [
+        "Yi Wang",
+        "Takashi Hasuike"
+      ],
+      "date": "2026-05-02; v4 2026-07-13",
+      "url": "https://arxiv.org/abs/2605.01176",
+      "doi": "10.48550/arXiv.2605.01176",
+      "venue": "arXiv",
+      "type": "preprint, not verified peer-reviewed",
+      "read_depth": "Primary alphaXiv selected pages with KKT derivation, data, baselines, costs, results; arXiv metadata independently verified",
+      "main_claim": "In tested SPO+ linear predictors, ranking-driven decision signals can inflate forecasts and turnover; partial adjustment stabilizes trades.",
+      "limitations": "Three equity/ETF universes, monthly decisions, 0.5% modeled fee, selected hyperparameters; no independent replication; placeholder conference header is not a publication venue.",
+      "relevance": "Recent negative/qualified evidence against automatically adopting end-to-end decision-focused learning.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN019",
+      "title": "Risk-Constrained Kelly Gambling",
+      "authors": [
+        "Enzo Busseti",
+        "Ernest K. Ryu",
+        "Stephen Boyd"
+      ],
+      "date": "2016",
+      "url": "https://www.web.stanford.edu/~boyd/papers/kelly.html",
+      "doi": null,
+      "venue": "Journal of Investing 25(3)",
+      "type": "peer-reviewed mathematical",
+      "read_depth": "Primary author page and first manuscript page; full proof not reread",
+      "main_claim": "Drawdown-probability bounds can yield a convex constraint on growth-optimal betting.",
+      "limitations": "Specified outcome distribution/model crucial; drawdown bound is not robust to unmodeled liquidation/issuer shock.",
+      "relevance": "Research-only alternative to naive fractional Kelly; do not infer known odds from a backtest.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN020",
+      "title": "LedoitWolf and covariance estimation documentation",
+      "authors": [
+        "scikit-learn contributors"
+      ],
+      "date": "Accessed 2026-12-08; public stable docs 1.9.1; experiment uses 1.8.0",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html",
+      "doi": null,
+      "venue": "Official scikit-learn documentation",
+      "type": "primary software documentation",
+      "read_depth": "Estimator formula and references inspected; local installed version recorded",
+      "main_claim": "LedoitWolf estimator shrinks sample covariance toward trace/p times identity with estimated intensity.",
+      "limitations": "Different target from Honey constant-correlation estimator; quadratic matrix loss differs from portfolio utility.",
+      "relevance": "Independent E1's estimator identity and exact version; useful research oracle.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN021",
+      "title": "PyPortfolioOpt User Guide",
+      "authors": [
+        "PyPortfolioOpt maintainers"
+      ],
+      "date": "Accessed 2026-12-08",
+      "url": "https://pyportfolioopt.readthedocs.io/en/stable/UserGuide.html",
+      "doi": null,
+      "venue": "Official documentation",
+      "type": "primary software documentation",
+      "read_depth": "User guide and linked method descriptions; production source not audited",
+      "main_claim": "Provides HRP, Black-Litterman, covariance risk-model and optimization interfaces.",
+      "limitations": "Documentation performance suggestions are not independent efficacy evidence; library does not supply local instrument semantics.",
+      "relevance": "Integrate optional comparison oracle, not replace canonical accounting.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN022",
+      "title": "skfolio documentation",
+      "authors": [
+        "skfolio maintainers"
+      ],
+      "date": "Accessed 2026-12-08",
+      "url": "https://skfolio.org/",
+      "doi": null,
+      "venue": "Official documentation",
+      "type": "primary software documentation",
+      "read_depth": "Overview and indexed transaction-cost/cross-validation sections; full source not audited",
+      "main_claim": "Scikit-learn-compatible portfolio/risk modeling and cross-validation interface, BSD-3-Clause stated.",
+      "limitations": "Validation framework can still be misused temporally; no venue-specific fill or safety proof.",
+      "relevance": "Potential research adapter for optimization family comparisons and nested selection.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN023",
+      "title": "Cvxportfolio documentation",
+      "authors": [
+        "Cvxportfolio contributors"
+      ],
+      "date": "Accessed 2026-12-08; documentation1.5.0",
+      "url": "https://www.cvxportfolio.com/en/stable/",
+      "doi": null,
+      "venue": "Official documentation",
+      "type": "primary software documentation",
+      "read_depth": "Overview plus associated FIN005 primary theory; source not audited",
+      "main_claim": "Policy/market-simulator separation and single/multiperiod optimization models.",
+      "limitations": "Conventional asset-management assumptions do not establish local exchange, lot, issuer or funding correctness.",
+      "relevance": "Use differential objective/constraint research comparator; keep execution and ledger authoritative.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN024",
+      "title": "Convex Optimization",
+      "authors": [
+        "Stephen Boyd",
+        "Lieven Vandenberghe"
+      ],
+      "date": "2004; author course page accessed2026-12-08",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "doi": null,
+      "venue": "Cambridge University Press / author educational page",
+      "type": "textbook and course",
+      "read_depth": "Author resource page verified; tutorial theory supplemented by FIN005",
+      "main_claim": "Convexity, duality and optimality conditions give independently checkable solver criteria.",
+      "limitations": "Book knowledge does not validate any specific solver or economic inputs.",
+      "relevance": "Learning path for KKT, primal/dual residuals, sensitivity and solver verification.",
+      "replication": "Not replicated unless explicitly identified in experiment report; source read depth as stated.",
+      "conflict": "No result-specific conflict established from reviewed material; not a complete conflict audit.",
+      "status": "active"
+    },
+    {
+      "id": "FIN025",
+      "title": "The Stationary Bootstrap",
+      "authors": [
+        "Dimitris N. Politis",
+        "Joseph P. Romano"
+      ],
+      "date": "1994",
+      "url": "https://doi.org/10.1080/01621459.1994.10476870",
+      "doi": "10.1080/01621459.1994.10476870",
+      "venue": "Journal of the American Statistical Association 89(428),1303–1313",
+      "type": "peer-reviewed mathematical",
+      "read_depth": "Publisher abstract and indexed primary first-page construction, weak-stationarity/dependence assumptions and geometric block scheme",
+      "main_claim": "Random geometric-length blocks provide a stationary resampling procedure under weakly dependent stationary-data assumptions.",
+      "limitations": "Asymptotic/statistical assumptions matter; cannot create new market histories or automatically accommodate structural breaks.",
+      "relevance": "Shared dependence-aware resampling kernel and explicit block-length sensitivity.",
+      "replication": "Mechanism reviewed; no complete theorem or paper replication.",
+      "conflict": "No result-specific conflict established from reviewed material.",
+      "status": "active"
+    }
+  ],
+  "search_log": [
+    {
+      "batch": "01-03",
+      "tools": [
+        "alphaXiv discover_papers",
+        "alphaXiv answer_pdf_queries",
+        "Consensus search",
+        "primary web search/open"
+      ],
+      "queries": [
+        "shrinkage/risk parity vs equal weight after costs",
+        "portfolio IID resampling bias",
+        "time-uniform confidence sequences"
+      ],
+      "outcome": "AlphaXiv useful for primary arXiv text; external university/Ledoit PDFs failed via alphaXiv; web fallback attempted. Consensus exhausted included usage and not retried."
+    },
+    {
+      "batch": "04-10",
+      "queries": [
+        "Hansen SPA and DSR definitions",
+        "conformal nonexchangeability and adaptive inference",
+        "PBO correction by exact title",
+        "portfolio robust/CVaR/BL/HRP/Kelly and official libraries",
+        "recent SPO+ turnover negative evidence"
+      ],
+      "outcome": "Primary arXiv theorem/experiment pages and author PDFs obtained; several legacy sources remain abstract-only. Rejected unrelated PBO ID; author PDF recovered. All delivered source notes are original concise paraphrases."
+    }
+  ],
+  "tool_limitations": [
+    "Consensus exhausted included usage; no retry. AlphaXiv failed to fetch two external PDF URLs; web fallback used.",
+    "PBO identifier retrieval mismatch rejected; correct author PDF recovered.",
+    "Black-Litterman scanned body not OCR-readable; only indexed opening-page claims used.",
+    "Some foundational papers remain abstract-only; no full-text conclusions attributed to them.",
+    "Author-linked CVaR full PDF unavailable; CVaR paper remains bibliographic/abstract-level, mathematical formula treated as standard background rather than replicated result."
+  ]
+}
