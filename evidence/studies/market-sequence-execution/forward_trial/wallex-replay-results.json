@@ -1,0 +1,403 @@
+{
+  "scope": "retrospective Wallex paper replay",
+  "protocol": {
+    "schema": "weekly-paper-protocol/1",
+    "venue": "wallex_spot",
+    "schedule": "WEEKLY_MONDAY_UTC",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "XRPUSDT"
+    ],
+    "arms": [
+      "cash",
+      "buy_hold",
+      "weekly_consensus",
+      "equal_blend"
+    ],
+    "per_asset_start_usdt": "100",
+    "rebalance_band": "0.15",
+    "paper_fee_rate": "0.002",
+    "paper_fee_source": "https://api-docs.wallex.ir/",
+    "paper_fee_basis": "documented account-fee example; no account rate was observed",
+    "signal_history_days": 365,
+    "fill_delay_seconds": 300,
+    "fill_window_seconds": 120,
+    "fill_model": "marketable order at first usable recorded bid/ask; size capped by observed top",
+    "code_sha256": {
+      "wallex_trial.py": "e1d0c1654eedefc2e5be6138b333f4c9a54ef9585e418401c462349264328eb7",
+      "preflight.py": "610ed9b085c0ce9d2ff68f82dfba32bb188e1ad95a450a8f3a956c3460e09e79",
+      "register.py": "b98085523d27901184529be7980d7ffadd07a9d06d6fa057822dea1464bc84f3",
+      "low_turnover.py": "b65a47f95e8cb14df08454a597817ef5271e1bfbcac937d70e9de0d8593bf202",
+      "strategy_features.py": "b7f60055d2ce481a15231ceddfee3974fb209467357afc90a06ec375624e0386"
+    }
+  },
+  "start": "2026-09-14T00:00:00.000000Z",
+  "scored_end_exclusive": "2026-12-14T00:00:00.000000Z",
+  "protocol_event_id": "ea4046682cabc71fe5e87fb177da8b771a28de1217fcab17c472f5eea8d1ec9c",
+  "funded_authority": false,
+  "complete_cohort": false,
+  "slots": [
+    {
+      "slot": "2026-09-14T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-09-21T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-09-28T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-10-05T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-10-12T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-10-19T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-10-26T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-11-02T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-11-09T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "lot_rule",
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-11-16T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history"
+        ],
+        "ETHUSDT": [
+          "candle_history"
+        ],
+        "XRPUSDT": [
+          "candle_history"
+        ]
+      }
+    },
+    {
+      "slot": "2026-11-23T00:00:00.000000Z",
+      "missing": {},
+      "quotes": {
+        "BTCUSDT": {
+          "at": "2026-11-23T00:05:00.897463Z",
+          "bid": "61085.15",
+          "ask": "61267.51",
+          "bid_qty": "0.002277",
+          "ask_qty": "0.000749"
+        },
+        "ETHUSDT": {
+          "at": "2026-11-23T00:05:00.897463Z",
+          "bid": "1721.53",
+          "ask": "1724.53",
+          "bid_qty": "0.22069",
+          "ask_qty": "0.21339"
+        },
+        "XRPUSDT": {
+          "at": "2026-11-23T00:05:00.897463Z",
+          "bid": "0.92569",
+          "ask": "0.92861",
+          "bid_qty": "56.7",
+          "ask_qty": "405.2"
+        }
+      },
+      "arms": {
+        "cash": {
+          "BTCUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          },
+          "ETHUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          },
+          "XRPUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          }
+        },
+        "buy_hold": {
+          "BTCUSDT": {
+            "target": 1.0,
+            "fills": 1,
+            "skipped": [],
+            "spread_usdt": "0.0682938200",
+            "quantity": "0.00074900",
+            "observed_top_binding": true,
+            "nav_usdt": "99.8400640376600"
+          },
+          "ETHUSDT": {
+            "target": 1.0,
+            "fills": 1,
+            "skipped": [],
+            "spread_usdt": "0.0869700",
+            "quantity": "0.05798",
+            "observed_top_binding": false,
+            "nav_usdt": "99.7132274412"
+          },
+          "XRPUSDT": {
+            "target": 1.0,
+            "fills": 1,
+            "skipped": [],
+            "spread_usdt": "0.157096",
+            "quantity": "107.6",
+            "observed_top_binding": false,
+            "nav_usdt": "99.643381320"
+          }
+        },
+        "weekly_consensus": {
+          "BTCUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          },
+          "ETHUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          },
+          "XRPUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          }
+        },
+        "equal_blend": {
+          "BTCUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          },
+          "ETHUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          },
+          "XRPUSDT": {
+            "target": null,
+            "fills": 0,
+            "nav_usdt": "100"
+          }
+        }
+      }
+    },
+    {
+      "slot": "2026-11-30T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "quote"
+        ],
+        "ETHUSDT": [
+          "quote"
+        ],
+        "XRPUSDT": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "slot": "2026-12-07T00:00:00.000000Z",
+      "missing": {
+        "BTCUSDT": [
+          "candle_history",
+          "quote"
+        ],
+        "ETHUSDT": [
+          "candle_history",
+          "quote"
+        ],
+        "XRPUSDT": [
+          "candle_history",
+          "quote"
+        ]
+      }
+    }
+  ],
+  "complete_slots": 1,
+  "summary": {
+    "cash": {
+      "ending_nav_usdt": "300",
+      "fills": 0,
+      "spread_usdt": "0",
+      "fee_usdt": "0"
+    },
+    "buy_hold": {
+      "ending_nav_usdt": "299.1966727988600",
+      "fills": 3,
+      "spread_usdt": "0.3123598200",
+      "fee_usdt": "0.4915921007800"
+    },
+    "weekly_consensus": {
+      "ending_nav_usdt": "300",
+      "fills": 0,
+      "spread_usdt": "0",
+      "fee_usdt": "0"
+    },
+    "equal_blend": {
+      "ending_nav_usdt": "300",
+      "fills": 0,
+      "spread_usdt": "0",
+      "fee_usdt": "0"
+    }
+  }
+}
