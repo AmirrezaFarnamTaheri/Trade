@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "worker": "source-integrity",
+  "baseline_sha": "1742c7a8ff4f479e655481712e6f151bc039c259",
+  "status": "REVIEW_PENDING",
+  "sequence": 2,
+  "timestamp_utc": "2026-12-08T23:08:22.833374+00:00",
+  "last_completed": "All5 source identities recomputed; recovered exact receipt-matching 64619-byte executivePDF in repo/archive. Uploaded89605-byte PDF is original prefix plus24986-byte Content Credentials suffix; all8 decoded page streams and72DPI rasters, extracted text match. ZIP855members/CRC/manifest854hashes verified.",
+  "next_action": "Coordinator review/cherry-pick amendment and update live Page source-integrity statement. Signature trust and augmentation actor remain unverified."
+}
