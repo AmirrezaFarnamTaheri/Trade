@@ -29,3 +29,20 @@ An initial local checkpoint-writing command used a repository-relative path from
 ## Remaining gate
 
 The original remote job remains failed. The coordinator must publish this focused workflow repair and observe the **full remote rust-kernel job on the repaired head**. This receipt closes only the demonstrated local dependency-profile diagnosis and repair; it grants no installed-host or financial authority.
+
+## Subsequent developer-profile isolation amendment
+
+The CI repair above intentionally keeps the entire verification group installed. A separate developer-profile issue remained: the ordinary liquidity test module imported Hypothesis unconditionally for one property test, so users of the smaller `dev + research` profile could not collect any of its ordinary tests.
+
+Starting from `617b36b4e5a9aee535454c71acd99958286c7a1b`, only `test_exact_conservation_and_deadline_oracle_for_late_receipts` was moved into `tests/property_stateful/test_liquidity_ladder.py`. That module follows the repository's existing `pytest.importorskip` pattern for optional Hypothesis checks and imports only the four fixture helpers from the ordinary test module. The property function and its decorator are copied byte for byte; an AST comparison also confirms the assertions, generated ranges, budgets and seeds were not changed. The ordinary module now has no Hypothesis import.
+
+Two dependency-profile checks used the prior task's isolated project environment and explicit `PYTHONPATH` pointing to the new source worktree:
+
+| Installed groups | Invoked checks | Observed result |
+|---|---|---|
+| `dev + research` | Ordinary and optional-property liquidity modules | **23 passed, 1 optional module skipped**, in 0.39 seconds |
+| `dev + research + verification` | Both liquidity modules and external conformance | **45 passed, zero skips**, in 3.71 seconds |
+
+The minimal profile was checked to contain no Hypothesis before execution. Its single skip is the optional property module; all ordinary liquidity tests executed. The full profile executes all 24 liquidity tests and 21 external-conformance checks. Both full CI jobs retain the verification group, so the relocated property test remains active there. Runtime source, dependency declarations, lockfile and workflow are unchanged by this amendment. Ruff and `git diff --check` pass.
+
+`profile-isolation-amendment.json` retains STARTED/result observations, source identity, the matching property-body digests and the two new log hashes. `minimal-profile-after.log` and `verification-profile-after.log` preserve both outcomes. The original remote failure and earlier local failure remain untouched. Final-head remote CI still controls acceptance of the integrated branch.

@@ -6,8 +6,6 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import pytest
-from hypothesis import given
-from hypothesis import strategies as st
 
 from gym.domain.accounting.double_entry_ledger import FinancialEnvironment, LedgerScope
 from gym.domain.instruments.quanta import AssetScaleSpec
@@ -192,17 +190,6 @@ def test_duplicate_unsupported_and_overallocated_input_is_not_silently_normalize
         replace(debt(100), due_at=NOW.replace(tzinfo=None))
     with pytest.raises(ValueError, match="unavailable at"):
         assess((account(observed_at=at(1)),))
-
-
-@given(cash=st.integers(0, 100000), claim=st.integers(1, 100000), bill=st.integers(1, 100000))
-def test_exact_conservation_and_deadline_oracle_for_late_receipts(cash, claim, bill):
-    report = assess((account(cash=cash, receivable_quanta=claim),), (debt(bill),), (receipt(claim),))
-    latest = report.latest_settlement
-    row, = latest.liabilities
-    assert row.paid_on_time_quanta == min(cash, bill)
-    assert row.missed_at_due_quanta == max(0, bill - cash)
-    assert row.remaining_quanta == max(0, bill - cash - claim)
-    assert latest.balances[0].available_quanta + row.paid_on_time_quanta + row.paid_late_quanta == cash + claim
 
 
 def body():
