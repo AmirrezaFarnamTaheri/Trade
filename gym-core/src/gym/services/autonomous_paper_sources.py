@@ -8,13 +8,14 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ..adapters.store import MarketDB
+from ..adapters.store import MIGRATIONS, MarketDB
 from ..domain.autonomous_paper import MAX_BOOK_ROWS, MAX_SNAPSHOT_BYTES
 from ..domain.bars import BarSpec, qualified
 from ..domain.decision_workflow import amount, integer
 from ..domain.market_models import instant
 from ..domain.model import QualityLimits, iso
 from .data_portal import DataPortal
+from .local_data_files import read_pinned
 
 
 def file_digest(path):
@@ -93,14 +94,33 @@ def freeze_source(root, location):
 @contextmanager
 def frozen_market(root, source):
     path = Path(root) / "autonomous-inputs" / (source["snapshot_sha256"] + ".sqlite3")
-    if (path.is_symlink() or not path.is_file() or path.stat().st_size != source["bytes"]
-            or file_digest(path) != source["snapshot_sha256"]):
+    try:
+        _, captured = read_pinned(path, source["snapshot_sha256"], MAX_SNAPSHOT_BYTES)
+    except ValueError:
+        raise ValueError("frozen market source is missing or changed") from None
+    if len(captured) != source["bytes"]:
         raise ValueError("frozen market source is missing or changed")
-    database = MarketDB(path, readonly=True)
+    database = _MemoryMarketDB(captured)
     try:
         yield database
     finally:
         database.c.close()
+
+
+class _MemoryMarketDB(MarketDB):
+    """Native query interface over the exact verified bytes, with no second path read."""
+
+    def __init__(self, captured):
+        self.c = sqlite3.connect(":memory:", isolation_level=None)
+        try:
+            self.c.deserialize(captured)
+            self.c.execute("PRAGMA query_only=ON")
+            self.schema_version = self.c.execute("PRAGMA user_version").fetchone()[0]
+            if self.schema_version not in (6, 7, len(MIGRATIONS)):
+                raise ValueError("unsupported frozen native market schema")
+        except BaseException:
+            self.c.close()
+            raise
 
 
 def market_preflight(database, request):

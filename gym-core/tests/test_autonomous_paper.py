@@ -2,6 +2,7 @@
 
 import copy
 import json
+import sqlite3
 from datetime import timedelta
 from decimal import Inexact, Rounded, localcontext
 from fractions import Fraction
@@ -13,6 +14,7 @@ from gym.domain.model import InstrumentId
 from gym.domain.strategy import digest
 from gym.services import autonomous_paper as coordinator
 from gym.services import autonomous_paper_replay as replay
+from gym.services import autonomous_paper_sources as sources
 from gym.services.autonomous_paper_sources import (
     freeze_source,
     frozen_market,
@@ -275,3 +277,35 @@ def test_caller_decimal_context_cannot_change_autonomous_cash_or_native_outputs(
         context.traps[Inexact] = context.traps[Rounded] = True
         hostile = coordinator.autonomous_paper_research(tmp_path / "hostile", value, market_root=tmp_path / "source")
     assert hostile["report"]["accounts"] == first["report"]["accounts"]
+
+
+def test_frozen_market_consumes_exact_verified_bytes_during_path_replacement(tmp_path, monkeypatch):
+    database = native_fixture(tmp_path / "source")
+    location = source_location(market_root=tmp_path / "source", adapted_manifest=None, adapted_manifest_sha256=None)
+    first = freeze_source(tmp_path / "runs", location)
+    first_path = tmp_path / "runs" / first["artifact"]
+    original_bytes = first_path.read_bytes()
+    database.c.execute("DELETE FROM book_top")
+    database.c.close()
+    replacement = freeze_source(tmp_path / "other", location)
+    replacement_bytes = (tmp_path / "other" / replacement["artifact"]).read_bytes()
+    original_read = sources.read_pinned
+    fired = {"once": False}
+
+    def replace_after_capture(*args, **kwargs):
+        result = original_read(*args, **kwargs)
+        first_path.write_bytes(replacement_bytes)
+        fired["once"] = True
+        return result
+
+    monkeypatch.setattr(sources, "read_pinned", replace_after_capture)
+    try:
+        with frozen_market(tmp_path / "runs", first) as frozen:
+            assert fired["once"]
+            assert first_path.read_bytes() == replacement_bytes
+            assert frozen.c.execute("SELECT COUNT(*) FROM book_top").fetchone()[0] == 360
+            with pytest.raises(sqlite3.OperationalError, match="readonly"):
+                frozen.c.execute("DELETE FROM book_top")
+    finally:
+        first_path.write_bytes(original_bytes)
+    assert sources.file_digest(first_path) == first["snapshot_sha256"]
