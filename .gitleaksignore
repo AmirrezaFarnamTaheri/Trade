@@ -193,3 +193,13 @@ e0ae38553c884e09348199fb5a7156b5cb49e0ca:evidence/studies/v3-adaptive-engine/ven
 761d78b3c2c383218ebebc2a985ac29687ba7b02:docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/checkpoint.json:generic-api-key:42
 761d78b3c2c383218ebebc2a985ac29687ba7b02:docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/checkpoint.json:generic-api-key:43
 761d78b3c2c383218ebebc2a985ac29687ba7b02:docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/checkpoint.json:generic-api-key:44
+
+# Four exact native model-fixture digest matches; source and exact-tree publication identities.
+be89c720ba338a5cef287876a5e9f01d45f626b9:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/events.json:generic-api-key:33
+08bce304c7aee7744af1b47fd31676396c2bf2c5:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/events.json:generic-api-key:33
+be89c720ba338a5cef287876a5e9f01d45f626b9:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/receipts.jsonl:generic-api-key:1
+08bce304c7aee7744af1b47fd31676396c2bf2c5:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/receipts.jsonl:generic-api-key:1
+be89c720ba338a5cef287876a5e9f01d45f626b9:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/events.json:generic-api-key:62
+08bce304c7aee7744af1b47fd31676396c2bf2c5:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/events.json:generic-api-key:62
+be89c720ba338a5cef287876a5e9f01d45f626b9:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/receipts.jsonl:generic-api-key:2
+08bce304c7aee7744af1b47fd31676396c2bf2c5:docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/example-01/receipts.jsonl:generic-api-key:2
