@@ -1,0 +1,24 @@
+{
+  "schema": "model-provenance-implementation-protocol/1",
+  "registered_before_code": true,
+  "baseline_sha": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "claims": [
+    "Historical post-decision or unresolved model information cannot support a clean temporal eligibility result",
+    "Prospective temporal eligibility requires immutable model/protocol/completeforecast freeze before later outcomes",
+    "Counterfactual/anonymization sensitivity is descriptive and never a cleanliness proof"
+  ],
+  "oracles": [
+    "Exact Brier losses over hand-calculated binary fixtures",
+    "Native registration/forecast/outcome clock ordering",
+    "Existing registry same-parent/store attempt census"
+  ],
+  "stop_rules": [
+    "No production promotion",
+    "No provider or paid LLM calls",
+    "No protected cohort reads",
+    "Preserve failed/incomplete trials and all paired units"
+  ],
+  "limits": [
+    "Synthetic supplied predictions only; no real efficacy/provenance measurement"
+  ]
+}

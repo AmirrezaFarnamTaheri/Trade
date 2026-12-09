@@ -1,0 +1,38 @@
+{
+  "initiative_id": "DATA-08",
+  "baseline_sha": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "branch": "rnd/model-provenance-2026-12-09",
+  "actor": "finish_rl_review",
+  "status": "IN_PROGRESS",
+  "sequence": 1,
+  "recorded_at_utc": "2026-12-08T23:56:58.440354+00:00",
+  "scope": [
+    "new model provenance/contamination contracts and service",
+    "targeted tests",
+    "workers/model-provenance docs/example"
+  ],
+  "purpose": "Version model knowledge and fail closed on unsupported clean historical/prospective claims without invoking models or consuming protected cohorts.",
+  "acceptance": [
+    "Immutable model versions, unknown updates and model/receipt/forecast/outcome clocks",
+    "Existing ExperimentRegistry trial census preserves every planned attempt and negative/incomplete outcome",
+    "Paired original/anonymized/counterfactual loss and baseline comparisons with explicit non-causal diagnostic limits",
+    "No clean skill, independent custody or actual model provenance inferred from supplied metadata",
+    "Strict bounded adapter and runnable synthetic example"
+  ],
+  "last_completed": "Read complete DATA-08 recommendation and existing ResearchProtocol/ExperimentRegistry. Verified public coordinator recovery-02 independently.",
+  "next_action": "Implement strict contracts and existing-registry-backed model/version/forecast/outcome records; freeze a synthetic test protocol before evaluating supplied predictions.",
+  "commands": [
+    {
+      "command": "Source/registry inspection and public38698 recovery readback",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "Public recovery3records15snapshots47d77bce anchor matches; two priorunfinishedattempts retained"
+    }
+  ],
+  "external_unknowns": [
+    "Real provider/pretraining/adaptation provenance",
+    "Real model artifact/authenticity and provider update guarantees",
+    "Actual inference/retrieval evidence and outcome custody",
+    "Independent authorized reviewer and prospective performance"
+  ]
+}
