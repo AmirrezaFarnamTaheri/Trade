@@ -11,6 +11,7 @@ from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from ..instruments.quanta import AssetScaleSpec
+from ..periods import instant
 
 if TYPE_CHECKING:
     from ..forecasts.proposals import CapitalBudgetRequest
@@ -99,6 +100,7 @@ class LeaseGrant:
         LeaseAllocation(self.scale, self.quanta)
         if not isinstance(self.expires_at, datetime) or self.expires_at.utcoffset() is None:
             raise ValueError("timezone-aware lease expiry required")
+        object.__setattr__(self, "expires_at", instant(self.expires_at))
         if (type(self.additional_allocations) is not tuple or len(self.additional_allocations) > 63
                 or any(type(row) is not LeaseAllocation for row in self.additional_allocations)):
             raise ValueError("invalid additional capital lease allocations")
@@ -139,11 +141,16 @@ class CapitalLease:
     state: LeaseState
     changed_at: datetime
 
+    def __post_init__(self):
+        object.__setattr__(self, "changed_at", instant(self.changed_at))
+
     def usable_at(self, at):
+        at = instant(at)
         return self.state == LeaseState.ACTIVE and self.changed_at <= at < self.grant.expires_at
 
 
 def apply_lease_event(prior, event, at, *, unsettled_orders=False):
+    at = instant(at)
     if prior is None:
         if event.grant is None or at >= event.grant.expires_at:
             raise ValueError("lease must be granted before lifecycle changes or expiry")
