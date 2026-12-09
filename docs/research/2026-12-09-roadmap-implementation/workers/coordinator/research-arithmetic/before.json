@@ -1,0 +1,18 @@
+{
+  "status": "FAILED",
+  "source_head": "1d880cc07b4e2f13e3bf338d163cce2bad3cf33d",
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_research_arithmetic_context.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/decimal-before"
+  ],
+  "cwd": "gym-core",
+  "started_at": "2026-12-09T00:23:42.294832+00:00",
+  "new_witness_file_uncommitted": true,
+  "exit_code": 1,
+  "output_sha256": "695b3ba900e34908a4e80f8818f5a0f582b0f5a0e74ea9ff10b79b0907fd1502",
+  "finished_at": "2026-12-09T00:23:42.722889+00:00"
+}

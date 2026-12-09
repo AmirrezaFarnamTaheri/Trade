@@ -3,10 +3,11 @@
 Source authority and rights are declarations, never credentials or verification.
 """
 import re
-from decimal import Decimal, localcontext
+from decimal import Decimal
 
 from ..domain.market_models import fields
 from ..domain.model import iso, parse_ts
+from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from .research_grounding import _number
 
@@ -148,8 +149,7 @@ def validate_supersession(body, predecessors):
 
 
 def material_identity(row):
-    with localcontext() as context:
-        context.prec = 160
+    with research_decimal_context(160):
         value = row["value"] if row["kind"] == "NEWS" else str(_number(row["value"]).normalize())
     evidence = row.get("evidence")
     return digest({"value": value, "unit_epoch": row.get("unit_epoch"), "components": row.get("components"),
@@ -208,8 +208,7 @@ def scaled_value(row):
     evidence = row.get("evidence")
     if evidence is None or evidence["measure"]["kind"] == "TEXT":
         raise ValueError("scaled numeric value needs typed numeric evidence")
-    with localcontext() as context:
-        context.prec = 160
+    with research_decimal_context(160):
         return _number(row["value"]) * (Decimal(10) ** evidence["measure"]["scale"])
 
 

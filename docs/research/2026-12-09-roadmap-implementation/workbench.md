@@ -77,6 +77,21 @@ The thesis input schema is demonstrated in the synthetic case's `observations` a
 
 The liquidity example includes exact integer quanta, accounts, dated obligations and explicit conditional receipts/transfers. Cash, NAV, inaccessible balances and debt remain distinct. Unsupported ownership/currency pooling is refused; a later cure does not delete a missed deadline. Journal-backed projections use `accounts_from_journal` in `services/treasury/liquidity_io.py`, which verifies the journal's state and reports unresolved reconciliation breaks.
 
+## Versioned thesis lifecycle and bounded review queue
+
+```text
+gymctl workbench thesis-lifecycle ROOT REQUEST.json --store demo
+gymctl workbench thesis-lifecycle ROOT EVALUATE.json --store demo --evidence-root EXISTING_EVIDENCE_ROOT
+```
+
+The lifecycle uses the existing experiment registry and records immutable policy, version, evaluation, review and retirement events. Start with `workers/thesis-lifecycle/example-policy.json`; use the returned policy event ID in `example-version.json` instead of its all-zero placeholder. Every mutating request has schema `tradinggym-thesis-lifecycle/1`, an action and a unique `request_id`. Save exact request bytes before execution and retry the same operation identity after an uncertain interruption; changed content or a changed explicit evidence path is refused.
+
+Actions are `register_policy`, `register_version`, `evaluate`, `review`, `retire` and `queue`. Only `evaluate` accepts `--evidence-root`; paths inside request JSON are rejected. Evaluation uses the actual consumption clock and existing evidence journal. Missing, stale, withdrawn or unusable evidence produces retained abstention or invalidation. It never initializes a missing evidence journal. A version embeds a thesis request with `as_of: null`; it cannot replace the native evaluation clock with a historical claim.
+
+Review policy bounds active theses, pending reviews, review capacity per time window, review interval and evaluation age. Unknown capacity is not unlimited. Denied versions remain recorded, and supersession or retirement preserves already-due review obligations. A declared materiality priority does not establish actual portfolio impact. `ACCEPT_FOR_RESEARCH`, `ACKNOWLEDGE` and `REJECT` record documentary dispositions; reviewer identity remains unauthenticated. A fresh evaluation of the current review basis is required for research-reference eligibility, which never grants financial authority.
+
+A read-only queue request is exactly `{"schema":"tradinggym-thesis-lifecycle/1","action":"queue","policy_id":"RETURNED_POLICY_EVENT_SHA256","through":null,"as_of":null}`. Save the returned sequence bound and time for a repeatable historical snapshot. Queue reads validate the existing journal and never initialize an absent one. A queue response cannot claim fresh monitoring or reference eligibility; process liveness stays unknown. The native-clock example and independent review under `workers/thesis-lifecycle/` demonstrate source revision, exact retry, terminal backlog retention, capacity denial and interrupted transaction recovery. Actual owner mandates, independent custody, source authenticity, reviewer authentication and prospective monitoring benefit remain unresolved.
+
 ## Paired task quality and complete declared costs
 
 ```bash
