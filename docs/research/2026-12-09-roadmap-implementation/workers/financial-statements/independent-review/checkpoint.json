@@ -1,0 +1,49 @@
+{
+  "schema": "tradinggym-independent-statement-review/1",
+  "status": "IN_PROGRESS",
+  "as_of_user_date": "2026-12-09",
+  "source_service_commit": "5a8f03a3d4a02159812a67bf30e3f163c256219b",
+  "reviewer": "separate-context-agent-shared-workspace",
+  "scope": [
+    "XML resource/entity/no-network boundary",
+    "Exact unit, entity, reporting-period and namespace constraints",
+    "Duplicate facts, restatements and disputed adjustments",
+    "Original-source versus derived-excerpt identity",
+    "Existing evidence rights and receipt integration"
+  ],
+  "already_in_baseline": [
+    "Generated fact IDs cannot collide with legal XML id spellings; author added regression",
+    "Residual rounding comparison stays inside localcontext; author added regression"
+  ],
+  "commands": [
+    {
+      "command": "targeted two-case arithmetic probe over stable author source",
+      "exit_code": 0,
+      "outcome": "Both concrete defects reproduced; no runtime or source mutation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "FS-REVIEW-01",
+      "status": "REPRODUCED",
+      "finding": "Valid bounded source amount plus accepted +1 then -1 fails on a larger intermediate; reversed order succeeds.",
+      "witness": "arithmetic-witness-before.json"
+    },
+    {
+      "id": "FS-REVIEW-02",
+      "status": "REPRODUCED",
+      "finding": "Local precision guard still inherits an ambient exponent range that can overflow valid statement inputs.",
+      "witness": "arithmetic-witness-before.json"
+    }
+  ],
+  "remaining": [
+    "Review stable service and contracts",
+    "Run targeted adversarial and independent arithmetic probes",
+    "Fix and test concrete defects within owned modules only",
+    "Append exact validation and recovery receipts; send review commits to coordinator"
+  ],
+  "financial_authority": false,
+  "accounting_adjudication": null,
+  "source_authenticity": null,
+  "author_final_bundle_commit": "1cb171ad3b7a2529a69c2c12b22a370c877f09e7"
+}

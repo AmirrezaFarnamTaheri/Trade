@@ -1,0 +1,34 @@
+{
+  "source_local_commit": "1cb171ad3b7a2529a69c2c12b22a370c877f09e7",
+  "source_head_kind": "original author local source identity; public publication mapping belongs to coordinator",
+  "cases": [
+    {
+      "id": "FS-REVIEW-01",
+      "source_amount": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "adjustment_sequence": [
+        "1",
+        "-1"
+      ],
+      "observed_error": "ValueError: statement values require bounded plain finite decimal strings",
+      "reverse_sequence": [
+        "-1",
+        "1"
+      ],
+      "reverse_status": "RECONCILED_REVIEW_REQUIRED",
+      "reverse_normalized": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "expected": "Both orders should produce the original source amount under exact signed arithmetic."
+    },
+    {
+      "id": "FS-REVIEW-02",
+      "source_assets": "1000",
+      "ambient_context": {
+        "precision": 2,
+        "Emax": 2,
+        "Emin": -2
+      },
+      "observed_error": "decimal.Overflow",
+      "expected": "Exact residual 900, UNRECONCILED, without dependence on caller exponent limits."
+    }
+  ],
+  "scope": "Synthetic arithmetic witnesses; no accounting or financial authority."
+}
