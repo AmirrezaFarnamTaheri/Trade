@@ -1,0 +1,13 @@
+{
+  "status": "IN_PROGRESS",
+  "baseline_sha": "569466c17afe4981d5878fb053eb30f742ae5f22",
+  "scope": "Autonomous bounded strategy/portfolio/treasury research over native or explicitly adapted local data",
+  "owner": "roadmap_closure",
+  "owned_paths": ["gym-core/src/gym/domain/autonomous_paper.py", "gym-core/src/gym/services/autonomous_paper*.py", "gym-core/tests/test_autonomous_paper.py"],
+  "contract": "autonomous_paper_research(root, request, *, market_root=None, adapted_manifest=None, adapted_manifest_sha256=None, store='demo')",
+  "reuse": ["ResearchLedger frozen native strategy", "portfolio/DataPortal/PaperSession/PortfolioPolicy", "exact native liquidity ladder", "ExperimentRegistry immutable registration/result", "native run-store"],
+  "requirements": ["Strict bounded accounts, assets, dates and workload", "No nonempty opening holdings", "Separate per-account/venue/currency cash", "Ring-fence buffer and all declared liabilities before trading allocation", "No implicit FX or conditional receipts", "Explicit native versus modeled provenance", "Freeze inputs before computation; exact retry and conflicting identity refusal"],
+  "next_action": "Implement strict request/treasury contract and tests, then native source freezing and portfolio composition; integrate independently supplied verified adaptation loader",
+  "funded_authority": false,
+  "empirical_efficacy": "NOT_ESTABLISHED"
+}
