@@ -35,7 +35,7 @@ def unit(index=1):
             "item_evidence_ref": "fixture:synthetic-decision", "event_at": stamp(28, year=2025, month=12),
             "published_at": stamp(29, year=2025, month=12), "received_at": stamp(30, year=2025, month=12),
             "decision_at": stamp(5), "outcome_at": stamp(6), "retrieval_available_at": None,
-            "variants": {"ORIGINAL": "1" * 64, "ANONYMIZED": "2" * 64, "COUNTERFACTUAL": "3" * 64}}
+            "variants": {name: f"{index * 10 + offset:064x}" for offset, name in enumerate(("ORIGINAL", "ANONYMIZED", "COUNTERFACTUAL"), 1)}}
 
 
 class Harness:
@@ -419,3 +419,100 @@ def test_outcomes_share_one_complete_forecast_set_and_retry_does_not_add_a_resul
     assert len({r["forecast_set_sha256"] for r in outcomes}) == 1
     census = h.call("census", protocol_id=h.protocol["id"])
     assert len(census["results"]) == 1 and census["registry_census"]["repeated_result_attempts"] == 0
+
+
+def test_independent_review_same_served_binding_cannot_be_its_own_baseline(h):
+    alias = {**model("baseline"), "model_key": "renamed-candidate", "version_tag": "alias"}
+    with pytest.raises(ValueError, match="same served-model binding"):
+        h.setup(candidate=alias)
+
+
+def test_independent_review_repeated_variant_inputs_are_not_independent_units(h):
+    first, repeated = unit(1), unit(2)
+    repeated["variants"] = deepcopy(first["variants"])
+    with pytest.raises(ValueError, match="variant input"):
+        h.setup(units=[first, repeated])
+
+
+def test_independent_review_relabelled_input_variants_remain_overlapping(h):
+    h.setup()
+    renamed = deepcopy(h.definition)
+    renamed["units"][0].update(unit_id="renamed-case", independent_unit_id="renamed-issuer", item_sha256="9" * 64)
+    other = h.call("register_protocol", definition=renamed)
+    census = h.call("census", protocol_id=h.protocol["id"])
+    assert census["overlapping_registered_protocols"] == [other["id"]]
+
+
+def test_independent_review_outcomes_freeze_all_attempts_of_same_protocol(h):
+    h.setup(claim="CLEAN_HISTORICAL")
+    h.forecasts()
+    h.outcomes()
+    h.evaluate()
+    h.attempt = h.call("begin_attempt", protocol_id=h.protocol["id"], trial_label="after-outcome-attempt")
+    with pytest.raises(ValueError, match="protocol.*outcome|outcome.*protocol"):
+        h.call("forecast", attempt_id=h.attempt["id"], forecast=h.prediction(h.candidate, unit(), "ORIGINAL"))
+    census = h.call("census", protocol_id=h.protocol["id"])
+    assert census["unfinished_attempt_ids"] == [h.attempt["id"]]
+    assert len(census["attempts"]) == 2
+
+
+def test_independent_review_census_does_not_create_missing_store(tmp_path):
+    root = tmp_path / "not-created"
+    with pytest.raises(ValueError, match="existing.*journal"):
+        service.model_provenance_action(root, {"schema": service.SCHEMA, "action": "census", "protocol_id": "a" * 64})
+    assert not root.exists()
+
+
+def test_independent_review_exact_forecast_retry_survives_protocol_outcome_freeze(h):
+    h.setup()
+    h.forecasts()
+    original_request = deepcopy(h.last)
+    first = service.model_provenance_action(h.root, original_request)
+    h.outcomes()
+    h.evaluate()
+    retried = service.model_provenance_action(h.root, original_request)
+    assert retried["idempotent"] and retried["event"]["id"] == first["event"]["id"]
+    census = h.call("census", protocol_id=h.protocol["id"])
+    assert len(census["results"]) == 1 and len(census["attempts"]) == 1
+
+
+@pytest.mark.parametrize("legacy_case,reason", [
+    ("same_binding", "BASELINE_CANDIDATE_BINDINGS_NOT_DISTINCT"),
+    ("repeated_inputs", "VARIANT_INPUTS_REUSED_ACROSS_UNITS"),
+])
+def test_independent_review_legacy_protocols_stay_visible_but_cannot_be_eligible(h, legacy_case, reason):
+    h.setup()
+    definition = deepcopy(h.definition)
+    if legacy_case == "same_binding":
+        h.candidate = h.call("register_model", model={**model("baseline"), "model_key": "legacy-alias"})
+        definition["candidate_model_id"] = h.candidate["id"]
+    else:
+        second = unit(2)
+        second["variants"] = deepcopy(definition["units"][0]["variants"])
+        definition["units"].append(second)
+    # Reproduce a valid pre-fix persisted event without mutating or deleting it.
+    legacy = {key: value for key, value in h.protocol.items() if key not in ("id", "kind", "parent", "store", "recorded_at")}
+    legacy.update(definition=definition, operation_id="legacy-registration", request_sha256="8" * 64)
+    with ExperimentRegistry(h.root, store="demo") as registry:
+        h.protocol = registry.append("EXPERIMENT", None, legacy)
+    h.definition = definition
+    h.attempt = h.call("begin_attempt", protocol_id=h.protocol["id"], trial_label="legacy-review")
+    h.forecasts()
+    h.outcomes()
+    report = h.evaluate()["report"]
+    assert reason in {row["reason"] for row in report["blockers"]}
+    assert not report["eligible_for_independent_temporal_review"]
+    assert not report["diagnostics"]["independent_unit_identity_verified"]
+    if legacy_case == "repeated_inputs":
+        assert report["diagnostics"]["variant_inputs_reused_across_units"]
+        assert report["diagnostics"]["distinct_variant_inputs"] == 3
+    assert h.call("census", protocol_id=h.protocol["id"])["results"][0]["state"] == "COMPLETED"
+
+
+def test_independent_review_content_relabelled_between_item_and_variant_stays_overlapping(h):
+    h.setup()
+    other = deepcopy(h.definition)
+    other["units"] = [unit(2)]
+    other["units"][0]["item_sha256"] = unit()["variants"]["ANONYMIZED"]
+    registered = h.call("register_protocol", definition=other)
+    assert h.call("census", protocol_id=h.protocol["id"])["overlapping_registered_protocols"] == [registered["id"]]

@@ -5,14 +5,17 @@ reads protected evaluations, selects a winning trial, or authenticates a provide
 """
 
 import json
+from pathlib import Path
 
 from ..domain.market_models import fields
 from ..domain.model import now_utc
 from ..domain.model_provenance import (
     binding_key,
+    cohort_identities,
     identifier,
     information_blockers,
     paired_diagnostics,
+    reused_variant_inputs,
     text,
     timestamp,
     validate_forecast,
@@ -93,8 +96,9 @@ class _ModelEvidence:
     def register_protocol(self):
         definition = self.request["definition"]
         validate_protocol(definition)
-        for key in ("baseline_model_id", "candidate_model_id"):
-            self.entry(definition[key], "MODEL_VERSION")
+        models = [self.entry(definition[key], "MODEL_VERSION") for key in ("baseline_model_id", "candidate_model_id")]
+        if models[0]["binding_key"] == models[1]["binding_key"]:
+            raise ValueError("baseline and candidate cannot use the same served-model binding")
         if any(digest(r["definition"]) == digest(definition) for r in self.records("MODEL_PROTOCOL")):
             raise ValueError("identical protocol already registered; use its existing attempt census")
         if definition["claim"] == "PROSPECTIVE" and any(timestamp(u["decision_at"]) <= now_utc() for u in definition["units"]):
@@ -142,8 +146,9 @@ class _ModelEvidence:
             raise ValueError("forecast retrieval snapshot differs from the frozen policy")
         if timestamp(value["forecast_created_at"]) > now_utc():
             raise ValueError("forecast creation time cannot be in the future")
-        if self.records("MODEL_OUTCOME", attempt["id"]):
-            raise ValueError("all forecasts are frozen before any outcome is accepted")
+        attempts = self.records("MODEL_ATTEMPT", protocol["id"])
+        if any(self.records("MODEL_OUTCOME", row["id"]) for row in attempts):
+            raise ValueError("all forecasts are frozen: this protocol already contains an outcome")
         slot = (value["unit_id"], value["model_version_id"], value["variant"])
         if any(tuple(r["forecast"][k] for k in ("unit_id", "model_version_id", "variant")) == slot
                for r in self.records("MODEL_FORECAST", attempt["id"])):
@@ -175,13 +180,18 @@ class _ModelEvidence:
                             "forecasts_frozen_through": max(r["recorded_at"] for r in forecasts)})
 
     def overlap(self, protocol):
-        units = {(key, u[key]) for u in protocol["definition"]["units"] for key in ("independent_unit_id", "item_sha256")}
+        units = cohort_identities(protocol["definition"])
         return [r["id"] for r in self.records("MODEL_PROTOCOL") if r["id"] != protocol["id"]
-                and units.intersection((key, u[key]) for u in r["definition"]["units"] for key in ("independent_unit_id", "item_sha256"))]
+                and units.intersection(cohort_identities(r["definition"]))]
 
     def blockers(self, protocol, forecasts):
         definition, reasons = protocol["definition"], []
         updates = {r["binding_key"] for r in self.records("MODEL_UPDATE")}
+        bindings = [self.entry(definition[key], "MODEL_VERSION")["binding_key"] for key in ("baseline_model_id", "candidate_model_id")]
+        if len(set(bindings)) != 2:
+            reasons.append({"reason": "BASELINE_CANDIDATE_BINDINGS_NOT_DISTINCT"})
+        if reused_variant_inputs(definition):
+            reasons.append({"reason": "VARIANT_INPUTS_REUSED_ACROSS_UNITS"})
         for key in ("baseline_model_id", "candidate_model_id"):
             version = self.entry(definition[key], "MODEL_VERSION")
             if version["binding_key"] in updates:
@@ -274,6 +284,8 @@ def model_provenance_action(root, request, *, store="demo"):
         raise ValueError("model provenance input exceeds 1 MiB")
     if action != "census":
         identifier(request["request_id"])
+    elif not (Path(root) / "experiments.sqlite3").is_file():
+        raise ValueError("census requires an existing model evidence journal")
     with ExperimentRegistry(root, store=store) as registry:
         evidence = _ModelEvidence(registry, request)
         if action == "census":

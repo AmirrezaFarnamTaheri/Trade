@@ -1,0 +1,10 @@
+{
+  "original_native_artifacts": {
+    "example-01/events.json": "f02ffa67b673e0c685b367d68c9065502211d2c97fd920e1d8cef8187c7042e4",
+    "example-01/experiments.sqlite3": "84df89fe27b7d8687a574364aae1eb6cbfb5a9b00f8eed5426e4b540e4f8333e",
+    "example-01/receipts.jsonl": "f48b58618b92145582cddbf1dec251b978f48a9a6f1a7a55de55a4715bc40b97",
+    "example-01/requests.jsonl": "c14a15eed84bfde0b3cc1debe2c5580c4f58c5b1defa8a2ebf55f1be4c511aa6",
+    "example-01/result.json": "c3917d6f46354ad92bafa190af12624d3d44b74464dbee6346497e197461cdd9"
+  },
+  "purpose": "Check byte-for-byte preservation after independent guard fixes and any fresh example-02 generation."
+}

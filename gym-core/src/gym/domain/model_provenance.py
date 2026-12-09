@@ -126,6 +126,23 @@ def validate_protocol(protocol):
             raise ValueError("duplicate unit or independent-unit identity")
     if len({tuple(sorted(unit["variants"])) for unit in units}) != 1:
         raise ValueError("every unit must have the same paired variants")
+    if reused_variant_inputs(protocol):
+        raise ValueError("variant input identities must be distinct across declared independent units")
+
+
+def reused_variant_inputs(protocol):
+    values = [value for unit in protocol["units"] for value in unit["variants"].values()]
+    return len(values) != len(set(values))
+
+
+def cohort_identities(protocol):
+    """Include rendered inputs as well as caller-assigned cohort/item labels."""
+    identities = set()
+    for unit in protocol["units"]:
+        identities.add(("independent_unit_id", unit["independent_unit_id"]))
+        identities.add(("content_sha256", unit["item_sha256"]))
+        identities.update(("content_sha256", value) for value in unit["variants"].values())
+    return identities
 
 
 def validate_forecast(value):
@@ -210,6 +227,9 @@ def paired_diagnostics(protocol, forecasts, outcomes):
                                           "paired_units": int(count), "mean_loss_change": str(sum(differences) / count)})
     return {"baseline_comparisons": comparisons, "sensitivity": sensitivities,
             "declared_independent_units": len(protocol["units"]), "contamination_status": "NOT_DETERMINED",
+            "distinct_variant_inputs": len({value for unit in protocol["units"] for value in unit["variants"].values()}),
+            "variant_inputs_reused_across_units": reused_variant_inputs(protocol),
+            "independent_unit_identity_verified": False,
             "cleanliness_proven_by_probe": False,
             "counterfactual_target_rule": "1 minus the original binary outcome; a declared synthetic intervention, not another observed world",
             "interpretation": "Loss changes can have either sign. Anonymization/counterfactual sensitivity is descriptive; "

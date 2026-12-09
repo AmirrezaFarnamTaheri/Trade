@@ -1,0 +1,19 @@
+{
+  "status": "COMPLETE",
+  "baseline": "7904e827dc20c41dbf829d3a341a91225950de1b",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_model_provenance.py",
+    "tests/test_experiment_census.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/pytest-model-review-after"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/model-provenance-review/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/model-provenance-review/gym-core/src",
+  "started_utc": "2026-12-09T00:13:00.290708+00:00",
+  "exit_code": 0,
+  "completed_utc": "2026-12-09T00:13:01.657868+00:00",
+  "log_sha256": "55f0c27bd95614e5d247bdccb702bd9ed10af257d808da34a5a2eec93b3a2d60"
+}
