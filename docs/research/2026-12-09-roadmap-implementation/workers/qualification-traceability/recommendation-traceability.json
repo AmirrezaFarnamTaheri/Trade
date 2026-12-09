@@ -1,13 +1,13 @@
 {
   "schema": "tradinggym-implementation-traceability/1",
-  "source_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
-  "source_retrieval_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
-  "public_source_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+  "source_commit": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+  "source_retrieval_commit": "272aeff297256138195ae89772679a202967df73",
+  "public_source_commit": "272aeff297256138195ae89772679a202967df73",
   "publication_equivalence": {
-    "local_sha": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
-    "remote_sha": "67a030c660d41e9c4339807fa0317f7c73f36e23",
-    "tree_sha": "8324fb114014efdca7734c6f493d3f99705859d4",
-    "basis": "Coordinator connector publication verified exact tree equality before leased fast-forward update."
+    "local_sha": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+    "remote_sha": "272aeff297256138195ae89772679a202967df73",
+    "tree_sha": "35b04398939b7f97e7a62c31b44edc21efc7225c",
+    "basis": "Exact recorded validated tree recovered from retained Git objects; published via expected-head fast-forward. Original local commit objects are unavailable."
   },
   "as_of_user_date": "2026-12-09",
   "original_sources": {
@@ -300,11 +300,12 @@
         "W07"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Existing immutable forecast, target, request and receipt contracts and atomic leases are preserved.",
-      "remaining_work_or_blocker": "One interoperable strategic/tactical/execution owner-purpose and eight-clock extension across all consumers remains open.",
+      "delivered_scope": "Typed owner/mandate/purpose and eight-clock context binds supported forecast and target proposals; immutable requests, receipts and atomic leases remain preserved.",
+      "remaining_work_or_blocker": "One interoperable strategic/tactical/execution owner-purpose and eight-clock contract across all consumers remains open.",
       "evidence_groups": [
         "CONTRACTS",
-        "CAPITAL"
+        "CAPITAL",
+        "CLOCKS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -661,11 +662,14 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Document-referenced annual holder cash flow, rights/share evidence, DCF scenarios, abstention and invalidation now compose read-only.",
-      "remaining_work_or_blocker": "Full statement extraction, broad assets, actual entitlements and prospective thesis usefulness remain open.",
+      "delivered_scope": "Document-referenced annual holder cash flow, rights/share evidence, exact scenario arithmetic, bounded statements and immutable thesis lifecycle compose read-only.",
+      "remaining_work_or_blocker": "Broad statement extraction, broad assets, actual entitlements, continuous delivery and prospective thesis usefulness remain open.",
       "evidence_groups": [
         "THESIS",
-        "EVIDENCE"
+        "EVIDENCE",
+        "STATEMENTS",
+        "LIFECYCLE",
+        "ARITHMETIC"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -728,12 +732,13 @@
         "W07"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Observation/publication/receipt/consumption clocks and dated settlement/obligation clocks are explicit in their scoped contracts.",
-      "remaining_work_or_blocker": "A single end-to-end eight-clock specification across every old/new consumer remains incomplete.",
+      "delivered_scope": "Eight-clock decision context is explicit in supported forecast/target paths with causal pre-mutation checks and elapsed UTC semantics; dated settlement and obligation clocks remain distinct.",
+      "remaining_work_or_blocker": "Every-consumer migration and qualified calendars across all products, mandates and horizons remain incomplete.",
       "evidence_groups": [
         "CONTRACTS",
         "EVIDENCE",
-        "LIQ"
+        "LIQ",
+        "CLOCKS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -952,11 +957,12 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "The read-only common-equity valuation requires matching subject/claim, holder cash-flow evidence, rights declaration and positive shares.",
-      "remaining_work_or_blocker": "A broad instrument-holder/default/redemption legal graph and authentic holder-rights adjudication remain open.",
+      "delivered_scope": "The common-equity valuation requires matching subject/claim, holder cash-flow evidence, rights declaration and positive shares; a bounded versioned claim/dependency registry is available.",
+      "remaining_work_or_blocker": "Broad holder/default/redemption legal graph semantics and authentic holder-rights adjudication remain open.",
       "evidence_groups": [
         "THESIS",
-        "INSTR"
+        "INSTR",
+        "CLAIMS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -980,10 +986,11 @@
         "W03"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Statement-style reporting contexts, source-scoped revisions, explicit restatement links and receipt/publication distinctions extend observations.",
-      "remaining_work_or_blocker": "Actual primary filings/releases, extraction provenance and independently adjudicated statement cases remain unavailable.",
+      "delivered_scope": "Statement-style reporting contexts, source-scoped revisions, restatement links, receipt/publication distinctions and bounded offline XBRL extraction preserve exact source locators.",
+      "remaining_work_or_blocker": "Broad primary filings/releases, extraction provenance and independently adjudicated statement cases remain incomplete.",
       "evidence_groups": [
-        "EVIDENCE"
+        "EVIDENCE",
+        "STATEMENTS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -1035,12 +1042,14 @@
         "W03",
         "W05"
       ],
-      "scope_state": "UNIMPLEMENTED",
-      "delivered_scope": "Structured facts can reference source documents and exact locators; malformed/unsupported semantics are refused.",
-      "remaining_work_or_blocker": "No general PDF/XBRL statement extractor or accounting-quality adjudicator is implemented; obtain permitted gold documents and independent labels first.",
+      "scope_state": "PARTIAL",
+      "delivered_scope": "Bounded network-free numeric XBRL, exact context/unit selection, reconciliation and auditable proposed/disputed adjustments are implemented. Unsupported facts and unresolved discrepancies remain visible.",
+      "remaining_work_or_blocker": "General Inline XBRL, PDF, footnote, sector and taxonomy coverage plus independent filing labels, source rights and expert accounting adjudication remain open.",
       "evidence_groups": [
         "EVIDENCE",
-        "THESIS"
+        "THESIS",
+        "STATEMENTS",
+        "ARITHMETIC"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -1242,11 +1251,12 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Thesis reads detect invalidating numeric conditions, supersession, withdrawal, expiry and conflicts while preserving immutable facts.",
-      "remaining_work_or_blocker": "Continuous monitoring, materiality ranked by real holdings and independently measured review priority remain unimplemented or data blocked.",
+      "delivered_scope": "Native evidence reevaluation, immutable thesis versions, review queues, bounded review capacity and explicit retirement retain evidence and terminal obligations.",
+      "remaining_work_or_blocker": "Continuous scheduling and delivery, materiality ranked by real holdings and independently measured review priority remain open.",
       "evidence_groups": [
         "THESIS",
-        "EVIDENCE"
+        "EVIDENCE",
+        "LIFECYCLE"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -1849,13 +1859,14 @@
         "W03",
         "W07"
       ],
-      "scope_state": "UNIMPLEMENTED",
-      "delivered_scope": "Issuer/subject/claim references and scoped issuer caps exist as foundations.",
-      "remaining_work_or_blocker": "No full legal-claim, bridge/custodian/common-dependency contagion registry is built or independently adjudicated.",
+      "scope_state": "PARTIAL",
+      "delivered_scope": "Versioned products, claims, issuer/custodian/dependency graphs and combined-failure exposure reuse existing financial and evidence journals. Unknown material dependencies block qualification; ownership equivalence is not inferred.",
+      "remaining_work_or_blocker": "Actual enforceability, beneficial ownership, entitlement, holdings, recoverability and broader contagion/netting models remain unobserved or unqualified.",
       "evidence_groups": [
         "THESIS",
         "INSTR",
-        "TREASURY"
+        "TREASURY",
+        "CLAIMS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -2139,11 +2150,12 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Valuation/invalidation links material numbers to immutable source facts and exact claim/share evidence.",
-      "remaining_work_or_blocker": "General decision-relevant relationship graphs, portfolio impact ranking and externally adjudicated truths remain unimplemented.",
+      "delivered_scope": "Valuation/invalidation links material numbers to immutable facts and claim/share evidence; bounded claim/dependency reachability is implemented.",
+      "remaining_work_or_blocker": "General decision-relevant relationship graphs, portfolio impact ranking and externally adjudicated truths remain incomplete.",
       "evidence_groups": [
         "THESIS",
-        "EVIDENCE"
+        "EVIDENCE",
+        "CLAIMS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -2228,12 +2240,14 @@
         "W03",
         "W08"
       ],
-      "scope_state": "UNIMPLEMENTED",
-      "delivered_scope": "Actual receipt history is distinct from declared public-information reconstruction; no model knowledge clock is fabricated.",
-      "remaining_work_or_blocker": "No comprehensive model-training/pretraining provenance or historical contamination assay is implemented; LLM retrospective claims remain qualified.",
+      "scope_state": "PARTIAL",
+      "delivered_scope": "Versioned model/provider knowledge clocks, immutable paired protocols and forecasts, retained attempt census and bounded contamination diagnostics are implemented; unresolved model knowledge disqualifies clean-skill claims.",
+      "remaining_work_or_blocker": "Actual provider/model training and adaptation evidence, independent outcomes, representative contamination studies and frozen prospective predictive efficacy remain unverified.",
       "evidence_groups": [
         "EVIDENCE",
-        "EVALUATION"
+        "EVALUATION",
+        "MODEL",
+        "ARITHMETIC"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -2813,11 +2827,12 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Thesis scenario support, invalidation, restatement/withdrawal and exact source links are available.",
-      "remaining_work_or_blocker": "Portfolio-impact review ranking and measured monitoring usefulness require actual holdings, permitted documents and task outcomes.",
+      "delivered_scope": "Thesis scenario support, immutable native reevaluation and review queue, invalidation, restatement/withdrawal and exact source links are available.",
+      "remaining_work_or_blocker": "Continuous delivery, portfolio-impact review ranking and measured monitoring usefulness require actual holdings, permitted documents and task outcomes.",
       "evidence_groups": [
         "THESIS",
-        "EVIDENCE"
+        "EVIDENCE",
+        "LIFECYCLE"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -3137,11 +3152,12 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Typed spot instrument timelines and a strict common-equity thesis claim/share/holder-flow gate exist.",
-      "remaining_work_or_blocker": "Broad issuer-wrapper-custodian/holder-default-redemption-lifecycle semantics remain incomplete and product-specific.",
+      "delivered_scope": "Typed spot timelines, common-equity thesis claim/share/holder-flow gate and bounded versioned issuer/custodian/dependency projections exist.",
+      "remaining_work_or_blocker": "Broad wrapper, holder, default and redemption lifecycle semantics and legal adjudication remain incomplete.",
       "evidence_groups": [
         "INSTR",
-        "THESIS"
+        "THESIS",
+        "CLAIMS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -3217,11 +3233,14 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Source-linked evidence, contradictions, rights declarations, expiry and read-only thesis support/invalidation are implemented.",
-      "remaining_work_or_blocker": "General knowledge/dependency graphs, authenticated source claims and model knowledge contamination evidence remain unestablished.",
+      "delivered_scope": "Source-linked evidence, contradictions, rights declarations, expiry, claim/dependency projections, model knowledge declarations and native thesis review are implemented.",
+      "remaining_work_or_blocker": "General knowledge graphs, authenticated source claims, independently demonstrated model contamination controls and continuous delivery remain unestablished.",
       "evidence_groups": [
         "EVIDENCE",
-        "THESIS"
+        "THESIS",
+        "CLAIMS",
+        "MODEL",
+        "LIFECYCLE"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -3244,11 +3263,14 @@
         "W05"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "One annual common-equity DCF/scenario/invalidation evaluator has strict evidence and dimension checks plus a synthetic arithmetic oracle.",
-      "remaining_work_or_blocker": "No general statement extractor/accounting-quality reviewer, broad asset valuation or measured real analyst usefulness is delivered.",
+      "delivered_scope": "Common-equity DCF/scenario/invalidation, bounded offline numeric XBRL, statement reconciliation, exact arithmetic and immutable review queues exist.",
+      "remaining_work_or_blocker": "General statement extraction/accounting-quality adjudication, broad asset valuation and measured real analyst usefulness remain incomplete.",
       "evidence_groups": [
         "THESIS",
-        "EVIDENCE"
+        "EVIDENCE",
+        "STATEMENTS",
+        "LIFECYCLE",
+        "ARITHMETIC"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -3433,13 +3455,14 @@
         "W07"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Existing targets/sleeves/leases and source/settlement clocks remain, with same-owner dated access checks added.",
-      "remaining_work_or_blocker": "A complete interoperable eight-clock and purpose-aware cross-product coordinator is not implemented; no invented netting rights.",
+      "delivered_scope": "Supported forecast/target proposals bind the eight-clock owner-purpose context; existing targets, sleeves, leases and dated access checks remain.",
+      "remaining_work_or_blocker": "Complete cross-product coordinator, every-consumer migration and qualified calendars remain incomplete; no netting rights inferred.",
       "evidence_groups": [
         "CONTRACTS",
         "CAPITAL",
         "ATTRIBUTION",
-        "LIQ"
+        "LIQ",
+        "CLOCKS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -3616,13 +3639,14 @@
         "W09"
       ],
       "scope_state": "PARTIAL",
-      "delivered_scope": "Scoped spot/issuer limits, declared gross obligations, liquidity shortfalls and synthetic protected inventory remain explicit.",
-      "remaining_work_or_blocker": "Full issuer/bridge/custodian/common-dependency contagion, nonlinear collateral/convexity and calibrated stressed wealth remain unimplemented.",
+      "delivered_scope": "Scoped spot/issuer limits, declared gross obligations, liquidity shortfalls, dependency reachability and synthetic protected inventory remain explicit.",
+      "remaining_work_or_blocker": "Calibrated systemic contagion, nonlinear collateral/convexity and stressed wealth remain incomplete or unqualified.",
       "evidence_groups": [
         "TARGET",
         "TREASURY",
         "LIQ",
-        "RL"
+        "RL",
+        "CLAIMS"
       ],
       "all_original_acceptance_criteria_satisfied": false,
       "funded_authority": false,
@@ -4085,6 +4109,61 @@
         "gym-core/tests/test_secret_store.py",
         "docs/research/2026-12-09-roadmap-implementation/workers/publication-security/report.md",
         "docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/report.md"
+      ]
+    },
+    "STATEMENTS": {
+      "title": "Bounded offline XBRL and statement reconciliation; accounting adjudication remains unverified",
+      "paths": [
+        "gym-core/src/gym/adapters/financial_statement_xbrl.py",
+        "gym-core/src/gym/domain/financial_statements.py",
+        "gym-core/src/gym/services/financial_statements.py",
+        "gym-core/tests/test_financial_statements.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/report.md"
+      ]
+    },
+    "CLAIMS": {
+      "title": "Versioned legal-claim and dependency projections over existing journals",
+      "paths": [
+        "gym-core/src/gym/services/claims/contracts.py",
+        "gym-core/src/gym/services/claims/assessment.py",
+        "gym-core/src/gym/services/claims/registry.py",
+        "gym-core/tests/test_claim_dependencies.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/report.md"
+      ]
+    },
+    "MODEL": {
+      "title": "Declared model knowledge clocks, paired protocols and complete attempt census",
+      "paths": [
+        "gym-core/src/gym/domain/model_provenance.py",
+        "gym-core/src/gym/services/model_provenance.py",
+        "gym-core/tests/test_model_provenance.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/report.md"
+      ]
+    },
+    "CLOCKS": {
+      "title": "Explicit eight-clock decision context in supported proposal consumers",
+      "paths": [
+        "gym-core/src/gym/domain/decision_contracts.py",
+        "gym-core/tests/test_decision_contracts.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/temporal-capabilities/report.md"
+      ]
+    },
+    "LIFECYCLE": {
+      "title": "Invocation-driven immutable thesis lifecycle and bounded review capacity",
+      "paths": [
+        "gym-core/src/gym/services/thesis_lifecycle.py",
+        "gym-core/src/gym/services/thesis_lifecycle_state.py",
+        "gym-core/tests/test_thesis_lifecycle.py",
+        "gym-core/tests/test_workbench_thesis_lifecycle.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/lifecycle-cli/report.md"
+      ]
+    },
+    "ARITHMETIC": {
+      "title": "Caller-independent Decimal arithmetic in bounded offline research",
+      "paths": [
+        "gym-core/src/gym/domain/research_arithmetic.py",
+        "gym-core/tests/test_research_arithmetic_context.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/research-arithmetic/report.md"
       ]
     }
   }

@@ -34,17 +34,9 @@ jobs:
           python "$directory/build_traceability.py"
           (cd "$directory" && sha256sum -c "$RUNNER_TEMP/traceability-sha256.txt")
           git diff --stat -- "$directory"
-      - name: Initial public refresh publication payload
+      - name: Require committed generated artifacts to match the public source
         run: |
-          python - <<'PY'
-          import base64
-          from pathlib import Path
-          directory = Path("docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability")
-          for name in ("recommendation-traceability.json", "recommendation-traceability.md", "source-manifest.json", "validation.json"):
-              data = base64.b64encode((directory / name).read_bytes()).decode("ascii")
-              for offset in range(0, len(data), 3000):
-                  print("TRACE_OUTPUT", name, offset // 3000, data[offset:offset + 3000])
-          PY
+          git diff --exit-code -- docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.json docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.md docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/source-manifest.json docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/validation.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: reproduced-roadmap-traceability
