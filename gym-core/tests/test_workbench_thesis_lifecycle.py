@@ -5,7 +5,7 @@ from hashlib import sha256
 import pytest
 
 from gym.cli import main
-from gym.services.thesis_lifecycle import SCHEMA
+from gym.services.thesis_lifecycle import MONITOR_SCHEMA, SCHEMA
 from tests.test_thesis_lifecycle import Harness, policy, version
 from tests.test_workbench_cli import write
 
@@ -65,3 +65,17 @@ def test_lifecycle_cli_queue_cannot_create_missing_registry_or_take_json_path(tm
     assert capsys.readouterr().err
     assert not root.exists()
     assert sorted(p.name for p in tmp_path.iterdir()) == ["queue.json"]
+
+
+def test_monitor_cli_records_one_due_native_evaluation_and_reuses_history(tmp_path, monkeypatch, capsys):
+    h = Harness(tmp_path, monkeypatch)
+    policy_id, version_id = register(h.root, capsys)
+    request = write(tmp_path / "monitor.json", {"schema": MONITOR_SCHEMA,
+                                              "policy_id": policy_id, "max_evaluations": 1})
+    args = ["workbench", "thesis-monitor", str(h.root), request, "--evidence-root", str(h.evidence)]
+    assert main(args) == 0
+    first = json.loads(capsys.readouterr().out)
+    assert first["processed_count"] == 1 and first["evaluations"][0]["version_id"] == version_id
+    assert not first["funded_authority"]
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out)["processed_count"] == 0

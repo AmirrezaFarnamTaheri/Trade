@@ -1,0 +1,11 @@
+# Bounded scheduled thesis reevaluation
+
+This increment implements one native, bounded, repeatable monitoring tick. It is an extension of INV-11, not closure of calibrated materiality, a running notification service, or real investment qualification.
+
+Invoke `gymctl workbench thesis-monitor ROOT REQUEST --store demo --evidence-root EVIDENCE_ROOT` with a strict JSON request containing schema `tradinggym-thesis-monitor/1`, the existing policy ID and integer `max_evaluations` (1–32). An external operator-managed scheduler may invoke this periodically. No service is installed or started by this change.
+
+The existing experiment registry remains the sole writer and the evidence reader remains read-only. Each tick checks the actual native clock, takes the existing immediate transaction, selects active versions by oldest due time and stable ID, and retains native evaluation events. Cadence uses the policy's maximum evaluation age measured from completed native evaluations; expiration can make an earlier tick due. Reference eligibility is still separately checked against actual consumed evidence, reviewer state, owner and mandate. Expired and terminal versions are not repeatedly evaluated. Capacity limits defer remaining work, never discard review obligations. Native operation identity and the transaction prevent concurrent ticks or interrupted retries from duplicating effects.
+
+The existing lifecycle record limit is now enforced before append as well as read, preventing an additional event from making previously saved history unreadable. The scheduler records only local receipts and explicitly does not review, send notifications, authorize orders or grant promotion/funded authority.
+
+Focused regression coverage includes native cadence, invalidation, bounded deferral, concurrent ticks, expiry and retirement, transaction rollback, malformed budgets, absent registry refusal and CLI use. An isolated append-boundary witness reproduced the existing record-cap defect and passed with the guard; full repository and native-profile validation remains required on the published head. Actual continuous process liveness, real delivery, event-triggered ingestion, and economic materiality are still unqualified.
