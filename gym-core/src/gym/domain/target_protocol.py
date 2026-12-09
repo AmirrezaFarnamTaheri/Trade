@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from .decision_contracts import DecisionContext
+from .decision_contracts import DecisionContext, aware
 from .strategy import Snapshot
 
 
@@ -27,9 +27,13 @@ class TargetIntent:
         if self.context is not None:
             if type(self.context) is not DecisionContext:
                 raise ValueError("typed decision context required")
+            if self.context.timing.unresolved:
+                raise ValueError("unresolved clocks cannot bind a new typed proposal")
             self.context.timing.validate_execution(self.decided_at, self.expires_at)
 
     def is_expired(self, as_of: datetime) -> bool:
+        if self.context is not None:
+            return aware(as_of) >= aware(self.expires_at)
         return as_of >= self.expires_at
 
 
@@ -69,7 +73,8 @@ class LegacyStrategyAdapter:
     ) -> TargetIntent:
         if equity_quote <= 0:
             raise ValueError("equity_quote must be > 0")
-        expires_at = snap.as_of + timedelta(seconds=self._default_ttl_s)
+        decision_clock = aware(snap.as_of) if context is not None else snap.as_of
+        expires_at = decision_clock + timedelta(seconds=self._default_ttl_s)
         if context is not None:
             if type(context) is not DecisionContext:
                 raise ValueError("typed decision context required")

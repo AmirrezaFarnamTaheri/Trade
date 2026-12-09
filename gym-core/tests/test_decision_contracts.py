@@ -2,12 +2,14 @@ from copy import deepcopy
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 import pytest
 
 from gym.domain.bars import Bar, BarSpec
 from gym.domain.decision_contracts import (
     CLOCK_NAMES,
+    DecisionTiming,
     PlannedClock,
     assess_decision_context,
     aware,
@@ -19,7 +21,7 @@ from gym.domain.forecasts.proposals import (
     TargetExposure,
 )
 from gym.domain.strategies.majors_swing import MajorsSwingController
-from gym.domain.strategy import Snapshot
+from gym.domain.strategy import EmaTrend, Snapshot
 from gym.domain.target_protocol import LegacyStrategyAdapter, TargetIntent
 
 NOW = datetime(2026, 12, 4, 12, tzinfo=UTC)
@@ -252,3 +254,93 @@ def test_direct_proposals_refuse_mismatched_context_and_keep_legacy_none():
         replace(context().timing, clocks=list(context().timing.clocks))
     with pytest.raises(ValueError):
         TargetIntent(1, None, NOW, NOW + timedelta(seconds=300), D(0), D(0), "ABSTAIN", None, (), {}, context={})
+
+
+def _zoned_timing(start, end):
+    decision = start.astimezone(UTC)
+    windows = {"observation": (decision - timedelta(minutes=1), decision),
+               "lookback": (decision - timedelta(days=1), decision), "forecast": (start, end),
+               "decision": (start, start), "execution": (decision, decision + timedelta(minutes=5))}
+    clocks = tuple(PlannedClock(name, "INTERVAL", *windows[name], "independent real-instant fixture")
+                   if name in windows else PlannedClock(name, "EVENT", decision, None, "planned lifecycle trigger")
+                   for name in CLOCK_NAMES)
+    return DecisionTiming(start, start, "ACTUAL_RECEIPT", "ZONEINFO_NY", "fixture-1", clocks)
+
+
+def test_direct_typed_zoneinfo_horizon_counts_real_elapsed_seconds():
+    zone = ZoneInfo("America/New_York")
+    start, end = datetime(2026, 11, 1, 0, 30, tzinfo=zone), datetime(2026, 11, 1, 2, 30, tzinfo=zone)
+    timing = _zoned_timing(start, end)
+    # The clock repeats an hour: 04:30Z to 07:30Z is three hours, not two.
+    timing.validate_horizon(10800)
+    with pytest.raises(ValueError, match="elapsed"):
+        timing.validate_horizon(7200)
+    assert timing.clock("forecast").start.tzinfo is UTC
+
+
+def test_direct_zoneinfo_fold_does_not_make_later_observation_equal_to_cutoff():
+    zone = ZoneInfo("America/New_York")
+    decision = datetime(2026, 11, 1, 1, 30, tzinfo=zone, fold=0)
+    later = datetime(2026, 11, 1, 1, 30, tzinfo=zone, fold=1)
+    timing = _zoned_timing(decision, datetime(2026, 11, 1, 2, 30, tzinfo=zone))
+    clocks = list(timing.clocks)
+    clocks[0] = PlannedClock("observation", "INTERVAL", decision, later, "closed after the real decision")
+    with pytest.raises(ValueError, match="causal information cut"):
+        replace(timing, clocks=tuple(clocks))
+
+
+@pytest.mark.parametrize("mode", ["EVENT", "INTERVAL"])
+def test_planned_settlement_cannot_begin_before_its_execution(mode):
+    payload = body()
+    payload["timing"]["clocks"][4]["start"] = at(60)
+    payload["timing"]["clocks"][6].update(mode=mode, start=at(30), end=None if mode == "EVENT" else at(120))
+    with pytest.raises(ValueError, match="settlement.*execution"):
+        decision_context_from_body(payload)
+
+
+def test_direct_target_intent_refuses_unresolved_context_clocks():
+    payload = body()
+    payload["timing"]["clocks"][0].update(mode="UNKNOWN", start=None, end=None, rule="unobserved source history")
+    unresolved = decision_context_from_body(payload)
+    with pytest.raises(ValueError, match="unresolved"):
+        TargetIntent(1, None, NOW, NOW + timedelta(seconds=300), D(0), D(0), "ABSTAIN", None, (), {}, context=unresolved)
+
+
+@pytest.mark.parametrize("defect", ["availability-before-close", "wrong-primary-instrument"])
+def test_invalid_primary_bar_cannot_mutate_real_legacy_indicator_state(defect):
+    snap = snapshot()
+    bar = replace(snap.bar, avail=NOW - timedelta(seconds=1)) if defect == "availability-before-close" else replace(snap.bar, symbol="ETHUSDT")
+    snap = replace(snap, bar=bar)
+    strategy = EmaTrend(fast=1, slow=2)
+    adapter = LegacyStrategyAdapter(strategy)
+    with pytest.raises(ValueError):
+        adapter.evaluate(snap, held_base_qty=D(0), free_cash_quote=D(100), equity_quote=D(100), context=context(snap))
+    assert strategy.fast.count == strategy.slow.count == adapter._version == 0
+
+
+def test_typed_adapter_ttl_is_elapsed_time_through_dst_fold():
+    zone = ZoneInfo("America/New_York")
+    decision = datetime(2026, 11, 1, 1, 59, tzinfo=zone, fold=0)
+    bar = Bar("BTCUSDT", BarSpec("1min"), decision.astimezone(UTC) - timedelta(minutes=1), decision, decision,
+              D(100), D(100), D(100), D(100), D(1), 1)
+    snap = Snapshot(decision, "BTCUSDT", bar, D(100), D(101), decision)
+    timing = _zoned_timing(decision, decision.astimezone(UTC) + timedelta(days=1))
+    c = replace(context(snap), timing=timing)
+    strategy = EmaTrend(fast=1, slow=2)
+    result = LegacyStrategyAdapter(strategy).evaluate(snap, held_base_qty=D(0), free_cash_quote=D(100), equity_quote=D(100), context=c)
+    assert aware(result.expires_at) - aware(result.decided_at) == timedelta(seconds=300)
+    assert not result.is_expired(decision.astimezone(UTC) + timedelta(seconds=299))
+    assert result.is_expired(decision.astimezone(UTC) + timedelta(seconds=300))
+
+
+def test_direct_typed_target_expiry_distinguishes_repeated_wall_clock_hour():
+    zone = ZoneInfo("America/New_York")
+    decision = datetime(2026, 11, 1, 1, 30, tzinfo=zone, fold=0)
+    expires = datetime(2026, 11, 1, 1, 30, tzinfo=zone, fold=1)
+    timing = _zoned_timing(decision, expires)
+    clocks = list(timing.clocks)
+    clocks[4] = PlannedClock("execution", "INTERVAL", decision, expires, "one elapsed hour")
+    c = replace(context(), timing=replace(timing, clocks=tuple(clocks)))
+    intent = TargetIntent(1, None, decision, expires, D(0), D(0), "ABSTAIN", None, (), {}, context=c)
+    assert not intent.is_expired(decision)
+    assert intent.is_expired(expires)

@@ -59,6 +59,16 @@ def _resources(value):
     return {name: _integer(amount) for name, amount in value.items()}
 
 
+def _monetary_units(value):
+    # A scale is the number of decimal places: amount = quanta * 10**(-scale).
+    # These are declared comparison units, not authenticated balances or FX rates.
+    for name in ("cost_currency", "capital_asset"):
+        identifier(value[name], name)
+    for name in ("cost_scale", "capital_scale"):
+        if _integer(value[name]) > 18:
+            raise ValueError("monetary scale must be an exact integer in 0..18")
+
+
 def _scope(value):
     fields(value, SCOPE_KEYS)
     for name, item in value.items():
@@ -91,11 +101,11 @@ def _qualification(value):
 
 
 def _grant(value):
-    fields(value, "schema grant_id capability level issuer_id principal_id actions scope limits cost_currency "
+    fields(value, "schema grant_id capability level issuer_id principal_id actions scope limits cost_currency cost_scale capital_asset capital_scale "
            "model_sha256 guard_sha256 epoch issued_at not_before expires_at evidence_sha256s qualification")
     if value["schema"] != "capability-grant-proposal/1":
         raise ValueError("unsupported grant proposal schema")
-    for name in ("grant_id", "issuer_id", "principal_id", "cost_currency"):
+    for name in ("grant_id", "issuer_id", "principal_id"):
         identifier(value[name], name)
     if value["issuer_id"] == value["principal_id"]:
         raise ValueError("a principal cannot issue its own grant proposal")
@@ -109,6 +119,7 @@ def _grant(value):
         raise ValueError("duplicate action")
     _scope(value["scope"])
     _resources(value["limits"])
+    _monetary_units(value)
     for name in ("model_sha256", "guard_sha256"):
         digest_ref(value[name], name)
     _integer(value["epoch"])
@@ -120,7 +131,8 @@ def _grant(value):
 
 
 def _request(value):
-    fields(value, "principal_id capability action scope requested_resources used_resources cost_currency model_sha256 guard_sha256")
+    fields(value, "principal_id capability action scope requested_resources used_resources cost_currency cost_scale capital_asset capital_scale "
+           "model_sha256 guard_sha256")
     identifier(value["principal_id"], "principal")
     capability = _capability(value["capability"])
     if type(value["action"]) is not str or value["action"] not in CAPABILITY_ACTIONS[capability]:
@@ -128,7 +140,7 @@ def _request(value):
     _scope(value["scope"])
     _resources(value["requested_resources"])
     _resources(value["used_resources"])
-    identifier(value["cost_currency"], "cost currency")
+    _monetary_units(value)
     digest_ref(value["model_sha256"], "model")
     digest_ref(value["guard_sha256"], "guard")
     return value
@@ -152,7 +164,7 @@ def _revocations(values, grants):
 
 
 def _matching_scope(grant, request):
-    pairs = ("principal_id", "capability", "scope", "cost_currency", "model_sha256", "guard_sha256")
+    pairs = ("principal_id", "capability", "scope", "cost_currency", "cost_scale", "capital_asset", "capital_scale", "model_sha256", "guard_sha256")
     return all(grant[name] == request[name] for name in pairs) and request["action"] in grant["actions"]
 
 

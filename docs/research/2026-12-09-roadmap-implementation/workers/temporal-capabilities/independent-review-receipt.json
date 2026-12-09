@@ -1,0 +1,28 @@
+{
+  "schema": "temporal-capability-independent-review-receipt/1",
+  "recorded_at": "2026-12-09T00:11:15.960039+00:00",
+  "baseline_local": "00080f4c81ab5a23c36397ba0fe2f3e8fbb07eff",
+  "baseline_published": "af4c38ad20ea8fec9e1a7a52ed18feb31e2174cc",
+  "pre_fix_independent_failures": 9,
+  "additional_ttl_expiry_failures": 2,
+  "targeted_tests_passed": 324,
+  "temporal_capability_cases": 296,
+  "existing_direct_consumer_cases": 28,
+  "skips": 0,
+  "ruff": "PASSED",
+  "complexity_ratchet": "0 functions above 20; 0 problems",
+  "examples": "Both declared-context/scope assessments ran; no funded authority or order submission",
+  "source_sha256": {
+    "gym-core/src/gym/domain/decision_contracts.py": "1164825d590c525d37d751a23fde6db3a9d151e98314f40d267a975cebc649ce",
+    "gym-core/src/gym/domain/target_protocol.py": "18614e34408aa2c6fb1126853292420de2535cbb4f8d691a386d0806fc493a44",
+    "gym-core/src/gym/services/governance/capability_scope.py": "084f5959c609c97d30ef5b1acab5c6961e0e78190d896347ed99455e70c22b12",
+    "gym-core/tests/test_decision_contracts.py": "eaa6cdea5cde35e4c94032a3dbdc3b7333cf55e8c7e1cd421a61d347d263c80a",
+    "gym-core/tests/test_capability_scope.py": "0437b1db886ea233337d7dd496ef8d95c003b09fbf79a3cc332ff56d468cfbae",
+    "docs/research/2026-12-09-roadmap-implementation/examples/capability-scope-synthetic.json": "6b0cb8c92a8062df1f5e8cd481fbc9e83ed1d97fa7d637a92962748030b62fd6"
+  },
+  "independent_review_scope": "Original implementation independently reviewed; narrow fixes supported by adversarial failure witnesses and local scoped validation",
+  "final_integrated_ci": "PENDING_COORDINATOR",
+  "issuer_custody": "UNVERIFIED",
+  "native_effect_integration": "NOT_CLAIMED",
+  "funded_authority": false
+}

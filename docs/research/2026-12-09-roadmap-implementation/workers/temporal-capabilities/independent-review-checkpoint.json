@@ -1,0 +1,65 @@
+{
+  "schema": "independent-temporal-capability-review/1",
+  "reviewer": "finish_rl_review",
+  "baseline_local": "00080f4c81ab5a23c36397ba0fe2f3e8fbb07eff",
+  "baseline_published": "af4c38ad20ea8fec9e1a7a52ed18feb31e2174cc",
+  "baseline_tree": "23b24b0498ede594d6a10d20ecb1e867e140a649",
+  "recorded_at": "2026-12-09T00:11:15.960363+00:00",
+  "sequence": 3,
+  "status": "FIXED_SCOPED_REVIEW",
+  "last_completed": "UTC-normalized direct clocks; typed expiry/TTL; settlement start order; unresolved direct target; primary-bar chronology/symbol; complete monetary units. 324 scoped tests, Ruff and complexity ratchet pass; examples preserve no-authority outputs.",
+  "next_action": "Coordinator reviews/cherry-picks narrow fixes, integrates CLI/docs/crosswalk, publishes and observes exact final-head CI. External issuer/source/owner/performance gates remain open.",
+  "external_gates": [
+    "Issuer/counter/revocation authenticity",
+    "Actual owner authorization and source/calendar qualifications",
+    "Native effect-boundary integration and prospective usefulness"
+  ],
+  "funded_authority": false,
+  "commands": [
+    {
+      "command": "pytest independent witnesses (first harness)",
+      "exit_code": 1,
+      "result": "7 failed, 67 deselected; fold witness initially encountered equivalent-instant equality refusal before its late-observation assertion"
+    },
+    {
+      "command": "pytest independent witnesses (complete corrected witness set)",
+      "exit_code": 1,
+      "result": "9 failed, 257 deselected; all failures reproduce actual requested contract violations"
+    },
+    {
+      "command": "pytest temporal/capability after first corrections",
+      "exit_code": 0,
+      "result": "294 passed"
+    },
+    {
+      "command": "pytest intended consumer set with nonexistent filename",
+      "exit_code": 4,
+      "result": "No tests executed; retained temporal-independent-consumers.txt"
+    },
+    {
+      "command": "pytest existing specialists/treasury and trading framework",
+      "exit_code": 0,
+      "result": "28 passed"
+    },
+    {
+      "command": "pytest additional typed TTL/expiry witnesses before correction",
+      "exit_code": 1,
+      "result": "2 failed; retained temporal-ttl-before.txt"
+    },
+    {
+      "command": "pytest final temporal/capability and direct consumers",
+      "exit_code": 0,
+      "result": "324 passed, 0 skipped"
+    },
+    {
+      "command": "ruff changed source/tests; complexity_ratchet.py; git diff --check",
+      "exit_code": 0,
+      "result": "All checks passed; zero functions above 20; no whitespace errors"
+    },
+    {
+      "command": "assess saved decision-context and updated capability-scope example",
+      "exit_code": 0,
+      "result": "DECLARED_CLOCKS_CONSISTENT and DECLARED_SCOPE_MATCH; authority/effect outputs false"
+    }
+  ]
+}

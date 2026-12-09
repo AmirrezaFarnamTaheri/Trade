@@ -62,6 +62,12 @@ class PlannedClock:
                 raise ValueError("event clock has an explicit trigger, not an assumed deadline")
         elif self.start is not None or self.end is not None:
             raise ValueError("unknown/not-applicable clocks must not invent timestamps")
+        # Direct typed callers can supply one ZoneInfo object across a DST fold.
+        # Normalize stored values so every later comparison uses actual instants.
+        if self.start is not None:
+            object.__setattr__(self, "start", aware(self.start))
+        if self.end is not None:
+            object.__setattr__(self, "end", aware(self.end))
 
     def to_dict(self):
         return {"name": self.name, "mode": self.mode, "start": aware(self.start).isoformat() if self.start else None,
@@ -78,7 +84,9 @@ class DecisionTiming:
     clocks: tuple[PlannedClock, ...]
 
     def __post_init__(self):
-        if aware(self.availability_cutoff) > aware(self.decision_at):
+        object.__setattr__(self, "decision_at", aware(self.decision_at))
+        object.__setattr__(self, "availability_cutoff", aware(self.availability_cutoff))
+        if self.availability_cutoff > self.decision_at:
             raise ValueError("information is unavailable at the decision")
         if type(self.knowledge_basis) is not str or self.knowledge_basis not in {"ACTUAL_RECEIPT", "PUBLIC_RECONSTRUCTION"}:
             raise ValueError("knowledge basis must be explicit")
@@ -98,7 +106,7 @@ class DecisionTiming:
         decision = self.clock("decision")
         if decision.mode != "INTERVAL" or decision.start != self.decision_at or decision.end != self.decision_at:
             raise ValueError("the decision clock must identify this exact decision")
-        for name in ("forecast", "execution", "holding", "rebalance"):
+        for name in ("forecast", "execution", "holding", "settlement", "rebalance"):
             c = self.clock(name)
             if c.start is not None and c.start < self.decision_at:
                 raise ValueError("a planned future clock cannot start before the decision")
@@ -106,7 +114,7 @@ class DecisionTiming:
         if forecast.mode == "INTERVAL" and forecast.start == forecast.end:
             raise ValueError("forecast interval must have positive elapsed duration")
         settlement, execution = self.clock("settlement"), self.clock("execution")
-        if settlement.end is not None and execution.start is not None and settlement.end < execution.start:
+        if settlement.start is not None and execution.start is not None and settlement.start < execution.start:
             raise ValueError("planned settlement cannot precede execution")
 
     def clock(self, name):
@@ -183,8 +191,11 @@ class DecisionContext:
     def validate_snapshot(self, snapshot, expires_at):
         self.validate_scope(snapshot.id, snapshot.symbol)
         self.timing.validate_execution(snapshot.as_of, expires_at)
+        if snapshot.bar.symbol != snapshot.symbol:
+            raise ValueError("primary bar instrument does not match the proposal snapshot")
         bars = (snapshot.bar, *snapshot.context_bars)
-        if any(bar.forming or aware(bar.end) > aware(snapshot.as_of) for bar in bars):
+        if any(bar.forming or aware(bar.start) > aware(bar.end) or aware(bar.end) > aware(bar.avail)
+               or aware(bar.end) > aware(snapshot.as_of) for bar in bars):
             raise ValueError("only closed observed bars may enter the temporal contract")
         available = [bar.avail for bar in bars]
         if snapshot.bid is not None or snapshot.ask is not None:

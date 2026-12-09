@@ -16,14 +16,16 @@ def body(capability="research_experimentation", action="run_experiment", level=3
     grant = {"schema": "capability-grant-proposal/1", "grant_id": "g1", "capability": capability, "level": level,
              "issuer_id": "reviewer", "principal_id": "worker", "actions": [action], "scope": scope,
              "limits": {"compute_ms": 100, "trial_count": 5, "data_cost_quanta": 20, "capital_quanta": 0},
-             "cost_currency": "USD", "model_sha256": "a" * 64, "guard_sha256": "b" * 64, "epoch": 4,
+             "cost_currency": "USD", "cost_scale": 2, "capital_asset": "USDT", "capital_scale": 6,
+             "model_sha256": "a" * 64, "guard_sha256": "b" * 64, "epoch": 4,
              "issued_at": "2026-12-01T00:00:00Z", "not_before": "2026-12-02T00:00:00Z",
              "expires_at": "2026-12-10T00:00:00Z", "evidence_sha256s": ["c" * 64],
              "qualification": {key: "UNOBSERVED" for key in QUALIFICATION_STATES}}
     request = {"principal_id": "worker", "capability": capability, "action": action, "scope": deepcopy(scope),
                "requested_resources": {"compute_ms": 30, "trial_count": 1, "data_cost_quanta": 5, "capital_quanta": 0},
                "used_resources": {"compute_ms": 70, "trial_count": 4, "data_cost_quanta": 15, "capital_quanta": 0},
-               "cost_currency": "USD", "model_sha256": "a" * 64, "guard_sha256": "b" * 64}
+               "cost_currency": "USD", "cost_scale": 2, "capital_asset": "USDT", "capital_scale": 6,
+               "model_sha256": "a" * 64, "guard_sha256": "b" * 64}
     return {"schema": "capability-scope-review/1", "as_of": "2026-12-09T00:00:00Z", "policy_epoch": 4,
             "grant_proposals": [grant], "revocations": [], "request": request}
 
@@ -221,3 +223,48 @@ def test_virtual_capital_is_explicit_and_never_real_authority():
     r = assess_capability_scope(b)
     assert r["status"] == "DECLARED_SCOPE_MATCH"
     assert r["effect_permission"] is False
+
+
+@pytest.mark.parametrize("side", ["grant", "request"])
+def test_monetary_resources_require_explicit_precision_and_asset_even_for_zero_budget(side):
+    payload = body()
+    record = payload["grant_proposals"][0] if side == "grant" else payload["request"]
+    for key in ("cost_scale", "capital_asset", "capital_scale"):
+        record.pop(key, None)
+    with pytest.raises(ValueError):
+        assess_capability_scope(payload)
+
+
+@pytest.mark.parametrize("field,value", [("cost_scale", 0), ("capital_asset", "BTC"), ("capital_scale", 8)])
+def test_equal_quanta_with_different_monetary_units_are_not_the_same_scope(field, value):
+    payload = body()
+    payload["request"][field] = value
+    assert assess_capability_scope(payload)["failures"] == ["NO_EXACT_DECLARED_SCOPE"]
+
+
+@pytest.mark.parametrize("side", ["grant", "request"])
+@pytest.mark.parametrize("field,value", [
+    ("cost_scale", True), ("cost_scale", -1), ("cost_scale", 19), ("cost_scale", "2"), ("cost_scale", 2.0),
+    ("capital_scale", True), ("capital_scale", -1), ("capital_scale", 19), ("capital_scale", None),
+    ("capital_asset", ""), ("capital_asset", []), ("capital_asset", "*"),
+])
+def test_monetary_unit_identity_and_precision_are_strict_bounded_declarations(side, field, value):
+    payload = body()
+    record = payload["grant_proposals"][0] if side == "grant" else payload["request"]
+    record[field] = value
+    with pytest.raises(ValueError):
+        assess_capability_scope(payload)
+
+
+def test_paper_capital_comparison_preserves_declared_units_and_no_authority():
+    payload = body("capital_allocation", "reserve_paper_capital", 5)
+    for record in (payload["grant_proposals"][0], payload["request"]):
+        record.update(capital_asset="BTC", capital_scale=8)
+        record["scope"]["environment"] = "paper"
+    payload["request"]["requested_resources"]["capital_quanta"] = 1
+    payload["grant_proposals"][0]["limits"]["capital_quanta"] = 1
+    frozen = deepcopy(payload)
+    result = assess_capability_scope(payload)
+    assert result["status"] == "DECLARED_SCOPE_MATCH"
+    assert result["effect_permission"] is result["funded_authority"] is False
+    assert payload == frozen

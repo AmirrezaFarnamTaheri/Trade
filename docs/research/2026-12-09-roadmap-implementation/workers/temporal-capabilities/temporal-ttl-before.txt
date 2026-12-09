@@ -1,0 +1,56 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_typed_adapter_ttl_is_elapsed_time_through_dst_fold ____________
+
+    def test_typed_adapter_ttl_is_elapsed_time_through_dst_fold():
+        zone = ZoneInfo("America/New_York")
+        decision = datetime(2026, 11, 1, 1, 59, tzinfo=zone, fold=0)
+        bar = Bar("BTCUSDT", BarSpec("1min"), decision.astimezone(UTC) - timedelta(minutes=1), decision, decision,
+                  D(100), D(100), D(100), D(100), D(1), 1)
+        snap = Snapshot(decision, "BTCUSDT", bar, D(100), D(101), decision)
+        timing = _zoned_timing(decision, decision.astimezone(UTC) + timedelta(days=1))
+        c = replace(context(snap), timing=timing)
+        strategy = EmaTrend(fast=1, slow=2)
+>       result = LegacyStrategyAdapter(strategy).evaluate(snap, held_base_qty=D(0), free_cash_quote=D(100), equity_quote=D(100), context=c)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_decision_contracts.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/domain/target_protocol.py:78: in evaluate
+    context.validate_snapshot(snap, expires_at)
+src/gym/domain/decision_contracts.py:193: in validate_snapshot
+    self.timing.validate_execution(snapshot.as_of, expires_at)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = DecisionTiming(decision_at=datetime.datetime(2026, 11, 1, 5, 59, tzinfo=datetime.timezone.utc), availability_cutoff=da...tart=datetime.datetime(2026, 11, 1, 5, 59, tzinfo=datetime.timezone.utc), end=None, rule='planned lifecycle trigger')))
+decided_at = datetime.datetime(2026, 11, 1, 1, 59, tzinfo=zoneinfo.ZoneInfo(key='America/New_York'))
+expires_at = datetime.datetime(2026, 11, 1, 2, 4, tzinfo=zoneinfo.ZoneInfo(key='America/New_York'))
+
+    def validate_execution(self, decided_at, expires_at):
+        c = self.clock("execution")
+        if aware(decided_at) != self.decision_at or c.mode != "INTERVAL" or c.end != aware(expires_at):
+>           raise ValueError("intent decision/expiry does not match the temporal contract")
+E           ValueError: intent decision/expiry does not match the temporal contract
+
+src/gym/domain/decision_contracts.py:135: ValueError
+____ test_direct_typed_target_expiry_distinguishes_repeated_wall_clock_hour ____
+
+    def test_direct_typed_target_expiry_distinguishes_repeated_wall_clock_hour():
+        zone = ZoneInfo("America/New_York")
+        decision = datetime(2026, 11, 1, 1, 30, tzinfo=zone, fold=0)
+        expires = datetime(2026, 11, 1, 1, 30, tzinfo=zone, fold=1)
+        timing = _zoned_timing(decision, expires)
+        clocks = list(timing.clocks)
+        clocks[4] = PlannedClock("execution", "INTERVAL", decision, expires, "one elapsed hour")
+        c = replace(context(), timing=replace(timing, clocks=tuple(clocks)))
+        intent = TargetIntent(1, None, decision, expires, D(0), D(0), "ABSTAIN", None, (), {}, context=c)
+>       assert not intent.is_expired(decision)
+E       AssertionError: assert not True
+E        +  where True = is_expired(datetime.datetime(2026, 11, 1, 1, 30, tzinfo=zoneinfo.ZoneInfo(key='America/New_York')))
+E        +    where is_expired = TargetIntent(version_id=1, predecessor_version_id=None, decided_at=datetime.datetime(2026, 11, 1, 1, 30, tzinfo=zonein...rt=datetime.datetime(2026, 11, 1, 5, 30, tzinfo=datetime.timezone.utc), end=None, rule='planned lifecycle trigger'))))).is_expired
+
+tests/test_decision_contracts.py:345: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_decision_contracts.py::test_typed_adapter_ttl_is_elapsed_time_through_dst_fold
+FAILED tests/test_decision_contracts.py::test_direct_typed_target_expiry_distinguishes_repeated_wall_clock_hour
+2 failed, 74 deselected in 0.18s

@@ -45,7 +45,10 @@
         "operational_integration": "UNOBSERVED",
         "host_certification": "UNOBSERVED",
         "owner_authorization": "UNOBSERVED"
-      }
+      },
+      "cost_scale": 2,
+      "capital_asset": "USDT",
+      "capital_scale": 6
     }
   ],
   "revocations": [],
@@ -76,6 +79,9 @@
     },
     "cost_currency": "USD",
     "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "guard_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    "guard_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "cost_scale": 2,
+    "capital_asset": "USDT",
+    "capital_scale": 6
   }
 }
