@@ -1,7 +1,14 @@
 """Exact research reconciliations and non-destructive declared adjustments."""
-from decimal import localcontext
-
-from .financial_statements import GAAP, canonical, number, residual, text, token
+from .financial_statements import (
+    GAAP,
+    calculation_context,
+    canonical,
+    computed_number,
+    number,
+    residual,
+    text,
+    token,
+)
 from .market_models import fields
 from .strategy import digest
 
@@ -147,9 +154,8 @@ def apply_adjustments(requests, selected, facts):
         target = normalized[row["selection"]]
         before = target["value"]
         if row["decision"] == "DECLARED_ACCEPTED":
-            with localcontext() as context:
-                context.prec = 256
-                target["value"] = canonical(number(before) + number(row["delta"]))
+            with calculation_context():
+                target["value"] = canonical(computed_number(before) + number(row["delta"]))
             target["adjustment_ids"].append(row["id"])
         audit.append({**row, "scenario_before": before, "scenario_after": target["value"],
                       "applied_to_scenario": row["decision"] == "DECLARED_ACCEPTED"})

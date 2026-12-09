@@ -1,7 +1,7 @@
 """Pure, bounded financial-statement contracts; no accounting or trading authority."""
 import re
 from datetime import date, timedelta
-from decimal import Decimal, localcontext
+from decimal import Context, Decimal, localcontext
 
 from .market_models import fields
 
@@ -53,13 +53,33 @@ def token(value, name="identifier"):
     return value
 
 
-def number(value):
-    if type(value) is not str or len(value) > 96 or not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", value):
+def _bounded_number(value, maximum):
+    if type(value) is not str or len(value) > maximum or not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", value):
         raise ValueError("statement values require bounded plain finite decimal strings")
     result = Decimal(value)
     if not result.is_finite() or abs(result.as_tuple().exponent) > 32:
         raise ValueError("statement decimal precision exceeds the supported profile")
     return result
+
+
+def number(value):
+    """Source facts and requested deltas retain the 96-character input bound."""
+    return _bounded_number(value, 96)
+
+
+def computed_number(value):
+    """Bounded accumulation may be wider than one original source token.
+
+    Up to 64 accepted deltas can add integer digits; mixing a 96-digit integer
+    with 32 fractional places also widens its exact spelling. The 160-character
+    derived bound covers those results without widening any source input gate.
+    """
+    return _bounded_number(value, 160)
+
+
+def calculation_context():
+    """Use a fresh exponent range as well as precision, independent of callers."""
+    return localcontext(Context(prec=256, Emin=-999999, Emax=999999))
 
 
 def canonical(value):
@@ -124,9 +144,8 @@ def residual(terms):
     The half-unit bound assumes rounding-to-nearest. It is not a general XBRL
     truncation interval and cannot turn a nonzero residual into an exact pass.
     """
-    with localcontext() as context:
-        context.prec = 256
-        total = sum((number(row["value"]) * sign for row, sign in terms), Decimal(0))
+    with calculation_context():
+        total = sum((computed_number(row["value"]) * sign for row, sign in terms), Decimal(0))
         bound = sum((Decimal(0) if row["decimals"] == "INF" else
                      Decimal("0.5") * Decimal(10) ** -int(row["decimals"]) for row, _ in terms), Decimal(0))
         within = abs(total) <= bound
