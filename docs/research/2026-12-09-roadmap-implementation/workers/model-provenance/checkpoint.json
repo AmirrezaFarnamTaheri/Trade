@@ -4,8 +4,8 @@
   "branch": "rnd/model-provenance-2026-12-09",
   "actor": "finish_rl_review",
   "status": "REVIEW_PENDING",
-  "sequence": 5,
-  "recorded_at_utc": "2026-12-09T00:05:49.750839+00:00",
+  "sequence": 6,
+  "recorded_at_utc": "2026-12-09T00:06:32.824560+00:00",
   "scope": [
     "new model provenance/contamination contracts and service",
     "targeted tests",
@@ -19,8 +19,8 @@
     "No clean skill, independent custody or actual model provenance inferred from supplied metadata",
     "Strict bounded adapter and runnable synthetic example"
   ],
-  "last_completed": "59 targeted tests plus 8 architecture/import-boundary checks passed. Native-clock example retained 2 attempts, 12 forecasts, 2 outcomes and 21 native events; historical claim blocked. Original database/export/journals and exact mixed-sign diagnostics saved in example-01.",
-  "next_action": "Independent source/claim review, then parent CLI integration and publication. Actual provider provenance, independent custody and prospective efficacy remain open.",
+  "last_completed": "59 targeted tests plus 8 architecture/import-boundary checks passed. Native-clock example retained 2 attempts, 12 forecasts, 2 outcomes and 21 native events; historical claim blocked. Original database/export/journals and exact mixed-sign diagnostics saved in example-01. Scoped secret scan produced four identity-digest false positives; exact derivations retained in secret-scan-review.json and sent to coordinator.",
+  "next_action": "Independent implementation review and coordinator disposition of four synthetic binding-digest scanner findings; then CLI/publication. External provenance/custody/performance gates remain open.",
   "commands": [
     {
       "command": "Source/registry inspection and public38698 recovery readback",
@@ -81,6 +81,12 @@
       "outcome": "PASSED",
       "exit_code": 0,
       "result": "All checks passed"
+    },
+    {
+      "command": "gitleaks git --redact --log-opts=38698d7e..82de1ead",
+      "outcome": "FOUR_DERIVED_IDENTITY_MATCHES",
+      "exit_code": 1,
+      "result": "Two nonsecret model binding digests repeated across two saved files; recomputation verified; no zero-findings claim"
     }
   ],
   "external_unknowns": [
