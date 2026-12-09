@@ -91,6 +91,9 @@ def run_autonomous_replay(root, registration, store):
                         raise
                     result = {"status": "NO_TRADE", "reason": "NO_QUALIFIED_MARKET_OBSERVATIONS", "run_id": None,
                         "generated_intents": [], "targets": [], "conservation": _conservation(account, treasury, None)}
+            if (result["reason"] == "STRATEGY_NO_TRADE"
+                    and not any(row["fresh_prior_quotes_at_bar_close"] for row in inputs["markets"])):
+                result["reason"] = "NO_FRESH_PRIOR_QUOTE_AT_BAR_CLOSE"
             results.append({"scope": treasury["scope"], "treasury": treasury, "source_preflight": inputs, **result})
     return {"status": "REPLAYED" if any(row["status"] == "REPLAYED" for row in results) else "NO_TRADE",
         "accounts": results, "source": registration["source"], "hypotheses": registration["hypotheses"],

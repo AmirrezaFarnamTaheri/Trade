@@ -10,9 +10,10 @@ from tempfile import TemporaryDirectory
 
 from ..adapters.store import MarketDB
 from ..domain.autonomous_paper import MAX_BOOK_ROWS, MAX_SNAPSHOT_BYTES
+from ..domain.bars import BarSpec, qualified
 from ..domain.decision_workflow import amount, integer
 from ..domain.market_models import instant
-from ..domain.model import iso
+from ..domain.model import QualityLimits, iso
 from .data_portal import DataPortal
 
 
@@ -118,13 +119,27 @@ def market_preflight(database, request):
                 "AND ts_avail>=? AND ts_avail<? LIMIT ?)",
                 (portal.instrument_key(symbol), iso(start), iso(end), MAX_BOOK_ROWS + 1)).fetchone()[0]
             total += count
+            if total > MAX_BOOK_ROWS:
+                raise ValueError("autonomous portfolio observation workload exceeds 200000 rows")
             terms = _terms_cover(portal, symbol, start, end)
-            rows.append({"symbol": symbol, "observations": count, "terms_cover_window": terms})
+            rows.append({"symbol": symbol, "observations": count, "terms_cover_window": terms,
+                         **_decision_freshness(portal, symbol, start, end, request["resolution"])})
         reports.append({"markets": rows, "reason": "MISSING_INSTRUMENT_TERMS" if not all(row["terms_cover_window"] for row in rows)
                         else "NO_MARKET_OBSERVATIONS" if not all(row["observations"] for row in rows) else None})
-    if total > MAX_BOOK_ROWS:
-        raise ValueError("autonomous portfolio observation workload exceeds 200000 rows")
     return reports
+
+
+def _decision_freshness(portal, symbol, start, end, resolution):
+    spec, latest = BarSpec(resolution), {}
+    for top in portal.iter_tops(symbol, start, end):
+        if qualified(top):
+            close = spec.bucket(top.ts_avail) + spec.step
+            if close <= end:
+                latest[close] = top.ts_avail
+    fresh = sum((close - available).total_seconds() <= QualityLimits().stale_s
+                for close, available in latest.items())
+    return {"qualified_closed_bar_candidates": len(latest), "fresh_prior_quotes_at_bar_close": fresh,
+            "decision_quote_freshness_seconds": QualityLimits().stale_s}
 
 
 def _terms_cover(portal, symbol, start, end):
@@ -136,6 +151,8 @@ def _terms_cover(portal, symbol, start, end):
         if instant(begin) > through:
             return False
         terms = json.loads(encoded)
+        if type(terms) is not dict:
+            return False
         try:
             precision = terms.get("stepSize")
             if type(precision) is str and precision.isdigit() and len(precision) <= 2:

@@ -3,6 +3,7 @@
 import copy
 import json
 from datetime import timedelta
+from decimal import Inexact, Rounded, localcontext
 from fractions import Fraction
 
 import pytest
@@ -144,6 +145,69 @@ def test_native_strategy_generates_targets_orders_and_exact_treasury_conservatio
     assert report["financial_account_updated"] is report["funded_authority"] is report["order_submitted"] is False
 
 
+def test_separate_venue_currency_cash_cannot_cover_an_underfunded_account(tmp_path):
+    db = native_fixture(tmp_path / "source")
+    for symbol in ("BTCTMN", "ETHTMN"):
+        db.upsert_instrument(InstrumentId("nobitex", symbol, symbol[:-3], "TMN"), {},
+            {"stepSize": 8, "minQty": "0.00000001", "minNotional": "0.000001"},
+            "SYNTHETIC_TEST_TERMS", START - timedelta(hours=1))
+        for top in quote_history(n=180, sym=symbol):
+            db.add_book_top(top, None, venue="nobitex")
+    db.c.close()
+    value = request()
+    other = copy.deepcopy(value["accounts"][0])
+    other.update(account_id="other", venue="nobitex", quote_asset="TMN", symbols=["BTCTMN", "ETHTMN"])
+    value["accounts"].append(other)
+    value["accounts"][0]["opening_cash"] = "250"
+    report = coordinator.autonomous_paper_research(tmp_path / "runs", value, market_root=tmp_path / "source")["report"]
+    poor, rich = report["accounts"]
+    assert poor["status"] == "NO_TRADE" and poor["reason"] == "TREASURY_OBLIGATIONS_UNFUNDED_OR_PAST_DUE"
+    assert rich["status"] == "REPLAYED"
+    assert poor["conservation"]["trading_opening_cash"] == "0"
+    assert rich["conservation"]["trading_opening_cash"] == "700"
+    assert "TMN" not in poor["conservation"]["combined_balances"]
+    assert "USDT" not in rich["conservation"]["combined_balances"]
+    assert {(row["venue"], row["account_id"], row["hypothesis"]["symbol"]) for row in report["hypotheses"]} == {
+        ("wallex", "paper-1", "BTCUSDT"), ("wallex", "paper-1", "ETHUSDT"),
+        ("nobitex", "other", "BTCTMN"), ("nobitex", "other", "ETHTMN")}
+
+
+def test_lost_commit_acknowledgement_cannot_duplicate_result_or_claim_failed_attempt(tmp_path, monkeypatch):
+    native_fixture(tmp_path / "source").c.close()
+    value = request()
+    run = lambda: coordinator.autonomous_paper_research(tmp_path / "runs", value, market_root=tmp_path / "source")
+    original, fired = ExperimentRegistry.__init__, {"once": False}
+
+    class LostCommitReturn:
+        def __init__(self, connection):
+            self.connection = connection
+
+        def __getattr__(self, name):
+            return getattr(self.connection, name)
+
+        def commit(self):
+            self.connection.commit()
+            terminal = self.connection.execute("SELECT 1 FROM events WHERE json_extract(body,'$.record_type')='RESULT'").fetchone()
+            if terminal and not fired["once"]:
+                fired["once"] = True
+                raise KeyboardInterrupt("injected lost acknowledgement after committed result")
+
+    def initialize(self, *args, **kwargs):
+        original(self, *args, **kwargs)
+        self.conn = LostCommitReturn(self.conn)
+
+    monkeypatch.setattr(ExperimentRegistry, "__init__", initialize)
+    with pytest.raises(KeyboardInterrupt):
+        run()
+    monkeypatch.setattr(coordinator, "run_autonomous_replay", lambda *args: pytest.fail("committed result reran strategy"))
+    result = run()
+    assert run() == result
+    with ExperimentRegistry(tmp_path / "runs", store="demo") as registry:
+        records = [json.loads(row[0]) for row in registry.conn.execute("SELECT body FROM events ORDER BY seq")]
+    assert [row["record_type"] for row in records] == ["REGISTRATION", "RESULT"]
+    assert records[1]["report_sha256"] == result["report_sha256"]
+
+
 def test_exact_retry_uses_frozen_source_and_refuses_changed_identity(tmp_path, monkeypatch):
     native_fixture(tmp_path / "source").c.close()
     value = request()
@@ -200,3 +264,14 @@ def test_no_trade_scope_retains_reason_and_cash(tmp_path, mode, expected):
     account, = result["report"]["accounts"]
     assert result["report"]["status"] == "NO_TRADE" and account["reason"] == expected
     assert account["conservation"]["status"] == "EXACT"
+
+
+def test_caller_decimal_context_cannot_change_autonomous_cash_or_native_outputs(tmp_path):
+    native_fixture(tmp_path / "source").c.close()
+    value = request()
+    first = coordinator.autonomous_paper_research(tmp_path / "normal", value, market_root=tmp_path / "source")
+    with localcontext() as context:
+        context.prec = 7
+        context.traps[Inexact] = context.traps[Rounded] = True
+        hostile = coordinator.autonomous_paper_research(tmp_path / "hostile", value, market_root=tmp_path / "source")
+    assert hostile["report"]["accounts"] == first["report"]["accounts"]

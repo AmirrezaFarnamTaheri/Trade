@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ..domain.autonomous_paper import SCHEMA, validate_request
 from ..domain.model import now_utc
+from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .autonomous_paper_replay import run_autonomous_replay
@@ -51,13 +52,20 @@ def _registered(registry, request, location, strategy):
 
 def _register_new(registry, request, location, strategy, request_hash):
     source = freeze_source(registry.root, location)
+    if source["location"]["kind"] == "ADAPTED_LOCAL_DATA":
+        from .autonomous_paper_adaptation import validate_adapted_costs
+
+        validate_adapted_costs(source, request)
     with frozen_market(registry.root, source) as database:
         preflight = market_preflight(database, request)
     hypotheses = []
     with ResearchLedger(registry.root / "research.sqlite3") as ledger:
         for account in request["accounts"]:
-            hypotheses.append(ledger.register({"symbol": sorted(account["symbols"])[0],
-                "strategy": request["strategy"]["id"], "params": request["strategy"]["params"]}))
+            for symbol in sorted(account["symbols"]):
+                native = ledger.register({"symbol": symbol, "strategy": request["strategy"]["id"],
+                                          "params": request["strategy"]["params"]})
+                hypotheses.append({"account_id": account["account_id"], "venue": account["venue"],
+                                   "quote_asset": account["quote_asset"], **native})
     return registry.append("EXPERIMENT", None, {"family": FAMILY, "record_type": "REGISTRATION",
         "request_id": request["request_id"], "request_sha256": request_hash, "request": request,
         "source": source, "source_sha256": digest(source), "source_preflight": preflight,
@@ -118,10 +126,12 @@ def autonomous_paper_research(root, request, *, market_root=None, adapted_manife
                              adapted_manifest_sha256=None, store="demo"):
     """Run once from frozen inputs; an exact retry retrieves the same native research result."""
     request = json.loads(json.dumps(request, allow_nan=False))
-    strategy = validate_request(request, now_utc())
+    with research_decimal_context(160):
+        strategy = validate_request(request, now_utc())
     location = source_location(market_root=market_root, adapted_manifest=adapted_manifest,
                                adapted_manifest_sha256=adapted_manifest_sha256)
-    with journal_lock(Path(root) / "autonomous-paper"), ExperimentRegistry(root, store=store) as registry:
+    with (research_decimal_context(160), journal_lock(Path(root) / "autonomous-paper"),
+          ExperimentRegistry(root, store=store) as registry):
         registration = _registered(registry, request, location, strategy)
         registry.conn.execute("BEGIN IMMEDIATE")
         try:
