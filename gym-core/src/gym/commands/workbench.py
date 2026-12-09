@@ -11,14 +11,22 @@ from .common import _strict_offline_json
 def add_workbench_arguments(sub):
     workbench = sub.add_parser("workbench", help="local read-only research and recoverable investigation tools")
     actions = workbench.add_subparsers(dest="workbench_action", required=True)
-    for action in ("task-value", "liquidity", "thesis-fixture", "rl-study", "decision-context", "capability-scope"):
+    for action in ("task-value", "liquidity", "thesis-fixture", "rl-study", "decision-context", "capability-scope",
+                   "claim-exposure", "statements", "claim-journals"):
         parser = actions.add_parser(action)
         parser.add_argument("input", type=Path, help="bounded strict JSON input")
-    for action in ("checkpoint-start", "checkpoint", "evidence-import", "thesis"):
+        if action == "statements":
+            parser.add_argument("--document", type=Path, help="explicit bounded UTF-8 XBRL file; cannot accompany inline xml")
+        if action == "claim-journals":
+            parser.add_argument("--financial-journal", type=Path, required=True)
+            parser.add_argument("--evidence-journal", type=Path, required=True)
+            parser.add_argument("--bindings", type=Path, required=True, help="strict JSON object with a bindings array")
+            parser.add_argument("--store", choices=("demo", "live"), default="live")
+    for action in ("checkpoint-start", "checkpoint", "evidence-import", "thesis", "model-provenance"):
         parser = actions.add_parser(action)
         parser.add_argument("root", type=Path)
         parser.add_argument("input", type=Path)
-        if action in ("evidence-import", "thesis"):
+        if action in ("evidence-import", "thesis", "model-provenance"):
             parser.add_argument("--store", choices=("demo", "live"), default="demo")
         if action == "checkpoint":
             parser.add_argument("--artifact-root", type=Path, required=True)
@@ -86,6 +94,48 @@ def _thesis_fixture(request):
     return {**result, "fixture_clock": request["fixture_clock"], "isolated_demo": True}
 
 
+def _statements(args):
+    from ..adapters.financial_xml import MAX_BYTES
+    from ..services.financial_statements import review_financial_statements
+
+    request = _input(args)
+    if args.document is not None:
+        if "xml" in request:
+            raise ValueError("choose either inline xml or --document, never both")
+        source = args.document
+        if source.is_symlink() or not source.is_file():
+            raise ValueError("statement document must be an unsymlinked regular UTF-8 file")
+        with source.open("rb") as handle:
+            raw = handle.read(MAX_BYTES + 1)
+        if not 1 <= len(raw) <= MAX_BYTES:
+            raise ValueError("statement document exceeds the bounded XML byte limit or is empty")
+        request = {**request, "xml": raw.decode("utf-8")}
+    return review_financial_statements(request)
+
+
+def _claim_journals(args):
+    from ..services.claims.io import evaluate_claim_journals_body
+
+    bindings = _strict_offline_json(str(args.bindings), max_bytes=1024 * 1024)
+    fields(bindings, "bindings")
+    return evaluate_claim_journals_body(_input(args), financial_path=args.financial_journal,
+                                        evidence_path=args.evidence_journal, bindings=bindings["bindings"], store=args.store)
+
+
+def _scenario(action, request):
+    from ..domain.decision_contracts import assess_decision_context
+    from ..domain.task_value import evaluate_task_value
+    from ..services.claims.io import evaluate_claim_exposure_body
+    from ..services.governance.capability_scope import assess_capability_scope
+    from ..services.rl_challenger import evaluate_rl_study
+    from ..services.treasury.liquidity_io import evaluate_liquidity_body
+
+    handlers = {"task-value": evaluate_task_value, "liquidity": evaluate_liquidity_body,
+                "rl-study": evaluate_rl_study, "decision-context": assess_decision_context,
+                "capability-scope": assess_capability_scope, "claim-exposure": evaluate_claim_exposure_body}
+    return handlers[action](request)
+
+
 def workbench_cmd(args):
     action = args.workbench_action
     if action.startswith("checkpoint"):
@@ -94,25 +144,15 @@ def workbench_cmd(args):
         result = _evidence(args)
     elif action == "thesis-fixture":
         result = _thesis_fixture(_input(args))
-    elif action == "task-value":
-        from ..domain.task_value import evaluate_task_value
+    elif action == "statements":
+        result = _statements(args)
+    elif action == "claim-journals":
+        result = _claim_journals(args)
+    elif action == "model-provenance":
+        from ..services.model_provenance import model_provenance_action
 
-        result = evaluate_task_value(_input(args))
-    elif action == "rl-study":
-        from ..services.rl_challenger import evaluate_rl_study
-
-        result = evaluate_rl_study(_input(args))
-    elif action == "decision-context":
-        from ..domain.decision_contracts import assess_decision_context
-
-        result = assess_decision_context(_input(args))
-    elif action == "capability-scope":
-        from ..services.governance.capability_scope import assess_capability_scope
-
-        result = assess_capability_scope(_input(args))
+        result = model_provenance_action(args.root, _input(args), store=args.store)
     else:
-        from ..services.treasury.liquidity_io import evaluate_liquidity_body
-
-        result = evaluate_liquidity_body(_input(args))
+        result = _scenario(action, _input(args))
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False, default=str))
     return 0

@@ -44,7 +44,12 @@ def _strict_offline_json(path: str, *, max_bytes: int) -> dict:
     source = Path(path)
     if source.is_symlink() or not source.is_file() or not 1 <= source.stat().st_size <= max_bytes:
         raise ValueError("offline input must be a bounded unsymlinked regular JSON file")
-    result = strict_loads(source.read_text("utf-8"), "offline JSON input")
+    # Bound the actual read too: the file can grow after the metadata check.
+    with source.open("rb") as handle:
+        raw = handle.read(max_bytes + 1)
+    if not 1 <= len(raw) <= max_bytes:
+        raise ValueError("offline input must be a bounded unsymlinked regular JSON file")
+    result = strict_loads(raw.decode("utf-8"), "offline JSON input")
     if type(result) is not dict:
         raise ValueError("offline input must be a JSON object")
     return result

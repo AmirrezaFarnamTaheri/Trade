@@ -7,7 +7,60 @@ uv sync --locked --group dev --group research --group verification
 uv run --no-sync gymctl workbench --help
 ```
 
-The commands accept strict JSON, reject duplicate keys and nonfinite numbers, and bound input files to 1 MiB. Scenario calculations produce JSON. They do not submit orders or grant financial authority. `evidence-import` and the checkpoint commands write their explicitly selected local research stores; valuation, liquidity, task-value and RL calculations do not mutate a financial account.
+The commands accept strict JSON, reject duplicate keys and nonfinite numbers, and bound JSON input files to 1 MiB. The optional financial-statement XML file has its own 2,000,000-byte limit. Actual reads are bounded as well as file metadata. Scenario calculations produce JSON. They do not submit orders or grant financial authority. `evidence-import`, model-provenance registrations and the checkpoint commands write their explicitly selected local research stores; valuation, liquidity, task-value, statement, claim-exposure and RL calculations do not mutate a financial account.
+
+## Decision clocks and scoped capability proposals
+
+```bash
+uv run --no-sync gymctl workbench decision-context ../docs/research/2026-12-09-roadmap-implementation/examples/decision-context-synthetic.json
+uv run --no-sync gymctl workbench capability-scope ../docs/research/2026-12-09-roadmap-implementation/examples/capability-scope-synthetic.json
+```
+
+Decision context separates observation, lookback, forecast, decision, execution, holding, settlement and rebalance clocks. Every clock has an explicit interval, event, not-applicable explanation or unknown status. Owner, mandate, purpose, venue/account/instrument, snapshot, financial-journal sequence/hash and evidence references are part of the context identity. Legacy proposals without this metadata remain explicitly unresolved. Typed consumers check source availability, instrument identity and chronological order before stateful strategy mutation. Elapsed times use UTC instants, including daylight-saving transitions; a valid interval does not establish a qualified market calendar.
+
+The capability proposal evaluator keeps the original twelve dimensions and nine levels descriptive. It matches principal, capability, explicit verb, scope, cost currency/scale, capital asset/scale, model, guard and epoch exactly. Expired, revoked, overlapping or over-budget grants are refused. Reinstatement needs a new explicit proposal. Declared counters are not an atomic spending ledger, and declarations do not authenticate an issuer. Every result retains `effect_permission: false`, `funded_authority: false` and `order_submitted: false`. Existing native effect guards and independent qualification remain necessary for any actual action.
+
+## Financial-statement extraction and reconciliation
+
+```bash
+uv run --no-sync gymctl workbench statements ../docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/example-request.json --document ../docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/example.xml
+```
+
+Only the explicit `--document` argument reads a separate file; JSON cannot name files to open. Inline `xml` is also supported within the JSON size limit, but combining it with `--document` is rejected. The supplied document hash must match the exact UTF-8 bytes. DTDs, entities, processing instructions, network resolution and unsupported encoding are rejected. Parsing uses a bounded standalone XBRL numeric subset, not a full DTS, Inline-XBRL, footnote or PDF accounting interpretation.
+
+Requests select exact entity, concept, unit, period and dimensions. Missing, nil, unsupported or conflicting facts stay unavailable. Reported facts retain their source locators. Balance-sheet, equity/noncontrolling-interest and restricted-cash rollforward checks use exact amounts and explicit context compatibility. Adjustments retain event identity, evidence facts, proposer/reviewer declarations, decision and rationale; disputed/proposed adjustments remain unresolved and do not silently change reported values. The example intentionally returns `UNRESOLVED_ADJUSTMENTS` for its disputed stock-compensation addback while its reported identities reconcile exactly.
+
+The worker's real SEC example and separately identified excerpt retain distinct original/excerpt hashes and source locators. A zero residual is arithmetic evidence, not proof of completeness, source authenticity, data rights, accounting approval or distributable owner cash flow. All such qualification flags remain false. Evidence export produces candidates only; importing them requires a separate explicit evidence command and the existing journal's own validation.
+
+## Claim and dependency exposure
+
+```bash
+uv run --no-sync gymctl workbench claim-exposure ../docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/fixture.json
+```
+
+This fictional fixture exercises versioned products, claims, issuer/custodian nodes, dated dependencies, unknown legal terms, exact values and correlated-failure scenarios. Repeated paths to the same economic holding count that holding once in a combined scenario. Different currencies remain separate; missing valuations stay unknown. Caller-supplied holdings are explicitly unverified.
+
+To assess existing local journals, use explicit paths:
+
+```text
+gymctl workbench claim-journals REQUEST.json --financial-journal FINANCIAL.sqlite3 --evidence-journal research_protocol.sqlite3 --bindings BINDINGS.json --store live
+```
+
+`REQUEST.json` uses the same strict claim schema but has an empty `holdings` array. `BINDINGS.json` is exactly `{"bindings": [...]}`; each record contains `quantity_scale`, `claim`, `valuation` and `ownership_evidence_id`. The binding must cover every positive scoped journal asset. The projection includes available, reserved, in-transit and unsettled assets without counting reservations twice; it rejects unresolved suspense and preserves reconciliation failures. Neither command initializes a missing financial or evidence journal. Each journal is read in its own consistent snapshot; the result does not claim a cross-database atomic snapshot.
+
+An evidence-backed result can say `DOCUMENTED_INPUTS_ONLY`; it cannot adjudicate legal enforceability, real beneficial ownership or permissions. `legal_approval` and `ownership_adjudication` remain null, and `new_exposure_blocked` remains true. Do not copy fictional legal declarations into a real investigation. See the worker report for strict schemas, date/expiry rules and remaining professional review.
+
+## Model provenance and contamination probes
+
+```text
+gymctl workbench model-provenance ROOT REQUEST.json --store demo
+```
+
+For a first synthetic registration, `REQUEST.json` can be `workers/model-provenance/example-register-model.json`. The adapter uses the existing experiment registry. Actions include model/update registration, protocol freeze, attempt registration, forecasts, outcomes, evaluation, abort and census. Native receipts come from the actual clock. Save each exact request before sending it; replay the same `request_id` after an uncertain interruption to obtain its existing receipt. Changed content under the same operation identity is refused.
+
+Freeze model/provider/checkpoint identity, retrieval policy, paired units, input variants and attempt budget before forecasting. Complete the paired baseline/candidate matrix before accepting any outcome. Incomplete and aborted attempts stay in the census; evaluation does not select a winner. Unknown training information and provider changes block clean historical eligibility; consistent declarations still do not prove clean model knowledge. Prospective eligibility requires native freezes before future decisions and outcomes. Anonymization/counterfactual sensitivity reports exact paired losses and leaves contamination undetermined.
+
+The worker's executable example preserves a complete native journal, requests, receipts, failed/incomplete attempt and final census. It invokes no model and opens no protected cohort. Actual model artifacts, provider provenance, independent outcome custody and prospective performance are unresolved. See `workers/model-provenance/report.md` for complete action fields and the interruption recovery procedure.
 
 ## Read-only thesis and dated liquidity
 
