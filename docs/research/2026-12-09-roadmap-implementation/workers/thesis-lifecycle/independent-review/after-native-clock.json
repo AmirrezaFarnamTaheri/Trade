@@ -1,0 +1,25 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_thesis_lifecycle.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/pytest-lifecycle-review-after-clock"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review/gym-core/src",
+  "started_utc": "2026-12-09T00:24:11.493830+00:00",
+  "head": "5149962df9ab15263bd15738ab88d338749f2f91",
+  "source_sha256": {
+    "gym-core/src/gym/services/thesis_lifecycle.py": "6b5e38bd0bd9783521397b2f72b8db3218c3671a3058e1c0346426af7e9e8975",
+    "gym-core/src/gym/services/thesis_lifecycle_state.py": "b8b5a5dbf000b5cb6b2fae70ebdf642a32061d0be35720a9e57a880ee454143c",
+    "gym-core/tests/test_thesis_lifecycle.py": "b3bc20574e61396a6a59e1762eff53044fc8157293072cc22ff44369a9c2408d"
+  },
+  "exit_code": 0,
+  "completed_utc": "2026-12-09T00:24:12.447942+00:00",
+  "log": "after-native-clock.log.gz",
+  "encoding": "gzip; SHA-256 refers to original decompressed bytes",
+  "log_sha256": "90b1f033addeb33ca891615d49376c58969f70c4697cbaac5269e9eede4113a2"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_thesis_lifecycle.py",
+    "-k",
+    "replacement_cannot_admit",
+    "--basetemp=/workspace/scratch/a3b28978b659/pytest-lifecycle-review-before-capacity"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review/gym-core/src",
+  "started_utc": "2026-12-09T00:23:00.467860+00:00",
+  "head": "5149962df9ab15263bd15738ab88d338749f2f91",
+  "source_sha256": {
+    "gym-core/src/gym/services/thesis_lifecycle.py": "b27408fa7d0cc02a63ec857f852b6272a18ee6bd068e448084e652e1f8576902",
+    "gym-core/src/gym/services/thesis_lifecycle_state.py": "6c9f680c7a1390a5f6990bda6ea8af4ede01791617ad97f034e77edee879f9f8",
+    "gym-core/tests/test_thesis_lifecycle.py": "a658c0991a590ceb6551108cd15492283803afa8155b4dc8762b282afe25f72b"
+  },
+  "exit_code": 1,
+  "completed_utc": "2026-12-09T00:23:00.869606+00:00",
+  "log": "before-overdue-capacity.log.gz",
+  "encoding": "gzip; SHA-256 refers to original decompressed bytes",
+  "log_sha256": "d6a5b0be49e431378e8edeebd8e2e70967f0456e860389c6f2e251b53081507b"
+}

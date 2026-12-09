@@ -1,0 +1,85 @@
+{
+  "schema": "tradinggym-thesis-lifecycle/1",
+  "action": "register_version",
+  "request_id": "example-thesis-version-v1",
+  "policy_id": "0000000000000000000000000000000000000000000000000000000000000000",
+  "version": {
+    "thesis_id": "synthetic-common-equity-review",
+    "version_tag": "synthetic-v1",
+    "owner_id": null,
+    "mandate_id": null,
+    "materiality": {
+      "priority": "UNKNOWN",
+      "basis": "Actual owner mandate, holdings and materiality have not been supplied."
+    },
+    "thesis": {
+      "thesis_id": "synthetic-common-equity-review",
+      "subject": "synthetic-equity",
+      "claim_id": "synthetic-equity:common",
+      "as_of": null,
+      "expires_at": "2027-01-01T00:00:00Z",
+      "synthetic": true,
+      "claim_kind": "COMMON_EQUITY",
+      "cashflow_reference": {
+        "source_id": "issuer",
+        "series": "holder-cashflow",
+        "subject": "synthetic-equity",
+        "kind": "FUNDAMENTAL",
+        "unit": "USD"
+      },
+      "shares_reference": {
+        "source_id": "issuer",
+        "series": "shares",
+        "subject": "synthetic-equity",
+        "kind": "FUNDAMENTAL",
+        "unit": "shares"
+      },
+      "holder_rights_reference": {
+        "source_id": "issuer",
+        "series": "holder-rights",
+        "subject": "synthetic-equity",
+        "kind": "NEWS",
+        "unit": "text"
+      },
+      "scenarios": [
+        {
+          "name": "flat-two-years",
+          "currency": "USD",
+          "growth_rates": [
+            "0",
+            "0"
+          ],
+          "discount_rate": "0.1",
+          "terminal_multiple": "0",
+          "assumption_basis": "Synthetic two-year finite cash-flow scenario with no terminal value.",
+          "calibration_id": null
+        }
+      ],
+      "invalidation_rules": [
+        {
+          "reference": {
+            "source_id": "issuer",
+            "series": "holder-cashflow",
+            "subject": "synthetic-equity",
+            "kind": "FUNDAMENTAL",
+            "unit": "USD"
+          },
+          "operator": "LT",
+          "threshold": "80",
+          "unit": "USD",
+          "reason": "Declared holder cash flow below the scenario's minimum support."
+        }
+      ],
+      "max_age_seconds": 31622400,
+      "workflow_costs": {
+        "status": "DECLARED_SCENARIO",
+        "currency": "USD",
+        "data": "0",
+        "compute": "1",
+        "labor": "2",
+        "other": "0",
+        "basis": "Synthetic workflow-cost assumptions; not observed expenses."
+      }
+    }
+  }
+}

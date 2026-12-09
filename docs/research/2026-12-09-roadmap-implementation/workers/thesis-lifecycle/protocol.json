@@ -1,0 +1,18 @@
+{
+  "schema": "thesis-lifecycle-software-protocol/1",
+  "baseline": "1fd99cb3",
+  "registered_before_code": true,
+  "input_scope": "Existing common-equity thesis evaluator and immutable native evidence journal only",
+  "oracles": [
+    "Chronological source revision invalidates previously reviewed basis",
+    "All accepted/blocked registrations and review attempts remain visible",
+    "Capacity arithmetic uses registered native receipts and exact bounded integers",
+    "Invalidation or retirement never posts money or sends a message"
+  ],
+  "stop_rules": [
+    "No paid data/model invocation",
+    "No financial authority or external sends",
+    "Do not infer real owner/reviewer identity or materiality from labels"
+  ],
+  "scientific_performance": "NOT_MEASURED"
+}

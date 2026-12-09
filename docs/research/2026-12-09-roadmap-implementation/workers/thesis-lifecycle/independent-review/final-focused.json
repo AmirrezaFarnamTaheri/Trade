@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_thesis_lifecycle.py",
+    "tests/test_investment_thesis.py",
+    "tests/test_evidence_semantics.py",
+    "tests/test_architecture.py",
+    "tests/test_import_boundaries.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/pytest-lifecycle-review-final"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review/gym-core/src",
+  "started_utc": "2026-12-09T00:24:38.592194+00:00",
+  "head": "5149962df9ab15263bd15738ab88d338749f2f91",
+  "source_sha256": {
+    "gym-core/src/gym/services/thesis_lifecycle.py": "6b5e38bd0bd9783521397b2f72b8db3218c3671a3058e1c0346426af7e9e8975",
+    "gym-core/src/gym/services/thesis_lifecycle_state.py": "b8b5a5dbf000b5cb6b2fae70ebdf642a32061d0be35720a9e57a880ee454143c",
+    "gym-core/tests/test_thesis_lifecycle.py": "93f7a94f716e2cf476b46f7d478545d23ea2ff14be66205252152e79cf3e2134"
+  },
+  "exit_code": 0,
+  "completed_utc": "2026-12-09T00:24:41.826236+00:00",
+  "log": "final-focused.log.gz",
+  "encoding": "gzip; SHA-256 refers to original decompressed bytes",
+  "log_sha256": "b59da776f2c185c70ae40acedf31b173b353f300bf494d86be8db16d0d227b7c"
+}

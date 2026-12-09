@@ -1,0 +1,14 @@
+{
+  "schema": "tradinggym-thesis-lifecycle/1",
+  "action": "register_policy",
+  "request_id": "example-review-policy",
+  "policy": {
+    "policy_id": "synthetic-thesis-policy",
+    "max_active_theses": 4,
+    "max_pending_reviews": 8,
+    "review_capacity_per_window": 8,
+    "window_seconds": 86400,
+    "review_interval_seconds": 3600,
+    "max_evaluation_age_seconds": 60
+  }
+}
