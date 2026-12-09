@@ -194,6 +194,29 @@ def test_heartbeat_failure_during_preflight_cannot_start_a_native_tick(h, monkey
     assert reports(h) == [] and h.queue()["versions"][0]["latest_evaluation_id"] is None
 
 
+def test_heartbeat_failure_during_committed_tick_is_not_reported_as_delivery_failure(h, monkeypatch):
+    owners = []
+    tick = service.lifecycle.thesis_monitor_tick
+
+    class ObservedOwner(ProcessOwner):
+        def __enter__(self):
+            owners.append(self)
+            return super().__enter__()
+
+    def failed_during_tick(*args, **kwargs):
+        result = tick(*args, **kwargs)
+        owners[0].error = OSError("synthetic heartbeat failure during committed tick")
+        return result
+
+    monkeypatch.setattr(service, "ProcessOwner", ObservedOwner)
+    monkeypatch.setattr(service.lifecycle, "thesis_monitor_tick", failed_during_tick)
+    failed = run(h)
+    assert failed["state"] == "TICK_FAILED" and failed["exit_code"] == 2
+    assert failed["phase"] == "HEARTBEAT"
+    assert failed["last_tick"]["processed_count"] == failed["reports_written"] == 1
+    assert len(reports(h)) == 1 and not failed["interrupted_tick_may_have_committed"]
+
+
 def test_capacity_exhaustion_with_due_work_stops_instead_of_waiting(h, monkeypatch):
     monkeypatch.setattr(service.lifecycle, "MAX_RECORDS", 2)
     result = run(h, max_cycles=3)

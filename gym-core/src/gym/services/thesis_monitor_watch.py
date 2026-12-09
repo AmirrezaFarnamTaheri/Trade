@@ -215,6 +215,9 @@ def _cycles(root, request, tick_request, evidence_root, directory, store, wait, 
         result["interrupted_tick_may_have_committed"] = False
         result["phase"] = "DELIVERY"
         _deliver(root, request["policy_id"], store, directory, result)
+        result["phase"] = "HEARTBEAT"
+        if owner.error is not None:
+            raise owner.error
         if tick["journal_capacity_remaining"] == 0 and tick["deferred_count"] > 0:
             result.update(state="CAPACITY_EXHAUSTED", exit_code=4)
             return
