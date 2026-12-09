@@ -1,0 +1,33 @@
+{
+  "schema": "tradinggym-native-clock-paper-demo/1",
+  "source_commit": "2e8ad6a00e4dbc2c10b6a5b71b2cce07882f5d64",
+  "source_tree": "1cd8d23fabdf2cf5fed06ed534997c90344294eb",
+  "synthetic_inputs": true,
+  "native_receipt_clock": true,
+  "scenarios": [
+    {
+      "simulation": "FULL_FILL_AT_SUPPLIED_BOOK",
+      "exit_code": 0,
+      "status": "SIMULATED",
+      "request_sha256": "1ab6ee67e3d47ec5c43384574f6e3d07ea579cbdc4dd65a6ce9fb818422443ea",
+      "result_sha256": "4b79f6af77ec98ae5580edb6f761db579a5424004f2360df58657d2b6d07d0d3",
+      "result_file": "full_fill_at_supplied_book.result.json",
+      "request_file": "full_fill_at_supplied_book.request.json",
+      "reconciliation_breaks": 0,
+      "financial_account_updated": false,
+      "funded_authority": false
+    },
+    {
+      "simulation": "UNKNOWN_DELIVERY_LATE_FILL",
+      "exit_code": 0,
+      "status": "SIMULATED",
+      "request_sha256": "c5144c67359732054efd262f870388123b018cabad2d7cf12a71244be2c6b1bb",
+      "result_sha256": "06c78a6733fd1bf3c39e06d9687a8d3267caf44640f337c146c470b8642e249d",
+      "result_file": "unknown_delivery_late_fill.result.json",
+      "request_file": "unknown_delivery_late_fill.request.json",
+      "reconciliation_breaks": 0,
+      "financial_account_updated": false,
+      "funded_authority": false
+    }
+  ]
+}

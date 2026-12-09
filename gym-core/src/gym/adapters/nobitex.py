@@ -1,4 +1,4 @@
-"""Nobitex spot order-book adapter, fee schedule (-30% tier), and pre-funded multi-venue arb accounting."""
+"""Nobitex public books, explicit fee scenarios and prefunded multi-venue accounting."""
 from __future__ import annotations
 
 import json
@@ -35,7 +35,12 @@ def nobitex_fee_schedule(
     observed_at: datetime | None = None,
     source: str = "NOBITEX_L1_PUBLISHED",
 ) -> FeeSchedule:
-    """Build Nobitex L1 FeeSchedule (7.0/9.1 bps USDT & 14.0/17.5 bps IRT with verified -30% discount)."""
+    """Build the retained L1 fee scenario with no discount by default.
+
+    A nonzero discount needs a separate account receipt. Constructing this value
+    does not fetch current fees or turn the supplied timestamp into a venue
+    observation; callers retain the actual schedule's source and validity.
+    """
     q = quote_asset.upper()
     if q == "USDT":
         tier = FeeTier("L1", None, Decimal("0.0010"), Decimal("0.0013"))
