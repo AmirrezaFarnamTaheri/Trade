@@ -14,6 +14,7 @@ from .liquidity_contracts import (
     DatedReceivable,
     DatedTransfer,
     LiquidityAccount,
+    instant,
     validate_inputs,
 )
 from .treasury_service import VenueOperationalStatus
@@ -96,6 +97,7 @@ def evaluate_liquidity_ladder(
     """
     if evidence_kind not in ("SYNTHETIC", "CALLER_SUPPLIED_UNVERIFIED"):
         raise ValueError("liquidity inputs cannot assert verified financial authority")
+    as_of = instant(as_of)
     nodes = validate_inputs(as_of, accounts, liabilities, receivables, transfers)
     warnings = ["READ_ONLY_SCENARIO_NOT_ACCOUNT_AUTHORITY", "SETTLEMENT_WINDOWS_AND_RIGHTS_ARE_CALLER_SUPPLIED"]
     if any(row.observed_at is None for row in accounts):
