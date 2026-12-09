@@ -1,0 +1,10 @@
+{
+  "status": "IN_PROGRESS",
+  "baseline_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+  "scope": "New bounded paper decision composition; canonical simulated accounting only",
+  "owned_paths": ["gym-core/src/gym/domain/decision_workflow.py", "gym-core/src/gym/services/decision_workflow*.py", "gym-core/tests/test_decision_workflow.py"],
+  "completed": "Repository integration and remaining-work review; strict paper request and market contract slice",
+  "next_action": "Test contract slice; add source-bound proposal validation and canonical isolated simulation",
+  "acceptance": "Native evidence plus declared mandate through target arbitration, planner, independent risk, OMS, reconciliation, attribution; exact retry and interruption preserve frozen inputs without duplicate financial effects",
+  "external_authority": false
+}
