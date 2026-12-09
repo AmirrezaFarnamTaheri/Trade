@@ -4,8 +4,8 @@
   "branch": "rnd/model-provenance-2026-12-09",
   "actor": "finish_rl_review",
   "status": "IN_PROGRESS",
-  "sequence": 1,
-  "recorded_at_utc": "2026-12-08T23:56:58.440354+00:00",
+  "sequence": 3,
+  "recorded_at_utc": "2026-12-09T00:03:47.311343+00:00",
   "scope": [
     "new model provenance/contamination contracts and service",
     "targeted tests",
@@ -19,14 +19,50 @@
     "No clean skill, independent custody or actual model provenance inferred from supplied metadata",
     "Strict bounded adapter and runnable synthetic example"
   ],
-  "last_completed": "Read complete DATA-08 recommendation and existing ResearchProtocol/ExperimentRegistry. Verified public coordinator recovery-02 independently.",
-  "next_action": "Implement strict contracts and existing-registry-backed model/version/forecast/outcome records; freeze a synthetic test protocol before evaluating supplied predictions.",
+  "last_completed": "Model contracts and strict registry-backed adapter implemented; 59 targeted model/census tests passed. Ruff and complexity ratchet pass. Native model census now uses the registry snapshot boundary; cosmetic names cannot clear observed artifact changes.",
+  "next_action": "Commit software checkpoint. Create native-clock synthetic runnable example, API/recovery documentation, and source/evidence receipts. Independent reviewer and real provenance/performance remain pending.",
   "commands": [
     {
       "command": "Source/registry inspection and public38698 recovery readback",
       "outcome": "PASSED",
       "exit_code": 0,
       "result": "Public recovery3records15snapshots47d77bce anchor matches; two priorunfinishedattempts retained"
+    },
+    {
+      "command": "pytest tests/test_model_provenance.py (development-tests-01.txt)",
+      "outcome": "FAILED_COLLECTION",
+      "exit_code": 2,
+      "result": "Reserved pytest parameter name request; no product tests ran"
+    },
+    {
+      "command": "pytest tests/test_model_provenance.py (development-tests-02.txt)",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "33 passed"
+    },
+    {
+      "command": "ruff check new modules/test",
+      "outcome": "FAILED",
+      "exit_code": 1,
+      "result": "One test import sorting issue; no production lint findings"
+    },
+    {
+      "command": "python scripts/complexity_ratchet.py",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "0 functions above 20; 0 problems"
+    },
+    {
+      "command": "pytest -q tests/test_model_provenance.py tests/test_experiment_census.py (development-tests-03.txt)",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "59 passed"
+    },
+    {
+      "command": "ruff check --fix new modules/test; python scripts/complexity_ratchet.py; git diff --check",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "One test import formatting correction; 0 functions above 20; no whitespace errors"
     }
   ],
   "external_unknowns": [
