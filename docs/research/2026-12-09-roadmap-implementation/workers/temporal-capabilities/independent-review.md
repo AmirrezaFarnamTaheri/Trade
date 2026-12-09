@@ -46,3 +46,7 @@ python scripts/complexity_ratchet.py
 `temporal-independent-final.txt` records 324 passed and no skips. `independent-review-receipt.json` binds exact corrected source/test/example hashes and records the validation scope. This is a targeted local review, not final integrated hosted CI. One attempted consumer run referenced a nonexistent test filename and executed no tests; that command failure is retained separately from the corrected 28-test run. The root coordinator owns CLI integration, final publication and final-head CI.
 
 For interruption recovery, read `independent-review-checkpoint.json` first, verify the receipt hashes, preserve the pre-fix logs and continue from the recorded next action. Run only a new witness or the scoped gate needed to resolve a concrete remaining risk. Do not treat a saved timestamp as evidence that a worker or CI job is still running, and do not promote external gates from these synthetic tests.
+
+## Integration receipt packaging
+
+The coordinator’s whole-increment diff check found trailing whitespace emitted by pytest in the three original failing logs. They are now stored as `.txt.gz` without any byte changes after decompression. `failure-log-archives.json` maps their original paths and SHA-256 identities to the exact archives; original review receipts remain historical. This corrects receipt packaging only, not a runtime assertion or research outcome.

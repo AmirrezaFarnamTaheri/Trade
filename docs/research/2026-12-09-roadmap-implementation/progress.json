@@ -5,7 +5,7 @@
   "branch": "research/complete-investigation-2026-12-08",
   "pr": 114,
   "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
-  "status": "SCOPED_IMPLEMENTATION_AND_LOCAL_VALIDATION_COMPLETE_FINAL_CI_PENDING",
+  "status": "CONTINUATION_INTEGRATION_IN_PROGRESS",
   "workstreams": [
     {
       "id": "W01",
@@ -21,22 +21,27 @@
     },
     {
       "id": "W02",
-      "status": "IMPLEMENTED_SCOPED_FINAL_CI_PENDING",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
       "implementation": "Canonical exact spot postings; strict terms; immutable unsupported-fill quarantine; architecture ownership decisions",
       "next": "Integrated CI and exact supported-scope review; specialized products remain outside qualified scope",
       "evidence": [
         "architecture-decisions.md",
-        "workers/financial-contracts/report.md"
+        "workers/financial-contracts/report.md",
+        "workers/temporal-capabilities/report.md",
+        "workers/temporal-capabilities/independent-review.md"
       ]
     },
     {
       "id": "W03",
-      "status": "IMPLEMENTED_SCOPED_REAL_EVIDENCE_BLOCKED",
-      "implementation": "Structured facts with source-scoped revisions, receipt/public clocks, conflicts, current use rights and scaled consumers",
-      "next": "Real adjudicated sources, actual entitlement and authenticity; general financial-document extraction is not implemented",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
+      "implementation": "Structured facts with source-scoped revisions, receipt/public clocks, conflicts, current use rights and scaled consumers; bounded XBRL/adjustment, claim graph and model provenance contracts now integrated",
+      "next": "Final combined source review/CI, actual entitlement/authenticity and independent financial/model evidence; broader taxonomies and accounting adjudication remain outside qualified scope.",
       "evidence": [
         "workers/evidence-vertical/report.md",
-        "workers/independent-review/report.md"
+        "workers/independent-review/report.md",
+        "workers/financial-statements/report.md",
+        "workers/claim-dependencies/report.md",
+        "workers/model-provenance/report.md"
       ]
     },
     {
@@ -51,9 +56,9 @@
     },
     {
       "id": "W05",
-      "status": "BLOCKED",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
       "implementation": "Synthetic evidence-backed thesis and exact dated-liquidity verticals implemented and independently checked",
-      "next": "Chosen permitted real workflow, adjudicated claim evidence and prospective quality/cost benefit",
+      "next": "Complete bounded active-thesis lifecycle/review queue, final integration validation, then selected permitted workflow and prospective quality/cost evidence.",
       "evidence": [
         "workers/evidence-vertical/report.md",
         "workers/financial-contracts/report.md"
@@ -71,7 +76,7 @@
     },
     {
       "id": "W07",
-      "status": "BLOCKED",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
       "implementation": "Exact dated liquidity, explicit conditional receipts/transfers and persistent missed deadlines; existing portfolio guards preserved",
       "next": "Actual liabilities/access/owner/currency facts, wider product semantics and empirical marginal-allocation benefit",
       "evidence": [
@@ -81,7 +86,7 @@
     },
     {
       "id": "W08",
-      "status": "RECOVERY_IMPLEMENTED_PROSPECTIVE_BLOCKED",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
       "implementation": "Transactional checkpoint snapshots/CAS/recovery; full trial census repair; protected protocols preserved",
       "next": "Final CI, separately authorized reviewers/custody and new permitted prospective cohort; no holdout reuse",
       "evidence": [
@@ -143,7 +148,7 @@
   "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately.",
   "updated_date": "2026-12-09",
   "user_timezone": "Asia/Tehran",
-  "implementation_head_observed": "0375f5497643be430153517e78a3bb25f1ac79b2",
+  "implementation_head_observed": "e46f9856551b8190aa4d52f2799e11bb58b29f53",
   "local_full_validation_source": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
   "merge_status": "NOT_MERGED",
   "installed_host_status": "UNOBSERVED",
@@ -191,18 +196,79 @@
       "externally_blocked": 18,
       "deferred": 23,
       "unimplemented_broader_features": 3
-    }
-  },
-  "current_remote_ci": {
-    "head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
-    "run_id": 48187019224,
-    "status": "REPAIR_REQUIRED",
-    "failure": "Kernel job omitted existing verification group; Hypothesis import failed during collection before tests ran.",
-    "next": "Publish the repaired source and observe all applicable jobs at the final head.",
-    "local_repair_commit": "10e7f88ac0c5c9bd2e185cf60b12ad1bf26605b5",
-    "repair_validation": "Clean profile reproduced collection error; repaired locked verification profile passed 45 affected tests with zero skips. After unchanged property-test isolation, the minimal developer profile passed 23 ordinary liquidity tests with one explicit optional-module skip; full verification still passed 45 with zero skips."
+    },
+    "refresh_status": "IN_PROGRESS_AFTER_NEW_PUBLIC_SOURCE_PIN"
   },
   "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114/checks",
-  "status_scope": "Repository snapshot before final hosted run. Living Page and GitHub checks carry later provider observations; immutable failed/unfinished worker receipts remain historical.",
-  "prepublication_head_observed": "69ac97942e79aa3ccfd17e6ddc7f4702ab03186c"
+  "status_scope": "Continuation checkpoint before final thesis lifecycle and full combined-source validation. Original validation receipts remain source-pinned historical evidence; Page and PR checks carry later provider observations.",
+  "prepublication_head_observed": "69ac97942e79aa3ccfd17e6ddc7f4702ab03186c",
+  "historical_ci_observations": [
+    {
+      "head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+      "run_id": 48187019224,
+      "status": "REPAIR_REQUIRED",
+      "failure": "Kernel job omitted existing verification group; Hypothesis import failed during collection before tests ran.",
+      "next": "Publish the repaired source and observe all applicable jobs at the final head.",
+      "local_repair_commit": "10e7f88ac0c5c9bd2e185cf60b12ad1bf26605b5",
+      "repair_validation": "Clean profile reproduced collection error; repaired locked verification profile passed 45 affected tests with zero skips. After unchanged property-test isolation, the minimal developer profile passed 23 ordinary liquidity tests with one explicit optional-module skip; full verification still passed 45 with zero skips."
+    }
+  ],
+  "current_remote_ci": {
+    "head": "af4c38ad20ea8fec9e1a7a52ed18feb31e2174cc",
+    "run_id": 48192744532,
+    "status": "IN_PROGRESS_LAST_OBSERVED",
+    "source_scope": "Earlier temporal/capability implementation, preceding the current combined continuation."
+  },
+  "verified_hosted_checkpoint": {
+    "head": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+    "run_id": 48190352934,
+    "applicable_jobs_passed": 10,
+    "scheduled_only_jobs_skipped": 2,
+    "receipt": "workers/coordinator/hosted-checkpoint-38698.json"
+  },
+  "continuation_focused_validation": {
+    "source_commit": "ef9a3c50",
+    "main_tests_passed": 582,
+    "failures": 0,
+    "receipt": "workers/coordinator/continuation-validation/combined-focused.json",
+    "full_combined_suite": "PENDING"
+  },
+  "continuation_scopes": [
+    {
+      "id": "INV-04",
+      "implementation": "BOUNDED_XBRL_AND_ADJUSTMENTS_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_PASSED",
+      "remaining": "Full accounting adjudication, broader parser/taxonomy/product support and authenticated rights are unqualified."
+    },
+    {
+      "id": "RISK-03",
+      "implementation": "BOUNDED_CLAIM_DEPENDENCY_ASSESSMENT_INTEGRATED",
+      "review": "SCOPED_REVIEW_PASSED",
+      "remaining": "Actual legal/ownership adjudication, product terms and authentic dependency evidence are unqualified."
+    },
+    {
+      "id": "DATA-08",
+      "implementation": "IMMUTABLE_MODEL_PROVENANCE_AND_PAIRED_PROBES_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_FIXES_INTEGRATED",
+      "remaining": "Real model provenance, external outcome custody and prospective efficacy are unknown."
+    },
+    {
+      "id": "TIME-01/PORT-04",
+      "implementation": "TYPED_DECISION_CLOCK_CONTEXT_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_FIXES_INTEGRATED",
+      "remaining": "External callers, market calendars and broader cross-product consumers need explicit qualification."
+    },
+    {
+      "id": "ARCH-03/CAP-24",
+      "implementation": "CAPABILITY_PROPOSAL_REVIEW_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_FIXES_INTEGRATED",
+      "remaining": "Authenticated issuer, atomic counters and native effect integration remain unqualified; no permissions issued."
+    },
+    {
+      "id": "INV-11",
+      "implementation": "IN_PROGRESS",
+      "review": "PENDING",
+      "remaining": "Append-only thesis lifecycle and bounded review queue are being implemented in an isolated worktree."
+    }
+  ]
 }
