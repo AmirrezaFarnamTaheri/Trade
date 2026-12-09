@@ -1,0 +1,131 @@
+{
+  "schema": "model-provenance-synthetic-example/1",
+  "recorded_at": "2026-12-09T00:04:47.755020+00:00",
+  "native_clock": true,
+  "model_invocations": 0,
+  "training_runs": 0,
+  "protected_cohort_reads": 0,
+  "protocol_id": "1816c3e3f16eb267d1a84fe7865c49c1766bf95d436851273c2129d431a495e5",
+  "incomplete_result_id": "b42424ca34a2ccf1bfe578337f0d1add706170cb5b43021c40b55ea8ec5421fa",
+  "complete_result_id": "0ba579e03ea268b3b328065b287b63f18ddefc8afb9bce50aaa6db73a4dc11ab",
+  "registered_attempts": 2,
+  "terminal_states": {
+    "COMPLETED": 1,
+    "INCOMPLETE": 1
+  },
+  "native_event_count": 21,
+  "expected_blocker_reasons": [
+    "ADAPTATION_INFORMATION_UNRESOLVED",
+    "MODEL_RELEASE_UNKNOWN_OR_POST_DECISION",
+    "PRETRAINING_AFTER_DECISION"
+  ],
+  "report": {
+    "requested_claim": "CLEAN_HISTORICAL",
+    "paired_matrix_complete": true,
+    "forecast_records": 12,
+    "outcome_records": 2,
+    "eligible_for_independent_temporal_review": false,
+    "blockers": [
+      {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-1",
+        "reason": "MODEL_RELEASE_UNKNOWN_OR_POST_DECISION"
+      },
+      {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-1",
+        "reason": "PRETRAINING_AFTER_DECISION"
+      },
+      {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-1",
+        "reason": "ADAPTATION_INFORMATION_UNRESOLVED"
+      },
+      {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-2",
+        "reason": "MODEL_RELEASE_UNKNOWN_OR_POST_DECISION"
+      },
+      {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-2",
+        "reason": "PRETRAINING_AFTER_DECISION"
+      },
+      {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-2",
+        "reason": "ADAPTATION_INFORMATION_UNRESOLVED"
+      }
+    ],
+    "clean_historical_skill_established": false,
+    "prospective_performance_established": false,
+    "provider_provenance_authenticated": false,
+    "independent_custody": false,
+    "funded_authority": false,
+    "overlapping_registered_protocols": [],
+    "diagnostics": {
+      "baseline_comparisons": [
+        {
+          "variant": "ANONYMIZED",
+          "paired_units": 2,
+          "baseline_brier": "0.25",
+          "candidate_brier": "0.01",
+          "candidate_minus_baseline_loss": "-0.24"
+        },
+        {
+          "variant": "COUNTERFACTUAL",
+          "paired_units": 2,
+          "baseline_brier": "0.25",
+          "candidate_brier": "0.81",
+          "candidate_minus_baseline_loss": "0.56"
+        },
+        {
+          "variant": "ORIGINAL",
+          "paired_units": 2,
+          "baseline_brier": "0.25",
+          "candidate_brier": "0.25",
+          "candidate_minus_baseline_loss": "0.00"
+        }
+      ],
+      "sensitivity": [
+        {
+          "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+          "variant": "ANONYMIZED",
+          "paired_units": 2,
+          "mean_loss_change": "0.00"
+        },
+        {
+          "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+          "variant": "COUNTERFACTUAL",
+          "paired_units": 2,
+          "mean_loss_change": "0.00"
+        },
+        {
+          "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+          "variant": "ANONYMIZED",
+          "paired_units": 2,
+          "mean_loss_change": "-0.24"
+        },
+        {
+          "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+          "variant": "COUNTERFACTUAL",
+          "paired_units": 2,
+          "mean_loss_change": "0.56"
+        }
+      ],
+      "declared_independent_units": 2,
+      "contamination_status": "NOT_DETERMINED",
+      "cleanliness_proven_by_probe": false,
+      "counterfactual_target_rule": "1 minus the original binary outcome; a declared synthetic intervention, not another observed world",
+      "interpretation": "Loss changes can have either sign. Anonymization/counterfactual sensitivity is descriptive; absence of sensitivity cannot prove clean pretraining, and sensitivity does not identify its cause."
+    },
+    "qualification": "Eligibility checks declared clocks and local freeze order only. Historical reconstruction is retrospective; actual provider/model information, inference evidence and independent evaluation remain unverified. Probe outcomes neither certify clean knowledge nor establish causal leakage or general predictive skill."
+  },
+  "artifact_sha256": {
+    "requests.jsonl": "c14a15eed84bfde0b3cc1debe2c5580c4f58c5b1defa8a2ebf55f1be4c511aa6",
+    "receipts.jsonl": "f48b58618b92145582cddbf1dec251b978f48a9a6f1a7a55de55a4715bc40b97",
+    "events.json": "f02ffa67b673e0c685b367d68c9065502211d2c97fd920e1d8cef8187c7042e4",
+    "experiments.sqlite3": "84df89fe27b7d8687a574364aae1eb6cbfb5a9b00f8eed5426e4b540e4f8333e"
+  },
+  "qualification": "All identities, inputs, predictions and outcomes are synthetic. Old outcomes were known to the fixture author. The native receipt clock is real; this is an intentionally blocked historical diagnostic, not a prospective experiment."
+}

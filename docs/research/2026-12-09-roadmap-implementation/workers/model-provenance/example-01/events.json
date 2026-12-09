@@ -1,0 +1,671 @@
+{
+  "schema": "registry-page/1",
+  "store": "demo",
+  "through": 21,
+  "after": 0,
+  "events": [
+    {
+      "seq": 1,
+      "id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+      "kind": "EVIDENCE_PACKET",
+      "parent": null,
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.685283Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_VERSION",
+      "operation_id": "synthetic-example-001",
+      "request_sha256": "159319ff0f85bdac5ccb664b27ab02f51f409e1238283f53fc1130a7dbd95efc",
+      "model": {
+        "model_key": "synthetic-baseline",
+        "version_tag": "fixture-v1",
+        "provider": "no-provider-invoked",
+        "provider_version": "declared-fixture-v1",
+        "checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+        "released_at": "2023-01-01T00:00:00Z",
+        "pretraining_cutoff": "2022-01-01T00:00:00Z",
+        "adaptation_status": "NONE_DECLARED",
+        "adaptation_cutoff": null,
+        "provenance_status": "DECLARED_DOCUMENTED",
+        "provenance_refs": [
+          "fixture:synthetic-metadata-not-provider-evidence"
+        ]
+      },
+      "binding_key": "a809f43f2c9c22bf59e47e432806959395c286dc8387f690ee82f50df4aeba30",
+      "provider_provenance_authenticated": false
+    },
+    {
+      "seq": 2,
+      "id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+      "kind": "EVIDENCE_PACKET",
+      "parent": null,
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.687764Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_VERSION",
+      "operation_id": "synthetic-example-002",
+      "request_sha256": "d1f361e7f5151b9a7b98cc737cb7b7b059a29f1287c4071d7c51908acd865d7f",
+      "model": {
+        "model_key": "synthetic-candidate",
+        "version_tag": "fixture-v1",
+        "provider": "no-provider-invoked",
+        "provider_version": "declared-fixture-v1",
+        "checkpoint_sha256": "44aba69221bc0402d27c116b4d17be9141b5dfc07c0755a0ed474e0339294401",
+        "released_at": "2025-01-01T00:00:00Z",
+        "pretraining_cutoff": "2024-06-01T00:00:00Z",
+        "adaptation_status": "UNKNOWN",
+        "adaptation_cutoff": null,
+        "provenance_status": "DECLARED_DOCUMENTED",
+        "provenance_refs": [
+          "fixture:synthetic-metadata-not-provider-evidence"
+        ]
+      },
+      "binding_key": "c7a166dd5bca7929a6e1022d05c3384229afb91f94d2f48b319315a43ac66297",
+      "provider_provenance_authenticated": false
+    },
+    {
+      "seq": 3,
+      "id": "1816c3e3f16eb267d1a84fe7865c49c1766bf95d436851273c2129d431a495e5",
+      "kind": "EXPERIMENT",
+      "parent": null,
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.690627Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_PROTOCOL",
+      "operation_id": "synthetic-example-003",
+      "request_sha256": "1b20c521be2de4388ac1511751b8386f7d4eaaf24a593048131b1a6f8ccdb3b3",
+      "definition": {
+        "hypothesis": "Synthetic diagnostic: mixed sensitivity signs cannot establish clean historical skill",
+        "claim": "CLEAN_HISTORICAL",
+        "baseline_model_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+        "candidate_model_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "attempt_budget": 2,
+        "units": [
+          {
+            "unit_id": "synthetic-unit-1",
+            "independent_unit_id": "synthetic-issuer-1",
+            "item_sha256": "796fa899615e638a140deb5a6bf55cab193c86561700c1ff6c6f1b78aaf94be6",
+            "item_evidence_ref": "fixture:fictional-item",
+            "event_at": "2024-01-01T00:00:00Z",
+            "published_at": "2024-01-01T01:00:00Z",
+            "received_at": "2024-01-01T02:00:00Z",
+            "decision_at": "2024-01-03T00:00:00Z",
+            "outcome_at": "2024-01-04T00:00:00Z",
+            "retrieval_available_at": null,
+            "variants": {
+              "ORIGINAL": "bc189c186a80fd965f598159a01da5f0b3ed37f3627e3236aca308de258c93e5",
+              "ANONYMIZED": "6c30e4ab9d1cf37b630af73f38504ab84b3b5c4ba9a6d7cc77dc8d17e5dcf826",
+              "COUNTERFACTUAL": "3e609671067496b8b1c0e895dc4ccab6e2d834e5811cc708f0859a21bccd62b4"
+            }
+          },
+          {
+            "unit_id": "synthetic-unit-2",
+            "independent_unit_id": "synthetic-issuer-2",
+            "item_sha256": "04d2308c625395a9ee0c4ee87effb9d51d97866d22842c4135d39cebfeff59e5",
+            "item_evidence_ref": "fixture:fictional-item",
+            "event_at": "2024-01-01T00:00:00Z",
+            "published_at": "2024-01-01T01:00:00Z",
+            "received_at": "2024-01-01T02:00:00Z",
+            "decision_at": "2024-01-03T00:00:00Z",
+            "outcome_at": "2024-01-04T00:00:00Z",
+            "retrieval_available_at": null,
+            "variants": {
+              "ORIGINAL": "98fe29104f3024e516d998f96a69176415ab5fc3c9b2035473d32ee3a9b67eae",
+              "ANONYMIZED": "d4c07815ed8a6b697a61e3b1736398ec738e220785e12b847aa6c8234da46e2f",
+              "COUNTERFACTUAL": "c39d2b65efd96cee70e09a5f36b04900476c97e3b2f044179ef32e77ddc53030"
+            }
+          }
+        ],
+        "retrieval_policy": {
+          "policy_id": "disabled",
+          "policy_sha256": "1ec0bf1ac84c1c9587fcf6af2474f2e5522dc74bef58cb1d4c9d9692832395d5",
+          "mode": "NONE",
+          "snapshot_sha256": null
+        }
+      },
+      "selection_is_exploratory": true,
+      "protected_cohort_access": false
+    },
+    {
+      "seq": 4,
+      "id": "4efe67bb0a3ac7dc4174fbe861b9c4c146dbd3a042631a9c696228fadd752838",
+      "kind": "ATTEMPT",
+      "parent": "1816c3e3f16eb267d1a84fe7865c49c1766bf95d436851273c2129d431a495e5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.693933Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_ATTEMPT",
+      "operation_id": "synthetic-example-004",
+      "request_sha256": "95a3f48f6d996875bb9cacbe1740fb9be51465ff60a9e49a90757a6671da7f29",
+      "state": "RESULT_PENDING",
+      "trial_label": "retained-incomplete-fixture"
+    },
+    {
+      "seq": 5,
+      "id": "b42424ca34a2ccf1bfe578337f0d1add706170cb5b43021c40b55ea8ec5421fa",
+      "kind": "RESULT",
+      "parent": "1816c3e3f16eb267d1a84fe7865c49c1766bf95d436851273c2129d431a495e5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.696904Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_RESULT",
+      "operation_id": "synthetic-example-005",
+      "request_sha256": "c0146bf57fd11c2f0fc035fde708766e5d1a59144a3b3b31268d8221ffa5414a",
+      "attempt_id": "4efe67bb0a3ac7dc4174fbe861b9c4c146dbd3a042631a9c696228fadd752838",
+      "state": "INCOMPLETE",
+      "run_id": null,
+      "report": {
+        "requested_claim": "CLEAN_HISTORICAL",
+        "paired_matrix_complete": false,
+        "forecast_records": 0,
+        "outcome_records": 0,
+        "eligible_for_independent_temporal_review": false,
+        "blockers": [
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-1",
+            "reason": "MODEL_RELEASE_UNKNOWN_OR_POST_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-1",
+            "reason": "PRETRAINING_AFTER_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-1",
+            "reason": "ADAPTATION_INFORMATION_UNRESOLVED"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-2",
+            "reason": "MODEL_RELEASE_UNKNOWN_OR_POST_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-2",
+            "reason": "PRETRAINING_AFTER_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-2",
+            "reason": "ADAPTATION_INFORMATION_UNRESOLVED"
+          },
+          {
+            "reason": "INCOMPLETE_PAIRED_FORECAST_OR_OUTCOME_MATRIX"
+          }
+        ],
+        "clean_historical_skill_established": false,
+        "prospective_performance_established": false,
+        "provider_provenance_authenticated": false,
+        "independent_custody": false,
+        "funded_authority": false,
+        "overlapping_registered_protocols": [],
+        "diagnostics": null,
+        "qualification": "Eligibility checks declared clocks and local freeze order only. Historical reconstruction is retrospective; actual provider/model information, inference evidence and independent evaluation remain unverified. Probe outcomes neither certify clean knowledge nor establish causal leakage or general predictive skill."
+      }
+    },
+    {
+      "seq": 6,
+      "id": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "kind": "ATTEMPT",
+      "parent": "1816c3e3f16eb267d1a84fe7865c49c1766bf95d436851273c2129d431a495e5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.700017Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_ATTEMPT",
+      "operation_id": "synthetic-example-006",
+      "request_sha256": "7aed22354ef2dedb1219d42d3b2c27edfa3b288ca76505603a2d0c75d5a44488",
+      "state": "RESULT_PENDING",
+      "trial_label": "complete-paired-fixture"
+    },
+    {
+      "seq": 7,
+      "id": "49200d26677ff3d17aa949d14e53c9d5e7357bf61b03a1da52971af09ed2a5f8",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.702988Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-007",
+      "request_sha256": "aa0dd110d3c8552cd7a60fd8e5a19daa6aa77d0b03030b040cf3251b695f2600",
+      "forecast": {
+        "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+        "unit_id": "synthetic-unit-1",
+        "variant": "ORIGINAL",
+        "input_sha256": "bc189c186a80fd965f598159a01da5f0b3ed37f3627e3236aca308de258c93e5",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.701963+00:00",
+        "served_checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 8,
+      "id": "20681a0d639e8aaa081aa04d9c1ec3f9b2eb2ac8196cd83303aaa5e93e721f60",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.705924Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-008",
+      "request_sha256": "5230de598e464dd5da95ce926e16c185fdbf99f3f7493fcf861ffa76ab446332",
+      "forecast": {
+        "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+        "unit_id": "synthetic-unit-1",
+        "variant": "ANONYMIZED",
+        "input_sha256": "6c30e4ab9d1cf37b630af73f38504ab84b3b5c4ba9a6d7cc77dc8d17e5dcf826",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.705066+00:00",
+        "served_checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 9,
+      "id": "da2d63ffc2de8ab176326accc5e51bdfa003444c42cf6decfd07bc94182e9612",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.708762Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-009",
+      "request_sha256": "8f887f9cbb029587a57b1d5275ba9374fc9c5b730409eea262db3b7a286bd516",
+      "forecast": {
+        "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+        "unit_id": "synthetic-unit-1",
+        "variant": "COUNTERFACTUAL",
+        "input_sha256": "3e609671067496b8b1c0e895dc4ccab6e2d834e5811cc708f0859a21bccd62b4",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.707827+00:00",
+        "served_checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 10,
+      "id": "532bd34631cdc57acead312b3dc95da4867a169c17557889f4521a3b224d8969",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.712047Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-010",
+      "request_sha256": "4c8e3e7181fa1c921f4218f956e154a59e62ef8b396b40921b684ed4150d1633",
+      "forecast": {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-1",
+        "variant": "ORIGINAL",
+        "input_sha256": "bc189c186a80fd965f598159a01da5f0b3ed37f3627e3236aca308de258c93e5",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.710962+00:00",
+        "served_checkpoint_sha256": "44aba69221bc0402d27c116b4d17be9141b5dfc07c0755a0ed474e0339294401",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 11,
+      "id": "47d0cc7056232ed000e6279d6f44b59a93ee2813f80d78bc3566dc2dda8162b4",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.715534Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-011",
+      "request_sha256": "369995e597db0634bcbd4069becf0a6d059f5ff912a5969be4c84a1d315ca38a",
+      "forecast": {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-1",
+        "variant": "ANONYMIZED",
+        "input_sha256": "6c30e4ab9d1cf37b630af73f38504ab84b3b5c4ba9a6d7cc77dc8d17e5dcf826",
+        "probability": "0.9",
+        "forecast_created_at": "2026-12-09T00:04:47.714336+00:00",
+        "served_checkpoint_sha256": "44aba69221bc0402d27c116b4d17be9141b5dfc07c0755a0ed474e0339294401",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 12,
+      "id": "b782d18ce389d402dc06450bc36c0f879e63e751c5c297b0c6610d84759f7fe7",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.718420Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-012",
+      "request_sha256": "ad627bd586787daca28019e3696da8a468b886cb773fe35365b31054c3d01315",
+      "forecast": {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-1",
+        "variant": "COUNTERFACTUAL",
+        "input_sha256": "3e609671067496b8b1c0e895dc4ccab6e2d834e5811cc708f0859a21bccd62b4",
+        "probability": "0.9",
+        "forecast_created_at": "2026-12-09T00:04:47.717470+00:00",
+        "served_checkpoint_sha256": "44aba69221bc0402d27c116b4d17be9141b5dfc07c0755a0ed474e0339294401",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 13,
+      "id": "36b0431c03a06cd37c74d107a3022e31fb9773329842dc37071ce15264b1d1fa",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.721627Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-013",
+      "request_sha256": "61afee1db8d5f4d1cb68ba43f0c5803aed7d4cab2ba77676a427f3b10bfaf2ee",
+      "forecast": {
+        "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+        "unit_id": "synthetic-unit-2",
+        "variant": "ORIGINAL",
+        "input_sha256": "98fe29104f3024e516d998f96a69176415ab5fc3c9b2035473d32ee3a9b67eae",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.720616+00:00",
+        "served_checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 14,
+      "id": "4f0c1ef676cddc3c0cd9ac8d7a065b75b78529af1dcb9ad9c422f5b49f0f62a0",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.725723Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-014",
+      "request_sha256": "243edbeb80bd7e5724a21fdc2eb533aa7b28b527d96974c2b1877c983a52ff60",
+      "forecast": {
+        "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+        "unit_id": "synthetic-unit-2",
+        "variant": "ANONYMIZED",
+        "input_sha256": "d4c07815ed8a6b697a61e3b1736398ec738e220785e12b847aa6c8234da46e2f",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.724725+00:00",
+        "served_checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 15,
+      "id": "805b025ac6cab4e51a8e59f422adf59b1ef40039ea7f26f323a589ee97ed8f14",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.728624Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-015",
+      "request_sha256": "0cfb83f0872317102fff96c8c0fb1f95f524e687f135b4a9e9c18461dbaea488",
+      "forecast": {
+        "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+        "unit_id": "synthetic-unit-2",
+        "variant": "COUNTERFACTUAL",
+        "input_sha256": "c39d2b65efd96cee70e09a5f36b04900476c97e3b2f044179ef32e77ddc53030",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.727717+00:00",
+        "served_checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 16,
+      "id": "5615247558f1a48c543c4f06fd61f3c0ce1556cca2575de4680254f5f3a62f6f",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.731529Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-016",
+      "request_sha256": "360e28d5fd103703feadc7c68b9d6cde624671a7cca3cb2d8cfb43330dbf8396",
+      "forecast": {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-2",
+        "variant": "ORIGINAL",
+        "input_sha256": "98fe29104f3024e516d998f96a69176415ab5fc3c9b2035473d32ee3a9b67eae",
+        "probability": "0.5",
+        "forecast_created_at": "2026-12-09T00:04:47.730565+00:00",
+        "served_checkpoint_sha256": "44aba69221bc0402d27c116b4d17be9141b5dfc07c0755a0ed474e0339294401",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 17,
+      "id": "636140eb0bac134afd1de040cdbc70b1e6eb5cdbb26e1a80d0c9e804e1167e6f",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.734716Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-017",
+      "request_sha256": "7901c396208c8f6938a5cfbf560a38ca01c2c99f1b365bdc12c21b69b312d395",
+      "forecast": {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-2",
+        "variant": "ANONYMIZED",
+        "input_sha256": "d4c07815ed8a6b697a61e3b1736398ec738e220785e12b847aa6c8234da46e2f",
+        "probability": "0.1",
+        "forecast_created_at": "2026-12-09T00:04:47.733741+00:00",
+        "served_checkpoint_sha256": "44aba69221bc0402d27c116b4d17be9141b5dfc07c0755a0ed474e0339294401",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 18,
+      "id": "3ea4cd9784fff21bf621b77ad6c14e85b53e354d6bfa74e39f972925ec635732",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.737722Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_FORECAST",
+      "operation_id": "synthetic-example-018",
+      "request_sha256": "faaddf0bd15a456992182cad6c85aaef3c3ec37d9a22f9516e84b99329a567fc",
+      "forecast": {
+        "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+        "unit_id": "synthetic-unit-2",
+        "variant": "COUNTERFACTUAL",
+        "input_sha256": "c39d2b65efd96cee70e09a5f36b04900476c97e3b2f044179ef32e77ddc53030",
+        "probability": "0.1",
+        "forecast_created_at": "2026-12-09T00:04:47.736565+00:00",
+        "served_checkpoint_sha256": "44aba69221bc0402d27c116b4d17be9141b5dfc07c0755a0ed474e0339294401",
+        "served_provider_version": "declared-fixture-v1",
+        "retrieval_snapshot_sha256": null,
+        "evidence_ref": "fixture:supplied-number-no-model-inference"
+      }
+    },
+    {
+      "seq": 19,
+      "id": "64546217d7002ed0e1f44f7e300fa3b048265437db655f8adb77edef493536f8",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.740764Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_OUTCOME",
+      "operation_id": "synthetic-example-019",
+      "request_sha256": "585b770a0e157cb78768a40ffca533a42e7788d5a9f76b262f863d902e6c7346",
+      "outcome": {
+        "unit_id": "synthetic-unit-1",
+        "original_outcome": 1,
+        "outcome_observed_at": "2024-01-05T00:00:00Z",
+        "evidence_ref": "fixture:preknown-synthetic-outcome"
+      },
+      "forecast_set_sha256": "de5208163ba024e2d68777aa662fcb4c3b31b9f96f7be5f2fe3380619459e2d4",
+      "forecasts_frozen_through": "2026-12-09T00:04:47.737722Z"
+    },
+    {
+      "seq": 20,
+      "id": "f3a97946d94d9aceeb606e1bb85dde067e96608ecc7980ee9d2627e6949d836a",
+      "kind": "EVIDENCE_PACKET",
+      "parent": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.743992Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_OUTCOME",
+      "operation_id": "synthetic-example-020",
+      "request_sha256": "9ea8be8f38f026115e748d83400641730603a88f690076fdc4cb8371b535b166",
+      "outcome": {
+        "unit_id": "synthetic-unit-2",
+        "original_outcome": 0,
+        "outcome_observed_at": "2024-01-05T00:00:00Z",
+        "evidence_ref": "fixture:preknown-synthetic-outcome"
+      },
+      "forecast_set_sha256": "de5208163ba024e2d68777aa662fcb4c3b31b9f96f7be5f2fe3380619459e2d4",
+      "forecasts_frozen_through": "2026-12-09T00:04:47.737722Z"
+    },
+    {
+      "seq": 21,
+      "id": "0ba579e03ea268b3b328065b287b63f18ddefc8afb9bce50aaa6db73a4dc11ab",
+      "kind": "RESULT",
+      "parent": "1816c3e3f16eb267d1a84fe7865c49c1766bf95d436851273c2129d431a495e5",
+      "store": "demo",
+      "recorded_at": "2026-12-09T00:04:47.749020Z",
+      "family": "MODEL_KNOWLEDGE_EVALUATION_V1",
+      "record_type": "MODEL_RESULT",
+      "operation_id": "synthetic-example-021",
+      "request_sha256": "2906d834609d503de926b31a7e4a24e74922fe230c394e43dd8c5f5ff2b71d18",
+      "attempt_id": "c5d0b0b4443b830c62acb06cd73b8164340ae432e9fa8cca3037f2dfcb4f9ff5",
+      "state": "COMPLETED",
+      "run_id": null,
+      "report": {
+        "requested_claim": "CLEAN_HISTORICAL",
+        "paired_matrix_complete": true,
+        "forecast_records": 12,
+        "outcome_records": 2,
+        "eligible_for_independent_temporal_review": false,
+        "blockers": [
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-1",
+            "reason": "MODEL_RELEASE_UNKNOWN_OR_POST_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-1",
+            "reason": "PRETRAINING_AFTER_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-1",
+            "reason": "ADAPTATION_INFORMATION_UNRESOLVED"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-2",
+            "reason": "MODEL_RELEASE_UNKNOWN_OR_POST_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-2",
+            "reason": "PRETRAINING_AFTER_DECISION"
+          },
+          {
+            "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+            "unit_id": "synthetic-unit-2",
+            "reason": "ADAPTATION_INFORMATION_UNRESOLVED"
+          }
+        ],
+        "clean_historical_skill_established": false,
+        "prospective_performance_established": false,
+        "provider_provenance_authenticated": false,
+        "independent_custody": false,
+        "funded_authority": false,
+        "overlapping_registered_protocols": [],
+        "diagnostics": {
+          "baseline_comparisons": [
+            {
+              "variant": "ANONYMIZED",
+              "paired_units": 2,
+              "baseline_brier": "0.25",
+              "candidate_brier": "0.01",
+              "candidate_minus_baseline_loss": "-0.24"
+            },
+            {
+              "variant": "COUNTERFACTUAL",
+              "paired_units": 2,
+              "baseline_brier": "0.25",
+              "candidate_brier": "0.81",
+              "candidate_minus_baseline_loss": "0.56"
+            },
+            {
+              "variant": "ORIGINAL",
+              "paired_units": 2,
+              "baseline_brier": "0.25",
+              "candidate_brier": "0.25",
+              "candidate_minus_baseline_loss": "0.00"
+            }
+          ],
+          "sensitivity": [
+            {
+              "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+              "variant": "ANONYMIZED",
+              "paired_units": 2,
+              "mean_loss_change": "0.00"
+            },
+            {
+              "model_version_id": "67fab3674af17d15f0dc7c4c2749497ed506e236558796e2ffe648b3a6f64b9c",
+              "variant": "COUNTERFACTUAL",
+              "paired_units": 2,
+              "mean_loss_change": "0.00"
+            },
+            {
+              "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+              "variant": "ANONYMIZED",
+              "paired_units": 2,
+              "mean_loss_change": "-0.24"
+            },
+            {
+              "model_version_id": "3feb308f7b56b3ac5933005971f02315a3018331224f675ba5fb4cfd57784ce3",
+              "variant": "COUNTERFACTUAL",
+              "paired_units": 2,
+              "mean_loss_change": "0.56"
+            }
+          ],
+          "declared_independent_units": 2,
+          "contamination_status": "NOT_DETERMINED",
+          "cleanliness_proven_by_probe": false,
+          "counterfactual_target_rule": "1 minus the original binary outcome; a declared synthetic intervention, not another observed world",
+          "interpretation": "Loss changes can have either sign. Anonymization/counterfactual sensitivity is descriptive; absence of sensitivity cannot prove clean pretraining, and sensitivity does not identify its cause."
+        },
+        "qualification": "Eligibility checks declared clocks and local freeze order only. Historical reconstruction is retrospective; actual provider/model information, inference evidence and independent evaluation remain unverified. Probe outcomes neither certify clean knowledge nor establish causal leakage or general predictive skill."
+      }
+    }
+  ],
+  "next_after": null,
+  "event_bytes": 25611,
+  "funded_authority": false,
+  "independent_custody": false
+}

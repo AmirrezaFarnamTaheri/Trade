@@ -3,9 +3,9 @@
   "baseline_sha": "38698d7e7e9573a06d9c620e3438286bfd99b284",
   "branch": "rnd/model-provenance-2026-12-09",
   "actor": "finish_rl_review",
-  "status": "IN_PROGRESS",
-  "sequence": 3,
-  "recorded_at_utc": "2026-12-09T00:03:47.311343+00:00",
+  "status": "REVIEW_PENDING",
+  "sequence": 5,
+  "recorded_at_utc": "2026-12-09T00:05:49.750839+00:00",
   "scope": [
     "new model provenance/contamination contracts and service",
     "targeted tests",
@@ -19,8 +19,8 @@
     "No clean skill, independent custody or actual model provenance inferred from supplied metadata",
     "Strict bounded adapter and runnable synthetic example"
   ],
-  "last_completed": "Model contracts and strict registry-backed adapter implemented; 59 targeted model/census tests passed. Ruff and complexity ratchet pass. Native model census now uses the registry snapshot boundary; cosmetic names cannot clear observed artifact changes.",
-  "next_action": "Commit software checkpoint. Create native-clock synthetic runnable example, API/recovery documentation, and source/evidence receipts. Independent reviewer and real provenance/performance remain pending.",
+  "last_completed": "59 targeted tests plus 8 architecture/import-boundary checks passed. Native-clock example retained 2 attempts, 12 forecasts, 2 outcomes and 21 native events; historical claim blocked. Original database/export/journals and exact mixed-sign diagnostics saved in example-01.",
+  "next_action": "Independent source/claim review, then parent CLI integration and publication. Actual provider provenance, independent custody and prospective efficacy remain open.",
   "commands": [
     {
       "command": "Source/registry inspection and public38698 recovery readback",
@@ -63,6 +63,24 @@
       "outcome": "PASSED",
       "exit_code": 0,
       "result": "One test import formatting correction; 0 functions above 20; no whitespace errors"
+    },
+    {
+      "command": "pytest -q tests/test_architecture.py tests/test_import_boundaries.py",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "8 passed (architecture-tests.txt)"
+    },
+    {
+      "command": "run_example.py --root new --output new",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "2 attempts: INCOMPLETE and COMPLETED; 21 events; historical eligibility false; candidate sensitivity -0.24/+0.56; zero model/training/protected access"
+    },
+    {
+      "command": "ruff check source/tests/run_example.py",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "All checks passed"
     }
   ],
   "external_unknowns": [
