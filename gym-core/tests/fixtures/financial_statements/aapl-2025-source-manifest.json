@@ -1,0 +1,151 @@
+{
+  "kind": "DERIVED_NUMERIC_EXCERPT",
+  "original_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+  "original_sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+  "original_bytes": 1416841,
+  "excerpt_sha256": "ecf5f6ccc54f147dcbfb4c60504b241d5ba67ad6d6a2e75ff178eae89d222e5a",
+  "excerpt_uri": "urn:tradinggym:derived-numeric-excerpt:aapl-2025",
+  "filing_date_from_sec_index": "2025-10-31",
+  "accepted_local_text_from_sec_index": "2025-10-31 06:01:26",
+  "accepted_timezone_verified": false,
+  "example_publication_time_basis": "2025-11-02 UTC is an explicit conservative availability bound after the SEC filing date, not an authenticated publication instant.",
+  "accounting_adjudication": "NOT_PERFORMED",
+  "source_authenticity_verified": false,
+  "license_grant_verified": false,
+  "rights_basis": "Limited factual numeric/context excerpts for requested research; no issuer license, broad redistribution, or model-training entitlement asserted.",
+  "cases": [
+    {
+      "original_fact": {
+        "id": "f-181",
+        "concept": "{http://fasb.org/us-gaap/2025}Assets",
+        "context_id": "c-20",
+        "unit_id": "usd",
+        "locator": "xml-element-ordinal=1642;id=f-181;contextRef=c-20",
+        "element_ordinal": 1642,
+        "scale": 0,
+        "status": "NUMERIC",
+        "value": "359241000000",
+        "decimals": "-6",
+        "measure": {
+          "id": "usd",
+          "kind": "MONEY",
+          "unit": "USD",
+          "measure": "{http://www.xbrl.org/2003/iso4217}USD"
+        }
+      },
+      "excerpt_locator": "xml-element-ordinal=20;id=f-181;contextRef=c-20"
+    },
+    {
+      "original_fact": {
+        "id": "f-221",
+        "concept": "{http://fasb.org/us-gaap/2025}LiabilitiesAndStockholdersEquity",
+        "context_id": "c-20",
+        "unit_id": "usd",
+        "locator": "xml-element-ordinal=1682;id=f-221;contextRef=c-20",
+        "element_ordinal": 1682,
+        "scale": 0,
+        "status": "NUMERIC",
+        "value": "359241000000",
+        "decimals": "-6",
+        "measure": {
+          "id": "usd",
+          "kind": "MONEY",
+          "unit": "USD",
+          "measure": "{http://www.xbrl.org/2003/iso4217}USD"
+        }
+      },
+      "excerpt_locator": "xml-element-ordinal=21;id=f-221;contextRef=c-20"
+    },
+    {
+      "original_fact": {
+        "id": "f-274",
+        "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+        "context_id": "c-21",
+        "unit_id": "usd",
+        "locator": "xml-element-ordinal=1735;id=f-274;contextRef=c-21",
+        "element_ordinal": 1735,
+        "scale": 0,
+        "status": "NUMERIC",
+        "value": "29943000000",
+        "decimals": "-6",
+        "measure": {
+          "id": "usd",
+          "kind": "MONEY",
+          "unit": "USD",
+          "measure": "{http://www.xbrl.org/2003/iso4217}USD"
+        }
+      },
+      "excerpt_locator": "xml-element-ordinal=22;id=f-274;contextRef=c-21"
+    },
+    {
+      "original_fact": {
+        "id": "f-356",
+        "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+        "context_id": "c-21",
+        "unit_id": "usd",
+        "locator": "xml-element-ordinal=1817;id=f-356;contextRef=c-21",
+        "element_ordinal": 1817,
+        "scale": 0,
+        "status": "NUMERIC",
+        "value": "29943000000",
+        "decimals": "-6",
+        "measure": {
+          "id": "usd",
+          "kind": "MONEY",
+          "unit": "USD",
+          "measure": "{http://www.xbrl.org/2003/iso4217}USD"
+        }
+      },
+      "excerpt_locator": "xml-element-ordinal=23;id=f-356;contextRef=c-21"
+    },
+    {
+      "original_fact": {
+        "id": "f-355",
+        "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+        "context_id": "c-20",
+        "unit_id": "usd",
+        "locator": "xml-element-ordinal=1816;id=f-355;contextRef=c-20",
+        "element_ordinal": 1816,
+        "scale": 0,
+        "status": "NUMERIC",
+        "value": "35934000000",
+        "decimals": "-6",
+        "measure": {
+          "id": "usd",
+          "kind": "MONEY",
+          "unit": "USD",
+          "measure": "{http://www.xbrl.org/2003/iso4217}USD"
+        }
+      },
+      "excerpt_locator": "xml-element-ordinal=24;id=f-355;contextRef=c-20"
+    },
+    {
+      "original_fact": {
+        "id": "f-352",
+        "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+        "context_id": "c-1",
+        "unit_id": "usd",
+        "locator": "xml-element-ordinal=1813;id=f-352;contextRef=c-1",
+        "element_ordinal": 1813,
+        "scale": 0,
+        "status": "NUMERIC",
+        "value": "5991000000",
+        "decimals": "-6",
+        "measure": {
+          "id": "usd",
+          "kind": "MONEY",
+          "unit": "USD",
+          "measure": "{http://www.xbrl.org/2003/iso4217}USD"
+        }
+      },
+      "excerpt_locator": "xml-element-ordinal=25;id=f-352;contextRef=c-1"
+    }
+  ],
+  "expected_arithmetic": {
+    "assets": "359241000000",
+    "liabilities_and_equity": "359241000000",
+    "cash_opening": "29943000000",
+    "cash_change": "5991000000",
+    "cash_closing": "35934000000"
+  }
+}

@@ -5,6 +5,7 @@ from hashlib import sha256
 from ..domain.financial_statements import (
     ISO4217,
     LINK,
+    MONEY_UNITS,
     PROFILE,
     XBRLDI,
     XBRLI,
@@ -129,7 +130,7 @@ def _unit(node):
     _attributes(measure, ())
     qname = _qname(_leaf(measure), measure)
     currency = qname.removeprefix("{" + ISO4217 + "}")
-    if qname.startswith("{" + ISO4217 + "}") and re.fullmatch("[A-Z]{3}", currency):
+    if qname.startswith("{" + ISO4217 + "}") and currency in MONEY_UNITS:
         kind, unit = "MONEY", currency
     elif qname in (_tag(XBRLI, "shares"), _tag(XBRLI, "pure")):
         kind, unit = ("SHARES", "shares") if qname.endswith("}shares") else ("RATIO", "dimensionless")
@@ -149,7 +150,7 @@ def _fact(node, contexts, units):
     identifier = node.attributes.get("id")
     if identifier is not None:
         token(identifier, "fact id")
-    result = {"id": identifier or f"element-{node.ordinal}", "concept": node.name,
+    result = {"id": identifier or f"xml-element:{node.ordinal}", "concept": node.name,
               "context_id": context_id, "unit_id": node.attributes.get("unitRef"),
               "locator": f"xml-element-ordinal={node.ordinal};id={identifier or 'absent'};contextRef={context_id}",
               "element_ordinal": node.ordinal, "scale": 0}

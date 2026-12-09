@@ -72,6 +72,11 @@ def _forbidden(*_args):
     raise ValueError("DTD, declared/external entities and processing instructions are forbidden")
 
 
+def _declaration(version, encoding, _standalone):
+    if version != "1.0" or (encoding is not None and encoding.lower() not in ("utf-8", "utf8")):
+        raise ValueError("the bounded profile requires XML 1.0 and UTF-8 encoding")
+
+
 def parse_xml(xml):
     if type(xml) is not str or not xml or len(xml) > MAX_BYTES:
         raise ValueError("XML requires a nonempty bounded UTF-8 string")
@@ -82,6 +87,7 @@ def parse_xml(xml):
     if len(encoded) > MAX_BYTES or "\x00" in xml:
         raise ValueError("XML byte/encoding resource limit")
     parser = expat.ParserCreate(encoding="UTF-8", namespace_separator="}")
+    parser.buffer_text = True
     tree = _Tree()
     parser.StartNamespaceDeclHandler = tree.namespace
     parser.StartElementHandler = tree.start
@@ -91,6 +97,7 @@ def parse_xml(xml):
     parser.EntityDeclHandler = _forbidden
     parser.ExternalEntityRefHandler = _forbidden
     parser.ProcessingInstructionHandler = _forbidden
+    parser.XmlDeclHandler = _declaration
     parser.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_NEVER)
     try:
         parser.Parse(encoded, True)

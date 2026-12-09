@@ -13,6 +13,7 @@ XLINK = "http://www.w3.org/1999/xlink"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 ISO4217 = "http://www.xbrl.org/2003/iso4217"
 GAAP = "http://fasb.org/us-gaap/2025"
+MONEY_UNITS = frozenset({"USD", "EUR"})
 
 # A deliberately small, named profile. Namespace equality matters: a custom tag
 # called Assets is not this concept. No taxonomy download or inference occurs.
@@ -128,7 +129,8 @@ def residual(terms):
         total = sum((number(row["value"]) * sign for row, sign in terms), Decimal(0))
         bound = sum((Decimal(0) if row["decimals"] == "INF" else
                      Decimal("0.5") * Decimal(10) ** -int(row["decimals"]) for row, _ in terms), Decimal(0))
+        within = abs(total) <= bound
     return {"residual": canonical(total), "exact": total == 0,
             "rounding_to_nearest_bound": canonical(bound),
-            "within_assumed_rounding": abs(total) <= bound,
+            "within_assumed_rounding": within,
             "status": "EXACT" if total == 0 else "UNRECONCILED"}

@@ -1,5 +1,5 @@
 """Adversarial subset conformance, not filing/accounting adjudication."""
-from decimal import Decimal
+from decimal import Decimal, localcontext
 
 import pytest
 
@@ -78,11 +78,13 @@ def test_no_network_or_files_are_opened_when_schema_is_declared(monkeypatch):
 @pytest.mark.parametrize("xml,reason", [
     ("<html/>", "standalone"),
     ("<x>", "malformed"),
+    ('<?xml version="1.0" encoding="ISO-8859-1"?>' + instance(), "UTF-8"),
     (instance().replace('contextRef="close"', 'contextRef="absent"'), "context reference"),
     (instance().replace('unitRef="usd"', 'unitRef="absent"'), "unit reference"),
     (instance(fact(), fact(identifier="assets")), "duplicate XML id"),
     (instance(fact(extra='scale="6"')), "attributes"),
     (instance(fact(extra='precision="6"')), "attributes"),
+    (instance(fact(decimals="-19")), "decimals"),
     (instance(fact(value="NaN")), "decimal"),
     (instance(fact(value="1E100")), "decimal"),
     (instance(fact(value="2", extra='xsi:nil="true"')), "nil fact"),
@@ -102,6 +104,13 @@ def test_typed_dimension_context_is_visible_and_cannot_be_numeric():
     parsed = parse_instance(instance(contexts=context(segment=segment)))
     assert parsed["contexts"]["close"]["status"] == "UNSUPPORTED_CONTEXT"
     assert parsed["facts"][0]["status"] == "UNSUPPORTED_CONTEXT"
+
+
+def test_unlabelled_fact_identity_cannot_collide_with_a_legal_xml_id():
+    xml = instance(fact().replace(' id="assets"', ""), fact(identifier="element-10"))
+    parsed = parse_instance(xml)
+    assert parsed["facts"][0]["id"].startswith("xml-element:")
+    assert len({row["id"] for row in parsed["facts"]}) == 2
 
 
 def test_explicit_dimensions_preserve_expanded_qnames_and_scoped_namespaces():
@@ -130,6 +139,11 @@ def test_compound_units_and_nonnumeric_facts_are_visible_unreviewed():
     assert "text_sha256" in parsed["facts"][0] and parsed["facts"][0]["value"] is None
 
 
+def test_unqualified_currency_codes_are_not_accepted_as_money():
+    parsed = parse_instance(instance().replace("iso:USD", "iso:ZZZ"))
+    assert parsed["facts"][0]["status"] == "UNSUPPORTED_UNIT"
+
+
 @pytest.mark.parametrize("payload", ["x" * 2_000_001, "<x>" * 33 + "</x>" * 33,
                                      "<x>" + "<a/>" * 20_000 + "</x>",
                                      "<x>" + "a" * 600_001 + "</x>"])
@@ -144,6 +158,16 @@ def test_exact_arithmetic_does_not_promote_assumed_rounding_to_exact():
     assert result["status"] == "UNRECONCILED" and not result["exact"]
     assert number("-123.45") == Decimal("-123.45")
     assert accuracy("-6") == "-6"
+
+
+def test_rounding_diagnostic_does_not_use_ambient_decimal_precision():
+    with localcontext() as ambient:
+        ambient.prec = 1
+        result = residual([({"value": "1.04", "decimals": "0"}, 1),
+                           ({"value": "0", "decimals": "0"}, -1)])
+    assert result["residual"] == "1.04"
+    assert result["rounding_to_nearest_bound"] == "1.0"
+    assert not result["within_assumed_rounding"]
 
 
 @pytest.mark.parametrize("value", [True, 1.0, None, "NaN", "Infinity", "1e6", "0." + "0" * 33, "9" * 97])

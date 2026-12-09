@@ -1,0 +1,505 @@
+{
+  "profile": "XBRL_NUMERIC_SUBSET_V1",
+  "status": "RECONCILED_REVIEW_REQUIRED",
+  "reason": null,
+  "source_authenticity_verified": false,
+  "rights_verified": false,
+  "publication_time_verified": false,
+  "document_revision_chain_verified": false,
+  "accounting_review_verified": false,
+  "document_semantics_fully_reviewed": false,
+  "funded_authority": false,
+  "order_submitted": false,
+  "reported": {
+    "assets": {
+      "label": "assets",
+      "concept": "{http://fasb.org/us-gaap/2025}Assets",
+      "value": "359241000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-20",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "start_boundary": "2025-09-28T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a9639b64ca9ac34960649d28ede6f18ff18ef61c0e7bed11c8982124a8ece4dc",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-181"
+      ],
+      "locators": [
+        "xml-element-ordinal=1642;id=f-181;contextRef=c-20"
+      ]
+    },
+    "total": {
+      "label": "total",
+      "concept": "{http://fasb.org/us-gaap/2025}LiabilitiesAndStockholdersEquity",
+      "value": "359241000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-20",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "start_boundary": "2025-09-28T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a9639b64ca9ac34960649d28ede6f18ff18ef61c0e7bed11c8982124a8ece4dc",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-221"
+      ],
+      "locators": [
+        "xml-element-ordinal=1682;id=f-221;contextRef=c-20"
+      ]
+    },
+    "opening": {
+      "label": "opening",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "29943000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-21",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2024-09-28",
+        "end": "2024-09-28",
+        "start_boundary": "2024-09-29T00:00:00",
+        "end_boundary": "2024-09-29T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "6a0902952a67aa3a9aa9f952cfe2b83107e88feffe1366e548d077e3ab316151",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-274",
+        "f-356"
+      ],
+      "locators": [
+        "xml-element-ordinal=1735;id=f-274;contextRef=c-21",
+        "xml-element-ordinal=1817;id=f-356;contextRef=c-21"
+      ]
+    },
+    "closing": {
+      "label": "closing",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "35934000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-20",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "start_boundary": "2025-09-28T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a9639b64ca9ac34960649d28ede6f18ff18ef61c0e7bed11c8982124a8ece4dc",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-355"
+      ],
+      "locators": [
+        "xml-element-ordinal=1816;id=f-355;contextRef=c-20"
+      ]
+    },
+    "change": {
+      "label": "change",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "value": "5991000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-1",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "DURATION",
+        "start": "2024-09-29",
+        "end": "2025-09-27",
+        "start_boundary": "2024-09-29T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "fd74ebb54d3bc431fa85846b4400b2ff94e9de384e8ef37ffad52c125aa8f1af",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-352"
+      ],
+      "locators": [
+        "xml-element-ordinal=1813;id=f-352;contextRef=c-1"
+      ]
+    }
+  },
+  "normalized": {
+    "assets": {
+      "label": "assets",
+      "concept": "{http://fasb.org/us-gaap/2025}Assets",
+      "value": "359241000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-20",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "start_boundary": "2025-09-28T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a9639b64ca9ac34960649d28ede6f18ff18ef61c0e7bed11c8982124a8ece4dc",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-181"
+      ],
+      "locators": [
+        "xml-element-ordinal=1642;id=f-181;contextRef=c-20"
+      ],
+      "reported_value": "359241000000",
+      "adjustment_ids": []
+    },
+    "total": {
+      "label": "total",
+      "concept": "{http://fasb.org/us-gaap/2025}LiabilitiesAndStockholdersEquity",
+      "value": "359241000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-20",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "start_boundary": "2025-09-28T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a9639b64ca9ac34960649d28ede6f18ff18ef61c0e7bed11c8982124a8ece4dc",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-221"
+      ],
+      "locators": [
+        "xml-element-ordinal=1682;id=f-221;contextRef=c-20"
+      ],
+      "reported_value": "359241000000",
+      "adjustment_ids": []
+    },
+    "opening": {
+      "label": "opening",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "29943000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-21",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2024-09-28",
+        "end": "2024-09-28",
+        "start_boundary": "2024-09-29T00:00:00",
+        "end_boundary": "2024-09-29T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "6a0902952a67aa3a9aa9f952cfe2b83107e88feffe1366e548d077e3ab316151",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-274",
+        "f-356"
+      ],
+      "locators": [
+        "xml-element-ordinal=1735;id=f-274;contextRef=c-21",
+        "xml-element-ordinal=1817;id=f-356;contextRef=c-21"
+      ],
+      "reported_value": "29943000000",
+      "adjustment_ids": []
+    },
+    "closing": {
+      "label": "closing",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "35934000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-20",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "start_boundary": "2025-09-28T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a9639b64ca9ac34960649d28ede6f18ff18ef61c0e7bed11c8982124a8ece4dc",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-355"
+      ],
+      "locators": [
+        "xml-element-ordinal=1816;id=f-355;contextRef=c-20"
+      ],
+      "reported_value": "35934000000",
+      "adjustment_ids": []
+    },
+    "change": {
+      "label": "change",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "value": "5991000000",
+      "decimals": "-6",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "c-1",
+        "entity": {
+          "scheme": "http://www.sec.gov/CIK",
+          "identifier": "0000320193"
+        },
+        "basis": "DURATION",
+        "start": "2024-09-29",
+        "end": "2025-09-27",
+        "start_boundary": "2024-09-29T00:00:00",
+        "end_boundary": "2025-09-28T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "fd74ebb54d3bc431fa85846b4400b2ff94e9de384e8ef37ffad52c125aa8f1af",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "f-352"
+      ],
+      "locators": [
+        "xml-element-ordinal=1813;id=f-352;contextRef=c-1"
+      ],
+      "reported_value": "5991000000",
+      "adjustment_ids": []
+    }
+  },
+  "adjustment_audit": [],
+  "reported_checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "1000000.0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "f-181",
+        "f-221"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "1500000.0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "f-355",
+        "f-274",
+        "f-356",
+        "f-352"
+      ],
+      "accounting_semantics_verified": false
+    }
+  ],
+  "normalized_checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "1000000.0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "f-181",
+        "f-221"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "1500000.0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "f-355",
+        "f-274",
+        "f-356",
+        "f-352"
+      ],
+      "accounting_semantics_verified": false
+    }
+  ],
+  "limitations": [
+    "Numeric standalone XBRL subset; no full DTS, Inline transformation, calculation-linkbase or footnote adjudication.",
+    "Named FASB 2025 concepts and USD/EUR money units only; other taxonomies/currencies need explicit profile qualification.",
+    "Source authenticity, actual entitlement and reviewer identity are declarations, not verified credentials.",
+    "Calendar dates retain unspecified timezone; evidence export needs an explicit UTC surrogate declaration.",
+    "A supplied revision chain is not authenticated; existing evidence ingestion validates its own predecessor observations.",
+    "Normalized amounts are declared research scenarios, not reported facts or holder-distributable cash flow.",
+    "Exact reconciliation cannot establish completeness, sector suitability or absence of omitted liabilities."
+  ],
+  "document": {
+    "uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "authority": "REGULATOR",
+    "published_at": "2025-11-02T00:00:00.000000Z",
+    "revision": 0,
+    "supersedes_sha256": [],
+    "rights": {
+      "status": "DECLARED_ALLOWED",
+      "uses": [
+        "DERIVE",
+        "RESEARCH_READ"
+      ],
+      "basis": "Limited factual numeric/context excerpts for requested research; no issuer license, broad redistribution, or model-training entitlement asserted.",
+      "expires_at": null
+    }
+  },
+  "as_of": "2026-12-09T00:00:00.000000Z",
+  "consumed_at": "2026-12-09T00:00:00.000000Z",
+  "entity": {
+    "scheme": "http://www.sec.gov/CIK",
+    "identifier": "0000320193"
+  },
+  "all_reported_checks_exact": true,
+  "all_normalized_checks_exact": true,
+  "unresolved_adjustment_ids": [],
+  "document_revision_status": "DECLARED_INITIAL",
+  "extraction": {
+    "fact_count": 1131,
+    "context_count": 182,
+    "fact_status_counts": {
+      "NONNUMERIC_UNREVIEWED": 162,
+      "NUMERIC": 935,
+      "UNSUPPORTED_UNIT": 28,
+      "NIL": 2,
+      "UNSUPPORTED_CONTEXT": 4
+    },
+    "quarantined_contexts": [
+      {
+        "id": "c-57",
+        "status": "UNSUPPORTED_CONTEXT",
+        "reason": "typed dimensions require a qualified taxonomy-aware adapter"
+      },
+      {
+        "id": "c-58",
+        "status": "UNSUPPORTED_CONTEXT",
+        "reason": "typed dimensions require a qualified taxonomy-aware adapter"
+      },
+      {
+        "id": "c-59",
+        "status": "UNSUPPORTED_CONTEXT",
+        "reason": "typed dimensions require a qualified taxonomy-aware adapter"
+      },
+      {
+        "id": "c-60",
+        "status": "UNSUPPORTED_CONTEXT",
+        "reason": "typed dimensions require a qualified taxonomy-aware adapter"
+      }
+    ],
+    "unreviewed_links": [],
+    "schema_refs_not_loaded": [
+      "aapl-20250927.xsd"
+    ],
+    "network_accessed": false,
+    "dts_validated": false
+  },
+  "evidence_export": {
+    "status": "NOT_REQUESTED",
+    "observations": [],
+    "ingested": false
+  },
+  "report_sha256": "3221e3fb3be28cbf62d2864b92e1b076c19eb4e4d1893fe43f0aa63e7adf392c"
+}

@@ -1,0 +1,103 @@
+{
+  "profile": "XBRL_NUMERIC_SUBSET_V1",
+  "document": {
+    "uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "authority": "REGULATOR",
+    "published_at": "2025-11-02T00:00:00Z",
+    "revision": 0,
+    "supersedes_sha256": [],
+    "rights": {
+      "status": "DECLARED_ALLOWED",
+      "uses": [
+        "RESEARCH_READ",
+        "DERIVE"
+      ],
+      "basis": "Limited factual numeric/context excerpts for requested research; no issuer license, broad redistribution, or model-training entitlement asserted.",
+      "expires_at": null
+    }
+  },
+  "entity": {
+    "scheme": "http://www.sec.gov/CIK",
+    "identifier": "0000320193"
+  },
+  "as_of": "2026-12-09T00:00:00Z",
+  "adjustments": [],
+  "evidence_export": null,
+  "selections": [
+    {
+      "label": "assets",
+      "concept": "{http://fasb.org/us-gaap/2025}Assets",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "total",
+      "concept": "{http://fasb.org/us-gaap/2025}LiabilitiesAndStockholdersEquity",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "opening",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2024-09-28",
+        "end": "2024-09-28",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "closing",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-09-27",
+        "end": "2025-09-27",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "change",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "unit": "USD",
+      "context": {
+        "basis": "DURATION",
+        "start": "2024-09-29",
+        "end": "2025-09-27",
+        "dimensions": {}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      }
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      }
+    }
+  ]
+}

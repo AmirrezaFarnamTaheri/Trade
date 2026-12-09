@@ -1,0 +1,39 @@
+........................................................................ [ 60%]
+......F.........................................                         [100%]
+=================================== FAILURES ===================================
+__ test_draft_observations_use_native_receipts_and_explicit_restatement_chain __
+
+tmp_path = PosixPath('/workspace/scratch/a3b28978b659/pytest-financial-integration/test_draft_observations_use_na0')
+
+    def test_draft_observations_use_native_receipts_and_explicit_restatement_chain(tmp_path):
+        body = request()
+        body["evidence_export"] = export_request(body)
+        first = review_financial_statements(body, now=NOW)["evidence_export"]["observations"]
+        clock = {"at": NOW}
+        with ResearchProtocol(tmp_path, clock=lambda: clock["at"]) as ledger:
+            ids = ledger.ingest_observations({"observations": first})["imported_ids"]
+            earnings = first[8]
+            reference = {key: earnings[key] for key in ("source_id", "series", "subject", "kind", "unit")}
+>           assert ledger.resolve_observation(reference, body["as_of"])["reason"] == "MISSING_EVIDENCE"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_financial_statements.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/research_protocol.py:396: in resolve_observation
+    cutoff = instant(as_of)
+             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+t = '2026-03-01T00:00:00Z'
+
+    def instant(t: datetime) -> datetime:
+        if type(t) is datetime and t.tzinfo is UTC:
+            return t  # already a UTC instant; astimezone(UTC) would return the same value (hot path in replays)
+        if not isinstance(t, datetime) or t.tzinfo is None or t.utcoffset() is None:
+>           raise ValueError("timestamp must be an aware instant")
+E           ValueError: timestamp must be an aware instant
+
+src/gym/domain/periods.py:14: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_financial_statements.py::test_draft_observations_use_native_receipts_and_explicit_restatement_chain
+1 failed, 119 passed in 1.84s
