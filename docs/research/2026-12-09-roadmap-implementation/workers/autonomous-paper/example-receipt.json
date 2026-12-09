@@ -1,0 +1,47 @@
+{
+  "source_pin": "e0970aea6cdd8c5ca1ee12468a495da75b61495c",
+  "input_scope": "INVENTED_ONE_MINUTE_OHLCV_AND_DECLARED_VENUE_SCENARIO",
+  "retained_study_sha256": "c8b3b547b48aba4538bd9d6ff0ce8037859aca0d3531e04e6e878c99a8f5a438",
+  "bundle_sha256": "036359cc8653e5a21327950196c85fc27592b1205f091353dbcd4b6ed74ab1e0",
+  "registered_request_sha256": "4aae5a5f0d54aaae7d37943a64718f8f1896ad0c6e4f170af010143e98c7c479",
+  "report_sha256": "7eb9cf28026694174ac19e912af9f425102321b2f0c5c2b873166001c256c7a5",
+  "source_snapshot_sha256": "7435d9ac6830e3b5c539c756b31cf3ef3609a097aa29338a7ecfdc95fccdf6de",
+  "native_run_id": "abe2e12b30deef9a",
+  "native_engine": "paper-session/16",
+  "accounting": "NATIVE_PORTFOLIO_BOOKED_NOTIONAL_V1",
+  "status": "REPLAYED",
+  "targets": 30,
+  "generated_intents": 7,
+  "fills": {
+    "BTCUSDT": 4,
+    "ETHUSDT": 3
+  },
+  "treasury": {
+    "opening_cash_quanta": 1000000000,
+    "liability_reserve_quanta": 200000000,
+    "buffer_quanta": 100000000,
+    "investable_quanta": 700000000
+  },
+  "conservation": {
+    "status": "EXACT",
+    "quote_asset": "USDT",
+    "opening_cash": "1000",
+    "trading_opening_cash": "700",
+    "modeled_liability_payments": "200",
+    "treasury_closing_cash": "100",
+    "trading_quote_postings": "-560.13418624398505",
+    "minimum_trading_quote_cash": "139.86581375601495",
+    "combined_balances": {
+      "USDT": "239.86581375601495",
+      "BTC": "0.004607342658",
+      "ETH": "0.138459728052"
+    },
+    "identity": "opening cash - modeled liabilities + trading quote postings = combined closing quote cash",
+    "liability_payments_executed": false
+  },
+  "exact_retry_equal": true,
+  "funded_authority": false,
+  "prospective_efficacy": "NOT_ESTABLISHED",
+  "execution_rounding": "NATIVE_DECIMAL_BOOKED_NOTIONAL_NOT_FINANCIAL_QUANTA",
+  "cross_account_capacity": "INDEPENDENT_REPLAY_SCENARIOS_NOT_SHARED_MARKET_CAPACITY"
+}
