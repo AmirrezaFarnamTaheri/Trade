@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "OWNER_FACTS_REQUIRED",
-  "selection": null,
+  "status": "WORKFLOW_SELECTED_QUALIFICATION_INPUTS_PENDING",
+  "selection": "AUTONOMOUS_MULTI_ASSET_PORTFOLIO_TREASURY",
   "cards": [
     {
       "id": "THESIS_MONITOR",
@@ -9,8 +9,17 @@
       "baseline": "Manual source review using the same evidence cutoff and rubric",
       "candidate": "Source-linked read-only thesis monitor with revision/conflict/expiry handling",
       "scope": "One permitted issuer/claim family; synthetic conformance first",
-      "quality_metrics": ["Material numeric/claim accuracy", "Contradiction and invalidation recall", "Unsupported claim rate", "Correct abstention"],
-      "paired_measurements": ["Elapsed minutes", "Review minutes", "Predeclared normalized quality"],
+      "quality_metrics": [
+        "Material numeric/claim accuracy",
+        "Contradiction and invalidation recall",
+        "Unsupported claim rate",
+        "Correct abstention"
+      ],
+      "paired_measurements": [
+        "Elapsed minutes",
+        "Review minutes",
+        "Predeclared normalized quality"
+      ],
       "owner": null,
       "actual_recurring_tasks": null,
       "licensed_sources": null,
@@ -25,8 +34,17 @@
       "baseline": "Manual dated cash ladder and known obligations using identical inputs",
       "candidate": "Read-only available-cash, receivable, transfer and liability scenarios",
       "scope": "Explicit owner/account/currency; no implicit FX, custody transfer or execution",
-      "quality_metrics": ["Missed-deadline detection", "No double-spending or inappropriate owner pooling", "Encumbrance and access correctness", "Traceable scenario assumptions"],
-      "paired_measurements": ["Elapsed minutes", "Reconciliation errors", "Predeclared normalized quality"],
+      "quality_metrics": [
+        "Missed-deadline detection",
+        "No double-spending or inappropriate owner pooling",
+        "Encumbrance and access correctness",
+        "Traceable scenario assumptions"
+      ],
+      "paired_measurements": [
+        "Elapsed minutes",
+        "Reconciliation errors",
+        "Predeclared normalized quality"
+      ],
       "owner": null,
       "actual_recurring_tasks": null,
       "licensed_sources": null,
@@ -34,9 +52,53 @@
       "quality_floor": null,
       "maximum_quality_loss": null,
       "stop_rule": "Stop adoption if liabilities/access/ownership cannot be verified or an independent ladder disagrees; later receipts do not erase earlier missed deadlines."
+    },
+    {
+      "id": "AUTONOMOUS_MULTI_ASSET_PORTFOLIO_TREASURY",
+      "decision": "Which causally available multi-asset strategy targets fit the declared mandate after dated treasury needs, costs and venue constraints?",
+      "baseline": "Frozen cash, buy-and-hold and existing simple portfolio policies over the same source cutoff and explicit costs",
+      "candidate": "Existing causal portfolio replay and risk services composed with exact treasury ring-fencing, immutable research registration and provenance-preserving venue adaptation",
+      "scope": "Bounded local research and paper simulation over explicit supported spot assets, native source archives or clearly labeled adapted scenario data",
+      "quality_metrics": [
+        "No future-data use or silent clock substitution",
+        "Cash, holdings, fees and treasury reserve conservation",
+        "Mandate, instrument, venue and currency agreement",
+        "Correct abstention for missing history, price, rights or specifications",
+        "Out-of-sample net benefit and complete failed-attempt census"
+      ],
+      "paired_measurements": [
+        "Net return and drawdown against frozen simple baselines",
+        "Turnover, fees, spread, impact and unfilled quantities",
+        "Liquidity shortfall at each dated obligation",
+        "Full compute/data/review/operation cost"
+      ],
+      "owner": "User-selected workflow; authenticated account ownership not established",
+      "actual_recurring_tasks": "Autonomous trading, multi-asset portfolio and treasury management",
+      "licensed_sources": "Ordinary providers and user-owned local data authorized in principle; each dataset entitlement/provenance remains explicit",
+      "budget_and_currency": null,
+      "quality_floor": null,
+      "maximum_quality_loss": null,
+      "stop_rule": "Keep research and paper only; refuse unavailable inputs and unsupported execution claims. Do not adopt a strategy on fitted or synthetic evidence; retain existing negative RL and external-engine decisions and protected cohorts."
     }
   ],
-  "cost_requirements": ["labor", "data", "compute", "operations", "review", "incidents", "migration", "capital/opportunity cost"],
+  "cost_requirements": [
+    "labor",
+    "data",
+    "compute",
+    "operations",
+    "review",
+    "incidents",
+    "migration",
+    "capital/opportunity cost"
+  ],
   "unknown_policy": "Unknown values stay null. Explicit zero is a declaration that requires task-specific justification. Synthetic fixtures establish arithmetic and workflow only.",
-  "evidence_requirements": ["Frozen rubric before paired task review", "Same cutoff and permitted evidence", "Independent-unit identifiers for reused cases", "Source of every measured cost", "Separate observed costs and assumptions", "Owner decision with stop/pivot/continue rationale"]
+  "evidence_requirements": [
+    "Frozen rubric before paired task review",
+    "Same cutoff and permitted evidence",
+    "Independent-unit identifiers for reused cases",
+    "Source of every measured cost",
+    "Separate observed costs and assumptions",
+    "Owner decision with stop/pivot/continue rationale"
+  ],
+  "selection_evidence": "workers/completion/user-workflow-selection.json"
 }

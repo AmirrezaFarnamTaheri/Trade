@@ -1,0 +1,2227 @@
+{
+  "schema": "tradinggym-ci-review/1",
+  "observed_at": "2026-12-09T17:54:15Z",
+  "repository": "AmirrezaFarnamTaheri/Trade",
+  "pull_requests": [
+    {
+      "number": 114,
+      "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+      "head": "research/complete-investigation-2026-12-08",
+      "base_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+      "base": "master",
+      "draft": false,
+      "state": "open",
+      "merged": false,
+      "mergeable": true
+    },
+    {
+      "number": 123,
+      "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+      "head": "fix/end-to-end-audit-2026-12-09",
+      "base_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+      "base": "research/complete-investigation-2026-12-08",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "mergeable": true
+    }
+  ],
+  "runs": [
+    {
+      "id": 48363363449,
+      "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+      "head_branch": "research/complete-investigation-2026-12-08",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "run_started_at": "2026-12-09T17:34:52Z",
+      "updated_at": "2026-12-09T17:44:02Z",
+      "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449",
+      "job_evidence": [
+        {
+          "id": 148515855095,
+          "name": "rust (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify clean Windows checkout and exact wire fixtures",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 3
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Check Rust formatting",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Test Rust workspace",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Check Rust warnings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Fake Venue chaos report (fails on any violated invariant)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Check Windows bootstrap script syntax (no install)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Verify OS-issued operator logon SID without installing service",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        },
+        {
+          "id": 148515855633,
+          "name": "sbom",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run mkdir -p sbom",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run uv export --project gym-core --locked --group research --format cyclonedx1.5 --no-dev -o sbom/python.cdx.json",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run python3 scripts/cargo_sbom.py -o sbom/rust.cdx.json",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Every SBOM is CycloneDX and non-empty",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        },
+        {
+          "id": 148515855656,
+          "name": "B3 encrypt synthetic ledger on Linux runner",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Install reviewed Python lock",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Create encrypted synthetic archive (no credentials)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 148515855728,
+          "name": "Mutation regression gate (critical cohort)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run uv sync --locked --group dev --group research",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run uv run --with 'mutmut[patch]==2.5.1' python scripts/mutation_gate.py --output \"$RUNNER_TEMP/mutation-critical\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 148515855742,
+          "name": "Secrets and dependency audit",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record audit source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Scan history for committed secrets",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Python dependencies (pip-audit)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run taiki-e/install-action@f84dff0ad3f25ff0e5dc531e626734a4e7d11ac7",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Rust dependencies (cargo audit)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Rust kernel dependencies (cargo audit; its lockfile is outside the workspace)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 148515855821,
+          "name": "Real-browser UI smoke (Edge, Windows)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run uv sync --locked",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Windows launcher, vault, worker and publication contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run node tests/browser_smoke.cjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 148515855936,
+          "name": "python",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run uv lock --check",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run uv sync --locked --group dev --group research --group verification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Check Python lint",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complexity ceiling on the simulator money core",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complexity ratchet (no new function above 20; listed hotspots may only shrink)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Tests with line coverage",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Coverage report",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Install axe-core for the accessibility pass",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Real-browser UI smoke (Chrome, synthetic data, axe)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            }
+          ]
+        },
+        {
+          "id": 148515855964,
+          "name": "rust (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify clean Windows checkout and exact wire fixtures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Check Rust formatting",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Test Rust workspace",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Check Rust warnings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Fake Venue chaos report (fails on any violated invariant)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Check Windows bootstrap script syntax (no install)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify OS-issued operator logon SID without installing service",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        },
+        {
+          "id": 148515856378,
+          "name": "rust-kernel",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run cargo fmt --manifest-path ../executor/exec-kernel-py/Cargo.toml --check",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run cargo clippy --locked --manifest-path ../executor/exec-kernel-py/Cargo.toml -- -D warnings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run uv sync --locked --group dev --group research --group verification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run uvx --from \"maturin>=1.7,<2\" maturin build --locked --release -m ../executor/exec-kernel-py/Cargo.toml -o dist",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run uv pip install --no-deps dist/*.whl",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Whole suite on the Rust kernel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 148515857454,
+          "name": "Extended mutation assessment of money and statistics (weekly)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 148515858215,
+          "name": "Disposable Windows SCM + access-control integration",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 148516080325,
+          "name": "B3 decrypt and verify on independent Windows runner",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363363449,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Restore and verify exact event chain on new Windows instance",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48363911599,
+      "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+      "head_branch": "fix/end-to-end-audit-2026-12-09",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "run_started_at": "2026-12-09T17:37:31Z",
+      "updated_at": "2026-12-09T17:43:25Z",
+      "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599",
+      "job_evidence": [
+        {
+          "id": 148517801625,
+          "name": "Mutation regression gate (critical cohort)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run uv sync --locked --group dev --group research",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run uv run --with 'mutmut[patch]==2.5.1' python scripts/mutation_gate.py --output \"$RUNNER_TEMP/mutation-critical\"",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 148517802275,
+          "name": "python",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run uv lock --check",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run uv sync --locked --group dev --group research --group verification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Check Python lint",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complexity ceiling on the simulator money core",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complexity ratchet (no new function above 20; listed hotspots may only shrink)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Tests with line coverage",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Coverage report",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Install axe-core for the accessibility pass",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Real-browser UI smoke (Chrome, synthetic data, axe)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            }
+          ]
+        },
+        {
+          "id": 148517802320,
+          "name": "Real-browser UI smoke (Edge, Windows)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run uv sync --locked",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Windows launcher, vault, worker and publication contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run node tests/browser_smoke.cjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 148517802339,
+          "name": "sbom",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run mkdir -p sbom",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run uv export --project gym-core --locked --group research --format cyclonedx1.5 --no-dev -o sbom/python.cdx.json",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run python3 scripts/cargo_sbom.py -o sbom/rust.cdx.json",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Every SBOM is CycloneDX and non-empty",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        },
+        {
+          "id": 148517802430,
+          "name": "B3 encrypt synthetic ledger on Linux runner",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Install reviewed Python lock",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Create encrypted synthetic archive (no credentials)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 148517802441,
+          "name": "rust (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify clean Windows checkout and exact wire fixtures",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 3
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Check Rust formatting",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Test Rust workspace",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Check Rust warnings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Fake Venue chaos report (fails on any violated invariant)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Check Windows bootstrap script syntax (no install)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Verify OS-issued operator logon SID without installing service",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        },
+        {
+          "id": 148517802442,
+          "name": "rust (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify clean Windows checkout and exact wire fixtures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Check Rust formatting",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Test Rust workspace",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Check Rust warnings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Fake Venue chaos report (fails on any violated invariant)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Check Windows bootstrap script syntax (no install)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify OS-issued operator logon SID without installing service",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        },
+        {
+          "id": 148517802487,
+          "name": "Secrets and dependency audit",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Record audit source identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Scan history for committed secrets",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Python dependencies (pip-audit)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run taiki-e/install-action@f84dff0ad3f25ff0e5dc531e626734a4e7d11ac7",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Rust dependencies (cargo audit)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Rust kernel dependencies (cargo audit; its lockfile is outside the workspace)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 148517802660,
+          "name": "rust-kernel",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run cargo fmt --manifest-path ../executor/exec-kernel-py/Cargo.toml --check",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run cargo clippy --locked --manifest-path ../executor/exec-kernel-py/Cargo.toml -- -D warnings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run uv sync --locked --group dev --group research --group verification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run uvx --from \"maturin>=1.7,<2\" maturin build --locked --release -m ../executor/exec-kernel-py/Cargo.toml -o dist",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run uv pip install --no-deps dist/*.whl",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Whole suite on the Rust kernel",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 148517804775,
+          "name": "Disposable Windows SCM + access-control integration",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 148517909955,
+          "name": "Extended mutation assessment of money and statistics (weekly)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 148518052138,
+          "name": "B3 decrypt and verify on independent Windows runner",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 48363911599,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Restore and verify exact event chain on new Windows instance",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "log_evidence": [
+    {
+      "job_id": 148515855936,
+      "summary": [
+        "2026-12-09T17:42:22.5214795Z 3989 passed, 29 skipped, 3 warnings, 35 subtests passed in 414.12s (0:06:54)"
+      ],
+      "coverage_totals": [
+        "2026-12-09T17:42:27.2331205Z TOTAL                                                          47723   5321    89%",
+        "2026-12-09T17:42:28.5102613Z TOTAL                                                 14754    883  94.02%"
+      ],
+      "coverage_labels_and_values": [
+        "2026-12-09T17:42:28.5258628Z Core coverage (minimum 86%)",
+        "2026-12-09T17:42:32.2720422Z 89",
+        "2026-12-09T17:42:32.2963305Z Forward research coverage (minimum 50%)",
+        "2026-12-09T17:42:32.6004121Z 73"
+      ]
+    },
+    {
+      "job_id": 148515856378,
+      "summary": [
+        "2026-12-09T17:38:59.7508816Z 4007 passed, 11 skipped, 3 warnings, 35 subtests passed in 184.82s (0:03:04)"
+      ],
+      "coverage_totals": [],
+      "coverage_labels_and_values": []
+    },
+    {
+      "job_id": 148517802275,
+      "summary": [
+        "2026-12-09T17:42:14.4033621Z 4060 passed, 29 skipped, 3 warnings, 35 subtests passed in 248.72s (0:04:08)"
+      ],
+      "coverage_totals": [
+        "2026-12-09T17:42:17.3782665Z TOTAL                                                          47831   5321    89%",
+        "2026-12-09T17:42:18.0860675Z TOTAL                                                 14781    887  94.00%"
+      ],
+      "coverage_labels_and_values": [
+        "2026-12-09T17:42:18.0987182Z Core coverage (minimum 86%)",
+        "2026-12-09T17:42:20.1388991Z 89",
+        "2026-12-09T17:42:20.1562645Z Forward research coverage (minimum 50%)",
+        "2026-12-09T17:42:20.3312849Z 73"
+      ]
+    },
+    {
+      "job_id": 148517802660,
+      "summary": [
+        "2026-12-09T17:43:09.8815377Z 4078 passed, 11 skipped, 3 warnings, 35 subtests passed in 276.69s (0:04:36)"
+      ],
+      "coverage_totals": [],
+      "coverage_labels_and_values": []
+    }
+  ],
+  "inline_review_threads": {
+    "114": [],
+    "123": []
+  },
+  "reviews_114": [
+    {
+      "id": "PRR_kwDOVd7P8s8AAAABdIzE1g",
+      "state": "COMMENTED",
+      "body": "<!-- graphify-investigation:v1 -->\n\n### Graphify review <a href=\"https://app.graphify.com/farnam-s-workspace/reviews?run=d0707c5a-c51b-4578-afd2-c4fafb93c8aa\"><img align=\"right\" src=\"https://app.graphify.com/github/view-in-graphify.svg\" alt=\"View in Graphify\" height=\"28\"></a>\n\n<img alt=\"Looks safe to merge · Merge confidence 5/5\" src=\"https://app.graphify.com/github/badges/verdict-safe-5.svg?v=1\" height=\"28\">\n\nNo findings are available from the checks completed so far.\n\nThe examined fill workflow records syntactically valid fills that cannot be translated or committed as reconciliation evidence, while leaving ledger balances unchanged.\n\n<details>\n<summary>What this review covered</summary>\n\n- This review stopped before it finished; findings are from the part that ran.\n- Some evidence was omitted to fit this review's delivery limit.\n- 99 of 174 changed files were not inspected because the pull request changes more files than one review can show its reviewers, and no reviewer opened them.\n- This change refreshes the dependency lockfile Cargo.lock (+4 / -4 lines); the package manager writes them from the dependency manifests, whose changes are part of this review.\n- We didn't review 1150 files that aren't source code, such as docs, config, images, or generated or third-party code.\n- One review pass used all of its turns for reading code, so it reported from what it had already read.\n- +1 more notes in Graphify.\n- 75 of 174 changed files inspected. This is scope, not a correctness guarantee.\n\n</details>\n\n<details>\n<summary>Code graph · 10008 functions depend on this change</summary>\n\n- 403 of 403 test files are affected by this change.\n- Gate, test list and every flagged function: in the Graphify check.\n\n</details>\n\n<sub>Review stopped early on `bab3ffb`</sub>\n\n<!-- investigation-content:1ba251586381e73563579d2bd4b0fcfb506bbcb82585ab286b78dee09c6eabc8 -->\n<!-- graphify-investigation-run:d0707c5a-c51b-4578-afd2-c4fafb93c8aa -->",
+      "submitted_at": "2026-12-08T22:05:01Z",
+      "author": {
+        "login": "graphify-labs",
+        "name": "graphify-labs",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/in/4356270?v=4",
+        "id": null
+      }
+    }
+  ],
+  "reviews_123": [],
+  "traceability_runs": [
+    {
+      "id": 48363363491,
+      "name": "Reproduce roadmap traceability",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 3,
+      "jobs_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/actions/runs/48363363491/jobs",
+      "logs_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/actions/runs/48363363491/logs",
+      "workflow_id": 447261327
+    }
+  ],
+  "check_runs": [
+    [
+      {
+        "id": 148516080325,
+        "name": "B3 decrypt and verify on independent Windows runner",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148516080325",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148516080325/annotations"
+        }
+      },
+      {
+        "id": 148515858215,
+        "name": "Disposable Windows SCM + access-control integration",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515858215",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515858215/annotations"
+        }
+      },
+      {
+        "id": 148515857454,
+        "name": "Extended mutation assessment of money and statistics (weekly)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515857454",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515857454/annotations"
+        }
+      },
+      {
+        "id": 148515856378,
+        "name": "rust-kernel",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515856378",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515856378/annotations"
+        }
+      },
+      {
+        "id": 148515855964,
+        "name": "rust (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855964",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855964/annotations"
+        }
+      },
+      {
+        "id": 148515855936,
+        "name": "python",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855936",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855936/annotations"
+        }
+      },
+      {
+        "id": 148515855821,
+        "name": "Real-browser UI smoke (Edge, Windows)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855821",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855821/annotations"
+        }
+      },
+      {
+        "id": 148515855742,
+        "name": "Secrets and dependency audit",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855742",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855742/annotations"
+        }
+      },
+      {
+        "id": 148515855728,
+        "name": "Mutation regression gate (critical cohort)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855728",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855728/annotations"
+        }
+      },
+      {
+        "id": 148515855656,
+        "name": "B3 encrypt synthetic ledger on Linux runner",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855656",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855656/annotations"
+        }
+      },
+      {
+        "id": 148515855633,
+        "name": "sbom",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855633",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855633/annotations"
+        }
+      },
+      {
+        "id": 148515855095,
+        "name": "rust (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363449/job/148515855095",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515855095/annotations"
+        }
+      },
+      {
+        "id": 148515678198,
+        "name": "reproduce",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363363491/job/148515678198",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515678198/annotations"
+        }
+      },
+      {
+        "id": 148515657432,
+        "name": "CodeRabbit",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/runs/148515657432",
+        "app": "coderabbitai",
+        "output": {
+          "title": "Review skipped: manual review required for this OSS repository",
+          "summary": "Result: Skipped - Review skipped: manual review required for this OSS repository\nRun ID: `8a627f1d-532b-4ba3-a1e9-640d469e714e`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/AmirrezaFarnamTaheri/Trade/pull/114)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Skipped | 1s 985ms |\n| Prepare repository workspace | Skipped | 0s |\n| Run analysis checks | Skipped | 0s |\n| Generate review feedback | Skipped | 0s |\n| Publish review results | Skipped | 0s |\n| Time taken | | 1s 986ms |",
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148515657432/annotations"
+        }
+      }
+    ],
+    [
+      {
+        "id": 148518052138,
+        "name": "B3 decrypt and verify on independent Windows runner",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148518052138",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148518052138/annotations"
+        }
+      },
+      {
+        "id": 148517909955,
+        "name": "Extended mutation assessment of money and statistics (weekly)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517909955",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517909955/annotations"
+        }
+      },
+      {
+        "id": 148517804775,
+        "name": "Disposable Windows SCM + access-control integration",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517804775",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517804775/annotations"
+        }
+      },
+      {
+        "id": 148517802660,
+        "name": "rust-kernel",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802660",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802660/annotations"
+        }
+      },
+      {
+        "id": 148517802487,
+        "name": "Secrets and dependency audit",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802487",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802487/annotations"
+        }
+      },
+      {
+        "id": 148517802442,
+        "name": "rust (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802442",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802442/annotations"
+        }
+      },
+      {
+        "id": 148517802441,
+        "name": "rust (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802441",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802441/annotations"
+        }
+      },
+      {
+        "id": 148517802430,
+        "name": "B3 encrypt synthetic ledger on Linux runner",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802430",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802430/annotations"
+        }
+      },
+      {
+        "id": 148517802339,
+        "name": "sbom",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802339",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802339/annotations"
+        }
+      },
+      {
+        "id": 148517802320,
+        "name": "Real-browser UI smoke (Edge, Windows)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802320",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802320/annotations"
+        }
+      },
+      {
+        "id": 148517802275,
+        "name": "python",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517802275",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517802275/annotations"
+        }
+      },
+      {
+        "id": 148517801625,
+        "name": "Mutation regression gate (critical cohort)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+        "html_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48363911599/job/148517801625",
+        "app": "github-actions",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/AmirrezaFarnamTaheri/Trade/check-runs/148517801625/annotations"
+        }
+      }
+    ]
+  ]
+}

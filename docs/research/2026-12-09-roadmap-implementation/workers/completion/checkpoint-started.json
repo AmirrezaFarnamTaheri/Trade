@@ -1,0 +1,91 @@
+{
+  "record": {
+    "kind": "CHECKPOINT",
+    "sequence": 1,
+    "previous_sha256": "35199a16bb01bb0bb4bea9c55d9bf29cdd2d0e723e12d4f7b46b51582ea9f248",
+    "recorded_at": "2026-12-09T18:03:30.292267+00:00",
+    "request_sha256": "8715ba835fcc40c6d151198ad8999d2723506e1484f885370483da1f8020c5ff",
+    "request": {
+      "request_id": "continuation-started",
+      "expected_previous_sha256": "35199a16bb01bb0bb4bea9c55d9bf29cdd2d0e723e12d4f7b46b51582ea9f248",
+      "actor": "coordinator",
+      "head_sha": "4caf6472e85b7d8970faa7c508f75aa07adcfaad",
+      "status": "IN_PROGRESS",
+      "last_completed": "Published verified UTC capital-lease repair; observed green prerequisite CI atce898/455ad; reproduced crosswalk and independently verified available historical export.",
+      "next_action": "Integrate reviewed paper workflow and monitor watch, run combined validation, then publish recovery and exact readback receipts.",
+      "dimensions": {
+        "implementation": "IN_PROGRESS",
+        "tests": "IN_PROGRESS",
+        "review": "IN_PROGRESS",
+        "ci": "IN_PROGRESS",
+        "host": "BLOCKED",
+        "authority": "BLOCKED"
+      },
+      "artifacts": [
+        {
+          "path": "prerequisite-ci-receipt.json",
+          "sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7"
+        },
+        {
+          "path": "monitor-independent-review.md",
+          "sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41"
+        },
+        {
+          "path": "financial-independent-review.md",
+          "sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632"
+        },
+        {
+          "path": "export-verifier-independent-review.md",
+          "sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787"
+        },
+        {
+          "path": "historical-export-verification.json",
+          "sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4"
+        },
+        {
+          "path": "remaining-requirements.md",
+          "sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630"
+        }
+      ],
+      "commands": [
+        {
+          "attempt_id": "combined-validation",
+          "command": "Validate the integrated code with locked Python dependencies, lint, complexity and hosted default/native/Windows jobs",
+          "outcome": "STARTED",
+          "exit_code": null,
+          "result": "Registered before the combined-source validation and publication gate."
+        },
+        {
+          "attempt_id": "final-publication",
+          "command": "Publish exact Git source and evidence; inspect remote tree and latest PR heads",
+          "outcome": "STARTED",
+          "exit_code": null,
+          "result": "Registered before the combined-source validation and publication gate."
+        },
+        {
+          "attempt_id": "checkpoint-export",
+          "command": "Export the completed continuation to a fresh directory; verify native history and independent external anchor",
+          "outcome": "STARTED",
+          "exit_code": null,
+          "result": "Registered before the combined-source validation and publication gate."
+        }
+      ],
+      "open_questions": [
+        "Original final continuation export with external anchor f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3 remains unavailable",
+        "Broader product, data, portfolio and research capabilities still require individually satisfied scope and evidence"
+      ],
+      "blockers": [
+        "Actual owner/task/data rights, installed host, independent custody and prospective evidence remain absent",
+        "Protected prospective checkpoint does not grant activation or financial authority"
+      ]
+    },
+    "sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf"
+  },
+  "record_sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+  "head_sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+  "head_sequence": 1,
+  "idempotent": false,
+  "funded_authority": false,
+  "independent_custody": false,
+  "qualification_statuses_are_self_reported": true
+}

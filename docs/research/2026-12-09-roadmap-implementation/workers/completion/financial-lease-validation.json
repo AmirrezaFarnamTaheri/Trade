@@ -1,0 +1,44 @@
+{
+  "schema": "tradinggym-financial-lease-validation/1",
+  "base_commit": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+  "repair_commit": "6d786aa7c1d013add8ebd2a259a02c72893b3771",
+  "worktree": "/workspace/scratch/ccc213fb78bf/Trade-financial-review",
+  "changed_paths": [
+    "gym-core/src/gym/domain/accounting/capital.py",
+    "gym-core/src/gym/services/trading/capital_arbiter.py",
+    "gym-core/tests/test_capital_lease_clock_order.py"
+  ],
+  "original_witness": {
+    "zone": "Europe/Berlin",
+    "start": "2026-10-25T02:30:00+02:00",
+    "requested_ttl_seconds": 3600,
+    "original_stored_expiry": "2026-10-25T02:30:00+00:00",
+    "actual_elapsed_ttl_seconds": 7200,
+    "usable_90_elapsed_minutes_later": true,
+    "original_journal_verification_seq": 2
+  },
+  "before_repair": {
+    "command": "PYTHONPATH=src /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_capital_lease_clock_order.py",
+    "failed": 6,
+    "passed": 0
+  },
+  "after_repair": [
+    {
+      "command": "PYTHONPATH=src /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_capital_lease_clock_order.py tests/test_capital_arbiter.py tests/test_workflow_oms.py tests/test_maker_quote_planner.py tests/test_financial_store.py tests/test_reference_v2_reality.py",
+      "passed": 31,
+      "failed": 0,
+      "elapsed_seconds": 0.67
+    },
+    {
+      "command": "PYTHONPATH=src /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_import_boundaries.py tests/test_roadmap_financial_contracts.py tests/test_strategy_stop.py tests/test_position_barrier.py tests/property_stateful/test_simulated_financial_store.py",
+      "passed": 41,
+      "failed": 0,
+      "elapsed_seconds": 2.46
+    }
+  ],
+  "ruff": "PASS",
+  "diff_check": "PASS",
+  "worktree_clean": true,
+  "remote_push": false,
+  "full_repository_validation": "DEFERRED_TO_COORDINATOR_COMBINED_HEAD"
+}

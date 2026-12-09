@@ -2,10 +2,10 @@
   "schema_version": 1,
   "run_id": "roadmap-implementation-2026-12-09",
   "baseline_sha": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
-  "branch": "research/complete-investigation-2026-12-08",
-  "pr": 114,
+  "branch": "fix/end-to-end-audit-2026-12-09",
+  "pr": 123,
   "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
-  "status": "RECOVERED_SOURCE_AND_REFRESHED_TRACEABILITY_PUBLISHED_FINAL_CI_PENDING",
+  "status": "PAPER_AND_MONITOR_PUBLISHED_AUTONOMOUS_WORKFLOW_IN_PROGRESS",
   "workstreams": [
     {
       "id": "W01",
@@ -46,9 +46,9 @@
     },
     {
       "id": "W04",
-      "status": "BLOCKED",
-      "implementation": "Two task cards and paired quality/full-cost evaluator are executable",
-      "next": "Actual owner, recurring task, baseline, budget, rubric, licensed materials and decision required",
+      "status": "WORKFLOW_SELECTED_QUALIFICATION_INPUTS_PENDING",
+      "implementation": "User selected autonomous trading with multi-asset portfolio and treasury management; existing task evaluator and explicit scope cards retained",
+      "next": "Implement causal portfolio/treasury coordinator and venue adaptation; qualify actual data, task budget and empirical baseline.",
       "evidence": [
         "task-cards.json",
         "workbench.md"
@@ -56,24 +56,29 @@
     },
     {
       "id": "W05",
-      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
-      "implementation": "Synthetic thesis and dated-liquidity verticals; immutable thesis lifecycle, native reevaluation and bounded review queue; workbench CLI and isolated arithmetic published.",
-      "next": "Continuous scheduling/delivery and calibrated prioritization; actual permitted workflow and prospective quality/cost evidence.",
+      "status": "LOCAL_MONITOR_IMPLEMENTED_AUTONOMOUS_COORDINATOR_IN_PROGRESS",
+      "implementation": "Immutable thesis lifecycle plus serial continuous local watcher and recoverable report delivery; source-bound PAPER workflow published",
+      "next": "Complete selected autonomous research coordinator and data adaptation; materiality prioritization and real prospective usefulness remain open.",
       "evidence": [
         "workers/evidence-vertical/report.md",
         "workers/financial-contracts/report.md",
         "workers/coordinator/lifecycle-cli/report.md",
-        "workers/coordinator/research-arithmetic/report.md"
+        "workers/coordinator/research-arithmetic/report.md",
+        "workers/coordinator/thesis-monitor-watch.md",
+        "workers/paper-decision-workflow/report.md",
+        "workers/completion/paper-workflow-spec-review.md"
       ]
     },
     {
       "id": "W06",
-      "status": "SUPPORTED_SCOPE_IMPLEMENTED_FINAL_CI_PENDING",
-      "implementation": "Existing supported paper lifecycle preserved and tested; strict external-fact translation and reconciliation strengthened",
-      "next": "Final integrated CI; actual venue fees/fills/depth and unsupported instrument lifecycle remain unknown",
+      "status": "BOUNDED_PAPER_INTEGRATION_IMPLEMENTED_CURRENT_CI_PENDING",
+      "implementation": "Native source-bound evidence/mandate chain with independent risk and canonical full/UNKNOWN/partial/late simulated execution, exact reconciliation, attribution and immutable replay recovery",
+      "next": "Observe exact-head CI and retain actual-venue calibration, persistent shared-account continuation and broader instrument semantics as separate scopes.",
       "evidence": [
         "workers/financial-contracts/report.md",
-        "workers/independent-review/report.md"
+        "workers/independent-review/report.md",
+        "workers/paper-decision-workflow/report.md",
+        "workers/completion/paper-workflow-review.md"
       ]
     },
     {
@@ -136,7 +141,7 @@
     }
   ],
   "unknowns": [
-    "actual owner, recurring task and budget",
+    "actual account owner, liabilities, capital/risk budget and independently measured usefulness; target workflow is now selected",
     "licensed source and model-use rights",
     "adjudicated real document authenticity and claim semantics",
     "permitted venue-specific fees/fills/depth and capacity",
@@ -150,7 +155,7 @@
   "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately.",
   "updated_date": "2026-12-09",
   "user_timezone": "Asia/Tehran",
-  "implementation_head_observed": "a011f793a020a4eb1b0a9ef6269f6a7e138edbee",
+  "implementation_head_observed": "541969319eac713e70bb5b96e05af362a1f24340",
   "local_full_validation_source": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
   "merge_status": "NOT_MERGED",
   "installed_host_status": "UNOBSERVED",
@@ -205,10 +210,11 @@
     "unique_pinned_evidence_paths": 143,
     "verification_run_id": 48362844539,
     "receipt": "workers/qualification-traceability/public-refresh-receipt.json",
-    "original_acceptance_fully_satisfied": 0
+    "original_acceptance_fully_satisfied": 0,
+    "current_amendment": "workers/completion/roadmap-completion-amendment.md"
   },
-  "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114/checks",
-  "status_scope": "Published exact previously validated source tree, regenerated crosswalk and byte-identity check. Source-specific hosted CI and original continuation-export recovery remain separately observed; no broad acceptance or host qualification inferred.",
+  "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/123/checks",
+  "status_scope": "Finite paper and local-monitor mechanisms are implemented and independently reviewed; current expanded autonomous portfolio/treasury and venue-data adaptation work is in progress. Original broad acceptance gates remain individually open.",
   "prepublication_head_observed": "69ac97942e79aa3ccfd17e6ddc7f4702ab03186c",
   "historical_ci_observations": [
     {
@@ -222,10 +228,10 @@
     }
   ],
   "current_remote_ci": {
-    "head": "a011f793a020a4eb1b0a9ef6269f6a7e138edbee",
-    "run_id": 48362844518,
+    "head": "541969319eac713e70bb5b96e05af362a1f24340",
+    "run_id": 48372346071,
     "status": "IN_PROGRESS_LAST_OBSERVED",
-    "source_scope": "Recovered roadmap source and regenerated crosswalk; exact subsequent head must be checked separately."
+    "source_scope": "Published source with independent paper and watch review, before new selected autonomous/treasury and data-adaptation additions."
   },
   "verified_hosted_checkpoint": {
     "head": "38698d7e7e9573a06d9c620e3438286bfd99b284",
@@ -274,9 +280,9 @@
     },
     {
       "id": "INV-11",
-      "implementation": "BOUNDED_LIFECYCLE_AND_CLI_PUBLISHED",
-      "review": "RETAINED_SCOPED_EVIDENCE",
-      "remaining": "Continuous scheduling/delivery and measured portfolio-impact review prioritization remain open."
+      "implementation": "LOCAL_CONTINUOUS_WATCH_AND_DURABLE_REPORT_DELIVERY_PUBLISHED",
+      "review": "INDEPENDENT_30_TEST_REVIEW_PASSED",
+      "remaining": "Installed host continuity, human notification, portfolio-consequence prioritization and measured real monitoring usefulness remain open."
     }
   ],
   "recovery_publication": {
@@ -333,5 +339,13 @@
     "audit_pr": 123,
     "previous_audit_green_head": "eef3960592531e75b2de2c601ff87b9817c91200",
     "previous_audit_green_run": 48320828618
+  },
+  "stacked_on_pr": 114,
+  "selected_workflow": {
+    "id": "AUTONOMOUS_MULTI_ASSET_PORTFOLIO_TREASURY",
+    "selection_resolved": true,
+    "evidence": "workers/completion/user-workflow-selection.json",
+    "implementation_status": "IN_PROGRESS",
+    "local_data": "Historical D:/Github/Trade/data/live paths identified; raw source DBs not mounted in current checkout. Retained study CSVs/JSON are available."
   }
 }

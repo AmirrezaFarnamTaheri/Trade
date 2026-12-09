@@ -1,0 +1,110 @@
+{
+  "record": {
+    "kind": "CHECKPOINT",
+    "sequence": 2,
+    "previous_sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+    "recorded_at": "2026-12-09T18:21:31.786167+00:00",
+    "request_sha256": "fcef4efdacaafcff0317596c81e7b84f430747aa1c14da675834eeaf24f531a6",
+    "request": {
+      "request_id": "selected-autonomous-workflow-and-published-core",
+      "expected_previous_sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+      "actor": "coordinator",
+      "head_sha": "541969319eac713e70bb5b96e05af362a1f24340",
+      "status": "IN_PROGRESS",
+      "last_completed": "Published seven exact-tree reviewed increments; independent paper matrix passes 11 finite items, semantic findings repaired, 91 integrated focused tests pass with workspace temporary storage. User selected autonomous trading, multi-asset portfolio and treasury management.",
+      "next_action": "Complete local venue data adaptation and existing-engine autonomous treasury/portfolio composition; validate and publish final combined source and recovery receipts.",
+      "dimensions": {
+        "implementation": "IN_PROGRESS",
+        "tests": "IN_PROGRESS",
+        "review": "IN_PROGRESS",
+        "ci": "IN_PROGRESS",
+        "host": "BLOCKED",
+        "authority": "BLOCKED"
+      },
+      "artifacts": [
+        {
+          "path": "user-workflow-selection.json",
+          "sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35"
+        },
+        {
+          "path": "paper-workflow-review.md",
+          "sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44"
+        },
+        {
+          "path": "paper-workflow-spec-review.md",
+          "sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117"
+        },
+        {
+          "path": "thesis-monitor-watch-review.md",
+          "sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498"
+        },
+        {
+          "path": "roadmap-completion-amendment.md",
+          "sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6"
+        },
+        {
+          "path": "source-publication-receipt.json",
+          "sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86"
+        },
+        {
+          "path": "validation/full-default-initial.json",
+          "sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b"
+        },
+        {
+          "path": "validation/full-default-initial.log.gz",
+          "sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271"
+        },
+        {
+          "path": "validation/integrated-focused.json",
+          "sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465"
+        }
+      ],
+      "commands": [
+        {
+          "attempt_id": "combined-validation",
+          "command": "Validate the integrated code with locked Python dependencies, lint, complexity and hosted default/native/Windows jobs",
+          "outcome": "FAILED",
+          "exit_code": 1,
+          "result": "Initial local full run: 4041 passed, 89 failed, 11 errors, 29 skips, 35 subtests. Collector DiskLow guard rejected /tmp tmpfs; no guard relaxed. Full raw log preserved."
+        },
+        {
+          "attempt_id": "combined-validation-retry",
+          "command": "Validate the integrated code with locked Python dependencies, lint, complexity and hosted default/native/Windows jobs",
+          "outcome": "STARTED",
+          "exit_code": null,
+          "result": "Rerun with workspace TMPDIR on a filesystem exceeding the unchanged 5 GiB guard; final integrated source will include selected autonomous workflow additions."
+        },
+        {
+          "attempt_id": "autonomous-portfolio-treasury",
+          "command": "Compose existing causal portfolio replay and exact treasury ring-fencing under a frozen multi-asset research request",
+          "outcome": "STARTED",
+          "exit_code": null,
+          "result": "Owner selected autonomous trading plus multi-asset portfolio and treasury management. Reuse existing engines and maintain explicit paper scope."
+        },
+        {
+          "attempt_id": "venue-data-adaptation",
+          "command": "Adapt explicitly pinned local data using retained Wallex and Nobitex study evidence with honest scenario provenance",
+          "outcome": "STARTED",
+          "exit_code": null,
+          "result": "Prior raw Windows-host DBs are not mounted here; retained study CSVs/JSON can support labeled sensitivity and a local import path."
+        }
+      ],
+      "open_questions": [
+        "Original continuation export with anchor f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3 remains unavailable",
+        "Actual account fee tiers, dated liabilities and native local source datasets remain unobserved"
+      ],
+      "blockers": [
+        "Live account authority, installed host qualification and prospective financial benefit are not established",
+        "Broad original software and product acceptance conditions remain individually tracked"
+      ]
+    },
+    "sha256": "03f20c3589b2ad051cca200edffc9fc69ed1b3844722cf2f2543815a567c7e7e"
+  },
+  "record_sha256": "03f20c3589b2ad051cca200edffc9fc69ed1b3844722cf2f2543815a567c7e7e",
+  "head_sha256": "03f20c3589b2ad051cca200edffc9fc69ed1b3844722cf2f2543815a567c7e7e",
+  "head_sequence": 2,
+  "idempotent": false,
+  "funded_authority": false,
+  "independent_custody": false,
+  "qualification_statuses_are_self_reported": true
+}

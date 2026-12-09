@@ -1,0 +1,10 @@
+{
+  "destination": "docs/research/2026-12-09-roadmap-implementation/workers/completion/recovery-started",
+  "head_sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+  "head_sequence": 1,
+  "artifact_snapshots": 6,
+  "database_sha256": "49491503ed9622359aef84c4ec70bbf7db5b532545a8346178b4debc37690cd4",
+  "funded_authority": false,
+  "independent_custody": false,
+  "durable_upload_verified": false
+}
