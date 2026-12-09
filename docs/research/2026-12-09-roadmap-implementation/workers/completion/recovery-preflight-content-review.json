@@ -1,0 +1,1977 @@
+{
+  "schema": "completion-export-independent-contents-review/1",
+  "reviewed_at_utc": "2026-12-09T18:53:43.383644+00:00",
+  "status": "CONTENT_REVIEW_COMPLETE_NO_PRODUCTION_CREDENTIAL_PRIVATE_ACCOUNT_RAW_USER_DATA_OR_UNKNOWN_PAYLOAD_IDENTIFIED",
+  "reviewer": "ci_review with independent monitor reviewer for complete decompressed initial pytest log",
+  "identity": {
+    "source_directory": "/workspace/scratch/ccc213fb78bf/completion-recovery-preflight",
+    "observed_at_utc": "2026-12-09T18:49:23.480430+00:00",
+    "database_sha256": "aab36bbd78ac749e845458193480552cf873295492b7327268f47834b40f6295",
+    "database_bytes": 364544,
+    "history_sha256": "75fa05438e29e5bad591538901cdf3aa3750eb568e832ef161c7d13bee93765c",
+    "history_bytes": 20650,
+    "schema": [
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_artifacts_1",
+        "table": "artifacts",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_events_1",
+        "table": "events",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_events_2",
+        "table": "events",
+        "sql": null
+      },
+      {
+        "type": "table",
+        "name": "artifacts",
+        "table": "artifacts",
+        "sql": "CREATE TABLE artifacts(sha256 TEXT PRIMARY KEY, content BLOB NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "events",
+        "table": "events",
+        "sql": "CREATE TABLE events(seq INTEGER PRIMARY KEY, sha256 TEXT UNIQUE NOT NULL, request_id TEXT UNIQUE NOT NULL, body TEXT NOT NULL)"
+      },
+      {
+        "type": "trigger",
+        "name": "artifacts_no_delete",
+        "table": "artifacts",
+        "sql": "CREATE TRIGGER artifacts_no_delete BEFORE DELETE ON artifacts BEGIN SELECT RAISE(ABORT,'immutable investigation evidence'); END"
+      },
+      {
+        "type": "trigger",
+        "name": "artifacts_no_update",
+        "table": "artifacts",
+        "sql": "CREATE TRIGGER artifacts_no_update BEFORE UPDATE ON artifacts BEGIN SELECT RAISE(ABORT,'immutable investigation evidence'); END"
+      },
+      {
+        "type": "trigger",
+        "name": "events_no_delete",
+        "table": "events",
+        "sql": "CREATE TRIGGER events_no_delete BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT,'immutable investigation evidence'); END"
+      },
+      {
+        "type": "trigger",
+        "name": "events_no_update",
+        "table": "events",
+        "sql": "CREATE TRIGGER events_no_update BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'immutable investigation evidence'); END"
+      }
+    ],
+    "sqlite_integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "sqlite_user_version": 1,
+    "sqlite_page_size": 4096,
+    "sqlite_page_count": 89,
+    "sqlite_freelist_count": 0
+  },
+  "external_anchor": "bc65e99ce1d9b8af265538187b397c704bf9d5feb7a31d9977a55500a771be57",
+  "intended_destination": "public AmirrezaFarnamTaheri/Trade docs/research/2026-12-09-roadmap-implementation/workers/completion/recovery-final/",
+  "read_method": "Captured expected bounded database/history bytes; verified SHA-256; deserialized captured database into private query-only SQLite with trusted_schema OFF; no source writes or external uploads.",
+  "integrity_verification": {
+    "schema": "independent-investigation-export-verification/1",
+    "status": "PASS_SCOPED",
+    "verifier": "Python standard library; no application imports; exact-byte read-only SQLite snapshot",
+    "records_verified": 4,
+    "unique_artifact_snapshots_verified": 24,
+    "artifact_references_verified": 24,
+    "baseline_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+    "head_sha256": "bc65e99ce1d9b8af265538187b397c704bf9d5feb7a31d9977a55500a771be57",
+    "database_sha256": "aab36bbd78ac749e845458193480552cf873295492b7327268f47834b40f6295",
+    "history_sha256": "75fa05438e29e5bad591538901cdf3aa3750eb568e832ef161c7d13bee93765c",
+    "unfinished_attempt_ids": [
+      "final-publication",
+      "checkpoint-export",
+      "combined-validation-retry"
+    ],
+    "independent_human_review": false,
+    "independent_custody": false,
+    "funded_authority": false
+  },
+  "events": [
+    {
+      "seq": 0,
+      "sha256": "35199a16bb01bb0bb4bea9c55d9bf29cdd2d0e723e12d4f7b46b51582ea9f248",
+      "request_id": "CHARTER",
+      "body": {
+        "charter": {
+          "acceptance_criteria": [
+            "Strict evidence and mandate scope reaches canonical PAPER OMS, risk, reconciliation and attribution without external financial effects",
+            "Native monitor cycles preserve committed evaluations and recover local report delivery",
+            "Actual recorded source, review, test and publication identities; no inferred remote success",
+            "A new anchored checkpoint export passes native and independent exact-byte verification",
+            "Retain broader software backlog and actual owner/source/host/prospective gates without false completion claims"
+          ],
+          "actor": "coordinator",
+          "baseline_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+          "branch": "fix/end-to-end-audit-2026-12-09",
+          "initiative_id": "TradingGYM-roadmap-completion",
+          "protocol": {
+            "financial_authority": false,
+            "publication": "Exact source tree equality, fast-forward expected-head lease, provider readback",
+            "research": "Preserve original negative RL and external-engine results; no protected-cohort reuse",
+            "scope": "C01-C08 executable closure plus C09 exact missing export documented; original 161 recommendations remain individual acceptance decisions",
+            "validation": "Locked dependencies; original CI coverage floors93/86/50 unchanged; current combined source tests and independent semantic review"
+          },
+          "purpose": "Complete executable paper integration, continuous local monitoring, independent repair and publication/recovery qualification; preserve external and scientific gates.",
+          "run_id": "completion-2026-12-09"
+        },
+        "kind": "CHARTER",
+        "previous_sha256": null,
+        "recorded_at": "2026-12-09T18:03:30.287833+00:00",
+        "sequence": 0
+      },
+      "raw_utf8_bytes": 1571,
+      "content_reviewed": true,
+      "description": "Software completion charter, baseline, acceptance and validation scope; no financial authority.",
+      "sensitivity_findings": []
+    },
+    {
+      "seq": 1,
+      "sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+      "request_id": "continuation-started",
+      "body": {
+        "kind": "CHECKPOINT",
+        "previous_sha256": "35199a16bb01bb0bb4bea9c55d9bf29cdd2d0e723e12d4f7b46b51582ea9f248",
+        "recorded_at": "2026-12-09T18:03:30.292267+00:00",
+        "request": {
+          "actor": "coordinator",
+          "artifacts": [
+            {
+              "path": "prerequisite-ci-receipt.json",
+              "sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7"
+            },
+            {
+              "path": "monitor-independent-review.md",
+              "sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41"
+            },
+            {
+              "path": "financial-independent-review.md",
+              "sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632"
+            },
+            {
+              "path": "export-verifier-independent-review.md",
+              "sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787"
+            },
+            {
+              "path": "historical-export-verification.json",
+              "sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4"
+            },
+            {
+              "path": "remaining-requirements.md",
+              "sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630"
+            }
+          ],
+          "blockers": [
+            "Actual owner/task/data rights, installed host, independent custody and prospective evidence remain absent",
+            "Protected prospective checkpoint does not grant activation or financial authority"
+          ],
+          "commands": [
+            {
+              "attempt_id": "combined-validation",
+              "command": "Validate the integrated code with locked Python dependencies, lint, complexity and hosted default/native/Windows jobs",
+              "exit_code": null,
+              "outcome": "STARTED",
+              "result": "Registered before the combined-source validation and publication gate."
+            },
+            {
+              "attempt_id": "final-publication",
+              "command": "Publish exact Git source and evidence; inspect remote tree and latest PR heads",
+              "exit_code": null,
+              "outcome": "STARTED",
+              "result": "Registered before the combined-source validation and publication gate."
+            },
+            {
+              "attempt_id": "checkpoint-export",
+              "command": "Export the completed continuation to a fresh directory; verify native history and independent external anchor",
+              "exit_code": null,
+              "outcome": "STARTED",
+              "result": "Registered before the combined-source validation and publication gate."
+            }
+          ],
+          "dimensions": {
+            "authority": "BLOCKED",
+            "ci": "IN_PROGRESS",
+            "host": "BLOCKED",
+            "implementation": "IN_PROGRESS",
+            "review": "IN_PROGRESS",
+            "tests": "IN_PROGRESS"
+          },
+          "expected_previous_sha256": "35199a16bb01bb0bb4bea9c55d9bf29cdd2d0e723e12d4f7b46b51582ea9f248",
+          "head_sha": "4caf6472e85b7d8970faa7c508f75aa07adcfaad",
+          "last_completed": "Published verified UTC capital-lease repair; observed green prerequisite CI atce898/455ad; reproduced crosswalk and independently verified available historical export.",
+          "next_action": "Integrate reviewed paper workflow and monitor watch, run combined validation, then publish recovery and exact readback receipts.",
+          "open_questions": [
+            "Original final continuation export with external anchor f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3 remains unavailable",
+            "Broader product, data, portfolio and research capabilities still require individually satisfied scope and evidence"
+          ],
+          "request_id": "continuation-started",
+          "status": "IN_PROGRESS"
+        },
+        "request_sha256": "8715ba835fcc40c6d151198ad8999d2723506e1484f885370483da1f8020c5ff",
+        "sequence": 1
+      },
+      "raw_utf8_bytes": 3005,
+      "content_reviewed": true,
+      "description": "Initial checkpoint with six references and three unfinished commands; historical blocker text retained unchanged.",
+      "sensitivity_findings": []
+    },
+    {
+      "seq": 2,
+      "sha256": "03f20c3589b2ad051cca200edffc9fc69ed1b3844722cf2f2543815a567c7e7e",
+      "request_id": "selected-autonomous-workflow-and-published-core",
+      "body": {
+        "kind": "CHECKPOINT",
+        "previous_sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+        "recorded_at": "2026-12-09T18:21:31.786167+00:00",
+        "request": {
+          "actor": "coordinator",
+          "artifacts": [
+            {
+              "path": "user-workflow-selection.json",
+              "sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35"
+            },
+            {
+              "path": "paper-workflow-review.md",
+              "sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44"
+            },
+            {
+              "path": "paper-workflow-spec-review.md",
+              "sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117"
+            },
+            {
+              "path": "thesis-monitor-watch-review.md",
+              "sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498"
+            },
+            {
+              "path": "roadmap-completion-amendment.md",
+              "sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6"
+            },
+            {
+              "path": "source-publication-receipt.json",
+              "sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86"
+            },
+            {
+              "path": "validation/full-default-initial.json",
+              "sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b"
+            },
+            {
+              "path": "validation/full-default-initial.log.gz",
+              "sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271"
+            },
+            {
+              "path": "validation/integrated-focused.json",
+              "sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465"
+            }
+          ],
+          "blockers": [
+            "Live account authority, installed host qualification and prospective financial benefit are not established",
+            "Broad original software and product acceptance conditions remain individually tracked"
+          ],
+          "commands": [
+            {
+              "attempt_id": "combined-validation",
+              "command": "Validate the integrated code with locked Python dependencies, lint, complexity and hosted default/native/Windows jobs",
+              "exit_code": 1,
+              "outcome": "FAILED",
+              "result": "Initial local full run: 4041 passed, 89 failed, 11 errors, 29 skips, 35 subtests. Collector DiskLow guard rejected /tmp tmpfs; no guard relaxed. Full raw log preserved."
+            },
+            {
+              "attempt_id": "combined-validation-retry",
+              "command": "Validate the integrated code with locked Python dependencies, lint, complexity and hosted default/native/Windows jobs",
+              "exit_code": null,
+              "outcome": "STARTED",
+              "result": "Rerun with workspace TMPDIR on a filesystem exceeding the unchanged 5 GiB guard; final integrated source will include selected autonomous workflow additions."
+            },
+            {
+              "attempt_id": "autonomous-portfolio-treasury",
+              "command": "Compose existing causal portfolio replay and exact treasury ring-fencing under a frozen multi-asset research request",
+              "exit_code": null,
+              "outcome": "STARTED",
+              "result": "Owner selected autonomous trading plus multi-asset portfolio and treasury management. Reuse existing engines and maintain explicit paper scope."
+            },
+            {
+              "attempt_id": "venue-data-adaptation",
+              "command": "Adapt explicitly pinned local data using retained Wallex and Nobitex study evidence with honest scenario provenance",
+              "exit_code": null,
+              "outcome": "STARTED",
+              "result": "Prior raw Windows-host DBs are not mounted here; retained study CSVs/JSON can support labeled sensitivity and a local import path."
+            }
+          ],
+          "dimensions": {
+            "authority": "BLOCKED",
+            "ci": "IN_PROGRESS",
+            "host": "BLOCKED",
+            "implementation": "IN_PROGRESS",
+            "review": "IN_PROGRESS",
+            "tests": "IN_PROGRESS"
+          },
+          "expected_previous_sha256": "6241f726359c0a16879141258c52d72bcdf149134a97d5f3e135991a5676b4bf",
+          "head_sha": "541969319eac713e70bb5b96e05af362a1f24340",
+          "last_completed": "Published seven exact-tree reviewed increments; independent paper matrix passes 11 finite items, semantic findings repaired, 91 integrated focused tests pass with workspace temporary storage. User selected autonomous trading, multi-asset portfolio and treasury management.",
+          "next_action": "Complete local venue data adaptation and existing-engine autonomous treasury/portfolio composition; validate and publish final combined source and recovery receipts.",
+          "open_questions": [
+            "Original continuation export with anchor f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3 remains unavailable",
+            "Actual account fee tiers, dated liabilities and native local source datasets remain unobserved"
+          ],
+          "request_id": "selected-autonomous-workflow-and-published-core",
+          "status": "IN_PROGRESS"
+        },
+        "request_sha256": "fcef4efdacaafcff0317596c81e7b84f430747aa1c14da675834eeaf24f531a6",
+        "sequence": 2
+      },
+      "raw_utf8_bytes": 4170,
+      "content_reviewed": true,
+      "description": "Workflow selection and earlier publication checkpoint, initial DiskLow test failure, retry/autonomy/adaptation starts and nine references.",
+      "sensitivity_findings": []
+    },
+    {
+      "seq": 3,
+      "sha256": "bc65e99ce1d9b8af265538187b397c704bf9d5feb7a31d9977a55500a771be57",
+      "request_id": "reviewed-autonomous-source-published",
+      "body": {
+        "kind": "CHECKPOINT",
+        "previous_sha256": "03f20c3589b2ad051cca200edffc9fc69ed1b3844722cf2f2543815a567c7e7e",
+        "recorded_at": "2026-12-09T18:45:07.941302+00:00",
+        "request": {
+          "actor": "coordinator",
+          "artifacts": [
+            {
+              "path": "autonomous-paper-review.md",
+              "sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162"
+            },
+            {
+              "path": "autonomous-paper-review-receipt.json",
+              "sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514"
+            },
+            {
+              "path": "autonomous-paper-independent-tests.json",
+              "sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363"
+            },
+            {
+              "path": "autonomous-paper-independent-pytest.log",
+              "sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915"
+            },
+            {
+              "path": "autonomous-paper-spec-review.md",
+              "sha256": "c1091101d6153785488095ba2f078da81f612558df3d0587462d663f257d9d52"
+            },
+            {
+              "path": "completion-final-overlay.md",
+              "sha256": "a61bdbad3db7ed046bdea75f5c75229c3e4f297350f62af8320e3a0b5246e5c7"
+            },
+            {
+              "path": "local-data-adaptation-review.md",
+              "sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6"
+            },
+            {
+              "path": "local-data-adaptation-review-receipt.json",
+              "sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73"
+            },
+            {
+              "path": "source-publication-through-autonomy.json",
+              "sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a"
+            }
+          ],
+          "blockers": [
+            "Broader original software acceptance remains individually open; finite source review is not full roadmap completion",
+            "Financial authority and installed-host qualification are not established"
+          ],
+          "commands": [
+            {
+              "attempt_id": "autonomous-portfolio-treasury",
+              "command": "Compose existing causal portfolio replay and exact treasury ring-fencing under a frozen multi-asset research request",
+              "exit_code": 0,
+              "outcome": "PASSED",
+              "result": "Finite historical PAPER implementation complete. Independent semantic29 tests and SPEC31 including2 independent witnesses pass at identical source. Independent account capacity and native Decimal accounting limits retained."
+            },
+            {
+              "attempt_id": "venue-data-adaptation",
+              "command": "Adapt explicitly pinned local data using retained Wallex and Nobitex study evidence with honest scenario provenance",
+              "exit_code": 0,
+              "outcome": "PASSED",
+              "result": "Pinned CSV/native snapshot adapter and causal scenario bridge implemented.36 adapter tests independently pass, source clocks/units and scenario assumptions explicit; no private original dataset was available."
+            }
+          ],
+          "dimensions": {
+            "authority": "BLOCKED",
+            "ci": "IN_PROGRESS",
+            "host": "BLOCKED",
+            "implementation": "PASSED",
+            "review": "PASSED",
+            "tests": "IN_PROGRESS"
+          },
+          "expected_previous_sha256": "03f20c3589b2ad051cca200edffc9fc69ed1b3844722cf2f2543815a567c7e7e",
+          "head_sha": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+          "last_completed": "Published exact integrated source tree; independent coordinator semantic and finite SPEC reviews pass, both demonstrated source-integrity defects fixed, local-data adapter independently reviewed. Initial stale PR read resolved by independent Git ref and subsequent PR readback.",
+          "next_action": "Observe full locked local coverage and exact published-source CI, complete command receipts, preserve final recovery export and contents review, then publish closure evidence and verify final PR checks.",
+          "open_questions": [
+            "Original continuation export at f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3 remains unavailable",
+            "Actual data bytes, fee entitlement, liabilities, capital/risk budget, independent prospective outcomes and installed host remain unobserved"
+          ],
+          "request_id": "reviewed-autonomous-source-published",
+          "status": "CHECKPOINTED"
+        },
+        "request_sha256": "82d7d5d627128a58487023ebbab7a915244a8d9ce3e07c4d5db716347eb92cae",
+        "sequence": 3
+      },
+      "raw_utf8_bytes": 3644,
+      "content_reviewed": true,
+      "description": "Reviewed autonomous source checkpoint, two completed software attempts, nine references, tests/CI still IN_PROGRESS and three overall commands unfinished.",
+      "sensitivity_findings": []
+    }
+  ],
+  "artifacts": [
+    {
+      "index": 1,
+      "sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a",
+      "bytes": 8978,
+      "format": "JSON",
+      "decoded_bytes": 8978,
+      "decoded_sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/01-0754b1395f14.json",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "source-publication-through-autonomy.json",
+          "sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a"
+        }
+      ],
+      "lines": 178,
+      "logical_path": "source-publication-through-autonomy.json",
+      "origin_class": "LOCALLY_AUTHORED_PUBLIC_GIT_PUBLICATION_RECEIPT",
+      "content_description": "Twenty-four local/remote commit mappings, commit messages, parents and tree IDs. Every recorded local/remote tree and remote parent matches local Git objects; fresh public read confirms the final published commit/tree.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 1,
+        "path": "source-publication-through-autonomy.json",
+        "sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/source-publication-through-autonomy.json",
+            "representation": "PLAIN",
+            "file_sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a",
+            "decoded_sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/source-publication-through-autonomy.json",
+            "representation": "PLAIN",
+            "file_sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a",
+            "decoded_sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 2,
+      "sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+      "bytes": 6391,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 6391,
+      "decoded_sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/02-0bd88dde4564.txt",
+      "references": [
+        {
+          "event_sequence": 1,
+          "path": "financial-independent-review.md",
+          "sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632"
+        }
+      ],
+      "lines": 34,
+      "logical_path": "financial-independent-review.md",
+      "origin_class": "AGENT_AUTHORED_PUBLIC_SOURCE_REVIEW",
+      "content_description": "Financial integration and elapsed-UTC lease review, with explicitly synthetic PAPER seasonal-clock witnesses and source/test identities; no real account ledger.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 2,
+        "path": "financial-independent-review.md",
+        "sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/financial-independent-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+            "decoded_sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/financial-integration-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+            "decoded_sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": true,
+        "prior_review_path": "/workspace/scratch/ccc213fb78bf/checkpoint-publication-independent-review.json"
+      }
+    },
+    {
+      "index": 3,
+      "sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514",
+      "bytes": 5258,
+      "format": "JSON",
+      "decoded_bytes": 5258,
+      "decoded_sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/03-18640f95d99c.json",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "autonomous-paper-review-receipt.json",
+          "sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514"
+        }
+      ],
+      "lines": 101,
+      "logical_path": "autonomous-paper-review-receipt.json",
+      "origin_class": "INDEPENDENT_REVIEW_RECEIPT",
+      "content_description": "Current reviewer source hashes, findings, test command/results and scope limitations; exact copy of the reviewer-authored scratch receipt.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 3,
+        "path": "autonomous-paper-review-receipt.json",
+        "sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/autonomous-paper-review-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514",
+            "decoded_sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-review-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514",
+            "decoded_sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 4,
+      "sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73",
+      "bytes": 3203,
+      "format": "JSON",
+      "decoded_bytes": 3203,
+      "decoded_sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/04-1b9d44f07b73.json",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "local-data-adaptation-review-receipt.json",
+          "sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73"
+        }
+      ],
+      "lines": 58,
+      "logical_path": "local-data-adaptation-review-receipt.json",
+      "origin_class": "INDEPENDENT_REVIEW_RECEIPT",
+      "content_description": "Adapter source hashes and independent 36-test result; retained study and synthetic demonstration identities, explicit false eligibility flags.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 4,
+        "path": "local-data-adaptation-review-receipt.json",
+        "sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/local-data-adaptation-review-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73",
+            "decoded_sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/local-data-adaptation-review-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73",
+            "decoded_sha256": "1b9d44f07b7320c98eba0f5124b04af87aafca27277f9d422baa8f271830be73",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 5,
+      "sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44",
+      "bytes": 12335,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 12335,
+      "decoded_sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/05-2672c13603ea.txt",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "paper-workflow-review.md",
+          "sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44"
+        }
+      ],
+      "lines": 78,
+      "logical_path": "paper-workflow-review.md",
+      "origin_class": "AGENT_AUTHORED_PUBLIC_SOURCE_REVIEW",
+      "content_description": "Isolated canonical paper-workflow review with synthetic fault/migration witnesses and exact source/test identities.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 5,
+        "path": "paper-workflow-review.md",
+        "sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/paper-workflow-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44",
+            "decoded_sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/paper-workflow-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44",
+            "decoded_sha256": "2672c13603ea686afb6ac329ef2b55a5a4aea7748e4654c329d52581386ddc44",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 6,
+      "sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b",
+      "bytes": 1165,
+      "format": "JSON",
+      "decoded_bytes": 1165,
+      "decoded_sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/06-2b3b79a8b57e.json",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "validation/full-default-initial.json",
+          "sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b"
+        }
+      ],
+      "lines": 37,
+      "logical_path": "validation/full-default-initial.json",
+      "origin_class": "LOCALLY_GENERATED_TEST_RECEIPT",
+      "content_description": "Initial full-test command, source/tree and failed counts, DiskLow environmental diagnosis, raw/compressed log identities. No environment variable or credential dump.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 6,
+        "path": "validation/full-default-initial.json",
+        "sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/validation/full-default-initial.json",
+            "representation": "PLAIN",
+            "file_sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b",
+            "decoded_sha256": "2b3b79a8b57e8be04b75b0374d64cc710a295a8bc7a02846dfd8160be35aca4b",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 7,
+      "sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+      "bytes": 4160,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 4160,
+      "decoded_sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/07-3a75c68d9839.txt",
+      "references": [
+        {
+          "event_sequence": 1,
+          "path": "monitor-independent-review.md",
+          "sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41"
+        }
+      ],
+      "lines": 46,
+      "logical_path": "monitor-independent-review.md",
+      "origin_class": "AGENT_AUTHORED_PUBLIC_SOURCE_REVIEW",
+      "content_description": "Bounded native thesis-monitor review and three synthetic independent witnesses; public source and scratch paths.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 7,
+        "path": "monitor-independent-review.md",
+        "sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/monitor-independent-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+            "decoded_sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/monitor-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+            "decoded_sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": true,
+        "prior_review_path": "/workspace/scratch/ccc213fb78bf/checkpoint-publication-independent-review.json"
+      }
+    },
+    {
+      "index": 8,
+      "sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35",
+      "bytes": 1522,
+      "format": "JSON",
+      "decoded_bytes": 1522,
+      "decoded_sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/08-44b0dc92ef4c.json",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "user-workflow-selection.json",
+          "sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35"
+        }
+      ],
+      "lines": 28,
+      "logical_path": "user-workflow-selection.json",
+      "origin_class": "USER_PROVIDED_PROJECT_CONTEXT_WITH_VERIFIED_PUBLIC_COPY",
+      "content_description": "Exact task-selection and data-adaptation instructions, Asia/Tehran timezone and prior repository data path. Real account owner, account fee tier, actual liabilities and funded budget are null. Fresh public file read at 2208751 matches all 1522 bytes.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": true,
+      "source_comparisons": {
+        "index": 8,
+        "path": "user-workflow-selection.json",
+        "sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/user-workflow-selection.json",
+            "representation": "PLAIN",
+            "file_sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35",
+            "decoded_sha256": "44b0dc92ef4cef9bc8be072002506c761855285efad4dad5b45b36ffae2dba35",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 9,
+      "sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6",
+      "bytes": 27967,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 27967,
+      "decoded_sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/09-535f644e52af.txt",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "roadmap-completion-amendment.md",
+          "sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6"
+        }
+      ],
+      "lines": 120,
+      "logical_path": "roadmap-completion-amendment.md",
+      "origin_class": "AGENT_AUTHORED_HISTORICAL_SCOPE_AMENDMENT",
+      "content_description": "Historical paper/watch acceptance and remaining roadmap narrative derived from the supplied progress review and public pinned crosswalk. Includes task selection, not raw user market data. Exact original bytes are retained in original-text gzip; current report has subsequent amendments.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": true,
+      "source_comparisons": {
+        "index": 9,
+        "path": "roadmap-completion-amendment.md",
+        "sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/roadmap-completion-amendment.md",
+            "representation": "PLAIN",
+            "file_sha256": "af7345a3ab2d4671a45468236bd09e8eeb9bf090cae19ec2bcfca35564674891",
+            "decoded_sha256": "af7345a3ab2d4671a45468236bd09e8eeb9bf090cae19ec2bcfca35564674891",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/roadmap-completion-amendment.md",
+            "representation": "PLAIN",
+            "file_sha256": "19208d7ea3e63417ac7a4615193582dddc682bf8d304714c6e682bd891325cb8",
+            "decoded_sha256": "19208d7ea3e63417ac7a4615193582dddc682bf8d304714c6e682bd891325cb8",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/original-text/roadmap-completion-amendment.md.gz",
+            "representation": "GZIP_DECOMPRESSION",
+            "file_sha256": "b6bb3a8778af5fa9da77b632aaf9a94947add6a20719462c65040e78b4f97862",
+            "decoded_sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 10,
+      "sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+      "bytes": 100,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 100,
+      "decoded_sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/10-64ea5ebc23aa.txt",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "autonomous-paper-independent-pytest.log",
+          "sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915"
+        }
+      ],
+      "lines": 2,
+      "logical_path": "autonomous-paper-independent-pytest.log",
+      "origin_class": "LOCALLY_GENERATED_TEST_STDOUT",
+      "content_description": "Two-line independent pytest progress/result: 29 passed in 12.21 seconds; exact reviewer stdout.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 10,
+        "path": "autonomous-paper-independent-pytest.log",
+        "sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/autonomous-paper-independent-pytest.log",
+            "representation": "PLAIN",
+            "file_sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+            "decoded_sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-independent-pytest.log",
+            "representation": "PLAIN",
+            "file_sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+            "decoded_sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 11,
+      "sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271",
+      "bytes": 30486,
+      "format": "GZIP/UTF8_TEXT",
+      "decoded_bytes": 318866,
+      "decoded_sha256": "95518d022d17c696100d590404de2ff372d5b9b78894f63cf3798027abb26d6d",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/11-662cc402c6bd.txt",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "validation/full-default-initial.log.gz",
+          "sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271"
+        }
+      ],
+      "lines": 5738,
+      "logical_path": "validation/full-default-initial.log.gz",
+      "origin_class": "LOCALLY_GENERATED_TEST_STDOUT_GZIP",
+      "content_description": "Complete initial failed pytest log. Independent review read all 1756 exact unique lines and losslessly reconstructed 5738 lines, all 100 trace sections, source-correlated all 28 test files. Literal secret/test tokens, acct-1, balances, fee labels and market bodies are fixtures; no production credential, private account data or raw user dataset was found.",
+      "content_assessment_complete": true,
+      "content_review_method": "Read every distinct exact line in first-occurrence order, preserving indentation and literal content, with original line numbers and occurrence counts. Exact duplicate lines alone were collapsed. The retained map reconstructs all original bytes in original order. This was full distinct-content inspection, not a credential-keyword scan or sample of traces.",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 11,
+        "path": "validation/full-default-initial.log.gz",
+        "sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/validation/full-default-initial.log.gz",
+            "representation": "GZIP_DECOMPRESSION",
+            "file_sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271",
+            "decoded_sha256": "95518d022d17c696100d590404de2ff372d5b9b78894f63cf3798027abb26d6d",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      },
+      "content_review_receipt": "/workspace/scratch/ccc213fb78bf/completion-preflight-log-content-review.json",
+      "content_review_receipt_sha256": "7969004f2b1c033f9ea8875f5825dab55d26ff9345e14c27bd6f94f0d533d9d1"
+    },
+    {
+      "index": 12,
+      "sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117",
+      "bytes": 7178,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 7178,
+      "decoded_sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/12-6cb8821f7c1a.txt",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "paper-workflow-spec-review.md",
+          "sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117"
+        }
+      ],
+      "lines": 59,
+      "logical_path": "paper-workflow-spec-review.md",
+      "origin_class": "AGENT_AUTHORED_SPECIFICATION_REVIEW",
+      "content_description": "Paper-workflow finite eleven-item specification assessment and six independent synthetic witnesses, with scoped test totals and limitations.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 12,
+        "path": "paper-workflow-spec-review.md",
+        "sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/paper-workflow-spec-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117",
+            "decoded_sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/paper-workflow-spec-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117",
+            "decoded_sha256": "6cb8821f7c1a1295060d678fd134a0b5e86a6337cf149f530db159807c5e7117",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 13,
+      "sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630",
+      "bytes": 40073,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 40073,
+      "decoded_sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/13-6d35e4986e9f.txt",
+      "references": [
+        {
+          "event_sequence": 1,
+          "path": "remaining-requirements.md",
+          "sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630"
+        }
+      ],
+      "lines": 259,
+      "logical_path": "remaining-requirements.md",
+      "origin_class": "AGENT_AUTHORED_PUBLIC_CROSSWALK_REVIEW",
+      "content_description": "Backlog/gap analysis. All 161 per-record remaining clauses previously matched pinned public crosswalk identifiers, states and text; exact embedded bytes match that earlier full contents assessment. Readable current copy differs only by trailing whitespace.",
+      "content_assessment_complete": true,
+      "content_review_method": "EXACT_CAPTURED_CONTENT_READ_AND_CLASSIFIED; unchanged earlier backlog content additionally tied to prior complete assessment",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 13,
+        "path": "remaining-requirements.md",
+        "sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/remaining-requirements.md",
+            "representation": "PLAIN",
+            "file_sha256": "8fb57d1b0248858b14a369ffa41df7cfd92f428142509e97194b5f49a218db7a",
+            "decoded_sha256": "8fb57d1b0248858b14a369ffa41df7cfd92f428142509e97194b5f49a218db7a",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": true
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/original-text/remaining-requirements.md.gz",
+            "representation": "GZIP_DECOMPRESSION",
+            "file_sha256": "28a6e0e20efe923a41e8a4a5e1e988176ae706d69f141c8d1ff68991d2cf6bcc",
+            "decoded_sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": true,
+        "prior_review_path": "/workspace/scratch/ccc213fb78bf/checkpoint-publication-independent-review.json"
+      }
+    },
+    {
+      "index": 14,
+      "sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4",
+      "bytes": 818,
+      "format": "JSON",
+      "decoded_bytes": 818,
+      "decoded_sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/14-7183bd4b9153.json",
+      "references": [
+        {
+          "event_sequence": 1,
+          "path": "historical-export-verification.json",
+          "sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4"
+        }
+      ],
+      "lines": 19,
+      "logical_path": "historical-export-verification.json",
+      "origin_class": "LOCALLY_GENERATED_INTEGRITY_RECEIPT",
+      "content_description": "Earlier recovery-02 verification counts, external anchor and hashes, two unfinished IDs, false authority/custody; does not embed that earlier database.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 14,
+        "path": "historical-export-verification.json",
+        "sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/historical-export-verification.json",
+            "representation": "PLAIN",
+            "file_sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4",
+            "decoded_sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": true,
+        "prior_review_path": "/workspace/scratch/ccc213fb78bf/checkpoint-publication-independent-review.json"
+      }
+    },
+    {
+      "index": 15,
+      "sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6",
+      "bytes": 11936,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 11936,
+      "decoded_sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/15-72b95d0894f9.txt",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "local-data-adaptation-review.md",
+          "sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6"
+        }
+      ],
+      "lines": 67,
+      "logical_path": "local-data-adaptation-review.md",
+      "origin_class": "AGENT_AUTHORED_SOURCE_AND_RETAINED_STUDY_REVIEW",
+      "content_description": "Adapter correctness witnesses, public retained Wallex/Nobitex CSV summary values with sparse-sample caveats, synthetic example counts and source identities. No user-provided original dataset.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 15,
+        "path": "local-data-adaptation-review.md",
+        "sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/local-data-adaptation-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6",
+            "decoded_sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/local-data-adaptation-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6",
+            "decoded_sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 16,
+      "sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+      "bytes": 1987,
+      "format": "JSON",
+      "decoded_bytes": 1987,
+      "decoded_sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/16-9be7c5674a21.json",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "autonomous-paper-independent-tests.json",
+          "sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363"
+        }
+      ],
+      "lines": 35,
+      "logical_path": "autonomous-paper-independent-tests.json",
+      "origin_class": "LOCALLY_GENERATED_TEST_RECEIPT",
+      "content_description": "Independent 29-test command, source pins, code/test hashes, temporary directory and log digest; exact reviewer-generated receipt.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 16,
+        "path": "autonomous-paper-independent-tests.json",
+        "sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/autonomous-paper-independent-tests.json",
+            "representation": "PLAIN",
+            "file_sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+            "decoded_sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-independent-tests.json",
+            "representation": "PLAIN",
+            "file_sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+            "decoded_sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 17,
+      "sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+      "bytes": 13508,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 13508,
+      "decoded_sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/17-9cd72b6ae23e.txt",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "autonomous-paper-review.md",
+          "sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162"
+        }
+      ],
+      "lines": 87,
+      "logical_path": "autonomous-paper-review.md",
+      "origin_class": "AGENT_AUTHORED_PUBLIC_SOURCE_REVIEW",
+      "content_description": "Current scoped coordinator review with two actual software witnesses, fixes, tests and explicit historical PAPER/treasury/capacity limitations; exact reviewer-authored content.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 17,
+        "path": "autonomous-paper-review.md",
+        "sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/autonomous-paper-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+            "decoded_sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+            "decoded_sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 18,
+      "sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+      "bytes": 5543,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 5543,
+      "decoded_sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/18-a0965f7514b3.txt",
+      "references": [
+        {
+          "event_sequence": 1,
+          "path": "export-verifier-independent-review.md",
+          "sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787"
+        }
+      ],
+      "lines": 38,
+      "logical_path": "export-verifier-independent-review.md",
+      "origin_class": "AGENT_AUTHORED_INTEGRITY_REVIEW",
+      "content_description": "Export-verifier duplicate-artifact and path-substitution witnesses in temporary data, exact earlier export identity, self-reported/authority limits.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 18,
+        "path": "export-verifier-independent-review.md",
+        "sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/export-verifier-independent-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+            "decoded_sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/export-verifier-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+            "decoded_sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": true,
+        "prior_review_path": "/workspace/scratch/ccc213fb78bf/checkpoint-publication-independent-review.json"
+      }
+    },
+    {
+      "index": 19,
+      "sha256": "a61bdbad3db7ed046bdea75f5c75229c3e4f297350f62af8320e3a0b5246e5c7",
+      "bytes": 15374,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 15374,
+      "decoded_sha256": "a61bdbad3db7ed046bdea75f5c75229c3e4f297350f62af8320e3a0b5246e5c7",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/19-a61bdbad3db7.txt",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "completion-final-overlay.md",
+          "sha256": "a61bdbad3db7ed046bdea75f5c75229c3e4f297350f62af8320e3a0b5246e5c7"
+        }
+      ],
+      "lines": 73,
+      "logical_path": "completion-final-overlay.md",
+      "origin_class": "AGENT_AUTHORED_HISTORICAL_COMPLETION_OVERLAY",
+      "content_description": "Known pre-CLI source/acceptance overlay containing repository facts, task intent, synthetic example numbers and remaining gates. Author confirms current file later added actual CLI result/evidence pointer; original embedded version was read in full.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": true,
+      "source_comparisons": {
+        "index": 19,
+        "path": "completion-final-overlay.md",
+        "sha256": "a61bdbad3db7ed046bdea75f5c75229c3e4f297350f62af8320e3a0b5246e5c7",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/completion-final-overlay.md",
+            "representation": "PLAIN",
+            "file_sha256": "d1444bc77b0525bc61413951f79fb49e82feedf0aa84d06e26f543460bf4a872",
+            "decoded_sha256": "d1444bc77b0525bc61413951f79fb49e82feedf0aa84d06e26f543460bf4a872",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/completion-final-overlay.md",
+            "representation": "PLAIN",
+            "file_sha256": "6169054c3eb969bea30ba78baaa54326c2e5a62cd3cb0cdeacc501945e2a018f",
+            "decoded_sha256": "6169054c3eb969bea30ba78baaa54326c2e5a62cd3cb0cdeacc501945e2a018f",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 20,
+      "sha256": "c1091101d6153785488095ba2f078da81f612558df3d0587462d663f257d9d52",
+      "bytes": 11956,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 11956,
+      "decoded_sha256": "c1091101d6153785488095ba2f078da81f612558df3d0587462d663f257d9d52",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/20-c1091101d615.txt",
+      "references": [
+        {
+          "event_sequence": 3,
+          "path": "autonomous-paper-spec-review.md",
+          "sha256": "c1091101d6153785488095ba2f078da81f612558df3d0587462d663f257d9d52"
+        }
+      ],
+      "lines": 91,
+      "logical_path": "autonomous-paper-spec-review.md",
+      "origin_class": "AGENT_AUTHORED_HISTORICAL_SPECIFICATION_REVIEW",
+      "content_description": "Known pre-CLI coordinator finite specification review, source hashes and two synthetic fee/isolation witnesses. Author confirms subsequent current-file CLI paragraph is additive; embedded version was read in full.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 20,
+        "path": "autonomous-paper-spec-review.md",
+        "sha256": "c1091101d6153785488095ba2f078da81f612558df3d0587462d663f257d9d52",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/autonomous-paper-spec-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "ab1913f54fc9f62a080df45e1362f4fe8e7f635ad16205a6da9dc949f3c6e1e7",
+            "decoded_sha256": "ab1913f54fc9f62a080df45e1362f4fe8e7f635ad16205a6da9dc949f3c6e1e7",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-spec-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "ab1913f54fc9f62a080df45e1362f4fe8e7f635ad16205a6da9dc949f3c6e1e7",
+            "decoded_sha256": "ab1913f54fc9f62a080df45e1362f4fe8e7f635ad16205a6da9dc949f3c6e1e7",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 21,
+      "sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86",
+      "bytes": 3065,
+      "format": "JSON",
+      "decoded_bytes": 3065,
+      "decoded_sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/21-c7d19d8d46ad.json",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "source-publication-receipt.json",
+          "sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86"
+        }
+      ],
+      "lines": 65,
+      "logical_path": "source-publication-receipt.json",
+      "origin_class": "LOCALLY_AUTHORED_PUBLIC_GIT_PUBLICATION_RECEIPT",
+      "content_description": "Seven earlier local/remote source commit mappings and tree/blob identities, consistent with the first seven entries of the independently checked 24-mapping receipt.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 21,
+        "path": "source-publication-receipt.json",
+        "sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/source-publication-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86",
+            "decoded_sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/source-publication-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86",
+            "decoded_sha256": "c7d19d8d46ad631ce17211f3ceccbf52af2cdef411537a3586f76f53dc524d86",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 22,
+      "sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465",
+      "bytes": 757,
+      "format": "JSON",
+      "decoded_bytes": 757,
+      "decoded_sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/22-dd444de1562b.json",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "validation/integrated-focused.json",
+          "sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465"
+        }
+      ],
+      "lines": 9,
+      "logical_path": "validation/integrated-focused.json",
+      "origin_class": "LOCALLY_GENERATED_TEST_RECEIPT",
+      "content_description": "Earlier 91-case integrated focused command/result and source identity, explicitly distinguished from the full suite and overlapping worker counts.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 22,
+        "path": "validation/integrated-focused.json",
+        "sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/validation/integrated-focused.json",
+            "representation": "PLAIN",
+            "file_sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465",
+            "decoded_sha256": "dd444de1562b6d09c49d47a941036773992fcf257d7584368cda92a76ea34465",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 23,
+      "sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498",
+      "bytes": 5215,
+      "format": "UTF8_TEXT",
+      "decoded_bytes": 5215,
+      "decoded_sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/23-e62d849ecbf3.txt",
+      "references": [
+        {
+          "event_sequence": 2,
+          "path": "thesis-monitor-watch-review.md",
+          "sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498"
+        }
+      ],
+      "lines": 35,
+      "logical_path": "thesis-monitor-watch-review.md",
+      "origin_class": "AGENT_AUTHORED_PUBLIC_SOURCE_REVIEW",
+      "content_description": "Watch service heartbeat/delivery/ownership review, synthetic fault tests, source hashes and bounded test results; no actual external notification or account facts.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 23,
+        "path": "thesis-monitor-watch-review.md",
+        "sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/thesis-monitor-watch-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498",
+            "decoded_sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/thesis-monitor-watch-review.md",
+            "representation": "PLAIN",
+            "file_sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498",
+            "decoded_sha256": "e62d849ecbf36e51edddad46ab15505d214f7feaaa4903864e22ba882cb8f498",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": false
+      }
+    },
+    {
+      "index": 24,
+      "sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+      "bytes": 79286,
+      "format": "JSON",
+      "decoded_bytes": 79286,
+      "decoded_sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+      "decoded_file": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/24-f70240887b5e.json",
+      "references": [
+        {
+          "event_sequence": 1,
+          "path": "prerequisite-ci-receipt.json",
+          "sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7"
+        }
+      ],
+      "lines": 2228,
+      "logical_path": "prerequisite-ci-receipt.json",
+      "origin_class": "PUBLIC_GITHUB_CI_AND_REVIEW_METADATA",
+      "content_description": "Historical public PR/run/check/job/step statuses, selected test/coverage lines and public Graphify/CodeRabbit review text. All 165 distinct string values freshly inspected; no environment dump, authorization headers or private account data.",
+      "content_assessment_complete": true,
+      "content_review_method": "ACTUAL_CAPTURED_PAYLOAD_READ_OR_EXACT_REVIEWER_AUTHORED_COPY_VERIFIED",
+      "sensitivity_findings": [],
+      "user_project_context_present": false,
+      "source_comparisons": {
+        "index": 24,
+        "path": "prerequisite-ci-receipt.json",
+        "sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+        "matches": [
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/prerequisite-ci-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "efbb2b3554ec2c23bad5e129cb9058cf7cca7288ebee5d773b42577dd91868b2",
+            "decoded_sha256": "efbb2b3554ec2c23bad5e129cb9058cf7cca7288ebee5d773b42577dd91868b2",
+            "decoded_bytes_equal": false,
+            "text_equal_after_trailing_whitespace_normalization": true
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/ci-review-receipt.json",
+            "representation": "PLAIN",
+            "file_sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+            "decoded_sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          },
+          {
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/original-text/prerequisite-ci-receipt.json.gz",
+            "representation": "GZIP_DECOMPRESSION",
+            "file_sha256": "24f43eea55704f9b4e157814238635e41984386d78c92310b6b551431e25e148",
+            "decoded_sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+            "decoded_bytes_equal": true,
+            "text_equal_after_trailing_whitespace_normalization": false
+          }
+        ],
+        "exact_prior_contents_assessment": true,
+        "prior_review_path": "/workspace/scratch/ccc213fb78bf/checkpoint-publication-independent-review.json"
+      }
+    }
+  ],
+  "history_extra_fields_reviewed": {
+    "scope": "Self-reported local evidence. Preserve an external head anchor and copy/export the verified store to approved durable storage. Hashes alone cannot detect an unanchored rollback or establish independent custody."
+  },
+  "json_payload_validation": [
+    {
+      "index": 1,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 3,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 4,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 6,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 8,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 14,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 16,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 21,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 22,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    },
+    {
+      "index": 24,
+      "duplicate_keys": false,
+      "nonfinite_numbers": false
+    }
+  ],
+  "unresolved_artifact_references": 0,
+  "unreferenced_artifact_rows": 0,
+  "unidentified_binary_payloads": [],
+  "public_provenance": {
+    "fresh_readback_path": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/public-origin-readback.json",
+    "repository_visibility": "public",
+    "workflow_selection_matches_public_bytes": true,
+    "public_selection_git_blob_sha1": "165f8383f18685052e01e3c1a071c607fc8ac7f0",
+    "published_commit": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+    "published_tree": "df885b56de7d7a4d7cbb7648ad9da5f2f16750d2",
+    "all_24_local_remote_tree_and_parent_mappings_verified": true,
+    "prior_exact_six_payload_review": "/workspace/scratch/ccc213fb78bf/checkpoint-publication-independent-review.json",
+    "prior_public_sources": {
+      "repository": "AmirrezaFarnamTaheri/Trade",
+      "visibility_independently_read": "public",
+      "repository_metadata_tool": "GitHub get_repo read-only",
+      "crosswalk": {
+        "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/ce898683bb47588738cfdf31ad31dddbf11c030b/docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.json",
+        "public_tool_blob_sha1": "7175c7530ba4e4d392bc5323b47ebf88d67f9c34",
+        "local_git_blob_sha1": "7175c7530ba4e4d392bc5323b47ebf88d67f9c34",
+        "matched_remaining_clauses": 161,
+        "all_identifiers_states_and_remaining_text_match": true
+      },
+      "historical_runs": [
+        {
+          "id": 48363363449,
+          "head_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+          "status": "completed",
+          "conclusion": "success",
+          "repository_private": false
+        },
+        {
+          "id": 48363911599,
+          "head_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+          "status": "completed",
+          "conclusion": "success",
+          "repository_private": false
+        }
+      ],
+      "public_graphify_review": {
+        "url": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114#pullrequestreview-6250349782",
+        "node_id": "PRR_kwDOVd7P8s8AAAABdIzE1g",
+        "body_exactly_matches_fresh_public_read": true,
+        "embedded_author_email": null
+      },
+      "authored_review_status": "The review narratives are newly authored task artifacts about public source, not pre-existing public records. Their source commit identities and exact worker copies are preserved above. This review does not assert that every narrative has already been published."
+    }
+  },
+  "disclosed_context": {
+    "user_provided_project_instructions": true,
+    "timezone": "Asia/Tehran",
+    "prior_repository_data_path": "D:/Github/Trade/data/live/",
+    "real_account_owner": null,
+    "account_fee_tier": null,
+    "actual_liabilities": null,
+    "funded_budget": null,
+    "meaning": "Project/task context is present and separately classified; it is not raw market data, actual holdings, credentials or authenticated account facts. Public availability of an exact copy does not grant authorization for another upload."
+  },
+  "credential_scan_path": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/credential-pattern-scan.json",
+  "credential_patterns_matched": 0,
+  "procedure_outcomes": {
+    "schema_and_rows": "PASS",
+    "external_anchor_and_history": "PASS",
+    "all_event_bodies_and_history_extra_fields": "REVIEWED",
+    "all_artifact_bytes_and_hashes": "CAPTURED_AND_VERIFIED",
+    "gzip_actual_content": "COMPLETE_DISTINCT_LINE_AND_CONTEXT_REVIEW_WITH_LOSSLESS_BYTE_RECONSTRUCTION",
+    "source_comparisons": "COMPLETE; intentional historical versions and whitespace-normalized readable copies are explicit",
+    "credential_scan": "ZERO_MATCHES; supplementary only",
+    "unfinished_attempts": "PRESERVED",
+    "source_unchanged": "VERIFIED_EXPECTED_DB_AND_HISTORY_HASHES_AT_COMPLETION"
+  },
+  "publication": {
+    "performed": false,
+    "authorized_by_this_review": false,
+    "automatic_approval_overridden": false,
+    "scope": "Contents/provenance assessment only; exact final changed export requires delta and identity recheck."
+  },
+  "completed_at_utc": "2026-12-09T18:56:27.830256+00:00",
+  "unknown_or_unreviewed_payloads": [],
+  "supplemental_log_review": {
+    "schema": "tradinggym-artifact-contents-review/1",
+    "reviewer": "/root/monitor_review",
+    "review_date": "2026-12-09",
+    "scope": "Contents assessment of the exact full-default-initial.log.gz decoded text only. No publication authorization, upload, implementation change, new test run, or claim of human review.",
+    "result": "NO_PRODUCTION_CREDENTIAL_PRIVATE_ACCOUNT_DATA_OR_UNEXPECTED_PAYLOAD_FOUND_IN_REVIEWED_LOG",
+    "input": {
+      "decoded_path": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/11-662cc402c6bd.txt",
+      "decoded_sha256": "95518d022d17c696100d590404de2ff372d5b9b78894f63cf3798027abb26d6d",
+      "decoded_bytes": 318866,
+      "decoded_lines": 5738,
+      "gzip_path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/validation/full-default-initial.log.gz",
+      "gzip_sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271",
+      "gzip_bytes": 30486,
+      "gzip_decompresses_to_exact_reviewed_bytes": true,
+      "test_run_source_pin_from_adjacent_validation_receipt": "569466c17afe4981d5878fb053eb30f742ae5f22",
+      "test_run_tree_from_adjacent_validation_receipt": "2235b3e4bf4404079096ef9ae72450aa6092b095",
+      "source_correlation_checkout_head": "2208751c3979c1d74de5173944e11ccc0b938bdb"
+    },
+    "read_coverage": {
+      "method": "Read every distinct exact line in first-occurrence order, preserving indentation and literal content, with original line numbers and occurrence counts. Exact duplicate lines alone were collapsed. The retained map reconstructs all original bytes in original order. This was full distinct-content inspection, not a credential-keyword scan or sample of traces.",
+      "reviewed_unique_line_ranges_inclusive": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          900
+        ],
+        [
+          901,
+          1200
+        ],
+        [
+          1201,
+          1500
+        ],
+        [
+          1501,
+          1756
+        ]
+      ],
+      "unique_lines": 1756,
+      "unique_line_content_bytes": 137666,
+      "covered_original_lines": 5738,
+      "covered_original_bytes": 318866,
+      "lossless_reconstruction_verified": true,
+      "trace_sections_reviewed": 100,
+      "trace_sections_breakdown": {
+        "setup_errors": 11,
+        "failures": 89
+      },
+      "distinct_test_source_files": 28,
+      "captured_log_sections": 4,
+      "captured_stderr_sections": 1,
+      "additional_raw_context_reads_inclusive": [
+        [
+          1,
+          150
+        ],
+        [
+          3682,
+          3707
+        ],
+        [
+          3794,
+          3835
+        ],
+        [
+          5548,
+          5585
+        ],
+        [
+          5629,
+          5638
+        ]
+      ],
+      "also_reviewed": "Install/progress preamble, all test/source/trace data, nested TaskGroup and subprocess traces, captured loopback-server errors, warnings, complete short test summary and final counts.",
+      "coverage_map_path": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/log-review-exact-lines/coverage.json",
+      "coverage_map_sha256": "ca5ee493370873280f59f4de1c5089f0375557c06fa57fa079ef2899fa5140ef",
+      "section_and_source_inventory_path": "/workspace/scratch/ccc213fb78bf/completion-preflight-independent-inspection/log-content-review-inventory.json",
+      "section_and_source_inventory_sha256": "6d89c136a0396f7c99919489c77e332e64c83acf5f58b70903776aad6150b66f",
+      "all_28_implicated_test_files_match_run_source_pin": true
+    },
+    "content_findings": [
+      {
+        "kind": "credentials",
+        "finding": "No production API key, bearer/session token, password, private key, authenticated account response, or credential-bearing URL found. The literal strings secret and test are test-server configuration arguments, not observed production secrets. Unauthorized is a scripted websocket error response.",
+        "log_lines": [
+          1563,
+          2233,
+          5566
+        ],
+        "source_correlations": [
+          "gym-core/tests/test_collector_load.py:240",
+          "gym-core/tests/test_collector_websocket.py:189-208",
+          "gym-core/tests/test_workspace_capabilities.py:87-114"
+        ]
+      },
+      {
+        "kind": "account_and_financial_values",
+        "finding": "PAPER scope acct-1, lease-m1, paper-tier, epoch-1, repeated-a origin identifiers, opening quantities of 100000 USDT quanta (exponent 2) and 10000 BTC quanta (exponent 4), capital request 50000, and explicit fee rates are locally constructed test inputs. They are not printed owner balances, account statements, real order identifiers, or authenticated fee receipts.",
+        "log_ranges": [
+          [
+            619,
+            690
+          ],
+          [
+            3800,
+            3831
+          ]
+        ],
+        "source_correlations": [
+          "gym-core/tests/test_account_workflows_callbacks.py:125-197",
+          "gym-core/tests/test_market_workflows.py:90-121"
+        ]
+      },
+      {
+        "kind": "market_and_venue_payloads",
+        "finding": "Displayed Wallex/Nobitex/Bybit orderbook, public-trade, candle, rule and fee payloads are explicit Python/JSON fixture builders or monkeypatched endpoint responses. Values include 99/101 toy quotes, 35000/35010 IRT-format test prices, generated C000USDT-style symbols, and the static Persian tier label سطح ۱. The log contains no dump of the user native market database or private research input series.",
+        "log_ranges": [
+          [
+            67,
+            85
+          ],
+          [
+            1026,
+            1040
+          ],
+          [
+            1130,
+            1150
+          ],
+          [
+            1457,
+            1480
+          ],
+          [
+            1565,
+            1579
+          ],
+          [
+            2403,
+            2429
+          ],
+          [
+            2483,
+            2508
+          ],
+          [
+            3800,
+            3831
+          ],
+          [
+            4316,
+            4342
+          ]
+        ],
+        "source_correlations": [
+          "gym-core/tests/test_l2_replay_inputs.py",
+          "gym-core/tests/test_bybit_replay.py",
+          "gym-core/tests/test_collector_catalog.py",
+          "gym-core/tests/test_collector_load.py",
+          "gym-core/tests/test_historical_metadata.py",
+          "gym-core/tests/test_market_workflows.py",
+          "gym-core/tests/test_reference_target_turnover.py"
+        ]
+      },
+      {
+        "kind": "source_comments",
+        "finding": "One repository test docstring states that a prior below-minimum live order was refused with code 1003. It contains no account identifier, venue response body, transaction receipt or credential. This is a source-text assertion, not an independently verified account event in this review.",
+        "log_lines": [
+          1458
+        ],
+        "source_correlations": [
+          "gym-core/tests/test_collector_catalog.py:178"
+        ]
+      },
+      {
+        "kind": "execution_and_code_payloads",
+        "finding": "The abrupt-exit Python -c command is the repository crash-recovery fixture: it creates a temporary MarketDB/SegmentWriter, writes the literal durable before abrupt exit, and exits. Restore/encryption/path-traversal test names and source excerpts are ordinary repository tests. No unexplained executable, encoded blob, instruction payload, or embedded user document found.",
+        "log_ranges": [
+          [
+            3687,
+            3793
+          ],
+          [
+            4192,
+            4305
+          ],
+          [
+            4758,
+            5100
+          ]
+        ],
+        "source_correlations": [
+          "gym-core/tests/test_market_v8.py:201-213",
+          "gym-core/tests/test_recovery_and_isolation.py",
+          "gym-core/tests/test_research_backup.py"
+        ]
+      },
+      {
+        "kind": "local_execution_metadata",
+        "finding": "The artifact exposes temporary /tmp/pytest-of-agent paths, /workspace/scratch/ccc213fb78bf/Trade paths, generic /home/agent Python/uv paths, Python 3.11.18 and dependency source locations, object memory addresses, localhost 127.0.0.1, test dates, and free-disk values. These are execution diagnostics; no personal identity or private account data was identified in them.",
+        "log_ranges": [
+          [
+            64,
+            111
+          ],
+          [
+            717,
+            809
+          ],
+          [
+            2380,
+            2397
+          ],
+          [
+            3703,
+            3793
+          ],
+          [
+            5629,
+            5636
+          ]
+        ]
+      },
+      {
+        "kind": "test_outcome",
+        "finding": "The actual terminal summary is 89 failed, 4041 passed, 29 skipped, 3 warnings, 11 errors, 35 subtests passed in 306.04 seconds. DiskLow traces, TaskGroup/subprocess wrappers and secondary local-websocket-close errors are retained. The artifact is an initial failed run, not passing validation.",
+        "log_lines": [
+          5738
+        ]
+      }
+    ],
+    "supplemental_byte_checks": {
+      "utf8_decode": "strict success",
+      "unexpected_control_bytes": [],
+      "non_ascii_characters": [
+        "ح",
+        "س",
+        "ط",
+        "۱"
+      ],
+      "non_ascii_basis": "Only the literal Persian test fee-tier label."
+    },
+    "scope_limits": [
+      "The conclusion applies to these exact decoded bytes and their matching gzip digest; changed files require a new assessment.",
+      "This is an AI agent contents review, not independent human approval or independent custody certification.",
+      "No statement is made about publication rights/authorization, the other 23 artifacts, user approval, live-account readiness, or the correctness of all tested implementations.",
+      "No root repository files were edited and no artifact was uploaded by this review."
+    ],
+    "publication_authorized_by_this_review": false,
+    "human_review_claimed": false
+  },
+  "gzip_container": {
+    "gzip_sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271",
+    "header_flags": 0,
+    "header_original_filename_present": false,
+    "decoded_sha256": "95518d022d17c696100d590404de2ff372d5b9b78894f63cf3798027abb26d6d",
+    "eof_reached": true,
+    "trailing_bytes": 0,
+    "unconsumed_bytes": 0,
+    "decoded_bytes": 318866
+  }
+}

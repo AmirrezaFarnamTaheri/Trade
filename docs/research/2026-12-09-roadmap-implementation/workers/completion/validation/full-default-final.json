@@ -1,0 +1,81 @@
+{
+  "schema": "tradinggym-local-validation-receipt/1",
+  "source_before": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+  "source_after": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+  "source_tree": "df885b56de7d7a4d7cbb7648ad9da5f2f16750d2",
+  "worktree_clean_before_and_after": true,
+  "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp uv run --locked --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q",
+  "working_directory": "/workspace/scratch/ccc213fb78bf/Trade/gym-core",
+  "profile": "DEFAULT_PYTHON_WITH_RESEARCH_AND_VERIFICATION",
+  "pytest": {
+    "exit_code": 0,
+    "passed": 4210,
+    "skipped": 29,
+    "warnings": 3,
+    "subtests_passed": 35,
+    "seconds": 311.51
+  },
+  "coverage": {
+    "domain": {
+      "floor": 93,
+      "percent": 93.92,
+      "exit_code": 0
+    },
+    "core": {
+      "floor": 86,
+      "percent": 88.92,
+      "exit_code": 0
+    },
+    "forward": {
+      "floor": 50,
+      "percent": 72.91,
+      "exit_code": 0
+    },
+    "floors_unchanged": true
+  },
+  "additional_checks": {
+    "full_package_ruff": "PASS",
+    "complexity_ratchet": {
+      "above_20": 0,
+      "problems": 0
+    },
+    "uv_lock_check": "PASS"
+  },
+  "logs": [
+    {
+      "path": "/workspace/scratch/ccc213fb78bf/completion-final-default.log",
+      "sha256": "7622c3e476461b3f8ba81450c88c876afd269dd5a6e071552c49952d98d1b887",
+      "bytes": 5562
+    },
+    {
+      "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-domain.log",
+      "sha256": "ff43339c162ef8e60b7f9da9625c87e109463c1eeaa0b91fa50904fa5261f608",
+      "bytes": 13826
+    },
+    {
+      "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-core.log",
+      "sha256": "69a9cd8a9e12b122cdf59392131bf6c83e7360c2f745921e76f48a16f1cc541a",
+      "bytes": 3
+    },
+    {
+      "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-forward.log",
+      "sha256": "c6ebc76be5dc1f8b433f8d6fd9bd85cd9325086038442db8614bb799fec6fd85",
+      "bytes": 3
+    },
+    {
+      "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-core-precision.log",
+      "sha256": "f79ef2733d1cce7e9fc9e4b9db9df806535451da62c4d43ab903d0c76608ca2b",
+      "bytes": 6
+    },
+    {
+      "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-forward-precision.log",
+      "sha256": "e06a7ae26faf54b7c1404b173a6608eb3367101f7e580d5bb749d8ddd706fbc2",
+      "bytes": 6
+    }
+  ],
+  "not_established": [
+    "RUST_KERNEL_FULL_PROFILE_BY_THIS_RECEIPT",
+    "HOSTED_EXACT_HEAD_CI_BY_THIS_RECEIPT",
+    "INSTALLED_HOST_OR_PROSPECTIVE_FINANCIAL_QUALIFICATION"
+  ]
+}

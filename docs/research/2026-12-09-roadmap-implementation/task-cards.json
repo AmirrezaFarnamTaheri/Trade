@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "WORKFLOW_SELECTED_QUALIFICATION_INPUTS_PENDING",
+  "status": "SELECTED_RESEARCH_PAPER_IMPLEMENTATION_COMPLETE_PROSPECTIVE_INPUTS_PENDING",
   "selection": "AUTONOMOUS_MULTI_ASSET_PORTFOLIO_TREASURY",
   "cards": [
     {
@@ -100,5 +100,6 @@
     "Separate observed costs and assumptions",
     "Owner decision with stop/pivot/continue rationale"
   ],
-  "selection_evidence": "workers/completion/user-workflow-selection.json"
+  "selection_evidence": "workers/completion/user-workflow-selection.json",
+  "implementation_evidence": "workers/completion/final-qualification.md"
 }

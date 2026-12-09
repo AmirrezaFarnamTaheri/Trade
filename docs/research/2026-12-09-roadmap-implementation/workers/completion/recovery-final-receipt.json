@@ -1,0 +1,11 @@
+{
+  "destination": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/completion/recovery-final",
+  "head_sha256": "f9bfd122032622d1b8db770fbd0ac1203532673ab75e39e6793e595df3eb3413",
+  "head_sequence": 5,
+  "artifact_snapshots": 42,
+  "database_sha256": "10759d718c643c46adadb035dfdfb319e7e038074706f4e239cedf183ecbb5f2",
+  "funded_authority": false,
+  "independent_custody": false,
+  "durable_upload_verified": false,
+  "history_sha256": "b5ef2fb262cf4fca304144d33eb69d150c696532b25efbea479f86912ddfd708"
+}

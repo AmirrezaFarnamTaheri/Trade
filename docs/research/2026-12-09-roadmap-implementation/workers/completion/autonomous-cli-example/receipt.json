@@ -1,0 +1,121 @@
+{
+  "accounting": "NATIVE_PORTFOLIO_BOOKED_NOTIONAL_V1",
+  "adaptation_manifest_path": "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json",
+  "adaptation_manifest_sha256": "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8",
+  "bundle_and_frozen_snapshot_byte_pins_verified": true,
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl",
+        "workbench",
+        "adapt-local-data",
+        "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/adaptation-request.json",
+        "--output-root",
+        "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles"
+      ],
+      "command": "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl workbench adapt-local-data docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/adaptation-request.json --output-root /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles",
+      "cwd": "/workspace/scratch/ccc213fb78bf/Trade",
+      "duration_seconds": 0.179637,
+      "exit_code": 0,
+      "name": "adaptation-result",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c58ea72e78ca0a8b985644702cc1f16ae9f4862b18bb5dc98eeba116c3ae09e4"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl",
+        "workbench",
+        "autonomous-paper",
+        "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench",
+        "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json",
+        "--adapted-manifest",
+        "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json",
+        "--adapted-manifest-sha256",
+        "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8",
+        "--store",
+        "demo"
+      ],
+      "command": "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl workbench autonomous-paper /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json --adapted-manifest /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json --adapted-manifest-sha256 2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8 --store demo",
+      "cwd": "/workspace/scratch/ccc213fb78bf/Trade",
+      "duration_seconds": 1.017065,
+      "exit_code": 0,
+      "name": "autonomous-result",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ce9977a4dfafcc31d07388a0d4c8ca7066e26f2a360c035b23b1e5c1df81fa32"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl",
+        "workbench",
+        "autonomous-paper",
+        "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench",
+        "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json",
+        "--adapted-manifest",
+        "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json",
+        "--adapted-manifest-sha256",
+        "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8",
+        "--store",
+        "demo"
+      ],
+      "command": "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl workbench autonomous-paper /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json --adapted-manifest /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json --adapted-manifest-sha256 2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8 --store demo",
+      "cwd": "/workspace/scratch/ccc213fb78bf/Trade",
+      "duration_seconds": 0.239695,
+      "exit_code": 0,
+      "name": "autonomous-exact-retry-result",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ce9977a4dfafcc31d07388a0d4c8ca7066e26f2a360c035b23b1e5c1df81fa32"
+    }
+  ],
+  "conservation": {
+    "combined_balances": {
+      "BTC": "0.004607342658",
+      "ETH": "0.138459728052",
+      "USDT": "239.86581375601495"
+    },
+    "identity": "opening cash - modeled liabilities + trading quote postings = combined closing quote cash",
+    "liability_payments_executed": false,
+    "minimum_trading_quote_cash": "139.86581375601495",
+    "modeled_liability_payments": "200",
+    "opening_cash": "1000",
+    "quote_asset": "USDT",
+    "status": "EXACT",
+    "trading_opening_cash": "700",
+    "trading_quote_postings": "-560.13418624398505",
+    "treasury_closing_cash": "100"
+  },
+  "cross_account_capacity": "INDEPENDENT_REPLAY_SCENARIOS_NOT_SHARED_MARKET_CAPACITY",
+  "exact_retry_bytes_equal": true,
+  "exact_retry_json_equal": true,
+  "execution_rounding": "NATIVE_DECIMAL_BOOKED_NOTIONAL_NOT_FINANCIAL_QUANTA",
+  "fills": {
+    "BTCUSDT": 4,
+    "ETHUSDT": 3
+  },
+  "funded_authority": false,
+  "generated_intents": 7,
+  "input_scope": "COMMITTED_INVENTED_MINUTE_OHLCV_AND_PINNED_RETAINED_STUDY",
+  "journal_record_types": [
+    "REGISTRATION",
+    "RESULT"
+  ],
+  "native_run_id": "abe2e12b30deef9a",
+  "prospective_efficacy": "NOT_ESTABLISHED",
+  "record_id": "674b4fab9e6e72bc43c89a07f91847e99335eba0556b6a0f3d8196ef9dbe0def",
+  "registered_request_sha256": "5c423302f839a47907b8f9a7daabcee55bf6040d6c03e30f10a82426df3dae29",
+  "registration_id": "eed9844a460e0dd40d292213ee589ed4e4e276b3a259bb725d394318de628d4a",
+  "report_sha256": "d055ef87f9cfadb040f13a6925f932879714677a9b41b1e700226f64cae0e8b2",
+  "schema": "independent-autonomous-cli-example/1",
+  "source_commit": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+  "source_fixture_bytes_and_mtimes_unchanged": true,
+  "source_head_after": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+  "source_snapshot_sha256": "cc2707dae22605b29265153ec2d1af745bee330b66fc7692122fe07f7d6b3a5b",
+  "status": "PASS_SCOPED",
+  "targets": 30,
+  "treasury": {
+    "buffer_quanta": 100000000,
+    "investable_quanta": 700000000,
+    "liability_reserve_quanta": 200000000,
+    "opening_cash_quanta": 1000000000
+  },
+  "verification_note": "Initial audit harness used an incorrect registry basename; corrected read-only audit to experiments.sqlite3 and verified retained outputs without rerunning the CLI."
+}

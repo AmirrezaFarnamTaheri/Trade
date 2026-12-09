@@ -1,0 +1,2594 @@
+{
+  "schema": "tradinggym-autonomous-paper-research/1",
+  "record_id": "674b4fab9e6e72bc43c89a07f91847e99335eba0556b6a0f3d8196ef9dbe0def",
+  "registration_id": "eed9844a460e0dd40d292213ee589ed4e4e276b3a259bb725d394318de628d4a",
+  "request_id": "autonomous-minute-demo-v1",
+  "request_sha256": "5c423302f839a47907b8f9a7daabcee55bf6040d6c03e30f10a82426df3dae29",
+  "report_sha256": "d055ef87f9cfadb040f13a6925f932879714677a9b41b1e700226f64cae0e8b2",
+  "report": {
+    "status": "REPLAYED",
+    "accounts": [
+      {
+        "scope": {
+          "environment": "paper",
+          "venue_id": "wallex",
+          "account_id": "paper-1"
+        },
+        "treasury": {
+          "scope": {
+            "environment": "paper",
+            "venue_id": "wallex",
+            "account_id": "paper-1"
+          },
+          "quote_asset": "USDT",
+          "quote_exponent": 6,
+          "opening_cash_quanta": 1000000000,
+          "buffer_quanta": 100000000,
+          "liability_reserve_quanta": 200000000,
+          "ring_fenced_quanta": 300000000,
+          "investable_quanta": 700000000,
+          "investable_cash": "700.000000",
+          "reason": null,
+          "ladder": {
+            "as_of": "2026-11-30 00:00:00+00:00",
+            "evidence_kind": "CALLER_SUPPLIED_UNVERIFIED",
+            "baseline": {
+              "name": "CURRENT_CASH_NO_TRANSFER",
+              "feasible_on_declared_deadlines": true,
+              "liabilities": [
+                {
+                  "liability_id": "due-1",
+                  "node_id": "wallex:paper-1:USDT",
+                  "due_at": "2026-11-30 00:15:00+00:00",
+                  "amount_quanta": 200000000,
+                  "paid_on_time_quanta": 200000000,
+                  "paid_late_quanta": 0,
+                  "missed_at_due_quanta": 0,
+                  "remaining_quanta": 0
+                }
+              ],
+              "transfers": [],
+              "balances": [
+                {
+                  "node_id": "wallex:paper-1:USDT",
+                  "owner_id": "declared-owner",
+                  "environment": "paper",
+                  "venue_id": "wallex",
+                  "account_id": "paper-1",
+                  "asset": "USDT",
+                  "atomic_exponent": 6,
+                  "evidence_ref": "5c423302f839a47907b8f9a7daabcee55bf6040d6c03e30f10a82426df3dae29",
+                  "observed_at": "2026-11-30 00:00:00+00:00",
+                  "available_quanta": 800000000,
+                  "receivable_quanta": 0,
+                  "reserved_quanta": 0,
+                  "remaining_scheduled_debt_quanta": 0,
+                  "unscheduled_gross_debt_quanta": 0
+                }
+              ]
+            },
+            "earliest_settlement": {
+              "name": "EARLIEST_SETTLEMENT",
+              "feasible_on_declared_deadlines": true,
+              "liabilities": [
+                {
+                  "liability_id": "due-1",
+                  "node_id": "wallex:paper-1:USDT",
+                  "due_at": "2026-11-30 00:15:00+00:00",
+                  "amount_quanta": 200000000,
+                  "paid_on_time_quanta": 200000000,
+                  "paid_late_quanta": 0,
+                  "missed_at_due_quanta": 0,
+                  "remaining_quanta": 0
+                }
+              ],
+              "transfers": [],
+              "balances": [
+                {
+                  "node_id": "wallex:paper-1:USDT",
+                  "owner_id": "declared-owner",
+                  "environment": "paper",
+                  "venue_id": "wallex",
+                  "account_id": "paper-1",
+                  "asset": "USDT",
+                  "atomic_exponent": 6,
+                  "evidence_ref": "5c423302f839a47907b8f9a7daabcee55bf6040d6c03e30f10a82426df3dae29",
+                  "observed_at": "2026-11-30 00:00:00+00:00",
+                  "available_quanta": 800000000,
+                  "receivable_quanta": 0,
+                  "reserved_quanta": 0,
+                  "remaining_scheduled_debt_quanta": 0,
+                  "unscheduled_gross_debt_quanta": 0
+                }
+              ]
+            },
+            "latest_settlement": {
+              "name": "LATEST_SETTLEMENT",
+              "feasible_on_declared_deadlines": true,
+              "liabilities": [
+                {
+                  "liability_id": "due-1",
+                  "node_id": "wallex:paper-1:USDT",
+                  "due_at": "2026-11-30 00:15:00+00:00",
+                  "amount_quanta": 200000000,
+                  "paid_on_time_quanta": 200000000,
+                  "paid_late_quanta": 0,
+                  "missed_at_due_quanta": 0,
+                  "remaining_quanta": 0
+                }
+              ],
+              "transfers": [],
+              "balances": [
+                {
+                  "node_id": "wallex:paper-1:USDT",
+                  "owner_id": "declared-owner",
+                  "environment": "paper",
+                  "venue_id": "wallex",
+                  "account_id": "paper-1",
+                  "asset": "USDT",
+                  "atomic_exponent": 6,
+                  "evidence_ref": "5c423302f839a47907b8f9a7daabcee55bf6040d6c03e30f10a82426df3dae29",
+                  "observed_at": "2026-11-30 00:00:00+00:00",
+                  "available_quanta": 800000000,
+                  "receivable_quanta": 0,
+                  "reserved_quanta": 0,
+                  "remaining_scheduled_debt_quanta": 0,
+                  "unscheduled_gross_debt_quanta": 0
+                }
+              ]
+            },
+            "warnings": [
+              "READ_ONLY_SCENARIO_NOT_ACCOUNT_AUTHORITY",
+              "SETTLEMENT_WINDOWS_AND_RIGHTS_ARE_CALLER_SUPPLIED"
+            ],
+            "funded_authority": false
+          },
+          "reservation_scope": "RESEARCH_OPENING_CASH_PARTITION",
+          "financial_reservation_created": false
+        },
+        "source_preflight": {
+          "markets": [
+            {
+              "symbol": "BTCUSDT",
+              "observations": 30,
+              "terms_cover_window": true,
+              "qualified_closed_bar_candidates": 30,
+              "fresh_prior_quotes_at_bar_close": 30,
+              "decision_quote_freshness_seconds": 120
+            },
+            {
+              "symbol": "ETHUSDT",
+              "observations": 30,
+              "terms_cover_window": true,
+              "qualified_closed_bar_candidates": 30,
+              "fresh_prior_quotes_at_bar_close": 30,
+              "decision_quote_freshness_seconds": 120
+            }
+          ],
+          "reason": null
+        },
+        "status": "REPLAYED",
+        "reason": null,
+        "run_id": "abe2e12b30deef9a",
+        "outputs_digest": "b525a631cbdbd7d3",
+        "run_artifact": "runs/portfolios/abe2e12b30deef9a.json",
+        "native_engine": "paper-session/16",
+        "native_inputs": {
+          "engine": "paper-session/16",
+          "kind": "portfolio",
+          "portfolio_version": 5,
+          "symbols": [
+            "BTCUSDT",
+            "ETHUSDT"
+          ],
+          "from": "2026-11-30T00:00:00.000000Z",
+          "to": "2026-11-30T00:31:00.000000Z",
+          "resolution": "1min",
+          "strategy": "ema-trend",
+          "params": {
+            "fast": 2,
+            "slow": 3
+          },
+          "strategy_version": 1,
+          "config_hash": "1531a3bd13fc79d0399fcd56c06626ff89eb0d917e0549aa625a7adc940a1654",
+          "cash": "700.000000",
+          "cost": {
+            "fee_rate": "0.0013",
+            "latency_ms": 0,
+            "max_wait_s": 60.0,
+            "fee_assumption": "fee-in-received-asset",
+            "max_participation": "1"
+          },
+          "rules_mode": "point-in-time",
+          "store": "demo",
+          "instruments": {
+            "BTCUSDT": {
+              "venue": "wallex",
+              "symbol": "BTCUSDT",
+              "base": "BTC",
+              "quote": "USDT",
+              "kind": "SPOT"
+            },
+            "ETHUSDT": {
+              "venue": "wallex",
+              "symbol": "ETHUSDT",
+              "base": "ETH",
+              "quote": "USDT",
+              "kind": "SPOT"
+            }
+          },
+          "snapshots": "57975f7f98e261b3050da820bcd16498ed7abc9e18b8e04bebd3c1d65acb17ef",
+          "rules": "a4c5070415251cceb0506f3118f87c9d26ffb2e5cbcc638605315a4a5daa4444",
+          "metadata": "560d509c035846411e39497e935272ff663b893761f3a1e9452022123d734b85",
+          "valuation": "38b5fb452810fb3637e3ebf2042e3a9a60f9ab69031022f7296022443db1c83b",
+          "data": "4755ece1b6c2a48dc337d58c42512977ed1796e0736b2a41d0c7c441855fcc8e",
+          "policy": {
+            "method": "equal",
+            "lookback": 20,
+            "rebalance_seconds": 60,
+            "max_weight": "0.4",
+            "cash_buffer": "0.2",
+            "correlation_limit": null,
+            "correlation_cap": "1",
+            "max_drawdown": null,
+            "daily_loss_limit": null,
+            "rebalance": true,
+            "rebalance_threshold": "0.01"
+          },
+          "trade_accounting": "booked-notional/1"
+        },
+        "portfolio": {
+          "quote": "USDT",
+          "start_cash": "700.000000",
+          "curve": [
+            [
+              "2026-11-30T00:02:00.000000Z",
+              "700.000000"
+            ],
+            [
+              "2026-11-30T00:03:00.000000Z",
+              "700.000000"
+            ],
+            [
+              "2026-11-30T00:04:00.000000Z",
+              "700.000000"
+            ],
+            [
+              "2026-11-30T00:05:00.000000Z",
+              "699.168749059801090221"
+            ],
+            [
+              "2026-11-30T00:06:00.000000Z",
+              "698.150858154260002992"
+            ],
+            [
+              "2026-11-30T00:07:00.000000Z",
+              "698.536801856367226008"
+            ],
+            [
+              "2026-11-30T00:08:00.000000Z",
+              "700.111082413992452652"
+            ],
+            [
+              "2026-11-30T00:09:00.000000Z",
+              "701.768612794637356506"
+            ],
+            [
+              "2026-11-30T00:10:00.000000Z",
+              "701.216102667755721888"
+            ],
+            [
+              "2026-11-30T00:11:00.000000Z",
+              "702.873633048400625742"
+            ],
+            [
+              "2026-11-30T00:12:00.000000Z",
+              "704.531163429045529596"
+            ],
+            [
+              "2026-11-30T00:13:00.000000Z",
+              "706.188693809690433450"
+            ],
+            [
+              "2026-11-30T00:14:00.000000Z",
+              "705.636183682808798832"
+            ],
+            [
+              "2026-11-30T00:15:00.000000Z",
+              "707.293714063453702686"
+            ],
+            [
+              "2026-11-30T00:16:00.000000Z",
+              "708.951244444098606540"
+            ],
+            [
+              "2026-11-30T00:17:00.000000Z",
+              "710.608774824743510394"
+            ],
+            [
+              "2026-11-30T00:18:00.000000Z",
+              "710.056264697861875776"
+            ],
+            [
+              "2026-11-30T00:19:00.000000Z",
+              "711.713795078506779630"
+            ],
+            [
+              "2026-11-30T00:20:00.000000Z",
+              "713.371325459151683484"
+            ],
+            [
+              "2026-11-30T00:21:00.000000Z",
+              "715.028855839796587338"
+            ],
+            [
+              "2026-11-30T00:22:00.000000Z",
+              "714.476345712914952720"
+            ],
+            [
+              "2026-11-30T00:23:00.000000Z",
+              "716.133876093559856574"
+            ],
+            [
+              "2026-11-30T00:24:00.000000Z",
+              "717.791406474204760428"
+            ],
+            [
+              "2026-11-30T00:25:00.000000Z",
+              "719.448936854849664282"
+            ],
+            [
+              "2026-11-30T00:26:00.000000Z",
+              "718.896426727968029664"
+            ],
+            [
+              "2026-11-30T00:27:00.000000Z",
+              "720.553957108612933518"
+            ],
+            [
+              "2026-11-30T00:28:00.000000Z",
+              "722.211487489257837372"
+            ],
+            [
+              "2026-11-30T00:29:00.000000Z",
+              "723.869017869902741226"
+            ],
+            [
+              "2026-11-30T00:30:00.000000Z",
+              "723.316507743021106608"
+            ],
+            [
+              "2026-11-30T00:31:00.000000Z",
+              "724.974038123666010462"
+            ]
+          ],
+          "orders": [],
+          "markets": {
+            "BTCUSDT": {
+              "fills": 4,
+              "orders": [
+                {
+                  "ref": "BTCUSDT#1",
+                  "side": "BUY",
+                  "decision_time": "2026-11-30T00:04:00.000000Z",
+                  "status": "FILLED",
+                  "resized": "DisplayedCapacity",
+                  "requested_qty": "0.00461925",
+                  "fill_time": "2026-11-30T00:04:00.000000Z",
+                  "qty": "0.00147075",
+                  "price": "60615.871755",
+                  "fee": "0.000001911975",
+                  "fee_ccy": "BTC",
+                  "costs": {
+                    "spread": "0.11158838366625",
+                    "fees": "0.115896031398766125",
+                    "latency_drift": "0.26506677913875"
+                  }
+                },
+                {
+                  "ref": "BTCUSDT#2",
+                  "side": "BUY",
+                  "decision_time": "2026-11-30T00:05:00.000000Z",
+                  "status": "FILLED",
+                  "resized": "DisplayedCapacity",
+                  "requested_qty": "0.00315172",
+                  "fill_time": "2026-11-30T00:05:00.000000Z",
+                  "qty": "0.00147221",
+                  "price": "60555.796560",
+                  "fee": "0.000001913873",
+                  "fee_ccy": "BTC",
+                  "costs": {
+                    "spread": "0.11158845359760",
+                    "fees": "0.115896104029676880",
+                    "latency_drift": "-0.08844330283095"
+                  }
+                },
+                {
+                  "ref": "BTCUSDT#3",
+                  "side": "BUY",
+                  "decision_time": "2026-11-30T00:06:00.000000Z",
+                  "status": "FILLED",
+                  "resized": "DisplayedCapacity",
+                  "requested_qty": "0.00167312",
+                  "fill_time": "2026-11-30T00:06:00.000000Z",
+                  "qty": "0.00146784",
+                  "price": "60736.022145",
+                  "fee": "0.000001908192",
+                  "fee_ccy": "BTC",
+                  "costs": {
+                    "spread": "0.11158834531680",
+                    "fees": "0.115895991568911840",
+                    "latency_drift": "0.26454232268640"
+                  }
+                },
+                {
+                  "ref": "BTCUSDT#4",
+                  "side": "BUY",
+                  "decision_time": "2026-11-30T00:07:00.000000Z",
+                  "status": "FILLED",
+                  "fill_time": "2026-11-30T00:07:00.000000Z",
+                  "qty": "0.00020254",
+                  "price": "60916.247730",
+                  "fee": "2.63302E-7",
+                  "fee_ccy": "BTC",
+                  "costs": {
+                    "spread": "0.01544321523420",
+                    "fees": "0.016039369859804460",
+                    "latency_drift": "0.03650288998590"
+                  }
+                }
+              ],
+              "observations": 30,
+              "qualified": 30,
+              "running_at": "2026-11-30T00:04:00.000000Z",
+              "session_state": "ENDED",
+              "closed_trades": 0,
+              "realized_pnl": "0",
+              "holding": "0.004607342658",
+              "last_bid": "63460.368495",
+              "mark_time": "2026-11-30T00:30:00.000000Z",
+              "mark_age_seconds": 60.0,
+              "mark_status": "CURRENT"
+            },
+            "ETHUSDT": {
+              "fills": 3,
+              "orders": [
+                {
+                  "ref": "ETHUSDT#1",
+                  "side": "BUY",
+                  "decision_time": "2026-11-30T00:04:00.000000Z",
+                  "status": "FILLED",
+                  "resized": "DisplayedCapacity",
+                  "requested_qty": "0.13849944",
+                  "fill_time": "2026-11-30T00:04:00.000000Z",
+                  "qty": "0.04946408",
+                  "price": "2021.668724",
+                  "fee": "0.000064303304",
+                  "fee_ccy": "ETH",
+                  "costs": {
+                    "spread": "0.18147005743392",
+                    "fees": "0.129999978546664096",
+                    "latency_drift": "0.29732403418464"
+                  }
+                },
+                {
+                  "ref": "ETHUSDT#2",
+                  "side": "BUY",
+                  "decision_time": "2026-11-30T00:05:00.000000Z",
+                  "status": "FILLED",
+                  "resized": "DisplayedCapacity",
+                  "requested_qty": "0.08920274",
+                  "fill_time": "2026-11-30T00:05:00.000000Z",
+                  "qty": "0.04951315",
+                  "price": "2019.665088",
+                  "fee": "0.000064367095",
+                  "fee_ccy": "ETH",
+                  "costs": {
+                    "spread": "0.18147005190720",
+                    "fees": "0.129999974587479360",
+                    "latency_drift": "-0.09920632981340"
+                  }
+                },
+                {
+                  "ref": "ETHUSDT#3",
+                  "side": "BUY",
+                  "decision_time": "2026-11-30T00:06:00.000000Z",
+                  "status": "FILLED",
+                  "fill_time": "2026-11-30T00:06:00.000000Z",
+                  "qty": "0.03966273",
+                  "price": "2025.675996",
+                  "fee": "0.000051561549",
+                  "fee_ccy": "ETH",
+                  "costs": {
+                    "spread": "0.14580003682908",
+                    "fees": "0.104446992125877804",
+                    "latency_drift": "0.23840902105884"
+                  }
+                }
+              ],
+              "observations": 30,
+              "qualified": 30,
+              "running_at": "2026-11-30T00:04:00.000000Z",
+              "session_state": "ENDED",
+              "closed_trades": 0,
+              "realized_pnl": "0",
+              "holding": "0.138459728052",
+              "last_bid": "2114.149476",
+              "mark_time": "2026-11-30T00:30:00.000000Z",
+              "mark_age_seconds": 60.0,
+              "mark_status": "CURRENT"
+            }
+          },
+          "valuation": {
+            "pair": null,
+            "basis": "USDT identity",
+            "start": {
+              "rate": "1",
+              "at": "2026-11-30T00:00:00.000000Z",
+              "age_seconds": 0,
+              "status": "IDENTITY"
+            },
+            "end": {
+              "rate": "1",
+              "at": "2026-11-30T00:31:00.000000Z",
+              "age_seconds": 0,
+              "status": "IDENTITY"
+            },
+            "curve": [
+              {
+                "at": "2026-11-30T00:02:00.000000Z",
+                "equity_usdt_eq": "700.000000",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:02:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:03:00.000000Z",
+                "equity_usdt_eq": "700.000000",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:03:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:04:00.000000Z",
+                "equity_usdt_eq": "700.000000",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:04:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:05:00.000000Z",
+                "equity_usdt_eq": "699.168749059801090221",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:05:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:06:00.000000Z",
+                "equity_usdt_eq": "698.150858154260002992",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:06:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:07:00.000000Z",
+                "equity_usdt_eq": "698.536801856367226008",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:07:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:08:00.000000Z",
+                "equity_usdt_eq": "700.111082413992452652",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:08:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:09:00.000000Z",
+                "equity_usdt_eq": "701.768612794637356506",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:09:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:10:00.000000Z",
+                "equity_usdt_eq": "701.216102667755721888",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:10:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:11:00.000000Z",
+                "equity_usdt_eq": "702.873633048400625742",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:11:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:12:00.000000Z",
+                "equity_usdt_eq": "704.531163429045529596",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:12:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:13:00.000000Z",
+                "equity_usdt_eq": "706.188693809690433450",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:13:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:14:00.000000Z",
+                "equity_usdt_eq": "705.636183682808798832",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:14:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:15:00.000000Z",
+                "equity_usdt_eq": "707.293714063453702686",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:15:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:16:00.000000Z",
+                "equity_usdt_eq": "708.951244444098606540",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:16:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:17:00.000000Z",
+                "equity_usdt_eq": "710.608774824743510394",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:17:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:18:00.000000Z",
+                "equity_usdt_eq": "710.056264697861875776",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:18:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:19:00.000000Z",
+                "equity_usdt_eq": "711.713795078506779630",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:19:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:20:00.000000Z",
+                "equity_usdt_eq": "713.371325459151683484",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:20:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:21:00.000000Z",
+                "equity_usdt_eq": "715.028855839796587338",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:21:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:22:00.000000Z",
+                "equity_usdt_eq": "714.476345712914952720",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:22:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:23:00.000000Z",
+                "equity_usdt_eq": "716.133876093559856574",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:23:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:24:00.000000Z",
+                "equity_usdt_eq": "717.791406474204760428",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:24:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:25:00.000000Z",
+                "equity_usdt_eq": "719.448936854849664282",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:25:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:26:00.000000Z",
+                "equity_usdt_eq": "718.896426727968029664",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:26:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:27:00.000000Z",
+                "equity_usdt_eq": "720.553957108612933518",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:27:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:28:00.000000Z",
+                "equity_usdt_eq": "722.211487489257837372",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:28:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:29:00.000000Z",
+                "equity_usdt_eq": "723.869017869902741226",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:29:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:30:00.000000Z",
+                "equity_usdt_eq": "723.316507743021106608",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:30:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              },
+              {
+                "at": "2026-11-30T00:31:00.000000Z",
+                "equity_usdt_eq": "724.974038123666010462",
+                "fx": {
+                  "rate": "1",
+                  "at": "2026-11-30T00:31:00.000000Z",
+                  "age_seconds": 0,
+                  "status": "IDENTITY"
+                }
+              }
+            ]
+          },
+          "balances": {
+            "USDT": "139.86581375601495",
+            "BTC": "0.004607342658",
+            "ETH": "0.138459728052"
+          },
+          "end": {
+            "mark_time": "2026-11-30T00:31:00.000000Z",
+            "equity": "724.974038123666010462",
+            "net": "24.974038123666010462",
+            "valuation_status": "CURRENT",
+            "net_usdt_eq": "24.974038123666010462"
+          },
+          "postings": [
+            {
+              "t": "2026-11-30T00:04:00.000000Z",
+              "ccy": "USDT",
+              "amount": "-89.15079338366625",
+              "kind": "buy",
+              "ref": "BTCUSDT#1"
+            },
+            {
+              "t": "2026-11-30T00:04:00.000000Z",
+              "ccy": "BTC",
+              "amount": "0.00147075",
+              "kind": "buy",
+              "ref": "BTCUSDT#1"
+            },
+            {
+              "t": "2026-11-30T00:04:00.000000Z",
+              "ccy": "BTC",
+              "amount": "-0.000001911975",
+              "kind": "fee",
+              "ref": "BTCUSDT#1"
+            },
+            {
+              "t": "2026-11-30T00:04:00.000000Z",
+              "ccy": "USDT",
+              "amount": "-99.99998349743392",
+              "kind": "buy",
+              "ref": "ETHUSDT#1"
+            },
+            {
+              "t": "2026-11-30T00:04:00.000000Z",
+              "ccy": "ETH",
+              "amount": "0.04946408",
+              "kind": "buy",
+              "ref": "ETHUSDT#1"
+            },
+            {
+              "t": "2026-11-30T00:04:00.000000Z",
+              "ccy": "ETH",
+              "amount": "-0.000064303304",
+              "kind": "fee",
+              "ref": "ETHUSDT#1"
+            },
+            {
+              "t": "2026-11-30T00:05:00.000000Z",
+              "ccy": "USDT",
+              "amount": "-89.15084925359760",
+              "kind": "buy",
+              "ref": "BTCUSDT#2"
+            },
+            {
+              "t": "2026-11-30T00:05:00.000000Z",
+              "ccy": "BTC",
+              "amount": "0.00147221",
+              "kind": "buy",
+              "ref": "BTCUSDT#2"
+            },
+            {
+              "t": "2026-11-30T00:05:00.000000Z",
+              "ccy": "BTC",
+              "amount": "-0.000001913873",
+              "kind": "fee",
+              "ref": "BTCUSDT#2"
+            },
+            {
+              "t": "2026-11-30T00:05:00.000000Z",
+              "ccy": "USDT",
+              "amount": "-99.99998045190720",
+              "kind": "buy",
+              "ref": "ETHUSDT#2"
+            },
+            {
+              "t": "2026-11-30T00:05:00.000000Z",
+              "ccy": "ETH",
+              "amount": "0.04951315",
+              "kind": "buy",
+              "ref": "ETHUSDT#2"
+            },
+            {
+              "t": "2026-11-30T00:05:00.000000Z",
+              "ccy": "ETH",
+              "amount": "-0.000064367095",
+              "kind": "fee",
+              "ref": "ETHUSDT#2"
+            },
+            {
+              "t": "2026-11-30T00:06:00.000000Z",
+              "ccy": "USDT",
+              "amount": "-89.15076274531680",
+              "kind": "buy",
+              "ref": "BTCUSDT#3"
+            },
+            {
+              "t": "2026-11-30T00:06:00.000000Z",
+              "ccy": "BTC",
+              "amount": "0.00146784",
+              "kind": "buy",
+              "ref": "BTCUSDT#3"
+            },
+            {
+              "t": "2026-11-30T00:06:00.000000Z",
+              "ccy": "BTC",
+              "amount": "-0.000001908192",
+              "kind": "fee",
+              "ref": "BTCUSDT#3"
+            },
+            {
+              "t": "2026-11-30T00:06:00.000000Z",
+              "ccy": "USDT",
+              "amount": "-80.34384009682908",
+              "kind": "buy",
+              "ref": "ETHUSDT#3"
+            },
+            {
+              "t": "2026-11-30T00:06:00.000000Z",
+              "ccy": "ETH",
+              "amount": "0.03966273",
+              "kind": "buy",
+              "ref": "ETHUSDT#3"
+            },
+            {
+              "t": "2026-11-30T00:06:00.000000Z",
+              "ccy": "ETH",
+              "amount": "-0.000051561549",
+              "kind": "fee",
+              "ref": "ETHUSDT#3"
+            },
+            {
+              "t": "2026-11-30T00:07:00.000000Z",
+              "ccy": "USDT",
+              "amount": "-12.33797681523420",
+              "kind": "buy",
+              "ref": "BTCUSDT#4"
+            },
+            {
+              "t": "2026-11-30T00:07:00.000000Z",
+              "ccy": "BTC",
+              "amount": "0.00020254",
+              "kind": "buy",
+              "ref": "BTCUSDT#4"
+            },
+            {
+              "t": "2026-11-30T00:07:00.000000Z",
+              "ccy": "BTC",
+              "amount": "-2.63302E-7",
+              "kind": "fee",
+              "ref": "BTCUSDT#4"
+            }
+          ],
+          "policy_events": [
+            {
+              "at": "2026-11-30T00:02:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:03:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:04:00.000000Z",
+              "kind": "RESERVE",
+              "symbol": "BTCUSDT",
+              "budget_quote": "280.000000000000",
+              "cash_quote": "700.000000",
+              "reserved_quote": "280.000000000000"
+            },
+            {
+              "at": "2026-11-30T00:04:00.000000Z",
+              "kind": "RESERVE",
+              "symbol": "ETHUSDT",
+              "budget_quote": "280.000000000000",
+              "cash_quote": "700.000000",
+              "reserved_quote": "560.000000000000"
+            },
+            {
+              "at": "2026-11-30T00:04:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "560.000000000000"
+            },
+            {
+              "at": "2026-11-30T00:05:00.000000Z",
+              "kind": "RESERVE",
+              "symbol": "BTCUSDT",
+              "budget_quote": "190.85531315411345208732",
+              "cash_quote": "510.84922311889983",
+              "reserved_quote": "190.85531315411345208732"
+            },
+            {
+              "at": "2026-11-30T00:05:00.000000Z",
+              "kind": "RESERVE",
+              "symbol": "ETHUSDT",
+              "budget_quote": "180.15966296967304634661",
+              "cash_quote": "510.84922311889983",
+              "reserved_quote": "371.01497612378649843393"
+            },
+            {
+              "at": "2026-11-30T00:05:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "371.01497612378649843393"
+            },
+            {
+              "at": "2026-11-30T00:06:00.000000Z",
+              "kind": "RESERVE",
+              "symbol": "BTCUSDT",
+              "budget_quote": "101.72424898124964243630",
+              "cash_quote": "321.69839341339503",
+              "reserved_quote": "101.72424898124964243630"
+            },
+            {
+              "at": "2026-11-30T00:06:00.000000Z",
+              "kind": "RESERVE",
+              "symbol": "ETHUSDT",
+              "budget_quote": "80.34385205660199534747",
+              "cash_quote": "321.69839341339503",
+              "reserved_quote": "182.06810103785163778377"
+            },
+            {
+              "at": "2026-11-30T00:06:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "182.06810103785163778377"
+            },
+            {
+              "at": "2026-11-30T00:07:00.000000Z",
+              "kind": "RESERVE",
+              "symbol": "BTCUSDT",
+              "budget_quote": "12.49638781727126896245",
+              "cash_quote": "152.20379057124915",
+              "reserved_quote": "12.49638781727126896245"
+            },
+            {
+              "at": "2026-11-30T00:07:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.041871972116869804800000000000"
+            },
+            {
+              "at": "2026-11-30T00:07:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "12.49638781727126896245"
+            },
+            {
+              "at": "2026-11-30T00:08:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "0.085005071881647400800000000000"
+            },
+            {
+              "at": "2026-11-30T00:08:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.241407798665187931200000000000"
+            },
+            {
+              "at": "2026-11-30T00:08:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:09:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.080265106906886127600000000000"
+            },
+            {
+              "at": "2026-11-30T00:09:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.407643696005635173600000000000"
+            },
+            {
+              "at": "2026-11-30T00:09:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:10:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.025175047310708284800000000000"
+            },
+            {
+              "at": "2026-11-30T00:10:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.352231730225486092800000000000"
+            },
+            {
+              "at": "2026-11-30T00:10:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:11:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.190445226099241813200000000000"
+            },
+            {
+              "at": "2026-11-30T00:11:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.518467627565933335200000000000"
+            },
+            {
+              "at": "2026-11-30T00:11:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:12:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.355715404887775341600000000000"
+            },
+            {
+              "at": "2026-11-30T00:12:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.684703524906380577600000000000"
+            },
+            {
+              "at": "2026-11-30T00:12:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:13:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.520985583676308870000000000000"
+            },
+            {
+              "at": "2026-11-30T00:13:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.850939422246827820000000000000"
+            },
+            {
+              "at": "2026-11-30T00:13:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:14:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.465895524080131027200000000000"
+            },
+            {
+              "at": "2026-11-30T00:14:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.795527456466678739200000000000"
+            },
+            {
+              "at": "2026-11-30T00:14:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:15:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.631165702868664555600000000000"
+            },
+            {
+              "at": "2026-11-30T00:15:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.961763353807125981600000000000"
+            },
+            {
+              "at": "2026-11-30T00:15:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:16:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.796435881657198084000000000000"
+            },
+            {
+              "at": "2026-11-30T00:16:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.127999251147573224000000000000"
+            },
+            {
+              "at": "2026-11-30T00:16:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:17:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.961706060445731612400000000000"
+            },
+            {
+              "at": "2026-11-30T00:17:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.294235148488020466400000000000"
+            },
+            {
+              "at": "2026-11-30T00:17:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:18:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-0.906616000849553769600000000000"
+            },
+            {
+              "at": "2026-11-30T00:18:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.238823182707871385600000000000"
+            },
+            {
+              "at": "2026-11-30T00:18:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:19:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.071886179638087298000000000000"
+            },
+            {
+              "at": "2026-11-30T00:19:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.405059080048318628000000000000"
+            },
+            {
+              "at": "2026-11-30T00:19:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:20:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.237156358426620826400000000000"
+            },
+            {
+              "at": "2026-11-30T00:20:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.571294977388765870400000000000"
+            },
+            {
+              "at": "2026-11-30T00:20:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:21:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.402426537215154354800000000000"
+            },
+            {
+              "at": "2026-11-30T00:21:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.737530874729213112800000000000"
+            },
+            {
+              "at": "2026-11-30T00:21:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:22:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.347336477618976512000000000000"
+            },
+            {
+              "at": "2026-11-30T00:22:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.682118908949064032000000000000"
+            },
+            {
+              "at": "2026-11-30T00:22:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:23:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.512606656407510040400000000000"
+            },
+            {
+              "at": "2026-11-30T00:23:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.848354806289511274400000000000"
+            },
+            {
+              "at": "2026-11-30T00:23:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:24:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.677876835196043568800000000000"
+            },
+            {
+              "at": "2026-11-30T00:24:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.014590703629958516800000000000"
+            },
+            {
+              "at": "2026-11-30T00:24:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:25:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.843147013984577097200000000000"
+            },
+            {
+              "at": "2026-11-30T00:25:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.180826600970405759200000000000"
+            },
+            {
+              "at": "2026-11-30T00:25:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:26:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.788056954388399254400000000000"
+            },
+            {
+              "at": "2026-11-30T00:26:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.125414635190256678400000000000"
+            },
+            {
+              "at": "2026-11-30T00:26:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:27:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-1.953327133176932782800000000000"
+            },
+            {
+              "at": "2026-11-30T00:27:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.291650532530703920800000000000"
+            },
+            {
+              "at": "2026-11-30T00:27:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:28:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.118597311965466311200000000000"
+            },
+            {
+              "at": "2026-11-30T00:28:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.457886429871151163200000000000"
+            },
+            {
+              "at": "2026-11-30T00:28:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:29:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.283867490753999839600000000000"
+            },
+            {
+              "at": "2026-11-30T00:29:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.624122327211598405600000000000"
+            },
+            {
+              "at": "2026-11-30T00:29:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:30:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.228777431157821996800000000000"
+            },
+            {
+              "at": "2026-11-30T00:30:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.568710361431449324800000000000"
+            },
+            {
+              "at": "2026-11-30T00:30:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            },
+            {
+              "at": "2026-11-30T00:31:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "BTCUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.394047609946355525200000000000"
+            },
+            {
+              "at": "2026-11-30T00:31:00.000000Z",
+              "kind": "REBALANCE_SKIPPED",
+              "symbol": "ETHUSDT",
+              "reason": "WITHIN_BAND",
+              "target_gap_quote": "-2.734946258771896567200000000000"
+            },
+            {
+              "at": "2026-11-30T00:31:00.000000Z",
+              "kind": "TARGETS",
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null,
+              "reserved_quote": "0"
+            }
+          ],
+          "policy_state": {
+            "risk": null,
+            "weights": {
+              "status": "READY",
+              "weights": {
+                "BTCUSDT": "0.400000000000",
+                "ETHUSDT": "0.400000000000"
+              },
+              "risk_contribution_error": null
+            },
+            "clock": "Asia/Tehran",
+            "scope": "Targets use prior closed returns. Optional rebalancing adjusts at subsequent decisions through normal fill/rule/cost checks; it does not assume unsettled sale proceeds. Risk exits use the next decision and executable quote. Limits can overshoot across gaps, fees or closures."
+          }
+        },
+        "generated_intents": [
+          {
+            "symbol": "BTCUSDT",
+            "ref": "BTCUSDT#1",
+            "side": "BUY",
+            "decision_at": "2026-11-30T00:04:00.000000Z",
+            "snapshot": "61f2c0c8edac0481",
+            "quote_at": "2026-11-30T00:03:00.000000Z",
+            "decision_price": "60435.646170",
+            "arrival_at": "2026-11-30T00:04:00.000000Z",
+            "deadline": "2026-11-30T00:05:00.000000Z",
+            "amount_asset": "USDT",
+            "amount": "280.000000000000",
+            "remainder_policy": "cancel"
+          },
+          {
+            "symbol": "ETHUSDT",
+            "ref": "ETHUSDT#1",
+            "side": "BUY",
+            "decision_at": "2026-11-30T00:04:00.000000Z",
+            "snapshot": "f3ac705f27008a5f",
+            "quote_at": "2026-11-30T00:03:00.000000Z",
+            "decision_price": "2015.657816",
+            "arrival_at": "2026-11-30T00:04:00.000000Z",
+            "deadline": "2026-11-30T00:05:00.000000Z",
+            "amount_asset": "USDT",
+            "amount": "280.000000000000",
+            "remainder_policy": "cancel"
+          },
+          {
+            "symbol": "BTCUSDT",
+            "ref": "BTCUSDT#2",
+            "side": "BUY",
+            "decision_at": "2026-11-30T00:05:00.000000Z",
+            "snapshot": "ae4a4524d9c9dd60",
+            "quote_at": "2026-11-30T00:04:00.000000Z",
+            "decision_price": "60615.871755",
+            "arrival_at": "2026-11-30T00:05:00.000000Z",
+            "deadline": "2026-11-30T00:06:00.000000Z",
+            "amount_asset": "USDT",
+            "amount": "190.85531315411345208732",
+            "remainder_policy": "cancel"
+          },
+          {
+            "symbol": "ETHUSDT",
+            "ref": "ETHUSDT#2",
+            "side": "BUY",
+            "decision_at": "2026-11-30T00:05:00.000000Z",
+            "snapshot": "6b478d8f4659f663",
+            "quote_at": "2026-11-30T00:04:00.000000Z",
+            "decision_price": "2021.668724",
+            "arrival_at": "2026-11-30T00:05:00.000000Z",
+            "deadline": "2026-11-30T00:06:00.000000Z",
+            "amount_asset": "USDT",
+            "amount": "180.15966296967304634661",
+            "remainder_policy": "cancel"
+          },
+          {
+            "symbol": "BTCUSDT",
+            "ref": "BTCUSDT#3",
+            "side": "BUY",
+            "decision_at": "2026-11-30T00:06:00.000000Z",
+            "snapshot": "404ffc41caa05aed",
+            "quote_at": "2026-11-30T00:05:00.000000Z",
+            "decision_price": "60555.796560",
+            "arrival_at": "2026-11-30T00:06:00.000000Z",
+            "deadline": "2026-11-30T00:07:00.000000Z",
+            "amount_asset": "USDT",
+            "amount": "101.72424898124964243630",
+            "remainder_policy": "cancel"
+          },
+          {
+            "symbol": "ETHUSDT",
+            "ref": "ETHUSDT#3",
+            "side": "BUY",
+            "decision_at": "2026-11-30T00:06:00.000000Z",
+            "snapshot": "9368793322273f7e",
+            "quote_at": "2026-11-30T00:05:00.000000Z",
+            "decision_price": "2019.665088",
+            "arrival_at": "2026-11-30T00:06:00.000000Z",
+            "deadline": "2026-11-30T00:07:00.000000Z",
+            "amount_asset": "USDT",
+            "amount": "80.34385205660199534747",
+            "remainder_policy": "cancel"
+          },
+          {
+            "symbol": "BTCUSDT",
+            "ref": "BTCUSDT#4",
+            "side": "BUY",
+            "decision_at": "2026-11-30T00:07:00.000000Z",
+            "snapshot": "32850146fa4eebe7",
+            "quote_at": "2026-11-30T00:06:00.000000Z",
+            "decision_price": "60736.022145",
+            "arrival_at": "2026-11-30T00:07:00.000000Z",
+            "deadline": "2026-11-30T00:08:00.000000Z",
+            "amount_asset": "USDT",
+            "amount": "12.49638781727126896245",
+            "remainder_policy": "cancel"
+          }
+        ],
+        "targets": [
+          {
+            "at": "2026-11-30T00:02:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:03:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:04:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "560.000000000000"
+          },
+          {
+            "at": "2026-11-30T00:05:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "371.01497612378649843393"
+          },
+          {
+            "at": "2026-11-30T00:06:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "182.06810103785163778377"
+          },
+          {
+            "at": "2026-11-30T00:07:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "12.49638781727126896245"
+          },
+          {
+            "at": "2026-11-30T00:08:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:09:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:10:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:11:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:12:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:13:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:14:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:15:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:16:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:17:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:18:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:19:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:20:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:21:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:22:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:23:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:24:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:25:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:26:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:27:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:28:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:29:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:30:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          },
+          {
+            "at": "2026-11-30T00:31:00.000000Z",
+            "kind": "TARGETS",
+            "status": "READY",
+            "weights": {
+              "BTCUSDT": "0.400000000000",
+              "ETHUSDT": "0.400000000000"
+            },
+            "risk_contribution_error": null,
+            "reserved_quote": "0"
+          }
+        ],
+        "conservation": {
+          "status": "EXACT",
+          "quote_asset": "USDT",
+          "opening_cash": "1000",
+          "trading_opening_cash": "700",
+          "modeled_liability_payments": "200",
+          "treasury_closing_cash": "100",
+          "trading_quote_postings": "-560.13418624398505",
+          "minimum_trading_quote_cash": "139.86581375601495",
+          "combined_balances": {
+            "USDT": "239.86581375601495",
+            "BTC": "0.004607342658",
+            "ETH": "0.138459728052"
+          },
+          "identity": "opening cash - modeled liabilities + trading quote postings = combined closing quote cash",
+          "liability_payments_executed": false
+        }
+      }
+    ],
+    "source": {
+      "location": {
+        "kind": "ADAPTED_LOCAL_DATA",
+        "path": "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json",
+        "manifest_sha256": "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8"
+      },
+      "snapshot_sha256": "cc2707dae22605b29265153ec2d1af745bee330b66fc7692122fe07f7d6b3a5b",
+      "bytes": 315392,
+      "artifact": "autonomous-inputs/cc2707dae22605b29265153ec2d1af745bee330b66fc7692122fe07f7d6b3a5b.sqlite3",
+      "clock_basis": "EXPLICIT_MODELED_AVAILABILITY",
+      "observed_data_authenticated": false,
+      "quote_model": "SYNTHETIC_ONE_LEVEL_CAPACITY_ENVELOPE",
+      "feature_price_basis": "SYNTHETIC_QUOTE_MID_BARS",
+      "observed_execution_evidence": false,
+      "observed_event_or_quote_receipt_clock": false,
+      "adapted_bundle_retained_in_snapshot": true,
+      "adaptation_manifest": {
+        "calibration_application": "CAUSAL_FROM_KNOWN_AT",
+        "diagnostics": {
+          "bars": 60,
+          "pre_calibration_quotes_excluded": 0,
+          "quotes": 60,
+          "scenarios": 2,
+          "stale_price_quotes_excluded": 0
+        },
+        "eligibility": {
+          "funded": false,
+          "historical_l2_reconstruction": false,
+          "independent_fill_evidence": false,
+          "live_execution": false,
+          "promotion": false
+        },
+        "limitations": [
+          "Original OHLCV and retained study inputs remain unchanged; no production fetch occurs",
+          "OHLCV does not establish historical bid/ask, L2, queue state, venue permissions or successful fills",
+          "Fee, lot and capacity terms are explicit dated scenario assumptions; no account discount is inferred",
+          "Synthetic quotes are modeled one-level capacity envelopes, not historical order books",
+          "Base-volume times close is only a completed-bar notional proxy when explicitly selected",
+          "These research artifacts establish neither profitable strategy performance nor funded eligibility"
+        ],
+        "purpose": "PAPER_EXECUTION_SCENARIO",
+        "request": {
+          "calibration_application": "CAUSAL_FROM_KNOWN_AT",
+          "datasets": [
+            {
+              "availability": {
+                "lag_seconds": 0,
+                "mode": "MODELED_PERIOD_END"
+              },
+              "base": "BTC",
+              "columns": {
+                "available_at": null,
+                "close": "close",
+                "high": "high",
+                "low": "low",
+                "open": "open",
+                "received_at": null,
+                "start": "start",
+                "volume": "volume"
+              },
+              "format": "OHLCV_CSV_V1",
+              "path": "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/synthetic-minute-btcusdt.csv",
+              "period_seconds": 60,
+              "quote": "USDT",
+              "sha256": "0fd8a0d9dc3c7c7cb09567e4c85d1450115810ea55e26f316b32a2bb9977b439",
+              "source_price_unit": "USDT",
+              "source_venue": "synthetic",
+              "symbol": "BTCUSDT",
+              "time_format": "ISO8601",
+              "volume_unit": "BASE"
+            },
+            {
+              "availability": {
+                "lag_seconds": 0,
+                "mode": "MODELED_PERIOD_END"
+              },
+              "base": "ETH",
+              "columns": {
+                "available_at": null,
+                "close": "close",
+                "high": "high",
+                "low": "low",
+                "open": "open",
+                "received_at": null,
+                "start": "start",
+                "volume": "volume"
+              },
+              "format": "OHLCV_CSV_V1",
+              "path": "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/synthetic-minute-ethusdt.csv",
+              "period_seconds": 60,
+              "quote": "USDT",
+              "sha256": "7694ed540b21756f86a129cdc61747f1bae1ce5f4bf521dd9cb7b968e42886d1",
+              "source_price_unit": "USDT",
+              "source_venue": "synthetic",
+              "symbol": "ETHUSDT",
+              "time_format": "ISO8601",
+              "volume_unit": "BASE"
+            }
+          ],
+          "purpose": "PAPER_EXECUTION_SCENARIO",
+          "scenarios": [
+            {
+              "depth_multiplier": "0.5",
+              "fee": {
+                "basis": "DECLARED_SCENARIO",
+                "known_at": "2026-11-29T00:00:00Z",
+                "maker_rate": "0.0010",
+                "taker_rate": "0.0013"
+              },
+              "max_order_quote": "100",
+              "max_price_age_seconds": 60,
+              "participation_rate": "0.25",
+              "scenario_id": "wallex-BTCUSDT",
+              "specification": {
+                "basis": "DECLARED_SCENARIO",
+                "known_at": "2026-11-29T00:00:00Z",
+                "min_notional": "1",
+                "min_qty": "0.00000001",
+                "price_decimals": 6,
+                "qty_decimals": 8
+              },
+              "spread_multiplier": "1.5",
+              "symbol": "BTCUSDT",
+              "venue": "wallex",
+              "volume_cap": "COMPLETED_BAR_PROXY"
+            },
+            {
+              "depth_multiplier": "0.5",
+              "fee": {
+                "basis": "DECLARED_SCENARIO",
+                "known_at": "2026-11-29T00:00:00Z",
+                "maker_rate": "0.0010",
+                "taker_rate": "0.0013"
+              },
+              "max_order_quote": "100",
+              "max_price_age_seconds": 60,
+              "participation_rate": "0.25",
+              "scenario_id": "wallex-ETHUSDT",
+              "specification": {
+                "basis": "DECLARED_SCENARIO",
+                "known_at": "2026-11-29T00:00:00Z",
+                "min_notional": "1",
+                "min_qty": "0.00000001",
+                "price_decimals": 6,
+                "qty_decimals": 8
+              },
+              "spread_multiplier": "1.5",
+              "symbol": "ETHUSDT",
+              "venue": "wallex",
+              "volume_cap": "COMPLETED_BAR_PROXY"
+            }
+          ],
+          "schema": "tradinggym-local-data-adaptation/1",
+          "study": {
+            "format": "VENUE_EXECUTION_COST_JSON",
+            "known_at": "2026-11-28T12:00:00Z",
+            "path": "evidence/studies/execution-and-venues/venue-execution-cost.json",
+            "sha256": "c8b3b547b48aba4538bd9d6ff0ce8037859aca0d3531e04e6e878c99a8f5a438"
+          },
+          "synthetic_quotes": true
+        },
+        "request_sha256": "fd8e35f7cbddc398245b6392e98dfeeb4fab91d50f0000b9e4bcf3bf80ef547e",
+        "schema": "tradinggym-local-data-bundle/1",
+        "sources": [
+          {
+            "bytes": 2463,
+            "format": "OHLCV_CSV_V1",
+            "forming_rows_excluded": 0,
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/synthetic-minute-btcusdt.csv",
+            "price_divisor": "1",
+            "quote": "USDT",
+            "rows": 30,
+            "sha256": "0fd8a0d9dc3c7c7cb09567e4c85d1450115810ea55e26f316b32a2bb9977b439",
+            "source_price_unit": "USDT",
+            "symbol": "BTCUSDT",
+            "volume_unit": "BASE"
+          },
+          {
+            "bytes": 2373,
+            "format": "OHLCV_CSV_V1",
+            "forming_rows_excluded": 0,
+            "path": "/workspace/scratch/ccc213fb78bf/Trade/docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/synthetic-minute-ethusdt.csv",
+            "price_divisor": "1",
+            "quote": "USDT",
+            "rows": 30,
+            "sha256": "7694ed540b21756f86a129cdc61747f1bae1ce5f4bf521dd9cb7b968e42886d1",
+            "source_price_unit": "USDT",
+            "symbol": "ETHUSDT",
+            "volume_unit": "BASE"
+          }
+        ],
+        "study_source": {
+          "bytes": 2661,
+          "format": "VENUE_EXECUTION_COST_JSON",
+          "known_at": "2026-11-28T12:00:00.000000Z",
+          "path": "/workspace/scratch/ccc213fb78bf/Trade/evidence/studies/execution-and-venues/venue-execution-cost.json",
+          "raw_frame_attested": false,
+          "sha256": "c8b3b547b48aba4538bd9d6ff0ce8037859aca0d3531e04e6e878c99a8f5a438"
+        },
+        "synthetic_quotes": true
+      },
+      "calibration": [
+        {
+          "calibration_sha256": "a743562c18ec5623eb2f5edde38addb932dafac5a34afe6b84f66aa003339569",
+          "cost_model": {
+            "fee_assumption": "fee-in-received-asset",
+            "fee_rate": "0.0013",
+            "maker_fee_rate": "0.0010",
+            "max_participation": "0.25"
+          },
+          "depth_multiplier": "0.5",
+          "fee": {
+            "account_discount": "0",
+            "account_tier_verified": false,
+            "basis": "DECLARED_SCENARIO",
+            "fee_asset_convention": "RECEIVED_ASSET",
+            "known_at": "2026-11-29T00:00:00.000000Z",
+            "maker_rate": "0.0010",
+            "taker_rate": "0.0013"
+          },
+          "known_at": "2026-11-29T00:00:00.000000Z",
+          "max_order_quote": "100",
+          "max_price_age_seconds": 60,
+          "participation_rate": "0.25",
+          "scenario_id": "wallex-BTCUSDT",
+          "specification": {
+            "basis": "DECLARED_SCENARIO",
+            "known_at": "2026-11-29T00:00:00.000000Z",
+            "min_notional": "1",
+            "min_qty": "0.00000001",
+            "price_decimals": 6,
+            "qty_decimals": 8,
+            "venue_permission_verified": false
+          },
+          "spread_multiplier": "1.5",
+          "study": {
+            "ask_depth_quote": "713.21",
+            "bid_depth_quote": "713.21",
+            "event_clock_basis": "NOT_RETAINED_IN_AGGREGATE",
+            "first_observed_at": null,
+            "generated_at": "2026-11-24T13:51:53.225578Z",
+            "known_at": "2026-11-28T12:00:00.000000Z",
+            "last_observed_at": null,
+            "last_received_at": null,
+            "limitations": [
+              "Aggregate median depth is applied symmetrically as a scenario assumption",
+              "No per-snapshot or raw-frame history can be reconstructed",
+              "All-in costs, savings and assumed account discounts are excluded"
+            ],
+            "quote": "USDT",
+            "raw_frame_attested": false,
+            "sample_rows_sha256": "014aac367b428a6f9d4ae9a10faa211fe834828c79bb267135ae27eb2ec76d03",
+            "samples": 306,
+            "scheduled_slots": null,
+            "source_kind": "RETAINED_AGGREGATE_SUMMARY",
+            "spread_bps": "16.71",
+            "symbol": "BTCUSDT",
+            "venue": "wallex"
+          },
+          "symbol": "BTCUSDT",
+          "venue": "wallex",
+          "volume_cap": "COMPLETED_BAR_PROXY"
+        },
+        {
+          "calibration_sha256": "df1bd1f49253c7a32237e3731865cdb3e5d8a86e6a56689f9c3a72c26e4308fe",
+          "cost_model": {
+            "fee_assumption": "fee-in-received-asset",
+            "fee_rate": "0.0013",
+            "maker_fee_rate": "0.0010",
+            "max_participation": "0.25"
+          },
+          "depth_multiplier": "0.5",
+          "fee": {
+            "account_discount": "0",
+            "account_tier_verified": false,
+            "basis": "DECLARED_SCENARIO",
+            "fee_asset_convention": "RECEIVED_ASSET",
+            "known_at": "2026-11-29T00:00:00.000000Z",
+            "maker_rate": "0.0010",
+            "taker_rate": "0.0013"
+          },
+          "known_at": "2026-11-29T00:00:00.000000Z",
+          "max_order_quote": "100",
+          "max_price_age_seconds": 60,
+          "participation_rate": "0.25",
+          "scenario_id": "wallex-ETHUSDT",
+          "specification": {
+            "basis": "DECLARED_SCENARIO",
+            "known_at": "2026-11-29T00:00:00.000000Z",
+            "min_notional": "1",
+            "min_qty": "0.00000001",
+            "price_decimals": 6,
+            "qty_decimals": 8,
+            "venue_permission_verified": false
+          },
+          "spread_multiplier": "1.5",
+          "study": {
+            "ask_depth_quote": "1869.44",
+            "bid_depth_quote": "1869.44",
+            "event_clock_basis": "NOT_RETAINED_IN_AGGREGATE",
+            "first_observed_at": null,
+            "generated_at": "2026-11-24T13:51:53.225578Z",
+            "known_at": "2026-11-28T12:00:00.000000Z",
+            "last_observed_at": null,
+            "last_received_at": null,
+            "limitations": [
+              "Aggregate median depth is applied symmetrically as a scenario assumption",
+              "No per-snapshot or raw-frame history can be reconstructed",
+              "All-in costs, savings and assumed account discounts are excluded"
+            ],
+            "quote": "USDT",
+            "raw_frame_attested": false,
+            "sample_rows_sha256": "43ee062864040d694b582cad9a3cc4b480383aaecf50948a0f765dfbfb1b55fc",
+            "samples": 305,
+            "scheduled_slots": null,
+            "source_kind": "RETAINED_AGGREGATE_SUMMARY",
+            "spread_bps": "24.24",
+            "symbol": "ETHUSDT",
+            "venue": "wallex"
+          },
+          "symbol": "ETHUSDT",
+          "venue": "wallex",
+          "volume_cap": "COMPLETED_BAR_PROXY"
+        }
+      ],
+      "projected_quotes": 60,
+      "source_price_stale_quotes": 0,
+      "max_source_price_age_seconds": 120,
+      "execution_participation": "NATIVE_CAP_ADDITIONAL_TO_ALREADY_CAPPED_SCENARIO_DEPTH",
+      "fee_convention": "RECEIVED_ASSET",
+      "calibration_application": "CAUSAL_FROM_KNOWN_AT"
+    },
+    "hypotheses": [
+      {
+        "account_id": "paper-1",
+        "venue": "wallex",
+        "quote_asset": "USDT",
+        "hypothesis_id": "8bb8133ef1cd07ee12252641830290594ad0e74f935ffe24f6165604a64bee45",
+        "hypothesis": {
+          "symbol": "BTCUSDT",
+          "strategy": "ema-trend",
+          "params": {
+            "fast": 2,
+            "slow": 3
+          },
+          "config_hash": "1531a3bd13fc79d0399fcd56c06626ff89eb0d917e0549aa625a7adc940a1654",
+          "engine": "paper-session/16",
+          "version": 1
+        },
+        "authority": "PAPER_ONLY"
+      },
+      {
+        "account_id": "paper-1",
+        "venue": "wallex",
+        "quote_asset": "USDT",
+        "hypothesis_id": "21ddee5b3e4a06ba961c929e2d942646adc5529fb7f80d73eca05bf2be969025",
+        "hypothesis": {
+          "symbol": "ETHUSDT",
+          "strategy": "ema-trend",
+          "params": {
+            "fast": 2,
+            "slow": 3
+          },
+          "config_hash": "1531a3bd13fc79d0399fcd56c06626ff89eb0d917e0549aa625a7adc940a1654",
+          "engine": "paper-session/16",
+          "version": 1
+        },
+        "authority": "PAPER_ONLY"
+      }
+    ],
+    "strategy": {
+      "id": "ema-trend",
+      "params": {
+        "fast": 2,
+        "slow": 3
+      },
+      "config_hash": "1531a3bd13fc79d0399fcd56c06626ff89eb0d917e0549aa625a7adc940a1654"
+    },
+    "mandate": {
+      "owner_id": "declared-owner",
+      "mandate_id": "autonomous-research"
+    },
+    "accounting": "NATIVE_PORTFOLIO_BOOKED_NOTIONAL_V1",
+    "treasury_scope": "EXACT_READ_ONLY_LIQUIDITY_SCENARIO",
+    "execution_rounding": "NATIVE_DECIMAL_BOOKED_NOTIONAL_NOT_FINANCIAL_QUANTA",
+    "cross_account_capacity": "INDEPENDENT_REPLAY_SCENARIOS_NOT_SHARED_MARKET_CAPACITY",
+    "effect_scope": "ISOLATED_HISTORICAL_PAPER_RESEARCH",
+    "financial_account_updated": false,
+    "funded_authority": false,
+    "order_submitted": false,
+    "promotion_authority": false,
+    "owner_authenticated": false,
+    "source_authenticity_verified": false,
+    "prospective_efficacy": "NOT_ESTABLISHED",
+    "persistent_working_account_recovery": false,
+    "implicit_fx_or_conditional_receivable_spending": false
+  }
+}

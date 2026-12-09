@@ -1,0 +1,63 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl",
+      "workbench",
+      "adapt-local-data",
+      "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/adaptation-request.json",
+      "--output-root",
+      "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles"
+    ],
+    "command": "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl workbench adapt-local-data docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/adaptation-request.json --output-root /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles",
+    "cwd": "/workspace/scratch/ccc213fb78bf/Trade",
+    "duration_seconds": 0.179637,
+    "exit_code": 0,
+    "name": "adaptation-result",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c58ea72e78ca0a8b985644702cc1f16ae9f4862b18bb5dc98eeba116c3ae09e4"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl",
+      "workbench",
+      "autonomous-paper",
+      "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench",
+      "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json",
+      "--adapted-manifest",
+      "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json",
+      "--adapted-manifest-sha256",
+      "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8",
+      "--store",
+      "demo"
+    ],
+    "command": "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl workbench autonomous-paper /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json --adapted-manifest /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json --adapted-manifest-sha256 2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8 --store demo",
+    "cwd": "/workspace/scratch/ccc213fb78bf/Trade",
+    "duration_seconds": 1.017065,
+    "exit_code": 0,
+    "name": "autonomous-result",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ce9977a4dfafcc31d07388a0d4c8ca7066e26f2a360c035b23b1e5c1df81fa32"
+  },
+  {
+    "argv": [
+      "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl",
+      "workbench",
+      "autonomous-paper",
+      "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench",
+      "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json",
+      "--adapted-manifest",
+      "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json",
+      "--adapted-manifest-sha256",
+      "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8",
+      "--store",
+      "demo"
+    ],
+    "command": "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/gymctl workbench autonomous-paper /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/autonomous-request.json --adapted-manifest /workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json --adapted-manifest-sha256 2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8 --store demo",
+    "cwd": "/workspace/scratch/ccc213fb78bf/Trade",
+    "duration_seconds": 0.239695,
+    "exit_code": 0,
+    "name": "autonomous-exact-retry-result",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ce9977a4dfafcc31d07388a0d4c8ca7066e26f2a360c035b23b1e5c1df81fa32"
+  }
+]
