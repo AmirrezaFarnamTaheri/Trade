@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -36,8 +37,14 @@ def strict_loads(raw, what: str = "JSON"):
     def reject(_):
         raise ValueError(f"{what} numbers must be finite")
 
+    def finite_float(value):
+        result = float(value)
+        if not math.isfinite(result):
+            reject(value)
+        return result
+
     try:
-        return json.loads(raw, object_pairs_hook=unique, parse_constant=reject)
+        return json.loads(raw, object_pairs_hook=unique, parse_constant=reject, parse_float=finite_float)
     except (UnicodeDecodeError, RecursionError, json.JSONDecodeError):
         raise ValueError(f"invalid {what}") from None
 
@@ -179,12 +186,19 @@ class QualityLimits:
     thin_levels: int = 3
 
 
+def _book_instant(value: datetime) -> datetime:
+    if value.utcoffset() is None:
+        raise ValueError("book timestamp requires a timezone")
+    return value.astimezone(UTC)
+
+
 def book_top(symbol: str, bid: BookSide | None, ask: BookSide | None, now: datetime,
              lim: QualityLimits = QualityLimits()) -> BookTop:
+    now = _book_instant(now)
     flags: set[str] = set()
     best: dict[str, tuple[Decimal, Decimal] | None] = {}
     for name, side, pick in (("bid", bid, max), ("ask", ask, min)):
-        if side is None or not 0 <= (now - side.ts).total_seconds() <= lim.stale_s:
+        if side is None or not 0 <= (now - _book_instant(side.ts)).total_seconds() <= lim.stale_s:
             flags.add("STALE")
         if side is None or not side.levels:
             best[name] = None
@@ -214,10 +228,12 @@ def _book_clocks(bid, ask):
     if bid is None or ask is None:
         return {}
     result = {}
-    for field in ("ts_event", "ts_pub", "ts_recv", "clock_skew_bound_ms"):
+    for field in ("ts_event", "ts_pub", "ts_recv"):
         left, right = getattr(bid, field), getattr(ask, field)
         if left is not None and right is not None:
-            result[field] = max(left, right)
+            result[field] = max(_book_instant(left), _book_instant(right))
+    if bid.clock_skew_bound_ms is not None and ask.clock_skew_bound_ms is not None:
+        result["clock_skew_bound_ms"] = max(bid.clock_skew_bound_ms, ask.clock_skew_bound_ms)
     if bid.connection_epoch == ask.connection_epoch and bid.connection_epoch is not None:
         result["connection_epoch"] = bid.connection_epoch
         if bid.provider_seq == ask.provider_seq:
