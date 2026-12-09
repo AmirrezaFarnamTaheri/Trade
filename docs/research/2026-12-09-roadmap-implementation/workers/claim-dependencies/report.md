@@ -39,6 +39,10 @@ report = evaluate_claim_exposure_body(load_claim_request(request_path))
 
 Raw JSON holdings cannot contain a verified-balance or reconciliation flag. They always remain caller supplied and unverified. To use existing journals, create `JournalClaimBinding` records and call `holdings_from_journal`, then pass the returned tuple as `projected_holdings` with an empty request `holdings` array. Mixing caller quantities and a journal projection is rejected. Use `EvidenceJournalReader(existing_protocol_path)` and pass its `resolve_observation` method as `evidence_resolver`; the reader refuses a missing database and performs no initialization, migration or ingestion. The input fingerprint includes the complete projected holdings when supplied.
 
+The convenience bridge `evaluate_claim_journals_body(body, financial_path=..., evidence_path=..., bindings=..., store="live")` performs both projections. `body.holdings` must be empty. Each strict JSON binding has exactly `quantity_scale`, `claim`, `valuation` and `ownership_evidence_id`; it cannot supply a quantity or reconciliation flag. The financial and documentary sources each use their own consistent read snapshot. This is a projection, not an atomic operation across both databases.
+
+File loading reads at most **1 MiB plus one overflow-detection byte**, then decodes UTF-8 and uses duplicate-key and nonfinite-constant rejection. Excessive JSON nesting is a structured input error. Instrument minima reuse the existing market-model validator: exact, nonnegative, plain decimal strings of at most 64 characters; scientific exponents and unbounded precision are rejected. These bounds do not change integer-quanta arithmetic.
+
 From the repository root, with the existing Python environment active:
 
 ```bash
@@ -53,7 +57,7 @@ The focused tests cover exact integer rejection and large rational marks against
 
 Journal integration checks verify that reserved assets remain counted once, source receipts remain unchanged, missing bindings and unresolved clearing refuse a projection, reconciliation breaks remain blocking, and raw JSON cannot promote itself to a verified journal source. Documentary integration checks cover current withdrawal, restatement, rights expiry, pinned document mismatch and publication dates that precede actual receipt. The final checkpoint records command outputs, failures and corrections; it does not reinterpret successful tests as external qualification.
 
-The first permutation test exposed unstable ordering of holding IDs inside amount buckets. The implementation now sorts these IDs deterministically. The initial failures and subsequent passes are retained in `checkpoint.json`.
+The first permutation test exposed unstable ordering of holding IDs inside amount buckets. The implementation now sorts these IDs deterministically. Coordinator review also identified missing file-byte and decimal-token bounds; both were added with adversarial controls and the convenience journal bridge. The initial failures, review findings and subsequent passes are retained in `checkpoint.json`.
 
 ## Original roadmap traceability
 

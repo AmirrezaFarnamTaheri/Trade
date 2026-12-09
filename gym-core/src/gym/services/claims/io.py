@@ -3,12 +3,13 @@
 import json
 from dataclasses import asdict
 from datetime import datetime
-from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from pathlib import Path
 
 from ...domain.accounting.double_entry_ledger import FinancialEnvironment, LedgerScope
 from ...domain.instruments.quanta import AssetScaleSpec
+from ...domain.market_models import decimal
+from ...domain.model import now_utc
 from ...domain.venue_contracts import InstrumentMaster
 from .assessment import assess_claim_exposure
 from .contracts import (
@@ -30,6 +31,7 @@ from .contracts import (
 )
 
 CLAIM_SCHEMA = "tradinggym-claim-dependencies/1"
+MAX_REQUEST_BYTES = 1024 * 1024
 
 
 def _keys(row, names):
@@ -76,15 +78,11 @@ def _rows(value, parser, limit=4096):
 
 
 def _decimal(value):
-    if type(value) is not str or not value or value.strip() != value:
+    if type(value) is not str:
         raise ValueError("instrument amount requires an exact decimal string")
-    try:
-        result = Decimal(value)
-    except InvalidOperation as error:
-        raise ValueError("invalid exact instrument amount") from error
-    if not result.is_finite():
-        raise ValueError("nonfinite instrument amount")
-    return result
+    if len(value) > 64:
+        raise ValueError("instrument amount exceeds the 64-character plain-decimal limit")
+    return decimal(value, "instrument amount")
 
 
 def _product(value):
@@ -180,6 +178,33 @@ def evaluate_claim_exposure_body(body, *, evidence_resolver=None, projected_hold
     return {"schema": CLAIM_SCHEMA, "input_sha256": sha256(canonical.encode("ascii")).hexdigest(), **result}
 
 
+def _journal_binding(value):
+    from .sources import JournalClaimBinding
+
+    _keys(value, "quantity_scale claim valuation ownership_evidence_id")
+    return JournalClaimBinding(_scale(value["quantity_scale"]), _ref(value["claim"]),
+                               _valuation(value["valuation"]), value["ownership_evidence_id"])
+
+
+def evaluate_claim_journals_body(body, *, financial_path, evidence_path, bindings, store="live", clock=now_utc):
+    """Convenience bridge over existing journals; neither path is initialized.
+
+    The request must contain no caller holdings. Strict binding records map every
+    positive scoped journal asset to its claim and declared valuation. Each
+    source is read in its own consistent snapshot, not a cross-database commit.
+    """
+    from .sources import EvidenceJournalReader, holdings_from_journal
+
+    _keys(body, "schema as_of consumed_at max_balance_age_seconds registry holdings stress_scenarios")
+    if body["schema"] != CLAIM_SCHEMA or type(body["holdings"]) is not list or body["holdings"]:
+        raise ValueError("journal assessment requires the claim schema and an empty holdings array")
+    registry = _registry(body["registry"])
+    projected = holdings_from_journal(Path(financial_path), registry.scope, registry.owner_id,
+                                      _rows(bindings, _journal_binding))
+    with EvidenceJournalReader(Path(evidence_path), store=store, clock=clock) as reader:
+        return evaluate_claim_exposure_body(body, projected_holdings=projected, evidence_resolver=reader.resolve_observation)
+
+
 def _unique_object(pairs):
     result = {}
     for key, value in pairs:
@@ -194,4 +219,14 @@ def _invalid_constant(value):
 
 
 def load_claim_request(path: Path):
-    return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+    path = Path(path)
+    if not path.is_file():
+        raise ValueError("claim request requires an existing regular file")
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_REQUEST_BYTES + 1)
+    if len(raw) > MAX_REQUEST_BYTES:
+        raise ValueError("claim request exceeds the 1 MiB byte limit")
+    try:
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+    except RecursionError as error:
+        raise ValueError("claim request nesting exceeds the JSON parser limit") from error

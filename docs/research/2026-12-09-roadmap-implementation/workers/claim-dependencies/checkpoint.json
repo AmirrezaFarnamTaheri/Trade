@@ -20,7 +20,10 @@
     "Runnable fixture and deterministic result saved",
     "Completed implementation review: unsupported product or beneficiary mappings now conservatively mark dependency coverage unqualified",
     "80 focused tests pass; lint and function complexity ceiling 20 pass",
-    "Added report, source manifest pinned to published baseline, strict adapter instructions and explicit external qualification gates"
+    "Added report, source manifest pinned to published baseline, strict adapter instructions and explicit external qualification gates",
+    "Coordinator boundary review repaired: preparse file read cap of 1 MiB, bounded exact plain-decimal minima, UTF-8/JSON nesting controls",
+    "Added evaluate_claim_journals_body convenience bridge over both existing journals with exact JSON bindings and no caller quantities",
+    "94 focused tests pass after resource-bound and convenience-adapter controls; lint and complexity pass"
   ],
   "remaining": [
     "Commit coherent implementation and scan committed delta",
@@ -77,6 +80,26 @@
       "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/services/claims",
       "exit_code": 0,
       "result": "All checks passed."
+    },
+    {
+      "command": "pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 0,
+      "result": "94 passed in 0.39s after coordinator review fixes."
+    },
+    {
+      "command": "ruff check src/gym/services/claims tests/claim_support.py tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py ../docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/run_fixture.py",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/services/claims",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "gitleaks detect --log-opts=38698d7e7e9573a06d9c620e3438286bfd99b284..854ae159",
+      "exit_code": 0,
+      "result": "2 commits, 127.77 KB scanned; 0 findings."
     }
   ],
   "external_evidence": {

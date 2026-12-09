@@ -18,9 +18,11 @@ from gym.domain.accounting.double_entry_ledger import (
     transfer,
 )
 from gym.services.claims.io import (
+    MAX_REQUEST_BYTES,
     _holding,
     _registry,
     evaluate_claim_exposure_body,
+    evaluate_claim_journals_body,
     load_claim_request,
 )
 from gym.services.claims.sources import (
@@ -76,6 +78,26 @@ def test_existing_journals_are_readonly_and_reserved_assets_count_once(tmp_path)
     assert all(not row["issues"] for row in result["holdings"])
     assert sha256(evidence_path.read_bytes()).hexdigest() == evidence_before
     assert store.verify() == receipt
+
+
+def test_convenience_adapter_reads_existing_journals_and_exact_json_bindings(tmp_path):
+    body = request()
+    store, _, evidence_path = prepare_journals(tmp_path, body)
+    bindings = [{name: row[name] for name in ("quantity_scale", "claim", "valuation", "ownership_evidence_id")}
+                for row in body["holdings"]]
+    body["holdings"] = []
+    before = store.verify()
+    result = evaluate_claim_journals_body(body, financial_path=store.path, evidence_path=evidence_path,
+                                         bindings=bindings, clock=lambda: AT)
+    assert result["status"] == "DOCUMENTED_INPUTS_ONLY" and result["new_exposure_blocked"]
+    assert store.verify() == before
+    with pytest.raises(ValueError, match="strict schema"):
+        evaluate_claim_journals_body(body, financial_path=store.path, evidence_path=evidence_path,
+                                    bindings=[{**bindings[0], "quantity_quanta": 999}], clock=lambda: AT)
+    body["holdings"] = request()["holdings"]
+    with pytest.raises(ValueError, match="empty holdings array"):
+        evaluate_claim_journals_body(body, financial_path=store.path, evidence_path=evidence_path,
+                                    bindings=bindings, clock=lambda: AT)
 
 
 def test_projection_refuses_missing_and_duplicate_binding_or_mixing_balance_truth(tmp_path):
@@ -205,3 +227,37 @@ def test_result_is_json_serializable_and_mutations_change_exact_input_fingerprin
     assert json.loads(json.dumps(first, allow_nan=False)) == first
     body["registry"]["revision"] = 2
     assert first["input_sha256"] != evaluate_claim_exposure_body(body)["input_sha256"]
+
+
+def test_request_byte_limit_is_enforced_before_json_parsing(tmp_path):
+    path = tmp_path / "oversize.json"
+    path.write_bytes(b"{" * (MAX_REQUEST_BYTES + 1))
+    with pytest.raises(ValueError, match="1 MiB byte limit"):
+        load_claim_request(path)
+    path.write_bytes(b"{}" + b" " * (MAX_REQUEST_BYTES - 2))
+    assert load_claim_request(path) == {}
+
+
+def test_request_requires_utf8_and_bounds_nested_malformed_input(tmp_path):
+    path = tmp_path / "invalid.json"
+    path.write_bytes(b"\xff\xfe")
+    with pytest.raises(ValueError):
+        load_claim_request(path)
+    path.write_text("[" * 2000 + "]" * 2000)
+    with pytest.raises(ValueError, match="nesting"):
+        load_claim_request(path)
+
+
+@pytest.mark.parametrize("value", ["1e999999999", "1e-999999999", "9" * 65, "0." + "0" * 64 + "1",
+                                  "NaN", "Infinity", "-1", " 1", 1.0, True])
+def test_instrument_minimum_uses_bounded_plain_decimal(value):
+    body = request()
+    body["registry"]["products"][0]["instrument"]["min_qty"] = value
+    with pytest.raises(ValueError):
+        evaluate_claim_exposure_body(body)
+
+
+def test_bounded_plain_decimal_preserves_exact_nonnegative_amount():
+    body = request()
+    body["registry"]["products"][0]["instrument"]["min_qty"] = "0." + "0" * 61 + "1"
+    assert evaluate_claim_exposure_body(body)["status"] == "BLOCKED"

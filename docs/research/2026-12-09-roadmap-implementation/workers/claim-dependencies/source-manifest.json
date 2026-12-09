@@ -66,6 +66,11 @@
       "path": "gym-core/src/gym/services/treasury/liquidity_io.py",
       "sha256": "5eece48a13f6b2f6e6fc546b577acca66f733fb6ebe6aec20bfebbdda61a0922",
       "bytes": 6346
+    },
+    {
+      "path": "gym-core/src/gym/domain/market_models.py",
+      "sha256": "b62697169062a287ec8bca59243cda31991430a35f72889decfcdbfc342dc92a",
+      "bytes": 20320
     }
   ],
   "interpretation": "Pinned source contracts and original research; existence and source review do not establish actual legal or owner qualification."
