@@ -62,6 +62,10 @@ pub fn verify_anchor_and_fencing(
     let Some(anchor) = external_anchor else {
         return FencingVerdict::MissingAnchor;
     };
+    // An empty key makes the anchor digest publicly reproducible.
+    if fencing_key.is_empty() {
+        return FencingVerdict::InvalidSignature;
+    }
     let expected_sig = sign_anchor_payload(
         anchor.anchor_seq,
         anchor.authority_epoch,
