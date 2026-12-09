@@ -9,7 +9,7 @@ from .common import _strict_offline_json
 
 
 def add_workbench_arguments(sub):
-    workbench = sub.add_parser("workbench", help="local read-only research and recoverable investigation tools")
+    workbench = sub.add_parser("workbench", help="local research, paper workflows and recoverable investigations")
     actions = workbench.add_subparsers(dest="workbench_action", required=True)
     for action in ("task-value", "liquidity", "thesis-fixture", "rl-study", "decision-context", "capability-scope",
                    "claim-exposure", "statements", "claim-journals"):
@@ -23,14 +23,18 @@ def add_workbench_arguments(sub):
             parser.add_argument("--bindings", type=Path, required=True, help="strict JSON object with a bindings array")
             parser.add_argument("--store", choices=("demo", "live"), default="live")
     for action in ("checkpoint-start", "checkpoint", "evidence-import", "thesis", "model-provenance", "thesis-lifecycle",
-                   "thesis-monitor"):
+                   "thesis-monitor", "thesis-monitor-watch", "paper-workflow"):
         parser = actions.add_parser(action)
         parser.add_argument("root", type=Path)
         parser.add_argument("input", type=Path)
-        if action in ("evidence-import", "thesis", "model-provenance", "thesis-lifecycle", "thesis-monitor"):
+        if action in ("evidence-import", "thesis", "model-provenance", "thesis-lifecycle", "thesis-monitor",
+                      "thesis-monitor-watch", "paper-workflow"):
             parser.add_argument("--store", choices=("demo", "live"), default="demo")
-        if action in ("thesis-lifecycle", "thesis-monitor"):
-            parser.add_argument("--evidence-root", type=Path, help="existing evidence root for native evaluation or monitor tick")
+        if action in ("thesis-lifecycle", "thesis-monitor", "thesis-monitor-watch", "paper-workflow"):
+            parser.add_argument("--evidence-root", type=Path, required=action == "paper-workflow",
+                                help="existing evidence root for native consumption checks")
+        if action == "thesis-monitor-watch":
+            parser.add_argument("--delivery-root", type=Path, required=True, help="explicit directory for immutable local reports")
         if action == "checkpoint":
             parser.add_argument("--artifact-root", type=Path, required=True)
     resume = actions.add_parser("checkpoint-resume")
@@ -163,7 +167,16 @@ def workbench_cmd(args):
         from ..services.thesis_lifecycle import thesis_monitor_tick
 
         result = thesis_monitor_tick(args.root, _input(args), store=args.store, evidence_root=args.evidence_root)
+    elif action == "thesis-monitor-watch":
+        from ..services.thesis_monitor_watch import run_thesis_monitor
+
+        result = run_thesis_monitor(args.root, _input(args), store=args.store,
+                                    evidence_root=args.evidence_root, delivery_root=args.delivery_root)
+    elif action == "paper-workflow":
+        from ..services.decision_workflow import paper_decision_workflow
+
+        result = paper_decision_workflow(args.root, _input(args), store=args.store, evidence_root=args.evidence_root)
     else:
         result = _scenario(action, _input(args))
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False, default=str))
-    return 0
+    return result["exit_code"] if action == "thesis-monitor-watch" else 0

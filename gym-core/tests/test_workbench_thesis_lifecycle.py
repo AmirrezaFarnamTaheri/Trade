@@ -79,3 +79,49 @@ def test_monitor_cli_records_one_due_native_evaluation_and_reuses_history(tmp_pa
     assert not first["funded_authority"]
     assert main(args) == 0
     assert json.loads(capsys.readouterr().out)["processed_count"] == 0
+
+
+def test_watch_cli_delivers_committed_evaluations_and_retries_report_identity(tmp_path, monkeypatch, capsys):
+    from gym.services.thesis_monitor_watch import SCHEMA as WATCH_SCHEMA
+
+    h = Harness(tmp_path, monkeypatch)
+    policy_id, _ = register(h.root, capsys)
+    delivery = tmp_path / "delivered"
+    request = write(tmp_path / "watch.json", {"schema": WATCH_SCHEMA, "policy_id": policy_id,
+                                              "max_evaluations": 1, "interval_seconds": 1, "max_cycles": 1})
+    args = ["workbench", "thesis-monitor-watch", str(h.root), request,
+            "--evidence-root", str(h.evidence), "--delivery-root", str(delivery)]
+    assert main(args) == 0
+    first = json.loads(capsys.readouterr().out)
+    assert first["committed_evaluation_count"] == first["reports_written"] == 1
+    reports = {path.name: path.read_bytes() for path in delivery.glob("*.json")}
+    assert len(reports) == 1 and not first["funded_authority"]
+    assert main(args) == 0
+    second = json.loads(capsys.readouterr().out)
+    assert second["committed_evaluation_count"] == second["reports_written"] == 0
+    assert {path.name: path.read_bytes() for path in delivery.glob("*.json")} == reports
+
+
+def test_watch_cli_returns_delivery_failure_without_losing_committed_tick(tmp_path, monkeypatch, capsys):
+    from gym.services import thesis_monitor_watch as watch
+
+    h = Harness(tmp_path, monkeypatch)
+    policy_id, _ = register(h.root, capsys)
+    delivery = tmp_path / "delivered"
+    request = write(tmp_path / "watch.json", {"schema": watch.SCHEMA, "policy_id": policy_id,
+                                              "max_evaluations": 1, "interval_seconds": 1, "max_cycles": 1})
+    args = ["workbench", "thesis-monitor-watch", str(h.root), request,
+            "--evidence-root", str(h.evidence), "--delivery-root", str(delivery)]
+    original = watch._publish
+
+    def full_disk(*_):
+        raise OSError("injected full delivery disk")
+
+    monkeypatch.setattr(watch, "_publish", full_disk)
+    assert main(args) == 3
+    failed = json.loads(capsys.readouterr().out)
+    assert failed["state"] == "DELIVERY_FAILED" and failed["last_tick"]["processed_count"] == 1
+    monkeypatch.setattr(watch, "_publish", original)
+    assert main(args) == 0
+    recovered = json.loads(capsys.readouterr().out)
+    assert recovered["startup_reports_recovered"] == 1 and recovered["last_tick"]["processed_count"] == 0
