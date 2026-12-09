@@ -8,7 +8,13 @@ import pytest
 from gym.domain.accounting.double_entry_ledger import FinancialEnvironment, LedgerScope
 from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.services.claims.assessment import assess_claim_exposure
-from gym.services.claims.contracts import ClaimRegistry, DependencyNode, Holding, RecordValidity, VersionRef
+from gym.services.claims.contracts import (
+    ClaimRegistry,
+    DependencyNode,
+    Holding,
+    RecordValidity,
+    VersionRef,
+)
 from gym.services.claims.registry import validity_issues, version_issues
 
 ZONE = ZoneInfo("Europe/Amsterdam")
