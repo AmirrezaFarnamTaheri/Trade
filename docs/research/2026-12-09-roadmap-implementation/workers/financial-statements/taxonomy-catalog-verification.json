@@ -1,0 +1,181 @@
+{
+  "source_url": "https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd",
+  "sha256": "4639263ec38aaa5d531cb7d0afb33f9582c2d602fb4623d4921e47e365b6ac9f",
+  "bytes": 5002637,
+  "targetNamespace": "http://fasb.org/us-gaap/2025",
+  "checks": [
+    {
+      "concept": "Assets",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "debit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "Liabilities",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "StockholdersEquity",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "MinorityInterest",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "debit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:monetaryItemType",
+        "balance": "debit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "debit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": null
+      },
+      "matches": true
+    },
+    {
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "debit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "debit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "NetIncomeLoss",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "Revenues",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "ShareBasedCompensation",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "debit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:monetaryItemType",
+        "balance": "credit"
+      },
+      "matches": true
+    },
+    {
+      "concept": "CommonStockSharesOutstanding",
+      "observed": {
+        "periodType": "instant",
+        "type": "xbrli:sharesItemType",
+        "balance": null
+      },
+      "matches": true
+    },
+    {
+      "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "observed": {
+        "periodType": "duration",
+        "type": "xbrli:sharesItemType",
+        "balance": null
+      },
+      "matches": true
+    }
+  ],
+  "dts_validation": false,
+  "license_grant_inferred": false
+}

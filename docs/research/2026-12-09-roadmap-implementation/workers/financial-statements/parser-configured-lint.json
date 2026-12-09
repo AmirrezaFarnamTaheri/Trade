@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "ruff",
+    "check",
+    "--extend-select",
+    "C901",
+    "--config",
+    "lint.mccabe.max-complexity=20",
+    "src/gym/adapters/financial_xml.py",
+    "src/gym/adapters/financial_statement_xbrl.py",
+    "src/gym/domain/financial_statements.py",
+    "tests/test_financial_statement_xbrl.py"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/financial-statements/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src",
+  "started_utc": "2026-12-09T00:00:24.221175+00:00",
+  "head": "3d3c827a5da7103bdf883ae850df7401782165f6",
+  "worktree_status": " M docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/checkpoint.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/parser-lint-final.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/parser-lint-final.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/parser-lint.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/parser-lint.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/parser-tests.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/parser-tests.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/primary-parser-quarantine.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/primary-parser-quarantine.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/primary-parser-smoke.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/primary-parser-smoke.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/run_check.py\n?? gym-core/src/gym/adapters/financial_statement_xbrl.py\n?? gym-core/src/gym/adapters/financial_xml.py\n?? gym-core/src/gym/domain/financial_statements.py\n?? gym-core/tests/test_financial_statement_xbrl.py\n",
+  "log": "parser-configured-lint.log",
+  "exit_code": 0,
+  "completed_utc": "2026-12-09T00:00:24.243969+00:00",
+  "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-c",
+    "from pathlib import Path; from gym.adapters.financial_statement_xbrl import parse_instance; import json; r=parse_instance(Path(\"/workspace/scratch/a3b28978b659/financial-statements-primary/aapl-20250927_htm.xml\").read_text()); print(json.dumps({\"sha256\":r[\"document_sha256\"],\"contexts\":len(r[\"contexts\"]),\"facts\":len(r[\"facts\"]),\"units\":r[\"units\"],\"links\":r[\"unreviewed_links\"]}))"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/financial-statements/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src",
+  "started_utc": "2026-12-08T23:59:24.164061+00:00",
+  "head": "3d3c827a5da7103bdf883ae850df7401782165f6",
+  "worktree_status": "?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/run_check.py\n?? gym-core/src/gym/adapters/financial_statement_xbrl.py\n?? gym-core/src/gym/adapters/financial_xml.py\n?? gym-core/src/gym/domain/financial_statements.py\n",
+  "log": "primary-parser-smoke.log",
+  "exit_code": 1,
+  "completed_utc": "2026-12-08T23:59:24.256831+00:00",
+  "log_sha256": "8962ed9f823326832b19c2842030984b882aa2b5c7af2cfe389f2a1767c7f8ce"
+}
