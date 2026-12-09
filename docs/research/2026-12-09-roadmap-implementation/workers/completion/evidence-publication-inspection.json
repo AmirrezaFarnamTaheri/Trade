@@ -1,0 +1,159 @@
+{
+  "schema": "tradinggym-evidence-publication-inspection/1",
+  "authorization_basis": "Existing user instruction to implement roadmap and keep updating PR/committing work and reports; no private account/source dataset was supplied or read for these artifacts.",
+  "inspection": "Decoded every gzip; deserialized SQLite in memory and enumerated/hashed every embedded artifact. Decoded content is limited to repository roadmap text, agent-authored reviews, public GitHub CI metadata and local synthetic test failures. Exact originals are retained for audit rather than treating formatting as original bytes.",
+  "artifacts": [
+    {
+      "destination_repository": "AmirrezaFarnamTaheri/Trade",
+      "destination_branch": "fix/end-to-end-audit-2026-12-09",
+      "destination_path": "docs/research/2026-12-09-roadmap-implementation/workers/completion/original-text/prerequisite-ci-receipt.json.gz",
+      "source_commit": "cf9749c201ce399da1ecb54f75e71fd0427f138b",
+      "git_blob_sha": "99bc7f4e3042c9fbfb30c36a07d5586917757cce",
+      "bytes": 6263,
+      "sha256": "24f43eea55704f9b4e157814238635e41984386d78c92310b6b551431e25e148",
+      "content_type": "gzip of UTF-8 investigation evidence",
+      "decoded_bytes": 79286,
+      "decoded_sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+      "content_summary": "Public GitHub PR/Actions metadata, job conclusions and review log excerpts; no account or trading data",
+      "top_level_keys": [
+        "schema",
+        "observed_at",
+        "repository",
+        "pull_requests",
+        "runs",
+        "log_evidence",
+        "inline_review_threads",
+        "reviews_114",
+        "reviews_123",
+        "traceability_runs",
+        "check_runs"
+      ],
+      "credential_pattern_matches": {
+        "private_key": 0,
+        "github_token": 0,
+        "aws_access_key": 0,
+        "openai_key": 0
+      }
+    },
+    {
+      "destination_repository": "AmirrezaFarnamTaheri/Trade",
+      "destination_branch": "fix/end-to-end-audit-2026-12-09",
+      "destination_path": "docs/research/2026-12-09-roadmap-implementation/workers/completion/original-text/remaining-requirements.md.gz",
+      "source_commit": "cf9749c201ce399da1ecb54f75e71fd0427f138b",
+      "git_blob_sha": "31d38c030c14eaa9a63b1c4895ee8949b80b0f45",
+      "bytes": 13455,
+      "sha256": "28a6e0e20efe923a41e8a4a5e1e988176ae706d69f141c8d1ff68991d2cf6bcc",
+      "content_type": "gzip of UTF-8 investigation evidence",
+      "decoded_bytes": 40073,
+      "decoded_sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630",
+      "content_summary": "Original roadmap acceptance inventory copied from repository research reports",
+      "credential_pattern_matches": {
+        "private_key": 0,
+        "github_token": 0,
+        "aws_access_key": 0,
+        "openai_key": 0
+      }
+    },
+    {
+      "destination_repository": "AmirrezaFarnamTaheri/Trade",
+      "destination_branch": "fix/end-to-end-audit-2026-12-09",
+      "destination_path": "docs/research/2026-12-09-roadmap-implementation/workers/completion/original-text/roadmap-completion-amendment.md.gz",
+      "source_commit": "cf9749c201ce399da1ecb54f75e71fd0427f138b",
+      "git_blob_sha": "189c79645b09aa427be4bdee97f86b942da2863d",
+      "bytes": 10924,
+      "sha256": "b6bb3a8778af5fa9da77b632aaf9a94947add6a20719462c65040e78b4f97862",
+      "content_type": "gzip of UTF-8 investigation evidence",
+      "decoded_bytes": 27967,
+      "decoded_sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6",
+      "content_summary": "Agent-authored implementation and acceptance review; scope and source references",
+      "credential_pattern_matches": {
+        "private_key": 0,
+        "github_token": 0,
+        "aws_access_key": 0,
+        "openai_key": 0
+      }
+    },
+    {
+      "destination_repository": "AmirrezaFarnamTaheri/Trade",
+      "destination_branch": "fix/end-to-end-audit-2026-12-09",
+      "destination_path": "docs/research/2026-12-09-roadmap-implementation/workers/completion/recovery-started/investigation.sqlite3",
+      "source_commit": "cf9749c201ce399da1ecb54f75e71fd0427f138b",
+      "git_blob_sha": "73d85e65739bb62585d4d5b914f6e006359247d5",
+      "bytes": 176128,
+      "sha256": "49491503ed9622359aef84c4ec70bbf7db5b532545a8346178b4debc37690cd4",
+      "integrity": "ok",
+      "tables": [
+        "events",
+        "artifacts"
+      ],
+      "artifact_inventory": [
+        {
+          "sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+          "bytes": 79286,
+          "description": "{\n  \"schema\": \"tradinggym-ci-review/1\",\n  \"observed_at\": \"2026-12-09T17:54:15Z\",\n  \"repository\": \"Am"
+        },
+        {
+          "sha256": "3a75c68d983943034c6993273a55062cca6327a780402df892ecc1c970ccec41",
+          "bytes": 4160,
+          "description": "# Independent thesis monitor review\n\nStatus: completed for the bounded monitor increment. Source: Tr"
+        },
+        {
+          "sha256": "0bd88dde4564a19a58dd70d99ddc3f8b463bf236b613be92e45fc10c388d5632",
+          "bytes": 6391,
+          "description": "# TradingGYM financial integration review\n\n## Scope and checkpoint\n\nInitial source: Trade audit head"
+        },
+        {
+          "sha256": "a0965f7514b34556e96e36d7c62bbef5be4358359852be5a32c1827850ea2787",
+          "bytes": 5543,
+          "description": "# Independent investigation export verifier review\n\n## Follow-up result: reported integrity defects "
+        },
+        {
+          "sha256": "7183bd4b91536093c5656fab5bd382b12216e536885bcd8e271ac1946e307cd4",
+          "bytes": 818,
+          "description": "{\n  \"schema\": \"independent-investigation-export-verification/1\",\n  \"status\": \"PASS_SCOPED\",\n  \"verif"
+        },
+        {
+          "sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630",
+          "bytes": 40073,
+          "description": "# TradingGYM remaining-work review\n\nReview date: 9 December 2026 (Asia/Tehran). Source observed: aud"
+        }
+      ],
+      "record_count": 2,
+      "referenced_paths": [
+        "prerequisite-ci-receipt.json",
+        "monitor-independent-review.md",
+        "financial-independent-review.md",
+        "export-verifier-independent-review.md",
+        "historical-export-verification.json",
+        "remaining-requirements.md"
+      ],
+      "content_summary": "Two-record local investigation checkpoint. Contains only the charter and six public-source/agent-authored report snapshots shown in inventory; no trading account, credentials or user dataset.",
+      "credential_pattern_matches": {
+        "private_key": 0,
+        "github_token": 0,
+        "aws_access_key": 0,
+        "openai_key": 0
+      }
+    },
+    {
+      "destination_repository": "AmirrezaFarnamTaheri/Trade",
+      "destination_branch": "fix/end-to-end-audit-2026-12-09",
+      "destination_path": "docs/research/2026-12-09-roadmap-implementation/workers/completion/validation/full-default-initial.log.gz",
+      "source_commit": "cf9749c201ce399da1ecb54f75e71fd0427f138b",
+      "git_blob_sha": "11a269d62318aec9dbb9cc0330dd6eafdc72584f",
+      "bytes": 30486,
+      "sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271",
+      "content_type": "gzip of UTF-8 investigation evidence",
+      "decoded_bytes": 318866,
+      "decoded_sha256": "95518d022d17c696100d590404de2ff372d5b9b78894f63cf3798027abb26d6d",
+      "content_summary": "Local pytest output showing collector DiskLow failures, source stack traces and synthetic test paths",
+      "matches_original_local_log": true,
+      "credential_pattern_matches": {
+        "private_key": 0,
+        "github_token": 0,
+        "aws_access_key": 0,
+        "openai_key": 0
+      }
+    }
+  ]
+}
