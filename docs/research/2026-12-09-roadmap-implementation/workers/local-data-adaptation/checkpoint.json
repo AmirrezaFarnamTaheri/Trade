@@ -1,5 +1,5 @@
 {
-  "status": "IMPLEMENTED_FOCUSED_VALIDATION_COMPLETE_INDEPENDENT_FINAL_REVIEW_PENDING",
+  "status": "IMPLEMENTED_FOCUSED_VALIDATION_AND_INDEPENDENT_REVIEW_COMPLETE",
   "baseline": "569466c17afe4981d5878fb053eb30f742ae5f22",
   "scope": "Pinned local OHLCV adaptation and explicit venue cost/depth scenarios; original files remain read-only",
   "entrypoints": ["adapt_local_data(request, *, output_root)", "load_adapted_local_data(manifest_path, manifest_sha256)"],
@@ -21,6 +21,13 @@
     "complexity_ceiling_20": "PASS",
     "example": "60 separately labeled synthetic BTC/ETH bars and 60 modeled quotes using the actual pinned retained study; verified by loader",
     "independent_findings_fixed": ["Native timezone-offset knowledge cutoff", "Inherited Decimal traps and rounding", "Loader request/calibration cost-model consistency"],
-    "integration_scope": "Root owns CLI; portfolio coordinator owns native replay projection; final independent review pending"
+    "independent_review": {
+      "reviewed_pin": "7e515f3cb1030d87c303452adba9308d03e1516f",
+      "reviewed_service_commit": "38467134cc778fdb14dc83ab3e7f6cc829fb41f1",
+      "test_result": "36 passed in 0.28s",
+      "result": "No remaining blocking defect in the scoped adapter review; all three original findings addressed with regressions",
+      "receipt": "/workspace/scratch/ccc213fb78bf/local-data-adaptation-review.md"
+    },
+    "integration_scope": "Root owns CLI; portfolio coordinator owns native replay projection, with separate integration verification"
   }
 }
