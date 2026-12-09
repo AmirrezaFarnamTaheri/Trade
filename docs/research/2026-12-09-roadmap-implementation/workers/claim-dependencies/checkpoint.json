@@ -1,0 +1,30 @@
+{
+  "schema": "tradinggym-worker-checkpoint/1",
+  "worker": "claim-dependencies",
+  "as_of_user_date": "2026-12-09",
+  "baseline_commit": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "status": "IN_PROGRESS",
+  "source_recommendation": "RISK-03",
+  "scope": "Versioned claim and material dependency registry, conservative read-only exposure assessment, strict adapter and fixture. No authority or legal adjudication.",
+  "completed": [
+    "Created isolated worktree at the published baseline",
+    "Read complete original RISK-03 recommendation",
+    "Inspected InstrumentMaster, exact asset quanta and treasury JSON/journal projection interfaces"
+  ],
+  "remaining": [
+    "Inspect existing source evidence and financial journal contracts in detail",
+    "Implement versioned identity, scoped claims and dated dependency validation",
+    "Implement unique-holding gross exposure and cycle-safe stress reachability",
+    "Add strict JSON and existing-journal projection adapters and runnable fixture",
+    "Run meaningful adversarial and oracle tests, lint and complexity checks",
+    "Document remaining external evidence gates and commit incremental checkpoints"
+  ],
+  "validation_commands": [],
+  "external_evidence": {
+    "actual_holdings": null,
+    "ownership_adjudication": null,
+    "legal_enforceability": null,
+    "authorized_route_eligibility": null
+  },
+  "funded_authority": false
+}
