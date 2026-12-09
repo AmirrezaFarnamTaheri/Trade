@@ -1,0 +1,149 @@
+"""Immutable native market snapshots and bounded causal replay preflight."""
+
+import hashlib
+import json
+import os
+import sqlite3
+from contextlib import closing, contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ..adapters.store import MarketDB
+from ..domain.autonomous_paper import MAX_BOOK_ROWS, MAX_SNAPSHOT_BYTES
+from ..domain.decision_workflow import amount, integer
+from ..domain.market_models import instant
+from ..domain.model import iso
+from .data_portal import DataPortal
+
+
+def file_digest(path):
+    with Path(path).open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def source_location(*, market_root, adapted_manifest, adapted_manifest_sha256):
+    if (market_root is None) == (adapted_manifest is None):
+        raise ValueError("exactly one native market root or adapted manifest is required")
+    if market_root is not None:
+        if adapted_manifest_sha256 is not None:
+            raise ValueError("native market input cannot use an adaptation manifest hash")
+        return {"kind": "NATIVE_MARKET_DB", "path": str(Path(market_root).resolve())}
+    from ..domain.decision_contracts import digest_ref
+
+    digest_ref(adapted_manifest_sha256, "adapted manifest")
+    return {"kind": "ADAPTED_LOCAL_DATA", "path": str(Path(adapted_manifest).resolve()),
+            "manifest_sha256": adapted_manifest_sha256}
+
+
+def _backup_native(source, destination):
+    if source.is_symlink() or not source.is_file():
+        raise ValueError("native market input requires an existing regular market.db")
+    with closing(MarketDB(source, readonly=True).c) as origin, closing(sqlite3.connect(destination)) as copied:
+        origin.execute("BEGIN")
+        size = origin.execute("PRAGMA page_count").fetchone()[0] * origin.execute("PRAGMA page_size").fetchone()[0]
+        if size > MAX_SNAPSHOT_BYTES:
+            raise ValueError("native market snapshot exceeds 512 MiB; use a bounded adapted archive")
+        origin.backup(copied)
+    return {"clock_basis": "NATIVE_STORED_AVAILABILITY", "observed_data_authenticated": False,
+            "quote_model": "NATIVE_ARCHIVE_ROWS"}
+
+
+def freeze_source(root, location):
+    directory = Path(root) / "autonomous-inputs"
+    if directory.is_symlink():
+        raise ValueError("autonomous input directory cannot be a link")
+    directory.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="freeze-", dir=directory) as temporary:
+        snapshot = Path(temporary) / "market.db"
+        if location["kind"] == "NATIVE_MARKET_DB":
+            provenance = _backup_native(Path(location["path"]) / "market.db", snapshot)
+        else:
+            from .autonomous_paper_adaptation import project_adapted_market
+
+            provenance = project_adapted_market(location, snapshot)
+        with closing(sqlite3.connect(snapshot)) as copied:
+            if copied.execute("PRAGMA integrity_check").fetchone() != ("ok",):
+                raise ValueError("frozen native market snapshot failed integrity verification")
+            copied.execute("PRAGMA journal_mode=DELETE")
+        size = snapshot.stat().st_size
+        if size > MAX_SNAPSHOT_BYTES:
+            raise ValueError("adapted market snapshot exceeds 512 MiB")
+        sha = file_digest(snapshot)
+        target = directory / (sha + ".sqlite3")
+        if target.is_symlink():
+            raise ValueError("frozen market artifact cannot be a link")
+        try:
+            os.link(snapshot, target)
+        except FileExistsError:
+            if file_digest(target) != sha:
+                raise ValueError("frozen market artifact has conflicting bytes") from None
+        with target.open("rb") as handle:
+            os.fsync(handle.fileno())
+        if os.name == "posix":
+            descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(descriptor)
+            finally:
+                os.close(descriptor)
+    return {"location": location, "snapshot_sha256": sha, "bytes": size,
+            "artifact": "autonomous-inputs/" + sha + ".sqlite3", **provenance}
+
+
+@contextmanager
+def frozen_market(root, source):
+    path = Path(root) / "autonomous-inputs" / (source["snapshot_sha256"] + ".sqlite3")
+    if (path.is_symlink() or not path.is_file() or path.stat().st_size != source["bytes"]
+            or file_digest(path) != source["snapshot_sha256"]):
+        raise ValueError("frozen market source is missing or changed")
+    database = MarketDB(path, readonly=True)
+    try:
+        yield database
+    finally:
+        database.c.close()
+
+
+def market_preflight(database, request):
+    start, end = instant(request["from"]), instant(request["to"])
+    total, reports = 0, []
+    for account in request["accounts"]:
+        portal = DataPortal(database, venue=account["venue"])
+        rows = []
+        for symbol in account["symbols"]:
+            instrument = portal.instrument(symbol)
+            stored = database.c.execute("SELECT kind FROM instruments WHERE instrument_id=?",
+                                       (portal.instrument_key(symbol),)).fetchone()
+            if stored != ("SPOT",) or instrument.kind != "SPOT" or instrument.quote != account["quote_asset"]:
+                raise ValueError("native instrument cannot cross its declared spot account/currency scope")
+            count = database.c.execute("SELECT COUNT(*) FROM (SELECT 1 FROM book_top WHERE instrument_id=? "
+                "AND ts_avail>=? AND ts_avail<? LIMIT ?)",
+                (portal.instrument_key(symbol), iso(start), iso(end), MAX_BOOK_ROWS + 1)).fetchone()[0]
+            total += count
+            terms = _terms_cover(portal, symbol, start, end)
+            rows.append({"symbol": symbol, "observations": count, "terms_cover_window": terms})
+        reports.append({"markets": rows, "reason": "MISSING_INSTRUMENT_TERMS" if not all(row["terms_cover_window"] for row in rows)
+                        else "NO_MARKET_OBSERVATIONS" if not all(row["observations"] for row in rows) else None})
+    if total > MAX_BOOK_ROWS:
+        raise ValueError("autonomous portfolio observation workload exceeds 200000 rows")
+    return reports
+
+
+def _terms_cover(portal, symbol, start, end):
+    rows = portal.db.c.execute("SELECT valid_from,valid_to,spec FROM instrument_specs WHERE instrument_id=? "
+        "AND valid_from<? AND (valid_to IS NULL OR valid_to>?) ORDER BY valid_from,rowid",
+        (portal.instrument_key(symbol), iso(end), iso(start))).fetchall()
+    through = start
+    for begin, finish, encoded in rows:
+        if instant(begin) > through:
+            return False
+        terms = json.loads(encoded)
+        try:
+            precision = terms.get("stepSize")
+            if type(precision) is str and precision.isdigit() and len(precision) <= 2:
+                precision = int(precision)
+            integer(precision, "native quantity precision", 0, 18)
+            amount(str(terms["minQty"]), "native minimum quantity")
+            amount(str(terms["minNotional"]), "native minimum notional")
+        except (KeyError, ValueError):
+            return False
+        through = max(through, instant(finish) if finish is not None else end)
+    return through >= end

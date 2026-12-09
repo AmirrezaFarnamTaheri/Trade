@@ -1,14 +1,26 @@
 """Autonomous native portfolio decisions keep treasury and account scope exact."""
 
 import copy
+import json
 from datetime import timedelta
+from fractions import Fraction
 
 import pytest
 
 from gym.domain.autonomous_paper import SCHEMA, validate_request
+from gym.domain.model import InstrumentId
 from gym.domain.strategy import digest
+from gym.services import autonomous_paper as coordinator
+from gym.services import autonomous_paper_replay as replay
+from gym.services.autonomous_paper_sources import (
+    freeze_source,
+    frozen_market,
+    market_preflight,
+    source_location,
+)
 from gym.services.autonomous_paper_treasury import reserve_treasury
-from tests.support import START
+from gym.services.experiment_registry import ExperimentRegistry
+from tests.support import START, market_db, quote_history
 
 
 def request():
@@ -70,3 +82,121 @@ def test_unavailable_scope_cannot_fund_trades(change, reason):
     value["accounts"][0].update(change)
     report = reserve_treasury(value, value["accounts"][0], digest(value))
     assert report["investable_quanta"] == 0 and report["reason"] == reason
+
+
+def native_fixture(root):
+    db = market_db(root, quote_history(n=180) + quote_history(n=180, sym="ETHUSDT"))
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        db.upsert_instrument(InstrumentId.wallex(symbol), {}, {"stepSize": 8, "minQty": "0.00000001",
+            "minNotional": "0.000001"}, "SYNTHETIC_TEST_TERMS", START - timedelta(hours=1))
+    return db
+
+
+def test_native_snapshot_includes_wal_and_preserves_input_after_source_changes(tmp_path):
+    db = native_fixture(tmp_path / "source")
+    location = source_location(market_root=tmp_path / "source", adapted_manifest=None, adapted_manifest_sha256=None)
+    frozen = freeze_source(tmp_path / "runs", location)
+    db.c.execute("DELETE FROM book_top")
+    db.c.close()
+    with frozen_market(tmp_path / "runs", frozen) as captured:
+        ready = market_preflight(captured, request())
+        assert ready[0]["reason"] is None
+        assert [row["observations"] for row in ready[0]["markets"]] == [180, 180]
+    artifact = tmp_path / "runs" / frozen["artifact"]
+    artifact.write_bytes(b"corrupt")
+    with pytest.raises(ValueError, match="missing or changed"):
+        with frozen_market(tmp_path / "runs", frozen):
+            pytest.fail("changed snapshot opened")
+
+
+def test_unknown_terms_and_cross_currency_cannot_enter_native_replay(tmp_path):
+    db = native_fixture(tmp_path)
+    value = request()
+    db.c.execute("DELETE FROM instrument_specs")
+    assert market_preflight(db, value)[0]["reason"] == "MISSING_INSTRUMENT_TERMS"
+    value["accounts"][0]["quote_asset"] = "TMN"
+    with pytest.raises(ValueError, match="currency scope"):
+        market_preflight(db, value)
+    db.c.close()
+
+
+def test_native_strategy_generates_targets_orders_and_exact_treasury_conservation(tmp_path):
+    native_fixture(tmp_path / "source").c.close()
+    value = request()
+    result = coordinator.autonomous_paper_research(tmp_path / "runs", value, market_root=tmp_path / "source")
+    report = result["report"]
+    assert report["status"] == "REPLAYED"
+    account, = report["accounts"]
+    assert account["targets"] and account["generated_intents"]
+    assert account["native_inputs"]["cash"] == "700.000000"
+    assert account["native_inputs"]["cost"]["fee_assumption"] == "fee-in-received-asset"
+    assert account["conservation"]["status"] == "EXACT"
+    assert account["conservation"]["modeled_liability_payments"] == "200"
+    assert account["conservation"]["treasury_closing_cash"] == "100"
+    assert Fraction(account["conservation"]["combined_balances"]["USDT"]) == (
+        800 + Fraction(account["conservation"]["trading_quote_postings"]))
+    fills = [order for market in account["portfolio"]["markets"].values() for order in market["orders"] if order["status"] == "FILLED"]
+    assert {row["side"] for row in fills} == {"BUY", "SELL"}
+    for symbol, market in account["portfolio"]["markets"].items():
+        for order in market["orders"]:
+            if order["status"] == "FILLED":
+                assert order["fee_ccy"] == (symbol[:-4] if order["side"] == "BUY" else "USDT")
+    assert report["financial_account_updated"] is report["funded_authority"] is report["order_submitted"] is False
+
+
+def test_exact_retry_uses_frozen_source_and_refuses_changed_identity(tmp_path, monkeypatch):
+    native_fixture(tmp_path / "source").c.close()
+    value = request()
+    run = lambda: coordinator.autonomous_paper_research(tmp_path / "runs", value, market_root=tmp_path / "source")
+    first = run()
+    (tmp_path / "source" / "market.db").unlink()
+    monkeypatch.setattr(coordinator, "freeze_source", lambda *args: pytest.fail("retry touched source data"))
+    monkeypatch.setattr(coordinator, "run_autonomous_replay", lambda *args: pytest.fail("completed retry reran strategy"))
+    assert run() == first
+    value["accounts"][0]["opening_cash"] = "2000"
+    with pytest.raises(ValueError, match="different inputs"):
+        run()
+
+
+def test_interrupted_native_replay_restarts_same_frozen_inputs_and_publishes_once(tmp_path, monkeypatch):
+    native_fixture(tmp_path / "source").c.close()
+    value = request()
+    run = lambda: coordinator.autonomous_paper_research(tmp_path / "runs", value, market_root=tmp_path / "source")
+    original, fired = replay._replay_account, {"once": False}
+
+    def interrupt(*args, **kwargs):
+        result = original(*args, **kwargs)
+        if not fired["once"]:
+            fired["once"] = True
+            raise KeyboardInterrupt("injected after native immutable run save")
+        return result
+
+    monkeypatch.setattr(replay, "_replay_account", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        run()
+    (tmp_path / "source" / "market.db").unlink()
+    monkeypatch.setattr(coordinator, "freeze_source", lambda *args: pytest.fail("resume touched changed source"))
+    result = run()
+    assert result["report"]["status"] == "REPLAYED" and run() == result
+    with ExperimentRegistry(tmp_path / "runs", store="demo") as registry:
+        kinds = [json.loads(row[0])["record_type"] for row in registry.conn.execute("SELECT body FROM events")]
+    assert kinds.count("REGISTRATION") == kinds.count("RESULT") == kinds.count("FAILED_ATTEMPT") == 1
+    assert len(list((tmp_path / "runs" / "runs" / "portfolios").glob("*.json"))) == 1
+
+
+@pytest.mark.parametrize("mode,expected", [("frozen", "ACCOUNT_ACCESS_UNAVAILABLE"),
+    ("history", "INSUFFICIENT_HISTORY"), ("terms", "MISSING_INSTRUMENT_TERMS")])
+def test_no_trade_scope_retains_reason_and_cash(tmp_path, mode, expected):
+    db = native_fixture(tmp_path / "source")
+    value = request()
+    if mode == "frozen":
+        value["accounts"][0]["status"] = "FROZEN"
+    elif mode == "history":
+        value["strategy"]["params"] = {"fast": 100, "slow": 200}
+    else:
+        db.c.execute("DELETE FROM instrument_specs")
+    db.c.close()
+    result = coordinator.autonomous_paper_research(tmp_path / "runs", value, market_root=tmp_path / "source")
+    account, = result["report"]["accounts"]
+    assert result["report"]["status"] == "NO_TRADE" and account["reason"] == expected
+    assert account["conservation"]["status"] == "EXACT"
