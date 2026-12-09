@@ -1,9 +1,10 @@
 """Pure, bounded financial-statement contracts; no accounting or trading authority."""
 import re
 from datetime import date, timedelta
-from decimal import Context, Decimal, localcontext
+from decimal import Decimal
 
 from .market_models import fields
+from .research_arithmetic import research_decimal_context
 
 PROFILE = "XBRL_NUMERIC_SUBSET_V1"
 XBRLI = "http://www.xbrl.org/2003/instance"
@@ -79,7 +80,7 @@ def computed_number(value):
 
 def calculation_context():
     """Use a fresh exponent range as well as precision, independent of callers."""
-    return localcontext(Context(prec=256, Emin=-999999, Emax=999999))
+    return research_decimal_context(256)
 
 
 def canonical(value):

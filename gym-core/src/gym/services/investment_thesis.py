@@ -3,11 +3,12 @@
 This composes ResearchProtocol evidence. It owns no positions, orders or capital,
 and neither a typed source declaration nor a scenario establishes fair value.
 """
-from decimal import Decimal, localcontext
+from decimal import Decimal
 
 from ..domain.market_models import decimal, fields, rate
 from ..domain.model import iso, parse_ts
 from ..domain.periods import instant
+from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from .research_grounding import _number
 from .research_observations import (
@@ -55,8 +56,7 @@ def _costs(item, currency):
             raise ValueError("unknown workflow costs must be null rather than assumed zero")
         total = None
     else:
-        with localcontext() as context:
-            context.prec = 160
+        with research_decimal_context(160):
             total = str(sum((decimal(value, "workflow cost") for value in amounts), Decimal(0)))
     return {**item, "total": total, "observed_cost_verified": False}
 
@@ -151,8 +151,7 @@ def _triggered(rule, row):
 
 
 def _dcf(base, shares, scenario, source_ids):
-    with localcontext() as context:
-        context.prec = 160
+    with research_decimal_context(160):
         discount = 1 + Decimal(scenario["discount_rate"])
         flow, present, projection = base, Decimal(0), []
         for year, growth in enumerate(scenario["growth_rates"], 1):

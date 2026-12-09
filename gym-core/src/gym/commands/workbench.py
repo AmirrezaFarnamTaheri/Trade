@@ -22,12 +22,14 @@ def add_workbench_arguments(sub):
             parser.add_argument("--evidence-journal", type=Path, required=True)
             parser.add_argument("--bindings", type=Path, required=True, help="strict JSON object with a bindings array")
             parser.add_argument("--store", choices=("demo", "live"), default="live")
-    for action in ("checkpoint-start", "checkpoint", "evidence-import", "thesis", "model-provenance"):
+    for action in ("checkpoint-start", "checkpoint", "evidence-import", "thesis", "model-provenance", "thesis-lifecycle"):
         parser = actions.add_parser(action)
         parser.add_argument("root", type=Path)
         parser.add_argument("input", type=Path)
-        if action in ("evidence-import", "thesis", "model-provenance"):
+        if action in ("evidence-import", "thesis", "model-provenance", "thesis-lifecycle"):
             parser.add_argument("--store", choices=("demo", "live"), default="demo")
+        if action == "thesis-lifecycle":
+            parser.add_argument("--evidence-root", type=Path, help="existing evidence root, allowed only for evaluate")
         if action == "checkpoint":
             parser.add_argument("--artifact-root", type=Path, required=True)
     resume = actions.add_parser("checkpoint-resume")
@@ -152,6 +154,10 @@ def workbench_cmd(args):
         from ..services.model_provenance import model_provenance_action
 
         result = model_provenance_action(args.root, _input(args), store=args.store)
+    elif action == "thesis-lifecycle":
+        from ..services.thesis_lifecycle import thesis_lifecycle_action
+
+        result = thesis_lifecycle_action(args.root, _input(args), store=args.store, evidence_root=args.evidence_root)
     else:
         result = _scenario(action, _input(args))
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False, default=str))

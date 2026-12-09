@@ -1,7 +1,8 @@
 """Paired research-task cost and quality accounting; no financial authority."""
-from decimal import ROUND_HALF_EVEN, Decimal, localcontext
+from decimal import ROUND_HALF_EVEN, Decimal
 
 from .market_models import decimal, fields
+from .research_arithmetic import research_decimal_context
 
 _COSTS = ("hourly_labor", "data", "compute", "operations", "review", "incidents", "migration", "capital")
 _TASK_VALUES = ("baseline_minutes", "candidate_minutes", "baseline_quality", "candidate_quality")
@@ -75,8 +76,7 @@ def evaluate_task_value(request):
               "limitation": "Caller-supplied paired tasks and period costs. No statistical, causal, investment-return or adoption claim."}
     if missing:
         return {**result, "status": "INCOMPLETE_INPUTS", "incremental_value": None}
-    with localcontext() as context:
-        context.prec = 80
+    with research_decimal_context(80):
         return _comparison(result, rows, costs, floor, tolerance)
 
 

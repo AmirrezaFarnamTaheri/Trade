@@ -1,0 +1,67 @@
+"""CLI lifecycle receipts bind explicit evidence without creating missing sources."""
+import json
+from hashlib import sha256
+
+import pytest
+
+from gym.cli import main
+from gym.services.thesis_lifecycle import SCHEMA
+from tests.test_thesis_lifecycle import Harness, policy, version
+from tests.test_workbench_cli import write
+
+
+def call(root, request, capsys, *extra):
+    path = write(root.parent / "request.json", request)
+    assert main(["workbench", "thesis-lifecycle", str(root), path, *extra]) == 0
+    return json.loads(capsys.readouterr().out)
+
+
+def register(root, capsys):
+    rules = call(root, {"schema": SCHEMA, "action": "register_policy", "request_id": "cli-policy",
+                        "policy": policy()}, capsys)
+    declared = call(root, {"schema": SCHEMA, "action": "register_version", "request_id": "cli-version",
+                           "policy_id": rules["event"]["id"], "version": version()}, capsys)
+    assert declared["event"]["admitted"] and not declared["funded_authority"]
+    return rules["event"]["id"], declared["event"]["id"]
+
+
+def test_lifecycle_cli_uses_explicit_native_evidence_and_retries_original_receipt(tmp_path, monkeypatch, capsys):
+    h = Harness(tmp_path, monkeypatch)
+    policy_id, version_id = register(h.root, capsys)
+    source = h.evidence / "research_protocol.sqlite3"
+    original = sha256(source.read_bytes()).hexdigest()
+    request = {"schema": SCHEMA, "action": "evaluate", "request_id": "cli-evaluate", "version_id": version_id}
+    first = call(h.root, request, capsys, "--evidence-root", str(h.evidence))
+    assert first["event"]["report"]["status"] == "HYPOTHETICAL_REVIEW"
+    assert first["event"]["source_observation_ids"] == sorted(h.source_ids)
+    repeated = call(h.root, request, capsys, "--evidence-root", str(h.evidence))
+    assert repeated["idempotent"] and repeated["event"] == first["event"]
+    queue = call(h.root, {"schema": SCHEMA, "action": "queue", "policy_id": policy_id,
+                          "through": None, "as_of": None}, capsys)
+    assert len(queue["queue_items"]) == 1 and not queue["eligible_for_research_reference"]
+    assert not first["funded_authority"] and not first["order_submitted"]
+    assert sha256(source.read_bytes()).hexdigest() == original
+
+
+def test_lifecycle_cli_missing_evidence_records_abstention_without_initializing_source(tmp_path, monkeypatch, capsys):
+    root = Harness(tmp_path, monkeypatch).root
+    _, version_id = register(root, capsys)
+    missing = tmp_path / "absent-evidence"
+    result = call(root, {"schema": SCHEMA, "action": "evaluate", "request_id": "cli-missing",
+                         "version_id": version_id}, capsys, "--evidence-root", str(missing))
+    assert result["event"]["report"]["status"] == "ABSTAIN"
+    assert not result["event"]["reference_gate"]["eligible_for_research_reference"]
+    assert not missing.exists()
+
+
+@pytest.mark.parametrize("extra,json_path", [([], False), (["--evidence-root", "never-opened"], False), ([], True)])
+def test_lifecycle_cli_queue_cannot_create_missing_registry_or_take_json_path(tmp_path, capsys, extra, json_path):
+    root = tmp_path / "absent-registry"
+    body = {"schema": SCHEMA, "action": "queue", "policy_id": "0" * 64, "through": None, "as_of": None}
+    if json_path:
+        body["evidence_root"] = str(tmp_path / "never-opened")
+    request = write(tmp_path / "queue.json", body)
+    assert main(["workbench", "thesis-lifecycle", str(root), request, *extra]) == 2
+    assert capsys.readouterr().err
+    assert not root.exists()
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["queue.json"]

@@ -1,0 +1,37 @@
+{
+  "status": "PASSED",
+  "source_head_before_fix": "1d880cc07b4e2f13e3bf338d163cce2bad3cf33d",
+  "source_patch_uncommitted": true,
+  "source_sha256": {
+    "gym-core/src/gym/domain/research_arithmetic.py": "ac7ae82c2ad1a38e544eebea1daeab10bf834bcb1aa550d38bf2e09a5310320c",
+    "gym-core/src/gym/domain/financial_statements.py": "673650a52ab11be504af82a3cac9eda8747a266532abf8b220de09a25254ff45",
+    "gym-core/src/gym/domain/model_provenance.py": "ec14af0fbaca54769607d408d6f0544c59cca2dc0b9e226348e286da6592b79a",
+    "gym-core/src/gym/domain/task_value.py": "8fd67764151b88a6baad9869b5980cf1f6edbebcf49e59903b7297b745bc9b44",
+    "gym-core/src/gym/services/investment_thesis.py": "bb9776872e27b015e3ee111af20c0b3900b3ab6a98703fea7fc2d51d83b6b758",
+    "gym-core/src/gym/services/research_observations.py": "cef48cc95dfc353abd99e209c2909dc0c8a9fbc4d53746813c37e212a12787f8",
+    "gym-core/tests/test_research_arithmetic_context.py": "91fa31ec3e54b28ebddb0c2e728305e5db051b973eb34a40b2a882db15bf0045"
+  },
+  "started_at": "2026-12-09T00:26:36.845343+00:00",
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_research_arithmetic_context.py",
+    "tests/test_task_value.py",
+    "tests/test_investment_thesis.py",
+    "tests/test_evidence_semantics.py",
+    "tests/test_evidence_consumers.py",
+    "tests/test_model_provenance.py",
+    "tests/test_financial_statement_xbrl.py",
+    "tests/test_financial_statements.py",
+    "tests/test_financial_statements_primary.py",
+    "tests/test_financial_statements_review.py",
+    "tests/test_thesis_lifecycle.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/decimal-corrected"
+  ],
+  "cwd": "gym-core",
+  "exit_code": 0,
+  "output_sha256": "2735bd58135fe7cf02caf89c3882ed81bbcdfc24e449cdf5475a116be76073c8",
+  "finished_at": "2026-12-09T00:26:39.527946+00:00"
+}

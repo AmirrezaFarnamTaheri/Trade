@@ -1,0 +1,22 @@
+{
+  "status": "PASSED",
+  "source_head": "8e918be36097ed14c003ad2de30475d022f8e49b",
+  "source_patch_uncommitted": true,
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "ruff",
+    "check",
+    "--select",
+    "C901",
+    "--config",
+    "lint.mccabe.max-complexity=20",
+    "src/gym/commands/workbench.py",
+    "tests/test_workbench_thesis_lifecycle.py"
+  ],
+  "cwd": "gym-core",
+  "started_at": "2026-12-09T00:27:27.629211+00:00",
+  "exit_code": 0,
+  "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+  "finished_at": "2026-12-09T00:27:27.652981+00:00"
+}

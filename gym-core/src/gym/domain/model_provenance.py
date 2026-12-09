@@ -1,9 +1,10 @@
 """Declared model-information contracts and paired diagnostics, never a clean-skill certificate."""
 
 import re
-from decimal import Decimal, localcontext
+from decimal import Decimal
 
 from .market_models import decimal, fields, instant
+from .research_arithmetic import research_decimal_context
 from .strategy import digest
 
 CLAIMS = ("EXPLORATORY", "CLEAN_HISTORICAL", "PROSPECTIVE")
@@ -199,14 +200,16 @@ def _historical_model_blockers(model, decision):
 
 
 def paired_diagnostics(protocol, forecasts, outcomes):
-    """Exact paired binary Brier losses. No probe can prove parametric cleanliness."""
+    """Exact binary losses; repeating means round half-even at 160 digits.
+
+    No probe can prove parametric cleanliness.
+    """
     models = (protocol["baseline_model_id"], protocol["candidate_model_id"])
     predictions = {(r["unit_id"], r["model_version_id"], r["variant"]): decimal(r["probability"]) for r in forecasts}
     targets = {r["unit_id"]: r["original_outcome"] for r in outcomes}
     variants = sorted(protocol["units"][0]["variants"])
     comparisons, sensitivities = [], []
-    with localcontext() as context:
-        context.prec = 160
+    with research_decimal_context(160):
         losses = {}
         for unit in protocol["units"]:
             key = unit["unit_id"]
