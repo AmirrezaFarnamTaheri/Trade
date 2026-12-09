@@ -1,0 +1,10 @@
+{
+  "source_commit": "541969319eac713e70bb5b96e05af362a1f24340",
+  "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp uv run --no-sync pytest --last-failed -q --tb=short",
+  "exit_code": 0,
+  "passed": 100,
+  "warnings": 1,
+  "duration_seconds": 28.43,
+  "scope": "Every failure/error from the initial full suite passed unchanged on the workspace filesystem. This isolates the failure to the original undersized /tmp tmpfs; no collector guard was lowered.",
+  "log_sha256": "c2247165f92f2105f0d4b3524279fefe778f49a30b2c8ecfe837774d7839b1f8"
+}

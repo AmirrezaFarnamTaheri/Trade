@@ -100,7 +100,31 @@ uv run --no-sync gymctl workbench task-value ../docs/research/2026-12-09-roadmap
 
 This example has one synthetic paired task. Its independently calculable cost is 10 baseline versus 7 candidate, including labor, compute and review. It does not estimate a real user's savings. Costs must share a declared period/currency and include labor, data, compute, operations, review, incidents, migration and capital. `null` remains unknown and produces `INCOMPLETE_INPUTS`; an explicit zero is a claim requiring justification. A candidate that misses the declared quality floor or permitted quality loss fails the quality gate even if it is faster. Reused independent-unit identifiers do not become new independent observations.
 
-The two owner task cards in `task-cards.json` remain unselected. Actual recurring tasks, owner, sources, budget and acceptance thresholds must be supplied before either vertical can be qualified for useful real work.
+The selected workflow in `task-cards.json` is autonomous trading with multi-asset portfolio and treasury management. The owner also authorized ordinary libraries/providers and adapting local data using the retained Wallex/Nobitex studies. Actual dataset bytes, account scope, liabilities, capital/risk budget and empirical acceptance thresholds remain explicit inputs. The earlier thesis and dated-liquidity cards remain useful components of that selected workflow.
+
+## Source-bound PAPER decisions
+
+```text
+gymctl workbench paper-workflow RUN_ROOT REQUEST.json --evidence-root EXISTING_EVIDENCE_ROOT --store demo
+```
+
+This command composes existing native evidence, portfolio planning, independent risk, capital leases, `FinancialStore`, `WorkflowOMS`, lot accounting, reconciliation and attribution. Requests use `tradinggym-paper-decision-workflow/1`, an explicit `paper` environment, a unique request ID, a declared mandate and source-backed target proposals. The strict schema and a fresh-clock synthetic request generator are in `services/decision_workflow_example.py`; complete behavior and validation are documented in [the paper workflow report](workers/paper-decision-workflow/report.md).
+
+The mandate declares owner/account scope, allowed purposes, minimum/maximum holding horizon, cash, gross risk, order/notional limits and evidence/quote ages. Actual native receipt time is required. Missing, stale, unauthorized-for-use or receipt-unknown evidence abstains. Targets and priorities remain declarations; resolving a fact does not itself infer a profitable trade. This adapter supports isolated unleveraged BTC/ETH–USDT scenarios. The broader autonomous portfolio coordinator is tracked separately.
+
+Choose `FULL_FILL_AT_SUPPLIED_BOOK` or `UNKNOWN_DELIVERY_LATE_FILL`. The latter retains native holds through delivery uncertainty, cancellation acknowledgment, a partial fill and an unmatched terminal report; a later fill permits verified settlement. The report includes all intermediate quantities, held cash and financial heads. These schedules are synthetic scenarios, not measured exchange fill probabilities.
+
+Registration freezes request, evidence and source/runtime identity before private calculation. An exact retry returns the saved result and verified financial snapshot; changed content under the same ID is refused. An interrupted unfinished private scenario is recomputed from its frozen inputs. This is isolated replay recovery, not continuation of a shared running financial account. The optional `live` store name selects an evidence namespace only; execution remains PAPER.
+
+## Continuous local thesis monitoring
+
+```text
+gymctl workbench thesis-monitor-watch ROOT WATCH.json --evidence-root EXISTING_EVIDENCE_ROOT --delivery-root REPORT_DIRECTORY --store demo
+```
+
+The request is exactly `{"schema":"tradinggym-thesis-monitor-watch/1","policy_id":"EXISTING_POLICY_EVENT_SHA256","max_evaluations":8,"interval_seconds":60,"max_cycles":10}`. The policy must already exist. Set `max_cycles` to `null` only for an explicitly continuous invocation. The process uses existing ownership and heartbeat mechanisms, runs ticks serially, recovers already committed report deliveries before producing more work, and writes immutable local reports identified by evaluation events.
+
+Report-delivery failure never discards the committed evaluation. Restart with the same policy and destination to recover missing files; conflicting content is refused. Completion exits 0, interruption 130, tick failure 2, delivery failure 3 and exhausted lifecycle capacity 4. Local process liveness is observed only while this invocation runs. Installing a service, sending a human notification and ranking actual portfolio consequences remain separate work. See [the watcher guide](workers/coordinator/thesis-monitor-watch.md) for the actual-clock two-cycle receipt and fault behavior.
 
 ## Isolated RL smoke and retained research evidence
 
