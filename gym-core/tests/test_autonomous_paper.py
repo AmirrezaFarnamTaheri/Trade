@@ -10,7 +10,7 @@ from fractions import Fraction
 import pytest
 
 from gym.domain.autonomous_paper import SCHEMA, validate_request
-from gym.domain.model import InstrumentId
+from gym.domain.model import InstrumentId, iso
 from gym.domain.strategy import digest
 from gym.services import autonomous_paper as coordinator
 from gym.services import autonomous_paper_replay as replay
@@ -22,6 +22,7 @@ from gym.services.autonomous_paper_sources import (
     source_location,
 )
 from gym.services.autonomous_paper_treasury import reserve_treasury
+from gym.services.data_portal import DataPortal
 from gym.services.experiment_registry import ExperimentRegistry
 from tests.support import START, market_db, quote_history
 
@@ -309,3 +310,35 @@ def test_frozen_market_consumes_exact_verified_bytes_during_path_replacement(tmp
     finally:
         first_path.write_bytes(original_bytes)
     assert sources.file_digest(first_path) == first["snapshot_sha256"]
+
+
+@pytest.mark.parametrize("field", ["specification", "book_availability", "rule_known_at"])
+def test_noncanonical_native_clock_cannot_select_future_inputs_before_registration(tmp_path, field):
+    database = native_fixture(tmp_path / "source")
+    misleading = "2026-10-29T09:10:00-00:10"  # 09:20 UTC, lexically before 09:15 UTC.
+    if field == "specification":
+        database.c.execute("UPDATE instrument_specs SET valid_to=? WHERE instrument_id='wallex:BTCUSDT'", (misleading,))
+        database.c.execute("INSERT INTO instrument_specs(instrument_id,valid_from,valid_to,spec,source) VALUES(?,?,?,?,?)",
+            ("wallex:BTCUSDT", misleading, None,
+             json.dumps({"stepSize": 8, "minQty": "0.00000001", "minNotional": "123"}), "MISLEADING_CLOCK_TEST"))
+        metadata = DataPortal(database).metadata_at("BTCUSDT", START + timedelta(minutes=15))
+        assert metadata["valid_from"] == START + timedelta(minutes=20)
+    elif field == "book_availability":
+        database.c.execute("UPDATE book_top SET ts_avail=? WHERE rowid=1", (misleading,))
+    else:
+        database.c.execute("UPDATE regime_events SET ts=?", (misleading,))
+    database.c.close()
+    with pytest.raises(ValueError, match="canonical fixed-width UTC"):
+        coordinator.autonomous_paper_research(tmp_path / "runs", request(), market_root=tmp_path / "source")
+    with ExperimentRegistry(tmp_path / "runs", store="demo") as registry:
+        assert registry.conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("field", ["ts_recv", "ts_event"])
+def test_native_availability_cannot_precede_received_or_proven_event_time(tmp_path, field):
+    database = native_fixture(tmp_path / "source")
+    database.c.execute(f"UPDATE book_top SET {field}=?,clock_status=? WHERE rowid=1",
+                       (iso(START + timedelta(seconds=1)), "EVENT_CLOCK_PROVEN" if field == "ts_event" else "EVENT_CLOCK_UNPROVEN"))
+    database.c.close()
+    with pytest.raises(ValueError, match="availability cannot precede"):
+        coordinator.autonomous_paper_research(tmp_path / "runs", request(), market_root=tmp_path / "source")

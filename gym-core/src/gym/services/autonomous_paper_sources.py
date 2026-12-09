@@ -5,6 +5,7 @@ import json
 import os
 import sqlite3
 from contextlib import closing, contextmanager
+from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -124,6 +125,7 @@ class _MemoryMarketDB(MarketDB):
 
 
 def market_preflight(database, request):
+    _validate_native_clocks(database, request)
     start, end = instant(request["from"]), instant(request["to"])
     total, reports = 0, []
     for account in request["accounts"]:
@@ -147,6 +149,49 @@ def market_preflight(database, request):
         reports.append({"markets": rows, "reason": "MISSING_INSTRUMENT_TERMS" if not all(row["terms_cover_window"] for row in rows)
                         else "NO_MARKET_OBSERVATIONS" if not all(row["observations"] for row in rows) else None})
     return reports
+
+
+def _validate_native_clocks(database, request):
+    """Reject noncanonical ordering keys before any SQL clock comparison."""
+    @lru_cache(maxsize=4096)
+    def canonical(stamp):
+        try:
+            parsed = instant(stamp)
+            if iso(parsed) == stamp:
+                return parsed
+        except (TypeError, ValueError):
+            pass
+        raise ValueError("native market clocks require canonical fixed-width UTC timestamps")
+
+    count = 0
+    keys = sorted({account["venue"] + ":" + symbol for account in request["accounts"] for symbol in account["symbols"]})
+    for stamps in _stored_ordering_clocks(database, keys):
+        for stamp in stamps:
+            if stamp is not None:
+                count += 1
+                if count > 2_000_000:
+                    raise ValueError("native archive clock-validation workload exceeds 2000000 values")
+                canonical(stamp)
+    _clock_relations(database, keys)
+
+
+def _stored_ordering_clocks(database, keys):
+    yield from database.c.execute("SELECT ts FROM regime_events")
+    for key in keys:
+        yield from database.c.execute("SELECT valid_from,valid_to FROM instrument_specs WHERE instrument_id=?", (key,))
+        columns = "ts_avail,ts_recv,ts_event,ts_pub" if database.schema_version >= 8 else "ts_avail"
+        yield from database.c.execute(f"SELECT {columns} FROM book_top WHERE instrument_id=?", (key,))
+
+
+def _clock_relations(database, keys):
+    if database.schema_version < 8:
+        return
+    for key in keys:
+        invalid = database.c.execute("SELECT 1 FROM book_top WHERE instrument_id=? AND (ts_recv>ts_avail "
+            "OR clock_status NOT IN ('EVENT_CLOCK_PROVEN','EVENT_CLOCK_UNPROVEN') "
+            "OR (clock_status='EVENT_CLOCK_PROVEN' AND (ts_event IS NULL OR ts_event>ts_avail))) LIMIT 1", (key,)).fetchone()
+        if invalid:
+            raise ValueError("native market availability cannot precede receipt or proven event clocks")
 
 
 def _decision_freshness(portal, symbol, start, end, resolution):
