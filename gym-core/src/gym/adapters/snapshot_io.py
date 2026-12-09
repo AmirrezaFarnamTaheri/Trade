@@ -1,28 +1,9 @@
 """Read-only SQLite snapshot and append-only record readers."""
 import json
-import math
 from contextlib import contextmanager
 from pathlib import Path
 
-
-def _unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("duplicate journal object key")
-        result[key] = value
-    return result
-
-
-def _reject_constant(value):
-    raise ValueError(f"nonfinite journal constant: {value}")
-
-
-def _finite_float(value):
-    result = float(value)
-    if not math.isfinite(result):
-        raise ValueError("journal number is outside finite float range")
-    return result
+from ..domain.model import strict_loads
 
 
 def _validate_depth(obj):
@@ -36,6 +17,21 @@ def _validate_depth(obj):
             pending.extend((child, depth + 1) for child in children if isinstance(child, (dict, list)))
 
 
+def _parse_record(text):
+    obj = strict_loads(text, "journal JSON")
+    if type(obj) is not dict:
+        raise ValueError("journal record must be a JSON object")
+    _validate_depth(obj)
+    return obj
+
+
+def encode_jsonl_record(record: dict) -> str:
+    """Validate the serialized object before any journal mutation."""
+    line = json.dumps(record, sort_keys=True, allow_nan=False)
+    _parse_record(line)
+    return line
+
+
 def read_jsonl_records(journal_path: Path) -> tuple[list[dict], int]:
     """Read valid JSONL dict records, counting any torn or corrupt lines instead of crashing."""
     if not journal_path.is_file():
@@ -47,15 +43,8 @@ def read_jsonl_records(journal_path: Path) -> tuple[list[dict], int]:
             if not line.strip():
                 continue
             try:
-                obj = json.loads(line.decode("utf-8"), object_pairs_hook=_unique_object,
-                                 parse_constant=_reject_constant, parse_float=_finite_float)
-                _validate_depth(obj)
+                rows.append(_parse_record(line.decode("utf-8")))
             except (ValueError, RecursionError):
-                corrupt += 1
-                continue
-            if isinstance(obj, dict):
-                rows.append(obj)
-            else:
                 corrupt += 1
     return rows, corrupt
 
