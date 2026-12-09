@@ -1,0 +1,87 @@
+{
+  "schema": "tradinggym-hosted-checkpoint/1",
+  "observed_at": "2026-12-09T00:20:25.298Z",
+  "source_commit": "af4c38ad20ea8fec9e1a7a52ed18feb31e2174cc",
+  "source_tree": "23b24b0498ede594d6a10d20ecb1e867e140a649",
+  "run_id": 48192744532,
+  "run_url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48192744532",
+  "applicable_jobs_passed": 10,
+  "scheduled_only_jobs_skipped": 2,
+  "jobs": [
+    {
+      "id": 147924495556,
+      "name": "Secrets and dependency audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496129,
+      "name": "rust (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496166,
+      "name": "Mutation regression gate (critical cohort)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496205,
+      "name": "Real-browser UI smoke (Edge, Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496231,
+      "name": "rust-kernel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496250,
+      "name": "sbom",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496254,
+      "name": "rust (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496307,
+      "name": "python",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924496402,
+      "name": "B3 encrypt synthetic ledger on Linux runner",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147924497915,
+      "name": "Extended mutation assessment of money and statistics (weekly)",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 147924581390,
+      "name": "Disposable Windows SCM + access-control integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 147924900147,
+      "name": "B3 decrypt and verify on independent Windows runner",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Earlier published temporal/capability implementation before independent corrections and later statement/claim/model/lifecycle additions. Later source requires its own CI.",
+  "installed_host_qualified": false,
+  "funded_authority": false
+}
