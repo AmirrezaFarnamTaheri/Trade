@@ -126,6 +126,28 @@ The request is exactly `{"schema":"tradinggym-thesis-monitor-watch/1","policy_id
 
 Report-delivery failure never discards the committed evaluation. Restart with the same policy and destination to recover missing files; conflicting content is refused. Completion exits 0, interruption 130, tick failure 2, delivery failure 3 and exhausted lifecycle capacity 4. Local process liveness is observed only while this invocation runs. Installing a service, sending a human notification and ranking actual portfolio consequences remain separate work. See [the watcher guide](workers/coordinator/thesis-monitor-watch.md) for the actual-clock two-cycle receipt and fault behavior.
 
+## Pinned local data and autonomous portfolio/treasury research
+
+```text
+gymctl workbench adapt-local-data ADAPTATION.json --output-root BUNDLE_DIRECTORY
+gymctl workbench autonomous-paper RUN_ROOT AUTONOMOUS.json --adapted-manifest BUNDLE.json --adapted-manifest-sha256 EXACT_SHA256 --store demo
+gymctl workbench autonomous-paper RUN_ROOT AUTONOMOUS.json --market-root EXISTING_MARKET_DIRECTORY --store demo
+```
+
+Choose exactly one source for `autonomous-paper`: a native market directory containing `market.db`, or the exact adaptation bundle and its external SHA-256 pin. All input paths must be explicit, absolute or relative to the invocation directory, without parent traversal. The adaptation request and its complete field contract are in [the local-data guide](workers/local-data-adaptation/report.md). It accepts bounded pinned OHLCV CSV files or an offline native candle-vintages snapshot. Original files remain unchanged. Actual source receipts remain distinct from assumed period-end availability; missing source clocks do not become observed quotes.
+
+The retained Wallex/Nobitex studies supply dated spread/depth evidence, sample counts and calibration knowledge times. The request supplies fees, instrument precision/minimums, stress multipliers, order caps and participation assumptions explicitly. The older report's assumed 30% Nobitex fee discount is excluded. No current fee tier, historical order-book ladder or private account data is inferred. Explicit IRR/RLS-to-TMN conversion also scales quote-denominated volume; base-denominated volume is preserved. The adapter creates bars and clearly marked synthetic quote scenarios. It refuses to call those scenarios real exchange observations.
+
+The original study databases referenced `D:/Github/Trade/data/live/` on the owner's machine. Those bytes are not available in this checkout. To use them, export a bounded frozen CSV or self-contained SQLite snapshot, compute its SHA-256, and set its exact path, units, columns and clock policy in `ADAPTATION.json`. The adapter verifies the pin before publication. A real user's dataset is not included in the repository examples. Public provider contracts and retained study limits are recorded in [the provider readback](workers/completion/provider-contract-readback.md) and [the venue review](workers/completion/iranian-venue-calibration-review.md).
+
+An autonomous request uses `tradinggym-autonomous-paper-research/1`, an explicit `paper` environment, a unique request ID, a bounded historical window, a native strategy, a declared mandate and separately scoped accounts. Each account declares its venue, quote currency/scale, opening cash, empty opening holdings, liabilities, minimum cash buffer, access status/expiry, symbols, policy and execution cost assumptions. All fields are required where the strict schema expects them; missing account facts are not guessed. The [autonomous worker report](workers/autonomous-paper/report.md) documents the contract and executable example.
+
+The coordinator protects dated liabilities and the cash buffer before assigning investable cash. It then generates targets through the existing causal native strategy and portfolio replay. Account, venue and currency scopes stay separate. Frozen, expired, underfunded or stale-data scenarios produce retained no-trade outcomes; a later cash surplus does not erase a missed obligation. A verified causal adaptation can feed this replay, while retrospective calibration and mismatched fees are refused. Registration retains the complete frozen source and request before calculation. Exact retries return the saved result, even if the original source later changes or disappears.
+
+The execution engine is `NATIVE_PORTFOLIO_BOOKED_NOTIONAL_V1`. Its balances use native Decimal booked notionals and may retain fractions smaller than financial-journal quanta. Accounts replay independently and may reuse the same displayed tape capacity. Joint allocation of shared market liquidity, a persistent running financial account and cross-venue transfers are outside this calculation. The separate `paper-workflow` command above is the bounded adapter through canonical `FinancialStore` and `WorkflowOMS`; neither command establishes funded authority.
+
+The hourly synthetic data example intentionally has no fresh quote at its decision boundary under the native 120-second quote-age limit. Its no-trade result is retained. The separate one-minute autonomous example exercises automatic decisions and simulated fills without relaxing that limit or inventing observations between bars. Both examples are software evidence, not estimates of investment returns or live fill probability.
+
 ## Isolated RL smoke and retained research evidence
 
 ```bash

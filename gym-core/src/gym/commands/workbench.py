@@ -11,6 +11,7 @@ from .common import _strict_offline_json
 def add_workbench_arguments(sub):
     workbench = sub.add_parser("workbench", help="local research, paper workflows and recoverable investigations")
     actions = workbench.add_subparsers(dest="workbench_action", required=True)
+    _add_local_portfolio_arguments(actions)
     for action in ("task-value", "liquidity", "thesis-fixture", "rl-study", "decision-context", "capability-scope",
                    "claim-exposure", "statements", "claim-journals"):
         parser = actions.add_parser(action)
@@ -49,6 +50,20 @@ def add_workbench_arguments(sub):
     restore.add_argument("root", type=Path)
     restore.add_argument("sha256")
     restore.add_argument("destination", type=Path)
+
+
+def _add_local_portfolio_arguments(actions):
+    adapt = actions.add_parser("adapt-local-data", help="derive pinned venue scenarios from explicit local data")
+    adapt.add_argument("input", type=Path, help="strict JSON with pinned dataset and study inputs")
+    adapt.add_argument("--output-root", type=Path, required=True, help="new immutable research artifact directory")
+    autonomous = actions.add_parser("autonomous-paper", help="run causal multi-asset strategy and treasury research")
+    autonomous.add_argument("root", type=Path, help="local immutable research registry")
+    autonomous.add_argument("input", type=Path, help="strict frozen strategy, account and treasury request")
+    source = autonomous.add_mutually_exclusive_group(required=True)
+    source.add_argument("--market-root", type=Path, help="existing native market database directory")
+    source.add_argument("--adapted-manifest", type=Path, help="verified local-data adaptation manifest")
+    autonomous.add_argument("--adapted-manifest-sha256", help="out-of-band SHA-256 pin for the adapted manifest")
+    autonomous.add_argument("--store", choices=("demo", "live"), default="demo")
 
 
 def _input(args):
@@ -176,6 +191,16 @@ def workbench_cmd(args):
         from ..services.decision_workflow import paper_decision_workflow
 
         result = paper_decision_workflow(args.root, _input(args), store=args.store, evidence_root=args.evidence_root)
+    elif action == "adapt-local-data":
+        from ..services.local_data_adaptation import adapt_local_data
+
+        result = adapt_local_data(_input(args), output_root=args.output_root)
+    elif action == "autonomous-paper":
+        from ..services.autonomous_paper import autonomous_paper_research
+
+        result = autonomous_paper_research(args.root, _input(args), market_root=args.market_root,
+                                          adapted_manifest=args.adapted_manifest,
+                                          adapted_manifest_sha256=args.adapted_manifest_sha256, store=args.store)
     else:
         result = _scenario(action, _input(args))
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False, default=str))

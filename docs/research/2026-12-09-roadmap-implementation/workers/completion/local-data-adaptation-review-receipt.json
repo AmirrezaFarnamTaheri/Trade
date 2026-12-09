@@ -1,0 +1,58 @@
+{
+  "schema": "tradinggym-local-data-adaptation-independent-review/1",
+  "source_commit": "7e515f3cb1030d87c303452adba9308d03e1516f",
+  "implementation_commit": "38467134cc778fdb14dc83ab3e7f6cc829fb41f1",
+  "clean_worktree_at_pinned_test": true,
+  "followup_documentation_commit": "f0c20eec8519a8b891f4c8a10c12b25ddb91ba10",
+  "followup_changes_inspected": [
+    "docs/research/2026-12-09-roadmap-implementation/workers/local-data-adaptation/checkpoint.json",
+    "docs/research/2026-12-09-roadmap-implementation/workers/local-data-adaptation/report.md"
+  ],
+  "source_and_tests_unchanged_in_followup": true,
+  "status": "PASS_SCOPED",
+  "files": {
+    "gym-core/src/gym/services/local_data_files.py": "d72572b0bea4faf13317f60a0d24ce3808beb13a97de11e1fdf5af13744237a4",
+    "gym-core/src/gym/services/local_data_inputs.py": "3152d38e585e4ecef0bdedd6e71c60911b5676bb1f72d4cf22c421dae8ac2cd2",
+    "gym-core/src/gym/services/local_data_calibration.py": "3b567fda93c5d2acf0d00de92e95643777b38b4e32f348b602ae2bb63198c82c",
+    "gym-core/src/gym/services/local_data_adaptation.py": "1f70b9c408546f081761d460c6d98a361f1b3f4ec2b579bbe3809ba3e6bd49eb",
+    "gym-core/src/gym/services/local_data_adaptation_example.py": "080bff32ec249484225e07ba3a9368ec0c368392e128e5fd32b843dd6f07208c",
+    "gym-core/tests/test_local_data_adaptation.py": "41f4d822c81be5ad514733af5d28f53bfb28e2482de57ae3be81e23493f6fa48"
+  },
+  "independently_run_tests": {
+    "command": "PYTHONPATH=src /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest tests/test_local_data_adaptation.py -q --basetemp=/workspace/scratch/ccc213fb78bf/ci-review-adaptation-pinned",
+    "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-monitor-watch/gym-core",
+    "passed": 36,
+    "duration_seconds": 0.28,
+    "exit_code": 0
+  },
+  "initial_findings": [
+    "Native SQLite text ordering admitted a parsed future receipt beyond through",
+    "Inherited Decimal traps changed identical-request success",
+    "Rehashed bundle could contradict declared fees through its cost_model"
+  ],
+  "all_initial_findings_fixed_and_regressed": true,
+  "example_readback": {
+    "path": "/workspace/scratch/ccc213fb78bf/local-data-adaptation-demo/bundles/dbf9b1c4f4930fce750bfe88615a046369358eab80d40c26dcedb7c0faafcfae.json",
+    "manifest_sha256": "dbf9b1c4f4930fce750bfe88615a046369358eab80d40c26dcedb7c0faafcfae",
+    "bars": 60,
+    "quotes": 60,
+    "scenarios": 2,
+    "source_venues": [
+      "synthetic"
+    ],
+    "all_quotes_synthetic": true,
+    "eligible_flags": {
+      "funded": false,
+      "historical_l2_reconstruction": false,
+      "independent_fill_evidence": false,
+      "live_execution": false,
+      "promotion": false
+    }
+  },
+  "scope_limits": [
+    "Bounded offline adaptation only; coordinator projection and full-suite/hosted results are separate",
+    "Real original-machine datasets are not present; evidence is retained historical study plus clearly synthetic demo",
+    "No actual fills, account terms, current fee tiers or live authorization are established",
+    "No guarantee against an administrator replacing directory mounts; output immutability is content-addressed and verified on read"
+  ]
+}
