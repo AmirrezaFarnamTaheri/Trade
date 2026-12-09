@@ -1,0 +1,1001 @@
+{
+  "schema": "tradinggym-thesis-watch-example/1",
+  "executed_at": "2026-12-09T18:04:58.035686Z",
+  "source_baseline": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+  "source_module_sha256": "54479125761ba64983ae821e507483b04305f37cf521326c26baefd86e2ac4ed",
+  "scope": "Synthetic local fixture with actual native clocks and a real one-second wait; no installed service or external delivery.",
+  "inputs": {
+    "observations": [
+      {
+        "source_id": "issuer",
+        "series": "holder-cashflow",
+        "subject": "synthetic-equity",
+        "kind": "FUNDAMENTAL",
+        "unit": "USD",
+        "value": "100",
+        "published_at": "2026-10-29T09:00:00+00:00",
+        "revision_at": null,
+        "measured_at": "2026-10-29T09:00:00+00:00",
+        "evidence": {
+          "reporting_context": {
+            "taxonomy": "synthetic-example",
+            "concept": "HolderDistributableCashFlow",
+            "period_start": "2025-10-29T09:00:00+00:00",
+            "period_end": "2026-10-29T09:00:00+00:00",
+            "basis": "DURATION",
+            "dimensions": {
+              "scope": "equity-holders",
+              "claim_id": "synthetic-equity:common"
+            }
+          },
+          "measure": {
+            "kind": "MONEY",
+            "currency": "USD",
+            "scale": 0
+          },
+          "document": {
+            "uri": "urn:tradinggym:synthetic:cashflow",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "fixture:cash-flow-1",
+            "authority": "ISSUER"
+          },
+          "rights": {
+            "status": "DECLARED_ALLOWED",
+            "uses": [
+              "RESEARCH_READ",
+              "DERIVE",
+              "DISPLAY"
+            ],
+            "basis": "Synthetic test fixture; no real source entitlement asserted",
+            "expires_at": null
+          },
+          "revision": 0,
+          "supersedes": [],
+          "status": "ACTIVE",
+          "expires_at": "2026-12-10T18:03:17.474491Z"
+        }
+      },
+      {
+        "source_id": "issuer",
+        "series": "shares",
+        "subject": "synthetic-equity",
+        "kind": "FUNDAMENTAL",
+        "unit": "shares",
+        "value": "10",
+        "published_at": "2026-10-29T09:00:00+00:00",
+        "revision_at": null,
+        "measured_at": "2026-10-29T09:00:00+00:00",
+        "evidence": {
+          "reporting_context": {
+            "taxonomy": "synthetic-example",
+            "concept": "SharesOutstanding",
+            "period_start": "2026-10-29T09:00:00+00:00",
+            "period_end": "2026-10-29T09:00:00+00:00",
+            "basis": "INSTANT",
+            "dimensions": {
+              "scope": "equity-holders",
+              "claim_id": "synthetic-equity:common"
+            }
+          },
+          "measure": {
+            "kind": "SHARES",
+            "currency": null,
+            "scale": 0
+          },
+          "document": {
+            "uri": "urn:tradinggym:synthetic:cashflow",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "fixture:cash-flow-1",
+            "authority": "ISSUER"
+          },
+          "rights": {
+            "status": "DECLARED_ALLOWED",
+            "uses": [
+              "RESEARCH_READ",
+              "DERIVE",
+              "DISPLAY"
+            ],
+            "basis": "Synthetic test fixture; no real source entitlement asserted",
+            "expires_at": null
+          },
+          "revision": 0,
+          "supersedes": [],
+          "status": "ACTIVE",
+          "expires_at": "2026-12-10T18:03:17.474491Z"
+        }
+      },
+      {
+        "source_id": "issuer",
+        "series": "holder-rights",
+        "subject": "synthetic-equity",
+        "kind": "NEWS",
+        "unit": "text",
+        "value": "Synthetic common-equity residual-claim declaration; no legal entitlement asserted.",
+        "published_at": "2026-10-29T09:00:00+00:00",
+        "revision_at": null,
+        "evidence": {
+          "reporting_context": {
+            "taxonomy": "synthetic-example",
+            "concept": "CommonEquityResidualClaim",
+            "period_start": "2026-10-29T09:00:00+00:00",
+            "period_end": "2026-10-29T09:00:00+00:00",
+            "basis": "INSTANT",
+            "dimensions": {
+              "scope": "equity-holders",
+              "claim_id": "synthetic-equity:common"
+            }
+          },
+          "measure": {
+            "kind": "TEXT",
+            "currency": null,
+            "scale": 0
+          },
+          "document": {
+            "uri": "urn:tradinggym:synthetic:cashflow",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "fixture:cash-flow-1",
+            "authority": "ISSUER"
+          },
+          "rights": {
+            "status": "DECLARED_ALLOWED",
+            "uses": [
+              "RESEARCH_READ",
+              "DERIVE",
+              "DISPLAY"
+            ],
+            "basis": "Synthetic test fixture; no real source entitlement asserted",
+            "expires_at": null
+          },
+          "revision": 0,
+          "supersedes": [],
+          "status": "ACTIVE",
+          "expires_at": "2026-12-10T18:03:17.474491Z"
+        }
+      }
+    ],
+    "policy": {
+      "schema": "tradinggym-thesis-lifecycle/1",
+      "action": "register_policy",
+      "request_id": "example-policy",
+      "policy": {
+        "policy_id": "declared-review-policy",
+        "max_active_theses": 4,
+        "max_pending_reviews": 8,
+        "review_capacity_per_window": 8,
+        "window_seconds": 86400,
+        "review_interval_seconds": 60,
+        "max_evaluation_age_seconds": 1
+      }
+    },
+    "version": {
+      "schema": "tradinggym-thesis-lifecycle/1",
+      "action": "register_version",
+      "request_id": "example-version",
+      "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+      "version": {
+        "thesis_id": "synthetic-common-equity-review",
+        "version_tag": "v1",
+        "owner_id": "declared-owner",
+        "mandate_id": "research-only",
+        "materiality": {
+          "priority": "HIGH",
+          "basis": "Synthetic declared priority, not observed loss"
+        },
+        "thesis": {
+          "thesis_id": "synthetic-common-equity-review",
+          "subject": "synthetic-equity",
+          "claim_id": "synthetic-equity:common",
+          "as_of": null,
+          "expires_at": "2026-12-09T19:03:17.474491Z",
+          "synthetic": true,
+          "claim_kind": "COMMON_EQUITY",
+          "cashflow_reference": {
+            "source_id": "issuer",
+            "series": "holder-cashflow",
+            "subject": "synthetic-equity",
+            "kind": "FUNDAMENTAL",
+            "unit": "USD"
+          },
+          "shares_reference": {
+            "source_id": "issuer",
+            "series": "shares",
+            "subject": "synthetic-equity",
+            "kind": "FUNDAMENTAL",
+            "unit": "shares"
+          },
+          "holder_rights_reference": {
+            "source_id": "issuer",
+            "series": "holder-rights",
+            "subject": "synthetic-equity",
+            "kind": "NEWS",
+            "unit": "text"
+          },
+          "scenarios": [
+            {
+              "name": "flat-two-years",
+              "currency": "USD",
+              "growth_rates": [
+                "0",
+                "0"
+              ],
+              "discount_rate": "0.1",
+              "terminal_multiple": "0",
+              "assumption_basis": "Synthetic two-year finite cash-flow scenario with no terminal value.",
+              "calibration_id": null
+            }
+          ],
+          "invalidation_rules": [
+            {
+              "reference": {
+                "source_id": "issuer",
+                "series": "holder-cashflow",
+                "subject": "synthetic-equity",
+                "kind": "FUNDAMENTAL",
+                "unit": "USD"
+              },
+              "operator": "LT",
+              "threshold": "80",
+              "unit": "USD",
+              "reason": "Declared holder cash flow below the scenario's minimum support."
+            }
+          ],
+          "max_age_seconds": 31622400,
+          "workflow_costs": {
+            "status": "DECLARED_SCENARIO",
+            "currency": "USD",
+            "data": "0",
+            "compute": "1",
+            "labor": "2",
+            "other": "0",
+            "basis": "Synthetic workflow-cost assumptions; not observed expenses."
+          }
+        }
+      }
+    },
+    "watch": {
+      "schema": "tradinggym-thesis-monitor-watch/1",
+      "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+      "max_evaluations": 1,
+      "interval_seconds": 1,
+      "max_cycles": 2
+    }
+  },
+  "result": {
+    "schema": "tradinggym-thesis-monitor-watch/1",
+    "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+    "store": "demo",
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "started_at": "2026-12-09T18:04:58.039428Z",
+    "stopped_at": "2026-12-09T18:04:59.052342Z",
+    "cycles_completed": 2,
+    "committed_evaluation_count": 2,
+    "last_tick": {
+      "schema": "tradinggym-thesis-monitor/1",
+      "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+      "as_of": "2026-12-09T18:04:59.048376Z",
+      "due_count": 1,
+      "processed_count": 1,
+      "deferred_count": 0,
+      "journal_capacity_remaining": 9996,
+      "evaluations": [
+        {
+          "version_id": "f5bea5c6bf9080e3e063cbf2e27e01f8bcab7f10b47196dfb6ac21f625520e6b",
+          "evaluation_id": "e399f0b4c208f47c1fe74f3142af842e3662630b20e9ce4f384913d45d5f47b4",
+          "operation_id": "monitor-1237f870fec0751123c798e7841225ca2dde85842a5f78f258eca2660922f3aa",
+          "scheduled_due_at": "2026-12-09T18:04:59.042364Z",
+          "report_status": "HYPOTHETICAL_REVIEW",
+          "report_reason": "SOURCE_AND_RIGHTS_DECLARATIONS_REQUIRE_INDEPENDENT_REVIEW",
+          "pending_review": true
+        }
+      ],
+      "ordering": "OLDEST_DUE_THEN_VERSION_ID",
+      "funded_authority": false,
+      "order_submitted": false,
+      "promotion_authority": false,
+      "eligible_for_research_reference": false,
+      "reviewer_authenticated": false,
+      "process_liveness": "UNKNOWN",
+      "delivery": "LOCAL_RECEIPT_ONLY"
+    },
+    "last_tick_completed_at": "2026-12-09T18:04:59.050710Z",
+    "reports_written": 2,
+    "report_verifications": 1,
+    "startup_reports_recovered": 0,
+    "last_delivered_event_id": "e399f0b4c208f47c1fe74f3142af842e3662630b20e9ce4f384913d45d5f47b4",
+    "delivery_event_id": null,
+    "last_delivery_completed_at": "2026-12-09T18:04:59.052039Z",
+    "interrupted_tick_may_have_committed": false,
+    "phase": "DELIVERY",
+    "ownership_acquired": true,
+    "process_liveness": "STOPPED",
+    "delivery": "LOCAL_REPORT_FILES_ONLY",
+    "installed_service": false,
+    "funded_authority": false,
+    "order_submitted": false,
+    "promotion_authority": false,
+    "reviewer_authenticated": false,
+    "eligible_for_research_reference": false,
+    "observation_scope": "This invocation and the existing OS owner lock only; no external host or human delivery proof."
+  },
+  "deliveries": [
+    {
+      "file_name": "demo-1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16-c39326864fcb5808d057989de4a4aaeb0d3f0a3fb52066921aecc587070713d3.json",
+      "sha256": "e803f2168a5b4c16ed7501900fb9d3a31e81245a0bc456f40a168c505f9d312a",
+      "report": {
+        "delivery": "LOCAL_REPORT_FILE",
+        "eligible_for_research_reference": false,
+        "event": {
+          "capacity": {
+            "active_theses": 1,
+            "capacity_authenticity": "UNVERIFIED",
+            "declared_capacity": 8,
+            "max_active_theses": 4,
+            "max_pending_reviews": 8,
+            "pending_reviews": 1,
+            "performed_reviews": 0,
+            "remaining_reviews": 8,
+            "window_end": "2026-12-10T18:04:58.038039Z",
+            "window_start": "2026-12-09T18:04:58.038039Z"
+          },
+          "family": "THESIS_LIFECYCLE_V1",
+          "id": "c39326864fcb5808d057989de4a4aaeb0d3f0a3fb52066921aecc587070713d3",
+          "kind": "RESEARCH_NOTES",
+          "operation_id": "monitor-0970ff9af6bf2a01b33d47a2e911ca2c13917f1e3bc1dcaf95b4866b812824c1",
+          "parent": "f5bea5c6bf9080e3e063cbf2e27e01f8bcab7f10b47196dfb6ac21f625520e6b",
+          "pending_review": true,
+          "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+          "previous_evaluation_id": null,
+          "previous_event_sha256": "f5bea5c6bf9080e3e063cbf2e27e01f8bcab7f10b47196dfb6ac21f625520e6b",
+          "record_type": "EVALUATION",
+          "recorded_at": "2026-12-09T18:04:58.042364Z",
+          "reference_gate": {
+            "as_of": "2026-12-09T18:04:58.042209Z",
+            "eligible_for_research_reference": false,
+            "qualification": "Local documentary research-reference gate at this evaluation only; never financial or promotion authority.",
+            "reasons": [
+              "REVIEW_UNRESOLVED_OR_NOT_ACCEPTED"
+            ],
+            "reviewer_authenticated": false,
+            "source_authenticity_verified": false
+          },
+          "report": {
+            "account_nav": null,
+            "as_of": "2026-12-09T18:04:58.040981Z",
+            "claim_id": "synthetic-equity:common",
+            "consumed_at": "2026-12-09T18:04:58.040981Z",
+            "expires_at": "2026-12-09T19:03:17.474491Z",
+            "facts": [
+              {
+                "context_id": "c0e1dc1b729400defde3890e566694648debdcdcf9b2ba92b299e44d455a80b2",
+                "evidence": {
+                  "document": {
+                    "authority": "ISSUER",
+                    "locator": "fixture:cash-flow-1",
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "uri": "urn:tradinggym:synthetic:cashflow"
+                  },
+                  "expires_at": "2026-12-10T18:03:17.474491Z",
+                  "measure": {
+                    "currency": "USD",
+                    "kind": "MONEY",
+                    "scale": 0
+                  },
+                  "reporting_context": {
+                    "basis": "DURATION",
+                    "concept": "HolderDistributableCashFlow",
+                    "dimensions": {
+                      "claim_id": "synthetic-equity:common",
+                      "scope": "equity-holders"
+                    },
+                    "period_end": "2026-10-29T09:00:00.000000Z",
+                    "period_start": "2025-10-29T09:00:00.000000Z",
+                    "taxonomy": "synthetic-example"
+                  },
+                  "revision": 0,
+                  "rights": {
+                    "basis": "Synthetic test fixture; no real source entitlement asserted",
+                    "expires_at": null,
+                    "status": "DECLARED_ALLOWED",
+                    "uses": [
+                      "DERIVE",
+                      "DISPLAY",
+                      "RESEARCH_READ"
+                    ]
+                  },
+                  "status": "ACTIVE",
+                  "supersedes": []
+                },
+                "kind": "FUNDAMENTAL",
+                "known_at": "2026-12-09T18:04:58.036738Z",
+                "measured_at": "2026-10-29T09:00:00.000000Z",
+                "observation_id": "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                "origin": "USER_SUPPLIED_OBSERVATION",
+                "published_at": "2026-10-29T09:00:00.000000Z",
+                "received_at": "2026-12-09T18:04:58.036738Z",
+                "revision_at": null,
+                "rights_verified": false,
+                "series": "holder-cashflow",
+                "source_authenticity_verified": false,
+                "source_id": "issuer",
+                "store": "demo",
+                "subject": "synthetic-equity",
+                "unit": "USD",
+                "value": "100"
+              },
+              {
+                "context_id": "47a76443eb97d285baae3e9c13d9f37325b60a39d8334255464d31de43ddda44",
+                "evidence": {
+                  "document": {
+                    "authority": "ISSUER",
+                    "locator": "fixture:cash-flow-1",
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "uri": "urn:tradinggym:synthetic:cashflow"
+                  },
+                  "expires_at": "2026-12-10T18:03:17.474491Z",
+                  "measure": {
+                    "currency": null,
+                    "kind": "SHARES",
+                    "scale": 0
+                  },
+                  "reporting_context": {
+                    "basis": "INSTANT",
+                    "concept": "SharesOutstanding",
+                    "dimensions": {
+                      "claim_id": "synthetic-equity:common",
+                      "scope": "equity-holders"
+                    },
+                    "period_end": "2026-10-29T09:00:00.000000Z",
+                    "period_start": "2026-10-29T09:00:00.000000Z",
+                    "taxonomy": "synthetic-example"
+                  },
+                  "revision": 0,
+                  "rights": {
+                    "basis": "Synthetic test fixture; no real source entitlement asserted",
+                    "expires_at": null,
+                    "status": "DECLARED_ALLOWED",
+                    "uses": [
+                      "DERIVE",
+                      "DISPLAY",
+                      "RESEARCH_READ"
+                    ]
+                  },
+                  "status": "ACTIVE",
+                  "supersedes": []
+                },
+                "kind": "FUNDAMENTAL",
+                "known_at": "2026-12-09T18:04:58.036738Z",
+                "measured_at": "2026-10-29T09:00:00.000000Z",
+                "observation_id": "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+                "origin": "USER_SUPPLIED_OBSERVATION",
+                "published_at": "2026-10-29T09:00:00.000000Z",
+                "received_at": "2026-12-09T18:04:58.036738Z",
+                "revision_at": null,
+                "rights_verified": false,
+                "series": "shares",
+                "source_authenticity_verified": false,
+                "source_id": "issuer",
+                "store": "demo",
+                "subject": "synthetic-equity",
+                "unit": "shares",
+                "value": "10"
+              },
+              {
+                "context_id": "6b3bde41123992abb1749a691ad84def84d908923267c2a825c583c1f0bc4460",
+                "evidence": {
+                  "document": {
+                    "authority": "ISSUER",
+                    "locator": "fixture:cash-flow-1",
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "uri": "urn:tradinggym:synthetic:cashflow"
+                  },
+                  "expires_at": "2026-12-10T18:03:17.474491Z",
+                  "measure": {
+                    "currency": null,
+                    "kind": "TEXT",
+                    "scale": 0
+                  },
+                  "reporting_context": {
+                    "basis": "INSTANT",
+                    "concept": "CommonEquityResidualClaim",
+                    "dimensions": {
+                      "claim_id": "synthetic-equity:common",
+                      "scope": "equity-holders"
+                    },
+                    "period_end": "2026-10-29T09:00:00.000000Z",
+                    "period_start": "2026-10-29T09:00:00.000000Z",
+                    "taxonomy": "synthetic-example"
+                  },
+                  "revision": 0,
+                  "rights": {
+                    "basis": "Synthetic test fixture; no real source entitlement asserted",
+                    "expires_at": null,
+                    "status": "DECLARED_ALLOWED",
+                    "uses": [
+                      "DERIVE",
+                      "DISPLAY",
+                      "RESEARCH_READ"
+                    ]
+                  },
+                  "status": "ACTIVE",
+                  "supersedes": []
+                },
+                "kind": "NEWS",
+                "known_at": "2026-12-09T18:04:58.036738Z",
+                "observation_id": "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21",
+                "origin": "USER_SUPPLIED_OBSERVATION",
+                "published_at": "2026-10-29T09:00:00.000000Z",
+                "received_at": "2026-12-09T18:04:58.036738Z",
+                "revision_at": null,
+                "rights_verified": false,
+                "series": "holder-rights",
+                "source_authenticity_verified": false,
+                "source_id": "issuer",
+                "store": "demo",
+                "subject": "synthetic-equity",
+                "unit": "text",
+                "value": "Synthetic common-equity residual-claim declaration; no legal entitlement asserted."
+              }
+            ],
+            "funded_authority": false,
+            "holder_rights_verified": false,
+            "invalidation": [
+              {
+                "observation_id": "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                "operator": "LT",
+                "reason": "Declared holder cash flow below the scenario's minimum support.",
+                "threshold": "80",
+                "threshold_status": "USER_DECLARED_UNCALIBRATED",
+                "triggered": false,
+                "unit": "USD",
+                "value": "100"
+              }
+            ],
+            "limitation": "Declared documentary inputs and hypothetical growth, discount and terminal assumptions. No primary-source authenticity, entitlement, calibrated probability, price target or task utility is inferred.",
+            "market_mark": null,
+            "model": "finite-annual-holder-cashflow-scenarios/1",
+            "model_training_used": false,
+            "order_submitted": false,
+            "promotion_authority": false,
+            "prospective_evidence": "NOT_ESTABLISHED",
+            "reason": "SOURCE_AND_RIGHTS_DECLARATIONS_REQUIRE_INDEPENDENT_REVIEW",
+            "report_id": "ce57dfbe2280e6925c7a76f477c3f9b249b9dd66c0400ae852df0f5417f580d3",
+            "request_digest": "08ac96895bffbf70d0976281e9bd19d7da30845e0eb52e2e188613363999c217",
+            "rights_verified": false,
+            "scenarios": [
+              {
+                "annual_projection": [
+                  {
+                    "basis_observation_ids": [
+                      "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                      "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+                      "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21"
+                    ],
+                    "currency": "USD",
+                    "holder_cash_flow": "100",
+                    "present_value": "90.90909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909091",
+                    "status": "HYPOTHETICAL_NOT_OBSERVED",
+                    "year": 1
+                  },
+                  {
+                    "basis_observation_ids": [
+                      "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                      "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+                      "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21"
+                    ],
+                    "currency": "USD",
+                    "holder_cash_flow": "100",
+                    "present_value": "82.64462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446",
+                    "status": "HYPOTHETICAL_NOT_OBSERVED",
+                    "year": 2
+                  }
+                ],
+                "assumptions": {
+                  "assumption_basis": "Synthetic two-year finite cash-flow scenario with no terminal value.",
+                  "calibration_id": null,
+                  "currency": "USD",
+                  "discount_rate": "0.1",
+                  "growth_rates": [
+                    "0",
+                    "0"
+                  ],
+                  "name": "flat-two-years",
+                  "terminal_multiple": "0"
+                },
+                "calibration_status": "UNESTABLISHED",
+                "currency": "USD",
+                "decimal_precision": 160,
+                "holder_claim_present_value": "173.5537190082644628099173553719008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280991735537190082644628099173554",
+                "intrinsic_scenario_per_share": "17.35537190082644628099173553719008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280991735537190082644628099173554",
+                "name": "flat-two-years",
+                "per_share_unit": "USD/share",
+                "probability": null,
+                "terminal_present_value": "0E+2",
+                "terminal_value": "0"
+              }
+            ],
+            "schema": "documentary-investment-thesis/1",
+            "source_authenticity_verified": false,
+            "status": "HYPOTHETICAL_REVIEW",
+            "subject": "synthetic-equity",
+            "synthetic": true,
+            "task_utility": "NOT_MEASURED",
+            "thesis_id": "synthetic-common-equity-review",
+            "workflow_costs": {
+              "basis": "Synthetic workflow-cost assumptions; not observed expenses.",
+              "compute": "1",
+              "currency": "USD",
+              "data": "0",
+              "labor": "2",
+              "observed_cost_verified": false,
+              "other": "0",
+              "status": "DECLARED_SCENARIO",
+              "total": "3"
+            }
+          },
+          "report_sha256": "a4f416d996aa1c00d42d20f8cd5bc4c43fc36dd8587cd37fa692f915b76130eb",
+          "request_sha256": "424fa48bde06c00a334d046526c3b80684df1b4665aa7ab03ed8be0784fdb0f6",
+          "review_basis_sha256": "9e5e548f9945d791b9940a7e74b921c1e77cc0256f0d8bc6593f19bbf70734a7",
+          "source_observation_ids": [
+            "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+            "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+            "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21"
+          ],
+          "store": "demo",
+          "transition": {
+            "from": "UNEVALUATED",
+            "to": "HYPOTHETICAL_REVIEW"
+          },
+          "version_id": "f5bea5c6bf9080e3e063cbf2e27e01f8bcab7f10b47196dfb6ac21f625520e6b"
+        },
+        "event_id": "c39326864fcb5808d057989de4a4aaeb0d3f0a3fb52066921aecc587070713d3",
+        "funded_authority": false,
+        "order_submitted": false,
+        "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+        "promotion_authority": false,
+        "reviewer_authenticated": false,
+        "schema": "tradinggym-thesis-evaluation-delivery/1",
+        "store": "demo"
+      }
+    },
+    {
+      "file_name": "demo-1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16-e399f0b4c208f47c1fe74f3142af842e3662630b20e9ce4f384913d45d5f47b4.json",
+      "sha256": "1326c8f3cf5091ec0c1bf8da09663524139a4d6204d12c7443532e2032b900cf",
+      "report": {
+        "delivery": "LOCAL_REPORT_FILE",
+        "eligible_for_research_reference": false,
+        "event": {
+          "capacity": {
+            "active_theses": 1,
+            "capacity_authenticity": "UNVERIFIED",
+            "declared_capacity": 8,
+            "max_active_theses": 4,
+            "max_pending_reviews": 8,
+            "pending_reviews": 1,
+            "performed_reviews": 0,
+            "remaining_reviews": 8,
+            "window_end": "2026-12-10T18:04:58.038039Z",
+            "window_start": "2026-12-09T18:04:58.038039Z"
+          },
+          "family": "THESIS_LIFECYCLE_V1",
+          "id": "e399f0b4c208f47c1fe74f3142af842e3662630b20e9ce4f384913d45d5f47b4",
+          "kind": "RESEARCH_NOTES",
+          "operation_id": "monitor-1237f870fec0751123c798e7841225ca2dde85842a5f78f258eca2660922f3aa",
+          "parent": "f5bea5c6bf9080e3e063cbf2e27e01f8bcab7f10b47196dfb6ac21f625520e6b",
+          "pending_review": true,
+          "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+          "previous_evaluation_id": "c39326864fcb5808d057989de4a4aaeb0d3f0a3fb52066921aecc587070713d3",
+          "previous_event_sha256": "c39326864fcb5808d057989de4a4aaeb0d3f0a3fb52066921aecc587070713d3",
+          "record_type": "EVALUATION",
+          "recorded_at": "2026-12-09T18:04:59.050333Z",
+          "reference_gate": {
+            "as_of": "2026-12-09T18:04:59.049977Z",
+            "eligible_for_research_reference": false,
+            "qualification": "Local documentary research-reference gate at this evaluation only; never financial or promotion authority.",
+            "reasons": [
+              "REVIEW_UNRESOLVED_OR_NOT_ACCEPTED"
+            ],
+            "reviewer_authenticated": false,
+            "source_authenticity_verified": false
+          },
+          "report": {
+            "account_nav": null,
+            "as_of": "2026-12-09T18:04:59.048606Z",
+            "claim_id": "synthetic-equity:common",
+            "consumed_at": "2026-12-09T18:04:59.048606Z",
+            "expires_at": "2026-12-09T19:03:17.474491Z",
+            "facts": [
+              {
+                "context_id": "c0e1dc1b729400defde3890e566694648debdcdcf9b2ba92b299e44d455a80b2",
+                "evidence": {
+                  "document": {
+                    "authority": "ISSUER",
+                    "locator": "fixture:cash-flow-1",
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "uri": "urn:tradinggym:synthetic:cashflow"
+                  },
+                  "expires_at": "2026-12-10T18:03:17.474491Z",
+                  "measure": {
+                    "currency": "USD",
+                    "kind": "MONEY",
+                    "scale": 0
+                  },
+                  "reporting_context": {
+                    "basis": "DURATION",
+                    "concept": "HolderDistributableCashFlow",
+                    "dimensions": {
+                      "claim_id": "synthetic-equity:common",
+                      "scope": "equity-holders"
+                    },
+                    "period_end": "2026-10-29T09:00:00.000000Z",
+                    "period_start": "2025-10-29T09:00:00.000000Z",
+                    "taxonomy": "synthetic-example"
+                  },
+                  "revision": 0,
+                  "rights": {
+                    "basis": "Synthetic test fixture; no real source entitlement asserted",
+                    "expires_at": null,
+                    "status": "DECLARED_ALLOWED",
+                    "uses": [
+                      "DERIVE",
+                      "DISPLAY",
+                      "RESEARCH_READ"
+                    ]
+                  },
+                  "status": "ACTIVE",
+                  "supersedes": []
+                },
+                "kind": "FUNDAMENTAL",
+                "known_at": "2026-12-09T18:04:58.036738Z",
+                "measured_at": "2026-10-29T09:00:00.000000Z",
+                "observation_id": "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                "origin": "USER_SUPPLIED_OBSERVATION",
+                "published_at": "2026-10-29T09:00:00.000000Z",
+                "received_at": "2026-12-09T18:04:58.036738Z",
+                "revision_at": null,
+                "rights_verified": false,
+                "series": "holder-cashflow",
+                "source_authenticity_verified": false,
+                "source_id": "issuer",
+                "store": "demo",
+                "subject": "synthetic-equity",
+                "unit": "USD",
+                "value": "100"
+              },
+              {
+                "context_id": "47a76443eb97d285baae3e9c13d9f37325b60a39d8334255464d31de43ddda44",
+                "evidence": {
+                  "document": {
+                    "authority": "ISSUER",
+                    "locator": "fixture:cash-flow-1",
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "uri": "urn:tradinggym:synthetic:cashflow"
+                  },
+                  "expires_at": "2026-12-10T18:03:17.474491Z",
+                  "measure": {
+                    "currency": null,
+                    "kind": "SHARES",
+                    "scale": 0
+                  },
+                  "reporting_context": {
+                    "basis": "INSTANT",
+                    "concept": "SharesOutstanding",
+                    "dimensions": {
+                      "claim_id": "synthetic-equity:common",
+                      "scope": "equity-holders"
+                    },
+                    "period_end": "2026-10-29T09:00:00.000000Z",
+                    "period_start": "2026-10-29T09:00:00.000000Z",
+                    "taxonomy": "synthetic-example"
+                  },
+                  "revision": 0,
+                  "rights": {
+                    "basis": "Synthetic test fixture; no real source entitlement asserted",
+                    "expires_at": null,
+                    "status": "DECLARED_ALLOWED",
+                    "uses": [
+                      "DERIVE",
+                      "DISPLAY",
+                      "RESEARCH_READ"
+                    ]
+                  },
+                  "status": "ACTIVE",
+                  "supersedes": []
+                },
+                "kind": "FUNDAMENTAL",
+                "known_at": "2026-12-09T18:04:58.036738Z",
+                "measured_at": "2026-10-29T09:00:00.000000Z",
+                "observation_id": "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+                "origin": "USER_SUPPLIED_OBSERVATION",
+                "published_at": "2026-10-29T09:00:00.000000Z",
+                "received_at": "2026-12-09T18:04:58.036738Z",
+                "revision_at": null,
+                "rights_verified": false,
+                "series": "shares",
+                "source_authenticity_verified": false,
+                "source_id": "issuer",
+                "store": "demo",
+                "subject": "synthetic-equity",
+                "unit": "shares",
+                "value": "10"
+              },
+              {
+                "context_id": "6b3bde41123992abb1749a691ad84def84d908923267c2a825c583c1f0bc4460",
+                "evidence": {
+                  "document": {
+                    "authority": "ISSUER",
+                    "locator": "fixture:cash-flow-1",
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "uri": "urn:tradinggym:synthetic:cashflow"
+                  },
+                  "expires_at": "2026-12-10T18:03:17.474491Z",
+                  "measure": {
+                    "currency": null,
+                    "kind": "TEXT",
+                    "scale": 0
+                  },
+                  "reporting_context": {
+                    "basis": "INSTANT",
+                    "concept": "CommonEquityResidualClaim",
+                    "dimensions": {
+                      "claim_id": "synthetic-equity:common",
+                      "scope": "equity-holders"
+                    },
+                    "period_end": "2026-10-29T09:00:00.000000Z",
+                    "period_start": "2026-10-29T09:00:00.000000Z",
+                    "taxonomy": "synthetic-example"
+                  },
+                  "revision": 0,
+                  "rights": {
+                    "basis": "Synthetic test fixture; no real source entitlement asserted",
+                    "expires_at": null,
+                    "status": "DECLARED_ALLOWED",
+                    "uses": [
+                      "DERIVE",
+                      "DISPLAY",
+                      "RESEARCH_READ"
+                    ]
+                  },
+                  "status": "ACTIVE",
+                  "supersedes": []
+                },
+                "kind": "NEWS",
+                "known_at": "2026-12-09T18:04:58.036738Z",
+                "observation_id": "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21",
+                "origin": "USER_SUPPLIED_OBSERVATION",
+                "published_at": "2026-10-29T09:00:00.000000Z",
+                "received_at": "2026-12-09T18:04:58.036738Z",
+                "revision_at": null,
+                "rights_verified": false,
+                "series": "holder-rights",
+                "source_authenticity_verified": false,
+                "source_id": "issuer",
+                "store": "demo",
+                "subject": "synthetic-equity",
+                "unit": "text",
+                "value": "Synthetic common-equity residual-claim declaration; no legal entitlement asserted."
+              }
+            ],
+            "funded_authority": false,
+            "holder_rights_verified": false,
+            "invalidation": [
+              {
+                "observation_id": "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                "operator": "LT",
+                "reason": "Declared holder cash flow below the scenario's minimum support.",
+                "threshold": "80",
+                "threshold_status": "USER_DECLARED_UNCALIBRATED",
+                "triggered": false,
+                "unit": "USD",
+                "value": "100"
+              }
+            ],
+            "limitation": "Declared documentary inputs and hypothetical growth, discount and terminal assumptions. No primary-source authenticity, entitlement, calibrated probability, price target or task utility is inferred.",
+            "market_mark": null,
+            "model": "finite-annual-holder-cashflow-scenarios/1",
+            "model_training_used": false,
+            "order_submitted": false,
+            "promotion_authority": false,
+            "prospective_evidence": "NOT_ESTABLISHED",
+            "reason": "SOURCE_AND_RIGHTS_DECLARATIONS_REQUIRE_INDEPENDENT_REVIEW",
+            "report_id": "a7a4730405f9844c2b102ead020b8ab303d2c88ecd7bd1af3e9e6dd18c93bea8",
+            "request_digest": "60a410a9f4754a4e51de1e3227000eaae4ed3ae5360b367ccbb751c51d4657bf",
+            "rights_verified": false,
+            "scenarios": [
+              {
+                "annual_projection": [
+                  {
+                    "basis_observation_ids": [
+                      "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                      "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+                      "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21"
+                    ],
+                    "currency": "USD",
+                    "holder_cash_flow": "100",
+                    "present_value": "90.90909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909091",
+                    "status": "HYPOTHETICAL_NOT_OBSERVED",
+                    "year": 1
+                  },
+                  {
+                    "basis_observation_ids": [
+                      "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+                      "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+                      "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21"
+                    ],
+                    "currency": "USD",
+                    "holder_cash_flow": "100",
+                    "present_value": "82.64462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446",
+                    "status": "HYPOTHETICAL_NOT_OBSERVED",
+                    "year": 2
+                  }
+                ],
+                "assumptions": {
+                  "assumption_basis": "Synthetic two-year finite cash-flow scenario with no terminal value.",
+                  "calibration_id": null,
+                  "currency": "USD",
+                  "discount_rate": "0.1",
+                  "growth_rates": [
+                    "0",
+                    "0"
+                  ],
+                  "name": "flat-two-years",
+                  "terminal_multiple": "0"
+                },
+                "calibration_status": "UNESTABLISHED",
+                "currency": "USD",
+                "decimal_precision": 160,
+                "holder_claim_present_value": "173.5537190082644628099173553719008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280991735537190082644628099173554",
+                "intrinsic_scenario_per_share": "17.35537190082644628099173553719008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280991735537190082644628099173554",
+                "name": "flat-two-years",
+                "per_share_unit": "USD/share",
+                "probability": null,
+                "terminal_present_value": "0E+2",
+                "terminal_value": "0"
+              }
+            ],
+            "schema": "documentary-investment-thesis/1",
+            "source_authenticity_verified": false,
+            "status": "HYPOTHETICAL_REVIEW",
+            "subject": "synthetic-equity",
+            "synthetic": true,
+            "task_utility": "NOT_MEASURED",
+            "thesis_id": "synthetic-common-equity-review",
+            "workflow_costs": {
+              "basis": "Synthetic workflow-cost assumptions; not observed expenses.",
+              "compute": "1",
+              "currency": "USD",
+              "data": "0",
+              "labor": "2",
+              "observed_cost_verified": false,
+              "other": "0",
+              "status": "DECLARED_SCENARIO",
+              "total": "3"
+            }
+          },
+          "report_sha256": "77e224fe3638e855be31013875a85bea6533a0c0454d788a9b51e570e4aec119",
+          "request_sha256": "7341eadb2f9a5cc45e91d66958a7b95708cc41fa61f966f318fcb52fbeeece48",
+          "review_basis_sha256": "9e5e548f9945d791b9940a7e74b921c1e77cc0256f0d8bc6593f19bbf70734a7",
+          "source_observation_ids": [
+            "9e435da6e3dd47ae8710c7d60f605b11c976d9f4d7fd6429b0486028291c27c8",
+            "aad79f544d562a39170cc2ad4ed284a69236b3dadbc5eb1ac9354e4b7784da4a",
+            "e5f20ded90ddb57cb693c05e90f28b32c5e6a8b180c28edff2a235af98336e21"
+          ],
+          "store": "demo",
+          "transition": {
+            "from": "HYPOTHETICAL_REVIEW",
+            "to": "HYPOTHETICAL_REVIEW"
+          },
+          "version_id": "f5bea5c6bf9080e3e063cbf2e27e01f8bcab7f10b47196dfb6ac21f625520e6b"
+        },
+        "event_id": "e399f0b4c208f47c1fe74f3142af842e3662630b20e9ce4f384913d45d5f47b4",
+        "funded_authority": false,
+        "order_submitted": false,
+        "policy_id": "1ba4418b2c3a1244e449b7a335563f983b10ecacf48bdaf82f035708c508be16",
+        "promotion_authority": false,
+        "reviewer_authenticated": false,
+        "schema": "tradinggym-thesis-evaluation-delivery/1",
+        "store": "demo"
+      }
+    }
+  ]
+}
