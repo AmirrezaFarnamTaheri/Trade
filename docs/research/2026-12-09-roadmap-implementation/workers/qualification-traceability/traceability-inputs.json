@@ -1,6 +1,6 @@
 {
   "schema": "tradinggym-traceability-inputs/1",
-  "source_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "source_commit": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
   "as_of_user_date": "2026-12-09",
   "evidence_groups": {
     "INSTR": {
@@ -232,6 +232,61 @@
         "docs/research/2026-12-09-roadmap-implementation/workers/publication-security/report.md",
         "docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/report.md"
       ]
+    },
+    "STATEMENTS": {
+      "title": "Bounded offline XBRL and statement reconciliation; accounting adjudication remains unverified",
+      "paths": [
+        "gym-core/src/gym/adapters/financial_statement_xbrl.py",
+        "gym-core/src/gym/domain/financial_statements.py",
+        "gym-core/src/gym/services/financial_statements.py",
+        "gym-core/tests/test_financial_statements.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/report.md"
+      ]
+    },
+    "CLAIMS": {
+      "title": "Versioned legal-claim and dependency projections over existing journals",
+      "paths": [
+        "gym-core/src/gym/services/claims/contracts.py",
+        "gym-core/src/gym/services/claims/assessment.py",
+        "gym-core/src/gym/services/claims/registry.py",
+        "gym-core/tests/test_claim_dependencies.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/report.md"
+      ]
+    },
+    "MODEL": {
+      "title": "Declared model knowledge clocks, paired protocols and complete attempt census",
+      "paths": [
+        "gym-core/src/gym/domain/model_provenance.py",
+        "gym-core/src/gym/services/model_provenance.py",
+        "gym-core/tests/test_model_provenance.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/report.md"
+      ]
+    },
+    "CLOCKS": {
+      "title": "Explicit eight-clock decision context in supported proposal consumers",
+      "paths": [
+        "gym-core/src/gym/domain/decision_contracts.py",
+        "gym-core/tests/test_decision_contracts.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/temporal-capabilities/report.md"
+      ]
+    },
+    "LIFECYCLE": {
+      "title": "Invocation-driven immutable thesis lifecycle and bounded review capacity",
+      "paths": [
+        "gym-core/src/gym/services/thesis_lifecycle.py",
+        "gym-core/src/gym/services/thesis_lifecycle_state.py",
+        "gym-core/tests/test_thesis_lifecycle.py",
+        "gym-core/tests/test_workbench_thesis_lifecycle.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/lifecycle-cli/report.md"
+      ]
+    },
+    "ARITHMETIC": {
+      "title": "Caller-independent Decimal arithmetic in bounded offline research",
+      "paths": [
+        "gym-core/src/gym/domain/research_arithmetic.py",
+        "gym-core/tests/test_research_arithmetic_context.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/research-arithmetic/report.md"
+      ]
     }
   },
   "scope_states": {
@@ -243,9 +298,9 @@
     "UNIMPLEMENTED": "The named broader feature is not delivered in this increment; related foundations are explicitly distinguished."
   },
   "publication_equivalence": {
-    "local_sha": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
-    "remote_sha": "67a030c660d41e9c4339807fa0317f7c73f36e23",
-    "tree_sha": "8324fb114014efdca7734c6f493d3f99705859d4",
-    "basis": "Coordinator connector publication verified exact tree equality before leased fast-forward update."
+    "local_sha": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+    "remote_sha": "272aeff297256138195ae89772679a202967df73",
+    "tree_sha": "35b04398939b7f97e7a62c31b44edc21efc7225c",
+    "basis": "Exact recorded validated tree recovered from retained Git objects; published via expected-head fast-forward. Original local commit objects are unavailable."
   }
 }
