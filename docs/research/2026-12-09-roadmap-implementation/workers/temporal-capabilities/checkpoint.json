@@ -1,0 +1,26 @@
+{
+  "schema": "worker-checkpoint/1",
+  "baseline": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "status": "IN_PROGRESS",
+  "owner": "coordinator",
+  "scope": [
+    "TIME-01 scoped eight-clock interoperability",
+    "PORT-04 explicit owner/mandate/purpose references",
+    "ARCH-03 capability grant proposal validation without financial authority",
+    "CLI integration of three delegated remaining scopes"
+  ],
+  "next_action": "Implement strict temporal/context contracts; attach only explicit optional context to existing immutable forecast/target interfaces; preserve legacy UNKNOWN state and financial authority boundaries.",
+  "acceptance": [
+    "causal availability/decision clocks validated",
+    "planned and realized clocks distinct",
+    "unknown clocks never silently default",
+    "one current controller and legacy adapter preserve context without changing target economics",
+    "capability levels never grant actions; exact scopes, limits, versions, expiry and revocation separately validated",
+    "all existing qualification/authority gates unchanged"
+  ],
+  "commands": [],
+  "limitations": [
+    "real market calendars and independent owner/authority receipts unavailable",
+    "does not qualify financial operation or external research efficacy"
+  ]
+}
