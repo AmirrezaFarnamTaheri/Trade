@@ -1,0 +1,23 @@
+{
+  "schema": "tradinggym-independent-primary-comparison/1",
+  "reviewed_local_code_commit": "214b462e980ef1cd943c3cf2c2e88de22674cb31",
+  "original_sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+  "original_bytes": 1416841,
+  "excerpt_sha256": "ecf5f6ccc54f147dcbfb4c60504b241d5ba67ad6d6a2e75ff178eae89d222e5a",
+  "excerpt_bytes": 2727,
+  "source_reference": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+  "source_retrieval": "Read the previously retained original file; independently rehashed and reparsed its exact bytes. No new download or source authenticity verification.",
+  "compared_facts": 6,
+  "checks": {
+    "original_fact_records_match_manifest": true,
+    "excerpt_values_and_expanded_concepts_match_original": true,
+    "entity_period_dimensions_and_units_match_original": true,
+    "original_and_excerpt_locator_mapping_matches": true,
+    "distinct_source_and_excerpt_digests_preserved": true,
+    "fraction_balance_and_cash_identities_exact": true
+  },
+  "accounting_adjudication": null,
+  "source_authenticity_verified": false,
+  "rights_verified": false,
+  "funded_authority": false
+}
