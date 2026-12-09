@@ -99,6 +99,8 @@ def run_autonomous_replay(root, registration, store):
         "accounts": results, "source": registration["source"], "hypotheses": registration["hypotheses"],
         "strategy": registration["strategy"], "mandate": request["mandate"],
         "accounting": "NATIVE_PORTFOLIO_BOOKED_NOTIONAL_V1", "treasury_scope": "EXACT_READ_ONLY_LIQUIDITY_SCENARIO",
+        "execution_rounding": "NATIVE_DECIMAL_BOOKED_NOTIONAL_NOT_FINANCIAL_QUANTA",
+        "cross_account_capacity": "INDEPENDENT_REPLAY_SCENARIOS_NOT_SHARED_MARKET_CAPACITY",
         "effect_scope": "ISOLATED_HISTORICAL_PAPER_RESEARCH", "financial_account_updated": False,
         "funded_authority": False, "order_submitted": False, "promotion_authority": False,
         "owner_authenticated": False, "source_authenticity_verified": False, "prospective_efficacy": "NOT_ESTABLISHED",
