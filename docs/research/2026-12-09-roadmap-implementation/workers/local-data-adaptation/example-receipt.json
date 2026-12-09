@@ -1,0 +1,26 @@
+{
+  "example_request_path": "/workspace/scratch/ccc213fb78bf/local-data-adaptation-demo/inputs/adaptation-request.json",
+  "synthetic_price_series": true,
+  "retained_study_sha256": "c8b3b547b48aba4538bd9d6ff0ce8037859aca0d3531e04e6e878c99a8f5a438",
+  "receipt": {
+    "schema": "tradinggym-local-data-receipt/1",
+    "manifest_path": "/workspace/scratch/ccc213fb78bf/local-data-adaptation-demo/bundles/dbf9b1c4f4930fce750bfe88615a046369358eab80d40c26dcedb7c0faafcfae.json",
+    "manifest_sha256": "dbf9b1c4f4930fce750bfe88615a046369358eab80d40c26dcedb7c0faafcfae",
+    "bars": 60,
+    "scenarios": 2,
+    "quotes": 60,
+    "pre_calibration_quotes_excluded": 0,
+    "stale_price_quotes_excluded": 0,
+    "eligibility": {
+      "live_execution": false,
+      "funded": false,
+      "promotion": false,
+      "independent_fill_evidence": false,
+      "historical_l2_reconstruction": false
+    }
+  },
+  "verified_quote_symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ]
+}

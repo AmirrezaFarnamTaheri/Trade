@@ -82,7 +82,7 @@ The loader verifies more than hashes: source subjects, units and clock policies 
 
 ## Runnable demonstration
 
-From `gym-core`, with the package available on `PYTHONPATH`, run:
+From the repository root, with `gym-core/src` on `PYTHONPATH`, run:
 
 ```python
 from gym.services.local_data_adaptation import adapt_local_data
@@ -90,7 +90,7 @@ from gym.services.local_data_adaptation_example import create_local_data_example
 
 example = create_local_data_example(
     "/explicit/output/local-data-example",
-    study_path="../evidence/studies/execution-and-venues/venue-execution-cost.json",
+    study_path="evidence/studies/execution-and-venues/venue-execution-cost.json",
 )
 receipt = adapt_local_data(
     example["request"], output_root="/explicit/output/adapted-research"
