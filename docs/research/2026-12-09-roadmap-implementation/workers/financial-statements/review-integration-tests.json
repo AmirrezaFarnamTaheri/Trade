@@ -16,8 +16,16 @@
   "started_utc": "2026-12-09T00:05:25.090674+00:00",
   "head": "df6b511c7141c2a7333b76313797bc9deb8a32f7",
   "worktree_status": " M docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/checkpoint.json\n M gym-core/src/gym/adapters/financial_statement_xbrl.py\n M gym-core/src/gym/adapters/financial_xml.py\n M gym-core/src/gym/domain/financial_statements.py\n M gym-core/tests/test_financial_statement_xbrl.py\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-lint-first.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-lint-first.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-corrected.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-corrected.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-first.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-first.log\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-import-corrected.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-import-corrected.log\n?? gym-core/src/gym/domain/financial_statement_review.py\n?? gym-core/src/gym/services/financial_statement_evidence.py\n?? gym-core/src/gym/services/financial_statement_selection.py\n?? gym-core/src/gym/services/financial_statements.py\n?? gym-core/tests/test_financial_statements.py\n",
-  "log": "review-integration-tests.log",
+  "log": "review-integration-tests.log.gz",
   "exit_code": 1,
   "completed_utc": "2026-12-09T00:05:27.120351+00:00",
-  "log_sha256": "ea10cb76e5796ec623eaf7f02d70ac4e61af9bf4a2ba893768aea6a16c341f43"
+  "log_sha256": "ea10cb76e5796ec623eaf7f02d70ac4e61af9bf4a2ba893768aea6a16c341f43",
+  "log_encoding": "gzip",
+  "artifact_repack": {
+    "original_log": "review-integration-tests.log",
+    "reason": "Preserve exact failed pytest output including trailing spaces in a binary artifact; committed-delta whitespace hygiene.",
+    "compressed_sha256": "d481592c7336706358ad4c6673128425521897c1737e155a4aded838934579dd",
+    "decompressed_sha256": "ea10cb76e5796ec623eaf7f02d70ac4e61af9bf4a2ba893768aea6a16c341f43",
+    "round_trip_verified": true
+  }
 }

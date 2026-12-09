@@ -79,3 +79,7 @@ Remaining: independently reviewed permitted filing gold sets with real restateme
 ## Recovery instructions
 
 Read `checkpoint.json`, then inspect the exact git head and dirty files. A STARTED receipt is unfinished until an exit/result receipt is present. Preserve failed receipts. Match source manifests before reusing a pass. Use the bounded fixed examples first; reacquire the original filing only when necessary and require its pinned hash. Never infer that external accounting review, licensing or scientific acceptance has completed from a passing parser test. The coordinator performs independent review, CLI wiring, final CI and publication after this worker's commits.
+
+### Receipt preservation amendment
+
+The staged/committed delta check identified trailing spaces in the original failed pytest traceback. Its exact bytes are now stored as `review-integration-tests.log.gz`, with matching decompressed SHA-256 and a verified lossless round trip; production/test source is unchanged. One intermediate coverage command receipt name was inadvertently reused for a coverage JSON export. The measurement now has a distinct filename; the intermediate command result is explicitly labelled reconstructed from the retained exact log/tool output and matching source manifest. The final coverage command receipt and 100% measurement are unaffected. These corrections do not replace a failed command with a passing one.
