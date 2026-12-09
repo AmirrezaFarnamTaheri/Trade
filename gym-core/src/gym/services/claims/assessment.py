@@ -30,8 +30,7 @@ from .registry import (
 def assess_claim_exposure(
     registry, holdings, scenarios, *, as_of, consumed_at, max_balance_age_seconds, evidence_resolver=None,
 ):
-    instant(as_of)
-    instant(consumed_at)
+    as_of, consumed_at = instant(as_of), instant(consumed_at)
     if as_of > consumed_at:
         raise ValueError("claim cutoff must not follow consumption")
     exact(max_balance_age_seconds, "maximum balance age", positive=True)
@@ -76,9 +75,10 @@ def _balance_issues(row, evidence, timing, max_age):
         reasons.add("BALANCE_UNVERIFIED")
     if not row.reconciliation_clear:
         reasons.add("RECONCILIATION_NOT_CLEAR")
-    if row.observed_at > timing["as_of"]:
+    observed_at = instant(row.observed_at)
+    if observed_at > instant(timing["as_of"]):
         reasons.add("BALANCE_NOT_KNOWN_AT_CUTOFF")
-    if timing["consumed_at"] - row.observed_at > timedelta(seconds=max_age):
+    if instant(timing["consumed_at"]) - observed_at > timedelta(seconds=max_age):
         reasons.add("BALANCE_STALE_AT_CONSUMPTION")
     if row.ownership_evidence_id is None or row.ownership_evidence_id not in evidence:
         reasons.add("OWNERSHIP_EVIDENCE_MISSING")

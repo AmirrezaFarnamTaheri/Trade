@@ -7,7 +7,7 @@ creates ownership equivalence. Monetary projections remain separate by asset.
 
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 
 from ...domain.accounting.double_entry_ledger import LedgerScope
@@ -30,6 +30,7 @@ def exact(value, name="quanta", *, positive=False):
 def instant(value):
     if type(value) is not datetime or value.utcoffset() is None:
         raise ValueError("timezone-aware claim timestamp required")
+    return value.astimezone(UTC)
 
 
 def scale_spec(value):
@@ -85,11 +86,13 @@ class RecordValidity:
     evidence_id: str | None
 
     def __post_init__(self):
-        instant(self.known_at)
-        instant(self.effective_from)
-        for value in (self.effective_until, self.review_by):
+        object.__setattr__(self, "known_at", instant(self.known_at))
+        object.__setattr__(self, "effective_from", instant(self.effective_from))
+        for name in ("effective_until", "review_by"):
+            value = getattr(self, name)
             if value is not None:
-                instant(value)
+                value = instant(value)
+                object.__setattr__(self, name, value)
                 if value <= self.effective_from:
                     raise ValueError("claim expiry must follow its effective start")
         identity(self.evidence_id, "evidence reference", nullable=True)
@@ -306,7 +309,7 @@ class Holding:
         exact(self.quantity_quanta, "holding quantity", positive=True)
         if self.valuation is not None and type(self.valuation) is not Valuation:
             raise ValueError("typed valuation or explicit unknown required")
-        instant(self.observed_at)
+        object.__setattr__(self, "observed_at", instant(self.observed_at))
         if self.balance_source not in ("CALLER_SUPPLIED_UNVERIFIED", "VERIFIED_SIMULATION_JOURNAL"):
             raise ValueError("unsupported holding balance source")
         if type(self.reconciliation_clear) is not bool:
