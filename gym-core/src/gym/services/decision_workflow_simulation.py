@@ -25,7 +25,7 @@ from ..domain.accounting.double_entry_ledger import (
 from ..domain.accounting.lot_projection import LotEvent, LotIdentity, LotMutation
 from ..domain.accounting.order_attempt import OrderEvent, OrderEventKind, SpotOrderTerms
 from ..domain.accounting.valuation import spot_interval_attribution
-from ..domain.decision_workflow import BASE_EXPONENT, QUOTE, arbitrate
+from ..domain.decision_workflow import BASE_EXPONENT, QUOTE, SIMULATIONS, arbitrate
 from ..domain.execution.feasibility import (
     FeasibilityBook,
     OrderFeasibilityRequest,
@@ -38,6 +38,7 @@ from ..domain.forecasts.proposals import CapitalBudgetRequest
 from ..domain.instruments.lot_math import ceil_fraction
 from ..domain.instruments.quanta import AssetScaleSpec
 from ..domain.market_models import instant
+from ..domain.model import iso
 from ..domain.paper_ledger import LedgerFill
 from ..domain.rebalance_planner import (
     AccountHoldings,
@@ -56,9 +57,21 @@ from .trading.portfolio_engine import plan_rebalance
 from .trading.workflow_oms import SpotFill, WorkflowOMS
 
 
+def _fill_amounts(envelope, scenario, part, fee_rate):
+    quantities = ((envelope.qty_quanta,) if scenario == "FULL_FILL_AT_SUPPLIED_BOOK" else
+                  (envelope.qty_quanta // 2, envelope.qty_quanta - envelope.qty_quanta // 2))
+    quantity, previous = quantities[part], sum(quantities[:part])
+    per_quantum = Fraction(envelope.tick_valid_price) * Fraction(10**QUOTE.atomic_exponent, 10**BASE_EXPONENT)
+    # Cumulative principal rounding keeps split executions inside the canonical
+    # principal reserve; fees have their own per-fill ceiling and reserve padding.
+    quote_quanta = ceil_fraction((previous + quantity) * per_quantum) - ceil_fraction(previous * per_quantum)
+    return quantity, quote_quanta, ceil_fraction(quantity * per_quantum * Fraction(fee_rate))
+
+
 class PaperDecisionSimulation:
     def __init__(self, path, request, pinned):
         self.request, self.pinned = request, pinned
+        self.scenario = request["simulation"]
         self.mandate = request["mandate"]
         self.at = instant(request["as_of"])
         self.scope = LedgerScope(FinancialEnvironment.PAPER, "paper", self.mandate["account_id"])
@@ -76,7 +89,7 @@ class PaperDecisionSimulation:
         marks = {symbol[:-4]: Fraction(quote.mark) for symbol, quote in self.quotes.items()}
         self.risk = SpotGrossRiskPolicy("USDT", marks, Fraction(self.mandate["max_gross_weight"]),
                                        illustrative_spot_stresses(marks, "USDT"))
-        self.fills, self.orders, self.pending = [], [], []
+        self.fills, self.orders, self.pending, self.trace = [], [], [], []
         self.spent_notional = Decimal(0)
 
     def _quote(self, row):
@@ -115,7 +128,8 @@ class PaperDecisionSimulation:
         base = AssetScaleSpec(intent.symbol[:-4], BASE_EXPONENT)
         fee = Decimal(market["fee_rate"])
         rules = VenueInstrumentRules("paper", "paper:" + intent.symbol, base.asset, "USDT", BASE_EXPONENT, 6, 1,
-            Decimal("0.000001"), 1, None, Decimal("0.000001"), None, None, None, "quote", None, None, fee, fee, False, 1)
+            Decimal("0.000001"), 1, None, Decimal("0.000001"), None, None, None, "quote", None, None, fee, fee, False,
+            1 if self.scenario == "FULL_FILL_AT_SUPPLIED_BOOK" else 2)
         quote = self.quotes[intent.symbol]
         book = FeasibilityBook(((quote.bid, quote.bid_qty),), ((quote.ask, quote.ask_qty),), quote.age_ms)
         envelope = evaluate_order_feasibility(OrderFeasibilityRequest(
@@ -127,6 +141,11 @@ class PaperDecisionSimulation:
         report = {"symbol": intent.symbol, "planned_quantity": str(intent.quantity), "status": "REJECTED",
                   "reason": envelope.rejection_code, "risk": None}
         if not envelope.feasible:
+            self.orders.append(report)
+            return
+        if (self.scenario == "UNKNOWN_DELIVERY_LATE_FILL"
+                and any(min(_fill_amounts(envelope, self.scenario, part, fee)[:2]) <= 0 for part in (0, 1))):
+            report["reason"] = "PARTIAL_SCENARIO_REQUIRES_TWO_POSITIVE_FILLS"
             self.orders.append(report)
             return
         terms = SpotOrderTerms(base, QUOTE, "BUY")
@@ -146,7 +165,7 @@ class PaperDecisionSimulation:
         context = self.contexts[selected["proposal_id"]]
         reserve, = envelope.reservations
         budget = CapitalBudgetRequest("paper-decision", "paper-spot", "paper", self.scope.account_id, "USDT",
-                                      reserve.total_quanta, 2, Decimal(0), 60)
+                                      reserve.total_quanta, SIMULATIONS[self.scenario][1], Decimal(0), 60)
         grant = self.capital.grant(RankedCapitalRequest(lease_id, 5, budget, QUOTE.amount(reserve.total_quanta)),
                                    QUOTE, context.sha256, self.store.scope_sequence(self.scope), at=self.at)
         admitted = self.oms.admit(order_id, context.sha256, self.store.scope_sequence(self.scope), terms, envelope,
@@ -156,48 +175,84 @@ class PaperDecisionSimulation:
         self.spent_notional += envelope.policy_turnover_charge_quote
         report.update(status="ADMITTED", order_id=order_id, proposal_id=selected["proposal_id"],
                       context_sha256=context.sha256, lease_receipt=asdict(grant), admission_receipt=asdict(admitted),
-                      executable_quantity=str(envelope.executable_qty), modeled_price=str(envelope.tick_valid_price))
+                      executable_quantity=str(envelope.executable_qty), modeled_price=str(envelope.tick_valid_price),
+                      fills=[])
         self.pending.append((report, lease_id, terms, envelope, rules))
+        self.record_state(report, "BEGIN_SEND", self.at)
 
-    def fill(self, entry):
+    def record_state(self, report, event, at):
+        key = report["order_id"]
+        state = self.store.attempt(self.scope, key)
+        self.trace.append({"event": event, "at": iso(at), "order_id": key,
+            "lifecycle": state.lifecycle, "cancellation": state.cancellation, "settlement": state.settlement,
+            "effect": state.effect, "requested_quanta": state.requested_quanta, "filled_quanta": state.filled_quanta,
+            "terminal_reported_quanta": state.terminal_reported_quanta,
+            "order_holds": {scale.asset: quantity for scale, quantity in self.store.reservations(self.scope, key).items()},
+            "available_quote_quanta": self.balance(QUOTE), "financial_head": asdict(self.store.verify())})
+
+    def observe_stage(self, entry, kind, seconds):
+        report, _, _, envelope, _ = entry
+        key, at = report["order_id"], self.at + timedelta(seconds=seconds)
+        quantity = envelope.qty_quanta if kind == OrderEventKind.TERMINAL else None
+        self.oms.observe(key + ":" + kind.value, OrderEvent(key, kind, quantity), at=at)
+        self.record_state(report, kind.value, at)
+
+    def fill(self, entry, part=0):
         report, _, terms, envelope, rules = entry
         key = report["order_id"]
-        principal = Fraction(envelope.gross_trade_notional_quote) * 10**QUOTE.atomic_exponent
-        quote_quanta = ceil_fraction(principal)
-        fee_quanta = ceil_fraction(principal * Fraction(rules.taker_fee_rate))
-        fill = SpotFill(key + ":fill", envelope.qty_quanta, quote_quanta, QUOTE, fee_quanta)
+        quantity, quote_quanta, fee_quanta = _fill_amounts(envelope, self.scenario, part, rules.taker_fee_rate)
+        fill = SpotFill(key + f":fill-{part}", quantity, quote_quanta, QUOTE, fee_quanta)
         lot = LotIdentity(key, "paper-decision", "paper-spot", report["proposal_id"], terms.base.asset,
                           "paper:" + report["symbol"], "USDT")
-        event = LotEvent(lot, LotMutation.OPEN, envelope.qty_quanta, envelope.qty_quanta, quote_quanta + fee_quanta)
-        at = self.at + timedelta(seconds=1)
+        previous = self.store.attempt(self.scope, key).filled_quanta
+        event = LotEvent(lot, LotMutation.ADD if part else LotMutation.OPEN, quantity, previous + quantity,
+                         quote_quanta + fee_quanta)
+        at = self.at + timedelta(seconds=SIMULATIONS[self.scenario][0] + part * 2)
         receipt = self.oms.fill(key, fill, at=at, lot_events=(event,))
         report.update(fill_receipt=asdict(receipt), fill=asdict(fill))
+        report["fills"].append({"at": iso(at), "fill": asdict(fill), "receipt": asdict(receipt)})
         self.fills.append(LedgerFill(at, report["symbol"], "BUY", envelope.tick_valid_price,
-                                    envelope.executable_qty, QUOTE.amount(fee_quanta), "QUOTE", QUOTE.amount(quote_quanta)))
+                                    terms.base.amount(quantity), QUOTE.amount(fee_quanta), "QUOTE", QUOTE.amount(quote_quanta)))
+        self.record_state(report, "LATE_FILL" if part else "FILL", at)
 
     def settle(self, entry):
         report, lease_id, _, envelope, _ = entry
-        key, at = report["order_id"], self.at + timedelta(seconds=2)
-        self.oms.observe(key + ":terminal", OrderEvent(key, OrderEventKind.TERMINAL, envelope.qty_quanta), at=at)
+        key, at = report["order_id"], self.at + timedelta(seconds=SIMULATIONS[self.scenario][1])
         residual = self.store.reservations(self.scope, key)
-        balance_evidence = digest({"simulation": "FULL_FILL_AT_SUPPLIED_BOOK", "order_id": key,
+        balance_evidence = digest({"simulation": self.scenario, "order_id": key, "fills": report["fills"],
                                    "residual": {scale.asset: quantity for scale, quantity in residual.items()}})
         event = OrderEvent(key, OrderEventKind.SETTLED, envelope.qty_quanta,
                            report["fill_receipt"]["tx_sha256"], balance_evidence)
         receipt = self.oms.settle(key + ":settlement", event, residual, at=at)
+        self.record_state(report, "SETTLED", at)
         self.capital.revoke(lease_id, at=at)
         released = self.capital.release(lease_id, residual.get(QUOTE, 0), at=at)
         report.update(status="SETTLED_SIMULATION", settlement_receipt=asdict(receipt),
                       lease_release_receipt=asdict(released), simulated_balance_evidence_sha256=balance_evidence)
+        self.record_state(report, "LEASE_RELEASED", at)
+
+    def execute(self):
+        if self.scenario == "UNKNOWN_DELIVERY_LATE_FILL":
+            for kind, seconds in ((OrderEventKind.DELIVERY_UNKNOWN, 0), (OrderEventKind.BEGIN_CANCEL, 1),
+                                  (OrderEventKind.CANCEL_UNKNOWN, 1), (OrderEventKind.CANCEL_ACK, 1)):
+                for entry in self.pending:
+                    self.observe_stage(entry, kind, seconds)
+        for entry in self.pending:
+            self.fill(entry)
+        for entry in self.pending:
+            self.observe_stage(entry, OrderEventKind.TERMINAL,
+                               3 if self.scenario == "UNKNOWN_DELIVERY_LATE_FILL" else 2)
+        if self.scenario == "UNKNOWN_DELIVERY_LATE_FILL":
+            for entry in self.pending:
+                self.fill(entry, part=1)
+        for entry in self.pending:
+            self.settle(entry)
 
     def run(self):
         plan = self.plan()
         for ordinal, intent in enumerate(plan.intents):
             self.admit(intent, ordinal)
-        for entry in self.pending:
-            self.fill(entry)
-        for entry in self.pending:
-            self.settle(entry)
+        self.execute()
         closing = self.store.verify()
         twin = AccountDigitalTwin(self.store.path, self.scope).project()
         if twin["reconciliation_breaks"] or any(self.store.reservations(self.scope, row["order_id"]) for row in self.orders if "order_id" in row):
@@ -209,7 +264,10 @@ class PaperDecisionSimulation:
         attribution = {key: ({name: decimal_amount(value) for name, value in item.items()} if type(item) is dict
                              else decimal_amount(item)) for key, item in waterfall.items()}
         return {**self.planning_report(plan), "status": "SIMULATED" if self.fills else "NO_ACTION",
-                "orders": self.orders, "financial_head": asdict(closing), "account": twin, "attribution": attribution}
+                "orders": self.orders, "execution_trace": self.trace, "unresolved_order_holds": [],
+                "execution_assumptions": {"price": "SUPPLIED_BOOK_LIMIT", "principal_rounding": "CUMULATIVE_CEILING",
+                                          "fee_rounding": "PER_FILL_CEILING", "empirical_fill_model": False},
+                "financial_head": asdict(closing), "account": twin, "attribution": attribution}
 
 
 def simulate_paper_decision(request, pinned):

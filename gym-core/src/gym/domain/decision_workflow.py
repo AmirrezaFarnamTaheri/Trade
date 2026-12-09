@@ -12,6 +12,7 @@ SCHEMA = "tradinggym-paper-decision-workflow/1"
 SYMBOLS = frozenset({"BTCUSDT", "ETHUSDT"})
 QUOTE = AssetScaleSpec("USDT", 6)
 BASE_EXPONENT = 8
+SIMULATIONS = {"FULL_FILL_AT_SUPPLIED_BOOK": (1, 2), "UNKNOWN_DELIVERY_LATE_FILL": (2, 5)}
 
 
 def integer(value, name, low, high):
@@ -31,7 +32,8 @@ def amount(value, name, *, positive=False, ceiling="1000000000000"):
 
 def validate_mandate(value):
     fields(value, "owner_id mandate_id account_id venue_id quote_asset opening_cash max_gross_weight "
-           "max_order_quote max_total_notional max_evidence_age_seconds max_quote_age_seconds")
+           "max_order_quote max_total_notional max_evidence_age_seconds max_quote_age_seconds "
+           "allowed_purposes min_horizon_seconds max_horizon_seconds")
     for key in ("owner_id", "mandate_id", "account_id"):
         identifier(value[key], key)
     if value["venue_id"] != "paper" or value["quote_asset"] != "USDT":
@@ -43,6 +45,13 @@ def validate_mandate(value):
         QUOTE.quanta(amount(value[key], key, positive=True))
     integer(value["max_evidence_age_seconds"], "evidence age", 1, 366 * 86400)
     integer(value["max_quote_age_seconds"], "quote age", 1, 3600)
+    purposes = value["allowed_purposes"]
+    if (type(purposes) is not list or not 1 <= len(purposes) <= 2
+            or any(purpose not in ("STRATEGIC", "TACTICAL") for purpose in purposes)
+            or len(set(purposes)) != len(purposes)):
+        raise ValueError("mandate requires distinct supported allowed purposes")
+    minimum = integer(value["min_horizon_seconds"], "mandate minimum horizon", 60, 30 * 86400)
+    integer(value["max_horizon_seconds"], "mandate maximum horizon", minimum, 30 * 86400)
 
 
 def validate_markets(rows, at, mandate):
@@ -74,12 +83,12 @@ def validate_request(value):
     if len(json.dumps(value, allow_nan=False, sort_keys=True).encode()) > 256 * 1024:
         raise ValueError("paper workflow request exceeds 256 KiB")
     if (value["schema"] != SCHEMA or value["environment"] != "paper"
-            or value["simulation"] != "FULL_FILL_AT_SUPPLIED_BOOK"):
+            or type(value["simulation"]) is not str or value["simulation"] not in SIMULATIONS):
         raise ValueError("explicit supported paper simulation required")
     identifier(value["request_id"], "request ID")
     at, expires = instant(value["as_of"]), instant(value["expires_at"])
-    if not timedelta(seconds=2) < expires - at <= timedelta(days=1):
-        raise ValueError("paper request needs an expiry more than two seconds and at most one day after its decision")
+    if not timedelta(seconds=SIMULATIONS[value["simulation"]][1]) < expires - at <= timedelta(days=1):
+        raise ValueError("paper expiry must follow its final simulated settlement and be within one day")
     validate_mandate(value["mandate"])
     symbols = validate_markets(value["markets"], at, value["mandate"])
     validate_proposals(value["proposals"], at, value["mandate"], symbols)
@@ -99,12 +108,13 @@ def validate_proposals(rows, at, mandate, symbols):
         seen.add(row["proposal_id"])
         if any(row[key] != mandate[key] for key in ("owner_id", "mandate_id", "account_id", "venue_id")):
             raise ValueError("proposal cannot cross its declared owner, mandate, account or venue")
+        identifier(row["instrument_id"], "instrument ID")
         if row["instrument_id"] not in {"paper:" + symbol for symbol in symbols}:
             raise ValueError("proposal instrument must match its supported scenario quote")
-        if row["purpose"] not in ("STRATEGIC", "TACTICAL") or instant(row["available_at"]) > at:
+        if row["purpose"] not in mandate["allowed_purposes"] or instant(row["available_at"]) > at:
             raise ValueError("proposal purpose and causal availability required")
         integer(row["priority"], "proposal priority", 1, 8)
-        integer(row["horizon_seconds"], "proposal horizon", 60, 30 * 86400)
+        integer(row["horizon_seconds"], "proposal horizon", mandate["min_horizon_seconds"], mandate["max_horizon_seconds"])
         amount(row["target_weight"], "target weight", ceiling="1")
         _references(row["evidence"], row["instrument_id"])
 

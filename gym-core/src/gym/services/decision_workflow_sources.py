@@ -9,6 +9,7 @@ from ..domain.decision_contracts import (
     DecisionTiming,
     PlannedClock,
 )
+from ..domain.decision_workflow import SIMULATIONS
 from ..domain.market_models import instant
 from ..domain.model import iso
 from ..domain.strategy import digest
@@ -38,6 +39,8 @@ def _source(result, reference, proposal, mandate, consumed_at):
         return record
     observation = result["observation"]
     try:
+        if observation.get("received_at") is None:
+            raise EvidenceUnavailable("RECEIPT_UNKNOWN")
         for usage in ("STORE", "DISPLAY"):
             require_usable(observation, at=consumed_at, usage=usage)
         if instant(observation["known_at"]) > instant(proposal["available_at"]):
@@ -62,9 +65,9 @@ def decision_context(request, proposal, pinned, head, scope_seq):
     starts = [instant(row["evidence"]["reporting_context"]["period_start"]) for row in observations]
     ends = [instant(row["evidence"]["reporting_context"]["period_end"]) for row in observations]
     horizon = at + timedelta(seconds=proposal["horizon_seconds"])
+    first_fill, settlement = (at + timedelta(seconds=value) for value in SIMULATIONS[request["simulation"]])
     ranges = ((min(ends), max(known)), (min(starts), max(ends)), (at, horizon), (at, at),
-              (at, at + timedelta(seconds=2)), (at + timedelta(seconds=1), horizon),
-              (at + timedelta(seconds=2), at + timedelta(seconds=2)), (horizon, horizon))
+              (at, settlement), (first_fill, horizon), (settlement, settlement), (horizon, horizon))
     clocks = tuple(PlannedClock(name, "INTERVAL", start, end, "Declared bounded spot paper scenario")
                    for name, (start, end) in zip(CLOCK_NAMES, ranges, strict=True))
     timing = DecisionTiming(at, at, "ACTUAL_RECEIPT", "PAPER_CONTINUOUS", "1", clocks)

@@ -9,6 +9,7 @@ escape. Successful publication atomically retains the verified SQLite snapshot.
 import base64
 import hashlib
 import json
+from datetime import timedelta
 from pathlib import Path
 
 from ..domain.decision_workflow import SCHEMA, validate_request
@@ -57,6 +58,9 @@ def _register_new(registry, request, source_path, request_hash):
     now = now_utc()
     if not instant(request["as_of"]) <= now < instant(request["expires_at"]):
         raise ValueError("a new paper decision cannot be future or expired")
+    if any(now - instant(row["observed_at"]) > timedelta(seconds=request["mandate"]["max_quote_age_seconds"])
+           for row in request["markets"]):
+        raise ValueError("declared quotes are stale at native consumption time")
     pinned = capture_sources(request, source_path, registry.store, now)
     if len(json.dumps(pinned, allow_nan=False).encode()) > 512 * 1024:
         raise ValueError("resolved paper evidence exceeds the 512-KiB snapshot bound")
@@ -80,9 +84,12 @@ def _saved_result(registry, registration):
 def _failure(registry, registration, error):
     try:
         registry.conn.execute("BEGIN IMMEDIATE")
-        registry.append("RESEARCH_NOTES", registration["id"], {"family": FAMILY, "record_type": "FAILED_ATTEMPT",
-            "request_id": registration["request_id"], "request_sha256": registration["request_sha256"],
-            "failure_class": type(error).__name__, "financial_effects": "DISCARDED_ISOLATED_SCENARIO"})
+        # A commit can succeed before its acknowledgement is lost. Read back the
+        # terminal publication before describing any private effects as discarded.
+        if _saved_result(registry, registration) is None:
+            registry.append("RESEARCH_NOTES", registration["id"], {"family": FAMILY, "record_type": "FAILED_ATTEMPT",
+                "request_id": registration["request_id"], "request_sha256": registration["request_sha256"],
+                "failure_class": type(error).__name__, "financial_effects": "DISCARDED_ISOLATED_SCENARIO"})
         registry.conn.commit()
     except BaseException:
         registry.conn.rollback()
@@ -104,7 +111,7 @@ def _compute(registration):
                   owner_authenticated=False, rights_verified=False, source_authenticity_verified=False,
                   prospective_efficacy="NOT_ESTABLISHED", proposal_basis="DECLARED_TARGETS_NO_RETURN_INFERENCE",
                   freshness_scope="AT_REGISTRATION_ONLY_RETRIES_ARE_HISTORICAL",
-                  simulation="FULL_FILL_AT_SUPPLIED_BOOK", inputs_sha256=registration["inputs_sha256"],
+                  simulation=registration["request"]["simulation"], inputs_sha256=registration["inputs_sha256"],
                   source_manifest_sha256=registration["source_identity"]["manifest_sha256"],
                   evidence_as_of=registration["request"]["as_of"], consumed_at=registration["pinned_sources"]["consumed_at"],
                   source_observation_ids=sorted({row["observation"]["observation_id"]
