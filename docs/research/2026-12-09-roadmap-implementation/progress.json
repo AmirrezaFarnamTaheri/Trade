@@ -5,7 +5,7 @@
   "branch": "research/complete-investigation-2026-12-08",
   "pr": 114,
   "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
-  "status": "CONTINUATION_INTEGRATION_IN_PROGRESS",
+  "status": "RECOVERED_SOURCE_AND_REFRESHED_TRACEABILITY_PUBLISHED_FINAL_CI_PENDING",
   "workstreams": [
     {
       "id": "W01",
@@ -57,11 +57,13 @@
     {
       "id": "W05",
       "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
-      "implementation": "Synthetic evidence-backed thesis and exact dated-liquidity verticals implemented and independently checked",
-      "next": "Complete bounded active-thesis lifecycle/review queue, final integration validation, then selected permitted workflow and prospective quality/cost evidence.",
+      "implementation": "Synthetic thesis and dated-liquidity verticals; immutable thesis lifecycle, native reevaluation and bounded review queue; workbench CLI and isolated arithmetic published.",
+      "next": "Continuous scheduling/delivery and calibrated prioritization; actual permitted workflow and prospective quality/cost evidence.",
       "evidence": [
         "workers/evidence-vertical/report.md",
-        "workers/financial-contracts/report.md"
+        "workers/financial-contracts/report.md",
+        "workers/coordinator/lifecycle-cli/report.md",
+        "workers/coordinator/research-arithmetic/report.md"
       ]
     },
     {
@@ -148,7 +150,7 @@
   "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately.",
   "updated_date": "2026-12-09",
   "user_timezone": "Asia/Tehran",
-  "implementation_head_observed": "e46f9856551b8190aa4d52f2799e11bb58b29f53",
+  "implementation_head_observed": "a011f793a020a4eb1b0a9ef6269f6a7e138edbee",
   "local_full_validation_source": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
   "merge_status": "NOT_MERGED",
   "installed_host_status": "UNOBSERVED",
@@ -183,24 +185,30 @@
     "capability_count": 28,
     "completion_percentage": null,
     "report": "workers/qualification-traceability/recommendation-traceability.md",
-    "explicitly_unimplemented": [
-      "INV-04 general financial-statement extraction/adjudication",
-      "RISK-03 full legal-claim/common-dependency registry",
-      "DATA-08 comprehensive model knowledge/contamination assay"
-    ],
+    "explicitly_unimplemented": [],
     "rule": "Path existence and partial implementation do not satisfy every original acceptance criterion.",
     "recommendation_dispositions": {
-      "partial": 71,
+      "partial": 74,
       "preserved_boundaries": 9,
       "bounded_experiments_complete": 9,
       "externally_blocked": 18,
-      "deferred": 23,
-      "unimplemented_broader_features": 3
+      "deferred": 23
     },
-    "refresh_status": "IN_PROGRESS_AFTER_NEW_PUBLIC_SOURCE_PIN"
+    "refresh_status": "PUBLISHED_AND_BYTE_IDENTICAL_HOSTED_REPRODUCTION_PASSED",
+    "capability_dispositions": {
+      "partial": 25,
+      "blocked": 2,
+      "bounded_experiments_complete": 1
+    },
+    "pinned_public_source_commit": "272aeff297256138195ae89772679a202967df73",
+    "pinned_public_tree": "35b04398939b7f97e7a62c31b44edc21efc7225c",
+    "unique_pinned_evidence_paths": 143,
+    "verification_run_id": 48362844539,
+    "receipt": "workers/qualification-traceability/public-refresh-receipt.json",
+    "original_acceptance_fully_satisfied": 0
   },
   "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114/checks",
-  "status_scope": "Continuation checkpoint before final thesis lifecycle and full combined-source validation. Original validation receipts remain source-pinned historical evidence; Page and PR checks carry later provider observations.",
+  "status_scope": "Published exact previously validated source tree, regenerated crosswalk and byte-identity check. Source-specific hosted CI and original continuation-export recovery remain separately observed; no broad acceptance or host qualification inferred.",
   "prepublication_head_observed": "69ac97942e79aa3ccfd17e6ddc7f4702ab03186c",
   "historical_ci_observations": [
     {
@@ -214,10 +222,10 @@
     }
   ],
   "current_remote_ci": {
-    "head": "af4c38ad20ea8fec9e1a7a52ed18feb31e2174cc",
-    "run_id": 48192744532,
+    "head": "a011f793a020a4eb1b0a9ef6269f6a7e138edbee",
+    "run_id": 48362844518,
     "status": "IN_PROGRESS_LAST_OBSERVED",
-    "source_scope": "Earlier temporal/capability implementation, preceding the current combined continuation."
+    "source_scope": "Recovered roadmap source and regenerated crosswalk; exact subsequent head must be checked separately."
   },
   "verified_hosted_checkpoint": {
     "head": "38698d7e7e9573a06d9c620e3438286bfd99b284",
@@ -266,9 +274,64 @@
     },
     {
       "id": "INV-11",
-      "implementation": "IN_PROGRESS",
-      "review": "PENDING",
-      "remaining": "Append-only thesis lifecycle and bounded review queue are being implemented in an isolated worktree."
+      "implementation": "BOUNDED_LIFECYCLE_AND_CLI_PUBLISHED",
+      "review": "RETAINED_SCOPED_EVIDENCE",
+      "remaining": "Continuous scheduling/delivery and measured portfolio-impact review prioritization remain open."
     }
-  ]
+  ],
+  "recovery_publication": {
+    "recovered_source_commit": "272aeff297256138195ae89772679a202967df73",
+    "recovered_tree": "35b04398939b7f97e7a62c31b44edc21efc7225c",
+    "previous_local_validation_commit": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+    "exact_tree_recovered": true,
+    "original_local_commit_objects_available": false,
+    "original_continuation_export": {
+      "expected_anchor_sha256": "f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3",
+      "expected_database_sha256": "c8190dfb00071bb8857af3e64471f5cbd48e3df377a83aa6008b398f8ff2b066",
+      "expected_history_sha256": "60ee131e9195b05ff60d5eb80f685590a07295b200006aa872ff65728c96fd42",
+      "status": "EXACT_ARTIFACT_UNAVAILABLE",
+      "note": "Earlier public exports recovery-01 and recovery-02 have different anchors; not a substitute."
+    },
+    "original_local_full_validation_receipts": "Reported in prior PR body; later exact raw receipts unavailable. New hosted results separately observed."
+  },
+  "closure_checkpoint": {
+    "status": "PARTIAL_CLOSURE",
+    "closure_items": [
+      {
+        "item": "Publish recovered arithmetic and lifecycle CLI source",
+        "status": "COMPLETE_EXACT_TREE"
+      },
+      {
+        "item": "Remote tree equality",
+        "status": "COMPLETE_RECOVERED_SOURCE_TREE"
+      },
+      {
+        "item": "Regenerate 133+28 crosswalk",
+        "status": "COMPLETE_REPRODUCED_AND_COMMITTED"
+      },
+      {
+        "item": "Independently verify original final continuation export",
+        "status": "BLOCKED_EXACT_BYTES_UNAVAILABLE"
+      },
+      {
+        "item": "Execute final-head CI",
+        "status": "PENDING_EXACT_LATEST_HEAD"
+      },
+      {
+        "item": "Complete independent semantic review",
+        "status": "OPEN"
+      },
+      {
+        "item": "Synchronize docs/PR/Page",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "item": "Merge qualification",
+        "status": "OPEN_NO_MERGE_AUTHORIZED_BY_THIS_PASS"
+      }
+    ],
+    "audit_pr": 123,
+    "previous_audit_green_head": "eef3960592531e75b2de2c601ff87b9817c91200",
+    "previous_audit_green_run": 48320828618
+  }
 }
