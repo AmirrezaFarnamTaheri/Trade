@@ -3,23 +3,82 @@
   "worker": "claim-dependencies",
   "as_of_user_date": "2026-12-09",
   "baseline_commit": "38698d7e7e9573a06d9c620e3438286bfd99b284",
-  "status": "IN_PROGRESS",
+  "status": "IMPLEMENTED_PENDING_FINAL_RECEIPT",
   "source_recommendation": "RISK-03",
   "scope": "Versioned claim and material dependency registry, conservative read-only exposure assessment, strict adapter and fixture. No authority or legal adjudication.",
   "completed": [
     "Created isolated worktree at the published baseline",
     "Read complete original RISK-03 recommendation",
-    "Inspected InstrumentMaster, exact asset quanta and treasury JSON/journal projection interfaces"
+    "Inspected InstrumentMaster, exact asset quanta and treasury JSON/journal projection interfaces",
+    "Implemented immutable claim, product, dependency, dated evidence and exact valuation contracts",
+    "Implemented cycle-safe dependency projection and unique-economic-holding stress unions",
+    "Added strict JSON adapter, read-only existing evidence reader and gross financial-journal projection",
+    "Created a fully synthetic runnable request: USD gross 30000 quanta and USDT gross 500 quanta remain separate and BLOCKED",
+    "71 focused tests passed, including 128 generated graph cases against an independent boolean-closure oracle",
+    "Read-only financial journal test proves reserved and available balance slices count once and journal receipts remain unchanged",
+    "Read-only evidence tests preserve receipt cutoff, current withdrawal, restatement and rights-expiry behavior",
+    "Runnable fixture and deterministic result saved",
+    "Completed implementation review: unsupported product or beneficiary mappings now conservatively mark dependency coverage unqualified",
+    "80 focused tests pass; lint and function complexity ceiling 20 pass",
+    "Added report, source manifest pinned to published baseline, strict adapter instructions and explicit external qualification gates"
   ],
   "remaining": [
-    "Inspect existing source evidence and financial journal contracts in detail",
-    "Implement versioned identity, scoped claims and dated dependency validation",
-    "Implement unique-holding gross exposure and cycle-safe stress reachability",
-    "Add strict JSON and existing-journal projection adapters and runnable fixture",
-    "Run meaningful adversarial and oracle tests, lint and complexity checks",
-    "Document remaining external evidence gates and commit incremental checkpoints"
+    "Commit coherent implementation and scan committed delta",
+    "Finalize artifact hashes and validation receipt",
+    "Coordinator review, integration and publication readback; actual owner/legal/route evidence remains unknown"
   ],
-  "validation_commands": [],
+  "validation_commands": [
+    {
+      "command": "ruff check src/gym/services/claims",
+      "exit_code": 1,
+      "result": "One import sorting issue; corrected with focused ruff --fix."
+    },
+    {
+      "command": "evaluate_claim_exposure_body(load_claim_request(fixture.json))",
+      "exit_code": 0,
+      "result": "Exact declared fixture gross amounts produced; missing real evidence remains BLOCKED; no authority."
+    },
+    {
+      "command": "pytest -q tests/test_claim_dependencies.py",
+      "exit_code": 1,
+      "result": "55 passed, 1 failed: input permutation changed holding-list order inside exposure buckets; canonical ordering repaired."
+    },
+    {
+      "command": "pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 0,
+      "result": "71 passed in 0.37s."
+    },
+    {
+      "command": "ruff check src/gym/services/claims tests/claim_support.py tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 1,
+      "result": "One new test import-format issue; corrected with focused ruff --fix."
+    },
+    {
+      "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/services/claims",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "PYTHONPATH=gym-core/src python docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/run_fixture.py --output docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/fixture-result.json",
+      "exit_code": 0,
+      "result": "Read-only synthetic fixture report saved; BLOCKED, no authority."
+    },
+    {
+      "command": "coverage run --source=gym.services.claims -m pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 0,
+      "result": "80 passed in 0.61s; focused new-package coverage gathered."
+    },
+    {
+      "command": "ruff check src/gym/services/claims tests/claim_support.py tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py ../docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/run_fixture.py",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/services/claims",
+      "exit_code": 0,
+      "result": "All checks passed."
+    }
+  ],
   "external_evidence": {
     "actual_holdings": null,
     "ownership_adjudication": null,
