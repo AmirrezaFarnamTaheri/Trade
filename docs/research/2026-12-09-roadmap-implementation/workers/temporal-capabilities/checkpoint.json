@@ -1,7 +1,7 @@
 {
   "schema": "worker-checkpoint/1",
   "baseline": "38698d7e7e9573a06d9c620e3438286bfd99b284",
-  "status": "IN_PROGRESS",
+  "status": "CHECKPOINTED",
   "owner": "coordinator",
   "scope": [
     "TIME-01 scoped eight-clock interoperability",
@@ -9,7 +9,7 @@
     "ARCH-03 capability grant proposal validation without financial authority",
     "CLI integration of three delegated remaining scopes"
   ],
-  "next_action": "Implement strict temporal/context contracts; attach only explicit optional context to existing immutable forecast/target interfaces; preserve legacy UNKNOWN state and financial authority boundaries.",
+  "next_action": "Independent changed-source review; integrate remaining workers, update traceability, publish and observe final-head CI.",
   "acceptance": [
     "causal availability/decision clocks validated",
     "planned and realized clocks distinct",
@@ -18,9 +18,76 @@
     "capability levels never grant actions; exact scopes, limits, versions, expiry and revocation separately validated",
     "all existing qualification/authority gates unchanged"
   ],
-  "commands": [],
+  "commands": [
+    {
+      "command": "pytest targeted temporal/compatibility suite",
+      "exit_code": 0,
+      "tests_passed": 111
+    },
+    {
+      "command": "ruff initial temporal tests",
+      "exit_code": 1,
+      "cause": "31 test-format/import findings; corrected without assertion changes"
+    },
+    {
+      "command": "pytest temporal + direct existing consumers",
+      "exit_code": 0,
+      "tests_passed": 139
+    },
+    {
+      "command": "pytest temporal + capability + existing consumers",
+      "exit_code": 0,
+      "tests_passed": 329,
+      "skips": 0
+    },
+    {
+      "command": "ruff changed files and complexity_ratchet.py",
+      "exit_code": 0,
+      "complexity_problems": 0
+    },
+    {
+      "command": "workbench decision-context and capability-scope examples",
+      "exit_code": 0,
+      "effect_permission": false
+    }
+  ],
   "limitations": [
     "real market calendars and independent owner/authority receipts unavailable",
     "does not qualify financial operation or external research efficacy"
-  ]
+  ],
+  "artifacts": [
+    {
+      "path": "gym-core/src/gym/domain/decision_contracts.py",
+      "sha256": "5b226f591b92dd668a1097ebb967119d16b771d39963a234994a99701cd13af4"
+    },
+    {
+      "path": "gym-core/src/gym/domain/forecasts/proposals.py",
+      "sha256": "f6dd10c0a6c92fabdc5ade0563f1af60976633bca795f35de9e867034d787b1d"
+    },
+    {
+      "path": "gym-core/src/gym/domain/target_protocol.py",
+      "sha256": "76a43ce767c3a8af6e0b92e36563fd47dd064aef28dfc06f653d361101efc46d"
+    },
+    {
+      "path": "gym-core/src/gym/domain/strategies/majors_swing.py",
+      "sha256": "d8e22b1535483acf4168cabb2256bf5622ded7bb29a4370f5629fda2f590ead0"
+    },
+    {
+      "path": "gym-core/src/gym/services/governance/capability_scope.py",
+      "sha256": "b99e1a20526cf310a3bbc9054539102cc2e71c60bf863dc7d2fc1c31eb3be08b"
+    },
+    {
+      "path": "gym-core/src/gym/commands/workbench.py",
+      "sha256": "4ecbfb64fba272e1039842206bb9e7c5efda8856787ed928f2732c6993e0a4b4"
+    },
+    {
+      "path": "gym-core/tests/test_decision_contracts.py",
+      "sha256": "f87afdc9fb261d31297cc79418c0c9755846d59fd0a25cde081209ffc2dff1a8"
+    },
+    {
+      "path": "gym-core/tests/test_capability_scope.py",
+      "sha256": "945fe02b0c7e246d221624969033fadcc2c78d3c55b54128169348c1b114dab0"
+    }
+  ],
+  "validation_limits": "Local source before final integrated review/CI; original gate states are not promoted by declared metadata."
 }

@@ -1,0 +1,104 @@
+{
+  "schema": "hosted-ci-checkpoint/1",
+  "head": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "run_id": 48190352934,
+  "url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48190352934",
+  "status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-08T23:49:33Z",
+  "observed_run_updated_at": "2026-12-08T23:57:43Z",
+  "source_tree": "8e9fa53e5634b9d446e3c806365d79e586366c22",
+  "jobs": [
+    {
+      "id": 147916239235,
+      "name": "Mutation regression gate (critical cohort)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239569,
+      "name": "B3 encrypt synthetic ledger on Linux runner",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239630,
+      "name": "Real-browser UI smoke (Edge, Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239638,
+      "name": "sbom",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239665,
+      "name": "Secrets and dependency audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239709,
+      "name": "rust (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239763,
+      "name": "rust-kernel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239798,
+      "name": "rust (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916239893,
+      "name": "python",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147916241108,
+      "name": "Disposable Windows SCM + access-control integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 147916241769,
+      "name": "Extended mutation assessment of money and statistics (weekly)",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 147916399039,
+      "name": "B3 decrypt and verify on independent Windows runner",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "counts": {
+    "default_python": {
+      "main_passed": 3351,
+      "subtests_passed": 35,
+      "skipped": 29
+    },
+    "native_kernel": {
+      "main_passed": 3369,
+      "subtests_passed": 35,
+      "skipped": 11
+    }
+  },
+  "skip_scope": {
+    "default_only_18": "17 parametrized native comparisons in test_kernel_sizing.py plus one in test_market_order_properties.py require exec_kernel; native job executes them.",
+    "remaining_11": "Windows-only contracts; separate Windows jobs remain independently scoped.",
+    "scheduled_jobs": "Disposable SCM/access-control integration and extended weekly mutation did not run."
+  },
+  "coverage": "All configured unchanged coverage floors passed in the hosted Python job.",
+  "limits": "This checkpoint is scoped to the published head. Later continuation changes need their own CI. No installed-host, independent owner approval or financial authority is inferred."
+}

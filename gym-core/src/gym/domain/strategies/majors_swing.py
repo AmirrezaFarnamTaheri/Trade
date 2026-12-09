@@ -8,6 +8,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
+from ..decision_contracts import DecisionContext
 from ..forecasts.proposals import DirectionalForecast, SignalProvenance, TargetExposure
 
 BEAR_MAJORS_4: tuple[str, ...] = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT")
@@ -154,16 +155,22 @@ class MajorsSwingController:
         downside_ann_vol: float,
         perp_funding_z: float = 0.0,
         use_downside_vol_challenger: bool = False,
+        context: DecisionContext | None = None,
     ) -> tuple[DirectionalForecast, TargetExposure]:
         """Scale raw forecasts into [-20, +20], apply conditioned FDM, and emit TargetExposure."""
         cfg = self.config
+        if context is not None:
+            if type(context) is not DecisionContext:
+                raise ValueError("typed decision context required")
+            context.validate_scope(provenance.frame_id, instrument_id, venue_id, account_id)
+            context.timing.validate_horizon(cfg.horizon_seconds)
         available_names = [n for n in sorted(signal_weights) if raw_signals.get(n) is not None]
         if not available_names or ann_vol <= 1e-6:
-            return self._neutral(provenance, venue_id, account_id, instrument_id)
+            return self._neutral(provenance, venue_id, account_id, instrument_id, context)
 
         raw_w_sum = sum(max(0.0, signal_weights[n]) for n in available_names)
         if raw_w_sum <= 1e-12:
-            return self._neutral(provenance, venue_id, account_id, instrument_id)
+            return self._neutral(provenance, venue_id, account_id, instrument_id, context)
 
         norm_w = [max(0.0, signal_weights[n]) / raw_w_sum for n in available_names]
         scaled_f = [
@@ -209,6 +216,7 @@ class MajorsSwingController:
             scaled_forecast_20=Decimal(str(round(combined_f, 4))),
             confidence_interval_90=(mu_net_bps - ci_half, mu_net_bps + ci_half),
             decay_half_life_s=cfg.decay_half_life_s,
+            context=context,
         )
         target = TargetExposure(
             provenance=provenance,
@@ -220,17 +228,20 @@ class MajorsSwingController:
             urgency="NORMAL",
             allow_buffer_edge=True,
             uncertainty_radius_bps=ci_half * Decimal("0.25"),
+            context=context,
         )
         return forecast, target
 
-    def _neutral(self, provenance, venue_id, account_id, instrument_id):
+    def _neutral(self, provenance, venue_id, account_id, instrument_id, context=None):
         zero = Decimal(0)
         f = DirectionalForecast(
             provenance, instrument_id, self.config.horizon_seconds,
             zero, Decimal("100"), Decimal("100"), zero, zero, (Decimal("-164.5"), Decimal("164.5")),
             self.config.decay_half_life_s,
+            context=context,
         )
-        t = TargetExposure(provenance, venue_id, account_id, instrument_id, zero, self.config.no_trade_band_width, "NORMAL", True, Decimal("25"))
+        t = TargetExposure(provenance, venue_id, account_id, instrument_id, zero, self.config.no_trade_band_width,
+                           "NORMAL", True, Decimal("25"), context=context)
         return f, t
 
     def propose_calm_bear_short(
