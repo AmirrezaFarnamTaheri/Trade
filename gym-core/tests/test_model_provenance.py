@@ -516,3 +516,44 @@ def test_independent_review_content_relabelled_between_item_and_variant_stays_ov
     other["units"][0]["item_sha256"] = unit()["variants"]["ANONYMIZED"]
     registered = h.call("register_protocol", definition=other)
     assert h.call("census", protocol_id=h.protocol["id"])["overlapping_registered_protocols"] == [registered["id"]]
+
+
+@pytest.mark.parametrize("legacy_kind", ["empty", "foreign_schema"])
+def test_independent_review_census_never_initializes_or_migrates_existing_legacy_file(tmp_path, legacy_kind):
+    journal = tmp_path / "experiments.sqlite3"
+    journal.touch()
+    if legacy_kind == "foreign_schema":
+        connection = sqlite3.connect(journal)
+        connection.execute("CREATE TABLE unrelated(value TEXT)")
+        connection.execute("PRAGMA user_version=1")
+        connection.commit()
+        connection.close()
+    original = journal.read_bytes()
+    with pytest.raises(ValueError):
+        service.model_provenance_action(tmp_path, {"schema": service.SCHEMA, "action": "census", "protocol_id": "a" * 64})
+    assert journal.read_bytes() == original
+
+
+def test_independent_review_census_does_not_change_valid_database_journal_mode(h):
+    h.setup()
+    journal = h.root / "experiments.sqlite3"
+    connection = sqlite3.connect(journal)
+    assert connection.execute("PRAGMA journal_mode=DELETE").fetchone()[0] == "delete"
+    connection.close()
+    original = journal.read_bytes()
+    census = h.call("census", protocol_id=h.protocol["id"])
+    assert len(census["attempts"]) == 1
+    assert journal.read_bytes() == original
+
+
+def test_independent_review_census_sees_committed_live_wal_and_reader_cannot_write(h):
+    h.setup()
+    with ExperimentRegistry(h.root, store="demo"):
+        update = h.call("record_update", model_version_id=h.candidate["id"], reason="WITHDRAWN", evidence_ref="fixture:live-wal")
+        assert (h.root / "experiments.sqlite3-wal").stat().st_size > 0
+        census = h.call("census", protocol_id=h.protocol["id"])
+        assert [row["id"] for row in census["current_model_updates"]] == [update["id"]]
+        with service._ReadOnlyModelRegistry(h.root, store="demo") as reader:
+            with pytest.raises(sqlite3.OperationalError, match="readonly|read-only"):
+                reader.conn.execute("PRAGMA user_version=2")
+            assert reader.conn.execute("PRAGMA user_version").fetchone()[0] == 1

@@ -28,7 +28,7 @@ def main():
     checkpoint.write_text(json.dumps(state, indent=2) + "\n")
     with (WORKER / (name + ".log")).open("w") as output:
         result = subprocess.run(command, cwd=ROOT / "gym-core", env={**os.environ, "PYTHONPATH": receipt["PYTHONPATH"]},
-                                stdout=output, stderr=subprocess.STDOUT)
+                                stdout=output, stderr=subprocess.STDOUT, check=False)
     data = (WORKER / (name + ".log")).read_bytes()
     receipt.update(status="COMPLETE", exit_code=result.returncode, completed_utc=datetime.now(UTC).isoformat(),
                    log=name + ".log", log_sha256=hashlib.sha256(data).hexdigest())

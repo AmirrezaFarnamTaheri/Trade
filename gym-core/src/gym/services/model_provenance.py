@@ -5,6 +5,7 @@ reads protected evaluations, selects a winning trial, or authenticates a provide
 """
 
 import json
+import sqlite3
 from pathlib import Path
 
 from ..domain.market_models import fields
@@ -38,6 +39,34 @@ _FIELDS = {
     "abort": "attempt_id reason",
     "census": "protocol_id",
 }
+
+
+class _ReadOnlyModelRegistry(ExperimentRegistry):
+    """Use existing census/read methods without initialization or journal changes.
+
+    Ordinary read-only SQLite preserves live WAL visibility. Immutable mode is
+    unsuitable here because a live writer may still have committed WAL frames.
+    """
+    def __init__(self, root, *, store):
+        self.root, self.store = Path(root), store
+        if store not in ("demo", "live"):
+            raise ValueError("invalid experiment store")
+        path = self.root / "experiments.sqlite3"
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("census requires an existing non-link model evidence journal")
+        self.conn = sqlite3.connect(path.absolute().as_uri() + "?mode=ro", uri=True, timeout=5, isolation_level=None)
+        try:
+            self.conn.execute("PRAGMA query_only=ON")
+            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
+            tables = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            triggers = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
+            if version != 1 or tables != {"events"} or triggers != {"frozen_event", "retain_event"}:
+                raise ValueError("census requires an initialized current-schema experiment journal")
+            if self.conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+                raise ValueError("experiment integrity check failed")
+        except BaseException:
+            self.conn.close()
+            raise
 
 
 class _ModelEvidence:
@@ -284,9 +313,8 @@ def model_provenance_action(root, request, *, store="demo"):
         raise ValueError("model provenance input exceeds 1 MiB")
     if action != "census":
         identifier(request["request_id"])
-    elif not (Path(root) / "experiments.sqlite3").is_file():
-        raise ValueError("census requires an existing model evidence journal")
-    with ExperimentRegistry(root, store=store) as registry:
+    registry_type = _ReadOnlyModelRegistry if action == "census" else ExperimentRegistry
+    with registry_type(root, store=store) as registry:
         evidence = _ModelEvidence(registry, request)
         if action == "census":
             result = evidence.census()

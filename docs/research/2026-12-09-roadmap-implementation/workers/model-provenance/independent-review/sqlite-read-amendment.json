@@ -1,0 +1,15 @@
+{
+  "cause": "SQLite mode=ro can create temporary sidecars for a WAL-mode database; the initial verification created an empty WAL and shared-memory index.",
+  "original_files_changed": false,
+  "generated_files_removed_after_connection_closed": {
+    "experiments.sqlite3-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments.sqlite3-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    }
+  },
+  "replacement_mode": "mode=ro&immutable=1, only for the hash-pinned closed fixture; explicit connection closing"
+}
