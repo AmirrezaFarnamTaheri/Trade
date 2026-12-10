@@ -56,14 +56,38 @@ def _add_local_portfolio_arguments(actions):
     adapt = actions.add_parser("adapt-local-data", help="derive pinned venue scenarios from explicit local data")
     adapt.add_argument("input", type=Path, help="strict JSON with pinned dataset and study inputs")
     adapt.add_argument("--output-root", type=Path, required=True, help="new immutable research artifact directory")
-    autonomous = actions.add_parser("autonomous-paper", help="run causal multi-asset strategy and treasury research")
-    autonomous.add_argument("root", type=Path, help="local immutable research registry")
-    autonomous.add_argument("input", type=Path, help="strict frozen strategy, account and treasury request")
-    source = autonomous.add_mutually_exclusive_group(required=True)
-    source.add_argument("--market-root", type=Path, help="existing native market database directory")
-    source.add_argument("--adapted-manifest", type=Path, help="verified local-data adaptation manifest")
-    autonomous.add_argument("--adapted-manifest-sha256", help="out-of-band SHA-256 pin for the adapted manifest")
-    autonomous.add_argument("--store", choices=("demo", "live"), default="demo")
+    for action in ("autonomous-paper", "autonomous-prepare"):
+        autonomous = actions.add_parser(action, help="run or freeze causal multi-asset strategy and treasury research")
+        autonomous.add_argument("root", type=Path, help="local immutable research registry")
+        autonomous.add_argument("input", type=Path, help="strict frozen strategy, account and treasury request")
+        source = autonomous.add_mutually_exclusive_group(required=True)
+        source.add_argument("--market-root", type=Path, help="existing native market database directory")
+        source.add_argument("--adapted-manifest", type=Path, help="verified local-data adaptation manifest")
+        autonomous.add_argument("--adapted-manifest-sha256", help="out-of-band SHA-256 pin for the adapted manifest")
+        autonomous.add_argument("--store", choices=("demo", "live"), default="demo")
+    runner = actions.add_parser("autonomous-runner", help="resume a bounded plan of frozen research requests")
+    runner.add_argument("root", type=Path)
+    runner.add_argument("input", type=Path, help="strict plan with prepared registration/request/source pins")
+    runner.add_argument("--delivery-root", type=Path, required=True)
+    runner.add_argument("--store", choices=("demo", "live"), default="demo")
+
+
+def _autonomous_command(args):
+    if args.workbench_action == "autonomous-runner":
+        import asyncio
+
+        from ..services.autonomous_runner import run_autonomous_runner
+
+        return asyncio.run(run_autonomous_runner(args.root, _input(args),
+                          delivery_root=args.delivery_root, store=args.store))
+    from ..services.autonomous_paper import (
+        autonomous_paper_research,
+        prepare_autonomous_paper_research,
+    )
+
+    operation = prepare_autonomous_paper_research if args.workbench_action == "autonomous-prepare" else autonomous_paper_research
+    return operation(args.root, _input(args), market_root=args.market_root, adapted_manifest=args.adapted_manifest,
+                     adapted_manifest_sha256=args.adapted_manifest_sha256, store=args.store)
 
 
 def _input(args):
@@ -195,13 +219,9 @@ def workbench_cmd(args):
         from ..services.local_data_adaptation import adapt_local_data
 
         result = adapt_local_data(_input(args), output_root=args.output_root)
-    elif action == "autonomous-paper":
-        from ..services.autonomous_paper import autonomous_paper_research
-
-        result = autonomous_paper_research(args.root, _input(args), market_root=args.market_root,
-                                          adapted_manifest=args.adapted_manifest,
-                                          adapted_manifest_sha256=args.adapted_manifest_sha256, store=args.store)
+    elif action in ("autonomous-paper", "autonomous-prepare", "autonomous-runner"):
+        result = _autonomous_command(args)
     else:
         result = _scenario(action, _input(args))
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False, default=str))
-    return result["exit_code"] if action == "thesis-monitor-watch" else 0
+    return result["exit_code"] if action in ("thesis-monitor-watch", "autonomous-runner") else 0

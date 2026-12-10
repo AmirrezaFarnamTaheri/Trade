@@ -191,6 +191,30 @@ def saved_autonomous_paper_result(root, registration_id, *, store="demo"):
             registry.conn.rollback()
 
 
+def inspect_autonomous_paper_preparation(root, registration_id, *, store="demo"):
+    """Verify source and result identities before a runner starts any work."""
+    if not (Path(root) / "experiments.sqlite3").is_file():
+        raise ValueError("an existing autonomous experiment journal is required")
+    with ExperimentRegistry(root, store=store) as registry:
+        registry.conn.execute("BEGIN")
+        try:
+            registration = _registration(registry, registration_id)
+            if digest(registration["source"]) != registration["source_sha256"]:
+                raise ValueError("frozen autonomous source identity mismatch")
+            record = _saved(registry, registration)
+            if record is None:
+                with frozen_market(root, registration["source"]):
+                    pass
+            else:
+                _response(record, registration, root)
+            return {"registration_id": registration_id, "request_id": registration["request_id"],
+                    "request_sha256": registration["request_sha256"], "source_sha256": registration["source_sha256"],
+                    "result_id": record["id"] if record else None,
+                    "current_engine_matches": registration["engine_identity"] == _engine_identity()}
+        finally:
+            registry.conn.rollback()
+
+
 def autonomous_paper_research(root, request, *, market_root=None, adapted_manifest=None,
                              adapted_manifest_sha256=None, store="demo"):
     """Run once from frozen inputs; an exact retry retrieves the same native research result."""
