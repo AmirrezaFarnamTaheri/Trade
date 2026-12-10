@@ -207,3 +207,65 @@ def test_missing_account_read_and_decision_do_not_create_journal(tmp_path):
     with pytest.raises(ValueError, match="existing regular"):
         persistent_paper_decision(root, decision(), evidence_root=tmp_path / "evidence")
     assert not root.exists()
+
+
+def test_two_stage_partial_sales_preserve_remaining_basis_and_base_holds(tmp_path, monkeypatch):
+    from datetime import timedelta
+    from fractions import Fraction
+
+    from gym.services import persistent_paper as workflow
+    from tests.test_decision_workflow import proposal, source_fixture
+
+    source_fixture(tmp_path / "evidence")
+    root = tmp_path / "account"
+    monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    value = opening()
+    value.update(opening_cash="0", opening_positions=[{"symbol": "BTCUSDT", "quantity": "1.00000001", "cost_basis_quote": "75.000001"}])
+    workflow.initialize_paper_account(root, value)
+    request = decision()
+    request.update(simulation="UNKNOWN_DELIVERY_LATE_FILL")
+    request["proposals"] = [{**proposal(), "target_weight": "0.5"}]
+    first = workflow.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence")
+    assert first["report"]["orders"][0]["risk"]["allowed"] is True
+    trace = first["report"]["execution_trace"]
+    assert trace[0]["order_holds"]["BTC"] == 50000000
+    assert all(row["order_holds"] == {"BTC": 50000000} for row in trace[:5])
+    assert trace[5]["order_holds"] == trace[6]["order_holds"] == {"BTC": 25000000}
+    lot = first["report"]["account"]["lots"][0]
+    assert lot["open_quanta"] == 50000001 and lot["cost_basis_quanta"] > 0
+    later = START + timedelta(seconds=10)
+    monkeypatch.setattr(workflow, "now_utc", lambda: later)
+    request.update(request_id="sell-remainder", expected_account_revision=2, as_of=later.isoformat())
+    request["markets"][0].update(observed_at=later.isoformat(), available_at=later.isoformat())
+    request["proposals"][0]["target_weight"] = "0"
+    final = workflow.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence")
+    final_lot = final["report"]["account"]["lots"][0]
+    assert final_lot["open_quanta"] == final_lot["cost_basis_quanta"] == 0
+    fills = [row["fill"] for result in (first, final) for row in result["report"]["orders"][0]["fills"]]
+    proceeds = sum(fill["quote_quanta"] - fill["fee_quanta"] for fill in fills)
+    assert sum(fill["base_quanta"] for fill in fills) == 100000001
+    assert final_lot["realized_pnl_quanta"] == proceeds - 75000001
+    assert Fraction(final["report"]["attribution"]["closing_nav"]) == Fraction(proceeds, 1000000)
+    assert all(not row["order_holds"] for row in final["report"]["execution_trace"][-2:])
+
+
+def test_declared_initialization_cannot_borrow_ambient_decimal_context(tmp_path, monkeypatch):
+    from decimal import ROUND_UP, Inexact, localcontext
+
+    from gym.services import persistent_paper as workflow
+    from tests.test_decision_workflow import proposal, source_fixture
+
+    monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    source_fixture(tmp_path / "evidence")
+    value = opening()
+    value["opening_positions"] = [{"symbol": "BTCUSDT", "quantity": "0.12345678", "cost_basis_quote": "17.123456"}]
+    request = decision()
+    request["proposals"] = [proposal()]
+    workflow.initialize_paper_account(tmp_path / "normal", value)
+    normal = workflow.persistent_paper_decision(tmp_path / "normal", request, evidence_root=tmp_path / "evidence")
+    with localcontext() as context:
+        context.prec, context.rounding, context.Emax, context.Emin = 3, ROUND_UP, 6, -6
+        context.traps[Inexact] = True
+        workflow.initialize_paper_account(tmp_path / "hostile", value)
+        hostile = workflow.persistent_paper_decision(tmp_path / "hostile", request, evidence_root=tmp_path / "evidence")
+    assert normal["report"] == hostile["report"]
