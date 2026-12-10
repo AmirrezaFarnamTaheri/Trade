@@ -6,6 +6,11 @@ persistent-accounts/bridge-example/run.py AUTONOMOUS_ROOT RESULT_ID OUTPUT_ROOT
 
 The selected native artifact must be the documented synthetic demonstration.
 Nothing in this script obtains authentic venue data or submits external orders.
+The original target timestamp stays fixed. Its explicit 31-day age policy
+eventually refuses new decisions; prepare a separately dated synthetic source
+study for a later demonstration instead of restamping historical inputs or
+relaxing that policy. New receipts record the source/runtime manifest returned
+by the actual canonical decision; the archived receipt retains its original pin.
 """
 
 import argparse
@@ -111,7 +116,7 @@ def run(autonomous_root, result_id, output_root):
     write(output_root, "initial-state.json", initial)
     write(output_root, "bridge-result.json", final)
     receipt = {"kind": "ACTUAL_NATIVE_CLOCK_EXECUTION_OF_EXPLICIT_SYNTHETIC_SCENARIO",
-        "runtime_commit": "9502eed", "execution_at": iso(now_utc()),
+        "runtime_manifest_sha256": final["report"]["source_manifest_sha256"], "execution_at": iso(now_utc()),
         "original_autonomous_root": str(autonomous_root.resolve()), "result_id": result["id"],
         "selected_target": target, "selected_target_sha256": digest(target),
         "autonomous_source_cash": account["opening_cash"], "canonical_declared_cash": opening["opening_cash"],
