@@ -1,0 +1,79 @@
+{
+  "schema": "tradinggym-evidence-storage-inventory/1",
+  "as_of_user_date": "2026-12-10",
+  "timezone": "Asia/Tehran",
+  "source": "e561097c81826bcf780c8f7f6849464e76d5350e",
+  "tree": "78569d47e46b801f5819bb0423de5c1c55c727a7",
+  "method": "git ls-tree -r -l <exact commit>; sum each tracked blob size in this tree",
+  "tracked_blob_count": 3091,
+  "uncompressed_tree_blob_bytes": 216279471,
+  "research_blob_count": 1311,
+  "research_uncompressed_tree_blob_bytes": 160463058,
+  "largest_research_blobs": [
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "bytes": 38289769,
+      "git_blob_oid": "3179a4abf9e94e4aebd75aa2c7fb1e5c0754e3fc"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-Package.zip",
+      "bytes": 36391098,
+      "git_blob_oid": "3cefc9606551862835c42221b19245c5812292d8"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/09-final-mutation-ledger.json",
+      "bytes": 10373098,
+      "git_blob_oid": "91e7faf3687744325020a721a02d6bea6de28757"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Follow-Through-Evidence.zip",
+      "bytes": 9607851,
+      "git_blob_oid": "f0df8f1b29c876f039fe2d6cd3ce4c2e7963e11c"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/external-research-and-rl/05-microstructure-per-seed.csv",
+      "bytes": 5192157,
+      "git_blob_oid": "f6038c08ec7b2069d0c4add16d27429fc4d25870"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/agents/04-timeframes/experiment/paths.csv",
+      "bytes": 4924723,
+      "git_blob_oid": "bb1453d15f8dc884541c416ad571ca5fd30a5f70"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/agents/09-data/experiment/results/research-mc-raw.csv",
+      "bytes": 2282235,
+      "git_blob_oid": "548771df3484ff54f229892893a7c6355718a8ff"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/09-reconstructed-mutants.json",
+      "bytes": 2041737,
+      "git_blob_oid": "73fe17f0f1b657dc938db7327beeb6d602f80701"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/external-research-and-rl/09-rl-independent-experiment-results.json",
+      "bytes": 1926552,
+      "git_blob_oid": "725a6330ffb12d78e20ec13380103146d49d90a7"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-coverage.json",
+      "bytes": 1721914,
+      "git_blob_oid": "382dcc3cc3134a62ccf50e6b7a3d1861789e18c3"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-coverage.json",
+      "bytes": 1721904,
+      "git_blob_oid": "44a7cf483a62bd6ded5afe49ac804343f32ec051"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/external-research-and-rl/06-ml-experiment-results.csv",
+      "bytes": 1404332,
+      "git_blob_oid": "984398bf376b498e05ee65b14a8b78fa40e5d262"
+    }
+  ],
+  "limits": [
+    "Not a compressed Git pack or clone-size measurement.",
+    "Not a traversal of every historical commit or deduplicated blob.",
+    "No migration, deletion, external hosting or custody claim."
+  ]
+}

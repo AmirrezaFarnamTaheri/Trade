@@ -2,20 +2,26 @@
   "schema": "tradinggym-worker-checkpoint/1",
   "worker": "remaining-review",
   "reviewed_source": "559e7028f59c6a532f9088ca4ccf4a2e898b22a3",
-  "status": "PERSISTENT_CORRECTED_PASS_OPENING_FIX_AND_RUNNER_REVIEW_PENDING",
+  "status": "PERSISTENT_OPENING_RUNNER_SCOPED_PASS_SHARED_AND_BRIDGE_PENDING",
   "files": [
     "inventory.json",
     "report.md"
   ],
-  "next_action": "Review corrected opening inventory/shared capacity pin and final bounded runner pin. Root integrates and validates complete runtime.",
+  "next_action": "Independently review shared-capacity pin d82bdcf and follow-on treasury/bridge pins; root integrates complete source and final-head validation.",
   "known_defects": [
-    "Stale top-level local_full_validation_source in current progress.json."
+    "Stale top-level local_full_validation_source requires root current-tracker amendment."
   ],
   "unverified": [
-    "New agent implementations not yet available."
+    "Shared coordinator /2 and canonical treasury/target bridge are new separate slices."
   ],
   "reviews": [
-    "persistent-foundation-review.json"
+    "persistent-foundation-review.json",
+    "persistent-final-review.json",
+    "runner-preparation-review.json",
+    "runner-final-review.json",
+    "opening-corrected-review.json"
   ],
-  "current_persistent_pin": "0b8d78a5a8f61afd5b5f07bad7f5307e1c8c1c2f"
+  "current_persistent_pin": "0b8d78a5a8f61afd5b5f07bad7f5307e1c8c1c2f",
+  "current_opening_pin": "813d66ba5e234529dd2937843b8c35db586e8d27",
+  "current_runner_pin": "479e3c0e87458c961a9e5ef790fe21b4c0ff059c"
 }

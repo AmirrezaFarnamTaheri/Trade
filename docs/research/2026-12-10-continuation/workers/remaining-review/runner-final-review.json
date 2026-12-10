@@ -1,0 +1,52 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewer": "remaining-review",
+  "as_of_user_date": "2026-12-10",
+  "status": "PASS_SCOPED",
+  "source": "479e3c0e87458c961a9e5ef790fe21b4c0ff059c",
+  "scope": "Bounded local prepared-request runner, immutable plan/source identities, isolated native child, result verification and durable report recovery.",
+  "environment": {
+    "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-runner/gym-core",
+    "install": "uv sync --locked --group dev --group research --group verification",
+    "python": "CPython 3.11.18",
+    "isolated_import_check": "Own .venv/bin/python -I imported gym.services.autonomous_runner from this pinned independent worktree.",
+    "tmpdir": "/workspace/scratch/ccc213fb78bf/test-tmp"
+  },
+  "test_runs": [
+    {
+      "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp .venv/bin/python -m pytest -q tests/test_autonomous_paper_preparation.py tests/test_autonomous_paper_worker.py tests/test_autonomous_runner_plan.py tests/test_autonomous_runner.py tests/test_workbench_autonomous_runner.py",
+      "passed": 22,
+      "failed": 0,
+      "seconds": 23.75,
+      "exit_code": 0
+    },
+    {
+      "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp .venv/bin/python -m pytest -q /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/autonomous_runner_witnesses.py",
+      "passed": 3,
+      "failed": 0,
+      "seconds": 4.72,
+      "exit_code": 0
+    }
+  ],
+  "witness_file": "autonomous_runner_witnesses.py",
+  "witness_sha256": "45957b9e58938185b408c79c8c5fb4016561b96067f585c8ac9671d90011b559",
+  "independent_witnesses": [
+    "Incorrect compact child receipt after actual commit refuses completion, retains uncertain outcome, and retry recovers the single exact result without another worker.",
+    "Final invocation receipt failure leaves the delivered immutable file and committed result intact; retry recovers byte-identical delivery without another worker.",
+    "Owner heartbeat fault cancels and awaits child exit, preserves uncertain registration, and releases the OS lock without claiming completion."
+  ],
+  "static_review": [
+    "Finite manifest references previously frozen native registrations; no new preparation or cash rollover in the runner.",
+    "All frozen request/source pins checked before workers; completed results delivered before unfinished-engine identity refusal.",
+    "Internal resume action is not exposed as a new HTTP or queue action.",
+    "Compact child result stays within existing IPC bound; parent verifies complete committed result before immutable local delivery.",
+    "Job/time-budget pauses and worker uncertainty are distinct from successful completion."
+  ],
+  "limits": [
+    "Source verification and durable cleanup may exceed the worker/wait wall budget, explicitly disclosed by result.",
+    "No installed service, live account, continuous prospective stream or shared canonical account continuation is claimed.",
+    "Preflight requires every planned source to remain verifiable before delivery starts.",
+    "Root is adding a separate prepared-clock rollback guard after this pin; this receipt does not claim that later change was reviewed.",
+    "No full integrated suite or hosted CI claimed here."
+  ]
+}
