@@ -24,7 +24,7 @@ from .trading.reproducibility import compute_reproducibility_manifest
 
 def _engine_identity():
     package = Path(__file__).resolve().parents[1]
-    return compute_reproducibility_manifest(package, ("gym.services.persistent_paper",),
+    return compute_reproducibility_manifest(package, ("gym.services.persistent_paper", "gym.services.autonomous_paper_bridge"),
                                             lockfile=package.parents[1] / "uv.lock")
 
 
@@ -61,9 +61,12 @@ def _account_preflight(registry, request):
     return previous
 
 
-def _register(registry, request, evidence_root, consumed_at):
+def _register(registry, request, evidence_root, consumed_at, source_context):
     source_path = str(Path(evidence_root).resolve())
-    identity = digest({"request": request, "evidence_root": source_path, "store": registry.store})
+    binding = {"request": request, "evidence_root": source_path, "store": registry.store}
+    if source_context is not None:
+        binding["automation_source"] = source_context
+    identity = digest(binding)
     account_id = request["mandate"]["account_id"]
     rows = registry.conn.execute("SELECT id,body FROM events WHERE json_extract(body,'$.family')=? "
         "AND json_extract(body,'$.record_type')='DECISION' AND json_extract(body,'$.store')=? "
@@ -77,6 +80,8 @@ def _register(registry, request, evidence_root, consumed_at):
             raise ValueError("persistent request identity is bound to different inputs")
         return registration
     previous = _account_preflight(registry, request)
+    if source_context is not None:
+        _match_automation(previous["opening_declaration"], source_context, consumed_at)
     pending = registry.conn.execute("SELECT 1 FROM events a WHERE json_extract(a.body,'$.family')=? "
         "AND json_extract(a.body,'$.record_type')='DECISION' AND json_extract(a.body,'$.store')=? "
         "AND json_extract(a.body,'$.account_id')=? AND NOT EXISTS (SELECT 1 FROM events r WHERE r.parent=a.id "
@@ -94,7 +99,20 @@ def _register(registry, request, evidence_root, consumed_at):
         "account_id": account_id, "request_id": request["request_id"], "request": request,
         "request_sha256": identity, "evidence_root": source_path, "pinned_sources": pinned,
         "inputs_sha256": digest(pinned), "previous_state_id": previous["id"], "previous_revision": previous["revision"],
-        "source_identity": _engine_identity(), "funded_authority": False})
+        "source_identity": _engine_identity(), "automation_source": source_context, "funded_authority": False})
+
+
+def _match_automation(opening, source_context, consumed_at):
+    from .autonomous_paper_bridge_sources import canonical_treasury
+
+    if "treasury" not in opening or canonical_treasury(opening["treasury"]) != source_context["treasury"]:
+        raise ValueError("canonical account must retain the exact autonomous buffer and declared liabilities")
+    age = consumed_at - instant(source_context["selected_target"]["at"])
+    if age > timedelta(seconds=source_context["max_target_age_seconds"]):
+        raise ValueError("autonomous allocation is stale at native consumption time")
+    expires = source_context["access_expires_at"]
+    if expires is not None and consumed_at >= instant(expires):
+        raise ValueError("autonomous access declaration expired at native consumption time")
 
 
 def _simulate(registration, previous):
@@ -139,6 +157,9 @@ def _publish(registry, registration):
         source_manifest_sha256=registration["source_identity"]["manifest_sha256"],
         consumed_at=registration["pinned_sources"]["consumed_at"],
         financial_journal={key: value for key, value in artifact.items() if key != "base64"})
+    if registration.get("automation_source") is not None:
+        report.update(proposal_basis="AUTONOMOUS_POLICY_ALLOCATION_NOT_COPIED_ORDER_SIGNALS",
+                      automation_source=registration["automation_source"])
     return _append_state(registry, registration["id"], previous["opening_declaration"], previous,
                          report, artifact, registration["request_id"], decision_as_of=registration["request"]["as_of"])
 
@@ -166,7 +187,7 @@ def _failure(registry, registration, error):
         registry.conn.rollback()
 
 
-def continue_paper_account(root, request, *, evidence_root, store, consumed_at):
+def continue_paper_account(root, request, *, evidence_root, store, consumed_at, source_context=None):
     request = json.loads(json.dumps(request, allow_nan=False))
     with research_decimal_context(160):
         validate_decision(request)
@@ -177,7 +198,7 @@ def continue_paper_account(root, request, *, evidence_root, store, consumed_at):
           ExperimentRegistry(root, store=store) as registry):
         registry.conn.execute("BEGIN IMMEDIATE")
         try:
-            registration = _register(registry, request, evidence_root, consumed_at)
+            registration = _register(registry, request, evidence_root, consumed_at, source_context)
             registry.conn.commit()
         except BaseException:
             registry.conn.rollback()
