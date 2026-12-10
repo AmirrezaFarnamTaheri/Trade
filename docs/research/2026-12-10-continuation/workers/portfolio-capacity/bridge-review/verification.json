@@ -1,0 +1,45 @@
+{
+  "PYTHONPATH": "/workspace/scratch/ccc213fb78bf/Trade-bridge-review/gym-core/src:/workspace/scratch/ccc213fb78bf/Trade-bridge-review/gym-core",
+  "TMPDIR": "/workspace/scratch/ccc213fb78bf/test-tmp",
+  "case_count": 7,
+  "full_suite_rerun": false,
+  "independent_capital_cases": {
+    "command_arguments": [
+      "-m",
+      "pytest",
+      "-q",
+      "docs/research/2026-12-10-continuation/workers/portfolio-capacity/bridge-review/test_bridge_capital_witnesses.py"
+    ],
+    "exit_code": 0,
+    "output_file": "pytest-capital-witnesses.txt"
+  },
+  "lint": {
+    "command_arguments": [
+      "-m",
+      "ruff",
+      "check",
+      "docs/research/2026-12-10-continuation/workers/portfolio-capacity/bridge-review/test_bridge_capital_witnesses.py"
+    ],
+    "exit_code": 0,
+    "observed_output": "All checks passed!"
+  },
+  "log_sha256": "e4dc8200fb9417a3d9b088d495357de96bf2aa09451538257bfcf5b7dcefdff1",
+  "new_production_defects_found": 0,
+  "python_version": "3.12.16",
+  "receipt_bytes": 385809,
+  "receipt_sha256": "4180c280cbda037a5741061b58bc3b50e40d7a34248dde43efa1bcb356ba1587",
+  "repository_bridge_cases": {
+    "command_arguments": [
+      "-m",
+      "pytest",
+      "-q",
+      "gym-core/tests/test_autonomous_paper_bridge.py"
+    ],
+    "exit_code": 0,
+    "observed_output": "........... [100%]\n11 passed in 10.32s"
+  },
+  "reviewed_source_commit": "9fdcaf069d839953bdee60c1455fc2ab4ac9d588",
+  "runtime": "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python",
+  "schema": "independent-autonomous-bridge-verification/1",
+  "witness_sha256": "444134ae129a5a0f0eb5c2f5617561fafef3edd22557d7866a796b395c0cca01"
+}
