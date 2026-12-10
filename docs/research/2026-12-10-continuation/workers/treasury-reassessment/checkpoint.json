@@ -1,0 +1,16 @@
+{
+  "schema": "tradinggym-worker-checkpoint/1",
+  "worker": "treasury-reassessment",
+  "baseline": "9502eed0e1cf64f72e6dc62a512029379c2e6f5f",
+  "status": "FOUNDATION_IMPLEMENTED_PENDING_FAULT_AND_INDEPENDENT_REVIEW",
+  "api": "gym.services.paper_treasury_reassessment.reassess_paper_treasury(root, request, store='demo')",
+  "scope": "Read-only canonical PAPER treasury reassessment with immutable research records; no financial journal mutation.",
+  "observed_tests": "15 passed in 6.14 seconds; Ruff passed; complexity ratchet 0 functions above 20 and 0 problems.",
+  "next_action": "Test append/commit uncertainty, isolation and adverse arithmetic context; independent reviewer verifies cash backing versus available-only ladder and temporal/revision identity.",
+  "authority": {
+    "financial_account_updated": false,
+    "reserve_release": false,
+    "payments_executed": false,
+    "installed_service": false
+  }
+}
