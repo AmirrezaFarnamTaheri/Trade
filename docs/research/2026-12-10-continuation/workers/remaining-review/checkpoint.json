@@ -1,0 +1,17 @@
+{
+  "schema": "tradinggym-worker-checkpoint/1",
+  "worker": "remaining-review",
+  "reviewed_source": "559e7028f59c6a532f9088ca4ccf4a2e898b22a3",
+  "status": "INVENTORY_COMPLETE_AWAITING_IMPLEMENTATION_PINS",
+  "files": [
+    "inventory.json",
+    "report.md"
+  ],
+  "next_action": "Independently review and execute adversarial witnesses for persistent_accounts and portfolio_capacity pinned commits. No runtime edits made.",
+  "known_defects": [
+    "Stale top-level local_full_validation_source in current progress.json."
+  ],
+  "unverified": [
+    "New agent implementations not yet available."
+  ]
+}
