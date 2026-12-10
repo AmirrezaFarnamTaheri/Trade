@@ -225,3 +225,20 @@ def test_no_action_and_abstention_advance_decision_chronology_without_postings(t
         workflow.persistent_paper_decision(root, backdated, evidence_root=tmp_path / "evidence")
     assert run() == saved
     assert workflow.read_paper_account(root, "case-1") == saved
+
+
+def test_unfinished_replay_refuses_clock_rollback_but_completed_receipt_remains_retrievable(tmp_path, monkeypatch):
+    root, initial, _, run = setup(tmp_path, monkeypatch)
+    original = decisions._simulate
+    monkeypatch.setattr(decisions, "_simulate", lambda *args: (_ for _ in ()).throw(KeyboardInterrupt()))
+    with pytest.raises(KeyboardInterrupt):
+        run()
+    monkeypatch.setattr(decisions, "_simulate", original)
+    monkeypatch.setattr(workflow, "now_utc", lambda: START - timedelta(seconds=1))
+    with pytest.raises(ValueError, match="registered receipt cutoff"):
+        run()
+    assert workflow.read_paper_account(root, "case-1") == initial
+    monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    result = run()
+    monkeypatch.setattr(workflow, "now_utc", lambda: START - timedelta(seconds=1))
+    assert run() == result

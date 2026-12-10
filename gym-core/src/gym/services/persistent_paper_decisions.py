@@ -206,6 +206,8 @@ def continue_paper_account(root, request, *, evidence_root, store, consumed_at, 
         registry.conn.execute("BEGIN IMMEDIATE")
         try:
             record = _saved(registry, registration)
+            if record is None and consumed_at < instant(registration["pinned_sources"]["consumed_at"]):
+                raise ValueError("unfinished persistent replay cannot precede its registered receipt cutoff")
             result = _decision_response(record if record is not None else _publish(registry, registration), registration)
             registry.conn.commit()
             return result
