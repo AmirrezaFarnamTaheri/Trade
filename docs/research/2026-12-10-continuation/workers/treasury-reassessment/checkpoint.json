@@ -2,18 +2,30 @@
   "schema": "tradinggym-worker-checkpoint/1",
   "worker": "treasury-reassessment",
   "baseline": "9502eed0e1cf64f72e6dc62a512029379c2e6f5f",
-  "status": "CORRECTED_RUNTIME_PASSED_FINAL_INDEPENDENT_REVIEW_PENDING",
+  "status": "CORRECTED_RUNTIME_INDEPENDENT_PASS_SCOPED_ROOT_INTEGRATION_PENDING",
   "api": "gym.services.paper_treasury_reassessment.reassess_paper_treasury(root, request, store='demo')",
   "scope": "Read-only canonical PAPER treasury reassessment with immutable research records; no financial journal mutation.",
   "observed_tests": "46 passed in 11.63 seconds: 20 reassessment plus canonical reserve and native ladder tests. Ruff passed; complexity 0/0.",
-  "next_action": "Receive the independent corrected-pin receipt, then hand off final docs checkpoint to root; runtime frozen unless an independent defect requires repair.",
+  "next_action": "Root completes public CLI, full integrated-source validation, exact-head hosted CI and publication receipts; no remaining defect found in the finite read-only contract.",
   "authority": {
     "financial_account_updated": false,
     "reserve_release": false,
     "payments_executed": false,
     "installed_service": false
   },
-  "runtime_source": "06a2e7d",
+  "runtime_source": "06a2e7d2a5413da054105ca3bf2fee3646662a71",
   "actual_clock_example": "example/receipt.json",
-  "independent_initial_review": "persistent-accounts reviewer reported 15 repository plus 13 independent witnesses passed at f855e15; separate receipt-clock witness preserved for corrected-pin rerun."
+  "independent_initial_review": "persistent-accounts reviewer reported 15 repository plus 13 independent witnesses passed at f855e15; separate receipt-clock witness preserved for corrected-pin rerun.",
+  "runtime_tree": "e99b3be3767d2fab20e6e62138a18e331d105416",
+  "independent_review": {
+    "commit": "a641c712fb211ddcf31aea505e6327b064f86662",
+    "tree": "b572273d6d9db34c1de8d2b0306f8e4fbbf24dd4",
+    "receipt": "docs/research/2026-12-10-continuation/workers/persistent-accounts/treasury-reassessment-review/receipt.json",
+    "status": "PASS_SCOPED",
+    "passed": 35,
+    "repository_cases": 20,
+    "independent_cases": 15,
+    "seconds": 15.0,
+    "initial_chronology_failures_preserved": 2
+  }
 }
