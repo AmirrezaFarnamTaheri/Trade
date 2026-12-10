@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ..domain.autonomous_paper import validate_request
 from ..domain.decision_contracts import digest_ref
-from ..domain.model import now_utc
+from ..domain.model import now_utc, parse_ts
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
@@ -84,6 +84,10 @@ def _saved(registry, registration):
 
 
 def _publish(registry, registration):
+    now = now_utc()
+    if now < parse_ts(registration["recorded_at"]):
+        raise ValueError("autonomous execution clock cannot precede its frozen registration")
+    validate_request(registration["request"], now)
     if digest(registration["source"]) != registration["source_sha256"]:
         raise ValueError("frozen autonomous source identity mismatch")
     if registration["engine_identity"] != _engine_identity():

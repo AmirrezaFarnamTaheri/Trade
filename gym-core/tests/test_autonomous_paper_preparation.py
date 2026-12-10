@@ -2,6 +2,7 @@
 
 import copy
 import sqlite3
+from datetime import timedelta
 
 import pytest
 
@@ -66,3 +67,19 @@ def test_saved_result_read_does_not_create_an_unknown_journal(tmp_path):
     with pytest.raises(ValueError, match="existing autonomous"):
         coordinator.saved_autonomous_paper_result(tmp_path / "absent", "0" * 64)
     assert not (tmp_path / "absent").exists()
+
+
+def test_prepared_execution_cannot_start_before_its_registered_clock(tmp_path, monkeypatch):
+    source, root = tmp_path / "source", tmp_path / "runs"
+    native_fixture(source).c.close()
+    prepared = coordinator.prepare_autonomous_paper_research(root, request(), market_root=source)
+    with ExperimentRegistry(root, store="demo") as registry:
+        registration = registry.read(prepared["registration_id"])
+    earlier = coordinator.parse_ts(registration["recorded_at"]) - timedelta(seconds=1)
+    with monkeypatch.context() as altered:
+        altered.setattr(coordinator, "now_utc", lambda: earlier)
+        with pytest.raises(ValueError, match="clock cannot precede"):
+            coordinator.resume_autonomous_paper_research(root, prepared["registration_id"])
+    assert coordinator.saved_autonomous_paper_result(root, prepared["registration_id"]) is None
+    result = coordinator.resume_autonomous_paper_research(root, prepared["registration_id"])
+    assert result["registration_id"] == prepared["registration_id"]
