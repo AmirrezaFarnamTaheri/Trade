@@ -2,7 +2,7 @@
   "schema": "tradinggym-worker-checkpoint/1",
   "worker": "remaining-review",
   "reviewed_source": "559e7028f59c6a532f9088ca4ccf4a2e898b22a3",
-  "status": "INVENTORY_COMPLETE_AWAITING_IMPLEMENTATION_PINS",
+  "status": "PERSISTENT_FOUNDATION_REVIEWED_AWAITING_NEXT_PINS",
   "files": [
     "inventory.json",
     "report.md"
@@ -13,5 +13,8 @@
   ],
   "unverified": [
     "New agent implementations not yet available."
+  ],
+  "reviews": [
+    "persistent-foundation-review.json"
   ]
 }
