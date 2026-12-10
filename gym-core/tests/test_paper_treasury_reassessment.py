@@ -3,6 +3,7 @@
 import copy
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from decimal import Inexact, Rounded, localcontext
 
 import pytest
 
@@ -186,3 +187,82 @@ def test_missing_account_does_not_create_a_research_store(tmp_path):
     with pytest.raises(ValueError, match="existing regular"):
         monitor.reassess_paper_treasury(root, request())
     assert not root.exists()
+
+
+def test_assessment_append_failure_rolls_back_without_changing_canonical_account(tmp_path, monkeypatch):
+    root, initial, _, run = setup(tmp_path, monkeypatch)
+    append = ExperimentRegistry.append
+    interrupted = False
+
+    def fail_after_append(self, kind, parent, body):
+        nonlocal interrupted
+        record = append(self, kind, parent, body)
+        if body.get("family") == monitor.FAMILY and not interrupted:
+            interrupted = True
+            raise KeyboardInterrupt("injected before assessment commit")
+        return record
+
+    monkeypatch.setattr(ExperimentRegistry, "append", fail_after_append)
+    with pytest.raises(KeyboardInterrupt):
+        run()
+    assert assessment_count(root) == 0
+    assert accounts.read_paper_account(root, "case-1") == initial
+    result = run()
+    assert run() == result and assessment_count(root) == 1
+
+
+def test_lost_assessment_commit_acknowledgement_recovers_without_recomputing(tmp_path, monkeypatch):
+    root, initial, _, run = setup(tmp_path, monkeypatch)
+    initialize = ExperimentRegistry.__init__
+    interrupted = False
+
+    class LostAcknowledgement:
+        def __init__(self, connection):
+            self.connection = connection
+
+        def __getattr__(self, name):
+            return getattr(self.connection, name)
+
+        def commit(self):
+            nonlocal interrupted
+            self.connection.commit()
+            terminal = self.connection.execute("SELECT 1 FROM events WHERE json_extract(body,'$.family')=?",
+                                                (monitor.FAMILY,)).fetchone()
+            if terminal and not interrupted:
+                interrupted = True
+                raise KeyboardInterrupt("lost assessment commit acknowledgement")
+
+    def wrap(self, *args, **kwargs):
+        initialize(self, *args, **kwargs)
+        self.conn = LostAcknowledgement(self.conn)
+
+    monkeypatch.setattr(ExperimentRegistry, "__init__", wrap)
+    with pytest.raises(KeyboardInterrupt):
+        run()
+    assert assessment_count(root) == 1
+    monkeypatch.setattr(monitor, "treasury_projection", lambda *_: pytest.fail("committed assessment was recomputed"))
+    result = run()
+    assert run() == result and assessment_count(root) == 1
+    assert accounts.read_paper_account(root, "case-1") == initial
+
+
+def test_research_namespace_does_not_reuse_another_namespaces_account(tmp_path, monkeypatch):
+    root, initial, value, _ = setup(tmp_path, monkeypatch)
+    with pytest.raises(ValueError, match="not initialized"):
+        monitor.reassess_paper_treasury(root, value, store="live")
+    assert assessment_count(root) == 0
+    assert accounts.read_paper_account(root, "case-1") == initial
+
+
+def test_adverse_decimal_context_cannot_change_exact_cash_assessment(tmp_path, monkeypatch):
+    root, _, value, run = setup(tmp_path, monkeypatch)
+    value["facts"]["liabilities"][0]["amount"] = "200.000001"
+    expected = run()["report"]
+    hostile = copy.deepcopy(value)
+    hostile["request_id"] = "hostile-context"
+    with localcontext() as context:
+        context.prec = 3
+        context.Emax, context.Emin = 2, -2
+        context.traps[Inexact] = context.traps[Rounded] = True
+        actual = monitor.reassess_paper_treasury(root, hostile)["report"]
+    assert actual == expected

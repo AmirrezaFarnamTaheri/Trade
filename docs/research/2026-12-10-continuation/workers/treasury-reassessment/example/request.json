@@ -1,0 +1,28 @@
+{
+  "account_id": "treasury-example",
+  "as_of": "2026-12-10T00:15:21.805251Z",
+  "expected_account_revision": 1,
+  "expires_at": "2026-12-10T00:20:21.805251Z",
+  "facts": {
+    "access_expires_at": null,
+    "evidence_ref": "synthetic:changed-treasury-snapshot",
+    "known_at": "2026-12-10T00:15:21.805251Z",
+    "liabilities": [
+      {
+        "amount": "900.000001",
+        "due_at": "2026-12-10T01:15:21.778555Z",
+        "evidence_ref": "synthetic:updated-obligation-1",
+        "liability_id": "due-1",
+        "priority": 0
+      }
+    ],
+    "minimum_buffer": "150",
+    "observed_at": "2026-12-10T00:15:21.805251Z",
+    "status": "ACTIVE"
+  },
+  "mandate_id": "read-only-treasury",
+  "max_fact_age_seconds": 60,
+  "owner_id": "declared-example-owner",
+  "request_id": "treasury-reassessment-example",
+  "schema": "tradinggym-paper-treasury-reassessment/1"
+}
