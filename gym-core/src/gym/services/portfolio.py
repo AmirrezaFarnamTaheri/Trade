@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import re
+from contextlib import nullcontext
 from datetime import datetime
 from decimal import Decimal
 
 from ..adapters.store import MarketDB
 from ..domain.bars import BarSpec
+from ..domain.research_arithmetic import research_decimal_context
 from ..domain.sim import CostModel
 from .data_portal import DataPortal
 from .portfolio_rank import PortfolioRank
@@ -69,13 +71,15 @@ def portfolio(db: MarketDB, symbols: list[str], t0: datetime, t1: datetime, *, r
         raise ValueError("portfolio requires its own read snapshot")
     db.c.execute("BEGIN")
     try:
-        return _portfolio(DataPortal(db, venue=venue), symbols, t0, t1, resolution=resolution, cash=cash, cost=cost,
-                          strategy_id=strategy_id, params=params, rules_mode=rules_mode, store=store,
-                          policy=policy, checkpoint=checkpoint, universe_selection=universe_selection,
-                          booked_accounting=booked_accounting, cash_by_currency=cash_by_currency, dynamic_routes=dynamic_routes,
-                          funding_legs=funding_legs, fx_rebalance=fx_rebalance, margin_plans=margin_plans,
-                          rank_gate=rank_gate, valuation_symbol=valuation_symbol, intent_sink=intent_sink,
-                          opening_holdings=opening_holdings)
+        context = research_decimal_context(160) if opening_holdings is not None else nullcontext()
+        with context:
+            return _portfolio(DataPortal(db, venue=venue), symbols, t0, t1, resolution=resolution, cash=cash, cost=cost,
+                              strategy_id=strategy_id, params=params, rules_mode=rules_mode, store=store,
+                              policy=policy, checkpoint=checkpoint, universe_selection=universe_selection,
+                              booked_accounting=booked_accounting, cash_by_currency=cash_by_currency, dynamic_routes=dynamic_routes,
+                              funding_legs=funding_legs, fx_rebalance=fx_rebalance, margin_plans=margin_plans,
+                              rank_gate=rank_gate, valuation_symbol=valuation_symbol, intent_sink=intent_sink,
+                              opening_holdings=opening_holdings)
     finally:
         db.c.rollback()
 

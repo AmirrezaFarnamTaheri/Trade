@@ -53,16 +53,20 @@ def sampled_drawdown(out):
             "continuous_path_verified": False}
 
 
-def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, postings=None, opening_lot=None) -> dict:
+def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, postings=None, opening_lot=None, exact=False) -> dict:
     """Match filled sells to earlier buys first-in-first-out.
 
     Prefer the booked gross quote amount to reconstructing it from a rounded execution price.
     Fees and rebates affect either base inventory or quote cash according to their currency.
     Positions represented only by order receipts use the receipt quantity and price.
     """
+    if opening_lot is not None or exact:
+        from .opening_trade_ledger import opening_trade_ledger
+
+        return opening_trade_ledger(orders, base, quote, booked_notionals(orders, quote, postings), opening_lot)
     with localcontext() as context:
-        context.prec = 28  # the simulator's posting precision; a caller's wider context must not split dust
-        return _ledger(orders, base, quote, booked_notionals(orders, quote, postings), opening_lot)
+        context.prec = 28  # preserve the simulator's historical cash-only posting precision
+        return _ledger(orders, base, quote, booked_notionals(orders, quote, postings))
 
 
 def booked_notionals(orders, quote, postings):
@@ -100,20 +104,10 @@ def result_trade_ledger(result: dict) -> dict:
                         postings=result.get("postings"))
 
 
-def _opening_lots(opening_lot):
-    if opening_lot is None:
-        return deque(), Decimal(0), Decimal(0)
-    from .market_models import decimal, fields, instant
-
-    fields(opening_lot, "quantity cost opened_at")
-    quantity = decimal(opening_lot["quantity"], "opening lot quantity", positive=True)
-    cost = decimal(opening_lot["cost"], "opening lot cost", positive=True)
-    return deque([[quantity, cost, instant(opening_lot["opened_at"])]]), quantity, cost
-
-
-def _ledger(orders, base, quote, booked, opening_lot=None):
-    lots, held, held_cost = _opening_lots(opening_lot)  # [quantity left, quote cost left, opened at]
+def _ledger(orders, base, quote, booked):
+    lots: deque[list] = deque()  # [base quantity left, quote cost left, opened at]
     trades = []
+    held, held_cost = Decimal(0), Decimal(0)
     for order in orders:
         if order.get("status") != "FILLED":
             continue
@@ -478,6 +472,8 @@ def performance(record: dict, drawdown: dict | None = None, *, enhanced: bool = 
                 "total_return_pct": str((Decimal(final["equity"]) / cash - 1) * 100) if final else None}
     status = "PROVISIONAL" if final and final.get("valuation_status") == "STALE_VALUATION" else "AVAILABLE"
     out: dict = {"status": status, "currency": result["quote"], "starting_cash": str(cash), "window_days": (end - start).total_seconds() / 86400}
+    if "start_equity" in result:
+        out.update(starting_cash=result["start_cash"], starting_equity=str(cash))
 
     # Equity path: starting cash, each recorded mark, then the end mark.
     points = [(start, cash)] + [(parse_ts(t), Decimal(v)) for t, v in result.get("curve", [])]

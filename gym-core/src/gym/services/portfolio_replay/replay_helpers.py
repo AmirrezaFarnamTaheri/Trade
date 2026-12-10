@@ -219,7 +219,8 @@ def _market_summaries(sessions, instruments, tops, book, marks, mark_times, t1, 
         orders = session.orders
         ledger = trade_ledger(orders, instruments[s].base, quote=instruments[s].quote,
                               postings=postings[s] if booked_accounting else None,
-                              opening_lot=opening_lot((opening_inventory or {}).get(instruments[s].base)))
+                              opening_lot=opening_lot((opening_inventory or {}).get(instruments[s].base)),
+                              exact=bool(opening_inventory))
         quantity = book.get(instruments[s].base)
         if trade_routes is not None and trade_routes.get(instruments[s].base) != s:
             quantity = Decimal(0)

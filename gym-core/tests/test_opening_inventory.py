@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 from decimal import Decimal
+from fractions import Fraction
 
 import pytest
 
@@ -41,6 +42,17 @@ def test_declared_opening_lot_funds_fifo_sell_without_inventing_a_buy():
     assert Decimal(ledger["trades"][0]["pnl"]) == Decimal("29.85")
     assert Decimal(ledger["open"]["quantity"]) == Decimal("0.5")
     assert Decimal(ledger["open"]["cost"]) == 40
+
+
+def test_partial_fifo_disposals_preserve_rational_cost_and_quantity_exactly():
+    lot = {"quantity": "3", "cost": "1", "opened_at": iso(START - timedelta(days=1))}
+    order = {"status": "FILLED", "ref": "BTCUSDT#1", "side": "SELL", "qty": "1", "price": "1",
+             "fee": "0", "fee_ccy": "USDT", "fill_time": iso(START)}
+    ledger = trade_ledger([order], "BTC", quote="USDT", opening_lot=lot)
+    assert Fraction(ledger["trades"][0]["exact_cost"]) == Fraction(1, 3)
+    assert Fraction(ledger["open"]["exact_cost"]) == Fraction(2, 3)
+    assert Fraction(ledger["trades"][0]["exact_cost"]) + Fraction(ledger["open"]["exact_cost"]) == 1
+    assert Fraction(ledger["open"]["quantity"]) == 2
 
 
 def run_portfolio(database, opening, cash=Decimal(700), params=None):
@@ -118,4 +130,35 @@ def test_unknown_asset_and_existing_venue_stop_cannot_be_inferred(tmp_path):
         run_portfolio(database, {"DOGE": holdings()["BTC"]})
     with pytest.raises(ValueError, match="existing venue stop"):
         run_portfolio(database, holdings(), params={"fast": 2, "slow": 3, "exit_venue_stop": 1, "exit_stop_bps": 100})
+    database.c.close()
+
+
+def test_accepted_eighteen_place_basis_remains_exact_without_trades(tmp_path):
+    database = native_fixture(tmp_path)
+    database.add_book_top(book_quote(START - timedelta(seconds=1), "99", "101"), None)
+    opening = holdings()
+    opening["BTC"].update(quantity="1.123456789012345678", entry_price="123456789.123456789012345678")
+    out = run_portfolio(database, opening, params={"fast": 100, "slow": 200})
+    attribution = out["performance"]["economic_attribution"]
+    expected = Fraction(opening["BTC"]["quantity"]) * Fraction(opening["BTC"]["entry_price"])
+    assert Fraction(attribution["opening_inventory_cost"]) == expected
+    assert Fraction(attribution["open_inventory_cost"]) == expected
+    assert attribution["reconciled"]
+    database.c.close()
+
+
+@pytest.mark.parametrize("invalid", [False, [], 0, ""])
+def test_explicit_malformed_empty_opening_is_not_an_omitted_input(tmp_path, invalid):
+    database = native_fixture(tmp_path)
+    with pytest.raises(ValueError):
+        run_portfolio(database, invalid)
+    database.c.close()
+
+
+def test_generic_opening_inventory_refuses_unknown_lot_and_minimum_terms(tmp_path):
+    database = native_fixture(tmp_path)
+    database.add_book_top(book_quote(START - timedelta(seconds=1), "99", "101"), None)
+    database.c.execute("DELETE FROM instrument_specs")
+    with pytest.raises(ValueError, match="point-in-time lot and minimum"):
+        run_portfolio(database, holdings())
     database.c.close()

@@ -12,6 +12,7 @@ from ...domain.bars import qualified
 from ...domain.model import TEHRAN, UTC, InstrumentId, QualityLimits, iso
 from ...domain.rules import closures, is_closed, tehran_day
 from ...domain.strategy import digest
+from .opening_inventory import opening_policy_breaches
 from .replay_helpers import _cost_band
 from .replay_reporting import _ReplayReportingMixin
 from .replay_setup import _ReplaySetupMixin
@@ -153,11 +154,12 @@ class _Replay(_ReplaySetupMixin, _ReplayReportingMixin):
             self.policy_events.append({"at": iso(at), "kind": "RISK", "state": state, "equity": str(self.equity()),
                                        **({"reserved_by_currency": {q: str(self.reserved_in(q)) for q in sorted(self.opening_cash)}}
                                           if self.multicurrency else {"reserved_quote": str(self.reserved_in(self.quote))})})
-        if state:
+        entry_state = state or ("INHERITED_PORTFOLIO_POLICY_BREACH" if opening_policy_breaches(self) else None)
+        if entry_state:
             for s in tuple(self.reserved):
                 session = self.sessions[s]
                 if session.pending and session.pending.record["side"] == "BUY":
-                    session.pending.record.update(status="CANCELLED", reason="PORTFOLIO_" + state)
+                    session.pending.record.update(status="CANCELLED", reason="PORTFOLIO_" + entry_state)
                     session.pending = None
                     self.reserved.pop(s, None)
 
@@ -182,6 +184,8 @@ class _Replay(_ReplaySetupMixin, _ReplayReportingMixin):
             listed_at, top = self.listed.get(symbol), self.sessions[symbol].last_quote
             if listed_at is None or top is None or top.ts_avail < listed_at:
                 return "ABSTAIN_SPOT_MEMBERSHIP", Decimal(0), ("SPOT_ENTRY_UNAVAILABLE",)
+        if action == "BUY_REQUEST" and opening_policy_breaches(self):
+            return "ABSTAIN_PORTFOLIO_RISK", Decimal(0), ("INHERITED_PORTFOLIO_POLICY_BREACH",)
         if self.rank_gate:
             return self.rank_gate.filter_entry(symbol, action, fraction, reasons)
         return action, fraction, reasons

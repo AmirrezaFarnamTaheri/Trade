@@ -2,8 +2,10 @@
 
 from datetime import timedelta
 from decimal import Decimal
+from fractions import Fraction
 
 from ...domain.bars import qualified
+from ...domain.decision_workflow import amount, integer
 from ...domain.market_models import instant
 from ...domain.model import QualityLimits, iso
 from ...domain.opening_inventory import validate_opening_inventory
@@ -30,6 +32,7 @@ def opening_marks(portal, instruments, holdings, start, rules):
 
 
 def seed_opening_inventory(replay, holdings):
+    validate_opening_inventory(holdings, replay.t0)
     if not holdings:
         return
     if (replay.multicurrency or not replay.booked_accounting or replay.cost.order_type != "market"
@@ -40,6 +43,7 @@ def seed_opening_inventory(replay, holdings):
     marked = opening_marks(replay.portal, replay.instruments, holdings, replay.t0, replay.rules_for(replay.t0))
     for asset, row in marked.items():
         symbol, quantity = row["symbol"], Decimal(row["quantity"])
+        _known_opening_terms(replay.portal, symbol, replay.t0)
         session = replay.sessions[symbol]
         replay.book.balances[asset] = quantity
         replay.marks[symbol], replay.mark_times[symbol] = Decimal(row["bid"]), instant(row["mark_at"])
@@ -54,3 +58,28 @@ def seed_opening_inventory(replay, holdings):
     replay.opening_inventory = marked
     replay.starting_equity = replay.equity()
     replay.controller.observe(replay.t0, replay.starting_equity)
+    replay.opening_policy_state = {"breaches": opening_policy_breaches(replay),
+        "policy": "INHERITED_INVENTORY_CAN_REDUCE_BUT_CANNOT_ADD_RISK_WHILE_OUTSIDE_POLICY"}
+
+
+def _known_opening_terms(portal, symbol, start):
+    spec = portal.spec_at(symbol, start)
+    if None in (spec.qty_decimals, spec.min_qty, spec.min_notional):
+        raise ValueError("opening inventory requires known point-in-time lot and minimum terms")
+    integer(spec.qty_decimals, "opening quantity precision", 0, 18)
+    amount(format(spec.min_qty, "f"), "opening minimum quantity")
+    amount(format(spec.min_notional, "f"), "opening minimum notional")
+
+
+def opening_policy_breaches(replay):
+    if not replay.opening_inventory:
+        return []
+    equity, rates = Fraction(replay.equity()), replay.controller.rates
+    breaches = []
+    if Fraction(replay.book.get(replay.quote)) < equity * Fraction(rates["cash_buffer"]):
+        breaches.append("CASH_BUFFER")
+    for symbol in replay.held_order:
+        held = Fraction(replay.book.get(replay.instruments[symbol].base)) * Fraction(replay.marks[symbol])
+        if held > equity * Fraction(rates["max_weight"]):
+            breaches.append("MAX_WEIGHT:" + symbol)
+    return breaches
