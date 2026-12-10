@@ -32,7 +32,7 @@ class _ReplaySetupMixin:
 
     def __init__(self, portal, symbols, t0, t1, *, resolution, cash, cost, strategy_id, params, rules_mode, store, policy,
                  checkpoint, universe_selection, booked_accounting, cash_by_currency, dynamic_routes, funding_legs,
-                 fx_rebalance, margin_plans, rank_gate, valuation_symbol, intent_sink=None,
+                 fx_rebalance, margin_plans, rank_gate, valuation_symbol, intent_sink=None, opening_holdings=None,
                  observation_limit: int = MAX_OBSERVATIONS):
         self.observation_limit = _checked_observation_limit(observation_limit)
         self.db, self.symbols, self.t0, self.t1 = portal.db, symbols, t0, t1
@@ -134,6 +134,11 @@ class _ReplaySetupMixin:
             raise ValueError("portfolio checkpoint cursor exceeds observed quotes")
         self.curve = []
         self.prefix = hashlib.sha256(b"[") if checkpoint is not None else None
+        self.opening_inventory, self.starting_equity = {}, self.cash
+        if opening_holdings is not None:
+            from .opening_inventory import seed_opening_inventory
+
+            seed_opening_inventory(self, opening_holdings)
 
     def _configure_currencies(self, quotes, opening):
         pair = self.valuation_symbol

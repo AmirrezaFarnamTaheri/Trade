@@ -35,9 +35,12 @@ def build_portfolio_output(
     policy_events: list | None,
     policy_weights: dict | None,
     multicurrency: bool,
+    opening_inventory=None,
+    starting_equity=None,
 ) -> dict:
     """Assemble exact portfolio replay receipt, performance block, and deterministic digests."""
     first_fx, last_fx = valuation["start"], valuation["end"]
+    initial = cash if starting_equity is None else starting_equity
     result = {
         "quote": quote,
         "start_cash": str(cash),
@@ -49,10 +52,12 @@ def build_portfolio_output(
         "end": {
             "mark_time": iso(t1),
             "equity": str(end_equity),
-            "net": str(end_equity - cash),
+            "net": str(end_equity - initial),
             "valuation_status": valuation_status,
         },
     }
+    if opening_inventory:
+        result.update(opening_inventory=opening_inventory, start_equity=str(initial))
     if booked_accounting:
         result["postings"] = postings
     if variable_routes:
@@ -86,10 +91,10 @@ def build_portfolio_output(
                 scope="Spot entries apply the weight cap and cash buffer within each quote currency.",
             )
     if quote == "USDT":
-        result["end"]["net_usdt_eq"] = str(end_equity - cash)
+        result["end"]["net_usdt_eq"] = str(end_equity - initial)
     elif first_fx["rate"] and last_fx["rate"]:
         result["end"]["net_usdt_eq"] = str(
-            (end_equity / Decimal(last_fx["rate"]) - cash / Decimal(first_fx["rate"])).quantize(Decimal("0.0001"))
+            (end_equity / Decimal(last_fx["rate"]) - initial / Decimal(first_fx["rate"])).quantize(Decimal("0.0001"))
         )
     else:
         result["end"]["net_usdt_eq"] = None

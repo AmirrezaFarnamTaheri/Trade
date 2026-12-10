@@ -23,7 +23,7 @@ _N = NormalDist()
 def sampled_drawdown(out):
     """Exact peak-to-trough diagnostic on recorded marks, including initial cash."""
     result = out["result"]
-    initial = result.get("start_cash")
+    initial = result.get("start_equity", result.get("start_cash"))
     curve = result.get("curve", [])
     if initial is None or not curve:
         return {"status": "UNAVAILABLE", "basis": "RECORDED_MARK_TO_BID"}
@@ -53,7 +53,7 @@ def sampled_drawdown(out):
             "continuous_path_verified": False}
 
 
-def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, postings=None) -> dict:
+def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, postings=None, opening_lot=None) -> dict:
     """Match filled sells to earlier buys first-in-first-out.
 
     Prefer the booked gross quote amount to reconstructing it from a rounded execution price.
@@ -62,7 +62,7 @@ def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, pos
     """
     with localcontext() as context:
         context.prec = 28  # the simulator's posting precision; a caller's wider context must not split dust
-        return _ledger(orders, base, quote, booked_notionals(orders, quote, postings))
+        return _ledger(orders, base, quote, booked_notionals(orders, quote, postings), opening_lot)
 
 
 def booked_notionals(orders, quote, postings):
@@ -100,10 +100,20 @@ def result_trade_ledger(result: dict) -> dict:
                         postings=result.get("postings"))
 
 
-def _ledger(orders, base, quote, booked):
-    lots: deque[list] = deque()  # [base quantity left, quote cost left, opened at]
+def _opening_lots(opening_lot):
+    if opening_lot is None:
+        return deque(), Decimal(0), Decimal(0)
+    from .market_models import decimal, fields, instant
+
+    fields(opening_lot, "quantity cost opened_at")
+    quantity = decimal(opening_lot["quantity"], "opening lot quantity", positive=True)
+    cost = decimal(opening_lot["cost"], "opening lot cost", positive=True)
+    return deque([[quantity, cost, instant(opening_lot["opened_at"])]]), quantity, cost
+
+
+def _ledger(orders, base, quote, booked, opening_lot=None):
+    lots, held, held_cost = _opening_lots(opening_lot)  # [quantity left, quote cost left, opened at]
     trades = []
-    held, held_cost = Decimal(0), Decimal(0)  # average-cost view of the same position
     for order in orders:
         if order.get("status") != "FILLED":
             continue
@@ -460,7 +470,7 @@ def performance(record: dict, drawdown: dict | None = None, *, enhanced: bool = 
         if result.get("postings") is None:
             raise ValueError("modern paper result is missing its posting ledger")
     start, end = parse_ts(inputs["from"]), parse_ts(inputs["to"])
-    cash = Decimal(result["start_cash"])
+    cash = Decimal(result.get("start_equity", result["start_cash"]))
     final = result.get("end") if (result.get("end") or {}).get("equity") is not None else None
     if "cash_by_currency" in inputs:
         return {"status": "MARKED_RETURN_ONLY" if final else "UNAVAILABLE", "currency": result["quote"],
