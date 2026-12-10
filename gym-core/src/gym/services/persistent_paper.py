@@ -109,8 +109,18 @@ def initialize_paper_account(root, request, *, store="demo"):
 def read_paper_account(root, account_id, *, store="demo"):
     """Return the latest verified authoritative account state in the selected research namespace."""
     identifier(account_id, "account ID")
+    journal = Path(root) / "experiments.sqlite3"
+    if not journal.is_file() or journal.is_symlink():
+        raise ValueError("an existing regular paper account journal is required")
     with journal_lock(Path(root) / "persistent-paper"), ExperimentRegistry(root, store=store) as registry:
         history = _history(registry, account_id)
         if not history:
             raise ValueError("paper account is not initialized")
         return _verified_response(history[-1])
+
+
+def persistent_paper_decision(root, request, *, evidence_root, store="demo"):
+    """Advance an existing canonical paper account once from frozen evidence and targets."""
+    from .persistent_paper_decisions import continue_paper_account
+
+    return continue_paper_account(root, request, evidence_root=evidence_root, store=store, consumed_at=now_utc())

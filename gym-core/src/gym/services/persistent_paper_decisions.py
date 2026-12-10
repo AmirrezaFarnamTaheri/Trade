@@ -1,0 +1,188 @@
+"""Frozen decisions and atomic canonical snapshot promotion for paper accounts."""
+
+import json
+from datetime import timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ..domain.market_models import instant
+from ..domain.persistent_paper import validate_decision
+from ..domain.research_arithmetic import research_decimal_context
+from ..domain.strategy import digest
+from ._journal_lock import journal_lock
+from .decision_workflow_simulation import PaperDecisionSimulation
+from .decision_workflow_sources import capture_sources
+from .experiment_registry import ExperimentRegistry
+from .persistent_paper import FAMILY, _append_state, _history, _verified_response
+from .persistent_paper_snapshots import (
+    capture_journal,
+    restore_journal,
+)
+from .trading.reproducibility import compute_reproducibility_manifest
+
+
+def _engine_identity():
+    package = Path(__file__).resolve().parents[1]
+    return compute_reproducibility_manifest(package, ("gym.services.persistent_paper",),
+                                            lockfile=package.parents[1] / "uv.lock")
+
+
+def _saved(registry, registration):
+    rows = registry.conn.execute("SELECT id,body FROM events WHERE parent=? AND json_extract(body,'$.family')=? "
+        "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? LIMIT 2",
+        (registration["id"], FAMILY, registry.store)).fetchall()
+    if len(rows) > 1:
+        raise ValueError("duplicate persistent paper terminal states")
+    return registry.read_record(*rows[0]) if rows else None
+
+
+def _account_preflight(registry, request):
+    account_id = request["mandate"]["account_id"]
+    history = _history(registry, account_id)
+    if not history:
+        raise ValueError("paper account is not initialized")
+    previous = history[-1]
+    if request["expected_account_revision"] != previous["revision"]:
+        raise ValueError("stale expected account revision")
+    opening = previous["opening_declaration"]
+    if any(request["mandate"][key] != opening[key]
+           for key in ("owner_id", "mandate_id", "account_id", "venue_id", "quote_asset")):
+        raise ValueError("decision mandate cannot cross its initialized paper account scope")
+    account = _verified_response(previous)["report"]["account"]
+    if instant(request["as_of"]) < instant(account["journal_through"]):
+        raise ValueError("decision clock precedes authoritative financial history")
+    symbols = {row["symbol"] for row in request["markets"]}
+    if any(row["class"] == "ASSET_AVAILABLE" and row["asset"] != "USDT" and int(row["quanta"])
+           and row["asset"] + "USDT" not in symbols for row in account["balances"]):
+        raise ValueError("every existing position requires its supported current decision quote")
+    return previous
+
+
+def _register(registry, request, evidence_root, consumed_at):
+    source_path = str(Path(evidence_root).resolve())
+    identity = digest({"request": request, "evidence_root": source_path, "store": registry.store})
+    account_id = request["mandate"]["account_id"]
+    rows = registry.conn.execute("SELECT id,body FROM events WHERE json_extract(body,'$.family')=? "
+        "AND json_extract(body,'$.record_type')='DECISION' AND json_extract(body,'$.store')=? "
+        "AND json_extract(body,'$.account_id')=? AND json_extract(body,'$.request_id')=? LIMIT 2",
+        (FAMILY, registry.store, account_id, request["request_id"])).fetchall()
+    if len(rows) > 1:
+        raise ValueError("duplicate persistent paper registration")
+    if rows:
+        registration = registry.read_record(*rows[0])
+        if registration["request_sha256"] != identity:
+            raise ValueError("persistent request identity is bound to different inputs")
+        return registration
+    previous = _account_preflight(registry, request)
+    pending = registry.conn.execute("SELECT 1 FROM events a WHERE json_extract(a.body,'$.family')=? "
+        "AND json_extract(a.body,'$.record_type')='DECISION' AND json_extract(a.body,'$.store')=? "
+        "AND json_extract(a.body,'$.account_id')=? AND NOT EXISTS (SELECT 1 FROM events r WHERE r.parent=a.id "
+        "AND json_extract(r.body,'$.family')=? AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE') LIMIT 1",
+        (FAMILY, registry.store, account_id, FAMILY)).fetchone()
+    if pending:
+        raise ValueError("paper account has an unfinished registered decision; retry that exact request")
+    if any(consumed_at - instant(row["observed_at"]) > timedelta(seconds=request["mandate"]["max_quote_age_seconds"])
+           for row in request["markets"]):
+        raise ValueError("declared quotes are stale at native consumption time")
+    pinned = capture_sources(request, source_path, registry.store, consumed_at)
+    if len(json.dumps(pinned, allow_nan=False).encode()) > 512 * 1024:
+        raise ValueError("persistent paper evidence exceeds 512 KiB")
+    return registry.append("EXPERIMENT", previous["id"], {"family": FAMILY, "record_type": "DECISION",
+        "account_id": account_id, "request_id": request["request_id"], "request": request,
+        "request_sha256": identity, "evidence_root": source_path, "pinned_sources": pinned,
+        "inputs_sha256": digest(pinned), "previous_state_id": previous["id"], "previous_revision": previous["revision"],
+        "source_identity": _engine_identity(), "funded_authority": False})
+
+
+def _simulate(registration, previous):
+    request, pinned = registration["request"], registration["pinned_sources"]
+    unavailable = [row for row in pinned["sources"] if row["status"] != "AVAILABLE_DECLARED"]
+    if unavailable:
+        artifact = previous["financial_journal_snapshot"]
+        return {"status": "ABSTAIN", "reason": "REQUIRED_EVIDENCE_UNAVAILABLE", "source_failures": unavailable,
+                "orders": [], "account": _verified_response(previous)["report"]["account"],
+                "financial_head": artifact["head"]}, artifact
+    with TemporaryDirectory(prefix="tradinggym-account-decision-") as temporary:
+        directory = Path(temporary)
+        path = directory / "financial.sqlite3"
+        restore_journal(previous["financial_journal_snapshot"], previous["account_id"], path)
+        simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True)
+        report = simulation.run()
+        artifact = capture_journal(simulation.store, simulation.scope, directory / "snapshot.sqlite3")
+        return report, artifact
+
+
+def _publish(registry, registration):
+    previous = _history(registry, registration["account_id"])[-1]
+    if (previous["id"] != registration["previous_state_id"]
+            or previous["revision"] != registration["previous_revision"]):
+        raise ValueError("registered decision predecessor is no longer authoritative")
+    if digest(registration["pinned_sources"]) != registration["inputs_sha256"]:
+        raise ValueError("persistent paper frozen evidence identity mismatch")
+    if _engine_identity() != registration["source_identity"]:
+        raise ValueError("unfinished persistent replay requires its registered source and runtime")
+    report, artifact = _simulate(registration, previous)
+    report.update(effect_scope="PERSISTENT_CANONICAL_PAPER_ACCOUNT", funded_authority=False,
+        financial_account_updated=artifact["head"] != previous["financial_journal_snapshot"]["head"],
+        order_submitted=False, promotion_authority=False, owner_authenticated=False,
+        rights_verified=False, source_authenticity_verified=False, prospective_efficacy="NOT_ESTABLISHED",
+        proposal_basis="DECLARED_TARGETS_NO_RETURN_INFERENCE", accounting="CANONICAL_FINANCIAL_QUANTA",
+        recovery_scope="ATOMIC_PRIVATE_PAPER_REPLAY_NOT_EXTERNAL_ORDER_SAGA",
+        freshness_scope="AT_REGISTRATION_ONLY_RETRIES_ARE_HISTORICAL",
+        inputs_sha256=registration["inputs_sha256"], request_sha256=registration["request_sha256"],
+        source_manifest_sha256=registration["source_identity"]["manifest_sha256"],
+        consumed_at=registration["pinned_sources"]["consumed_at"],
+        financial_journal={key: value for key, value in artifact.items() if key != "base64"})
+    return _append_state(registry, registration["id"], previous["opening_declaration"], previous,
+                         report, artifact, registration["request_id"])
+
+
+def _decision_response(record, registration):
+    if (record["account_id"] != registration["account_id"] or record["request_id"] != registration["request_id"]
+            or record["previous_state_id"] != registration["previous_state_id"]
+            or record["revision"] != registration["previous_revision"] + 1
+            or record["report"]["request_sha256"] != registration["request_sha256"]
+            or record["report"]["inputs_sha256"] != registration["inputs_sha256"]):
+        raise ValueError("saved persistent result does not match its registration")
+    return _verified_response(record)
+
+
+def _failure(registry, registration, error):
+    try:
+        registry.conn.execute("BEGIN IMMEDIATE")
+        if _saved(registry, registration) is None:
+            registry.append("RESEARCH_NOTES", registration["id"], {"family": FAMILY, "record_type": "FAILED_ATTEMPT",
+                "account_id": registration["account_id"], "request_id": registration["request_id"],
+                "failure_class": type(error).__name__, "authoritative_account_unchanged": True,
+                "previous_state_id": registration["previous_state_id"]})
+        registry.conn.commit()
+    except BaseException:
+        registry.conn.rollback()
+
+
+def continue_paper_account(root, request, *, evidence_root, store, consumed_at):
+    request = json.loads(json.dumps(request, allow_nan=False))
+    with research_decimal_context(160):
+        validate_decision(request)
+    journal = Path(root) / "experiments.sqlite3"
+    if not journal.is_file() or journal.is_symlink():
+        raise ValueError("an existing regular paper account journal is required")
+    with (research_decimal_context(160), journal_lock(Path(root) / "persistent-paper"),
+          ExperimentRegistry(root, store=store) as registry):
+        registry.conn.execute("BEGIN IMMEDIATE")
+        try:
+            registration = _register(registry, request, evidence_root, consumed_at)
+            registry.conn.commit()
+        except BaseException:
+            registry.conn.rollback()
+            raise
+        registry.conn.execute("BEGIN IMMEDIATE")
+        try:
+            record = _saved(registry, registration)
+            result = _decision_response(record if record is not None else _publish(registry, registration), registration)
+            registry.conn.commit()
+            return result
+        except BaseException as error:
+            registry.conn.rollback()
+            _failure(registry, registration, error)
+            raise

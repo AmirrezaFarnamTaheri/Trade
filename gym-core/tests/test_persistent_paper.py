@@ -155,3 +155,55 @@ def test_missing_or_conflicted_target_preserves_existing_position(tmp_path):
                                          existing_account=True).run()
         assert report["status"] == "NO_ACTION" and not report["orders"]
         assert report["account"]["lots"][0]["open_quanta"] == 100000000
+
+
+def test_persistent_buy_then_sell_appends_history_without_resetting_cash(tmp_path, monkeypatch):
+    from datetime import timedelta
+
+    from gym.services import persistent_paper as workflow
+    from gym.services.experiment_registry import ExperimentRegistry
+    from tests.test_decision_workflow import proposal, source_fixture
+
+    source_fixture(tmp_path / "evidence")
+    root = tmp_path / "account"
+    monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    initial = workflow.initialize_paper_account(root, opening())
+    request = decision()
+    request["proposals"] = [proposal()]
+    bought = workflow.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence")
+    assert bought["revision"] == 2 and bought["previous_state_id"] == initial["state_id"]
+    assert bought["report"]["status"] == "SIMULATED"
+    assert workflow.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence") == bought
+    later = START + timedelta(seconds=10)
+    monkeypatch.setattr(workflow, "now_utc", lambda: later)
+    sell = copy.deepcopy(request)
+    sell.update(request_id="sell-round", expected_account_revision=2, as_of=later.isoformat())
+    sell["markets"][0].update(observed_at=later.isoformat(), available_at=later.isoformat())
+    sell["proposals"][0]["target_weight"] = "0"
+    sold = workflow.persistent_paper_decision(root, sell, evidence_root=tmp_path / "evidence")
+    assert sold["revision"] == 3 and sold["previous_state_id"] == bought["state_id"]
+    assert sold["report"]["orders"][0]["side"] == "SELL"
+    balances = {(row["asset"], row["class"]): int(row["quanta"]) for row in sold["report"]["account"]["balances"]}
+    assert 990000000 < balances[("USDT", "ASSET_AVAILABLE")] < 1000000000
+    assert not balances.get(("BTC", "ASSET_AVAILABLE"), 0)
+    assert sold["report"]["financial_head"]["seq"] > bought["report"]["financial_head"]["seq"] > 1
+    assert workflow.initialize_paper_account(root, opening()) == initial
+    assert workflow.read_paper_account(root, "case-1") == sold
+    assert workflow.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence") == bought
+    with ExperimentRegistry(root, store="demo") as registry:
+        kinds = [row[0] for row in registry.conn.execute("SELECT json_extract(body,'$.record_type') FROM events ORDER BY seq")]
+    assert kinds == ["ACCOUNT_STATE", "DECISION", "ACCOUNT_STATE", "DECISION", "ACCOUNT_STATE"]
+
+
+def test_missing_account_read_and_decision_do_not_create_journal(tmp_path):
+    from gym.services.persistent_paper import (
+        persistent_paper_decision,
+        read_paper_account,
+    )
+
+    root = tmp_path / "missing"
+    with pytest.raises(ValueError, match="existing regular"):
+        read_paper_account(root, "case-1")
+    with pytest.raises(ValueError, match="existing regular"):
+        persistent_paper_decision(root, decision(), evidence_root=tmp_path / "evidence")
+    assert not root.exists()
