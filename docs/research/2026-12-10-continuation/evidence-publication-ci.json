@@ -1,0 +1,113 @@
+{
+  "schema": "tradinggym-published-evidence-ci/1",
+  "date": "2026-12-10",
+  "repository": "AmirrezaFarnamTaheri/Trade",
+  "pull_request": 123,
+  "head": "e561097c81826bcf780c8f7f6849464e76d5350e",
+  "tree": "78569d47e46b801f5819bb0423de5c1c55c727a7",
+  "run_id": 48434211621,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 148768543920,
+      "name": "Secrets and dependency audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544286,
+      "name": "python",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544348,
+      "name": "B3 encrypt synthetic ledger on Linux runner",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544362,
+      "name": "Mutation regression gate (critical cohort)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544403,
+      "name": "rust-kernel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544413,
+      "name": "Real-browser UI smoke (Edge, Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544547,
+      "name": "rust (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544575,
+      "name": "sbom",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768544607,
+      "name": "rust (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148768546594,
+      "name": "Extended mutation assessment of money and statistics (weekly)",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 148768546932,
+      "name": "Disposable Windows SCM + access-control integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 148768694791,
+      "name": "B3 decrypt and verify on independent Windows runner",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "default_log_lines": [
+    "2026-12-09T23:56:12.1295153Z 4210 passed, 29 skipped, 3 warnings, 35 subtests passed in 336.44s (0:05:36)",
+    "2026-12-09T23:56:16.8658662Z TOTAL                                                          49823   5523    89%",
+    "2026-12-09T23:56:17.8796157Z src/gym/domain/forecasts/decision_frame.py               76      9  88.16%   12, 22, 34, 46, 52, 75, 77, 83, 94",
+    "2026-12-09T23:56:17.8796519Z src/gym/domain/signals.py                               136     16  88.24%   61, 115, 117, 119, 130-133, 145, 162-163, 165-167, 169-170",
+    "2026-12-09T23:56:17.8796925Z src/gym/domain/model_provenance.py                      184     21  88.59%   16, 21, 28, 46, 48, 51, 55, 57, 59, 61, 66, 79, 82, 95, 97, 105, 112, 122, 129, 155, 180",
+    "2026-12-09T23:56:17.8797311Z src/gym/domain/meta_combiner.py                          79      9  88.61%   26, 28, 30, 60, 62, 64, 66, 81, 96",
+    "2026-12-09T23:56:17.8797667Z src/gym/domain/conversion.py                            123     14  88.62%   34-35, 54, 59, 74, 90, 92, 107, 127, 133, 140, 153, 160, 163",
+    "2026-12-09T23:56:17.8798026Z src/gym/domain/execution/workflows.py                    81      9  88.89%   17, 31, 33, 54, 57, 77, 79, 82, 103",
+    "2026-12-09T23:56:17.8798374Z src/gym/domain/token_and_margin_audit.py                 36      4  88.89%   49, 56, 68, 73",
+    "2026-12-09T23:56:17.8807980Z src/gym/domain/cross_market_strategies.py               117      8  93.16%   48, 50, 56, 115, 135-136, 138-139",
+    "2026-12-09T23:56:17.8808334Z src/gym/domain/exit_policy.py                            74      5  93.24%   28, 54, 58, 62-63",
+    "2026-12-09T23:56:17.8808639Z src/gym/domain/spot_risk.py                             104      7  93.27%   52, 77, 86, 95, 146, 150, 166",
+    "2026-12-09T23:56:17.8808928Z src/gym/domain/mix.py                                    15      1  93.33%   14",
+    "2026-12-09T23:56:17.8809212Z src/gym/domain/streaming_features.py                     30      2  93.33%   13, 28",
+    "2026-12-09T23:56:17.8809559Z src/gym/domain/execution_schedule.py                    200     13  93.50%   85, 105, 144, 148, 152, 175, 199, 206-209, 214-217, 230, 334",
+    "2026-12-09T23:56:17.8809937Z src/gym/domain/signal_gatekeeper.py                     139      9  93.53%   55, 57, 59, 61, 63, 69, 80, 143, 161",
+    "2026-12-09T23:56:17.8810294Z src/gym/domain/portfolio_diagnostics.py                 156     10  93.59%   81, 91-92, 103, 108, 147, 150, 177, 200, 205",
+    "2026-12-09T23:56:17.8810647Z src/gym/domain/forecast_evaluation.py                    47      3  93.62%   10, 16, 29",
+    "2026-12-09T23:56:17.8810939Z src/gym/domain/triggers.py                               47      3  93.62%   57, 74, 77",
+    "2026-12-09T23:56:17.8811214Z src/gym/domain/cost_gate.py                              16      1  93.75%   18",
+    "2026-12-09T23:56:17.8834884Z TOTAL                                                 15021    914  93.92%",
+    "2026-12-09T23:57:37.3367681Z PASS: real browser UI (google-chrome); screenshots/report: /home/runner/work/Trade/Trade/.pi/ui-verification"
+  ],
+  "native_kernel_log_lines": [
+    "2026-12-09T23:56:23.4170833Z 4228 passed, 11 skipped, 3 warnings, 35 subtests passed in 318.27s (0:05:18)"
+  ],
+  "runtime_source_unchanged_from": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+  "authority_or_installation_qualification": false
+}

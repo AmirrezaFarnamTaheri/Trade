@@ -1,0 +1,12 @@
+{
+  "schema": "tradinggym-continuation-checkpoint/1",
+  "date": "2026-12-10",
+  "source_commit": "479e3c0",
+  "status": "IMPLEMENTED_FOCUSED_TESTED_INDEPENDENT_REVIEW_PENDING",
+  "implemented": ["prepared immutable registrations", "bounded ordered runner plan", "isolated native worker resumption", "exact result reconciliation", "immutable local delivery", "CLI integration"],
+  "focused_tests": {"runner_preparation_plan_worker": 21, "public_cli_process_queue": 23, "explicit_windows_skip": 1, "counts_overlap": true},
+  "next": ["independent runner semantic review", "integrated source validation", "incremental remote publication", "exact final-head CI and Page readback"],
+  "installed_service": false,
+  "funded_authority": false,
+  "original_roadmap_acceptance_rewritten": false
+}
