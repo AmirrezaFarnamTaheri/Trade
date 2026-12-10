@@ -1,0 +1,79 @@
+{
+  "verdict": "NO_REMAINING_BLOCKER_IN_FINITE_READ_ONLY_REASSESSMENT_CONTRACT",
+  "reviewer": "persistent_accounts",
+  "recorded_at_utc": "2026-12-10T00:18:44.740472+00:00",
+  "initial_source_commit": "f855e15c8063e38b2c984a16b3119cd074246461",
+  "initial_source_tree": "5731c3bdb73e6348f720947d1e40335b7f4d13ea",
+  "corrected_source_commit": "06a2e7d2a5413da054105ca3bf2fee3646662a71",
+  "corrected_source_tree": "e99b3be3767d2fab20e6e62138a18e331d105416",
+  "isolated_worktree": "Trade-persistent-treasury-review",
+  "runtime": "Python 3.12.16; uv locked dev/research/verification groups",
+  "tmpdir": "/workspace/scratch/ccc213fb78bf/test-tmp",
+  "source_mutations_by_reviewer": false,
+  "source_paths_sha256": {
+    "gym-core/src/gym/domain/paper_treasury_reassessment.py": "b1bd545d1bac8dbcf898006c8c4907fbf4e2931cf658e079a314fcb55c7fbf27",
+    "gym-core/src/gym/services/paper_treasury_reassessment.py": "db9a94db90c7396de760764d3847c679d5b47ee6e45f1891be428dfbef2ce1e8",
+    "gym-core/src/gym/services/paper_treasury_projection.py": "98fff6e0a0b2ca57d79040d3066bac9e135a87e8d171b13376dd103c9dad032c"
+  },
+  "initial_general_run": {
+    "passed": 28,
+    "repository_cases": 15,
+    "independent_cases": 13,
+    "duration_seconds": 11.96
+  },
+  "initial_chronology_witnesses": {
+    "failed": 2,
+    "deselected": 13,
+    "duration_seconds": 1.84,
+    "finding": "New assessment cutoffs could precede previous actual consumption or publication",
+    "failures_expected_against_initial_pin": true
+  },
+  "corrected_run": {
+    "passed": 35,
+    "repository_cases": 20,
+    "independent_cases": 15,
+    "duration_seconds": 15.0,
+    "same_clock_witnesses_unchanged": true,
+    "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=/workspace/scratch/ccc213fb78bf/Trade-persistent-treasury-review/gym-core/src:/workspace/scratch/ccc213fb78bf/Trade-persistent-treasury-review/gym-core /workspace/scratch/ccc213fb78bf/Trade-persistent-accounts/gym-core/.venv/bin/python -m pytest -q tests/test_paper_treasury_reassessment.py ../docs/research/2026-12-10-continuation/workers/persistent-accounts/treasury-reassessment-review/test_reassessment_witnesses.py",
+    "working_directory": "gym-core"
+  },
+  "ruff": {
+    "result": "PASS",
+    "message": "All checks passed!"
+  },
+  "full_project_coverage_or_hosted_result_claimed": false,
+  "counts_overlap_with_other_worker_runs": true,
+  "independent_oracles": "Integer cash/reserve amounts, unchanged encoded canonical events, exact native sale proceeds",
+  "witnesses": [
+    "fully reserved backing versus unspendable reserve",
+    "changed liabilities and odd quote quanta",
+    "no inventory collateral assumption",
+    "hostile outer Decimal context preserved",
+    "access unavailability without physical loss",
+    "no canonical mutation or implicit payments",
+    "store namespace isolation",
+    "actual sale continuation and old exact assessment retrieval",
+    "stale new revision rejection without append",
+    "financial through-time and state publication guards",
+    "valid outer record digest with corrupt financial artifact rejected",
+    "equal timezone instants and future known-at refusal",
+    "prior actual receipt and publication chronology"
+  ],
+  "remaining_blockers": [],
+  "not_claimed": [
+    "installed recurring monitoring",
+    "reserve changes or payments",
+    "inventory liquidation",
+    "external order saga recovery",
+    "authentic account access declarations",
+    "funded authority",
+    "empirical efficacy"
+  ],
+  "files_sha256": {
+    "final-checks.log": "a1d9a8782a39bfe93f0e85bb70c224e6a846a258d81b6430d4fd481318e8a51d",
+    "initial-checks.log": "d1079bbc1951838c20b34873c6130e62bb5fb7049723237abd7a30e10bb910bc",
+    "initial-clock-failures.log": "4919bcbaa0cc8f10b6059e6214ff45f1bf77591d8ed3b5f799b14fcc183741ba",
+    "report.md": "fbfc1f90e7bcc8110536120ff7d874806a507df105b66a65efba443dea70d9e7",
+    "test_reassessment_witnesses.py": "8798ff6900708d70c451f01093f8013ed601b513ddad07177f5c8bf03117b9d7"
+  }
+}
