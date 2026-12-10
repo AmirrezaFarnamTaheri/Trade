@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..adapters.store import MIGRATIONS, MarketDB
-from ..domain.autonomous_paper import MAX_BOOK_ROWS, MAX_SNAPSHOT_BYTES
+from ..domain.autonomous_paper import MAX_BOOK_ROWS, MAX_SNAPSHOT_BYTES, SCHEMA_V2
 from ..domain.bars import BarSpec, qualified
 from ..domain.decision_workflow import amount, integer
 from ..domain.market_models import instant
@@ -146,9 +146,33 @@ def market_preflight(database, request):
             terms = _terms_cover(portal, symbol, start, end)
             rows.append({"symbol": symbol, "observations": count, "terms_cover_window": terms,
                          **_decision_freshness(portal, symbol, start, end, request["resolution"])})
-        reports.append({"markets": rows, "reason": "MISSING_INSTRUMENT_TERMS" if not all(row["terms_cover_window"] for row in rows)
-                        else "NO_MARKET_OBSERVATIONS" if not all(row["observations"] for row in rows) else None})
+        report = {"markets": rows, "reason": "MISSING_INSTRUMENT_TERMS" if not all(row["terms_cover_window"] for row in rows)
+                  else "NO_MARKET_OBSERVATIONS" if not all(row["observations"] for row in rows) else None}
+        if request["schema"] == SCHEMA_V2:
+            _shared_source_preflight(portal, account, start, end, report)
+        reports.append(report)
     return reports
+
+
+def _shared_source_preflight(portal, account, start, end, report):
+    from .portfolio_replay.opening_inventory import opening_marks
+    from .rules import RuleService
+
+    for symbol in account["symbols"]:
+        duplicate = portal.db.c.execute("SELECT ts_avail FROM book_top WHERE instrument_id=? AND ts_avail>=? "
+            "AND ts_avail<? GROUP BY ts_avail HAVING COUNT(*)>1 LIMIT 1",
+            (portal.instrument_key(symbol), iso(start), iso(end))).fetchone()
+        if duplicate:
+            raise ValueError("shared execution requires unambiguous stored book receipt clocks")
+    instruments = {symbol: portal.instrument(symbol) for symbol in account["symbols"]}
+    try:
+        marked = opening_marks(portal, instruments, account["opening_holdings"], start, RuleService(portal.db).load(start)[1])
+        report["opening_inventory"] = {"status": "MARKED", "assets": marked}
+    except ValueError as error:
+        if str(error) != "opening inventory requires a fresh strictly prior qualified mark":
+            raise
+        report["opening_inventory"] = {"status": "UNVALUED", "assets": account["opening_holdings"]}
+        report["reason"] = report["reason"] or "NO_FRESH_PRIOR_OPENING_MARK"
 
 
 def _validate_native_clocks(database, request):

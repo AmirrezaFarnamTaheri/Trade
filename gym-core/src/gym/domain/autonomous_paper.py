@@ -9,11 +9,13 @@ from .decision_contracts import identifier
 from .decision_workflow import amount, integer
 from .instruments.quanta import AssetScaleSpec
 from .market_models import fields, instant
+from .opening_inventory import validate_opening_inventory
 from .portfolio_policy import PortfolioPolicy
 from .registry import create_strategy
 from .sim import CostModel
 
 SCHEMA = "tradinggym-autonomous-paper-research/1"
+SCHEMA_V2 = "tradinggym-autonomous-paper-research/2"
 MAX_BOOK_ROWS = 200_000
 MAX_SNAPSHOT_BYTES = 512 * 1024 * 1024
 STRATEGIES = frozenset({"ema-trend", "sma-cross", "sma-reversion", "donchian-breakout", "slow-s1-trend"})
@@ -26,11 +28,14 @@ def symbol(value):
 
 
 def validate_request(value, now):
-    fields(value, "schema request_id environment from to resolution strategy mandate accounts")
+    shared = type(value) is dict and value.get("schema") == SCHEMA_V2
+    fields(value, "schema request_id environment from to resolution strategy mandate accounts" + (" capacity" if shared else ""))
     if len(json.dumps(value, allow_nan=False).encode()) > 256 * 1024:
         raise ValueError("autonomous paper request exceeds 256 KiB")
-    if value["schema"] != SCHEMA or value["environment"] != "paper":
+    if value["schema"] not in (SCHEMA, SCHEMA_V2) or value["environment"] != "paper":
         raise ValueError("explicit autonomous PAPER research scope required")
+    if shared:
+        _shared_capacity(value["capacity"])
     identifier(value["request_id"], "request ID")
     start, end = instant(value["from"]), instant(value["to"])
     if not start < end <= now or end - start > timedelta(days=31):
@@ -54,7 +59,8 @@ def validate_request(value, now):
         raise ValueError("one through four explicit account scopes required")
     keys, assets = set(), 0
     for row in rows:
-        key = _account(row, start, end)
+        key = _account(row, start, end, shared=shared)
+        key = key[:2] if shared else key
         if key in keys:
             raise ValueError("duplicate venue/account/currency scope")
         keys.add(key)
@@ -64,17 +70,21 @@ def validate_request(value, now):
     return strategy
 
 
-def _account(row, start, end):
+def _account(row, start, end, *, shared=False):
     fields(row, "account_id venue quote_asset quote_exponent opening_cash opening_holdings minimum_buffer "
            "status access_expires_at symbols liabilities policy cost")
     identifier(row["account_id"], "account ID")
     if row["venue"] not in ("wallex", "nobitex"):
         raise ValueError("autonomous research supports explicit Wallex or Nobitex spot archives")
     scale = AssetScaleSpec(symbol(row["quote_asset"]), integer(row["quote_exponent"], "quote exponent", 0, 18))
-    scale.quanta(amount(row["opening_cash"], "opening cash", positive=True))
+    cash = scale.quanta(amount(row["opening_cash"], "opening cash", positive=not shared))
     scale.quanta(amount(row["minimum_buffer"], "minimum buffer"))
-    if type(row["opening_holdings"]) is not dict or row["opening_holdings"]:
-        raise ValueError("native portfolio replay starts from cash; nonempty opening holdings are unsupported")
+    if shared:
+        validate_opening_inventory(row["opening_holdings"], start)
+        if not cash and not row["opening_holdings"]:
+            raise ValueError("a paper account requires opening cash or declared inventory")
+    elif type(row["opening_holdings"]) is not dict or row["opening_holdings"]:
+        raise ValueError("schema /1 starts from cash; nonempty opening holdings require explicit /2")
     if row["status"] not in ("ACTIVE", "WITHDRAWAL_HALTED", "FROZEN", "UNCONFIRMED_DEPOSIT"):
         raise ValueError("explicit supported account access status required")
     if row["access_expires_at"] is not None:
@@ -92,6 +102,13 @@ def _account(row, start, end):
         raise ValueError("implicit FX valuation is outside this coordinator")
     cost_model(row["cost"])
     return row["venue"], row["account_id"], scale.asset
+
+
+def _shared_capacity(value):
+    fields(value, "mode max_participation allocation")
+    if value["mode"] != "SHARED_BEST_LEVEL_V1" or value["allocation"] != "ACCOUNT_SCOPE_PRIORITY_V1":
+        raise ValueError("explicit shared best-level capacity and deterministic account priority required")
+    amount(value["max_participation"], "shared maximum participation", positive=True, ceiling="1")
 
 
 def _liabilities(rows, scale, end):

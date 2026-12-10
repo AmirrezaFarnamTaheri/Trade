@@ -65,6 +65,7 @@ class PaperSession(_SessionLimitMixin):
         self.book = shared_book if shared_book is not None else CashBook({self.instrument.quote: cash})
         self.allocation = None  # portfolio hook: rescales an entry fraction against shared cash
         self.intent_sink = None
+        self.market_order_executor = None  # optional shared receipt budget; account books remain separate
         self.decision_filter = None
         self.warmup_until = None  # No simulated orders can enter before this boundary.
         self.risk_budget = None
@@ -359,7 +360,8 @@ class PaperSession(_SessionLimitMixin):
                 quote_bal = self.book.get(self.instrument.quote)
                 pending.fraction = min(pending.fraction, (capacity / quote_bal).quantize(Decimal("0.000000000001"), ROUND_DOWN)) if quote_bal else Decimal(0)
             previous_base, previous_cash = self.book.get(self.instrument.base), self.book.get(self.instrument.quote)
-            result = market_order(
+            execute = self.market_order_executor or market_order
+            result = execute(
                 self.book, self.instrument, order["side"], pending.fraction,
                 pending.decision_time, pending.decision_price, [top] if top is not None else [], 0,
                 self.cost, self.portal.spec_at(self.symbol, at), self.rules_for(at), self.quota, order["ref"],

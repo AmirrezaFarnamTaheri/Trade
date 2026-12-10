@@ -134,7 +134,8 @@ class _ReplaySetupMixin:
             raise ValueError("portfolio checkpoint cursor exceeds observed quotes")
         self.curve = []
         self.prefix = hashlib.sha256(b"[") if checkpoint is not None else None
-        self.opening_inventory, self.starting_equity = {}, self.cash
+        self.opening_inventory, self.starting_equity, self.shared_execution = {}, self.cash, None
+        self.opening_policy_state = None
         if opening_holdings is not None:
             from .opening_inventory import seed_opening_inventory
 

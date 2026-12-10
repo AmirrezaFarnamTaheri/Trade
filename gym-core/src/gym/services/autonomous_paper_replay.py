@@ -4,7 +4,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 from ..adapters.run_store import save_run
-from ..domain.autonomous_paper import cost_model
+from ..domain.autonomous_paper import SCHEMA_V2, cost_model
 from ..domain.market_models import instant
 from ..domain.research_arithmetic import research_decimal_context
 from .autonomous_paper_sources import frozen_market, market_preflight
@@ -18,7 +18,8 @@ def _conservation(account, treasury, replay):
     opening = Fraction(account["opening_cash"])
     scale = 10**account["quote_exponent"]
     investable = Fraction(treasury["investable_quanta"], scale) if replay is not None else Fraction(0)
-    observed = {quote: investable}
+    inventory = {asset: Fraction(row["quantity"]) for asset, row in account["opening_holdings"].items()}
+    observed = {quote: investable, **inventory}
     minimum_quote = investable
     postings = replay["result"]["postings"] if replay is not None else []
     for row in postings:
@@ -28,7 +29,7 @@ def _conservation(account, treasury, replay):
             raise ValueError("native replay overspent an account asset")
         minimum_quote = min(minimum_quote, observed[quote])
     actual = ({asset: Fraction(amount) for asset, amount in replay["result"]["balances"].items()}
-              if replay is not None else {quote: Fraction(0)})
+              if replay is not None else {quote: Fraction(0), **inventory})
     if any(observed.get(asset, 0) != actual.get(asset, 0) for asset in observed.keys() | actual.keys()):
         raise ValueError("native portfolio postings do not exactly reconcile to balances")
     baseline = treasury["ladder"]["baseline"]
@@ -44,6 +45,7 @@ def _conservation(account, treasury, replay):
         "trading_opening_cash": decimal_amount(investable), "modeled_liability_payments": decimal_amount(paid),
         "treasury_closing_cash": decimal_amount(remaining), "trading_quote_postings": decimal_amount(quote_effects),
         "minimum_trading_quote_cash": decimal_amount(minimum_quote), "combined_balances": balances,
+        **({"opening_holdings": {asset: decimal_amount(quantity) for asset, quantity in inventory.items()}} if inventory else {}),
         "identity": "opening cash - modeled liabilities + trading quote postings = combined closing quote cash",
         "liability_payments_executed": False}
 
@@ -61,6 +63,10 @@ def _replay_account(database, root, request, account, treasury, store):
         cost=cost_model(account["cost"]), strategy_id=request["strategy"]["id"], params=request["strategy"]["params"],
         rules_mode="point-in-time", store=store, policy=account["policy"], venue=account["venue"],
         booked_accounting=True, intent_sink=capture)
+    return native_result(root, account, treasury, out, intents)
+
+
+def native_result(root, account, treasury, out, intents):
     conservation = _conservation(account, treasury, out)
     path = save_run(out, root / "runs" / "portfolios")
     fills = sum(row["fills"] for row in out["result"]["markets"].values())
@@ -74,6 +80,10 @@ def _replay_account(database, root, request, account, treasury, store):
 
 
 def run_autonomous_replay(root, registration, store):
+    if registration["request"]["schema"] == SCHEMA_V2:
+        from .autonomous_paper_shared import run_shared_autonomous_replay
+
+        return run_shared_autonomous_replay(root, registration, store)
     request, results = registration["request"], []
     with frozen_market(root, registration["source"]) as database, research_decimal_context(160):
         preflight = market_preflight(database, request)
@@ -95,6 +105,11 @@ def run_autonomous_replay(root, registration, store):
                     and not any(row["fresh_prior_quotes_at_bar_close"] for row in inputs["markets"])):
                 result["reason"] = "NO_FRESH_PRIOR_QUOTE_AT_BAR_CLOSE"
             results.append({"scope": treasury["scope"], "treasury": treasury, "source_preflight": inputs, **result})
+    return report_result(registration, results)
+
+
+def report_result(registration, results):
+    request = registration["request"]
     return {"status": "REPLAYED" if any(row["status"] == "REPLAYED" for row in results) else "NO_TRADE",
         "accounts": results, "source": registration["source"], "hypotheses": registration["hypotheses"],
         "strategy": registration["strategy"], "mandate": request["mandate"],

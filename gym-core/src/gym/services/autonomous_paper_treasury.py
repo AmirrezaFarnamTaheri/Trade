@@ -34,7 +34,7 @@ def reserve_treasury(request, account, request_sha256):
     elif not ladder.baseline.feasible_on_declared_deadlines or cash < buffer + obligations:
         reason = "TREASURY_OBLIGATIONS_UNFUNDED_OR_PAST_DUE"
     investable = 0 if reason else cash - buffer - obligations
-    if not investable and reason is None:
+    if not investable and reason is None and not account["opening_holdings"]:
         reason = "NO_CASH_AFTER_TREASURY_RESERVE"
     return {"scope": asdict(scope), "quote_asset": scale.asset, "quote_exponent": scale.atomic_exponent,
         "opening_cash_quanta": cash, "buffer_quanta": buffer, "liability_reserve_quanta": obligations,

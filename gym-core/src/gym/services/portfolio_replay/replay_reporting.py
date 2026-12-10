@@ -97,7 +97,10 @@ class _ReplayReportingMixin:
         if self.rank_gate:
             inputs.update(portfolio_version=26, rank_gate=self.rank_gate.config, rank_evidence=digest(self.rank_gate.events))
         if self.opening_inventory:
-            inputs.update(portfolio_version=28, opening_inventory=self.opening_inventory)
+            inputs.update(portfolio_version=28, opening_inventory=self.opening_inventory,
+                          opening_policy_state=self.opening_policy_state)
+        if self.shared_execution is not None:
+            inputs.update(portfolio_version=29, shared_execution=self.shared_execution)
         return inputs
 
     def _output(self):
