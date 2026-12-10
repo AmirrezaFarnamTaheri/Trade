@@ -2,17 +2,18 @@
   "schema": "tradinggym-worker-checkpoint/1",
   "worker": "treasury-reassessment",
   "baseline": "9502eed0e1cf64f72e6dc62a512029379c2e6f5f",
-  "status": "SOURCE_AND_FAULT_TESTS_PASSED_INDEPENDENT_REVIEW_PENDING",
+  "status": "CORRECTED_RUNTIME_PASSED_FINAL_INDEPENDENT_REVIEW_PENDING",
   "api": "gym.services.paper_treasury_reassessment.reassess_paper_treasury(root, request, store='demo')",
   "scope": "Read-only canonical PAPER treasury reassessment with immutable research records; no financial journal mutation.",
-  "observed_tests": "45 passed in 11.21 seconds: 19 reassessment plus canonical reserve and native ladder tests. Ruff passed; complexity 0/0.",
-  "next_action": "Receive independent review; apply any concrete source corrections, then hand off final pin and exact source-bound receipt to root for CLI/integration validation.",
+  "observed_tests": "46 passed in 11.63 seconds: 20 reassessment plus canonical reserve and native ladder tests. Ruff passed; complexity 0/0.",
+  "next_action": "Receive the independent corrected-pin receipt, then hand off final docs checkpoint to root; runtime frozen unless an independent defect requires repair.",
   "authority": {
     "financial_account_updated": false,
     "reserve_release": false,
     "payments_executed": false,
     "installed_service": false
   },
-  "runtime_source": "f855e15c8063e38b2c984a16b3119cd074246461",
-  "actual_clock_example": "example/receipt.json"
+  "runtime_source": "06a2e7d",
+  "actual_clock_example": "example/receipt.json",
+  "independent_initial_review": "persistent-accounts reviewer reported 15 repository plus 13 independent witnesses passed at f855e15; separate receipt-clock witness preserved for corrected-pin rerun."
 }
