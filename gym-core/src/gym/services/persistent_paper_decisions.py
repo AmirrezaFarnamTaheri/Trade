@@ -6,14 +6,21 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..domain.market_models import instant
-from ..domain.persistent_paper import treasury_reserve, validate_decision
+from ..domain.persistent_paper import validate_decision
+from ..domain.persistent_paper_treasury import reserved_quanta, treasury_state
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .decision_workflow_simulation import PaperDecisionSimulation
 from .decision_workflow_sources import capture_sources
 from .experiment_registry import ExperimentRegistry
-from .persistent_paper import FAMILY, _append_state, _history, _verified_response
+from .persistent_paper import (
+    FAMILY,
+    _append_state,
+    _history,
+    _verified_response,
+    pending_account_operations,
+)
 from .persistent_paper_snapshots import (
     capture_journal,
     require_history_prefix,
@@ -81,14 +88,10 @@ def _register(registry, request, evidence_root, consumed_at, source_context):
         return registration
     previous = _account_preflight(registry, request)
     if source_context is not None:
-        _match_automation(previous["opening_declaration"], source_context, consumed_at)
-    pending = registry.conn.execute("SELECT 1 FROM events a WHERE json_extract(a.body,'$.family')=? "
-        "AND json_extract(a.body,'$.record_type')='DECISION' AND json_extract(a.body,'$.store')=? "
-        "AND json_extract(a.body,'$.account_id')=? AND NOT EXISTS (SELECT 1 FROM events r WHERE r.parent=a.id "
-        "AND json_extract(r.body,'$.family')=? AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE') LIMIT 1",
-        (FAMILY, registry.store, account_id, FAMILY)).fetchone()
+        _match_automation(treasury_state(previous)["contract"], source_context, consumed_at)
+    pending = pending_account_operations(registry, account_id)
     if pending:
-        raise ValueError("paper account has an unfinished registered decision; retry that exact request")
+        raise ValueError("paper account has an unfinished registered decision or treasury action; retry that exact request")
     if any(consumed_at - instant(row["observed_at"]) > timedelta(seconds=request["mandate"]["max_quote_age_seconds"])
            for row in request["markets"]):
         raise ValueError("declared quotes are stale at native consumption time")
@@ -102,10 +105,10 @@ def _register(registry, request, evidence_root, consumed_at, source_context):
         "source_identity": _engine_identity(), "automation_source": source_context, "funded_authority": False})
 
 
-def _match_automation(opening, source_context, consumed_at):
+def _match_automation(contract, source_context, consumed_at):
     from .autonomous_paper_bridge_sources import canonical_treasury
 
-    if "treasury" not in opening or canonical_treasury(opening["treasury"]) != source_context["treasury"]:
+    if canonical_treasury(contract) != source_context["treasury"]:
         raise ValueError("canonical account must retain the exact autonomous buffer and declared liabilities")
     age = consumed_at - instant(source_context["selected_target"]["at"])
     if age > timedelta(seconds=source_context["max_target_age_seconds"]):
@@ -128,7 +131,7 @@ def _simulate(registration, previous):
         path = directory / "financial.sqlite3"
         restore_journal(previous["financial_journal_snapshot"], previous["account_id"], path)
         simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True,
-            protected_quote_quanta=treasury_reserve(previous["opening_declaration"]))
+            protected_quote_quanta=reserved_quanta(treasury_state(previous)))
         report = simulation.run()
         require_history_prefix(path, [previous["financial_journal_snapshot"]["head"]])
         artifact = capture_journal(simulation.store, simulation.scope, directory / "snapshot.sqlite3")
@@ -152,7 +155,7 @@ def _publish(registry, registration):
         proposal_basis="DECLARED_TARGETS_NO_RETURN_INFERENCE", accounting="CANONICAL_FINANCIAL_QUANTA",
         recovery_scope="ATOMIC_PRIVATE_PAPER_REPLAY_NOT_EXTERNAL_ORDER_SAGA",
         freshness_scope="AT_REGISTRATION_ONLY_RETRIES_ARE_HISTORICAL",
-        treasury_reserve_quanta=treasury_reserve(previous["opening_declaration"]), treasury_payments_executed=False,
+        treasury_reserve_quanta=reserved_quanta(treasury_state(previous)), treasury_payments_executed=False,
         inputs_sha256=registration["inputs_sha256"], request_sha256=registration["request_sha256"],
         source_manifest_sha256=registration["source_identity"]["manifest_sha256"],
         consumed_at=registration["pinned_sources"]["consumed_at"],

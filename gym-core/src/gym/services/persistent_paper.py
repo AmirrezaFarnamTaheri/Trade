@@ -18,6 +18,13 @@ from ..domain.persistent_paper import (
     treasury_reserve,
     validate_opening,
 )
+from ..domain.persistent_paper_treasury import (
+    pending_movements,
+    reserved_quanta,
+    treasury_state,
+    validate_projection,
+    validate_state,
+)
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
@@ -53,18 +60,24 @@ def _history(registry, account_id):
     return history
 
 
-def _append_state(registry, parent, opening, previous, report, artifact, request_id, *, decision_as_of):
+def _append_state(registry, parent, opening, previous, report, artifact, request_id, *, decision_as_of,
+                  current_treasury=None):
     report = json.loads(json.dumps(report, default=str, allow_nan=False))
+    current_treasury = current_treasury if current_treasury is not None else treasury_state(
+        previous if previous else {"opening_declaration": opening})
+    validate_state(current_treasury)
     return registry.append("PORTFOLIO_CHECKPOINT", parent, {"family": FAMILY, "record_type": "ACCOUNT_STATE",
         "account_id": opening["account_id"], "request_id": request_id, "revision": previous["revision"] + 1 if previous else 1,
         "previous_state_id": previous["id"] if previous else None, "opening_declaration": opening,
         "decision_as_of": iso(instant(decision_as_of)),
         "opening_sha256": digest(opening), "financial_journal_snapshot": artifact,
+        "treasury_state": current_treasury, "treasury_state_sha256": digest(current_treasury),
         "report": report, "report_sha256": digest(report)})
 
 
 def _verified_response(record, *, ancestor_heads=()):
     report, artifact = record["report"], record["financial_journal_snapshot"]
+    current_treasury = treasury_state(record)
     metadata = {key: value for key, value in artifact.items() if key != "base64"}
     if (digest(report) != record["report_sha256"] or report["financial_head"] != artifact["head"]
             or report["financial_journal"] != metadata):
@@ -77,13 +90,27 @@ def _verified_response(record, *, ancestor_heads=()):
             raise ValueError("persistent report disagrees with canonical account projection")
         actual = sum(int(row["quanta"]) for row in report["account"]["balances"]
                      if (row["asset"], row["class"], row["sub_key"]) == ("USDT", "RESERVATION_HOLD", TREASURY_HOLD))
-        if actual != treasury_reserve(record["opening_declaration"]):
+        if actual != reserved_quanta(current_treasury):
             raise ValueError("persistent account lost or changed its declared treasury reserve")
+        validate_projection(current_treasury, report["account"]["balances"])
     return {"schema": ACCOUNT_SCHEMA, "state_id": record["id"], "account_id": record["account_id"],
+            "owner_id": record["opening_declaration"]["owner_id"],
+            "mandate_id": record["opening_declaration"]["mandate_id"],
+            "treasury": current_treasury, "pending_treasury_movements": pending_movements(current_treasury),
             "revision": record["revision"], "previous_state_id": record["previous_state_id"],
             "decision_as_of": record["decision_as_of"],
             "request_id": record["request_id"], "recorded_at": record["recorded_at"],
             "report_sha256": record["report_sha256"], "report": report}
+
+
+def pending_account_operations(registry, account_id):
+    rows = registry.conn.execute("SELECT a.id FROM events a WHERE json_extract(a.body,'$.family')=? "
+        "AND json_extract(a.body,'$.record_type') IN ('DECISION','TREASURY_ACTION') "
+        "AND json_extract(a.body,'$.store')=? AND json_extract(a.body,'$.account_id')=? "
+        "AND NOT EXISTS (SELECT 1 FROM events r WHERE r.parent=a.id AND json_extract(r.body,'$.family')=? "
+        "AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE')",
+        (FAMILY, registry.store, account_id, FAMILY)).fetchall()
+    return [row[0] for row in rows]
 
 
 def _initialize(registry, request):

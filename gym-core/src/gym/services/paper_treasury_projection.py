@@ -10,6 +10,7 @@ from ..domain.market_models import instant
 from ..domain.model import iso
 from ..domain.paper_treasury_reassessment import treasury_facts
 from ..domain.persistent_paper import treasury_reserve
+from ..domain.persistent_paper_treasury import reserved_quanta, treasury_state
 from .persistent_paper_snapshots import restore_journal
 from .treasury.liquidity_contracts import DatedLiability, LiquidityAccount
 from .treasury.liquidity_io import accounts_from_journal
@@ -30,7 +31,7 @@ def _cash_node(state, request):
 
 def _liquidity(state, request, node):
     facts = request["facts"]
-    old = state["opening_declaration"].get("treasury", {"minimum_buffer": "0", "liabilities": []})
+    old = treasury_state(state)["contract"]
     old_buffer = QUOTE.quanta(amount(old["minimum_buffer"], "existing buffer"))
     desired_buffer = QUOTE.quanta(amount(facts["minimum_buffer"], "desired buffer"))
     incremental_buffer = max(0, desired_buffer - old_buffer)
@@ -47,7 +48,7 @@ def _liquidity(state, request, node):
 def treasury_projection(state, request):
     node, at = _cash_node(state, request), instant(request["as_of"])
     projected, incremental_buffer, ladder = _liquidity(state, request, node)
-    protected = treasury_reserve(state["opening_declaration"])
+    protected = reserved_quanta(treasury_state(state))
     required = treasury_reserve({"treasury": treasury_facts(request["facts"])})
     delta, backing = required - protected, node.available_quanta + protected
     accessible = projected.status in (VenueOperationalStatus.ACTIVE, VenueOperationalStatus.WITHDRAWAL_HALTED)
