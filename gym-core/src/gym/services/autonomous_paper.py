@@ -3,7 +3,8 @@
 import json
 from pathlib import Path
 
-from ..domain.autonomous_paper import SCHEMA, validate_request
+from ..domain.autonomous_paper import validate_request
+from ..domain.decision_contracts import digest_ref
 from ..domain.model import now_utc
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
@@ -117,31 +118,83 @@ def _response(record, registration, root):
         raise ValueError("autonomous result does not match its frozen registration")
     with frozen_market(root, registration["source"]):
         pass
-    return {"schema": SCHEMA, "record_id": record["id"], "registration_id": registration["id"],
+    return {"schema": registration["request"]["schema"], "record_id": record["id"], "registration_id": registration["id"],
         "request_id": registration["request_id"], "request_sha256": registration["request_sha256"],
         "report_sha256": record["report_sha256"], "report": record["report"]}
 
 
-def autonomous_paper_research(root, request, *, market_root=None, adapted_manifest=None,
-                             adapted_manifest_sha256=None, store="demo"):
-    """Run once from frozen inputs; an exact retry retrieves the same native research result."""
+def _inputs(request, market_root, adapted_manifest, adapted_manifest_sha256):
     request = json.loads(json.dumps(request, allow_nan=False))
     with research_decimal_context(160):
         strategy = validate_request(request, now_utc())
     location = source_location(market_root=market_root, adapted_manifest=adapted_manifest,
                                adapted_manifest_sha256=adapted_manifest_sha256)
+    return request, location, strategy
+
+
+def prepare_autonomous_paper_research(root, request, *, market_root=None, adapted_manifest=None,
+                                    adapted_manifest_sha256=None, store="demo"):
+    """Freeze a bounded request and its source without executing the replay."""
+    request, location, strategy = _inputs(request, market_root, adapted_manifest, adapted_manifest_sha256)
     with (research_decimal_context(160), journal_lock(Path(root) / "autonomous-paper"),
           ExperimentRegistry(root, store=store) as registry):
         registration = _registered(registry, request, location, strategy)
-        registry.conn.execute("BEGIN IMMEDIATE")
+        return {"registration_id": registration["id"], "request_id": registration["request_id"],
+                "request_sha256": registration["request_sha256"], "source_sha256": registration["source_sha256"],
+                "funded_authority": False}
+
+
+def _registration(registry, registration_id):
+    digest_ref(registration_id, "autonomous registration")
+    row = registry.conn.execute("SELECT id,body FROM events WHERE id=?", (registration_id,)).fetchone()
+    if row is None:
+        raise ValueError("unknown autonomous registration")
+    record = registry.read_record(*row)
+    if record.get("family") != FAMILY or record.get("record_type") != "REGISTRATION":
+        raise ValueError("a frozen autonomous registration is required")
+    return record
+
+
+def _run_registered(registry, registration):
+    registry.conn.execute("BEGIN IMMEDIATE")
+    try:
+        record = _saved(registry, registration)
+        if record is None:
+            record = _publish(registry, registration)
+        result = _response(record, registration, registry.root)
+        registry.conn.commit()
+        return result
+    except BaseException as error:
+        registry.conn.rollback()
+        _failure(registry, registration, error)
+        raise
+
+
+def resume_autonomous_paper_research(root, registration_id, *, store="demo"):
+    """Use exactly the frozen registration, including after an uncertain worker exit."""
+    with (research_decimal_context(160), journal_lock(Path(root) / "autonomous-paper"),
+          ExperimentRegistry(root, store=store) as registry):
+        return _run_registered(registry, _registration(registry, registration_id))
+
+
+def saved_autonomous_paper_result(root, registration_id, *, store="demo"):
+    """Verify a committed result without running an unfinished registration."""
+    if not (Path(root) / "experiments.sqlite3").is_file():
+        raise ValueError("an existing autonomous experiment journal is required")
+    with ExperimentRegistry(root, store=store) as registry:
+        registry.conn.execute("BEGIN")
         try:
+            registration = _registration(registry, registration_id)
             record = _saved(registry, registration)
-            if record is None:
-                record = _publish(registry, registration)
-            result = _response(record, registration, registry.root)
-            registry.conn.commit()
-            return result
-        except BaseException as error:
+            return _response(record, registration, registry.root) if record is not None else None
+        finally:
             registry.conn.rollback()
-            _failure(registry, registration, error)
-            raise
+
+
+def autonomous_paper_research(root, request, *, market_root=None, adapted_manifest=None,
+                             adapted_manifest_sha256=None, store="demo"):
+    """Run once from frozen inputs; an exact retry retrieves the same native research result."""
+    request, location, strategy = _inputs(request, market_root, adapted_manifest, adapted_manifest_sha256)
+    with (research_decimal_context(160), journal_lock(Path(root) / "autonomous-paper"),
+          ExperimentRegistry(root, store=store) as registry):
+        return _run_registered(registry, _registered(registry, request, location, strategy))
