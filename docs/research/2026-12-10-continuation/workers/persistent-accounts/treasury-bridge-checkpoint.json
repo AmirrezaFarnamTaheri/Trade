@@ -1,0 +1,132 @@
+{
+  "status": "IMPLEMENTED_AND_SCOPED_VERIFIED",
+  "source_commit": "9502eed0e1cf64f72e6dc62a512029379c2e6f5f",
+  "source_tree": "127eb1c1d28183c99b5f4ca254d42beb20debaaa",
+  "runtime_commits": [
+    "ad117bf",
+    "4b3edc72846224742f29f35f2b993e30a52b5e7e",
+    "9502eed0e1cf64f72e6dc62a512029379c2e6f5f"
+  ],
+  "extends_core_checkpoint": "checkpoint.json",
+  "scope": "CANONICAL_TREASURY_RESERVE_AND_EXPLICIT_AUTONOMOUS_POLICY_ALLOCATION_BRIDGE",
+  "python": "3.12.16",
+  "dependencies": "uv sync --locked --group dev --group research --group verification",
+  "tmpdir": "/workspace/scratch/ccc213fb78bf/test-tmp",
+  "tests": {
+    "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp .venv/bin/python -m pytest -q tests/test_persistent_paper.py tests/test_persistent_paper_recovery.py tests/test_persistent_paper_treasury.py tests/test_autonomous_paper_bridge.py tests/test_decision_workflow.py tests/test_workflow_oms.py tests/test_financial_store.py tests/test_capital_arbiter.py tests/test_spot_risk_admission.py",
+    "passed": 91,
+    "duration_seconds": 46.32,
+    "counts_overlap_with_previous_and_independent_runs": true,
+    "log": "treasury-bridge-targeted-tests.log",
+    "whole_project_or_hosted_result": false
+  },
+  "verification": {
+    "scoped_ruff_including_runnable_example": "PASS",
+    "complexity_functions_above_20": 0,
+    "complexity_problems": 0,
+    "unchanged_full_project_coverage_gate": "ROOT_INTEGRATION_RESPONSIBILITY_NOT_CLAIMED_BY_THIS_CHECKPOINT",
+    "actual_native_clock_synthetic_bridge": "PASS",
+    "exact_retry": "PASS",
+    "verified_latest_readback": "PASS"
+  },
+  "independent_review_reports": {
+    "remaining_review": {
+      "source_commit": "9502eed",
+      "bridge_and_recovery_cases_passed": 30,
+      "repository_cases": 27,
+      "separate_witnesses": 3,
+      "duration_seconds": 29.6,
+      "treasury_foundation_prior_run_passed": 6,
+      "remaining_blockers_in_finite_contract": [],
+      "basis": "Review agent report; separate immutable review receipt retained by reviewer"
+    },
+    "portfolio_capacity": {
+      "source_commit": "9502eed",
+      "separate_witnesses": 7,
+      "source_schema_versions": [
+        1,
+        2
+      ],
+      "remaining_blockers_in_finite_contract": [],
+      "basis": "Review agent report; separate immutable review receipt retained by reviewer"
+    }
+  },
+  "api": {
+    "module": "gym.services.autonomous_paper_bridge",
+    "call": "autonomous_paper_account_bridge(root, request, *, autonomous_root, evidence_root, store=\"demo\")",
+    "schema": "tradinggym-autonomous-paper-account-bridge/1",
+    "target_semantics": "POLICY_ALLOCATION_NOT_COPIED_ORDER_SIGNALS",
+    "execution_policy": "FRESH_BOOK_QUOTE_FEE_BUY_CEIL_SELL_FLOOR",
+    "result": "VERIFIED_PERSISTENT_CANONICAL_ACCOUNT_STATE"
+  },
+  "treasury": {
+    "scope": "IMMUTABLE_INITIALIZATION_BOUND_QUOTE_RESERVATION",
+    "class": "RESERVATION_HOLD",
+    "sub_key": "paper-treasury-reserve",
+    "included_in_full_nav": true,
+    "included_in_investable_equity_or_available_capital": false,
+    "payments_executed": false,
+    "automatic_release": false,
+    "max_liabilities": 32
+  },
+  "example": {
+    "directory": "bridge-example",
+    "receipt": "bridge-example/receipt.json",
+    "scratch_account_root": "/workspace/scratch/ccc213fb78bf/persistent-paper-bridge-demonstration/account",
+    "scratch_evidence_root": "/workspace/scratch/ccc213fb78bf/persistent-paper-bridge-demonstration/evidence",
+    "source_target_clock": "2026-11-30T00:31:00.000000Z",
+    "source_native_cash": "1000",
+    "canonical_declared_cash": "1500",
+    "canonical_declared_btc": "0.5",
+    "protected_quote": "300",
+    "opening_full_nav": "1549.75",
+    "investable_equity": "1249.75",
+    "new_source_evidence_and_book_kind": "EXPLICIT_SYNTHETIC_SCENARIO",
+    "historical_quotes_retimestamped": false,
+    "source_balances_or_fills_imported": false,
+    "strategy_entry_signal_continuity_claimed": false,
+    "final_revision": 2,
+    "final_financial_head_seq": 18,
+    "final_financial_head_sha256": "66e29838d1bcb9935726a09a339fdf8b641dcc414a43f15bdc227f8007cfebec",
+    "sha256": {
+      "bridge-example/bridge-request.json": "4ac71e86de575255b9541b4e4c0c11d0bf0e24ae6729dabcf270c7312f90cb46",
+      "bridge-example/bridge-result.json": "d33bd55626e140333e7c521f185acbd7e079ce05cb9e2f078c33b64632312eca",
+      "bridge-example/fresh-synthetic-evidence.json": "1e25d0f38b4081c2fc6ad72c9fb6c6cfc9e34d13942f0a612b0aef7166d2e547",
+      "bridge-example/initial-state.json": "89847ab02eb7e6ee9bd45171863023ddf5c381427b326bff658f3c36bb9ee9a0",
+      "bridge-example/initialization.json": "f0c18f288b32daf6aea9e6c1f56c18a1cb83534a44a1e12a5038defcba7631b9",
+      "bridge-example/receipt.json": "5389b8c6a352ee9d2a59ca2f4770f714ee72fbe1b6f32b8470d57d2ca15c8e75",
+      "bridge-example/run.py": "5b90b4e7253c0c250d1aa37b22749a746217b8b80d7cf811cdc0959e97dda557"
+    }
+  },
+  "limits": {
+    "financial_environment": "paper",
+    "venue_id": "paper",
+    "source_venue_labels": [
+      "wallex",
+      "nobitex"
+    ],
+    "quote_asset": "USDT",
+    "base_assets": [
+      "BTC",
+      "ETH"
+    ],
+    "max_revisions": 128,
+    "max_snapshot_bytes": 8388608,
+    "budgets": "PER_DECISION",
+    "funded_authority": false,
+    "recovery": "PRIVATE_TRANSACTIONAL_PAPER_REPLAY_NOT_EXTERNAL_ORDER_SAGA"
+  },
+  "not_claimed": [
+    "liability payment transactions",
+    "strategy entry or exit signal continuity",
+    "installed recurring service",
+    "authentic private account or venue data",
+    "authenticated ownership",
+    "verified source rights",
+    "live financial authority",
+    "empirical strategy efficacy",
+    "external unresolved order recovery",
+    "daily aggregate risk budgets"
+  ],
+  "next": "Root integrates CLI and retains full current-head/hosted validation; independent reviews supply their own immutable receipts"
+}
