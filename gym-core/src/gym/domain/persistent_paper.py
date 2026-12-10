@@ -13,11 +13,12 @@ from .market_models import fields, instant
 ACCOUNT_SCHEMA = "tradinggym-persistent-paper-account/1"
 SCHEMA = "tradinggym-persistent-paper-decision/1"
 MAX_REVISIONS = 128
+TREASURY_HOLD = "paper-treasury-reserve"
 
 
 def validate_opening(value):
-    fields(value, "schema initialization_id owner_id mandate_id account_id venue_id quote_asset "
-           "opened_at opening_cash opening_positions")
+    names = "schema initialization_id owner_id mandate_id account_id venue_id quote_asset opened_at opening_cash opening_positions"
+    fields(value, names + (" treasury" if type(value) is dict and "treasury" in value else ""))
     if value["schema"] != ACCOUNT_SCHEMA or value["venue_id"] != "paper" or value["quote_asset"] != "USDT":
         raise ValueError("explicit paper-venue USDT account initialization required")
     for key in ("initialization_id", "owner_id", "mandate_id", "account_id"):
@@ -38,6 +39,29 @@ def validate_opening(value):
         QUOTE.quanta(amount(row["cost_basis_quote"], "declared opening cost basis"))
     if not cash and not rows:
         raise ValueError("opening account requires nonzero declared assets")
+    if treasury_reserve(value) > cash:
+        raise ValueError("opening cash cannot fund the declared treasury reserve")
+
+
+def treasury_reserve(opening):
+    value = opening.get("treasury", {"minimum_buffer": "0", "liabilities": []})
+    fields(value, "minimum_buffer liabilities")
+    total = QUOTE.quanta(amount(value["minimum_buffer"], "minimum treasury buffer"))
+    rows = value["liabilities"]
+    if type(rows) is not list or len(rows) > 32:
+        raise ValueError("at most 32 declared treasury liabilities")
+    seen = set()
+    for row in rows:
+        fields(row, "liability_id amount due_at priority evidence_ref")
+        identifier(row["liability_id"], "liability ID")
+        identifier(row["evidence_ref"], "liability evidence reference")
+        if row["liability_id"] in seen:
+            raise ValueError("duplicate treasury liability identity")
+        seen.add(row["liability_id"])
+        total += QUOTE.quanta(amount(row["amount"], "liability amount", positive=True))
+        integer(row["priority"], "liability priority", 0, 100)
+        instant(row["due_at"])
+    return total
 
 
 def validate_decision(value):

@@ -45,6 +45,7 @@ from ..domain.instruments.quanta import AssetScaleSpec
 from ..domain.market_models import instant
 from ..domain.model import iso
 from ..domain.paper_ledger import LedgerFill
+from ..domain.persistent_paper import TREASURY_HOLD
 from ..domain.rebalance_planner import (
     AccountHoldings,
     DecisionSnapshot,
@@ -75,9 +76,13 @@ def _fill_amounts(envelope, scenario, part, fee_rate):
 
 
 class PaperDecisionSimulation:
-    def __init__(self, path, request, pinned, *, existing_account=False):
+    def __init__(self, path, request, pinned, *, existing_account=False, protected_quote_quanta=0):
         self.request, self.pinned = request, pinned
         self.existing_account = existing_account
+        if (type(protected_quote_quanta) is not int or protected_quote_quanta < 0
+                or (protected_quote_quanta and not existing_account)):
+            raise ValueError("protected treasury quanta require an existing canonical paper account")
+        self.protected_quote_quanta = protected_quote_quanta
         self.scenario = request["simulation"]
         self.mandate = request["mandate"]
         self.at = instant(request["as_of"])
@@ -107,8 +112,11 @@ class PaperDecisionSimulation:
         state = FinancialStore.scope_snapshot(self.store.path, self.scope)
         if not state.scope_seq or state.reconciliation_breaks or self.at < state.through:
             raise ValueError("continuation requires a verified account and a nondecreasing decision clock")
+        protected = LedgerAccount(QUOTE, C.RESERVATION_HOLD, TREASURY_HOLD)
+        if self.store.balance(self.scope, protected) != self.protected_quote_quanta:
+            raise ValueError("canonical treasury reserve differs from the immutable opening declaration")
         if (any(order.lifecycle != OrderLifecycle.CLOSED for order in state.orders)
-                or any(account.account_class in (C.RESERVATION_HOLD, C.CLEARING_UNSETTLED,
+                or any(account != protected and account.account_class in (C.RESERVATION_HOLD, C.CLEARING_UNSETTLED,
                        C.ASSET_IN_TRANSIT, C.SUSPENSE_UNRECONCILED) and quantity for account, quantity in state.balances)):
             raise ValueError("persistent paper continuation cannot hide unresolved account obligations")
         self.opening = state.head
@@ -297,7 +305,8 @@ class PaperDecisionSimulation:
         units = {symbol: AssetScaleSpec(symbol[:-4], BASE_EXPONENT).amount(self.balance(AssetScaleSpec(symbol[:-4], BASE_EXPONENT)))
                  for symbol in self.markets}
         marks = {symbol: quote.mark for symbol, quote in self.quotes.items()}
-        waterfall = spot_interval_attribution(self.cash, self.opening_positions, QUOTE.amount(self.balance(QUOTE)),
+        protected = QUOTE.amount(self.protected_quote_quanta)
+        waterfall = spot_interval_attribution(self.cash + protected, self.opening_positions, QUOTE.amount(self.balance(QUOTE)) + protected,
                                               units, marks, marks, self.fills)
         attribution = {key: ({name: decimal_amount(value) for name, value in item.items()} if type(item) is dict
                              else decimal_amount(item)) for key, item in waterfall.items()}

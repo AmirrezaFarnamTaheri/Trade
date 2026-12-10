@@ -7,7 +7,10 @@ from contextlib import closing
 from dataclasses import asdict
 from decimal import Decimal
 
-from ..adapters.persistence.financial_store import FinancialStore
+from ..adapters.persistence.financial_store import (
+    FinancialStore,
+    ProposalAdmissionCommand,
+)
 from ..domain.accounting.double_entry_ledger import AccountClass as C
 from ..domain.accounting.double_entry_ledger import (
     AccountingTransaction,
@@ -19,6 +22,7 @@ from ..domain.accounting.lot_projection import LotEvent, LotIdentity, LotMutatio
 from ..domain.decision_workflow import BASE_EXPONENT, QUOTE
 from ..domain.instruments.quanta import AssetScaleSpec
 from ..domain.market_models import instant
+from ..domain.persistent_paper import TREASURY_HOLD, treasury_reserve
 from ..domain.strategy import digest
 from .trading.account_twin import AccountDigitalTwin
 
@@ -45,6 +49,12 @@ def opening_journal(path, request):
         lots.append(LotEvent(identity, LotMutation.OPEN, quantity, quantity, QUOTE.quanta(Decimal(row["cost_basis_quote"]))))
     store.commit_transaction(AccountingTransaction(scope, "opening", "OPENING", tuple(postings),
         origin_frame_id=digest(request), lot_events=tuple(lots)), committed_at=instant(request["opened_at"]))
+    reserved = treasury_reserve(request)
+    if reserved:
+        transaction = AccountingTransaction(scope, "treasury-opening", "TREASURY_RESERVE", transfer(
+            QUOTE, reserved, C.ASSET_AVAILABLE, C.RESERVATION_HOLD, destination_key=TREASURY_HOLD), origin_frame_id=digest(request))
+        store.commit_transaction(ProposalAdmissionCommand(transaction, store.scope_sequence(scope)),
+                                 committed_at=instant(request["opened_at"]))
     return store, scope
 
 

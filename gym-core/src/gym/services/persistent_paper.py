@@ -11,7 +11,13 @@ from tempfile import TemporaryDirectory
 from ..domain.decision_contracts import identifier
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
-from ..domain.persistent_paper import ACCOUNT_SCHEMA, MAX_REVISIONS, validate_opening
+from ..domain.persistent_paper import (
+    ACCOUNT_SCHEMA,
+    MAX_REVISIONS,
+    TREASURY_HOLD,
+    treasury_reserve,
+    validate_opening,
+)
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
@@ -69,6 +75,10 @@ def _verified_response(record, *, ancestor_heads=()):
         require_history_prefix(path, ancestor_heads)
         if account_projection(path, record["account_id"]) != report["account"]:
             raise ValueError("persistent report disagrees with canonical account projection")
+        actual = sum(int(row["quanta"]) for row in report["account"]["balances"]
+                     if (row["asset"], row["class"], row["sub_key"]) == ("USDT", "RESERVATION_HOLD", TREASURY_HOLD))
+        if actual != treasury_reserve(record["opening_declaration"]):
+            raise ValueError("persistent account lost or changed its declared treasury reserve")
     return {"schema": ACCOUNT_SCHEMA, "state_id": record["id"], "account_id": record["account_id"],
             "revision": record["revision"], "previous_state_id": record["previous_state_id"],
             "decision_as_of": record["decision_as_of"],
@@ -91,6 +101,7 @@ def _initialize(registry, request):
         report = {"status": "INITIALIZED", "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
                   "financial_account_updated": True, "funded_authority": False, "order_submitted": False,
                   "opening_balance_basis": "EXPLICIT_UNVERIFIED_DECLARATION",
+                  "treasury_reserve_quanta": treasury_reserve(request), "treasury_payments_executed": False,
                   "account": account_projection(store.path, scope.account_id), "financial_head": artifact["head"],
                   "financial_journal": {key: value for key, value in artifact.items() if key != "base64"}}
         return _append_state(registry, None, request, None, report, artifact, request["initialization_id"],

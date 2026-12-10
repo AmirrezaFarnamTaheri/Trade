@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..domain.market_models import instant
-from ..domain.persistent_paper import validate_decision
+from ..domain.persistent_paper import treasury_reserve, validate_decision
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
@@ -109,7 +109,8 @@ def _simulate(registration, previous):
         directory = Path(temporary)
         path = directory / "financial.sqlite3"
         restore_journal(previous["financial_journal_snapshot"], previous["account_id"], path)
-        simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True)
+        simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True,
+            protected_quote_quanta=treasury_reserve(previous["opening_declaration"]))
         report = simulation.run()
         require_history_prefix(path, [previous["financial_journal_snapshot"]["head"]])
         artifact = capture_journal(simulation.store, simulation.scope, directory / "snapshot.sqlite3")
@@ -133,6 +134,7 @@ def _publish(registry, registration):
         proposal_basis="DECLARED_TARGETS_NO_RETURN_INFERENCE", accounting="CANONICAL_FINANCIAL_QUANTA",
         recovery_scope="ATOMIC_PRIVATE_PAPER_REPLAY_NOT_EXTERNAL_ORDER_SAGA",
         freshness_scope="AT_REGISTRATION_ONLY_RETRIES_ARE_HISTORICAL",
+        treasury_reserve_quanta=treasury_reserve(previous["opening_declaration"]), treasury_payments_executed=False,
         inputs_sha256=registration["inputs_sha256"], request_sha256=registration["request_sha256"],
         source_manifest_sha256=registration["source_identity"]["manifest_sha256"],
         consumed_at=registration["pinned_sources"]["consumed_at"],
