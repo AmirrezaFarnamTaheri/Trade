@@ -100,3 +100,58 @@ def test_initialization_is_once_and_readback_verifies_the_canonical_state(tmp_pa
         workflow.read_paper_account(tmp_path, "unrelated")
     with pytest.raises(ValueError, match="not initialized"):
         workflow.read_paper_account(tmp_path, "case-1", store="live")
+
+
+def test_existing_canonical_account_sells_and_retains_exact_lot_basis(tmp_path):
+    from decimal import Decimal
+    from fractions import Fraction
+
+    from gym.services.decision_workflow_simulation import PaperDecisionSimulation
+    from gym.services.decision_workflow_sources import capture_sources
+    from tests.test_decision_workflow import proposal, source_fixture
+
+    source_fixture(tmp_path / "evidence")
+    value = opening()
+    value["opening_cash"] = "0"
+    value["opening_positions"] = [{"symbol": "BTCUSDT", "quantity": "1.00000001", "cost_basis_quote": "75.000001"}]
+    path = tmp_path / "financial.db"
+    opening_journal(path, value)
+    request = decision()
+    request["mandate"].update(max_gross_weight="1", max_order_quote="2000", max_total_notional="2000")
+    request["proposals"] = [{**proposal(), "target_weight": "0"}]
+    pinned = capture_sources(request, tmp_path / "evidence", "demo", START)
+    simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True)
+    report = simulation.run()
+    assert report["status"] == "SIMULATED"
+    order, = report["orders"]
+    assert order["side"] == "SELL" and order["status"] == "SETTLED_SIMULATION"
+    lot, = report["account"]["lots"]
+    assert lot["open_quanta"] == 0 and lot["cost_basis_quanta"] == 0
+    fill = order["fill"]
+    assert fill["base_quanta"] == 100000001
+    assert fill["quote_quanta"] == 99000000
+    assert fill["fee_quanta"] == 99001
+    assert simulation.cash == Decimal(0)
+    assert simulation.balance(simulation.store.capital_lease(simulation.scope, order["order_id"].replace("order", "lease")).grant.scale) == 0
+    assert Fraction(report["attribution"]["closing_nav"]) == Fraction(98900999, 1000000)
+    assert lot["realized_pnl_quanta"] == 98900999 - 75000001
+    assert report["unresolved_order_holds"] == []
+
+
+def test_missing_or_conflicted_target_preserves_existing_position(tmp_path):
+    from gym.services.decision_workflow_simulation import PaperDecisionSimulation
+    from gym.services.decision_workflow_sources import capture_sources
+    from tests.test_decision_workflow import proposal, source_fixture
+
+    source_fixture(tmp_path / "evidence")
+    value = opening()
+    value["opening_positions"] = [{"symbol": "BTCUSDT", "quantity": "1", "cost_basis_quote": "75"}]
+    path = tmp_path / "financial.db"
+    opening_journal(path, value)
+    for proposals in ([], [proposal(), {**proposal(), "proposal_id": "conflict", "target_weight": "0.1"}]):
+        request = decision()
+        request["proposals"] = proposals
+        report = PaperDecisionSimulation(path, request, capture_sources(request, tmp_path / "evidence", "demo", START),
+                                         existing_account=True).run()
+        assert report["status"] == "NO_ACTION" and not report["orders"]
+        assert report["account"]["lots"][0]["open_quanta"] == 100000000
