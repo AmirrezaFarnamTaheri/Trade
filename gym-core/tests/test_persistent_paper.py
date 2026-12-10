@@ -298,3 +298,21 @@ def test_verified_snapshot_cannot_drop_history_or_contain_another_account(tmp_pa
     with pytest.raises(ValueError, match="another financial account"):
         restore_journal(foreign, "case-1", tmp_path / "refused.db")
 
+def test_runnable_example_uses_actual_receipts_and_explicit_starting_holdings(tmp_path):
+    from gym.services.persistent_paper import (
+        initialize_paper_account,
+        persistent_paper_decision,
+        read_paper_account,
+    )
+    from gym.services.persistent_paper_example import create_persistent_paper_example
+
+    example = create_persistent_paper_example(tmp_path / "evidence")
+    root = tmp_path / "account"
+    initial = initialize_paper_account(root, example["initialization"])
+    result = persistent_paper_decision(root, example["decision"], evidence_root=tmp_path / "evidence")
+    assert initial["report"]["account"]["lots"][0]["open_quanta"] == 50000000
+    assert result["report"]["status"] == "SIMULATED"
+    assert read_paper_account(root, "paper-example") == result
+    assert persistent_paper_decision(root, example["decision"], evidence_root=tmp_path / "evidence") == result
+    assert example["initialization"]["owner_id"] == "synthetic-owner"
+    assert result["report"]["funded_authority"] is False
