@@ -269,3 +269,32 @@ def test_declared_initialization_cannot_borrow_ambient_decimal_context(tmp_path,
         workflow.initialize_paper_account(tmp_path / "hostile", value)
         hostile = workflow.persistent_paper_decision(tmp_path / "hostile", request, evidence_root=tmp_path / "evidence")
     assert normal["report"] == hostile["report"]
+
+
+def test_verified_snapshot_cannot_drop_history_or_contain_another_account(tmp_path):
+    from decimal import Decimal
+
+    from gym.domain.accounting.double_entry_ledger import (
+        AccountClass,
+        AccountingTransaction,
+        transfer,
+    )
+    from gym.domain.decision_workflow import QUOTE
+    from gym.services.persistent_paper_snapshots import (
+        account_scope,
+        require_history_prefix,
+    )
+
+    store, scope = opening_journal(tmp_path / "original.db", opening())
+    artifact = capture_journal(store, scope, tmp_path / "original-snapshot.db")
+    wrong = {**opening(), "opening_cash": "2000"}
+    replaced, _ = opening_journal(tmp_path / "rewritten.db", wrong)
+    with pytest.raises(ValueError, match="history prefix"):
+        require_history_prefix(replaced.path, [artifact["head"]])
+    transaction = AccountingTransaction(account_scope("other"), "opening", "OPENING", transfer(
+        QUOTE, QUOTE.quanta(Decimal(1)), AccountClass.EQUITY_OPENING, AccountClass.ASSET_AVAILABLE))
+    store.commit_transaction(transaction, committed_at=START)
+    foreign = capture_journal(store, scope, tmp_path / "foreign.db")
+    with pytest.raises(ValueError, match="another financial account"):
+        restore_journal(foreign, "case-1", tmp_path / "refused.db")
+

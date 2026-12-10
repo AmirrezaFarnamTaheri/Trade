@@ -16,6 +16,7 @@ from .experiment_registry import ExperimentRegistry
 from .persistent_paper import FAMILY, _append_state, _history, _verified_response
 from .persistent_paper_snapshots import (
     capture_journal,
+    require_history_prefix,
     restore_journal,
 )
 from .trading.reproducibility import compute_reproducibility_manifest
@@ -48,9 +49,11 @@ def _account_preflight(registry, request):
     if any(request["mandate"][key] != opening[key]
            for key in ("owner_id", "mandate_id", "account_id", "venue_id", "quote_asset")):
         raise ValueError("decision mandate cannot cross its initialized paper account scope")
-    account = _verified_response(previous)["report"]["account"]
-    if instant(request["as_of"]) < instant(account["journal_through"]):
-        raise ValueError("decision clock precedes authoritative financial history")
+    account = _verified_response(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"]
+                                for row in history[:-1]])["report"]["account"]
+    through = max(instant(account["journal_through"]), instant(previous["decision_as_of"]))
+    if instant(request["as_of"]) < through:
+        raise ValueError("decision clock precedes authoritative account history")
     symbols = {row["symbol"] for row in request["markets"]}
     if any(row["class"] == "ASSET_AVAILABLE" and row["asset"] != "USDT" and int(row["quanta"])
            and row["asset"] + "USDT" not in symbols for row in account["balances"]):
@@ -108,6 +111,7 @@ def _simulate(registration, previous):
         restore_journal(previous["financial_journal_snapshot"], previous["account_id"], path)
         simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True)
         report = simulation.run()
+        require_history_prefix(path, [previous["financial_journal_snapshot"]["head"]])
         artifact = capture_journal(simulation.store, simulation.scope, directory / "snapshot.sqlite3")
         return report, artifact
 
@@ -134,7 +138,7 @@ def _publish(registry, registration):
         consumed_at=registration["pinned_sources"]["consumed_at"],
         financial_journal={key: value for key, value in artifact.items() if key != "base64"})
     return _append_state(registry, registration["id"], previous["opening_declaration"], previous,
-                         report, artifact, registration["request_id"])
+                         report, artifact, registration["request_id"], decision_as_of=registration["request"]["as_of"])
 
 
 def _decision_response(record, registration):

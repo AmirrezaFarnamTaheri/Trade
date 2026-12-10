@@ -7,6 +7,7 @@ from datetime import timedelta
 
 import pytest
 
+from gym.domain.market_models import instant
 from gym.services import persistent_paper as workflow
 from gym.services import persistent_paper_decisions as decisions
 from gym.services.experiment_registry import ExperimentRegistry
@@ -201,3 +202,26 @@ def test_full_prior_canonical_history_survives_each_snapshot_promotion(tmp_path,
             transactions.append(database.execute("SELECT * FROM ledger_transactions ORDER BY seq").fetchall())
     assert transactions[1][:len(transactions[0])] == transactions[0]
     assert len(transactions[0]) == 1 and len(transactions[1]) == 9
+
+
+@pytest.mark.parametrize("unavailable", [False, True])
+def test_no_action_and_abstention_advance_decision_chronology_without_postings(tmp_path, monkeypatch, unavailable):
+    uses = ("RESEARCH_READ", "STORE", "DISPLAY") if unavailable else ("RESEARCH_READ", "DERIVE", "STORE", "DISPLAY")
+    root, initial, value, run = setup(tmp_path, monkeypatch, uses=uses)
+    at = START + timedelta(seconds=30)
+    value["as_of"] = at.isoformat()
+    if not unavailable:
+        value["proposals"] = []
+    monkeypatch.setattr(workflow, "now_utc", lambda: at)
+    saved = run()
+    assert saved["report"]["financial_head"] == initial["report"]["financial_head"]
+    assert instant(saved["decision_as_of"]) == at
+    backdated = copy.deepcopy(value)
+    backdated.update(request_id="backdated-followup", expected_account_revision=2,
+                     as_of=(START + timedelta(seconds=5)).isoformat())
+    backdated["proposals"] = [proposal()]
+    monkeypatch.setattr(workflow, "now_utc", lambda: START + timedelta(seconds=35))
+    with pytest.raises(ValueError, match="precedes authoritative account history"):
+        workflow.persistent_paper_decision(root, backdated, evidence_root=tmp_path / "evidence")
+    assert run() == saved
+    assert workflow.read_paper_account(root, "case-1") == saved

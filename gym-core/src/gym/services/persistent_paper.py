@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from ..domain.decision_contracts import identifier
 from ..domain.market_models import instant
-from ..domain.model import now_utc
+from ..domain.model import iso, now_utc
 from ..domain.persistent_paper import ACCOUNT_SCHEMA, MAX_REVISIONS, validate_opening
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
@@ -20,6 +20,7 @@ from .persistent_paper_snapshots import (
     account_projection,
     capture_journal,
     opening_journal,
+    require_history_prefix,
     restore_journal,
 )
 
@@ -37,23 +38,26 @@ def _history(registry, account_id):
     previous = None
     for revision, row in enumerate(history, 1):
         if (row["revision"] != revision or row["previous_state_id"] != (previous["id"] if previous else None)
+                or row["opening_declaration"]["account_id"] != account_id
                 or row["opening_sha256"] != digest(row["opening_declaration"])
-                or (previous and row["opening_sha256"] != previous["opening_sha256"])):
+                or (previous and (row["opening_sha256"] != previous["opening_sha256"]
+                    or instant(row["decision_as_of"]) < instant(previous["decision_as_of"])))):
             raise ValueError("persistent account lineage is inconsistent")
         previous = row
     return history
 
 
-def _append_state(registry, parent, opening, previous, report, artifact, request_id):
+def _append_state(registry, parent, opening, previous, report, artifact, request_id, *, decision_as_of):
     report = json.loads(json.dumps(report, default=str, allow_nan=False))
     return registry.append("PORTFOLIO_CHECKPOINT", parent, {"family": FAMILY, "record_type": "ACCOUNT_STATE",
         "account_id": opening["account_id"], "request_id": request_id, "revision": previous["revision"] + 1 if previous else 1,
         "previous_state_id": previous["id"] if previous else None, "opening_declaration": opening,
+        "decision_as_of": iso(instant(decision_as_of)),
         "opening_sha256": digest(opening), "financial_journal_snapshot": artifact,
         "report": report, "report_sha256": digest(report)})
 
 
-def _verified_response(record):
+def _verified_response(record, *, ancestor_heads=()):
     report, artifact = record["report"], record["financial_journal_snapshot"]
     metadata = {key: value for key, value in artifact.items() if key != "base64"}
     if (digest(report) != record["report_sha256"] or report["financial_head"] != artifact["head"]
@@ -62,10 +66,12 @@ def _verified_response(record):
     with TemporaryDirectory(prefix="tradinggym-account-read-") as temporary:
         path = Path(temporary) / "financial.sqlite3"
         restore_journal(artifact, record["account_id"], path)
+        require_history_prefix(path, ancestor_heads)
         if account_projection(path, record["account_id"]) != report["account"]:
             raise ValueError("persistent report disagrees with canonical account projection")
     return {"schema": ACCOUNT_SCHEMA, "state_id": record["id"], "account_id": record["account_id"],
             "revision": record["revision"], "previous_state_id": record["previous_state_id"],
+            "decision_as_of": record["decision_as_of"],
             "request_id": record["request_id"], "recorded_at": record["recorded_at"],
             "report_sha256": record["report_sha256"], "report": report}
 
@@ -87,7 +93,8 @@ def _initialize(registry, request):
                   "opening_balance_basis": "EXPLICIT_UNVERIFIED_DECLARATION",
                   "account": account_projection(store.path, scope.account_id), "financial_head": artifact["head"],
                   "financial_journal": {key: value for key, value in artifact.items() if key != "base64"}}
-        return _append_state(registry, None, request, None, report, artifact, request["initialization_id"])
+        return _append_state(registry, None, request, None, report, artifact, request["initialization_id"],
+                             decision_as_of=request["opened_at"])
 
 
 def initialize_paper_account(root, request, *, store="demo"):
@@ -116,7 +123,7 @@ def read_paper_account(root, account_id, *, store="demo"):
         history = _history(registry, account_id)
         if not history:
             raise ValueError("paper account is not initialized")
-        return _verified_response(history[-1])
+        return _verified_response(history[-1], ancestor_heads=[row["financial_journal_snapshot"]["head"] for row in history[:-1]])
 
 
 def persistent_paper_decision(root, request, *, evidence_root, store="demo"):

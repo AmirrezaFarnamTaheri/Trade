@@ -74,7 +74,19 @@ def restore_journal(artifact, account_id, destination):
     state = FinancialStore.scope_snapshot(destination, account_scope(account_id))
     if asdict(state.head) != artifact["head"] or state.reconciliation_breaks:
         raise ValueError("persistent financial snapshot head or reconciliation mismatch")
+    with closing(sqlite3.connect(destination)) as database:
+        scopes = database.execute("SELECT DISTINCT environment,venue_id,account_id FROM ledger_transactions").fetchall()
+    if scopes != [("paper", "paper", account_id)]:
+        raise ValueError("persistent snapshot contains another financial account scope")
     return state
+
+
+def require_history_prefix(path, heads):
+    with closing(sqlite3.connect(path)) as database:
+        for head in heads:
+            row = database.execute("SELECT tx_sha256 FROM ledger_transactions WHERE seq=?", (head["seq"],)).fetchone()
+            if row != (head["tx_sha256"],):
+                raise ValueError("persistent financial snapshot lost or rewrote its canonical history prefix")
 
 
 def account_projection(path, account_id):
