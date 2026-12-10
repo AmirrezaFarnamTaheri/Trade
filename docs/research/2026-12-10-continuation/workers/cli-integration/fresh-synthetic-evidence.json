@@ -1,0 +1,111 @@
+{
+  "observations": [
+    {
+      "source_id": "synthetic-allocation-bridge-example",
+      "series": "bridge-example-8ad19a063a15d13e",
+      "subject": "paper:BTCUSDT",
+      "kind": "FUNDAMENTAL",
+      "unit": "dimensionless",
+      "value": "0.4",
+      "published_at": "2026-12-10T00:28:34.039898Z",
+      "revision_at": null,
+      "measured_at": "2026-12-10T00:28:34.039898Z",
+      "evidence": {
+        "reporting_context": {
+          "taxonomy": "synthetic-paper-example",
+          "concept": "DeclaredAllocationSupport",
+          "period_start": "2026-12-10T00:28:34.039898Z",
+          "period_end": "2026-12-10T00:28:34.039898Z",
+          "basis": "INSTANT",
+          "dimensions": {
+            "instrument": "paper:BTCUSDT"
+          }
+        },
+        "measure": {
+          "kind": "RATIO",
+          "currency": null,
+          "scale": 0
+        },
+        "document": {
+          "uri": "urn:tradinggym:synthetic:allocation-bridge:BTCUSDT",
+          "sha256": "c794232331bd075419b4ee83b19b533231781e762d5b5d87669341ae259c0e2c",
+          "locator": "fixture:allocation",
+          "authority": "UNKNOWN"
+        },
+        "rights": {
+          "status": "DECLARED_ALLOWED",
+          "uses": [
+            "RESEARCH_READ",
+            "DERIVE",
+            "STORE",
+            "DISPLAY"
+          ],
+          "basis": "New agent-created synthetic scenario; no real source entitlement asserted",
+          "expires_at": null
+        },
+        "revision": 0,
+        "supersedes": [],
+        "status": "ACTIVE",
+        "expires_at": "2026-12-11T00:28:34.039898Z"
+      }
+    },
+    {
+      "source_id": "synthetic-allocation-bridge-example",
+      "series": "bridge-example-8ad19a063a15d13e",
+      "subject": "paper:ETHUSDT",
+      "kind": "FUNDAMENTAL",
+      "unit": "dimensionless",
+      "value": "0.4",
+      "published_at": "2026-12-10T00:28:34.039898Z",
+      "revision_at": null,
+      "measured_at": "2026-12-10T00:28:34.039898Z",
+      "evidence": {
+        "reporting_context": {
+          "taxonomy": "synthetic-paper-example",
+          "concept": "DeclaredAllocationSupport",
+          "period_start": "2026-12-10T00:28:34.039898Z",
+          "period_end": "2026-12-10T00:28:34.039898Z",
+          "basis": "INSTANT",
+          "dimensions": {
+            "instrument": "paper:ETHUSDT"
+          }
+        },
+        "measure": {
+          "kind": "RATIO",
+          "currency": null,
+          "scale": 0
+        },
+        "document": {
+          "uri": "urn:tradinggym:synthetic:allocation-bridge:ETHUSDT",
+          "sha256": "c05b08e9e27314489cc8a84a3c252385ff2424e5139a7d79c449e8ef76dbf0b7",
+          "locator": "fixture:allocation",
+          "authority": "UNKNOWN"
+        },
+        "rights": {
+          "status": "DECLARED_ALLOWED",
+          "uses": [
+            "RESEARCH_READ",
+            "DERIVE",
+            "STORE",
+            "DISPLAY"
+          ],
+          "basis": "New agent-created synthetic scenario; no real source entitlement asserted",
+          "expires_at": null
+        },
+        "revision": 0,
+        "supersedes": [],
+        "status": "ACTIVE",
+        "expires_at": "2026-12-11T00:28:34.039898Z"
+      }
+    }
+  ],
+  "receipt": {
+    "authority": "PAPER_ONLY",
+    "funded_authority": false,
+    "imported_ids": [
+      "07433983543404f017f45e2f361d42adad0ddfd3ce17dd20324d328597169ed6",
+      "441e18c74a1266e05fc31153d91302e8c827ff1062c16a6cf685c67ab83ae961"
+    ],
+    "limitation": "Native receipt time prevents backdating knowledge. Source labels, content authenticity and rights remain unverified."
+  }
+}
