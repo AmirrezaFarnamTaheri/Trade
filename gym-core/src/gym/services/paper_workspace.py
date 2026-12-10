@@ -87,7 +87,8 @@ def _account(registry, account_id, request, at):
             "outstanding_orders": [row for row in account["orders"] if row["state"] != "CLOSED"],
             "pending_decision_ids": _pending(registry, account_id),
             "latest_treasury_assessment": _assessment(registry, history, at),
-            "treasury_state": report.get("treasury_state"),
+            "treasury_state": response["treasury"],
+            "pending_treasury_movements": response["pending_treasury_movements"],
             "history": _timeline(history, request["history_limit"]),
             "earlier_revisions": max(0, len(history) - request["history_limit"])}
 

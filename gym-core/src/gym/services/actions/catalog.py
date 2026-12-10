@@ -15,6 +15,7 @@ PROTOCOL_ACTIONS = frozenset((
 ))
 
 WORKSPACE_ACTIONS = (
+    "paper-workspace",
     *OPERATOR_ACTIONS,
     "premium-research", "lead-lag-research", "twap-preview", "stop-preview",
     "credit-packages", "credit-replay", "arm-policy-read", "arm-policy-save",
@@ -97,6 +98,7 @@ OBJECT_ACTIONS = frozenset((
 ))
 
 HEAVY_ACTIONS = frozenset((
+    "paper-workspace",
     "l2-replay-inputs", "l2-depth-replay", "l2-queue-replay",
     "premium-research", "lead-lag-research", "twap-preview", "stop-preview",
     "credit-packages", "credit-replay", "execution-choice-preview",

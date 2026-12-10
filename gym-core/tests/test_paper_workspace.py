@@ -106,3 +106,45 @@ def test_workspace_refuses_a_mismatched_assessment_report(tmp_path, monkeypatch)
     monkeypatch.setattr(desk, "_assessments", altered)
     with pytest.raises(ValueError, match="canonical source"):
         desk.paper_workspace(root, request())
+
+
+def test_workspace_is_the_same_bounded_token_protected_http_and_cli_action(tmp_path, capsys):
+    import asyncio
+
+    from aiohttp.test_utils import TestClient, TestServer
+
+    from gym.adapters.store import MarketDB, SegmentWriter
+    from gym.api.server import make_app
+    from gym.cli import main
+    from gym.services.collector import Collector
+    from gym.services.research_actions import research_action
+    from gym.services.rules import RuleService
+
+    # research's --data argument selects the configured live/demo namespace.
+    root = tmp_path / "demo"
+    initialize_paper_account(root, opening())
+    payload = tmp_path / "workspace.json"
+    payload.write_text(json.dumps(request()))
+    assert main(["--data", str(tmp_path), "research", "paper-workspace", str(payload), "--demo"]) == 0
+    cli = json.loads(capsys.readouterr().out)
+    assert cli["accounts"][0]["account_id"] == "case-1"
+    with pytest.raises(ValueError, match="actual clock"):
+        research_action(root, "paper-workspace", request(), store="demo", at="2026-01-01T00:00:00Z")
+
+    async def check():
+        db = MarketDB(root / "market.db")
+        collector = Collector(db, SegmentWriter(root / "raw", db), ["BTCUSDT"], demo=True)
+        try:
+            app = make_app(collector, RuleService(db), "tok", root / "runs")
+            async with TestClient(TestServer(app)) as client:
+                body = {"action": "paper-workspace", "value": request()}
+                assert (await client.post("/api/research/action", json=body)).status == 403
+                response = await client.post("/api/research/action", json=body, headers={"X-Gym-Token": "tok"})
+                assert response.status == 200, await response.text()
+                result = await response.json()
+                assert result["accounts"] == cli["accounts"]
+                assert response.headers["Cache-Control"] == "no-store"
+        finally:
+            db.c.close()
+
+    asyncio.run(check())

@@ -46,6 +46,7 @@ async function collectView(name, healthTask) {
 function mountResearchTab() {
   if (researchTab === "margin") window.gymMargin?.mount({api, esc, keyValues, table, amount, when, stamp: stampHtml, demo: DEMO, setHTML});
   if (researchTab === "workbench") {
+    window.gymPaperAccounts?.mount({api, esc, table, keyValues, setHTML});
     window.gymPortfolio?.mount({api, esc, table, keyValues, amount, when, stamp: stampHtml, curveFigure, strategyFields, setHTML});
     window.gymResearch?.mount(api, esc);
     window.gymDesk?.mountLab({ api, esc, table, keyValues, setHTML });

@@ -53,6 +53,7 @@ window.gymResearch = (() => {
   actions['watchlist-save'] = [T.en.rsWatchlistSave, T.fa.rsWatchlistSave, 'name, effective_from (ISO timestamp), symbols: [market]'];
   actions['watchlist-read'] = [T.en.rsWatchlistRead, T.fa.rsWatchlistRead, 'watchlist_id (16 lowercase hex characters)'];
   actions['campaign-status'] = [T.en.rsInspectCampaignProgressAndVerifiedSamples, T.fa.rsInspectCampaignProgressAndVerifiedSamples, 'limit: 1..100; complete journal counts, bounded verified readiness/trade sample; process liveness remains separate'];
+  actions['paper-workspace'] = [T.en.paperDeskTitle, T.fa.paperDeskTitle, 'owner_id, mandate_id, account_ids (1..8), history_limit (1..25); verified PAPER accounts in the configured research root'];
   actions['walk-forward'] = [T.en.rsExpandingWalkForwardSearch, T.fa.rsExpandingWalkForwardSearch, 'hypothesis, symbol, candidates: [{strategy, params}], windows: [{train_from, train_to, test_from, test_to}], final_from, resolution, cash, fee_rate, latency_ms, purge_bars'];
   actions['execution-calibration'] = [T.en.rsInspectExecutionAssumptionEvidence, T.fa.rsInspectExecutionAssumptionEvidence, 'symbol (null for all markets), from, to, max_age_seconds; public feed timing only, no automatic cost defaults'];
   actions['execution-model-calibrate'] = [T.en.rsFitCausalPublicImpactAndHourly, T.fa.rsFitCausalPublicImpactAndHourly, 'symbol, from, to; bounded historical public prints, quotes, and local read-only fee receipts; paper-only, opt in explicitly'];
