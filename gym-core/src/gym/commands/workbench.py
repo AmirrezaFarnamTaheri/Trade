@@ -92,13 +92,16 @@ def _autonomous_command(args):
 
 
 def _add_persistent_paper_arguments(actions):
-    for action in ("paper-account-init", "paper-account-decision"):
+    for action in ("paper-account-init", "paper-account-decision", "paper-account-bridge"):
         parser = actions.add_parser(action, help="initialize or continue an explicit canonical PAPER account")
         parser.add_argument("root", type=Path)
         parser.add_argument("input", type=Path)
         parser.add_argument("--store", choices=("demo", "live"), default="demo")
-        if action == "paper-account-decision":
+        if action in ("paper-account-decision", "paper-account-bridge"):
             parser.add_argument("--evidence-root", type=Path, required=True)
+        if action == "paper-account-bridge":
+            parser.add_argument("--autonomous-root", type=Path, required=True,
+                                help="existing frozen autonomous registration and result store")
     inspect = actions.add_parser("paper-account", help="verify the latest canonical PAPER account revision")
     inspect.add_argument("root", type=Path)
     inspect.add_argument("account_id")
@@ -106,6 +109,11 @@ def _add_persistent_paper_arguments(actions):
 
 
 def _persistent_paper_command(args):
+    if args.workbench_action == "paper-account-bridge":
+        from ..services.autonomous_paper_bridge import autonomous_paper_account_bridge
+
+        return autonomous_paper_account_bridge(args.root, _input(args), autonomous_root=args.autonomous_root,
+                                               evidence_root=args.evidence_root, store=args.store)
     from ..services.persistent_paper import (
         initialize_paper_account,
         persistent_paper_decision,
@@ -250,7 +258,7 @@ def workbench_cmd(args):
         result = adapt_local_data(_input(args), output_root=args.output_root)
     elif action in ("autonomous-paper", "autonomous-prepare", "autonomous-runner"):
         result = _autonomous_command(args)
-    elif action in ("paper-account", "paper-account-init", "paper-account-decision"):
+    elif action in ("paper-account", "paper-account-init", "paper-account-decision", "paper-account-bridge"):
         result = _persistent_paper_command(args)
     else:
         result = _scenario(action, _input(args))
