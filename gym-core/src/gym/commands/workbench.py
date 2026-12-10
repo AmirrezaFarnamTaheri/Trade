@@ -92,8 +92,8 @@ def _autonomous_command(args):
 
 
 def _add_persistent_paper_arguments(actions):
-    for action in ("paper-account-init", "paper-account-decision", "paper-account-bridge"):
-        parser = actions.add_parser(action, help="initialize or continue an explicit canonical PAPER account")
+    for action in ("paper-account-init", "paper-account-decision", "paper-account-bridge", "paper-treasury-reassess"):
+        parser = actions.add_parser(action, help="initialize, continue or reassess an explicit canonical PAPER account")
         parser.add_argument("root", type=Path)
         parser.add_argument("input", type=Path)
         parser.add_argument("--store", choices=("demo", "live"), default="demo")
@@ -109,6 +109,10 @@ def _add_persistent_paper_arguments(actions):
 
 
 def _persistent_paper_command(args):
+    if args.workbench_action == "paper-treasury-reassess":
+        from ..services.paper_treasury_reassessment import reassess_paper_treasury
+
+        return reassess_paper_treasury(args.root, _input(args), store=args.store)
     if args.workbench_action == "paper-account-bridge":
         from ..services.autonomous_paper_bridge import autonomous_paper_account_bridge
 
@@ -258,7 +262,8 @@ def workbench_cmd(args):
         result = adapt_local_data(_input(args), output_root=args.output_root)
     elif action in ("autonomous-paper", "autonomous-prepare", "autonomous-runner"):
         result = _autonomous_command(args)
-    elif action in ("paper-account", "paper-account-init", "paper-account-decision", "paper-account-bridge"):
+    elif action in ("paper-account", "paper-account-init", "paper-account-decision", "paper-account-bridge",
+                    "paper-treasury-reassess"):
         result = _persistent_paper_command(args)
     else:
         result = _scenario(action, _input(args))
