@@ -2,6 +2,7 @@
 
 import copy
 import json
+import sqlite3
 from collections import defaultdict
 from datetime import timedelta
 from fractions import Fraction
@@ -9,10 +10,11 @@ from fractions import Fraction
 import pytest
 
 from gym.domain.autonomous_paper import SCHEMA_V2, validate_request
+from gym.domain.model import InstrumentId
 from gym.services import autonomous_paper_shared
 from gym.services.autonomous_paper import autonomous_paper_research
 from gym.services.experiment_registry import ExperimentRegistry
-from tests.support import START, quote
+from tests.support import START, quote, quote_history
 from tests.test_autonomous_paper import native_fixture, request
 from tests.test_opening_inventory import holdings
 
@@ -141,3 +143,23 @@ def test_initial_overweight_inventory_cannot_add_risk_until_declared_policy_reco
     assert result["native_inputs"]["opening_policy_state"]["breaches"] == ["CASH_BUFFER", "MAX_WEIGHT:BTCUSDT"]
     intents = result["generated_intents"]
     assert intents and all(intent["side"] == "SELL" for intent in intents)
+
+
+def test_each_native_run_identity_binds_other_accounts_frozen_market_inputs(tmp_path):
+    database = native_fixture(tmp_path / "source")
+    database.upsert_instrument(InstrumentId.wallex("SOLUSDT"), {},
+        {"stepSize": 8, "minQty": "0.00000001", "minNotional": "0.000001"},
+        "SYNTHETIC_TEST_TERMS", START - timedelta(hours=1))
+    for top in quote_history(n=180, sym="SOLUSDT"):
+        database.add_book_top(top, None)
+    database.c.close()
+    value = shared_request()
+    value["accounts"][1]["symbols"] = ["BTCUSDT", "SOLUSDT"]
+    first = autonomous_paper_research(tmp_path / "first", value, market_root=tmp_path / "source")["report"]["accounts"][0]
+    with sqlite3.connect(tmp_path / "source" / "market.db") as connection:
+        connection.execute("UPDATE book_top SET bid='100',ask='101' WHERE instrument_id='wallex:SOLUSDT'")
+    second = autonomous_paper_research(tmp_path / "second", value, market_root=tmp_path / "source")["report"]["accounts"][0]
+    assert first["native_inputs"]["data"] == second["native_inputs"]["data"]
+    assert first["native_inputs"]["shared_execution"]["group_request_sha256"] == second["native_inputs"]["shared_execution"]["group_request_sha256"]
+    assert first["native_inputs"]["shared_execution"]["group_source_sha256"] != second["native_inputs"]["shared_execution"]["group_source_sha256"]
+    assert first["run_id"] != second["run_id"]

@@ -37,6 +37,7 @@ def _engine(database, registration, account, treasury, store, capacity, intents)
         valuation_symbol=None, intent_sink=partial(_capture, intents), opening_holdings=account["opening_holdings"])
     scope = account["venue"], account["account_id"], account["quote_asset"]
     engine.shared_execution = {"account_scope": list(scope), "group_request_sha256": registration["request_sha256"],
+                               "group_source_sha256": registration["source_sha256"],
                                **request["capacity"]}
     for session in engine.sessions.values():
         session.market_order_executor = partial(capacity.execute, scope)
