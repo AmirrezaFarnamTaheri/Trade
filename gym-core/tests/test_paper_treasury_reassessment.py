@@ -141,6 +141,19 @@ def test_new_assessment_cannot_rewind_an_earlier_assessment_cutoff(tmp_path, mon
     assert run() == saved and assessment_count(root) == 1
 
 
+def test_new_assessment_cannot_precede_prior_native_consumption_even_with_a_later_as_of(tmp_path, monkeypatch):
+    root, _, value, run = setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(monitor, "now_utc", lambda: START + timedelta(seconds=90))
+    original = run()
+    newer = copy.deepcopy(value)
+    newer.update(request_id="clock-rollback", as_of=iso(START + timedelta(seconds=75)))
+    newer["facts"].update(observed_at=iso(START + timedelta(seconds=60)), known_at=newer["as_of"])
+    monkeypatch.setattr(monitor, "now_utc", lambda: START + timedelta(seconds=80))
+    with pytest.raises(ValueError, match="precedes authoritative"):
+        monitor.reassess_paper_treasury(root, newer)
+    assert run() == original and assessment_count(root) == 1
+
+
 def test_exact_old_assessment_survives_later_financial_revision(tmp_path, monkeypatch):
     root, _, value, run = setup(tmp_path, monkeypatch)
     saved = run()

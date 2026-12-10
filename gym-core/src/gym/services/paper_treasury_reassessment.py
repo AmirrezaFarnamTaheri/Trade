@@ -63,7 +63,9 @@ def _validate_current(request, state, previous, consumed_at):
     cutoff = max(instant(state["decision_as_of"]), instant(state["recorded_at"]),
                  instant(state["report"]["account"]["journal_through"]))
     if previous:
-        cutoff = max(cutoff, instant(previous[-1]["request"]["as_of"]))
+        prior = previous[-1]
+        cutoff = max(cutoff, instant(prior["request"]["as_of"]),
+                     instant(prior["report"]["consumed_at"]), instant(prior["recorded_at"]))
     if instant(request["as_of"]) < cutoff:
         raise ValueError("treasury cutoff precedes authoritative account or assessment history")
     validate_consumption(request, consumed_at)
