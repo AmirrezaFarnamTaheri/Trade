@@ -1,0 +1,49 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewer": "remaining-review",
+  "as_of_user_date": "2026-12-10",
+  "status": "PASS_SCOPED_PENDING_ROOT_RESPONSE_SCHEMA_INTEGRATION",
+  "source": "17bd1976ecd17db05414621b43ed1ce0e8e93785",
+  "scope": "Autonomous /2 joint chronological best-level replay with declared opening holdings and independent account cash/treasury books.",
+  "known_integration_item": "Worker base public response labels schema /1; root already owns the response-from-frozen-request schema correction in autonomous_paper.py. Do not publish /2 as integrated until that seam is present.",
+  "test_runs": [
+    {
+      "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-capacity/gym-core",
+      "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=src:. /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_autonomous_paper_shared.py tests/test_shared_execution_capacity.py /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/shared_capacity_witnesses.py",
+      "repository_passed": 14,
+      "review_harness_failed": 1,
+      "seconds": 8.63,
+      "exit_code": 1,
+      "failure": "Independent witness incorrectly expected top-level source_sha256 in the established public response; corrected to digest(report.source). No runtime change made for this harness error."
+    },
+    {
+      "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=src:. /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/shared_capacity_witnesses.py",
+      "independent_passed": 1,
+      "failed": 0,
+      "seconds": 0.95,
+      "exit_code": 0
+    }
+  ],
+  "witness_file": "shared_capacity_witnesses.py",
+  "witness_sha256": "fda4a097db1bbc9c32e78b544a882052ae1beb204c1e313c6a6053e52871b931",
+  "independent_witness": [
+    "Read original source bids/asks and displayed sizes before replay.",
+    "Reconstruct each gross fill and asymmetric received-asset fees with Fraction arithmetic, independently of native posting or attribution helpers.",
+    "Reconstruct distinct account balances, treasury remainder and exact aggregate receipt-side capacity; require saturated buckets and one event for every actual fill.",
+    "Require strictly prior decision quotes, subsequent arrival/fill clocks and shared source identity binding."
+  ],
+  "static_review": [
+    "Every account closes all due bars before the new global market receipt is fed.",
+    "Stable venue/account/quote priority explicitly disclosed; no fairness claim.",
+    "Capacity is gross base filled before received-asset fees; account-specific caps do not multiply already remaining group capacity.",
+    "Provider sequence or proven event aliases retain their consumed budget and conflicting payloads reject.",
+    "Unavailable/unknown opening valuation preserves declared holdings in an explicit no-trade result.",
+    "Full group frozen source hash is in each native account run input; another account market can no longer change joint behavior without changing identity.",
+    "Schema /1 keeps independent cash-only behavior and is not silently relabeled as joint execution."
+  ],
+  "limits": [
+    "New availability timestamps without proven event identity renew modeled capacity; real replenishment, queue placement and own fills are not identified.",
+    "No transfer/FX or broad derivative lifecycle support, live account authority or installed process continuity.",
+    "No final integrated source suite or hosted CI claimed here."
+  ]
+}

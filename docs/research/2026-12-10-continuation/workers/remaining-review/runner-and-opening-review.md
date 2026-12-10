@@ -27,3 +27,21 @@ The supplied wall budget covers waits and isolated workers; source verification 
 The retained pasted review's eight closure tasks are accounted for by publication, exact tree comparison, the 133+28 crosswalk, export verification, final-head CI, independent review, synchronized documentation/ownership and merge qualification. The review also proposes broader intelligence, product lifecycle, horizon/arbitration, model/solver and workspace work. These remain substantive backlog clauses; delivering the current bounded workflow does not close them all.
 
 The review's explicit archive-maintainability question is addressed by [evidence-storage-adr.md](evidence-storage-adr.md), based on exact published-tree blob sizes. Existing approved evidence stays unchanged, and all reports remain in Git. Future external bulk storage requires a selected immutable versioned backend, committed manifests, exact retrieval and verification, retained anchors and demonstrated restore before it can replace any dependency. No external storage, relocation or independent custody is claimed.
+
+## Shared account capacity: scoped pass at the corrected source
+
+Pin `17bd1976ecd17db05414621b43ed1ce0e8e93785` passed all 14 repository shared-capacity cases. An additional independent witness reconstructed gross fills, different account fee rates and final balances directly from original source books using rational arithmetic; it passed in 0.95 seconds. Every actual fill matched one shared-capacity event, aggregate use stayed within the original displayed size times the declared group participation, saturated buckets were observed, and quote/decision/arrival clocks remained strictly causal.
+
+The first witness attempt used a nonexistent top-level response `source_sha256` key and failed before its financial assertions. Correcting the review harness to compare the shared input against the digest of the published `report.source` resolved that harness error without a runtime change. That failed invocation also passed the 14 repository cases; the full history is explicit in [shared-capacity-review.json](shared-capacity-review.json).
+
+Static review confirms global bar closure before each receipt, separate account cash and fees, deterministic disclosed account priority, capacity consumed before received-asset fees, and no new budget for a proven receipt alias. The final correction binds every account run to the full shared frozen source, including data used only by another account. The worker's outer `/2` response schema seam is a documented root-owned integration correction, already present in root's preparation refactor; it must remain present when the branches are combined.
+
+Unproven availability snapshots still renew a **modeled** budget. The implementation establishes neither real liquidity replenishment nor queue priority or actual own fills. Schema `/1` retains its independent historical scenario semantics.
+
+## Canonical treasury reserve: scoped pass
+
+Pin `ad117bff4547eb6dddf9e9c3b3b6f0cb3b9b71bf` passed three repository and three independent treasury cases, **6/6 in 4.95 seconds**. The independent cases demonstrate inventory reduction with all quote cash reserved, exact reserve preservation across a private partial-fill interruption and replay, and unchanged canonical state on evidence abstention.
+
+The opening declaration funds a dedicated native USDT reservation hold for all declared liabilities plus buffer. Spendable cash excludes that hold, full NAV includes it, and every canonical readback verifies the protected quantity against the immutable declaration. Other unresolved holds or commitments still prevent continuation. Core financial guards were not relaxed.
+
+This is a retained reserve. It does not pay liabilities, automatically release cash when a due date passes, update owner obligations or establish an installed treasury monitor. The result explicitly reports no treasury payment. The autonomous target-to-canonical continuation bridge is a separate subsequent change. Full receipt: [persistent-treasury-review.json](persistent-treasury-review.json).
