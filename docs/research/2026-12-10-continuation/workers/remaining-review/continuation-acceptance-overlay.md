@@ -2,6 +2,8 @@
 
 **10 December 2026, Asia/Tehran.** This additive record updates the [initial inventory](inventory.json) with independently observed finite implementation results. It does not rewrite the original roadmap or promote a later integrated root tree using tests from an earlier worker pin.
 
+**Subsequent integration amendment:** the callable changed-facts treasury assessment listed below as future work has since been implemented and independently reviewed at corrected runtime `06a2e7d`. The [treasury report](../treasury-reassessment/report.md) and [independent receipt](../persistent-accounts/treasury-reassessment-review/receipt.json) record 35 passing repository/review cases, including unchanged witnesses for the corrected consumption/publication clock defect. It appends an immutable observational receipt without changing canonical balances, holds or account revision. Recurring operation, automatic admission/reserve changes, payments and transfers remain separate software work. The [current continuation guide](../../README.md) and [qualification record](../../qualification.md) supersede earlier pending integration/publication descriptions while preserving these pinned review observations.
+
 ## Finite software results
 
 | Work item | Independently reviewed result | Pinned evidence |

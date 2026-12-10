@@ -5,30 +5,32 @@
   "branch": "fix/end-to-end-audit-2026-12-09",
   "pr": 123,
   "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
-  "status": "SCOPED_RESEARCH_IMPLEMENTATION_VALIDATED_ORIGINAL_GATES_OPEN",
+  "status": "FINITE_PERSISTENT_PAPER_CONTINUATION_IMPLEMENTED_ORIGINAL_GATES_OPEN",
   "workstreams": [
     {
       "id": "W01",
-      "status": "SCOPED_SOURCE_REVIEW_AND_HOSTED_CI_PASSED",
-      "implementation": "Source and publication repairs, full locked local suite, independent review and exact-tree publication complete",
-      "next": "Publish final evidence package and observe its checks; installed-host qualification remains a separate gate",
+      "status": "SCOPED_SOURCE_REVIEW_AND_LOCAL_VALIDATION_PASSED",
+      "implementation": "Approved evidence published; new source integrated, independently reviewed and full-suite validated with unchanged gates",
+      "next": "Observe final public tree and hosted CI through authoritative_live_checks; installed-host qualification remains separate",
       "evidence": [
         "workers/publication-security/report.md",
         "workers/independent-review/report.md",
         "workers/full-validation/report.md",
-        "workers/kernel-ci-profile/report.md"
+        "workers/kernel-ci-profile/report.md",
+        "../2026-12-10-continuation/README.md"
       ]
     },
     {
       "id": "W02",
-      "status": "SCOPED_IMPLEMENTATION_VALIDATED_BROADER_CONTRACTS_OPEN",
-      "implementation": "Canonical exact spot accounting, lease UTC repair, strict terms and source-bound simulated OMS reconciliation validated",
-      "next": "Persistent canonical working accounts, general instruments and wider settlement semantics remain software/qualification work",
+      "status": "CANONICAL_PAPER_CONTINUATION_IMPLEMENTED",
+      "implementation": "Persistent exact-quanta FinancialStore snapshots, cash/holdings/FIFO lots, canonical treasury hold and once-only source-bound decision continuation",
+      "next": "General instruments, external-order saga and reserve/payment/FX/transfer lifecycles remain software work",
       "evidence": [
         "architecture-decisions.md",
         "workers/financial-contracts/report.md",
         "workers/temporal-capabilities/report.md",
-        "workers/temporal-capabilities/independent-review.md"
+        "workers/temporal-capabilities/independent-review.md",
+        "../2026-12-10-continuation/README.md"
       ]
     },
     {
@@ -59,9 +61,9 @@
     },
     {
       "id": "W05",
-      "status": "LOCAL_MONITOR_AND_AUTONOMOUS_REPLAY_IMPLEMENTED",
-      "implementation": "Continuous local watcher with recoverable immutable reports; bounded frozen strategy-generated portfolio/treasury replay and exact retry",
-      "next": "Installed recurring trading, materiality prioritization and real prospective usefulness remain open",
+      "status": "LOCAL_WATCH_AND_BOUNDED_PREPARED_RUNNER_IMPLEMENTED",
+      "implementation": "Existing thesis watcher plus immutable predeclared research plans, isolated workers, local report delivery and exact restart reconciliation",
+      "next": "A controller acquiring fresh inputs and continuing one canonical account, materiality prioritization and installed operation remain open",
       "evidence": [
         "workers/evidence-vertical/report.md",
         "workers/financial-contracts/report.md",
@@ -72,32 +74,35 @@
         "workers/completion/paper-workflow-spec-review.md",
         "workers/autonomous-paper/report.md",
         "workers/local-data-adaptation/report.md",
-        "workers/completion/autonomous-paper-review.md"
+        "workers/completion/autonomous-paper-review.md",
+        "../2026-12-10-continuation/README.md"
       ]
     },
     {
       "id": "W06",
-      "status": "BOUNDED_CANONICAL_PAPER_INTEGRATION_VALIDATED",
-      "implementation": "Evidence/mandate chain, independent risk, canonical FULL/UNKNOWN/partial/late simulations, reconciliation and attribution independently reviewed",
-      "next": "Persistent shared-account continuation, actual-venue execution calibration and broader instruments remain separate scopes",
+      "status": "PERSISTENT_CANONICAL_POLICY_BRIDGE_IMPLEMENTED",
+      "implementation": "Verified historical allocation plus fresh evidence/books and canonical predecessor account through independent risk, OMS, reconciliation and attribution",
+      "next": "Strategy-gated working-order continuity, rolling aggregate limits, external commitments and broader instruments remain software work",
       "evidence": [
         "workers/financial-contracts/report.md",
         "workers/independent-review/report.md",
         "workers/paper-decision-workflow/report.md",
-        "workers/completion/paper-workflow-review.md"
+        "workers/completion/paper-workflow-review.md",
+        "../2026-12-10-continuation/README.md"
       ]
     },
     {
       "id": "W07",
-      "status": "EXACT_TREASURY_PARTITION_INTEGRATED_VALIDATED",
-      "implementation": "Dated cash ladder, missed deadlines and per-account liabilities/buffers integrated before autonomous portfolio allocation",
-      "next": "Actual balances/access/owner facts, nonempty opening portfolios, joint capacity and transfer/FX integration remain open",
+      "status": "CANONICAL_TREASURY_PROTECTION_AND_REASSESSMENT_IMPLEMENTED",
+      "implementation": "Named liability/buffer cash reserve; nonempty portfolios/shared modeled capacity; immutable changed-facts assessment separates backing, reserve needs, access and free-cash deadlines",
+      "next": "Reserve resizing/release/payment and transfer/FX integration remain software work; authentic balances/access/owner facts remain inputs",
       "evidence": [
         "workers/financial-contracts/report.md",
         "workers/independent-review/cash-conservation-receipt.json",
         "workers/autonomous-paper/report.md",
         "workers/local-data-adaptation/report.md",
-        "workers/completion/autonomous-paper-review.md"
+        "workers/completion/autonomous-paper-review.md",
+        "../2026-12-10-continuation/README.md"
       ]
     },
     {
@@ -162,10 +167,10 @@
     "specialized derivatives, DeFi, tax and broader-market lifecycle scope"
   ],
   "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately.",
-  "updated_date": "2026-12-09",
+  "updated_date": "2026-12-10",
   "user_timezone": "Asia/Tehran",
-  "implementation_head_observed": "2208751c3979c1d74de5173944e11ccc0b938bdb",
-  "local_full_validation_source": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "implementation_head_observed": "21b64c7d9c103107937532878344675d3a3f78ce",
+  "local_full_validation_source": "21b64c7d9c103107937532878344675d3a3f78ce",
   "merge_status": "NOT_MERGED",
   "installed_host_status": "UNOBSERVED",
   "financial_authority": "NOT_GRANTED",
@@ -185,90 +190,217 @@
       "all_files_semantic_audit": false,
       "report": "workers/completion/autonomous-paper-review.md",
       "spec_report": "workers/completion/autonomous-paper-spec-review.md"
+    },
+    "current_continuation": {
+      "status": "PASS_SCOPED_WITH_REPRODUCED_CORRECTIONS",
+      "counts_overlap": true,
+      "all_files_semantic_audit": false,
+      "reports": [
+        "../2026-12-10-continuation/workers/remaining-review/continuation-acceptance-overlay.md",
+        "../2026-12-10-continuation/workers/portfolio-capacity/bridge-review/report.md",
+        "../2026-12-10-continuation/workers/persistent-accounts/treasury-reassessment-review/report.md",
+        "../2026-12-10-continuation/workers/portfolio-capacity/final-closure-review.md"
+      ],
+      "reassessment": {
+        "reviewed_runtime": "06a2e7d2a5413da054105ca3bf2fee3646662a71",
+        "repository_cases": 20,
+        "independent_witnesses": 15,
+        "passed": 35,
+        "initial_clock_failures_preserved": 2
+      }
     }
   },
   "local_full_validation": {
-    "schema": "tradinggym-local-validation-receipt/1",
-    "source_before": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
-    "source_after": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
-    "source_tree": "df885b56de7d7a4d7cbb7648ad9da5f2f16750d2",
-    "worktree_clean_before_and_after": true,
-    "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp uv run --locked --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q",
+    "schema": "tradinggym-local-validation-receipt/2",
+    "source_before": "21b64c7d9c103107937532878344675d3a3f78ce",
+    "source_tree": "b5c2a4f347192851bace5d5bdf3d1989e26abbcb",
+    "status_before": "",
     "working_directory": "/workspace/scratch/ccc213fb78bf/Trade/gym-core",
     "profile": "DEFAULT_PYTHON_WITH_RESEARCH_AND_VERIFICATION",
+    "steps": [
+      {
+        "name": "ruff",
+        "command": [
+          "uv",
+          "run",
+          "--no-sync",
+          "ruff",
+          "check",
+          "src",
+          "tests"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-10T00:18:00.669356+00:00",
+        "finished_at": "2026-12-10T00:18:00.759450+00:00",
+        "path": "docs/research/2026-12-10-continuation/validation/ruff.log",
+        "bytes": 175,
+        "sha256": "77413bbcbf3dac6bf1baa72bf02723307412080b6228d34510e4e9665c505c26",
+        "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/ruff.log"
+      },
+      {
+        "name": "complexity",
+        "command": [
+          "uv",
+          "run",
+          "--no-sync",
+          "python",
+          "scripts/complexity_ratchet.py"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-10T00:18:00.759827+00:00",
+        "finished_at": "2026-12-10T00:18:00.829627+00:00",
+        "path": "docs/research/2026-12-10-continuation/validation/complexity.log",
+        "bytes": 189,
+        "sha256": "f67416f0efc5ddf589486d1c2c6ee8bb19966777c412bc9ab3f4615322aebd43",
+        "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/complexity.log"
+      },
+      {
+        "name": "lock",
+        "command": [
+          "uv",
+          "lock",
+          "--check"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-10T00:18:00.830000+00:00",
+        "finished_at": "2026-12-10T00:18:00.846157+00:00",
+        "path": "docs/research/2026-12-10-continuation/validation/lock.log",
+        "bytes": 50,
+        "sha256": "b4819f1e8027cce4379bbb4c867ee9431929d203e1a122fd107f7fabadbbbf6e",
+        "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/lock.log"
+      },
+      {
+        "name": "default-tests",
+        "command": [
+          "uv",
+          "run",
+          "--locked",
+          "--group",
+          "research",
+          "--group",
+          "verification",
+          "--with",
+          "coverage==7.6.10",
+          "coverage",
+          "run",
+          "--source=src/gym",
+          "-m",
+          "pytest",
+          "-q"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-10T00:18:00.846318+00:00",
+        "finished_at": "2026-12-10T00:26:11.442668+00:00",
+        "path": "docs/research/2026-12-10-continuation/validation/default-tests.log",
+        "bytes": 6200,
+        "sha256": "49b80d33179b93d364201aa87cfaf6c8666770369897e0900e268cac7fcf189d",
+        "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/default-tests.log"
+      },
+      {
+        "name": "coverage-domain",
+        "command": [
+          "uv",
+          "run",
+          "--with",
+          "coverage==7.6.10",
+          "coverage",
+          "report",
+          "--include=src/gym/domain/*",
+          "--show-missing",
+          "--sort=cover",
+          "--precision=2",
+          "--fail-under=93"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-10T00:26:11.443243+00:00",
+        "finished_at": "2026-12-10T00:26:12.224010+00:00",
+        "path": "docs/research/2026-12-10-continuation/validation/coverage-domain.log",
+        "bytes": 14391,
+        "sha256": "e16ea8961079f846e9e47d6f6bf6637338fcf318f315c17ee8585b1ca762c6d1",
+        "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/coverage-domain.log"
+      },
+      {
+        "name": "coverage-core",
+        "command": [
+          "uv",
+          "run",
+          "--with",
+          "coverage==7.6.10",
+          "coverage",
+          "report",
+          "--format=total",
+          "--precision=4",
+          "--fail-under=86"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-10T00:26:12.224371+00:00",
+        "finished_at": "2026-12-10T00:26:14.544372+00:00",
+        "path": "docs/research/2026-12-10-continuation/validation/coverage-core.log",
+        "bytes": 8,
+        "sha256": "36e0ce5cb3d4c31cf69c1058d41d7aa353cee1e02f170e9717117ed4cdbe9d03",
+        "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/coverage-core.log"
+      },
+      {
+        "name": "coverage-forward",
+        "command": [
+          "uv",
+          "run",
+          "--with",
+          "coverage==7.6.10",
+          "coverage",
+          "report",
+          "--include=src/gym/services/forward/champion_forward_journal.py,src/gym/services/forward/champion_forward_scorer.py,src/gym/services/forward/champion_v2_journal.py,src/gym/services/forward/operational_health.py,src/gym/services/forward/gru_engine.py",
+          "--format=total",
+          "--precision=4",
+          "--fail-under=50"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-10T00:26:14.545110+00:00",
+        "finished_at": "2026-12-10T00:26:14.769627+00:00",
+        "path": "docs/research/2026-12-10-continuation/validation/coverage-forward.log",
+        "bytes": 8,
+        "sha256": "6bdeda3652a3450ae465e15a504b1143f69777713d9a0beb61d3acfdf62b646a",
+        "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/coverage-forward.log"
+      }
+    ],
+    "source_after": "21b64c7d9c103107937532878344675d3a3f78ce",
+    "source_tree_after": "b5c2a4f347192851bace5d5bdf3d1989e26abbcb",
+    "status_after": "",
+    "python": "Python 3.11.18",
+    "coverage_floors_unchanged": true,
+    "worktree_clean_before_and_after": true,
+    "exact_tree_unchanged": true,
+    "status": "PASS",
     "pytest": {
-      "exit_code": 0,
-      "passed": 4210,
+      "passed": 4332,
       "skipped": 29,
       "warnings": 3,
       "subtests_passed": 35,
-      "seconds": 311.51
+      "seconds": 474.3,
+      "failures": 0
     },
     "coverage": {
       "domain": {
-        "floor": 93,
-        "percent": 93.92,
-        "exit_code": 0
+        "percent": 93.89,
+        "floor": 93
       },
       "core": {
-        "floor": 86,
-        "percent": 88.92,
-        "exit_code": 0
+        "percent": 89.0493,
+        "floor": 86
       },
       "forward": {
-        "floor": 50,
-        "percent": 72.91,
-        "exit_code": 0
+        "percent": 72.9133,
+        "floor": 50
       },
       "floors_unchanged": true
     },
-    "additional_checks": {
-      "full_package_ruff": "PASS",
-      "complexity_ratchet": {
-        "above_20": 0,
-        "problems": 0
-      },
-      "uv_lock_check": "PASS"
-    },
-    "logs": [
-      {
-        "path": "/workspace/scratch/ccc213fb78bf/completion-final-default.log",
-        "sha256": "7622c3e476461b3f8ba81450c88c876afd269dd5a6e071552c49952d98d1b887",
-        "bytes": 5562
-      },
-      {
-        "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-domain.log",
-        "sha256": "ff43339c162ef8e60b7f9da9625c87e109463c1eeaa0b91fa50904fa5261f608",
-        "bytes": 13826
-      },
-      {
-        "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-core.log",
-        "sha256": "69a9cd8a9e12b122cdf59392131bf6c83e7360c2f745921e76f48a16f1cc541a",
-        "bytes": 3
-      },
-      {
-        "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-forward.log",
-        "sha256": "c6ebc76be5dc1f8b433f8d6fd9bd85cd9325086038442db8614bb799fec6fd85",
-        "bytes": 3
-      },
-      {
-        "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-core-precision.log",
-        "sha256": "f79ef2733d1cce7e9fc9e4b9db9df806535451da62c4d43ab903d0c76608ca2b",
-        "bytes": 6
-      },
-      {
-        "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-forward-precision.log",
-        "sha256": "e06a7ae26faf54b7c1404b173a6608eb3367101f7e580d5bb749d8ddd706fbc2",
-        "bytes": 6
-      }
-    ],
+    "public_equivalent_runtime_commit": "6d429fc49f7155f25af7b246a794bb0112eeb28a",
+    "publication_identity_note": "GitHub object has the identical runtime-validation tree; branch/final-head observations are recorded separately after publication.",
     "not_established": [
-      "RUST_KERNEL_FULL_PROFILE_BY_THIS_RECEIPT",
-      "HOSTED_EXACT_HEAD_CI_BY_THIS_RECEIPT",
+      "HOSTED_FINAL_HEAD_BY_THIS_LOCAL_RECEIPT",
+      "EXHAUSTIVE_ALL_FILES_SEMANTIC_REVIEW",
       "INSTALLED_HOST_OR_PROSPECTIVE_FINANCIAL_QUALIFICATION"
-    ],
-    "public_source_commit": "2208751c3979c1d74de5173944e11ccc0b938bdb",
-    "receipt": "workers/completion/validation/full-default-final.json"
+    ]
   },
   "traceability": {
     "recommendation_count": 133,
@@ -296,10 +428,11 @@
     "verification_run_id": 48362844539,
     "receipt": "workers/qualification-traceability/public-refresh-receipt.json",
     "original_acceptance_fully_satisfied": 0,
-    "current_amendment": "workers/completion/completion-final-overlay.md"
+    "current_amendment": "../2026-12-10-continuation/qualification.md",
+    "explicitly_unimplemented_scope": "Legacy empty list refers to earlier named bounded foundation rows; it does not mean all current software work is complete. See current_software_backlog."
   },
   "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/123/checks",
-  "status_scope": "Finite paper, local monitor, export verifier, pinned venue adaptation and autonomous portfolio/treasury research are implemented and independently reviewed. All broad original acceptance conditions remain individually tracked.",
+  "status_scope": "Finite persistent PAPER accounts, prepared research runner, opening portfolios/shared modeled capacity, allocation bridge and read-only treasury reassessment are implemented, independently reviewed and locally validated. Current public tree/CI is recorded on the PR. Original full acceptance and wider software work remain individually open.",
   "prepublication_head_observed": "69ac97942e79aa3ccfd17e6ddc7f4702ab03186c",
   "historical_ci_observations": [
     {
@@ -321,16 +454,10 @@
     }
   ],
   "current_remote_ci": {
-    "head": "2208751c3979c1d74de5173944e11ccc0b938bdb",
-    "run_id": 48377272438,
-    "status": "PASSED",
-    "source_scope": "Complete integrated current paper, watcher, export verifier, data adapter, autonomous portfolio/treasury and CLI source. Final evidence-only commit checks remain linked on the PR.",
-    "applicable_jobs_passed": 10,
-    "scheduled_only_jobs_skipped": 2,
-    "default_tests_passed": 4210,
-    "native_kernel_tests_passed": 4228,
-    "subtests_each": 35,
-    "receipt": "workers/completion/validation/published-autonomous-ci.json"
+    "observation_contract": "CHECK_EXACT_FINAL_HEAD_ON_PR",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/123/checks",
+    "publication_source": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/123",
+    "note": "This committed tracker precedes its own publication. The PR validation section and final delivery receipt record the subsequent exact-head observation; historical runs are not promoted to this source."
   },
   "verified_hosted_checkpoint": {
     "head": "38698d7e7e9573a06d9c620e3438286bfd99b284",
@@ -416,60 +543,62 @@
     }
   },
   "closure_checkpoint": {
-    "status": "SOURCE_ACCEPTED_FINAL_EXPORT_VERIFIED",
+    "status": "LOCAL_INTEGRATION_ACCEPTED_PUBLICATION_OBSERVATION_OWNED_BY_PR",
+    "audit_pr": 123,
+    "runtime_source": "21b64c7d9c103107937532878344675d3a3f78ce",
+    "runtime_tree": "b5c2a4f347192851bace5d5bdf3d1989e26abbcb",
     "closure_items": [
       {
-        "item": "Publish recovered arithmetic and lifecycle CLI source",
-        "status": "COMPLETE_EXACT_TREE"
+        "item": "Publish remaining reviewed commits",
+        "status": "APPROVED_EVIDENCE_AND_FIRST_CONTINUATION_PUBLISHED_FINAL_INCREMENT_RECEIPT_ON_PR"
       },
       {
-        "item": "Remote tree equality",
-        "status": "COMPLETE_RECOVERED_SOURCE_TREE"
+        "item": "Verify remote/local tree identity",
+        "status": "EACH_PUBLIC_INCREMENT_REQUIRES_EXACT_TREE_EQUALITY_AND_EXPECTED_HEAD_LEASE"
       },
       {
-        "item": "Regenerate 133+28 crosswalk",
-        "status": "COMPLETE_REPRODUCED_AND_COMMITTED"
+        "item": "Regenerate original 133+28 crosswalk",
+        "status": "COMPLETE_FRESH_BYTE_IDENTICAL_REPRODUCTION"
       },
       {
-        "item": "Independently verify original final continuation export",
-        "status": "BLOCKED_EXACT_BYTES_UNAVAILABLE"
+        "item": "Verify exact older continuation export",
+        "status": "BLOCKED_EXACT_BYTES_UNAVAILABLE_NEW_EXPORT_VERIFIED_SEPARATELY"
       },
       {
-        "item": "Execute final-head CI",
-        "status": "CURRENT_IMPLEMENTATION_SOURCE_PASSED_FINAL_EVIDENCE_HEAD_TO_BE_OBSERVED"
+        "item": "Final-head CI",
+        "status": "FINAL_PROVIDER_OBSERVATION_RECORDED_ON_PR_CHECKS"
       },
       {
-        "item": "Complete independent semantic review",
-        "status": "COMPLETE_SCOPED_TWO_REVIEWERS"
+        "item": "Independent semantic review",
+        "status": "COMPLETE_FOR_NAMED_CRITICAL_INTEGRATION_SLICES_NOT_EXHAUSTIVE_ALL_FILES"
       },
       {
-        "item": "Synchronize docs/PR/Page",
-        "status": "REPOSITORY_UPDATED_FINAL_REMOTE_STATUS_RECORDED_ON_PR_AND_PAGE"
+        "item": "Synchronize documentation",
+        "status": "CURRENT_GUIDES_TRACKER_OWNERSHIP_PREPARED_FINAL_PR_PAGE_READBACK_RECORDED_EXTERNALLY"
       },
       {
         "item": "Merge qualification",
-        "status": "IMPLEMENTATION_SOURCE_REVIEW_AND_CI_PASSED_NO_MERGE_AUTHORIZED_BY_THIS_PASS"
+        "status": "SOURCE_SCOPE_ROLLBACK_AND_RESIDUAL_GATES_DOCUMENTED_NO_MERGE_PERFORMED"
       }
     ],
-    "audit_pr": 123,
-    "previous_audit_green_head": "eef3960592531e75b2de2c601ff87b9817c91200",
-    "previous_audit_green_run": 48320828618,
-    "final_evidence_commit_checks": "See authoritative_live_checks; immutable receipts are pinned to implementation source2208751 and its exact tree."
+    "final_publication_receipt": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/123",
+    "qualification": "../2026-12-10-continuation/qualification.md"
   },
   "stacked_on_pr": 114,
   "selected_workflow": {
     "id": "AUTONOMOUS_MULTI_ASSET_PORTFOLIO_TREASURY",
     "selection_resolved": true,
     "evidence": "workers/completion/user-workflow-selection.json",
-    "implementation_status": "BOUNDED_HISTORICAL_PAPER_RESEARCH_IMPLEMENTED",
+    "implementation_status": "FINITE_PERSISTENT_PAPER_PORTFOLIO_AND_TREASURY_CONTINUATION_IMPLEMENTED",
     "local_data": "Historical D:/Github/Trade/data/live paths identified; raw source DBs not mounted in current checkout. Retained study CSVs/JSON are available.",
     "qualification_limits": [
-      "Actual source bytes not mounted",
-      "Cash-only opening portfolios",
-      "Native Decimal research accounting",
-      "Independent account capacity scenarios",
-      "No persistent working-account or installed recurring trading service",
-      "No prospective efficacy or financial authority"
+      "Actual source bytes and authentic account facts not mounted or established",
+      "Native booked-notional research and canonical financial-quanta settlement retain distinct contracts",
+      "Shared capacity is a deterministic best-level paper model; actual replenishment/impact not established",
+      "Canonical settlement is BTC/ETH-USDT spot at paper with bounded revisions",
+      "Bridge consumes policy allocations rather than copying strategy orders",
+      "Treasury reassessment is observational; no automatic reserve release/payment/admission change",
+      "No installed recurring controller, prospective efficacy or financial authority"
     ]
   },
   "historical_local_full_validation": {
@@ -490,5 +619,183 @@
     },
     "report": "workers/full-validation/report.md"
   },
-  "current_completion_dossier": "workers/completion/final-qualification.md"
+  "current_completion_dossier": "../2026-12-10-continuation/qualification.md",
+  "historical_combined_local_validations": [
+    {
+      "schema": "tradinggym-local-validation-receipt/1",
+      "source_before": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+      "source_after": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+      "source_tree": "df885b56de7d7a4d7cbb7648ad9da5f2f16750d2",
+      "worktree_clean_before_and_after": true,
+      "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp uv run --locked --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q",
+      "working_directory": "/workspace/scratch/ccc213fb78bf/Trade/gym-core",
+      "profile": "DEFAULT_PYTHON_WITH_RESEARCH_AND_VERIFICATION",
+      "pytest": {
+        "exit_code": 0,
+        "passed": 4210,
+        "skipped": 29,
+        "warnings": 3,
+        "subtests_passed": 35,
+        "seconds": 311.51
+      },
+      "coverage": {
+        "domain": {
+          "floor": 93,
+          "percent": 93.92,
+          "exit_code": 0
+        },
+        "core": {
+          "floor": 86,
+          "percent": 88.92,
+          "exit_code": 0
+        },
+        "forward": {
+          "floor": 50,
+          "percent": 72.91,
+          "exit_code": 0
+        },
+        "floors_unchanged": true
+      },
+      "additional_checks": {
+        "full_package_ruff": "PASS",
+        "complexity_ratchet": {
+          "above_20": 0,
+          "problems": 0
+        },
+        "uv_lock_check": "PASS"
+      },
+      "logs": [
+        {
+          "path": "/workspace/scratch/ccc213fb78bf/completion-final-default.log",
+          "sha256": "7622c3e476461b3f8ba81450c88c876afd269dd5a6e071552c49952d98d1b887",
+          "bytes": 5562
+        },
+        {
+          "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-domain.log",
+          "sha256": "ff43339c162ef8e60b7f9da9625c87e109463c1eeaa0b91fa50904fa5261f608",
+          "bytes": 13826
+        },
+        {
+          "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-core.log",
+          "sha256": "69a9cd8a9e12b122cdf59392131bf6c83e7360c2f745921e76f48a16f1cc541a",
+          "bytes": 3
+        },
+        {
+          "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-forward.log",
+          "sha256": "c6ebc76be5dc1f8b433f8d6fd9bd85cd9325086038442db8614bb799fec6fd85",
+          "bytes": 3
+        },
+        {
+          "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-core-precision.log",
+          "sha256": "f79ef2733d1cce7e9fc9e4b9db9df806535451da62c4d43ab903d0c76608ca2b",
+          "bytes": 6
+        },
+        {
+          "path": "/workspace/scratch/ccc213fb78bf/completion-final-coverage-forward-precision.log",
+          "sha256": "e06a7ae26faf54b7c1404b173a6608eb3367101f7e580d5bb749d8ddd706fbc2",
+          "bytes": 6
+        }
+      ],
+      "not_established": [
+        "RUST_KERNEL_FULL_PROFILE_BY_THIS_RECEIPT",
+        "HOSTED_EXACT_HEAD_CI_BY_THIS_RECEIPT",
+        "INSTALLED_HOST_OR_PROSPECTIVE_FINANCIAL_QUALIFICATION"
+      ],
+      "public_source_commit": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+      "receipt": "workers/completion/validation/full-default-final.json"
+    }
+  ],
+  "historical_closure_checkpoints": [
+    {
+      "status": "SOURCE_ACCEPTED_FINAL_EXPORT_VERIFIED",
+      "closure_items": [
+        {
+          "item": "Publish recovered arithmetic and lifecycle CLI source",
+          "status": "COMPLETE_EXACT_TREE"
+        },
+        {
+          "item": "Remote tree equality",
+          "status": "COMPLETE_RECOVERED_SOURCE_TREE"
+        },
+        {
+          "item": "Regenerate 133+28 crosswalk",
+          "status": "COMPLETE_REPRODUCED_AND_COMMITTED"
+        },
+        {
+          "item": "Independently verify original final continuation export",
+          "status": "BLOCKED_EXACT_BYTES_UNAVAILABLE"
+        },
+        {
+          "item": "Execute final-head CI",
+          "status": "CURRENT_IMPLEMENTATION_SOURCE_PASSED_FINAL_EVIDENCE_HEAD_TO_BE_OBSERVED"
+        },
+        {
+          "item": "Complete independent semantic review",
+          "status": "COMPLETE_SCOPED_TWO_REVIEWERS"
+        },
+        {
+          "item": "Synchronize docs/PR/Page",
+          "status": "REPOSITORY_UPDATED_FINAL_REMOTE_STATUS_RECORDED_ON_PR_AND_PAGE"
+        },
+        {
+          "item": "Merge qualification",
+          "status": "IMPLEMENTATION_SOURCE_REVIEW_AND_CI_PASSED_NO_MERGE_AUTHORIZED_BY_THIS_PASS"
+        }
+      ],
+      "audit_pr": 123,
+      "previous_audit_green_head": "eef3960592531e75b2de2c601ff87b9817c91200",
+      "previous_audit_green_run": 48320828618,
+      "final_evidence_commit_checks": "See authoritative_live_checks; immutable receipts are pinned to implementation source2208751 and its exact tree."
+    }
+  ],
+  "historical_remote_ci_observations": [
+    {
+      "head": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+      "run_id": 48377272438,
+      "status": "PASSED",
+      "source_scope": "Complete integrated current paper, watcher, export verifier, data adapter, autonomous portfolio/treasury and CLI source. Final evidence-only commit checks remain linked on the PR.",
+      "applicable_jobs_passed": 10,
+      "scheduled_only_jobs_skipped": 2,
+      "default_tests_passed": 4210,
+      "native_kernel_tests_passed": 4228,
+      "subtests_each": 35,
+      "receipt": "workers/completion/validation/published-autonomous-ci.json"
+    }
+  ],
+  "implementation_head_kind": "EXACT_LOCAL_RUNTIME_VALIDATION_SOURCE",
+  "public_evidence_disclosure": {
+    "status": "EXPLICITLY_APPROVED_AND_PUBLISHED",
+    "head": "e561097c81826bcf780c8f7f6849464e76d5350e",
+    "tree": "78569d47e46b801f5819bb0423de5c1c55c727a7",
+    "applicable_jobs_passed": 10,
+    "scheduled_only_jobs_skipped": 2,
+    "run_id": 48434211621,
+    "receipt": "../2026-12-10-continuation/evidence-publication-ci.json"
+  },
+  "current_software_backlog": [
+    {
+      "area": "Recurring controller",
+      "remaining": "Acquire fresh permitted sources, route an explicit decision contract and continue the same canonical account with exact operation recovery and rolling aggregate limits."
+    },
+    {
+      "area": "Order continuity",
+      "remaining": "Strategy-gated order/exit semantics, external unresolved-order saga and independently qualified venue behavior."
+    },
+    {
+      "area": "Treasury actions",
+      "remaining": "Explicit reserve resize/release/payment, settlement acknowledgements and separately modeled transfer/FX legs; reassessment remains read-only."
+    },
+    {
+      "area": "Financial products",
+      "remaining": "Additional currencies/instruments, derivatives, accrued rights/corporate actions, maturity/default/redemption, custody and tax-lot lifecycles."
+    },
+    {
+      "area": "Intelligence and routing",
+      "remaining": "Materiality against holdings, event/macro/footnote analysis, broader horizons and validated multi-stream arbitration under original prerequisites."
+    },
+    {
+      "area": "Workspace and architecture",
+      "remaining": "Integrated product workspace, complete public/external consumer inventories, targeted typed-evidence migration and justified compatibility retirement."
+    }
+  ]
 }

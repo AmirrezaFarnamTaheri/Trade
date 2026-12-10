@@ -29,8 +29,14 @@ A multi-venue quantitative research and paper-trading observatory for **Wallex**
   document authority, source owners and unresolved acceptance boundaries. The [data and dependency register](docs/data-dependency-rights-2026-12-08.md)
   separates software licenses from dataset permissions and records missing acquisition evidence explicitly.
 
-The product goal is an autonomous trading agent. That is a goal, not a capability; [PRODUCT.md](PRODUCT.md)
-states the constraints.
+The product goal is an autonomous trading agent. The finite paper capabilities delivered so far are described below;
+[PRODUCT.md](PRODUCT.md) retains the operating and custody constraints.
+
+## Persistent portfolio and treasury workflow — 10 December 2026
+
+The [current continuation](docs/research/2026-12-10-continuation/README.md) adds persistent canonical PAPER accounts, declared opening holdings, shared modeled market capacity, a recoverable bounded research runner, protected treasury reserves, a verified allocation bridge and read-only treasury reassessment. The [workbench guide](docs/research/2026-12-09-roadmap-implementation/workbench.md) lists exact public commands and field contracts. Native historical replay and canonical financial accounting keep their separate semantics.
+
+The implementation and reviewed evidence are published incrementally on [PR #123](https://github.com/AmirrezaFarnamTaheri/Trade/pull/123), stacked on [PR #114](https://github.com/AmirrezaFarnamTaheri/Trade/pull/114). Its validation section identifies the final public source and hosted checks. Broader recurring control, financial-product lifecycles and prospective/installed-host qualification remain explicit. The dated December 8 observations above remain historical; these additions do not assert current host uptime or grant funded authority.
 
 ## Layout
 

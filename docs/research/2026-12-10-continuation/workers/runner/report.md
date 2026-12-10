@@ -42,7 +42,7 @@ Runner pin `479e3c0` passed 21 preparation, plan, real-worker and runner cases. 
 
 Covered cases include exact retry, removal of the original source after freezing, store/key conflicts, job-budget continuation, real isolated subprocess execution, lost commit acknowledgement, report-write failure, damaged existing report refusal, source-pin mismatch before any work, duplicate process ownership, child cancellation, runtime mismatch and finite waiting. The native journal retains one result per registration.
 
-The continuation's final independent review and complete integrated validation are recorded separately after all source increments settle. These focused results do not qualify a later untested source tree.
+Independent review subsequently passed 22 repository cases and three separately written fault witnesses at `479e3c0`. The prepared-execution clock correction at `875608e` passed nine focused preparation/review cases, including historical completed-result retrieval under clock rollback. See [the runner review](../remaining-review/runner-final-review.json) and [clock review](../remaining-review/prepared-clock-review.json). Both request schemas were exercised through preparation and the actual isolated-worker CLI. The full combined runtime is pinned separately in [local integrated validation](../../validation/local-default.json); focused counts overlap and do not qualify a later untested tree.
 
 ## Scope limits
 

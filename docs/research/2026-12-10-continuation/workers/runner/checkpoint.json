@@ -1,12 +1,49 @@
 {
   "schema": "tradinggym-continuation-checkpoint/1",
   "date": "2026-12-10",
-  "source_commit": "479e3c0",
-  "status": "IMPLEMENTED_FOCUSED_TESTED_INDEPENDENT_REVIEW_PENDING",
-  "implemented": ["prepared immutable registrations", "bounded ordered runner plan", "isolated native worker resumption", "exact result reconciliation", "immutable local delivery", "CLI integration"],
-  "focused_tests": {"runner_preparation_plan_worker": 21, "public_cli_process_queue": 23, "explicit_windows_skip": 1, "counts_overlap": true},
-  "next": ["independent runner semantic review", "integrated source validation", "incremental remote publication", "exact final-head CI and Page readback"],
+  "source_commit": "21b64c7d9c103107937532878344675d3a3f78ce",
+  "status": "IMPLEMENTED_INDEPENDENTLY_REVIEWED_AND_FULL_LOCAL_VALIDATION_PASSED",
+  "implemented": [
+    "prepared immutable registrations",
+    "bounded ordered runner plan",
+    "isolated native worker resumption",
+    "exact result reconciliation",
+    "immutable local delivery",
+    "CLI integration"
+  ],
+  "focused_tests": {
+    "runner_preparation_plan_worker": 21,
+    "public_cli_process_queue": 23,
+    "explicit_windows_skip": 1,
+    "counts_overlap": true
+  },
+  "next": [
+    "Read final public tree and hosted CI from PR123",
+    "Retain installed-service and prospective-usefulness gates"
+  ],
   "installed_service": false,
   "funded_authority": false,
-  "original_roadmap_acceptance_rewritten": false
+  "original_roadmap_acceptance_rewritten": false,
+  "historical_checkpoint": {
+    "source_commit": "479e3c0",
+    "status": "IMPLEMENTED_FOCUSED_TESTED_INDEPENDENT_REVIEW_PENDING",
+    "focused_tests": {
+      "runner_preparation_plan_worker": 21,
+      "public_cli_process_queue": 23,
+      "explicit_windows_skip": 1,
+      "counts_overlap": true
+    },
+    "next": [
+      "independent runner semantic review",
+      "integrated source validation",
+      "incremental remote publication",
+      "exact final-head CI and Page readback"
+    ]
+  },
+  "independent_review": {
+    "runner_report": "../remaining-review/runner-final-review.json",
+    "clock_report": "../remaining-review/prepared-clock-review.json",
+    "counts_overlap": true
+  },
+  "integrated_validation": "../../validation/local-default.json"
 }

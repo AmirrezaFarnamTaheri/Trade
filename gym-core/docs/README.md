@@ -55,3 +55,7 @@ A later implementation document does not, by date alone, resolve a conflict in o
 - [Read-only venue validation](readonly-venue-validation.md)
 - [Offline recovery](offline-recovery-runbook.md)
 - [Protected executor](../../executor/README.md)
+
+## Persistent portfolio and treasury continuation
+
+The [10 December continuation guide](../../docs/research/2026-12-10-continuation/README.md) and [workbench commands](../../docs/research/2026-12-09-roadmap-implementation/workbench.md) cover prepared autonomous runs, opening portfolios/shared liquidity, canonical account continuation, treasury reserves, the allocation bridge and immutable treasury reassessment. Current source ownership is listed in the [ownership map](../../docs/current-ownership.md). Historical research and operational records retain their original scope.

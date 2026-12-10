@@ -1,0 +1,138 @@
+Name                                                  Stmts   Miss   Cover   Missing
+------------------------------------------------------------------------------------
+src/gym/domain/research_arithmetic.py                     5      1  80.00%   19
+src/gym/domain/account_observations.py                   96     16  83.33%   18, 26, 42, 45-46, 48, 63, 69, 83, 89, 93, 107, 110, 125, 131, 153
+src/gym/domain/venue_contracts.py                       132     21  84.09%   33, 35, 49, 76-77, 80-81, 106, 112, 154, 169, 190-206
+src/gym/domain/autonomous_paper.py                      122     18  85.25%   26, 34, 42, 44, 47, 56, 59, 69, 78, 85, 89, 91, 94, 98, 116, 123, 128, 138
+src/gym/domain/paper_ledger.py                          123     18  85.37%   35, 53, 61, 81, 93, 129, 139, 149-159
+src/gym/domain/instruments/public_spot.py                63      9  85.71%   14, 18, 21, 30, 38, 41, 48, 58, 82
+src/gym/domain/execution_qualification.py               255     36  85.88%   31, 55, 57, 67, 71, 77, 79, 81, 103, 105, 107, 124, 133, 162, 193, 211, 265, 267, 269, 271, 296, 303, 310-321, 411, 413, 415, 432, 442, 468, 473, 502, 504, 506, 508
+src/gym/domain/accounting/templates.py                  151     21  86.09%   58, 65, 67, 69, 98, 120, 140, 157, 215, 221, 282, 309, 311, 321-322, 346, 351, 353, 357, 370-371
+src/gym/domain/accounting/order_attempt.py              259     36  86.10%   66, 89, 91, 94, 96, 101, 125, 127, 131, 137, 143, 145, 148, 163, 165, 167, 171, 173, 176, 194, 196, 200, 202, 204, 210, 215, 220, 225, 227, 237, 240, 245, 275, 278, 303, 323
+src/gym/domain/meta_gateway.py                          196     27  86.22%   30-37, 70-73, 78, 85-87, 93-94, 98-101, 119, 190, 194-195, 224, 243
+src/gym/domain/accounting/reconciliation.py             103     14  86.41%   34, 36, 39, 61, 74, 80, 99, 101, 103, 123, 126, 133-134, 136
+src/gym/domain/execution_costs.py                       153     20  86.93%   19, 22-23, 25, 57, 66, 73, 85, 117, 123, 130, 146, 152, 156, 158, 160, 163, 166, 182, 198
+src/gym/domain/accounting/capital.py                    147     19  87.07%   17, 38, 40, 50, 55, 80, 97, 99, 102, 106, 109, 111, 131, 134, 156, 166, 183, 191, 197
+src/gym/domain/accounting/lot_projection.py             101     13  87.13%   42, 47, 69, 73, 76, 80, 95, 109, 117, 125, 128, 132, 134
+src/gym/domain/regime.py                                 55      7  87.27%   48, 53, 55-57, 63-64
+src/gym/domain/paper_treasury_reassessment.py            40      5  87.50%   24, 31, 37, 44, 49
+src/gym/domain/execution/queue_replay.py                209     26  87.56%   39-41, 71, 92, 98, 109, 111, 113, 115, 121, 123-128, 152, 207, 240-247
+src/gym/domain/microstructure.py                        186     23  87.63%   71, 86, 91, 105, 109, 112, 116, 140, 186-196, 206-209, 213, 265
+src/gym/domain/forecasts/decision_frame.py               76      9  88.16%   12, 22, 34, 46, 52, 75, 77, 83, 94
+src/gym/domain/signals.py                               136     16  88.24%   61, 115, 117, 119, 130-133, 145, 162-163, 165-167, 169-170
+src/gym/domain/model_provenance.py                      184     21  88.59%   16, 21, 28, 46, 48, 51, 55, 57, 59, 61, 66, 79, 82, 95, 97, 105, 112, 122, 129, 155, 180
+src/gym/domain/meta_combiner.py                          79      9  88.61%   26, 28, 30, 60, 62, 64, 66, 81, 96
+src/gym/domain/conversion.py                            123     14  88.62%   34-35, 54, 59, 74, 90, 92, 107, 127, 133, 140, 153, 160, 163
+src/gym/domain/execution/workflows.py                    81      9  88.89%   17, 31, 33, 54, 57, 77, 79, 82, 103
+src/gym/domain/token_and_margin_audit.py                 36      4  88.89%   49, 56, 68, 73
+src/gym/domain/cross_market_models.py                    46      5  89.13%   16, 18, 26, 56, 66
+src/gym/domain/convex_optimizer.py                      242     26  89.26%   79, 98-102, 114, 118, 125, 145, 148-150, 173, 185, 198-200, 205, 246, 313-314, 323-324, 332-333
+src/gym/domain/accounting/sale_proceeds.py               38      4  89.47%   40, 44, 52, 57
+src/gym/domain/autonomous_paper_bridge.py                48      5  89.58%   28, 36, 49, 53, 58
+src/gym/domain/quoting_policy.py                         98     10  89.80%   56, 140, 142, 146, 148-151, 153, 157
+src/gym/domain/opening_price_gap.py                      20      2  90.00%   17, 19
+src/gym/domain/assisted_ticket.py                       126     12  90.48%   42, 45-46, 74, 76, 97, 100, 115, 127, 202, 208, 217
+src/gym/domain/portfolio/multiperiod_challenger.py       75      7  90.67%   58, 63, 65, 71, 98, 109, 117
+src/gym/domain/kalman_models.py                         118     11  90.68%   24, 28, 35, 77, 79, 81, 87, 94, 178, 192-193
+src/gym/domain/execution/arbitrage_route_planner.py     264     24  90.91%   91, 115, 126, 136, 138, 173, 233, 238, 264, 272, 283, 285, 303, 334-335, 353, 355, 361, 368, 375, 380, 387, 424, 439
+src/gym/domain/shared_execution_capacity.py              68      6  91.18%   42, 52, 54, 58, 61, 72
+src/gym/domain/execution/maker_quote_planner.py         227     19  91.63%   46, 50, 55, 69, 73, 93, 99, 105, 110, 112, 137, 149, 154, 160, 167, 172, 216, 347, 485
+src/gym/domain/accounting/valuation.py                  158     13  91.77%   33, 36, 38, 63, 104, 119, 141, 154, 167, 184, 186, 199, 205
+src/gym/domain/statistical_inference.py                 184     15  91.85%   29, 61, 84, 88, 110, 114, 129, 175, 204, 207, 213, 227, 248, 268-269
+src/gym/domain/credit.py                                 86      7  91.86%   22, 49, 72, 77-78, 83-84
+src/gym/domain/otc.py                                   101      8  92.08%   16, 25, 49, 76, 96, 103, 115, 118
+src/gym/domain/decision_workflow.py                     127     10  92.13%   29, 59, 65, 69, 84, 100, 107, 124, 129, 137
+src/gym/domain/opening_inventory.py                      26      2  92.31%   17, 22
+src/gym/domain/forecasts/safe_model_weights.py          197     15  92.39%   40, 50, 56, 73, 83, 104, 110, 118, 126, 144, 160, 164, 167, 172, 189
+src/gym/domain/research_prototypes.py                   145     11  92.41%   32, 48-49, 93, 137, 146, 193, 195, 199, 201, 211
+src/gym/domain/portfolio/paper_sizing.py                120      9  92.50%   33, 40, 43, 46, 80, 102, 133, 151, 168
+src/gym/domain/multiple_testing.py                       27      2  92.59%   23-24
+src/gym/domain/hrp.py                                    57      4  92.98%   20, 22, 25, 58
+src/gym/domain/cross_market_strategies.py               117      8  93.16%   48, 50, 56, 115, 135-136, 138-139
+src/gym/domain/exit_policy.py                            74      5  93.24%   28, 54, 58, 62-63
+src/gym/domain/portfolio_diagnostics.py                 178     12  93.26%   89, 100-101, 113, 120, 164, 167, 183, 194, 208, 231, 236
+src/gym/domain/spot_risk.py                             104      7  93.27%   52, 77, 86, 95, 146, 150, 166
+src/gym/domain/mix.py                                    15      1  93.33%   14
+src/gym/domain/streaming_features.py                     30      2  93.33%   13, 28
+src/gym/domain/execution_schedule.py                    200     13  93.50%   85, 105, 144, 148, 152, 175, 199, 206-209, 214-217, 230, 334
+src/gym/domain/signal_gatekeeper.py                     139      9  93.53%   55, 57, 59, 61, 63, 69, 80, 143, 161
+src/gym/domain/forecast_evaluation.py                    47      3  93.62%   10, 16, 29
+src/gym/domain/triggers.py                               47      3  93.62%   57, 74, 77
+src/gym/domain/cost_gate.py                              16      1  93.75%   18
+src/gym/domain/risk_envelope.py                         100      6  94.00%   19, 32, 51, 85, 120, 141
+src/gym/domain/task_value.py                             67      4  94.03%   18, 24, 34, 60
+src/gym/domain/tmn_carry.py                             169     10  94.08%   39, 46, 96, 103, 108, 113-114, 136, 138, 207
+src/gym/domain/execution/feasibility.py                 254     15  94.09%   37, 39, 125, 164, 172, 174, 178, 187, 193, 197, 199, 246, 283, 287, 290
+src/gym/domain/async_covariance.py                      170     10  94.12%   72, 77, 114, 117, 143, 192, 195-196, 225, 242
+src/gym/domain/passive_execution.py                     206     12  94.17%   72-78, 96, 98, 103, 124, 139, 298
+src/gym/domain/target_linear_program.py                 139      8  94.24%   68, 75-83, 110
+src/gym/domain/rules.py                                 209     12  94.26%   57, 59, 62, 64, 81, 84, 86, 88, 106, 111-112, 254
+src/gym/domain/registry.py                               71      4  94.37%   120, 124, 127, 133
+src/gym/domain/target_portfolio.py                      318     17  94.65%   24, 65, 70, 144, 146, 150, 160, 163, 301, 304, 324, 334, 337, 351, 372, 374, 398
+src/gym/domain/opening_trade_ledger.py                   60      3  95.00%   33, 59, 63
+src/gym/domain/tca_markout.py                           144      7  95.14%   152, 169, 178, 193, 195, 199, 204
+src/gym/domain/allocation.py                             21      1  95.24%   24
+src/gym/domain/target_protocol.py                        64      3  95.31%   37, 75, 80
+src/gym/domain/volatility_models.py                      43      2  95.35%   39, 60
+src/gym/domain/channel_strategies.py                     44      2  95.45%   26, 47
+src/gym/domain/rl_inventory.py                          132      6  95.45%   44, 46, 86, 169, 181-182
+src/gym/domain/dual_numeraire.py                         46      2  95.65%   16, 39
+src/gym/domain/persistent_paper.py                       70      3  95.71%   30, 52, 76
+src/gym/domain/forecasts/proposals.py                   164      7  95.73%   16, 51, 182-183, 198-200
+src/gym/domain/bars.py                                  248     10  95.97%   30, 53, 103, 105, 212, 226, 266, 268, 276, 307
+src/gym/domain/volatility.py                             25      1  96.00%   16
+src/gym/domain/strategies/defensive_macro.py             79      3  96.20%   44, 59, 144
+src/gym/domain/execution/venue_rules_codec.py            27      1  96.30%   21
+src/gym/domain/compound_strategies.py                   163      6  96.32%   29, 33, 78, 98, 175-176
+src/gym/domain/execution/capacity_curve.py               82      3  96.34%   38, 41, 44
+src/gym/domain/quote_hazard.py                          112      4  96.43%   48, 71, 106, 151
+src/gym/domain/blend_strategies.py                      115      4  96.52%   38, 42, 87, 144
+src/gym/domain/accounting/arbitrage_exposure.py          58      2  96.55%   62, 64
+src/gym/domain/accounting/double_entry_ledger.py        161      5  96.89%   160, 163, 187-188, 190
+src/gym/domain/technical_strategies.py                   66      2  96.97%   20, 23
+src/gym/domain/market_models.py                         269      8  97.03%   38-39, 84, 93, 146, 151, 222, 321
+src/gym/domain/portfolio/meta_allocator.py              115      3  97.39%   48, 73, 178
+src/gym/domain/covariance_models.py                     156      4  97.44%   34, 199, 237-238
+src/gym/domain/strategies/relative_value_arb.py          80      2  97.50%   49, 146
+src/gym/domain/intraday.py                              127      3  97.64%   47, 49, 128
+src/gym/domain/strategy_sleeves.py                      134      3  97.76%   63, 148, 165
+src/gym/domain/forecast_graph.py                         90      2  97.78%   27, 59
+src/gym/domain/strategies/maker_quoting.py              136      3  97.79%   125, 173, 238
+src/gym/domain/target_portfolio_planner.py              146      3  97.95%   118, 162, 189
+src/gym/domain/indicators.py                             51      1  98.04%   54
+src/gym/domain/trend_replay.py                           54      1  98.15%   24
+src/gym/domain/strategy.py                              189      3  98.41%   25, 71, 138
+src/gym/domain/technical_features.py                    128      2  98.44%   16, 44
+src/gym/domain/rebalance_planner.py                     273      4  98.53%   114, 250, 252, 369
+src/gym/domain/strategies/forward_signals.py            138      2  98.55%   191, 207
+src/gym/domain/strategies/majors_swing.py               141      2  98.58%   132, 164
+src/gym/domain/instruments/quanta.py                     73      1  98.63%   58
+src/gym/domain/model.py                                 184      2  98.91%   191, 236
+src/gym/domain/quant_v3_gates.py                         94      1  98.94%   180
+src/gym/domain/performance.py                           428      4  99.07%   181, 395, 433-434
+src/gym/domain/sim.py                                   393      3  99.24%   70, 80, 384
+src/gym/domain/margin.py                                298      2  99.33%   92, 195
+src/gym/domain/portfolio_policy.py                      303      2  99.34%   202, 440
+src/gym/domain/decision_contracts.py                    184      1  99.46%   204
+src/gym/domain/__init__.py                                0      0 100.00%
+src/gym/domain/accounting/__init__.py                     0      0 100.00%
+src/gym/domain/accounting/settlement_buy.py              46      0 100.00%
+src/gym/domain/artifact_evaluation.py                    18      0 100.00%
+src/gym/domain/breadth.py                                16      0 100.00%
+src/gym/domain/execution/__init__.py                      0      0 100.00%
+src/gym/domain/execution/depth_replay.py                121      0 100.00%
+src/gym/domain/financial_statement_review.py            130      0 100.00%
+src/gym/domain/financial_statements.py                   87      0 100.00%
+src/gym/domain/forecasts/__init__.py                      0      0 100.00%
+src/gym/domain/instruments/__init__.py                    0      0 100.00%
+src/gym/domain/instruments/lot_math.py                    8      0 100.00%
+src/gym/domain/instruments/reality.py                    48      0 100.00%
+src/gym/domain/periods.py                                60      0 100.00%
+src/gym/domain/portfolio/__init__.py                      4      0 100.00%
+src/gym/domain/promoted_strategies.py                   113      0 100.00%
+src/gym/domain/strategies/__init__.py                     6      0 100.00%
+src/gym/domain/strategies/rare_conviction_alts.py        89      0 100.00%
+src/gym/domain/timeframe_panel.py                        97      0 100.00%
+src/gym/domain/units.py                                  45      0 100.00%
+------------------------------------------------------------------------------------
+TOTAL                                                 15375    940  93.89%
