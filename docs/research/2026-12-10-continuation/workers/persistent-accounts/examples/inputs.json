@@ -1,0 +1,83 @@
+{
+  "decision": {
+    "as_of": "2026-12-09T23:57:57.687496Z",
+    "environment": "paper",
+    "expected_account_revision": 1,
+    "expires_at": "2026-12-10T00:02:57.687496Z",
+    "mandate": {
+      "account_id": "paper-example",
+      "allowed_purposes": [
+        "STRATEGIC",
+        "TACTICAL"
+      ],
+      "mandate_id": "synthetic-research",
+      "max_evidence_age_seconds": 3600,
+      "max_gross_weight": "0.5",
+      "max_horizon_seconds": 86400,
+      "max_order_quote": "500",
+      "max_quote_age_seconds": 60,
+      "max_total_notional": "700",
+      "min_horizon_seconds": 60,
+      "owner_id": "synthetic-owner",
+      "quote_asset": "USDT",
+      "venue_id": "paper"
+    },
+    "markets": [
+      {
+        "ask": "100",
+        "ask_size": "100",
+        "available_at": "2026-12-09T23:57:57.687496Z",
+        "bid": "99",
+        "bid_size": "100",
+        "fee_rate": "0.001",
+        "observed_at": "2026-12-09T23:57:57.687496Z",
+        "symbol": "BTCUSDT"
+      }
+    ],
+    "proposals": [
+      {
+        "account_id": "paper-example",
+        "available_at": "2026-12-09T23:57:57.687496Z",
+        "evidence": [
+          {
+            "kind": "FUNDAMENTAL",
+            "series": "paper-example-e03223ac93d065bf",
+            "source_id": "paper-workflow-example",
+            "subject": "paper:BTCUSDT",
+            "unit": "dimensionless"
+          }
+        ],
+        "horizon_seconds": 3600,
+        "instrument_id": "paper:BTCUSDT",
+        "mandate_id": "synthetic-research",
+        "owner_id": "synthetic-owner",
+        "priority": 1,
+        "proposal_id": "example-target",
+        "purpose": "STRATEGIC",
+        "target_weight": "0.4",
+        "venue_id": "paper"
+      }
+    ],
+    "request_id": "example-65833774c5b75cb7",
+    "schema": "tradinggym-persistent-paper-decision/1",
+    "simulation": "FULL_FILL_AT_SUPPLIED_BOOK"
+  },
+  "initialization": {
+    "account_id": "paper-example",
+    "initialization_id": "example-65833774c5b75cb7-opening",
+    "mandate_id": "synthetic-research",
+    "opened_at": "2026-12-09T23:57:57.687496Z",
+    "opening_cash": "1000",
+    "opening_positions": [
+      {
+        "cost_basis_quote": "40",
+        "quantity": "0.5",
+        "symbol": "BTCUSDT"
+      }
+    ],
+    "owner_id": "synthetic-owner",
+    "quote_asset": "USDT",
+    "schema": "tradinggym-persistent-paper-account/1",
+    "venue_id": "paper"
+  }
+}

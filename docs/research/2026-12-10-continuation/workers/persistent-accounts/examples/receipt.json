@@ -1,0 +1,21 @@
+{
+  "closing_financial_head": {
+    "seq": 9,
+    "tx_sha256": "afb1fdd69c37fca85c28966b7042e741c4162d525b5517d89f9a305f8ada4c75"
+  },
+  "closing_revision": 2,
+  "decision_sha256": "cc8adc1caaec26e9ecb97ab2aa9d0c1a8bb8ba70438f4825cb911d842c2c3e95",
+  "exact_retry": true,
+  "funded_authority": false,
+  "initialization_sha256": "cab9a1d2627e9d5c1e212ed60cb8a3f09ba7bb9921caf6d67b54d0bc9b276dad",
+  "opening_financial_head": {
+    "seq": 1,
+    "tx_sha256": "b2c952cb6dc0081bbf01c187e23507193d9b13e36a00c32f6deb011babced499"
+  },
+  "opening_revision": 1,
+  "report_sha256": "8b50689f4f67f2e15bea850c768daeb1c51c10c7f38522a3bbaf2d6e33b87b17",
+  "same_readback": true,
+  "source_commit": "8e4d279",
+  "status": "EXECUTED_WITH_NATIVE_RECEIPT_CLOCKS",
+  "synthetic": true
+}
