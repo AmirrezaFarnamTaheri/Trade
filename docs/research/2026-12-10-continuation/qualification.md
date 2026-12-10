@@ -13,6 +13,8 @@
 
 The public PR head, exact final tree, expected-head branch readback and hosted jobs must be observed after publication. Their authoritative current receipt is the [PR validation section](https://github.com/AmirrezaFarnamTaheri/Trade/pull/123) and [PR checks](https://github.com/AmirrezaFarnamTaheri/Trade/pull/123/checks), also recorded in the final delivery receipt and living R&D Page. A committed report cannot predict the CI result of its own yet-to-be-published commit. Earlier source and evidence-head passes retain their own identities.
 
+The additional [actual-clock CLI receipt](workers/cli-integration/receipt.json) exercises a new initialization and bridge decision, exact retry/readback, initialization retry after continuation and fresh treasury reassessment through the installed command entry point. All ten subprocesses exited zero. Canonical financial events and the original frozen research source stayed unchanged by the assessment/retrieval operations. Its source differs from the validated runtime only by the separately corrected demonstration helper; [the report](workers/cli-integration/report.md) and complete retained runtime manifests identify that distinction.
+
 ## Original closure checklist
 
 | Original request | Result and precise boundary |

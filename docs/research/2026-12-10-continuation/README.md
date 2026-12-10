@@ -54,6 +54,8 @@ Treasury reports separate **cash backing** from **spendable liquidity**. An acco
 
 The independent bridge oracle also retains a one-fill fee of 2.209305 USDT versus 2.209306 USDT over two fills for the same gross sale. The extra fee quantum is preserved, alongside exact principal rounding, remaining inventory and FIFO basis. Settled sale proceeds are available only to a later decision.
 
+The final [actual-clock public CLI integration](workers/cli-integration/report.md) executed ten subprocesses successfully: a fresh synthetic generator and nine real command invocations. It initialized a separate canonical account, executed a new bridge decision, recovered exact retries/readback without resetting capital, and recorded a fresh changed-facts treasury assessment. The original source bytes remained unchanged. [The receipt](workers/cli-integration/receipt.json) records exact runtime manifests, command hashes, canonical event preservation and integer-quanta arithmetic; it does not claim authentic market/account facts or installed operation.
+
 ## Validation and publication identity
 
 Combined runtime source: `21b64c7d9c103107937532878344675d3a3f78ce`. [Local integrated validation](validation/local-default.json) records the exact clean tree, interpreter, commands, results, log hashes and unchanged coverage floors. Independent worker receipts identify their own earlier source pins; their test totals must not be added together or promoted to an untested later tree.

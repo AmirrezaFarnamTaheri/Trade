@@ -797,5 +797,14 @@
       "area": "Workspace and architecture",
       "remaining": "Integrated product workspace, complete public/external consumer inventories, targeted typed-evidence migration and justified compatibility retirement."
     }
-  ]
+  ],
+  "current_cli_integration": {
+    "receipt": "../2026-12-10-continuation/workers/cli-integration/receipt.json",
+    "runtime_source": "21b64c7d9c103107937532878344675d3a3f78ce",
+    "subprocesses": 10,
+    "all_exit_codes_zero": true,
+    "canonical_financial_events_unchanged_by_assessment": true,
+    "native_source_unchanged_bytes_and_records": true,
+    "synthetic_inputs": true
+  }
 }
