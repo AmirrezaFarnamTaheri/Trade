@@ -1,5 +1,7 @@
 # Remaining implementation and acceptance review
 
+**Current follow-through:** [Continuation acceptance overlay](continuation-acceptance-overlay.md) records the later independently reviewed implementation pins and precise remaining software/external gates. The body below is the original source-pinned planning review.
+
 Reviewed source: `559e7028f59c6a532f9088ca4ccf4a2e898b22a3`. Review date: 10 December 2026 (Asia/Tehran).
 
 The selected workflow is autonomous trading with multi-asset portfolio and treasury management. The current implementation already executes bounded source-bound paper decisions and autonomous historical replay. The most useful next work is persistence across decisions and more accurate portfolio/capacity semantics. This is a continuation of the selected workflow, not a reason to build every speculative research direction in the historical catalog.

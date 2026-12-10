@@ -2,17 +2,17 @@
   "schema": "tradinggym-worker-checkpoint/1",
   "worker": "remaining-review",
   "reviewed_source": "559e7028f59c6a532f9088ca4ccf4a2e898b22a3",
-  "status": "RUNNER_OPENING_SHARED_PERSISTENCE_TREASURY_SCOPED_PASS_BRIDGE_PENDING",
+  "status": "ALL_PINNED_FINITE_RUNTIME_REVIEWS_PASS_SCOPED_ROOT_INTEGRATION_PENDING",
   "files": [
     "inventory.json",
     "report.md"
   ],
-  "next_action": "Independently review the canonical autonomous target bridge; root integrates complete source and final-head validation.",
+  "next_action": "Root completes integrated source validation, current tracker/readme amendments, exact publication/CI receipts and any final review-requested deltas.",
   "known_defects": [
     "Stale top-level local_full_validation_source requires root current-tracker amendment."
   ],
   "unverified": [
-    "Canonical autonomous target bridge is a separate pending review slice."
+    "Root final integrated runtime and exact-head hosted CI remain separate receipts."
   ],
   "reviews": [
     "persistent-foundation-review.json",
@@ -22,12 +22,14 @@
     "opening-corrected-review.json",
     "shared-capacity-review.json",
     "persistent-treasury-review.json",
-    "prepared-clock-review.json"
+    "prepared-clock-review.json",
+    "autonomous-bridge-review.json"
   ],
   "current_persistent_pin": "0b8d78a5a8f61afd5b5f07bad7f5307e1c8c1c2f",
   "current_opening_pin": "813d66ba5e234529dd2937843b8c35db586e8d27",
   "current_runner_pin": "479e3c0e87458c961a9e5ef790fe21b4c0ff059c",
   "current_shared_pin": "17bd1976ecd17db05414621b43ed1ce0e8e93785",
   "current_treasury_pin": "ad117bff4547eb6dddf9e9c3b3b6f0cb3b9b71bf",
-  "current_runner_clock_pin": "875608ebe832261a9c7a93c581c2ab29ade2ea59"
+  "current_runner_clock_pin": "875608ebe832261a9c7a93c581c2ab29ade2ea59",
+  "current_bridge_pin": "9502eed0e1cf64f72e6dc62a512029379c2e6f5f"
 }

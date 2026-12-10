@@ -1,0 +1,43 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewer": "remaining-review",
+  "as_of_user_date": "2026-12-10",
+  "status": "PASS_SCOPED_POLICY_ALLOCATION_ONLY",
+  "source": "9502eed0e1cf64f72e6dc62a512029379c2e6f5f",
+  "bridge_source": "4b3edc72846224742f29f35f2b993e30a52b5e7e",
+  "scope": "Verified historical autonomous policy allocation becomes a new fresh evidence/book canonical PAPER rebalance, preserving native risk, account revision and declared treasury reserve.",
+  "test_run": {
+    "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=src:. /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_autonomous_paper_bridge.py tests/test_persistent_paper_recovery.py /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/autonomous_bridge_witnesses.py",
+    "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-persistent/gym-core",
+    "repository_cases": 27,
+    "independent_cases": 3,
+    "passed": 30,
+    "failed": 0,
+    "seconds": 29.6,
+    "exit_code": 0
+  },
+  "witness_file": "autonomous_bridge_witnesses.py",
+  "witness_sha256": "f6b82e8f8337d4c3c1aed9528577f1906d96ab4785f38980b140021549d3067d",
+  "independent_witnesses": [
+    "Corrupt actual frozen source bytes are refused before any persistent account mutation.",
+    "The first READY allocation is earlier than the first native strategy intent; selecting it creates only explicitly acknowledged policy allocation proposals, with no copied signal/fill/balance claim.",
+    "Interrupted private partial fill preserves the old account; exact retry survives removal of original market/evidence files and later expired freshness by consuming frozen historical inputs once."
+  ],
+  "static_review": [
+    "Source registration, result-parent relationship, report/source/request digests and actual frozen snapshot are verified.",
+    "Exact source account/owner/mandate, canonical supported symbol and quote scopes, target cutoff, complete publication chronology and current access declaration are enforced.",
+    "Native per-symbol evidence and fresh declared books still pass existing persistent capture, planner and independent risk admission.",
+    "Source treasury matches the complete normalized immutable canonical liability/buffer declaration, including evidence references and dates; equal totals are insufficient.",
+    "Request identity includes complete automation source; prior account revision and canonical journal ancestry remain authoritative.",
+    "Historical native fills, balances and fees are not imported as canonical financial facts.",
+    "New unfinished replay cannot precede its original native receipt cutoff; committed historical retrieval remains possible."
+  ],
+  "limits": [
+    "POLICY_ALLOCATION_NOT_COPIED_ORDER_SIGNALS is mandatory and explicit. This is not strategy-gated order continuity.",
+    "No automatic current data acquisition, recurring persistent-account controller or autonomous change to treasury declarations.",
+    "Current canonical scope remains BTC/ETH-USDT at the paper venue; wider historical native scope does not grant broader settlement semantics.",
+    "Source inputs and account facts remain declarations; no authenticated owner rights, live financial effect or prospective efficacy.",
+    "Original frozen source journal/snapshot must remain verifiable to use this bridge; committed account state can also be read through the account API.",
+    "No full integrated source suite or hosted CI claimed here."
+  ]
+}
