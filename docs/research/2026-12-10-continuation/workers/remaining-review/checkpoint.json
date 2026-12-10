@@ -2,12 +2,12 @@
   "schema": "tradinggym-worker-checkpoint/1",
   "worker": "remaining-review",
   "reviewed_source": "559e7028f59c6a532f9088ca4ccf4a2e898b22a3",
-  "status": "PERSISTENT_FOUNDATION_REVIEWED_AWAITING_NEXT_PINS",
+  "status": "PERSISTENT_CORRECTED_PASS_OPENING_FIX_AND_RUNNER_REVIEW_PENDING",
   "files": [
     "inventory.json",
     "report.md"
   ],
-  "next_action": "Independently review and execute adversarial witnesses for persistent_accounts and portfolio_capacity pinned commits. No runtime edits made.",
+  "next_action": "Review corrected opening inventory/shared capacity pin and final bounded runner pin. Root integrates and validates complete runtime.",
   "known_defects": [
     "Stale top-level local_full_validation_source in current progress.json."
   ],
@@ -16,5 +16,6 @@
   ],
   "reviews": [
     "persistent-foundation-review.json"
-  ]
+  ],
+  "current_persistent_pin": "0b8d78a5a8f61afd5b5f07bad7f5307e1c8c1c2f"
 }

@@ -1,0 +1,61 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewed_commit": "0b8d78a5a8f61afd5b5f07bad7f5307e1c8c1c2f",
+  "reviewed_tree": "d93e9b590b96246ff343ccf8d735a0a6761d89a3",
+  "status": "PASS_SCOPED",
+  "scope": "Persistent initialized canonical PAPER account snapshots and sequential evidence-bound private replay; not external order saga recovery.",
+  "repository_tests": 26,
+  "independent_witnesses": 3,
+  "combined_result": {
+    "passed": 29,
+    "seconds": 16.6,
+    "exit_code": 0
+  },
+  "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=src:. /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_persistent_paper.py tests/test_persistent_paper_recovery.py /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/persistent_account_witnesses.py",
+  "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-persistent/gym-core",
+  "findings": [
+    {
+      "id": "PERSIST-01",
+      "finding": "A missing account read created a store before returning missing-account.",
+      "first_pin": "47b12db5c8cb2c20ea5464090efe8e7e51c5d53d",
+      "status": "FIXED",
+      "corrected_pin": "d116c846fbcfbdc073f5ecb0d242376cf44500e4"
+    },
+    {
+      "id": "PERSIST-02",
+      "finding": "New decisions could rewind before a prior NO_ACTION/ABSTAIN decision because only financial journal time advanced.",
+      "first_pin": "d116c846fbcfbdc073f5ecb0d242376cf44500e4",
+      "failing_witnesses": 2,
+      "corrected_pin": "0b8d78a5a8f61afd5b5f07bad7f5307e1c8c1c2f",
+      "status": "FIXED",
+      "fix": "Store canonical decision_as_of on all account states; check both predecessor decision cutoff and financial through; retain exact old-request replay."
+    }
+  ],
+  "independent_witness_checks": [
+    "NO_ACTION predecessor prevents chronological rewind; exact old-result replay still returns original.",
+    "ABSTAIN predecessor prevents chronological rewind; account remains unchanged on refusal.",
+    "Two UNKNOWN/partial/late reductions of100000003basequanta preserve all75000007basisquanta; Fraction oracle independently reconstructs cumulative SELLfloor, per-fill feeceil, finalcash and realizedP&L."
+  ],
+  "reviewed_semantics": [
+    "Once-only explicit opening cash/position/basis declarations",
+    "Scope/store/owner/mandate separation and exact predecessor revision",
+    "Serialized native registration and atomic ACCOUNT_STATE snapshot/report promotion",
+    "Captured-byte size/hash/scope/head verification plus canonical ancestor head preservation",
+    "Exact retries after actual committed acknowledgement loss",
+    "Interrupted private lease/admit/fill/settle work leaves old authoritative snapshot unchanged",
+    "Pending decision excludes unrelated new decisions",
+    "No implicit cash reset; omitted/conflicting targets preserve existing positions",
+    "Unresolved working orders and held/unsettled/in-transit/suspense obligations prevent continuation",
+    "Per-side principal rounding and base-asset lease/release",
+    "Exact canonical lot FIFO disposal and no residual order holds"
+  ],
+  "limits": [
+    "PAPER venue; BTC/ETH-USDT canonical quanta only",
+    "128account revisions and8MiB snapshots",
+    "Caller-declared targets and quotes; no return inference",
+    "Budget fields apply to the bounded decision; no promised perpetual calendar-day spending budget",
+    "All financial effects private until snapshot publication; no external order transport/saga recovery",
+    "No funded authority, authenticated owner, licensed-source adjudication, prospective efficacy or installed-host qualification"
+  ],
+  "full_project_validation": "Not executed by this receipt; root owns integrated full suite and exact-head hosted CI."
+}

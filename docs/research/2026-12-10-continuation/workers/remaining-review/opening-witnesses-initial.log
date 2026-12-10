@@ -1,0 +1,100 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+__________ test_accepted_precision_preserves_untraded_declared_basis ___________
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-37/test_accepted_precision_preser0')
+
+    def test_accepted_precision_preserves_untraded_declared_basis(tmp_path):
+        database = _database(tmp_path)
+        opening = holdings()
+        opening["BTC"].update(quantity="1.123456789012345678", entry_price="123456789.123456789012345678")
+        expected_basis = Fraction(opening["BTC"]["quantity"]) * Fraction(opening["BTC"]["entry_price"])
+        with localcontext() as context:
+            context.prec = 160
+            result = run_portfolio(database, opening, params={"fast": 100, "slow": 200})
+        database.c.close()
+        assert result["result"]["postings"] == []
+        attribution = result["performance"]["economic_attribution"]
+        assert Fraction(attribution["opening_inventory_cost"]) == expected_basis
+>       assert Fraction(attribution["open_inventory_cost"]) == expected_basis
+E       AssertionError: assert Fraction(277396735780826093058984913, 2000000000000000000) == Fraction(34674591972603261632373114131992074941319921, 250000000000000000000000000000000000)
+E        +  where Fraction(277396735780826093058984913, 2000000000000000000) = Fraction('138698367.8904130465294924565')
+
+docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py:32: AssertionError
+____ test_explicit_malformed_empty_opening_inventory_is_not_omission[False] ____
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-37/test_explicit_malformed_empty_0')
+invalid = False
+
+    @pytest.mark.parametrize("invalid", [False, [], 0, ""])
+    def test_explicit_malformed_empty_opening_inventory_is_not_omission(tmp_path, invalid):
+        database = _database(tmp_path)
+        try:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py:41: Failed
+__ test_explicit_malformed_empty_opening_inventory_is_not_omission[invalid1] ___
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-37/test_explicit_malformed_empty_1')
+invalid = []
+
+    @pytest.mark.parametrize("invalid", [False, [], 0, ""])
+    def test_explicit_malformed_empty_opening_inventory_is_not_omission(tmp_path, invalid):
+        database = _database(tmp_path)
+        try:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py:41: Failed
+______ test_explicit_malformed_empty_opening_inventory_is_not_omission[0] ______
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-37/test_explicit_malformed_empty_2')
+invalid = 0
+
+    @pytest.mark.parametrize("invalid", [False, [], 0, ""])
+    def test_explicit_malformed_empty_opening_inventory_is_not_omission(tmp_path, invalid):
+        database = _database(tmp_path)
+        try:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py:41: Failed
+______ test_explicit_malformed_empty_opening_inventory_is_not_omission[] _______
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-37/test_explicit_malformed_empty_3')
+invalid = ''
+
+    @pytest.mark.parametrize("invalid", [False, [], 0, ""])
+    def test_explicit_malformed_empty_opening_inventory_is_not_omission(tmp_path, invalid):
+        database = _database(tmp_path)
+        try:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py:41: Failed
+____________ test_opening_inventory_needs_recorded_instrument_terms ____________
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-37/test_opening_inventory_needs_r0')
+
+    def test_opening_inventory_needs_recorded_instrument_terms(tmp_path):
+        database = _database(tmp_path)
+        database.c.execute("DELETE FROM instrument_specs")
+        try:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py:51: Failed
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py::test_accepted_precision_preserves_untraded_declared_basis
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py::test_explicit_malformed_empty_opening_inventory_is_not_omission[False]
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py::test_explicit_malformed_empty_opening_inventory_is_not_omission[invalid1]
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py::test_explicit_malformed_empty_opening_inventory_is_not_omission[0]
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py::test_explicit_malformed_empty_opening_inventory_is_not_omission[]
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py::test_opening_inventory_needs_recorded_instrument_terms
+6 failed in 0.46s
