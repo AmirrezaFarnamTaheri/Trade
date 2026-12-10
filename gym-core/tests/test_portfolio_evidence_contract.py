@@ -1,0 +1,142 @@
+"""Independent exact exposure arithmetic and strict documentary review inputs."""
+
+import copy
+from datetime import timedelta
+from fractions import Fraction
+
+import pytest
+
+from gym.domain.model import iso
+from gym.domain.portfolio_evidence_review import (
+    SCHEMA,
+    validate_consumption,
+    validate_request,
+)
+from gym.domain.portfolio_review_routing import (
+    explicit_rule,
+    holding_exposure,
+    review_item,
+    route_reviews,
+)
+from tests.support import START
+
+
+def event():
+    return {"event_id": "risk-note", "category": "FOOTNOTE",
+            "reference": {"source_id": "filing", "series": "note", "subject": "paper:BTCUSDT",
+                          "kind": "NEWS", "unit": "text", "context_id": "a" * 64},
+            "affected_assets": ["BTC"], "association": {"kind": "DIRECT_SUBJECT", "basis": "Exact instrument subject"},
+            "rule": {"operator": "CONTAINS_LITERAL", "threshold": "restricted"}, "severity": "URGENT",
+            "horizon_seconds": 3600, "review_due_at": iso(START + timedelta(hours=1))}
+
+
+def request():
+    return {"schema": SCHEMA, "request_id": "review-1", "owner_id": "declared-owner",
+        "mandate_id": "research-mandate", "account_id": "case-1", "expected_account_revision": 1,
+        "as_of": iso(START), "expires_at": iso(START + timedelta(minutes=5)),
+        "max_evidence_age_seconds": 3600, "max_mark_age_seconds": 60,
+        "marks": [{"asset": "BTC", "bid_quote": "100", "observed_at": iso(START),
+                   "available_at": iso(START), "source_ref": "declared:book"}],
+        "events": [event()], "minimum_exposure_share": "0.01",
+        "routes": [{"route_id": "intraday-review", "min_horizon_seconds": 60,
+                    "max_horizon_seconds": 86400, "capacity": 1}]}
+
+
+def source(*, value="Funds are restricted."):
+    return {"status": "AVAILABLE_DECLARED", "reason": None,
+            "observation": {"value": value, "evidence": {"measure": {"kind": "TEXT", "scale": 0}}}}
+
+
+def account():
+    return {"balances": [
+        {"asset": "USDT", "atomic_exponent": 6, "class": "ASSET_AVAILABLE", "quanta": "100000000"},
+        {"asset": "USDT", "atomic_exponent": 6, "class": "RESERVATION_HOLD", "quanta": "100000000"},
+        {"asset": "BTC", "atomic_exponent": 8, "class": "ASSET_AVAILABLE", "quanta": "100000000"},
+        {"asset": "USDT", "atomic_exponent": 6, "class": "EQUITY_OPENING", "quanta": "-200000000"},
+        {"asset": "USDT", "atomic_exponent": 6, "class": "LIABILITY_PRINCIPAL", "quanta": "-50000000"}]}
+
+
+def test_fully_valid_exact_exposure_counts_reserve_once_without_netting_liabilities():
+    value = request()
+    assert validate_request(value) == (START, START + timedelta(minutes=5))
+    validate_consumption(value, START)
+    exposure = holding_exposure(account(), value["marks"])
+    assert exposure["total"] == 300 and exposure["quantities"]["USDT"] == 200
+    item = review_item(event(), source(), exposure, Fraction(1, 100))
+    assert item["affected_gross_quote"] == "100" and item["gross_exposure_share"] == "1/3"
+    assert item["triggered"] is True and item["status"] == "REVIEW_TRIGGERED"
+    result = route_reviews([item], value["routes"])
+    assert result["routes"][0]["selected_event_ids"] == ["risk-note"]
+
+
+@pytest.mark.parametrize("change", [
+    {"schema": "unknown"}, {"expected_account_revision": True}, {"minimum_exposure_share": "1.01"},
+    {"max_mark_age_seconds": 0}, {"as_of": "2026-01-01"}, {"expires_at": iso(START)},
+    {"expires_at": iso(START + timedelta(days=2))}, {"events": {}}, {"request_id": ""},
+])
+def test_invalid_top_level_contract(change):
+    with pytest.raises(ValueError):
+        validate_request({**request(), **change})
+
+
+@pytest.mark.parametrize("change", [
+    {"category": "SENTIMENT"}, {"severity": "CALIBRATED"}, {"affected_assets": ["BTC", "BTC"]},
+    {"affected_assets": ["btc"]}, {"affected_assets": []}, {"horizon_seconds": 59},
+    {"horizon_seconds": 366 * 86400 + 1}, {"review_due_at": iso(START - timedelta(seconds=1))},
+    {"association": {"kind": "CAUSAL", "basis": "unknown"}},
+    {"association": {"kind": "DIRECT_SUBJECT", "basis": ""}},
+    {"rule": {"operator": "OBSERVED", "threshold": "x"}},
+    {"rule": {"operator": "GT", "threshold": "0"}},
+    {"rule": {"operator": "AUTOMATIC_SENTIMENT", "threshold": "x"}},
+])
+def test_invalid_event_contract(change):
+    value = request()
+    value["events"][0].update(change)
+    with pytest.raises(ValueError):
+        validate_request(value)
+
+
+def test_missing_marks_and_missing_sources_stay_reviewable_and_never_become_zero_risk():
+    exposure = holding_exposure(account(), [])
+    assert exposure["total"] is None and exposure["missing_assets"] == ["BTC"]
+    missing = {"status": "UNAVAILABLE", "reason": "MISSING_EVIDENCE", "observation": None}
+    item = review_item(event(), missing, exposure, Fraction(1))
+    assert item["status"] == "REVIEW_EVIDENCE_GAP" and item["gross_exposure_share"] is None
+    assert item["triggered"] is None and item["affected_gross_quote"] is None
+    assert route_reviews([item], request()["routes"])["routes"][0]["selected_event_ids"] == ["risk-note"]
+
+
+def test_clear_unheld_below_threshold_and_nonmatching_horizon_are_explicit():
+    exposure = holding_exposure(account(), request()["marks"])
+    clear = review_item(event(), source(value="No relevant phrase."), exposure, Fraction(0))
+    assert clear["status"] == "RULE_CLEAR"
+    low = review_item(event(), source(), exposure, Fraction(1, 2))
+    assert low["status"] == "BELOW_DECLARED_EXPOSURE_THRESHOLD"
+    other = {**event(), "affected_assets": ["ETH"]}
+    assert review_item(other, source(), exposure, Fraction(0))["status"] == "NO_CURRENT_HOLDING"
+    long = review_item({**event(), "horizon_seconds": 30 * 86400}, source(), exposure, Fraction(0))
+    assert route_reviews([long], request()["routes"])["unrouted_event_ids"] == ["risk-note"]
+
+
+def test_capacity_order_is_input_independent_and_ties_are_explicit_ids():
+    exposure = holding_exposure(account(), request()["marks"])
+    a = review_item(event(), source(), exposure, Fraction(0))
+    b = {**copy.deepcopy(a), "event_id": "another"}
+    result = route_reviews([a, b], request()["routes"])
+    assert result == route_reviews([b, a], request()["routes"])
+    assert result["routes"][0]["selected_event_ids"] == ["another"]
+    assert result["routes"][0]["waiting_event_ids"] == ["risk-note"]
+
+
+@pytest.mark.parametrize(("operator", "expected"), [("LT", True), ("LE", True), ("GT", False),
+                        ("GE", False), ("EQ", False), ("NE", True), ("OBSERVED", True)])
+def test_numeric_rules_use_exact_scaled_signed_values(operator, expected):
+    observed = {"value": "-2", "evidence": {"measure": {"kind": "RATIO", "scale": -1}}}
+    assert explicit_rule({"operator": operator, "threshold": "-0.1"}, observed) is expected
+
+
+def test_consumption_rejects_expired_future_and_newly_stale_mark():
+    value = request()
+    for at in (START - timedelta(seconds=1), START + timedelta(minutes=5), START + timedelta(seconds=61)):
+        with pytest.raises(ValueError):
+            validate_consumption(value, at)
