@@ -22,9 +22,15 @@ def identity(value, name="identity", *, nullable=False):
     identifier(value, name, maximum=128)
 
 
+MAX_EXACT_BITS = 1024
+
+
 def exact(value, name="quanta", *, positive=False):
     if type(value) is not int or value < int(positive):
         raise ValueError(f"{name} requires an exact {'positive' if positive else 'nonnegative'} integer")
+    # Products of two operands and sums of up to 4096 holdings remain JSON-serializable.
+    if value.bit_length() > MAX_EXACT_BITS:
+        raise ValueError(f"{name} exceeds the {MAX_EXACT_BITS}-bit integer limit")
 
 
 def instant(value):

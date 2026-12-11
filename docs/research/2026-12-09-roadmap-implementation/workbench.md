@@ -38,7 +38,7 @@ The worker's real SEC example and separately identified excerpt retain distinct 
 uv run --no-sync gymctl workbench claim-exposure ../docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/fixture.json
 ```
 
-This fictional fixture exercises versioned products, claims, issuer/custodian nodes, dated dependencies, unknown legal terms, exact values and correlated-failure scenarios. Repeated paths to the same economic holding count that holding once in a combined scenario. Different currencies remain separate; missing valuations stay unknown. Caller-supplied holdings are explicitly unverified.
+This fictional fixture exercises versioned products, claims, issuer/custodian nodes, dated dependencies, unknown legal terms, exact values and correlated-failure scenarios. Repeated paths to the same economic holding count that holding once in a combined scenario. Different currencies remain separate; missing valuations stay unknown. Caller-supplied holdings are explicitly unverified. Claim input is limited to 64 nested JSON containers and 1024-bit nonnegative integer operands; finite exact arithmetic preserves large valid values without allowing unbounded result serialization.
 
 To assess existing local journals, use explicit paths:
 
