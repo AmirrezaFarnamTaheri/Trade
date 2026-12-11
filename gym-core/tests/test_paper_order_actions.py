@@ -519,8 +519,12 @@ def test_multi_quote_controller_cannot_sum_incompatible_native_quanta(tmp_path, 
     with pytest.raises(ValueError, match="multi-quote.*controller"):
         register_plan(root, plan(), {}, "demo")
     with ExperimentRegistry(root, store="demo") as registry:
-        with pytest.raises(ValueError, match="multi-quote.*budget"):
-            rolling_budget(registry, {"request": plan()}, state, clock[0])
+        budget = rolling_budget(registry, {"request": plan()}, state, clock[0])
+        assert budget["quote_asset"] == "USDT" and budget["committed_principal_quote_quanta"] == 0
+        assert budget["committed_principal_by_quote"] == {"USD": {"atomic_exponent": 2, "quanta": 0},
+                                                           "USDT": {"atomic_exponent": 6, "quanta": 0}}
+        with pytest.raises(ValueError, match="declared.*quote|quote.*declared"):
+            rolling_budget(registry, {"request": {**plan(), "quote_asset": "TMN"}}, state, clock[0])
 
 
 def test_multi_quote_controls_accept_encumbered_cash_without_available_balance(tmp_path, monkeypatch):
@@ -566,3 +570,111 @@ def test_multi_quote_zero_decimal_cash_orders_settle_without_rounding_leak(tmp_p
         assert lot["identity"]["cost_basis_asset"] == asset and lot["cost_basis_quanta"] == 101
     assert balance(state, "USDT") == 900_000_000 and balance(state, "USD") == 100_000
     assert persistent_paper.read_paper_account(root, "case-1") == state
+
+
+def test_multi_quote_distinct_pending_orders_interleave_without_cross_spending(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    for symbol in ("SOLUSDT", "ETHUSD"):
+        source_fixture(tmp_path / "evidence", symbol=symbol)
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    requests, ids = [], []
+    for asset in ("USDT", "USD"):
+        clock[0] += timedelta(seconds=1)
+        request = multi_quote_admission(initial, asset, revision=state["revision"], at=clock[0], target="0.2")
+        other = "USD" if asset == "USDT" else "USDT"
+        prior = balance(state, other)
+        state = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+        requests.append((request, state))
+        ids.append(state["report"]["order_contract"]["order_id"])
+        assert balance(state, other) == prior
+        assert set(state["pending_order_ids"]) == set(ids)
+    clock[0] += timedelta(seconds=1)
+    request = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0], target="0.2")
+    with pytest.raises(ValueError, match="settlement|sleeve"):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    assert persistent_paper.read_paper_account(root, "case-1") == state
+    # Interleave fills and close the second sleeve before the first.
+    for order_id in ids:
+        state, _ = submit(tmp_path, clock, state, {"type": "FILL", "order_id": order_id, "quantity_quanta": 1_000_000})
+    usdt = native_order(state, ids[0])
+    for order_id in reversed(ids):
+        state, _ = submit(tmp_path, clock, state, {"type": "OBSERVE", "order_id": order_id,
+                                                "event": "TERMINAL", "quantity_quanta": 1_000_000})
+        order = native_order(state, order_id)
+        state, _ = submit(tmp_path, clock, state, {"type": "SETTLE", "order_id": order_id,
+            "filled_quanta": 1_000_000, "residual_holds": order["residual_holds"]})
+        if order_id == ids[1]:
+            assert native_order(state, ids[0]) == usdt
+    assert state["pending_order_ids"] == []
+    assert balance(state, "USDT") == 799_900_000 and balance(state, "USD") == 89_990
+    assert balance(state, "USDT", "RESERVATION_HOLD") == 100_000_000
+    assert balance(state, "SOL") == balance(state, "ETH") == 1_000_000
+    with ExperimentRegistry(root, store="demo") as registry:
+        for quote, exponent, spent, left in (("USDT", 6, 100_000_000, 600_000_000),
+                                              ("USD", 2, 10_000, 60_000)):
+            budget = rolling_budget(registry, {"request": {**plan(), "quote_asset": quote}}, state, clock[0])
+            assert budget["quote_asset"] == quote and budget["quote_atomic_exponent"] == exponent
+            assert budget["committed_principal_quote_quanta"] == spent
+            assert budget["remaining_principal_quote_quanta"] == left
+            assert budget["committed_decisions"] == 2 and budget["remaining_decisions"] == 3
+            assert budget["committed_principal_by_quote"] == {"USD": {"atomic_exponent": 2, "quanta": 10_000},
+                                                               "USDT": {"atomic_exponent": 6, "quanta": 100_000_000}}
+            assert len(budget["included_state_ids"]) == 4
+    for request, receipt in requests:
+        assert paper_order_actions.apply_paper_order_action(root, request) == receipt
+    assert persistent_paper.read_paper_account(root, "case-1") == state
+
+
+def test_multi_quote_pending_exposure_counts_against_new_sleeve(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    for symbol in ("SOLUSDT", "ETHUSD"):
+        source_fixture(tmp_path / "evidence", symbol=symbol)
+    state = enroll_multi_quote(root, state, clock, monkeypatch, gross=Fraction(1, 4))
+    first = multi_quote_admission(initial, "USDT", revision=state["revision"], at=clock[0], target="0.4")
+    state = paper_order_actions.apply_paper_order_action(root, first, evidence_root=tmp_path / "evidence")
+    clock[0] += timedelta(seconds=1)
+    second = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0], target="0.4")
+    with pytest.raises(ValueError, match="RISK_LIMIT_BREACH"):
+        paper_order_actions.apply_paper_order_action(root, second, evidence_root=tmp_path / "evidence")
+    assert persistent_paper.read_paper_account(root, "case-1") == state
+
+
+def test_multi_quote_closure_budget_reserves_steps_for_every_pending_order():
+    pending = {"lifecycle": "SUBMITTING", "filled_quanta": 0, "terminal_reported_quanta": None}
+    planned = {"order_continuity": {"orders": [pending.copy(), pending.copy()]}}
+    previous = {"revision": 10}
+    request = {"operation": {"type": "ADMIT"}}
+    with pytest.raises(ValueError, match="closure"):
+        paper_order_actions._closure_headroom(previous, request, planned, limit=15)
+    paper_order_actions._closure_headroom(previous, request, planned, limit=16)
+
+
+
+def test_multi_quote_unsettled_sale_proceeds_cannot_fund_another_sleeve(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    initial["opening_positions"] = [{"symbol": "ETHUSD", "quantity": "1", "cost_basis_quote": "90.01"}]
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    for symbol in ("SOLUSDT", "ETHUSD"):
+        source_fixture(tmp_path / "evidence", symbol=symbol)
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    sale = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0], target="0")
+    opened = paper_order_actions.apply_paper_order_action(root, sale, evidence_root=tmp_path / "evidence")
+    sale_id = opened["pending_order_ids"][0]
+    filled, _ = submit(tmp_path, clock, opened, {"type": "FILL", "order_id": sale_id, "quantity_quanta": 1_000_000})
+    assert balance(filled, "USD") == 100_000 and balance(filled, "USD", "CLEARING_UNSETTLED") == 9_990
+    clock[0] += timedelta(seconds=1)
+    purchase = multi_quote_admission(initial, "USDT", revision=filled["revision"], at=clock[0], target="0.2")
+    admitted = paper_order_actions.apply_paper_order_action(root, purchase, evidence_root=tmp_path / "evidence")
+    buy_id = admitted["report"]["order_contract"]["order_id"]
+    assert balance(admitted, "USD") == 100_000 and balance(admitted, "USD", "CLEARING_UNSETTLED") == 9_990
+    buy = native_order(admitted, buy_id)
+    terminal, _ = submit(tmp_path, clock, admitted, {"type": "OBSERVE", "order_id": sale_id,
+                                                     "event": "TERMINAL", "quantity_quanta": 1_000_000})
+    closed, _ = submit(tmp_path, clock, terminal, {"type": "SETTLE", "order_id": sale_id, "filled_quanta": 1_000_000,
+                                                    "residual_holds": native_order(terminal, sale_id)["residual_holds"]})
+    assert closed["pending_order_ids"] == [buy_id] and native_order(closed, buy_id) == buy
+    assert balance(closed, "USD") == 109_990 and balance(closed, "USD", "CLEARING_UNSETTLED") == 0
+    assert balance(closed, "USDT") == balance(admitted, "USDT")
+    assert persistent_paper.read_paper_account(root, "case-1") == closed

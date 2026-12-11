@@ -7,24 +7,33 @@ from fractions import Fraction
 
 from ..domain.market_models import instant
 from ..domain.model import iso
-from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA, cash_scale
+from ..domain.paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    account_instruments,
+    cash_scale,
+)
 from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from ..domain.strategy import digest
 from .paper_account_history import read_account_history
 
 
 def rolling_budget(registry, plan, account, consumed_at):
+    """Count account-wide decisions and exact principal in the selected quote."""
     history = read_account_history(registry, plan["request"]["account_id"])
     if not history or history[-1]["id"] != account["state_id"]:
         raise ValueError("account changed while reading controller rolling history")
-    if history[0]["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
-        raise ValueError("multi-quote rolling budget requires denomination-aware turnover accounting")
-    quote = cash_scale(history[0]["opening_declaration"]["quote_asset"])
-    if quote.asset != plan["request"].get("quote_asset", "USDT"):
-        raise ValueError("controller rolling budget quote differs from account quote")
+    opening = history[0]["opening_declaration"]
+    multi = opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA
+    selected = plan["request"].get("quote_asset", "USDT")
+    contracts = account_instruments(opening) if multi else {}
+    quote = cash_scale(selected if multi else opening["quote_asset"])
+    scales = {contract.quote.asset: contract.quote for contract in contracts.values()} if multi else {quote.asset: quote}
+    if quote.asset != selected or quote.asset not in scales:
+        raise ValueError("controller rolling budget quote differs from a declared account quote")
+    by_quote = dict.fromkeys(scales, 0)
     window = plan["request"]["rolling"]
     cutoff = consumed_at - timedelta(seconds=window["window_seconds"])
-    notional, count, included = 0, 0, []
+    count, included = 0, []
     for row in history:
         recorded = instant(row["recorded_at"])
         if recorded > consumed_at:
@@ -42,7 +51,17 @@ def rolling_budget(registry, plan, account, consumed_at):
             continue
         count += decisions
         included.append(row["id"])
-        notional += principal
+        charge_asset = quote.asset
+        if multi:
+            if parent.get("record_type") != "ORDER_ACTION":
+                raise ValueError("multi-quote turnover requires a denomination-bound native order action")
+            contract = contracts.get(report["order_contract"]["symbol"])
+            if contract is None or report.get("principal_quote") != {
+                    "asset": contract.quote.asset, "atomic_exponent": contract.quote.atomic_exponent}:
+                raise ValueError("multi-quote turnover differs from the native order denomination")
+            charge_asset = contract.quote.asset
+        by_quote[charge_asset] += principal
+    notional = by_quote[quote.asset]
     maximum = quote.quanta(Decimal(window["max_notional_quote"]))
     return {"window_start_exclusive": iso(cutoff), "window_end_inclusive": iso(consumed_at),
             "committed_principal_quote_quanta": notional, "committed_decisions": count,
@@ -50,7 +69,9 @@ def rolling_budget(registry, plan, account, consumed_at):
             "remaining_decisions": max(0, window["max_decisions"] - count), "account_state_id": account["state_id"],
             "included_state_ids": included, "scope": "ALL_NATIVE_ACCOUNT_DECISIONS_AND_ORDER_FILLS_BY_ACTUAL_PUBLICATION_TIME",
             "fees_included": False,
-            **({"quote_asset": quote.asset, "quote_atomic_exponent": quote.atomic_exponent} if quote.asset != "USDT" else {})}
+            **({"quote_asset": quote.asset, "quote_atomic_exponent": quote.atomic_exponent} if multi or quote.asset != "USDT" else {}),
+            **({"committed_principal_by_quote": {asset: {"atomic_exponent": scales[asset].atomic_exponent,
+                                                        "quanta": by_quote[asset]} for asset in sorted(scales)}} if multi else {})}
 
 
 def _native_charge(parent, report):

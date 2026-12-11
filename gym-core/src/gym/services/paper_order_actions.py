@@ -9,7 +9,11 @@ from pathlib import Path
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
 from ..domain.paper_financial_actions import require_spot_financial_controls
-from ..domain.paper_instruments import require_decision_instruments
+from ..domain.paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    declared_quote,
+    require_decision_instruments,
+)
 from ..domain.paper_order_actions import (
     SCHEMA,
     admission_instruction,
@@ -102,7 +106,12 @@ def _preflight(registry, request, consumed_at):
         if pending_movements(treasury_state(previous)) or current["report"]["account"]["reconciliation_breaks"]:
             raise ValueError("pending treasury or quarantined native account forbids order admission")
     if request["operation"]["type"] == "ADMIT" and current["pending_order_ids"]:
-        raise ValueError("existing native orders require explicit settlement before new admission or replacement")
+        opening = previous["opening_declaration"]
+        quote = declared_quote(request["operation"]["decision"]).asset
+        if opening["schema"] != MULTI_QUOTE_ACCOUNT_SCHEMA or any(
+                row["quote"]["asset"] == quote for row in current["order_continuity"]["orders"]
+                if row["order_id"] in current["pending_order_ids"]):
+            raise ValueError("existing native orders in this quote sleeve require explicit settlement before new admission or replacement")
     return previous
 
 
@@ -178,9 +187,9 @@ def _closure_headroom(previous, request, planned, *, limit=MAX_REVISIONS):
             continue
         terminal = order["terminal_reported_quanta"]
         steps = (1 + int(order["filled_quanta"] < terminal)) if terminal is not None else 2
-        needed = max(needed, steps)
+        needed += steps
     if request["operation"]["type"] == "ADMIT":
-        needed = max(needed, 3)
+        needed += 1
     if remaining < needed:
         raise ValueError("account revision budget must retain room for native fill, terminal and settlement closure")
 

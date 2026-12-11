@@ -12,7 +12,11 @@ from tempfile import TemporaryDirectory
 
 from ..adapters.persistence.financial_store import FinancialStore
 from ..adapters.sqlite_access import copy_sqlite_snapshot
-from ..domain.accounting.capital import CapitalBudgetRequest, RankedCapitalRequest
+from ..domain.accounting.capital import (
+    LEASE_PREFIX,
+    CapitalBudgetRequest,
+    RankedCapitalRequest,
+)
 from ..domain.accounting.double_entry_ledger import AccountClass as C
 from ..domain.accounting.double_entry_ledger import (
     AccountingTransaction,
@@ -28,6 +32,7 @@ from ..domain.accounting.order_attempt import (
     OrderLifecycle,
     SpotOrderTerms,
 )
+from ..domain.accounting.sale_proceeds import sale_proceeds_account
 from ..domain.accounting.valuation import spot_interval_attribution
 from ..domain.decision_workflow import QUOTE, SIMULATIONS, arbitrate
 from ..domain.execution.feasibility import (
@@ -149,10 +154,7 @@ class PaperDecisionSimulation:
         protected = LedgerAccount(treasury_quote, C.RESERVATION_HOLD, TREASURY_HOLD)
         if self.store.balance(self.scope, protected) != self.protected_quote_quanta:
             raise ValueError("canonical treasury reserve differs from the immutable opening declaration")
-        if (any(order.lifecycle != OrderLifecycle.CLOSED for order in state.orders)
-                or any(account != protected and account.account_class in (C.RESERVATION_HOLD, C.CLEARING_UNSETTLED,
-                       C.ASSET_IN_TRANSIT, C.SUSPENSE_UNRECONCILED) and quantity for account, quantity in state.balances)):
-            raise ValueError("persistent paper continuation cannot hide unresolved account obligations")
+        self._require_resolved_sleeve(state, protected)
         self.excluded_foreign_cash = require_spot_financial_controls(
             twin.project(), self.account_opening or self.request, self.at, markets=self.request["markets"])
         self.registered_risk = state.portfolio_risk_mandate
@@ -172,6 +174,33 @@ class PaperDecisionSimulation:
                 if symbol not in self.markets or account.scale != base_scale(self.request, symbol):
                     raise ValueError("every existing position requires its supported current decision quote")
                 self.opening_positions[symbol] = account.scale.amount(quantity)
+
+    def _require_resolved_sleeve(self, state, protected):
+        """Permit only native obligations belonging to other quote sleeves."""
+        pending = [order for order in state.orders if order.lifecycle != OrderLifecycle.CLOSED]
+        permitted = {protected}
+        if pending and self.account_opening is None:
+            raise ValueError("persistent paper continuation cannot hide unresolved account obligations")
+        if pending:
+            contracts = account_instruments(self.account_opening)
+            for order in pending:
+                terms = order.terms
+                instrument = contracts.get(terms.base.asset + terms.quote.asset)
+                if (terms.quote == self.quote_scale or instrument is None
+                        or (terms.base, terms.quote) != (instrument.base, instrument.quote)):
+                    raise ValueError("existing native orders in this quote sleeve require explicit settlement")
+                lease = self.store.order_funding_lease(self.scope, order.order_id)
+                if lease is None:
+                    raise ValueError("pending order lacks its canonical funding lease")
+                for scale in (terms.base, terms.quote):
+                    permitted.add(LedgerAccount(scale, C.RESERVATION_HOLD, order.order_id))
+                    permitted.add(LedgerAccount(scale, C.RESERVATION_HOLD, LEASE_PREFIX + lease))
+                proceeds = sale_proceeds_account(terms, order.order_id)
+                if proceeds is not None:
+                    permitted.add(proceeds)
+        if any(account not in permitted and account.account_class in (C.RESERVATION_HOLD, C.CLEARING_UNSETTLED,
+               C.ASSET_IN_TRANSIT, C.SUSPENSE_UNRECONCILED) and quantity for account, quantity in state.balances):
+            raise ValueError("persistent paper continuation cannot hide unresolved account obligations")
 
     def _quote(self, row):
         bid, ask = Decimal(row["bid"]), Decimal(row["ask"])
@@ -246,8 +275,10 @@ class PaperDecisionSimulation:
                              and not (account.account_class == C.ASSET_AVAILABLE
                                       and account.scale.asset in self.excluded_foreign_cash))
             reserve = sum(row.total_quanta for row in envelope.reservations if row.asset == terms.quote.asset)
+            working = (tuple(order for order in state.orders if order.terms.quote == self.quote_scale)
+                       if self.account_opening is not None else state.orders)
             risk = SpotAdmissionRisk(self.risk, envelope.min_net_received_quanta if terms.side == "SELL" else 0).assess(
-                balances, state.orders, terms, envelope.qty_quanta, reserve)
+                balances, working, terms, envelope.qty_quanta, reserve)
         else:
             risk = self.oms.assess_risk(self.store.scope_sequence(self.scope), terms, envelope, self.risk)
         report["risk"] = {"allowed": risk.allowed, "reason": risk.reason,
