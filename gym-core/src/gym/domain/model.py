@@ -24,7 +24,7 @@ def loads(text: str):
     return json.loads(text, parse_float=Decimal, parse_int=Decimal)
 
 
-def strict_loads(raw, what: str = "JSON"):
+def strict_loads(raw, what: str = "JSON", *, max_depth: int | None = None):
     """Operator/API JSON: duplicate keys and non-finite numbers are errors, never silently resolved."""
     def unique(pairs):
         result = {}
@@ -44,9 +44,21 @@ def strict_loads(raw, what: str = "JSON"):
         return result
 
     try:
-        return json.loads(raw, object_pairs_hook=unique, parse_constant=reject, parse_float=finite_float)
-    except (UnicodeDecodeError, RecursionError, json.JSONDecodeError):
+        result = json.loads(raw, object_pairs_hook=unique, parse_constant=reject, parse_float=finite_float)
+    except RecursionError:
+        raise ValueError(f"invalid {what}: nesting exceeds the JSON parser limit") from None
+    except (UnicodeDecodeError, json.JSONDecodeError):
         raise ValueError(f"invalid {what}") from None
+    if max_depth is not None:
+        stack = [(result, 1)]
+        while stack:
+            value, depth = stack.pop()
+            if isinstance(value, (dict, list)):
+                if depth > max_depth:
+                    raise ValueError(f"invalid {what}: nesting exceeds {max_depth} containers")
+                children = value.values() if isinstance(value, dict) else value
+                stack.extend((child, depth + 1) for child in children if isinstance(child, (dict, list)))
+    return result
 
 
 def dec(x) -> Decimal:

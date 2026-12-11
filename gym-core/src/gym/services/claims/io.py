@@ -9,7 +9,7 @@ from pathlib import Path
 from ...domain.accounting.double_entry_ledger import FinancialEnvironment, LedgerScope
 from ...domain.instruments.quanta import AssetScaleSpec
 from ...domain.market_models import decimal
-from ...domain.model import now_utc
+from ...domain.model import now_utc, strict_loads
 from ...domain.venue_contracts import InstrumentMaster
 from .assessment import assess_claim_exposure
 from .contracts import (
@@ -32,6 +32,7 @@ from .contracts import (
 
 CLAIM_SCHEMA = "tradinggym-claim-dependencies/1"
 MAX_REQUEST_BYTES = 1024 * 1024
+MAX_REQUEST_DEPTH = 64
 
 
 def _keys(row, names):
@@ -205,19 +206,6 @@ def evaluate_claim_journals_body(body, *, financial_path, evidence_path, binding
         return evaluate_claim_exposure_body(body, projected_holdings=projected, evidence_resolver=reader.resolve_observation)
 
 
-def _unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("duplicate claim JSON key")
-        result[key] = value
-    return result
-
-
-def _invalid_constant(value):
-    raise ValueError(f"nonfinite JSON constant: {value}")
-
-
 def load_claim_request(path: Path):
     path = Path(path)
     if not path.is_file():
@@ -226,7 +214,4 @@ def load_claim_request(path: Path):
         raw = stream.read(MAX_REQUEST_BYTES + 1)
     if len(raw) > MAX_REQUEST_BYTES:
         raise ValueError("claim request exceeds the 1 MiB byte limit")
-    try:
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
-    except RecursionError as error:
-        raise ValueError("claim request nesting exceeds the JSON parser limit") from error
+    return strict_loads(raw.decode("utf-8"), "claim JSON", max_depth=MAX_REQUEST_DEPTH)
