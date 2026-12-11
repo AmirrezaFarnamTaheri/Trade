@@ -109,6 +109,12 @@ def test_validation_cohort_is_disjoint_and_used_before_final_holdout(study):
     q_trial = next(row for row in study["trial_census"] if row["algorithm"] == "Q")
     assert 1 <= q_trial["selected_epoch"] <= study["request"]["q_epochs"]
     assert q_trial["selection"] == "BEST_MEAN_VALIDATION_UTILITY_EARLIEST_EPOCH_TIE_BREAK"
+    selection = study["training_runs"][0]["validation_selection"]
+    history = selection["history"]
+    best = max(row["mean_validation_utility"] for row in history)
+    assert selection["mean_validation_utility"] == best
+    assert selection["selected_epoch"] == next(row["epoch"] for row in history
+                                                if row["mean_validation_utility"] == best)
     assert len(study["validation_policy_records"]) == 3 * len(validation)
     assert all(row["constraint_violations"] == 0 for row in study["validation_policy_records"])
     spec = InventorySpec(**study["spec"])
