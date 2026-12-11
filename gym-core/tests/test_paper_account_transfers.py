@@ -777,3 +777,41 @@ def test_pending_batch_rolls_back_both_journals_before_exact_retry(tmp_path, mon
         assert persistent_paper.read_paper_account(root, request[side]["account_id"]) == before[side]
     result = paper_account_transfers.apply_paper_account_transfer(roots[0], request, destination_root=roots[1])
     assert all(not result[side]["pending_treasury_movements"] for side in ("source", "destination"))
+
+
+def _journal_mode(path):
+    import sqlite3
+    from contextlib import closing
+
+    with closing(sqlite3.connect(path / "experiments.sqlite3")) as connection:
+        return connection.execute("PRAGMA journal_mode").fetchone()[0]
+
+
+def test_cross_journal_success_restores_both_original_wal_modes(tmp_path, monkeypatch):
+    roots, clock, _, _ = separate_accounts(tmp_path, monkeypatch)
+    assert [_journal_mode(root) for root in roots] == ["wal", "wal"]
+
+    paper_account_transfers.apply_paper_account_transfer(
+        roots[0], cross_request(clock), destination_root=roots[1]
+    )
+
+    assert [_journal_mode(root) for root in roots] == ["wal", "wal"]
+
+
+def test_cross_journal_rollback_restores_both_original_wal_modes(tmp_path, monkeypatch):
+    roots, clock, _, _ = separate_accounts(tmp_path, monkeypatch)
+    original = paper_account_transfers._publish_side
+
+    def fail_second_side(registry, batch, leg, previous):
+        if leg["side"] == "destination":
+            raise RuntimeError("injected second-side failure")
+        return original(registry, batch, leg, previous)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(paper_account_transfers, "_publish_side", fail_second_side)
+        with pytest.raises(RuntimeError, match="injected second-side failure"):
+            paper_account_transfers.apply_paper_account_transfer(
+                roots[0], cross_request(clock), destination_root=roots[1]
+            )
+
+    assert [_journal_mode(root) for root in roots] == ["wal", "wal"]
