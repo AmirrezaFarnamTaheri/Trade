@@ -5,8 +5,6 @@ import re
 from datetime import UTC, timedelta
 from pathlib import Path
 
-import zstandard
-
 from ..adapters.store import accepted_websocket_lines, iter_segment_frames
 from ..domain.execution.depth_replay import checked_depth_levels
 from ..domain.model import iso, parse_ts
@@ -131,6 +129,8 @@ def _observations(db, roots, manifest, symbol, start, end, fidelity, venue, bybi
 
 def load_l2_inputs(db, roots, symbol, start, end, fidelity, *, venue="wallex"):
     """Return receipt-ordered raw observations and manifest digests for a bounded window."""
+    import zstandard
+
     if not isinstance(symbol, str) or not re.fullmatch(r"[A-Z0-9]{2,24}", symbol):
         raise ValueError("invalid market symbol")
     if not isinstance(fidelity, str) or fidelity not in FIDELITIES:

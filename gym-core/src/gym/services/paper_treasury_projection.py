@@ -5,12 +5,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..domain.accounting.double_entry_ledger import FinancialEnvironment, LedgerScope
-from ..domain.decision_workflow import QUOTE, amount
+from ..domain.decision_workflow import amount
 from ..domain.market_models import instant
 from ..domain.model import iso
 from ..domain.paper_treasury_reassessment import treasury_facts
 from ..domain.persistent_paper import treasury_reserve
-from ..domain.persistent_paper_treasury import reserved_quanta, treasury_state
+from ..domain.persistent_paper_treasury import reserved_quanta, treasury_scale, treasury_state
 from .persistent_paper_snapshots import restore_journal
 from .treasury.liquidity_contracts import DatedLiability, LiquidityAccount
 from .treasury.liquidity_io import accounts_from_journal
@@ -24,22 +24,23 @@ def _cash_node(state, request):
         path = Path(temporary) / "financial.sqlite3"
         restored = restore_journal(state["financial_journal_snapshot"], request["account_id"], path)
         nodes = accounts_from_journal(path, scope, request["owner_id"])
-    return next((row for row in nodes if row.scale == QUOTE), LiquidityAccount(
-        "paper:" + request["account_id"] + ":USDT", scope, request["owner_id"], QUOTE, 0,
+    scale = treasury_scale(treasury_state(state))
+    return next((row for row in nodes if row.scale == scale), LiquidityAccount(
+        "paper:" + request["account_id"] + ":" + scale.asset, scope, request["owner_id"], scale, 0,
         "financial-journal:" + restored.head.tx_sha256, observed_at=restored.through))
 
 
 def _liquidity(state, request, node):
     facts = request["facts"]
     old = treasury_state(state)["contract"]
-    old_buffer = QUOTE.quanta(amount(old["minimum_buffer"], "existing buffer"))
-    desired_buffer = QUOTE.quanta(amount(facts["minimum_buffer"], "desired buffer"))
+    old_buffer = node.scale.quanta(amount(old["minimum_buffer"], "existing buffer"))
+    desired_buffer = node.scale.quanta(amount(facts["minimum_buffer"], "desired buffer"))
     incremental_buffer = max(0, desired_buffer - old_buffer)
     status = VenueOperationalStatus(facts["status"]) if node.status != VenueOperationalStatus.FROZEN else node.status
     projected = replace(node, minimum_buffer_quanta=incremental_buffer, status=status,
                         access_expires_at=instant(facts["access_expires_at"]) if facts["access_expires_at"] else None)
-    liabilities = tuple(DatedLiability(row["liability_id"], node.node_id, request["owner_id"], QUOTE,
-        QUOTE.quanta(amount(row["amount"], "liability amount")), instant(row["due_at"]), row["evidence_ref"], row["priority"])
+    liabilities = tuple(DatedLiability(row["liability_id"], node.node_id, request["owner_id"], node.scale,
+        node.scale.quanta(amount(row["amount"], "liability amount")), instant(row["due_at"]), row["evidence_ref"], row["priority"])
         for row in facts["liabilities"])
     ladder = evaluate_liquidity_ladder(as_of=instant(request["as_of"]), accounts=(projected,), liabilities=liabilities)
     return projected, incremental_buffer, ladder
@@ -49,12 +50,12 @@ def treasury_projection(state, request):
     node, at = _cash_node(state, request), instant(request["as_of"])
     projected, incremental_buffer, ladder = _liquidity(state, request, node)
     protected = reserved_quanta(treasury_state(state))
-    required = treasury_reserve({"treasury": treasury_facts(request["facts"])})
+    required = treasury_reserve({"treasury": treasury_facts(request["facts"]), "quote_asset": node.scale.asset})
     delta, backing = required - protected, node.available_quanta + protected
     accessible = projected.status in (VenueOperationalStatus.ACTIVE, VenueOperationalStatus.WITHDRAWAL_HALTED)
     accessible = accessible and (projected.access_expires_at is None or at < projected.access_expires_at)
     available = node.available_quanta if accessible else 0
-    return {"scope": asdict(node.scope), "quote_asset": "USDT", "quote_exponent": 6,
+    return {"scope": asdict(node.scope), "quote_asset": node.scale.asset, "quote_exponent": node.scale.atomic_exponent,
         "canonical_available_quote_quanta": node.available_quanta, "protected_treasury_quote_quanta": protected,
         "other_reserved_quote_quanta": node.reserved_quanta - protected, "physical_cash_backing_quanta": backing,
         "required_reserve_quanta": required, "reserve_delta_quanta": delta,

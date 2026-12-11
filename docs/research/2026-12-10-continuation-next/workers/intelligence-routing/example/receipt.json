@@ -1,0 +1,28 @@
+{
+  "canonical_account_unchanged": true,
+  "captured_at": "2026-12-10T09:34:25.435419Z",
+  "exact_retry_identical": true,
+  "files": {
+    "initial-account.json": "922fedf0ac95dafffa4543f04bbc00b2e861844b02f644484ac27287a99fec23",
+    "opening.json": "0fec47221334abc116558150b3e2035ce45f5a8e0f7fd917ee05ed5896d967cc",
+    "request.json": "b9e3127596ff9e203b08593083363b600f99586b9bcc561e1dfe6e5707426a12",
+    "result.json": "cadab1c4434fd87775395a11b000b78eaf88200b53dee0f0db417ad0dedf0ec0",
+    "runtime-manifest.json": "56a8ed0c5151470a235839df25969be417f41b616286358303e9fe0f1846e2df",
+    "source-observations.json": "afa45061d442f2ad774f636767306f5642544fa2c9ad8278cad54d76c41184a7",
+    "source-receipts.json": "760cd7e7df170579b86ca9534ef7fdb6fb3c5603c9d521fc159f6867246d105e"
+  },
+  "historical_source_restamped": false,
+  "native_receipt_clocks_used": true,
+  "record_id": "b15d0b594b433d7addbea3ed84257a5513a1d63961aba58c427ef3bd797f03b4",
+  "report_sha256": "9e8b1b512330d0454787585a4723fe50be0a7d2ef933f73ab31dc2a4a159c7b9",
+  "schema": "portfolio-review-example-receipt/1",
+  "source_commit": "514bbd9114f98c91e1bfac90529cb75abb430c94",
+  "source_manifest_sha256": "565949684b7a4560545da95cccd1e73e2f6f127a419f8719495f1df158628edb",
+  "source_observation_ids": [
+    "7d27ba2ca1be82a4bc12638f719e726884e4d26fd2170aee6db089b3db83335b",
+    "a89e7f903d5178b2124f4785439aa64a33045a59f8a8a31cefc87cf0351d71cb"
+  ],
+  "source_observations_unchanged": true,
+  "source_tree": "02ff5243135f81f6adc718c34dd688c7e2409bce",
+  "synthetic": true
+}

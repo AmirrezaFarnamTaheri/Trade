@@ -13,6 +13,7 @@ import sqlite3
 from decimal import Decimal, localcontext
 from pathlib import Path
 
+from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
 from ..domain.account_observations import parse_wallex_balances
 
 _DECIMAL = re.compile(r"(?:0|[1-9][0-9]{0,19})(?:\.[0-9]{1,18})?\Z")
@@ -126,6 +127,11 @@ PRAGMA user_version=1;
 """
 
 
+def _schema_version(conn):
+    return inspect_versioned_schema(conn, {0: (), 1: (_SCHEMA,)},
+                                    ProbeUnsafe("unsupported probe ledger schema or immutability guards"))
+
+
 class ProbeBudgetBook:
     """Durable offline reservations of the operator's total-loss envelope.
 
@@ -144,21 +150,16 @@ class ProbeBudgetBook:
         try:
             self.conn.execute("PRAGMA busy_timeout=5000")
             self.conn.execute("PRAGMA synchronous=FULL")
-            self.conn.execute("PRAGMA journal_mode=WAL")
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
+            preflight_schema(self.conn, _schema_version)
+            enable_wal(self.conn)
+            self.conn.execute("BEGIN IMMEDIATE")
+            version = _schema_version(self.conn)
             if version == 0:
-                if self.conn.execute(
-                    "SELECT 1 FROM sqlite_master WHERE name IN ('probe_limits','probe_stages')"
-                ).fetchone():
-                    raise ProbeUnsafe("partial probe ledger schema")
-                self.conn.executescript("BEGIN IMMEDIATE;" + _SCHEMA + "COMMIT;")
+                execute_schema(self.conn, _SCHEMA)
                 self.conn.execute(
                     "INSERT INTO probe_limits(id,quote_asset,total_loss_limit) VALUES(1,?,?)",
                     (quote_asset, total_loss_limit),
                 )
-                self.conn.commit()
-            elif version != 1:
-                raise ProbeUnsafe("unsupported probe ledger schema")
             self._verify()
             row = self.conn.execute(
                 "SELECT quote_asset,total_loss_limit FROM probe_limits WHERE id=1"
@@ -167,7 +168,9 @@ class ProbeBudgetBook:
                 raise ProbeUnsafe("probe total-loss budget is immutable")
             self.cap = amount
             self.quote_asset = quote_asset
-        except Exception:
+            self.conn.commit()
+        except BaseException:
+            self.conn.rollback()
             self.conn.close()
             raise
 
@@ -180,14 +183,7 @@ class ProbeBudgetBook:
     def _verify(self):
         if self.conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ProbeUnsafe("probe ledger failed SQLite integrity")
-        required = {
-            "probe_limits_no_update", "probe_limits_no_delete",
-            "probe_stages_no_update", "probe_stages_no_delete",
-        }
-        guards = {name for (name,) in self.conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='trigger'"
-        )}
-        if not required.issubset(guards):
+        if _schema_version(self.conn) != 1:
             raise ProbeUnsafe("probe ledger immutability guards absent")
 
     def proposals(self) -> list[dict]:

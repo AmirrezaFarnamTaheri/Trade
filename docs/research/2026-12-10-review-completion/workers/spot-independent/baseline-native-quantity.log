@@ -1,0 +1,59 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_supported_eighteen_decimal_order_can_report_and_settle_all_admitted_fills _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33/test_supported_eighteen_decima0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7feedef57a10>
+
+    def test_supported_eighteen_decimal_order_can_report_and_settle_all_admitted_fills(tmp_path, monkeypatch):
+        from gym.services import paper_order_actions
+        from tests.test_paper_order_actions import action, observe, settle, setup, submit
+    
+        opening = versioned_opening()
+        opening["instruments"][0]["rules"]["base_exponent"] = 18
+        root, clock, _ = setup(tmp_path, monkeypatch, opening)
+        source_fixture(tmp_path / "evidence", symbol="SOLUSDT")
+        value = action({})
+        native = versioned_decision()
+        native["instruments"] = opening["instruments"]
+        native["markets"][0].update(bid="0.99", ask="1", bid_size="1000", ask_size="1000")
+        native["proposals"][0]["target_weight"] = "0.1"
+        native.update(request_id=value["request_id"], as_of=value["as_of"], expires_at=value["expires_at"])
+        value["operation"] = {"type": "ADMIT", "decision": native, "replaces_order_id": None,
+                              "lease_seconds": 60, "max_fill_events": 4}
+        opened = paper_order_actions.apply_paper_order_action(root, value, evidence_root=tmp_path / "evidence")
+        order, = opened["order_continuity"]["orders"]
+        total, order_id = order["requested_quanta"], order["order_id"]
+        assert 10**20 < total < 2 * 10**20
+        first, _ = submit(tmp_path, clock, opened, {"type": "FILL", "order_id": order_id, "quantity_quanta": 10**20})
+        filled, _ = submit(tmp_path, clock, first, {"type": "FILL", "order_id": order_id, "quantity_quanta": total - 10**20})
+>       terminal = observe(tmp_path, clock, filled, "TERMINAL", total)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+gym-core/tests/test_paper_order_actions.py:59: in observe
+    return submit(tmp_path, clock, previous, {"type": "OBSERVE", "order_id": order_id,
+gym-core/tests/test_paper_order_actions.py:54: in submit
+    return paper_order_actions.apply_paper_order_action(tmp_path / "account", request), request
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/paper_order_actions.py:217: in apply_paper_order_action
+    validate_request(request)
+gym-core/src/gym/domain/paper_order_actions.py:42: in validate_request
+    _continuation(operation)
+gym-core/src/gym/domain/paper_order_actions.py:69: in _continuation
+    integer(operation["quantity_quanta"], "terminal filled quantity", 0, 10**20)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 100502512562814070000, name = 'terminal filled quantity', low = 0
+high = 100000000000000000000
+
+    def integer(value, name, low, high):
+        if type(value) is not int or not low <= value <= high:
+>           raise ValueError(f"{name} must be an integer from {low} through {high}")
+E           ValueError: terminal filled quantity must be an integer from 0 through 100000000000000000000
+
+gym-core/src/gym/domain/decision_workflow.py:22: ValueError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py::test_supported_eighteen_decimal_order_can_report_and_settle_all_admitted_fills
+1 failed, 3 deselected in 3.07s

@@ -1,0 +1,74 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_invalid_simulation_contract_does_not_strand_registered_account[expires-before-settlement] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30/test_invalid_simulation_contra0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7feca47e7110>
+invalid = 'expires-before-settlement'
+
+    @pytest.mark.parametrize("invalid", ["expires-before-settlement", "insufficient-fill-budget"])
+    def test_invalid_simulation_contract_does_not_strand_registered_account(tmp_path, monkeypatch, invalid):
+        source_fixture(tmp_path / "evidence", symbol="SOLUSDT")
+        monkeypatch.setattr(account, "now_utc", lambda: START)
+        monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: START)
+        opening = versioned_opening()
+        request = versioned_decision()
+        if invalid == "expires-before-settlement":
+            opening["instruments"][0]["effective_to"] = (START + timedelta(seconds=1)).isoformat()
+            request["instruments"][0]["effective_to"] = opening["instruments"][0]["effective_to"]
+        else:
+            opening["instruments"][0]["rules"]["max_expected_partial_fills"] = 1
+            request["instruments"][0]["rules"]["max_expected_partial_fills"] = 1
+            request["simulation"] = "UNKNOWN_DELIVERY_LATE_FILL"
+        root = tmp_path / "account"
+        initial = account.initialize_paper_account(root, opening)
+        before = rows(root)
+        with pytest.raises(ValueError):
+            account.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence")
+        assert account.read_paper_account(root, "case-1") == initial
+>       assert rows(root) == before, "Invalid /2 simulation left a registered operation that blocks this account"
+E       AssertionError: Invalid /2 simulation left a registered operation that blocks this account
+E       assert [('511ee60d17...1bcf9c6e7"}')] == [('511ee60d17...91b7a6200"}')]
+E         
+E         Left contains 2 more items, first extra item: ('aad83334535f169fc072aeed3671c8c40904cc6e53fb5e0d5cbdffa7a84e1a47', '{"kind": "EXPERIMENT", "parent": "511ee60d17ea26...8f24481bd47d65f78d985ea8515a74e9439f1b9d998fb43acf278592dfa0"}, "automation_source": null, "funded_authority": false}')
+E         Use -v to get more diff
+
+docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py:39: AssertionError
+_ test_invalid_simulation_contract_does_not_strand_registered_account[insufficient-fill-budget] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30/test_invalid_simulation_contra1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7feca2a66510>
+invalid = 'insufficient-fill-budget'
+
+    @pytest.mark.parametrize("invalid", ["expires-before-settlement", "insufficient-fill-budget"])
+    def test_invalid_simulation_contract_does_not_strand_registered_account(tmp_path, monkeypatch, invalid):
+        source_fixture(tmp_path / "evidence", symbol="SOLUSDT")
+        monkeypatch.setattr(account, "now_utc", lambda: START)
+        monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: START)
+        opening = versioned_opening()
+        request = versioned_decision()
+        if invalid == "expires-before-settlement":
+            opening["instruments"][0]["effective_to"] = (START + timedelta(seconds=1)).isoformat()
+            request["instruments"][0]["effective_to"] = opening["instruments"][0]["effective_to"]
+        else:
+            opening["instruments"][0]["rules"]["max_expected_partial_fills"] = 1
+            request["instruments"][0]["rules"]["max_expected_partial_fills"] = 1
+            request["simulation"] = "UNKNOWN_DELIVERY_LATE_FILL"
+        root = tmp_path / "account"
+        initial = account.initialize_paper_account(root, opening)
+        before = rows(root)
+        with pytest.raises(ValueError):
+            account.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence")
+        assert account.read_paper_account(root, "case-1") == initial
+>       assert rows(root) == before, "Invalid /2 simulation left a registered operation that blocks this account"
+E       AssertionError: Invalid /2 simulation left a registered operation that blocks this account
+E       assert [('777b62683f...4d7eef336"}')] == [('777b62683f...bc3b4abd9"}')]
+E         
+E         Left contains 2 more items, first extra item: ('73c281c2a2a49d1f4effcdaf195eaacffeb128ac55f2993ae4e6584cda476ef8', '{"kind": "EXPERIMENT", "parent": "777b62683ff22f...8f24481bd47d65f78d985ea8515a74e9439f1b9d998fb43acf278592dfa0"}, "automation_source": null, "funded_authority": false}')
+E         Use -v to get more diff
+
+docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py::test_invalid_simulation_contract_does_not_strand_registered_account[expires-before-settlement]
+FAILED docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py::test_invalid_simulation_contract_does_not_strand_registered_account[insufficient-fill-budget]
+2 failed in 2.14s

@@ -45,6 +45,10 @@ class AccountValuation:
     stress: Fraction | None
     encumbered_marked: Fraction | None
     missing_assets: tuple[str, ...]
+    gross_assets: Fraction | None = None
+    gross_liabilities: Fraction | None = None
+    signed_suspense: Fraction | None = None
+    reconciliation_clear: bool = False
 
 
 def _rates(asset, numeraire, marks, at, max_age):
@@ -62,6 +66,7 @@ def value_account(balances, numeraire, marks, at, max_age: timedelta, *, unresol
     if max_age <= timedelta(0) or at.utcoffset() is None:
         raise ValueError("valuation requires an aware cutoff and a positive mark age")
     marked, executable, stress, encumbered = Fraction(0), Fraction(0), Fraction(0), Fraction(0)
+    gross_assets, gross_liabilities, signed_suspense = Fraction(0), Fraction(0), Fraction(0)
     missing = set()
     for account, quanta in balances:
         kind = account.account_class
@@ -75,7 +80,14 @@ def value_account(balances, numeraire, marks, at, max_age: timedelta, *, unresol
             continue
         mid, bid, ask, stress_bid, stress_ask = rates
         units = Fraction(quanta, 10**account.scale.atomic_exponent)
-        marked += units * mid
+        mid_value = units * mid
+        marked += mid_value
+        if kind in _LIABILITIES:
+            gross_liabilities -= mid_value
+        elif kind == AccountClass.SUSPENSE_UNRECONCILED:
+            signed_suspense += mid_value
+        else:
+            gross_assets += mid_value
         if kind == AccountClass.ASSET_AVAILABLE:
             executable += units * bid
             stress += units * stress_bid
@@ -85,10 +97,10 @@ def value_account(balances, numeraire, marks, at, max_age: timedelta, *, unresol
         elif kind != AccountClass.SUSPENSE_UNRECONCILED:
             encumbered += units * mid
     if missing:
-        return AccountValuation(None, None, None, None, tuple(sorted(missing)))
+        return AccountValuation(None, None, None, None, tuple(sorted(missing)), reconciliation_clear=not unresolved)
     if unresolved:
-        return AccountValuation(marked, None, None, encumbered, ())
-    return AccountValuation(marked, executable, stress, encumbered, ())
+        return AccountValuation(marked, None, None, encumbered, (), gross_assets, gross_liabilities, signed_suspense, False)
+    return AccountValuation(marked, executable, stress, encumbered, (), gross_assets, gross_liabilities, signed_suspense, True)
 
 
 VALUATION_COMPONENTS = (

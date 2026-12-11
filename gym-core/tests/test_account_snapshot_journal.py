@@ -50,14 +50,19 @@ def test_snapshot_staleness_is_checked_even_without_orders(tmp_path):
 def test_snapshot_and_order_append_are_one_transaction(tmp_path):
     with ExternalJournal(tmp_path / "journal.db") as journal:
         journal.record(snapshot())
-        journal.conn.executescript("""
-            CREATE TRIGGER force_snapshot_failure BEFORE INSERT ON external_account_snapshots
-            BEGIN SELECT RAISE(ABORT, 'snapshot test failure'); END;
-        """)
-        with pytest.raises(sqlite3.DatabaseError, match="snapshot test failure"):
-            journal.record(snapshot("2026-11-03T12:01:00Z", orders=[{
-                "client_id": "manual-1", "status": "NEW", "filled": "0",
-            }]))
+        def reject_snapshot_insert(action, table, *_):
+            if action == sqlite3.SQLITE_INSERT and table == "external_account_snapshots":
+                return sqlite3.SQLITE_DENY
+            return sqlite3.SQLITE_OK
+
+        journal.conn.set_authorizer(reject_snapshot_insert)
+        try:
+            with pytest.raises(sqlite3.DatabaseError, match="not authorized"):
+                journal.record(snapshot("2026-11-03T12:01:00Z", orders=[{
+                    "client_id": "manual-1", "status": "NEW", "filled": "0",
+                }]))
+        finally:
+            journal.conn.set_authorizer(None)
         assert journal.events() == []
         assert journal.latest_snapshot()["observed_at"] == "2026-11-03T12:00:00Z"
 
@@ -229,6 +234,8 @@ def test_concurrent_first_open_on_new_database(tmp_path, attempt):
 
 
 def test_wal_setup_stops_retrying_at_deadline(tmp_path, monkeypatch):
+    from gym.adapters import sqlite_migrations
+
     connect = sqlite3.connect
     attempts = []
 
@@ -244,7 +251,7 @@ def test_wal_setup_stops_retrying_at_deadline(tmp_path, monkeypatch):
     monkeypatch.setattr(journal_mod.sqlite3, "connect", lambda *args, **kwargs:
                         connect(*args, **kwargs, factory=BusyConnection))
     times = iter((0, 6))
-    monkeypatch.setattr(journal_mod, "monotonic", lambda: next(times))
+    monkeypatch.setattr(sqlite_migrations, "monotonic", lambda: next(times))
     with pytest.raises(sqlite3.OperationalError, match="locked"):
         ExternalJournal(tmp_path / "journal.db")
     assert len(attempts) == 1

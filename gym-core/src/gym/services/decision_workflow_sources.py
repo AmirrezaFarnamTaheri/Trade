@@ -12,6 +12,7 @@ from ..domain.decision_contracts import (
 from ..domain.decision_workflow import SIMULATIONS
 from ..domain.market_models import instant
 from ..domain.model import iso
+from ..domain.paper_instruments import declared_quote, instrument_set
 from ..domain.strategy import digest
 from .claims.sources import EvidenceJournalReader
 from .research_observations import EvidenceUnavailable, require_usable
@@ -21,6 +22,8 @@ def capture_sources(request, evidence_root, store, consumed_at):
     at = instant(request["as_of"])
     if not at <= consumed_at < instant(request["expires_at"]):
         raise ValueError("a new paper decision cannot be future or expired")
+    if "instruments" in request:
+        instrument_set(request["instruments"], consumed_at, quote_scale=declared_quote(request))
     sources = []
     with EvidenceJournalReader(Path(evidence_root) / "research_protocol.sqlite3",
                                store=store, clock=lambda: consumed_at) as reader:

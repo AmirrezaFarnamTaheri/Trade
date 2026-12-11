@@ -12,12 +12,17 @@ from contextlib import closing
 from pathlib import Path
 
 from ..adapters.run_store import load_verified_run, run_path
+from ..adapters.sqlite_access import open_readonly_sqlite
 from ..adapters.wallex_account_read import ReadUncertain, parse_account_json
 from ..domain.market_models import fields
 from ..domain.model import iso, now_utc, parse_ts
 from .actions.catalog import HEAVY_ACTIONS
-from .research_ledger import MULTICURRENCY_WORKER_SECONDS
-from .research_worker_limits import join_windows_job, limit_posix_worker, windows_job
+from .research_worker_limits import (
+    MULTICURRENCY_WORKER_SECONDS,
+    join_windows_job,
+    limit_posix_worker,
+    windows_job,
+)
 
 DEADLINE_SECONDS = 120
 MAX_DEADLINE_SECONDS = 600
@@ -28,7 +33,9 @@ DEADLINE_WARN = 0.75  # a run above this share of its deadline is one data-growt
 MAX_OUTPUT = 2 * 1024 * 1024
 MAX_STDERR = 8192
 AUTONOMOUS_RESUME = "internal-autonomous-paper-resume"
-_WORKER_ACTIONS = HEAVY_ACTIONS | {AUTONOMOUS_RESUME}
+CONTROLLER_CYCLE = "internal-paper-controller-cycle"
+NATIVE_PRODUCER = "internal-paper-native-producer"
+_WORKER_ACTIONS = HEAVY_ACTIONS | {AUTONOMOUS_RESUME, CONTROLLER_CYCLE, NATIVE_PRODUCER}
 
 
 def _sanitize_stderr_tail(raw: bytes) -> str:
@@ -76,7 +83,7 @@ def work_estimate(root, value) -> int | None:
     if not path.is_file():
         return None
     try:
-        conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+        conn = open_readonly_sqlite(path)
         try:
             marks = ",".join("?" for _ in symbols)
             return conn.execute(f"SELECT count(*) FROM (SELECT 1 FROM book_top WHERE instrument_id IN ({marks}) "
@@ -102,7 +109,7 @@ def _tick_deadline(root, at):
         return MAX_DEADLINE_SECONDS
     cutoff = iso(parse_ts(at) if at is not None else now_utc())
     try:
-        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(path)) as db:
             mixed = db.execute("SELECT 1 FROM jobs WHERE enabled=1 AND next_at<=? "
                                "AND json_type(body,'$.cash_by_currency')='object' LIMIT 1", (cutoff,)).fetchone()
     except sqlite3.Error:
@@ -122,8 +129,7 @@ def _long_portfolio_request(root, action, value, store):
             if run_path(root / "runs", run_id).exists():
                 return False
         elif action == "replay-resume" and type(value.get("checkpoint_id")) is str and len(value["checkpoint_id"]) == 64:
-            uri = (root / "experiments.sqlite3").resolve().as_uri()
-            with closing(sqlite3.connect(uri + "?mode=ro", uri=True, timeout=5)) as db:
+            with closing(open_readonly_sqlite(root / "experiments.sqlite3", timeout=5)) as db:
                 row = db.execute("SELECT json_extract(body,'$.run_id') FROM events WHERE id=? "
                                  "AND kind='PORTFOLIO_CHECKPOINT' AND json_extract(body,'$.store')=?",
                                  (value["checkpoint_id"], store)).fetchone()
@@ -285,6 +291,15 @@ def _serve_request():
             raise ValueError("unsupported supervised paper calculation")
         if request["action"] == AUTONOMOUS_RESUME:
             result = _autonomous_resume(request)
+        elif request["action"] == CONTROLLER_CYCLE:
+            from .paper_controller_cycle import execute_controller_cycle
+            fields(request["value"], "cycle_id")
+            result = execute_controller_cycle(request["root"], request["value"]["cycle_id"], store=request["store"])
+        elif request["action"] == NATIVE_PRODUCER:
+            from .paper_controller_source import execute_native_producer_step
+            fields(request["value"], "plan_id sequence")
+            result = execute_native_producer_step(request["root"], request["value"]["plan_id"],
+                request["value"]["sequence"], store=request["store"])
         elif request["action"] in ("comparison", "validation"):
             from .research import saved_comparison
             result = saved_comparison(Path(request["root"]), request["value"], store=request["store"],

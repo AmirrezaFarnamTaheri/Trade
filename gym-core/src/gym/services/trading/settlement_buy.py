@@ -36,12 +36,19 @@ class SettlementBuyWorkflow:
     def queue(self, plan, expected_seq, *, at):
         return self.oms.store.queue_contingent_buy(self.oms.scope, plan, expected_seq, at=at)
 
-    def on_book(self, instrument_id, book, request, *, at, risk_policy=None):
+    def on_book(self, instrument_id, book, request, *, at, risk_policy=None, portfolio_scope_revisions=()):
         ids = self.oms.store.pending_contingent_buys(self.oms.scope, instrument_id, at=at)
-        return tuple(self.evaluate(order_id, instrument_id, book, request, at=at, risk_policy=risk_policy)
-                     for order_id in ids)
+        revisions, actions = portfolio_scope_revisions, []
+        for order_id in ids:
+            action = self.evaluate(order_id, instrument_id, book, request, at=at, risk_policy=risk_policy,
+                                   portfolio_scope_revisions=revisions)
+            actions.append(action)
+            if action.status == "ADMITTED" and revisions:
+                revisions = tuple((scope, action.receipt.seq if scope == self.oms.scope else seq)
+                                  for scope, seq in revisions)
+        return tuple(actions)
 
-    def evaluate(self, order_id, instrument_id, book, request, *, at, risk_policy=None):
+    def evaluate(self, order_id, instrument_id, book, request, *, at, risk_policy=None, portfolio_scope_revisions=()):
         state = self.oms.store.contingent_buy_state(self.oms.scope, order_id)
         if state is None:
             raise ValueError("contingent buy was not queued in this account")
@@ -59,15 +66,18 @@ class SettlementBuyWorkflow:
         envelope, scales = _resize(self.oms.scope, state, request, book, at)
         if not envelope.feasible:
             return SettlementBuyAction(order_id, envelope.rejection_code)
-        return self._admit(state, envelope, scales, book, at, risk_policy)
+        if portfolio_scope_revisions and dict(portfolio_scope_revisions).get(self.oms.scope) != state.seq:
+            return SettlementBuyAction(order_id, "SCOPED_STATE_CHANGED")
+        return self._admit(state, envelope, scales, book, at, risk_policy, portfolio_scope_revisions)
 
-    def _admit(self, state, envelope, scales, book, at, risk_policy):
+    def _admit(self, state, envelope, scales, book, at, risk_policy, portfolio_scope_revisions=()):
         plan = state.plan
         try:
             receipt = self.oms.admit(
                 plan.order_id, plan.frame_id, state.seq, SpotOrderTerms(plan.base, plan.quote, "BUY"),
                 envelope, scales, at=at, parent_settlements=tuple(sale.proof for sale in state.sales),
                 risk_policy=risk_policy, contingent_buy_sha256=plan.sha256, quote_available_at_ns=epoch_ns(book.ts_avail),
+                portfolio_scope_revisions=portfolio_scope_revisions,
             )
         except StaleAdmissionError:
             return SettlementBuyAction(plan.order_id, "SCOPED_STATE_CHANGED")

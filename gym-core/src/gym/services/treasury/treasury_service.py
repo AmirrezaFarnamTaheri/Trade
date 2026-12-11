@@ -17,7 +17,7 @@ from ...domain.accounting.double_entry_ledger import (
 )
 from ...domain.accounting.templates import external_withdrawal_initiate_postings
 from ...domain.accounting.valuation import ValuationMark, value_account
-from ...domain.forecasts.proposals import CapitalBudgetRequest
+from ...domain.accounting.capital import CapitalBudgetRequest
 from ...domain.instruments.quanta import AssetScaleSpec
 
 

@@ -54,6 +54,7 @@ CLI_ACTIONS = tuple(dict.fromkeys((
 )))
 
 CLI_ONLY_ACTIONS = {
+    "external-order-balance-check": "compare explicitly selected saved receipts and balance basis",
     "shadow-portfolio-record": "prospective paper journal append",
     "shadow-portfolio-score": "read-only prospective paper account score",
     "raw-replay-audit": "read-only archived frame comparison for a bounded receipt interval",

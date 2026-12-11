@@ -1,0 +1,403 @@
+{
+  "base": "c07e28203f785cfad37cd11f42e3f8246b0eb590",
+  "target": "3bb9dd3292c800e3fc35d45a906babd5e4199773",
+  "moved_functions": [
+    {
+      "name": "trade_ledger",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "ef6d2ad1073b822e23cdd9d1e0019e9913792c6078f43aa58a05d4b7f284f1c8"
+    },
+    {
+      "name": "booked_notionals",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "9679bf57ab4068cc9be018c2cf22c5d935b9b273cbdd38719519fa28cbb3892c"
+    },
+    {
+      "name": "_base_fee",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "eac3d38785c91796ef741b90d76f0dcd2c0d8daddf232cd0c6542e838d08cc66"
+    },
+    {
+      "name": "result_trade_ledger",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "0eb611d65a7e920dc2651de6cbd42d932c4f98fbdba2b655601ed9695dfeb044"
+    },
+    {
+      "name": "_ledger",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "f7ac85897340d67c846ef840320d2e9b679ebe26f801e685b2ffa4af3f98a973"
+    },
+    {
+      "name": "_text",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "e7b5875e0fc64ac360d65debf5a92a3decb8d3ffa9980d97b3a64b9b3e1a9b9f"
+    },
+    {
+      "name": "_consume",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "1420de4f67a88247544a7e06a74ff28a3154990b5352ed3a786accf459f75b39"
+    },
+    {
+      "name": "_sell",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "f64a82d1b6b3c48be86eecc252675a6ff76abc7854c6df49edc738ae1a2919c3"
+    },
+    {
+      "name": "opening_trade_ledger",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "e204e23b592463dae4057a8dfb5bff7f0a478c2f7be229a6350996541814b284"
+    },
+    {
+      "name": "_initial_lots",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "4b5c526742144b306334c6dfb97f22df2a2c7589b0fb86302f51b2a40099ad1d"
+    },
+    {
+      "name": "_conservation",
+      "from": "services/autonomous_paper_replay.py",
+      "to": "services/autonomous_paper_results.py",
+      "normalized_ast_sha256": "b9f9d87430312d870e47339134d4d21c0b7f78a7d4690d920f4fc982330be4cc"
+    },
+    {
+      "name": "native_result",
+      "from": "services/autonomous_paper_replay.py",
+      "to": "services/autonomous_paper_results.py",
+      "normalized_ast_sha256": "ca05e42bab623e25e98ce39bd586a44ce0d8e603c8b1e58bf3b9648e91615394"
+    },
+    {
+      "name": "report_result",
+      "from": "services/autonomous_paper_replay.py",
+      "to": "services/autonomous_paper_results.py",
+      "normalized_ast_sha256": "d113b22023b6b46241b4e7d7005b424d2deda6a076d8be61946ef58b90e48c87"
+    },
+    {
+      "name": "_verdict",
+      "from": "services/evidence.py",
+      "to": "services/trial_catalog.py",
+      "normalized_ast_sha256": "8ab0f38d1bedce47fa633f73ca732e48bdc65c7e7be52141b751ed6c7cc0606a"
+    },
+    {
+      "name": "trials",
+      "from": "services/evidence.py",
+      "to": "services/trial_catalog.py",
+      "normalized_ast_sha256": "7f15a5fd34977020f4833e9d39b12fa33bfaa42b41d439a7b1672af3b91f5240"
+    },
+    {
+      "name": "_final_probability",
+      "from": "services/evidence.py",
+      "to": "services/trial_catalog.py",
+      "normalized_ast_sha256": "5a4f6a7bb1b84b970826c9a907fcda047eafe4840de4a9a2628426d45a75e6e4"
+    }
+  ],
+  "removed_imports": [
+    "ImportFrom(module='opening_trade_ledger', names=[alias(name='opening_trade_ledger')], level=1)",
+    "ImportFrom(module='performance', names=[alias(name='_base_fee')], level=1)"
+  ],
+  "governance_import_redirects": 1,
+  "unchanged_remaining_functions": [
+    "domain/performance.py:_abstentions",
+    "domain/performance.py:_activity",
+    "domain/performance.py:_benchmark",
+    "domain/performance.py:_bootstrap",
+    "domain/performance.py:_constant_aware_mean",
+    "domain/performance.py:_exposure",
+    "domain/performance.py:_lo_factor",
+    "domain/performance.py:_position_time",
+    "domain/performance.py:_sharpe_block",
+    "domain/performance.py:deflated_sharpe",
+    "domain/performance.py:expected_max_sharpe",
+    "domain/performance.py:lo_annualized_sharpe",
+    "domain/performance.py:market_open_annualization",
+    "domain/performance.py:minimum_track_record_length",
+    "domain/performance.py:performance",
+    "domain/performance.py:probabilistic_sharpe",
+    "domain/performance.py:return_moments",
+    "domain/performance.py:sampled_drawdown",
+    "domain/performance.py:selection_check",
+    "domain/performance.py:signal_attribution",
+    "domain/portfolio_diagnostics.py:_directional_attribution",
+    "domain/portfolio_diagnostics.py:_fx_attribution",
+    "domain/portfolio_diagnostics.py:_opening_mark_change",
+    "domain/portfolio_diagnostics.py:aggregate_portfolio_trade_stats",
+    "domain/portfolio_diagnostics.py:economic_portfolio_attribution",
+    "domain/portfolio_diagnostics.py:portfolio_inventory_timeline",
+    "domain/portfolio_diagnostics.py:portfolio_metrics",
+    "domain/portfolio_diagnostics.py:qualify_es_tail",
+    "services/autonomous_paper_replay.py:_replay_account",
+    "services/autonomous_paper_replay.py:run_autonomous_replay",
+    "services/autonomous_paper_shared.py:_advance_shared",
+    "services/autonomous_paper_shared.py:_capture",
+    "services/autonomous_paper_shared.py:_engine",
+    "services/autonomous_paper_shared.py:_finished",
+    "services/autonomous_paper_shared.py:_no_trade",
+    "services/autonomous_paper_shared.py:_stream",
+    "services/autonomous_paper_shared.py:run_shared_autonomous_replay",
+    "services/evidence.py:_journal_e_process",
+    "services/evidence.py:evidence",
+    "services/evidence.py:forward",
+    "services/evidence.py:forward_breadth",
+    "services/evidence.py:forward_mix",
+    "services/evidence.py:programme",
+    "services/trial_governance.py:_allocation_parity",
+    "services/trial_governance.py:_summarize_journal",
+    "services/trial_governance.py:active_sqlite_trials",
+    "services/trial_governance.py:build_release_bundle",
+    "services/trial_governance.py:check_registration_budget",
+    "services/trial_governance.py:enforce_two_trial_budget",
+    "services/trial_governance.py:journal_continuity_report",
+    "services/trial_governance.py:record_analyst_peek",
+    "services/trial_governance.py:verify_release_attestation"
+  ],
+  "baseline_behavior_comparisons": [
+    {
+      "case": "empty",
+      "precision": 6,
+      "result_sha256": "1654dae4ab261e91004f4544267f6f90010c03a573772e186389bc706504ca90"
+    },
+    {
+      "case": "mixed_fees_partial_fifo",
+      "precision": 6,
+      "result_sha256": "f254b48531d01c30509140fd605f4bfead6de0d4821b79434ff58a2537c496b5"
+    },
+    {
+      "case": "mixed_fees_flatten_rebate",
+      "precision": 6,
+      "result_sha256": "fbfcac694a995ca2ccc1e0c3ac517ef4bee552175b046fd11d3204f05dfffdd5"
+    },
+    {
+      "case": "legacy_received_fee",
+      "precision": 6,
+      "result_sha256": "67d4207bc2b74e8d2b5c973eece3d02b025c9594c6820370fe3e5ffe563cbcb0"
+    },
+    {
+      "case": "rounded_receipt_fallback",
+      "precision": 6,
+      "result_sha256": "caf309f50407d31ef2b0a6e9d4462c3c53b8a2eb8511cd920ade3cbf887f96a0"
+    },
+    {
+      "case": "booked_gross_amounts",
+      "precision": 6,
+      "result_sha256": "f965d5b6f699efc8abdd00e430c2c04d576c0e2e100b7e83654a1130eaa18ccd"
+    },
+    {
+      "case": "exact_without_opening",
+      "precision": 6,
+      "result_sha256": "84ff6268dbfe582b20e6499d5cf320ad2cc554b0035f27bcce1b14f1a348308d"
+    },
+    {
+      "case": "rational_opening_partial",
+      "precision": 6,
+      "result_sha256": "21ce0998cd6686848546086ca3bb7cbe25e1e9db07194e365320b18c61a6c80d"
+    },
+    {
+      "case": "rational_opening_full",
+      "precision": 6,
+      "result_sha256": "e657940ba0c7356884b87587e8760671fa905441272d0d0b46729f64d6d6bd82"
+    },
+    {
+      "case": "opening_and_purchased_base_fee",
+      "precision": 6,
+      "result_sha256": "bad748c125581d840d59a164eceb76f851089c94039f5cd024d2ca1db8f7cfa9"
+    },
+    {
+      "case": "legacy_overdraw",
+      "precision": 6,
+      "result_sha256": "e8babffcb6e19796c9cc3a2f650549beee10a9e4da6a4bbda2a9dd17bfe505f8"
+    },
+    {
+      "case": "exact_overdraw",
+      "precision": 6,
+      "result_sha256": "0c77059fc306be0fbff8512ee2d099ff0005665180e9f7223b37c9140b62848d"
+    },
+    {
+      "case": "unsupported_fee_currency",
+      "precision": 6,
+      "result_sha256": "5901ca035f1580b1c4287344d95519312941956f9bc6129608851e42893fb169"
+    },
+    {
+      "case": "duplicate_quote_posting",
+      "precision": 6,
+      "result_sha256": "94e101e30d0a13e3c3eae85047b50a0b448e59e4c61a425f37089f6a19cce0c0"
+    },
+    {
+      "case": "missing_quote_posting",
+      "precision": 6,
+      "result_sha256": "b73b3e866f00487d433bd0c776171e97fea42db2f32c5ebfe3fb2f3354591d3d"
+    },
+    {
+      "case": "fill_precedes_opening",
+      "precision": 6,
+      "result_sha256": "72d9c083eb6a0a96fa0cdd0df340f2b6d41bbaa1cc4bde37aa96389ffa775242"
+    },
+    {
+      "case": "empty",
+      "precision": 28,
+      "result_sha256": "1654dae4ab261e91004f4544267f6f90010c03a573772e186389bc706504ca90"
+    },
+    {
+      "case": "mixed_fees_partial_fifo",
+      "precision": 28,
+      "result_sha256": "f254b48531d01c30509140fd605f4bfead6de0d4821b79434ff58a2537c496b5"
+    },
+    {
+      "case": "mixed_fees_flatten_rebate",
+      "precision": 28,
+      "result_sha256": "fbfcac694a995ca2ccc1e0c3ac517ef4bee552175b046fd11d3204f05dfffdd5"
+    },
+    {
+      "case": "legacy_received_fee",
+      "precision": 28,
+      "result_sha256": "67d4207bc2b74e8d2b5c973eece3d02b025c9594c6820370fe3e5ffe563cbcb0"
+    },
+    {
+      "case": "rounded_receipt_fallback",
+      "precision": 28,
+      "result_sha256": "caf309f50407d31ef2b0a6e9d4462c3c53b8a2eb8511cd920ade3cbf887f96a0"
+    },
+    {
+      "case": "booked_gross_amounts",
+      "precision": 28,
+      "result_sha256": "f965d5b6f699efc8abdd00e430c2c04d576c0e2e100b7e83654a1130eaa18ccd"
+    },
+    {
+      "case": "exact_without_opening",
+      "precision": 28,
+      "result_sha256": "84ff6268dbfe582b20e6499d5cf320ad2cc554b0035f27bcce1b14f1a348308d"
+    },
+    {
+      "case": "rational_opening_partial",
+      "precision": 28,
+      "result_sha256": "21ce0998cd6686848546086ca3bb7cbe25e1e9db07194e365320b18c61a6c80d"
+    },
+    {
+      "case": "rational_opening_full",
+      "precision": 28,
+      "result_sha256": "e657940ba0c7356884b87587e8760671fa905441272d0d0b46729f64d6d6bd82"
+    },
+    {
+      "case": "opening_and_purchased_base_fee",
+      "precision": 28,
+      "result_sha256": "bad748c125581d840d59a164eceb76f851089c94039f5cd024d2ca1db8f7cfa9"
+    },
+    {
+      "case": "legacy_overdraw",
+      "precision": 28,
+      "result_sha256": "e8babffcb6e19796c9cc3a2f650549beee10a9e4da6a4bbda2a9dd17bfe505f8"
+    },
+    {
+      "case": "exact_overdraw",
+      "precision": 28,
+      "result_sha256": "0c77059fc306be0fbff8512ee2d099ff0005665180e9f7223b37c9140b62848d"
+    },
+    {
+      "case": "unsupported_fee_currency",
+      "precision": 28,
+      "result_sha256": "5901ca035f1580b1c4287344d95519312941956f9bc6129608851e42893fb169"
+    },
+    {
+      "case": "duplicate_quote_posting",
+      "precision": 28,
+      "result_sha256": "94e101e30d0a13e3c3eae85047b50a0b448e59e4c61a425f37089f6a19cce0c0"
+    },
+    {
+      "case": "missing_quote_posting",
+      "precision": 28,
+      "result_sha256": "b73b3e866f00487d433bd0c776171e97fea42db2f32c5ebfe3fb2f3354591d3d"
+    },
+    {
+      "case": "fill_precedes_opening",
+      "precision": 28,
+      "result_sha256": "72d9c083eb6a0a96fa0cdd0df340f2b6d41bbaa1cc4bde37aa96389ffa775242"
+    },
+    {
+      "case": "empty",
+      "precision": 160,
+      "result_sha256": "1654dae4ab261e91004f4544267f6f90010c03a573772e186389bc706504ca90"
+    },
+    {
+      "case": "mixed_fees_partial_fifo",
+      "precision": 160,
+      "result_sha256": "f254b48531d01c30509140fd605f4bfead6de0d4821b79434ff58a2537c496b5"
+    },
+    {
+      "case": "mixed_fees_flatten_rebate",
+      "precision": 160,
+      "result_sha256": "fbfcac694a995ca2ccc1e0c3ac517ef4bee552175b046fd11d3204f05dfffdd5"
+    },
+    {
+      "case": "legacy_received_fee",
+      "precision": 160,
+      "result_sha256": "67d4207bc2b74e8d2b5c973eece3d02b025c9594c6820370fe3e5ffe563cbcb0"
+    },
+    {
+      "case": "rounded_receipt_fallback",
+      "precision": 160,
+      "result_sha256": "caf309f50407d31ef2b0a6e9d4462c3c53b8a2eb8511cd920ade3cbf887f96a0"
+    },
+    {
+      "case": "booked_gross_amounts",
+      "precision": 160,
+      "result_sha256": "f965d5b6f699efc8abdd00e430c2c04d576c0e2e100b7e83654a1130eaa18ccd"
+    },
+    {
+      "case": "exact_without_opening",
+      "precision": 160,
+      "result_sha256": "84ff6268dbfe582b20e6499d5cf320ad2cc554b0035f27bcce1b14f1a348308d"
+    },
+    {
+      "case": "rational_opening_partial",
+      "precision": 160,
+      "result_sha256": "21ce0998cd6686848546086ca3bb7cbe25e1e9db07194e365320b18c61a6c80d"
+    },
+    {
+      "case": "rational_opening_full",
+      "precision": 160,
+      "result_sha256": "e657940ba0c7356884b87587e8760671fa905441272d0d0b46729f64d6d6bd82"
+    },
+    {
+      "case": "opening_and_purchased_base_fee",
+      "precision": 160,
+      "result_sha256": "bad748c125581d840d59a164eceb76f851089c94039f5cd024d2ca1db8f7cfa9"
+    },
+    {
+      "case": "legacy_overdraw",
+      "precision": 160,
+      "result_sha256": "e8babffcb6e19796c9cc3a2f650549beee10a9e4da6a4bbda2a9dd17bfe505f8"
+    },
+    {
+      "case": "exact_overdraw",
+      "precision": 160,
+      "result_sha256": "0c77059fc306be0fbff8512ee2d099ff0005665180e9f7223b37c9140b62848d"
+    },
+    {
+      "case": "unsupported_fee_currency",
+      "precision": 160,
+      "result_sha256": "5901ca035f1580b1c4287344d95519312941956f9bc6129608851e42893fb169"
+    },
+    {
+      "case": "duplicate_quote_posting",
+      "precision": 160,
+      "result_sha256": "94e101e30d0a13e3c3eae85047b50a0b448e59e4c61a425f37089f6a19cce0c0"
+    },
+    {
+      "case": "missing_quote_posting",
+      "precision": 160,
+      "result_sha256": "b73b3e866f00487d433bd0c776171e97fea42db2f32c5ebfe3fb2f3354591d3d"
+    },
+    {
+      "case": "fill_precedes_opening",
+      "precision": 160,
+      "result_sha256": "72d9c083eb6a0a96fa0cdd0df340f2b6d41bbaa1cc4bde37aa96389ffa775242"
+    }
+  ]
+}

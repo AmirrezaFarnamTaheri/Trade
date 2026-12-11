@@ -11,6 +11,7 @@ from ...adapters.persistence.financial_store import (
     LedgerReceipt,
     StaleAdmissionError,
 )
+from ...domain.accounting.double_entry_ledger import LedgerScope
 from ...domain.accounting.order_attempt import SpotOrderTerms
 from ...domain.bars import qualified
 from ...domain.execution.feasibility import (
@@ -48,6 +49,7 @@ class BarrierExitIntent:
     request: OrderFeasibilityRequest
     scales: Mapping[str, AssetScaleSpec]
     risk_policy: SpotGrossRiskPolicy | None = None
+    portfolio_scope_revisions: tuple[tuple[LedgerScope, int], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -166,7 +168,8 @@ class PositionBarrierScheduler:
         try:
             receipt = self.oms.admit_barrier_exit(intent.order_id, lot_id, intent.frame_id, intent.terms, envelope,
                                                 intent.scales, capital_lease_id=intent.capital_lease_id, at=at,
-                                                risk_policy=intent.risk_policy)
+                                                risk_policy=intent.risk_policy,
+                                                portfolio_scope_revisions=intent.portfolio_scope_revisions)
         except StaleAdmissionError:
             return BarrierAction(trigger, "EXIT_DEFERRED", rejection_code="SCOPED_STATE_CHANGED")
         except AdmissionsFrozenError:

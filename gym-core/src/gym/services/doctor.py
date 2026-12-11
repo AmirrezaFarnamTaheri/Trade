@@ -12,6 +12,8 @@ from datetime import UTC, datetime, timedelta
 from itertools import pairwise
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
+
 PASS, WARN, FAIL, SKIP = "PASS", "WARN", "FAIL", "SKIP"
 BACKUP_STALE = timedelta(hours=36)
 FEED_STALE = timedelta(minutes=10)  # the collector writes quotes every few seconds while the venue is reachable
@@ -105,7 +107,7 @@ def _sqlite_only(name: str, path: Path):
     if not path.exists():
         return _check(name, SKIP, "not created yet")
     try:
-        conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)
+        conn = open_readonly_sqlite(path, timeout=5)
         try:
             result = conn.execute("PRAGMA integrity_check").fetchone()[0]
         finally:
@@ -196,7 +198,7 @@ def diagnose(root: Path, now: datetime, *, full: bool = False, archives: list[Pa
     from .venue_facts import VenueFactsJournal
     checks = []
     checks += _market(root, now, full, archives or [], quick)
-    from .arm_preflight import ticket_feasibility
+    from .trading.ticket_feasibility import ticket_feasibility
     if (root/"arm-policy.json").is_file():
         feasibility = ticket_feasibility(root)
         checks.append(_check("portfolio_ticket_feasibility", PASS if feasibility["ok"] else WARN, feasibility["detail"]))

@@ -1,0 +1,35 @@
+{
+  "schema": "tradinggym-horizon-review-validation/1",
+  "at": "2026-12-10T14:15:01.096067+03:30",
+  "base_head": "d6148a96f7b22cd7c5d7832b47784dae272a1373",
+  "dependency_head": "6970beb2aab812777f1cce0ae62bc23e0d39ae82",
+  "worker_source_uncommitted_at_validation": true,
+  "python": "3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]",
+  "tests": "........................................................................ [ 72%]\n...........................                                              [100%]\n99 passed in 59.67s",
+  "commands": [
+    "PYTHONPATH=gym-core/src:gym-core <shared-locked-python> -m pytest gym-core/tests/test_portfolio_horizon_review.py gym-core/tests/test_paper_account_transfers.py gym-core/tests/test_paper_account_transfer_contract.py gym-core/tests/test_paper_account_transfer_recovery.py gym-core/tests/test_paper_account_transfer_barrier.py gym-core/tests/test_paper_instruments.py -q",
+    "<shared-locked-python> -m ruff check <six scoped source and test files>",
+    "cd gym-core && <shared-locked-python> scripts/complexity_ratchet.py"
+  ],
+  "ruff": "PASSED",
+  "complexity": {
+    "ceiling_unchanged": 20,
+    "functions_above_ceiling": 0,
+    "problems": 0
+  },
+  "files": {
+    "gym-core/src/gym/domain/portfolio_horizon_review.py": "f75549b16967960d60e6f8720ea67f47818100d878a037d54f1318109d1c904e",
+    "gym-core/src/gym/domain/portfolio_horizon_arbitration.py": "4b45de2a79ea11c12c4c1e670fe63c3efc7425ce9bbdc3f347001be4dfe93174",
+    "gym-core/src/gym/services/portfolio_horizon_review.py": "219ef41f9873a204c8de01bd075b7b9001bd7976c1cce3e1b144ef4b5a378fb6",
+    "gym-core/src/gym/services/paper_account_transfer_records.py": "046a2267aa7d6774a459feaa98a1e4ed5eec192d355b12a59a7b97ea9316ccc4",
+    "gym-core/tests/test_portfolio_horizon_review.py": "e0563eb35acf695eda8782135ea8f0be037b8fcd38b63aa3ec30130cbaff2e89",
+    "gym-core/tests/test_paper_account_transfer_barrier.py": "5f3b614ea85f02d7edc6f3e4cf5dfda096039a7da1a315442628476ecc2402fa",
+    "gym-core/uv.lock": "cda8fb101819c3a73b78b2964ea15e28c6bbeb250a395537ed8a9a70126f73bb"
+  },
+  "limitations": [
+    "Focused integration cohort; root owns complete-suite and hosted exact-head CI.",
+    "Both dependencies are separately authored: root spot48d5276 and paired transfers16067b2.",
+    "Independent transfer-barrier witness operations/assertions retained; import formatting only.",
+    "No original qualification/adoption acceptance changed."
+  ]
+}

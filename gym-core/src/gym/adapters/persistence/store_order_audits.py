@@ -7,7 +7,7 @@ from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
 
-from ...domain.accounting.capital import validate_lease_id
+from ...domain.accounting.capital import LEASE_PREFIX, validate_lease_id
 from ...domain.accounting.double_entry_ledger import (
     AccountClass,
     AccountingInvariantError,
@@ -31,13 +31,12 @@ from ...domain.accounting.order_attempt import (
     maker_order_ids,
 )
 from ...domain.execution.workflows import BarrierSpec
-from ...domain.instruments.lot_math import floor_fraction
 from ...domain.instruments.quanta import AssetScaleSpec
 from ...domain.model import (
     iso,
     parse_ts,
 )
-from ...domain.spot_risk import SpotRiskDenied
+from ...domain.spot_risk import SpotRiskDenied, validate_minimum_proceeds
 from .store_contracts import (
     _OWNED,
     MAX_ARBITRAGE_UNWIND_ATTEMPTS,
@@ -279,8 +278,8 @@ def _protective_orders(db, scope, lot_id):
         yield _previous_attempt(db, scope, order_id)
 
 
-def _scope_risk_inputs(db, scope):
-    balances = tuple(
+def _scope_balances(db, scope):
+    return tuple(
         (LedgerAccount(AssetScaleSpec(asset, exponent), AccountClass(cls), sub), int(qty))
         for asset, exponent, cls, sub, qty in db.execute(
             "SELECT b.asset,s.atomic_exponent,b.account_class,b.sub_key,b.balance_quanta "
@@ -288,6 +287,10 @@ def _scope_risk_inputs(db, scope):
             "WHERE (b.environment,b.venue_id,b.account_id)=(?,?,?) AND b.balance_quanta!='0'", scope,
         )
     )
+
+
+def _scope_risk_inputs(db, scope):
+    balances = _scope_balances(db, scope)
     attempts = {}
     rows = db.execute(
         "SELECT json_extract(a.payload_json,'$.order_event') FROM ledger_transactions a "
@@ -304,23 +307,52 @@ def _scope_risk_inputs(db, scope):
     return balances, tuple(attempts.values())
 
 
-def _enforce_spot_risk(risk, tx, balances, attempts):
+def _risk_order_reserve(tx):
     order = tx.order_event
     if order is None or order.kind != OrderEventKind.ADMIT:
         raise ValueError("spot risk assessment requires order admission")
     quote = order.terms.quote
-    quote_reserve = sum(
+    return sum(
         posting.delta_quanta for posting in tx.postings
         if posting.account.account_class == AccountClass.RESERVATION_HOLD
         and posting.account.sub_key == order.order_id and posting.account.scale == quote
     )
-    if risk.minimum_quote_proceeds:
-        limit = order.terms.limit_price
-        if limit is None or risk.minimum_quote_proceeds > floor_fraction(
-            Fraction(order.terms.base.amount(order.quantity_quanta)) * Fraction(limit) * 10**quote.atomic_exponent
-        ):
-            raise ValueError("risk proceeds exceed the admitted price and quantity")
-    report = risk.assess(balances, tuple(attempts), order.terms, order.quantity_quanta, quote_reserve)
+
+
+def _enforce_spot_risk(risk, tx, balances, attempts):
+    quote_reserve = _risk_order_reserve(tx)
+    order = tx.order_event
+    validate_minimum_proceeds(order.terms, order.quantity_quanta, risk.minimum_quote_proceeds)
+    funding = _admission_funding(tx) if risk.policy.cash_marks else ()
+    report = risk.assess(tuple(balances), tuple(attempts), order.terms, order.quantity_quanta, quote_reserve,
+                         funding=funding)
+    if not report.allowed:
+        raise SpotRiskDenied(report.reason)
+
+
+def _admission_funding(tx):
+    """Derive exact source debits from the journal effect, not proposed risk inputs."""
+    source_class = AccountClass.RESERVATION_HOLD if tx.capital_lease_id else AccountClass.ASSET_AVAILABLE
+    source_key = LEASE_PREFIX + tx.capital_lease_id if tx.capital_lease_id else ""
+    debits, credits = {}, {}
+    for posting in tx.postings:
+        account, amount = posting.account, posting.delta_quanta
+        if amount < 0 and account.account_class == source_class and account.sub_key == source_key:
+            debits[account] = debits.get(account, 0) - amount
+        elif amount > 0 and account.account_class == AccountClass.RESERVATION_HOLD and account.sub_key == tx.order_event.order_id:
+            credits[account.scale] = credits.get(account.scale, 0) + amount
+        else:
+            raise AccountingInvariantError("portfolio admission requires exact order funding postings")
+    if not debits or {account.scale: amount for account, amount in debits.items()} != credits:
+        raise AccountingInvariantError("portfolio admission requires matching order reserves")
+    return tuple(debits.items())
+
+
+def _enforce_portfolio_risk(risk, tx, scope_inputs):
+    reserve = _risk_order_reserve(tx)
+    order = tx.order_event
+    report = risk.assess_scopes(scope_inputs, tx.scope, order.terms, order.quantity_quanta, reserve,
+                                funding=_admission_funding(tx))
     if not report.allowed:
         raise SpotRiskDenied(report.reason)
 

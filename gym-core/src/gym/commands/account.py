@@ -55,6 +55,7 @@ def key_cmd(args) -> int:
 def account_cmd(args) -> int:
     """Sanitized account observations from the selected read-only transport."""
     from ..adapters.wallex_account_read import ReadUncertain
+    from ..adapters.wallex_order_evidence import InvalidOrderEvidence, merge_agreeing_order_observations
     from ..domain.account_observations import project_account
     from ..services.external_journal import ExternalJournal
 
@@ -71,14 +72,10 @@ def account_cmd(args) -> int:
             number = getattr(args, field, None)
             if number is not None:
                 pages.append(await reader.order_page(kind=kind, page=number, per_page=getattr(args, "per_page", 100)))
-        by_id = {row["client_id"]: row for row in evidence}
-        for page in pages:
-            for row in page["orders"]:
-                prior = by_id.get(row["client_id"])
-                if prior is not None and prior != row:
-                    raise ReadUncertain("order changed across separate observations; refresh before recording")
-                by_id[row["client_id"]] = row
-        evidence = list(by_id.values())
+        try:
+            evidence = merge_agreeing_order_observations(evidence, *(page["orders"] for page in pages))
+        except InvalidOrderEvidence as error:
+            raise ReadUncertain(str(error)) from error
         orders = [{"client_id": row["client_id"], "status": row["raw_status"],
                    "symbol": row["symbol"], "filled": row["executed_qty"]} for row in evidence]
         return balances, fee, orders, evidence, pages, getattr(reader, "receipts", [])

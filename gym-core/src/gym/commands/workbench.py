@@ -6,13 +6,16 @@ from tempfile import TemporaryDirectory
 from ..domain.market_models import fields
 from ..domain.model import parse_ts
 from .common import _strict_offline_json
+from .paper_accounts import ACTIONS as PAPER_ACCOUNT_ACTIONS
+from .paper_accounts import add_arguments as add_paper_account_arguments
+from .paper_accounts import command as paper_account_command
 
 
 def add_workbench_arguments(sub):
     workbench = sub.add_parser("workbench", help="local research, paper workflows and recoverable investigations")
     actions = workbench.add_subparsers(dest="workbench_action", required=True)
     _add_local_portfolio_arguments(actions)
-    _add_persistent_paper_arguments(actions)
+    add_paper_account_arguments(actions)
     for action in ("task-value", "liquidity", "thesis-fixture", "rl-study", "decision-context", "capability-scope",
                    "claim-exposure", "statements", "claim-journals"):
         parser = actions.add_parser(action)
@@ -89,46 +92,6 @@ def _autonomous_command(args):
     operation = prepare_autonomous_paper_research if args.workbench_action == "autonomous-prepare" else autonomous_paper_research
     return operation(args.root, _input(args), market_root=args.market_root, adapted_manifest=args.adapted_manifest,
                      adapted_manifest_sha256=args.adapted_manifest_sha256, store=args.store)
-
-
-def _add_persistent_paper_arguments(actions):
-    for action in ("paper-account-init", "paper-account-decision", "paper-account-bridge", "paper-treasury-reassess"):
-        parser = actions.add_parser(action, help="initialize, continue or reassess an explicit canonical PAPER account")
-        parser.add_argument("root", type=Path)
-        parser.add_argument("input", type=Path)
-        parser.add_argument("--store", choices=("demo", "live"), default="demo")
-        if action in ("paper-account-decision", "paper-account-bridge"):
-            parser.add_argument("--evidence-root", type=Path, required=True)
-        if action == "paper-account-bridge":
-            parser.add_argument("--autonomous-root", type=Path, required=True,
-                                help="existing frozen autonomous registration and result store")
-    inspect = actions.add_parser("paper-account", help="verify the latest canonical PAPER account revision")
-    inspect.add_argument("root", type=Path)
-    inspect.add_argument("account_id")
-    inspect.add_argument("--store", choices=("demo", "live"), default="demo")
-
-
-def _persistent_paper_command(args):
-    if args.workbench_action == "paper-treasury-reassess":
-        from ..services.paper_treasury_reassessment import reassess_paper_treasury
-
-        return reassess_paper_treasury(args.root, _input(args), store=args.store)
-    if args.workbench_action == "paper-account-bridge":
-        from ..services.autonomous_paper_bridge import autonomous_paper_account_bridge
-
-        return autonomous_paper_account_bridge(args.root, _input(args), autonomous_root=args.autonomous_root,
-                                               evidence_root=args.evidence_root, store=args.store)
-    from ..services.persistent_paper import (
-        initialize_paper_account,
-        persistent_paper_decision,
-        read_paper_account,
-    )
-
-    if args.workbench_action == "paper-account":
-        return read_paper_account(args.root, args.account_id, store=args.store)
-    if args.workbench_action == "paper-account-init":
-        return initialize_paper_account(args.root, _input(args), store=args.store)
-    return persistent_paper_decision(args.root, _input(args), evidence_root=args.evidence_root, store=args.store)
 
 
 def _input(args):
@@ -262,10 +225,10 @@ def workbench_cmd(args):
         result = adapt_local_data(_input(args), output_root=args.output_root)
     elif action in ("autonomous-paper", "autonomous-prepare", "autonomous-runner"):
         result = _autonomous_command(args)
-    elif action in ("paper-account", "paper-account-init", "paper-account-decision", "paper-account-bridge",
-                    "paper-treasury-reassess"):
-        result = _persistent_paper_command(args)
+    elif action in PAPER_ACCOUNT_ACTIONS:
+        result = paper_account_command(args)
     else:
         result = _scenario(action, _input(args))
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False, default=str))
-    return result["exit_code"] if action in ("thesis-monitor-watch", "autonomous-runner") else 0
+    return result["exit_code"] if action in ("thesis-monitor-watch", "autonomous-runner", "paper-controller",
+                                            "paper-controller-native") else 0

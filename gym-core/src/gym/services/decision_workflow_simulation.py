@@ -3,8 +3,6 @@
 import base64
 import hashlib
 import json
-import sqlite3
-from contextlib import closing
 from dataclasses import asdict
 from datetime import timedelta
 from decimal import Decimal
@@ -13,7 +11,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..adapters.persistence.financial_store import FinancialStore
-from ..domain.accounting.capital import RankedCapitalRequest
+from ..adapters.sqlite_access import copy_sqlite_snapshot
+from ..domain.accounting.capital import CapitalBudgetRequest, RankedCapitalRequest
 from ..domain.accounting.double_entry_ledger import AccountClass as C
 from ..domain.accounting.double_entry_ledger import (
     AccountingTransaction,
@@ -30,20 +29,20 @@ from ..domain.accounting.order_attempt import (
     SpotOrderTerms,
 )
 from ..domain.accounting.valuation import spot_interval_attribution
-from ..domain.decision_workflow import BASE_EXPONENT, QUOTE, SIMULATIONS, arbitrate
+from ..domain.decision_workflow import QUOTE, SIMULATIONS, arbitrate
 from ..domain.execution.feasibility import (
     FeasibilityBook,
     OrderFeasibilityRequest,
     OrderSide,
     PriceIntentMode,
-    VenueInstrumentRules,
     evaluate_order_feasibility,
 )
-from ..domain.forecasts.proposals import CapitalBudgetRequest
 from ..domain.instruments.lot_math import ceil_fraction, floor_fraction
 from ..domain.instruments.quanta import AssetScaleSpec
 from ..domain.market_models import instant
 from ..domain.model import iso
+from ..domain.paper_financial_actions import require_spot_financial_controls
+from ..domain.paper_instruments import base_scale, declared_quote, execution_rules, instrument_set
 from ..domain.paper_ledger import LedgerFill
 from ..domain.persistent_paper import TREASURY_HOLD
 from ..domain.rebalance_planner import (
@@ -54,7 +53,7 @@ from ..domain.rebalance_planner import (
     MarketQuoteSnapshot,
 )
 from ..domain.research_arithmetic import research_decimal_context
-from ..domain.spot_risk import SpotGrossRiskPolicy, illustrative_spot_stresses
+from ..domain.spot_risk import SpotAdmissionRisk, SpotGrossRiskPolicy, illustrative_spot_stresses
 from ..domain.strategy import digest
 from .decision_workflow_sources import decision_context
 from .trading.account_twin import AccountDigitalTwin, decimal_amount
@@ -63,11 +62,11 @@ from .trading.portfolio_engine import plan_rebalance
 from .trading.workflow_oms import SpotFill, WorkflowOMS
 
 
-def _fill_amounts(envelope, scenario, part, fee_rate):
+def _fill_amounts(envelope, scenario, part, fee_rate, *, base_exponent=8, quote_exponent=QUOTE.atomic_exponent):
     quantities = ((envelope.qty_quanta,) if scenario == "FULL_FILL_AT_SUPPLIED_BOOK" else
                   (envelope.qty_quanta // 2, envelope.qty_quanta - envelope.qty_quanta // 2))
     quantity, previous = quantities[part], sum(quantities[:part])
-    per_quantum = Fraction(envelope.tick_valid_price) * Fraction(10**QUOTE.atomic_exponent, 10**BASE_EXPONENT)
+    per_quantum = Fraction(envelope.tick_valid_price) * Fraction(10**quote_exponent, 10**base_exponent)
     # Cumulative principal rounding keeps split executions inside the canonical
     # principal reserve; fees have their own per-fill ceiling and reserve padding.
     rounding = ceil_fraction if envelope.side == "BUY" else floor_fraction
@@ -76,7 +75,8 @@ def _fill_amounts(envelope, scenario, part, fee_rate):
 
 
 class PaperDecisionSimulation:
-    def __init__(self, path, request, pinned, *, existing_account=False, protected_quote_quanta=0):
+    def __init__(self, path, request, pinned, *, existing_account=False, protected_quote_quanta=0,
+                 execution_at=None, lease_seconds=None, max_fill_events=None):
         self.request, self.pinned = request, pinned
         self.existing_account = existing_account
         if (type(protected_quote_quanta) is not int or protected_quote_quanta < 0
@@ -85,46 +85,66 @@ class PaperDecisionSimulation:
         self.protected_quote_quanta = protected_quote_quanta
         self.scenario = request["simulation"]
         self.mandate = request["mandate"]
-        self.at = instant(request["as_of"])
+        self.quote_scale = declared_quote(request)
+        self.at = instant(request["as_of"]) if execution_at is None else execution_at
+        self.lease_seconds = SIMULATIONS[self.scenario][1] if lease_seconds is None else lease_seconds
+        self.lease_ttl_seconds = 60 if lease_seconds is None else lease_seconds
+        self.max_fill_events = (1 if self.scenario == "FULL_FILL_AT_SUPPLIED_BOOK" else 2) if max_fill_events is None else max_fill_events
+        if (not instant(request["as_of"]) <= self.at < instant(request["expires_at"])
+                or type(self.lease_seconds) is not int or not 1 <= self.lease_seconds <= 86400
+                or type(self.max_fill_events) is not int or not 1 <= self.max_fill_events <= 32):
+            raise ValueError("bounded native order execution clock, lease and fill count required")
         self.scope = LedgerScope(FinancialEnvironment.PAPER, "paper", self.mandate["account_id"])
         self.store = FinancialStore(path)
         self.oms, self.capital = WorkflowOMS(self.store, self.scope), CapitalLeaseService(self.store, self.scope)
         self.markets = {row["symbol"]: row for row in request["markets"]}
+        self.rules = {symbol: execution_rules(request, symbol, self.at, Decimal(row["fee_rate"]), self.max_fill_events)
+                      for symbol, row in self.markets.items()}
+        if "instruments" in request and lease_seconds is None:
+            instrument_set(request["instruments"], self.at + timedelta(seconds=SIMULATIONS[self.scenario][1]),
+                           quote_scale=self.quote_scale)
         self.opening_positions = {}
+        self.excluded_foreign_cash = {}
+        self.registered_risk = None
         if existing_account:
             self._continue_account()
         else:
             self.cash = Decimal(self.mandate["opening_cash"])
             opening = AccountingTransaction(self.scope, "opening", "OPENING", transfer(
-                QUOTE, QUOTE.quanta(self.cash), C.EQUITY_OPENING, C.ASSET_AVAILABLE), origin_frame_id=digest(request))
+                self.quote_scale, self.quote_scale.quanta(self.cash), C.EQUITY_OPENING, C.ASSET_AVAILABLE), origin_frame_id=digest(request))
             self.opening = self.store.commit_transaction(opening, committed_at=self.at)
         self.contexts = {row["proposal_id"]: decision_context(request, row, pinned, self.opening,
                          self.store.scope_sequence(self.scope)) for row in request["proposals"]}
         self.targets, self.arbitration = arbitrate(request["proposals"])
         self.quotes = {symbol: self._quote(row) for symbol, row in self.markets.items()}
-        marks = {symbol[:-4]: Fraction(quote.mark) for symbol, quote in self.quotes.items()}
-        self.risk = SpotGrossRiskPolicy("USDT", marks, Fraction(self.mandate["max_gross_weight"]),
-                                       illustrative_spot_stresses(marks, "USDT"))
+        marks = {self.rules[symbol].base_asset: Fraction(quote.mark) for symbol, quote in self.quotes.items()}
+        self.risk = SpotGrossRiskPolicy(self.quote_scale.asset, marks, Fraction(self.mandate["max_gross_weight"]),
+                                       illustrative_spot_stresses(marks, self.quote_scale.asset))
         self.fills, self.orders, self.pending, self.trace = [], [], [], []
         self.spent_notional = Decimal(0)
 
     def _continue_account(self):
-        state = FinancialStore.scope_snapshot(self.store.path, self.scope)
+        twin = AccountDigitalTwin(self.store.path, self.scope)
+        state = twin.snapshot
         if not state.scope_seq or state.reconciliation_breaks or self.at < state.through:
             raise ValueError("continuation requires a verified account and a nondecreasing decision clock")
-        protected = LedgerAccount(QUOTE, C.RESERVATION_HOLD, TREASURY_HOLD)
+        protected = LedgerAccount(self.quote_scale, C.RESERVATION_HOLD, TREASURY_HOLD)
         if self.store.balance(self.scope, protected) != self.protected_quote_quanta:
             raise ValueError("canonical treasury reserve differs from the immutable opening declaration")
         if (any(order.lifecycle != OrderLifecycle.CLOSED for order in state.orders)
                 or any(account != protected and account.account_class in (C.RESERVATION_HOLD, C.CLEARING_UNSETTLED,
                        C.ASSET_IN_TRANSIT, C.SUSPENSE_UNRECONCILED) and quantity for account, quantity in state.balances)):
             raise ValueError("persistent paper continuation cannot hide unresolved account obligations")
+        self.excluded_foreign_cash = require_spot_financial_controls(
+            twin.project(), self.request, self.at, markets=self.request["markets"])
+        self.registered_risk = state.portfolio_risk_mandate
         self.opening = state.head
-        self.cash = QUOTE.amount(self.balance(QUOTE))
+        self.cash = self.quote_scale.amount(self.balance(self.quote_scale))
         for account, quantity in state.balances:
-            if account.account_class == C.ASSET_AVAILABLE and account.scale != QUOTE and quantity:
-                symbol = account.scale.asset + "USDT"
-                if symbol not in self.markets or account.scale != AssetScaleSpec(account.scale.asset, BASE_EXPONENT):
+            if (account.account_class == C.ASSET_AVAILABLE and account.scale != self.quote_scale and quantity
+                    and account.scale.asset not in self.excluded_foreign_cash):
+                symbol = account.scale.asset + self.quote_scale.asset
+                if symbol not in self.markets or account.scale != base_scale(self.request, symbol):
                     raise ValueError("every existing position requires its supported current decision quote")
                 self.opening_positions[symbol] = account.scale.amount(quantity)
 
@@ -137,14 +157,14 @@ class PaperDecisionSimulation:
 
     def plan(self):
         maximum_fee = max(Decimal(row["fee_rate"]) for row in self.markets.values())
-        rules = {symbol: LotRule(BASE_EXPONENT, Decimal("0.00000001"), Decimal("0.000001"))
-                 for symbol in self.markets}
+        rules = {symbol: LotRule(row.base_exponent, AssetScaleSpec(row.base_asset, row.base_exponent).amount(row.min_qty_quanta),
+                                row.min_notional_quote) for symbol, row in self.rules.items()}
         eligible = self.targets if self.existing_account else self.markets
-        constraints = ExecutionConstraints(frozenset(eligible), "USDT", maximum_fee, "quote", rules,
+        constraints = ExecutionConstraints(frozenset(eligible), self.quote_scale.asset, maximum_fee, "quote", rules,
             max_order_quote=Decimal(self.mandate["max_order_quote"]),
             daily_notional_remaining=Decimal(self.mandate["max_total_notional"]),
             max_age_ms=self.mandate["max_quote_age_seconds"] * 1000,
-            max_gross_weight=Decimal(self.mandate["max_gross_weight"]), min_trade_notional=Decimal("0.000001"),
+            max_gross_weight=Decimal(self.mandate["max_gross_weight"]), min_trade_notional=self.quote_scale.amount(1),
             orders_remaining=len(self.markets), reuse_sale_proceeds=False)
         return plan_rebalance(DecisionSnapshot(self.at, AccountHoldings(self.cash, self.opening_positions), self.quotes,
                                                self.targets, constraints))
@@ -156,23 +176,24 @@ class PaperDecisionSimulation:
         return {"targets": {symbol: str(weight) for symbol, weight in sorted(self.targets.items())},
                 "arbitration": self.arbitration, "planner_trace": [asdict(row) for row in plan.trace],
                 "contexts": {key: {"sha256": value.sha256, "body": value.to_dict()} for key, value in self.contexts.items()},
-                "opening_financial_head": asdict(self.opening), "risk_policy": self.risk.body()}
+                "opening_financial_head": asdict(self.opening), "risk_policy": self.risk.body(),
+                **({"quote_asset": self.quote_scale.asset, "quote_atomic_exponent": self.quote_scale.atomic_exponent}
+                   if self.quote_scale != QUOTE else {}),
+                **({"excluded_foreign_cash": self.excluded_foreign_cash} if self.excluded_foreign_cash else {})}
 
     def admit(self, intent, ordinal):
         if intent.side != "BUY" and not self.existing_account:
             raise ValueError("cash-only paper scenarios cannot create a sale or short")
         market = self.markets[intent.symbol]
-        base = AssetScaleSpec(intent.symbol[:-4], BASE_EXPONENT)
+        base = base_scale(self.request, intent.symbol)
         fee = Decimal(market["fee_rate"])
-        rules = VenueInstrumentRules("paper", "paper:" + intent.symbol, base.asset, "USDT", BASE_EXPONENT, 6, 1,
-            Decimal("0.000001"), 1, None, Decimal("0.000001"), None, None, None, "quote", None, None, fee, fee, False,
-            1 if self.scenario == "FULL_FILL_AT_SUPPLIED_BOOK" else 2)
+        rules = self.rules[intent.symbol]
         quote = self.quotes[intent.symbol]
         book = FeasibilityBook(((quote.bid, quote.bid_qty),), ((quote.ask, quote.ask_qty),), quote.age_ms)
         envelope = evaluate_order_feasibility(OrderFeasibilityRequest(
             rules, self.scope.account_id, OrderSide(intent.side), PriceIntentMode.MARKETABLE_LIMIT_BOUNDED,
             intent.price, intent.quantity, book, self.mandate["max_quote_age_seconds"] * 1000,
-            {("paper", self.scope.account_id, scale.asset): self.balance(scale) for scale in (QUOTE, base)},
+            {("paper", self.scope.account_id, scale.asset): self.balance(scale) for scale in (self.quote_scale, base)},
             max_order_quote=Decimal(self.mandate["max_order_quote"]),
             turnover_remaining_quote=Decimal(self.mandate["max_total_notional"]) - self.spent_notional))
         report = {"symbol": intent.symbol, "side": intent.side, "planned_quantity": str(intent.quantity), "status": "REJECTED",
@@ -181,15 +202,36 @@ class PaperDecisionSimulation:
             self.orders.append(report)
             return
         if (self.scenario == "UNKNOWN_DELIVERY_LATE_FILL"
-                and any(min(_fill_amounts(envelope, self.scenario, part, fee)[:2]) <= 0 for part in (0, 1))):
+                and any(min(_fill_amounts(envelope, self.scenario, part, fee,
+                                          base_exponent=base.atomic_exponent, quote_exponent=self.quote_scale.atomic_exponent)[:2]) <= 0 for part in (0, 1))):
             report["reason"] = "PARTIAL_SCENARIO_REQUIRES_TWO_POSITIVE_FILLS"
             self.orders.append(report)
             return
-        terms = SpotOrderTerms(base, QUOTE, intent.side)
-        risk = self.oms.assess_risk(self.store.scope_sequence(self.scope), terms, envelope, self.risk)
+        terms = SpotOrderTerms(base, self.quote_scale, intent.side)
+        if self.excluded_foreign_cash:
+            # This private simulation assesses the trading sleeve separately. The registered
+            # mandate still checks the entire account at native admission and transmission.
+            state = FinancialStore.scope_snapshot(self.store.path, self.scope)
+            balances = tuple((account, qty) for account, qty in state.balances
+                             if not (account.account_class == C.ASSET_AVAILABLE
+                                     and account.scale.asset in self.excluded_foreign_cash))
+            reserve = sum(row.total_quanta for row in envelope.reservations if row.asset == terms.quote.asset)
+            risk = SpotAdmissionRisk(self.risk, envelope.min_net_received_quanta if terms.side == "SELL" else 0).assess(
+                balances, state.orders, terms, envelope.qty_quanta, reserve)
+        else:
+            risk = self.oms.assess_risk(self.store.scope_sequence(self.scope), terms, envelope, self.risk)
         report["risk"] = {"allowed": risk.allowed, "reason": risk.reason,
                           "bounds": [{key: str(value) for key, value in asdict(bound).items()} for bound in risk.bounds]}
         report["reason"] = risk.reason
+        if risk.allowed and self.registered_risk is not None:
+            registered = self.oms.assess_risk(self.store.scope_sequence(self.scope), terms, envelope,
+                                              self.registered_risk.policy)
+            report["registered_portfolio_risk"] = {"allowed": registered.allowed, "reason": registered.reason,
+                "bounds": [{key: str(value) for key, value in asdict(bound).items()} for bound in registered.bounds]}
+            if not registered.allowed:
+                report["reason"] = registered.reason
+                self.orders.append(report)
+                return
         if risk.allowed:
             self._grant_and_admit(intent, ordinal, rules, terms, envelope, report)
         self.orders.append(report)
@@ -201,14 +243,15 @@ class PaperDecisionSimulation:
                         if row["instrument_id"] == "paper:" + intent.symbol and row["status"] == "SELECTED")
         context = self.contexts[selected["proposal_id"]]
         reserve, = envelope.reservations
-        scale = QUOTE if reserve.asset == "USDT" else terms.base
+        scale = self.quote_scale if reserve.asset == self.quote_scale.asset else terms.base
         budget = CapitalBudgetRequest("paper-decision", "paper-spot", "paper", self.scope.account_id, reserve.asset,
-                                      reserve.total_quanta, SIMULATIONS[self.scenario][1], Decimal(0), 60)
+                                      reserve.total_quanta, self.lease_seconds, Decimal(0), self.lease_ttl_seconds)
         grant = self.capital.grant(RankedCapitalRequest(lease_id, 5, budget, envelope.policy_turnover_charge_quote),
                                    scale, context.sha256, self.store.scope_sequence(self.scope), at=self.at)
         admitted = self.oms.admit(order_id, context.sha256, self.store.scope_sequence(self.scope), terms, envelope,
-                                  {"USDT": QUOTE, terms.base.asset: terms.base}, at=self.at,
-                                  capital_lease_id=lease_id, risk_policy=self.risk)
+                                  {self.quote_scale.asset: self.quote_scale, terms.base.asset: terms.base}, at=self.at,
+                                  capital_lease_id=lease_id, risk_policy=(self.registered_risk.policy
+                                      if self.registered_risk is not None else self.risk))
         self.oms.observe(order_id + ":send", OrderEvent(order_id, OrderEventKind.BEGIN_SEND), at=self.at)
         self.spent_notional += envelope.policy_turnover_charge_quote
         report.update(status="ADMITTED", order_id=order_id, proposal_id=selected["proposal_id"],
@@ -226,7 +269,7 @@ class PaperDecisionSimulation:
             "effect": state.effect, "requested_quanta": state.requested_quanta, "filled_quanta": state.filled_quanta,
             "terminal_reported_quanta": state.terminal_reported_quanta,
             "order_holds": {scale.asset: quantity for scale, quantity in self.store.reservations(self.scope, key).items()},
-            "available_quote_quanta": self.balance(QUOTE), "financial_head": asdict(self.store.verify())})
+            "available_quote_quanta": self.balance(self.quote_scale), "financial_head": asdict(self.store.verify())})
 
     def observe_stage(self, entry, kind, seconds):
         report, _, _, envelope, _ = entry
@@ -238,15 +281,17 @@ class PaperDecisionSimulation:
     def fill(self, entry, part=0):
         report, _, terms, envelope, rules = entry
         key = report["order_id"]
-        quantity, quote_quanta, fee_quanta = _fill_amounts(envelope, self.scenario, part, rules.taker_fee_rate)
-        fill = SpotFill(key + f":fill-{part}", quantity, quote_quanta, QUOTE, fee_quanta)
+        quantity, quote_quanta, fee_quanta = _fill_amounts(envelope, self.scenario, part, rules.taker_fee_rate,
+                                                         base_exponent=terms.base.atomic_exponent,
+                                                         quote_exponent=self.quote_scale.atomic_exponent)
+        fill = SpotFill(key + f":fill-{part}", quantity, quote_quanta, self.quote_scale, fee_quanta)
         events = self._fill_lots(report, terms, quantity, quote_quanta, fee_quanta, part)
         at = self.at + timedelta(seconds=SIMULATIONS[self.scenario][0] + part * 2)
         receipt = self.oms.fill(key, fill, at=at, lot_events=events)
         report.update(fill_receipt=asdict(receipt), fill=asdict(fill))
         report["fills"].append({"at": iso(at), "fill": asdict(fill), "receipt": asdict(receipt)})
         self.fills.append(LedgerFill(at, report["symbol"], terms.side, envelope.tick_valid_price,
-                                    terms.base.amount(quantity), QUOTE.amount(fee_quanta), "QUOTE", QUOTE.amount(quote_quanta)))
+                                    terms.base.amount(quantity), self.quote_scale.amount(fee_quanta), "QUOTE", self.quote_scale.amount(quote_quanta)))
         self.record_state(report, "LATE_FILL" if part else "FILL", at)
 
     def _fill_lots(self, report, terms, quantity, quote_quanta, fee_quanta, part):
@@ -254,7 +299,7 @@ class PaperDecisionSimulation:
         if terms.side == "SELL":
             return _sell_fifo_lots(self.store.lots(self.scope), terms.base.asset, quantity, quote_quanta - fee_quanta)
         lot = LotIdentity(key, "paper-decision", "paper-spot", report["proposal_id"], terms.base.asset,
-                          "paper:" + report["symbol"], "USDT")
+                          "paper:" + report["symbol"], self.quote_scale.asset)
         previous = self.store.attempt(self.scope, key).filled_quanta
         return (LotEvent(lot, LotMutation.ADD if part else LotMutation.OPEN, quantity, previous + quantity,
                          quote_quanta + fee_quanta),)
@@ -302,11 +347,11 @@ class PaperDecisionSimulation:
         twin = AccountDigitalTwin(self.store.path, self.scope).project()
         if twin["reconciliation_breaks"] or any(self.store.reservations(self.scope, row["order_id"]) for row in self.orders if "order_id" in row):
             raise ValueError("paper workflow cannot report completion with unresolved financial obligations")
-        units = {symbol: AssetScaleSpec(symbol[:-4], BASE_EXPONENT).amount(self.balance(AssetScaleSpec(symbol[:-4], BASE_EXPONENT)))
+        units = {symbol: base_scale(self.request, symbol).amount(self.balance(base_scale(self.request, symbol)))
                  for symbol in self.markets}
         marks = {symbol: quote.mark for symbol, quote in self.quotes.items()}
-        protected = QUOTE.amount(self.protected_quote_quanta)
-        waterfall = spot_interval_attribution(self.cash + protected, self.opening_positions, QUOTE.amount(self.balance(QUOTE)) + protected,
+        protected = self.quote_scale.amount(self.protected_quote_quanta)
+        waterfall = spot_interval_attribution(self.cash + protected, self.opening_positions, self.quote_scale.amount(self.balance(self.quote_scale)) + protected,
                                               units, marks, marks, self.fills)
         attribution = {key: ({name: decimal_amount(value) for name, value in item.items()} if type(item) is dict
                              else decimal_amount(item)) for key, item in waterfall.items()}
@@ -345,8 +390,7 @@ def simulate_paper_decision(request, pinned):
 
 
 def _journal_artifact(simulation, destination):
-    with closing(sqlite3.connect(simulation.store.path)) as source, closing(sqlite3.connect(destination)) as copied:
-        source.backup(copied)
+    copy_sqlite_snapshot(simulation.store.path, destination)
     snapshot = FinancialStore.scope_snapshot(destination, simulation.scope)
     if snapshot.head != simulation.store.verify() or snapshot.reconciliation_breaks:
         raise ValueError("copied paper journal failed independent verification")

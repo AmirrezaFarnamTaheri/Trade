@@ -1,0 +1,36 @@
+FF...                                                                    [100%]
+=================================== FAILURES ===================================
+________ test_workspace_does_not_label_expired_declared_access_current _________
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-125/test_workspace_does_not_label_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb020ac1ed0>
+
+    def test_workspace_does_not_label_expired_declared_access_current(tmp_path, monkeypatch):
+        root, _, request, run = treasury_setup(tmp_path, monkeypatch)
+        request["facts"]["access_expires_at"] = iso(START + timedelta(seconds=70))
+        run()
+        monkeypatch.setattr(desk, "now_utc", lambda: START + timedelta(seconds=71))
+        report = desk.paper_workspace(root, workspace_request())["accounts"][0]["latest_treasury_assessment"]
+>       assert not report["within_declared_time_window"]
+E       assert not True
+
+docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py:24: AssertionError
+______ test_workspace_does_not_label_not_yet_published_assessment_current ______
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-125/test_workspace_does_not_label_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb020aba6d0>
+
+    def test_workspace_does_not_label_not_yet_published_assessment_current(tmp_path, monkeypatch):
+        root, _, _, run = treasury_setup(tmp_path, monkeypatch)
+        monkeypatch.setattr(experiment_registry, "now_utc", lambda: START + timedelta(seconds=65))
+        run()
+        monkeypatch.setattr(desk, "now_utc", lambda: START + timedelta(seconds=62))
+        report = desk.paper_workspace(root, workspace_request())["accounts"][0]["latest_treasury_assessment"]
+>       assert not report["within_declared_time_window"]
+E       assert not True
+
+docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py::test_workspace_does_not_label_expired_declared_access_current
+FAILED docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py::test_workspace_does_not_label_not_yet_published_assessment_current
+2 failed, 3 passed in 2.49s

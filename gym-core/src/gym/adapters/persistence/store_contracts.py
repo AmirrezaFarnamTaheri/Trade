@@ -15,6 +15,7 @@ from ...domain.accounting.double_entry_ledger import (
     AccountClass,
     AccountingInvariantError,
     AccountingTransaction,
+    FinancialEnvironment,
     LedgerAccount,
     LedgerScope,
 )
@@ -31,85 +32,28 @@ from ...domain.execution.workflows import (
 )
 from ...domain.instruments.quanta import AssetScaleSpec
 from ...domain.model import parse_ts
+from ...domain.portfolio_risk_mandate import PortfolioRiskMandate
+from ...domain.risk_envelope import RiskReport
 from ...domain.spot_risk import SpotAdmissionRisk
 from .reconciliation_resolutions import (
     PendingReconciliation,
 )
 from .settlement_buys import FundedSale
 
+# Historical private import compatibility; schema definitions have one owner.
+from .store_schema import (
+    _IMMUTABLE,  # noqa: F401
+    _LOT_SCHEMA,  # noqa: F401
+    _ORDER_INDEX,  # noqa: F401
+    _SCHEMA,  # noqa: F401
+    _TRANSACTION_TABLE,  # noqa: F401
+    _TX_DECISION_INDEX,  # noqa: F401
+)
+
 _GENESIS = "0" * 64
-_TRANSACTION_TABLE = """
-CREATE TABLE {name} (
-    seq INTEGER PRIMARY KEY, environment TEXT NOT NULL, venue_id TEXT NOT NULL, account_id TEXT NOT NULL,
-    idempotency_key TEXT NOT NULL, decision_id TEXT, origin_frame_id TEXT,
-    command_class TEXT NOT NULL CHECK (command_class IN ('PROPOSAL_ADMISSION', 'OBSERVED_FACT', 'RECONCILIATION_RESOLUTION')),
-    event_kind TEXT NOT NULL, ts_committed TEXT NOT NULL, payload_json TEXT NOT NULL,
-    payload_sha256 TEXT NOT NULL, prev_tx_sha256 TEXT NOT NULL, tx_sha256 TEXT NOT NULL UNIQUE,
-    UNIQUE (environment, venue_id, account_id, idempotency_key)
-);
-"""
-_TX_DECISION_INDEX = "CREATE INDEX idx_ledger_tx_decision ON ledger_transactions(decision_id);"
-_SCHEMA = """
-CREATE TABLE asset_scales (
-    asset TEXT PRIMARY KEY,
-    atomic_exponent INTEGER NOT NULL CHECK (atomic_exponent >= 0)
-);
-CREATE TABLE observed_venue_events (
-    environment TEXT NOT NULL, venue_id TEXT NOT NULL, account_id TEXT NOT NULL,
-    obs_event_id TEXT NOT NULL, idempotency_key TEXT NOT NULL, event_kind TEXT NOT NULL, origin_frame_id TEXT,
-    ts_recv TEXT NOT NULL, payload BLOB NOT NULL, payload_sha256 TEXT NOT NULL,
-    PRIMARY KEY (environment, venue_id, account_id, obs_event_id)
-);
-""" + _TRANSACTION_TABLE.format(name="ledger_transactions") + _TX_DECISION_INDEX + """
-CREATE TABLE ledger_postings (
-    tx_seq INTEGER NOT NULL REFERENCES ledger_transactions(seq),
-    idx INTEGER NOT NULL, asset TEXT NOT NULL REFERENCES asset_scales(asset),
-    account_class TEXT NOT NULL, sub_key TEXT NOT NULL, delta_quanta TEXT NOT NULL,
-    PRIMARY KEY (tx_seq, idx)
-);
-CREATE TABLE ledger_balances (
-    environment TEXT NOT NULL, venue_id TEXT NOT NULL, account_id TEXT NOT NULL,
-    asset TEXT NOT NULL REFERENCES asset_scales(asset), account_class TEXT NOT NULL,
-    sub_key TEXT NOT NULL, balance_quanta TEXT NOT NULL,
-    PRIMARY KEY (environment, venue_id, account_id, asset, account_class, sub_key)
-);
-CREATE TABLE reconciliation_breaks (
-    seq INTEGER PRIMARY KEY, environment TEXT NOT NULL, venue_id TEXT NOT NULL, account_id TEXT NOT NULL,
-    detected_at TEXT NOT NULL, reason_code TEXT NOT NULL, obs_event_id TEXT,
-    payload_sha256 TEXT NOT NULL, evidence BLOB NOT NULL
-);
-CREATE UNIQUE INDEX idx_reconciliation_event ON reconciliation_breaks(
-    environment, venue_id, account_id, reason_code, coalesce(obs_event_id, ''), payload_sha256
-);
-PRAGMA user_version=1;
-"""
-_IMMUTABLE = ("asset_scales", "observed_venue_events", "ledger_transactions", "ledger_postings", "reconciliation_breaks")
-_LOT_SCHEMA = """
-CREATE TABLE ledger_lot_events (
-    tx_seq INTEGER NOT NULL REFERENCES ledger_transactions(seq),
-    lot_event_idx INTEGER NOT NULL, lot_id TEXT NOT NULL, event_json TEXT NOT NULL,
-    PRIMARY KEY (tx_seq, lot_event_idx)
-);
-CREATE TRIGGER immutable_lot_event_update BEFORE UPDATE ON ledger_lot_events
-    BEGIN SELECT RAISE(ABORT, 'immutable lot event'); END;
-CREATE TRIGGER immutable_lot_event_delete BEFORE DELETE ON ledger_lot_events
-    BEGIN SELECT RAISE(ABORT, 'immutable lot event'); END;
-CREATE TABLE thesis_lots_projection (
-    environment TEXT NOT NULL, venue_id TEXT NOT NULL, account_id TEXT NOT NULL,
-    lot_id TEXT NOT NULL, holding_asset TEXT NOT NULL, lot_json TEXT NOT NULL,
-    PRIMARY KEY (environment, venue_id, account_id, lot_id)
-);
-CREATE INDEX idx_thesis_lots_asset ON thesis_lots_projection(environment, venue_id, account_id, holding_asset);
-PRAGMA user_version=2;
-"""
 _OWNED = {
     AccountClass.ASSET_AVAILABLE, AccountClass.RESERVATION_HOLD, AccountClass.CLEARING_UNSETTLED,
 }
-_ORDER_INDEX = """
-CREATE INDEX idx_ledger_order_history ON ledger_transactions(
-    environment,venue_id,account_id,json_extract(payload_json,'$.order_event.order_id'),seq
-);
-"""
 
 
 class IdempotencyConflictError(ValueError):
@@ -129,6 +73,7 @@ class ProposalAdmissionCommand:
     transaction: AccountingTransaction
     expected_ledger_seq: int
     spot_risk: SpotAdmissionRisk | None = None
+    portfolio_scope_revisions: tuple[tuple[LedgerScope, int], ...] = ()
 
     def __post_init__(self):
         if (type(self.transaction) is not AccountingTransaction or not self.transaction.origin_frame_id
@@ -137,6 +82,42 @@ class ProposalAdmissionCommand:
         if self.spot_risk is not None and (type(self.spot_risk) is not SpotAdmissionRisk
                 or self.transaction.order_event is None or self.transaction.order_event.kind != OrderEventKind.ADMIT):
             raise ValueError("only order admissions accept spot risk parameters")
+        revisions = self.portfolio_scope_revisions
+        if type(revisions) is not tuple:
+            raise ValueError("portfolio scope revisions must be an immutable tuple")
+        if revisions:
+            _validate_portfolio_admission(self, revisions)
+
+
+def _validate_portfolio_admission(command, revisions):
+    tx = command.transaction
+    event = tx.order_event
+    if command.spot_risk is None or event is None or event.kind != OrderEventKind.ADMIT:
+        raise ValueError("portfolio gate requires a typed spot admission and explicit risk")
+    if len(revisions) > 64 or any(type(row) is not tuple or len(row) != 2
+                                  or type(row[0]) is not LedgerScope or type(row[1]) is not int or row[1] <= 0
+                                  for row in revisions):
+        raise ValueError("bounded typed portfolio scope revisions required")
+    selected = dict(revisions)
+    if (len(selected) != len(revisions) or any(scope.environment != tx.scope.environment for scope in selected)
+            or selected.get(tx.scope) != command.expected_ledger_seq):
+        raise ValueError("portfolio scope revisions must be unique, same-environment and match the proposal")
+
+
+def _portfolio_revision_body(revisions):
+    return [[*_scope(scope), seq] for scope, seq in revisions]
+
+
+def _read_portfolio_revisions(rows):
+    if type(rows) is not list or not 1 <= len(rows) <= 64:
+        raise ValueError("invalid portfolio revision payload")
+    result = []
+    for row in rows:
+        if type(row) is not list or len(row) != 4:
+            raise ValueError("invalid portfolio revision row")
+        env, venue, account, seq = row
+        result.append((LedgerScope(FinancialEnvironment(env), venue, account), seq))
+    return tuple(result)
 
 
 def _arbitrage_admission_contract(commands):
@@ -246,6 +227,20 @@ class LedgerReceipt:
 
 
 @dataclass(frozen=True, slots=True)
+class PortfolioRiskObservation:
+    """Verified journal observation, not an atomic order admission or permission."""
+
+    head: LedgerReceipt
+    scope_sequences: tuple[tuple[LedgerScope, int], ...]
+    proposal_scope: LedgerScope
+    risk: RiskReport
+
+    @property
+    def funded_authority(self):
+        return False
+
+
+@dataclass(frozen=True, slots=True)
 class ArbitrageRiskProgress:
     exposure: ArbitrageExposure
     breach_receipt: LedgerReceipt | None
@@ -299,6 +294,7 @@ class VerifiedScope:
     strategy_stops: tuple[StrategyStop, ...] = ()
     barrier_triggers: tuple[BarrierTrigger, ...] = ()
     pending_reconciliations: tuple[PendingReconciliation, ...] = ()
+    portfolio_risk_mandate: PortfolioRiskMandate | None = None
 
     @property
     def protective_lots(self):

@@ -7,7 +7,6 @@ no strategy and selects nothing.
     uv run --no-sync python scripts/detectable_edge.py --db ../data/live/market.db [--only name ...]
 """
 import argparse
-import sqlite3
 import sys
 from pathlib import Path
 from random import Random
@@ -15,6 +14,7 @@ from statistics import fmean, pvariance
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import long_history_study as study  # noqa: E402
+from gym.adapters.sqlite_access import open_readonly_sqlite  # noqa: E402
 
 from gym.domain.performance import _moments, deflated_sharpe  # noqa: E402
 
@@ -111,7 +111,7 @@ def strongest_coin_or_cash(db):
         rows = [r for r in sc.rotate(src, lb) if r[0] < sc.SPLIT]
         first = next(i for i, r in enumerate(rows) if r[2] is not None)
         cells[lb] = [r[1] for r in rows[first:]]
-    connection = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(db)
     held_src = {c: ([d[:10] for d in ds], cs) for c, (ds, cs) in ((c, venue_daily(connection, c)) for c in sc.HELD_OUT)}
     held = [r[1] for r in sc.rotate(held_src, 180) if r[0] >= "2022-07-27"]
     return [("ranking", cells[180], deflated_test(len(cells), cells_variance(cells.values())), 20, "day"),
@@ -120,7 +120,7 @@ def strongest_coin_or_cash(db):
 
 def implied_toman_rate(db):
     import implied_rate as ir
-    connection = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(db)
     rows = ir.gaps(*(ir.closes(connection, s) for s in ("USDTTMN", "BTCTMN", "BTCUSDT")))
     rank = [r for r in rows if r[0] < ir.SPLIT]
     cells = {(h, th): [t[1] for t in ir.trades(rank, h, th, ir.COST)] for h in ir.HOURS for th in ir.THRESHOLDS}
@@ -131,7 +131,7 @@ def implied_toman_rate(db):
 
 def book_imbalance(db):
     import book_imbalance as bi
-    connection = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(db)
     books = {m: bi.quotes(connection, m, "2026-01-01T00:00:00Z", bi.REGISTERED) for m in bi.MARKETS}
     cells = {(th, h): [v for b in books.values() for _, v in bi.trades(b, th, h)] for th in bi.THRESHOLDS for h in bi.HOLDS}
     best = max(cells, key=lambda k: _sharpe(cells[k]))

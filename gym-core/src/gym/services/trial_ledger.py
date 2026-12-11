@@ -8,14 +8,14 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
-import time
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
+from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest
-from .governance.trial_multiplicity import GOVERNANCE_TRIGGERS, migrate_governance
+from .governance.trial_multiplicity import GOVERNANCE_SCHEMA, migrate_governance
 
 _ALLOWED_SOURCES = frozenset(("paper", "portfolio", "compare", "validate", "experiment", "walk-forward", "prospective",
                               "model-fit"))  # Every model fit counts as a trial
@@ -43,6 +43,20 @@ def _question(symbol: str, start: datetime | str, end: datetime | str, hypothesi
                    "to": last, "hypothesis": hypothesis.strip()})
 
 
+_SCHEMA_V1 = """
+CREATE TABLE trial_attempts(attempt_id TEXT PRIMARY KEY, question_id TEXT NOT NULL, source TEXT NOT NULL, config_hash TEXT NOT NULL, recorded_at TEXT NOT NULL);
+CREATE INDEX trial_question ON trial_attempts(question_id);
+CREATE TRIGGER trial_no_update BEFORE UPDATE ON trial_attempts BEGIN SELECT RAISE(ABORT, 'immutable trial attempt'); END;
+CREATE TRIGGER trial_no_delete BEFORE DELETE ON trial_attempts BEGIN SELECT RAISE(ABORT, 'retain trial attempt'); END;
+PRAGMA user_version=1;
+"""
+
+
+def _schema_version(conn):
+    return inspect_versioned_schema(conn, {0: (), 1: (_SCHEMA_V1,), 2: (_SCHEMA_V1, GOVERNANCE_SCHEMA)},
+                                    ValueError("unsupported or unversioned trial ledger layout"))
+
+
 class TrialLedger:
     """Persist attempts separately from immutable market and strategy run records."""
 
@@ -58,43 +72,18 @@ class TrialLedger:
         self.conn = sqlite3.connect(path, isolation_level=None, timeout=5)
         try:
             self.conn.execute("PRAGMA busy_timeout=5000")
-            # Two first-open workers can collide while converting a fresh SQLite
-            # database to WAL. This PRAGMA may return SQLITE_BUSY immediately
-            # despite busy_timeout, so retry only transient lock conflicts.
-            for retry in range(20):
-                try:
-                    self.conn.execute("PRAGMA journal_mode=WAL")
-                    break
-                except sqlite3.OperationalError as error:
-                    if "locked" not in str(error).lower() or retry == 19:
-                        raise
-                    time.sleep(0.05)
+            preflight_schema(self.conn, _schema_version)
+            enable_wal(self.conn)
             self.conn.execute("PRAGMA synchronous=FULL")
             # Acquire the DDL lock before inspecting the version and tables.
             self.conn.execute("BEGIN IMMEDIATE")
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
-            tables = {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if version not in (0, 1, 2) or version == 0 and tables:
-                raise ValueError("unsupported or unversioned trial ledger")
+            version = _schema_version(self.conn)
             if not version:
-                statements = (
-                    ("CREATE TABLE trial_attempts("
-                     "attempt_id TEXT PRIMARY KEY, question_id TEXT NOT NULL, "
-                     "source TEXT NOT NULL, config_hash TEXT NOT NULL, recorded_at TEXT NOT NULL)"),
-                    "CREATE INDEX trial_question ON trial_attempts(question_id)",
-                    ("CREATE TRIGGER trial_no_update BEFORE UPDATE ON trial_attempts "
-                     "BEGIN SELECT RAISE(ABORT, 'immutable trial attempt'); END"),
-                    ("CREATE TRIGGER trial_no_delete BEFORE DELETE ON trial_attempts "
-                     "BEGIN SELECT RAISE(ABORT, 'retain trial attempt'); END"),
-                    "PRAGMA user_version=1",
-                )
-                for statement in statements:
-                    self.conn.execute(statement)
+                execute_schema(self.conn, _SCHEMA_V1)
             if version < 2:
                 migrate_governance(self.conn)
-            names = {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-            if names != {"trial_no_update", "trial_no_delete", *GOVERNANCE_TRIGGERS}:
-                raise ValueError("trial ledger integrity guards are absent")
+            if _schema_version(self.conn) != 2:
+                raise ValueError("trial ledger migration incomplete")
             self.conn.commit()
         except BaseException:
             self.conn.rollback()
@@ -138,6 +127,8 @@ class TrialLedger:
 
         self.conn.execute("BEGIN IMMEDIATE")
         try:
+            if _schema_version(self.conn) != 2:
+                raise ValueError("trial ledger schema changed")
             recorded_at = iso(now_utc())
             for attempt_id, source, config_hash in normalized:
                 earlier = self.conn.execute(

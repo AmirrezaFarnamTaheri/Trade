@@ -12,7 +12,8 @@ import re
 import sqlite3
 from pathlib import Path
 
-from ..adapters.sqlite_migrations import enable_wal, execute_schema
+from ..adapters.sqlite_access import open_readonly_sqlite
+from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
 from ..domain.assisted_ticket import (
     CONTINGENT_ON_SETTLEMENT,
     EXECUTABLE_NOW,
@@ -103,6 +104,11 @@ def _next_hash(previous: bytes, payload: dict) -> bytes:
     return hashlib.sha256(previous + len(raw).to_bytes(8, "big") + raw).digest()
 
 
+def _schema_version(conn):
+    return inspect_versioned_schema(conn, {0: (), 1: (_SCHEMA,)},
+                                    ReviewUnsafe("unsupported offline review journal schema or integrity guards"))
+
+
 class OfflineReviewJournal:
     """Append-only local queue. All decisions are offline acknowledgments."""
 
@@ -113,7 +119,7 @@ class OfflineReviewJournal:
         if read_only:
             if not path.is_file():
                 raise ReviewUnsafe("offline review journal does not exist")
-            self.conn = sqlite3.connect(f"{path.absolute().as_uri()}?mode=ro", uri=True, timeout=1)
+            self.conn = open_readonly_sqlite(path, timeout=1)
             try:
                 self.conn.execute("PRAGMA query_only=ON")
                 self.conn.execute("PRAGMA busy_timeout=1000")
@@ -131,20 +137,14 @@ class OfflineReviewJournal:
         self.conn = sqlite3.connect(path, timeout=5)
         try:
             self.conn.execute("PRAGMA busy_timeout=5000")
+            preflight_schema(self.conn, _schema_version)
             enable_wal(self.conn)
             self.conn.execute("PRAGMA synchronous=FULL")
             self.conn.execute("PRAGMA foreign_keys=ON")
             self.conn.execute("BEGIN IMMEDIATE")
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
+            version = _schema_version(self.conn)
             if version == 0:
-                if self.conn.execute(
-                    "SELECT 1 FROM sqlite_master WHERE name IN "
-                    "('ticket_previews','ticket_review_events')"
-                ).fetchone():
-                    raise ReviewUnsafe("partial offline review journal schema")
                 execute_schema(self.conn, _SCHEMA)
-            elif version != 1:
-                raise ReviewUnsafe("unsupported offline review journal schema")
             self._verify()
             self.conn.commit()
         except Exception:
@@ -168,14 +168,7 @@ class OfflineReviewJournal:
     def _verify_snapshot(self) -> bytes:
         if self.conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ReviewUnsafe("offline review integrity: failed SQLite check")
-        must = {
-            "ticket_previews_no_update", "ticket_previews_no_delete",
-            "ticket_review_events_no_update", "ticket_review_events_no_delete",
-        }
-        actual = {row[0] for row in self.conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='trigger'"
-        )}
-        if not must.issubset(actual):
+        if _schema_version(self.conn) != 1:
             raise ReviewUnsafe("offline review integrity: triggers absent")
         known = {}
         for key, raw in self.conn.execute(

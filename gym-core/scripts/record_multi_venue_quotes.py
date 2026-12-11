@@ -29,6 +29,7 @@ from gym.adapters.nobitex import (
     parse_nobitex_liquidity_pools,
     parse_nobitex_orderbook,
 )
+from gym.adapters.sqlite_access import open_readonly_sqlite
 from gym.adapters.wallex_public_feeds import (
     WALLEX_ALL_FAIR_PRICE_URL,
     WALLEX_MARGIN_RATIO_URL,
@@ -398,7 +399,7 @@ def compare_live_wallex_vs_nobitex(wallex_db: Path, nobitex_snaps: list[QuoteSna
     """Compare fresh Nobitex quotes against latest Wallex book_top using -30% Nobitex discount."""
     if not wallex_db.exists() or not nobitex_snaps:
         return []
-    con = sqlite3.connect(f"file:{wallex_db.as_posix()}?mode=ro", uri=True, timeout=5.0)
+    con = open_readonly_sqlite(wallex_db, timeout=5.0)
     out: list[dict] = []
     nbx_sched = nobitex_fee_schedule("USDT", permanent_discount=Decimal("0.30"))
     _, nbx_taker = nbx_sched.effective_rates(datetime.now(UTC))

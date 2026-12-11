@@ -1,0 +1,85 @@
+{
+  "schema": "tradinggym-review-acceptance/1",
+  "date": "2026-12-10",
+  "user_timezone": "Asia/Tehran",
+  "source_review": {
+    "filename": "Pasted text(5).txt",
+    "bytes": 25933,
+    "sha256": "28afc4afd98c7382eb75fa97a558423f29eac59b53e1fadc29a0c950a3bede3a",
+    "reviewed_previous_head": "f3f5fefdf7c093f0b9199f065af21ec8450255c4"
+  },
+  "checkpoint_status": "IMPLEMENTATION_AND_REVIEW_IN_PROGRESS",
+  "original_roadmap_full_acceptance_changed": false,
+  "items": [
+    {
+      "id": "P0-CONTROLLER",
+      "acceptance": "Repeated fresh permitted-source decisions continue one canonical account, preserve obligations, recover interruptions and prevent stale or duplicate effects.",
+      "status": "CORE_AND_NATIVE_PRODUCER_REVIEWED_AUTOMATIC_SOURCE_LOOP_IN_PROGRESS",
+      "evidence": ["workers/controller/report.md", "workers/controller-independent-review/report.md", "workers/market-producer-independent-review/report.md"],
+      "limits": ["Bounded explicit PAPER plans", "No installed service or real provider/account qualification"]
+    },
+    {
+      "id": "P0-ORDER-CONTINUITY",
+      "acceptance": "Persist working and partial orders, entry/exit conditions, cancel/replace, position state, rolling limits and uncertain observations through existing native OMS/accounting.",
+      "status": "NATIVE_IMPLEMENTATION_INDEPENDENT_REVIEW_PENDING",
+      "evidence": ["workers/order-continuity/contract.md", "workers/order-continuity/core-tests.log", "workers/order-continuity/lease-correction-tests.log"],
+      "limits": ["Declared PAPER observations and pinned admitted limits", "Native unresolved reconciliation remains blocking", "No external venue transport"]
+    },
+    {
+      "id": "P0-TREASURY",
+      "acceptance": "Explicit reserve resizing/release, due obligations/payment, access restrictions, settlement acknowledgments and exact recovery.",
+      "status": "IMPLEMENTED_AND_INDEPENDENTLY_REVIEWED",
+      "evidence": ["workers/treasury-actions/contract.md", "workers/treasury-independent-review/receipt.json"],
+      "limits": ["USDT canonical PAPER account", "Declared access and payment acknowledgment facts", "Outbound transfer leg has no automatic destination credit"]
+    },
+    {
+      "id": "P1-CURRENCY-AND-TRANSFER",
+      "acceptance": "Multi-currency balances, FX lifecycle, cross-account/venue transfers, liquidity optimization and netting.",
+      "status": "BROADER_SOFTWARE_WORK_OPEN",
+      "evidence": ["workers/order-continuity/instrument-extension-audit.md"],
+      "limits": ["Existing native denomination-aware primitives and read-only liquidity research are not canonical multi-quote execution"]
+    },
+    {
+      "id": "P1-PRODUCT-STAGES",
+      "status": "STAGED_PRODUCT_IMPLEMENTATION_AND_QUALIFICATION_OPEN",
+      "stages": [
+        "Broader spot cryptocurrency with pinned instrument rules and distinct precisions",
+        "USDT/TMN and multi-currency Iranian markets",
+        "Stablecoins, tokenized gold and issuer/custody risk",
+        "Equities, ETFs and corporate actions",
+        "Fixed income, accrued income, maturity and credit",
+        "Futures, derivatives and margin accounting",
+        "DeFi dependencies and protocol-specific financial risks"
+      ],
+      "evidence": ["workers/order-continuity/instrument-extension-audit.md"]
+    },
+    {
+      "id": "P1-INTELLIGENCE-AND-HORIZONS",
+      "acceptance": "Relate new events, macro information and footnotes to holdings; separate horizon objectives and protect obligations when routing work.",
+      "status": "HOLDINGS_MATERIALITY_AND_REVIEW_ROUTING_IMPLEMENTED_FINANCIAL_ARBITRATION_OPEN",
+      "evidence": ["workers/intelligence-routing/report.md", "workers/intelligence-routing/example/receipt.json"],
+      "limits": ["Exact declared associations and literal rules", "Saved documentary review queues do not implement financial multi-period arbitration", "Sector valuation and empirical usefulness remain unqualified"]
+    },
+    {
+      "id": "P1-LEARNING",
+      "acceptance": "Use improved accounting/control to inform later bounded research while preserving the registered adoption decision.",
+      "status": "FROZEN_RESEARCH_DECISIONS_RETAINED",
+      "decisions": ["RL0/RL1 NO_ADOPTION", "External engine NO_RUNTIME_REPLACEMENT"],
+      "limits": ["No new prospective benefit or runtime promotion inferred", "Protected 2027-02-08 checkpoint unchanged"]
+    },
+    {
+      "id": "P2-WORKSPACE-AND-OWNERSHIP",
+      "acceptance": "Connect account, treasury, order, controller, review and evidence views; inventory observable entrypoints and retain justified compatibility.",
+      "status": "CONNECTED_VIEWS_IMPLEMENTED_FINAL_COMBINED_REVIEW_PENDING",
+      "evidence": ["workers/workspace-activity-independent-review/receipt.json", "../../../scripts/inventory_public_interfaces.py"],
+      "limits": ["External clients, notebooks and installed tasks are unobserved", "No compatibility retirement authorized by static absence"]
+    },
+    {
+      "id": "EXTERNAL-QUALIFICATION",
+      "status": "INPUTS_AND_INDEPENDENT_ACCEPTANCE_PENDING",
+      "conditions": ["Accessible pinned real local dataset", "Authentic account, holding, liability, access, cost and permitted-use facts", "Installed host/operator/release evidence", "Prospective usefulness and original acceptance criteria", "Missing older export with its original anchor"],
+      "funded_authority": false,
+      "merge_performed": false
+    }
+  ]
+}

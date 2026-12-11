@@ -1,0 +1,22 @@
+{
+  "confirmed_defects": 1,
+  "corrected_source": "fa052d447fbc057517cd88b0b2dd98f192cd12ba",
+  "files": {
+    "baseline-witnesses.log": "d70627285d6da3e9f47f21face2f05861847424817e5ed756cd8df556c4d87d2",
+    "bridge-budget-witness.log": "e59c11122d38e500c53aac6c02d6bc96e77fb4027f09aae363fa2225c1074057",
+    "expanded-witnesses.log": "52c5e976fd7865c050a441ce3b0992adbf1e2886064fa5bf2bfc8ba194c8de7f",
+    "final-witnesses-v2.log": "6eacdb59e9c352424626b50adf748b6d305bc586dfd803f773e2a42359f5b0b2",
+    "final-witnesses-v3.log": "27ef7226f1a9acc052be34bdb3453c8a0dfe8861048c8ad56f475ca29b49ecf1",
+    "final-witnesses.log": "fb1910f5ebcfb394e8325e397145b201bc7bca62ec84ae48f5532f1289cdaa45",
+    "freshness-corrected-witnesses.log": "b2b904f9be22abafabd615aa568280b4b97f86afe5b9781e7d226e8884e7bb6a",
+    "initial-freshness-witnesses.py": "7f8fb1b771588747dd1a8892e570a3f261f99b2f8d0bfbbf0c098205a401fd37",
+    "report.md": "0bb33b2ce82b77f0e3285e5cdcde7c375aa4c05546816f2dfd57e8fbfd30c622",
+    "witnesses.py": "970c543abad5939a0d872607b582faa59e4dc1dd10e1dae7bb250454d753b8d2"
+  },
+  "final_cases": 9,
+  "final_result": "9 passed in 20.20s",
+  "original_source": "ff0cd4debadc968c4b8f05a61ba0e1b88e5e334e",
+  "original_witnesses": 2,
+  "schema": "independent-controller-review/1",
+  "worker": "INLINE_ACTUAL_NATIVE_SERVICE_TEST_SEAM"
+}

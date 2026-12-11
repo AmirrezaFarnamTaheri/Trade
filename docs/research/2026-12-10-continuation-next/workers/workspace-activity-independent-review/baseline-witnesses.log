@@ -1,0 +1,49 @@
+..FFFFFF.FFF                                                             [100%]
+=================================== FAILURES ===================================
+_ test_completed_cycle_must_match_native_operation_fields[native_request_id-unrelated-operation] _
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:163: in test_completed_cycle_must_match_native_operation_fields
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+_ test_completed_cycle_must_match_native_operation_fields[native_revision-99] __
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:163: in test_completed_cycle_must_match_native_operation_fields
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+_ test_completed_cycle_must_match_native_operation_fields[native_status-SIMULATED] _
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:163: in test_completed_cycle_must_match_native_operation_fields
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+__ test_completed_receipt_without_native_identity_cannot_bypass_verification ___
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:175: in test_completed_receipt_without_native_identity_cannot_bypass_verification
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+______ test_receipt_identity_cannot_cross_its_cycle_scope[controller_id] _______
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:187: in test_receipt_identity_cannot_cross_its_cycle_scope
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+________ test_receipt_identity_cannot_cross_its_cycle_scope[account_id] ________
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:187: in test_receipt_identity_cannot_cross_its_cycle_scope
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+_____ test_latest_review_request_scope_matches_canonical_opening[owner_id] _____
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:223: in test_latest_review_request_scope_matches_canonical_opening
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+____ test_latest_review_request_scope_matches_canonical_opening[mandate_id] ____
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:223: in test_latest_review_request_scope_matches_canonical_opening
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+____ test_latest_review_request_scope_matches_canonical_opening[account_id] ____
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:223: in test_latest_review_request_scope_matches_canonical_opening
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_completed_cycle_must_match_native_operation_fields[native_request_id-unrelated-operation]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_completed_cycle_must_match_native_operation_fields[native_revision-99]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_completed_cycle_must_match_native_operation_fields[native_status-SIMULATED]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_completed_receipt_without_native_identity_cannot_bypass_verification
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_receipt_identity_cannot_cross_its_cycle_scope[controller_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_receipt_identity_cannot_cross_its_cycle_scope[account_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_latest_review_request_scope_matches_canonical_opening[owner_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_latest_review_request_scope_matches_canonical_opening[mandate_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_latest_review_request_scope_matches_canonical_opening[account_id]
+9 failed, 3 passed in 9.36s

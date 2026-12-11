@@ -1,0 +1,294 @@
+....FF....FF.                                                            [100%]
+=================================== FAILURES ===================================
+_____ test_concurrent_first_open_serializes_schema_inspection[experiment] ______
+
+tmp_path = PosixPath('/workspace/scratch/3774ab1f4c05/persistence-migration-before/test_concurrent_first_open_ser4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f77e0bd2210>
+kind = 'experiment'
+
+    @pytest.mark.parametrize("kind", ["market", "research", "protocol", "offline", "experiment", "fair-price"])
+    def test_concurrent_first_open_serializes_schema_inspection(tmp_path, monkeypatch, kind):
+        filename = {"protocol": "research_protocol.sqlite3", "experiment": "experiments.sqlite3"}.get(kind, "store.db")
+        path = tmp_path / filename
+        connect = sqlite3.connect
+        seed = connect(path)
+        seed.execute("PRAGMA journal_mode=WAL")
+        seed.close()
+        barrier = threading.Barrier(2)
+        local = threading.local()
+    
+        class ConcurrentConnection(sqlite3.Connection):
+            waited = False
+    
+            def _wait(self, sql):
+                if not self.waited and sql.strip().upper().startswith("BEGIN"):
+                    self.waited = True
+                    barrier.wait(timeout=5)
+    
+            def execute(self, sql, *args):
+                self._wait(sql)
+                return super().execute(sql, *args)
+    
+            def executescript(self, sql):
+                self._wait(sql)
+                return super().executescript(sql)
+    
+        def tracked_connect(*args, **kwargs):
+            conn = connect(*args, **kwargs, factory=ConcurrentConnection)
+            local.connections.append(conn)
+            return conn
+    
+        monkeypatch.setattr(sqlite3, "connect", tracked_connect)
+    
+        def open_store():
+            local.connections = []
+            try:
+                if kind == "market":
+                    MarketDB(path)
+                elif kind == "research":
+                    ResearchLedger(path)
+                elif kind == "protocol":
+                    ResearchProtocol(tmp_path)
+                elif kind == "experiment":
+                    ExperimentRegistry(tmp_path, store="demo")
+                elif kind == "fair-price":
+                    FairPriceJournal(path)
+                else:
+                    OfflineReviewJournal(path)
+            finally:
+                for conn in local.connections:
+                    conn.close()
+    
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = [pool.submit(open_store) for _ in range(2)]
+            for result in results:
+>               result.result()
+
+gym-core/tests/test_sqlite_initialization.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/tests/test_sqlite_initialization.py:61: in open_store
+    ExperimentRegistry(tmp_path, store="demo")
+gym-core/src/gym/services/experiment_registry.py:40: in __init__
+    self.conn.executescript("""BEGIN IMMEDIATE;
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.test_sqlite_initialization.test_concurrent_first_open_serializes_schema_inspection.<locals>.ConcurrentConnection object at 0x7f77e0b5b450>
+sql = "BEGIN IMMEDIATE;\n                    CREATE TABLE events(seq INTEGER PRIMARY KEY,id TEXT UNIQUE NOT NULL,kind TEXT N...RE DELETE ON events BEGIN SELECT RAISE(ABORT,'retain event'); END;\n                    PRAGMA user_version=1; COMMIT;"
+
+    def executescript(self, sql):
+        self._wait(sql)
+>       return super().executescript(sql)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.OperationalError: table events already exists
+
+gym-core/tests/test_sqlite_initialization.py:42: OperationalError
+_____ test_concurrent_first_open_serializes_schema_inspection[fair-price] ______
+
+tmp_path = PosixPath('/workspace/scratch/3774ab1f4c05/persistence-migration-before/test_concurrent_first_open_ser5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f77e0c712d0>
+kind = 'fair-price'
+
+    @pytest.mark.parametrize("kind", ["market", "research", "protocol", "offline", "experiment", "fair-price"])
+    def test_concurrent_first_open_serializes_schema_inspection(tmp_path, monkeypatch, kind):
+        filename = {"protocol": "research_protocol.sqlite3", "experiment": "experiments.sqlite3"}.get(kind, "store.db")
+        path = tmp_path / filename
+        connect = sqlite3.connect
+        seed = connect(path)
+        seed.execute("PRAGMA journal_mode=WAL")
+        seed.close()
+        barrier = threading.Barrier(2)
+        local = threading.local()
+    
+        class ConcurrentConnection(sqlite3.Connection):
+            waited = False
+    
+            def _wait(self, sql):
+                if not self.waited and sql.strip().upper().startswith("BEGIN"):
+                    self.waited = True
+                    barrier.wait(timeout=5)
+    
+            def execute(self, sql, *args):
+                self._wait(sql)
+                return super().execute(sql, *args)
+    
+            def executescript(self, sql):
+                self._wait(sql)
+                return super().executescript(sql)
+    
+        def tracked_connect(*args, **kwargs):
+            conn = connect(*args, **kwargs, factory=ConcurrentConnection)
+            local.connections.append(conn)
+            return conn
+    
+        monkeypatch.setattr(sqlite3, "connect", tracked_connect)
+    
+        def open_store():
+            local.connections = []
+            try:
+                if kind == "market":
+                    MarketDB(path)
+                elif kind == "research":
+                    ResearchLedger(path)
+                elif kind == "protocol":
+                    ResearchProtocol(tmp_path)
+                elif kind == "experiment":
+                    ExperimentRegistry(tmp_path, store="demo")
+                elif kind == "fair-price":
+                    FairPriceJournal(path)
+                else:
+                    OfflineReviewJournal(path)
+            finally:
+                for conn in local.connections:
+                    conn.close()
+    
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = [pool.submit(open_store) for _ in range(2)]
+            for result in results:
+>               result.result()
+
+gym-core/tests/test_sqlite_initialization.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/tests/test_sqlite_initialization.py:63: in open_store
+    FairPriceJournal(path)
+gym-core/src/gym/services/fair_price.py:60: in __init__
+    self.conn.executescript("""BEGIN IMMEDIATE;
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.test_sqlite_initialization.test_concurrent_first_open_serializes_schema_inspection.<locals>.ConcurrentConnection object at 0x7f77e0b5b950>
+sql = "BEGIN IMMEDIATE;\n                    CREATE TABLE observations(\n                        id TEXT NOT NULL, symbol TE...               BEGIN SELECT RAISE(ABORT,'retain fair price'); END;\n                    PRAGMA user_version=1; COMMIT;"
+
+    def executescript(self, sql):
+        self._wait(sql)
+>       return super().executescript(sql)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.OperationalError: table observations already exists
+
+gym-core/tests/test_sqlite_initialization.py:42: OperationalError
+____________ test_first_open_retries_transient_wal_lock[experiment] ____________
+
+tmp_path = PosixPath('/workspace/scratch/3774ab1f4c05/persistence-migration-before/test_first_open_retries_transi4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f77e12aff90>
+kind = 'experiment'
+
+    @pytest.mark.parametrize("kind", ["market", "research", "protocol", "offline", "experiment", "fair-price"])
+    def test_first_open_retries_transient_wal_lock(tmp_path, monkeypatch, kind):
+        connect = sqlite3.connect
+        failures = []
+    
+        class BusyConnection(sqlite3.Connection):
+            def execute(self, sql, *args):
+                if sql.strip().upper() == "PRAGMA JOURNAL_MODE=WAL" and not failures:
+                    failures.append(True)
+                    error = sqlite3.OperationalError("database is locked")
+                    error.sqlite_errorcode = sqlite3.SQLITE_BUSY
+                    raise error
+                return super().execute(sql, *args)
+    
+        monkeypatch.setattr(sqlite3, "connect", lambda *a, **kw: connect(*a, **kw, factory=BusyConnection))
+        path = tmp_path / "store.db"
+        if kind == "market":
+            store = MarketDB(path)
+            store.c.close()
+        else:
+            if kind == "research":
+                store = ResearchLedger(path)
+            elif kind == "protocol":
+                store = ResearchProtocol(tmp_path)
+            elif kind == "experiment":
+>               store = ExperimentRegistry(tmp_path, store="demo")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gym-core/tests/test_sqlite_initialization.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+gym-core/src/gym/services/experiment_registry.py:37: in __init__
+    self.conn.execute("PRAGMA journal_mode=WAL")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.test_sqlite_initialization.test_first_open_retries_transient_wal_lock.<locals>.BusyConnection object at 0x7f77e0a42650>
+sql = 'PRAGMA journal_mode=WAL', args = ()
+
+    def execute(self, sql, *args):
+        if sql.strip().upper() == "PRAGMA JOURNAL_MODE=WAL" and not failures:
+            failures.append(True)
+            error = sqlite3.OperationalError("database is locked")
+            error.sqlite_errorcode = sqlite3.SQLITE_BUSY
+>           raise error
+E           sqlite3.OperationalError: database is locked
+
+gym-core/tests/test_sqlite_initialization.py:87: OperationalError
+____________ test_first_open_retries_transient_wal_lock[fair-price] ____________
+
+tmp_path = PosixPath('/workspace/scratch/3774ab1f4c05/persistence-migration-before/test_first_open_retries_transi5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f77e10e74d0>
+kind = 'fair-price'
+
+    @pytest.mark.parametrize("kind", ["market", "research", "protocol", "offline", "experiment", "fair-price"])
+    def test_first_open_retries_transient_wal_lock(tmp_path, monkeypatch, kind):
+        connect = sqlite3.connect
+        failures = []
+    
+        class BusyConnection(sqlite3.Connection):
+            def execute(self, sql, *args):
+                if sql.strip().upper() == "PRAGMA JOURNAL_MODE=WAL" and not failures:
+                    failures.append(True)
+                    error = sqlite3.OperationalError("database is locked")
+                    error.sqlite_errorcode = sqlite3.SQLITE_BUSY
+                    raise error
+                return super().execute(sql, *args)
+    
+        monkeypatch.setattr(sqlite3, "connect", lambda *a, **kw: connect(*a, **kw, factory=BusyConnection))
+        path = tmp_path / "store.db"
+        if kind == "market":
+            store = MarketDB(path)
+            store.c.close()
+        else:
+            if kind == "research":
+                store = ResearchLedger(path)
+            elif kind == "protocol":
+                store = ResearchProtocol(tmp_path)
+            elif kind == "experiment":
+                store = ExperimentRegistry(tmp_path, store="demo")
+            elif kind == "fair-price":
+>               store = FairPriceJournal(path)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+
+gym-core/tests/test_sqlite_initialization.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+gym-core/src/gym/services/fair_price.py:57: in __init__
+    self.conn.execute("PRAGMA journal_mode=WAL")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.test_sqlite_initialization.test_first_open_retries_transient_wal_lock.<locals>.BusyConnection object at 0x7f77e0a41d50>
+sql = 'PRAGMA journal_mode=WAL', args = ()
+
+    def execute(self, sql, *args):
+        if sql.strip().upper() == "PRAGMA JOURNAL_MODE=WAL" and not failures:
+            failures.append(True)
+            error = sqlite3.OperationalError("database is locked")
+            error.sqlite_errorcode = sqlite3.SQLITE_BUSY
+>           raise error
+E           sqlite3.OperationalError: database is locked
+
+gym-core/tests/test_sqlite_initialization.py:87: OperationalError
+=========================== short test summary info ============================
+FAILED gym-core/tests/test_sqlite_initialization.py::test_concurrent_first_open_serializes_schema_inspection[experiment]
+FAILED gym-core/tests/test_sqlite_initialization.py::test_concurrent_first_open_serializes_schema_inspection[fair-price]
+FAILED gym-core/tests/test_sqlite_initialization.py::test_first_open_retries_transient_wal_lock[experiment]
+FAILED gym-core/tests/test_sqlite_initialization.py::test_first_open_retries_transient_wal_lock[fair-price]
+4 failed, 9 passed in 0.39s

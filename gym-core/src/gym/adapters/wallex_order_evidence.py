@@ -8,8 +8,11 @@ No API key, raw headers, undocumented fields or active order operations here.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from datetime import datetime
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, InvalidOperation
+
+from ..domain.research_arithmetic import research_decimal_context
 
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}\Z")
 _ASSET = re.compile(r"[A-Z0-9]{1,20}\Z")
@@ -45,7 +48,8 @@ def _decimal(value: object, *, label: str, zero: bool = True) -> Decimal:
 
 def _format(value: Decimal) -> str:
     # A decimal's str() may use exponent form; never expose scientific money.
-    return format(value, "f").rstrip("0").rstrip(".") if "." in format(value, "f") else format(value, "f")
+    fixed = format(value, "f")
+    return fixed.rstrip("0").rstrip(".") if "." in fixed else fixed
 
 
 # The shared fill-timestamp profile in contracts/v1/fixtures/fill-timestamps.json, also enforced by the executor.
@@ -114,8 +118,7 @@ def _parse_order_fills(
         fee_asset = fill.get("feeAsset")
         if not isinstance(fee_asset, str) or not _ASSET.fullmatch(fee_asset):
             raise InvalidOrderEvidence("invalid fee asset")
-        with localcontext() as exact:
-            exact.prec = 256  # Preserve all digits across up to 256 bounded fills.
+        with research_decimal_context(256):
             total += quantity
         if total > requested_qty:
             raise InvalidOrderEvidence("total fills exceed order quantity")
@@ -256,3 +259,51 @@ def validate_order_pages(value):
         seen.add(identity)
         clean.append(parsed)
     return clean
+
+
+def merge_agreeing_order_observations(*collections):
+    """Deduplicate identical observations; refuse inconsistent detail across reads."""
+    by_id = {}
+    for collection in collections:
+        for row in collection:
+            identity = row["client_id"]
+            if identity in by_id and by_id[identity] != row:
+                raise InvalidOrderEvidence("order changed across separate observations; refresh before recording")
+            by_id[identity] = row
+    return list(by_id.values())
+
+
+def validate_order_identity(previous, current):
+    """A client ID is bound to one declared order, not a replacement order."""
+    if any(previous[key] != current[key] for key in ("client_id", "symbol", "side", "requested_qty")):
+        raise InvalidOrderEvidence("historical order identity or terms changed; separate review required")
+    if Decimal(current["executed_qty"]) < Decimal(previous["executed_qty"]):
+        raise InvalidOrderEvidence("historical order cumulative quantity regressed")
+
+
+def incremental_fills(previous, current):
+    """Return newly reported fills, or None when positive execution lacks detail.
+
+    With no venue fill ID, compare the multiset of exact economic fields. Row
+    order is immaterial; a different reported timestamp is not silently merged.
+    Optional fee attribution is diagnostic, not part of the economic amount.
+    """
+    validate_order_identity(previous, current)
+    if any(Decimal(row["executed_qty"]) and row["fill_coverage"] != "REPORTED_QUANTITY_MATCHES"
+           for row in (previous, current)):
+        return None
+
+    def identity(fill):
+        return tuple(fill[key] for key in ("quantity", "price", "fee", "fee_asset", "timestamp"))
+
+    remaining = Counter(identity(fill) for fill in previous["fills"])
+    added = []
+    for fill in current["fills"]:
+        key = identity(fill)
+        if remaining[key]:
+            remaining[key] -= 1
+        else:
+            added.append(fill)
+    if any(remaining.values()):
+        raise InvalidOrderEvidence("historical fill economics changed or disappeared; separate review required")
+    return added

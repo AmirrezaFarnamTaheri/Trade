@@ -7,6 +7,7 @@ financial journal. Reserved collateral is never treated as spendable cash.
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
+from ...domain.accounting.cash_fx import CashFXTerms, gross_destination_quanta
 from ...domain.accounting.double_entry_ledger import LedgerScope
 from ...domain.instruments.quanta import AssetScaleSpec
 from .treasury_service import VenueOperationalStatus
@@ -134,10 +135,65 @@ class DatedTransfer:
             raise ValueError("transfer settlement must follow departure")
 
 
-def validate_inputs(as_of, accounts, liabilities, receivables, transfers):
+@dataclass(frozen=True, slots=True)
+class DatedFXConversion:
+    """One declared, finite quote: destination units per source unit, never a mark."""
+
+    conversion_id: str
+    source_node: str
+    destination_node: str
+    owner_id: str
+    source_scale: AssetScaleSpec
+    destination_scale: AssetScaleSpec
+    source_quanta: int
+    source_fee_quanta: int
+    rate_numerator: int
+    rate_denominator: int
+    destination_fee_quanta: int
+    max_source_quanta: int
+    quote_observed_at: datetime
+    quote_known_at: datetime
+    quote_expires_at: datetime
+    send_at: datetime
+    arrive_at: datetime
+    rights_expires_at: datetime
+    quote_evidence_ref: str
+    rights_evidence_ref: str
+
+    def __post_init__(self):
+        for name in ("source_node", "destination_node", "owner_id"):
+            identity(getattr(self, name), name)
+        if self.source_node == self.destination_node:
+            raise ValueError("FX requires distinct source and destination balances")
+        # Scenario and journal paths share the finite-quote contract and rounding.
+        quote = self.quote_terms()
+        for name in ("quote_observed_at", "quote_known_at", "quote_expires_at", "send_at",
+                     "arrive_at", "rights_expires_at"):
+            object.__setattr__(self, name, getattr(quote, name))
+
+    def quote_terms(self) -> CashFXTerms:
+        """Return the quote contract, not authority to execute the scenario."""
+        return CashFXTerms(self.conversion_id, self.source_scale, self.destination_scale,
+                           self.source_quanta, self.source_fee_quanta, self.rate_numerator,
+                           self.rate_denominator, self.destination_fee_quanta, self.max_source_quanta,
+                           self.quote_observed_at, self.quote_known_at, self.quote_expires_at,
+                           self.send_at, self.arrive_at, self.rights_expires_at,
+                           self.quote_evidence_ref, self.rights_evidence_ref)
+
+    @property
+    def destination_credit_quanta(self):
+        return gross_destination_quanta(self) - self.destination_fee_quanta
+
+    @property
+    def source_debit_quanta(self):
+        return self.source_quanta + self.source_fee_quanta
+
+
+def validate_inputs(as_of, accounts, liabilities, receivables, transfers, conversions=()):
     as_of = instant(as_of)
     groups = ((accounts, LiquidityAccount, "node_id"), (liabilities, DatedLiability, "liability_id"),
-              (receivables, DatedReceivable, "receipt_id"), (transfers, DatedTransfer, "transfer_id"))
+              (receivables, DatedReceivable, "receipt_id"), (transfers, DatedTransfer, "transfer_id"),
+              (conversions, DatedFXConversion, "conversion_id"))
     for rows, cls, key in groups:
         if type(rows) is not tuple or any(type(row) is not cls for row in rows):
             raise ValueError("typed immutable liquidity input tuples required")
@@ -162,6 +218,7 @@ def validate_inputs(as_of, accounts, liabilities, receivables, transfers):
     _validate_obligations(nodes, liabilities)
     _validate_receivables(as_of, nodes, receivables)
     _validate_transfers(as_of, nodes, transfers)
+    _validate_conversions(as_of, nodes, transfers, conversions)
     return nodes
 
 
@@ -193,3 +250,22 @@ def _validate_transfers(as_of, nodes, transfers):
             raise ValueError("transfer cannot cross owners or denominations")
         if row.send_at < as_of:
             raise ValueError("planned transfer cannot precede the snapshot")
+
+
+def _validate_conversions(as_of, nodes, transfers, conversions):
+    if {row.transfer_id for row in transfers} & {row.conversion_id for row in conversions}:
+        raise ValueError("duplicate movement identity across transfer and FX conversion")
+    # A quote evidence reference identifies one finite capacity envelope. Do not
+    # allow several distinct conversions to independently spend its capacity.
+    if len({row.quote_evidence_ref for row in conversions}) != len(conversions):
+        raise ValueError("duplicate FX quote evidence; declare one conversion per quote")
+    for row in conversions:
+        source, target = nodes.get(row.source_node), nodes.get(row.destination_node)
+        if source is None or target is None:
+            raise ValueError("FX requires two known currency balances")
+        if row.owner_id != source.owner_id or row.owner_id != target.owner_id or source.scope != target.scope:
+            raise ValueError("FX cannot cross owners or account scope; use an explicit transfer separately")
+        if row.source_scale != source.scale or row.destination_scale != target.scale:
+            raise ValueError("FX denomination must match the declared account balances")
+        if row.send_at < as_of or row.quote_known_at > as_of:
+            raise ValueError("FX quote and planned departure must respect the snapshot cutoff")

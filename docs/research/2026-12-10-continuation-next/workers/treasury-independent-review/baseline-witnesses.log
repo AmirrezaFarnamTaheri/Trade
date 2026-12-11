@@ -1,0 +1,39 @@
+.....F.FFF                                                               [100%]
+=================================== FAILURES ===================================
+___ test_private_return_failure_leaves_transit_and_retries_after_expiry_once ___
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:155: in test_private_return_failure_leaves_transit_and_retries_after_expiry_once
+    paper_treasury_actions.apply_paper_treasury_action(root, value)
+gym-core/src/gym/services/paper_treasury_actions.py:187: in apply_paper_treasury_action
+    result = _response(record if record is not None else _publish(registry, registration), registration)
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/paper_treasury_actions.py:133: in _publish
+    current, artifact, account, receipts = _simulate(registration, previous)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/paper_treasury_actions.py:118: in _simulate
+    receipts = _commit_steps(financial, scope, registration, steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/paper_treasury_actions.py:100: in _commit_steps
+    receipt = store.commit_transaction(command, committed_at=at)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:148: in interrupt
+    if transaction.kind == "RETURNED_PAYMENT_RESERVE_RESTORED":
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'AccountingTransaction' object has no attribute 'kind'
+_ test_verified_lineage_rejects_treasury_registration_from_foreign_scope[owner_id] _
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:197: in test_verified_lineage_rejects_treasury_registration_from_foreign_scope
+    with pytest.raises(ValueError, match="scope|mandate|account|treasury"):
+E   Failed: DID NOT RAISE ValueError
+_ test_verified_lineage_rejects_treasury_registration_from_foreign_scope[mandate_id] _
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:197: in test_verified_lineage_rejects_treasury_registration_from_foreign_scope
+    with pytest.raises(ValueError, match="scope|mandate|account|treasury"):
+E   Failed: DID NOT RAISE ValueError
+_ test_verified_lineage_rejects_treasury_registration_from_foreign_scope[account_id] _
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:197: in test_verified_lineage_rejects_treasury_registration_from_foreign_scope
+    with pytest.raises(ValueError, match="scope|mandate|account|treasury"):
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_private_return_failure_leaves_transit_and_retries_after_expiry_once
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_verified_lineage_rejects_treasury_registration_from_foreign_scope[owner_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_verified_lineage_rejects_treasury_registration_from_foreign_scope[mandate_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_verified_lineage_rejects_treasury_registration_from_foreign_scope[account_id]
+4 failed, 6 passed in 10.32s

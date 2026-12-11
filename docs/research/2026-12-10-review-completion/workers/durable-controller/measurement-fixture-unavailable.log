@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/3774ab1f4c05/Trade-durable-history/docs/research/2026-12-10-review-completion/workers/durable-controller/measure_active_history.py", line 91, in <module>
+    main()
+  File "/workspace/scratch/3774ab1f4c05/Trade-durable-history/docs/research/2026-12-10-review-completion/workers/durable-controller/measure_active_history.py", line 39, in main
+    with sqlite3.connect((args.account_root / "experiments.sqlite3").as_uri() + "?mode=ro", uri=True) as source:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: unable to open database file

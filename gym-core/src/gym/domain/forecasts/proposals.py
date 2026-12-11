@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
+from ..accounting.capital import CapitalBudgetRequest as CapitalBudgetRequest
 from ..accounting.double_entry_ledger import JournalPosting
 from ..accounting.lot_projection import LotEvent
 from ..decision_contracts import DecisionContext
@@ -141,19 +142,6 @@ class TargetExposure:
             if type(self.context) is not DecisionContext:
                 raise ValueError("typed decision context required")
             self.context.validate_scope(self.provenance.frame_id, self.instrument_id, self.venue_id, self.account_id)
-
-
-@dataclass(frozen=True, slots=True)
-class CapitalBudgetRequest:
-    engine_id: str
-    pool_id: str
-    venue_id: str
-    account_id: str
-    asset: str
-    requested_quanta: int
-    expected_lock_seconds: int
-    expected_net_wealth_quote: Decimal
-    lease_ttl_seconds: int
 
 
 @dataclass(frozen=True, slots=True)

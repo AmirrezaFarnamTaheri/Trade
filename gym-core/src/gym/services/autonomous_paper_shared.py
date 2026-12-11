@@ -9,18 +9,13 @@ from ..domain.bars import qualified
 from ..domain.market_models import instant
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.shared_execution_capacity import SharedExecutionCapacity
-from .autonomous_paper_replay import _conservation, native_result, report_result
+from .autonomous_paper_results import _conservation, capture_intent as _capture
+from .autonomous_paper_results import native_result, report_result
 from .autonomous_paper_sources import frozen_market, market_preflight
 from .autonomous_paper_treasury import reserve_treasury
 from .data_portal import DataPortal
 from .portfolio_replay.replay_engine import _Replay
 from .portfolio_replay.replay_helpers import _check_request
-
-
-def _capture(intents, intent):
-    if len(intents) >= 4096:
-        raise ValueError("generated strategy intent count exceeds 4096 per account")
-    intents.append(intent)
 
 
 def _engine(database, registration, account, treasury, store, capacity, intents):

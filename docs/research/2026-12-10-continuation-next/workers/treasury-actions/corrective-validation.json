@@ -1,0 +1,35 @@
+{
+  "source_subsequently_committed": "561ce6da4582e3a801e24f46cd0eb8d04053c72c",
+  "phase": "corrective source validation after independent review",
+  "review_witness_file": "docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py",
+  "checks": [
+    {
+      "scope": "independent witness module plus tests/test_paper_treasury_access.py",
+      "exit_code": 0,
+      "passed": 22,
+      "seconds": 27.12
+    },
+    {
+      "scope": "ruff check src tests",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "scope": "python scripts/complexity_ratchet.py",
+      "exit_code": 0,
+      "result": "0 functions above 20; 0 problems"
+    }
+  ],
+  "prior_corrective_scope": {
+    "passed": 54,
+    "seconds": 56.51,
+    "note": "Before final no-op lineage tightening and two added access witnesses; overlapping cases, not additional distinct tests"
+  },
+  "scope": "PAPER native account/reserve/payment/outbound-transfer/access contracts; no financial operation or authentic account facts",
+  "environment": {
+    "python": "CPython 3.11.18",
+    "package_path": "worktree gym-core/src selected via PYTHONPATH",
+    "temporary_root": "/workspace/scratch/ccc213fb78bf/test-tmp"
+  },
+  "protected_thresholds_changed": false
+}

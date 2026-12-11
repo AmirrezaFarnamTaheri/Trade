@@ -6,15 +6,36 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from gym.adapters.store import MarketDB
+from gym.services.experiment_registry import ExperimentRegistry
+from gym.services.external_journal import ExternalJournal
+from gym.services.fair_price import FairPriceJournal
+from gym.services.holdout_ledger import HoldoutLedger
 from gym.services.offline_review_journal import OfflineReviewJournal, ReviewUnsafe
+from gym.services.probe_budget import ProbeBudgetBook
 from gym.services.research_ledger import ResearchLedger
 from gym.services.research_protocol import ResearchProtocol
+from gym.services.trial_ledger import TrialLedger
+from gym.services.venue_facts import VenueFactsJournal
 from tests.test_offline_review_journal import preview
 
+_KINDS = ["market", "research", "protocol", "offline", "experiment", "fair-price", "probe", "venue-facts", "external", "trial", "holdout"]
 
-@pytest.mark.parametrize("kind", ["market", "research", "protocol", "offline"])
+
+def _open_store(kind, root, path):
+    factories = {"market": lambda: MarketDB(path), "research": lambda: ResearchLedger(path),
+                 "protocol": lambda: ResearchProtocol(root), "offline": lambda: OfflineReviewJournal(path),
+                 "experiment": lambda: ExperimentRegistry(root, store="demo"), "fair-price": lambda: FairPriceJournal(path),
+                 "probe": lambda: ProbeBudgetBook(path, total_loss_limit="100", quote_asset="USDT"),
+                 "venue-facts": lambda: VenueFactsJournal(path), "external": lambda: ExternalJournal(path),
+                 "trial": lambda: TrialLedger(root), "holdout": lambda: HoldoutLedger(path)}
+    return factories[kind]()
+
+
+@pytest.mark.parametrize("kind", _KINDS)
 def test_concurrent_first_open_serializes_schema_inspection(tmp_path, monkeypatch, kind):
-    path = tmp_path / ("research_protocol.sqlite3" if kind == "protocol" else "store.db")
+    filename = {"protocol": "research_protocol.sqlite3", "experiment": "experiments.sqlite3",
+                "trial": "trial_ledger.sqlite3"}.get(kind, "store.db")
+    path = tmp_path / filename
     connect = sqlite3.connect
     seed = connect(path)
     seed.execute("PRAGMA journal_mode=WAL")
@@ -48,14 +69,7 @@ def test_concurrent_first_open_serializes_schema_inspection(tmp_path, monkeypatc
     def open_store():
         local.connections = []
         try:
-            if kind == "market":
-                MarketDB(path)
-            elif kind == "research":
-                ResearchLedger(path)
-            elif kind == "protocol":
-                ResearchProtocol(tmp_path)
-            else:
-                OfflineReviewJournal(path)
+            _open_store(kind, tmp_path, path)
         finally:
             for conn in local.connections:
                 conn.close()
@@ -66,7 +80,7 @@ def test_concurrent_first_open_serializes_schema_inspection(tmp_path, monkeypatc
             result.result()
 
 
-@pytest.mark.parametrize("kind", ["market", "research", "protocol", "offline"])
+@pytest.mark.parametrize("kind", _KINDS)
 def test_first_open_retries_transient_wal_lock(tmp_path, monkeypatch, kind):
     connect = sqlite3.connect
     failures = []
@@ -82,18 +96,49 @@ def test_first_open_retries_transient_wal_lock(tmp_path, monkeypatch, kind):
 
     monkeypatch.setattr(sqlite3, "connect", lambda *a, **kw: connect(*a, **kw, factory=BusyConnection))
     path = tmp_path / "store.db"
-    if kind == "market":
-        store = MarketDB(path)
-        store.c.close()
-    else:
-        if kind == "research":
-            store = ResearchLedger(path)
-        elif kind == "protocol":
-            store = ResearchProtocol(tmp_path)
-        else:
-            store = OfflineReviewJournal(path)
-        store.conn.close()
+    store = _open_store(kind, tmp_path, path)
+    (store.c if kind == "market" else store.conn).close()
     assert failures == [True]
+
+
+def test_probe_initialization_cannot_commit_schema_without_immutable_limit(tmp_path, monkeypatch):
+    connect = sqlite3.connect
+
+    class InterruptedConnection(sqlite3.Connection):
+        def execute(self, sql, *args):
+            if sql.strip().startswith("INSERT INTO probe_limits"):
+                raise OSError("interrupted initial budget publication")
+            return super().execute(sql, *args)
+
+    path = tmp_path / "probe.db"
+    with monkeypatch.context() as patch:
+        patch.setattr(sqlite3, "connect", lambda *a, **kw: connect(*a, **kw, factory=InterruptedConnection))
+        with pytest.raises(OSError, match="interrupted"):
+            ProbeBudgetBook(path, total_loss_limit="100", quote_asset="USDT")
+    with connect(path) as conn:
+        assert conn.execute("PRAGMA user_version").fetchone() == (0,)
+        assert conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall() == []
+    with ProbeBudgetBook(path, total_loss_limit="100", quote_asset="USDT") as book:
+        assert book.conn.execute("SELECT quote_asset,total_loss_limit FROM probe_limits").fetchall() == [("USDT", "100")]
+
+
+@pytest.mark.parametrize("kind", ["experiment", "fair-price"])
+@pytest.mark.parametrize("unsupported", ["foreign", "foreign-current", "future"])
+def test_initializer_preflight_preserves_unsupported_file(tmp_path, kind, unsupported):
+    path = tmp_path / ("experiments.sqlite3" if kind == "experiment" else "store.db")
+    with sqlite3.connect(path) as conn:
+        if unsupported in ("foreign", "foreign-current"):
+            conn.execute("CREATE TABLE unrelated(value TEXT)")
+            if unsupported == "foreign-current":
+                conn.execute("PRAGMA user_version=1")
+        else:
+            conn.execute("PRAGMA user_version=999")
+    before = path.read_bytes()
+    with pytest.raises(ValueError):
+        _open_store(kind, tmp_path, path)
+    assert path.read_bytes() == before
+    with sqlite3.connect(path) as conn:
+        assert conn.execute("PRAGMA journal_mode").fetchone() == ("delete",)
 
 
 def test_offline_verification_uses_one_read_snapshot(tmp_path):

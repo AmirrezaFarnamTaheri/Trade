@@ -15,6 +15,8 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
+from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
+
 _KINDS = {
     "BALANCES": "ACCOUNT_BALANCES",
     "FEES": "ACCOUNT_FEE",
@@ -113,6 +115,11 @@ def _chain(previous: bytes, payload: bytes) -> bytes:
     return hashlib.sha256(previous + len(payload).to_bytes(8, "big") + payload).digest()
 
 
+def _schema_version(conn):
+    return inspect_versioned_schema(conn, {0: (), 1: (_SCHEMA,)},
+                                    VenueFactsUnsafe("unsupported VenueFacts schema or integrity guards"))
+
+
 class VenueFactsJournal:
     """Full-synchronous append-only offline evidence metadata for Health."""
 
@@ -123,19 +130,17 @@ class VenueFactsJournal:
         self.conn = sqlite3.connect(file, timeout=5)
         try:
             self.conn.execute("PRAGMA busy_timeout=5000")
-            self.conn.execute("PRAGMA journal_mode=WAL")
+            preflight_schema(self.conn, _schema_version)
+            enable_wal(self.conn)
             self.conn.execute("PRAGMA synchronous=FULL")
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
+            self.conn.execute("BEGIN IMMEDIATE")
+            version = _schema_version(self.conn)
             if version == 0:
-                if self.conn.execute(
-                    "SELECT 1 FROM sqlite_master WHERE name='venue_facts'"
-                ).fetchone():
-                    raise VenueFactsUnsafe("partial or unversioned schema")
-                self.conn.executescript("BEGIN IMMEDIATE;" + _SCHEMA + "COMMIT;")
-            elif version != 1:
-                raise VenueFactsUnsafe("unsupported VenueFacts schema version")
+                execute_schema(self.conn, _SCHEMA)
             self._verify()
-        except Exception:
+            self.conn.commit()
+        except BaseException:
+            self.conn.rollback()
             self.conn.close()
             raise
 
@@ -148,11 +153,7 @@ class VenueFactsJournal:
     def _verify(self) -> tuple[int, bytes]:
         if self.conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise VenueFactsUnsafe("VenueFacts integrity check failed")
-        guards = {row[0] for row in self.conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='trigger' "
-            "AND name IN ('venue_facts_no_update','venue_facts_no_delete')"
-        )}
-        if guards != {"venue_facts_no_update", "venue_facts_no_delete"}:
+        if _schema_version(self.conn) != 1:
             raise VenueFactsUnsafe("VenueFacts integrity guards missing")
         previous, sequence = _GENESIS, 0
         cols = ",".join(("sequence",) + _COLUMNS + ("previous_hash", "event_hash"))

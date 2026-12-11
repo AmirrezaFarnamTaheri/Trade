@@ -270,13 +270,18 @@ def account_twin_cmd(args) -> int:
         FinancialEnvironment,
         LedgerScope,
     )
-    from ..services.trading.account_twin import AccountDigitalTwin
+    from ..services.trading.account_twin import (
+        AccountDigitalTwin,
+        portfolio_risk_report,
+        portfolio_valuation_report,
+    )
     from ..services.trading.protective_replay import replay_protection
 
     scope = LedgerScope(FinancialEnvironment(args.environment), args.venue, args.account)
     request = None
     replay = getattr(args, "protective_replay", None)
-    request_path = replay or args.valuation
+    portfolio = getattr(args, "portfolio_risk", None)
+    request_path = replay or portfolio or args.valuation
     if request_path is not None:
         limit = 1024 * 1024 if replay is not None else 128 * 1024
         with request_path.open("rb") as source:
@@ -286,10 +291,19 @@ def account_twin_cmd(args) -> int:
         request = strict_loads(request, "account scenario")
         if not isinstance(request, dict):
             raise ValueError("account scenario must be an object")
+    portfolio_valuation = (replay is None and portfolio is None and request is not None
+                           and request.get("schema") == "portfolio-valuation/1")
     try:
-        report = (replay_protection(args.journal, scope, request) if replay is not None
-                  else AccountDigitalTwin(args.journal, scope).project(request))
+        if portfolio_valuation:
+            report = portfolio_valuation_report(args.journal, scope, request)
+        elif portfolio is not None:
+            report = portfolio_risk_report(args.journal, scope, request)
+        else:
+            report = (replay_protection(args.journal, scope, request) if replay is not None
+                      else AccountDigitalTwin(args.journal, scope).project(request))
     except sqlite3.Error as error:
         raise ValueError("unable to read a valid simulated financial journal") from error
     print(json.dumps(report, sort_keys=True))
-    return 0 if report["status"] == "VERIFIED" else 3
+    if portfolio_valuation and report["valuation"]["status"] != "VALUED":
+        return 3
+    return 0 if report["status"] == "VERIFIED" and (portfolio is None or report["allowed"]) else 3

@@ -1,5 +1,6 @@
 """Exact research reconciliations and non-destructive declared adjustments."""
 from .financial_statements import (
+    CASH_FX_TOTAL,
     GAAP,
     calculation_context,
     canonical,
@@ -91,10 +92,50 @@ def _cash(bindings, selected):
     return [(rows["closing"], 1), (rows["opening"], -1), (rows["change"], -1)]
 
 
+def _signed_bridge(bindings, selected, concepts, *, missing_message="bridge requires all explicitly selected totals"):
+    """First concept is the reported total; subsequent terms are subtracted.
+
+    Concepts are explicit and signed as reported. No missing value is zero,
+    and matching arithmetic does not adjudicate accounting semantics.
+    """
+    fields(bindings, " ".join(concepts))
+    rows = _rows(bindings, selected)
+    if set(rows) != set(concepts):
+        raise ValueError(missing_message)
+    for role, concept in concepts.items():
+        _concept(rows[role], [concept])
+    _common(rows.values(), same_period=True)
+    return [(rows[role], 1 if index == 0 else -1) for index, role in enumerate(concepts)]
+
+
+def _cash_flow_components(bindings, selected):
+    concepts = {"change": CASH_CHANGE,
+                "operating": "NetCashProvidedByUsedInOperatingActivities",
+                "investing": "NetCashProvidedByUsedInInvestingActivities",
+                "financing": "NetCashProvidedByUsedInFinancingActivities",
+                "fx": CASH_FX_TOTAL}
+    return _signed_bridge(bindings, selected, concepts,
+                          missing_message="cash flow components require all five explicitly selected totals")
+
+
+def _gross_profit(bindings, selected):
+    # Revenue = gross profit + cost of revenue. The cost concept is an
+    # expense magnitude; do not guess the sign of custom or net revenue tags.
+    return _signed_bridge(bindings, selected, {"revenue": "Revenues", "gross_profit": "GrossProfit",
+                                               "cost_of_revenue": "CostOfRevenue"})
+
+
+def _profit_attribution(bindings, selected):
+    return _signed_bridge(bindings, selected, {"profit_loss": "ProfitLoss", "owner_income": "NetIncomeLoss",
+                                               "noncontrolling_income": "NetIncomeLossAttributableToNoncontrollingInterest"})
+
+
 def reconcile(requests, selected):
     if type(requests) is not list or len(requests) > 16:
         raise ValueError("at most 16 named reconciliation checks")
-    handlers = {"BALANCE_SHEET": _balance, "EQUITY_BRIDGE": _equity, "CASH_ROLLFORWARD": _cash}
+    handlers = {"BALANCE_SHEET": _balance, "EQUITY_BRIDGE": _equity, "CASH_ROLLFORWARD": _cash,
+                "CASH_FLOW_COMPONENTS": _cash_flow_components, "GROSS_PROFIT_BRIDGE": _gross_profit,
+                "PROFIT_ATTRIBUTION": _profit_attribution}
     result, identifiers = [], set()
     for request in requests:
         fields(request, "id kind bindings")

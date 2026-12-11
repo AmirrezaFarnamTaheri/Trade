@@ -12,6 +12,7 @@ from pathlib import Path
 
 from ...adapters.candle_reader import load_keyed_candles, open_readonly_market_db
 from ...adapters.snapshot_io import read_jsonl_records, readonly_snapshot
+from ...adapters.sqlite_access import readonly_uri
 from ...domain.model import iso, parse_ts
 from ...domain.paper_ledger import SelfFinancingLedger
 from ...domain.portfolio_policy import build_target_provider, reference_allocation
@@ -24,6 +25,7 @@ from ...domain.strategy import digest as data_digest
 from .._journal_lock import append_jsonl, journal_lock
 from .reproducibility import compute_reproducibility_manifest
 from .shadow_operations import ShadowOperations, policy_rollover_tz
+from .ticket_feasibility import ticket_feasibility, validate_quote as validate_quote
 
 JOURNAL = "allocation/reference-portfolio-journal.jsonl"
 POLICY_JOURNAL = "allocation/reference-portfolio-policy-journal.jsonl"
@@ -93,37 +95,6 @@ def quote_snapshot(con, now, *, allowed_venues=("wallex", "nobitex")):
             ).fetchone()
         result[sym] = {v: validate_quote(r, now) for v, r in rows.items()}
     return result
-
-
-def validate_quote(row, now, *, max_age_seconds=30):
-    if row is None:
-        return {"fresh": False, "reason": "missing"}
-    q = dict(
-        zip(
-            ("ts_avail", "ts_event", "bid", "ask", "bid_qty", "ask_qty", "flags"),
-            row,
-            strict=True,
-        )
-    )
-    q["fresh"] = False
-    try:
-        ages = [
-            (now - parse_ts(q[k])).total_seconds() for k in ("ts_avail", "ts_event") if q[k] is not None
-        ]
-        bid, ask, bq, aq = (
-            Decimal(str(q[k])) for k in ("bid", "ask", "bid_qty", "ask_qty")
-        )
-        q["fresh"] = (
-            all(x.is_finite() for x in (bid, ask, bq, aq))
-            and 0 < bid < ask
-            and min(bq, aq) > 0
-            and min(ages) >= 0
-            and max(ages) <= max_age_seconds
-            and not q["flags"]
-        )
-    except (TypeError, ValueError, ArithmeticError):
-        pass
-    return q
 
 
 def balances(prev):
@@ -291,7 +262,7 @@ def slot_data(root, slot, now, prev, *, owner_policy=None):
     allowed_venues = (venue,) if owner_policy is not None else ("wallex", "nobitex")
     operations = ShadowOperations.restore(prev, owner_policy, now) if owner_policy is not None else None
     marks = {s: Decimal(v) for s, v in prev.get("marks", {}).items()}
-    venue_uri = (root / "multi_venue_quotes.sqlite3").resolve().as_uri() + "?mode=ro"
+    venue_uri = readonly_uri(root / "multi_venue_quotes.sqlite3")
     with closing(open_readonly_market_db(root / "market.db")) as con:
         if "nobitex" in allowed_venues:
             con.execute("ATTACH DATABASE ? AS venue", (venue_uri,))
@@ -461,7 +432,6 @@ def score(root, *, policy_path=None):
 
 def preview_current_plan(root, *, policy_path=None):
     """Read the current daily decision, apply an owner envelope, and preview without appending."""
-    from ..arm_preflight import ticket_feasibility
     from .portfolio_engine import plan_rebalance
     from .ticket_bridge import plan_to_ticket_previews
 

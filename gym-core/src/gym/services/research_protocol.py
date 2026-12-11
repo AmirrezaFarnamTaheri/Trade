@@ -3,13 +3,12 @@ import hashlib
 import json
 import re
 import sqlite3
-from contextlib import contextmanager
 from datetime import timedelta
 from decimal import Decimal, localcontext
 from pathlib import Path
 
 from ..adapters.run_store import save_run
-from ..adapters.sqlite_migrations import enable_wal, execute_schema
+from ..adapters.sqlite_migrations import enable_wal, immediate_transaction, preflight_schema
 from ..domain.bars import BarSpec
 from ..domain.market_models import decimal, fields, rate
 from ..domain.model import iso, now_utc, parse_ts
@@ -30,6 +29,7 @@ from .research_observations import (
     validate_evidence,
     validate_supersession,
 )
+from .research_protocol_schema import migrate_protocol_schema, protocol_schema_version
 
 
 def _engine_digest():
@@ -48,46 +48,11 @@ class ResearchProtocol:
             raise ValueError("research protocol requires a regular file")
         self.conn = sqlite3.connect(path, timeout=5, isolation_level=None)
         try:
+            preflight_schema(self.conn, protocol_schema_version)
             enable_wal(self.conn)
             self.conn.execute("PRAGMA synchronous=FULL")
-            self.conn.execute("BEGIN IMMEDIATE")
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
-            tables = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if version == 0 and tables:
-                raise ValueError("refusing an existing unversioned protocol database")
-            if version not in (0, 1, 2):
-                raise ValueError("unsupported protocol schema")
-            if not version:
-                execute_schema(self.conn, """
-                    CREATE TABLE evaluations(id TEXT PRIMARY KEY, body TEXT NOT NULL, registered_at TEXT NOT NULL,
-                        state TEXT NOT NULL CHECK(state IN ('REGISTERED','CONSUMED','EVALUATED','INCOMPLETE','FAILED')), result TEXT);
-                    CREATE TABLE outcomes(run_id TEXT PRIMARY KEY, body TEXT NOT NULL, resolved_at TEXT);
-                    CREATE TABLE observations(id TEXT PRIMARY KEY,body TEXT NOT NULL,known_at TEXT NOT NULL,received_at TEXT);
-                    CREATE TRIGGER retain_observation BEFORE DELETE ON observations
-                        BEGIN SELECT RAISE(ABORT,'retain observation'); END;
-                    CREATE TRIGGER frozen_observation BEFORE UPDATE ON observations
-                        BEGIN SELECT RAISE(ABORT,'immutable observation'); END;
-                    CREATE TRIGGER frozen_evaluation BEFORE UPDATE OF body,registered_at ON evaluations
-                        BEGIN SELECT RAISE(ABORT,'frozen evaluation'); END;
-                    CREATE TRIGGER retain_evaluation BEFORE DELETE ON evaluations
-                        BEGIN SELECT RAISE(ABORT,'retain evaluation'); END;
-                    CREATE TRIGGER retain_outcome BEFORE DELETE ON outcomes
-                        BEGIN SELECT RAISE(ABORT,'retain outcome'); END;
-                    CREATE TRIGGER resolved_outcome BEFORE UPDATE ON outcomes WHEN OLD.resolved_at IS NOT NULL
-                        BEGIN SELECT RAISE(ABORT,'resolved outcome is immutable'); END;
-                    PRAGMA user_version=2;""")
-            elif version == 1:
-                # Preserve old bodies, IDs and conservative known_at gates. The
-                # original receipt time was not stored, so never invent it.
-                self.conn.execute("ALTER TABLE observations ADD COLUMN received_at TEXT")
-                self.conn.execute("PRAGMA user_version=2")
-            tables = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            triggers = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-            if tables != {"evaluations", "outcomes", "observations"} or triggers != {"frozen_evaluation", "retain_evaluation", "retain_outcome", "resolved_outcome", "retain_observation", "frozen_observation"}:
-                raise ValueError("invalid protocol schema")
-            if self.conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
-                raise ValueError("protocol integrity check failed")
-            self.conn.commit()
+            with immediate_transaction(self.conn):
+                migrate_protocol_schema(self.conn)
         except BaseException:
             self.conn.rollback()
             self.conn.close()
@@ -99,15 +64,8 @@ class ResearchProtocol:
     def __exit__(self, *_):
         self.conn.close()
 
-    @contextmanager
     def _write(self):
-        self.conn.execute("BEGIN IMMEDIATE")
-        try:
-            yield
-            self.conn.commit()
-        except BaseException:
-            self.conn.rollback()
-            raise
+        return immediate_transaction(self.conn)
 
     def register(self, request):
         from ._journal_lock import journal_lock

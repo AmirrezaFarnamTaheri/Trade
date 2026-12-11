@@ -10,7 +10,6 @@ import sqlite3
 import stat
 import tempfile
 import time
-from contextlib import closing
 from pathlib import Path
 
 from ..domain.decision_contracts import digest_ref
@@ -18,6 +17,7 @@ from ..domain.market_models import fields
 from ..domain.model import iso, parse_ts
 from . import thesis_lifecycle as lifecycle
 from .process_owner import ProcessOwner
+from .readonly_experiment_registry import ReadOnlyExperimentRegistry
 from .thesis_lifecycle_state import integer
 
 SCHEMA = "tradinggym-thesis-monitor-watch/1"
@@ -70,15 +70,9 @@ def _history(root, policy_id, store):
     path = _path(root / "experiments.sqlite3")
     if not path.is_file():
         raise ValueError("monitor requires an existing regular experiment journal")
-    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as conn:
-        conn.execute("PRAGMA query_only=ON")
+    with ReadOnlyExperimentRegistry(path.parent, store=store) as registry:
+        conn = registry.conn
         conn.execute("BEGIN")
-        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        triggers = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-        if (conn.execute("PRAGMA user_version").fetchone() != (1,) or tables != {"events"}
-                or triggers != {"frozen_event", "retain_event"}
-                or conn.execute("PRAGMA quick_check").fetchone() != ("ok",)):
-            raise ValueError("unsupported or damaged experiment journal")
         sizes = conn.execute("""SELECT length(CAST(body AS BLOB)) FROM events
             WHERE json_extract(body,'$.store')=? AND json_extract(body,'$.family')=? LIMIT ?""",
             (store, lifecycle.FAMILY, lifecycle.MAX_RECORDS + 1)).fetchall()
