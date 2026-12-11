@@ -815,3 +815,18 @@ def test_cross_journal_rollback_restores_both_original_wal_modes(tmp_path, monke
             )
 
     assert [_journal_mode(root) for root in roots] == ["wal", "wal"]
+
+def test_cross_journal_success_restores_each_original_journal_mode(tmp_path, monkeypatch):
+    import sqlite3
+    from contextlib import closing
+
+    roots, clock, _, _ = separate_accounts(tmp_path, monkeypatch)
+    with closing(sqlite3.connect(roots[1] / "experiments.sqlite3")) as connection:
+        assert connection.execute("PRAGMA journal_mode=DELETE").fetchone()[0] == "delete"
+    assert [_journal_mode(root) for root in roots] == ["wal", "delete"]
+
+    paper_account_transfers.apply_paper_account_transfer(
+        roots[0], cross_request(clock), destination_root=roots[1]
+    )
+
+    assert [_journal_mode(root) for root in roots] == ["wal", "delete"]
