@@ -7,7 +7,13 @@ from .accounting.cash_fx import CASH_FX_PREFIX, CashFXPhase, CashFXTerms
 from .decision_contracts import identifier
 from .decision_workflow import integer
 from .market_models import fields, instant
-from .paper_instruments import CASH_SCALES, QUOTE, declared_quote, instrument_set
+from .paper_instruments import (
+    CASH_SCALES,
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    QUOTE,
+    account_instruments,
+    declared_quote,
+)
 from .persistent_paper import MAX_REVISIONS
 from .portfolio_risk_mandate import PortfolioRiskMandate
 
@@ -62,6 +68,20 @@ def validate_consumption(request, terms, consumed):
         raise ValueError("portfolio risk mandate expired at consumption")
 
 
+def require_account_risk_policy(opening, policy):
+    primary = declared_quote(opening) if opening else QUOTE
+    if policy.quote_asset != primary.asset:
+        raise ValueError("portfolio risk policy quote differs from the immutable account quote")
+    if opening and opening.get("schema") == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        contracts = account_instruments(opening)
+        bases = {bundle.base.asset for bundle in contracts.values()}
+        quotes = {bundle.quote.asset for bundle in contracts.values()}
+        if not quotes <= set(policy.cash_assets) or not set(policy.cash_assets) <= CASH_SCALES.keys():
+            raise ValueError("multi-quote risk requires explicit cash marks for every declared quote")
+        if not bases <= policy.marks.keys() or bases.intersection(policy.cash_assets):
+            raise ValueError("multi-quote risk requires holding marks for every declared spot base")
+
+
 def require_spot_financial_controls(account, opening, *clocks, markets=()):
     """Validate spot admission and return cash outside the declared trading sleeve."""
     quote = declared_quote(opening) if opening else QUOTE
@@ -70,16 +90,25 @@ def require_spot_financial_controls(account, opening, *clocks, markets=()):
         raise ValueError("unsettled FX requires settlement before spot trading")
     body = account.get("portfolio_risk_mandate")
     mandate = PortfolioRiskMandate.from_body(body) if body is not None else None
-    if mandate is not None and mandate.policy.quote_asset != quote.asset:
-        raise ValueError("portfolio risk policy quote differs from the immutable account quote")
+    multi = bool(opening and opening.get("schema") == MULTI_QUOTE_ACCOUNT_SCHEMA)
+    if multi and mandate is None:
+        raise ValueError("multi-quote spot orders require a current portfolio risk mandate")
+    if mandate is not None:
+        require_account_risk_policy(opening, mandate.policy)
     if mandate is not None and not all(mandate.valid_from <= at < mandate.expires_at for at in clocks):
         raise ValueError("portfolio risk mandate is expired or not yet valid")
 
-    declared_bases = {bundle.base.asset for bundle in instrument_set(opening["instruments"], quote_scale=quote).values()} if "instruments" in opening else set()
+    contracts = account_instruments(opening) if opening else {}
+    declared_bases = {bundle.base.asset for bundle in contracts.values()}
     cash_marks = mandate.policy.cash_marks if mandate is not None else {}
     foreign_cash = {}
+    owned = {"ASSET_AVAILABLE", "RESERVATION_HOLD", "CLEARING_UNSETTLED", "ASSET_IN_TRANSIT"}
     for row in balances:
         asset = row["asset"]
+        if (multi and row["class"] in owned and int(row["quanta"]) and asset in CASH_SCALES
+                and (asset not in mandate.policy.cash_assets or row["atomic_exponent"] != CASH_SCALES[asset]
+                     or int(row["quanta"]) < 0)):
+            raise ValueError("multi-quote cash requires explicit marks and canonical denomination")
         if (row["class"] != "ASSET_AVAILABLE" or not int(row["quanta"])
                 or asset not in CASH_SCALES or asset == quote.asset or asset in declared_bases):
             continue
@@ -89,10 +118,12 @@ def require_spot_financial_controls(account, opening, *clocks, markets=()):
         foreign_cash[asset] = {"atomic_exponent": row["atomic_exponent"], "quanta": row["quanta"],
                                "mark_quote": str(cash_marks[asset])}
     if mandate is not None:
-        bases = {row["symbol"].removesuffix(quote.asset) for row in markets}
+        bases = ({contracts[row["symbol"]].base.asset for row in markets} if multi else
+                 {row["symbol"].removesuffix(quote.asset) for row in markets})
         assets = bases | {row["asset"] for row in balances if int(row["quanta"])
-                          and row["class"] in ("ASSET_AVAILABLE", "RESERVATION_HOLD", "CLEARING_UNSETTLED", "ASSET_IN_TRANSIT")}
-        if (bases | (assets - foreign_cash.keys() - {quote.asset})).intersection(mandate.policy.cash_assets):
+                          and row["class"] in owned}
+        cash = set(mandate.policy.cash_assets) if multi else foreign_cash.keys() | {quote.asset}
+        if (bases | (assets - cash)).intersection(mandate.policy.cash_assets):
             raise ValueError("portfolio risk mandate cannot classify a traded base as cash")
         if assets - mandate.policy.marks.keys() - set(mandate.policy.cash_assets):
             raise ValueError("portfolio risk mark missing for a requested or held asset")

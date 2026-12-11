@@ -24,6 +24,7 @@ MAX_ASSET_QUANTA = 10**30
 QUOTE = AssetScaleSpec("USDT", 6)
 CASH_SCALES = {QUOTE.asset: QUOTE.atomic_exponent, "USD": 2, "IRR": 0, "TMN": 0}
 BASE_EXPONENT = 8
+MULTI_QUOTE_ACCOUNT_SCHEMA = "tradinggym-persistent-paper-account/3"
 
 
 def cash_scale(asset):
@@ -33,7 +34,7 @@ def cash_scale(asset):
 
 
 def declared_quote(value):
-    """One immutable quote denomination per account or decision mandate."""
+    """Primary treasury/account denomination or selected decision denomination."""
     scope = value.get("mandate", value) if type(value) is dict else None
     return cash_scale(scope.get("quote_asset") if type(scope) is dict else None)
 
@@ -51,6 +52,10 @@ def decode_instrument(value, *, quote_scale=QUOTE):
         raise ValueError("PAPER base exponent must fit the canonical planner precision from zero through eighteen")
     rules = venue_rules_from_body(raw_rules)
     base, quote = AssetScaleSpec(rules.base_asset, rules.base_exponent), AssetScaleSpec(rules.quote_asset, rules.quote_exponent)
+    if quote_scale is None:
+        quote_scale = cash_scale(quote.asset)
+        if base.asset in CASH_SCALES:
+            raise ValueError("multi-quote cash cannot also be a spot base asset")
     if (quote != quote_scale or rules.venue_id != "paper" or rules.instrument_id != "paper:" + value["symbol"]
             or value["symbol"] != base.asset + quote.asset or base.asset == quote.asset
             or rules.fee_mode != "quote" or rules.third_fee_asset is not None or rules.third_fee_exponent is not None):
@@ -99,6 +104,23 @@ def instrument_set(values, at=None, *, quote_scale=QUOTE):
     return result
 
 
+def account_instruments(value, at=None):
+    if "instruments" not in value:
+        return {}
+    multi = value.get("schema") == MULTI_QUOTE_ACCOUNT_SCHEMA
+    return instrument_set(value["instruments"], at, quote_scale=None if multi else declared_quote(value))
+
+
+def require_decision_instruments(opening, decision):
+    quote = declared_quote(decision)
+    if opening.get("schema") == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        expected = [row for row in opening["instruments"] if row["rules"]["quote_asset"] == quote.asset]
+        if not expected or decision.get("instruments") != expected:
+            raise ValueError("order admission must retain the immutable instrument contracts of its quote sleeve")
+    elif quote != declared_quote(opening) or decision.get("instruments") != opening.get("instruments"):
+        raise ValueError("order admission must retain the account's immutable instrument contracts")
+
+
 def require_available(bundle, at):
     if (bundle.market_status != "ACTIVE" or max(bundle.effective_from, bundle.known_from) > at
             or (bundle.effective_to is not None and at >= bundle.effective_to)):
@@ -107,7 +129,7 @@ def require_available(bundle, at):
 
 def base_scale(value, symbol):
     if "instruments" in value:
-        contracts = instrument_set(value["instruments"], quote_scale=declared_quote(value))
+        contracts = account_instruments(value)
         if symbol not in contracts:
             raise ValueError("spot symbol is absent from the declared instrument set")
         return contracts[symbol].base

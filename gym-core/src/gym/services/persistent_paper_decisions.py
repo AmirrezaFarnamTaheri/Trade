@@ -8,7 +8,11 @@ from tempfile import TemporaryDirectory
 from ..domain.decision_workflow import validate_simulation_instruments
 from ..domain.market_models import instant
 from ..domain.paper_financial_actions import require_spot_financial_controls
-from ..domain.paper_instruments import declared_quote, instrument_set
+from ..domain.paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    declared_quote,
+    instrument_set,
+)
 from ..domain.persistent_paper import (
     FAMILY,
     account_predecessor_cutoff,
@@ -68,6 +72,8 @@ def _account_preflight(registry, request, consumed_at):
     if request["expected_account_revision"] != previous["revision"]:
         raise ValueError("stale expected account revision")
     opening = previous["opening_declaration"]
+    if opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        raise ValueError("multi-quote accounts require an explicit native order action")
     if request.get("instruments") != opening.get("instruments"):
         raise ValueError("decision must retain the account's immutable instrument contracts")
     if "instruments" in request:

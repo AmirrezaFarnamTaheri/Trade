@@ -377,3 +377,192 @@ def test_guarded_cli_and_retry_after_peer_state_changes(tmp_path, monkeypatch, c
     assert advanced["state_id"] != other["state_id"]
     assert main(args) == 0
     assert json.loads(capsys.readouterr().out) == result
+
+
+def multi_quote_opening():
+    from tests.test_paper_instruments import instruments
+
+    primary = instruments()[0]
+    alternate = instruments()[0]
+    alternate.update(symbol="ETHUSD", denomination_epoch="ETH-6-USD-2")
+    alternate["rules"].update(instrument_id="paper:ETHUSD", base_asset="ETH", quote_asset="USD", quote_exponent=2)
+    return {**opening(), "schema": "tradinggym-persistent-paper-account/3",
+            "instruments": [primary, alternate], "opening_cash_balances": {"USD": "1000"},
+            "treasury": {"minimum_buffer": "100", "liabilities": []}}
+
+
+def multi_quote_admission(initial, quote, *, revision, at, target="0.4"):
+    value = admission(revision=revision, at=at, target=target)
+    native = value["operation"]["decision"]
+    contracts = [row for row in initial["instruments"] if row["rules"]["quote_asset"] == quote]
+    symbol = contracts[0]["symbol"]
+    native.update(schema="tradinggym-persistent-paper-decision/2", instruments=contracts)
+    native["mandate"]["quote_asset"] = quote
+    native["markets"][0]["symbol"] = symbol
+    native["proposals"][0]["instrument_id"] = "paper:" + symbol
+    native["proposals"][0]["evidence"][0]["subject"] = "paper:" + symbol
+    return value
+
+
+def enroll_multi_quote(root, state, clock, monkeypatch, *, gross=Fraction(1, 2), foreign=True):
+    from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+    from gym.domain.spot_risk import SpotGrossRiskPolicy, illustrative_spot_stresses
+    from gym.services import paper_financial_actions
+    from gym.services.persistent_paper_snapshots import account_scope
+    from tests.test_persistent_financial_actions import instruction
+
+    monkeypatch.setattr(paper_financial_actions, "now_utc", lambda: clock[0])
+    marks = {row["rules"]["base_asset"]: Fraction(100) for row in state["instruments"]}
+    cash = {row["rules"]["quote_asset"]: Fraction(1) for row in state["instruments"]
+            if row["rules"]["quote_asset"] != "USDT"} if foreign else {}
+    policy = SpotGrossRiskPolicy("USDT", marks, gross, illustrative_spot_stresses(marks, "USDT", cash), cash)
+    mandate = PortfolioRiskMandate("mixed-quote", (account_scope("case-1"),), policy, clock[0],
+                                 clock[0] + timedelta(minutes=10), "declared-marks", "declared-rights")
+    value = instruction(clock[0], state["revision"], "REGISTER_PORTFOLIO_RISK", mandate.body(), account_id="case-1")
+    value.update(owner_id=state["owner_id"], mandate_id=state["mandate_id"])
+    return paper_financial_actions.apply_paper_financial_action(root, value)
+
+
+def test_multi_quote_native_orders_preserve_cash_custody_and_lot_denomination(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    source_fixture(tmp_path / "evidence", symbol="SOLUSDT")
+    source_fixture(tmp_path / "evidence", symbol="ETHUSD")
+    assert balance(state, "USDT") == 900_000_000 and balance(state, "USD") == 100_000
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    for quote, base, factor, other in [("USDT", "SOL", 1_000_000, "USD"), ("USD", "ETH", 100, "USDT")]:
+        clock[0] += timedelta(seconds=1)
+        before_other = balance(state, other)
+        request = multi_quote_admission(initial, quote, revision=state["revision"], at=clock[0])
+        admitted = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+        order_id = admitted["pending_order_ids"][0]
+        filled, _ = submit(tmp_path, clock, admitted, {"type": "FILL", "order_id": order_id, "quantity_quanta": 1_000_000})
+        terminal = observe(tmp_path, clock, filled, "TERMINAL", 1_000_000)
+        state = settle(tmp_path, clock, terminal)
+        assert balance(state, other) == before_other and balance(state, base) == 1_000_000
+        assert state["report"]["principal_quote"] == {"asset": quote, "atomic_exponent": 6 if quote == "USDT" else 2}
+        lot = next(row for row in state["report"]["account"]["lots"] if row["identity"]["holding_asset"] == base)
+        assert lot["identity"]["cost_basis_asset"] == quote
+        assert lot["cost_basis_quanta"] == 1001 * factor // 10
+        assert paper_order_actions.apply_paper_order_action(root, request) == admitted
+    assert balance(state, "USDT", "RESERVATION_HOLD") == 100_000_000
+    assert persistent_paper.read_paper_account(root, "case-1") == state
+
+
+@pytest.mark.parametrize("mutation", ["duplicate_base", "bad_cash", "primary_cash_duplicate", "cash_base"])
+def test_multi_quote_opening_rejects_ambiguous_scales_and_cash_roles(tmp_path, mutation):
+    value = multi_quote_opening()
+    row = value["instruments"][1]
+    if mutation == "duplicate_base":
+        row.update(symbol="SOLUSD")
+        row["rules"].update(instrument_id="paper:SOLUSD", base_asset="SOL")
+    elif mutation == "bad_cash":
+        value["opening_cash_balances"]["USD"] = "1.001"
+    elif mutation == "primary_cash_duplicate":
+        value["opening_cash_balances"]["USDT"] = "100"
+    else:
+        row.update(symbol="USDTUSD")
+        row["rules"].update(instrument_id="paper:USDTUSD", base_asset="USDT")
+    with pytest.raises(ValueError):
+        persistent_paper.initialize_paper_account(tmp_path, value)
+    assert not (tmp_path / "experiments.sqlite3").exists()
+
+
+def test_multi_quote_requires_complete_current_mandate_and_pinned_sleeve(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    source_fixture(tmp_path / "evidence", symbol="ETHUSD")
+    request = multi_quote_admission(initial, "USD", revision=1, at=clock[0])
+    with pytest.raises(ValueError, match="risk mandate"):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    with pytest.raises(ValueError, match="cash|quote"):
+        enroll_multi_quote(root, state, clock, monkeypatch, foreign=False)
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    request = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0])
+    with pytest.raises(ValueError, match="explicit.*order"):
+        persistent_paper.persistent_paper_decision(root, request["operation"]["decision"], evidence_root=tmp_path / "evidence")
+    request["operation"]["decision"]["instruments"][0] = {**initial["instruments"][1], "source_ref": "different"}
+    with pytest.raises(ValueError, match="immutable.*instrument"):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    assert persistent_paper.read_paper_account(root, "case-1") == state
+
+
+def test_multi_quote_risk_uses_all_holdings_and_not_only_selected_sleeve(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    initial["opening_positions"] = [{"symbol": "SOLUSDT", "quantity": "8", "cost_basis_quote": "800"},
+                                    {"symbol": "ETHUSD", "quantity": "1", "cost_basis_quote": "90.01"}]
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    source_fixture(tmp_path / "evidence", symbol="ETHUSD")
+    lots = {row["identity"]["holding_asset"]: row for row in state["report"]["account"]["lots"]}
+    assert lots["SOL"]["cost_basis_quanta"] == 800_000_000
+    assert lots["ETH"]["cost_basis_quanta"] == 9001 and lots["ETH"]["identity"]["cost_basis_asset"] == "USD"
+    state = enroll_multi_quote(root, state, clock, monkeypatch, gross=Fraction(1, 10))
+    request = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0])
+    with pytest.raises(ValueError, match="RISK_LIMIT_BREACH"):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    assert persistent_paper.read_paper_account(root, "case-1") == state
+    request = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0], target="0")
+    admitted = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    filled, _ = submit(tmp_path, clock, admitted, {"type": "FILL", "order_id": admitted["pending_order_ids"][0],
+                                                 "quantity_quanta": 1_000_000})
+    closed = settle(tmp_path, clock, observe(tmp_path, clock, filled, "TERMINAL", 1_000_000))
+    lot = next(row for row in closed["report"]["account"]["lots"] if row["identity"]["holding_asset"] == "ETH")
+    assert lot["open_quanta"] == lot["cost_basis_quanta"] == 0
+    assert lot["realized_pnl_quanta"] == 989 and balance(closed, "USD") == 109990
+    assert balance(closed, "SOL") == 8_000_000 and balance(closed, "USDT") == 900_000_000
+
+
+def test_multi_quote_controller_cannot_sum_incompatible_native_quanta(tmp_path, monkeypatch):
+    from gym.services.paper_controller_records import register_plan
+
+    root, clock, state = setup(tmp_path, monkeypatch, multi_quote_opening())
+    with pytest.raises(ValueError, match="multi-quote.*controller"):
+        register_plan(root, plan(), {}, "demo")
+    with ExperimentRegistry(root, store="demo") as registry:
+        with pytest.raises(ValueError, match="multi-quote.*budget"):
+            rolling_budget(registry, {"request": plan()}, state, clock[0])
+
+
+def test_multi_quote_controls_accept_encumbered_cash_without_available_balance(tmp_path, monkeypatch):
+    from gym.domain.paper_financial_actions import require_spot_financial_controls
+
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    account = state["report"]["account"]
+    usd = next(row for row in account["balances"] if row["asset"] == "USD" and row["class"] == "ASSET_AVAILABLE")
+    usd.update({"class": "RESERVATION_HOLD", "sub_key": "native-order"})
+    require_spot_financial_controls(account, initial, clock[0])
+    usd["atomic_exponent"] = 6
+    with pytest.raises(ValueError, match="denomination"):
+        require_spot_financial_controls(account, initial, clock[0])
+
+
+def test_multi_quote_zero_decimal_cash_orders_settle_without_rounding_leak(tmp_path, monkeypatch):
+    from tests.test_paper_instruments import instruments
+
+    initial = multi_quote_opening()
+    for asset, base in (("IRR", "BTC"), ("TMN", "XRP")):
+        row = instruments()[0]
+        symbol = base + asset
+        row.update(symbol=symbol, denomination_epoch=base + "-6-" + asset + "-0")
+        row["rules"].update(instrument_id="paper:" + symbol, base_asset=base, quote_asset=asset,
+                            quote_exponent=0, price_tick="1")
+        initial["instruments"].append(row)
+        initial["opening_cash_balances"][asset] = "1000"
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    for asset, base in (("IRR", "BTC"), ("TMN", "XRP")):
+        source_fixture(tmp_path / "evidence", symbol=base + asset)
+        clock[0] += timedelta(seconds=1)
+        request = multi_quote_admission(initial, asset, revision=state["revision"], at=clock[0])
+        admitted = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+        filled, _ = submit(tmp_path, clock, admitted, {"type": "FILL", "order_id": admitted["pending_order_ids"][0],
+                                                     "quantity_quanta": 1_000_000})
+        state = settle(tmp_path, clock, observe(tmp_path, clock, filled, "TERMINAL", 1_000_000))
+        assert balance(state, asset) == 899  # integer principal 100 and rounded-up fee 1
+        assert state["report"]["principal_quote"] == {"asset": asset, "atomic_exponent": 0}
+        lot = next(row for row in state["report"]["account"]["lots"] if row["identity"]["holding_asset"] == base)
+        assert lot["identity"]["cost_basis_asset"] == asset and lot["cost_basis_quanta"] == 101
+    assert balance(state, "USDT") == 900_000_000 and balance(state, "USD") == 100_000
+    assert persistent_paper.read_paper_account(root, "case-1") == state

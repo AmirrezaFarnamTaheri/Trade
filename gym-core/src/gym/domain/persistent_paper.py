@@ -9,7 +9,13 @@ from .decision_workflow import SCHEMA as DECISION_SCHEMA
 from .decision_workflow import SYMBOLS, amount, integer
 from .decision_workflow import validate_request as validate_isolated_request
 from .market_models import fields, instant
-from .paper_instruments import base_scale, cash_scale, declared_quote, instrument_set
+from .paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    account_instruments,
+    base_scale,
+    cash_scale,
+    declared_quote,
+)
 
 FAMILY = "PERSISTENT_CANONICAL_PAPER_V1"
 ACCOUNT_SCHEMA = "tradinggym-persistent-paper-account/1"
@@ -35,18 +41,22 @@ def account_predecessor_cutoff(record):
 
 def validate_opening(value):
     names = "schema initialization_id owner_id mandate_id account_id venue_id quote_asset opened_at opening_cash opening_positions"
-    versioned = type(value) is dict and value.get("schema") == INSTRUMENT_ACCOUNT_SCHEMA
+    schema = value.get("schema") if type(value) is dict else None
+    multi = schema == MULTI_QUOTE_ACCOUNT_SCHEMA
+    versioned = schema in (INSTRUMENT_ACCOUNT_SCHEMA, MULTI_QUOTE_ACCOUNT_SCHEMA)
     names += " instruments" if versioned else ""
+    names += " opening_cash_balances" if multi else ""
     fields(value, names + (" treasury" if type(value) is dict and "treasury" in value else ""))
-    if (value["schema"] not in (ACCOUNT_SCHEMA, INSTRUMENT_ACCOUNT_SCHEMA) or value["venue_id"] != "paper"
+    if (value["schema"] not in (ACCOUNT_SCHEMA, INSTRUMENT_ACCOUNT_SCHEMA, MULTI_QUOTE_ACCOUNT_SCHEMA) or value["venue_id"] != "paper"
             or (not versioned and value["quote_asset"] != "USDT")):
         raise ValueError("explicit paper-venue account initialization required; legacy accounts require USDT")
     quote = declared_quote(value)
     for key in ("initialization_id", "owner_id", "mandate_id", "account_id"):
         identifier(value[key], key)
     at = instant(value["opened_at"])
-    supported = instrument_set(value["instruments"], at, quote_scale=quote) if versioned else SYMBOLS
+    supported = account_instruments(value, at) if versioned else SYMBOLS
     cash = quote.quanta(amount(value["opening_cash"], "opening cash"))
+    additional = additional_opening_cash(value, supported) if multi else {}
     rows = value["opening_positions"]
     if type(rows) is not list or len(rows) > len(supported):
         raise ValueError("opening positions must fit the declared instrument set")
@@ -58,12 +68,26 @@ def validate_opening(value):
             raise ValueError("opening position requires a distinct supported symbol")
         seen.add(symbol)
         base_scale(value, symbol).quanta(amount(row["quantity"], "opening quantity", positive=True))
-        quote.quanta(amount(row["cost_basis_quote"], "declared opening cost basis"))
-    if not cash and not rows:
+        basis_scale = supported[symbol].quote if versioned else quote
+        basis_scale.quanta(amount(row["cost_basis_quote"], "declared opening cost basis"))
+    if not cash and not any(additional.values()) and not rows:
         raise ValueError("opening account requires nonzero declared assets")
     reserve = treasury_reserve(value)
     if reserve > cash:
         raise ValueError("opening cash cannot fund the declared treasury reserve")
+
+
+def additional_opening_cash(opening, contracts=None):
+    if opening.get("schema") != MULTI_QUOTE_ACCOUNT_SCHEMA:
+        return {}
+    contracts = account_instruments(opening) if contracts is None else contracts
+    primary = declared_quote(opening)
+    quotes = {bundle.quote.asset for bundle in contracts.values()}
+    rows = opening["opening_cash_balances"]
+    if primary.asset not in quotes or len(quotes) < 2 or type(rows) is not dict or set(rows) - (quotes - {primary.asset}):
+        raise ValueError("multi-quote opening requires distinct declared quotes and nonprimary cash balances")
+    return {cash_scale(asset): cash_scale(asset).quanta(amount(value, "additional opening cash"))
+            for asset, value in rows.items()}
 
 
 def treasury_reserve(opening):

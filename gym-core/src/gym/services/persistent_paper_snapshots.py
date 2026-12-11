@@ -20,8 +20,12 @@ from ..domain.accounting.double_entry_ledger import (
 )
 from ..domain.accounting.lot_projection import LotEvent, LotIdentity, LotMutation
 from ..domain.market_models import instant
-from ..domain.paper_instruments import base_scale, declared_quote
-from ..domain.persistent_paper import TREASURY_HOLD, treasury_reserve
+from ..domain.paper_instruments import account_instruments, base_scale, declared_quote
+from ..domain.persistent_paper import (
+    TREASURY_HOLD,
+    additional_opening_cash,
+    treasury_reserve,
+)
 from ..domain.strategy import digest
 from .paper_snapshot_pages import FORMAT as PAGE_FORMAT
 from .paper_snapshot_pages import MAX_BYTES, snapshot_bytes
@@ -43,13 +47,18 @@ def opening_journal(path, request):
     cash = quote.quanta(Decimal(request["opening_cash"]))
     if cash:
         postings.extend(transfer(quote, cash, C.EQUITY_OPENING, C.ASSET_AVAILABLE))
+    for scale, quantity in sorted(additional_opening_cash(request).items(), key=lambda row: row[0].asset):
+        if quantity:
+            postings.extend(transfer(scale, quantity, C.EQUITY_OPENING, C.ASSET_AVAILABLE))
+    contracts = account_instruments(request)
     for row in sorted(request["opening_positions"], key=lambda item: item["symbol"]):
         base = base_scale(request, row["symbol"])
         quantity = base.quanta(Decimal(row["quantity"]))
         postings.extend(transfer(base, quantity, C.EQUITY_OPENING, C.ASSET_AVAILABLE))
+        basis = contracts[row["symbol"]].quote if contracts else quote
         identity = LotIdentity("opening:" + row["symbol"], "declared-opening", "persistent-paper",
-                               request["initialization_id"], base.asset, "paper:" + row["symbol"], quote.asset)
-        lots.append(LotEvent(identity, LotMutation.OPEN, quantity, quantity, quote.quanta(Decimal(row["cost_basis_quote"]))))
+                               request["initialization_id"], base.asset, "paper:" + row["symbol"], basis.asset)
+        lots.append(LotEvent(identity, LotMutation.OPEN, quantity, quantity, basis.quanta(Decimal(row["cost_basis_quote"]))))
     store.commit_transaction(AccountingTransaction(scope, "opening", "OPENING", tuple(postings),
         origin_frame_id=digest(request), lot_events=tuple(lots)), committed_at=instant(request["opened_at"]))
     reserved = treasury_reserve(request)

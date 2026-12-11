@@ -13,6 +13,7 @@ from ..domain.paper_controller import (
     validate_input,
     validate_plan,
 )
+from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA
 from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from ..domain.persistent_paper import validate_decision
 from ..domain.strategy import digest
@@ -81,6 +82,8 @@ def register_plan(root, request, paths, store):
                 if not history or any(history[0]["opening_declaration"][key] != request[key]
                                       for key in ("owner_id", "mandate_id", "account_id")):
                     raise ValueError("controller requires the existing declared account scope")
+                if history[0]["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+                    raise ValueError("multi-quote accounts require a denomination-aware controller; use native order actions")
                 if history[0]["opening_declaration"]["quote_asset"] != request.get("quote_asset", "USDT"):
                     raise ValueError("controller quote must match its immutable account quote")
                 plan = registry.append("EXPERIMENT", None, {"family": FAMILY, "record_type": "PLAN",

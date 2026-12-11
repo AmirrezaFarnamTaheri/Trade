@@ -12,13 +12,14 @@ from ..domain.model import iso, now_utc
 from ..domain.paper_financial_actions import (
     REGISTER_RISK,
     pending_cash_fx,
+    require_account_risk_policy,
     validate_consumption,
     validate_request,
 )
 from ..domain.paper_financial_actions import (
     SCHEMA as SCHEMA,
 )
-from ..domain.paper_instruments import declared_quote, instrument_set
+from ..domain.paper_instruments import account_instruments
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import (
     pending_movements,
@@ -79,8 +80,8 @@ def _predecessor(registry, request, terms, consumed):
                                                             for r in history[:-1]])
     account = verified["report"]["account"]
     operation = request["operation"]["type"]
-    if operation == REGISTER_RISK and terms.policy.quote_asset != opening["quote_asset"]:
-        raise ValueError("portfolio risk policy quote differs from the immutable account quote")
+    if operation == REGISTER_RISK:
+        require_account_risk_policy(opening, terms.policy)
     settle = operation == CashFXPhase.SETTLE.value
     execute = operation == CashFXPhase.EXECUTE.value
     if execute:
@@ -90,7 +91,7 @@ def _predecessor(registry, request, terms, consumed):
             raise ValueError("FX execution requires settled native orders and treasury movements")
         require_trading_access(treasury_state(previous), consumed)
         if "instruments" in opening:
-            bases = {bundle.base.asset for bundle in instrument_set(opening["instruments"], quote_scale=declared_quote(opening)).values()}
+            bases = {bundle.base.asset for bundle in account_instruments(opening).values()}
             if bases.intersection((terms.source_scale.asset, terms.destination_scale.asset)):
                 raise ValueError("FX cash cannot overlap the account's declared spot instruments")
         require_unused_quote(registry, request)

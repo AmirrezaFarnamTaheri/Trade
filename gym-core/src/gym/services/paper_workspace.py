@@ -20,9 +20,10 @@ from ..domain.paper_financial_actions import (
 )
 from ..domain.paper_instruments import (
     CASH_SCALES,
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    account_instruments,
     base_scale,
     declared_quote,
-    instrument_set,
     require_available,
 )
 from ..domain.persistent_paper import SYMBOLS, account_predecessor_cutoff
@@ -358,7 +359,10 @@ def _assessment_cash_policy(opening, native, policy):
     quote = declared_quote(opening)
     if quote.asset not in policy.cash_assets:
         raise ValueError("portfolio risk requires every member quote as an explicitly priced cash asset")
-    contracts = instrument_set(opening["instruments"], quote_scale=quote) if "instruments" in opening else {}
+    contracts = account_instruments(opening)
+    if opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA and not {
+            contract.quote.asset for contract in contracts.values()} <= set(policy.cash_assets):
+        raise ValueError("portfolio risk requires every declared account quote as priced cash")
     bases = {contract.base.asset for contract in contracts.values()} if contracts else {"BTC", "ETH"}
     if bases.intersection(policy.cash_assets):
         raise ValueError("portfolio risk cannot classify a declared traded base as cash")
@@ -372,13 +376,14 @@ def _assessment_cash_policy(opening, native, policy):
 
 def _assessment_order(opening, quote, contracts, order, at, quantity, reserve):
     symbol = order.base.asset + order.quote.asset
-    if order.quote != quote or symbol not in (contracts if contracts else SYMBOLS) or order.base != base_scale(opening, symbol):
+    expected_quote = contracts[symbol].quote if symbol in contracts else quote
+    if order.quote != expected_quote or symbol not in (contracts if contracts else SYMBOLS) or order.base != base_scale(opening, symbol):
         raise ValueError("proposal differs from the account's declared PAPER instrument")
     if contracts:
         require_available(contracts[symbol], at)
     if order.limit_price is None:
         raise ValueError("portfolio scenario requires a bounded limit price")
-    minimum = ceil_fraction(Fraction(order.base.amount(quantity)) * Fraction(order.limit_price) * 10**quote.atomic_exponent)
+    minimum = ceil_fraction(Fraction(order.base.amount(quantity)) * Fraction(order.limit_price) * 10**order.quote.atomic_exponent)
     if order.side == "BUY" and reserve < minimum:
         raise ValueError("portfolio quote reserve cannot fund the full limit-price principal")
 

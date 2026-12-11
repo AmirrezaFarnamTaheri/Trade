@@ -9,6 +9,7 @@ from pathlib import Path
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
 from ..domain.paper_financial_actions import require_spot_financial_controls
+from ..domain.paper_instruments import require_decision_instruments
 from ..domain.paper_order_actions import (
     SCHEMA,
     admission_instruction,
@@ -79,10 +80,8 @@ def _preflight(registry, request, consumed_at):
     if not history:
         raise ValueError("paper account is not initialized")
     previous = history[-1]
-    if (request["operation"]["type"] == "ADMIT"
-            and (request["operation"]["decision"].get("instruments") != previous["opening_declaration"].get("instruments")
-                 or request["operation"]["decision"]["mandate"]["quote_asset"] != previous["opening_declaration"]["quote_asset"])):
-        raise ValueError("order admission must retain the account's immutable instrument contracts")
+    if request["operation"]["type"] == "ADMIT":
+        require_decision_instruments(previous["opening_declaration"], request["operation"]["decision"])
     require_revision_capacity(registry, previous)
     if previous["revision"] != request["expected_account_revision"]:
         raise ValueError("stale expected account revision")

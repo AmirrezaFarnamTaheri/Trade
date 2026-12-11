@@ -11,6 +11,7 @@ from ..domain.market_models import instant
 from ..domain.paper_financial_actions import (
     REGISTER_RISK,
     SCHEMA,
+    require_account_risk_policy,
     validate_consumption,
     validate_request,
 )
@@ -91,8 +92,7 @@ def verify_financial_lineage(registry, record, previous):
             raise ValueError("financial action native clock or scope differs")
         operation = request["operation"]["type"]
         if operation == REGISTER_RISK:
-            if terms.policy.quote_asset != opening["quote_asset"]:
-                raise ValueError("portfolio risk policy quote differs from the immutable account quote")
+            require_account_risk_policy(opening, terms.policy)
             expected = {"terms": terms.body(), "scope_revisions": [["paper", "paper", record["account_id"], prior_head["seq"]]]}
             if body.get("portfolio_mandate") != expected or body.get("event_kind") != "PORTFOLIO_RISK_MANDATE":
                 raise ValueError("financial action does not bind its native risk mandate")

@@ -43,10 +43,12 @@ from ..domain.market_models import instant
 from ..domain.model import iso
 from ..domain.paper_financial_actions import require_spot_financial_controls
 from ..domain.paper_instruments import (
+    account_instruments,
     base_scale,
     declared_quote,
     execution_rules,
     instrument_set,
+    require_decision_instruments,
 )
 from ..domain.paper_ledger import LedgerFill
 from ..domain.persistent_paper import TREASURY_HOLD
@@ -85,9 +87,15 @@ def _fill_amounts(envelope, scenario, part, fee_rate, *, base_exponent=8, quote_
 
 class PaperDecisionSimulation:
     def __init__(self, path, request, pinned, *, existing_account=False, protected_quote_quanta=0,
-                 execution_at=None, lease_seconds=None, max_fill_events=None):
+                 execution_at=None, lease_seconds=None, max_fill_events=None, account_opening=None):
         self.request, self.pinned = request, pinned
         self.existing_account = existing_account
+        self.account_opening = account_opening
+        self.other_sleeve_assets = set()
+        if account_opening is not None:
+            if not existing_account or lease_seconds is None:
+                raise ValueError("multi-quote account context requires a native order action")
+            require_decision_instruments(account_opening, request)
         if (type(protected_quote_quanta) is not int or protected_quote_quanta < 0
                 or (protected_quote_quanta and not existing_account)):
             raise ValueError("protected treasury quanta require an existing canonical paper account")
@@ -137,7 +145,8 @@ class PaperDecisionSimulation:
         state = twin.snapshot
         if not state.scope_seq or state.reconciliation_breaks or self.at < state.through:
             raise ValueError("continuation requires a verified account and a nondecreasing decision clock")
-        protected = LedgerAccount(self.quote_scale, C.RESERVATION_HOLD, TREASURY_HOLD)
+        treasury_quote = declared_quote(self.account_opening) if self.account_opening is not None else self.quote_scale
+        protected = LedgerAccount(treasury_quote, C.RESERVATION_HOLD, TREASURY_HOLD)
         if self.store.balance(self.scope, protected) != self.protected_quote_quanta:
             raise ValueError("canonical treasury reserve differs from the immutable opening declaration")
         if (any(order.lifecycle != OrderLifecycle.CLOSED for order in state.orders)
@@ -145,13 +154,20 @@ class PaperDecisionSimulation:
                        C.ASSET_IN_TRANSIT, C.SUSPENSE_UNRECONCILED) and quantity for account, quantity in state.balances)):
             raise ValueError("persistent paper continuation cannot hide unresolved account obligations")
         self.excluded_foreign_cash = require_spot_financial_controls(
-            twin.project(), self.request, self.at, markets=self.request["markets"])
+            twin.project(), self.account_opening or self.request, self.at, markets=self.request["markets"])
         self.registered_risk = state.portfolio_risk_mandate
         self.opening = state.head
         self.cash = self.quote_scale.amount(self.balance(self.quote_scale))
+        if self.account_opening is not None:
+            contracts = account_instruments(self.account_opening)
+            self.other_sleeve_assets = ({bundle.base.asset for bundle in contracts.values()
+                                        if bundle.quote != self.quote_scale}
+                                       | (set(self.registered_risk.policy.cash_assets) - {self.quote_scale.asset}))
+            self.excluded_foreign_cash.pop(self.quote_scale.asset, None)
         for account, quantity in state.balances:
             if (account.account_class == C.ASSET_AVAILABLE and account.scale != self.quote_scale and quantity
-                    and account.scale.asset not in self.excluded_foreign_cash):
+                    and account.scale.asset not in self.excluded_foreign_cash
+                    and account.scale.asset not in self.other_sleeve_assets):
                 symbol = account.scale.asset + self.quote_scale.asset
                 if symbol not in self.markets or account.scale != base_scale(self.request, symbol):
                     raise ValueError("every existing position requires its supported current decision quote")
@@ -188,7 +204,10 @@ class PaperDecisionSimulation:
                 "opening_financial_head": asdict(self.opening), "risk_policy": self.risk.body(),
                 **({"quote_asset": self.quote_scale.asset, "quote_atomic_exponent": self.quote_scale.atomic_exponent}
                    if self.quote_scale != QUOTE else {}),
-                **({"excluded_foreign_cash": self.excluded_foreign_cash} if self.excluded_foreign_cash else {})}
+                **({"excluded_foreign_cash": self.excluded_foreign_cash} if self.excluded_foreign_cash else {}),
+                **({"excluded_sleeve_assets": sorted(self.other_sleeve_assets), "planning_scope": "QUOTE_SLEEVE",
+                    "portfolio_risk_numeraire": self.registered_risk.policy.quote_asset}
+                   if self.account_opening is not None else {})}
 
     def admit(self, intent, ordinal):
         if intent.side != "BUY" and not self.existing_account:
@@ -216,14 +235,16 @@ class PaperDecisionSimulation:
             report["reason"] = "PARTIAL_SCENARIO_REQUIRES_TWO_POSITIVE_FILLS"
             self.orders.append(report)
             return
-        terms = SpotOrderTerms(base, self.quote_scale, intent.side)
-        if self.excluded_foreign_cash:
+        terms = SpotOrderTerms(base, self.quote_scale, intent.side, envelope.tick_valid_price,
+                               proceeds_on_settlement=intent.side == "SELL")
+        if self.excluded_foreign_cash or self.other_sleeve_assets:
             # This private simulation assesses the trading sleeve separately. The registered
             # mandate still checks the entire account at native admission and transmission.
             state = FinancialStore.scope_snapshot(self.store.path, self.scope)
             balances = tuple((account, qty) for account, qty in state.balances
-                             if not (account.account_class == C.ASSET_AVAILABLE
-                                     and account.scale.asset in self.excluded_foreign_cash))
+                             if account.scale.asset not in self.other_sleeve_assets
+                             and not (account.account_class == C.ASSET_AVAILABLE
+                                      and account.scale.asset in self.excluded_foreign_cash))
             reserve = sum(row.total_quanta for row in envelope.reservations if row.asset == terms.quote.asset)
             risk = SpotAdmissionRisk(self.risk, envelope.min_net_received_quanta if terms.side == "SELL" else 0).assess(
                 balances, state.orders, terms, envelope.qty_quanta, reserve)

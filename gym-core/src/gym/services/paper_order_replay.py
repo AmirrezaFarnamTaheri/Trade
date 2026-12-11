@@ -16,6 +16,7 @@ from ..domain.accounting.order_attempt import OrderEvent, OrderEventKind
 from ..domain.decision_contracts import PlannedClock
 from ..domain.instruments.lot_math import ceil_fraction, floor_fraction
 from ..domain.market_models import instant
+from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA
 from ..domain.paper_order_actions import admission_instruction
 from ..domain.persistent_paper_treasury import reserved_quanta, treasury_state
 from ..domain.strategy import digest
@@ -43,7 +44,9 @@ def _admit(path, registration, previous):
     simulation = PaperDecisionSimulation(path, operation["decision"], registration["pinned_sources"],
         existing_account=True, protected_quote_quanta=reserved_quanta(treasury_state(previous)),
         execution_at=instant(registration["consumed_at"]), lease_seconds=operation["lease_seconds"],
-        max_fill_events=operation["max_fill_events"])
+        max_fill_events=operation["max_fill_events"],
+        account_opening=(previous["opening_declaration"]
+                         if previous["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA else None))
     _pending_contexts(simulation, operation["lease_seconds"])
     plan = simulation.plan()
     if len(plan.intents) != 1:
@@ -209,4 +212,7 @@ def replay_order_action(registration, previous):
         artifact = capture_journal(financial, scope, directory / "snapshot.sqlite3", retain_reconciliation=True)
         report.update(account=account_projection(path, registration["account_id"]), financial_head=artifact["head"],
                       order_continuity=order_projection(FinancialStore.scope_snapshot(path, scope)))
+        if previous["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+            order = next(row for row in report["order_continuity"]["orders"] if row["order_id"] == contract["order_id"])
+            report["principal_quote"] = order["quote"]
         return contract, json.loads(json.dumps(report, default=str, allow_nan=False)), artifact

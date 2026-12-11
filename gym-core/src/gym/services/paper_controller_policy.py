@@ -7,7 +7,7 @@ from fractions import Fraction
 
 from ..domain.market_models import instant
 from ..domain.model import iso
-from ..domain.paper_instruments import cash_scale
+from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA, cash_scale
 from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from ..domain.strategy import digest
 from .paper_account_history import read_account_history
@@ -17,6 +17,8 @@ def rolling_budget(registry, plan, account, consumed_at):
     history = read_account_history(registry, plan["request"]["account_id"])
     if not history or history[-1]["id"] != account["state_id"]:
         raise ValueError("account changed while reading controller rolling history")
+    if history[0]["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        raise ValueError("multi-quote rolling budget requires denomination-aware turnover accounting")
     quote = cash_scale(history[0]["opening_declaration"]["quote_asset"])
     if quote.asset != plan["request"].get("quote_asset", "USDT"):
         raise ValueError("controller rolling budget quote differs from account quote")

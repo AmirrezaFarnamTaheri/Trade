@@ -1,6 +1,13 @@
 """Scope, predecessor and frozen-transition verification for native order actions."""
 
+from dataclasses import asdict
+
 from ..domain.market_models import instant
+from ..domain.paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    account_instruments,
+    require_decision_instruments,
+)
 from ..domain.paper_order_actions import (
     SCHEMA,
     require_guard_continuity,
@@ -29,6 +36,8 @@ def verify_order_lineage(registry, record, previous, *, historical=False):
     request = parent["request"]
     validate_request(request)
     opening = previous["opening_declaration"]
+    if opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA and request["operation"]["type"] == "ADMIT":
+        require_decision_instruments(opening, request["operation"]["decision"])
     bindings = ((parent["parent"], previous["id"]), (parent["previous_state_id"], previous["id"]),
                 (parent["previous_revision"], previous["revision"]),
                 (request["expected_account_revision"], previous["revision"]),
@@ -100,6 +109,14 @@ def _verify_contract(registry, parent, previous, report, *, through_state_id=Non
                 or instant(origin["consumed_at"]) > instant(parent["consumed_at"])):
             raise ValueError("order continuation is not bound to its original native admission")
     transition = report["order_transition"]
+    opening = previous["opening_declaration"]
+    if opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        instrument = account_instruments(opening).get(contract["symbol"])
+        if (instrument is None or orders[0]["base"] != asdict(instrument.base)
+                or orders[0]["quote"] != asdict(instrument.quote)
+                or transition.get("principal_quote") != orders[0]["quote"]
+                or report.get("principal_quote") != transition["principal_quote"]):
+            raise ValueError("native order principal differs from its immutable quote denomination")
     expected_count = int(operation["type"] == "ADMIT")
     principal = sum(fill["fill"]["quote_quanta"] for order in transition["orders"] for fill in order.get("fills", []))
     if (transition["admitted_decisions"] != expected_count or transition["new_principal_quote_quanta"] != principal

@@ -19,7 +19,7 @@ from ..domain.paper_account_transfers import (
     validate_consumption,
     validate_request,
 )
-from ..domain.paper_instruments import declared_quote, instrument_set
+from ..domain.paper_instruments import account_instruments
 from ..domain.paper_treasury_actions import quanta
 from ..domain.paper_treasury_transition import plan_treasury_transition
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
@@ -158,7 +158,7 @@ def validate_account_request(previous, request, side, consumed):
         raise ValueError("paired transfer cannot cross its declared owner, account, mandate or denomination")
     scale = transfer_scale(request)
     if ("instruments" in opening and any(bundle.base.asset == scale.asset for bundle in
-                                         instrument_set(opening["instruments"], quote_scale=declared_quote(opening)).values())):
+                                         account_instruments(opening).values())):
         raise ValueError("paired cash transfer cannot use a declared spot base asset")
     if any(row["asset"] == scale.asset and row["atomic_exponent"] != scale.atomic_exponent
            for row in previous["report"]["account"]["balances"]):
