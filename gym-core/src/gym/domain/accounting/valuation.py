@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from decimal import Context, Decimal, localcontext
 from fractions import Fraction
 
+from ..periods import instant
 from .double_entry_ledger import AccountClass
 
 _MARKED_ASSETS = frozenset({
@@ -29,6 +30,8 @@ class ValuationMark:
     source_ref: str
 
     def __post_init__(self):
+        object.__setattr__(self, "observed_at", instant(self.observed_at))
+        object.__setattr__(self, "available_at", instant(self.available_at))
         if not self.source_ref or self.observed_at > self.available_at:
             raise ValueError("mark needs source provenance and causal clocks")
         prices = self.stress_bid, self.bid, self.mid, self.ask, self.stress_ask
@@ -63,7 +66,8 @@ def _rates(asset, numeraire, marks, at, max_age):
 
 def value_account(balances, numeraire, marks, at, max_age: timedelta, *, unresolved=False):
     """Value scoped holdings, avoiding spread netting between assets and liabilities."""
-    if max_age <= timedelta(0) or at.utcoffset() is None:
+    at = instant(at)
+    if max_age <= timedelta(0):
         raise ValueError("valuation requires an aware cutoff and a positive mark age")
     marked, executable, stress, encumbered = Fraction(0), Fraction(0), Fraction(0), Fraction(0)
     gross_assets, gross_liabilities, signed_suspense = Fraction(0), Fraction(0), Fraction(0)
@@ -162,8 +166,7 @@ class CashFlowMark:
     capital_committed_after: Fraction
 
     def __post_init__(self):
-        if self.at.utcoffset() is None:
-            raise ValueError("cash-flow mark requires a timezone")
+        object.__setattr__(self, "at", instant(self.at))
         for field in ("nav_before_flow", "external_flow", "capital_committed_after"):
             object.__setattr__(self, field, _exact(getattr(self, field)))
 
