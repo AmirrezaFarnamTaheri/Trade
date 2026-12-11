@@ -1,0 +1,17 @@
+{
+  "source_url": "https://github.com/binance/binance-public-data/blob/d3357a5c33bac92b60f2afb7f28a63991f099bcd/TERMS_AND_CONDITIONS.md",
+  "moving_reference_url": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+  "accessed_date": "2026-12-08",
+  "provider_tool": "GitHub fetch/fetch_file plus primary web retrieval",
+  "commit": "d3357a5c33bac92b60f2afb7f28a63991f099bcd",
+  "git_blob_sha1": "d47bf55acfd83456d6fe57b31f400b42bda83c19",
+  "bytes": 9807,
+  "title": "TERMS_AND_CONDITIONS.md",
+  "declared_version": "1.0",
+  "declared_updated_date": "2026-08-26",
+  "provider_modified_date": "2026-10-16T13:57:55Z",
+  "sha256_of_decoded_tool_text": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+  "hash_scope": "Exact UTF-8 bytes verified against Git blob SHA-1; current publication only, not a retained dataset acquisition receipt",
+  "governing_rights_for_historical_downloads": "UNKNOWN",
+  "web_reference": "turn594474839view0"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "experiment-freeze/1",
+  "experiment": "ECON-X01",
+  "frozen_before_execution": true,
+  "frozen_at_utc": "2026-12-08T18:02:35.065768+00:00",
+  "baseline_sha256": "2bdb7e13b7c3b39fd61556368296de559129c1abf5accb0279db47f15f8dc10c",
+  "files": {
+    "assumptions.json": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+    "economic_model.py": "59c266e62202114f51e26416c6101bc38028e0a0da93960033db76fbf1332181",
+    "exact_oracle.py": "ce0500ac36ef16aa507cab08b9e2b6f9b5a35a3afc4292f808ed10fd887b35ac",
+    "experiment-registration.md": "20b226c4609d0bd17531c462572cd33a4944f705e2917d3b6d6d880d41894af9"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "base_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "local_branch": "research/follow-through-2026-12-08",
+  "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "tree": "0b88c11d47c8f95aa6275bc1f2cacb08e13d9fd7",
+  "git_status": "",
+  "changes": "111 files; production changes plus final test-only assertion commit",
+  "remote_status": "APPROVAL_LAYER_REJECTED; no branch or remote CI",
+  "files": {
+    "TradingGYM-Follow-Through.patch": {
+      "bytes": 1440068,
+      "sha256": "5781ac0eb1f77983fa9233fa5d6e2e099096814a4538c86e76b41592a54d48a3"
+    },
+    "TradingGYM-Follow-Through.bundle": {
+      "bytes": 265989,
+      "sha256": "65a615ac1fb312e48d0eab8de474538630bf73a9132788df0f7603f7c62a401e"
+    }
+  }
+}

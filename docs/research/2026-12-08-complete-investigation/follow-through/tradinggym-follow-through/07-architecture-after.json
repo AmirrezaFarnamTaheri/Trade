@@ -1,0 +1,72 @@
+{
+  "inventory": [
+    {
+      "module": "services/collector_catalog.py",
+      "before_sha256": "5383966868489c4e4dab3b85a655cb0e9c1696ec1deaea256ba6e9d68558f8f3",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "b90ba0255671e102fedacac03f77415b9d2fe58a2fa3f93ca9cd850d8399248c",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "services/collector_streams.py",
+      "before_sha256": "df2515c02c30423e271325a3d3f6c8292df3d83aa6538590ff19513d4f19191c",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "222301f86dadbddd1bd15a5092a9fc740a86f4ed1d41c4936514848e79583536",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "adapters/segments.py",
+      "before_sha256": "ee93f97518d6ee5a521b7c1d371b06d1a292eb2029e744176cb6dcb898837199",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "e5d96be04687e69a570cf15f9afe2ed4a6b9b96aa03b727d0bd0e31a0bf1305d",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "adapters/persistence/store_replay.py",
+      "before_sha256": "3d3948393dbe5d13dceefdf36585e1033f60f191705379d1da9b7d889cca9d70",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "d08081c09ae64328f204542ca682bb8a5ad27f12c79a22c9978921c013961375",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "services/portfolio_replay/replay_helpers.py",
+      "before_sha256": "f67ae1ee501aef9b4b09edbccc4fcff2fe3258522d653e9ee1958800ebfda5e4",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "e02d9ad24c3cf1c84e07bc3f5142be284c3230ce6ca1c9794eba28c5fe68fe7e",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "services/forward/champion_forward_scorer.py",
+      "before_sha256": "3287857a7ed025bd483078f576bf0d913b18234ed1362c5f815c07684b6b9ffa",
+      "reverse_lookup_present_at_architecture_start": false,
+      "owner": "remaining_ledger",
+      "after_sha256": "8caab1234843c70e57b29d76fa124310bece9c42ff17e2c77bfeef83287e45a6",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_BY_REMAINING_LEDGER"
+    },
+    {
+      "module": "commands/account_maintenance.py",
+      "before_sha256": "8f201fd1ccca7073ca034d7c212e5a49f2d92de0a42adfbab403b3c61db2b10a",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "7b5f6a04d90a22c10ca9c57961c45a07686c4296841190123812dbe9c4d53fca",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    }
+  ],
+  "public_import_after": {
+    "exit_code": 0,
+    "stdout": "2\n",
+    "stderr": ""
+  }
+}

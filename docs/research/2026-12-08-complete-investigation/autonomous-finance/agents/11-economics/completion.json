@@ -1,0 +1,32 @@
+{
+  "schema": "specialist-completion/1",
+  "agent": "11-economics",
+  "completed_at_utc": "2026-12-08T18:15:06.026014+00:00",
+  "baseline_unchanged": true,
+  "registered_experiment_files_unchanged": true,
+  "first_run_only": true,
+  "model_return_data_or_trades": false,
+  "protected_cohort_consumed": false,
+  "project_sources_modified": false,
+  "independent_arithmetic_reviews": [
+    {
+      "specialist": 10,
+      "checks": 16278,
+      "rows": 1292,
+      "disagreements": 0
+    },
+    {
+      "specialist": 12,
+      "headline_cases": 5
+    }
+  ],
+  "recommendations": 10,
+  "source_records": 29,
+  "remaining_empirical_limits": [
+    "Actual owner/account/jurisdiction/tax/capital/staff facts unknown",
+    "Scenario operating/capacity inputs hypothetical",
+    "No estimated alpha, profitability, fill probability, capacity, solvency or demand",
+    "Outside-runway yield and whole-business NPV unestimated",
+    "No funded authority; existing project gates unchanged"
+  ]
+}

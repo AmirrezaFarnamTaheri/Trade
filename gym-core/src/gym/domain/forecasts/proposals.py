@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from ..accounting.double_entry_ledger import JournalPosting
 from ..accounting.lot_projection import LotEvent
+from ..decision_contracts import DecisionContext
 from ..execution.feasibility import AssetReservation, OrderSide
 from ..execution.workflows import BarrierSpec as BarrierSpec
 from .decision_frame import _check_sha256
@@ -42,11 +43,17 @@ class DirectionalForecast:
     scaled_forecast_20: Decimal
     confidence_interval_90: tuple[Decimal, Decimal]
     decay_half_life_s: int
+    context: DecisionContext | None = None
 
     def __post_init__(self):
         _tuple_of(self.confidence_interval_90, Decimal)
         if len(self.confidence_interval_90) != 2:
             raise ValueError("confidence interval requires two endpoints")
+        if self.context is not None:
+            if type(self.context) is not DecisionContext:
+                raise ValueError("typed decision context required")
+            self.context.validate_scope(self.provenance.frame_id, self.instrument_id)
+            self.context.timing.validate_horizon(self.horizon_seconds)
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +134,13 @@ class TargetExposure:
     urgency: str
     allow_buffer_edge: bool
     uncertainty_radius_bps: Decimal
+    context: DecisionContext | None = None
+
+    def __post_init__(self):
+        if self.context is not None:
+            if type(self.context) is not DecisionContext:
+                raise ValueError("typed decision context required")
+            self.context.validate_scope(self.provenance.frame_id, self.instrument_id, self.venue_id, self.account_id)
 
 
 @dataclass(frozen=True, slots=True)

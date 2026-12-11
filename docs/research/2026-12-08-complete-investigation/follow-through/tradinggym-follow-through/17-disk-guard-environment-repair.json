@@ -1,0 +1,16 @@
+{
+  "reason": "Collector disk guard correctly refused because generated build caches left less than5GiB free; reclaim reproducible build cache instead of weakening the guard",
+  "removed_generated_caches": [
+    "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/cargo-target",
+    "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/cargo-audit-target",
+    "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/kernel-target"
+  ],
+  "before_free_bytes": 9029812224,
+  "after_free_bytes": 13018308608,
+  "retained": [
+    "test and audit receipts",
+    "native kernel wheel and installed verification environment",
+    "pinned Rust toolchain and crate checksum/license evidence",
+    "all repository source and all mutation evidence"
+  ]
+}

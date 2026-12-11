@@ -1,0 +1,863 @@
+{
+  "profile": "XBRL_NUMERIC_SUBSET_V1",
+  "status": "UNRESOLVED_ADJUSTMENTS",
+  "reason": null,
+  "source_authenticity_verified": false,
+  "rights_verified": false,
+  "publication_time_verified": false,
+  "document_revision_chain_verified": false,
+  "accounting_review_verified": false,
+  "document_semantics_fully_reviewed": false,
+  "funded_authority": false,
+  "order_submitted": false,
+  "reported": {
+    "assets": {
+      "label": "assets",
+      "concept": "{http://fasb.org/us-gaap/2025}Assets",
+      "value": "100",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "assets"
+      ],
+      "locators": [
+        "xml-element-ordinal=20;id=assets;contextRef=close"
+      ]
+    },
+    "liabilities": {
+      "label": "liabilities",
+      "concept": "{http://fasb.org/us-gaap/2025}Liabilities",
+      "value": "60",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "liabilities"
+      ],
+      "locators": [
+        "xml-element-ordinal=21;id=liabilities;contextRef=close"
+      ]
+    },
+    "equity": {
+      "label": "equity",
+      "concept": "{http://fasb.org/us-gaap/2025}StockholdersEquity",
+      "value": "35",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "equity"
+      ],
+      "locators": [
+        "xml-element-ordinal=22;id=equity;contextRef=close"
+      ]
+    },
+    "nci": {
+      "label": "nci",
+      "concept": "{http://fasb.org/us-gaap/2025}MinorityInterest",
+      "value": "5",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "nci"
+      ],
+      "locators": [
+        "xml-element-ordinal=23;id=nci;contextRef=close"
+      ]
+    },
+    "total": {
+      "label": "total",
+      "concept": "{http://fasb.org/us-gaap/2025}LiabilitiesAndStockholdersEquity",
+      "value": "100",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "total"
+      ],
+      "locators": [
+        "xml-element-ordinal=24;id=total;contextRef=close"
+      ]
+    },
+    "opening": {
+      "label": "opening",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "10",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "open",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2024-12-31",
+        "end": "2024-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2025-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "d97fcc5e66cac9806992906f9b3933dc5c32320c83abc67cf117df8960ddb1f6",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "opening"
+      ],
+      "locators": [
+        "xml-element-ordinal=25;id=opening;contextRef=open"
+      ]
+    },
+    "closing": {
+      "label": "closing",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "14",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "closing"
+      ],
+      "locators": [
+        "xml-element-ordinal=26;id=closing;contextRef=close"
+      ]
+    },
+    "change": {
+      "label": "change",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "value": "4",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "year",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a363dbe19325b8515d153d7513eb31ba28ca04fde1ebd7516b2e6c48529e5f6b",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "change"
+      ],
+      "locators": [
+        "xml-element-ordinal=27;id=change;contextRef=year"
+      ]
+    },
+    "earnings": {
+      "label": "earnings",
+      "concept": "{http://fasb.org/us-gaap/2025}NetIncomeLoss",
+      "value": "12",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "year",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a363dbe19325b8515d153d7513eb31ba28ca04fde1ebd7516b2e6c48529e5f6b",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "earnings"
+      ],
+      "locators": [
+        "xml-element-ordinal=28;id=earnings;contextRef=year"
+      ]
+    },
+    "sbc": {
+      "label": "sbc",
+      "concept": "{http://fasb.org/us-gaap/2025}ShareBasedCompensation",
+      "value": "3",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "year",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a363dbe19325b8515d153d7513eb31ba28ca04fde1ebd7516b2e6c48529e5f6b",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "sbc"
+      ],
+      "locators": [
+        "xml-element-ordinal=29;id=sbc;contextRef=year"
+      ]
+    }
+  },
+  "normalized": {
+    "assets": {
+      "label": "assets",
+      "concept": "{http://fasb.org/us-gaap/2025}Assets",
+      "value": "100",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "assets"
+      ],
+      "locators": [
+        "xml-element-ordinal=20;id=assets;contextRef=close"
+      ],
+      "reported_value": "100",
+      "adjustment_ids": []
+    },
+    "liabilities": {
+      "label": "liabilities",
+      "concept": "{http://fasb.org/us-gaap/2025}Liabilities",
+      "value": "60",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "liabilities"
+      ],
+      "locators": [
+        "xml-element-ordinal=21;id=liabilities;contextRef=close"
+      ],
+      "reported_value": "60",
+      "adjustment_ids": []
+    },
+    "equity": {
+      "label": "equity",
+      "concept": "{http://fasb.org/us-gaap/2025}StockholdersEquity",
+      "value": "35",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "equity"
+      ],
+      "locators": [
+        "xml-element-ordinal=22;id=equity;contextRef=close"
+      ],
+      "reported_value": "35",
+      "adjustment_ids": []
+    },
+    "nci": {
+      "label": "nci",
+      "concept": "{http://fasb.org/us-gaap/2025}MinorityInterest",
+      "value": "5",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "nci"
+      ],
+      "locators": [
+        "xml-element-ordinal=23;id=nci;contextRef=close"
+      ],
+      "reported_value": "5",
+      "adjustment_ids": []
+    },
+    "total": {
+      "label": "total",
+      "concept": "{http://fasb.org/us-gaap/2025}LiabilitiesAndStockholdersEquity",
+      "value": "100",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "total"
+      ],
+      "locators": [
+        "xml-element-ordinal=24;id=total;contextRef=close"
+      ],
+      "reported_value": "100",
+      "adjustment_ids": []
+    },
+    "opening": {
+      "label": "opening",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "10",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "open",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2024-12-31",
+        "end": "2024-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2025-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "d97fcc5e66cac9806992906f9b3933dc5c32320c83abc67cf117df8960ddb1f6",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "opening"
+      ],
+      "locators": [
+        "xml-element-ordinal=25;id=opening;contextRef=open"
+      ],
+      "reported_value": "10",
+      "adjustment_ids": []
+    },
+    "closing": {
+      "label": "closing",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "value": "14",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "close",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "start_boundary": "2026-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "c8c4236aee13f816fc6724223ff7459c3dc6dad5e8f58c75c1d6966e5a57b42e",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "closing"
+      ],
+      "locators": [
+        "xml-element-ordinal=26;id=closing;contextRef=close"
+      ],
+      "reported_value": "14",
+      "adjustment_ids": []
+    },
+    "change": {
+      "label": "change",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "value": "4",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "year",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a363dbe19325b8515d153d7513eb31ba28ca04fde1ebd7516b2e6c48529e5f6b",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "change"
+      ],
+      "locators": [
+        "xml-element-ordinal=27;id=change;contextRef=year"
+      ],
+      "reported_value": "4",
+      "adjustment_ids": []
+    },
+    "earnings": {
+      "label": "earnings",
+      "concept": "{http://fasb.org/us-gaap/2025}NetIncomeLoss",
+      "value": "12",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "year",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a363dbe19325b8515d153d7513eb31ba28ca04fde1ebd7516b2e6c48529e5f6b",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "earnings"
+      ],
+      "locators": [
+        "xml-element-ordinal=28;id=earnings;contextRef=year"
+      ],
+      "reported_value": "12",
+      "adjustment_ids": []
+    },
+    "sbc": {
+      "label": "sbc",
+      "concept": "{http://fasb.org/us-gaap/2025}ShareBasedCompensation",
+      "value": "3",
+      "decimals": "INF",
+      "scale": 0,
+      "unit": "USD",
+      "measure_kind": "MONEY",
+      "context": {
+        "id": "year",
+        "entity": {
+          "scheme": "urn:entity",
+          "identifier": "issuer-1"
+        },
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "start_boundary": "2025-01-01T00:00:00",
+        "end_boundary": "2026-01-01T00:00:00",
+        "timezone": "UNSPECIFIED_CALENDAR",
+        "dimensions": {},
+        "semantic_id": "a363dbe19325b8515d153d7513eb31ba28ca04fde1ebd7516b2e6c48529e5f6b",
+        "status": "SUPPORTED"
+      },
+      "fact_ids": [
+        "sbc"
+      ],
+      "locators": [
+        "xml-element-ordinal=29;id=sbc;contextRef=year"
+      ],
+      "reported_value": "3",
+      "adjustment_ids": []
+    }
+  },
+  "adjustment_audit": [
+    {
+      "id": "adjust-sbc",
+      "event_id": "event-sbc",
+      "selection": "earnings",
+      "delta": "3",
+      "unit": "USD",
+      "category": "EARNINGS_NORMALIZATION",
+      "reason": "Declared noncash addback scenario; not holder cash flow",
+      "proposer": "analyst-a",
+      "reviewer": "reviewer-b",
+      "decision": "DISPUTED",
+      "decision_reason": "Synthetic scenario decision; no accounting approval",
+      "evidence_fact_ids": [
+        "sbc"
+      ],
+      "reviewer_identity_verified": false,
+      "evidence_locators": [
+        "xml-element-ordinal=29;id=sbc;contextRef=year"
+      ],
+      "scenario_before": "12",
+      "scenario_after": "12",
+      "applied_to_scenario": false
+    }
+  ],
+  "reported_checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "assets",
+        "total"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "equity",
+      "kind": "EQUITY_BRIDGE",
+      "bindings": {
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "noncontrolling_interest": "nci"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "assets",
+        "liabilities",
+        "equity",
+        "nci"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "closing",
+        "opening",
+        "change"
+      ],
+      "accounting_semantics_verified": false
+    }
+  ],
+  "normalized_checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "assets",
+        "total"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "equity",
+      "kind": "EQUITY_BRIDGE",
+      "bindings": {
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "noncontrolling_interest": "nci"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "assets",
+        "liabilities",
+        "equity",
+        "nci"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "closing",
+        "opening",
+        "change"
+      ],
+      "accounting_semantics_verified": false
+    }
+  ],
+  "limitations": [
+    "Numeric standalone XBRL subset; no full DTS, Inline transformation, calculation-linkbase or footnote adjudication.",
+    "Named FASB 2025 concepts and USD/EUR money units only; other taxonomies/currencies need explicit profile qualification.",
+    "Source authenticity, actual entitlement and reviewer identity are declarations, not verified credentials.",
+    "Calendar dates retain unspecified timezone; evidence export needs an explicit UTC surrogate declaration.",
+    "A supplied revision chain is not authenticated; existing evidence ingestion validates its own predecessor observations.",
+    "Normalized amounts are declared research scenarios, not reported facts or holder-distributable cash flow.",
+    "Exact reconciliation cannot establish completeness, sector suitability or absence of omitted liabilities."
+  ],
+  "document": {
+    "uri": "urn:synthetic:financial-statements:v1",
+    "sha256": "f65e4c5d90357b42dbe630ee8f4f71bc5673473c95867fe72b9e6a7120342e40",
+    "authority": "UNKNOWN",
+    "published_at": "2026-02-01T12:00:00.000000Z",
+    "revision": 0,
+    "supersedes_sha256": [],
+    "rights": {
+      "status": "DECLARED_ALLOWED",
+      "uses": [
+        "DERIVE",
+        "RESEARCH_READ",
+        "STORE"
+      ],
+      "basis": "Project-owned synthetic fixture",
+      "expires_at": null
+    }
+  },
+  "as_of": "2026-03-01T00:00:00.000000Z",
+  "consumed_at": "2026-12-09T00:00:00.000000Z",
+  "entity": {
+    "scheme": "urn:entity",
+    "identifier": "issuer-1"
+  },
+  "all_reported_checks_exact": true,
+  "all_normalized_checks_exact": true,
+  "unresolved_adjustment_ids": [
+    "adjust-sbc"
+  ],
+  "document_revision_status": "DECLARED_INITIAL",
+  "extraction": {
+    "fact_count": 10,
+    "context_count": 3,
+    "fact_status_counts": {
+      "NUMERIC": 10
+    },
+    "quarantined_contexts": [],
+    "unreviewed_links": [],
+    "schema_refs_not_loaded": [],
+    "network_accessed": false,
+    "dts_validated": false
+  },
+  "evidence_export": {
+    "status": "NOT_REQUESTED",
+    "observations": [],
+    "ingested": false
+  },
+  "report_sha256": "94e292367ddaf930fa0dfea714a7d680e421d25699b2bba362ba2c34c8b83bd2"
+}

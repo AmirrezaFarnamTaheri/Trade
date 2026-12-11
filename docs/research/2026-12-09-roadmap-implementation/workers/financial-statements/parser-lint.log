@@ -1,0 +1,67 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/gym/adapters/financial_statement_xbrl.py:2:1
+   |
+ 1 |   """A no-network standalone XBRL numeric subset reader, not a DTS validator."""
+ 2 | / import re
+ 3 | | from hashlib import sha256
+ 4 | |
+ 5 | | from ..domain.financial_statements import (
+ 6 | |     ISO4217, LINK, PROFILE, XLINK, XBRLDI, XBRLI, XSI, accuracy,
+ 7 | |     calendar_boundary, canonical, number, text, token,
+ 8 | | )
+ 9 | | from ..domain.strategy import digest
+10 | | from .financial_xml import parse_xml
+   | |____________________________________^
+help: Organize imports
+   |
+5  | from ..domain.financial_statements import (
+   -     ISO4217, LINK, PROFILE, XLINK, XBRLDI, XBRLI, XSI, accuracy,
+   -     calendar_boundary, canonical, number, text, token,
+6  +     ISO4217,
+7  +     LINK,
+8  +     PROFILE,
+9  +     XBRLDI,
+10 +     XBRLI,
+11 +     XLINK,
+12 +     XSI,
+13 +     accuracy,
+14 +     calendar_boundary,
+15 +     canonical,
+16 +     number,
+17 +     text,
+18 +     token,
+19 | )
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_financial_statement_xbrl.py:2:1
+   |
+ 1 |   """Adversarial subset conformance, not filing/accounting adjudication."""
+ 2 | / from decimal import Decimal
+ 3 | |
+ 4 | | import pytest
+ 5 | |
+ 6 | | from gym.adapters.financial_statement_xbrl import parse_instance
+ 7 | | from gym.adapters.financial_xml import parse_xml
+ 8 | | from gym.domain.financial_statements import GAAP, accuracy, calendar_boundary, concept_contract, number, residual
+   | |_________________________________________________________________________________________________________________^
+ 9 |
+10 |   PREFIX = '''<x:xbrl xmlns:x="http://www.xbrl.org/2003/instance"
+   |
+help: Organize imports
+   |
+7  | from gym.adapters.financial_xml import parse_xml
+   - from gym.domain.financial_statements import GAAP, accuracy, calendar_boundary, concept_contract, number, residual
+8  + from gym.domain.financial_statements import (
+9  +     GAAP,
+10 +     accuracy,
+11 +     calendar_boundary,
+12 +     concept_contract,
+13 +     number,
+14 +     residual,
+15 + )
+16 |
+   |
+
+Found 2 errors.
+[*] 2 fixable with `--fix`.

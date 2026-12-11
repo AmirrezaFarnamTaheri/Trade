@@ -1,0 +1,7 @@
+{
+  "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/independent-baseline.md",
+  "sha256": "a1faaa9e1d7ae0e7a2f6134f97fa6ced60ed4dd46d8c2ccd7591f92e343e5fe4",
+  "frozen_at_utc": "2026-12-08T17:34:48.203238+00:00",
+  "project_source_or_prior_findings_seen": false,
+  "scope": "Separate authored first-principles validation baseline; same model family and shared tools/workspace; not external institutional assurance."
+}

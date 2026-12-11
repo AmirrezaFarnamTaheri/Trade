@@ -1,0 +1,73 @@
+{
+  "status": "IMPLEMENTED_AND_TARGETED_TESTS_PASSED",
+  "owner": "/root/desk_remediation",
+  "findings": [
+    "ARCH-01",
+    "ARCH-02",
+    "ARCH-04",
+    "ARCH-06",
+    "ARCH-07",
+    "S01"
+  ],
+  "worktree": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+  "changed_files": [
+    "gym-core/src/gym/services/trading/desk_projections.py",
+    "gym-core/src/gym/services/offline_review_journal.py",
+    "gym-core/src/gym/api/offline_reviews.py",
+    "gym-core/src/gym/services/forward/research_dashboard.py",
+    "gym-core/src/gym/services/forward/dashboard_charts_js.py",
+    "gym-core/src/gym/ui/desk-workspace.js",
+    "gym-core/src/gym/ui/operations.js",
+    "gym-core/src/gym/ui/operator-events.js",
+    "gym-core/src/gym/ui/workspace-overview.js",
+    "gym-core/src/gym/ui/workspace-config.js",
+    "gym-core/tests/test_desk_projections.py",
+    "gym-core/tests/test_desk_followthrough.py",
+    "gym-core/tests/desk_followthrough_contract.cjs",
+    "gym-core/tests/browser_smoke.cjs"
+  ],
+  "verification": [
+    {
+      "kind": "pytest",
+      "status": "passed",
+      "tests": 38,
+      "seconds": 2.74,
+      "log": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/03-desk-pytest.log",
+      "coverage": "Actual API/auth/canonical 501-ticket pagination under append+review; enum execution; secret variants; clock/invalid quote suppression; production Node EN/FA, draft/focus, polling, zero/unavailable forward-display contracts."
+    },
+    {
+      "kind": "ruff",
+      "status": "passed",
+      "files": 7
+    },
+    {
+      "kind": "git_diff_check",
+      "status": "passed",
+      "scope": "owned files"
+    },
+    {
+      "kind": "node_syntax",
+      "status": "passed",
+      "file": "gym-core/tests/browser_smoke.cjs"
+    },
+    {
+      "kind": "chromium_smoke",
+      "status": "blocked",
+      "phase": "browser startup before UI assertions",
+      "log": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/03-desk-browser.log",
+      "error": "exit 127: /usr/lib/chromium/chromium: not found"
+    }
+  ],
+  "limitations": [
+    "Chromium launcher exists but its /usr/lib/chromium/chromium binary is missing; full browser smoke failed before CDP and UI assertions. No real-browser, axe, layout, or user-study validation is claimed.",
+    "Venue age/skew limits are explicit conservative display policy (120s/30s), not calibrated execution eligibility; missing source event timestamps remain unknown.",
+    "Incident v2 intentionally excludes all arbitrary caller fields and free text. Consumers expecting v1 payload copying must use the bounded v2 schema.",
+    "Queue membership remains stable across append, while review state reflects each page read. Full historical integrity verification remains O(history) per page.",
+    "Desk arithmetic remains synthetic and cannot establish strategy performance, prospective evidence, runtime readiness, or funded authority."
+  ],
+  "remaining": [
+    "Parent integration and release gates",
+    "Run extended browser smoke in a working Chromium/Edge environment"
+  ],
+  "authority": "No funded actions, external writes, git commits, schema/canonical history migrations, or runtime qualification claims."
+}

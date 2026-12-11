@@ -30,6 +30,41 @@ from ..domain.model import (
     parse_ts,
 )
 from ..domain.units import UnitWatch
+from .collector_catalog import (
+    RestRate as _RestRate,
+)
+from .collector_catalog import (
+    _CollectorCatalogMixin,
+)
+from .collector_catalog import (
+    _positive_decimal as _positive_decimal,
+)
+from .collector_catalog import (
+    _value as _value,
+)
+from .collector_catalog import (
+    parse_asset_count as parse_asset_count,
+)
+from .collector_catalog import (
+    select_universe as select_universe,
+)
+from .collector_policy import (  # noqa: F401
+    BYBIT_REFERENCE_INTERVAL_S,
+    BYBIT_REFERENCE_MAX_DELAY_S,
+    CANDLE_BATCH,
+    CANDLE_REFRESH_S,
+    CATALOG_PATH,
+    CATALOG_REFRESH_S,
+    MAX_ASSETS,
+    MAX_PENDING_WRITES,
+    MIN_ASSETS,
+    RESEED_BATCH,
+    REST_REQUESTS_PER_SECOND,
+    RULE_KEYS,
+    RULES_PATH,
+    STRUCTURED_FEE_PATH,
+)
+from .collector_streams import _CollectorStreamsMixin
 from .collector_tick import (
     PublicationBook,
     PublicationImage,
@@ -39,45 +74,40 @@ from .collector_tick import (
 from .event_log import event
 from .ws_batches import receive_batches
 
-CATALOG_PATH = "/hector/web/v1/markets"
-# The catalogue above carries listing facts but no order limits; those live here (minNotional refused a live
-# order with error 1003 on 2026-11-14). Merged into each stored spec so the simulator enforces them.
-RULES_PATH = "/v1/markets"
-STRUCTURED_FEE_PATH = "/v2/structured-fee"
-RULE_KEYS = ("stepSize", "tickSize", "minQty", "minNotional")
-CANDLE_REFRESH_S = 60
-CATALOG_REFRESH_S = 6 * 3600  # each refresh stores a new version of every market: its row carries price and volume
-CANDLE_BATCH = 10
-RESEED_BATCH = 5
-REST_REQUESTS_PER_SECOND = 4
-BYBIT_REFERENCE_INTERVAL_S = 30
-BYBIT_REFERENCE_MAX_DELAY_S = 300
-MIN_ASSETS = 1
-MAX_ASSETS = 500
-MAX_PENDING_WRITES = 4096
-
 
 def _normalize_bybit_reference(raw, category, received):
     return global_feed.normalize_bybit_tickers(json.loads(raw), category, received)
 
 
+class RestRate(_RestRate):
+    """Compatibility facade that passes its historical clock/sleep seams explicitly."""
 
-from .collector_catalog import (  # noqa: E402, F401
-    RestRate,
-    _CollectorCatalogMixin,
-    _positive_decimal,
-    _value,
-    parse_asset_count,
-    select_universe,
-)
-from .collector_streams import _CollectorStreamsMixin  # noqa: E402
+    def __init__(self, requests_per_second=4, *, monotonic=None, sleep=None):
+        super().__init__(requests_per_second,
+                         monotonic=monotonic or (lambda: time.monotonic()),
+                         sleep=sleep or (lambda delay: asyncio.sleep(delay)))
 
 
 class Collector(_CollectorCatalogMixin, _CollectorStreamsMixin):
+    def _now_utc(self):
+        return self._clock() if self._clock is not None else now_utc()
+
+    def _monotonic(self):
+        return self._monotonic_clock() if self._monotonic_clock is not None else time.monotonic()
+
+    @staticmethod
+    def _reference_interval_s():
+        return BYBIT_REFERENCE_INTERVAL_S
+
+    @staticmethod
+    def _pending_write_limit():
+        return MAX_PENDING_WRITES
+
     def __init__(self, db: MarketDB, seg: SegmentWriter, symbols: list[str] | None, *, demo: bool = False,
                  lim: QualityLimits = QualityLimits(), asset_count: int | None = None,
                  add_symbols: tuple[str, ...] = (), remove_symbols: tuple[str, ...] = (), depth_levels: int = 0,
-                 archive: tuple[Path, int] | None = None):
+                 archive: tuple[Path, int] | None = None, clock=None, monotonic=None):
+        self._clock, self._monotonic_clock = clock, monotonic
         self.candle_errors = 0  # failed history reads; a backfill must not take an outage for "no data"
         if type(depth_levels) is not int or not 0 <= depth_levels <= 20:
             raise ValueError("depth levels must be 0..20")
@@ -110,7 +140,7 @@ class Collector(_CollectorCatalogMixin, _CollectorStreamsMixin):
         self.trades: dict[str, deque] = {}
         self.last_trade_ts = {}
         self.universe = {"mode": "explicit", "requested_assets": None, "selected_assets": [], "observed_markets": 0}
-        self.rest_rate = RestRate()
+        self.rest_rate = RestRate(monotonic=self._monotonic)
         self.seeding: set[str] = set()
         self.connected_shards: set[int] = set()
         self.units = UnitWatch()
@@ -284,13 +314,13 @@ class Collector(_CollectorCatalogMixin, _CollectorStreamsMixin):
         async with self.market_write_lock:
             refs = await self.seg.write_batch_async(("ws", raw, at, ingress) for raw, at in frames)
             while not self._has_ingestion_headroom():
-                await self._publish_locked(now_utc())
+                await self._publish_locked(self._now_utc())
                 if not self._has_ingestion_headroom():
                     await asyncio.sleep(.025)
             return self._index_frames(frames, refs, epoch, accepted_after, positions)
 
     def _index_frames(self, frames, refs, epoch, accepted_after, positions):
-        available = now_utc()
+        available = self._now_utc()
         with self._index_ws_batch():
             for (raw, received), ref in zip(frames, refs, strict=True):
                 try:
@@ -415,7 +445,7 @@ class Collector(_CollectorCatalogMixin, _CollectorStreamsMixin):
     async def publish_tick(self, now: datetime | None = None):
         """Publish a coherent tick without running its database transaction on the event loop."""
         async with self.market_write_lock:
-            await self._publish_locked(now if now is not None else now_utc())
+            await self._publish_locked(now if now is not None else self._now_utc())
 
     async def _publish_locked(self, at):
         image = self._publication_image(at)

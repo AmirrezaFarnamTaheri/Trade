@@ -1,0 +1,50 @@
+{
+  "attempt_id": "python-default",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "coverage",
+    "run",
+    "--source=src/gym",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "--basetemp=/workspace/scratch/a3b28978b659/pytest-full-default",
+    "--junitxml=/workspace/scratch/a3b28978b659/full-validation-logs/default.junit.xml"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+  "elapsed_seconds": 248.458,
+  "environment": {
+    "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+    "GYM_RUST_KERNEL": null,
+    "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+    "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+  },
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-08T23:25:42.014334+00:00",
+  "head_unchanged": true,
+  "junit_sha256": "bf898c60109f2586e1443224ca8629700515db3b7fd7779f600b41139b4817e0",
+  "log_bytes": 5470,
+  "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/python-default.log",
+  "log_sha256": "f9709851e428efedc223b00756b0524ed415c386241463d0b898c24d4a88dc80",
+  "profile": "default",
+  "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "started_at_utc": "2026-12-08T23:21:33.556240+00:00",
+  "status": "PASSED",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 3404,
+    "skip_reasons": {
+      "DPAPI is Windows-only": 5,
+      "Manifest byte binding requires native Windows PowerShell": 1,
+      "Windows Job Objects are only available on Windows": 1,
+      "Windows PowerShell publication self-check requires Windows": 2,
+      "Windows scheduled-task tools": 2
+    },
+    "skipped": 11,
+    "tests": 3415
+  }
+}

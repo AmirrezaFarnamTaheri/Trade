@@ -1,0 +1,8 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_model_provenance.py ________________
+tests/test_model_provenance.py::test_strict_adapter_refuses_unknown_fields_and_invalid_actions: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize
+=========================== short test summary info ============================
+ERROR tests/test_model_provenance.py - Failed: tests/test_model_provenance.py...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.29s

@@ -1,0 +1,153 @@
+{
+  "archives": [
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip",
+      "depth": 0,
+      "sha256": "d42e0a317c4c426163bdc7520d1aa1e29f9801c524e90f4cf70f12937046634b",
+      "bytes": 1191460,
+      "members": 147,
+      "uncompressed_bytes": 6208419,
+      "crc_failure": null
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip!/weekly-mutation-evidence.zip",
+      "depth": 1,
+      "sha256": "c92885519b452b3ade287ff4032854ec0ab54b8c18196e5ca658d41e074d3f19",
+      "bytes": 242207,
+      "members": 8,
+      "uncompressed_bytes": 5814052,
+      "crc_failure": null
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-Package.zip",
+      "depth": 0,
+      "sha256": "64cb7cf13dac37b11b5a4229476aabcb630ec68c1053439633242a99e86ff9ef",
+      "bytes": 36391098,
+      "members": 355,
+      "uncompressed_bytes": 50786885,
+      "crc_failure": null
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "depth": 0,
+      "sha256": "511b26c862c7332659e62e9d37aec5ef4de2c4ed395c4ab0dd8af63a2494c0bc",
+      "bytes": 38289769,
+      "members": 855,
+      "uncompressed_bytes": 63963343,
+      "crc_failure": null
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Follow-Through-Evidence.zip",
+      "depth": 0,
+      "sha256": "47d427543d2dfcddf8e9c64f35b0c6b2046c524069bfcc6e23a79549ce8f0844",
+      "bytes": 9607851,
+      "members": 5810,
+      "uncompressed_bytes": 48468117,
+      "crc_failure": null
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Follow-Through-Evidence.zip!/tradinggym-follow-through/10-software-license-evidence.zip",
+      "depth": 1,
+      "sha256": "522d446ba371b0a4ab9788d922489249c0d83e3d6155f1cee638281be28e0f9a",
+      "bytes": 802975,
+      "members": 364,
+      "uncompressed_bytes": 2092304,
+      "crc_failure": null
+    }
+  ],
+  "pdf_or_same_size_candidates": [
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-Package.zip!/TradingGYM-Research-and-RL-Report.pdf",
+      "bytes": 559384,
+      "sha256": "6d62b9c70b604fc55785fa247dde17f4149814b36be8a0c37bfbaa07eba403d1"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip!/TradingGYM-Autonomous-Financial-Intelligence-Report.pdf",
+      "bytes": 1314437,
+      "sha256": "59e6d5b7c509049281636a4762bbb822a3c1d1bc94a9341ae063c07b86612d0b"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip!/TradingGYM-Executive-Decision-Brief.pdf",
+      "bytes": 64619,
+      "sha256": "ae14656063be37c0d4cc88f73105e46248e7174bf1e847473ae3b85e221dd8b6"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip!/figures/economic-frontier.pdf",
+      "bytes": 27415,
+      "sha256": "4d034c31b78823c7fecfdb0eeb7f1a7e029046a3724c63b0de79e2f36de1a05d"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip!/figures/financial-architecture.pdf",
+      "bytes": 17626,
+      "sha256": "5f401db03f323a3e692246555e780ba30f2ccce3326485026fd7bc2bcd048b69"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip!/figures/rl-comparison.pdf",
+      "bytes": 27247,
+      "sha256": "35289efefdaf53b95f762b18fdc1430e7cd7363919d76f9dc79c38d775cd9d92"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip!/figures/treasury-shortfall.pdf",
+      "bytes": 26940,
+      "sha256": "f156d45a68ad5c0aa0f5901013d2a15994b3f1b7e1b62adf6aa957ec2dbc4cd1"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Follow-Through-Evidence.zip!/tradinggym-follow-through/TradingGYM-Follow-Through-Report.pdf",
+      "bytes": 94890,
+      "sha256": "bbbd8b9602b71ffc9e25db3654c9b88eb8419dd9144ccb5bbf3c8614e5187944"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/TradingGYM-Autonomous-Financial-Intelligence-Report.pdf",
+      "bytes": 1314437,
+      "sha256": "59e6d5b7c509049281636a4762bbb822a3c1d1bc94a9341ae063c07b86612d0b"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/TradingGYM-Executive-Decision-Brief.pdf",
+      "bytes": 64619,
+      "sha256": "ae14656063be37c0d4cc88f73105e46248e7174bf1e847473ae3b85e221dd8b6"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/external-research-and-rl/TradingGYM-Research-and-RL-Report.pdf",
+      "bytes": 559384,
+      "sha256": "6d62b9c70b604fc55785fa247dde17f4149814b36be8a0c37bfbaa07eba403d1"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/TradingGYM-Follow-Through-Report.pdf",
+      "bytes": 94890,
+      "sha256": "bbbd8b9602b71ffc9e25db3654c9b88eb8419dd9144ccb5bbf3c8614e5187944"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/figures/financial-architecture.pdf",
+      "bytes": 17626,
+      "sha256": "5f401db03f323a3e692246555e780ba30f2ccce3326485026fd7bc2bcd048b69"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/figures/rl-comparison.pdf",
+      "bytes": 27247,
+      "sha256": "35289efefdaf53b95f762b18fdc1430e7cd7363919d76f9dc79c38d775cd9d92"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/figures/economic-frontier.pdf",
+      "bytes": 27415,
+      "sha256": "4d034c31b78823c7fecfdb0eeb7f1a7e029046a3724c63b0de79e2f36de1a05d"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/figures/treasury-shortfall.pdf",
+      "bytes": 26940,
+      "sha256": "f156d45a68ad5c0aa0f5901013d2a15994b3f1b7e1b62adf6aa957ec2dbc4cd1"
+    }
+  ],
+  "receipt_matching_pdf_locations": [
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip!/TradingGYM-Executive-Decision-Brief.pdf",
+      "bytes": 64619,
+      "sha256": "ae14656063be37c0d4cc88f73105e46248e7174bf1e847473ae3b85e221dd8b6"
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/TradingGYM-Executive-Decision-Brief.pdf",
+      "bytes": 64619,
+      "sha256": "ae14656063be37c0d4cc88f73105e46248e7174bf1e847473ae3b85e221dd8b6"
+    }
+  ],
+  "skipped": []
+}

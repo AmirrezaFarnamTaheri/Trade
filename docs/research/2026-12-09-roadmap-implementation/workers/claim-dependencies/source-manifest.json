@@ -1,0 +1,77 @@
+{
+  "schema": "tradinggym-claim-source-manifest/1",
+  "published_baseline_commit": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "files": [
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/S-recommendations.json",
+      "sha256": "2abfa4df8815b26074554a48261b98508f4e82f24429fcd8360bbc1cf7bdc6be",
+      "bytes": 529794
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/K-project-capability-gaps.json",
+      "sha256": "a36763f7cfaad8432e1df9111d5e9d39a8dd70dbe7a63fe66a52338763dde2d2",
+      "bytes": 24137
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/N-independent-review-amendments.md",
+      "sha256": "2ea2c401fb00d7f4bbee65fcdc7edfc4c61606dcaed0b418384f213b2e879b2f",
+      "bytes": 19338
+    },
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/S-cross-review-register.json",
+      "sha256": "0b08960f6c3a493871f2413cee849e2875d7b4f421c80879738d2c12a385b080",
+      "bytes": 284173
+    },
+    {
+      "path": "gym-core/src/gym/domain/venue_contracts.py",
+      "sha256": "2e1fbaa2a9fa242e4c3945e46446c51ed86df95ec26a6c4be64b7593c7bb4db7",
+      "bytes": 8615
+    },
+    {
+      "path": "gym-core/src/gym/domain/instruments/quanta.py",
+      "sha256": "c74a952ef9ca74ac3f4522b4966d1fdc21d3f564a9ac4a3c493179eed654925e",
+      "bytes": 4031
+    },
+    {
+      "path": "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+      "sha256": "c907c181e36db14db5b2890731df9c63e7495f652bf029f9cdc7d3acb4fcef92",
+      "bytes": 11651
+    },
+    {
+      "path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+      "sha256": "49ecb49c50fd70e2d67412d756ac2d4551de042f0dcb9c8691e3151ec8e3d078",
+      "bytes": 26155
+    },
+    {
+      "path": "gym-core/src/gym/adapters/persistence/store_contracts.py",
+      "sha256": "cb8ae91cf81bc48c68277bf3f86a94198de6f2ab0a82c69c1899ee29570b7ddf",
+      "bytes": 16230
+    },
+    {
+      "path": "gym-core/src/gym/services/research_observations.py",
+      "sha256": "f56ff233dc424cca68dd898d3917a107c84f7dc43365c45170fb86e09f312bbd",
+      "bytes": 12987
+    },
+    {
+      "path": "gym-core/src/gym/services/research_protocol.py",
+      "sha256": "7c543156835eaca09d7b12cd4535076c38b05f9797bcecaa6f1a69e5250267fc",
+      "bytes": 31333
+    },
+    {
+      "path": "gym-core/src/gym/services/treasury/liquidity_contracts.py",
+      "sha256": "5d9adfb391876526fe9cfb0ad7924576659a5d97d3a1a64ad9a497c1b8cfdd19",
+      "bytes": 8122
+    },
+    {
+      "path": "gym-core/src/gym/services/treasury/liquidity_io.py",
+      "sha256": "5eece48a13f6b2f6e6fc546b577acca66f733fb6ebe6aec20bfebbdda61a0922",
+      "bytes": 6346
+    },
+    {
+      "path": "gym-core/src/gym/domain/market_models.py",
+      "sha256": "b62697169062a287ec8bca59243cda31991430a35f72889decfcdbfc342dc92a",
+      "bytes": 20320
+    }
+  ],
+  "interpretation": "Pinned source contracts and original research; existence and source review do not establish actual legal or owner qualification."
+}

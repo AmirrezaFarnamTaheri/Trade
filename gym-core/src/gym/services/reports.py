@@ -13,6 +13,71 @@ def paper_summary(out):
     """Portable allowlisted run card; private notes and arbitrary evidence stay local."""
     inputs, result = out["inputs"], out["result"]
     evidence = economic_report(out)
+
+    def number(value):
+        # New display fields retain recorded precision; malformed/free-text
+        # values cannot masquerade as money or enter the portable allowlist.
+        if isinstance(value, bool) or not isinstance(value, (str, int, float, Decimal)):
+            return None
+        try:
+            return str(value) if Decimal(str(value)).is_finite() else None
+        except (ValueError, ArithmeticError):
+            return None
+
+    def reference(kind, asset):
+        row = out.get("baselines", {}).get("hold " + asset, {})
+        end = row.get("end") or {}
+        net, equity = number(end.get("net")), number(end.get("equity"))
+        status = "UNAVAILABLE"
+        fingerprint = None
+        if net is not None and equity is not None:
+            if kind == "CASH":
+                if (type(row.get("fills")) is int and row["fills"] == 0
+                        and Decimal(net) == 0 and Decimal(equity) == Decimal(result["start_cash"])):
+                    status = "RECORDED_CASH_REFERENCE"
+            else:
+                raw = inputs.get("auxiliary_evidence", {}).get("baselines", {}).get(inputs["symbol"])
+                if isinstance(raw, str) and len(raw) == 64 and all(c in "0123456789abcdef" for c in raw):
+                    fingerprint = raw
+                if row.get("symbol") != inputs["symbol"]:
+                    status = "SYMBOL_MISMATCH"
+                elif evidence["valuation"]["status"] != "CURRENT":
+                    status = "CUTOFF_VALUATION_NOT_CURRENT"
+                elif not end.get("mark_time") or end["mark_time"] != (result.get("end") or {}).get("mark_time"):
+                    status = "MARK_TIME_MISMATCH"
+                elif fingerprint is None:
+                    status = "BASELINE_PROVENANCE_UNAVAILABLE"
+                else:
+                    status = "RECORDED_SAME_RUN_REFERENCE"
+        available = status in ("RECORDED_CASH_REFERENCE", "RECORDED_SAME_RUN_REFERENCE")
+        return {"kind": kind, "asset": asset, "status": status,
+                "net": net if available else None, "equity": equity if available else None,
+                "mark_time": end.get("mark_time") if kind != "CASH" and available else None,
+                "baseline_fingerprint": fingerprint,
+                "parity": "CASH_WITHOUT_INTEREST" if kind == "CASH" and available else "NOT_ESTABLISHED",
+                "incremental_performance_claim": None}
+
+    coverage = evidence["observed_bar_coverage"]
+    holdings = result.get("balances") or {}
+    liquidation = evidence["liquidation"]
+    # Additive review context leaves the existing performance/valuation owners
+    # and paper-summary/3 meanings unchanged. No promotion or new gate is added.
+    review_context = {
+        "schema": "paper-review-context/1",
+        "source": "SYNTHETIC_DEMO" if inputs["store"] == "demo" else "RECORDED_PAPER",
+        "claim_ceiling": evidence["claim_ceiling"], "gate_eligible": evidence["gate_eligible"],
+        "independent_confirmation": "NOT_ESTABLISHED_BY_THIS_REPORT",
+        "coverage": {k: coverage[k] for k in ("status", "eligible_buckets", "observed_closed_buckets",
+                                             "coverage_share", "reason") if k in coverage},
+        "quote_gap_quality": "NOT_ASSESSED_BY_FROZEN_BAR_COUNTS",
+        "terminal_holdings": {"base_asset": result["base"], "base_quantity": number(holdings.get(result["base"])),
+                              "quote_asset": result["quote"], "quote_quantity": number(holdings.get(result["quote"]))},
+        "liquidation": {k: liquidation[k] for k in ("status", "basis", "mark_status", "as_of", "currency", "depth_validated")},
+        "references": [reference("CASH", result["quote"]), reference("SAME_ASSET_HOLD", result["base"])],
+    }
+    review_context["liquidation"]["equity_estimate"] = number(liquidation["equity_estimate"])
+    if review_context["liquidation"]["equity_estimate"] is None:
+        review_context["liquidation"].update(status="UNAVAILABLE", basis=None)
     # v3 identifies the booked-notional accounting semantics in derived performance.
     card = {"schema": "paper-summary/3", "run_id": out["run_id"], "outputs_digest": out["outputs_digest"],
             "authority": "PAPER_ONLY",
@@ -22,6 +87,7 @@ def paper_summary(out):
             "end": {k: result["end"][k] for k in ("mark_time", "equity", "net")} if result.get("end") else None,
             "counts": {k: result[k] for k in ("observations", "qualified", "bars", "fills")},
             "valuation": evidence["valuation"], "sampled_drawdown": evidence["sampled_drawdown"],
+            "review_context": review_context,
             "performance": {k: v for k, v in evidence["performance"].items() if k != "ledger"},
             "cost_assumptions": {k: inputs["cost"][k] for k in (
                 "fee_rate", "latency_ms", "max_wait_s", "fee_assumption", "max_participation", "walk_depth",

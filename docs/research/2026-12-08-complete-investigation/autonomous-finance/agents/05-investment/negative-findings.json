@@ -1,0 +1,96 @@
+{
+  "schema": "investment-negative-findings/1",
+  "as_of_utc": "2026-12-08T17:31:16.226657+00:00",
+  "findings": [
+    {
+      "id": "INV-N01",
+      "finding": "No financial alpha or valuation accuracy established",
+      "evidence_scope": "Only synthetic deterministic cases were executed; no returns, issuer prices or investment decisions were tested.",
+      "revisit_condition": "Empirical/prospective independent study with declared objective and baselines."
+    },
+    {
+      "id": "INV-N02",
+      "finding": "No full documentary investment-thesis subsystem located in bounded main search",
+      "evidence_scope": "Existing ThesisForecast and ThesisLot are real but narrower; source-search absence is not an exhaustive system proof.",
+      "revisit_condition": "Inspect additional specific files or show a working statement/claim/thesis pipeline."
+    },
+    {
+      "id": "INV-N03",
+      "finding": "Protocol fee revenue is not automatically holder cash flow",
+      "evidence_scope": "Five fictional claim classes retain cash distribution, governance, indirect burn, unknown entitlement and redemption distinctions.",
+      "revisit_condition": "Verified holder bridge and claim-consistent model under actual terms/state."
+    },
+    {
+      "id": "INV-N04",
+      "finding": "Token buyback is not necessarily burn or shareholder-like distribution",
+      "evidence_scope": "Current Aave docs say purchased tokens go to treasury for approved uses; no chain replication done.",
+      "revisit_condition": "Dated contract/treasury/governance evidence for actual mechanism."
+    },
+    {
+      "id": "INV-N05",
+      "finding": "Stablecoin issuer reserve income does not automatically accrue to holders",
+      "evidence_scope": "Circle non-EEA terms illustrate this; user applicability unknown and EEA terms differ.",
+      "revisit_condition": "Actual applicable product terms, rights and eligibility evidence."
+    },
+    {
+      "id": "INV-N06",
+      "finding": "Current-data hindsight comparator fails 4 of 5 chronological cases",
+      "evidence_scope": "The frozen synthetic latest-now baseline uses the later restatement at earlier decisions.",
+      "revisit_condition": "No reinterpretation needed; real incidence/cost needs a historical vintage study."
+    },
+    {
+      "id": "INV-N07",
+      "finding": "DCF sensitivity is not a calibrated confidence interval",
+      "evidence_scope": "Same FCFF path spans 17.73\u201355.01 per share across fixed assumptions; no true parameter distribution was estimated.",
+      "revisit_condition": "Independent cashflow, discount-rate and joint-scenario evidence; calibrated outcomes where feasible."
+    },
+    {
+      "id": "INV-N08",
+      "finding": "Synthetic scenario model omits recession/default FCFF variation",
+      "evidence_scope": "The sensitivity grid changes discount and terminal growth only; fictional example retains this unresolved weakness.",
+      "revisit_condition": "Add independently specified cashflow/financing shocks in a separately frozen study."
+    },
+    {
+      "id": "INV-N09",
+      "finding": "Current main and unmerged reference-price repair differ",
+      "evidence_scope": "Source diff corrects documented USD/USDT basis multiplication to division; repair is not merged into original main.",
+      "revisit_condition": "Separately authorized reviewed integration; not performed in this assignment."
+    },
+    {
+      "id": "INV-N10",
+      "finding": "Source hashes and schema validation do not prove financial truth",
+      "evidence_scope": "Hash checks establish byte correspondence; numerical/semantic checkers have declared limits.",
+      "revisit_condition": "Independent source authentication, economic review and adversarial validation."
+    },
+    {
+      "id": "INV-N11",
+      "finding": "Arelle/QuantLib are candidates, not validated integrations",
+      "evidence_scope": "Only official documentation checked; no pinned runtime/library benchmark run.",
+      "revisit_condition": "Scoped installation/license review and independent financial fixtures."
+    },
+    {
+      "id": "INV-N12",
+      "finding": "Actual data rights and user eligibility remain unresolved",
+      "evidence_scope": "Public source access and existing source code do not establish acquisition-bound grants or owner eligibility.",
+      "revisit_condition": "Exact intended-use grants and actual service/jurisdiction facts."
+    },
+    {
+      "id": "INV-N13",
+      "finding": "Current dynamic/forward webpage content is not reliable observation by default",
+      "evidence_scope": "Some retrieved pages had dynamic zero placeholders or forward release headings; none were used as financial observations.",
+      "revisit_condition": "Original downloadable release/artifact with verified time/version/units."
+    },
+    {
+      "id": "INV-N14",
+      "finding": "No independent investigator validation completed within specialist slot",
+      "evidence_scope": "Same specialist designed/implemented; rational oracle is an independent arithmetic formulation only. Root was asked for cross-review.",
+      "revisit_condition": "Separate reviewer verifies claims, frozen hashes, code and retained negative cases."
+    },
+    {
+      "id": "INV-N15",
+      "finding": "Cutoff convention alignment remains a design dependency",
+      "evidence_scope": "Fair-price source uses exclusive cutoff while market vintages and fictional cases use inclusive boundaries.",
+      "revisit_condition": "Declare per-stream semantics and test boundary translation before integration."
+    }
+  ]
+}

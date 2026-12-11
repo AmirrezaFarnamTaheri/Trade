@@ -1,0 +1,43 @@
+{
+  "status": "RECONSTRUCTED_COMMAND_RESULT",
+  "head": "df6b511c7141c2a7333b76313797bc9deb8a32f7",
+  "cwd": "/workspace/scratch/a3b28978b659/financial-statements/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "coverage",
+    "run",
+    "--branch",
+    "--source=gym.domain.financial_statements,gym.domain.financial_statement_review",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_financial_statement_xbrl.py",
+    "tests/test_financial_statements.py",
+    "tests/test_financial_statements_primary.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/pytest-financial-coverage"
+  ],
+  "exit_code": 0,
+  "log": "statement-domain-coverage.log",
+  "log_sha256": "250089e179daf0014eae418222997e2a41bf05ccb3fbb90b166ac98ad76b0445",
+  "started_utc": "2026-12-09T00:07:41.204634+00:00",
+  "completed_utc": "2026-12-09T00:07:41.913807+00:00",
+  "source_manifest_sha256": "a47f3fa0de54629902b78873931544aafab74382481db04c08584428e65d60e9",
+  "source_sha256": {
+    "gym-core/src/gym/adapters/financial_statement_xbrl.py": "b5a1299f6435f459aeb49d11b6cc30b1491d1aea8b44d56e95daf6076e531a7f",
+    "gym-core/src/gym/domain/financial_statement_review.py": "049f85ee99bc0d2a9b44abc05d5feaef53ba4b2ecd1edbd7d50d02c7fd0f4934",
+    "gym-core/src/gym/domain/financial_statements.py": "951a05a555acae5066bb683457de994b118450f9419a1d95b523df81fff31cd3",
+    "gym-core/src/gym/services/financial_statement_evidence.py": "100a843ffc0b8a59f049499a1186a9f065508e97bc6e63a2e08ed324821c790a",
+    "gym-core/src/gym/services/financial_statement_selection.py": "59177697430f0af4876ea86e2dbbe67cd068de1461ff2a3d838ef9ff88ad965c",
+    "gym-core/src/gym/services/financial_statements.py": "048d47d7a7c5fb404aa4fe0713f6a3841501a6299a3570f22af8061e444cb013",
+    "gym-core/src/gym/adapters/financial_xml.py": "81776618d3578c623e6a3ef30a8554bd0993394b1cbb3c32161263d47c616ace",
+    "gym-core/tests/test_financial_statement_xbrl.py": "392efae6078544483be5aeec6ebe448221119dfe030ce0ceab5a15811ad49360",
+    "gym-core/tests/test_financial_statements.py": "a8bd05b4a8c9119ef9c0d17f36e550e36f24be991e62601de01c1807231ce447",
+    "gym-core/tests/test_financial_statements_primary.py": "7d71c7de7691e49e18a9dc81a0bd87d6c2888055d9c3db4465c76396e4581573",
+    "gym-core/tests/fixtures/financial_statements/aapl-2025-numeric-excerpt.xml": "ecf5f6ccc54f147dcbfb4c60504b241d5ba67ad6d6a2e75ff178eae89d222e5a",
+    "gym-core/tests/fixtures/financial_statements/aapl-2025-source-manifest.json": "bbd27bdf706d6dbd3a6c2d4c7cbe3d7a5ed45ee03ca5472b701ba5a59dc87161"
+  },
+  "reconstruction_reason": "The first coverage command receipt was accidentally overwritten by a later coverage JSON export. Command, times, exit, source manifest and exact log were retained in tool output; these fields are reconstructed explicitly. Original worktree-status text is not reconstructed. The final coverage execution receipt is unaffected.",
+  "measurement_file": "statement-domain-coverage-measurement.json"
+}

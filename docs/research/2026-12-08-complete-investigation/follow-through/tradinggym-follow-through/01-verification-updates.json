@@ -1,0 +1,106 @@
+{
+  "V01": {
+    "status": "BROWSER_RUNTIME_UNAVAILABLE_REMOTE_PUBLISH_REJECTED",
+    "current_evidence": "Node contract execution verifies selected EN/FA labels,draft andfocus behavior. Chromium startup fails required socket creation beforeCDP. Native browser/layout/keyboard/axe acceptance remains unestablished; review-branch publication was rejected.",
+    "receipts": [
+      "03-desk-remediation.json",
+      "12-browser-startup-probe.json",
+      "19-remote-approval-block.json"
+    ]
+  },
+  "V02": {
+    "status": "NATIVE_LINUX_VERIFICATION_COMPLETE",
+    "current_evidence": "Rust1.96.0 workspace257 tests,formatting,Clippy,optional kernel build andwhole-kernel3116 tests+35subtests pass.11 remaining skips are Windows-only.6000 fake-venue chaos cases show0 violations. Default Python3098 tests+35subtests pass; coverage floors pass. No installed-host attestation.",
+    "receipts": [
+      "12-rust-workspace-patched.log",
+      "12-rust-clippy-patched.log",
+      "12-kernel-build.log",
+      "12-chaos-report.json",
+      "17-accepted-verification.json"
+    ]
+  },
+  "V03": {
+    "status": "NATIVE_WINDOWS_VERIFICATION_BLOCKED",
+    "current_evidence": "Native Windows unavailable locally. Same-byte updater source andnegative fixtures reviewed;11Windows-only Python cases andWindows Rust/service/browser CI remain pending. Prepared review-branch write rejected byapproval layer.",
+    "receipts": [
+      "06-operations-remediation.md",
+      "15-independent-integration-review.json",
+      "17-accepted-verification.json",
+      "19-remote-approval-block.json"
+    ]
+  },
+  "V04": {
+    "status": "EXACT_RAW_ARCHIVES_UNAVAILABLE",
+    "current_evidence": "22tracked replay artifact hashes independently reverified. Two absent raw archives and governing acquisition provenance remain unsupplied; no reconstructed raw data presented as original.",
+    "receipts": [
+      "10-documentation-rights.json"
+    ]
+  },
+  "V05": {
+    "status": "PRIVATE_INSTALLED_HOST_EVIDENCE_UNOBSERVED",
+    "current_evidence": "No actual owner-host/private principal/account evidence accessed. Local read-only/synthetic work does not require credentials or imply installed qualification.",
+    "receipts": [
+      "06-operations-remediation.md"
+    ]
+  },
+  "V06": {
+    "status": "INDEPENDENT_CUSTODY_REQUIRED",
+    "current_evidence": "Artifact identity and descriptive/qualification boundaries repaired; independent final custodian and untouched terminal packet remain unestablished.",
+    "receipts": [
+      "04-governance-remediation.md",
+      "05-forward-data-results.json"
+    ]
+  },
+  "V07": {
+    "status": "ACTUAL_ECONOMIC_EVIDENCE_REQUIRED",
+    "current_evidence": "Fees/FX/finite depth/clock cases repaired with explicit scenario assumptions. Actual account rates, synchronized executable books and venue outcomes remain unknown.",
+    "receipts": [
+      "02-financial-remediation-results.json",
+      "05-forward-data-results.json"
+    ]
+  },
+  "V08": {
+    "status": "ACCEPTED_RECOVERY_BOUNDARY_PRESERVED",
+    "current_evidence": "Synthetic research restore tests pass; owner-declined off-machine expansion is not reversed. Representative owner custody/recovery remains unobserved.",
+    "receipts": [
+      "04-governance-restore-tests.xml"
+    ]
+  },
+  "V09": {
+    "status": "OWNER_POLICY_AND_ACTUAL_TASK_INPUTS_REQUIRED",
+    "current_evidence": "Concrete diagnostic ownership contract, portable report variants and study protocol prepared. Owner ratification, real recurring task and minimum useful effect remain decisions/observations.",
+    "receipts": [
+      "04-instant-and-statistical-remediation.md",
+      "08-portable-report.json"
+    ]
+  },
+  "V10": {
+    "status": "INVENTORY_COMPLETE_ACQUISITION_GRANTS_UNKNOWN",
+    "current_evidence": "9data families and3checkpoint trace targets inventoried;145software manifest entries with dated evidence. No data grant is invented.",
+    "receipts": [
+      "10-documentation-rights.json"
+    ]
+  },
+  "V11": {
+    "status": "LOCAL_AUDITS_AND_HISTORICAL_MUTATION_TRIAGE_COMPLETE_REMOTE_CI_BLOCKED",
+    "current_evidence": "Final772-commit history scan has0unignored findings;Python andbothRust lockfile audits pass.1425historical mutant IDs individually resolved;critical53 gate passes(52killed+1proved equivalent). Remote same-head CI andfresh fullweekly enumeration are notclaimed.",
+    "receipts": [
+      "19-gitleaks-final-head.log",
+      "12-cargo-audit-after.json",
+      "12-kernel-audit-before.json",
+      "12-pip-audit.json",
+      "09-final-mutation-summary.json",
+      "09-critical-source-final/results.json",
+      "19-remote-approval-block.json"
+    ]
+  },
+  "V15": {
+    "status": "BOUNDED_ENGINE_TRIAL_COMPLETE_EMPIRICAL_TRANSFER_OPEN",
+    "current_evidence": "Fixed external-engine conformance trial completed with a negative adoption result. No market alpha, real user study, representative throughput benefit or full original-paper replication is claimed.",
+    "receipts": [
+      "11-engine-conformance.md",
+      "13-gru-conformance.md",
+      "14-queue-telemetry.md"
+    ]
+  }
+}

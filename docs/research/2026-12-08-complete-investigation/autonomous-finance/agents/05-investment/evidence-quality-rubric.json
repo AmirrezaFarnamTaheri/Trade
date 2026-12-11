@@ -1,0 +1,93 @@
+{
+  "schema": "investment-evidence-rubric/1",
+  "purpose": "Research prioritization and claims verification; never a source of financial authority.",
+  "dimensions": [
+    {
+      "id": "authenticity",
+      "question": "Is the original publisher/document identity established?",
+      "levels": {
+        "0": "unknown copy",
+        "1": "traceable secondary",
+        "2": "original official publication",
+        "3": "original plus independent authentication/corroboration"
+      },
+      "caveat": "An official publisher can still report incomplete or incorrect economics."
+    },
+    {
+      "id": "claim_fit",
+      "question": "Does the evidence support this precise claimant, instrument, unit and assertion?",
+      "levels": {
+        "0": "unrelated/ambiguous",
+        "1": "indirect proxy",
+        "2": "direct but incomplete",
+        "3": "direct with reconciled scope"
+      },
+      "caveat": "Protocol totals cannot be substituted for token-holder cash flow."
+    },
+    {
+      "id": "timing",
+      "question": "Was the exact version available by the decision cutoff?",
+      "levels": {
+        "0": "future or unknown availability",
+        "1": "publication date only",
+        "2": "publication and ingestion recorded",
+        "3": "vintage and revisions replayed with clocks"
+      },
+      "caveat": "A current URL is not a historical snapshot."
+    },
+    {
+      "id": "measurement",
+      "question": "Are definition, units, denominator and revisions adequate?",
+      "levels": {
+        "0": "undefined",
+        "1": "vendor-derived or opaque",
+        "2": "documented and reconciled for scope",
+        "3": "independently checked with error bounds"
+      },
+      "caveat": "XBRL validation does not establish financial truth or comparable accounting."
+    },
+    {
+      "id": "corroboration",
+      "question": "Are sources genuinely independent and contradictions retained?",
+      "levels": {
+        "0": "single unverified claim",
+        "1": "multiple copies of same origin",
+        "2": "independent partial corroboration",
+        "3": "independent method/source reconciliation"
+      },
+      "caveat": "Syndicated news or shared on-chain indexers are not multiple independent observations."
+    },
+    {
+      "id": "rights",
+      "question": "Is intended collection/use/retention/distribution allowed under applicable terms?",
+      "levels": {
+        "0": "unknown",
+        "1": "publicly accessible only",
+        "2": "grant identified for a narrower use",
+        "3": "grant documented for actual intended use"
+      },
+      "caveat": "Software license does not license upstream datasets."
+    },
+    {
+      "id": "coverage",
+      "question": "Is the observation representative of the economic population?",
+      "levels": {
+        "0": "selection unknown",
+        "1": "sparse biased coverage",
+        "2": "coverage/missingness documented",
+        "3": "representative for the declared decision scope"
+      },
+      "caveat": "Listed survivors, self-selected funds and active addresses may not represent the desired universe."
+    }
+  ],
+  "hard_gates": [
+    "Unresolved instrument/holder identity blocks claim-specific valuation promotion.",
+    "Unknown material rights or capital-flow bridge blocks direct holder DCF, while explicitly conditional research may continue.",
+    "Future evidence never enters a historical decision frame.",
+    "A known licensing restriction blocks the prohibited use; UNKNOWN stays unresolved for that intended use.",
+    "Unresolved material contradiction prevents unqualified proposal renewal.",
+    "Numerical confidence does not grant financial authority."
+  ],
+  "aggregation": "Do not collapse dimensions to a single compensating trust score. Use a vector, claim-specific pass/fail gates, reviewer notes and declared scope.",
+  "source_documents_are_instructions": false
+}

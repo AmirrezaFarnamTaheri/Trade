@@ -1,0 +1,11 @@
+{
+  "base": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repair_head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "patch_file": "TradingGYM-Code-Changes.patch",
+  "patch_sha256": "6bef7dab46151a092c0affd355136a33bf09903ea58ddb8830ebf6ac4d90fd6b",
+  "patch_bytes": 1436966,
+  "mailbox_file": "TradingGYM-Code-Commits.mbox",
+  "mailbox_sha256": "5781ac0eb1f77983fa9233fa5d6e2e099096814a4538c86e76b41592a54d48a3",
+  "git_apply_check_exit": 0,
+  "scope": "Non-mutating git apply --check against original clean base; preserves the two existing code commits in optional mailbox."
+}

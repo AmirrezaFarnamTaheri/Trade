@@ -1,0 +1,88 @@
+{
+  "reviewer": "G5",
+  "status": "complete",
+  "utc": "2026-12-08T14:41:35.318083+00:00",
+  "repo_pin": "3459570ee606ccaf9a794bd7588503891012242f",
+  "files": [
+    {
+      "name": "07-safety-experiment-backlog.md",
+      "bytes": 8956,
+      "sha256": "45f0d29578dc9c44887fa2548f073229b56cbf0c53f157cb613c3bfe63da3ce3"
+    },
+    {
+      "name": "07-safety-human-study-protocol.md",
+      "bytes": 8576,
+      "sha256": "64482a178e820fce5f3dfdc892309bf15c1d7d1c20a648c8bc54ba490deaafbd"
+    },
+    {
+      "name": "07-safety-independent-baseline.md",
+      "bytes": 9444,
+      "sha256": "662a9b119c4c503e1eed446968f1e1a4e6174910f11e9b243f575effd979ed09"
+    },
+    {
+      "name": "07-safety-independent-baseline.sha256",
+      "bytes": 100,
+      "sha256": "db0ddce63bc38b0139f002fac370266b21c0c384cb535488647fc2b50d50ba82"
+    },
+    {
+      "name": "07-safety-model-execution.log",
+      "bytes": 1099,
+      "sha256": "3ce49d6afcaa69132ef84397c70580e8ab5f6a705512ece7bab71f7a9ffa9a25"
+    },
+    {
+      "name": "07-safety-model-preregistration.json",
+      "bytes": 3416,
+      "sha256": "61fc9c49119e5f4f2161e79d912ce2f97da7a493091835c30907883a088b32ad"
+    },
+    {
+      "name": "07-safety-model-preregistration.sha256",
+      "bytes": 103,
+      "sha256": "1121a43d877023559be297d962930f9c52add0545f3a7ec12f6b60da16a818b0"
+    },
+    {
+      "name": "07-safety-model-results.json",
+      "bytes": 4260,
+      "sha256": "399461eb6772abfc97fb6c965f517c271f9d99acda91509be15850a304fed732"
+    },
+    {
+      "name": "07-safety-model-revision.json",
+      "bytes": 846,
+      "sha256": "f211996e100a6124534f734df802c4a43ed64ce3ce6a0749f806b01299e38373"
+    },
+    {
+      "name": "07-safety-model-traces.jsonl",
+      "bytes": 51481,
+      "sha256": "047d710db57960b369aec064c3c5b44259d0e61794fc444eecc5da1ac35e9e18"
+    },
+    {
+      "name": "07-safety-observation-model-v0.py",
+      "bytes": 5419,
+      "sha256": "584e328ac5a7fa65e0c5d5d75f549839a54ab6f832f9c226fb00b480ebf89994"
+    },
+    {
+      "name": "07-safety-observation-model.py",
+      "bytes": 5578,
+      "sha256": "2e1039be0991e151dc53d8366658789b2200a215805b27616a9f5f8489e7e54c"
+    },
+    {
+      "name": "07-safety-recommendations.json",
+      "bytes": 40883,
+      "sha256": "25afcf620e1968522befe0c697bb63ca626659d18a7d8c02f1a09f32e64f0ecb"
+    },
+    {
+      "name": "07-safety-research.md",
+      "bytes": 36004,
+      "sha256": "b4d00d17d2ae978a9314699b2ca2e1faba5e80a32c2e6e53f54d6126837f299e"
+    },
+    {
+      "name": "07-safety-sources.json",
+      "bytes": 19810,
+      "sha256": "d8e3373a4b23f6c42aac2c22fc069257d528d7d3a207a3659852ccd05fc16fc7"
+    },
+    {
+      "name": "07-safety-worklog.md",
+      "bytes": 7257,
+      "sha256": "8bc8253914f3976a64f5ccb6c0cb9c35b6054c3a72f81b686799ce169e03ce4a"
+    }
+  ]
+}

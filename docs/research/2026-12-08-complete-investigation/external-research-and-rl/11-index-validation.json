@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-08",
+  "source_records": 232,
+  "repository_evidence_groups": 20,
+  "distinct_nonempty_urls": 224,
+  "recommendation_records": 78,
+  "source_registers": [
+    "02-rl-sources.json",
+    "03-quant-sources.json",
+    "04-engineering-sources.json",
+    "05-microstructure-sources.json",
+    "06-ml-sources.json",
+    "07-safety-sources.json",
+    "08-strategy-sources.json",
+    "09-rl-independent-code-evidence.json",
+    "09-rl-independent-sources.json",
+    "10-root-sources.json"
+  ],
+  "recommendation_registers": [
+    "02-rl-proposals.json",
+    "03-quant-recommendations.json",
+    "04-engineering-recommendations.json",
+    "05-microstructure-recommendations.json",
+    "06-ml-recommendations.json",
+    "07-safety-recommendations.json",
+    "08-strategy-recommendations.json",
+    "09-rl-independent-recommendations.json"
+  ],
+  "input_hashes": [
+    {
+      "path": "19-rl-assessment-supplement.json",
+      "sha256": "0355a449b779aee6a7c5ada7e3c2dc240dafc0b93b982e53d95299dd5f05b6b5"
+    },
+    {
+      "path": "02-rl-sources.json",
+      "sha256": "0fc1ea258d581d463be9930a2af7f89d071003411f0d452e976103bfd74887b5"
+    },
+    {
+      "path": "03-quant-sources.json",
+      "sha256": "7573a730eec9ed1a350099c87e4c7e8d2c34d3229801093180d430ca38cc0186"
+    },
+    {
+      "path": "04-engineering-sources.json",
+      "sha256": "cf41656006a7a2095f884a4ec1ad00f9c3da6a3922612b55a95ae9ae5069064f"
+    },
+    {
+      "path": "05-microstructure-sources.json",
+      "sha256": "9cbd3ae047512c52b0c3ce8776d52f19f0ca412cab7a29a1762125e51872c036"
+    },
+    {
+      "path": "06-ml-sources.json",
+      "sha256": "9ccd7c7adb865051998d0fbe403c695210a7e2bbb23bf8c75955f351c640f708"
+    },
+    {
+      "path": "07-safety-sources.json",
+      "sha256": "d8e3373a4b23f6c42aac2c22fc069257d528d7d3a207a3659852ccd05fc16fc7"
+    },
+    {
+      "path": "08-strategy-sources.json",
+      "sha256": "271da50512089d1c6e69164af98718f9ce07140b33938aec31d74d2b49f2003f"
+    },
+    {
+      "path": "09-rl-independent-sources.json",
+      "sha256": "cdeb971bc6563e9dbc1d9821ac8039a324d797f45915b607ca378eae7bd68ae1"
+    },
+    {
+      "path": "10-root-sources.json",
+      "sha256": "02bf5ac945a9f8fe0ca84a25ca201d5673363e9d5aff9fa7083005e71d0817ff"
+    },
+    {
+      "path": "02-rl-code-evidence.json",
+      "sha256": "e38020bfb6d82578d71cd0cbd939a3b3f4ac0e61749985bae19b968f937e5992"
+    },
+    {
+      "path": "09-rl-independent-code-evidence.json",
+      "sha256": "5a032396152e9b9d7966ad13b5b971206504f8193d2d34a5d318d6ddaeed56e9"
+    },
+    {
+      "path": "02-rl-proposals.json",
+      "sha256": "31c7c8aec16c7b1ab54fd0a540a2a13665cf1f08a4711ea5637762b7e9ce920f"
+    },
+    {
+      "path": "03-quant-recommendations.json",
+      "sha256": "c98fd68359ea7fc43babe005b2a519fe908da60c60cb9d1cf5531b1c8bd2acd4"
+    },
+    {
+      "path": "04-engineering-recommendations.json",
+      "sha256": "6445dd30a356c6c9768c90e19fdf807f11ed1f8dd21d31c1bcc0b55422ea7d9e"
+    },
+    {
+      "path": "05-microstructure-recommendations.json",
+      "sha256": "f88190d85a83fc3cf0b400801a2922f042e9214fad3608b339e502f7cd4093b5"
+    },
+    {
+      "path": "06-ml-recommendations.json",
+      "sha256": "399daf8e2dd05d08e8aae9208821300a3a5eaf5bee6e36e69089dfa6d9312872"
+    },
+    {
+      "path": "07-safety-recommendations.json",
+      "sha256": "25afcf620e1968522befe0c697bb63ca626659d18a7d8c02f1a09f32e64f0ecb"
+    },
+    {
+      "path": "08-strategy-recommendations.json",
+      "sha256": "210627e1a02a937d8eee78d451054d426f85ad2b28009c890c831842627c7251"
+    },
+    {
+      "path": "09-rl-independent-recommendations.json",
+      "sha256": "c1bb484bd3c529d1c5f728f6e43de18d2b6dd23a73172456c09f7e0a1f85ef76"
+    }
+  ],
+  "warnings": [],
+  "status": "Incremental index; final completion determined by package coverage index, not record count."
+}

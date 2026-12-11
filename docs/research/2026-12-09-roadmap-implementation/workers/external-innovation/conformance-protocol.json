@@ -1,0 +1,48 @@
+{
+  "schema": "external-portfolio-conformance-protocol/1",
+  "protocol_id": "W10-two-asset-conformance-2026-12-09-v1",
+  "status_at_freeze": "PREREGISTERED_BEFORE_SOLVER_RUNS",
+  "purpose": "Bounded synthetic numerical and interface conformance, not a trading efficacy or performance benchmark",
+  "packages": {"cvxpy": "1.9.4", "skfolio": "1.15.5"},
+  "installed_release_source_pins": {
+    "cvxpy": {"tag": "v1.9.4", "commit": "eb47d595ca0f5bbd4f186531aec40e0c67783d97", "tag_object": "9824b9c5c0cfdd92cf306d14c59b7789577ac3f4"},
+    "skfolio": {"tag": "v1.15.5", "commit": "82bde7effbd407c38332d23242728d1a31c9d9d5", "tag_object": "90ceb9386e7a3c0c9ed7fc7ff976e5245656be3d"}
+  },
+  "data": {
+    "synthetic": true,
+    "assets": ["AUSD", "BUSD"],
+    "unit": "linear-return-fraction-per-fixed-bar",
+    "currency": "USD",
+    "pattern": [["-0.01", "-0.02"], ["0.01", "-0.02"], ["-0.01", "0.02"], ["0.01", "0.02"]],
+    "repetitions": 9,
+    "covariance_ddof": 1,
+    "annualization": null,
+    "rights": "Internally specified synthetic numerical fixture; no market dataset used"
+  },
+  "folds": [
+    {"train": [0,20], "evaluation": [20,28]},
+    {"train": [0,28], "evaluation": [28,36]}
+  ],
+  "constraints": {"long_only": true, "minimum_weight": "0", "maximum_weight": "1", "budget": "1", "leverage": false},
+  "positive_cases": [
+    "CVXPY and skfolio minimum-variance weights match the independent analytic pair [4/5,1/5]",
+    "Native PortfolioPolicy risk parity and skfolio RiskBudgeting match analytic [2/3,1/3]",
+    "Native equal weights [1/2,1/2] are a differently specified transparent baseline, not a minimum-variance implementation",
+    "No fitting reads evaluation rows; changing evaluation rows leaves fitted weights unchanged",
+    "Finite JSON weight/config export and reload preserve the matched diagnostic results",
+    "A one-off 10 bps entry cost divided over eight evaluation bars agrees with the skfolio per-period cost convention"
+  ],
+  "negative_controls": [
+    "Full budget one with per-asset maximum 0.4 is infeasible for external full-investment optimizers; native cap policy intentionally retains 0.2 cash instead, so direct replacement is not equivalent",
+    "NaN input must not yield an accepted adapter result; record raw framework behavior without silently filling data",
+    "Zero-variance data may differ across frameworks; record native typed refusal and external behavior, with adoption blocked on unspecified parity",
+    "Passing the full one-off cost as a per-period rate produces eight times the intended arithmetic cost and must be detected",
+    "Malformed or nonfinite serialized weights are refused before a candidate can be compared"
+  ],
+  "solver": {"name": "CLARABEL", "tol_gap_abs": 1e-10, "tol_gap_rel": 1e-10, "tol_feas": 1e-10},
+  "tolerances": {"absolute_weight": 1e-5, "arithmetic_return": 1e-12, "budget": 1e-6},
+  "measurements": ["installed package versions and source-file hashes", "source protocol/input/result hashes", "weights and exact analytic references", "constraint residuals", "cost-period arithmetic", "raw negative outcomes", "single-process elapsed time and Python allocation peak where observable"],
+  "stop_rule": "Any material mismatch blocks adoption; keep failures and unchanged protocol. No post-result retuning or claim of empirical portfolio utility.",
+  "rollback": "Research-only script and results can be removed or reverted without changing canonical accounting, dependency groups, runtime allocation or authority. Keep evidence records.",
+  "limits": ["Repeated synthetic patterns and overlapping training windows are not independent samples", "No inference of predictive benefit, market fill realism, capacity or funded safety", "Timing is descriptive, not a comparative benchmark", "JSON interchange validates numbers but does not confer financial authority"]
+}

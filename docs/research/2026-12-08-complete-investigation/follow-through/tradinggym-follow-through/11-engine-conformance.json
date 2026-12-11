@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETE_NEGATIVE_ADOPTION_RESULT",
+  "owner": "/root/desk_remediation",
+  "scope": "X11/R22 one pinned NautilusTrader or LEAN component, bounded synthetic spot conformance",
+  "started_at_utc": "2026-12-08T15:51:26.683759+00:00",
+  "selected_engine_candidate": "NautilusTrader",
+  "freeze": {
+    "frozen_at_utc": "2026-12-08T15:54:34.207158+00:00",
+    "no_engine_execution_observed": true,
+    "scope": "trace, independent oracle, expected outputs, pinned source files and acceptance criteria before execution",
+    "files": {
+      "trace.json": "4527701048c30a77fceec29b7947cadfb249a21c2ea3cf52c15ac3ee19eb0b37",
+      "oracle.py": "87204b11c8904d5bf071fc6f27d2a20a9d276386b7319289bbf56b38e882ce97",
+      "expected.json": "4664aaca21f308b5b5681da974885a39f831b19e4251854ad648bfa66100c77b",
+      "source-fingerprints.json": "8cf37ebbe51f124a4a7cf975ed9038d110456f369e8405cb3040f5dfdff7398e"
+    }
+  },
+  "constraints": [
+    "No production engine/dependency changes",
+    "Independent cash/quantity oracle before outputs",
+    "Next-event timing, commission, partial fill, cancel/restart cases",
+    "Record unsupported semantics and mismatches, no forced parity",
+    "No broker/account/funded/network trading",
+    "Measured runtime/effort only, no toy speed/value extrapolation"
+  ],
+  "remaining": [
+    "No implementation adoption authorized or performed; any later adapter is a separate proposal.",
+    "Durable crash recovery, long-term maintenance/value, broader instrument/venue/strategy semantics remain unestablished."
+  ],
+  "selected_engine": "nautilus-trader==1.221.0",
+  "dependency_install": "14 isolated packages installed; audit and production environments unchanged",
+  "adoption": "DO_NOT_ADOPT_UNMODIFIED",
+  "experiment_directory": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/11-engine-conformance",
+  "verification": {
+    "authoritative_batch_processes": 24,
+    "process_exit_zero": 24,
+    "repeat_receipt_pairs": 12,
+    "repeat_receipts_identical_except_runtime": true,
+    "frozen_inputs_unchanged": true,
+    "source_reconstruction_matches_pre_execution_hash": true,
+    "initial_vs_authoritative_receipt_pairs_unchanged": 12,
+    "ruff": "passed artifact scripts"
+  },
+  "findings": [
+    "Immediate gross price/quantity/receipt timing and partial IOC residual agree in the common trace.",
+    "Spot fee asset and exact cash/base accounting differ: received asset native versus quote asset external.",
+    "Exact pinned cancellation trace fills before queued cancellation is processed; scope is this version/configuration/sparse event ordering only.",
+    "Native atomic component does not implement the tested resting cancel lifecycle.",
+    "External streaming matches uninterrupted outcome; reset restores initial balances and is not durable recovery."
+  ],
+  "source_policy": "Primary release metadata and installed pinned source; current docs used only as conceptual references.",
+  "funded_authority": false
+}

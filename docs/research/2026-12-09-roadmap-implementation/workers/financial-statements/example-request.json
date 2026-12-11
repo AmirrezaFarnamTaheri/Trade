@@ -1,0 +1,186 @@
+{
+  "profile": "XBRL_NUMERIC_SUBSET_V1",
+  "document": {
+    "uri": "urn:synthetic:financial-statements:v1",
+    "sha256": "f65e4c5d90357b42dbe630ee8f4f71bc5673473c95867fe72b9e6a7120342e40",
+    "authority": "UNKNOWN",
+    "published_at": "2026-02-01T12:00:00Z",
+    "revision": 0,
+    "supersedes_sha256": [],
+    "rights": {
+      "status": "DECLARED_ALLOWED",
+      "uses": [
+        "RESEARCH_READ",
+        "DERIVE",
+        "STORE"
+      ],
+      "basis": "Project-owned synthetic fixture",
+      "expires_at": null
+    }
+  },
+  "entity": {
+    "scheme": "urn:entity",
+    "identifier": "issuer-1"
+  },
+  "as_of": "2026-03-01T00:00:00Z",
+  "selections": [
+    {
+      "label": "assets",
+      "concept": "{http://fasb.org/us-gaap/2025}Assets",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "liabilities",
+      "concept": "{http://fasb.org/us-gaap/2025}Liabilities",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "equity",
+      "concept": "{http://fasb.org/us-gaap/2025}StockholdersEquity",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "nci",
+      "concept": "{http://fasb.org/us-gaap/2025}MinorityInterest",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "total",
+      "concept": "{http://fasb.org/us-gaap/2025}LiabilitiesAndStockholdersEquity",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "opening",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2024-12-31",
+        "end": "2024-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "closing",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "unit": "USD",
+      "context": {
+        "basis": "INSTANT",
+        "start": "2025-12-31",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "change",
+      "concept": "{http://fasb.org/us-gaap/2025}CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "unit": "USD",
+      "context": {
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "earnings",
+      "concept": "{http://fasb.org/us-gaap/2025}NetIncomeLoss",
+      "unit": "USD",
+      "context": {
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    },
+    {
+      "label": "sbc",
+      "concept": "{http://fasb.org/us-gaap/2025}ShareBasedCompensation",
+      "unit": "USD",
+      "context": {
+        "basis": "DURATION",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "dimensions": {}
+      }
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "adjust-sbc",
+      "event_id": "event-sbc",
+      "selection": "earnings",
+      "delta": "3",
+      "unit": "USD",
+      "category": "EARNINGS_NORMALIZATION",
+      "reason": "Declared noncash addback scenario; not holder cash flow",
+      "proposer": "analyst-a",
+      "reviewer": "reviewer-b",
+      "decision": "DISPUTED",
+      "decision_reason": "Synthetic scenario decision; no accounting approval",
+      "evidence_fact_ids": [
+        "sbc"
+      ]
+    }
+  ],
+  "evidence_export": null,
+  "checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      }
+    },
+    {
+      "id": "equity",
+      "kind": "EQUITY_BRIDGE",
+      "bindings": {
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "noncontrolling_interest": "nci"
+      }
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      }
+    }
+  ]
+}

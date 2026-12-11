@@ -1,0 +1,15 @@
+{
+  "frozen_at_utc": "2026-12-08T17:20:57.010651+00:00",
+  "files": {
+    "experiment.py": "08cdaf51b3a0dacdc8e928f5a2fd3769296029ce77b276eedcdea1528cbe8b92",
+    "experiment-config.json": "d61fef3730e80492583cacffc1b2a139acbe96a264c44b8a973fad4f34f6e6e2",
+    "experiment-protocol.md": "fc551bf2d766468d7f0f98521d4e194297961d1dc1cb60125b78c2fdb8e7e082"
+  },
+  "final_data_not_generated": true,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "original_q_fits": 15,
+  "final_policy_realizations_per_case": 35,
+  "statement": "Protocol and full code frozen before training/validation/final results."
+}

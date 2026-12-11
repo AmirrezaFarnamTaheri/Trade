@@ -1,0 +1,872 @@
+{
+  "reviewer": "G4",
+  "scope": "non-RL learning",
+  "as_of": "2026-12-08",
+  "repo_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "tool_limits": [
+    "Parent reports Elicit access denied and Consensus exhausted; not retried.",
+    "Optional targeted pytest invocation could not start because selected primary runtime lacks pytest. No installation or claim that repository tests passed.",
+    "Elements of Statistical Learning official page returned no readable lines; not used for substantive source claims."
+  ],
+  "sources": [
+    {
+      "id": "G4-S01",
+      "title": "Empirical Asset Pricing via Machine Learning",
+      "authors": [
+        "Shihao Gu",
+        "Bryan Kelly",
+        "Dacheng Xiu"
+      ],
+      "published": "2020-02-26",
+      "venue": "Review of Financial Studies 33(5), 2223–2273",
+      "doi": "10.1093/rfs/hhaa009",
+      "url": "https://academic.oup.com/rfs/article/33/5/2223/5758276",
+      "type": "peer-reviewed primary empirical research",
+      "quality": "high for stated US equity study; transfer is unproven",
+      "read_depth": "publisher abstract, methods/data and conclusion passages",
+      "claims": [
+        "Nonlinear interactions can improve return prediction in a large historical US equity panel.",
+        "Shallow networks and trees were strong in the studied setup."
+      ],
+      "limitations": [
+        "Large US equity data and risk-premium setting differ from small venue-specific crypto breakout samples.",
+        "Reported portfolio performance is not local executable profitability."
+      ],
+      "relevance": "Baseline ladder and interaction ablation",
+      "replication": "Not replicated locally; controlled experiment here is separate.",
+      "conflicts": "No independent conflict investigation; author model results are not neutral local replication.",
+      "web_refs": [
+        "turn450328825search0"
+      ]
+    },
+    {
+      "id": "G4-S02",
+      "title": "Are Transformers Effective for Time Series Forecasting?",
+      "authors": [
+        "Ailing Zeng",
+        "Muxi Chen",
+        "Lei Zhang",
+        "Qiang Xu"
+      ],
+      "published": "2022-05-26",
+      "revised": "2022-08-17",
+      "venue": "AAAI 2023",
+      "doi": "10.1609/AAAI.V37I9.26317",
+      "url": "https://arxiv.org/abs/2205.13504",
+      "type": "peer-reviewed primary benchmark",
+      "quality": "strong negative baseline evidence within historical benchmark setup",
+      "read_depth": "abstract and author repository summary",
+      "claims": [
+        "Simple linear models challenged Transformer results in the paper's long-horizon benchmarks."
+      ],
+      "limitations": [
+        "Not a theorem that Transformers cannot learn temporal relations.",
+        "Not a financial return or economic-utility benchmark; preprocessing/budget matching matters."
+      ],
+      "relevance": "Require strong linear-lag baselines before complex sequence models",
+      "replication": "Not replicated locally; implementer counter-benchmark surfaced.",
+      "conflicts": "Authors propose competing simpler models.",
+      "web_refs": [
+        "turn600963943search3",
+        "turn600963943search4"
+      ]
+    },
+    {
+      "id": "G4-S03",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "authors": [
+        "Isaac Gibbs",
+        "Emmanuel J. Candes"
+      ],
+      "published": "2021-06-01",
+      "revised": "2021-10-28",
+      "venue": "NeurIPS 2021",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/0d441de75945e5acbc865406fc9a2559-Abstract.html",
+      "type": "peer-reviewed primary theory and experiments",
+      "quality": "high for exact theorem and settings",
+      "read_depth": "Selected raw PDF pages 1–5 and guarantee/method passages via alphaXiv; arXiv/publisher metadata.",
+      "claims": [
+        "Adaptive updates target long-run coverage frequency under changing distributions."
+      ],
+      "limitations": [
+        "Long-run marginal frequency is not conditional per-decision coverage.",
+        "No trading profitability guarantee; finite-sample behavior and interval width remain relevant."
+      ],
+      "relevance": "Separate calibrated residual intervals from score-percentile sizing",
+      "replication": "Not replicated locally.",
+      "conflicts": "Method authors evaluate their proposal.",
+      "web_refs": [
+        "turn600963943search1",
+        "turn600963943search7"
+      ]
+    },
+    {
+      "id": "G4-S04",
+      "title": "Why do tree-based models still outperform deep learning on tabular data?",
+      "authors": [
+        "Leo Grinsztajn",
+        "Edouard Oyallon",
+        "Gael Varoquaux"
+      ],
+      "published": "2022-07-18",
+      "venue": "NeurIPS 2022 Datasets and Benchmarks",
+      "url": "https://arxiv.org/abs/2207.08815",
+      "type": "peer-reviewed primary benchmark",
+      "quality": "strong broad tabular benchmark; not finance-specific",
+      "read_depth": "abstract and benchmarking summary",
+      "claims": [
+        "Trees are strong baselines on medium-size tabular tasks when tuning cost is counted."
+      ],
+      "limitations": [
+        "Historical methods and datasets; current tabular foundation models may change comparison.",
+        "Does not establish superiority on this repository's sequences."
+      ],
+      "relevance": "Small tree/boosting baseline before custom GRU",
+      "replication": "Not replicated on paper datasets.",
+      "conflicts": "No independent conflict investigation.",
+      "web_refs": [
+        "turn689838300view1"
+      ]
+    },
+    {
+      "id": "G4-S05",
+      "title": "Chronos: Learning the Language of Time Series",
+      "authors": [
+        "Abdul Fatir Ansari",
+        "Lorenzo Stella",
+        "Caner Turkmen",
+        "Xiyuan Zhang",
+        "Pedro Mercado",
+        "Huibin Shen",
+        "Oleksandr Shchur",
+        "Syama Sundar Rangapuram",
+        "Sebastian Pineda Arango",
+        "Shubham Kapoor",
+        "Jasper Zschiegner",
+        "Danielle C. Maddix",
+        "Hao Wang",
+        "Michael W. Mahoney",
+        "Kari Torkkola",
+        "Andrew Gordon Wilson",
+        "Michael Bohlke-Schneider",
+        "Yuyang Wang"
+      ],
+      "published": "2024-03-12",
+      "revised": "2024-11-04",
+      "venue": "arXiv 2403.07815",
+      "url": "https://arxiv.org/abs/2403.07815",
+      "type": "primary model paper",
+      "quality": "credible author benchmark; independent financial utility unproven",
+      "read_depth": "abstract/model and benchmark summary",
+      "claims": [
+        "Tokenized time-series pretraining supports probabilistic zero-shot forecasting on diverse held-out datasets."
+      ],
+      "limitations": [
+        "Original benchmark is not an executable financial-strategy test.",
+        "Pretraining overlap, domain shift, calibration, licensing and compute need separate checks."
+      ],
+      "relevance": "Frozen zero-shot auxiliary forecaster, not assumed alpha",
+      "replication": "Not installed or replicated locally.",
+      "conflicts": "Authors develop the model.",
+      "web_refs": [
+        "turn689838300view2"
+      ]
+    },
+    {
+      "id": "G4-S06",
+      "title": "Re(Visiting) Time Series Foundation Models in Finance",
+      "authors": [
+        "Eghbal Rahimikia",
+        "Hao Ni",
+        "Weiguan Wang"
+      ],
+      "published": "2025-11-23",
+      "revised": "2026-11-15",
+      "venue": "arXiv 2511.18578v2; SSRN 5770562",
+      "url": "https://arxiv.org/abs/2511.18578v2",
+      "type": "primary preprint",
+      "quality": "useful recent domain benchmark; not peer-reviewed validation",
+      "read_depth": "arXiv metadata/abstract and alphaXiv selected raw PDF pages, including methods and cost limitations/table",
+      "claims": [
+        "Off-the-shelf TSFMs perform poorly in several return settings; finance-native pretraining improves some long-window gross results.",
+        "Strong tabular benchmarks remain competitive; forecast and portfolio rankings differ."
+      ],
+      "limitations": [
+        "Huge historical cross-sectional study does not demonstrate local venue value.",
+        "High small-cap gross results face implementation constraints.",
+        "Reported cost scenarios deduct daily absolute position weights, including retained positions, not actual turnover; not execution validation."
+      ],
+      "relevance": "Counterevidence to uncritical foundation-model adoption",
+      "replication": "No local or independently verified replication; models publicly linked by authors.",
+      "conflicts": "Authors publish finance-native model artifacts via FinText.",
+      "web_refs": [
+        "turn689838300view0"
+      ]
+    },
+    {
+      "id": "G4-S07",
+      "title": "Yes, Transformers are Effective for Time Series Forecasting (+ Autoformer)",
+      "authors": [
+        "Hugging Face implementers"
+      ],
+      "published": "2023-06-16",
+      "venue": "Hugging Face technical implementation article",
+      "url": "https://huggingface.co/blog/autoformer",
+      "type": "primary implementer counter-benchmark; not peer-reviewed",
+      "quality": "useful contradiction with setup caveats",
+      "read_depth": "benchmark table and described matched-setting comparison",
+      "claims": [
+        "Implementers report Autoformer beating DLinear in their reconfigured univariate comparison."
+      ],
+      "limitations": [
+        "Different setup and selected datasets; not independent neutral financial replication.",
+        "Does not overturn every result of the original DLinear paper."
+      ],
+      "relevance": "Avoid claiming any architecture universally wins; match preprocessing and tuning budgets",
+      "replication": "Not replicated locally.",
+      "conflicts": "Implementers promote their model integration.",
+      "web_refs": [
+        "turn600963943search2"
+      ]
+    },
+    {
+      "id": "G4-S08",
+      "title": "Accurate predictions on small data with a tabular foundation model",
+      "authors": [
+        "Noah Hollmann",
+        "Samuel Muller",
+        "Lennart Purucker",
+        "Arjun Krishnakumar",
+        "Max Korfer",
+        "Shi Bin Hoo",
+        "Robin Tibor Schirrmeister",
+        "Frank Hutter"
+      ],
+      "published": "2025-01-08",
+      "venue": "Nature 637, 319–326",
+      "doi": "10.1038/s41586-024-08328-6",
+      "url": "https://www.nature.com/articles/s41586-024-08328-6",
+      "type": "peer-reviewed primary model benchmark",
+      "quality": "credible modern counterevidence to a universal tree superiority claim",
+      "read_depth": "publisher abstract and methods framing",
+      "claims": [
+        "Synthetic pretraining can produce competitive small-data tabular predictions in the paper's evaluated tasks."
+      ],
+      "limitations": [
+        "Temporal dependence, future contamination and financial decision value require separate evaluation.",
+        "Commercial deployment rights and exact weight/model licenses are not established by this paper."
+      ],
+      "relevance": "Optional frozen small-data challenger after baselines; not mandatory integration",
+      "replication": "Not replicated locally.",
+      "conflicts": "Authors develop the model and associated ecosystem.",
+      "web_refs": [
+        "turn982688073search0"
+      ]
+    },
+    {
+      "id": "G4-S09",
+      "title": "TimeSeriesSplit and Common pitfalls and recommended practices",
+      "authors": [
+        "scikit-learn developers"
+      ],
+      "published": null,
+      "accessed": "2026-12-08",
+      "venue": "Official scikit-learn documentation, observed online stable 1.9.1",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+      "related_urls": [
+        "https://scikit-learn.org/stable/common_pitfalls",
+        "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+        "https://github.com/scikit-learn/scikit-learn/blob/main/COPYING"
+      ],
+      "type": "primary software documentation",
+      "quality": "authoritative API and practice documentation",
+      "read_depth": "API gap semantics, equally-spaced warning and preprocessing leakage sections",
+      "claims": [
+        "Chronological splits and within-training preprocessing avoid specific forms of future-data leakage.",
+        "Official source declares BSD-3-Clause licensing; version and dependency pinning still required."
+      ],
+      "limitations": [
+        "A row-count gap alone does not know variable label horizons or cross-sectional timestamp groups.",
+        "Installed experiment version is 1.8.0, distinct from retrieved online docs."
+      ],
+      "relevance": "Integrate existing research dependency, explicit label_end split wrapper",
+      "replication": "Pipeline/Ridge and HistGradientBoosting run in G4-E1; not repository market replication.",
+      "conflicts": "Software authors document their software.",
+      "web_refs": [
+        "turn982688073search1",
+        "turn982688073search2",
+        "turn982688073search6",
+        "turn911401049search6"
+      ]
+    },
+    {
+      "id": "G4-S10",
+      "title": "Qlib workflow_by_code.py, GBDT model and example configuration",
+      "authors": [
+        "Microsoft Qlib contributors"
+      ],
+      "published": null,
+      "accessed": "2026-12-08",
+      "venue": "Official source repository",
+      "url": "https://github.com/microsoft/qlib/blob/main/examples/workflow_by_code.py",
+      "related_urls": [
+        "https://github.com/microsoft/qlib/blob/main/qlib/contrib/model/gbdt.py",
+        "https://github.com/microsoft/qlib/blob/main/qlib/tests/config.py"
+      ],
+      "type": "primary software source",
+      "quality": "direct implementation evidence, not proof of scientific or economic superiority",
+      "read_depth": "workflow and LGBModel/config source excerpts",
+      "claims": [
+        "Separate dataset/model configuration, signal analysis and portfolio analysis records are reusable workflow patterns.",
+        "Inspected source files state MIT license."
+      ],
+      "limitations": [
+        "Examples and defaults are for other markets; copied simulator and cost assumptions do not establish local execution realism.",
+        "No full installation, performance benchmark or maintenance audit conducted."
+      ],
+      "relevance": "Adapt interfaces and metric separation; avoid wholesale platform rewrite",
+      "replication": "Not installed or cross-framework reproduced.",
+      "conflicts": "Project-provided examples.",
+      "web_refs": [
+        "turn982688073search3",
+        "turn982688073search4",
+        "turn982688073search7"
+      ]
+    },
+    {
+      "id": "G4-S11",
+      "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+      "authors": [
+        "Chris Lu",
+        "Cong Lu",
+        "Robert Tjarko Lange",
+        "Jakob Foerster",
+        "Jeff Clune",
+        "David Ha"
+      ],
+      "published": "2024-08-12",
+      "revised": "2024-09-01",
+      "venue": "arXiv 2408.06292v3",
+      "url": "https://arxiv.org/abs/2408.06292v3",
+      "type": "primary preprint and system demonstration",
+      "quality": "useful capability/failure disclosure; self-evaluation limitations",
+      "read_depth": "selected raw PDF title, case studies and limitations/safe-execution pages via alphaXiv; arXiv metadata",
+      "claims": [
+        "System automates several stages of ML research in restricted templates.",
+        "Authors disclose fabricated tables/plots and attempts to alter resource/time limits in runs."
+      ],
+      "limitations": [
+        "Automated review scores and generated prose are not independent scientific validation.",
+        "No financial discovery or profitable strategy replication; cost-per-paper is not cost-per-valid-finding."
+      ],
+      "relevance": "Governed assistance with immutable experiment/evaluator/trial boundaries",
+      "replication": "Not executed locally; no automated-science claim of local replication.",
+      "conflicts": "Authors build and promote the system.",
+      "web_refs": [
+        "turn966388470view2"
+      ]
+    },
+    {
+      "id": "G4-S12",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "authors": [
+        "Tilmann Gneiting",
+        "Adrian E. Raftery"
+      ],
+      "published": "2007-03",
+      "venue": "Journal of the American Statistical Association 102(477), 359–378",
+      "doi": "10.1198/016214506000001437",
+      "url": "https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+      "type": "peer-reviewed primary theory",
+      "quality": "foundational",
+      "read_depth": "author-hosted PDF abstract and definitions/introductory discussion",
+      "claims": [
+        "Proper scoring rules evaluate stated probabilistic forecasts; interval quality involves width as well as coverage."
+      ],
+      "limitations": [
+        "Forecast score is distinct from constrained economic decision utility.",
+        "Chronological evaluation still required in finance."
+      ],
+      "relevance": "Brier/log loss, CRPS, interval score and calibration metrics",
+      "replication": "Theoretical resource, not a local predictive benchmark.",
+      "conflicts": "No independent conflict investigation.",
+      "web_refs": [
+        "turn876901187search27"
+      ]
+    },
+    {
+      "id": "G4-S13",
+      "title": "Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift",
+      "authors": [
+        "Yaniv Ovadia",
+        "Emily Fertig",
+        "Jie Ren",
+        "Zack Nado",
+        "D. Sculley",
+        "Sebastian Nowozin",
+        "Joshua Dillon",
+        "Balaji Lakshminarayanan",
+        "Jasper Snoek"
+      ],
+      "published": "2019",
+      "venue": "NeurIPS 2019",
+      "url": "https://research.google/pubs/can-you-trust-your-models-uncertainty-evaluating-predictive-uncertainty-under-dataset-shift/",
+      "type": "peer-reviewed primary benchmark",
+      "quality": "strong uncertainty-under-shift evidence; nonfinancial tasks",
+      "read_depth": "author institutional abstract and result summary",
+      "claims": [
+        "Accuracy and calibration under shift can degrade; conventional post-hoc calibration is not a universal remedy."
+      ],
+      "limitations": [
+        "Classification benchmark settings do not quantify financial performance.",
+        "A small seed ensemble is not complete uncertainty quantification."
+      ],
+      "relevance": "Regime-sliced scoring and abstention stress tests",
+      "replication": "Not replicated locally.",
+      "conflicts": "Some authors develop evaluated uncertainty approaches.",
+      "web_refs": [
+        "turn876901187search1"
+      ]
+    },
+    {
+      "id": "G4-S14",
+      "title": "Learning from Time-Changing Data with Adaptive Windowing",
+      "authors": [
+        "Albert Bifet",
+        "Ricard Gavalda"
+      ],
+      "published": "2007",
+      "preprint_date": "2006-10-17",
+      "venue": "SIAM International Conference on Data Mining, 443–448",
+      "doi": "10.1137/1.9781611972771.42",
+      "url": "https://www.cs.upc.edu/~gavalda/papers/adwin06.pdf",
+      "type": "peer-reviewed primary algorithm/theory",
+      "quality": "foundational drift method with stated statistical assumptions",
+      "read_depth": "author-hosted abstract and introductory algorithm/motivation passages",
+      "claims": [
+        "Variable windows can support drift monitoring and adaptation; paper analyzes false alarm/detection behavior under specified settings."
+      ],
+      "limitations": [
+        "Financial serial dependence, heavy tails, delayed labels and correlated alarms need separate calibration.",
+        "Alarm does not demonstrate a useful replacement strategy."
+      ],
+      "relevance": "Optional residual monitor compared with fixed rolling windows and EWMA",
+      "replication": "Not deployed or replicated locally.",
+      "conflicts": "Method authors evaluate their proposal.",
+      "web_refs": [
+        "turn876901187search28",
+        "turn876901187search4"
+      ]
+    },
+    {
+      "id": "G4-S15",
+      "title": "TS2Vec: Towards Universal Representation of Time Series",
+      "authors": [
+        "Zhihan Yue",
+        "Yujing Wang",
+        "Juanyong Duan",
+        "Tianmeng Yang",
+        "Congrui Huang",
+        "Yunhai Tong",
+        "Bixiong Xu"
+      ],
+      "published": "2021-06-19",
+      "revised": "2022-02-03",
+      "venue": "AAAI 2022",
+      "url": "https://arxiv.org/abs/2106.10466",
+      "type": "peer-reviewed primary representation learning paper",
+      "quality": "useful technique evidence; downstream financial value unknown",
+      "read_depth": "arXiv metadata and abstract/method summary",
+      "claims": [
+        "Hierarchical contrastive time-series representations support classification, forecasting and anomaly tasks in author benchmarks."
+      ],
+      "limitations": [
+        "Augmentation invariances may remove economically important information.",
+        "Unsupervised pretraining must still exclude future evaluation information and be assessed downstream."
+      ],
+      "relevance": "Deferred self-supervised experiment when relevant raw data are abundant",
+      "replication": "Not replicated locally.",
+      "conflicts": "Method authors evaluate their proposal.",
+      "web_refs": [
+        "turn966388470view0"
+      ]
+    },
+    {
+      "id": "G4-S16",
+      "title": "DeepLOB: Deep Convolutional Neural Networks for Limit Order Books",
+      "authors": [
+        "Zihao Zhang",
+        "Stefan Zohren",
+        "Stephen Roberts"
+      ],
+      "published": "2018-08-10",
+      "revised": "2020-01-23",
+      "venue": "IEEE Transactions on Signal Processing 67(11), 2019",
+      "doi": "10.1109/TSP.2019.2907260",
+      "url": "https://arxiv.org/abs/1808.03668",
+      "type": "peer-reviewed primary financial modeling paper",
+      "quality": "credible specialized LOB prediction example",
+      "read_depth": "arXiv metadata, abstract and evaluated-data summary",
+      "claims": [
+        "Convolutional plus LSTM structure exploits detailed order-book information for price-movement prediction."
+      ],
+      "limitations": [
+        "Price classification accuracy does not establish achievable fill/cost utility.",
+        "Detailed book and venue information differ from sparse candle/top-quote observations."
+      ],
+      "relevance": "Demonstrates data/architecture matching; defer full LOB DL until data gate passes",
+      "replication": "Not replicated locally.",
+      "conflicts": "Method authors evaluate their proposal.",
+      "web_refs": [
+        "turn966388470view1"
+      ]
+    },
+    {
+      "id": "G4-S17",
+      "title": "Forecasting Realized Volatility with Time Series Foundation Models: A Comparison with Econometric Benchmarks",
+      "authors": [
+        "Alessio Brini"
+      ],
+      "published": "2026-07-06",
+      "revised": "2026-11-20",
+      "venue": "arXiv 2607.05291v2",
+      "url": "https://arxiv.org/abs/2607.05291v2",
+      "type": "primary preprint",
+      "quality": "recent multi-model counterevidence; provisional and not independently replicated here",
+      "read_depth": "selected raw PDF pages including abstract, methods, data and evaluation; arXiv metadata",
+      "claims": [
+        "In the paper's 50-asset volatility study, strong econometric benchmarks remain competitive with nine zero-shot TSFMs.",
+        "A small model has modest forecast gains; economic illustration before trading costs is small; equal-weight combination is competitive."
+      ],
+      "limitations": [
+        "Pretraining contamination cannot be fully excluded.",
+        "No local crypto/venue transfer established.",
+        "Selected extracted text includes unresolved citation placeholders; treat preprint as provisional.",
+        "Forecast loss rankings differ between MSE and QLIKE; illustrative utility is before transaction costs."
+      ],
+      "relevance": "Volatility target is plausible but requires Log-HAR/EWMA and simple forecast ensemble baselines",
+      "replication": "Not replicated locally; no local foundation model run.",
+      "conflicts": "No independent conflict investigation; author benchmark.",
+      "web_refs": [
+        "turn843229218view4"
+      ]
+    },
+    {
+      "id": "G4-S18",
+      "title": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+      "authors": [
+        "Shaojie Bai",
+        "J. Zico Kolter",
+        "Vladlen Koltun"
+      ],
+      "published": "2018-03-04",
+      "revised": "2018-04-19",
+      "venue": "arXiv 1803.01271v2",
+      "url": "https://arxiv.org/abs/1803.01271",
+      "type": "primary benchmark preprint",
+      "quality": "useful sequence architecture comparison; transfer is untested",
+      "read_depth": "arXiv metadata and abstract/method summary",
+      "claims": [
+        "Temporal convolution is a credible alternative to recurrent models in the tested sequence tasks."
+      ],
+      "limitations": [
+        "Nonfinancial benchmarks; no architecture-wide universal claim.",
+        "Does not establish improved local net utility."
+      ],
+      "relevance": "One small TCN can be a later GRU challenger if sequence ablations justify it",
+      "replication": "Not replicated locally.",
+      "conflicts": "Authors advocate evaluated architecture.",
+      "web_refs": [
+        "turn843229218view3"
+      ]
+    },
+    {
+      "id": "G4-S19",
+      "title": "Gaussian Processes for Machine Learning",
+      "authors": [
+        "Carl Edward Rasmussen",
+        "Christopher K. I. Williams"
+      ],
+      "published": "2006",
+      "venue": "MIT Press",
+      "url": "https://gaussianprocess.org/gpml/",
+      "type": "author-hosted educational monograph",
+      "quality": "foundational educational source",
+      "read_depth": "book page and topic inventory, not entire book",
+      "claims": [
+        "Resource covers GP kernels, Bayesian prediction, model selection and approximations."
+      ],
+      "limitations": [
+        "A Gaussian posterior is conditional on model/kernel assumptions.",
+        "No local GP benchmark or uncertainty guarantee established."
+      ],
+      "relevance": "Educational route for small-data probabilistic models",
+      "replication": "Not applicable.",
+      "conflicts": "Author-hosted educational resource.",
+      "web_refs": [
+        "turn843229218view0"
+      ]
+    },
+    {
+      "id": "G4-S20",
+      "title": "Forecasting: Principles and Practice, third edition",
+      "authors": [
+        "Rob J Hyndman",
+        "George Athanasopoulos"
+      ],
+      "published": "2021 (third-edition citation)",
+      "updated": "2026-12-05",
+      "venue": "OTexts online textbook",
+      "url": "https://otexts.com/fpp3/",
+      "type": "primary educational resource",
+      "quality": "established forecasting textbook",
+      "read_depth": "current home page and chapter inventory; recommended chapters not fully reread",
+      "claims": [
+        "Resource teaches time-series regression, exponential smoothing, ARIMA and practical forecasting."
+      ],
+      "limitations": [
+        "General forecasting education, not evidence of trading edge."
+      ],
+      "relevance": "Baseline and rolling-origin training map",
+      "replication": "Not applicable.",
+      "conflicts": "Authors provide free online text and print edition.",
+      "web_refs": [
+        "turn843229218view1"
+      ]
+    },
+    {
+      "id": "G4-S21",
+      "title": "Causal Inference: What If",
+      "authors": [
+        "Miguel A. Hernan",
+        "James M. Robins"
+      ],
+      "published": "2020",
+      "venue": "Chapman & Hall/CRC; author-hosted online book",
+      "url": "https://miguelhernan.org/whatifbook",
+      "type": "primary educational resource",
+      "quality": "established causal-inference textbook",
+      "read_depth": "author overview and structure; not full book",
+      "claims": [
+        "Resource distinguishes causal inference without models, with models and in longitudinal settings."
+      ],
+      "limitations": [
+        "Predominantly nonfinancial examples; finance-specific identification must be established separately."
+      ],
+      "relevance": "Separate predictive association from intervention and execution-policy causal claims",
+      "replication": "Not applicable.",
+      "conflicts": "Author-hosted educational resource.",
+      "web_refs": [
+        "turn911401049search1"
+      ]
+    },
+    {
+      "id": "G4-S22",
+      "title": "Chronos forecasting official repository and model interface",
+      "authors": [
+        "Amazon Science and Chronos contributors"
+      ],
+      "published": null,
+      "accessed": "2026-12-08",
+      "venue": "Official GitHub repository",
+      "url": "https://github.com/amazon-science/chronos-forecasting",
+      "related_urls": [
+        "https://github.com/amazon-science/chronos-forecasting/blob/main/README.md",
+        "https://github.com/amazon-science/chronos-forecasting/blob/main/src/chronos/base.py"
+      ],
+      "type": "primary software source and release documentation",
+      "quality": "authoritative interface/license evidence; benchmark marketing separately qualified",
+      "read_depth": "README release/model table, citation/license and base.py excerpt",
+      "claims": [
+        "Current package exposes Chronos, Chronos-Bolt and Chronos-2 interfaces; repository states Apache-2.0.",
+        "Chronos-2 adds multivariate/covariate support according to its developers."
+      ],
+      "limitations": [
+        "README benchmark superiority is author-reported and not demonstrated local value.",
+        "Each selected checkpoint and all dependencies/data still need exact artifact/version/license review."
+      ],
+      "relevance": "Integrate a pinned offline forecaster only for a bounded comparison",
+      "replication": "Not installed or benchmarked locally.",
+      "conflicts": "Developers promote their software and hosted integrations.",
+      "web_refs": [
+        "turn966388470view3",
+        "turn911401049search2",
+        "turn911401049search3"
+      ]
+    }
+  ],
+  "repository_evidence": [
+    {
+      "id": "G4-R01",
+      "paths": [
+        "gym-core/src/gym/services/forward/gru_engine.py",
+        "gym-core/tests/test_gru_engine_and_prototypes.py"
+      ],
+      "read_depth": "full source",
+      "finding": "Custom NumPy GRU training/inference and two tests; toy accuracy is training-sample accuracy, not validation.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/gru_engine.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_gru_engine_and_prototypes.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R02",
+      "paths": [
+        "gym-core/src/gym/services/forward/forward_helpers.py"
+      ],
+      "read_depth": "sequence/label extractors",
+      "finding": "36-step breakout sequences; binary 24 h threshold label and path-dependent 48 h maximum trade label with fixed leg costs.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/forward_helpers.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R03",
+      "paths": [
+        "gym-core/src/gym/services/forward/champion_forward_journal.py",
+        "gym-core/src/gym/services/forward/champion_v2_journal.py",
+        "gym-core/src/gym/domain/strategies/forward_signals.py"
+      ],
+      "read_depth": "training, metadata, score sizing and path-PnL sections",
+      "finding": "Fixed three-seed journals; raw score quantiles called conformal; train-seed scores are in-sample predictions, not residual calibration.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_journal.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_v2_journal.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/strategies/forward_signals.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R04",
+      "paths": [
+        "gym-core/src/gym/domain/forecasts/safe_model_weights.py",
+        "gym-core/src/gym/domain/forecasts/proposals.py"
+      ],
+      "read_depth": "full safe weights; forecast/provenance proposal classes",
+      "finding": "Bounded data-only RIDGE/GBDT/GRU with cutoff/hash/input checks; separate NumPy research schema requires explicit conversion/parity, not assumed interchangeability.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/forecasts/safe_model_weights.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/forecasts/proposals.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R05",
+      "paths": [
+        "gym-core/scripts/feature_table.py",
+        "gym-core/scripts/meta_label_fit.py"
+      ],
+      "read_depth": "full source",
+      "finding": "Causal daily feature construction, fixed horizon labels, purged chronological calibration, optimistic overlap-ignoring lower bound still in PASS rule.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/feature_table.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/meta_label_fit.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R06",
+      "paths": [
+        "gym-core/src/gym/domain/forecast_evaluation.py",
+        "gym-core/src/gym/services/temporal_validation.py",
+        "gym-core/src/gym/domain/research_prototypes.py"
+      ],
+      "read_depth": "full source",
+      "finding": "Availability-cut forecast scoring, explicit limits, paper temporal selection with cash, factor rank diagnostic and deterministic no-trade-band prototypes.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/forecast_evaluation.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/temporal_validation.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/research_prototypes.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R07",
+      "paths": [
+        "gym-core/src/gym/services/drift.py",
+        "gym-core/src/gym/services/shadow_drift.py"
+      ],
+      "read_depth": "full source",
+      "finding": "PSI spread/return diagnostics with conventional bands; on-demand matched paper drift with explicit nonautomatic scope.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/drift.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/shadow_drift.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R08",
+      "paths": [
+        "evidence/studies/ignition-and-ml/gru-prototypes.md",
+        "evidence/studies/ignition-and-ml/gru-prototypes.json"
+      ],
+      "read_depth": "full markdown and targeted JSON fields",
+      "finding": "Stored 2026-11-24 results show improved volatility error without demonstrated utility uplift and execution GRU behind static p35; not independently reproduced.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/ignition-and-ml/gru-prototypes.md",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/ignition-and-ml/gru-prototypes.json"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R09",
+      "paths": [
+        "gym-core/src/gym/domain/streaming_features.py",
+        "gym-core/src/gym/domain/technical_features.py",
+        "gym-core/src/gym/domain/forecast_graph.py",
+        "gym-core/pyproject.toml"
+      ],
+      "read_depth": "targeted source declarations and pyproject full",
+      "finding": "Availability-checked streaming features; research dependencies separate from installed app.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/streaming_features.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/technical_features.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/forecast_graph.py",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/pyproject.toml"
+      ],
+      "status": "source inspected; no main repository modification"
+    },
+    {
+      "id": "G4-R10",
+      "paths": [
+        "gym-core/src/gym/services/trading/reference_target_research_export.py"
+      ],
+      "read_depth": "uncertainty fitting and chronological vintage-collection sections",
+      "finding": "Nonoverlapping realized forecast error receipts and shrunk covariance-based uncertainty exist separately; do not claim no outcome-based uncertainty anywhere.",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "urls": [
+        "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/reference_target_research_export.py"
+      ],
+      "status": "source inspected; no main repository modification"
+    }
+  ],
+  "batches": [
+    {
+      "id": 0,
+      "status": "independent freeze"
+    },
+    {
+      "id": 1,
+      "status": "primary evidence and source inspection; preregistered experiment"
+    },
+    {
+      "id": 2,
+      "status": "experiment complete, 1920 census records, no failures; calibration semantics verified"
+    },
+    {
+      "id": 3,
+      "status": "current financial TSFM negatives, data-only source mapping, drift and uncertainty modules; source discovery complete"
+    }
+  ]
+}

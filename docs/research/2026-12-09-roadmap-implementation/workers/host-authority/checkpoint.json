@@ -1,0 +1,35 @@
+{
+  "schema": "tradinggym-worker-checkpoint/1",
+  "worker": "host-authority",
+  "workstreams": [
+    "W11",
+    "W12"
+  ],
+  "as_of_user_date": "2026-12-09",
+  "status": "DOCUMENTATION_COMPLETE_EXTERNAL_GATES_BLOCKED",
+  "implementation_head": "1217b03a1b099580228b3b6cde5f77d4ab7d8b84",
+  "integration_source_head": "9b7eea4e441a506a17bad0988734003812cc792b",
+  "scope": "Documentation and recoverable evidence template over existing scripts and runtime gates only",
+  "completed": [
+    "Verified exact parameters and side effects of eight Windows installation/probe/drill/recovery scripts",
+    "Mapped native policy, runtime evidence, hash-bound owner review and future prospective gate separately from workspace diagnostics",
+    "Created deliberately UNOBSERVED evidence template and fifteen-file source hash inventory"
+  ],
+  "next_step": "Coordinator checks path/hash/template validation and integrates the documentation; actual host and authority qualification requires authorized external evidence",
+  "pending": [
+    "Actual installed-host and native custody/runtime qualification",
+    "Actual account/product/data rights, economics, operator continuity and independent authorized prospective decision"
+  ],
+  "host_evidence": null,
+  "owner_evidence": null,
+  "account_rights_evidence": null,
+  "operator_evidence": null,
+  "independent_authorized_approval": null,
+  "funded_authority": false,
+  "limitations": [
+    "Source inspection is not installed-host qualification",
+    "No Windows, credential, service, binding, arming or account operation executed",
+    "Templates cannot authorize trading or close external qualification gates"
+  ],
+  "resume": "Read this checkpoint, then dossier and source-inventory if present. Verify source hashes against the intended integration commit. Preserve all prior evidence and append a new dated receipt; leave every unsupported host or authority field UNOBSERVED."
+}

@@ -1,11 +1,17 @@
-"""Preview-reconciled TMN-borrow carry simulator vs 1x unlevered spot (spec §4.6)."""
+"""Offline TMN carry scenarios with bounded exits and explicit residual obligations.
+
+Initial acquisition at the first ask and debt renewal remain supplied modeling
+assumptions, not qualified venue execution. Both alternatives are evaluated at
+the same stopping time. Displayed exit volume is never extrapolated.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from .model import BookTop
+from .execution_qualification import depth_walk_liquidation
+from .model import BookTop, dec
 
 DEFAULT_EXTEND_FEE_RATE = Decimal("0.00015")  # 0.015% every 4 hours
 DEFAULT_EXTEND_SECONDS = 4 * 3600
@@ -27,44 +33,93 @@ class TmnBorrowTerms:
     allow_renewal_at_expiry: bool = True
 
     def __post_init__(self) -> None:
+        values = (self.collateral_tmn, self.leverage, self.open_fee_rate, self.close_fee_rate,
+                  self.extend_fee_rate, self.liquidation_margin_ratio, self.warning_margin_ratio)
+        if any(type(value) is not Decimal or not value.is_finite() for value in values):
+            raise ValueError("carry terms require finite exact Decimals")
         if self.collateral_tmn <= 0 or not (Decimal(1) < self.leverage <= Decimal("3")):
             raise ValueError("collateral_tmn must be > 0 and leverage in (1, 3]")
+        if (any(not 0 <= fee < 1 for fee in (self.open_fee_rate, self.close_fee_rate, self.extend_fee_rate))
+                or not 0 <= self.liquidation_margin_ratio <= self.warning_margin_ratio < 1
+                or type(self.extend_interval_s) is not int or self.extend_interval_s <= 0
+                or type(self.max_age_days) is not int or self.max_age_days <= 0):
+            raise ValueError("invalid carry fee, margin or renewal interval")
 
 
 @dataclass(frozen=True)
 class TmnCarryResult:
     symbol: str
-    status: str                               # "CLOSED_AT_HORIZON" | "LIQUIDATED" | "RENEWAL_REJECTED_DAY21"
+    status: str                               # Exit trigger, with PARTIAL/UNAVAILABLE/WITH_DEBT when applicable
     initial_collateral_tmn: Decimal
-    final_levered_equity_tmn: Decimal
-    final_unlevered_1x_equity_tmn: Decimal
-    excess_over_1x_tmn: Decimal
+    final_levered_equity_tmn: Decimal | None
+    final_unlevered_1x_equity_tmn: Decimal | None
+    excess_over_1x_tmn: Decimal | None
     total_extend_fees_tmn: Decimal
     total_roll_fees_tmn: Decimal
     roll_count: int
     warning_events: int
     liquidation_price_tmn: Decimal
     liquidation_fill_price_tmn: Decimal | None
+    exit_reason: str
+    comparison_at: datetime
+    liquidation_status: str
+    filled_base_qty: Decimal
+    residual_base_qty: Decimal
+    exit_proceeds_tmn: Decimal
+    exit_fee_tmn: Decimal
+    cash_after_debt_tmn: Decimal
+    remaining_debt_tmn: Decimal
+    unlevered_liquidation_status: str
+    unlevered_residual_base_qty: Decimal
+    unlevered_cash_tmn: Decimal
+    schema_version: int = 2
+    entry_assumption: str = "ASSUMED_FULL_INITIAL_ASK_ENTRY_NOT_EXECUTION_QUALIFIED"
+    renewal_assumption: str = "ASSUMED_DEBT_RENEWAL_WITH_MODELED_FEES_NOT_EXECUTED_CLOSE_REOPEN"
+    funded_authority: bool = False
+
+    def __post_init__(self) -> None:
+        if self.funded_authority is not False:
+            raise ValueError("offline carry scenarios cannot grant funded authority")
 
 
-def _walk_bid_exit(top: BookTop, qty: Decimal) -> Decimal:
-    """Walk available bid depth; if thin depth gaps below liquidation, price fills at walked VWAP."""
-    if top.depth and isinstance(top.depth, (list, tuple)) and len(top.depth) == 2 and top.depth[0]:
-        rem = qty
-        notional = Decimal(0)
-        last_px = top.bid or Decimal(0)
-        for p_raw, q_raw in top.depth[0]:
-            p, q = Decimal(str(p_raw)), Decimal(str(q_raw))
-            take = min(rem, q)
-            notional += p * take
-            rem -= take
-            last_px = p
-            if rem <= 0:
-                break
-        if rem > 0:
-            notional += rem * last_px
-        return notional / qty if qty > 0 else last_px
-    return top.bid or Decimal(0)
+def _positive(value) -> bool:
+    return type(value) is Decimal and value.is_finite() and value > 0
+
+
+def _bid_levels(top: BookTop):
+    """Return validated visible levels, or no executable evidence.
+
+    L1 is usable only with an explicit size. Invalid supplied depth cannot fall
+    back to a more favorable unbounded quote or to an inconsistent L1 snapshot.
+    """
+    if not _positive(top.bid) or (_positive(top.ask) and top.bid > top.ask):
+        return None
+    if top.depth is None:
+        return ((top.bid, top.bid_qty),) if _positive(top.bid_qty) else None
+    if not isinstance(top.depth, (tuple, list)) or len(top.depth) != 2:
+        return None
+    raw = top.depth[0]
+    if not isinstance(raw, (tuple, list)) or not 1 <= len(raw) <= 50:
+        return None
+    levels = []
+    try:
+        for pair in raw:
+            if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+                return None
+            price, size = dec(pair[0]), dec(pair[1])
+            if not _positive(price) or not _positive(size) or (levels and price >= levels[-1][0]):
+                return None
+            levels.append((price, size))
+    except (TypeError, ValueError, ArithmeticError):
+        return None
+    if levels[0][0] != top.bid or (top.bid_qty is not None and levels[0][1] != top.bid_qty):
+        return None
+    return tuple(levels)
+
+
+def _walk_bid_exit(top: BookTop, qty: Decimal, *, fee_rate: Decimal = Decimal(0)) -> dict:
+    """Use the shared finite-depth result contract, retaining partial/unavailable quantities."""
+    return depth_walk_liquidation("SELL", qty, _bid_levels(top), fee_rate=fee_rate, quote_at=top.ts_avail)
 
 
 def simulate_tmn_borrow_carry(
@@ -73,12 +128,16 @@ def simulate_tmn_borrow_carry(
     *,
     spot_fee_rate: Decimal = Decimal("0.0025"),
 ) -> TmnCarryResult:
-    """Simulate long USDTTMN/XAUTTMN funded by TMN debt vs unlevered 1x spot on identical book path."""
+    """Compare assumed initial holdings with finite-depth exits at a common stopping time."""
     if not books:
         raise ValueError("books must be non-empty")
     ordered = sorted(books, key=lambda b: b.ts_avail)
+    if any(b.symbol != terms.symbol or b.ts_avail.utcoffset() is None for b in ordered):
+        raise ValueError("carry books require the declared symbol and aware observation times")
+    if type(spot_fee_rate) is not Decimal or not spot_fee_rate.is_finite() or not 0 <= spot_fee_rate < 1:
+        raise ValueError("spot fee must be a finite Decimal in [0, 1)")
     first = ordered[0]
-    if first.ask is None or first.bid is None or first.ask <= 0 or first.bid <= 0:
+    if not _positive(first.ask) or not _positive(first.bid) or first.bid > first.ask:
         raise ValueError("initial quote must be two-sided")
 
     # Levered entry: borrow (leverage - 1) * collateral in TMN
@@ -101,9 +160,40 @@ def simulate_tmn_borrow_carry(
     roll_count = 0
     warning_events = 0
 
+    def finish(reason: str, top: BookTop) -> TmnCarryResult:
+        leveraged = _walk_bid_exit(top, base_qty, fee_rate=terms.close_fee_rate)
+        unlevered = _walk_bid_exit(top, unlev_qty, fee_rate=spot_fee_rate)
+        net = Decimal(leveraged["net_quote"] or "0")
+        repaid = min(loan_tmn, net)
+        debt, cash = loan_tmn - repaid, net - repaid
+        residual = Decimal(leveraged["residual_qty"])
+        unlev_residual = Decimal(unlevered["residual_qty"])
+        unlev_cash = Decimal(unlevered["net_quote"] or "0")
+        lev_eq = cash - debt if not residual else None
+        unlev_eq = unlev_cash if not unlev_residual else None
+        status = reason
+        if leveraged["status"] != "FULL":
+            status += "_" + leveraged["status"]
+        elif debt:
+            status += "_WITH_DEBT"
+        return TmnCarryResult(
+            symbol=terms.symbol, status=status, initial_collateral_tmn=terms.collateral_tmn,
+            final_levered_equity_tmn=lev_eq, final_unlevered_1x_equity_tmn=unlev_eq,
+            excess_over_1x_tmn=lev_eq - unlev_eq if lev_eq is not None and unlev_eq is not None else None,
+            total_extend_fees_tmn=total_ext_fee, total_roll_fees_tmn=total_roll_fee,
+            roll_count=roll_count, warning_events=warning_events,
+            liquidation_price_tmn=(loan_tmn / base_qty) / (Decimal(1) - terms.liquidation_margin_ratio),
+            liquidation_fill_price_tmn=Decimal(leveraged["vwap"]) if leveraged["vwap"] is not None else None,
+            exit_reason=reason, comparison_at=top.ts_avail, liquidation_status=leveraged["status"],
+            filled_base_qty=Decimal(leveraged["filled_qty"]), residual_base_qty=residual,
+            exit_proceeds_tmn=Decimal(leveraged["gross_quote"] or "0"),
+            exit_fee_tmn=Decimal(leveraged["modeled_fee_quote"] or "0"),
+            cash_after_debt_tmn=cash, remaining_debt_tmn=debt,
+            unlevered_liquidation_status=unlevered["status"],
+            unlevered_residual_base_qty=unlev_residual, unlevered_cash_tmn=unlev_cash,
+        )
+
     for top in ordered[1:]:
-        if top.bid is None or top.ask is None or top.bid <= 0 or top.ask <= 0:
-            continue
         # Accrue 4-hour extension fees and handle simultaneous 21-day expiry rolls cleanly
         while top.ts_avail >= next_extend:
             ext_fee = loan_tmn * terms.extend_fee_rate
@@ -112,15 +202,9 @@ def simulate_tmn_borrow_carry(
             next_extend += timedelta(seconds=terms.extend_interval_s)
         while top.ts_avail >= next_roll:
             if not terms.allow_renewal_at_expiry:
-                exit_px = _walk_bid_exit(top, base_qty)
-                close_fee = base_qty * exit_px * terms.close_fee_rate
-                lev_eq = max(Decimal(0), base_qty * exit_px - close_fee - loan_tmn)
-                unlev_eq = unlev_qty * top.bid * (Decimal(1) - spot_fee_rate)
-                return TmnCarryResult(
-                    terms.symbol, "RENEWAL_REJECTED_DAY21", terms.collateral_tmn,
-                    lev_eq, unlev_eq, lev_eq - unlev_eq,
-                    total_ext_fee, total_roll_fee, roll_count, warning_events, liq_px, exit_px,
-                )
+                return finish("RENEWAL_REJECTED_DAY21", top)
+            if not _positive(top.bid):
+                return finish("RENEWAL_VALUATION_UNAVAILABLE", top)
             roll_fee = (base_qty * top.bid) * (terms.close_fee_rate + terms.open_fee_rate)
             total_roll_fee += roll_fee
             loan_tmn += roll_fee
@@ -129,30 +213,14 @@ def simulate_tmn_borrow_carry(
 
         liq_px = (loan_tmn / base_qty) / (Decimal(1) - terms.liquidation_margin_ratio)
         warn_px = (loan_tmn / base_qty) / (Decimal(1) - terms.warning_margin_ratio)
+        if not _positive(top.bid):
+            continue
         if top.bid <= warn_px:
             warning_events += 1
         if top.bid <= liq_px:
-            fill_px = _walk_bid_exit(top, base_qty)
-            close_fee = base_qty * fill_px * terms.close_fee_rate
-            lev_eq = max(Decimal(0), base_qty * fill_px - close_fee - loan_tmn)
-            unlev_eq = unlev_qty * ordered[-1].bid * (Decimal(1) - spot_fee_rate) if ordered[-1].bid else Decimal(0)
-            return TmnCarryResult(
-                terms.symbol, "LIQUIDATED", terms.collateral_tmn,
-                lev_eq, unlev_eq, lev_eq - unlev_eq,
-                total_ext_fee, total_roll_fee, roll_count, warning_events, liq_px, fill_px,
-            )
+            return finish("LIQUIDATED", top)
 
-    last = ordered[-1]
-    assert last.bid is not None
-    exit_px = _walk_bid_exit(last, base_qty)
-    close_fee = base_qty * exit_px * terms.close_fee_rate
-    lev_eq = max(Decimal(0), base_qty * exit_px - close_fee - loan_tmn)
-    unlev_eq = unlev_qty * last.bid * (Decimal(1) - spot_fee_rate)
-    return TmnCarryResult(
-        terms.symbol, "CLOSED_AT_HORIZON", terms.collateral_tmn,
-        lev_eq, unlev_eq, lev_eq - unlev_eq,
-        total_ext_fee, total_roll_fee, roll_count, warning_events, liq_px, exit_px,
-    )
+    return finish("CLOSED_AT_HORIZON", ordered[-1])
 
 
 def compare_fx_appreciation_scenarios(

@@ -1,0 +1,22 @@
+scenario,benefit_type,unit_value,units_needed_cash,units_needed_full,interpretation
+E0,hours_saved_at_equal_quality,50,120.0,840.0,annual hours; no measured saving assumed
+E0,hours_saved_at_equal_quality,75,80.0,560.0,annual hours; no measured saving assumed
+E0,hours_saved_at_equal_quality,100,60.0,420.0,annual hours; no measured saving assumed
+E0,hours_saved_at_equal_quality,150,40.0,280.0,annual hours; no measured saving assumed
+E0,retained_paying_customers_hypothesis,25,25,175,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E0,retained_paying_customers_hypothesis,100,7,44,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E0,retained_paying_customers_hypothesis,500,2,9,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E1,hours_saved_at_equal_quality,50,480.0,1680.0,annual hours; no measured saving assumed
+E1,hours_saved_at_equal_quality,75,320.0,1120.0,annual hours; no measured saving assumed
+E1,hours_saved_at_equal_quality,100,240.0,840.0,annual hours; no measured saving assumed
+E1,hours_saved_at_equal_quality,150,160.0,560.0,annual hours; no measured saving assumed
+E1,retained_paying_customers_hypothesis,25,100,350,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E1,retained_paying_customers_hypothesis,100,25,88,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E1,retained_paying_customers_hypothesis,500,5,18,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E2,hours_saved_at_equal_quality,50,720.0,2520.0,annual hours; no measured saving assumed
+E2,hours_saved_at_equal_quality,75,480.0,1680.0,annual hours; no measured saving assumed
+E2,hours_saved_at_equal_quality,100,360.0,1260.0,annual hours; no measured saving assumed
+E2,hours_saved_at_equal_quality,150,240.0,840.0,annual hours; no measured saving assumed
+E2,retained_paying_customers_hypothesis,25,150,525,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E2,retained_paying_customers_hypothesis,100,38,132,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"
+E2,retained_paying_customers_hypothesis,500,8,27,"monthly price hypothesis;20% variable cost assumption; customer acquisition, tax, capital costs and demand unproven"

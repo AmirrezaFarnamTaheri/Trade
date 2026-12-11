@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "attachments": [
+    {
+      "file_name": "23-final-save-receipts.json",
+      "source_path": "/workspace/scratch/fb70583972e7/upload/23-final-save-receipts.json",
+      "bytes": 8289,
+      "sha256": "08cec2e169d699fd0b98ccc03cadc8ea68a4b332e630e267efb5d68111808ee0",
+      "receipt_sha256": null,
+      "library_file_id": null,
+      "comparison": "NO_INDEPENDENT_EXPECTED_DIGEST"
+    },
+    {
+      "file_name": "TradingGYM-Investigation-Registers.xlsx",
+      "source_path": "/workspace/scratch/fb70583972e7/upload/TradingGYM-Investigation-Registers.xlsx",
+      "bytes": 332009,
+      "sha256": "216d96c16751f903d11c7a8a8f0d12ed590734d56672944817579de0a51a2806",
+      "receipt_sha256": "216d96c16751f903d11c7a8a8f0d12ed590734d56672944817579de0a51a2806",
+      "library_file_id": "libfile_49e11989e4d081919181a74db5e95eea",
+      "comparison": "MATCH"
+    },
+    {
+      "file_name": "30-final-questions.md",
+      "source_path": "/workspace/scratch/fb70583972e7/upload/30-final-questions.md",
+      "bytes": 21317,
+      "sha256": "4e2b46f312fc9384cd26a397bb57de3e3b76426378462ea5efb684dee2d26a3f",
+      "receipt_sha256": "4e2b46f312fc9384cd26a397bb57de3e3b76426378462ea5efb684dee2d26a3f",
+      "library_file_id": "libfile_64b674f5683081918782dd5ea372e369",
+      "comparison": "MATCH"
+    },
+    {
+      "file_name": "TradingGYM-Autonomous-Financial-Intelligence-Report.md",
+      "source_path": "/workspace/scratch/fb70583972e7/upload/TradingGYM-Autonomous-Financial-Intelligence-Report.md",
+      "bytes": 557885,
+      "sha256": "f1aae8a97af263c4faafb46ef7308dfe96909498b0aec7a40beca572fef3e225",
+      "receipt_sha256": "f1aae8a97af263c4faafb46ef7308dfe96909498b0aec7a40beca572fef3e225",
+      "library_file_id": "libfile_0f749bab60d081918418c64e68a14b52",
+      "comparison": "MATCH"
+    },
+    {
+      "file_name": "TradingGYM-Executive-Decision-Brief.pdf",
+      "source_path": "/workspace/scratch/fb70583972e7/upload/TradingGYM-Executive-Decision-Brief.pdf",
+      "bytes": 89605,
+      "sha256": "b0624ebeb427d7b70639bda9bc734907ffc0e1e64a6fa440bfdc852869fc5c16",
+      "receipt_sha256": "ae14656063be37c0d4cc88f73105e46248e7174bf1e847473ae3b85e221dd8b6",
+      "library_file_id": "libfile_1770d072eb288191b20508631b05cad5",
+      "comparison": "DIFFERENT_REPRESENTATION"
+    }
+  ],
+  "archive_verification": {
+    "path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip",
+    "bytes": 38289769,
+    "sha256": "511b26c862c7332659e62e9d37aec5ef4de2c4ed395c4ab0dd8af63a2494c0bc",
+    "receipt_sha256_match": true,
+    "members": 855,
+    "crc_failure": null,
+    "manifest_sha256": "04267974facfe3c7eed98844870efed1c9eab61e06ec7f6066f7c39e5549e51f",
+    "manifest_receipt_sha256_match": true,
+    "manifest_records_verified": 854,
+    "manifest_mismatches": [],
+    "manifest_payload_bytes": 63804557,
+    "manifest_file_bytes": 158786,
+    "all_member_uncompressed_bytes": 63963343
+  },
+  "executive_pdf_reconciliation": {
+    "receipt_pdf_sha256": "ae14656063be37c0d4cc88f73105e46248e7174bf1e847473ae3b85e221dd8b6",
+    "receipt_digest_matches_recovered_pdf": true,
+    "recovered_pdf_bytes": 64619,
+    "available_repo_copy_identical": true,
+    "uploaded_pdf_bytes": 89605,
+    "uploaded_pdf_sha256": "b0624ebeb427d7b70639bda9bc734907ffc0e1e64a6fa440bfdc852869fc5c16",
+    "entire_original_is_exact_prefix_of_upload": true,
+    "suffix_bytes": 24986,
+    "suffix_sha256": "3404733d345776767f84a0b5a5d0e5e1abf242e102537aec8e95089a4ac4c832",
+    "signature_trust": "NOT_VERIFIED",
+    "augmentation_actor": "NOT_ESTABLISHED"
+  },
+  "originals_modified": false,
+  "scope": "Exact byte identities and original-prefix reconciliation. See pdf-comparison.json for independently extracted text, decoded page streams and raster comparison; cryptographic provenance trust is not established."
+}

@@ -16,6 +16,7 @@ from gym.domain.accounting.double_entry_ledger import (
     LedgerScope,
 )
 from gym.domain.accounting.templates import opening_balance_postings
+from gym.domain.accounting.valuation import ValuationMark
 from gym.domain.execution.feasibility import (
     FeasibilityBook,
     OrderSide,
@@ -140,6 +141,8 @@ def test_shared_treasury_buffers_issuer_caps_and_halted_transfers(tmp_path):
         policy=policy,
         marks_quote={"USDT": Decimal(1), "XAUT": Decimal("2.5")},
         total_nav_quote=Decimal("1190"),
+        numeraire="USDT",
+        valuation_marks={"XAUT": ValuationMark("XAUT", t0, t0, *(Decimal("2.5"),) * 5, "synthetic-test")},
         venue_statuses={("wallex", "acct-1", "USDT"): VenueOperationalStatus.WITHDRAWAL_HALTED},
     )
     assert snap.spendable_after_buffers[("wallex", "acct-1", "USDT")] == 800_000_000
@@ -156,6 +159,8 @@ def test_shared_treasury_buffers_issuer_caps_and_halted_transfers(tmp_path):
         policy=policy,
         marks_quote={"USDT": Decimal(1), "XAUT": Decimal("2.5")},
         total_nav_quote=Decimal("1150"),
+        numeraire="USDT",
+        valuation_marks={"XAUT": ValuationMark("XAUT", t0, t0, *(Decimal("2.5"),) * 5, "synthetic-test")},
         venue_statuses={("wallex", "acct-1", "USDT"): VenueOperationalStatus.FROZEN},
     )
     assert frozen_snap.spendable_after_buffers[("wallex", "acct-1", "USDT")] == 0
@@ -340,7 +345,8 @@ def test_five_specialist_controllers_and_scheduled_maker_replanner(tmp_path):
         books=tmn_books,
         worst_4h_move_999_pct=Decimal("0.18"),
     )
-    assert not stress.funded_authority and stress.passes_2x_maintenance_survival
+    assert not stress.funded_authority and stress.mark_based_maintenance_survival
+    assert not stress.executable_exit_complete and not stress.passes_2x_maintenance_survival
 
     # Nested-OOS MetaAllocator & MultiPeriod Challenger
     meta = MetaAllocator(("maker", "swing", "rare"), min_weight=Fraction(0), max_weight=Fraction(3, 5))

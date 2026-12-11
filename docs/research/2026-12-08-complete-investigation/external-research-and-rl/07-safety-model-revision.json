@@ -1,0 +1,12 @@
+{
+  "experiment_id": "G5-OBS-01",
+  "revision": 1,
+  "utc": "2026-12-08T14:31:36.913780+00:00",
+  "prior_code_sha256": "584e328ac5a7fa65e0c5d5d75f549839a54ab6f832f9c226fb00b480ebf89994",
+  "config_sha256": "61fc9c49119e5f4f2161e79d912ce2f97da7a493091835c30907883a088b32ad",
+  "first_run_exit_code": 1,
+  "first_run_error": "AssertionError at assert len(traces) == 240",
+  "reason": "Preregistration arithmetic error: three nonincreasing values from 0..2 yield C(5,3)=10 trajectories, not 20. With 2 first-read source indices, 3 second-read source indices and 2 requested amounts, the declared finite domain contains 120 cases.",
+  "change": "Correct only expected-case assertion and result wording to 120; leave domain, hypotheses, comparators, data and stopping rule unchanged. Original preregistration stays frozen.",
+  "model_change": false
+}

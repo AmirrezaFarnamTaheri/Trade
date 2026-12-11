@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-09T00:25:36.301701+00:00",
+  "python": "3.11.18",
+  "packages": {
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "base_head": "5149962df9ab15263bd15738ab88d338749f2f91",
+  "base_tree": "84e2cce294cd9f4c760278c3d314d68b899978cf",
+  "worktree": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/thesis-lifecycle-review/gym-core/src",
+  "new_dependencies": [],
+  "protected_studies": false,
+  "provider_calls": false,
+  "full_suite_run": false,
+  "qualification": "Focused independent test execution. Runtime source digests are recorded per command; coordinator owns final integrated suite and remote CI."
+}

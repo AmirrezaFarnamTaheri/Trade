@@ -1,0 +1,8 @@
+{
+  "status": "STOPPED_KNOWN_ENVIRONMENT_FAILURES",
+  "pids": [],
+  "reason": "Preserve partial initial logs; correct kernel installation and restore free disk capacity, then repeat whole suites. No repository source or safety threshold changed.",
+  "stop_method": "Control-C sent to owned exec session32150; exit130",
+  "kernel_initial_result": "72failed,3044passed,11skipped; environment diagnosis retained",
+  "default_status": "stopped partial run; not a passing receipt"
+}

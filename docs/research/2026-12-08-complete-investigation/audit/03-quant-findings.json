@@ -1,0 +1,942 @@
+{
+  "schema": "tradinggym-quant-findings/1",
+  "review_date": "2026-12-08",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "reviewer": "quant",
+  "scope": "Bounded scientific/quantitative/accounting review. See03-quant-coverage.csv for actual reads.",
+  "findings": [
+    {
+      "id": "Q01",
+      "title": "Qualification can accept missing, invalid or benchmark-dominated evidence",
+      "domain": "Scientific governance",
+      "affected_component": "R01–R18 qualification wrapper",
+      "classification": "Confirmed defect",
+      "severity": "P1",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/governance/qualification.py",
+          "lines": [
+            132,
+            237
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/governance/qualification.py#L132-L237"
+        },
+        {
+          "path": "gym-core/tests/test_qualification_gates.py",
+          "lines": [
+            30,
+            85
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_qualification_gates.py#L30-L85"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_probe_results.json: qualification counterexamples; calibrated fixture target Sharpe .30 is explicitly chosen",
+        "Independent conclusions recorded before historical reviews"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "QUALIFIED requires finite admissible statistics and complete aligned common-clock returns, costs and benchmarks. Treasury evidence evaluates without an unrelated candidate-count exception.",
+      "actual_behavior": "Each independent malformed case qualifies: absent common timestamps, empty 16/65 bps cost arrays, one-point benchmark curves, NaN DSR/placebo/queue fields, and strategy returns dominated by all benchmarks. Single-benchmark Treasury raises ValueError.",
+      "root_cause": "Presence checks replace evidence validation; NaN comparisons fail open; benchmark comparison is non-gating; SPA requires at least two candidates.",
+      "impact": "False scientific qualification and a serious future integration blocker; no demonstrated funded execution bypass.",
+      "active_caller_and_operational_reach": "Call-site searches found definition, exports and tests, not current production orchestration. Desk outputs remain exploratory/disarmed; external imports are not ruled out.",
+      "affected_downstream_components": [
+        "Future specialist promotion/allocator admission",
+        "Desk qualification display"
+      ],
+      "existing_mitigations": [
+        "funded_authority remains false",
+        "Separate prospective_inference/release path has stronger binding and refusal semantics"
+      ],
+      "recommended_resolution": "Make one canonical qualification path that consumes verified prospective receipts; validate finite/ranged scalars, aligned nonempty arrays, unique ordered timestamps, declared power, and explicit benchmark-relative conditions. Use a valid single-benchmark paired test for Treasury.",
+      "alternative_resolutions": [
+        "Retire wrapper and adapt its R01–R18 UI to canonical receipt status",
+        "Keep helper strictly experimental with an unqualified verdict until artifact binding exists"
+      ],
+      "implementation_complexity": "Medium–high",
+      "dependencies": "Canonical trial/return/fee/benchmark schemas; prospective inference and release contracts",
+      "acceptance_criteria": [
+        "All malformed and dominated fixtures return NOT_ESTABLISHED or a precise refusal",
+        "Treasury evidence with one benchmark does not crash",
+        "Every R01–R18 requirement has executable acceptance evidence and a persisted receipt reference"
+      ],
+      "residual_risk": "Statistical tests cannot authenticate upstream data or prove future profitability."
+    },
+    {
+      "id": "Q02",
+      "title": "Duplicate DSR helper produces a false 0.95 threshold crossing",
+      "domain": "Statistics",
+      "affected_component": "domain/quant_v3_gates.py deflated Sharpe",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/quant_v3_gates.py",
+          "lines": [
+            147,
+            167
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/quant_v3_gates.py#L147-L167"
+        },
+        {
+          "path": "gym-core/src/gym/domain/performance.py",
+          "lines": [
+            184,
+            205
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/performance.py#L184-L205"
+        }
+      ],
+      "supporting_evidence": [
+        "Primary paper https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+        "quant_probe_results.json"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "The named DSR formula uses inverse-normal quantiles, empirical variance across trial Sharpe estimates and declared multiplicity in consistent units.",
+      "actual_behavior": "Published parameter example returns 0.972476 in v3 versus 0.9003968344493904 in canonical performance helper, crossing a .95 threshold.",
+      "root_cause": "A second approximate formula substitutes sqrt-log terms and sample-size-derived scale; its signature cannot accept trial Sharpe variance.",
+      "impact": "Contained false scientific statistic; currently no found live orchestration caller.",
+      "active_caller_and_operational_reach": "References found in exports/tests. Current paper reference marks DSR None and multiplicity EXPLORATORY_UNQUALIFIED.",
+      "affected_downstream_components": [
+        "R01–R18 helper consumers",
+        "Future report builders"
+      ],
+      "existing_mitigations": [
+        "Correct canonical helper already exists",
+        "Current reference does not advertise this number as qualified"
+      ],
+      "recommended_resolution": "Delegate to performance.deflated_sharpe and require empirical trial variance/effective count.",
+      "alternative_resolutions": [
+        "Remove v3 helper",
+        "Explicitly rename it an exploratory proxy, never consume it as DSR"
+      ],
+      "implementation_complexity": "Low",
+      "dependencies": "Declared annualization and trial census",
+      "acceptance_criteria": [
+        "Published example agrees with canonical oracle",
+        "Unit conversions and effective trial count are explicit",
+        "Invalid variance, skew/kurtosis and NaN inputs refuse"
+      ],
+      "residual_risk": "DSR still uses assumptions; empirical dependence and nonstationarity need declared treatment."
+    },
+    {
+      "id": "Q03",
+      "title": "Treasury transfer suggestions reuse the same surplus",
+      "domain": "Treasury planning",
+      "affected_component": "TreasuryService transfer plan",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/treasury/treasury_service.py",
+          "lines": [
+            205,
+            243
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/treasury/treasury_service.py#L205-L243"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_probe_results.json"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "An aggregate plan spends each source budget once, including fees, and preserves declared buffers.",
+      "actual_behavior": "Balance500/min100/target200 source and two200 deficits produce two210 transfers:420 against300 surplus, leaving80 below minimum100; reported spendable headroom remains400.",
+      "root_cause": "Surplus list is not decremented and each deficit selects sources[0].",
+      "impact": "Infeasible advisory transfer plan and misleading spendable headroom.",
+      "active_caller_and_operational_reach": "Only exports/tests found; suggestions do not execute external transfers.",
+      "affected_downstream_components": [
+        "Future treasury orchestrator",
+        "Spendable-headroom display"
+      ],
+      "existing_mitigations": [
+        "Canonical ledger rejects actual overdraft",
+        "No observed funded/transfer authority"
+      ],
+      "recommended_resolution": "Allocate and decrement deterministic source budgets including all fees; reserve accepted proposals or label them non-reserved.",
+      "alternative_resolutions": [
+        "Use a constrained flow solver for multiple sources/fees",
+        "Return only one independently feasible proposal and require re-evaluation before further proposals"
+      ],
+      "implementation_complexity": "Low–medium",
+      "dependencies": "Canonical buffer/lease/reservation semantics",
+      "acceptance_criteria": [
+        "Multi-source/multi-deficit sum including fees never exceeds available transfer budgets",
+        "Minimum buffers survive all proposed transfers",
+        "Blocked/partial deficits are explicit"
+      ],
+      "residual_risk": "Network withdrawal constraints and real fee tiers still need verified venue data."
+    },
+    {
+      "id": "Q04",
+      "title": "Independent weight rounding can create negative cash",
+      "domain": "Portfolio allocation",
+      "affected_component": "MetaAllocator",
+      "classification": "Confirmed defect",
+      "severity": "P3",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+          "lines": [
+            176,
+            199
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/portfolio/meta_allocator.py#L176-L199"
+        },
+        {
+          "path": "gym-core/src/gym/domain/meta_combiner.py",
+          "lines": [
+            76,
+            92
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/meta_combiner.py#L76-L92"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_probe_results.json"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "Exact output conserves one unit of budget with nonnegative cash.",
+      "actual_behavior": "Six equal engines produce total50000001/50000000 and cash−1/50000000.",
+      "root_cause": "Independently rounded floats are converted to exact Fraction without a residual budget correction.",
+      "impact": "Tiny numerical violation of an exact budget contract; contained future integration issue.",
+      "active_caller_and_operational_reach": "Exports/tests only found for this allocator; not the canonical certified target solver.",
+      "affected_downstream_components": [
+        "Future cross-specialist budget allocation"
+      ],
+      "existing_mitigations": [
+        "Small numerical magnitude",
+        "Canonical exact bounded allocator already exists"
+      ],
+      "recommended_resolution": "Reuse exact proportional/bounded allocator or deterministic residual distribution.",
+      "alternative_resolutions": [
+        "Normalize exact rational scores",
+        "Quantize one conserved total and distribute remainders deterministically"
+      ],
+      "implementation_complexity": "Low",
+      "dependencies": "Decide exact weight/quantum contract",
+      "acceptance_criteria": [
+        "Exact sum(weights)+cash equals1",
+        "Cash and weights remain nonnegative with bounds for arbitrary engine counts",
+        "Adversarial and equal-weight cases preserve conservation"
+      ],
+      "residual_risk": "Input covariance/forecast estimates can remain unqualified even when budget algebra is correct."
+    },
+    {
+      "id": "Q05",
+      "title": "Independent sustainable net edge is not established by committed evidence",
+      "domain": "Research advancement",
+      "affected_component": "Reference/challenger strategy evidence",
+      "classification": "Missing evidence",
+      "severity": "P1",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/trading/promoted_portfolio.py",
+          "lines": [
+            283,
+            290
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/promoted_portfolio.py#L283-L290"
+        },
+        {
+          "path": "evidence/studies/portfolio-execution/REPORT.md",
+          "lines": [
+            1,
+            87
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/portfolio-execution/REPORT.md#L1-L87"
+        },
+        {
+          "path": "evidence/forward/champion-v1-forward-score.json",
+          "lines": [
+            1,
+            1
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/forward/champion-v1-forward-score.json#L1"
+        },
+        {
+          "path": "evidence/forward/champion-v2-forward-score.json",
+          "lines": [
+            1,
+            1
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/forward/champion-v2-forward-score.json#L1"
+        },
+        {
+          "path": "evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md",
+          "lines": [
+            1,
+            1
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/studies/v3-adaptive-engine/18-strategy-dsr-fx-slippage-audit.md#L1"
+        }
+      ],
+      "supporting_evidence": [
+        "Saved committed forward summaries",
+        "22/22 replay-manifest hash matches; referenced large raw archives absent",
+        "Historical515-day returns:10.03%/3.43%/−0.62% at16/40/65bps"
+      ],
+      "reproduction": {
+        "command": null,
+        "result_file": null,
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "Advancement requires a frozen independent prospective cohort, a complete trial census, valid common-clock benchmark comparison, realistic net costs/capacity and predeclared power/stopping rules.",
+      "actual_behavior": "Committed v1/v2 scores span five days,37/69 slots,zero fills/return,e-process1,mixed10/15 cohorts and18/28 digests.18-strategy report has no DSR>.95. Historical reference is cost-sensitive; large raw source archives are absent.",
+      "root_cause": "Exploratory historical selection and changing cohorts are not an independent future evaluation; required archival and market-cost observations remain incomplete.",
+      "impact": "Blocks any claim of scientifically qualified or economically deployable alpha; not proof that no strategy can ever have edge.",
+      "active_caller_and_operational_reach": "These are committed historical receipts; unseen private or newer external observations are UNVERIFIED.",
+      "affected_downstream_components": [
+        "Strategy promotion",
+        "Capital allocation rationale",
+        "External alpha claims"
+      ],
+      "existing_mitigations": [
+        "Paper-only/disarmed status",
+        "Candid negative research results",
+        "Current historical reference explicitly EXPLORATORY_UNQUALIFIED"
+      ],
+      "recommended_resolution": "Freeze one simple baseline plus one justified challenger and generate preregistered paired net paper evidence with complete frozen identity and custody.",
+      "alternative_resolutions": [
+        "Continue data/execution research without alpha promotion",
+        "Stop underpowered or redundant candidate expansion; preserve negative results as prior evidence"
+      ],
+      "implementation_complexity": "High: evidence collection is sequential and cannot be shortened by more code",
+      "dependencies": "Repairs Q01,Q02,Q06–Q09; upstream data/cost provenance; trial census; sufficient fresh observations",
+      "acceptance_criteria": [
+        "No hidden re-tuning/restart or omitted abandoned trials",
+        "Full return/fee/mark/capital reconciliation",
+        "Adequate prespecified paired sample and benchmark-relative economic effect",
+        "Independent final custody and all safety gates separately satisfied"
+      ],
+      "residual_risk": "Even a passed prospective experiment does not guarantee future returns or funded authorization."
+    },
+    {
+      "id": "Q06",
+      "title": "Scheduled forward scores omit trading fees by default",
+      "domain": "Net performance accounting",
+      "affected_component": "Champion forward scorer and runners",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+          "lines": [
+            209,
+            218
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_scorer.py#L209-L218"
+        },
+        {
+          "path": "gym-core/scripts/record_champion_journal.py",
+          "lines": [
+            25,
+            50
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/record_champion_journal.py#L25-L50"
+        },
+        {
+          "path": "gym-core/scripts/record_champion_v2_journal.py",
+          "lines": [
+            25,
+            42
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/record_champion_v2_journal.py#L25-L42"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/champion_v2_journal.py",
+          "lines": [
+            282,
+            285
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_v2_journal.py#L282-L285"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_evidence_probe_results.json",
+        "16bps is a sensitivity assumption, not a claim about a current venue fee tier"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_evidence_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_evidence_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "The scheduled net score and drawdown governor apply the registered applicable venue fee policy.",
+      "actual_behavior": "Fresh1000-cash one-fill example defaults to fees0/NAV999.90; illustrative16bps configuration gives fee1.60/NAV998.30. Both scheduled runners omit the fee argument.",
+      "root_cause": "Zero-fee scorer default persists through integration; registration does not require fee policy.",
+      "impact": "Prospective filled cohorts would overstate net returns and understate drawdowns relative to positive applicable fees.",
+      "active_caller_and_operational_reach": "Actual journal CLI path calls scorer; v2 governor consumes it. Committed audited cohorts have zero fills, so this is not a correction of nonzero profits in those receipts.",
+      "affected_downstream_components": [
+        "Champion v1/v2 forward results",
+        "v2 drawdown governor"
+      ],
+      "existing_mitigations": [
+        "Spread cost included",
+        "Historical fee basis and final-event NAV bugs already repaired",
+        "Funded execution remains disarmed"
+      ],
+      "recommended_resolution": "Bind an explicit vintage fee schedule to registration and scorer, including correct fee asset/rounding; reconcile gross and net results and risk governor inputs.",
+      "alternative_resolutions": [
+        "Keep a separately named frictionless diagnostic but reject it as net evidence"
+      ],
+      "implementation_complexity": "Medium",
+      "dependencies": "Canonical fee/posting contracts; immutable registration Q08",
+      "acceptance_criteria": [
+        "Actual CLI fixture produces expected nonzero registered fees",
+        "Fee cashflows and NAV reconcile exactly within declared quanta",
+        "Governor consumes same net economic path"
+      ],
+      "residual_risk": "Historical venue fee reconstruction can remain uncertain; label modeled fees."
+    },
+    {
+      "id": "Q07",
+      "title": "Mutable historical candles can rewrite an unchanged forward journal score",
+      "domain": "Market causality/provenance",
+      "affected_component": "Champion fallback valuation",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+          "lines": [
+            71,
+            77
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_scorer.py#L71-L77"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+          "lines": [
+            263,
+            313
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_scorer.py#L263-L313"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/candle_reader.py",
+          "lines": [
+            26,
+            34
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/candle_reader.py#L26-L34"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_evidence_probe_results.json"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_evidence_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_evidence_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "Historical prospective evidence uses event-known immutable marks; later revisions cannot rewrite the original result.",
+      "actual_behavior": "Changing a historical DB candle close100→200 with journal bytes unchanged changes terminalNAV999.90→1999.80,return−.01%→99.98%,e-process1→1.4999; both TRACKING/CLEAN_SINGLE_COHORT.",
+      "root_cause": "Scorer loads mutable venue_candles without knowledge_as_of and carries fallback marks without adequate vintage/age binding.",
+      "impact": "Forward evidence and v2 risk inputs can change after the event.",
+      "active_caller_and_operational_reach": "Actual forward scoring and v2 drawdown integration; not the stronger canonical bitemporal account valuation path.",
+      "affected_downstream_components": [
+        "Forward return/e-process series",
+        "v2 drawdown governor",
+        "Research dashboard"
+      ],
+      "existing_mitigations": [
+        "unpriced_symbols warning remains",
+        "Fresh quote validation exists",
+        "Existing tests cover future appends but not historical revisions"
+      ],
+      "recommended_resolution": "Persist mark identity/known-at/age in event receipt or query bitemporal vintages at event cutoff; stale/unavailable marks cannot qualify numeric inference.",
+      "alternative_resolutions": [
+        "Freeze a digest-pinned score-input snapshot",
+        "Issue separate explicit restatements preserving original score"
+      ],
+      "implementation_complexity": "Medium–high",
+      "dependencies": "Market vintage storage; scoped valuation; registration policy",
+      "acceptance_criteria": [
+        "Post-event candle revisions cannot alter original historical result/hash",
+        "Missing/stale marks produce unavailable/provisional output",
+        "Restatement is explicit and separately versioned"
+      ],
+      "residual_risk": "A source timestamp/digest alone does not authenticate exchange truth."
+    },
+    {
+      "id": "Q08",
+      "title": "Frozen cohort identity omits behavior-affecting configuration and code",
+      "domain": "Research provenance",
+      "affected_component": "Champion registration and semantic engine digest",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_journal.py",
+          "lines": [
+            45,
+            47
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_journal.py#L45-L47"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_journal.py",
+          "lines": [
+            423,
+            455
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_journal.py#L423-L455"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_scorer.py",
+          "lines": [
+            180,
+            205
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_scorer.py#L180-L205"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/io_utils.py",
+          "lines": [
+            13,
+            38
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/io_utils.py#L13-L38"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_governance_probe_results.json",
+        "quant_treasury_identity_probe_results.json: isolated-copy engine-digest test",
+        "Manifest omission independently identified by architecture reviewer"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_governance_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_governance_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "Every output-affecting universe/configuration/code change creates a new cohort or refuses append.",
+      "actual_behavior": "Switching gold XAUT→PAXG changes targets but keeps cohort/registration clean; strict scorer accepts it. Isolated edits to forward_helpers/candle_reader/snapshot_io do not change engine digest, while included GRU edit does.",
+      "root_cause": "Partial configuration identity with lossy weight rounding; manually selected code manifest omits executable dependencies.",
+      "impact": "An allegedly clean frozen cohort can include materially different behavior.",
+      "active_caller_and_operational_reach": "Actual journal/scorer paths; controlled data/optimizer mocks isolate identity behavior. No evidence that this asset change occurred in owner observations.",
+      "affected_downstream_components": [
+        "Champion v1/v2 cohorts",
+        "Prospective inference",
+        "Dashboard cleanliness labels"
+      ],
+      "existing_mitigations": [
+        "Model hash and some code identity are checked",
+        "Some mixed cohorts are correctly labeled",
+        "All funded authority false"
+      ],
+      "recommended_resolution": "Build canonical complete config plus a versioned transitive executable/dependency manifest and enforce its digest at append and strict scoring.",
+      "alternative_resolutions": [
+        "Pin an immutable full package/build artifact with explicit semantic config",
+        "Refuse all runtime overrides after registration"
+      ],
+      "implementation_complexity": "Medium–high",
+      "dependencies": "Fee/fill/mark policies; artifact packaging; deterministic canonicalization",
+      "acceptance_criteria": [
+        "Each behavior-affecting field/dependency change invalidates or starts new cohort",
+        "Identical semantics canonicalize identically",
+        "Cohort state and score never leak across registrations"
+      ],
+      "residual_risk": "Release immutability still requires trusted custody and upstream-data provenance."
+    },
+    {
+      "id": "Q09",
+      "title": "Minute-to-hour stitcher falsely asserts completeness",
+      "domain": "Market data quality",
+      "affected_component": "Champion bar aggregation",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/forward/champion_forward_journal.py",
+          "lines": [
+            81,
+            114
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/champion_forward_journal.py#L81-L114"
+        },
+        {
+          "path": "gym-core/src/gym/domain/timeframe_panel.py",
+          "lines": [
+            99,
+            121
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/timeframe_panel.py#L99-L121"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_governance_probe_results.json"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_governance_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_governance_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "Completeness reflects unique expected constituent periods and propagates child quality flags.",
+      "actual_behavior": "55-minute hours are marked complete and yield a complete eligible2h bar; one incomplete child in a60-row hour also becomes complete.",
+      "root_cause": "55-row acceptance threshold coupled with unconditional clock_complete=True and volume-only eligibility.",
+      "impact": "Signals may use an earlier close or incomplete highs/volume while claiming complete coverage.",
+      "active_caller_and_operational_reach": "Both current Champion journal paths consume the stitcher. Downstream hourly-to2h propagation is correct but trusts falsely complete parents.",
+      "affected_downstream_components": [
+        "Ignition features/triggers",
+        "Champion v1/v2 data-quality state"
+      ],
+      "existing_mitigations": [
+        "Existing tests reject very sparse15-minute hours",
+        "Hourly-to2h propagation bug was repaired historically"
+      ],
+      "recommended_resolution": "Validate expected unique timestamps/availability/child flags; if55/60 is an intentional tolerance, label partial coverage and predeclare admission rules.",
+      "alternative_resolutions": [
+        "Reject all incomplete bars for entry",
+        "Retain partial bars solely for explicitly provisional diagnostics"
+      ],
+      "implementation_complexity": "Low–medium",
+      "dependencies": "Venue activity/completeness semantics; timeframe boundaries",
+      "acceptance_criteria": [
+        "55/59-minute and explicit-incomplete child fixtures remain incomplete",
+        "Duplicates cannot substitute missing timestamps",
+        "Quality propagates through all resampling levels"
+      ],
+      "residual_risk": "Native venue clocks and silent missing activity still require upstream validation."
+    },
+    {
+      "id": "Q10",
+      "title": "Treasury missing marks or nonpositive NAV appear as zero risk",
+      "domain": "Treasury risk valuation",
+      "affected_component": "TreasuryService issuer utilization",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/treasury/treasury_service.py",
+          "lines": [
+            136,
+            143
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/treasury/treasury_service.py#L136-L143"
+        },
+        {
+          "path": "gym-core/src/gym/services/treasury/treasury_service.py",
+          "lines": [
+            172,
+            173
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/treasury/treasury_service.py#L172-L173"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_treasury_identity_probe_results.json"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_treasury_identity_probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_treasury_identity_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "Unknown marks/invalid NAV block utilization or report unavailable rather than create spare capacity.",
+      "actual_behavior": "500USDT/NAV500/cap50% correctly breaches at mark1; absent mark or NAV0 yields utilization0/no breach.",
+      "root_cause": "Missing prices default to0; nonpositive denominators return zero/no-breach; inputs lack verified valuation binding.",
+      "impact": "False low-risk advisory state; future issuer-limit integration blocker.",
+      "active_caller_and_operational_reach": "Only advisory helper exports/tests found; no demonstrated authority to allocate or transfer capital.",
+      "affected_downstream_components": [
+        "Future Treasury display/issuer controls"
+      ],
+      "existing_mitigations": [
+        "Canonical value_account already returns unavailable for missing/stale marks",
+        "No observed funded integration"
+      ],
+      "recommended_resolution": "Consume scoped verified valuation with complete finite causal marks and valid reconciled NAV; propagate unknown/blocked status.",
+      "alternative_resolutions": [
+        "Remove independent utilization math and render canonical risk receipt",
+        "Require an explicit validated mark/NAV object before evaluation"
+      ],
+      "implementation_complexity": "Medium",
+      "dependencies": "Canonical account valuation; scale/scope/issuer mappings",
+      "acceptance_criteria": [
+        "Missing/stale mark and nonpositiveNAV never report zero available risk",
+        "Liabilities, in-transit/encumbered holdings and gross custody are treated explicitly",
+        "Cross-scope/currency/scale mismatch fails closed"
+      ],
+      "residual_risk": "Issuer stresses themselves need calibrated or clearly supplied-scenario labels."
+    },
+    {
+      "id": "Q11",
+      "title": "Deferred multi-period challenger ignores costs when choosing its trajectory",
+      "domain": "Portfolio research",
+      "affected_component": "multiperiod_challenger.py",
+      "classification": "Confirmed defect",
+      "severity": "P3",
+      "confidence": "verified",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+          "lines": [
+            27,
+            80
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/portfolio/multiperiod_challenger.py#L27-L80"
+        },
+        {
+          "path": "gym-core/tests/test_specialists_and_treasury.py",
+          "lines": [
+            360,
+            371
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_specialists_and_treasury.py#L360-L371"
+        }
+      ],
+      "supporting_evidence": [
+        "quant_multiperiod_probe_results.json"
+      ],
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/quant_multiperiod_probe.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/quant_multiperiod_probe_results.json",
+        "scope": "isolated offline fixtures; no live orders or source changes"
+      },
+      "expected_behavior": "A method described as solving a net multi-period trajectory considers costs in decisions or clearly declares a cost-blind heuristic.",
+      "actual_behavior": "Changing costs leaves every weight unchanged. With1bps per-step forecast, variance.0004 and16bps fee, trajectory utility−.000184722 is dominated by feasible cash utility0; a10000bps sensitivity likewise yields−.4388889.",
+      "root_cause": "Targets use mu/(2gamma variance), then a fixed glide; trading costs are calculated only after weights are chosen, with no joint-horizon optimization.",
+      "impact": "Research comparison can overstate the implemented optimizer capability; no current operational portfolio effect found.",
+      "active_caller_and_operational_reach": "Explicitly deferred module; references only package exports and a shape/assertion test. Canonical certified target planner is separate.",
+      "affected_downstream_components": [
+        "Future multi-period research comparisons"
+      ],
+      "existing_mitigations": [
+        "Deferred status",
+        "No found orchestration caller"
+      ],
+      "recommended_resolution": "Rename as an evaluated heuristic and retain a cash/control comparator, or implement an actual constrained multi-period net objective.",
+      "alternative_resolutions": [
+        "Delete until a measured single-period limitation justifies added complexity",
+        "Adapt a verified convex horizon model with independent oracle"
+      ],
+      "implementation_complexity": "Low for accurate labeling; high for validated optimizer",
+      "dependencies": "Canonical target constraints; horizon/scenario semantics; cost units",
+      "acceptance_criteria": [
+        "A no-trade cost-dominated case cannot be advertised as an optimum",
+        "Costs alter decisions when economics require it",
+        "Independent small optimization oracle verifies net objective and constraints"
+      ],
+      "residual_risk": "A correct horizon optimizer still depends on forecast decay and cost calibration."
+    }
+  ],
+  "strengths": [
+    {
+      "id": "QS01",
+      "classification": "Confirmed strength",
+      "confidence": "strongly supported",
+      "title": "Canonical exact scoped accounting and unavailable valuation semantics",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+          "lines": [
+            178,
+            212
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/accounting/double_entry_ledger.py#L178-L212"
+        },
+        {
+          "path": "gym-core/src/gym/domain/accounting/valuation.py",
+          "lines": [
+            50,
+            109
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/accounting/valuation.py#L50-L109"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+          "lines": [
+            395,
+            488
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/persistence/financial_store.py#L395-L488"
+        }
+      ],
+      "limitation": "Source and focused test review; parent owns full-suite execution. Does not authenticate exchange data."
+    },
+    {
+      "id": "QS02",
+      "classification": "Confirmed strength",
+      "confidence": "verified",
+      "title": "Exact risk corner envelope agrees with independent enumeration",
+      "evidence": [
+        "quant_governance_probe_results.json:100 cases×64 corners,zero mismatch",
+        {
+          "path": "gym-core/src/gym/domain/spot_risk.py",
+          "lines": [
+            1,
+            1
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/spot_risk.py#L1"
+        }
+      ],
+      "limitation": "Positive-denominator finite fixture space; supplied shock magnitudes are not empirically calibrated by this check."
+    },
+    {
+      "id": "QS03",
+      "classification": "Confirmed strength",
+      "confidence": "verified",
+      "title": "GRU analytical gradients match numerical derivatives",
+      "evidence": [
+        "quant_evidence_probe_results.json:all58 parameters per task,max errors1.05e-10 and4.00e-10",
+        {
+          "path": "gym-core/src/gym/services/forward/gru_engine.py",
+          "lines": [
+            1,
+            1
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/forward/gru_engine.py#L1"
+        }
+      ],
+      "limitation": "Small-model local mathematical correctness, not predictive advantage or extreme numerical stress."
+    },
+    {
+      "id": "QS04",
+      "classification": "Confirmed strength",
+      "confidence": "strongly supported",
+      "title": "Prospective release separates test targets from independent authority",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/services/prospective_inference.py",
+          "lines": [
+            1,
+            67
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/prospective_inference.py#L1-L67"
+        },
+        {
+          "path": "gym-core/src/gym/services/prospective_release.py",
+          "lines": [
+            1,
+            134
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/prospective_release.py#L1-L134"
+        },
+        {
+          "path": "gym-core/src/gym/services/governance/trial_multiplicity.py",
+          "lines": [
+            1,
+            150
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/governance/trial_multiplicity.py#L1-L150"
+        }
+      ],
+      "limitation": "A well-designed contract cannot substitute for a completed independent cohort."
+    },
+    {
+      "id": "QS05",
+      "classification": "Confirmed strength",
+      "confidence": "strongly supported",
+      "title": "Normalized target planner requires a certificate and fail-safe fallback",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/domain/target_portfolio_planner.py",
+          "lines": [
+            157,
+            193
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/target_portfolio_planner.py#L157-L193"
+        },
+        {
+          "path": "gym-core/tests/verification_oracles/test_convex_oracle.py",
+          "lines": [
+            1,
+            207
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/verification_oracles/test_convex_oracle.py#L1-L207"
+        }
+      ],
+      "limitation": "Parent executes existing independent CVXPY oracle; this review separately verified four legacy problems to8.11e-10 objective gap."
+    },
+    {
+      "id": "QS06",
+      "classification": "Confirmed strength",
+      "confidence": "verified",
+      "title": "Committed replay receipts retain hash and parity consistency",
+      "evidence": [
+        "quant_evidence_probe_results.json:22/22 manifest hashes;366 development paired transitions with zero recorded hash/difference mismatch"
+      ],
+      "limitation": "Referenced large raw archives are missing; internal receipt consistency is not fresh independent market replay."
+    },
+    {
+      "id": "QS07",
+      "classification": "Confirmed strength",
+      "confidence": "strongly supported",
+      "title": "Shared capital leases preserve reservation ownership through drain and late fills",
+      "evidence": [
+        {
+          "path": "gym-core/src/gym/domain/accounting/capital.py",
+          "lines": [
+            1,
+            194
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/accounting/capital.py#L1-L194"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/persistence/capital_leases.py",
+          "lines": [
+            1,
+            188
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/persistence/capital_leases.py#L1-L188"
+        },
+        {
+          "path": "gym-core/tests/test_capital_arbiter.py",
+          "lines": [
+            67,
+            160
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_capital_arbiter.py#L67-L160"
+        }
+      ],
+      "limitation": "Offline/integration contracts and tests, not funded authorization."
+    }
+  ],
+  "cross_review_references": [
+    {
+      "id": "SG03",
+      "owner": "outside_in",
+      "subject": "Instant gate ignores stale G1 evidence and holdout DSR/placebo thresholds"
+    },
+    {
+      "id": "SG07",
+      "owner": "outside_in",
+      "subject": "Candidate A retroactively applies newly selected holdings to prior open-to-open interval"
+    },
+    {
+      "id": "ARCH-06",
+      "owner": "architecture",
+      "subject": "Dashboard uses asynchronous stale per-venue quote observations without explicit comparison clock"
+    }
+  ],
+  "counts": {
+    "P1": 2,
+    "P2": 7,
+    "P3": 2
+  },
+  "funded_authority_assessed_or_exercised": false
+}

@@ -1,0 +1,5 @@
+{
+  "exit": -6,
+  "stderr": "[6:6:1208/165301.691973:FATAL:chrome/browser/process_singleton_posix.cc:292] Check failed: . socket() failed: Operation not permitted (1)\n[1208/165301.692267:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)\n[10:10:0100/000000.694339:ERROR:content/zygote/zygote_linux.cc:672] write: Broken pipe (32)\n",
+  "stdout": ""
+}

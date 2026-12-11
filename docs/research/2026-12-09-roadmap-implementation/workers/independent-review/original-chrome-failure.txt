@@ -1,0 +1,15 @@
+Source: GitHub workflow run 48182292672, job 147888342493, head 6271daa0.
+Retrieval: GitHub connector fetch_workflow_job_logs; only decisive non-secret lines retained.
+This is the original failed run, not the result of the repair.
+
+2026-12-08T23:05:18.4524020Z 3151 passed, 29 skipped, 3 warnings, 35 subtests passed in 260.67s (0:04:20)
+2026-12-08T23:05:19.6430737Z [36;1mecho "Domain coverage (minimum 93%)"[0m
+2026-12-08T23:05:19.6431573Z [36;1mecho "Core coverage (minimum 86%)"[0m
+2026-12-08T23:05:19.6432130Z [36;1mecho "Forward research coverage (minimum 50%)"[0m
+2026-12-08T23:05:21.9012941Z Domain coverage (minimum 93%)
+2026-12-08T23:05:22.6523769Z TOTAL                                                 13997    854  93.90%
+2026-12-08T23:05:22.6708646Z Core coverage (minimum 86%)
+2026-12-08T23:05:24.8132461Z Forward research coverage (minimum 50%)
+2026-12-08T23:06:26.5460147Z Error: ReferenceError: axe is not defined
+2026-12-08T23:06:26.5461077Z     at evaluate (/home/runner/work/Trade/Trade/gym-core/tests/browser_smoke.cjs:146:40)
+2026-12-08T23:06:26.5461635Z     at async /home/runner/work/Trade/Trade/gym-core/tests/browser_smoke.cjs:817:28

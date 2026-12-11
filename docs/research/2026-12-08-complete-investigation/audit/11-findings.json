@@ -1,0 +1,132 @@
+{
+  "schema": "tradinggym-root-findings/1",
+  "status": "complete_bounded_review",
+  "review_date": "2026-12-08",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "reviewer": "outside_in",
+  "scope": "Remaining Rust/core/IPC/service and Windows operations source batch; no local Rust or PowerShell execution and no live or funded actions.",
+  "findings": [
+    {
+      "id": "RO-01",
+      "title": "Update manifest is parsed, signed and retained through separate mutable-path reads",
+      "domain": [
+        "Deployment integrity",
+        "Operational recovery"
+      ],
+      "affected_component": "Windows stopped-service bundle updater and retained manifest evidence",
+      "classification": "Potential risk",
+      "severity": "P2",
+      "confidence": "strongly supported source finding; Windows interleaving unverified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "scripts/windows/Update-ReadOnlyExecutor.ps1",
+          "lines": [
+            79,
+            91
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/scripts/windows/Update-ReadOnlyExecutor.ps1#L79-L91"
+        },
+        {
+          "path": "scripts/windows/Update-ReadOnlyExecutor.ps1",
+          "lines": [
+            108,
+            159
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/scripts/windows/Update-ReadOnlyExecutor.ps1#L108-L159"
+        },
+        {
+          "path": "scripts/windows/ManifestSignature.ps1",
+          "lines": [
+            14,
+            37
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/scripts/windows/ManifestSignature.ps1#L14-L37"
+        },
+        {
+          "path": "scripts/windows/Test-ReadOnlyExecutor.ps1",
+          "lines": [
+            12,
+            191
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/scripts/windows/Test-ReadOnlyExecutor.ps1#L12-L191"
+        },
+        {
+          "path": "gym-core/tests/test_executor_publication.py",
+          "lines": [
+            25,
+            45
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_executor_publication.py#L25-L45"
+        },
+        {
+          "path": "gym-core/tests/test_release_signing.py",
+          "lines": [
+            22,
+            60
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_release_signing.py#L22-L60"
+        }
+      ],
+      "supporting_evidence": [
+        "11-remaining-rust-operations.md",
+        "11-coverage.csv",
+        "11-manifest-binding-model.py",
+        "11-manifest-binding-model-results.json"
+      ],
+      "reproduction": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python /workspace/scratch/d0ff2123179f/tradinggym-audit/11-manifest-binding-model.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/11-manifest-binding-model-results.json",
+        "scope": "Executed independent Python data-binding model using inspected repository signing functions, disposable generated keys and non-executable synthetic payload bytes. Actual PowerShell updater, Windows filesystem interleaving, service start and installed-host exploitation were not executed.",
+        "observed": [
+          "Signature accepts current B manifest",
+          "Candidate A matches previously parsed A hashes",
+          "B signature rejects selected A snapshot",
+          "Retained B bytes differ from selected A snapshot"
+        ]
+      },
+      "expected_behavior": "One immutable bounded manifest snapshot supplies expected hashes, signature verification and retained manifest bytes.",
+      "actual_behavior": "Expected hashes read at update line84; verifier rereads path at signature line36; retained file recopies path at update157. Source binary streams are pinned but no common manifest bytes/handle bind these reads.",
+      "root_cause": "Parsing, signature verification and retained-evidence publication independently reopen a mutable source path. Pinning each executable stream does not bind those separate manifest reads to a single byte snapshot.",
+      "impact": "If writable staging manifest changes, successful hash and signature checks need not describe the same selected bundle; retained manifest can differ and cause inconsistent launch evidence. Actual exploitation depends on filesystem permissions and interleaving.",
+      "active_caller_and_operational_reach": "Update-ReadOnlyExecutor.ps1 is an explicitly invoked elevated operational command for a fixed stopped and disabled service. The signed branch is used when a protected update-signing.pub exists. Exploitability requires mutation of the staging manifest during the operation; actual staging permissions and host access were not inspected. No scheduled invocation, automatic service start, funded action or installed-host exploit is demonstrated.",
+      "affected_downstream_components": [
+        "Selection and publication of the nine-member executor/helper binary bundle",
+        "Retained bundle.sha256 used as helper launch evidence",
+        "Update report signature status and selected source hashes"
+      ],
+      "existing_mitigations": [
+        "Explicit administrator operation",
+        "Stopped and disabled service",
+        "Protected destination ACLs",
+        "Pinned source executable streams and per-binary hashes",
+        "Publication marker and rollback",
+        "A stable administrator-controlled source manifest avoids the mutation precondition"
+      ],
+      "recommended_resolution": "Read the bounded manifest once into immutable bytes, then verify its signature, parse expected hashes and retain exactly that snapshot. Preserve the existing binary stream pinning, protected key checks, stopped/disabled preflight, publication marker and rollback.",
+      "alternative_resolutions": [
+        "Keep one source-manifest handle open with write/delete sharing denied and ensure parsing, signature verification and retained publication all consume that handle or one snapshot derived from it.",
+        "As a temporary operational restriction, stage the entire approved input in an administrator-controlled immutable directory before invocation and document that restriction; this reduces exposure but does not repair the code-level binding."
+      ],
+      "implementation_complexity": "Low to medium for the snapshot/API change; medium for a disposable Windows interleaving fixture. No venue or funded testing is required.",
+      "dependencies": "Manifest parser and signature helper APIs must accept identical bytes; installer/update tests should preserve exact encoding and bounded-input behavior. Actual Windows verification requires an isolated disposable environment, not the owner host.",
+      "acceptance_criteria": [
+        "Every successful signed update uses byte-identical parsed, signed and retained manifest snapshots.",
+        "A disposable Windows fixture replacing or changing the staging manifest between phases either refuses the input before publication or continues exclusively with the already verified snapshot.",
+        "The existing valid-signature, wrong-key, tampered-manifest, binary-mismatch, stopped/disabled and rollback negative cases remain valid.",
+        "The negative interleaving fixture does not start a service, use actual credentials or publish an executable bundle on a real host."
+      ],
+      "residual_risk": "A correct signature proves signer authorization over bytes, not correctness of those binaries or installed-host readiness.",
+      "evidence_distinction": {
+        "demonstrated": "Separate source read sites and synthetic A/B binding counterexample.",
+        "inferred_conditional": "Operational acceptance of a bundle outside the intended signature snapshot if the staging manifest can be changed at the required times.",
+        "not_demonstrated": "Actual Windows updater race, unauthorized host access, privilege escalation, service startup or capital movement."
+      }
+    }
+  ],
+  "coverage_counts": {
+    "full_source_read": 34,
+    "targeted_source_read": 4
+  },
+  "funded_authority_assessed_or_exercised": false
+}

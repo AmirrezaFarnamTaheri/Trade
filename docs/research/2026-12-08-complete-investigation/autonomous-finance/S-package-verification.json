@@ -1,0 +1,242 @@
+{
+  "status": "CONTENT_AND_INTEGRITY_GATES_PASSED",
+  "date": "2026-12-08",
+  "source_verification": "S-final-verification.json",
+  "scope": "All original experiment evidence and independent-review evidence retained; temporary reading/render/runtime files excluded.",
+  "publication_exclusions": [
+    {
+      "path": "22-package-receipt.json",
+      "reason": "self/outer receipt excluded to avoid circular hashes"
+    },
+    {
+      "path": "O-economic-feasibility.tokens.json",
+      "reason": "intermediate Markdown parser output"
+    },
+    {
+      "path": "O-economic-preview.pdf",
+      "reason": "render preview"
+    },
+    {
+      "path": "S-artifact-manifest.json",
+      "reason": "self/outer receipt excluded to avoid circular hashes"
+    },
+    {
+      "path": "TradingGYM-Autonomous-Financial-Intelligence-Report.tokens.json",
+      "reason": "intermediate Markdown parser output"
+    },
+    {
+      "path": "TradingGYM-Autonomy-Checkpoint-1.zip",
+      "reason": "prior checkpoint or final archive"
+    },
+    {
+      "path": "TradingGYM-Autonomy-Checkpoint-2.zip",
+      "reason": "prior checkpoint or final archive"
+    },
+    {
+      "path": "TradingGYM-Autonomy-Checkpoint-3.zip",
+      "reason": "prior checkpoint or final archive"
+    },
+    {
+      "path": "TradingGYM-Autonomy-Checkpoint-4.zip",
+      "reason": "prior checkpoint or final archive"
+    },
+    {
+      "path": "TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "reason": "prior checkpoint or final archive"
+    },
+    {
+      "path": "TradingGYM-Executive-Decision-Brief.tokens.json",
+      "reason": "intermediate Markdown parser output"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch1-0.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch1-1.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch1-2.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch1-3.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch2-0.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch2-1.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch2-2.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch3-0.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch3-1.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch4-0.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/batch4-1.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/03-architecture/evidence/fed-details.json",
+      "reason": "temporary web-tool evidence cache"
+    },
+    {
+      "path": "agents/06-execution/experiment/__pycache__/implementation.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/06-execution/experiment/__pycache__/oracle.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/09-data/experiment/__pycache__/fixture.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/09-data/experiment/__pycache__/oracle.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/09-data/experiment/__pycache__/selector.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/10-validation/working-copies/data/__pycache__/fixture.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/10-validation/working-copies/data/__pycache__/oracle.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/10-validation/working-copies/data/__pycache__/selector.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/10-validation/working-copies/execution/__pycache__/implementation.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/10-validation/working-copies/execution/__pycache__/oracle.cpython-312.pyc",
+      "reason": "runtime cache"
+    },
+    {
+      "path": "agents/12-strategy/primary-paper-0-extract.json",
+      "reason": "temporary publisher-reading extract"
+    },
+    {
+      "path": "agents/12-strategy/primary-paper-1-extract.json",
+      "reason": "temporary publisher-reading extract"
+    },
+    {
+      "path": "final-preview-1.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "final-preview-134.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "final-preview-2.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "final-preview-93.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "final-preview-contents.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-1.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-121.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-15.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-161.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-188.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-2.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-3.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-41.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "publication-preview-91.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview-page-1.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview-page-19.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview-page-2.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview-page-29.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview-page-3.png",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview.md",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview.pdf",
+      "reason": "render preview"
+    },
+    {
+      "path": "render-preview.tokens.json",
+      "reason": "render preview"
+    },
+    {
+      "path": "sources/exa-technology-discovery-raw.json",
+      "reason": "temporary web-tool response"
+    }
+  ],
+  "archive_integrity_note": "The outer 22-package-receipt.json records CRC and SHA256 checks after archive creation. The archive itself is excluded from its own manifest.",
+  "no_git_repository_duplication": true
+}

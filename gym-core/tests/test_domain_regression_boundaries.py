@@ -122,7 +122,8 @@ def test_bar_resampling_causal_closes_and_ineligible_gaps():
     minute_bars = [bar(i, float(100 + i), minutes=1, volume=10 if i < 4 else 0) for i in (0, 1, 2, 3, 5, 6)]
     full, partial = resample_1min_to_minutes(list(reversed(minute_bars)), 5)
     assert (full.open, full.close, full.volume, full.ts_avail) == (100, 103, 40, T0 + timedelta(minutes=5))
-    assert full.clock_complete and full.entry_eligible
+    # Minute 4 is absent: four of five closes cannot establish a complete clock.
+    assert not full.clock_complete and not full.entry_eligible
     assert not partial.clock_complete and not partial.entry_eligible and partial.mark_status == "STALE_MARK"
     assert partial.last_trade_age_bars == 1
 
@@ -178,11 +179,14 @@ def test_tmn_carry_depth_and_expiry_paths():
     with pytest.raises(ValueError, match="two-sided"):
         simulate_tmn_borrow_carry(terms, [replace(first, ask=None)])
     result = simulate_tmn_borrow_carry(terms, [last, first, replace(first, ts_avail=T0 + timedelta(seconds=1), bid=None)])
-    assert result.status == "RENEWAL_REJECTED_DAY21"
+    assert result.status == "RENEWAL_REJECTED_DAY21_PARTIAL"
     assert 90 < result.liquidation_fill_price_tmn < 100 and result.total_extend_fees_tmn > 0
+    assert result.filled_base_qty == 2 and result.residual_base_qty > 0
+    assert result.final_levered_equity_tmn is None and result.remaining_debt_tmn > 0
     assert result.roll_count == 0
     rolled = simulate_tmn_borrow_carry(replace(terms, allow_renewal_at_expiry=True), [first, last])
     assert rolled.roll_count == 1 and rolled.total_roll_fees_tmn > 0
+    assert rolled.status == "CLOSED_AT_HORIZON_PARTIAL" and rolled.residual_base_qty > 0
     comparison = compare_fx_appreciation_scenarios(terms, start_at=T0, horizon_days=2)
     assert set(comparison) == {D(0), D("0.25"), D("0.50")}
     assert comparison[D("0.50")].final_unlevered_1x_equity_tmn > comparison[D(0)].final_unlevered_1x_equity_tmn

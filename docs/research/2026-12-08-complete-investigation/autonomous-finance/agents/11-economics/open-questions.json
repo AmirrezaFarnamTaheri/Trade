@@ -1,0 +1,68 @@
+{
+  "schema": "open-questions/1",
+  "agent": "11-economics",
+  "questions": [
+    {
+      "id": "ECON-Q01",
+      "question": "What is the actual objective: personal research/learning, owner investment support, proprietary trading, or a customer product?",
+      "consequence": "Determines comparator, benefit measure, support obligations and acceptable budget."
+    },
+    {
+      "id": "ECON-Q02",
+      "question": "What capital is available separately for risk equity, personal reserves, business runway and setup?",
+      "consequence": "A model interval cannot identify owner affordability or acceptable loss."
+    },
+    {
+      "id": "ECON-Q03",
+      "question": "Which jurisdiction, legal entity, accounts, instruments, leverage permissions and investor tax status apply?",
+      "consequence": "Determines actual eligible opportunities, rights, financing and after-tax alternatives; none inferred."
+    },
+    {
+      "id": "ECON-Q04",
+      "question": "What actual fees, funding, borrow, custody, transfer and margin terms apply over time?",
+      "consequence": "Public examples and hypothetical equivalent rates cannot substitute for account evidence."
+    },
+    {
+      "id": "ECON-Q05",
+      "question": "What independently confirmed benchmark-relative benefit exists at relevant size after realistic implementation?",
+      "consequence": "Full-cost breakeven is not evidence that the required edge exists."
+    },
+    {
+      "id": "ECON-Q06",
+      "question": "What finite executable liquidity and stressed exit routes remain available at each location/deadline?",
+      "consequence": "Synthetic ADV bounds and consolidated wealth cannot establish capacity or liquidity survival."
+    },
+    {
+      "id": "ECON-Q07",
+      "question": "Who supplies qualified active coverage, backup, independent review, accounting and recovery?",
+      "consequence": "Nominal hours arithmetic does not establish a sustainable operating organization."
+    },
+    {
+      "id": "ECON-Q08",
+      "question": "Which datasets materially improve decisions after rights, cleaning, storage, validation and renewal cost?",
+      "consequence": "More information may add expense and multiple testing without marginal utility."
+    },
+    {
+      "id": "ECON-Q09",
+      "question": "What verified recurring user utility, willingness to pay, retention, support and acquisition cost exist?",
+      "consequence": "Non-alpha product hypotheses require direct evidence rather than assumed revenue."
+    },
+    {
+      "id": "ECON-Q10",
+      "question": "Which economic and operational thresholds does the owner choose for a bounded stage?",
+      "consequence": "Proposed gates are research recommendations; existing approvals and authority remain unchanged."
+    },
+    {
+      "id": "ECON-Q11",
+      "question": "How do actual cost functions change with size, market state, infrastructure scope and staff/service load?",
+      "consequence": "The fixed-cost, flat-side-cost model is a transparent screen, not an endogenous business/impact model."
+    },
+    {
+      "id": "ECON-Q12",
+      "question": "Does independent challenge identify arithmetic or interpretation defects in ECON-X01?",
+      "consequence": "Same-author exact oracle passes; external challenge is requested and must be recorded before calling it independently passed.",
+      "status": "resolved for registered arithmetic only",
+      "answer": "Separate validation specialist checks16278 identities/invariants across1292 rows, with no discrepancies beyond rounding; separate strategic reviewer confirms5 headline cases. No market/owner/business assumptions validated."
+    }
+  ]
+}

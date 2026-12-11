@@ -1,7 +1,6 @@
 """Validation, causal rule timelines, cost bands, and market summary helpers for portfolio replay."""
 from __future__ import annotations
 
-import sys
 from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import asdict
@@ -22,9 +21,10 @@ MAX_MULTICURRENCY_BOOK_OBSERVATIONS = 12_000_000
 MAX_MARKETS = 500
 
 
-def _max_observations() -> int:
-    mod = sys.modules.get("gym.services.portfolio")
-    return MAX_OBSERVATIONS if mod is None else getattr(mod, "MAX_OBSERVATIONS", MAX_OBSERVATIONS)
+def _checked_observation_limit(limit: int) -> int:
+    if type(limit) is not int or limit <= 0:
+        raise ValueError("observation limit must be a positive integer")
+    return limit
 
 
 def validate_mixed_exposure_policy(policy):
@@ -65,8 +65,10 @@ def fx_rebalance_limits(value, *, explicit_pair=False):
     return target, band, cap
 
 
-def _check_request(portal, symbols, t0, t1, cost, rules_mode, universe_selection, *, multicurrency=False):
+def _check_request(portal, symbols, t0, t1, cost, rules_mode, universe_selection, *, multicurrency=False,
+                   observation_limit: int = MAX_OBSERVATIONS):
     """Refuse malformed or over-budget portfolio requests before any replay state exists."""
+    observation_limit = _checked_observation_limit(observation_limit)
     db = portal.db
     if not isinstance(symbols, list) or not 2 <= len(set(symbols)) == len(symbols) <= MAX_MARKETS:
         raise ValueError(f"a portfolio needs 2..{MAX_MARKETS} distinct markets")
@@ -101,7 +103,7 @@ def _check_request(portal, symbols, t0, t1, cost, rules_mode, universe_selection
     for table, clock in tables:
         budget = (MAX_MULTICURRENCY_BOOK_OBSERVATIONS
                   if multicurrency and table == "book_top" and cost.order_type == "market" and not cost.walk_depth
-                  else _max_observations())
+                  else observation_limit)
         count = db.c.execute(f"SELECT count(*) FROM (SELECT 1 FROM {table} WHERE instrument_id IN ({placeholders}) "
                              f"AND {clock}>=? AND {clock}<? LIMIT ?)",
                              (*(portal.instrument_key(s) for s in symbols), iso(t0), iso(t1), budget + 1)).fetchone()[0]
@@ -136,15 +138,15 @@ def _rule_timeline(db, rules_mode):
     return rules_for, rule_evidence, (lambda at: None) if rules_mode == "today" else next_revision
 
 
-def _fx_tops(portal, t0, t1, label):
+def _fx_tops(portal, t0, t1, label, *, observation_limit: int = MAX_OBSERVATIONS):
     """USDTTMN quotes from a day before the window, within the observation budget."""
     start = t0 - timedelta(days=1)
-    _check_fx_budget(portal, "USDTTMN", start, t1, label)
+    _check_fx_budget(portal, "USDTTMN", start, t1, label, observation_limit=observation_limit)
     return portal.tops("USDTTMN", start, t1)
 
 
-def _check_fx_budget(portal, symbol, start, end, label):
-    limit = _max_observations()
+def _check_fx_budget(portal, symbol, start, end, label, *, observation_limit: int = MAX_OBSERVATIONS):
+    limit = _checked_observation_limit(observation_limit)
     count = portal.db.c.execute("SELECT count(*) FROM (SELECT 1 FROM book_top WHERE instrument_id=? "
                          "AND ts_avail>=? AND ts_avail<? LIMIT ?)",
                          (portal.instrument_key(symbol), iso(start), iso(end), limit + 1)).fetchone()[0]

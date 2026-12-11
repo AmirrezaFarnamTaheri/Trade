@@ -1,0 +1,72 @@
+[
+  {
+    "id": "OPEN-TIME-01",
+    "question": "What mandate, liability dates, risk currency and acceptable loss/liquidity limits govern decisions?",
+    "required_evidence": "Explicit user-approved investment policy; do not infer from timezone.",
+    "gate": "Before any strategy/portfolio objective is personalized",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-02",
+    "question": "Which instruments, venues, data uses and operational actions are actually permitted?",
+    "required_evidence": "Verified eligibility, agreements, data licensing and separate authority record.",
+    "gate": "Before data acquisition or execution beyond existing authorization",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-03",
+    "question": "What are actual account-specific fees, financing, borrow, settlement and redemption terms?",
+    "required_evidence": "Dated official instrument/account evidence and cash-flow semantics.",
+    "gate": "Before market economic claims",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-04",
+    "question": "What is the measured forecast decay and calibration for each instrument/horizon?",
+    "required_evidence": "Causal protected chronological trials with full variant census and uncertainty.",
+    "gate": "Before frequency optimization",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-05",
+    "question": "How much benefit does faster observation add at fixed decision and execution policy?",
+    "required_evidence": "Frozen observation-frequency or factorial signal/execution experiments.",
+    "gate": "Before costly high-frequency data commitments",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-06",
+    "question": "What are realistic end-to-end latency, queue, fill, cancel and adverse-selection distributions?",
+    "required_evidence": "Authorized matched order/event evidence or explicitly limited replay with tail stress.",
+    "gate": "Before short-horizon/HFT feasibility claims",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-07",
+    "question": "What capital interval survives fixed operations cost, nonlinear impact and stressed unwind?",
+    "required_evidence": "Actual resource budget, cost/capacity observations and treasury scenario constraints.",
+    "gate": "Before scaling or capital commitment",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-08",
+    "question": "Can every concurrent sleeve conserve reservations and preserve strategic/hedge purpose through partial fills and restart?",
+    "required_evidence": "Integrated ledger/arbiter/intent replay with independent conflict and failure review.",
+    "gate": "Before multi-controller financial authority",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-09",
+    "question": "Do independent reviewers agree the experiment protocol, code and interpretation match?",
+    "required_evidence": "Separate specialist review of all cases, exact ledger identities and limitations.",
+    "gate": "Consequential claim review before synthesis acceptance",
+    "status": "OPEN"
+  },
+  {
+    "id": "OPEN-TIME-10",
+    "question": "Which historical/current source capabilities are actually integrated and observed on an installed host?",
+    "required_evidence": "Same-head integration/operational receipts without treating historical code or inherited local tests as live proof.",
+    "gate": "Before readiness statements",
+    "status": "OPEN"
+  }
+]

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 from datetime import UTC, datetime
+from decimal import Decimal, DecimalException
 from pathlib import Path
 from statistics import median
 
@@ -103,37 +104,99 @@ def _load_evidence(evidence_dir: Path, *rel_paths: str) -> dict:
     return {}
 
 
-def _query_latest_venue_spreads(con) -> list[dict]:
+# Display policy for the recorder's default 30-second polling cadence. This is
+# receipt comparability, not execution eligibility or a calibrated market rule.
+QUOTE_DISPLAY_MAX_AGE_SECONDS = 120.0
+QUOTE_DISPLAY_MAX_SKEW_SECONDS = 30.0
+
+
+def _quote_time(raw) -> datetime | None:
+    try:
+        value = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return value.astimezone(UTC) if value.tzinfo is not None else None
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def _quote_observation(bid, ask, available, event, as_of, max_age) -> dict:
+    at, event_at = _quote_time(available), _quote_time(event)
+    age = (as_of - at).total_seconds() if at is not None else None
+    status = "FRESH_RECEIPT" if age is not None and 0 <= age <= max_age else (
+        "UNKNOWN_TIME" if age is None else "FUTURE_RECEIPT" if age < 0 else "STALE_RECEIPT")
+    if status == "FRESH_RECEIPT" and event is not None:
+        if event_at is None:
+            status = "UNKNOWN_EVENT_TIME"
+        elif event_at > at:
+            status = "FUTURE_EVENT"
+        elif (as_of - event_at).total_seconds() > max_age:
+            status = "STALE_EVENT"
+    mid, spread = None, None
+    try:
+        low, high = Decimal(str(bid)), Decimal(str(ask))
+        if not low.is_finite() or not high.is_finite() or not 0 < low <= high:
+            raise ValueError("invalid quote")
+        mid = (low + high) / 2
+        spread = ((high - low) / mid * 10000).quantize(Decimal("0.01"))
+    except (DecimalException, ValueError, OverflowError):
+        status = "INVALID_QUOTE"
+    return {"mid": mid, "spread": spread, "status": status,
+            "available_at": available, "event_at": event, "age_seconds": age,
+            "time": at}
+
+
+def _query_latest_venue_spreads(
+    con, *, as_of: datetime | None = None,
+    max_age_seconds: float = QUOTE_DISPLAY_MAX_AGE_SECONDS,
+    max_skew_seconds: float = QUOTE_DISPLAY_MAX_SKEW_SECONDS,
+) -> list[dict]:
+    as_of = datetime.now(UTC) if as_of is None else as_of
+    if as_of.tzinfo is None or any(not math.isfinite(x) or x < 0 for x in (max_age_seconds, max_skew_seconds)):
+        raise ValueError("venue comparison requires a zoned clock and nonnegative finite limits")
+    columns = {row[1] for row in con.execute("PRAGMA table_info(venue_quotes)")}
+    event_column = "q.ts_event" if "ts_event" in columns else "NULL"
     rows = con.execute(
-        "SELECT q.venue, q.symbol, q.bid, q.ask, q.spread_bps, q.ts_avail "
+        f"SELECT q.venue, q.symbol, q.bid, q.ask, q.ts_avail, {event_column} "
         "FROM venue_quotes q "
         "JOIN (SELECT venue, symbol, MAX(id) AS mid FROM venue_quotes GROUP BY venue, symbol) m "
         "ON q.id = m.mid WHERE q.symbol LIKE '%USDT'"
     ).fetchall()
     by_sym: dict[str, dict[str, dict]] = {}
-    for venue, sym, bid, ask, spread_bps, ts_avail in rows:
-        if not bid or not ask:
-            continue
-        mid_px = (float(bid) + float(ask)) / 2.0
-        by_sym.setdefault(sym, {})[venue] = {
-            "mid": mid_px,
-            "spread_bps": round(float(spread_bps), 2) if spread_bps is not None else None,
-            "ts_avail": ts_avail,
-        }
+    for venue, sym, bid, ask, ts_avail, ts_event in rows:
+        by_sym.setdefault(sym, {})[venue] = _quote_observation(
+            bid, ask, ts_avail, ts_event, as_of, max_age_seconds)
     out = []
     for sym in sorted(by_sym):
         nbx = by_sym[sym].get("nobitex")
         wlx = by_sym[sym].get("wallex")
         if not nbx and not wlx:
             continue
-        basis_bps = None
-        if nbx and wlx and wlx["mid"] > 0:
-            basis_bps = round((nbx["mid"] - wlx["mid"]) / wlx["mid"] * 10000.0, 2)
+        basis, skew = None, None
+        status = "MISSING_VENUE"
+        if nbx and wlx:
+            status = "UNUSABLE_QUOTE"
+            if nbx["status"] == wlx["status"] == "FRESH_RECEIPT":
+                skew = abs((nbx["time"] - wlx["time"]).total_seconds())
+                status = "EXCESSIVE_SKEW"
+                if skew <= max_skew_seconds:
+                    try:
+                        basis = ((nbx["mid"] - wlx["mid"]) / wlx["mid"] * 10000).quantize(Decimal("0.01"))
+                        if not math.isfinite(float(basis)):
+                            raise ValueError("unrepresentable basis")
+                        status = "COMPARABLE_RECEIPT_TIMES"
+                    except (DecimalException, ValueError, OverflowError):
+                        basis, status = None, "UNUSABLE_QUOTE"
         out.append({
             "symbol": sym,
-            "nbx_spread_bps": nbx["spread_bps"] if nbx else None,
-            "wlx_spread_bps": wlx["spread_bps"] if wlx else None,
-            "nbx_vs_wlx_basis_bps": basis_bps,
+            "nbx_spread_bps": float(nbx["spread"]) if nbx and nbx["status"] == "FRESH_RECEIPT" else None,
+            "wlx_spread_bps": float(wlx["spread"]) if wlx and wlx["status"] == "FRESH_RECEIPT" else None,
+            "nbx_vs_wlx_basis_bps": float(basis) if basis is not None else None,
+            "nbx_vs_wlx_basis_bps_exact": str(basis) if basis is not None else None,
+            "comparison_status": status, "comparison_as_of": as_of.isoformat(),
+            "receipt_skew_seconds": skew,
+            "nbx_observation": {k: v for k, v in nbx.items() if k not in {"mid", "spread", "time"}} if nbx else None,
+            "wlx_observation": {k: v for k, v in wlx.items() if k not in {"mid", "spread", "time"}} if wlx else None,
+            "max_age_seconds": max_age_seconds, "max_skew_seconds": max_skew_seconds,
+            "scope": "RECEIPT_TIME_COMPARISON_ONLY_NOT_EXECUTABLE_ARBITRAGE",
         })
     return out
 
@@ -200,9 +263,14 @@ def _read_latest_v2_shadow(v2_journal_path: Path | None) -> dict:
     }
 
 
-def _load_live_venue_telemetry(mv_db: Path | None, v2_journal_path: Path | None) -> dict:
+def _load_live_venue_telemetry(mv_db: Path | None, v2_journal_path: Path | None, *, as_of: datetime | None = None) -> dict:
     """Read live Nobitex/Wallex spreads, pools, margin ratios, fair prices, and v2 shadow hooks."""
+    as_of = datetime.now(UTC) if as_of is None else as_of
     out: dict = {
+        "as_of": as_of.isoformat(),
+        "comparison_policy": {"max_age_seconds": QUOTE_DISPLAY_MAX_AGE_SECONDS,
+                              "max_skew_seconds": QUOTE_DISPLAY_MAX_SKEW_SECONDS,
+                              "clock": "ts_avail", "event_time_when_available": True},
         "spreads": [],
         "pools": [],
         "margin_ratios": [],
@@ -213,7 +281,7 @@ def _load_live_venue_telemetry(mv_db: Path | None, v2_journal_path: Path | None)
         return out
     con = open_readonly_market_db(mv_db)
     try:
-        out["spreads"] = _query_latest_venue_spreads(con)
+        out["spreads"] = _query_latest_venue_spreads(con, as_of=as_of)
         out.update(_query_aux_venue_tables(con))
     finally:
         con.close()
@@ -228,6 +296,7 @@ def build_dashboard_payload(
     v2_journal_path: Path | None = None,
 ) -> dict:
     """Assemble all research panels from evidence JSON receipts and optional market.db histograms."""
+    built_at = datetime.now(UTC)
     first = _load_evidence(
         evidence_dir,
         "studies/core-ensemble/first-ensemble-decision-receipt.json",
@@ -297,7 +366,7 @@ def build_dashboard_payload(
         evidence_dir,
         "studies/execution-and-venues/nobitex-margin-vs-wallex-credit.json",
     )
-    live_venue = _load_live_venue_telemetry(multi_venue_db, v2_journal_path)
+    live_venue = _load_live_venue_telemetry(multi_venue_db, v2_journal_path, as_of=built_at)
 
     histograms = _compute_live_histograms(db_path) if (db_path is not None and db_path.is_file()) else {
         "leader": compute_return_histogram([]),
@@ -404,7 +473,7 @@ def build_dashboard_payload(
             })
 
     return {
-        "generated_at": datetime.now(UTC).isoformat(),
+        "generated_at": built_at.isoformat(),
         "histograms": histograms,
         "strategies": strategy_rows,
         "factor_attribution": deep.get("study_b_factor_attribution", {}),

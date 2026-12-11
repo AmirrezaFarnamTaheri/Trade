@@ -1,0 +1,53 @@
+{
+  "source_sha256": "7e1e533883fedff0c712802c422986c388905342dffe718c69c8800c37ea329d",
+  "weighted_mid_arithmetic_ast": "Module(body=[Assign(targets=[Name(id='denom', ctx=Store())], value=BinOp(left=Name(id='bid_qty', ctx=Load()), op=Add(), right=Name(id='ask_qty', ctx=Load()))), If(test=Compare(left=Name(id='denom', ctx=Load()), ops=[LtE()], comparators=[Constant(value=0)]), body=[Return(value=BinOp(left=BinOp(left=Name(id='bid', ctx=Load()), op=Add(), right=Name(id='ask', ctx=Load())), op=Div(), right=Call(func=Name(id='Decimal', ctx=Load()), args=[Constant(value=2)], keywords=[])))], orelse=[]), Return(value=BinOp(left=BinOp(left=BinOp(left=Name(id='bid', ctx=Load()), op=Mult(), right=Name(id='ask_qty', ctx=Load())), op=Add(), right=BinOp(left=Name(id='ask', ctx=Load()), op=Mult(), right=Name(id='bid_qty', ctx=Load()))), op=Div(), right=Name(id='denom', ctx=Load())))], type_ignores=[])",
+  "legacy_field_names": {
+    "RichSnapshot": [
+      "symbol",
+      "ts_avail",
+      "ts_event",
+      "bid",
+      "ask",
+      "bid_qty",
+      "ask_qty",
+      "microprice",
+      "spread_bps",
+      "top_age_ms",
+      "ofi_l1",
+      "l2_depth5_imbalance",
+      "depth_top_triggered",
+      "buy_aggressor_vol",
+      "sell_aggressor_vol",
+      "vwap",
+      "vpin",
+      "flags"
+    ],
+    "MicrostructureBar": [
+      "symbol",
+      "start",
+      "end",
+      "open_micro",
+      "high_micro",
+      "low_micro",
+      "close_micro",
+      "buy_aggressor_vol",
+      "sell_aggressor_vol",
+      "total_trade_vol",
+      "vwap",
+      "ofi_sum",
+      "vpin",
+      "book_updates",
+      "trade_count"
+    ]
+  },
+  "legacy_price": "101.5",
+  "observed_price": "101.5",
+  "separate_unknown_side_vwap_probe": {
+    "known_trade": "1 BUY at100",
+    "unknown_trade": "1 UNKNOWN at200",
+    "observed_vwap": "300",
+    "expected_all_trade_vwap": "150",
+    "expected_classified_only_vwap": "100",
+    "classification": "CONFIRMED_ARITHMETIC_DEFECT_OUTSIDE_LABEL_SCOPE"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "task": "independent-publication-review",
+  "status": "COMPLETE_NO_BLOCKER_FOUND",
+  "date": "2026-12-08",
+  "reviewed_scope": "Four canonical archives and their two nested ZIPs; publication is a separate parent-agent action.",
+  "archives": [
+    {
+      "archive": "audit",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-audit/TradingGYM-Audit-Package.zip",
+      "sha256": "d42e0a317c4c426163bdc7520d1aa1e29f9801c524e90f4cf70f12937046634b",
+      "bytes": 1191460,
+      "entry_count": 147,
+      "uncompressed_bytes": 6208419,
+      "crc_failure": null,
+      "unsafe_paths": [],
+      "symlinks": [],
+      "large_members_above_50MiB": [],
+      "publisher_name_candidates": [],
+      "pdf_entries": []
+    },
+    {
+      "archive": "external-rl",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-research/TradingGYM-Complete-Research-Package.zip",
+      "sha256": "64cb7cf13dac37b11b5a4229476aabcb630ec68c1053439633242a99e86ff9ef",
+      "bytes": 36391098,
+      "entry_count": 355,
+      "uncompressed_bytes": 50786885,
+      "crc_failure": null,
+      "unsafe_paths": [],
+      "symlinks": [],
+      "large_members_above_50MiB": [],
+      "publisher_name_candidates": [],
+      "pdf_entries": [
+        {
+          "path": "TradingGYM-Research-and-RL-Report.pdf",
+          "bytes": 559384
+        }
+      ]
+    },
+    {
+      "archive": "follow-through",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/TradingGYM-Follow-Through-Evidence.zip",
+      "sha256": "47d427543d2dfcddf8e9c64f35b0c6b2046c524069bfcc6e23a79549ce8f0844",
+      "bytes": 9607851,
+      "entry_count": 5810,
+      "uncompressed_bytes": 48468117,
+      "crc_failure": null,
+      "unsafe_paths": [],
+      "symlinks": [],
+      "large_members_above_50MiB": [],
+      "publisher_name_candidates": [],
+      "pdf_entries": [
+        {
+          "path": "tradinggym-follow-through/TradingGYM-Follow-Through-Report.pdf",
+          "bytes": 94890
+        }
+      ]
+    },
+    {
+      "archive": "autonomy",
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "sha256": "511b26c862c7332659e62e9d37aec5ef4de2c4ed395c4ab0dd8af63a2494c0bc",
+      "bytes": 38289769,
+      "entry_count": 855,
+      "uncompressed_bytes": 63963343,
+      "crc_failure": null,
+      "unsafe_paths": [],
+      "symlinks": [],
+      "large_members_above_50MiB": [],
+      "publisher_name_candidates": [],
+      "pdf_entries": [
+        {
+          "path": "TradingGYM-Autonomous-Financial-Intelligence-Report.pdf",
+          "bytes": 1314437
+        },
+        {
+          "path": "TradingGYM-Executive-Decision-Brief.pdf",
+          "bytes": 64619
+        },
+        {
+          "path": "figures/economic-frontier.pdf",
+          "bytes": 27415
+        },
+        {
+          "path": "figures/financial-architecture.pdf",
+          "bytes": 17626
+        },
+        {
+          "path": "figures/rl-comparison.pdf",
+          "bytes": 27247
+        },
+        {
+          "path": "figures/treasury-shortfall.pdf",
+          "bytes": 26940
+        }
+      ]
+    }
+  ],
+  "nested_archives": [
+    {
+      "name": "weekly-mutation-evidence.zip",
+      "entries": 8,
+      "crc": "PASS",
+      "unsafe_paths": 0,
+      "symlinks": 0
+    },
+    {
+      "name": "10-software-license-evidence.zip",
+      "entries": 364,
+      "crc": "PASS",
+      "unsafe_paths": 0,
+      "symlinks": 0
+    }
+  ],
+  "credential_scan": {
+    "tool": "gitleaks 8.24.2",
+    "binary": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/gitleaks",
+    "root_scan_exit_code": 1,
+    "root_scanned_bytes_approx": 101463659,
+    "root_findings": 234,
+    "classification_counts": {
+      "audit_classification_text": 21,
+      "financial_market_prose": 4,
+      "schema_field_name": 1,
+      "source_evidence_sha256": 208
+    },
+    "nested_scan_exit_code": 0,
+    "nested_scanned_bytes_approx": 6230198,
+    "nested_findings": 0,
+    "confirmed_credentials": 0,
+    "unresolved_findings": 0,
+    "new_allowlists_added": false,
+    "triage_file": "publication-secret-triage.json"
+  },
+  "publisher_content_review": {
+    "unexpected_publisher_pdf_candidates": 0,
+    "pdf_disposition": "Eight PDF members are project reports, executive brief or authored figures.",
+    "html_disposition": "All sixteen HTML members are portable report examples.",
+    "license_evidence": "Nested software license evidence contains intentional Cargo metadata and software-license files.",
+    "limits": "Inventory and contextual review, not a copyright certification or exhaustive semantic review of every binary."
+  },
+  "source_integrity": {
+    "original_archives_modified": false,
+    "repository_files_modified": false,
+    "external_writes": false
+  },
+  "limitations": [
+    "Secret scanning covers recognized textual patterns and decoded candidates; compressed scientific arrays, database binaries and PDF internals are not exhaustively semantically inspected.",
+    "No live credential validation was attempted.",
+    "This bounded check does not claim that a heuristic scanner can prove absence of all secrets."
+  ]
+}

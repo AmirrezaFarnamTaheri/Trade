@@ -1,0 +1,4 @@
+process,paths,rejections,rate,mc_se
+iid_mean_zero,20000,71,0.00355,0.00042055900299482356
+martingale_heteroskedastic,20000,149,0.00745,0.0006080500596168049
+persistent_signs_unconditional_mean_zero,20000,4720,0.236,0.0030025322646059943

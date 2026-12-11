@@ -19,7 +19,7 @@ function performancePanel(perf, quote) {
   const withheld = Object.entries(perf.abstentions || {});
   rows.push([t("couldNotAct"), withheld.length ? withheld.map(([reason, n]) => `${esc(reason.replace(/_/g, " ").toLowerCase())} ${num(n)}`).join(" · ") : esc(t("none"))]);
   const boot = r.bootstrap_90, bench = perf.benchmark;
-  if (boot) rows.push([t("sharpeRange"), `${ratio(boot.sharpe_per_period[0], 3)} … ${ratio(boot.sharpe_per_period[1], 3)}`],
+  if (boot) rows.push([t("sharpeRange"), boot.sharpe_per_period == null ? esc(t("unavailable")) : `${ratio(boot.sharpe_per_period[0], 3)} … ${ratio(boot.sharpe_per_period[1], 3)}`],
     [t("returnRange"), `${percent(boot.total_return[0], 2)} … ${percent(boot.total_return[1], 2)}`]);
   if (bench) rows.push([`${t("beta")} ${bench.name}`, ratio(bench.beta)], [t("alphaPeriod"), percent(bench.alpha_per_period, 3)],
     [t("infoRatio"), ratio(bench.information_ratio_per_period, 3)], [t("correlation"), ratio(bench.correlation)]);

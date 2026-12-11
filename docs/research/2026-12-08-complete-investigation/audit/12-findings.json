@@ -1,0 +1,85 @@
+{
+  "schema": "tradinggym-supplemental-findings/1",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "status": "complete bounded batch",
+  "findings": [
+    {
+      "id": "D01",
+      "title": "Diagnostic preflight accepts future quotes and expired instrument rules",
+      "domain": [
+        "D",
+        "T",
+        "R"
+      ],
+      "affected_component": "market_quality diagnostic calendar/preflight and active read-only diagnostics API",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/market_quality.py",
+          "lines": [
+            218,
+            272
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/market_quality.py#L218-L272"
+        },
+        {
+          "path": "gym-core/src/gym/services/market_quality.py",
+          "lines": [
+            449,
+            481
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/market_quality.py#L449-L481"
+        },
+        {
+          "path": "gym-core/src/gym/api/diagnostics.py",
+          "lines": [
+            234,
+            242
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/diagnostics.py#L234-L242"
+        }
+      ],
+      "supporting_evidence": [
+        "12-data-quality-probes.py",
+        "12-data-quality-probe-results.json",
+        "12-data-research-integration.md"
+      ],
+      "reproduction": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 tradinggym-audit/.venv/bin/python tradinggym-audit/12-data-quality-probes.py",
+        "scope": "Original source, synthetic in-memory SQLite; no network/source changes/real data"
+      },
+      "expected_behavior": "Only observations available at the cutoff count; future ages are not fresh; the valid interval of a rule must contain the cutoff.",
+      "actual_behavior": "Twenty future-only quotes yield FRESH at age -1200 seconds and ELIGIBLE. Separate valid_to-expired sole specification also yields ELIGIBLE with current quotes.",
+      "root_cause": "Missing upper query bound and nonnegative-age predicate; rule filter only tests valid_from.",
+      "impact": "False diagnostic confidence under clock anomalies, historical calls or expired rule intervals; no observed deployed error or funded bypass.",
+      "active_caller_and_operational_reach": "Active API uses server now and a read-only database. No order/admission consumer found for this preflight; funded_authority remains false.",
+      "affected_downstream_components": [
+        "Quality calendar",
+        "Data eligibility preflight UI/API"
+      ],
+      "existing_mitigations": [
+        "Read-only routes",
+        "funded_authority=false",
+        "Canonical DataPortal already has stronger cutoff/effective-interval predicates"
+      ],
+      "recommended_resolution": "Apply one cutoff to every query; require 0<=age<=maximum; reuse DataPortal effective interval semantics and disclose quote-count coverage.",
+      "alternative_resolutions": [
+        "Expose timestamped raw diagnostics without ELIGIBLE until an admissibility contract is centralized"
+      ],
+      "implementation_complexity": "Low implementation, medium policy/regression review",
+      "dependencies": [
+        "Declared cutoff/skew policy",
+        "Canonical effective interval and quality contract"
+      ],
+      "acceptance_criteria": [
+        "Both saved counterexamples refuse",
+        "Future append cannot alter earlier diagnostic result",
+        "Exact expiry, boundary and clock rollback cases covered"
+      ],
+      "residual_risk": "Causal timestamps do not authenticate source or establish data sufficiency, research power or liquidity."
+    }
+  ]
+}

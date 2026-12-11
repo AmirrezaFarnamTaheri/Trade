@@ -1,0 +1,69 @@
+{
+  "status": "UNRESOLVED_ADJUSTMENTS",
+  "reported_checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "assets",
+        "total"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "equity",
+      "kind": "EQUITY_BRIDGE",
+      "bindings": {
+        "assets": "assets",
+        "liabilities": "liabilities",
+        "equity": "equity",
+        "noncontrolling_interest": "nci"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "assets",
+        "liabilities",
+        "equity",
+        "nci"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "closing",
+        "opening",
+        "change"
+      ],
+      "accounting_semantics_verified": false
+    }
+  ],
+  "unresolved_adjustment_ids": [
+    "adjust-sbc"
+  ],
+  "accounting_review_verified": false
+}

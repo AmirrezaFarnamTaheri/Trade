@@ -1,0 +1,10 @@
+{
+  "schema": "queue-telemetry-verification/1",
+  "protocol_sha256": "174944cf87ffadc87d2f118c83d67c36094cbbccc56efe3319ad6ecd9b1e8bd3",
+  "script_sha256": "9c62fce7d191cc55cc66189ef6e5dcaf83f113117df51387b84a6860f0e41f88",
+  "synthetic_oracles": "SYNTHETIC_ORACLES_PASS",
+  "sqlite_readonly_source_before": "782debc07530611163f8727a99ed8cb55936b963e046c0e938678882c4656b3e",
+  "sqlite_readonly_source_after": "782debc07530611163f8727a99ed8cb55936b963e046c0e938678882c4656b3e",
+  "payload_canaries_absent": true,
+  "actual_workload_measured": false
+}

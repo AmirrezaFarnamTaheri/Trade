@@ -1,0 +1,255 @@
+{
+  "schema": "tradinggym-remaining-domain-findings/1",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "status": "complete",
+  "findings": [
+    {
+      "confidence": "verified",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/10-domain-probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/10-domain-probe-results.json",
+        "scope": "Isolated offline mathematical/contract fixtures; no tracked source mutation or live calls"
+      },
+      "funded_authority_demonstrated": false,
+      "id": "Q12",
+      "title": "Token NAV conversion reverses USD-per-USDT basis direction",
+      "domain": "FX valuation and RWA risk",
+      "affected_component": "NavReference.fair_quote_price",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/venue_contracts.py",
+          "lines": [
+            138,
+            150
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/venue_contracts.py#L138-L150"
+        },
+        {
+          "path": "gym-core/src/gym/domain/quoting_policy.py",
+          "lines": [
+            154,
+            161
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/quoting_policy.py#L154-L161"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/abantether.py",
+          "lines": [
+            126,
+            132
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/abantether.py#L126-L132"
+        },
+        {
+          "path": "gym-core/tests/test_financial_engine.py",
+          "lines": [
+            57,
+            58
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_financial_engine.py#L57-L58"
+        }
+      ],
+      "supporting_evidence": [
+        "10-domain-probe-results.json:nav_basis_direction",
+        "Declared field unit is USDT price in USD; the existing test asserts the same incorrect multiplication"
+      ],
+      "expected_behavior": "Underlying USD value divided by USD-per-USDT, then multiplied by quote-per-USDT and share ratio. A1.5% NAV guard rejects a materially mispriced token.",
+      "actual_behavior": "100USD underlying,0.8USD/USDT and quoteUSDT gives80USDT instead of125. The actual KillSwitchEvaluator sees token80USDT as fair and does not halt despite36% deviation from unit-consistent value.",
+      "root_cause": "The USD-per-USDT input is multiplied rather than divided; a test mirrors the implementation instead of checking dimensional consistency.",
+      "impact": "Wrong reference NAV/depeg response and risk-gate decisions for tokenized instruments under non-unit basis.",
+      "active_caller_and_operational_reach": "Used by quoting_policy.KillSwitchEvaluator and adapters.abantether.evaluate_abantether_guards. All in-repository NavReference construction sites found are tests; no current production NAV feed or funded route is demonstrated.",
+      "affected_downstream_components": [
+        "RWA NAV deviation kill switch",
+        "AbanTether quote premium guard"
+      ],
+      "existing_mitigations": [
+        "At basis1 the defect is numerically invisible",
+        "Current constructors found only in tests",
+        "Separate capital/scope/venue safeguards remain"
+      ],
+      "recommended_resolution": "Make units explicit; divide by positive finite USD-per-USDT, validate all conversion inputs, and update economic oracles.",
+      "alternative_resolutions": [
+        "If reciprocal quote was intended, rename/type it asUSDT-per-USD and migrate all construction/schema/test semantics explicitly"
+      ],
+      "implementation_complexity": "Low–medium",
+      "dependencies": [
+        "Canonical FX quote convention",
+        "Backward-compatible stored-field/unit migration if applicable"
+      ],
+      "acceptance_criteria": [
+        "100USD at0.8USD/USDT equals125USDT and at1.25 equals80USDT",
+        "Equivalent USD/USDT/TMN paths reconcile",
+        "Below/above-peg NAV guard fixtures use dimensional oracles",
+        "Zero/negative/nonfinite FX/share inputs refuse"
+      ],
+      "residual_risk": "Correct conversion still requires fresh reliable underlying/share-ratio/basis observations; no live feed was authenticated."
+    },
+    {
+      "confidence": "verified",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/10-domain-probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/10-domain-probe-results.json",
+        "scope": "Isolated offline mathematical/contract fixtures; no tracked source mutation or live calls"
+      },
+      "funded_authority_demonstrated": false,
+      "id": "Q13",
+      "title": "TMN carry simulator fabricates exit liquidity beyond displayed depth",
+      "domain": "Margin simulation and executable liquidation",
+      "affected_component": "tmn_carry._walk_bid_exit / simulate_tmn_borrow_carry",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/tmn_carry.py",
+          "lines": [
+            50,
+            67
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/tmn_carry.py#L50-L67"
+        },
+        {
+          "path": "gym-core/src/gym/domain/tmn_carry.py",
+          "lines": [
+            113,
+            154
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/tmn_carry.py#L113-L154"
+        },
+        {
+          "path": "gym-core/src/gym/domain/strategies/defensive_macro.py",
+          "lines": [
+            132,
+            157
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/strategies/defensive_macro.py#L132-L157"
+        },
+        {
+          "path": "gym-core/tests/test_domain_regression_boundaries.py",
+          "lines": [
+            170,
+            187
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_domain_regression_boundaries.py#L170-L187"
+        }
+      ],
+      "supporting_evidence": [
+        "10-domain-probe-results.json:tmn_thin_exit",
+        "Existing regression explicitly expects a full VWAP price with only two units of displayed depth for a much larger position"
+      ],
+      "expected_behavior": "No-replenishment observed-book liquidation cannot execute more than supplied volume; preserve residual units/liability or mark full liquidation unavailable.",
+      "actual_behavior": "A 19.80198-unit position with only 1 unit displayed at 100 is fully closed at 100. Modeled gross proceeds are 1,980.198 TMN, of which only 100 TMN is supported by displayed depth; the remaining 18.80198 units and 1,880.198 TMN are extrapolated. The result is CLOSED_AT_HORIZON with equity 980.198; offline macro stress still reports maintenance survival true and funded_authority false.",
+      "root_cause": "Unfilled remainder is priced at the last displayed level; absent-depth fallback also returns best bid without a capacity bound.",
+      "impact": "Overstated liquidity, false full-closure status and unqualified liquidation/stress economics in a contained offline research path. True executable result beyond displayed depth is unknown, not assumed zero.",
+      "active_caller_and_operational_reach": "Callable through defensive_macro.evaluate_tmn_borrow_stress and compare_fx_appreciation_scenarios; in-repository callers are research helper/tests and planning docs. No current service or funded integration found.",
+      "affected_downstream_components": [
+        "TMN carry versus spot study",
+        "Offline defensive macro maintenance survival summary"
+      ],
+      "existing_mitigations": [
+        "OfflineMarginResearchResult forbids funded authority",
+        "Separate margin.replay_margin and depth_walk_liquidation paths refuse insufficient observed depth",
+        "Result may still be negative; the defect is not evidence of actual profitable live trades"
+      ],
+      "recommended_resolution": "Return filled/residual quantities, proceeds and explicit unavailable/partial liquidation; reuse conservative depth-walk contract and bind any replenishment assumption to a labeled registered scenario.",
+      "alternative_resolutions": [
+        "Keep current behavior only as explicitly hypothetical unlimited-depth sensitivity, never executable liquidation or settled status",
+        "Disable carry advancement until real depth/rule/fee evidence exists"
+      ],
+      "implementation_complexity": "Medium",
+      "dependencies": [
+        "Shared execution depth result contract",
+        "Treatment of residual debt and fees",
+        "Horizon-comparable benchmark policy"
+      ],
+      "acceptance_criteria": [
+        "Total filled quantity never exceeds observed volume under no-replenishment",
+        "Thin/missing/invalid depth cannot produce a full-close receipt",
+        "Residual holdings/liabilities remain visible through liquidation/renewal/horizon cases",
+        "Stress output distinguishes mark solvency from executable liquidation",
+        "Same input compared with canonical depth-walk oracle"
+      ],
+      "residual_risk": "Queue/latency/replenishment, borrow terms, debt recourse and fee vintages need independent calibration; correcting depth alone does not qualify margin."
+    },
+    {
+      "confidence": "verified",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "reproduction": {
+        "command": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python /workspace/scratch/d0ff2123179f/tradinggym-audit/10-domain-probes.py",
+        "result_file": "/workspace/scratch/d0ff2123179f/tradinggym-audit/10-domain-probe-results.json",
+        "scope": "Isolated offline mathematical/contract fixtures; no tracked source mutation or live calls"
+      },
+      "funded_authority_demonstrated": false,
+      "id": "Q14",
+      "title": "HY covariance repair distorts an already positive-definite matrix while reporting zero repair",
+      "domain": "Covariance estimation and numerical diagnostics",
+      "affected_component": "async_covariance._jacobi_eigen_symmetric / _psd_repair / hayashi_yoshida_covariance",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/async_covariance.py",
+          "lines": [
+            50,
+            98
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/async_covariance.py#L50-L98"
+        },
+        {
+          "path": "gym-core/src/gym/domain/async_covariance.py",
+          "lines": [
+            101,
+            140
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/async_covariance.py#L101-L140"
+        },
+        {
+          "path": "gym-core/tests/test_quant_modeling.py",
+          "lines": [
+            81,
+            88
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_quant_modeling.py#L81-L88"
+        }
+      ],
+      "supporting_evidence": [
+        "10-domain-probe-results.json:hy_psd_repair_residual",
+        "Whole-repository exact-name caller search found public HY evaluation only in the two-symbol quant-modeling test",
+        "Forward helper and covariance_models instead call coarse_bar_shrunk_covariance_aligned"
+      ],
+      "expected_behavior": "The spectral floor should leave a matrix whose eigenvalues already exceed the floor unchanged within a declared tolerance, or refuse/report decomposition nonconvergence and any resulting change.",
+      "actual_behavior": "For 20 synchronized symbols and 32 finite returns (seed 20261208), the independent raw Gram matrix has minimum eigenvalue 0.00022817852446707675. The public HY function changes it by 15.894695% relative Frobenius norm (maximum entry change 0.0004079633936762443), but repair_trace_norm is 0.0; the actual change trace norm is 0.010312568728554235.",
+      "root_cause": "Jacobi decomposition stops after 80 individual rotations without a convergence/residual check; reconstruction discards remaining off-diagonal entries. The diagnostic only sums nominal eigenvalue clipping, so it omits unconverged reconstruction error.",
+      "impact": "A contained research estimator can silently alter covariance and misstate repair diagnostics at moderate dimension. Any downstream portfolio allocation would then receive unintended risks if this helper were adopted. This does not demonstrate a non-PSD output, current forward allocation failure or live loss.",
+      "active_caller_and_operational_reach": "hayashi_yoshida_covariance has a public domain API, but the only in-repository external call found is tests/test_quant_modeling.py:84 with two symbols. Current forward_helpers.py:134 and covariance_models.py:120 use the separate aligned coarse-bar shrinkage path, which does not call _psd_repair. No funded or service reach was demonstrated for this defect.",
+      "affected_downstream_components": [
+        "Optional asynchronous covariance research report",
+        "Any future allocator explicitly adopting the HY helper"
+      ],
+      "existing_mitigations": [
+        "Current forward covariance path is separate",
+        "The supplied fixture still returns a PSD matrix",
+        "Existing tiny-dimensional tests cover simpler converged cases"
+      ],
+      "recommended_resolution": "Use a dimension-aware convergent eigensolver or bounded Jacobi with explicit residual/convergence refusal; report the actual matrix-change norm separately from spectral clipping.",
+      "alternative_resolutions": [
+        "Keep the current pure-Python solver only within a documented dimension/convergence contract and reject residuals above tolerance",
+        "Use a trusted research eigensolver behind the existing data-only covariance interface"
+      ],
+      "implementation_complexity": "Low–medium",
+      "dependencies": [
+        "Declared numerical tolerance and covariance units",
+        "Dimension/runtime budget",
+        "Independent symmetric eigensolver oracle for verification"
+      ],
+      "acceptance_criteria": [
+        "Already-positive-definite 20-symbol synchronized Gram covariance remains unchanged within relative tolerance",
+        "Indefinite matrices match an independent spectral-floor oracle",
+        "Repair diagnostics equal the actual declared matrix-change norm and expose nonconvergence",
+        "Tests cover dimension scaling, ill conditioning, symbol permutation and finite-input rejection",
+        "Current aligned coarse-bar path remains distinct unless intentionally migrated"
+      ],
+      "residual_risk": "Correct PSD repair does not validate asynchronous sampling, stale-data handling, stationarity or statistical forecast quality."
+    }
+  ]
+}

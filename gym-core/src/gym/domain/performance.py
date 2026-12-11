@@ -165,6 +165,10 @@ def _ledger(orders, base, quote, booked):
 def return_moments(returns: list[float]) -> tuple[float, float, float, float]:
     """Mean, sample standard deviation, skewness and (non-excess) kurtosis."""
     n = len(returns)
+    # Summing then dividing identical binary floats can move the mean by one
+    # ulp and fabricate variance. Identical observations have zero sample dispersion.
+    if n and all(value == returns[0] for value in returns):
+        return returns[0], 0.0, 0.0, 3.0
     mu = fmean(returns)
     deviations = [r - mu for r in returns]
     var = sum(d * d for d in deviations) / (n - 1)
@@ -240,6 +244,11 @@ def _position_time(orders, start, end, base, quote):
     return min(1.0, total / span)
 
 
+def _constant_aware_mean(values):
+    """Preserve an exactly constant observed level despite summation roundoff."""
+    return values[0] if all(value == values[0] for value in values) else fmean(values)
+
+
 def _bootstrap(returns: list[float], seed: int = 0) -> dict:
     """90% stationary-block bootstrap ranges for per-period Sharpe and compounded return.
 
@@ -262,16 +271,23 @@ def _bootstrap(returns: list[float], seed: int = 0) -> dict:
                 index += 1
                 if index == n:
                     index = 0
-        mu = fmean(sample)
+        mu = _constant_aware_mean(sample)
         sd = math.sqrt(sum((r - mu) ** 2 for r in sample) / (n - 1))
-        sharpes.append(mu / sd if sd else 0.0)
+        if sd and math.isfinite(mu / sd):
+            sharpes.append(mu / sd)
         totals.append(math.prod(1 + r for r in sample) - 1)
     sharpes.sort()
     totals.sort()
     low, high = int(0.05 * (sims - 1)), int(0.95 * (sims - 1))
-    # Beside the probabilistic Sharpe, which counts bars as independent: blocks keep their dependence.
-    return {"simulations": sims, "mean_block": block, "sharpe_per_period": [sharpes[low], sharpes[high]],
-            "total_return": [totals[low], totals[high]], "probability_sharpe_positive": sum(x > 0 for x in sharpes) / sims}
+    # Undefined draws cannot become zero Sharpe or an unconditional probability.
+    # Return intervals still use every draw; a Sharpe interval requires all draws.
+    complete = len(sharpes) == sims
+    return {"simulations": sims, "mean_block": block,
+            "sharpe_status": "AVAILABLE" if complete else "UNAVAILABLE_DEGENERATE_RESAMPLES",
+            "defined_sharpe_draws": len(sharpes), "undefined_sharpe_draws": sims - len(sharpes),
+            "sharpe_per_period": [sharpes[low], sharpes[high]] if complete else None,
+            "total_return": [totals[low], totals[high]],
+            "probability_sharpe_positive": sum(x > 0 for x in sharpes) / sims if complete else None}
 
 
 def _benchmark(record: dict, periods_per_year: float | None) -> dict | None:
@@ -282,11 +298,11 @@ def _benchmark(record: dict, periods_per_year: float | None) -> dict | None:
     if len(pairs) < 3:
         return None
     strat, bench = [p[0] for p in pairs], [p[1] for p in pairs]
-    ms, mb = fmean(strat), fmean(bench)
+    ms, mb = _constant_aware_mean(strat), _constant_aware_mean(bench)
     var_b = sum((b - mb) ** 2 for b in bench) / (len(bench) - 1)
     cov = sum((s - ms) * (b - mb) for s, b in pairs) / (len(pairs) - 1)
     active = [s - b for s, b in pairs]
-    active_mean = fmean(active)
+    active_mean = _constant_aware_mean(active)
     tracking = math.sqrt(sum((a - active_mean) ** 2 for a in active) / (len(active) - 1))
     sd_s = math.sqrt(sum((s - ms) ** 2 for s in strat) / (len(strat) - 1))
     beta = cov / var_b if var_b else None
@@ -350,6 +366,8 @@ def minimum_track_record_length(sharpe: float, skew: float, kurtosis: float, *,
 def _lo_factor(returns: list[float], periods_per_year: float, max_lags: int = 20) -> tuple[float | None, int]:
     """Lo annualization with a Bartlett taper when the lag window is truncated."""
     if len(returns) < 3 or periods_per_year <= 0 or max_lags < 1:
+        return None, 0
+    if all(value == returns[0] for value in returns):
         return None, 0
     avg = fmean(returns)
     centered = [r - avg for r in returns]

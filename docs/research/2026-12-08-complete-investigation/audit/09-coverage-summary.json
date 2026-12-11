@@ -1,0 +1,30 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "status": "complete",
+  "unique_files": 44,
+  "inspection_counts": {
+    "full": 44
+  },
+  "groups": {
+    "api": 6,
+    "services": 20,
+    "commands": 4,
+    "adapters": 6,
+    "ui": 8
+  },
+  "total_lines": 5777,
+  "missing_paths": [],
+  "new_findings": [
+    "ARCH-07"
+  ],
+  "limitations": [
+    "Full-file source inspection is not proof of all behavior.",
+    "No fresh real-browser, Windows/native helper, real credential, live venue or funded operation verification.",
+    "Only the documented synthetic aiohttp reproduction was added; no full-suite rerun.",
+    "Team coverage must be reconciled by union of exact paths, not summed blindly."
+  ],
+  "source_status": {
+    "git_status_short": "",
+    "head": "3459570ee606ccaf9a794bd7588503891012242f"
+  }
+}

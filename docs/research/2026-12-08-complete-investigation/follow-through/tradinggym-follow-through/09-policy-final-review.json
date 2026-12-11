@@ -1,0 +1,114 @@
+{
+  "status": "LOCAL_POLICY_REMEDIATION_AND_REVIEW_COMPLETE_WITH_STATED_VERIFICATION_LIMITS",
+  "date": "2026-12-08",
+  "owned_test_file": "gym-core/tests/test_followthrough_policy_contracts.py",
+  "source_changes": [
+    "gym-core/src/gym/domain/portfolio_policy.py"
+  ],
+  "prior_actual_count": 193,
+  "prior_counts": {
+    "TEST_FAILURE": 149,
+    "PASS": 44
+  },
+  "remaining": [
+    "Root final-source integration and durable delivery; no known additional local production defect from this scoped pass"
+  ],
+  "current_owned_cases": 28,
+  "new_cases_added": 19,
+  "baseline_passed": 24,
+  "baseline_seconds": 0.16,
+  "baseline_log": "09-policy-independent-baseline-02.log",
+  "source_sha256": "4c84ac6a8351ac3b339a1d2a0ecd682a0e13df6828508115cedf6aa399c4e445",
+  "test_sha256": "593b69e5f9b788fb21258a86cb53ae23c94a2b1782e00f265ca5102a93f6d166",
+  "cohort": [
+    "tests/test_followthrough_policy_contracts.py",
+    "tests/test_portfolio.py",
+    "tests/test_portfolio_policy.py",
+    "tests/test_followthrough_mutation_contracts.py",
+    "tests/test_covariance_shrinkage.py",
+    "tests/test_hierarchical_risk_parity.py",
+    "tests/test_parkinson_volatility.py",
+    "tests/test_volatility_model_consumers.py",
+    "tests/test_regressions_market_models.py",
+    "tests/test_rebalance_comparison.py"
+  ],
+  "pre_fix_actual_mutants": {
+    "completed": 44,
+    "killed": 25,
+    "survived": 19
+  },
+  "confirmed_defect": {
+    "input_cash_buffer": "0.00000000000100000000000000000000000000000000000000000000000001",
+    "before_exact_residual": "-1E-62",
+    "independent_before_failures": 3,
+    "after_passed": 27,
+    "root_authorized": true
+  },
+  "repair": "Keep statistical targets; exact Fraction projection only reduces published exposures to cash, max-weight and existing correlation-group caps, then integer-floor quantizes at12places. Existing allocation waterfilling primitive was not reused because it redistributes headroom and would change policy semantics.",
+  "source_before_sha256": "4c84ac6a8351ac3b339a1d2a0ecd682a0e13df6828508115cedf6aa399c4e445",
+  "source_after_sha256": "bf088f183564b885c65c4b7c3cbc3f0a888b5cd1c46fbf30365e747f632972de",
+  "frozen_source_sha256": "bf088f183564b885c65c4b7c3cbc3f0a888b5cd1c46fbf30365e747f632972de",
+  "frozen_test_sha256": "48cac4ed51f7d0e82f9f4dcafc870d6e8f0900953c7314f36c376e9c6ce3debf",
+  "combined_baseline_passed": 121,
+  "combined_baseline_seconds": 2.36,
+  "actual_postfix_mutants": {
+    "completed": 193,
+    "killed": 175,
+    "survived": 18,
+    "timeouts": 0,
+    "harness_errors": 0,
+    "all_sources_restored": true,
+    "newly_killed_previously_surviving": 26,
+    "original_context_applications": 188,
+    "exact_line_context_rebases": 4,
+    "indentation_rebases": 1
+  },
+  "semantic_disposition_counts": {
+    "KILLED_BY_PUBLIC_CONTRACT_ORACLE": 175,
+    "DIAGNOSTIC_ARGUMENT_CHANGE": 2,
+    "SCOPED_EQUIVALENCE_PROVED": 2,
+    "FINITE_PRECISION_OUTPUT_CHANGE": 1,
+    "FINITE_PRECISION_SEED_SCALING_CHANGE": 2,
+    "ITERATIVE_ALGORITHM_CHANGE": 5,
+    "BOUNDED_ITERATION_CHANGE": 1,
+    "CONDITIONAL_FAILURE_MODE_DIFFERENCE": 1,
+    "CONDITIONAL_STATUS_DIAGNOSTIC_DIFFERENCE": 1,
+    "STOP_TOLERANCE_BOUNDARY_CHANGE": 1,
+    "READY_PATH_REDUNDANT_FAILED_PATH_DIAGNOSTIC": 1,
+    "DECIMAL_REPRESENTATION_CHANGE": 1
+  },
+  "bounded_verification_limits": [
+    "18 actual survivors are retained, not relabeled kills.13 have observed public diagnostic/target/availability/representation differences; two have complete invariant proofs.",
+    "IDs2458 and2460 defensive zero/nonpositive-risk reachability was not established; their conditional failure/status behavior is explicit, not called equivalent.",
+    "ID2471 is redundant on every READY path but may change failed-path diagnostics before publication; no universal equivalence claimed.",
+    "The5,000-case Gram-covariance search is bounded evidence, not a proof over all accepted histories.",
+    "No funded authority, real-market performance, venue fill realism or empirical strategy qualification is established."
+  ],
+  "artifacts": {
+    "09-policy-final-ledger.json": "73db17a504be4232fa0ce452c7bf5a44edbec7542172c18d41e65b638c3ae2c4",
+    "09-policy-final-ledger.csv": "77432bd94ab78fbad712f20411ba8e0e75d4eab4ad2e99c1ef7ad3e0c03fb493",
+    "09-policy-before-budget-fix.py": "4c84ac6a8351ac3b339a1d2a0ecd682a0e13df6828508115cedf6aa399c4e445",
+    "09-policy-exact-budget-probe.json": "3dbdf39c763bdc359d835d9ce7c1aa3b1396f9e1f333b2a8c9d684e888473cb4",
+    "09-policy-exact-budget-before-pytest.log": "18a1e9b3e2245ec9403694982fd4cf230a51d33cbca60b9b0ee10c2855b23ee5",
+    "09-policy-exact-budget-after-pytest.log": "a7753bbc4db37b99d711004bc34fd1b181bc8d67503c5b9f5e94f9483487e336",
+    "09-policy-exact-budget-after.json": "f1bf5d4fc93b709c9a0af9ee174a147faee85feecca5a7c2a2af18553f5aff22",
+    "09-policy-independent-pass-1/results.jsonl": "d045bda010d4e8e9e816851d2886985a06c68a721378175267296bca8d33549c",
+    "09-policy-postfix-pass-1/manifest.json": "038023133da7c18d9e543cb36ffd58d1e74ac2fdb2fab62e18199f714bf67426",
+    "09-policy-postfix-pass-1/results.jsonl": "54b3a3233ff2d1450182420b4e27460b5541101b426e123f8f493408dfcb422c",
+    "09-policy-postfix-pass-1/summary.json": "f778072b22cafb32311c08d30c9a520e592d79e25a0f1320d033c84a3f62020c",
+    "09-policy-postfix-pass-1/baseline.log": "a6f957db4b70730f4b01d497b6537b9cca464938eeb1527eedac88aa77b1834c",
+    "09-policy-semantic-witnesses.json": "ab0b9b375c047205a819dcdbee89e44d462e7fc58272d3a1812dc7b551939ba1",
+    "09-policy-boundary-witnesses.json": "520764eb26a6c472fb30c54e10e789b6cec98d55aae8878b22bff7a1c291102d",
+    "09-policy-tolerance-boundary-witness.json": "0da2ab92c7c4eecf5e08a70fdf811ff96ccf30faad2e45cbd080edbe1ce8858b",
+    "09-policy-three-asset-witness.json": "58d7a20c4ec6131dd0db50480b9601aebfcdc00423ac112585bf6cf3e15e95c1",
+    "09-policy-integer-boundary-proof.json": "e7a8bed4b626d9a281aa88040b55b3e86f742d7fdef404319b29e113f40d0350",
+    "09-policy-final-review.md": "42282f62269b15d1ba455e622e08d7ca5fd5fc8fa662bc2456ee291887d2a1eb"
+  },
+  "verification": {
+    "scoped_ruff": "PASS",
+    "scoped_diff_check": "PASS",
+    "artifact_hashes": "PASS",
+    "unique_current_policy_ids": 193,
+    "frozen_source_and_test_hashes": "PASS"
+  }
+}

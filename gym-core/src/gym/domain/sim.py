@@ -199,10 +199,14 @@ class CashBook:
     postings: list[dict] = field(default_factory=list)
 
     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):
-        self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount
-        if self.balances[ccy] < 0:
+        balance = self.balances.get(ccy, Decimal(0)) + amount
+        if not balance.is_finite():
+            raise ArithmeticError(f"{ccy} balance would go nonfinite ({kind} {ref})")
+        if balance < 0:
             raise ArithmeticError(f"{ccy} balance would go negative ({kind} {ref})")
-        self.postings.append({"t": iso(t), "ccy": ccy, "amount": str(amount), "kind": kind, "ref": ref})
+        posting = {"t": iso(t), "ccy": ccy, "amount": str(amount), "kind": kind, "ref": ref}
+        self.balances[ccy] = balance
+        self.postings.append(posting)
 
     def get(self, ccy: str) -> Decimal:
         return self.balances.get(ccy, Decimal(0))

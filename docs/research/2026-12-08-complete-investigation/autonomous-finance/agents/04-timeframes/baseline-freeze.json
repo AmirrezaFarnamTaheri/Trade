@@ -1,0 +1,10 @@
+{
+  "schema": "independent-baseline-freeze/1",
+  "created_utc": "2026-12-08T17:13:21.990562+00:00",
+  "baseline_file": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/independent-baseline.md",
+  "sha256": "f9e2b052e112276197ddb583f2213d9a742b4be33b1af4e74294aa69c917c842",
+  "sources_file": "sources.json",
+  "source_count_at_freeze": 19,
+  "statement": "TradingGYM source, project history, previous investigations, attached report, other specialist findings and root conclusions have not been inspected. Only the complete new user brief, shared recommendation schema, primary external sources and own first-principles reasoning informed this baseline.",
+  "immutable": true
+}

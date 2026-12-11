@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "run_id": "roadmap-implementation-2026-12-09",
+  "baseline_sha": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+  "branch": "research/complete-investigation-2026-12-08",
+  "pr": 114,
+  "roadmap_url": "https://chatgpt.com/space/page_67bc1f5a5fd4819187ec824310d74f26",
+  "status": "RECOVERED_SOURCE_AND_REFRESHED_TRACEABILITY_PUBLISHED_FINAL_CI_PENDING",
+  "workstreams": [
+    {
+      "id": "W01",
+      "status": "FINAL_CI_PENDING",
+      "implementation": "CI defects repaired; publication receipts retained",
+      "next": "Observe full final-head CI with the corrected verification profile; merge and installed-host qualification remain separate gates.",
+      "evidence": [
+        "workers/publication-security/report.md",
+        "workers/independent-review/report.md",
+        "workers/full-validation/report.md",
+        "workers/kernel-ci-profile/report.md"
+      ]
+    },
+    {
+      "id": "W02",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
+      "implementation": "Canonical exact spot postings; strict terms; immutable unsupported-fill quarantine; architecture ownership decisions",
+      "next": "Integrated CI and exact supported-scope review; specialized products remain outside qualified scope",
+      "evidence": [
+        "architecture-decisions.md",
+        "workers/financial-contracts/report.md",
+        "workers/temporal-capabilities/report.md",
+        "workers/temporal-capabilities/independent-review.md"
+      ]
+    },
+    {
+      "id": "W03",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
+      "implementation": "Structured facts with source-scoped revisions, receipt/public clocks, conflicts, current use rights and scaled consumers; bounded XBRL/adjustment, claim graph and model provenance contracts now integrated",
+      "next": "Final combined source review/CI, actual entitlement/authenticity and independent financial/model evidence; broader taxonomies and accounting adjudication remain outside qualified scope.",
+      "evidence": [
+        "workers/evidence-vertical/report.md",
+        "workers/independent-review/report.md",
+        "workers/financial-statements/report.md",
+        "workers/claim-dependencies/report.md",
+        "workers/model-provenance/report.md"
+      ]
+    },
+    {
+      "id": "W04",
+      "status": "BLOCKED",
+      "implementation": "Two task cards and paired quality/full-cost evaluator are executable",
+      "next": "Actual owner, recurring task, baseline, budget, rubric, licensed materials and decision required",
+      "evidence": [
+        "task-cards.json",
+        "workbench.md"
+      ]
+    },
+    {
+      "id": "W05",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
+      "implementation": "Synthetic thesis and dated-liquidity verticals; immutable thesis lifecycle, native reevaluation and bounded review queue; workbench CLI and isolated arithmetic published.",
+      "next": "Continuous scheduling/delivery and calibrated prioritization; actual permitted workflow and prospective quality/cost evidence.",
+      "evidence": [
+        "workers/evidence-vertical/report.md",
+        "workers/financial-contracts/report.md",
+        "workers/coordinator/lifecycle-cli/report.md",
+        "workers/coordinator/research-arithmetic/report.md"
+      ]
+    },
+    {
+      "id": "W06",
+      "status": "SUPPORTED_SCOPE_IMPLEMENTED_FINAL_CI_PENDING",
+      "implementation": "Existing supported paper lifecycle preserved and tested; strict external-fact translation and reconciliation strengthened",
+      "next": "Final integrated CI; actual venue fees/fills/depth and unsupported instrument lifecycle remain unknown",
+      "evidence": [
+        "workers/financial-contracts/report.md",
+        "workers/independent-review/report.md"
+      ]
+    },
+    {
+      "id": "W07",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
+      "implementation": "Exact dated liquidity, explicit conditional receipts/transfers and persistent missed deadlines; existing portfolio guards preserved",
+      "next": "Actual liabilities/access/owner/currency facts, wider product semantics and empirical marginal-allocation benefit",
+      "evidence": [
+        "workers/financial-contracts/report.md",
+        "workers/independent-review/cash-conservation-receipt.json"
+      ]
+    },
+    {
+      "id": "W08",
+      "status": "CONTINUATION_INTEGRATION_IN_PROGRESS_EXTERNAL_GATES_OPEN",
+      "implementation": "Transactional checkpoint snapshots/CAS/recovery; full trial census repair; protected protocols preserved",
+      "next": "Final CI, separately authorized reviewers/custody and new permitted prospective cohort; no holdout reuse",
+      "evidence": [
+        "workers/recovery-evaluation/report.md",
+        "workers/trial-census/report.md",
+        "workers/independent-rl-recovery/report.md"
+      ]
+    },
+    {
+      "id": "W09",
+      "status": "FROZEN_STUDY_COMPLETE_NO_ADOPTION",
+      "implementation": "Frozen RL0/RL1 study complete, independently reconstructed; negative/mixed result retained; no adoption",
+      "next": "Stop escalation on current evidence; real action support and RL2/RL3 prospective studies remain gated",
+      "evidence": [
+        "workers/rl-challenger/report.md",
+        "workers/independent-rl-recovery/report.md"
+      ]
+    },
+    {
+      "id": "W10",
+      "status": "REVIEW_COMPLETE_CONFORMANCE_FAILED_SCOPED",
+      "implementation": "Fifteen external candidates pinned/reviewed; frozen conformance experiment retained with two failed tolerance gates",
+      "next": "No runtime replacement; any adapter needs selected task, permissions and fresh conformance/economics",
+      "evidence": [
+        "workers/external-innovation/report.md"
+      ]
+    },
+    {
+      "id": "W11",
+      "status": "BLOCKED",
+      "implementation": "Native qualification dossier and exact scripts/source identities prepared; Windows key-owner repair implemented",
+      "next": "Actual installed host, SCM/access drill, artifact identity, owner/operator/venue evidence and recovery qualification",
+      "evidence": [
+        "workers/host-authority/dossier.md"
+      ]
+    },
+    {
+      "id": "W12",
+      "status": "DEFERRED",
+      "implementation": "Existing native authority mechanisms preserved; evidence fields explicitly unobserved",
+      "next": "Separately authorized owner/account/instrument/venue/artifact/budget/expiry scope after prerequisite qualification",
+      "evidence": [
+        "workers/host-authority/evidence-template.json"
+      ]
+    }
+  ],
+  "unknowns": [
+    "actual owner, recurring task and budget",
+    "licensed source and model-use rights",
+    "adjudicated real document authenticity and claim semantics",
+    "permitted venue-specific fees/fills/depth and capacity",
+    "installed-host and operator qualification",
+    "prospective efficacy and protected evaluation outcomes",
+    "independent authorized human approval and custody",
+    "financial account authority",
+    "external compatibility API callers",
+    "specialized derivatives, DeFi, tax and broader-market lifecycle scope"
+  ],
+  "completion_policy": "No aggregate percent. Record source, implementation, local tests, independent review, CI, merge, host and authority separately.",
+  "updated_date": "2026-12-09",
+  "user_timezone": "Asia/Tehran",
+  "implementation_head_observed": "a011f793a020a4eb1b0a9ef6269f6a7e138edbee",
+  "local_full_validation_source": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "merge_status": "NOT_MERGED",
+  "installed_host_status": "UNOBSERVED",
+  "financial_authority": "NOT_GRANTED",
+  "independent_review": {
+    "kind": "CROSS_AGENT_SCOPED_SOURCE_AND_RECONSTRUCTION",
+    "finance_and_evidence": "175 targeted tests; 288 cash cases / 864 scenarios",
+    "rl_and_recovery": "89 tests; all retained RL outcomes and recovery artifacts independently reproduced",
+    "authorized_human_approval": "UNOBSERVED",
+    "all_files_semantic_audit": false
+  },
+  "local_full_validation": {
+    "status": "PASSED",
+    "source_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+    "public_source_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+    "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+    "each_mode": {
+      "main_tests_passed": 3369,
+      "subtests_passed": 35,
+      "skipped_windows_only": 11,
+      "failures": 0
+    },
+    "coverage_percent": {
+      "domain": 93.9132,
+      "core": 88.5365,
+      "forward_listed": 72.9133
+    },
+    "report": "workers/full-validation/report.md"
+  },
+  "traceability": {
+    "recommendation_count": 133,
+    "capability_count": 28,
+    "completion_percentage": null,
+    "report": "workers/qualification-traceability/recommendation-traceability.md",
+    "explicitly_unimplemented": [],
+    "rule": "Path existence and partial implementation do not satisfy every original acceptance criterion.",
+    "recommendation_dispositions": {
+      "partial": 74,
+      "preserved_boundaries": 9,
+      "bounded_experiments_complete": 9,
+      "externally_blocked": 18,
+      "deferred": 23
+    },
+    "refresh_status": "PUBLISHED_AND_BYTE_IDENTICAL_HOSTED_REPRODUCTION_PASSED",
+    "capability_dispositions": {
+      "partial": 25,
+      "blocked": 2,
+      "bounded_experiments_complete": 1
+    },
+    "pinned_public_source_commit": "272aeff297256138195ae89772679a202967df73",
+    "pinned_public_tree": "35b04398939b7f97e7a62c31b44edc21efc7225c",
+    "unique_pinned_evidence_paths": 143,
+    "verification_run_id": 48362844539,
+    "receipt": "workers/qualification-traceability/public-refresh-receipt.json",
+    "original_acceptance_fully_satisfied": 0
+  },
+  "authoritative_live_checks": "https://github.com/AmirrezaFarnamTaheri/Trade/pull/114/checks",
+  "status_scope": "Published exact previously validated source tree, regenerated crosswalk and byte-identity check. Source-specific hosted CI and original continuation-export recovery remain separately observed; no broad acceptance or host qualification inferred.",
+  "prepublication_head_observed": "69ac97942e79aa3ccfd17e6ddc7f4702ab03186c",
+  "historical_ci_observations": [
+    {
+      "head": "f4e7ee9087c14f13edb9d6e29d5d3d34f2698ef8",
+      "run_id": 48187019224,
+      "status": "REPAIR_REQUIRED",
+      "failure": "Kernel job omitted existing verification group; Hypothesis import failed during collection before tests ran.",
+      "next": "Publish the repaired source and observe all applicable jobs at the final head.",
+      "local_repair_commit": "10e7f88ac0c5c9bd2e185cf60b12ad1bf26605b5",
+      "repair_validation": "Clean profile reproduced collection error; repaired locked verification profile passed 45 affected tests with zero skips. After unchanged property-test isolation, the minimal developer profile passed 23 ordinary liquidity tests with one explicit optional-module skip; full verification still passed 45 with zero skips."
+    }
+  ],
+  "current_remote_ci": {
+    "head": "a011f793a020a4eb1b0a9ef6269f6a7e138edbee",
+    "run_id": 48362844518,
+    "status": "IN_PROGRESS_LAST_OBSERVED",
+    "source_scope": "Recovered roadmap source and regenerated crosswalk; exact subsequent head must be checked separately."
+  },
+  "verified_hosted_checkpoint": {
+    "head": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+    "run_id": 48190352934,
+    "applicable_jobs_passed": 10,
+    "scheduled_only_jobs_skipped": 2,
+    "receipt": "workers/coordinator/hosted-checkpoint-38698.json"
+  },
+  "continuation_focused_validation": {
+    "source_commit": "ef9a3c50",
+    "main_tests_passed": 582,
+    "failures": 0,
+    "receipt": "workers/coordinator/continuation-validation/combined-focused.json",
+    "full_combined_suite": "PENDING"
+  },
+  "continuation_scopes": [
+    {
+      "id": "INV-04",
+      "implementation": "BOUNDED_XBRL_AND_ADJUSTMENTS_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_PASSED",
+      "remaining": "Full accounting adjudication, broader parser/taxonomy/product support and authenticated rights are unqualified."
+    },
+    {
+      "id": "RISK-03",
+      "implementation": "BOUNDED_CLAIM_DEPENDENCY_ASSESSMENT_INTEGRATED",
+      "review": "SCOPED_REVIEW_PASSED",
+      "remaining": "Actual legal/ownership adjudication, product terms and authentic dependency evidence are unqualified."
+    },
+    {
+      "id": "DATA-08",
+      "implementation": "IMMUTABLE_MODEL_PROVENANCE_AND_PAIRED_PROBES_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_FIXES_INTEGRATED",
+      "remaining": "Real model provenance, external outcome custody and prospective efficacy are unknown."
+    },
+    {
+      "id": "TIME-01/PORT-04",
+      "implementation": "TYPED_DECISION_CLOCK_CONTEXT_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_FIXES_INTEGRATED",
+      "remaining": "External callers, market calendars and broader cross-product consumers need explicit qualification."
+    },
+    {
+      "id": "ARCH-03/CAP-24",
+      "implementation": "CAPABILITY_PROPOSAL_REVIEW_INTEGRATED",
+      "review": "INDEPENDENT_REVIEW_FIXES_INTEGRATED",
+      "remaining": "Authenticated issuer, atomic counters and native effect integration remain unqualified; no permissions issued."
+    },
+    {
+      "id": "INV-11",
+      "implementation": "BOUNDED_LIFECYCLE_AND_CLI_PUBLISHED",
+      "review": "RETAINED_SCOPED_EVIDENCE",
+      "remaining": "Continuous scheduling/delivery and measured portfolio-impact review prioritization remain open."
+    }
+  ],
+  "recovery_publication": {
+    "recovered_source_commit": "272aeff297256138195ae89772679a202967df73",
+    "recovered_tree": "35b04398939b7f97e7a62c31b44edc21efc7225c",
+    "previous_local_validation_commit": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+    "exact_tree_recovered": true,
+    "original_local_commit_objects_available": false,
+    "original_continuation_export": {
+      "expected_anchor_sha256": "f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3",
+      "expected_database_sha256": "c8190dfb00071bb8857af3e64471f5cbd48e3df377a83aa6008b398f8ff2b066",
+      "expected_history_sha256": "60ee131e9195b05ff60d5eb80f685590a07295b200006aa872ff65728c96fd42",
+      "status": "EXACT_ARTIFACT_UNAVAILABLE",
+      "note": "Earlier public exports recovery-01 and recovery-02 have different anchors; not a substitute."
+    },
+    "original_local_full_validation_receipts": "Reported in prior PR body; later exact raw receipts unavailable. New hosted results separately observed."
+  },
+  "closure_checkpoint": {
+    "status": "PARTIAL_CLOSURE",
+    "closure_items": [
+      {
+        "item": "Publish recovered arithmetic and lifecycle CLI source",
+        "status": "COMPLETE_EXACT_TREE"
+      },
+      {
+        "item": "Remote tree equality",
+        "status": "COMPLETE_RECOVERED_SOURCE_TREE"
+      },
+      {
+        "item": "Regenerate 133+28 crosswalk",
+        "status": "COMPLETE_REPRODUCED_AND_COMMITTED"
+      },
+      {
+        "item": "Independently verify original final continuation export",
+        "status": "BLOCKED_EXACT_BYTES_UNAVAILABLE"
+      },
+      {
+        "item": "Execute final-head CI",
+        "status": "PENDING_EXACT_LATEST_HEAD"
+      },
+      {
+        "item": "Complete independent semantic review",
+        "status": "OPEN"
+      },
+      {
+        "item": "Synchronize docs/PR/Page",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "item": "Merge qualification",
+        "status": "OPEN_NO_MERGE_AUTHORIZED_BY_THIS_PASS"
+      }
+    ],
+    "audit_pr": 123,
+    "previous_audit_green_head": "eef3960592531e75b2de2c601ff87b9817c91200",
+    "previous_audit_green_run": 48320828618
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "tracked_files": 1651,
+  "inspection_counts": {
+    "mechanical": 1575,
+    "targeted": 41,
+    "full": 16,
+    "search-only": 19
+  },
+  "all_files_mechanically_inventoried": true,
+  "runtime_python_ast_modules": 374,
+  "independent_semantic_read_files": 57,
+  "limitations": "Conservative individual reviewer coverage; full means content read, not exhaustively audited. Team coverage must merge other workstreams. Unread files retained explicitly unknown in disposition register."
+}

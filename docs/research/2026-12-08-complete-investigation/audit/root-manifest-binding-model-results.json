@@ -1,0 +1,10 @@
+{
+  "source_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "scope": "Independent data-binding model; actual PowerShell/Windows path not executed",
+  "synthetic_data_only": true,
+  "signature_accepts_current_path_B": true,
+  "candidate_A_matches_previously_parsed_hashes_A": true,
+  "signature_accepts_selected_snapshot_A": false,
+  "retained_path_bytes_equal_selected_snapshot": false,
+  "inference": "Separate successful checks do not bind parsed, signed and retained bytes to one manifest snapshot."
+}

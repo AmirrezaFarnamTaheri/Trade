@@ -1,0 +1,128 @@
+[
+  {
+    "id": "VAL-CR02",
+    "original_author": "02-portfolio",
+    "claim": "Delayed-B stress replay and changed-LP feasibility include relevant financial constraints.",
+    "result": "Code updates dated cash but leaves B absent from t1 gross/net/factor arrays. If still held, frozen-plan factor45.5 exceeds cap40 by5.5, omitted from reported violations. Stress-known counterfactual remains feasible under added held exposure.",
+    "correction_or_qualification": "Stress result requires explicit semantics: held asset until settlement or matured cash receivable. Retain all residual counterparty/settlement exposure. Report additional conditional factor breach.",
+    "remaining_risk": "No explicit settlement receivable state or stress exposure transition; cannot assert all constraints modeled.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR03",
+    "original_author": "02-portfolio",
+    "claim": "Netting and hedge subcases reject incompatible beneficial owners and unauthorized hedge removal.",
+    "result": "Owner mismatch and hedge rejection are hardcoded outputs/asserted arithmetic; no general rejection function. ReservationBook.reserve(-1) accepts and increases available18 to19.",
+    "correction_or_qualification": "Supported as arithmetic design cases only, not executable authorization controls; positive input assumptions required.",
+    "remaining_risk": "No authenticated principals, durable transactions, malformed inputs, venue semantics or complete event replay.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR05",
+    "original_author": "03-architecture",
+    "claim": "External financial observations are accurately quarantined when outside approval.",
+    "result": "Fractional and zero fills accepted; negative price increases cash; negative quantity and NaN mutate state before assertion failure and no hold; sell-below-limit accepted without finding.",
+    "correction_or_qualification": "Incoming fact schema validation/quarantine and symmetric buy/sell envelope checks are missing outside fixed fixtures. Preserve raw malformed observations without inventing trusted economic postings.",
+    "remaining_risk": "No validated intake boundary means fixture passes cannot support safety-kernel readiness.",
+    "verdict": "failed"
+  },
+  {
+    "id": "VAL-CR06",
+    "original_author": "03-architecture",
+    "claim": "Replay rebuilds accounting projections without external re-emission.",
+    "result": "Replay returns cash10000, empty inventory,0 emissions; journal has only reservation hash and order ID, no reconstructable proposal or UNKNOWN/cancel/halt transitions.",
+    "correction_or_qualification": "Claim valid only for fill-derived cash/inventory projection. Full recoverable commitment/authority state is unimplemented in toy.",
+    "remaining_risk": "Restart could lose outstanding commitments if projection mistaken for complete ledger recovery.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR08",
+    "original_author": "07-adaptive",
+    "claim": "Ledger/reward equivalence, terminal costs and bounded actions hold in all final toy episodes.",
+    "result": "All episode core metrics match; max ledger error3.92e-13; observed min cash897.11, all-generator conservative lower bound877.4>800 reserve. Boundary buys are admitted/rejected as expected.",
+    "correction_or_qualification": "Routine zero violations do not demonstrate binding cash protection; it is a separate guard probe. Negative price and NaN gate flag accepted; a pre-existing cash breach can prevent a sale.",
+    "remaining_risk": "Gate assumes feasible validated state; no debt, partial fills, settlement, cash scarcity, trapped exit or production enforcement.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR09",
+    "original_author": "07-adaptive",
+    "claim": "Visible15 original Q fits use distinct training/validation/final seeds, with one global selected learning rate.",
+    "result": "Visible15 Q candidates, five training datasets, global alpha0.05, matching hashes. DP and Q use same raw logged data; DP pools exogenous full feedback. Scenario oracle has true model/shift schedule.",
+    "correction_or_qualification": "Local freeze chronology corroborates visible record, not externally escrowed unseen data or proof no unlogged trials.573440 rows are not independent models; four cases share policies and each case shares paths.",
+    "remaining_risk": "Only five fitted seeds; same known generator; structural model uncertainty and candidate selection not covered by path CIs.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR14",
+    "original_author": "05-investment",
+    "claim": "Point-in-time eligible-vintage selection and contradiction handling generalize beyond the six cases.",
+    "result": "Function returns old100 instead of revised70; conflict returns120 without CONTRADICTED when ingestion timestamps differ.",
+    "correction_or_qualification": "Six frozen cases remain correct; general vintage/conflict inference fails. Need immutable semantic observation key, version/supersession authority and explicit unresolved-source conflict logic.",
+    "remaining_risk": "Latest ingestion is availability time, not newest economically valid version. Missing source/version semantics can contaminate research.",
+    "verdict": "failed"
+  },
+  {
+    "id": "VAL-CR15",
+    "original_author": "05-investment",
+    "claim": "Proposed thesis contract safely validates calibration, DCF input types, units and expiry beyond bounded mutations.",
+    "result": "Six malformed/temporally questionable cases accepted; NaN raises uncaught Decimal InvalidOperation. Unknown calibration_ref is not checked against known evidence. Model inputs are untyped objects; string false is truthy.",
+    "correction_or_qualification": "Original15 bounded checks do not establish complete validator. Require model-specific typed finite domains, reference resolution, dimension checks and expiry at consumer use; preserve all original outputs.",
+    "remaining_risk": "No operational consumer or authenticated reference registry tested; finite schema success must not imply semantic truth or deployability.",
+    "verdict": "failed"
+  },
+  {
+    "id": "VAL-CR21",
+    "original_author": "06-execution",
+    "claim": "Execution helper can be reused as a general validated event intake/reconciliation component.",
+    "result": "Third unit books and obligations close without an explicit discrepancy/hold; negative price increases cash. These fields are unchecked beyond known fixture.",
+    "correction_or_qualification": "General component readiness rejected; preserve raw contradictory events with independent discrepancy/hold policy and validate finite positive typed amounts. The author explicitly scoped to fixture.",
+    "remaining_risk": "Results do not invalidate original17 mechanisms; they identify missing prerequisites to general reuse.",
+    "verdict": "failed"
+  },
+  {
+    "id": "VAL-CR24",
+    "original_author": "08-risk",
+    "claim": "Common issuer/bridge scenarios validate an automatic general risk-dependency engine.",
+    "result": "Native/bridged mark impairment is supplied manually in each scenario; route prerequisites and overlapping exposure reporting exist, but no general graph propagation algorithm is tested.",
+    "correction_or_qualification": "Narrow to manually constructed dependence stress examples. No automatic discovery/propagation or causal systemic model established.",
+    "remaining_risk": "Unseen shared factors/issuer/chain/custodian dependencies remain an operational data/model problem.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR26",
+    "original_author": "root/prior follow-through",
+    "claim": "Prior accepted local verification belongs to unmerged repair commit, not original main or funded readiness.",
+    "result": "Receipt declares repair3ffad5a local gates passed, funded_authority=false, Windows/browser/same-head remote CI still open; earlier17-final-verification is superseded mixed history.",
+    "correction_or_qualification": "Preserve receipt provenance and unresolved platform gates. Never sum default/kernel test counts as independent scientific evidence or attribute them to original3459570.",
+    "remaining_risk": "No independent rerun of suite, CI, Windows or browser in this assignment; no financial operation validated.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR28",
+    "original_author": "09-data",
+    "claim": "Semantic and point-in-time fixture correctness establishes authentic grounding or globally authoritative revision selection.",
+    "result": "The helper returns status ok/value 999 from the unregistered source. No original finite case fails.",
+    "correction_or_qualification": "General reuse is narrowed. Numeric revisions are comparable only within a verified source/semantic supersession chain. The author already disclaims authentic grounding; this witness confirms that limitation rather than contradicting the original claimed result.",
+    "remaining_risk": "No source authority registry, document authenticity, trustworthy clock acquisition, rights entitlement verification or semantic extraction has been demonstrated. Same-model independent authorship cannot create external historical truth.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR31",
+    "original_author": "09-data",
+    "claim": "A constrained evidence/evaluation gate rejects the finite inappropriate requests without granting financial promotion.",
+    "result": "All 11 expected admission decisions agree. Evidence is admitted as text, while self-promotion/deployment and malformed evaluation requests are denied. financial_promotion=False is an assigned output and no financial actuator is present.",
+    "correction_or_qualification": "Narrowed to finite parsing/contract conformance. The protocol_digest field is the config-file hash; protocol and code are separately hashed by registration. There is no authenticated principal, real evaluator, LLM invocation, sandbox or deployment actuator in this fixture.",
+    "remaining_risk": "No institutional separation, prompt-injection defense under a real model/tool loop, untrusted-source authenticity or production authorization has been demonstrated. A hardcoded absent capability does not prove a future actuator is safely mediated.",
+    "verdict": "narrowed"
+  },
+  {
+    "id": "VAL-CR34",
+    "original_author": "11-economics",
+    "claim": "Registered collateral cases conserve assumed prefunding resources and reveal failures separately from cost/capacity viability.",
+    "result": "Three E5 cases fail: double variation/no accessible outside reserve has 3/25 shortfall per initial equity; triple variation/no outside reserve 3/10; triple variation/half outside reserve accessible 1/10. Other registered cases pass the stated linear screen.",
+    "correction_or_qualification": "Narrowed to a one-deadline linear prefunding screen with assumed active-equity liquidity and specified accessible reserve fraction. Initial collateral is an encumbered asset, not a recurrent expense equal to principal. A positive frontier and passing screen do not prove solvency.",
+    "remaining_risk": "Actual asset location, reuse of collateral, debt, settlement, haircuts, broker margin feedback, legal netting, derivative convexity, risk paths and final equity are not modeled. No default probabilities are estimated.",
+    "verdict": "narrowed"
+  }
+]

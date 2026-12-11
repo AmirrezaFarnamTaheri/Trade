@@ -1,0 +1,4 @@
+.......................                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/property_stateful/test_liquidity_ladder.py:7: could not import 'hypothesis': No module named 'hypothesis'
+23 passed, 1 skipped in 0.39s

@@ -1,0 +1,142 @@
+{
+  "status": "FINAL",
+  "specialist_directories": 12,
+  "recommendations": 133,
+  "source_records": 349,
+  "external_source_records": 304,
+  "local_evidence_records": 45,
+  "distinct_normalized_source_urls": 252,
+  "source_count_caveat": "Source records and URLs are not counts of independent studies or independently reproduced claims. Discovery-only Exa and academic-search leads are excluded.",
+  "recommendation_decisions": {
+    "adapt": 36,
+    "build": 36,
+    "experiment": 28,
+    "defer": 10,
+    "integrate": 12,
+    "reject": 3,
+    "adopt": 8
+  },
+  "origins": [
+    {
+      "directory": "agents/01-markets",
+      "baseline_sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+      "freeze_exists": true,
+      "frozen_sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:00:15.154318+00:00",
+      "recommendation_count": 8,
+      "source_count": 41
+    },
+    {
+      "directory": "agents/02-portfolio",
+      "baseline_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+      "freeze_exists": true,
+      "frozen_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T16:55:12.112731+00:00",
+      "recommendation_count": 12,
+      "source_count": 23
+    },
+    {
+      "directory": "agents/03-architecture",
+      "baseline_sha256": "468e96334ac9498e4a21f8684b8b4b09eb40d5b744baf72ed2ab3e1bc4b8b0af",
+      "freeze_exists": true,
+      "frozen_sha256": "468e96334ac9498e4a21f8684b8b4b09eb40d5b744baf72ed2ab3e1bc4b8b0af",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T16:54:36.779647+00:00",
+      "recommendation_count": 10,
+      "source_count": 15
+    },
+    {
+      "directory": "agents/04-timeframes",
+      "baseline_sha256": "f9e2b052e112276197ddb583f2213d9a742b4be33b1af4e74294aa69c917c842",
+      "freeze_exists": true,
+      "frozen_sha256": "f9e2b052e112276197ddb583f2213d9a742b4be33b1af4e74294aa69c917c842",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:13:21.990562+00:00",
+      "recommendation_count": 10,
+      "source_count": 23
+    },
+    {
+      "directory": "agents/05-investment",
+      "baseline_sha256": "c98fd7bd2dc35788e89a16ae40a564de95710109871811bd47f45a96e8302e83",
+      "freeze_exists": true,
+      "frozen_sha256": "c98fd7bd2dc35788e89a16ae40a564de95710109871811bd47f45a96e8302e83",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:13:36.977285+00:00",
+      "recommendation_count": 12,
+      "source_count": 28
+    },
+    {
+      "directory": "agents/06-execution",
+      "baseline_sha256": "ae33343fb1338b2dc3bf8d75f45c0c94a31c65bb6704456d67af4cc88937d4e7",
+      "freeze_exists": true,
+      "frozen_sha256": "ae33343fb1338b2dc3bf8d75f45c0c94a31c65bb6704456d67af4cc88937d4e7",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:35:50.739841+00:00",
+      "recommendation_count": 10,
+      "source_count": 35
+    },
+    {
+      "directory": "agents/07-adaptive",
+      "baseline_sha256": "c0b60dbf81d3d36a2271e8d02571b49a10dd8d7ae67b719406b6f2c8b371f8bd",
+      "freeze_exists": true,
+      "frozen_sha256": "c0b60dbf81d3d36a2271e8d02571b49a10dd8d7ae67b719406b6f2c8b371f8bd",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:15:29.675083+00:00",
+      "recommendation_count": 13,
+      "source_count": 29
+    },
+    {
+      "directory": "agents/08-risk",
+      "baseline_sha256": "b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f",
+      "freeze_exists": true,
+      "frozen_sha256": "b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:37:42.889372+00:00",
+      "recommendation_count": 12,
+      "source_count": 41
+    },
+    {
+      "directory": "agents/09-data",
+      "baseline_sha256": "9609bc35863d3ef9350b4ee736837a8ed5619b64612537d2f982be9aeded4d02",
+      "freeze_exists": true,
+      "frozen_sha256": "9609bc35863d3ef9350b4ee736837a8ed5619b64612537d2f982be9aeded4d02",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:55:44.454564+00:00",
+      "recommendation_count": 11,
+      "source_count": 35
+    },
+    {
+      "directory": "agents/10-validation",
+      "baseline_sha256": "a1faaa9e1d7ae0e7a2f6134f97fa6ced60ed4dd46d8c2ccd7591f92e343e5fe4",
+      "freeze_exists": true,
+      "frozen_sha256": "a1faaa9e1d7ae0e7a2f6134f97fa6ced60ed4dd46d8c2ccd7591f92e343e5fe4",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:34:48.203238+00:00",
+      "recommendation_count": 11,
+      "source_count": 6
+    },
+    {
+      "directory": "agents/11-economics",
+      "baseline_sha256": "2bdb7e13b7c3b39fd61556368296de559129c1abf5accb0279db47f15f8dc10c",
+      "freeze_exists": true,
+      "frozen_sha256": "2bdb7e13b7c3b39fd61556368296de559129c1abf5accb0279db47f15f8dc10c",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T17:59:23.121952+00:00",
+      "recommendation_count": 10,
+      "source_count": 29
+    },
+    {
+      "directory": "agents/12-strategy",
+      "baseline_sha256": "bc0b9ca22dce914185d969ac2aa53b6c8c03f6fdb4c224bd2ddc727f0cf2bc7f",
+      "freeze_exists": true,
+      "frozen_sha256": "bc0b9ca22dce914185d969ac2aa53b6c8c03f6fdb4c224bd2ddc727f0cf2bc7f",
+      "baseline_hash_matches": true,
+      "frozen_at": "2026-12-08T18:05:02.358652+00:00",
+      "recommendation_count": 14,
+      "source_count": 25
+    }
+  ],
+  "issues": []
+}

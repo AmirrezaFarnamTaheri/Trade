@@ -58,11 +58,37 @@ async function externalJournal() {
     setHTML("external-order-events", `<p class="field-help">${esc(t("externalNote"))}</p>${table([t("time"), t("account"), t("clientId"), t("rawStatus"), t("settlement")], list(data.events).slice(-100).reverse().map(row => [stampHtml(row.observed_at), code(row.account_id), code(row.client_id), esc(row.raw_status), chip(t(row.settlement || "UNKNOWN"))]), t("externalEmpty"))}`);
   } catch (_) { setHTML("external-order-events", empty(t("externalReadError"))); throw new Error(t("requestError")); }
 }
-async function offlineReviews() {
+let offlineReviewData = null, offlineReviewRequest = 0, offlineReviewPinned = false;
+function renderOfflineReviews() {
+  if (!offlineReviewData) return;
+  const data = offlineReviewData;
+  const page = t("offlineReviewPage").replace("{shown}", digits(data.tickets.length)).replace("{total}", digits(data.total_tickets));
+  setHTML("offline-review-events", `<p id="offline-review-page-status" tabindex="-1" role="status">${esc(page)}</p>`
+    + `<p class="field-help">${esc(t("offlineReviewSnapshot"))}</p>`
+    + (data.error ? `<p role="alert">${esc(t("offlineReviewReadError"))}</p>` : "")
+    + table([t("previewHash"), t("state"), t("funded_authority"), t("actions")], data.tickets.map(row => [code(row.preview_sha256), esc(row.state), esc(t(row.funded_authority === true ? "yes" : "no")), row.state === "PREVIEWED" ? `<button class="button button-small" data-focus="review-ack-${esc(row.preview_sha256)}" data-review-key="${esc(row.preview_sha256)}" data-decision="ACKNOWLEDGE">${esc(t("acknowledgeOffline"))}</button> <button class="button button-small" data-focus="review-reject-${esc(row.preview_sha256)}" data-review-key="${esc(row.preview_sha256)}" data-decision="REJECT">${esc(t("rejectOffline"))}</button>` : ""]), t("offlineReviewEmpty"))
+    + `<div class="actions"><button class="button" data-focus="offline-review-refresh" data-review-refresh type="button">${esc(t("offlineReviewLatest"))}</button>`
+    + (data.next_cursor ? `<button class="button" data-focus="offline-review-more" data-review-more type="button">${esc(t("offlineReviewMore"))}</button>` : "") + '</div>');
+}
+async function offlineReviews({append = false, reset = false} = {}) {
+  if (!append && !reset && offlineReviewPinned) return;
+  const before = append ? offlineReviewData : null;
+  if (append && !before?.next_cursor) return;
+  // Account polling must not reset a stable history traversal every two seconds.
+  if (append) offlineReviewPinned = true;
+  if (reset) offlineReviewPinned = false;
+  const revision = ++offlineReviewRequest;
   try {
-    const data = await api("/api/offline-ticket-reviews");
-    setHTML("offline-review-events", table([t("previewHash"), t("state"), t("funded_authority"), t("actions")], list(data.tickets).slice(-100).reverse().map(row => [code(row.preview_sha256), esc(row.state), esc(t(row.funded_authority === true ? "yes" : "no")), row.state === "PREVIEWED" ? `<button class="button button-small" data-review-key="${esc(row.preview_sha256)}" data-decision="ACKNOWLEDGE">${esc(t("acknowledgeOffline"))}</button> <button class="button button-small" data-review-key="${esc(row.preview_sha256)}" data-decision="REJECT">${esc(t("rejectOffline"))}</button>` : ""]), t("offlineReviewEmpty")));
-  } catch (_) { setHTML("offline-review-events", empty(t("offlineReviewReadError"))); throw new Error(t("requestError")); }
+    const data = await api("/api/offline-ticket-reviews?limit=100" + (before ? `&cursor=${encodeURIComponent(before.next_cursor)}` : ""));
+    if (revision !== offlineReviewRequest) return;
+    offlineReviewData = {...data, tickets: [...(before?.tickets || []), ...list(data.tickets)], error: false};
+    renderOfflineReviews();
+  } catch (_) {
+    if (revision !== offlineReviewRequest) return;
+    if (offlineReviewData) { offlineReviewData = {...offlineReviewData, error: true}; renderOfflineReviews(); }
+    else setHTML("offline-review-events", empty(t("offlineReviewReadError")));
+    throw new Error(t("requestError"));
+  }
 }
 async function operate() {
   try {

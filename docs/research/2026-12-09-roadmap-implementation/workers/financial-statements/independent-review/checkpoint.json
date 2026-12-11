@@ -1,0 +1,106 @@
+{
+  "schema": "tradinggym-independent-statement-review/1",
+  "status": "COMPLETE_SCOPED_REVIEW_EXTERNAL_GATES_OPEN",
+  "as_of_user_date": "2026-12-09",
+  "source_service_commit": "5a8f03a3d4a02159812a67bf30e3f163c256219b",
+  "reviewer": "separate-context-agent-shared-workspace",
+  "scope": [
+    "XML resource/entity/no-network boundary",
+    "Exact unit, entity, reporting-period and namespace constraints",
+    "Duplicate facts, restatements and disputed adjustments",
+    "Original-source versus derived-excerpt identity",
+    "Existing evidence rights and receipt integration"
+  ],
+  "already_in_baseline": [
+    "Generated fact IDs cannot collide with legal XML id spellings; author added regression",
+    "Residual rounding comparison stays inside localcontext; author added regression"
+  ],
+  "commands": [
+    {
+      "command": "targeted two-case arithmetic probe over stable author source",
+      "exit_code": 0,
+      "outcome": "Both concrete defects reproduced; no runtime or source mutation."
+    },
+    {
+      "command": "PYTHONPATH=src python -m pytest -q tests/test_financial_statements_review.py tests/test_financial_statement_xbrl.py tests/test_financial_statements.py tests/test_financial_statements_primary.py",
+      "exit_code": 0,
+      "outcome": "119 passed in 0.49s; includes 13 independent review cases and 128 signed adjustment sequences checked against Fraction."
+    },
+    {
+      "command": "ruff check src/gym/domain/financial_statements.py src/gym/domain/financial_statement_review.py tests/test_financial_statements_review.py",
+      "exit_code": 0,
+      "outcome": "All checks passed."
+    },
+    {
+      "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/domain/financial_statements.py src/gym/domain/financial_statement_review.py",
+      "exit_code": 0,
+      "outcome": "All checks passed."
+    },
+    {
+      "command": "PYTHONPATH=src python -m coverage run --branch --source=gym.domain.financial_statements,gym.domain.financial_statement_review -m pytest -q tests/test_financial_statements_review.py tests/test_financial_statement_xbrl.py tests/test_financial_statements.py tests/test_financial_statements_primary.py",
+      "exit_code": 0,
+      "outcome": "119 passed in 0.74s; domain 216/216 statements and 92/92 branches covered."
+    },
+    {
+      "command": "Read pinned original SEC instance and committed excerpt; compare all six fact records and context/unit identities; independent Fraction balance/cash identities",
+      "exit_code": 0,
+      "outcome": "All six records, source/excerpt hashes and mapped locators match. No new download or source authenticity verification."
+    },
+    {
+      "command": "gitleaks detect --log-opts=1cb171ad3b7a2529a69c2c12b22a370c877f09e7..214b462e980ef1cd943c3cf2c2e88de22674cb31",
+      "exit_code": 0,
+      "outcome": "Two committed review increments scanned; 0 findings."
+    }
+  ],
+  "findings": [
+    {
+      "id": "FS-REVIEW-01",
+      "status": "FIXED_WITH_REGRESSION",
+      "finding": "Valid bounded source amount plus accepted +1 then -1 fails on a larger intermediate; reversed order succeeds.",
+      "witness": "arithmetic-witness-before.json"
+    },
+    {
+      "id": "FS-REVIEW-02",
+      "status": "FIXED_WITH_REGRESSION",
+      "finding": "Local precision guard still inherits an ambient exponent range that can overflow valid statement inputs.",
+      "witness": "arithmetic-witness-before.json"
+    }
+  ],
+  "remaining": [
+    "Coordinator integrates review commits and verifies final publication/CI",
+    "Original expert accounting, real restatement gold sets, actual rights and prospective usefulness remain unqualified"
+  ],
+  "financial_authority": false,
+  "accounting_adjudication": null,
+  "source_authenticity": null,
+  "author_final_bundle_commit": "1cb171ad3b7a2529a69c2c12b22a370c877f09e7",
+  "reviewed_local_code_commit": "214b462e980ef1cd943c3cf2c2e88de22674cb31",
+  "validation_receipt": "validation.json",
+  "artifacts": [
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/independent-review/arithmetic-witness-after.json",
+      "sha256": "9b7356f10323c561b52474cb5cb8e3eb9e787748db4ed62eabe41d10c1c6c014",
+      "bytes": 1095
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/independent-review/arithmetic-witness-before.json",
+      "sha256": "8a27bdd92d9dab1c14f86258704f1bb60d0cdc59960c43c3a5cdb90a65737a98",
+      "bytes": 1282
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/independent-review/primary-source-comparison.json",
+      "sha256": "327f37d62147b514877ac8c8d487ffab910f5838dc85350ead288e64e22ad6ae",
+      "bytes": 1182
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/independent-review/report.md",
+      "sha256": "32e505b31898c61cca694aabad78f078c16ff75bb69bcca5fdd2dac712cb56f7",
+      "bytes": 5573
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/independent-review/validation.json",
+      "sha256": "65b035aa053f7052772aab1b296d1eebbeef661f84f546b19fdc588868cec9a1",
+      "bytes": 4407
+    }
+  ]
+}

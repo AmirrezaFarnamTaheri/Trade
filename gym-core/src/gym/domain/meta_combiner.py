@@ -13,6 +13,42 @@ class _Moments:
     second: float = 0.0
 
 
+def bounded_proportional_allocation(
+    scores: Mapping[str, Fraction], *, floor: Fraction, cap: Fraction,
+) -> dict[str, Fraction]:
+    """Allocate one exact budget, leaving unavoidable cap headroom in cash.
+
+    Scores may originate in a statistical estimate, but normalization and bound
+    projection use rationals throughout. Independent rounded shares do not
+    conserve a budget, even when each looks individually reasonable.
+    """
+    if not isinstance(floor, Fraction) or not isinstance(cap, Fraction):
+        raise ValueError("exact Fraction weight bounds required")
+    if not 0 <= floor <= cap <= 1 or floor * len(scores) > 1:
+        raise ValueError("weight floors and caps are infeasible")
+    if any(not isinstance(value, Fraction) or value < 0 for value in scores.values()):
+        raise ValueError("nonnegative exact scores required")
+    weights = dict.fromkeys(sorted(scores), floor)
+    remaining = min(Fraction(1), len(weights) * cap) - sum(weights.values())
+    unfilled = {name: scores[name] for name in weights}
+    room = cap - floor
+    while remaining > 0 and unfilled:
+        total = sum(unfilled.values())
+        shares = {
+            name: remaining * value / total if total else remaining / len(unfilled)
+            for name, value in unfilled.items()
+        }
+        capped = [name for name, value in shares.items() if value > room]
+        if not capped:
+            weights.update((name, floor + value) for name, value in shares.items())
+            break
+        for name in capped:
+            del unfilled[name]
+            weights[name] = cap
+            remaining -= room
+    return weights
+
+
 class DecayedShrinkageCombiner:
     """Use realized returns only. Missing or unqualified sleeves keep their share in cash."""
 
@@ -74,19 +110,4 @@ class DecayedShrinkageCombiner:
         return Fraction(str(exp(max(-2.0, min(2.0, mean / sqrt(variance))))))
 
     def _bounded_allocation(self, score: dict[str, Fraction]) -> dict[str, Fraction]:
-        weights = dict.fromkeys(score, self._floor)
-        remaining = min(Fraction(1), len(weights) * self._cap) - sum(weights.values())
-        unfilled = dict(score)
-        room = self._cap - self._floor
-        while remaining:
-            total = sum(unfilled.values())
-            shares = {name: remaining * value / total for name, value in unfilled.items()}
-            capped = [name for name, value in shares.items() if value > room]
-            if not capped:
-                weights.update((name, weight + self._floor) for name, weight in shares.items())
-                break
-            for name in capped:
-                del unfilled[name]
-                weights[name] = self._cap
-                remaining -= room
-        return weights
+        return bounded_proportional_allocation(score, floor=self._floor, cap=self._cap)

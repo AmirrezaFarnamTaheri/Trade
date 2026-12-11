@@ -1,6 +1,6 @@
 """Pure domain quantitative v3.1 risk, microstructure, and fragility gates (zero I/O).
 
-Implements the verified orthogonal Iranian-microstructure and statistical fragility upgrades:
+Implements descriptive microstructure, cost, and statistical fragility diagnostics:
   - compute_ofi_toxicity: trailing signed-volume order-flow imbalance (OFI/VPIN proxy)
   - pre_trade_implementation_shortfall_gate: net expected edge >= k * total execution costs
   - compute_leave_k_out_fragility: automated Leave-K-Out (K=1..max_k) episode-deletion curve
@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import math
 from statistics import mean, stdev
+
+from .performance import deflated_sharpe
 
 
 def compute_ofi_toxicity(trades: list[tuple[str, float]]) -> tuple[float, float]:
@@ -44,11 +46,16 @@ def pre_trade_implementation_shortfall_gate(
     adverse_selection_bps: float = 0.0,
     borrow_bps: float = 0.0,
     margin_multiple: float = 1.5,
-) -> tuple[bool, float, float]:
+) -> tuple[bool, float | None, float | None]:
     """Admit trade only when expected gross edge clears margin_multiple * all-in execution cost."""
+    if not all(math.isfinite(v) for v in (expected_edge_bps, spread_bps, l2_walk_bps, fee_bps,
+                                         adverse_selection_bps, borrow_bps, margin_multiple)):
+        return False, None, None
     total_cost = max(0.0, spread_bps) + max(0.0, l2_walk_bps) + max(0.0, fee_bps) + max(0.0, adverse_selection_bps) + max(0.0, borrow_bps)
     hurdle = max(1.0, margin_multiple) * total_cost
     net_edge = expected_edge_bps - total_cost
+    if not all(math.isfinite(v) for v in (total_cost, hurdle, net_edge)):
+        return False, None, None
     return (expected_edge_bps >= hurdle), round(net_edge, 4), round(hurdle, 4)
 
 
@@ -151,20 +158,27 @@ def compute_deflated_sharpe_ratio(
     *,
     skew: float = 0.0,
     kurtosis: float = 3.0,
+    trial_sharpe_variance: float | None = None,
 ) -> float:
-    """Bailey & Lopez de Prado Deflated Sharpe Ratio probability in [0, 1] accounting for multiple trials."""
-    if n_obs < 3 or n_trials < 1 or not math.isfinite(observed_sharpe):
+    """Canonical DSR for a per-period Sharpe and explicitly declared trial census.
+
+    Multiple trials require their empirical Sharpe variance in the same units.
+    Sample length is not a substitute for that cross-trial variance. A single
+    trial has a zero luck threshold; insufficient observations return zero.
+    """
+    if type(n_obs) is not int or type(n_trials) is not int or n_obs < 0 or n_trials < 1:
+        raise ValueError("observation and trial counts must be nonnegative/positive integers")
+    if any(not math.isfinite(v) for v in (observed_sharpe, skew, kurtosis)) or kurtosis < 1 + skew * skew:
+        raise ValueError("Sharpe and admissible return moments must be finite")
+    if n_obs < 3:
         return 0.0
-    euler_gamma = 0.5772156649
-    if n_trials == 1:
-        sr0 = 0.0
-    else:
-        z1 = math.sqrt(2.0 * math.log(n_trials))
-        sr0 = ((1.0 - euler_gamma) * z1) + (euler_gamma * math.sqrt(2.0 * math.log(n_trials * math.e)))
-        sr0 /= math.sqrt(n_obs)
-    var_sr = max(1e-9, (1.0 - skew * observed_sharpe + ((kurtosis - 1.0) / 4.0) * (observed_sharpe ** 2)) / (n_obs - 1.0))
-    z_stat = (observed_sharpe - sr0) / math.sqrt(var_sr)
-    return round(0.5 * (1.0 + math.erf(z_stat / math.sqrt(2.0))), 6)
+    variance = 0.0 if n_trials == 1 and trial_sharpe_variance is None else trial_sharpe_variance
+    if variance is None or not math.isfinite(variance) or variance < 0 or (n_trials > 1 and variance == 0):
+        raise ValueError("multiple-trial DSR requires a positive finite empirical trial Sharpe variance")
+    result = deflated_sharpe(observed_sharpe, n_obs, skew, kurtosis, n_trials, variance)
+    if result is None or not math.isfinite(result):
+        raise ValueError("DSR is undefined for the supplied moments")
+    return result
 
 
 def bayesian_fractional_kelly_size(

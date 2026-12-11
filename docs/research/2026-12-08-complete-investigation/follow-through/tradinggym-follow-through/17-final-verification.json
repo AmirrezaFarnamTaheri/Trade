@@ -1,0 +1,156 @@
+{
+  "schema": "tradinggym-final-local-verification/1",
+  "date": "2026-12-08",
+  "start_digest": "04250143b12fc658cdc782dbff7e710e068dcd48bc8341dc449e6d84959caa54",
+  "finish_digest": "0cc30a1cb09080ff04b69aaa16496f0c69ec9364b98c8ef27bc0680ad4f42bb6",
+  "changed_inputs": [
+    "gym-core/tests/test_followthrough_performance_contracts.py"
+  ],
+  "checks": {
+    "default": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--source=src/gym",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--basetemp",
+        "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/test-tmp/final-default",
+        "--junitxml",
+        "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-final-default.xml"
+      ],
+      "exit_code": 1,
+      "seconds": 254.49,
+      "log": "17-final-default.log",
+      "junit": {
+        "tests": 3162,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 29
+      }
+    },
+    "kernel": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/kernel-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--basetemp",
+        "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/test-tmp/final-kernel",
+        "--junitxml",
+        "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-final-kernel.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 166.32,
+      "log": "17-final-kernel.log",
+      "junit": {
+        "tests": 3162,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 11
+      }
+    },
+    "coverage_domain": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--format=total",
+        "--precision=3",
+        "--fail-under=93",
+        "--include=src/gym/domain/*"
+      ],
+      "exit_code": 0,
+      "seconds": 0.73,
+      "log": "17-final-coverage-domain.log",
+      "floor_percent": 93,
+      "output": "93.824"
+    },
+    "coverage_core": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--format=total",
+        "--precision=3",
+        "--fail-under=86"
+      ],
+      "exit_code": 0,
+      "seconds": 2.28,
+      "log": "17-final-coverage-core.log",
+      "floor_percent": 86,
+      "output": "88.298"
+    },
+    "coverage_forward": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--format=total",
+        "--precision=3",
+        "--fail-under=50",
+        "--include=src/gym/services/forward/champion_forward_journal.py,src/gym/services/forward/champion_forward_scorer.py,src/gym/services/forward/champion_v2_journal.py,src/gym/services/forward/operational_health.py,src/gym/services/forward/gru_engine.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.15,
+      "log": "17-final-coverage-forward.log",
+      "floor_percent": 50,
+      "output": "72.913"
+    },
+    "coverage_json": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "-o",
+        "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-final-coverage.json"
+      ],
+      "exit_code": 0,
+      "seconds": 3.39,
+      "log": "17-final-coverage-json.log"
+    },
+    "ruff": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04,
+      "log": "17-final-ruff.log"
+    },
+    "complexity": {
+      "command": [
+        "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+        "scripts/complexity_ratchet.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.05,
+      "log": "17-final-complexity.log"
+    },
+    "diff": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.01,
+      "log": "17-final-diff.log"
+    }
+  },
+  "all_pass": false,
+  "scope": "Native Linux isolated worktree; synthetic/unit fixtures; not installed-host qualification or market evidence"
+}

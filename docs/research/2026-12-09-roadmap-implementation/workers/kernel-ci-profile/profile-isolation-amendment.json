@@ -1,0 +1,67 @@
+{
+  "schema": "liquidity-test-profile-isolation/1",
+  "baseline_sha": "617b36b4e5a9aee535454c71acd99958286c7a1b",
+  "status": "CHECKPOINTED",
+  "change": "Move only unchanged Hypothesis property test to optional property_stateful module. Ordinary tests retain unconditional collection. CI retains the verification group.",
+  "original_test_body_sha256": "834db02648b32eec06753314af4e79030c3bfe381aaa2d4973d304eb62fa1eb7",
+  "function_and_decorator_ast_unchanged": true,
+  "assertions_ranges_budgets_seeds_changed": false,
+  "production_source_changed": false,
+  "attempts": [
+    {
+      "profile": "dev+research",
+      "command": "PYTHONPATH=$PWD/src <private-profile-venv>/bin/python -m pytest -q -ra tests/test_liquidity_ladder.py tests/property_stateful/test_liquidity_ladder.py --basetemp=/workspace/scratch/a3b28978b659/pytest-liquidity-minimal",
+      "status": "PASSED",
+      "exit_code": 0,
+      "passed": 23,
+      "skipped": 1,
+      "skip_reason": "Only the optional property module: Hypothesis absent",
+      "elapsed_seconds": 0.39
+    },
+    {
+      "profile": "dev+research+verification",
+      "command": "PYTHONPATH=$PWD/src <private-profile-venv>/bin/python -m pytest -q -ra tests/test_liquidity_ladder.py tests/property_stateful/test_liquidity_ladder.py tests/test_external_conformance.py --basetemp=/workspace/scratch/a3b28978b659/pytest-liquidity-verification",
+      "status": "PASSED",
+      "exit_code": 0,
+      "passed": 45,
+      "skipped": 0,
+      "elapsed_seconds": 3.71
+    }
+  ],
+  "next_action": "Coordinator integrates the isolated property test and observes final-head full CI; the existing verification group remains installed in both full jobs.",
+  "static_checks": {
+    "ruff": "PASS",
+    "git_diff_check": "PASS",
+    "runtime_dependency_lock_and_workflow_diff": "NONE"
+  },
+  "moved_test_body_sha256": "834db02648b32eec06753314af4e79030c3bfe381aaa2d4973d304eb62fa1eb7",
+  "artifacts": [
+    {
+      "path": "minimal-profile-after.log",
+      "sha256": "ee3b4985a9c60d86e3edcfcde146fc327f9be698f19924049f00f63d0348001d",
+      "bytes": 315
+    },
+    {
+      "path": "verification-profile-after.log",
+      "sha256": "d6a130ececabfb910f47b560f57ec596fca83cfac7430dcddf0a807ba29400c7",
+      "bytes": 99
+    }
+  ],
+  "test_locations": {
+    "before": "gym-core/tests/test_liquidity_ladder.py",
+    "after": "gym-core/tests/property_stateful/test_liquidity_ladder.py"
+  },
+  "qualification": "No full-CI property skip was introduced: both complete jobs install verification; minimal local invocation skips only the optional property module.",
+  "committed_delta_check_amendment": {
+    "prior_commit": "395b717d3bebcd2bd5320f972cb26b2a6e976896",
+    "prior_claim_scope": "The earlier git diff --check inspected the then-tracked working-tree diff; it did not inspect the newly untracked property file, and a clean-tree invocation would be vacuous.",
+    "observed_committed_delta_issue": "git diff --check 395b717d^ 395b717d reports a new blank line at EOF in tests/property_stateful/test_liquidity_ladder.py.",
+    "repair": "Remove only the surplus terminal blank line. No function, decorator, assertion, generated range or test budget changed.",
+    "module_ast_unchanged": true,
+    "decorated_body_excluding_terminal_separator_unchanged": true,
+    "validation": "PASS: git diff --cached --check for the staged follow-up; git diff --check 395b717d^ HEAD for the combined committed delta after the follow-up.",
+    "tests_rerun": false,
+    "reason_no_rerun": "Whitespace-only source correction; the prior two dependency-profile execution results remain applicable.",
+    "committed_delta_check_exit_code": 0
+  }
+}

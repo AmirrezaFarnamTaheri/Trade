@@ -1,0 +1,9 @@
+# Staged review of DATA-X1 and ECON-X01
+
+This is a post-inspection independent challenge of existing frozen evidence, not a preregistered financial study. Initial handoff artifacts were preserved under `handoff-snapshots/initial` before updates. Inputs are unchanged hash-matching copies listed in `review-input-manifest-stage4.json`.
+
+The data review independently factors observable likelihoods for every one of the 128 sensor subsets, including duplicate signals and XOR complementarity, and reconstructs every retained utility and confirmation decision without fresh randomness. It checks exact binomial thresholds, fixed-family probabilities, finite PIT/gate conformance and a separately labelled source-authority boundary witness. It does not import the author's runner or mathematical oracle. The inspected selector is used only for finite conformance and isolated challenge. The gate function is extracted from an inspected AST without executing runner side effects.
+
+The economic review independently reconstructs complete annual dollar cash flows, benchmarks, labor resources, setup/runway, one-way turnover expenses, cost/capacity intersections, collateral resources and staffing from declared inputs. It imports no author code and checks retained CSVs plus algebraic boundary witnesses. A hypothetical comparator rate used inside an identity cancels; it is not a new return forecast or tested strategy.
+
+Stop when these bounded independent checks and claim classification are complete. Preserve disagreements if any; do not silently repair original outputs, change assumptions, generate new financial trials, fit models, tune policies or inspect protected data. The review can support finite mechanisms while leaving actual grounding, learned research value, empirical edge, executable capacity, institutional isolation and financial authority unestablished.

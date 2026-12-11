@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src/gym/adapters/financial_statement_xbrl.py", line 196, in parse_instance
+    contexts, units, schemas = _collect_definitions(root)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src/gym/adapters/financial_statement_xbrl.py", line 169, in _collect_definitions
+    item = _context(node)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src/gym/adapters/financial_statement_xbrl.py", line 101, in _context
+    **_period(_one(node, XBRLI, "period")), "dimensions": _dimensions(entity)}
+                                                          ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src/gym/adapters/financial_statement_xbrl.py", line 58, in _dimensions
+    _only(segment, {_tag(XBRLDI, "explicitMember")})
+  File "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src/gym/adapters/financial_statement_xbrl.py", line 37, in _only
+    raise ValueError(f"unsupported content in {node.name}")
+ValueError: unsupported content in {http://www.xbrl.org/2003/instance}segment

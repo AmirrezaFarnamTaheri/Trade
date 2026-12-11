@@ -1,0 +1,48 @@
+{
+  "reviewer": "windows_ownership/independent_review",
+  "application_imported": false,
+  "rl": {
+    "status": "PASS",
+    "registered_fits": 9,
+    "observed_training_transitions": 3840,
+    "independent_generated_path_units": 640,
+    "replayed_policy_path_records": 8960,
+    "exact_true_model_values": {
+      "nominal": "2494996413/62500000",
+      "fee_shock": "-329654601/2500000",
+      "terminal_halt": "39373/6250",
+      "unseen_liquidity_state": "-255106/15625",
+      "protected_inventory": "-733266359/62500000"
+    },
+    "paired_comparisons_checked": 20,
+    "summaries_checked": 70,
+    "new_training_runs": 0,
+    "raw_result_sha256": "d5e39e806d5a600c29d293e71c158ad7018cb39e40c4620de4663ee976191449",
+    "funded_authority": false
+  },
+  "recovery": {
+    "status": "PASS",
+    "records": 3,
+    "snapshot_count": 1,
+    "head_sha256": "2f4a6b3c81d6f4849cd11801f1fc050750fa1fb2e48c210b57477341d8ac5695",
+    "command_outcomes": [
+      "STARTED",
+      "FAILED"
+    ],
+    "application_imported": false,
+    "original_receipt_keys": [
+      "export",
+      "final_head",
+      "head_after_interrupt",
+      "head_before_interrupt",
+      "idempotent_retry",
+      "independent_reconstruction",
+      "interrupted_process_exit",
+      "original_store_and_working_files_deleted",
+      "restored_artifact_sha256",
+      "scope",
+      "source_commit"
+    ],
+    "remote_durability_verified": false
+  }
+}

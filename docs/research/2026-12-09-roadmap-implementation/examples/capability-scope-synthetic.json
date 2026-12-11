@@ -1,0 +1,87 @@
+{
+  "schema": "capability-scope-review/1",
+  "as_of": "2026-12-09T00:00:00Z",
+  "policy_epoch": 4,
+  "grant_proposals": [
+    {
+      "schema": "capability-grant-proposal/1",
+      "grant_id": "g1",
+      "capability": "research_experimentation",
+      "level": 3,
+      "issuer_id": "reviewer",
+      "principal_id": "worker",
+      "actions": [
+        "run_experiment"
+      ],
+      "scope": {
+        "owner_id": "owner",
+        "mandate_id": "research",
+        "environment": "research",
+        "account_id": "sandbox",
+        "venue_id": "none",
+        "instrument_id": "declared-universe",
+        "purpose": "RESEARCH"
+      },
+      "limits": {
+        "compute_ms": 100,
+        "trial_count": 5,
+        "data_cost_quanta": 20,
+        "capital_quanta": 0
+      },
+      "cost_currency": "USD",
+      "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "guard_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "epoch": 4,
+      "issued_at": "2026-12-01T00:00:00Z",
+      "not_before": "2026-12-02T00:00:00Z",
+      "expires_at": "2026-12-10T00:00:00Z",
+      "evidence_sha256s": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "qualification": {
+        "research_evidence": "UNOBSERVED",
+        "prospective_evidence": "UNOBSERVED",
+        "economic_qualification": "UNOBSERVED",
+        "operational_integration": "UNOBSERVED",
+        "host_certification": "UNOBSERVED",
+        "owner_authorization": "UNOBSERVED"
+      },
+      "cost_scale": 2,
+      "capital_asset": "USDT",
+      "capital_scale": 6
+    }
+  ],
+  "revocations": [],
+  "request": {
+    "principal_id": "worker",
+    "capability": "research_experimentation",
+    "action": "run_experiment",
+    "scope": {
+      "owner_id": "owner",
+      "mandate_id": "research",
+      "environment": "research",
+      "account_id": "sandbox",
+      "venue_id": "none",
+      "instrument_id": "declared-universe",
+      "purpose": "RESEARCH"
+    },
+    "requested_resources": {
+      "compute_ms": 30,
+      "trial_count": 1,
+      "data_cost_quanta": 5,
+      "capital_quanta": 0
+    },
+    "used_resources": {
+      "compute_ms": 70,
+      "trial_count": 4,
+      "data_cost_quanta": 15,
+      "capital_quanta": 0
+    },
+    "cost_currency": "USD",
+    "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "guard_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "cost_scale": 2,
+    "capital_asset": "USDT",
+    "capital_scale": 6
+  }
+}

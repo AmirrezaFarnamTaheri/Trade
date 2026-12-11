@@ -8,12 +8,11 @@ from datetime import UTC
 from pathlib import Path
 
 from ..domain.model import iso, now_utc, parse_ts
+from . import account_maintenance
 from .account_maintenance import (  # noqa: E402, F401
     account_reconcile_cmd,
     account_settlement_buy_cmd,
     account_twin_cmd,
-    account_workflows_cmd,
-    market_paper_terms_cmd,
     pin_l2_dataset_cmd,
     raw_move_cmd,
     verify_segments_cmd,
@@ -22,6 +21,14 @@ from .common import (
     open_db,
     store_root,
 )
+
+
+def account_workflows_cmd(args) -> int:
+    return account_maintenance.account_workflows_cmd(args, clock=lambda: now_utc())
+
+
+def market_paper_terms_cmd(args) -> int:
+    return account_maintenance.market_paper_terms_cmd(args, clock=lambda: now_utc())
 
 
 def _research_passphrase(args, prompt):

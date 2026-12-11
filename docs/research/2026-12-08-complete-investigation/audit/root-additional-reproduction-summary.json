@@ -1,0 +1,48 @@
+[
+  {
+    "probe": "09-offline-review-probe.py",
+    "status": "completed",
+    "result": "root-offline-review-results.json",
+    "fields": [
+      "kind",
+      "created_previews",
+      "previews_unexpired_during_request",
+      "ui_slice_method",
+      "http_status",
+      "returned_tickets",
+      "truncated",
+      "oldest_in_response",
+      "newest_in_response",
+      "newest_in_current_ui_slice",
+      "response_first_matches_insertion_1",
+      "response_last_matches_insertion_500",
+      "authority",
+      "state"
+    ]
+  },
+  {
+    "probe": "10-domain-probes.py",
+    "status": "completed",
+    "result": "root-additional-quant-results.json",
+    "fields": [
+      "nav_basis_direction",
+      "tmn_thin_exit",
+      "hy_psd_repair_residual"
+    ]
+  },
+  {
+    "probe": "11-manifest-binding-model.py",
+    "status": "completed",
+    "result": "root-manifest-binding-model-results.json",
+    "fields": [
+      "source_commit",
+      "scope",
+      "synthetic_data_only",
+      "signature_accepts_current_path_B",
+      "candidate_A_matches_previously_parsed_hashes_A",
+      "signature_accepts_selected_snapshot_A",
+      "retained_path_bytes_equal_selected_snapshot",
+      "inference"
+    ]
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ARCH-S01",
+    "title": "NIST SP 800-207: Zero Trust Architecture",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "published": "2020-08-11",
+    "tier": "A_PRIMARY_STANDARD",
+    "claims": [
+      "No implicit authorization follows from network location.",
+      "Separate policy decision and enforcement roles support an independent authority boundary."
+    ],
+    "limits": "Cybersecurity architecture guidance, not a financial permission or reservation standard.",
+    "refs": [
+      "turn260969637view0",
+      "turn995138888search4"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S02",
+    "title": "SEC Rule 15c3-5 Small Entity Compliance Guide",
+    "url": "https://www.sec.gov/files/rules/final/2010/34-63241-secg.htm",
+    "published": "2011-01-06",
+    "tier": "A_PRIMARY_REGULATOR_GUIDANCE",
+    "claims": [
+      "Covered broker-dealers require controls for capital/credit thresholds, erroneous or restricted orders and authorized access.",
+      "Risk-control ownership and regular reviews are institutional precedents."
+    ],
+    "limits": "Guide is not the rule text; applies to specified US broker-dealer market-access circumstances. TradingGYM applicability is not established.",
+    "refs": [
+      "turn260969637view1"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S03",
+    "title": "Commission Delegated Regulation (EU) 2017/589, Article 12",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32017R0589",
+    "published": "2016-07-19; Official Journal 2017",
+    "tier": "A_PRIMARY_LEGISLATION",
+    "claims": [
+      "For covered investment firms, kill functionality concerns cancellation of unexecuted orders.",
+      "Order attribution is required to identify responsible algorithms/traders/desks/clients."
+    ],
+    "limits": "Institutional control precedent only; jurisdiction and applicability to this project are unknown. Cancellation capability does not guarantee no in-flight fill.",
+    "refs": [
+      "turn765695505search0",
+      "turn765695505search1"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S04",
+    "title": "FIX Order State Changes, Latest as of EP284",
+    "url": "https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf",
+    "published": "2023-11",
+    "tier": "A_PRIMARY_PROTOCOL_SPECIFICATION",
+    "claims": [
+      "Pending cancellation and cancellation are distinct order states.",
+      "Documented cases include executions while cancellation is pending and orders filled before cancellation is accepted."
+    ],
+    "limits": "Pinned EP284 reference, not a claim that every venue implements FIX or identical state semantics.",
+    "refs": [
+      "turn226386411view0"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S05",
+    "title": "CloudEvents specification v1.0.2",
+    "url": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md",
+    "published": "2022-02-05 release",
+    "tier": "A_PRIMARY_STANDARD",
+    "claims": [
+      "Required envelope attributes include id, source, specversion and type.",
+      "Source plus id identifies duplicate events."
+    ],
+    "limits": "Event envelope does not provide authorization, exactly-once financial effects or financial semantics. Main branch is 1.0.3-wip; pinned release used.",
+    "refs": [
+      "turn923270947view0",
+      "turn181020509view3"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S06",
+    "title": "FINOS Common Domain Model: Event Model",
+    "url": "https://cdm.finos.org/docs/event-model/",
+    "published": null,
+    "version_observed": "7.0.0",
+    "tier": "B_PRIMARY_MAINTAINER_DOCUMENTATION",
+    "claims": [
+      "A business event composes primitive instructions that change trade state.",
+      "Lifecycle events include trade formation and subsequent product-specific transitions."
+    ],
+    "limits": "Mutable documentation; useful semantic precedent, not proof of fit or a requirement to adopt the whole model.",
+    "refs": [
+      "turn923270947view3"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S07",
+    "title": "PostgreSQL 18: Serialization Failure Handling",
+    "url": "https://www.postgresql.org/docs/18/mvcc-serialization-failure-handling.html",
+    "published": null,
+    "version_observed": "18 pinned docs",
+    "tier": "B_PRIMARY_MAINTAINER_DOCUMENTATION",
+    "claims": [
+      "Serialization failures require retrying the complete transaction, including logic choosing statements and values."
+    ],
+    "limits": "Database transaction semantics do not cover venue/network side effects. Does not select a database for TradingGYM.",
+    "refs": [
+      "turn619007899search0"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S08",
+    "title": "AWS Builders' Library: Making retries safe with idempotent APIs",
+    "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "published": null,
+    "tier": "B_PRIMARY_ENGINEERING_ACCOUNT",
+    "claims": [
+      "A timeout can leave the caller uncertain whether an operation happened.",
+      "Stable caller request identity and handling changed parameters are useful idempotency design patterns."
+    ],
+    "limits": "Cloud API engineering account, not venue-specific execution evidence or an exactly-once guarantee.",
+    "refs": [
+      "turn765695505search5"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S09",
+    "title": "Anthropic: How we built our multi-agent research system",
+    "url": "https://www.anthropic.com/research/multi-agent-research-system",
+    "published": "2025-06-13",
+    "tier": "B_PRIMARY_VENDOR_ENGINEERING_ACCOUNT",
+    "claims": [
+      "Parallel research can benefit from separate contexts and independent search directions.",
+      "Vendor reports high token use and poor fit for tightly interdependent tasks; its multi-agent versus chat token ratio is not a forecast for this project."
+    ],
+    "limits": "Vendor internal evaluation, not equal-compute independent finance validation; no financial performance inference.",
+    "refs": [
+      "turn226386411view2"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S10",
+    "title": "The More the Better? A Comparison of Single- and Multi-Agent LLM Setups on a Financial Review Task",
+    "url": "https://arxiv.org/abs/2610.27488",
+    "published": "2026-10-20",
+    "authors": [
+      "Pei Liu"
+    ],
+    "tier": "C_PRIMARY_RESEARCH_PREPRINT",
+    "claims": [
+      "In a narrow controlled review of 300 synthetic credit memos, splitting six checks among three same-model calls changed misses and false alarms; team token use was roughly 2.2–2.4 times one call.",
+      "Balanced-accuracy changes were small and model/prompt dependent."
+    ],
+    "limits": "Single-run teams, synthetic internal inconsistencies, no tools/communication, no trading or investment returns; no claim about all multi-agent systems. Full text retrieved through alphaXiv; direct arXiv web open unavailable.",
+    "refs": [],
+    "plugin_retrieval": "mcp__codex_apps__alphaxiv_get_paper_content(fullText=true)",
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S11",
+    "title": "NautilusTrader: Architecture",
+    "url": "https://nautilustrader.io/docs/latest/concepts/architecture/",
+    "published": null,
+    "version_observed": "latest documentation retrieved 2026-12-08",
+    "tier": "B_PRIMARY_MAINTAINER_DOCUMENTATION",
+    "claims": [
+      "The platform separates execution, risk and derived portfolio components in an event-driven architecture.",
+      "Execution and reconciliation ownership are explicit."
+    ],
+    "limits": "Architecture documentation, not a validated recommendation to replace the project executor; mutable latest docs are distinct from any pinned adoption experiment.",
+    "refs": [
+      "turn923270947view1"
+    ],
+    "plugin_retrieval": "Context7 /websites/nautilustrader_io",
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S12",
+    "title": "NautilusTrader: Execution Policies",
+    "url": "https://nautilustrader.io/docs/latest/concepts/execution/policies/",
+    "published": null,
+    "version_observed": "latest documentation retrieved 2026-12-08",
+    "tier": "B_PRIMARY_MAINTAINER_DOCUMENTATION",
+    "claims": [
+      "Transport outcomes can be unknown; no universal exactly-once command/event delivery guarantee is claimed.",
+      "The documented enqueue-before-send step does not wait for durable storage; partial history cannot establish full historical position economics."
+    ],
+    "limits": "Current documented behaviors and caveats require pinned adapter/version testing; not extrapolated to all past releases or every configuration.",
+    "refs": [
+      "turn923270947view2",
+      "turn181020509view2"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S13",
+    "title": "Federal Reserve SR 26-2: Revised Guidance on Model Risk Management",
+    "url": "https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm",
+    "companion_url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm",
+    "published": "2026-04-17",
+    "tier": "A_PRIMARY_REGULATOR_GUIDANCE",
+    "claims": [
+      "SR26-2 supersedes SR11-7 and SR21-8.",
+      "Guidance emphasizes risk/materiality, objective effective challenge, validation, ongoing monitoring and accountable roles.",
+      "Review quality is based on rigor/effectiveness rather than a prescribed organizational structure."
+    ],
+    "limits": "Expected most relevant to regulated banks over $30B; guidance is not itself enforceable standards. Footnote3 excludes generative and agentic AI. Our stronger agent authority separation is a design recommendation, not an SR26-2 requirement.",
+    "refs": [
+      "turn748629855search0",
+      "turn379043010view1",
+      "turn379043010view2"
+    ],
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-S14",
+    "title": "Why Do Multi-Agent LLM Systems Fail?",
+    "url": "https://arxiv.org/abs/2503.13657",
+    "published": "2025-03-17",
+    "version_observed": "v3, 2025-10-26",
+    "authors": [
+      "Mert Cemri et al."
+    ],
+    "tier": "C_PRIMARY_RESEARCH",
+    "claims": [
+      "MAST-Data analyzes over 1,600 annotated traces across seven frameworks.",
+      "Failure categories cover system design, inter-agent misalignment and task verification."
+    ],
+    "limits": "Coding/math/general-agent benchmarks and annotation pipeline; observed failure rates must not be interpreted as TradingGYM or production finance rates.",
+    "refs": [
+      "turn181020509view1"
+    ],
+    "plugin_retrieval": "alphaXiv fullText=true",
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  },
+  {
+    "id": "ARCH-E01",
+    "title": "ARCH-EXP-01 authority/reservation/conflict synthetic experiment",
+    "url": null,
+    "local_path": "experiment/run-0001.json",
+    "published": "2026-12-08",
+    "tier": "D_LOCAL_SYNTHETIC_MECHANISM",
+    "claims": [
+      "Naive check-then-commit oversubscribed in 4 of 6 enumerated schedules; guarded admission in 0 of 6.",
+      "17 fixed cases and 5,000 sampled commands passed the declared modeled checks."
+    ],
+    "limits": "Same-agent model and oracle; in-memory integer spot model, not real concurrency, production durability, economic validation or financial authority.",
+    "retrieved_at": "2026-12-08",
+    "claim_status": "Source-supported within stated scope; design extrapolations identified separately"
+  }
+]

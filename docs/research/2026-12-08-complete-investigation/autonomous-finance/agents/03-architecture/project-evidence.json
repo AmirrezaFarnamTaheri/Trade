@@ -1,0 +1,249 @@
+{
+  "phase": "B",
+  "recorded_at_utc": "2026-12-08T17:08:17.817311+00:00",
+  "root_release_received": true,
+  "source_changes": false,
+  "items": [
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/README.md",
+      "repository_relative_path": "README.md",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "eeacbb902ebd92f4727230735c47d2283316d2ffa693520a65f5e8a347305487",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/docs/adr/0001-authority-split.md",
+      "repository_relative_path": "docs/adr/0001-authority-split.md",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "f1413b48fd3eab3193e02f14d1b9dd10463a786cc98647dd32db679fce779293",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/docs/adr/0003-reservation-model.md",
+      "repository_relative_path": "docs/adr/0003-reservation-model.md",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "2d77d294e9cc2e18e41afb1d3079f72f9433dd470aa9950e1f067b02000644fe",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/docs/adr/0005-shared-execution-kernel.md",
+      "repository_relative_path": "docs/adr/0005-shared-execution-kernel.md",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "5e310cca6cf8c8829f96e6669df83517daf5f2044d90bda2580730d3f88ae32c",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/README.md",
+      "repository_relative_path": "executor/README.md",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "849afc8da930ee9bf8a1bafb3f3f9a8c81c1b7c52c9133c4081cda739bfc8941",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/authority.rs",
+      "repository_relative_path": "executor/exec-core/src/authority.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "a57359e642361e22a7854f0eecfee4f7407f6ff8d11f7f8b7c6ad7b790f89489",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/execution_admission.rs",
+      "repository_relative_path": "executor/exec-core/src/execution_admission.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "01bade1b883d16878cab8333fcb54061f962619d3649daedb7d976fe090775ac",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-core/src/holds.rs",
+      "repository_relative_path": "executor/exec-core/src/holds.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "c6aa737496722cf83b6d0a5c453a9bc119eb467289caf4a5db5116ef443b47a2",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-store/src/lib.rs",
+      "repository_relative_path": "executor/exec-store/src/lib.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "acf5f919c0e90b9c955e68000b87078851e67e04a023259811c7ae7424876a4b",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-svc/src/main.rs",
+      "repository_relative_path": "executor/exec-svc/src/main.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "6c2a071016868be00d067aea229cfcff2ad594dadab00b253ad6ffa8cbefe0d4",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-svc/src/lib.rs",
+      "repository_relative_path": "executor/exec-svc/src/lib.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "91df81d78cbf4dfa99442f019d71cdcd062d9e13f4d785a385401d4f6e2af151",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-svc/src/native_admission.rs",
+      "repository_relative_path": "executor/exec-svc/src/native_admission.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "150726058a5ec1f30ef8e3577d88f3a568b09752d7e7566e617e2e9142f8d431",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-svc/src/native_effect.rs",
+      "repository_relative_path": "executor/exec-svc/src/native_effect.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "5201f1bd7e5021af123c27b60c3a94bbd89116ddeafee0a9dfcf50e8bd0b898f",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/executor/exec-svc/src/vault_submit.rs",
+      "repository_relative_path": "executor/exec-svc/src/vault_submit.rs",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "01fe34ca5c3b7248261dc05eab7a25e70aa7c0e789d269d259f757813acd7b7c",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/capital.py",
+      "repository_relative_path": "gym-core/src/gym/domain/accounting/capital.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "66255466bfc91c65927017a2365cae51581280fc3813091c351071e35247373f",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/reconciliation.py",
+      "repository_relative_path": "gym-core/src/gym/domain/accounting/reconciliation.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "60f029db7cf188f47ffadc5701e7d34f8c76f6bcfefffedd4e573e0754fa6c52",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/forecasts/proposals.py",
+      "repository_relative_path": "gym-core/src/gym/domain/forecasts/proposals.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/target_protocol.py",
+      "repository_relative_path": "gym-core/src/gym/domain/target_protocol.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "b3d4e9ee449286f7f38fdfdd046b51fbb61f61ff09195fe6eefc93a1cdb9f98f",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/target_portfolio.py",
+      "repository_relative_path": "gym-core/src/gym/domain/target_portfolio.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "8cad7f58d00f3f8dbe0fa73e91e34c486d34200429135b3b57542665dd02ccb4",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/strategy_sleeves.py",
+      "repository_relative_path": "gym-core/src/gym/domain/strategy_sleeves.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "fffd21d7dfc6a7ddc08bdd376a4b31e6dbcce1f50eca52a5d07ff08be4be2012",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/trading/portfolio_engine.py",
+      "repository_relative_path": "gym-core/src/gym/services/trading/portfolio_engine.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "0cb2be03e7750a176becc8d0216bf82544aa84e133f4742308593df03cdb474e",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/treasury/treasury_service.py",
+      "repository_relative_path": "gym-core/src/gym/services/treasury/treasury_service.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "29d990eaace1fe6c53d885c0968c5e8308dd524a4726ab2c874549870409b6b8",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/governance/qualification.py",
+      "repository_relative_path": "gym-core/src/gym/services/governance/qualification.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "c4fa266fd885bb27ab6ba2a75b686af4eeb70f9d3f71ee4b1d7ef33809323fcd",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/holdout_ledger.py",
+      "repository_relative_path": "gym-core/src/gym/services/holdout_ledger.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "b0aeffe0551c716a335f9f6e2eb2abffb8dbf1988b3038ee57e65b2ea1fab75b",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/trial_ledger.py",
+      "repository_relative_path": "gym-core/src/gym/services/trial_ledger.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "a5dd3d01e275a7ea2d19e73f8e4e2d6ef24dd3e8b77133cfde6fe6361ac8a363",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/research_process.py",
+      "repository_relative_path": "gym-core/src/gym/services/research_process.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "21f918ecf9465b729e44d86e7a119a5666151d384c0ec2f01a658dd20fd10e75",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/persistence/financial_store.py",
+      "repository_relative_path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "53f6af3e2aa2fcf65c03707211a8bad34c287cff51797c9a3a4f88567c03b4f2",
+      "inspection": "targeted source reading or symbol/call-site search; not executed"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/docs/current-ownership.md",
+      "repository_relative_path": "docs/current-ownership.md",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "0812bc6bf548e3a31f3c4a496aedce3f8e07059d323aa3273374e192f9ffe02c",
+      "inspection": "read-only diff or document reading; unmerged"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/executor/exec-core/src/fencing.rs",
+      "repository_relative_path": "executor/exec-core/src/fencing.rs",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "ae189ff53a9318f9c9653a3670981234de3d57288beaafb615a785decb70322a",
+      "inspection": "read-only diff or document reading; unmerged"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/executor/exec-core/tests/spot_lifecycle_c01_c15.rs",
+      "repository_relative_path": "executor/exec-core/tests/spot_lifecycle_c01_c15.rs",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "b2feaf9be213d7b70261f1838ffd674cc524bccdc1aa5514aac0b8e8c3dcda20",
+      "inspection": "read-only diff or document reading; unmerged"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/portfolio_policy.py",
+      "repository_relative_path": "gym-core/src/gym/domain/portfolio_policy.py",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "bf088f183564b885c65c4b7c3cbc3f0a888b5cd1c46fbf30365e747f632972de",
+      "inspection": "read-only diff or document reading; unmerged"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/adapters/persistence/financial_store.py",
+      "repository_relative_path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "sha256": "df52c01ca9aacfb1ebba52f6fb1a464977257594d3f1e6b82d9370f80ed55b2b",
+      "inspection": "read-only diff or document reading; unmerged"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/TradingGYM-Follow-Through-Report.md",
+      "sha256": "4c2dc67b9d8b20c4f25f39ff5a5343700a9b13e57b2a6be1b186eddce15d8ca5",
+      "inspection": "prior evidence read, not independently rerun"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+      "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+      "inspection": "prior evidence read, not independently rerun"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+      "repository_relative_path": "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "sha256": "c907c181e36db14db5b2890731df9c63e7495f652bf029f9cdc7d3acb4fcef92",
+      "inspection": "targeted source reading; not executed"
+    }
+  ]
+}

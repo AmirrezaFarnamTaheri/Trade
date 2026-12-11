@@ -1,0 +1,296 @@
+{
+  "schema": "strategy-opportunity-register/1",
+  "as_of": "2026-12-08",
+  "novelty_policy": "No scientific novelty has been established. established/novel-integration labels describe research status, not priority or guaranteed gain.",
+  "records": [
+    {
+      "id": "M-STRAT-01",
+      "title": "An economic decision record linking evidence, mandate and consequences",
+      "classification": "established methods; integration hypothesis",
+      "scientific_novelty": "Not established",
+      "recommendation_ids": [
+        "STRAT-01"
+      ],
+      "mechanism": "Shared meanings reduce duplicated integration and prevent forecasts, scores, positions and permissions being conflated.",
+      "alternative": "Existing typed project proposals and ordinary financial records; extend them before creating another generic core.",
+      "decisive_evidence": "Two materially different workflows consume the same records with independently reproducible financial semantics and fewer defects/review effort.",
+      "economic_dependency": "Repeated cross-workflow decisions must justify ontology and migration costs.",
+      "stopping": "Stop generalization if exceptions dominate or one narrow workflow is the only actual consumer.",
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S19"
+      ],
+      "research_status": "Normative design supported; project extension and user value unvalidated"
+    },
+    {
+      "id": "M-STRAT-02",
+      "title": "Investment-thesis changes ranked by portfolio consequence",
+      "classification": "established research workflow; integration hypothesis",
+      "scientific_novelty": "No claim of first use or new algorithm",
+      "recommendation_ids": [
+        "STRAT-02"
+      ],
+      "mechanism": "Connect factual changes and counterevidence to held exposures, valuation assumptions and feasible responses; reduce irrelevant alerts and stale theses.",
+      "alternative": "Filing alerts, manual checklist and incumbent research workspace.",
+      "decisive_evidence": "Blinded material-event and source-time evaluation plus prospective reviewer-time and decision-quality comparison.",
+      "economic_dependency": "A recurring costly analyst decision and sources with usable rights.",
+      "stopping": "Stop if verification effort absorbs saved time or alerts rarely alter consequential decisions.",
+      "evidence": [
+        "STRAT-S02",
+        "STRAT-S11"
+      ],
+      "research_status": "Untested integration hypothesis"
+    },
+    {
+      "id": "M-STRAT-03",
+      "title": "Liability-aware cash and portfolio planning",
+      "classification": "established asset-liability methods; integration hypothesis",
+      "scientific_novelty": "Not new portfolio theory",
+      "recommendation_ids": [
+        "STRAT-03"
+      ],
+      "mechanism": "Explicit cash needs, dated settlement and financing make reserve choices and forced-sale risk visible alongside long-term investment objectives.",
+      "alternative": "Cash ladder, static reserve, periodic rebalance and current treasury tools.",
+      "decisive_evidence": "Dated shortfall and financing/yield comparison at equal accepted risk against simple rules, then prospective forecast measurement.",
+      "economic_dependency": "Reliable obligations and usable account balances; eligible instruments.",
+      "stopping": "Stop if liabilities are unavailable or yield gains require unaccepted liquidity/default/currency risk.",
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S06",
+        "STRAT-S20"
+      ],
+      "research_status": "Strong mechanism support; project outcome unmeasured"
+    },
+    {
+      "id": "M-STRAT-04",
+      "title": "Cross-horizon intent, reservation and attribution",
+      "classification": "established control/accounting; integration hypothesis",
+      "scientific_novelty": "Not a novel netting algorithm claim",
+      "recommendation_ids": [
+        "STRAT-04"
+      ],
+      "mechanism": "Reduce unnecessary external trading and capital collisions while preserving strategic lots, tactical overlays and hedge purposes.",
+      "alternative": "Separate accounts, static sleeves and deterministic priority.",
+      "decisive_evidence": "Common proposal-stream comparison with exact attribution, gross exposure, funding and account-compatibility constraints.",
+      "economic_dependency": "Sufficient actual conflicting flows and legal/account compatibility.",
+      "stopping": "Stop netting where isolation is required or savings are smaller than operational complexity.",
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S19",
+        "STRAT-S20"
+      ],
+      "research_status": "Synthetic arithmetic supports possibility; general helper enforcement failed independent probes"
+    },
+    {
+      "id": "M-STRAT-05",
+      "title": "Research acquisition of complementary evidence bundles",
+      "classification": "established value-of-information; novel integration hypothesis",
+      "scientific_novelty": "Combination into this decision workflow unvalidated; concept itself established since information-value theory",
+      "recommendation_ids": [
+        "STRAT-06"
+      ],
+      "mechanism": "Choose questions and datasets based on expected change to feasible portfolio decisions; consider redundant and jointly useful evidence.",
+      "alternative": "No acquisition, fixed priorities, cheap-first, exposure-only, uncertainty-only and marginal greedy queues.",
+      "decisive_evidence": "Budget-matched fresh task batches with net decision utility, cost and timing, including complementary tasks and failures.",
+      "economic_dependency": "Usable decision probabilities and consequence estimates; evaluation independent of generator.",
+      "stopping": "Stop if bundle search/calibration cost exceeds benefit or acquired data arrives after the decision.",
+      "evidence": [
+        "STRAT-S10",
+        "STRAT-S21"
+      ],
+      "research_status": "Finite toy complementarity witness only; no calibrated real research benefit"
+    },
+    {
+      "id": "M-STRAT-06",
+      "title": "Counterfactual contribution of forecast, allocation and execution",
+      "classification": "established attribution and transaction-cost analysis; integration hypothesis",
+      "scientific_novelty": "No novelty asserted",
+      "recommendation_ids": [
+        "STRAT-05"
+      ],
+      "mechanism": "Identify whether value arises from prediction, risk changes, sizing, funding or implementation; expose improvements that do not need alpha.",
+      "alternative": "Broker TCA, standard attribution, arrival-price benchmarks and static policy.",
+      "decisive_evidence": "Independently reproducible attribution with feasible alternatives and uncertainty bounds on unobserved fills.",
+      "economic_dependency": "Relevant real trade flow and detailed order/cost observations.",
+      "stopping": "Stop precision claims when alternative fills are not identifiable or uncertainty exceeds candidate improvement.",
+      "evidence": [
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S20"
+      ],
+      "research_status": "Measurement architecture justified; economic gain unproved"
+    },
+    {
+      "id": "M-STRAT-07",
+      "title": "Location-aware treasury and funding option value",
+      "classification": "established treasury practice; integration hypothesis",
+      "scientific_novelty": "Not new liquidity theory",
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-09"
+      ],
+      "mechanism": "Treat accessible cash at a deadline as a separate resource from marked wealth; compare capital location, transfer delay and collateral availability.",
+      "alternative": "Static venue buffers and manual cash calendar.",
+      "decisive_evidence": "Identical-wealth scenarios and prospective transfers/settlement observations; measure missed deadlines separately from later recovery.",
+      "economic_dependency": "Transfer/redemption rights, route capacity, cash needs and actual costs.",
+      "stopping": "Stop dynamic relocation if funds cannot move in time, counterparty concentration rises or incremental benefit is below cost.",
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S20",
+        "STRAT-S22"
+      ],
+      "research_status": "Synthetic mechanism supported; actual transfer/custody capability unknown"
+    },
+    {
+      "id": "M-STRAT-08",
+      "title": "Direct, synthetic and tokenized exposure comparison",
+      "classification": "established instrument analysis; conditional integration hypothesis",
+      "scientific_novelty": "Not established",
+      "recommendation_ids": [
+        "STRAT-09",
+        "STRAT-11"
+      ],
+      "mechanism": "Compare payoff, ownership rights, basis, financing, redemption, currency and settlement rather than treating correlated tickers as equivalent.",
+      "alternative": "Canonical eligible direct instrument and no substitution.",
+      "decisive_evidence": "Contract-specific payoff and stressed-exit equivalence; executable all-in costs and documented rights.",
+      "economic_dependency": "Jurisdiction, account access, instrument terms and data rights.",
+      "stopping": "Reject substitution if stressed legal/economic claims differ or access/exit is unverified.",
+      "evidence": [
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S19"
+      ],
+      "research_status": "Documentation/research candidate only"
+    },
+    {
+      "id": "M-STRAT-09",
+      "title": "Goal- and liability-relative performance measurement",
+      "classification": "established decision/portfolio methods; integration hypothesis",
+      "scientific_novelty": "Not new benchmark theory",
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-03",
+        "STRAT-08"
+      ],
+      "mechanism": "Measure capital preservation, income, liquidity and growth against a feasible mandate-matched baseline rather than reward extra unapproved risk.",
+      "alternative": "Static benchmark and manual investment policy statement.",
+      "decisive_evidence": "Independent agreement on objective, denominator, risk, liquidity and tax comparability; decision stability across reasonable preference ranges.",
+      "economic_dependency": "An owner able to express tradeoffs and real obligations; no universal utility function.",
+      "stopping": "Stop optimization when preference elicitation is unstable; report scenarios instead of false precision.",
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S07",
+        "STRAT-S22"
+      ],
+      "research_status": "Design requirement; personal mandate unknown"
+    },
+    {
+      "id": "M-STRAT-10",
+      "title": "Structured abstention and value of retaining flexibility",
+      "classification": "established no-trade regions/real-option reasoning; integration hypothesis",
+      "scientific_novelty": "No new abstention theory claim",
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-08",
+        "STRAT-13"
+      ],
+      "mechanism": "Allow holding, cash and more research to dominate trades whose conservative incremental utility does not pay friction or sacrifice needed flexibility.",
+      "alternative": "Fixed no-trade bands, passive allocation and no action.",
+      "decisive_evidence": "Fresh comparisons of missed opportunities, turnover, shortfalls and utility with calibrated abstention reasons.",
+      "economic_dependency": "Valid reserve/cash comparator and friction model, no stablecoin-as-cash shortcut.",
+      "stopping": "Stop adaptive abstention if it hides forecast failure, introduces costly cash switching or is beaten by fixed bands.",
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S17",
+        "STRAT-S21"
+      ],
+      "research_status": "Existing method plus untested integration"
+    },
+    {
+      "id": "M-STRAT-11",
+      "title": "A reusable financial research evaluation and evidence product",
+      "classification": "established reproducibility practice; product/integration hypothesis",
+      "scientific_novelty": "No scientific novelty asserted",
+      "recommendation_ids": [
+        "STRAT-14",
+        "STRAT-12"
+      ],
+      "mechanism": "Reduce invalid research promotions and review burden through complete trial/economic/provenance packets and independent challenge.",
+      "alternative": "Maintained research engine, notebooks, version control and ordinary reviewer process.",
+      "decisive_evidence": "Blinded planted-error evaluation, independently recomputed outputs and observed repeated reviewer use.",
+      "economic_dependency": "Researchers with a costly unmet integration problem; actual separation and adoption.",
+      "stopping": "Stop standalone commercialization when existing tools solve it cheaper or no adoption occurs.",
+      "evidence": [
+        "STRAT-S08",
+        "STRAT-S19",
+        "STRAT-S20"
+      ],
+      "research_status": "Shared research capability promising; commercial case unvalidated"
+    },
+    {
+      "id": "M-STRAT-12",
+      "title": "Decision-focused learning with calibrated interfaces",
+      "classification": "established learning method; task-specific experimental hypothesis",
+      "scientific_novelty": "Not a new learning paradigm",
+      "recommendation_ids": [
+        "STRAT-13"
+      ],
+      "mechanism": "Train for downstream portfolio consequences while distinguishing decision scores from expected returns and controlling turnover.",
+      "alternative": "Ordinary forecasts plus robust optimizer, equal weight, static allocation and no-trade bands.",
+      "decisive_evidence": "Same-data, same-budget chronological decision-utility comparison under costs and explicit calibration tests.",
+      "economic_dependency": "Realistic cost/constraint model and repeatable gain sufficient to pay training/review overhead.",
+      "stopping": "Stop if score inflation, concentration or turnover removes benefit, or classical path matches it.",
+      "evidence": [
+        "STRAT-S09",
+        "STRAT-S17"
+      ],
+      "research_status": "Unproved for TradingGYM"
+    },
+    {
+      "id": "M-STRAT-13",
+      "title": "Total-balance-sheet scenarios beyond listed assets",
+      "classification": "established financial planning; long-term integration hypothesis",
+      "scientific_novelty": "Not asserted",
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-03",
+        "STRAT-09"
+      ],
+      "mechanism": "Include debt amortization, pensions, contingent/private commitments, spending liabilities and nontraded exposure in scenario analysis, so apparent asset diversification does not hide balance-sheet concentration.",
+      "alternative": "Read-only manually specified cash-flow and liability schedule; specialist advisor workflow.",
+      "decisive_evidence": "Adjudicated cash-flow/rights model and improved scenario decisions on a consenting owner task; no need to trade illiquid assets.",
+      "economic_dependency": "Reliable owner facts and qualified expertise; private asset marks and household cash flows can be highly uncertain.",
+      "stopping": "Remain scenario-only when data, valuation or advisory role cannot be justified; stop if complexity does not change any feasible decision.",
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S03",
+        "STRAT-S06",
+        "STRAT-S15"
+      ],
+      "research_status": "Overlooked-scope candidate, not present capability"
+    },
+    {
+      "id": "M-STRAT-14",
+      "title": "Transition planning around cash needs, rolls and known events",
+      "classification": "established multi-period optimization; integration hypothesis",
+      "scientific_novelty": "Not new MPC",
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-04",
+        "STRAT-05"
+      ],
+      "mechanism": "Coordinate maturities, rebalances, known obligations and execution windows to avoid repeated churn or unnecessarily urgent liquidation.",
+      "alternative": "Calendar rebalance, deterministic staged trades and myopic optimizer.",
+      "decisive_evidence": "Identical-forecast and scenario comparisons including reverse trades, terminal liquidation and constraints; prospective observation if promising.",
+      "economic_dependency": "Reliable calendar, liabilities and executable cost/volume data.",
+      "stopping": "Stop when forecast/model error or implementation overhead offsets measured transition benefit.",
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S13",
+        "STRAT-S14"
+      ],
+      "research_status": "Established mechanism; broad project implementation unvalidated"
+    }
+  ]
+}

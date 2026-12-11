@@ -1,0 +1,117 @@
+{
+  "schema": "project-reconciliation-manifest/1",
+  "read_only_release": "Explicit root message received after baseline freeze,2026-12-08; no source mutation authorized",
+  "main_head": "3459570ee606ccaf9a794bd7588503891012242f",
+  "separate_unmerged_repairs_head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "inspected_at_utc": "2026-12-08T18:04:22.972883+00:00",
+  "sources": [
+    {
+      "id": "ECON-S13",
+      "title": "Scoped capital arbitration and lease lifecycle",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/capital.py",
+      "sha256": "66255466bfc91c65927017a2365cae51581280fc3813091c351071e35247373f",
+      "scope_limit": "Main source; exact rank-first capital-time baseline and drain-only lease release, not estimated alpha or optimal dated capital allocation."
+    },
+    {
+      "id": "ECON-S14",
+      "title": "Pre-registration cost gate",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/cost_gate.py",
+      "sha256": "0f59e77e1689e4a58284dfadfdb47fec39650994d9847e01817f4be3f7e9e5a3",
+      "scope_limit": "Main source; declared round-trip edge must exceed declared cost and two venue fees; no independent truth of gross edge."
+    },
+    {
+      "id": "ECON-S15",
+      "title": "Execution cost models",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution_costs.py",
+      "sha256": "f18434dff707bd01ede29a58a8ba7956489a9bd507b7dd55db6c540333dfed0d",
+      "scope_limit": "Main source; bounded public-print impact proxy, dated profiles, explicit no funded authority and half-spread double-count guard."
+    },
+    {
+      "id": "ECON-S16",
+      "title": "Strategy capacity diagnostics",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/strategy_capacity.py",
+      "sha256": "00fbedadfc6bae74b49b2e274b8d5a236062cc57ff35af16bcd50b6f1c8e501b",
+      "scope_limit": "Main source; modeled impact-eats-half-edge screening, unavailable conditions, explicitly not scalable alpha/funded capacity."
+    },
+    {
+      "id": "ECON-S17",
+      "title": "Counterfactual capacity curve",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution/capacity_curve.py",
+      "sha256": "12a5299721f92baa51d45eef8bb8092c50728d8bdc5a0eae42f0efc74c5015d5",
+      "scope_limit": "Main source; per-notional gross edge and scaled replay grid are hypothetical inputs, not annual benchmark-relative edge estimates."
+    },
+    {
+      "id": "ECON-S18",
+      "title": "Dual-numeraire accounting",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/dual_numeraire.py",
+      "sha256": "1acdb0dbdfbc9ab220c8b31acb90fbb79cd24c1137dbdc27117bb67b9092c1c7",
+      "scope_limit": "Main source; incremental operating cost deduction hook exists. Does not itself estimate full annual business cost."
+    },
+    {
+      "id": "ECON-S19",
+      "title": "Maker quote planner",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution/maker_quote_planner.py",
+      "sha256": "b61aa931d5ece8a327ebed143837b467b9984be81a9d3acf1c31becd9c50c5ed",
+      "scope_limit": "Main source; operating_cost_quote and inventory penalty are joint-scenario planner inputs. Need avoid conflating risk penalties and cash costs."
+    },
+    {
+      "id": "ECON-S20",
+      "title": "Paper costs and strategy stops",
+      "local_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/docs/paper-costs-and-stops.md",
+      "sha256": "a01d7fe0d814a2878d800de13c28d9addeefbbd10d3bb4e25d4883242f6c032b",
+      "scope_limit": "Main documentation; dated account fee evidence/fallback; start-of-run frozen fees do not reconstruct later tier changes."
+    },
+    {
+      "id": "ECON-S21",
+      "title": "Accepted separate local repair verification",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+      "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+      "scope_limit": "Primary project verification receipt for separate unmerged commit3ffad5a; all_local_gates_pass true, funded_authority false, platform/browser/remoteCI gates open. Not rerun by this specialist."
+    },
+    {
+      "id": "ECON-S22",
+      "title": "Independent challenge and amendments",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/N-independent-review-amendments.md",
+      "sha256": "68b1846d7ced532bd977c40806b4e22943833579456654405566d4ed9de9cb3d",
+      "scope_limit": "Primary new investigation cross-review; narrows synthetic mechanism claims and prototype safety. Not empirical market evidence."
+    },
+    {
+      "id": "ECON-S23",
+      "title": "Portfolio economics and time-expanded capital findings",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/report.md",
+      "sha256": "23c7a29152d0621291c92cd7f1876847f841f13f2ef1beb9f2924f5e0075eb2b",
+      "scope_limit": "Peer report read only after release; dated capital and netting conclusions qualified by central review."
+    },
+    {
+      "id": "ECON-S24",
+      "title": "Multi-timeframe economics",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/04-timeframes/report.md",
+      "sha256": "cca30c8d192da526db5b021119e959c9a5deb7a539e6458ee35d2693fb0d291a",
+      "scope_limit": "Peer report read only after release; frequency, capacity and HFT prerequisites, no empirically established capital interval."
+    },
+    {
+      "id": "ECON-S25",
+      "title": "Execution economics",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/06-execution/report.md",
+      "sha256": "3b6c27c32fa79bf7a2548979c98ba32a26b827564406108d530c00b01b41af08",
+      "scope_limit": "Peer report read only after release; obligation lifecycle, nonidentified queue, and capacity constraints; synthetic mechanics only."
+    },
+    {
+      "id": "ECON-S26",
+      "title": "Adaptive intelligence economics",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/report.md",
+      "sha256": "337f3cf73d52ac75986d2d5398126f68ee2893eafe22eb219dba85c49e972fc8",
+      "scope_limit": "Peer report read only after release; tiny CPU timings are not total research/service cost evidence."
+    },
+    {
+      "id": "ECON-S27",
+      "title": "Treasury, risk and operational survival",
+      "local_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/08-risk/report.md",
+      "sha256": "8a2e4a72dcfc492d626e3d08112569a0d47a84aaf17505e49edf849a8f6a54dc",
+      "scope_limit": "Peer report read only after release; liquidity vs equity, encumbrance, deadlines; synthetic reserve sizes not recommendations."
+    }
+  ],
+  "protected_cohort_consumed": false,
+  "project_tests_run": false,
+  "project_source_modified": false
+}

@@ -1,0 +1,73 @@
+{
+  "source_sha256": "bf088f183564b885c65c4b7c3cbc3f0a888b5cd1c46fbf30365e747f632972de",
+  "receipts": [
+    {
+      "bound": "cash",
+      "options": {
+        "cash_buffer": "0.00000000000100000000000000000000000000000000000000000000000001"
+      },
+      "report": {
+        "status": "READY",
+        "weights": {
+          "A": "0.333333333332",
+          "B": "0.333333333332",
+          "C": "0.333333333332"
+        },
+        "risk_contribution_error": null
+      },
+      "exact_bound_fraction": "99999999999899999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000",
+      "exact_published_fraction": "249999999999/250000000000",
+      "exact_nonnegative_headroom_fraction": "299999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000",
+      "conserved": true
+    },
+    {
+      "bound": "max_weight",
+      "options": {
+        "lookback": 3,
+        "max_weight": "0.33333333333299999999999999999999999999999999999999999999999999",
+        "portfolio_volatility_target": "1"
+      },
+      "report": {
+        "status": "READY",
+        "weights": {
+          "BTCUSDT": "0.333333333332",
+          "ETHUSDT": "0.333333333332"
+        },
+        "risk_contribution_error": null,
+        "portfolio_volatility": {
+          "model": "joint-prior-covariance/1",
+          "unit": "standard-deviation-per-closed-bar",
+          "target_per_bar": "1",
+          "unscaled_per_bar": "0.0999999999999000000000000000000",
+          "scale": "1",
+          "projected_per_bar": "0.0999999999999000000000000000000",
+          "leverage_allowed": false
+        }
+      },
+      "exact_bound_fraction": "33333333333299999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000",
+      "exact_published_fraction": "83333333333/250000000000",
+      "exact_nonnegative_headroom_fraction": "99999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000",
+      "conserved": true
+    },
+    {
+      "bound": "group",
+      "options": {
+        "lookback": 3,
+        "correlation_limit": "0.99",
+        "correlation_cap": "0.59999999999999999999999999999999999999999999999999999999999999"
+      },
+      "report": {
+        "status": "READY",
+        "weights": {
+          "BTCUSDT": "0.299999999999",
+          "ETHUSDT": "0.299999999999"
+        },
+        "risk_contribution_error": null
+      },
+      "exact_bound_fraction": "59999999999999999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000",
+      "exact_published_fraction": "299999999999/500000000000",
+      "exact_nonnegative_headroom_fraction": "199999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000",
+      "conserved": true
+    }
+  ]
+}

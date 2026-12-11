@@ -1,0 +1,28 @@
+{
+  "source_commit": "ef9a3c50f511c0436b746e449737f1455b4acfaa",
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_workbench_cli.py",
+    "tests/test_workbench_research_contracts.py",
+    "tests/test_model_provenance.py",
+    "tests/test_financial_statement_xbrl.py",
+    "tests/test_financial_statements.py",
+    "tests/test_financial_statements_primary.py",
+    "tests/test_financial_statements_review.py",
+    "tests/test_claim_dependencies.py",
+    "tests/test_claim_dependency_sources.py",
+    "tests/test_decision_contracts.py",
+    "tests/test_capability_scope.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/continuation-integrated-pytest"
+  ],
+  "cwd": "gym-core",
+  "status": "PASSED",
+  "started_at": "2026-12-09T00:16:24.268179+00:00",
+  "source_dirty_for_receipt_packaging_only": true,
+  "exit_code": 0,
+  "finished_at": "2026-12-09T00:16:27.214968+00:00",
+  "output_sha256": "81c52959a194872762e2a59d3b6d8dd5ffb923b384d8e21a441c65b91546c0a8"
+}

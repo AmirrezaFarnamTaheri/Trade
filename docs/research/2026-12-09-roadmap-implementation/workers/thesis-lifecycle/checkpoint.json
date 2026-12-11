@@ -1,0 +1,50 @@
+{
+  "schema": "thesis-lifecycle-worker-checkpoint/1",
+  "initiative": "INV-11; scoped DATA-04/STRAT-02 support",
+  "baseline": "1fd99cb3",
+  "branch": "rnd/thesis-lifecycle-2026-12-09",
+  "owner": "finish_rl_review",
+  "sequence": 2,
+  "recorded_at": "2026-12-09T00:21:56.989125+00:00",
+  "status": "REVIEW_PENDING",
+  "scope": [
+    "new services/thesis_lifecycle.py and narrow helpers",
+    "targeted lifecycle tests",
+    "worker docs/examples/receipts"
+  ],
+  "acceptance": [
+    "Frozen policies and thesis versions in existing ExperimentRegistry, no parallel database",
+    "Native-clock evaluation through existing evidence/thesis selector; caller cannot supply a result",
+    "Append-only evaluation/review/retirement records and previous event hashes",
+    "Backlog and declared capacity admission fail closed; existing queued work is retained",
+    "Read-only deterministic queue snapshot, operation idempotency, interruption recovery",
+    "Unknown owner/materiality/authenticity remain declarations; no order, funding, promotion or notification authority"
+  ],
+  "last_completed": "Existing-registry lifecycle, native evidence evaluation and read-only queue implemented. 31 targeted tests, Ruff and complexity ratchet pass. Initial fixture-only failure retained losslessly.",
+  "next_action": "Commit code/API examples for independent reviewer, who will test overdue reviewed work after supersession/retirement. Author continues only docs/native-clock example while reviewer owns focused fixes.",
+  "external_unknowns": [
+    "Real source and holder rights authenticity",
+    "Owner mandate/materiality/reviewer identity",
+    "Real monitoring false alarms, review burden and prospective benefit"
+  ],
+  "commands": [
+    {
+      "command": "pytest tests/test_thesis_lifecycle.py first run",
+      "exit_code": 1,
+      "result": "3 passed, 28 setup errors; missing evidence-directory mkdir in test fixture"
+    },
+    {
+      "command": "pytest tests/test_thesis_lifecycle.py corrected fixture",
+      "exit_code": 0,
+      "result": "31 passed"
+    },
+    {
+      "command": "ruff changed source/tests; complexity_ratchet.py",
+      "exit_code": 0,
+      "result": "All checks passed; 0 functions above 20"
+    }
+  ],
+  "known_review_candidates": [
+    "Independent reviewer is checking whether an overdue formerly accepted review obligation remains queued after supersession/retirement. Not yet independently verified/fixed."
+  ]
+}

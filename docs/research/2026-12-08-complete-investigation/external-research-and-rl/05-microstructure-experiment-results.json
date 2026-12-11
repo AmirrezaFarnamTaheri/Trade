@@ -1,0 +1,349 @@
+{
+  "experiment_id": "G3-parent-obligation-capacity-v1",
+  "status": "COMPLETED_SYNTHETIC_ONLY",
+  "rows": 24576,
+  "scenario_policy_rows": 768,
+  "capacity_rows": 128,
+  "seeds": 32,
+  "config_sha256": "a267366cdd129b10973ea8ae262eac8e9c31f57f8d1c982a19fc11e5196054a2",
+  "code_sha256": "45ab53783024aa83211d4bd48450a256cec3c62128ab96e26114b1836a285897",
+  "python": "3.12.16",
+  "dependencies": "Python standard library only",
+  "invariants": "All per-order depth, parent quantity, spot cash/inventory, reservations and aggregate liquidity conservation assertions passed.",
+  "float_tolerance": "Main synthetic simulation uses 1e-8 to 1e-6 numerical tolerances; lifecycle and FX fixtures use exact Decimal.",
+  "hypothesis_results": {
+    "H1": {
+      "zero_filled_cost_no_trade_ranked_joint_best_groups": 128,
+      "total_groups": 128,
+      "no_trade_always_fails_completion": true,
+      "examples": [
+        [
+          "asymmetric_rising",
+          "BUY",
+          5.0,
+          0,
+          0.0
+        ],
+        [
+          "asymmetric_rising",
+          "BUY",
+          5.0,
+          0,
+          30.0
+        ],
+        [
+          "asymmetric_rising",
+          "BUY",
+          5.0,
+          2,
+          0.0
+        ],
+        [
+          "asymmetric_rising",
+          "BUY",
+          5.0,
+          2,
+          30.0
+        ],
+        [
+          "asymmetric_rising",
+          "BUY",
+          25.0,
+          0,
+          0.0
+        ]
+      ]
+    },
+    "H2": {
+      "read_capacity_csv_by_side": true,
+      "spot_sell_fixture_rejects_oversell": true,
+      "caution": "Side asymmetry also contains declared upward drift; inspect flat scenarios to separate depth and price effects."
+    },
+    "H3": {
+      "impact_changed_best_obligation_adjusted_policy_count": 23,
+      "latency_changed_best_obligation_adjusted_policy_count": 23,
+      "impact_change_examples": [
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            100.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "immediate_ioc"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            100.0,
+            2,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "immediate_ioc"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            300.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "immediate_ioc"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            300.0,
+            2,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "immediate_ioc"
+        },
+        {
+          "case": [
+            "deep_flat",
+            "BUY",
+            5.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "immediate_ioc"
+        },
+        {
+          "case": [
+            "deep_flat",
+            "BUY",
+            5.0,
+            2,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "immediate_ioc"
+        },
+        {
+          "case": [
+            "deep_flat",
+            "BUY",
+            25.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "immediate_ioc"
+        },
+        {
+          "case": [
+            "deep_flat",
+            "BUY",
+            25.0,
+            2,
+            0.0
+          ],
+          "without": "twap",
+          "with": "immediate_ioc"
+        }
+      ],
+      "latency_change_examples": [
+        {
+          "case": [
+            "asymmetric_rising",
+            "BUY",
+            100.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "BUY",
+            100.0,
+            0,
+            30.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            5.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            5.0,
+            0,
+            30.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            25.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        },
+        {
+          "case": [
+            "asymmetric_rising",
+            "SELL",
+            25.0,
+            0,
+            30.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        },
+        {
+          "case": [
+            "deep_flat",
+            "BUY",
+            25.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        },
+        {
+          "case": [
+            "deep_flat",
+            "BUY",
+            100.0,
+            0,
+            0.0
+          ],
+          "without": "catchup_twap",
+          "with": "twap"
+        }
+      ],
+      "caution": "Ranking uses the predeclared residual shadow proxy; incomplete policies do not qualify merely by winning this score."
+    },
+    "H4": {
+      "obligation_adjusted_winner_counts": {
+        "immediate_ioc": 42,
+        "twap": 18,
+        "catchup_twap": 54,
+        "participation_cap": 14
+      },
+      "capacity_qualified_cost_winner_counts": {
+        "immediate_ioc": 30,
+        "twap": 9,
+        "catchup_twap": 19,
+        "participation_cap": 10
+      },
+      "groups_with_no_qualified_policy": 60,
+      "no_unique_global_score_winner": true
+    },
+    "negative_outcomes": "All scenarios retained. No actual venue capacity, policy alpha, measured impact coefficient or live readiness inferred."
+  },
+  "exact_fixtures": {
+    "cancel_race": {
+      "exchange_second_fill_time": "4",
+      "exchange_cancel_effective_time": "5",
+      "events": [
+        {
+          "event": "partial_fill_report",
+          "receive_time": "3",
+          "cumulative_gross_fill": "4",
+          "cash": "600",
+          "reserved_quote": "600",
+          "received_net_base": "3.996",
+          "remaining_parent_gross_base": "6"
+        },
+        {
+          "event": "cancel_request_only",
+          "receive_time": "3.5",
+          "cumulative_gross_fill": "4",
+          "cash": "600",
+          "reserved_quote": "600",
+          "received_net_base": "3.996",
+          "remaining_parent_gross_base": "6"
+        },
+        {
+          "event": "cancel_ack_with_cumulative_fill",
+          "receive_time": "5.5",
+          "cumulative_gross_fill": "7",
+          "cash": "300",
+          "reserved_quote": "0",
+          "received_net_base": "6.993",
+          "remaining_parent_gross_base": "3"
+        },
+        {
+          "event": "late_fill_report_duplicate_cumulative",
+          "receive_time": "6",
+          "cumulative_gross_fill": "7",
+          "cash": "300",
+          "reserved_quote": "0",
+          "received_net_base": "6.993",
+          "remaining_parent_gross_base": "3"
+        }
+      ],
+      "final_gross_filled": "7",
+      "final_net_received": "6.993",
+      "residual_gross_obligation": "3",
+      "cash_released": "300",
+      "note": "Cancellation preserves past fills. Late cumulative evidence does not double post. Gross parent quantity and fee-reduced received inventory are different."
+    },
+    "queue_ambiguity": {
+      "external_ahead_initial": "10",
+      "external_behind_added": "8",
+      "aggregate_cancellation": "8",
+      "trade_print": "8",
+      "our_quantity": "5",
+      "modeled_fill_by_assumption": {
+        "conservative": "0",
+        "central": "2",
+        "optimistic": "5"
+      },
+      "subsequent_buy_markout_bps": "-100.00",
+      "note": "Illustrative queue arithmetic, not empirical identification or a calibrated model. Same aggregate event totals do not determine cancel position."
+    },
+    "spot_sell": {
+      "held": "6.993",
+      "reserved": "1",
+      "requested": "7",
+      "allowed": false,
+      "borrow_authority": false
+    },
+    "fx_units": {
+      "irr_per_usdt": "1000000",
+      "irr_per_tmn": "10",
+      "tmn_per_usdt": "100000",
+      "asset_tmn": "5000000",
+      "asset_usdt": "50",
+      "wrong_unscaled_result": "5",
+      "note": "Synthetic denomination identity only; no current FX rate is asserted."
+    }
+  },
+  "artifact_hashes": {
+    "05-microstructure-capacity-frontier.csv": "252724877062599dba696e005978d2f14cad84ce8435c25d70d5afe93e4feaf6",
+    "05-microstructure-per-seed.csv": "9ba3e62ef630b992cf23f49c9f1c21114ad0894e77e0d8a54e1e764e18435b97",
+    "05-microstructure-scenario-summary.csv": "c56cb97dd88a0c1c5612a129e5d2862cd71670863450930728c027ada66dc80d"
+  }
+}

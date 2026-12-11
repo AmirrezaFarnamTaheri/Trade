@@ -15,7 +15,9 @@ from ...domain.sim import CashBook
 from ...domain.strategy import digest
 from ..session import PaperSession
 from .replay_helpers import (
+    MAX_OBSERVATIONS,
     _check_fx_budget,
+    _checked_observation_limit,
     _fx_tops,
     _ReconcilingCashBook,
     _rule_timeline,
@@ -30,7 +32,9 @@ class _ReplaySetupMixin:
 
     def __init__(self, portal, symbols, t0, t1, *, resolution, cash, cost, strategy_id, params, rules_mode, store, policy,
                  checkpoint, universe_selection, booked_accounting, cash_by_currency, dynamic_routes, funding_legs,
-                 fx_rebalance, margin_plans, rank_gate, valuation_symbol, intent_sink=None):
+                 fx_rebalance, margin_plans, rank_gate, valuation_symbol, intent_sink=None,
+                 observation_limit: int = MAX_OBSERVATIONS):
+        self.observation_limit = _checked_observation_limit(observation_limit)
         self.db, self.symbols, self.t0, self.t1 = portal.db, symbols, t0, t1
         self.resolution, self.cash, self.cost, self.strategy_id = resolution, cash, cost, strategy_id
         self.rules_mode, self.store, self.policy, self.checkpoint = rules_mode, store, policy, checkpoint
@@ -99,7 +103,7 @@ class _ReplaySetupMixin:
         self.controller = PortfolioPolicy({} if policy is None else policy, traded_symbols)
         if self.controller.usdt_fx_risk and (self.quote != "TMN" or portal.venue != "wallex"):
             raise ValueError("usdt_fx_risk is only applicable to TMN-quoted portfolios")
-        self.fx_risk_tops = _fx_tops(self.portal, t0, t1, "portfolio FX risk") if self.controller.usdt_fx_risk else []
+        self.fx_risk_tops = _fx_tops(self.portal, t0, t1, "portfolio FX risk", observation_limit=self.observation_limit) if self.controller.usdt_fx_risk else []
         self.fx_risk_times = [top.ts_avail for top in self.fx_risk_tops]
         self.weights = self.controller.weights({})
         self.reserved, self.histories, self.policy_events = {}, {s: [] for s in symbols}, []
@@ -155,7 +159,8 @@ class _ReplaySetupMixin:
         self._configure_routes(quotes)
         fx_start = self.t0 - timedelta(days=1)
         if pair:
-            _check_fx_budget(self.portal, inst.symbol, fx_start, self.t1, "explicit valuation pair")
+            _check_fx_budget(self.portal, inst.symbol, fx_start, self.t1, "explicit valuation pair",
+                             observation_limit=self.observation_limit)
         self.fx_stream = iter(self.portal.iter_tops(inst.symbol, fx_start, self.t1))
         self.fx_next = next(self.fx_stream, None)
         self.fx_mark = None

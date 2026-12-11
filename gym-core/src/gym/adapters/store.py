@@ -19,7 +19,27 @@ from ..domain.model import (
 )
 from .market_schema_v8 import MARKET_SCHEMA_V8
 from .public_venue_metadata import PUBLIC_METADATA_SCHEMA
+from .segments import (  # noqa: F401
+    DiskLow,
+    _vintage_digest,
+    accepted_websocket_lines,
+    compact_quotes,
+    iter_segment,
+    iter_segment_frames,
+    move_raw_days,
+    read_segment,
+    readable_prefix,
+    recover_segments,
+    verify_segments,
+)
+from .segments import (
+    SegmentWriter as _SegmentWriter,
+)
+from .segments import (
+    storage_forecast as _storage_forecast,
+)
 from .sqlite_migrations import enable_wal, execute_schema
+from .storage_policy import MIN_FREE_BYTES
 
 # Forward-only migrations; index = schema version - 1.
 MIGRATIONS = [
@@ -69,25 +89,15 @@ MIGRATIONS = [
 ]
 
 
-# The raw archive grows ~200 MB/hour with all markets; stop cleanly well before the volume fills.
-MIN_FREE_BYTES = 5 * 1024**3
+class SegmentWriter(_SegmentWriter):
+    """Retain the public store floor override without a reverse dependency."""
+
+    def _minimum_free_bytes(self):
+        return MIN_FREE_BYTES
 
 
-from .segments import (  # noqa: E402, F401
-    DiskLow,
-    SegmentWriter,
-    _vintage_digest,
-    accepted_websocket_lines,
-    compact_quotes,
-    iter_segment,
-    iter_segment_frames,
-    move_raw_days,
-    read_segment,
-    readable_prefix,
-    recover_segments,
-    storage_forecast,
-    verify_segments,
-)
+def storage_forecast(db: MarketDB, raw: Path, now: datetime) -> dict:
+    return _storage_forecast(db, raw, now, floor_bytes=MIN_FREE_BYTES)
 
 
 def _decimal_text(value) -> str | None:

@@ -1,0 +1,37 @@
+{
+  "at_utc": "2026-12-08T18:18:30.203351+00:00",
+  "status": "FINAL_HANDOFF_COMPLETE_ALL_DELIVERED_STUDIES_REVIEWED_WITH_LIMITATIONS",
+  "report": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/report.md",
+  "late_study_review": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/late-study-review.md",
+  "ledger": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/cross-review-ledger.json",
+  "manifest": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/manifest.json",
+  "manifest_sha256": "e77e160503cbc048b61c3ea3ef68663dc0c38a1b77a3c47b2643aacc66577e26",
+  "counts": {
+    "primary_sources": 6,
+    "recommendations": 11,
+    "claim_records": 35,
+    "verdict_counts": {
+      "supported": 21,
+      "narrowed": 10,
+      "failed": 4,
+      "unresolved": 0
+    },
+    "external_study_families_reviewed": 11,
+    "reviewer_scripts": 6,
+    "additional_frozen_monitoring_experiments": 1,
+    "new_financial_market_experiments": 0
+  },
+  "material_corrections": [
+    "Malformed incoming facts / incomplete replay",
+    "Delayed-settlement exposure ambiguity",
+    "Point-in-time vintage and contradiction selection",
+    "Thesis semantic validator references/domains/units",
+    "Execution cumulative-fill discrepancy handling",
+    "DATA source revision authority requires a trusted comparable chain; bounded fixture remains supported"
+  ],
+  "late_study_disagreements": 0,
+  "late_study_scope": "Exact finite DATA and assumed ECON arithmetic supported; actual grounding, learned utility, adaptive/dependent confirmation, alpha, capacity, resources, solvency and authority remain unestablished.",
+  "initial_history_preserved": true,
+  "funded_authority": false,
+  "financial_readiness_established": false
+}

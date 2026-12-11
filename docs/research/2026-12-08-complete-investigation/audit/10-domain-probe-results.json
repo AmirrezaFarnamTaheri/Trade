@@ -1,0 +1,70 @@
+{
+  "nav_basis_direction": {
+    "field_contract": "usdt_usd_basis is USD per1USDT",
+    "underlying_usd": "100",
+    "usdt_usd": "0.8",
+    "actual_fair_usdt": "80.0",
+    "unit_consistent_fair_usdt": "125",
+    "actual_quote_deviation_from_unit_consistent_fair": "0.36",
+    "guard_with_actual_wrong_fair": {
+      "halted": false,
+      "reasons": []
+    }
+  },
+  "tmn_thin_exit": {
+    "open_qty": "19.80198019801980198019801980",
+    "displayed_exit_qty": "1",
+    "unobserved_qty_extrapolated": "18.80198019801980198019801980",
+    "displayed_proceeds_tmn": "100",
+    "actual_exit_price": "1E+2",
+    "actual_modeled_full_proceeds_tmn": "1980.198019801980198019801980",
+    "carry": {
+      "symbol": "USDTTMN",
+      "status": "CLOSED_AT_HORIZON",
+      "initial_collateral_tmn": "1000",
+      "final_levered_equity_tmn": "980.198019801980198019801980",
+      "final_unlevered_1x_equity_tmn": "990.0990099009900990099009901",
+      "excess_over_1x_tmn": "-9.9009900990099009900990101",
+      "total_extend_fees_tmn": "0",
+      "total_roll_fees_tmn": "0",
+      "roll_count": 0,
+      "warning_events": 0,
+      "liquidation_price_tmn": "59.4117647058823529411764706",
+      "liquidation_fill_price_tmn": "1E+2"
+    },
+    "stress": {
+      "carry_result": {
+        "symbol": "USDTTMN",
+        "status": "CLOSED_AT_HORIZON",
+        "initial_collateral_tmn": "1000",
+        "final_levered_equity_tmn": "980.198019801980198019801980",
+        "final_unlevered_1x_equity_tmn": "985.1547029702970297029702970",
+        "excess_over_1x_tmn": "-4.9566831683168316831683170",
+        "total_extend_fees_tmn": "0",
+        "total_roll_fees_tmn": "0",
+        "roll_count": 0,
+        "warning_events": 0,
+        "liquidation_price_tmn": "59.4117647058823529411764706",
+        "liquidation_fill_price_tmn": "1E+2"
+      },
+      "leverage": "2",
+      "worst_4h_move_999_pct": "0.18",
+      "post_shock_equity_ratio": "0.3902439024390243902439024390",
+      "maintenance_margin_ratio": "0.15",
+      "passes_2x_maintenance_survival": true,
+      "funded_authority": false
+    },
+    "expected": "PARTIAL/UNAVAILABLE full liquidation; preserve residual and liability rather than invent displayed volume"
+  },
+  "hy_psd_repair_residual": {
+    "seed": 20261208,
+    "symbols": 20,
+    "synchronized_returns_per_symbol": 32,
+    "raw_smallest_eigenvalue": 0.00022817852446707675,
+    "relative_frobenius_change": 0.15894695038571752,
+    "largest_absolute_entry_change": 0.0004079633936762443,
+    "reported_repair_trace_norm": 0.0,
+    "actual_difference_trace_norm": 0.010312568728554235,
+    "expected": "Already-positive-definite synchronized HY Gram covariance remains unchanged within declared numerical tolerance, or nonconvergence/repair distortion is explicitly reported."
+  }
+}

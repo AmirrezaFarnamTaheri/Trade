@@ -2,51 +2,51 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.metadata
 import json
 import os
+import platform
 from pathlib import Path
 
+from ...adapters.atomic_text import write_text
 from ...adapters.snapshot_io import read_jsonl_records as read_jsonl_records
 from ...adapters.snapshot_io import readonly_snapshot as readonly_snapshot
 from .._journal_lock import append_jsonl, journal_lock
 
-_SEMANTIC_OPERATIONAL_FILES = (
-    "services/forward/admm_helpers.py",
-    "services/forward/champion_forward_journal.py",
-    "services/forward/champion_forward_scorer.py",
-    "services/forward/champion_v2_journal.py",
-    "services/forward/gru_engine.py",
-    "services/forward/io_utils.py",
-    "services/forward/leader_forward_journal.py",
-)
 
+def semantic_engine_manifest() -> dict:
+    """Conservatively bind every package module, entry script, lock, and runtime.
 
-def semantic_engine_digest() -> str:
-    """Hash only domain/ and operational execution-journal files so unrelated UI/script edits do not cause cohort drift."""
+    This deliberately includes a superset of the forward call graph. An unrelated
+    Python edit can require a new cohort; a silently omitted transitive import
+    cannot retain the old identity. No market data or mutable journal is hashed.
+    """
     root = Path(__file__).resolve().parents[2]
-    h = hashlib.sha256()
-    paths = sorted(p for p in (root / "domain").rglob("*.py") if "__pycache__" not in p.parts)
-    for rel in _SEMANTIC_OPERATIONAL_FILES:
-        p = root / rel
-        if p.is_file():
-            paths.append(p)
-    for p in paths:
-        h.update(p.relative_to(root).as_posix().encode("utf-8"))
-        h.update(b"\0")
-        h.update(p.read_bytes())
-        h.update(b"\0")
-    return h.hexdigest()
+    project = root.parents[1]
+    paths = set(root.rglob("*.py")) | set((project / "scripts").rglob("*.py"))
+    paths.update(project / name for name in ("pyproject.toml", "uv.lock") if (project / name).is_file())
+    files = {p.relative_to(project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+             for p in sorted(paths) if "__pycache__" not in p.parts}
+    dependencies = {}
+    for name in ("numpy", "scikit-learn", "scipy", "aiohttp", "cryptography", "zstandard", "tzdata", "exec-kernel"):
+        try:
+            dependencies[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            dependencies[name] = None
+    return {"schema": "forward-engine-manifest/2", "coverage": "ALL_PACKAGE_PYTHON_AND_ENTRY_SCRIPTS",
+            "files": files, "python": platform.python_version(), "implementation": platform.python_implementation(),
+            "platform": platform.platform(), "dependencies": dependencies}
+
+
+def semantic_engine_digest(manifest: dict | None = None) -> str:
+    payload = semantic_engine_manifest() if manifest is None else manifest
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
 def write_text_atomic(path: Path, text: str) -> None:
-    """Atomically write UTF-8 text via temp file + fsync + os.replace."""
+    """Publish through the common unique-temp, fsync and replace primitive."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + f".tmp.{os.getpid()}")
-    with tmp.open("w", encoding="utf-8") as fh:
-        fh.write(text)
-        fh.flush()
-        os.fsync(fh.fileno())
-    os.replace(tmp, path)
+    write_text(path, text)
 
 
 def write_json_atomic(path: Path, payload: dict) -> None:

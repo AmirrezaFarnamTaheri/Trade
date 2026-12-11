@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-08T17:02:56.235738+00:00",
+  "question": "Does max_step_turnover bound aggregate or per-coordinate turnover in the existing research challenger?",
+  "source": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+  "source_sha256": "a761feff74c4d839a4b208450b4d81432cf293fe9e6e98e41e4edd30542344de",
+  "inputs": {
+    "current_weights": [
+      0.0,
+      0.0
+    ],
+    "forecast_returns": [
+      0.1,
+      0.1
+    ],
+    "forecast_decay_per_step": [
+      1.0,
+      1.0
+    ],
+    "covariance_diag": [
+      0.1,
+      0.1
+    ],
+    "linear_cost_bps": [
+      0.0,
+      0.0
+    ],
+    "impact_coeffs": [
+      0.0,
+      0.0
+    ],
+    "nav_quote": 100.0,
+    "volume_quote": [
+      100.0,
+      100.0
+    ],
+    "horizon": 1,
+    "gamma_var": 1.0,
+    "max_step_turnover": 0.25
+  },
+  "expected_from_static_analysis": "Each delta can equal0.25, so aggregate can equal0.50; observation identifies actual semantics rather than asserting external intended contract."
+}

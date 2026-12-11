@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from enum import StrEnum
+from itertools import pairwise
+from statistics import NormalDist
 
 from ...domain.accounting.capital import StrategyStop
-from ...domain.statistical_inference import bartlett_hac_mean, hansen_spa
+from ...domain.market_models import instant
+from ...domain.statistical_inference import bartlett_hac_mean, paired_baseline_uplift
 
 FAMILY_NULL_BENCHMARKS: dict[str, tuple[str, ...]] = {
     "MAKER": ("no_quote", "fixed_offset", "inventory_neutral"),
@@ -91,9 +95,12 @@ def compute_ex_ante_power(
     alpha: float = 0.05,
 ) -> dict[str, float]:
     """Compute ex-ante MDE Sharpe and statistical power (R01)."""
+    if (not all(math.isfinite(x) for x in (effective_n, target_per_period_sharpe, alpha))
+            or not 0 < alpha < 0.5):
+        raise ValueError("power inputs must be finite and alpha must be between zero and one half")
     if effective_n <= 2.0 or target_per_period_sharpe <= 0.0:
         return {"effective_n": effective_n, "mde_sharpe": float("inf"), "power": 0.0}
-    z_crit = 1.959964 if abs(alpha - 0.05) < 1e-6 else 1.644854
+    z_crit = NormalDist().inv_cdf(1 - alpha / 2)
     se = 1.0 / math.sqrt(effective_n)
     mde = (z_crit + 0.841621) * se  # 80% power threshold
     power = 1.0 - _normal_cdf(z_crit - (target_per_period_sharpe / se))
@@ -153,17 +160,97 @@ class QualificationEvidenceInput:
     target_per_period_sharpe: float = 0.04
 
 
+def _finite(value) -> bool:
+    return type(value) in (float, int) and math.isfinite(value)
+
+
+def _sample_errors(ev: QualificationEvidenceInput) -> list[str]:
+    errors = []
+    n = len(ev.common_timestamps)
+    if n < 20:
+        errors.append("R06_INSUFFICIENT_COMMON_SAMPLE")
+    try:
+        stamps = tuple(instant(value) for value in ev.common_timestamps)
+        if not stamps or any(left >= right for left, right in pairwise(stamps)):
+            errors.append("R06_CLOCK_NOT_STRICTLY_ORDERED_UNIQUE")
+    except (ValueError, TypeError):
+        errors.append("R06_INVALID_COMMON_CLOCK")
+    for cost in (16, 40, 65):
+        if cost not in ev.net_returns_by_cost_bps:
+            errors.append(f"MISSING_COST_SURFACE:{cost}")
+    for name in FAMILY_NULL_BENCHMARKS[ev.family_id]:
+        if name not in ev.benchmark_returns:
+            errors.append(f"MISSING_FAMILY_BENCHMARK:{name}")
+    for name, values in [*ev.net_returns_by_cost_bps.items(), *ev.benchmark_returns.items()]:
+        if not values or len(values) != n or any(not _finite(x) for x in values):
+            errors.append(f"R06_INVALID_OR_UNALIGNED_SERIES:{name}")
+    return errors
+
+
+def _declaration_errors(ev: QualificationEvidenceInput) -> list[str]:
+    errors = []
+    for name in ("dsr_probability", "placebo_p_value", "min_power"):
+        value = getattr(ev, name)
+        if not _finite(value) or not 0 <= value <= 1:
+            errors.append(f"INVALID_PROBABILITY:{name}")
+    for name in ("queue_uncertainty_ci_low_bps", "min_economic_edge_bps", "target_per_period_sharpe"):
+        if not _finite(getattr(ev, name)):
+            errors.append(f"NONFINITE_STATISTIC:{name}")
+    if _finite(ev.min_economic_edge_bps) and ev.min_economic_edge_bps < 0:
+        errors.append("INVALID_ECONOMIC_THRESHOLD")
+    if _finite(ev.target_per_period_sharpe) and ev.target_per_period_sharpe <= 0:
+        errors.append("INVALID_TARGET_EFFECT")
+    if ev.min_power == 0:
+        errors.append("INVALID_POWER_THRESHOLD")
+    for name in ("missing_data_policy_sha256", "regime_policy_sha256"):
+        value = getattr(ev, name)
+        if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
+            errors.append(f"INVALID_POLICY_DIGEST:{name}")
+    return errors
+
+
+def _record_errors(ev: QualificationEvidenceInput) -> list[str]:
+    errors = []
+    if ev.estimand_kind not in {"EPISODE_CLUSTERED", "PANEL_CROSS_SECTIONAL", "TIME_SERIES_HAC"}:
+        errors.append("UNKNOWN_ESTIMAND")
+    counts = (ev.abstention_count, ev.total_opportunities)
+    if any(type(x) is not int for x in counts) or not 0 <= counts[0] <= counts[1] or counts[1] <= 0:
+        errors.append("INVALID_OPPORTUNITY_COUNTS")
+    if set(ev.factor_attribution_bps) != set(EIGHT_ATTRIBUTION_FACTORS):
+        errors.append("R15_MISSING_ATTRIBUTION_FACTORS")
+    if any(not _finite(x) for x in ev.factor_attribution_bps.values()):
+        errors.append("R15_NONFINITE_ATTRIBUTION")
+    for name in ("custodian_signature_verified", "leave_one_out_pass", "parameter_plateau_pass", "subperiod_pass"):
+        if type(getattr(ev, name)) is not bool:
+            errors.append(f"INVALID_BOOLEAN:{name}")
+    return errors
+
+
+def _paired_benchmarks(ev, primary):
+    strategy = dict(zip(ev.common_timestamps, primary, strict=True))
+    return {
+        name: paired_baseline_uplift(
+            strategy, dict(zip(ev.common_timestamps, ev.benchmark_returns[name], strict=True)),
+            simulations=199, seed=20261201, block_length=4,
+        )
+        for name in FAMILY_NULL_BENCHMARKS[ev.family_id]
+    }
+
+
 def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
-    """Evaluate multidimensional qualification scorecard, refusing partial/unpowered claims."""
+    """Diagnose supplied evidence without treating caller assertions as verified receipts.
+
+    This legacy scorecard has no artifact/custody binding. Even passing checks
+    remain NOT_ESTABLISHED; the prospective receipt/release workflow owns those
+    claims. Invalid, missing or misaligned inputs are refused before arithmetic.
+    """
     if ev.family_id not in FAMILY_NULL_BENCHMARKS:
         raise ValueError("unknown strategy family")
-    expected_benchmarks = FAMILY_NULL_BENCHMARKS[ev.family_id]
-    missing_benchmarks = [b for b in expected_benchmarks if b not in ev.benchmark_returns]
-    missing_costs = [c for c in (16, 40, 65) if c not in ev.net_returns_by_cost_bps]
-    if set(ev.factor_attribution_bps) != set(EIGHT_ATTRIBUTION_FACTORS):
-        raise ValueError("R15/attribution requires all 8 named attribution factors")
-    if not ev.missing_data_policy_sha256 or not ev.regime_policy_sha256:
-        raise ValueError("R05 and R10 require frozen policy digests")
+    invalid = _sample_errors(ev) + _declaration_errors(ev) + _record_errors(ev)
+    if invalid:
+        return {"strategy_id": ev.strategy_id, "family_id": ev.family_id,
+                "verdict": "NOT_ESTABLISHED", "diagnostic_status": "INVALID_EVIDENCE",
+                "funded_authority": False, "independent_final_evidence": False, "failures": invalid}
 
     primary = list(ev.net_returns_by_cost_bps.get(40, ()))
     n_obs = len(primary)
@@ -175,23 +262,14 @@ def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
 
     mean_40 = (sum(primary) / n_obs * 10_000.0) if n_obs else 0.0
     abstention_rate = (ev.abstention_count / ev.total_opportunities) if ev.total_opportunities > 0 else 1.0
-    spa = None
-    if primary and all(len(ev.benchmark_returns.get(b, ())) == n_obs for b in expected_benchmarks if b in ev.benchmark_returns):
-        excess_map = {
-            b: [primary[i] - ev.benchmark_returns[b][i] for i in range(n_obs)]
-            for b in expected_benchmarks
-            if b in ev.benchmark_returns
-        }
-        if excess_map and n_obs >= 10:
-            spa = hansen_spa(excess_map, simulations=199, seed=20261201, block_length=4)
+    paired = _paired_benchmarks(ev, primary)
 
     failures: list[str] = []
     if not ev.custodian_signature_verified:
         failures.append("R18_MISSING_CUSTODIAN_SIGNATURE")
-    if missing_benchmarks:
-        failures.append(f"MISSING_FAMILY_BENCHMARKS:{','.join(missing_benchmarks)}")
-    if missing_costs:
-        failures.append(f"MISSING_COST_SURFACES:{missing_costs}")
+    for name, result in paired.items():
+        if result["status"] != "POSITIVE_EXPLORATORY":
+            failures.append(f"BENCHMARK_UPLIFT_NOT_ESTABLISHED:{name}")
     if ev.dsr_probability < 0.95:
         failures.append("R03_DSR_BELOW_0.95")
     if ev.placebo_p_value >= 0.05:
@@ -205,17 +283,16 @@ def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
     if mean_40 < ev.min_economic_edge_bps:
         failures.append("R17_INSUFFICIENT_ECONOMIC_EDGE")
 
-    if power_stats["power"] < ev.min_power or n_obs < 10:
-        verdict = "NOT_ESTABLISHED"
-    elif failures:
-        verdict = "FAILED"
-    else:
-        verdict = "QUALIFIED"
+    if power_stats["power"] < ev.min_power or n_obs < 20:
+        failures.append("R01_INSUFFICIENT_SAMPLE_OR_POWER")
 
     return {
         "strategy_id": ev.strategy_id,
         "family_id": ev.family_id,
-        "verdict": verdict,
+        "verdict": "NOT_ESTABLISHED",
+        "diagnostic_status": "CHECKS_FAILED" if failures else "CHECKS_PASSED_UNBOUND",
+        "qualification_requirement": "Verified prospective artifacts and independent release; this caller-supplied scorecard is diagnostic only.",
+        "independent_final_evidence": False,
         "funded_authority": False,
         "r01_power": power_stats,
         "r02_effective_n": n_eff,
@@ -229,7 +306,9 @@ def evaluate_strategy_qualification(ev: QualificationEvidenceInput) -> dict:
         "r16_unconditional_edge_bps": mean_40 * max(0.0, 1.0 - abstention_rate),
         "r17_economic_edge_40bp_bps": mean_40,
         "r18_custodian_verified": ev.custodian_signature_verified,
-        "spa": spa,
+        "spa": None,
+        "paired_benchmarks": paired,
+        "benchmark_comparison_scope": "Unadjusted exploratory paired bootstrap; no joint family-level qualification claim.",
         "cost_surfaces_bps": {
             c: (sum(v) / len(v) * 10_000.0 if v else None) for c, v in sorted(ev.net_returns_by_cost_bps.items())
         },

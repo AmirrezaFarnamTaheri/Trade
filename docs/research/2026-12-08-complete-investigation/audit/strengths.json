@@ -1,0 +1,342 @@
+{
+  "schema": "tradinggym-strengths/1",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "note": "P4 here denotes an informational positive observation, not low importance of the invariant.",
+  "findings": [
+    {
+      "id": "STR01",
+      "title": "Explicit product and capital boundary",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "PRODUCT.md",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/PRODUCT.md"
+        },
+        {
+          "path": "README.md",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/README.md"
+        }
+      ],
+      "supporting_evidence": "Observation, simulation, source, qualification and authorization are distinct; funded-loss budget remains zero.",
+      "expected_behavior": "Observation, simulation, source, qualification and authorization are distinct; funded-loss budget remains zero.",
+      "actual_behavior": "Observation, simulation, source, qualification and authorization are distinct; funded-loss budget remains zero.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        "PRODUCT.md",
+        "README.md"
+      ],
+      "recommended_resolution": "Preserve across reports/UI; SG-01 independently corroborates documentation.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "Installed state is not established by documentation.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "Installed state is not established by documentation."
+      ]
+    },
+    {
+      "id": "STR02",
+      "title": "Exact accounting and scoped capital",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/accounting/double_entry_ledger.py"
+        },
+        {
+          "path": "gym-core/src/gym/domain/accounting/capital.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/accounting/capital.py"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/persistence/financial_store.py"
+        }
+      ],
+      "supporting_evidence": "Per-commodity balance, scoped reservations, residual ownership and reconciliation-break freeze are explicit and tested.",
+      "expected_behavior": "Per-commodity balance, scoped reservations, residual ownership and reconciliation-break freeze are explicit and tested.",
+      "actual_behavior": "Per-commodity balance, scoped reservations, residual ownership and reconciliation-break freeze are explicit and tested.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+        "gym-core/src/gym/domain/accounting/capital.py",
+        "gym-core/src/gym/adapters/persistence/financial_store.py"
+      ],
+      "recommended_resolution": "Make advisory planners consume canonical verified state.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "Not every helper inherits these invariants; funded environment is excluded from simulated ledger scope.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "Not every helper inherits these invariants; funded environment is excluded from simulated ledger scope."
+      ]
+    },
+    {
+      "id": "STR03",
+      "title": "Certified target and independent mathematical checks",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/domain/target_portfolio_planner.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/target_portfolio_planner.py"
+        },
+        {
+          "path": "gym-core/src/gym/domain/risk_envelope.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/risk_envelope.py"
+        }
+      ],
+      "supporting_evidence": "Certificate gates plus existing independent oracles; additional100x64risk corners and four ADMM problems agree within stated tolerances.",
+      "expected_behavior": "Certificate gates plus existing independent oracles; additional100x64risk corners and four ADMM problems agree within stated tolerances.",
+      "actual_behavior": "Certificate gates plus existing independent oracles; additional100x64risk corners and four ADMM problems agree within stated tolerances.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        "gym-core/src/gym/domain/target_portfolio_planner.py",
+        "gym-core/src/gym/domain/risk_envelope.py"
+      ],
+      "recommended_resolution": "Preserve independent oracles and propagate nonconvergence.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "Bounded numerical evidence does not validate forecast calibration or market execution.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "Bounded numerical evidence does not validate forecast calibration or market execution."
+      ]
+    },
+    {
+      "id": "STR04",
+      "title": "Prospective evidence and trial ownership",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/prospective_inference.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/prospective_inference.py"
+        },
+        {
+          "path": "gym-core/src/gym/services/prospective_release.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/prospective_release.py"
+        },
+        {
+          "path": "gym-core/src/gym/services/governance/trial_multiplicity.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/governance/trial_multiplicity.py"
+        }
+      ],
+      "supporting_evidence": "Common clocks, immutable trial census, return/config/data digests and independent-custody refusal are implemented.",
+      "expected_behavior": "Common clocks, immutable trial census, return/config/data digests and independent-custody refusal are implemented.",
+      "actual_behavior": "Common clocks, immutable trial census, return/config/data digests and independent-custody refusal are implemented.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        "gym-core/src/gym/services/prospective_inference.py",
+        "gym-core/src/gym/services/prospective_release.py",
+        "gym-core/src/gym/services/governance/trial_multiplicity.py"
+      ],
+      "recommended_resolution": "Use as canonical qualification source; preserve failed attempts.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "Actual independent final custody is unavailable.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "Actual independent final custody is unavailable."
+      ]
+    },
+    {
+      "id": "STR05",
+      "title": "Causal archival contracts",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/l2_replay_inputs.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/l2_replay_inputs.py"
+        },
+        {
+          "path": "gym-core/src/gym/adapters/market_vintages.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/adapters/market_vintages.py"
+        }
+      ],
+      "supporting_evidence": "Manifest/segment/hash/continuity checks and effective/known-at clocks exist.",
+      "expected_behavior": "Manifest/segment/hash/continuity checks and effective/known-at clocks exist.",
+      "actual_behavior": "Manifest/segment/hash/continuity checks and effective/known-at clocks exist.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        "gym-core/src/gym/services/l2_replay_inputs.py",
+        "gym-core/src/gym/adapters/market_vintages.py"
+      ],
+      "recommended_resolution": "Extend the same provenance semantics to active forward scoring.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "Authentic source data and real matching time cannot be inferred from hashes.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "Authentic source data and real matching time cannot be inferred from hashes."
+      ]
+    },
+    {
+      "id": "STR06",
+      "title": "Conservative native effect and independent STOP",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "executor/exec-svc/src/native_effect.rs",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-svc/src/native_effect.rs"
+        },
+        {
+          "path": "executor/exec-svc/src/windows_pipe.rs",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-svc/src/windows_pipe.rs"
+        },
+        {
+          "path": "executor/exec-store/src/lib.rs",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-store/src/lib.rs"
+        }
+      ],
+      "supporting_evidence": "Durable reservation-before-send, immediate admission, retained ambiguous holds and a dedicated OS-identity STOP path.",
+      "expected_behavior": "Durable reservation-before-send, immediate admission, retained ambiguous holds and a dedicated OS-identity STOP path.",
+      "actual_behavior": "Durable reservation-before-send, immediate admission, retained ambiguous holds and a dedicated OS-identity STOP path.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        "executor/exec-svc/src/native_effect.rs",
+        "executor/exec-svc/src/windows_pipe.rs",
+        "executor/exec-store/src/lib.rs"
+      ],
+      "recommended_resolution": "Keep protected authority separate; qualify actual installation before advancement.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "No native local Rust or actual Windows host execution in this audit.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "No native local Rust or actual Windows host execution in this audit."
+      ]
+    },
+    {
+      "id": "STR07",
+      "title": "Substantive verification and candid negative receipts",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": ".github/workflows/validate.yml",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/.github/workflows/validate.yml"
+        },
+        {
+          "path": "gym-core/tests/test_capital_arbiter.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_capital_arbiter.py"
+        }
+      ],
+      "supporting_evidence": "2562 local passes, cross-platform exact-head CI and preserved negative/mixed research receipts.",
+      "expected_behavior": "2562 local passes, cross-platform exact-head CI and preserved negative/mixed research receipts.",
+      "actual_behavior": "2562 local passes, cross-platform exact-head CI and preserved negative/mixed research receipts.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        ".github/workflows/validate.yml",
+        "gym-core/tests/test_capital_arbiter.py"
+      ],
+      "recommended_resolution": "Add missing causal/integration fixtures and triage weekly survivors.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "Test count and line coverage are not proof of end-to-end truth.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "Test count and line coverage are not proof of end-to-end truth."
+      ]
+    },
+    {
+      "id": "STR08",
+      "title": "Measured inward domain boundary",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "gym-core/tests/test_import_boundaries.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/tests/test_import_boundaries.py"
+        },
+        {
+          "path": "gym-core/scripts/complexity_ratchet.py",
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/complexity_ratchet.py"
+        }
+      ],
+      "supporting_evidence": "No measured static domain-to-services/adapters/API/commands edges; actual legacy/import/complexity guards.",
+      "expected_behavior": "No measured static domain-to-services/adapters/API/commands edges; actual legacy/import/complexity guards.",
+      "actual_behavior": "No measured static domain-to-services/adapters/API/commands edges; actual legacy/import/complexity guards.",
+      "root_cause": "Explicit domain and evidence contracts",
+      "impact": "Foundation worth preserving",
+      "affected_component": [
+        "gym-core/tests/test_import_boundaries.py",
+        "gym-core/scripts/complexity_ratchet.py"
+      ],
+      "recommended_resolution": "Retain local modular structure while eliminating hidden reverse facade dependencies.",
+      "alternative_resolutions": [
+        "Keep contract and independent validation even if implementation changes"
+      ],
+      "acceptance_criteria": [
+        "No weakening of current financial/authority/causal invariants during migration"
+      ],
+      "residual_risk": "AST graph does not resolve dynamic edges or prove low change cost.",
+      "implementation_complexity": "Preserve; migration effort varies",
+      "dependencies": "Canonical ownership and behavior-preserving tests",
+      "existing_mitigations": [
+        "AST graph does not resolve dynamic edges or prove low change cost."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "P01",
+    "title": "BarPoint availability and resampling completeness",
+    "observed_claim": "Main has ts_start/ts_avail; hourly completeness uses count and child flags; minute completeness admits 80 percent of expected count. Unmerged complete_bucket_clock requires exact distinct expected starts, one symbol, complete children and causal closure.",
+    "inspection_utc": "2026-12-08T17:22:29.187822+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/timeframe_panel.py",
+        "sha256": "0ce1e4e63c6147ee34a4014eb59a0fa6190fde3dc001f1a0ed6cdd000bd3b26a"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/timeframe_panel.py",
+        "sha256": "b02404363145d4304af67ee09c73244c0825d76e29602ce4d4610423d3a6061c"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P02",
+    "title": "Streaming bar clocks",
+    "observed_claim": "Current fixed-resolution registry spans 1min through 1day plus a session option; event/count/volume-related period infrastructure and ClockEvent-style publication are present. This is not a measured HFT feed/latency certificate.",
+    "inspection_utc": "2026-12-08T17:22:29.188305+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/bars.py",
+        "sha256": "271773aa46ac5f7e33c1fb9e589514ed321207c4df71f0e3d00b473662332bab"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/bars.py",
+        "sha256": "271773aa46ac5f7e33c1fb9e589514ed321207c4df71f0e3d00b473662332bab"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P03",
+    "title": "Strategy families and hysteresis",
+    "observed_claim": "Versioned PAPER_ONLY strategies include trend, reversion, breakout, relative momentum, cross-market hypotheses and blends. Slow EWMAC sleeves and SlowS1Trend have explicit lookbacks/warmup and hysteresis; predictive/cost calibration not demonstrated by existence.",
+    "inspection_utc": "2026-12-08T17:22:29.188721+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/registry.py",
+        "sha256": "748dffc2ef288dfc82fe3ebcceaf816ef5ddc3867f2f6689c2c97e40dee4457f"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/registry.py",
+        "sha256": "748dffc2ef288dfc82fe3ebcceaf816ef5ddc3867f2f6689c2c97e40dee4457f"
+      },
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/strategy_sleeves.py",
+        "sha256": "fffd21d7dfc6a7ddc08bdd376a4b31e6dbcce1f50eca52a5d07ff08be4be2012"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/strategy_sleeves.py",
+        "sha256": "fffd21d7dfc6a7ddc08bdd376a4b31e6dbcce1f50eca52a5d07ff08be4be2012"
+      },
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/promoted_strategies.py",
+        "sha256": "1a2f48a1c348211977b747886251d77306008040089ea0202dfa73dbe4c1216f"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/promoted_strategies.py",
+        "sha256": "1a2f48a1c348211977b747886251d77306008040089ea0202dfa73dbe4c1216f"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P04",
+    "title": "Slow parent and fast overlays",
+    "observed_claim": "MultiModalForecastGraph separates slow regime-conditioned parent forecasts from fast skew/execution overlays; exact 2x2 attribution identity exists. Heuristic formula is not empirical alpha validation.",
+    "inspection_utc": "2026-12-08T17:22:29.189451+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/forecast_graph.py",
+        "sha256": "6965fcf1e50f91600dac9ef3c5337e9f8389632a2162279f62bf98cf2db83f31"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/forecast_graph.py",
+        "sha256": "6965fcf1e50f91600dac9ef3c5337e9f8389632a2162279f62bf98cf2db83f31"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P05",
+    "title": "Typed proposals",
+    "observed_claim": "DirectionalForecast carries horizon_seconds, uncertainty and decay_half_life_s; maker proposals carry lifetime/drift and arbitrage proposals carry leg skew/unhedged limits. Existing useful clock-specific contracts do not establish end-to-end operational readiness.",
+    "inspection_utc": "2026-12-08T17:22:29.189657+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/forecasts/proposals.py",
+        "sha256": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/forecasts/proposals.py",
+        "sha256": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P06",
+    "title": "Legacy and target intent boundary",
+    "observed_claim": "Snapshot separates as_of and closed bars/quote time. TargetIntent records decided_at/expires_at, target weight and gross bps. Legacy adapter preserves free cash fractions and TTL, but expected gross return and TTL do not encode all eight financial clocks.",
+    "inspection_utc": "2026-12-08T17:22:29.189857+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/target_protocol.py",
+        "sha256": "b3d4e9ee449286f7f38fdfdd046b51fbb61f61ff09195fe6eefc93a1cdb9f98f"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/target_protocol.py",
+        "sha256": "b3d4e9ee449286f7f38fdfdd046b51fbb61f61ff09195fe6eefc93a1cdb9f98f"
+      },
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/strategy.py",
+        "sha256": "6416cf7a0a7185fabcd44ac1102ea85894add30a5d0eb29bca76460e8543952b"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/strategy.py",
+        "sha256": "6416cf7a0a7185fabcd44ac1102ea85894add30a5d0eb29bca76460e8543952b"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P07",
+    "title": "Explicit bounded proxy costs",
+    "observed_claim": "Public-print square-root proxy fit, dated hourly spreads/fees and paper postfill penalties are opt-in, causal and labeled without funded authority. Bid/ask spread baseline is subtracted before adding impact to avoid double counting.",
+    "inspection_utc": "2026-12-08T17:22:29.190263+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution_costs.py",
+        "sha256": "f18434dff707bd01ede29a58a8ba7956489a9bd507b7dd55db6c540333dfed0d"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/execution_costs.py",
+        "sha256": "f18434dff707bd01ede29a58a8ba7956489a9bd507b7dd55db6c540333dfed0d"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P08",
+    "title": "Execution timing research",
+    "observed_claim": "Immediate/passive/opportunistic timing arms, deadlines, residual quantities and post-fill markout machinery exist as modeled research. Actual fills, tails and cancellation authority are separate evidence.",
+    "inspection_utc": "2026-12-08T17:22:29.190542+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/execution_schedule.py",
+        "sha256": "2e7b2e780dc17897076e42589f7dd1aa27506a3dac2391fbd48e4cdd70aeeb94"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/execution_schedule.py",
+        "sha256": "2e7b2e780dc17897076e42589f7dd1aa27506a3dac2391fbd48e4cdd70aeeb94"
+      },
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/passive_execution.py",
+        "sha256": "76e8bde19a12dd32129f3239f8f689c68403abbca5f006d9431541510d0b24e1"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/passive_execution.py",
+        "sha256": "76e8bde19a12dd32129f3239f8f689c68403abbca5f006d9431541510d0b24e1"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P09",
+    "title": "Capacity honesty",
+    "observed_claim": "scorecard_capacity refuses synthetic/nonpositive/unidentifiable/too-uncertain cases and labels positive estimates MODELED_ESTIMATE based on public-print proxies and paper turnover; no funded scalability established.",
+    "inspection_utc": "2026-12-08T17:22:29.190970+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/strategy_capacity.py",
+        "sha256": "00fbedadfc6bae74b49b2e274b8d5a236062cc57ff35af16bcd50b6f1c8e501b"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/strategy_capacity.py",
+        "sha256": "00fbedadfc6bae74b49b2e274b8d5a236062cc57ff35af16bcd50b6f1c8e501b"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P10",
+    "title": "Rebalance and multiperiod control",
+    "observed_claim": "Main has rebalance_seconds, drift threshold and cost-aware-rebalance flag. Unmerged multiperiod challenger compares bounded glide/cash-glide/hold trajectories and explicitly disclaims optimality/funded authority.",
+    "inspection_utc": "2026-12-08T17:22:29.191317+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/portfolio_policy.py",
+        "sha256": "4c84ac6a8351ac3b339a1d2a0ecd682a0e13df6828508115cedf6aa399c4e445"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/portfolio_policy.py",
+        "sha256": "bf088f183564b885c65c4b7c3cbc3f0a888b5cd1c46fbf30365e747f632972de"
+      },
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+        "sha256": "a761feff74c4d839a4b208450b4d81432cf293fe9e6e98e41e4edd30542344de"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+        "sha256": "ef1f0c5ca78d4b7b709a5d94c1b6c6252c0aa409ebd04831266a066966d3931d"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P11",
+    "title": "Microstructure semantics repair",
+    "observed_claim": "Unmerged code labels legacy microprice as L1 weighted-mid and VPIN as uncalibrated observed-aggressor bucket imbalance; VWAP now includes unknown-aggressor volume consistently.",
+    "inspection_utc": "2026-12-08T17:22:29.191772+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/microstructure.py",
+        "sha256": "7e1e533883fedff0c712802c422986c388905342dffe718c69c8800c37ea329d"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/microstructure.py",
+        "sha256": "864e986a923ac856e41ce0f54cf080a338652fc0347605e41f472110019d7a29"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P12",
+    "title": "Carry timing and liquidation",
+    "observed_claim": "Unmerged carry comparisons use the same stopping time, retain finite-depth residual inventory and debt, and label assumed initial entry/renewal without funded authority. This does not certify external borrow terms.",
+    "inspection_utc": "2026-12-08T17:22:29.192001+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/tmn_carry.py",
+        "sha256": "264810210db3daec8a450781092abc9bb9e7e85d27d46615648ab23b6abf4aef"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/tmn_carry.py",
+        "sha256": "e5e4ae556a392a1bb6ff942d289b830d3644ecd3043213ed3bef5aecaaec8403"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P13",
+    "title": "Current financial authority and operations",
+    "observed_claim": "Current-source documentation states observation/paper research, funded DISARMED and zero funded-loss budget; source-only order path is not installed-host qualification and cancellation/protective exits remain open.",
+    "inspection_utc": "2026-12-08T17:22:29.192217+00:00",
+    "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+    "unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+    "evidence": [
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/README.md",
+        "sha256": "eeacbb902ebd92f4727230735c47d2283316d2ffa693520a65f5e8a347305487"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/README.md",
+        "sha256": "e2279ce95e357323d2726c6f6702215106d26e0bd8ef0a88198120adb67ae552"
+      },
+      {
+        "state": "original_main",
+        "path": "/workspace/scratch/d0ff2123179f/Trade/executor/docs/service-security-status.md",
+        "sha256": "bf8ef218387b03b77caea71c3ff9a79e2c5f9a623dcf68bb617e7a9cde0db505"
+      },
+      {
+        "state": "unmerged_repairs",
+        "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/executor/docs/service-security-status.md",
+        "sha256": "c047dca77a173a03a7502d43c9787a9ae1ebbd4b4b17d22a46f622fd0b872c3b"
+      }
+    ],
+    "verification_scope": "Read-only source inspection; no project imports, test reruns, deployment or financial actions by this specialist."
+  },
+  {
+    "id": "P14",
+    "title": "Exact-clock repair tests",
+    "observed_claim": "Fixtures reject missing, duplicate, incomplete, unclosed and late children; read but not rerun here.",
+    "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/tests/test_followthrough_forward_data.py",
+    "sha256": "66b04784079de29a82144917c6cee87346fbfd622e6ad61fa344d1a9a5eeaacc",
+    "inspection_utc": "2026-12-08T17:22:29.193116+00:00",
+    "verification_scope": "Read-only artifact inspection; inherited claims identified as such."
+  },
+  {
+    "id": "P15",
+    "title": "Inherited verification receipt",
+    "observed_claim": "Receipt at unmerged head records 3098 default and 3116 kernel passes with remaining platform/remote CI gates; not independently rerun by this specialist, not market validation.",
+    "path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+    "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+    "inspection_utc": "2026-12-08T17:22:29.193159+00:00",
+    "verification_scope": "Read-only artifact inspection; inherited claims identified as such."
+  },
+  {
+    "id": "P16",
+    "title": "Historical lineage distinction",
+    "observed_claim": "MultiHorizonBook source is mapped to historical commit 97dd9c843cbe166823bd0e130be87195262b85b8; current historical-source verification does not renew conclusions or certify present implementation.",
+    "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/docs/historical-source-index.csv",
+    "sha256": "db65e5ca105d6387e7cb9fb07db50c339c8a6153a43dc51140a0e1869d32a2e4",
+    "inspection_utc": "2026-12-08T17:22:29.193454+00:00",
+    "verification_scope": "Read-only artifact inspection; inherited claims identified as such."
+  }
+]

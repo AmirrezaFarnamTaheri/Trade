@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "scope": "tracked owned documentation",
+      "returncode": 0,
+      "output": "",
+      "interpretation": "tracked git diff --check",
+      "passed": true
+    },
+    {
+      "scope": "docs/current-ownership.md",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/historical-source-index.md",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/data-dependency-rights-2026-12-08.md",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/historical-source-index.json",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/historical-source-index.csv",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/dependency-license-register-2026-12-08.json",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/dependency-license-register-2026-12-08.csv",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/data-rights-register-2026-12-08.json",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    },
+    {
+      "scope": "docs/data-rights-register-2026-12-08.csv",
+      "returncode": 1,
+      "output": "",
+      "interpretation": "git diff --no-index returns 1 for the expected new-file difference; whitespace diagnostics would be nonempty or an error status",
+      "passed": true
+    }
+  ]
+}

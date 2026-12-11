@@ -1,0 +1,1288 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "scoring_scope": "Architecture reviewer only. Numeric scores are provisional evidence-based judgment, not measured percentages or overall readiness. Specialist dimensions intentionally UNVERIFIED.",
+  "scorecards": [
+    {
+      "component": "Pure Python domain and model boundary",
+      "paths": [
+        "gym-core/src/gym/domain",
+        "gym-core/tests/test_architecture.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 8,
+          "reason": "374-module scan has zero domain upward imports; tests enforce IO prohibition, dependency firewall and frozen reference. Branch-size proxy is not correctness evidence."
+        },
+        "Code quality": {
+          "score": 7,
+          "reason": "374-module scan has zero domain upward imports; tests enforce IO prohibition, dependency firewall and frozen reference. Branch-size proxy is not correctness evidence."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 7,
+          "reason": "374-module scan has zero domain upward imports; tests enforce IO prohibition, dependency firewall and frozen reference. Branch-size proxy is not correctness evidence."
+        },
+        "Test quality": {
+          "score": 7,
+          "reason": "374-module scan has zero domain upward imports; tests enforce IO prohibition, dependency firewall and frozen reference. Branch-size proxy is not correctness evidence."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Detailed quant/accounting algorithms reviewed by quant; these scores describe boundary and enforcement only."
+    },
+    {
+      "component": "Financial persistence and simulated OMS",
+      "paths": [
+        "adapters/persistence/financial_store.py",
+        "services/trading/workflow_oms.py",
+        "domain/accounting"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 8,
+          "reason": "Single SQL ownership, BEGIN IMMEDIATE/FULL writes, explicit consistent snapshots, per-commodity domain, typed journal commands; no source-level blanket race claim."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 7,
+          "reason": "Single SQL ownership, BEGIN IMMEDIATE/FULL writes, explicit consistent snapshots, per-commodity domain, typed journal commands; no source-level blanket race claim."
+        },
+        "Test quality": {
+          "score": 7,
+          "reason": "Single SQL ownership, BEGIN IMMEDIATE/FULL writes, explicit consistent snapshots, per-commodity domain, typed journal commands; no source-level blanket race claim."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Crash recovery, financial invariant and native authority readiness scored by specialist; not independently load-tested here."
+    },
+    {
+      "component": "Reference replay and account digital twin",
+      "paths": [
+        "services/trading/reference_v2.py",
+        "services/trading/account_twin.py",
+        "api/desk_reference.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 7,
+          "reason": "Verifies frame identity, environment/fidelity and account head; projects source times and funded_authority=false; reuses historical planner with explicit reference lineage."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 7,
+          "reason": "Verifies frame identity, environment/fidelity and account head; projects source times and funded_authority=false; reuses historical planner with explicit reference lineage."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": 7,
+          "reason": "Verifies frame identity, environment/fidelity and account head; projects source times and funded_authority=false; reuses historical planner with explicit reference lineage."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "UI visual acceptance and full financial behavior not newly browser-verified."
+    },
+    {
+      "component": "Generic Desk projections and counterfactual panel",
+      "paths": [
+        "services/trading/desk_projections.py",
+        "api/desk.py",
+        "ui/desk-workspace.js"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": 4,
+          "reason": "ARCH01/02/04: unsupported capability catalog, constant assumed arithmetic, static VERIFIED states, untranslated output; existing smoke counts rows rather than provenance."
+        },
+        "Architecture": {
+          "score": 4,
+          "reason": "ARCH01/02/04: unsupported capability catalog, constant assumed arithmetic, static VERIFIED states, untranslated output; existing smoke counts rows rather than provenance."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 5,
+          "reason": "ARCH01/02/04: unsupported capability catalog, constant assumed arithmetic, static VERIFIED states, untranslated output; existing smoke counts rows rather than provenance."
+        },
+        "Test quality": {
+          "score": 4,
+          "reason": "ARCH01/02/04: unsupported capability catalog, constant assumed arithmetic, static VERIFIED states, untranslated output; existing smoke counts rows rather than provenance."
+        },
+        "Documentation": {
+          "score": 4,
+          "reason": "ARCH01/02/04: unsupported capability catalog, constant assumed arithmetic, static VERIFIED states, untranslated output; existing smoke counts rows rather than provenance."
+        },
+        "Usability": {
+          "score": 4,
+          "reason": "ARCH01/02/04: unsupported capability catalog, constant assumed arithmetic, static VERIFIED states, untranslated output; existing smoke counts rows rather than provenance."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Correctness score concerns presentation/capability semantics, not numerical trading model validity; no funded authority."
+    },
+    {
+      "component": "Collector orchestration",
+      "paths": [
+        "services/collector.py",
+        "collector_catalog.py",
+        "collector_streams.py",
+        "collector_tick.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 6,
+          "reason": "Leaf/domain direction is preserved, but extracted catalog/stream helpers reach back through sys.modules and independent import reproduces failure."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 5,
+          "reason": "Leaf/domain direction is preserved, but extracted catalog/stream helpers reach back through sys.modules and independent import reproduces failure."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Data quality, network reliability, live venue cadence and throughput not independently tested here."
+    },
+    {
+      "component": "Venue adapters and secondary recorder",
+      "paths": [
+        "adapters/wallex.py",
+        "adapters/nobitex.py",
+        "gym-core/scripts/record_multi_venue_quotes.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 6,
+          "reason": "Venue-specific parsing is appropriate; secondary recorder has distinct SQLite quote contract and needs shared provenance at projection boundary, not universal parser."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Partial source inspection only; no rating of market accuracy, credentials, legal status or deployed operation."
+    },
+    {
+      "component": "Research jobs and subprocess supervisor",
+      "paths": [
+        "services/research_jobs.py",
+        "services/research_process.py",
+        "services/research_worker_limits.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 8,
+          "reason": "Durable claim/recovery loop, bounded subprocess deadline/resource controls and explicit interrupted/ambiguous delivery behavior isolate UI/collector research load."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 7,
+          "reason": "Durable claim/recovery loop, bounded subprocess deadline/resource controls and explicit interrupted/ambiguous delivery behavior isolate UI/collector research load."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Actual Windows Job/SCM behavior not reproduced; serial worker capacity and production latency unknown."
+    },
+    {
+      "component": "Action catalog, handlers and CLI",
+      "paths": [
+        "services/research_actions.py",
+        "services/actions",
+        "commands/research.py",
+        "cli.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 6,
+          "reason": "Action allowlist/composition roots are explicit; high fan-out and dispatcher/handler SCC indicate helpers still owned by facade. CLI main457 physical lines is a review hotspot, not an automatic defect."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 5,
+          "reason": "Action allowlist/composition roots are explicit; high fan-out and dispatcher/handler SCC indicate helpers still owned by facade. CLI main457 physical lines is a review hotspot, not an automatic defect."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "No CLI usability study; not every action executed."
+    },
+    {
+      "component": "Forward journals and scorers",
+      "paths": [
+        "services/forward/champion_forward_journal.py",
+        "champion_v2_journal.py",
+        "leader_forward_journal.py",
+        "champion_forward_scorer.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 5,
+          "reason": "Frozen scientific lineage merits preservation; dynamic scorer backpointer, hand-maintained source closure and full JSONL reads complicate change."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 5,
+          "reason": "Frozen scientific lineage merits preservation; dynamic scorer backpointer, hand-maintained source closure and full JSONL reads complicate change."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Financial/research faults and cohort identity separately reported by quant; no repeated live campaign run."
+    },
+    {
+      "component": "Offline research dashboard",
+      "paths": [
+        "services/forward/research_dashboard.py",
+        "dashboard_html.py",
+        "dashboard_charts_js.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": 4,
+          "reason": "ARCH06 verified incomparable latest quotes with discarded timestamps and Live chart label; Python-string HTML/JS requires metadata/render contracts."
+        },
+        "Architecture": {
+          "score": 5,
+          "reason": "ARCH06 verified incomparable latest quotes with discarded timestamps and Live chart label; Python-string HTML/JS requires metadata/render contracts."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 4,
+          "reason": "ARCH06 verified incomparable latest quotes with discarded timestamps and Live chart label; Python-string HTML/JS requires metadata/render contracts."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": 4,
+          "reason": "ARCH06 verified incomparable latest quotes with discarded timestamps and Live chart label; Python-string HTML/JS requires metadata/render contracts."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "No actual browser, accessibility tree or current deployed screenshot; score refers to inspected data presentation path."
+    },
+    {
+      "component": "Atomic text and snapshot helpers",
+      "paths": [
+        "adapters/atomic_text.py",
+        "adapters/snapshot_io.py",
+        "services/forward/io_utils.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 6,
+          "reason": "Atomic adapter writer has fsync, unique staging, retry and cleanup; forward duplicate has different failure handling. Snapshot wrapper explicitly BEGIN/rollback; JSONL parser materializes full history."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 6,
+          "reason": "Atomic adapter writer has fsync, unique staging, retry and cleanup; forward duplicate has different failure handling. Snapshot wrapper explicitly BEGIN/rollback; JSONL parser materializes full history."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "No filesystem power-loss or concurrent-write experiment; bounded parser timing is not a production SLO."
+    },
+    {
+      "component": "Specialist controllers and MetaAllocator",
+      "paths": [
+        "domain/strategies",
+        "domain/portfolio/meta_allocator.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 6,
+          "reason": "Distinct proposal/controller abstraction is sensible; Desk/document allocator modes differ from accepted enum; scheduler integration is not demonstrated for MetaAllocator."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": 4,
+          "reason": "Distinct proposal/controller abstraction is sensible; Desk/document allocator modes differ from accepted enum; scheduler integration is not demonstrated for MetaAllocator."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Numerics and strategy economics assigned to quant. Static absence of callers does not prove a public library API dead."
+    },
+    {
+      "component": "Governance and treasury evaluator APIs",
+      "paths": [
+        "services/governance/qualification.py",
+        "services/treasury/treasury_service.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 6,
+          "reason": "Typed evaluator modules and conservative separate qualification states exist; runtime evaluator integration not demonstrated by repository reference search."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "No automated qualification or treasury readiness claim; quant checks economic/operational semantics."
+    },
+    {
+      "component": "Frozen legacy and compatibility owners",
+      "paths": [
+        "domain/paper_ledger.py",
+        "services/legacy",
+        "services/trading/portfolio_engine.py",
+        "paper_ticket_ledger.py"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 7,
+          "reason": "Frozen ledger file hash and quarantine import guards preserve scientific comparisons; compatibility ledger no known internal runtime callers needs explicit status."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 6,
+          "reason": "Frozen ledger file hash and quarantine import guards preserve scientific comparisons; compatibility ledger no known internal runtime callers needs explicit status."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "No deletion justified solely from static reachability; external notebooks/Windows task use not proven absent."
+    },
+    {
+      "component": "Python/Rust contracts and optional kernel",
+      "paths": [
+        "contracts/v1/fixtures",
+        "executor/exec-kernel-py",
+        "docs/adr/0005-shared-execution-kernel.md"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 8,
+          "reason": "Exact-rule bridge remains opt-in and executor does not link Python; ADR explains contextual rounding/identity incompatibility and stage4 gate."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": 7,
+          "reason": "Exact-rule bridge remains opt-in and executor does not link Python; ADR explains contextual rounding/identity incompatibility and stage4 gate."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Rust complete execution/kernel test results and security scored by root; independently inspecting every vector was outside this child scope."
+    },
+    {
+      "component": "Rust protected custody crates",
+      "paths": [
+        "executor/exec-core",
+        "executor/exec-ipc",
+        "executor/exec-svc"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": 7,
+          "reason": "Separate native custody and typed IPC review boundary are justified; cancel policy enum not confused with actual native transport."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Source review here limited to contract/cancel reachability. All financial/security/readiness dimensions require root report."
+    },
+    {
+      "component": "Documentation, ADRs and review evidence",
+      "paths": [
+        "README.md",
+        "PRODUCT.md",
+        "DESIGN.md",
+        "docs",
+        "gym-core/docs",
+        "executor/docs",
+        "evidence"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": 5,
+          "reason": "Honest disarmed scope, stop/go protocol and explicit ADR stages are strong; ARCH02 capability drift and ARCH05 dead current navigation/historical relative links undermine freshness."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": 5,
+          "reason": "Honest disarmed scope, stop/go protocol and explicit ADR stages are strong; ARCH02 capability drift and ARCH05 dead current navigation/historical relative links undermine freshness."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "432 docs directory files include generated evidence; bulk prose not semantically reviewed. Historical review claims not treated as fresh test results."
+    },
+    {
+      "component": "Windows operational automation",
+      "paths": [
+        "scripts/windows",
+        "tasks.ps1"
+      ],
+      "dimension_scores": {
+        "Correctness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Architecture": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Code quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Financial integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scientific integrity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Security": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Reliability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Performance": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Scalability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Maintainability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Test quality": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Documentation": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Usability": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Operational maturity": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        },
+        "Production readiness": {
+          "score": "UNVERIFIED",
+          "reason": "Insufficient direct evidence in architecture subaudit; see assigned specialist/root report."
+        }
+      },
+      "evidence_limit": "Root workstream owns review; no installed Windows host available in this child audit."
+    }
+  ]
+}

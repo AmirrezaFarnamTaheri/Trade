@@ -1,0 +1,23 @@
+{
+  "schema": "specialist-package-integrity/1",
+  "validated_utc": "2026-12-08T17:31:21.061609+00:00",
+  "status": "PASS",
+  "baseline_hash_unchanged": true,
+  "protocol_config_hashes_unchanged": true,
+  "simulation_oracle_code_hashes_unchanged": true,
+  "recommendations": 10,
+  "required_schema_fields_including_id_title": 19,
+  "external_primary_sources": 23,
+  "project_evidence_records": 16,
+  "matrix_rows": 25,
+  "csv_counts": {
+    "paths.csv": 57720,
+    "trial_results.csv": 5040,
+    "aggregates.csv": 210,
+    "paired_comparisons.csv": 150
+  },
+  "trade_rows": 118438,
+  "experiment_arithmetic_status": "PASS",
+  "independent_agent_review": "PENDING_SEPARATE_REVIEW",
+  "report_word_count": 5959
+}

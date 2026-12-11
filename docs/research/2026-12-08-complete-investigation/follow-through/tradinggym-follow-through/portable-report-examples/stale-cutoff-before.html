@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; style-src &#x27;sha256-KHuplyVlPvcW/t7JmCW5ph9SjBw39z2Rt3Tq8Lg/bUE=&#x27;"><title>Paper research · BTCUSDT</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:64rem;margin:auto;padding:1.5rem;color:#27231e;background:#faf9f6}h1{line-height:1.2}dl{display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;gap:.6rem}dd{margin:0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eeece6;padding:1rem}li{margin:.5rem 0}.notice{border-left:4px solid #965322;padding:1rem;background:#f0e8dc}@media(max-width:480px){body{padding:1rem}dl{display:block}dt{font-weight:bold}dd{margin-bottom:.8rem}}</style></head><body><main><p class="notice"><strong>SYNTHETIC TASK EXAMPLE — stale-cutoff</strong>. Generated test quotes only. This is not a market result, participant result or completed usefulness study.</p><p>TradingGYM · Paper research</p><h1>BTCUSDT</h1><p class="notice"><strong>PAPER ONLY · No capital authorized.</strong> Historical modeled results. This report does not certify profitability or live execution.</p><dl><dt>Run</dt><dd>a4ced6a04ea163c1</dd><dt>Strategy</dt><dd>ema-trend</dd><dt>Period · UTC</dt><dd>2026-10-29T09:00:00.000000Z → 2026-10-29T09:40:00.000000Z</dd><dt>Source store</dt><dd>demo</dd><dt>Starting cash</dt><dd>1000 USDT</dd><dt>Closing equity</dt><dd>1000.251541040462427745664740 USDT</dd><dt>Net result</dt><dd>0.25154104 USDT</dd><dt>Valuation at run cutoff</dt><dd>STALE</dd><dt>Modeled fills</dt><dd>2</dd><dt>Sampled maximum drawdown · %</dt><dd>0.15971394</dd><dt>Summary checksum</dt><dd>763762e18400e20526b21f2e39a919fb9186d8bedc7a9ee831f28e9c6f155f2c</dd></dl><h2>Limitations</h2><ul><li>Paper fills and costs are modeled. No capital is authorized.</li><li>Summary omits decisions, private notes and account data; retain the original run for replay.</li><li>Recorded equity marks can miss losses between samples and during observation gaps.</li><li>Public metadata does not certify account fees, minimums or executable capacity; inspect full-run warnings.</li></ul><details><summary>Allowlisted source summary and fingerprints</summary><pre>{
+  &quot;schema&quot;: &quot;paper-summary/3&quot;,
+  &quot;run_id&quot;: &quot;a4ced6a04ea163c1&quot;,
+  &quot;outputs_digest&quot;: &quot;d97dc07a4c340154&quot;,
+  &quot;authority&quot;: &quot;PAPER_ONLY&quot;,
+  &quot;inputs&quot;: {
+    &quot;engine&quot;: &quot;paper-session/16&quot;,
+    &quot;symbol&quot;: &quot;BTCUSDT&quot;,
+    &quot;from&quot;: &quot;2026-10-29T09:00:00.000000Z&quot;,
+    &quot;to&quot;: &quot;2026-10-29T09:40:00.000000Z&quot;,
+    &quot;resolution&quot;: &quot;1min&quot;,
+    &quot;strategy&quot;: &quot;ema-trend&quot;,
+    &quot;strategy_version&quot;: 1,
+    &quot;config_hash&quot;: &quot;1531a3bd13fc79d0399fcd56c06626ff89eb0d917e0549aa625a7adc940a1654&quot;,
+    &quot;rules_mode&quot;: &quot;point-in-time&quot;,
+    &quot;store&quot;: &quot;demo&quot;,
+    &quot;data&quot;: &quot;c15ec4664882fa8a0d3aeb772d544b4d35f20f6aee70080de7e7b7470b04a91b&quot;,
+    &quot;snapshots&quot;: &quot;6d1027d2d0193744be8fed7c469b1f20df2b5628766f8b259e66e8b17d56f4ce&quot;
+  },
+  &quot;currency&quot;: &quot;USDT&quot;,
+  &quot;starting_cash&quot;: &quot;1000&quot;,
+  &quot;end&quot;: {
+    &quot;mark_time&quot;: &quot;2026-10-29T09:29:50.000000Z&quot;,
+    &quot;equity&quot;: &quot;1000.251541040462427745664740&quot;,
+    &quot;net&quot;: &quot;0.25154104&quot;
+  },
+  &quot;counts&quot;: {
+    &quot;observations&quot;: 180,
+    &quot;qualified&quot;: 180,
+    &quot;bars&quot;: 30,
+    &quot;fills&quot;: 2
+  },
+  &quot;valuation&quot;: {
+    &quot;status&quot;: &quot;STALE&quot;,
+    &quot;as_of&quot;: &quot;2026-10-29T09:29:50.000000Z&quot;,
+    &quot;age_seconds&quot;: &quot;610.0&quot;
+  },
+  &quot;sampled_drawdown&quot;: {
+    &quot;status&quot;: &quot;AVAILABLE&quot;,
+    &quot;basis&quot;: &quot;RECORDED_MARK_TO_BID&quot;,
+    &quot;samples&quot;: 31,
+    &quot;maximum_percent&quot;: &quot;0.15971394&quot;,
+    &quot;peak_at&quot;: &quot;2026-10-29T09:15:00.000000Z&quot;,
+    &quot;trough_at&quot;: &quot;2026-10-29T09:18:00.000000Z&quot;,
+    &quot;peak_to_trough_seconds&quot;: &quot;180.0&quot;,
+    &quot;continuous_path_verified&quot;: false
+  },
+  &quot;review_context&quot;: {
+    &quot;schema&quot;: &quot;paper-review-context/1&quot;,
+    &quot;source&quot;: &quot;SYNTHETIC_DEMO&quot;,
+    &quot;claim_ceiling&quot;: &quot;NONE&quot;,
+    &quot;gate_eligible&quot;: false,
+    &quot;independent_confirmation&quot;: &quot;NOT_ESTABLISHED_BY_THIS_REPORT&quot;,
+    &quot;coverage&quot;: {
+      &quot;status&quot;: &quot;DESCRIPTIVE&quot;,
+      &quot;eligible_buckets&quot;: 40,
+      &quot;observed_closed_buckets&quot;: 30,
+      &quot;coverage_share&quot;: &quot;0.75&quot;
+    },
+    &quot;quote_gap_quality&quot;: &quot;NOT_ASSESSED_BY_FROZEN_BAR_COUNTS&quot;,
+    &quot;terminal_holdings&quot;: {
+      &quot;base_asset&quot;: &quot;BTC&quot;,
+      &quot;base_quantity&quot;: &quot;0E-29&quot;,
+      &quot;quote_asset&quot;: &quot;USDT&quot;,
+      &quot;quote_quantity&quot;: &quot;1000.251541040462427745664740&quot;
+    },
+    &quot;liquidation&quot;: {
+      &quot;status&quot;: &quot;MODEL_ONLY&quot;,
+      &quot;basis&quot;: &quot;RECORDED_BID_LESS_MODELED_FEE&quot;,
+      &quot;mark_status&quot;: &quot;STALE&quot;,
+      &quot;as_of&quot;: &quot;2026-10-29T09:29:50.000000Z&quot;,
+      &quot;currency&quot;: &quot;USDT&quot;,
+      &quot;depth_validated&quot;: false,
+      &quot;equity_estimate&quot;: &quot;1000.251541040462427745664740&quot;
+    },
+    &quot;references&quot;: [
+      {
+        &quot;kind&quot;: &quot;CASH&quot;,
+        &quot;asset&quot;: &quot;USDT&quot;,
+        &quot;status&quot;: &quot;RECORDED_CASH_REFERENCE&quot;,
+        &quot;net&quot;: &quot;0&quot;,
+        &quot;equity&quot;: &quot;1000&quot;,
+        &quot;mark_time&quot;: null,
+        &quot;baseline_fingerprint&quot;: null,
+        &quot;parity&quot;: &quot;CASH_WITHOUT_INTEREST&quot;,
+        &quot;incremental_performance_claim&quot;: null
+      },
+      {
+        &quot;kind&quot;: &quot;SAME_ASSET_HOLD&quot;,
+        &quot;asset&quot;: &quot;BTC&quot;,
+        &quot;status&quot;: &quot;CUTOFF_VALUATION_NOT_CURRENT&quot;,
+        &quot;net&quot;: null,
+        &quot;equity&quot;: null,
+        &quot;mark_time&quot;: null,
+        &quot;baseline_fingerprint&quot;: &quot;42b610b139eedc8d2f69f3248139e597c512c959f17cff6d1097ebdffb3983c5&quot;,
+        &quot;parity&quot;: &quot;NOT_ESTABLISHED&quot;,
+        &quot;incremental_performance_claim&quot;: null
+      }
+    ]
+  },
+  &quot;performance&quot;: {
+    &quot;status&quot;: &quot;AVAILABLE&quot;,
+    &quot;currency&quot;: &quot;USDT&quot;,
+    &quot;starting_cash&quot;: &quot;1000&quot;,
+    &quot;window_days&quot;: &quot;0.027777777777777776&quot;,
+    &quot;mark_spacing&quot;: {
+      &quot;positive_intervals&quot;: 31,
+      &quot;nonpositive_intervals&quot;: 0,
+      &quot;median_seconds&quot;: &quot;60.0&quot;,
+      &quot;max_seconds&quot;: &quot;600.0&quot;
+    },
+    &quot;market_open_annualization&quot;: {
+      &quot;status&quot;: &quot;AVAILABLE&quot;,
+      &quot;calendar_span_seconds&quot;: &quot;2400.0&quot;,
+      &quot;closed_seconds&quot;: 0,
+      &quot;open_seconds&quot;: &quot;2400.0&quot;,
+      &quot;open_share&quot;: &quot;1.0&quot;,
+      &quot;observed_closure_intervals&quot;: 0,
+      &quot;periods_per_year&quot;: &quot;525600.0&quot;,
+      &quot;closure_basis&quot;: &quot;Only causally recorded VENUE_CLOSED intervals; missing quote buckets are not closure.&quot;
+    },
+    &quot;total_return_pct&quot;: &quot;0.0252&quot;,
+    &quot;annualized_return_pct&quot;: null,
+    &quot;returns&quot;: {
+      &quot;periods&quot;: 31,
+      &quot;mean_return&quot;: &quot;8.16124718025751e-06&quot;,
+      &quot;volatility&quot;: &quot;0.00031491154423294606&quot;,
+      &quot;skew&quot;: &quot;-2.295991198641784&quot;,
+      &quot;kurtosis&quot;: &quot;8.41463856892986&quot;,
+      &quot;sharpe_per_period&quot;: &quot;0.025915998729536822&quot;,
+      &quot;sharpe_annualized&quot;: null,
+      &quot;sortino_annualized&quot;: null,
+      &quot;volatility_annualized&quot;: null,
+      &quot;probabilistic_sharpe&quot;: &quot;0.5548099457233708&quot;,
+      &quot;minimum_track_record&quot;: &quot;4273.979332741634&quot;,
+      &quot;track_record_status&quot;: &quot;NOT_ENOUGH_DATA&quot;,
+      &quot;sharpe_annualized_lo&quot;: null,
+      &quot;lo_lags_used&quot;: 0,
+      &quot;lo_lags_truncated&quot;: false,
+      &quot;lo_method&quot;: &quot;UNAVAILABLE&quot;,
+      &quot;bootstrap_90&quot;: {
+        &quot;simulations&quot;: 500,
+        &quot;mean_block&quot;: 3,
+        &quot;sharpe_per_period&quot;: [
+          &quot;-0.2543584631882145&quot;,
+          &quot;0.6294238219633383&quot;
+        ],
+        &quot;total_return&quot;: [
+          &quot;-0.002882281139905518&quot;,
+          &quot;0.0035974149211330797&quot;
+        ],
+        &quot;probability_sharpe_positive&quot;: &quot;0.572&quot;
+      }
+    },
+    &quot;benchmark&quot;: {
+      &quot;name&quot;: &quot;hold BTC&quot;,
+      &quot;periods&quot;: 29,
+      &quot;beta&quot;: &quot;0.46445881051623733&quot;,
+      &quot;alpha_per_period&quot;: &quot;1.282691368687426e-05&quot;,
+      &quot;alpha_annualized&quot;: null,
+      &quot;correlation&quot;: &quot;0.37195515858587486&quot;,
+      &quot;tracking_error_per_period&quot;: &quot;0.00033330363867607206&quot;,
+      &quot;information_ratio_per_period&quot;: &quot;0.052677629462220106&quot;
+    },
+    &quot;max_drawdown_pct&quot;: &quot;0.15971394&quot;,
+    &quot;trades&quot;: {
+      &quot;closed_trades&quot;: 1,
+      &quot;winning&quot;: 1,
+      &quot;losing&quot;: 0,
+      &quot;win_rate&quot;: &quot;1.0&quot;,
+      &quot;average_win&quot;: &quot;0.2515410404624277456647403&quot;,
+      &quot;average_loss&quot;: null,
+      &quot;profit_factor&quot;: null,
+      &quot;expectancy&quot;: &quot;0.2515410404624277456647403&quot;,
+      &quot;realized_pnl&quot;: &quot;0.2515410404624277456647403&quot;,
+      &quot;average_cost_realized_pnl&quot;: &quot;0.2515410404624277456647403&quot;,
+      &quot;average_holding_hours&quot;: &quot;0.233&quot;,
+      &quot;longest_losing_streak&quot;: 0,
+      &quot;turnover&quot;: &quot;2.0013&quot;,
+      &quot;exposure&quot;: &quot;0.35&quot;,
+      &quot;open_position&quot;: {
+        &quot;quantity&quot;: &quot;0&quot;,
+        &quot;cost&quot;: &quot;0&quot;,
+        &quot;opened_at&quot;: null
+      }
+    },
+    &quot;activity&quot;: {
+      &quot;return_per_turnover&quot;: &quot;0.000126&quot;,
+      &quot;hold_return_pct&quot;: &quot;-0.0257&quot;,
+      &quot;exposure_matched_hold_pct&quot;: &quot;-0.009&quot;
+    },
+    &quot;abstentions&quot;: {
+      &quot;ABSTAIN_WARMUP&quot;: 2,
+      &quot;SKIPPED_NO_OBSERVATIONS&quot;: 1
+    },
+    &quot;attribution&quot;: [
+      {
+        &quot;entry&quot;: &quot;fast EMA crossed above slow&quot;,
+        &quot;exit&quot;: &quot;fast EMA crossed below slow&quot;,
+        &quot;trades&quot;: 1,
+        &quot;wins&quot;: 1,
+        &quot;pnl&quot;: &quot;0.2515410404624277456647403&quot;,
+        &quot;average_return&quot;: &quot;0.000252&quot;
+      }
+    ]
+  },
+  &quot;cost_assumptions&quot;: {
+    &quot;fee_rate&quot;: &quot;0.001&quot;,
+    &quot;latency_ms&quot;: 500,
+    &quot;max_wait_s&quot;: &quot;60.0&quot;,
+    &quot;fee_assumption&quot;: &quot;fee-in-received-asset&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;Paper fills and costs are modeled. No capital is authorized.&quot;,
+    &quot;Summary omits decisions, private notes and account data; retain the original run for replay.&quot;,
+    &quot;Recorded equity marks can miss losses between samples and during observation gaps.&quot;,
+    &quot;Public metadata does not certify account fees, minimums or executable capacity; inspect full-run warnings.&quot;
+  ],
+  &quot;summary_digest&quot;: &quot;763762e18400e20526b21f2e39a919fb9186d8bedc7a9ee831f28e9c6f155f2c&quot;
+}</pre></details></main></body></html>

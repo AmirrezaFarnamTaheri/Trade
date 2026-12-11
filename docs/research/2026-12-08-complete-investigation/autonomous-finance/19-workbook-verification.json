@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "sheets": {
+    "Recommendations": 133,
+    "Market families": 30,
+    "Strategy horizons": 25,
+    "Capability gaps": 28,
+    "Technology": 15,
+    "Experiments": 13,
+    "Independent review": 80,
+    "Sources": 349,
+    "Requirements": 19,
+    "Brief coverage": 25,
+    "Final questions": 30,
+    "Roadmap": 12,
+    "Innovation": 14,
+    "Alternative futures": 6,
+    "Rejected and failed": 16,
+    "Economic scenarios": 6
+  },
+  "rows_verified": true,
+  "no_formulas_or_macros": true,
+  "path": "TradingGYM-Investigation-Registers.xlsx",
+  "all_cell_content_retained": true
+}

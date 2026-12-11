@@ -1,0 +1,107 @@
+{
+  "actual_account_fees_verified": false,
+  "actual_model_fit_performed": false,
+  "as_of": "2026-12-08T16:41:42.711180+00:00",
+  "base_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "checks": {
+    "complexity_ratchet": "0 functions above 20; 0 problems after meaningful scorer helper extraction",
+    "git_diff_check": "passed",
+    "original_checkout_porcelain": "",
+    "pytest": "100 passed; 2.122s JUnit wall time on final frozen source",
+    "ruff": "All checks passed for owned files"
+  },
+  "executor_state_scope": "VIRTUAL_PAPER_ONLY",
+  "external_writes": false,
+  "funded_authority": false,
+  "historical_artifacts_edited": false,
+  "implemented": {
+    "D01": "One query cutoff, nonnegative freshness, half-open rule intervals, overlap rejection, explicit quote-count-only diagnostics",
+    "Q06": "Explicit frozen uniform-USDT paper fee assumption; registered cohort score and v2 governor integration; missing legacy fee cashflows unavailable",
+    "Q07": "No score-time database reads; immutable recorded quotes only; stale held marks create provisional path and block governor",
+    "Q08": "Full canonical contract and conservative source/runtime manifest, append and strict-score enforcement, cohort-scoped state/dedup",
+    "Q09": "Exact distinct child clocks and causal completeness propagate through resampling",
+    "R12_forward_member": "Removed scorer reverse sys.modules facade",
+    "research_score_rank_labels": "Renamed new v2 seed/score metadata and API; explicit legacy raw-score history compatibility"
+  },
+  "installed_executor_state": "UNOBSERVED",
+  "limitations": [
+    "Uniform floating shadow fee model is declared; it is not exact canonical account settlement",
+    "Manifest is conservative all-Python source plus lock/config/runtime versions, not an installed binary supply-chain attestation",
+    "Legacy histories retain structural identities but missing proof cannot become qualified",
+    "Missing historical marks cannot be reconstructed by later quote/candle data",
+    "Explicit caller-supplied as_of capture cannot pass strict prospective evidence scoring"
+  ],
+  "manifest_snapshot": {
+    "engine_digest": "9f6751bd80fb98afe668f36b086c5e18068a09438bab682ce590f44a5ba93325",
+    "files": 449,
+    "path": "05-forward-engine-manifest.json"
+  },
+  "new_regression_cases": 38,
+  "new_schemas": [
+    "champion-forward-journal/2",
+    "champion-v2-forward-journal/2",
+    "forward-paper-contract/2",
+    "prospective-forward-registration/2",
+    "forward-engine-manifest/2"
+  ],
+  "prior_manifest_snapshot": {
+    "engine_digest": "42cee9d4e7f7474ce150494798de0feb1aa3e2ac8375030f1d34c87267f48132",
+    "path": "05-forward-engine-manifest-pre-final.json"
+  },
+  "prior_test_receipt": "05-forward-test-results.xml",
+  "qualified_for_inference": false,
+  "remaining_dependencies": [
+    "Fresh prospective observations under a corrected separately registered cohort",
+    "Supported owner-specific fee vintages/fee assets/settlement quanta before actual-account economic claims",
+    "Installed-host/package-custody qualification",
+    "Ratified sequential/statistical protocol"
+  ],
+  "schema": "tradinggym-forward-remediation-receipt/1",
+  "source_ids": [
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "D01",
+    "R04",
+    "R05",
+    "R25"
+  ],
+  "source_sha256": {
+    "gym-core/scripts/record_champion_journal.py": "ac4f14933cbbe129777b1470f88305d5e62adf1164bdc60782e96f4265c13c3a",
+    "gym-core/scripts/record_champion_v2_journal.py": "4de6da49845254dc180eaf97ef39ffec4330a85e081ad03694e3c6459d5bf309",
+    "gym-core/src/gym/domain/timeframe_panel.py": "b02404363145d4304af67ee09c73244c0825d76e29602ce4d4610423d3a6061c",
+    "gym-core/src/gym/services/forward/champion_forward_journal.py": "02457a32eb4cc57efe2b91a7d0e553c634741fec229787614938565a562cb7c9",
+    "gym-core/src/gym/services/forward/champion_forward_scorer.py": "68bd93a80cd021d3589035c3341782b08dfaca3060d21bfa0b677d06bc701ae4",
+    "gym-core/src/gym/services/forward/champion_v2_journal.py": "c97a643d5050828be84d1f198774d3aca8ff2297e8ba961fe75c0316469235ba",
+    "gym-core/src/gym/services/forward/evidence_contract.py": "d723cb25fe944f136263c84d64b29763c057acb0b76759599c99b8d7280fc1be",
+    "gym-core/src/gym/services/forward/io_utils.py": "5f33c0d77b7aa889a3fe046c107dd44f426472404bd3254c1de47e18ec2893aa",
+    "gym-core/src/gym/services/market_quality.py": "3645cda068cbd107ebc2634189b88019ec7f743dc5cc51e6f5a2c8ffb858b409",
+    "gym-core/tests/test_causality_and_journal_invariants.py": "a3070dffba80a66277da69cfc9806c61c63717fa09ff912b282b7e100a298e9a",
+    "gym-core/tests/test_followthrough_forward_data.py": "66b04784079de29a82144917c6cee87346fbfd622e6ad61fa344d1a9a5eeaacc"
+  },
+  "status": "LOCAL_IMPLEMENTATION_VERIFIED_EXTERNAL_QUALIFICATIONS_PENDING",
+  "test_modules": [
+    "tests.test_causality_and_journal_invariants",
+    "tests.test_champion_forward_journal",
+    "tests.test_champion_v2",
+    "tests.test_domain_regression_boundaries",
+    "tests.test_ensemble_and_meta_gateway",
+    "tests.test_followthrough_forward_data",
+    "tests.test_forward_cohort_and_health",
+    "tests.test_market_quality_and_diagnostics_api",
+    "tests.test_quant_v3_and_hardening"
+  ],
+  "test_receipt": "05-forward-test-final-results.xml",
+  "test_summary": {
+    "errors": "0",
+    "failures": "0",
+    "hostname": "285e7d5d2e5d",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "100",
+    "time": "2.122",
+    "timestamp": "2026-12-08T17:40:30.924522+01:00"
+  },
+  "worktree": "/workspace/scratch/d0ff2123179f/Trade-follow-through"
+}

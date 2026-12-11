@@ -90,6 +90,39 @@ fn external_anchor_detects_stale_co_rollback_and_epoch_regression() {
 }
 
 #[test]
+fn authenticated_anchor_requires_an_ordered_nonnegative_clock_window() {
+    let key = b"isolated-clock-fixture";
+    let head = DbCustodyHead {
+        db_seq: 15,
+        authority_epoch: 4,
+        head_sha256: [0xAB; 32],
+    };
+    for (signed, now, max_age, expected) in [
+        (1_000, 999, 100, FencingVerdict::FutureDatedAnchor),
+        (1_000, 1_000, 0, FencingVerdict::Fresh),
+        (1_000, 1_100, 100, FencingVerdict::Fresh),
+        (1_000, 1_101, 100, FencingVerdict::StaleAnchorTooOld),
+        (1_000, 1_000, -1, FencingVerdict::InvalidClock),
+        (-1, 1_000, 100, FencingVerdict::InvalidClock),
+        (0, -1, 100, FencingVerdict::InvalidClock),
+        (i64::MIN, i64::MAX, 100, FencingVerdict::InvalidClock),
+        (0, i64::MAX, 100, FencingVerdict::StaleAnchorTooOld),
+    ] {
+        let anchor = AnchorRecord {
+            anchor_seq: 15,
+            authority_epoch: 4,
+            db_head_sha256: head.head_sha256,
+            signed_at_ms: signed,
+            hmac_or_sig: sign_anchor_payload(15, 4, head.head_sha256, signed, key),
+        };
+        assert_eq!(
+            verify_anchor_and_fencing(Some(&anchor), &head, 4, now, max_age, key),
+            expected
+        );
+    }
+}
+
+#[test]
 fn cancel_transport_exit_only_c07_reconcile_and_c13_rotation_acl() {
     let armed_normal = CustodyPosture {
         authority: CustodyAuthorityState::ArmedSpotOnly,

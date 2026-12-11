@@ -1,0 +1,44 @@
+{
+  "status": "PASSED",
+  "source_head": "1d880cc07b4e2f13e3bf338d163cce2bad3cf33d",
+  "source_patch_uncommitted": true,
+  "commands": [
+    [
+      ".venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "src/gym/domain/research_arithmetic.py",
+      "src/gym/domain/financial_statements.py",
+      "src/gym/domain/model_provenance.py",
+      "src/gym/domain/task_value.py",
+      "src/gym/services/investment_thesis.py",
+      "src/gym/services/research_observations.py",
+      "tests/test_research_arithmetic_context.py"
+    ],
+    [
+      ".venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "--select",
+      "C901",
+      "--config",
+      "lint.mccabe.max-complexity=20",
+      "src/gym/domain/research_arithmetic.py",
+      "src/gym/domain/financial_statements.py",
+      "src/gym/domain/model_provenance.py",
+      "src/gym/domain/task_value.py",
+      "src/gym/services/investment_thesis.py",
+      "src/gym/services/research_observations.py",
+      "tests/test_research_arithmetic_context.py"
+    ]
+  ],
+  "started_at": "2026-12-09T00:26:52.634360+00:00",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "output_sha256": "d63ab3df51a50c66f9c57056288c7d4faf9dce413552d89215714320ac2b748e",
+  "finished_at": "2026-12-09T00:26:52.674438+00:00"
+}

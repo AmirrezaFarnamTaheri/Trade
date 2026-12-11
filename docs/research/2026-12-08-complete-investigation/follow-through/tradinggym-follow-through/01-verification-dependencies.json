@@ -1,0 +1,227 @@
+[
+  {
+    "id": "V01",
+    "title": "Local real-browser checks",
+    "prior_status": "Originally blocked: browser binary missing and download403. Node DOM probe is not a browser run.",
+    "closure_requirement": "Can be retried if a supported browser/runtime is available; real EN/FA keyboard/axe outputs needed.",
+    "related_roadmap": [
+      "R06"
+    ],
+    "status": "BROWSER_RUNTIME_UNAVAILABLE_REMOTE_PUBLISH_REJECTED",
+    "current_evidence": "Node contract execution verifies selected EN/FA labels,draft andfocus behavior. Chromium startup fails required socket creation beforeCDP. Native browser/layout/keyboard/axe acceptance remains unestablished; review-branch publication was rejected.",
+    "receipts": [
+      "03-desk-remediation.json",
+      "12-browser-startup-probe.json",
+      "19-remote-approval-block.json"
+    ]
+  },
+  {
+    "id": "V02",
+    "title": "Native Rust/local kernel checks",
+    "prior_status": "18 Rust-kernel Python checks skipped; fencing finding source-derived rather than natively reproduced.",
+    "closure_requirement": "Build existing Rust targets and run relevant tests if locked toolchain/dependencies exist; do not lower financial guards.",
+    "related_roadmap": [
+      "R18",
+      "R27"
+    ],
+    "status": "NATIVE_LINUX_VERIFICATION_COMPLETE",
+    "current_evidence": "Rust1.96.0 workspace257 tests,formatting,Clippy,optional kernel build andwhole-kernel3116 tests+35subtests pass.11 remaining skips are Windows-only.6000 fake-venue chaos cases show0 violations. Default Python3098 tests+35subtests pass; coverage floors pass. No installed-host attestation.",
+    "receipts": [
+      "12-rust-workspace-patched.log",
+      "12-rust-clippy-patched.log",
+      "12-kernel-build.log",
+      "12-chaos-report.json",
+      "17-accepted-verification.json"
+    ]
+  },
+  {
+    "id": "V03",
+    "title": "Windows-specific checks",
+    "prior_status": "5 DPAPI,2 scheduled-task,2 PowerShell publication,1 Job Objects checks skipped locally.",
+    "closure_requirement": "Disposable appropriate Windows environment; remote prior-build CI is not evidence for a new patch.",
+    "related_roadmap": [
+      "R14",
+      "R18",
+      "R28"
+    ],
+    "status": "NATIVE_WINDOWS_VERIFICATION_BLOCKED",
+    "current_evidence": "Native Windows unavailable locally. Same-byte updater source andnegative fixtures reviewed;11Windows-only Python cases andWindows Rust/service/browser CI remain pending. Prepared review-branch write rejected byapproval layer.",
+    "receipts": [
+      "06-operations-remediation.md",
+      "15-independent-integration-review.json",
+      "17-accepted-verification.json",
+      "19-remote-approval-block.json"
+    ]
+  },
+  {
+    "id": "V04",
+    "title": "Exact historical replay",
+    "prior_status": "Two raw archives in archived_inputs.json were absent;22 hashes and366 transition pairs were checked but no fresh replay.",
+    "closure_requirement": "Exact permitted archives with vintage/rights provenance.",
+    "related_roadmap": [
+      "R15",
+      "R16"
+    ],
+    "status": "EXACT_RAW_ARCHIVES_UNAVAILABLE",
+    "current_evidence": "22tracked replay artifact hashes independently reverified. Two absent raw archives and governing acquisition provenance remain unsupplied; no reconstructed raw data presented as original.",
+    "receipts": [
+      "10-documentation-rights.json"
+    ]
+  },
+  {
+    "id": "V05",
+    "title": "Private/installed-host evidence",
+    "prior_status": "12 private .pi receipts and actual installed build/principal/ACL/STOP state were not inspected.",
+    "closure_requirement": "Actual scoped receipts/host access under explicit permission; no need to request credentials to finish local fixes.",
+    "related_roadmap": [
+      "R14",
+      "R23"
+    ],
+    "status": "PRIVATE_INSTALLED_HOST_EVIDENCE_UNOBSERVED",
+    "current_evidence": "No actual owner-host/private principal/account evidence accessed. Local read-only/synthetic work does not require credentials or imply installed qualification.",
+    "receipts": [
+      "06-operations-remediation.md"
+    ]
+  },
+  {
+    "id": "V06",
+    "title": "Independent terminal custody",
+    "prior_status": "Custodian identity/release process/fixed packet not established.",
+    "closure_requirement": "Independent authorized custodian and untouched terminal evidence.",
+    "related_roadmap": [
+      "R15",
+      "R20"
+    ],
+    "status": "INDEPENDENT_CUSTODY_REQUIRED",
+    "current_evidence": "Artifact identity and descriptive/qualification boundaries repaired; independent final custodian and untouched terminal packet remain unestablished.",
+    "receipts": [
+      "04-governance-remediation.md",
+      "05-forward-data-results.json"
+    ]
+  },
+  {
+    "id": "V07",
+    "title": "Actual market economics",
+    "prior_status": "Applicable account fees, instrument vintages, synchronized books and capacity/lifecycle outcomes unverified.",
+    "closure_requirement": "Permitted real evidence for selected task; generic public fees and synthetic liquidity do not substitute.",
+    "related_roadmap": [
+      "R16",
+      "R17"
+    ],
+    "status": "ACTUAL_ECONOMIC_EVIDENCE_REQUIRED",
+    "current_evidence": "Fees/FX/finite depth/clock cases repaired with explicit scenario assumptions. Actual account rates, synchronized executable books and venue outcomes remain unknown.",
+    "receipts": [
+      "02-financial-remediation-results.json",
+      "05-forward-data-results.json"
+    ]
+  },
+  {
+    "id": "V08",
+    "title": "Owner recovery policy and drill",
+    "prior_status": "Off-machine/second-host expansion had been declined; no representative owner restore/absence workflow observed.",
+    "closure_requirement": "Preserve accepted ceiling, obtain existing permitted actual receipts or run only a legitimately scoped synthetic drill.",
+    "related_roadmap": [
+      "R14"
+    ],
+    "status": "ACCEPTED_RECOVERY_BOUNDARY_PRESERVED",
+    "current_evidence": "Synthetic research restore tests pass; owner-declined off-machine expansion is not reversed. Representative owner custody/recovery remains unobserved.",
+    "receipts": [
+      "04-governance-restore-tests.xml"
+    ]
+  },
+  {
+    "id": "V09",
+    "title": "Owner policy/task/budget inputs",
+    "prior_status": "Current competing policy text, real recurring task, owner time/cost and useful-effect criterion unresolved.",
+    "closure_requirement": "Concrete reviewable draft can be prepared; owner choice and actual task observations remain external inputs.",
+    "related_roadmap": [
+      "R03",
+      "R21"
+    ],
+    "status": "OWNER_POLICY_AND_ACTUAL_TASK_INPUTS_REQUIRED",
+    "current_evidence": "Concrete diagnostic ownership contract, portable report variants and study protocol prepared. Owner ratification, real recurring task and minimum useful effect remain decisions/observations.",
+    "receipts": [
+      "04-instant-and-statistical-remediation.md",
+      "08-portable-report.json"
+    ]
+  },
+  {
+    "id": "V10",
+    "title": "Dataset acquisition/use rights",
+    "prior_status": "Missing acquisition dates, applicable terms/agreements and scope-specific eligibility facts.",
+    "closure_requirement": "Dated source records and intended use; never infer jurisdiction from timezone or a blanket code license.",
+    "related_roadmap": [
+      "R17",
+      "R23"
+    ],
+    "status": "INVENTORY_COMPLETE_ACQUISITION_GRANTS_UNKNOWN",
+    "current_evidence": "9data families and3checkpoint trace targets inventoried;145software manifest entries with dated evidence. No data grant is invented.",
+    "receipts": [
+      "10-documentation-rights.json"
+    ]
+  },
+  {
+    "id": "V11",
+    "title": "Fresh independent CI audits and extended mutants",
+    "prior_status": "Weekly scan/mutation failure; dependency audits skipped after scanner;1421 survivors and4 timeouts require semantic triage.",
+    "closure_requirement": "Separate scan execution, exact provenance and meaningful survivor classification; remote same-head receipts for published build.",
+    "related_roadmap": [
+      "R08",
+      "R09"
+    ],
+    "status": "LOCAL_AUDITS_AND_HISTORICAL_MUTATION_TRIAGE_COMPLETE_REMOTE_CI_BLOCKED",
+    "current_evidence": "Final772-commit history scan has0unignored findings;Python andbothRust lockfile audits pass.1425historical mutant IDs individually resolved;critical53 gate passes(52killed+1proved equivalent). Remote same-head CI andfresh fullweekly enumeration are notclaimed.",
+    "receipts": [
+      "19-gitleaks-final-head.log",
+      "12-cargo-audit-after.json",
+      "12-kernel-audit-before.json",
+      "12-pip-audit.json",
+      "09-final-mutation-summary.json",
+      "09-critical-source-final/results.json",
+      "19-remote-approval-block.json"
+    ]
+  },
+  {
+    "id": "V12",
+    "title": "G4 independent full training/hysteresis reproduction",
+    "prior_status": "Root verified3840 saved positive-threshold arithmetic records, not independent full retraining/hysteresis.",
+    "closure_requirement": "A disclosed verification limit rather than an unfinished promised deliverable; rerun only if a concrete remaining risk warrants it.",
+    "related_roadmap": [],
+    "status": "DISCLOSED_SCOPE_LIMIT_NOT_UNFINISHED_COMMITMENT"
+  },
+  {
+    "id": "V13",
+    "title": "G5 independent second model execution",
+    "prior_status": "Root read the complete finite model/config/count correction/results; did not independently rerun.",
+    "closure_requirement": "A disclosed verification limit; original experiment already executed. No automatic obligation to repeat without a concrete risk.",
+    "related_roadmap": [],
+    "status": "DISCLOSED_SCOPE_LIMIT_NOT_UNFINISHED_COMMITMENT"
+  },
+  {
+    "id": "V14",
+    "title": "Remaining manual source coverage",
+    "prior_status": "1354 mechanical-only and13 search-only files;284 unique semantic full/targeted reads in a1651-path inventory.",
+    "closure_requirement": "Explicit audit scope limit, not a claim that all remaining files contain tasks or must be rewritten. Further semantic review should follow actual change/reach risk.",
+    "related_roadmap": [],
+    "status": "DISCLOSED_SCOPE_LIMIT_NOT_UNFINISHED_COMMITMENT"
+  },
+  {
+    "id": "V15",
+    "title": "Research empirical transfer",
+    "prior_status": "No real-market alpha, product/user study, engine throughput bake-off or complete original-paper replication was performed.",
+    "closure_requirement": "Each new claim needs the corresponding proposed experiment and its actual prerequisites. Existing synthetic mechanisms remain completed evidence.",
+    "related_roadmap": [
+      "R15",
+      "R16",
+      "R21",
+      "R22"
+    ],
+    "status": "BOUNDED_ENGINE_TRIAL_COMPLETE_EMPIRICAL_TRANSFER_OPEN",
+    "current_evidence": "Fixed external-engine conformance trial completed with a negative adoption result. No market alpha, real user study, representative throughput benefit or full original-paper replication is claimed.",
+    "receipts": [
+      "11-engine-conformance.md",
+      "13-gru-conformance.md",
+      "14-queue-telemetry.md"
+    ]
+  }
+]

@@ -1,0 +1,187 @@
+{
+  "schema": "thesis-contract-checks/1",
+  "created_at_utc": "2026-12-08T17:19:31.420719+00:00",
+  "checks": [
+    {
+      "id": "valid_fictional_example",
+      "expected_valid": true,
+      "errors": [],
+      "observed_valid": true,
+      "pass": true
+    },
+    {
+      "id": "reject_future_ingestion",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Future knowledge is unavailable at cutoff: F-STATEMENTS"
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_governance_fee_cashflow_conflation",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Holder claim does not support direct cash-flow DCF."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_wrong_currency",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Reference price currency disagrees with instrument."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_malformed_probabilities",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Scenario probabilities do not sum to one."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_r_le_g",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "DCF discount rate must exceed terminal growth."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_unknown_evidence_ref",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Unknown evidence reference: NONEXISTENT"
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_expired_at_cutoff",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Expiry must be later than analytical cutoff."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_fake_hash",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Synthetic evidence hash mismatch: F-STATEMENTS"
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_unbacked_calibration_claim",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Calibration claim requires an evidence reference."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_instruction_authority_in_document",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "evidence/0/is_instruction_authority",
+          "message": "False was expected"
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_funded_authority",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "permitted_use/funded_authority",
+          "message": "False was expected"
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_buy_command",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "decision_consequences/current",
+          "message": "'BUY' is not one of ['WATCHLIST', 'ABSTAIN', 'REQUEST_RESEARCH', 'REQUEST_PORTFOLIO_REVIEW']"
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_paper_without_mandate",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Paper proposals require mandate, constraints and known exposure."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    },
+    {
+      "id": "reject_invalidated_but_proposals_enabled",
+      "expected_valid": false,
+      "errors": [
+        {
+          "path": "semantic",
+          "message": "Inactive thesis must block new proposals."
+        }
+      ],
+      "observed_valid": false,
+      "pass": true
+    }
+  ],
+  "count": 15,
+  "all_pass": true,
+  "scope": "Local bounded schema and semantic validation; no real claims, rights, economic forecasts or authority validated.",
+  "independent_review": "pending",
+  "contract_sha256": "89b42c5e7165121dfaca469f8a903a83342d5e2db5d116a6394fffd8df6e5e9f",
+  "example_sha256": "8222223bdc3bbd7697e55ce79544639029b4e0fcfaa7ecbef6527cdd25130e51"
+}

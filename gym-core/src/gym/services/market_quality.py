@@ -226,16 +226,16 @@ def symbol_quality_calendar(db: MarketDB, symbol: str, *, days: int = 14, now: d
 
     book_rows = db.c.execute(
         "SELECT substr(ts_avail, 1, 10) AS d, count(*), sum(CASE WHEN flags='' OR flags IS NULL THEN 1 ELSE 0 END) "
-        "FROM book_top WHERE instrument_id=? AND ts_avail>=? GROUP BY d",
-        (iid, start_iso),
+        "FROM book_top WHERE instrument_id=? AND ts_avail>=? AND ts_avail<=? GROUP BY d",
+        (iid, start_iso, iso(end)),
     ).fetchall()
     trade_rows = db.c.execute(
-        "SELECT substr(ts_avail, 1, 10) AS d, count(*) FROM trades WHERE instrument_id=? AND ts_avail>=? GROUP BY d",
-        (iid, start_iso),
+        "SELECT substr(ts_avail, 1, 10) AS d, count(*) FROM trades WHERE instrument_id=? AND ts_avail>=? AND ts_avail<=? GROUP BY d",
+        (iid, start_iso, iso(end)),
     ).fetchall()
     qual_rows = db.c.execute(
-        "SELECT substr(ts, 1, 10) AS d, flag, count(*) FROM quality_events WHERE instrument_id=? AND ts>=? GROUP BY d, flag",
-        (iid, start_iso),
+        "SELECT substr(ts, 1, 10) AS d, flag, count(*) FROM quality_events WHERE instrument_id=? AND ts>=? AND ts<=? GROUP BY d, flag",
+        (iid, start_iso, iso(end)),
     ).fetchall()
 
     books = {d: (total, clean) for d, total, clean in book_rows}
@@ -260,11 +260,13 @@ def symbol_quality_calendar(db: MarketDB, symbol: str, *, days: int = 14, now: d
             "anomalies": day_anom,
             "completeness_status": completeness,
         })
-    latest = db.c.execute("SELECT ts_avail FROM book_top WHERE instrument_id=? ORDER BY ts_avail DESC LIMIT 1", (iid,)).fetchone()
+    latest = db.c.execute("SELECT ts_avail FROM book_top WHERE instrument_id=? AND ts_avail<=? ORDER BY ts_avail DESC LIMIT 1", (iid, iso(end))).fetchone()
     fresh_age_s = (end - parse_ts(latest[0])).total_seconds() if latest else None
-    freshness = "UNKNOWN" if fresh_age_s is None else "FRESH" if fresh_age_s <= 120 else "STALE"
+    freshness = "UNKNOWN" if fresh_age_s is None else "FRESH" if 0 <= fresh_age_s <= 120 else "STALE"
     return {
         "symbol": symbol,
+        "as_of": iso(end),
+        "coverage_unit": "OBSERVED_QUOTES_NOT_BARS",
         "days": days,
         "freshness_status": freshness,
         "latest_quote_age_seconds": round(fresh_age_s, 1) if fresh_age_s is not None else None,
@@ -412,8 +414,8 @@ def time_of_day_liquidity_profile(db: MarketDB, symbol: str, *, days: int = 14, 
     start_iso = iso(end - timedelta(days=days))
     rows = db.c.execute(
         "SELECT ts_avail, bid, ask, bid_qty, ask_qty FROM book_top "
-        "WHERE instrument_id=? AND ts_avail>=? AND (flags='' OR flags IS NULL) ORDER BY ts_avail DESC LIMIT 20000",
-        (f"wallex:{symbol}", start_iso),
+        "WHERE instrument_id=? AND ts_avail>=? AND ts_avail<=? AND (flags='' OR flags IS NULL) ORDER BY ts_avail DESC LIMIT 20000",
+        (f"wallex:{symbol}", start_iso, iso(end)),
     ).fetchall()
     buckets: dict[int, tuple[list[float], list[float], list[float]]] = {h: ([], [], []) for h in range(24)}
     for ts_avail, bid_s, ask_s, bq_s, aq_s in rows:
@@ -448,16 +450,21 @@ def time_of_day_liquidity_profile(db: MarketDB, symbol: str, *, days: int = 14, 
 
 def data_eligibility_preflight(db: MarketDB, symbol: str, *, days: int = 14, min_bars: int = 20, now: datetime | None = None) -> dict:
     """Assess pre-research coverage, freshness, historical rule completeness, and prehistory (U017, M021)."""
+    if type(min_bars) is not int or min_bars < 1:
+        raise ValueError("min_bars must be a positive observed-quote count")
     at = (now or datetime.now(UTC)).astimezone(UTC)
     cal = symbol_quality_calendar(db, symbol, days=days, now=at)
     vintages = as_of_rule_index(db, symbol)
-    as_of_vintages = [v for v in vintages["vintages"] if parse_ts(v["valid_from"]) <= at]
+    as_of_vintages = [v for v in vintages["vintages"] if parse_ts(v["valid_from"]) <= at
+                      and (v["valid_to"] is None or at < parse_ts(v["valid_to"]))]
     observed_days = sum(1 for row in cal["calendar"] if row["completeness_status"] != "NO_DATA")
     gapped_days = sum(1 for row in cal["calendar"] if row["completeness_status"] == "PARTIAL_GAPPED")
     total_quotes = sum(row["quotes"] for row in cal["calendar"])
     blockers = []
     if not as_of_vintages:
         blockers.append("NO_AS_OF_LISTING_OR_SPEC")
+    elif len(as_of_vintages) != 1:
+        blockers.append("AMBIGUOUS_AS_OF_RULE_VINTAGE")
     elif not as_of_vintages[-1]["complete"]:
         blockers.append("INCOMPLETE_AS_OF_RULE_VINTAGE")
     if total_quotes < min_bars:
@@ -476,6 +483,10 @@ def data_eligibility_preflight(db: MarketDB, symbol: str, *, days: int = 14, min
         "gapped_days": gapped_days,
         "total_quotes": total_quotes,
         "min_bars_required": min_bars,
+        "coverage_unit": "OBSERVED_QUOTES_NOT_BARS",
+        "minimum_observed_quotes": min_bars,
+        "qualification_scope": "OBSERVED_QUOTE_DIAGNOSTIC_ONLY",
+        "bar_coverage_established": False,
         "as_of_vintage_count": len(as_of_vintages),
         "funded_authority": False,
     }

@@ -1,0 +1,117 @@
+{
+  "schema": "tradinggym-claim-validation/1",
+  "published_baseline_commit": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "implementation_local_commit": "b538a8591bb338776867c7b899e3b20e5773d5a3",
+  "incremental_local_commits": [
+    "6498a04384816964d386f5e98576d497ccf643f6",
+    "854ae15927aeb75dd8ea530f76ad710828f75188",
+    "b538a8591bb338776867c7b899e3b20e5773d5a3"
+  ],
+  "source_recommendation": "RISK-03",
+  "tests": {
+    "command": "PYTHONPATH=src python -m coverage run --source=gym.services.claims -m pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+    "exit_code": 0,
+    "passed": 94,
+    "failed": 0,
+    "stdout": "94 passed in 0.65s",
+    "scope": "New claim package and existing-journal integration only; not a whole-suite run."
+  },
+  "coverage": {
+    "totals": {
+      "covered_lines": 699,
+      "num_statements": 760,
+      "percent_covered": 91.97368421052632,
+      "percent_covered_display": "92",
+      "missing_lines": 61,
+      "excluded_lines": 0
+    },
+    "files": {
+      "src/gym/services/claims/__init__.py": {
+        "covered_lines": 0,
+        "num_statements": 0,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0
+      },
+      "src/gym/services/claims/assessment.py": {
+        "covered_lines": 141,
+        "num_statements": 149,
+        "percent_covered": 94.63087248322148,
+        "percent_covered_display": "95",
+        "missing_lines": 8,
+        "excluded_lines": 0
+      },
+      "src/gym/services/claims/contracts.py": {
+        "covered_lines": 235,
+        "num_statements": 263,
+        "percent_covered": 89.35361216730038,
+        "percent_covered_display": "89",
+        "missing_lines": 28,
+        "excluded_lines": 0
+      },
+      "src/gym/services/claims/io.py": {
+        "covered_lines": 127,
+        "num_statements": 131,
+        "percent_covered": 96.94656488549619,
+        "percent_covered_display": "97",
+        "missing_lines": 4,
+        "excluded_lines": 0
+      },
+      "src/gym/services/claims/registry.py": {
+        "covered_lines": 126,
+        "num_statements": 138,
+        "percent_covered": 91.30434782608695,
+        "percent_covered_display": "91",
+        "missing_lines": 12,
+        "excluded_lines": 0
+      },
+      "src/gym/services/claims/sources.py": {
+        "covered_lines": 70,
+        "num_statements": 79,
+        "percent_covered": 88.60759493670886,
+        "percent_covered_display": "89",
+        "missing_lines": 9,
+        "excluded_lines": 0
+      }
+    }
+  },
+  "lint": {
+    "exit_code": 0,
+    "scope": "New claim modules, tests, support and fixture runner"
+  },
+  "complexity": {
+    "exit_code": 0,
+    "ceiling": 20,
+    "scope": "New claim modules"
+  },
+  "committed_delta_secret_scan": {
+    "exit_code": 0,
+    "findings": 0,
+    "commits": 3,
+    "scanned_bytes_approx": 135824,
+    "range": "38698d7e7e9573a06d9c620e3438286bfd99b284..b538a8591bb338776867c7b899e3b20e5773d5a3"
+  },
+  "recovery": {
+    "pinned_baseline_sources_verified": 14,
+    "fixture_regeneration_byte_identical": true,
+    "original_failures_and_review_corrections_retained_in": "checkpoint.json"
+  },
+  "mutation_boundary": {
+    "changed_paths_match_owned_scope": true,
+    "runtime_dependencies_changed": false,
+    "lockfiles_changed": false,
+    "other_runtime_modules_changed": false,
+    "balances_written_by_assessment": false,
+    "source_evidence_written_by_assessment": false
+  },
+  "qualification": {
+    "scoped_software": "IMPLEMENTED_TESTED",
+    "original_real_use_acceptance": "UNQUALIFIED_EXTERNAL_EVIDENCE_REQUIRED",
+    "actual_holdings": null,
+    "beneficial_ownership": null,
+    "legal_enforceability": null,
+    "route_authorization": null,
+    "funded_authority": false
+  }
+}

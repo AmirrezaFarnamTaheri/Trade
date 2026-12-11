@@ -1,0 +1,14 @@
+[
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/data.json",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/validation-final-data.json",
+    "sha256": "b40bdc6441a6ee768092a0305aa872c343db5f1225d052822a51e569d4a39b36",
+    "bytes": 7075
+  },
+  {
+    "source": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/10-validation/review-results/economics.json",
+    "snapshot": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/12-strategy/review-snapshots/validation-final-economics.json",
+    "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2",
+    "bytes": 8031
+  }
+]

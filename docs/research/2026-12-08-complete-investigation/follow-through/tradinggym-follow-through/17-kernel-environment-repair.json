@@ -1,0 +1,7 @@
+{
+  "site": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/kernel-venv/lib/python3.11/site-packages",
+  "wheel": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/validation-tools/kernel-wheel/exec_kernel-0.2.0-cp311-abi3-manylinux_2_34_x86_64.whl",
+  "method": "Dedicated disposable venv; native wheel installed in its actual site-packages; audited dependency path and current editable source in .pth",
+  "reason": "Python -I and worker isolation deliberately ignore PYTHONPATH, so an optional kernel added only through PYTHONPATH is not an installed kernel",
+  "original_audit_environment_modified": false
+}

@@ -21,6 +21,8 @@ function applyLang() {
   renderOverview(); renderTicketFields(); renderFeed(); updateClock();
   if (state.researchSetup) { for (const slot of ["first", "second"]) renderCandidate(slot); renderCoverage(); }
   renderComparison();
+  window.gymDesk?.refreshLanguage?.();
+  if (typeof renderOfflineReviews === "function") renderOfflineReviews();
   if (state.researchState) renderResearchJobs(state.researchState);
   if (state.view === "research") mountResearchTab();
 }

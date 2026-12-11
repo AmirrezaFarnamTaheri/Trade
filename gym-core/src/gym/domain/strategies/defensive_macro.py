@@ -36,6 +36,8 @@ class OfflineMarginResearchResult:
     maintenance_margin_ratio: Decimal
     passes_2x_maintenance_survival: bool
     funded_authority: bool = False
+    mark_based_maintenance_survival: bool = False
+    executable_exit_complete: bool = False
 
     def __post_init__(self) -> None:
         if self.funded_authority is not False:
@@ -146,7 +148,9 @@ def evaluate_tmn_borrow_stress(
     equity_after = Decimal(1) - lev * worst_4h_move_999_pct
     value_after = lev * (Decimal(1) - worst_4h_move_999_pct)
     post_ratio = Decimal("-1") if value_after <= 0 else equity_after / value_after
-    passes = carry.status != "LIQUIDATED" and post_ratio >= Decimal(2) * terms.liquidation_margin_ratio
+    marked_survival = post_ratio >= Decimal(2) * terms.liquidation_margin_ratio
+    complete_exit = carry.liquidation_status == "FULL" and carry.remaining_debt_tmn == 0
+    passes = carry.exit_reason != "LIQUIDATED" and marked_survival and complete_exit
     return OfflineMarginResearchResult(
         carry_result=carry,
         leverage=lev,
@@ -155,4 +159,6 @@ def evaluate_tmn_borrow_stress(
         maintenance_margin_ratio=terms.liquidation_margin_ratio,
         passes_2x_maintenance_survival=passes,
         funded_authority=False,
+        mark_based_maintenance_survival=marked_survival,
+        executable_exit_complete=complete_exit,
     )

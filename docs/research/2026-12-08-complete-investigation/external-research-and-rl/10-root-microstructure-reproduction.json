@@ -1,0 +1,30 @@
+{
+  "scope": "Repeatability of the saved synthetic microstructure implementation; no new venue evidence",
+  "files": [
+    {
+      "file": "05-microstructure-capacity-frontier.csv",
+      "reproduced_sha256": "252724877062599dba696e005978d2f14cad84ce8435c25d70d5afe93e4feaf6",
+      "original_sha256": "252724877062599dba696e005978d2f14cad84ce8435c25d70d5afe93e4feaf6",
+      "byte_identical": true
+    },
+    {
+      "file": "05-microstructure-experiment-results.json",
+      "reproduced_sha256": "627d900f5394157930aa1b182a5e940e4db01f3349774222d35704b723ad51b6",
+      "original_sha256": "627d900f5394157930aa1b182a5e940e4db01f3349774222d35704b723ad51b6",
+      "byte_identical": true
+    },
+    {
+      "file": "05-microstructure-per-seed.csv",
+      "reproduced_sha256": "9ba3e62ef630b992cf23f49c9f1c21114ad0894e77e0d8a54e1e764e18435b97",
+      "original_sha256": "9ba3e62ef630b992cf23f49c9f1c21114ad0894e77e0d8a54e1e764e18435b97",
+      "byte_identical": true
+    },
+    {
+      "file": "05-microstructure-scenario-summary.csv",
+      "reproduced_sha256": "c56cb97dd88a0c1c5612a129e5d2862cd71670863450930728c027ada66dc80d",
+      "original_sha256": "c56cb97dd88a0c1c5612a129e5d2862cd71670863450930728c027ada66dc80d",
+      "byte_identical": true
+    }
+  ],
+  "all_byte_identical": true
+}

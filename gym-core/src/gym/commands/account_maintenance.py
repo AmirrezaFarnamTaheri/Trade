@@ -3,16 +3,11 @@ from __future__ import annotations
 
 import json
 import sqlite3
-import sys
 from contextlib import closing
 from pathlib import Path
 
-from ..domain.model import iso, strict_loads
+from ..domain.model import iso, now_utc, strict_loads
 from .common import open_db, store_root
-
-
-def _m():
-    return sys.modules[__package__ + ".maintenance"]
 
 
 def raw_move_cmd(args) -> int:
@@ -157,7 +152,7 @@ def account_settlement_buy_cmd(args) -> int:
     return 0
 
 
-def market_paper_terms_cmd(args) -> int:
+def market_paper_terms_cmd(args, *, clock=now_utc) -> int:
     from ..adapters.market_vintages import record_instrument_reality
     from ..adapters.store import MarketDB
     from ..domain.instruments.quanta import AssetScaleSpec
@@ -180,7 +175,7 @@ def market_paper_terms_cmd(args) -> int:
     if args.symbol.upper() != base.asset + quote.asset:
         raise ValueError("the market symbol must match the declared base and quote")
     with closing(MarketDB(path, publication_writer=True).c) as conn:
-        at = _m().now_utc()
+        at = clock()
         instrument = f"wallex:{args.symbol.upper()}"
         bundle = InstrumentRealityBundle(
             instrument, args.account_tier, args.market_status, args.denomination_epoch, base, quote,
@@ -193,7 +188,7 @@ def market_paper_terms_cmd(args) -> int:
     return 0
 
 
-def account_workflows_cmd(args) -> int:
+def account_workflows_cmd(args, *, clock=now_utc) -> int:
     import time
 
     from ..adapters.persistence.financial_store import FinancialStore
@@ -233,7 +228,7 @@ def account_workflows_cmd(args) -> int:
             oms,
             args.market_db,
             args.account_tier,
-            start_at=_m().now_utc(),
+            start_at=clock(),
             max_book_age_ms=args.max_book_age_ms,
             exit_leases=leases,
             maker_replanner=committed_maker_replanner(
@@ -254,7 +249,7 @@ def account_workflows_cmd(args) -> int:
             interval = DEADLINE_TICK_NS / 1_000_000_000
             try:
                 while True:
-                    at = _m().now_utc()
+                    at = clock()
                     report = runner.poll(at)
                     key = digest([report[field] for field in ("status", "barriers", "buys", "deferred", "sources", "makers", "arbitrage")])
                     if key != previous:

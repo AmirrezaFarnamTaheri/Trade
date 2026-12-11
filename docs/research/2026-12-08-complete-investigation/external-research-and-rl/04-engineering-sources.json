@@ -1,0 +1,1351 @@
+{
+  "retrieved_date": "2026-12-08",
+  "scope": "G2 engineering",
+  "sources": [
+    {
+      "id": "ENG-001",
+      "title": "NautilusTrader Concepts",
+      "authors": [
+        "NautilusTrader maintainers"
+      ],
+      "publication_date": null,
+      "retrieved_date": "2026-12-08",
+      "url": "https://nautilustrader.io/docs/latest/concepts/",
+      "source_type": "official documentation",
+      "venue": "NautilusTrader documentation",
+      "web_ref": "turn695102236search0",
+      "read_depth": "official search-result extract only at baseline freeze",
+      "relevant_findings": "Comparator exposes value types, execution/accounting, data, replay and simulation concepts.",
+      "limitations": "No source, deployment or performance verification at baseline; rolling latest documentation.",
+      "relevance": "Architecture and exact financial contract benchmark",
+      "replication_status": "Not executed",
+      "conflicts": "Project-authored descriptions",
+      "license_status": "Not yet verified"
+    },
+    {
+      "id": "ENG-002",
+      "title": "FIX Latest as of EP284 — Order State Changes",
+      "authors": [
+        "FIX Trading Community"
+      ],
+      "publication_date": "2023-11",
+      "retrieved_date": "2026-12-08",
+      "url": "https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf",
+      "source_type": "official specification",
+      "venue": "FIX Trading Community",
+      "web_ref": "turn695102236search14",
+      "read_depth": "official PDF search-result extract only at baseline freeze",
+      "relevant_findings": "State matrix scenarios explicitly include fills while a cancel or replacement request is pending.",
+      "limitations": "Does not establish venue implementation or legal applicability; protocol adoption not implied.",
+      "relevance": "Lifecycle conformance scenarios",
+      "replication_status": "Not executed",
+      "conflicts": "Standards body",
+      "license_status": "Copyright FIX Protocol; implementation reuse terms not assessed"
+    },
+    {
+      "id": "ENG-003",
+      "title": "Apache Iceberg Reliability",
+      "authors": [
+        "Apache Iceberg contributors"
+      ],
+      "publication_date": null,
+      "retrieved_date": "2026-12-08",
+      "url": "https://iceberg.apache.org/docs/latest/reliability/",
+      "source_type": "official documentation",
+      "venue": "Apache Software Foundation",
+      "web_ref": "turn695102236search10",
+      "read_depth": "official documentation extract at baseline freeze",
+      "relevant_findings": "Snapshot file manifests and atomic metadata commits illustrate immutable table states and concurrency control.",
+      "limitations": "Not a benchmark; does not encode economic availability time or data rights.",
+      "relevance": "Data snapshots; avoid conflating reproducibility and absence of look-ahead",
+      "replication_status": "Not executed",
+      "conflicts": "Project-authored descriptions",
+      "license_status": "Not yet verified"
+    },
+    {
+      "id": "ENG-004",
+      "title": "OpenLineage Facets and Extensibility",
+      "authors": [
+        "OpenLineage contributors"
+      ],
+      "publication_date": null,
+      "retrieved_date": "2026-12-08",
+      "url": "https://openlineage.io/docs/spec/facets/",
+      "source_type": "official specification",
+      "venue": "OpenLineage documentation",
+      "web_ref": "turn695102236search11",
+      "read_depth": "official specification extract at baseline freeze",
+      "relevant_findings": "Run/job/input/output facets with versioned immutable schema URLs offer a portable provenance vocabulary.",
+      "limitations": "A lineage vocabulary does not prove captured facts truthful or all trials registered.",
+      "relevance": "Interoperable evidence and dataset manifests",
+      "replication_status": "Not executed",
+      "conflicts": "Project-authored specification",
+      "license_status": "Not yet verified"
+    },
+    {
+      "id": "ENG-010",
+      "title": "QuantConnect/Lean pinned repository metadata and selected documentation/source",
+      "authors": [
+        "QuantConnect and project contributors"
+      ],
+      "publication_date": "2026-12-08T14:07:36Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/QuantConnect/Lean/tree/b61f12d542f834a064eed2578321420be1ba5a13",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "QuantConnect/Lean",
+      "commit": "b61f12d542f834a064eed2578321420be1ba5a13",
+      "archived": false,
+      "last_default_commit": "2026-12-08T14:07:36Z",
+      "last_pushed": "2026-12-08T14:07:39Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "Pinned README first 180-220 lines retrieved; relevant sections read",
+        "selected_source": [
+          {
+            "path": "Common/Orders/Fills/ImmediateFillModel.cs",
+            "start_line": 1,
+            "end_line": 210
+          },
+          {
+            "path": "readme.md",
+            "start_line": 1,
+            "end_line": 180
+          },
+          {
+            "path": "Common/Orders/Fills/FillModel.cs",
+            "start_line": 250,
+            "end_line": 360
+          },
+          {
+            "path": "Tests/Common/Orders/Fills/ImmediateFillModelTests.cs",
+            "start_line": 1,
+            "end_line": 180
+          }
+        ],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-011",
+      "title": "nautechsystems/nautilus_trader pinned repository metadata and selected documentation/source",
+      "authors": [
+        "nautechsystems and project contributors"
+      ],
+      "publication_date": "2026-12-08T12:57:11Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/nautechsystems/nautilus_trader/tree/663695d39621a249858e2e05c64b1e2035d5b803",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "nautechsystems/nautilus_trader",
+      "commit": "663695d39621a249858e2e05c64b1e2035d5b803",
+      "archived": false,
+      "last_default_commit": "2026-12-08T12:57:11Z",
+      "last_pushed": "2026-12-08T13:29:03Z",
+      "license_status": "LGPL-3.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [
+          {
+            "path": "crates/model/src/types/money.rs",
+            "start_line": 1,
+            "end_line": 220
+          },
+          {
+            "path": "LICENSE",
+            "start_line": 1,
+            "end_line": 35
+          }
+        ],
+        "license_file": "Pinned license header and relevant terms read"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-012",
+      "title": "hummingbot/hummingbot pinned repository metadata and selected documentation/source",
+      "authors": [
+        "hummingbot and project contributors"
+      ],
+      "publication_date": "2026-11-18T13:29:45Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/hummingbot/hummingbot/tree/3351adad0a09f6a57a202219d3e52fe794672421",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "hummingbot/hummingbot",
+      "commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+      "archived": false,
+      "last_default_commit": "2026-11-18T13:29:45Z",
+      "last_pushed": "2026-12-07T13:19:16Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [
+          {
+            "path": "hummingbot/connector/client_order_tracker.py",
+            "start_line": 1,
+            "end_line": 260
+          },
+          {
+            "path": "hummingbot/core/data_type/in_flight_order.py",
+            "start_line": 1,
+            "end_line": 360
+          },
+          {
+            "path": "test/hummingbot/core/data_type/test_in_flight_order.py",
+            "start_line": 1,
+            "end_line": 220
+          },
+          {
+            "path": "hummingbot/core/data_type/in_flight_order.py",
+            "start_line": 380,
+            "end_line": 460
+          },
+          {
+            "path": "LICENSE",
+            "start_line": 1,
+            "end_line": 25
+          }
+        ],
+        "license_file": "Pinned license header and relevant terms read"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-013",
+      "title": "freqtrade/freqtrade pinned repository metadata and selected documentation/source",
+      "authors": [
+        "freqtrade and project contributors"
+      ],
+      "publication_date": "2026-12-08T12:05:28Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/freqtrade/freqtrade/tree/6aba2974846362a729021d053a48f0366fbfd50f",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "freqtrade/freqtrade",
+      "commit": "6aba2974846362a729021d053a48f0366fbfd50f",
+      "archived": false,
+      "last_default_commit": "2026-12-08T12:05:28Z",
+      "last_pushed": "2026-12-08T12:13:41Z",
+      "license_status": "GPL-3.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [
+          {
+            "path": "freqtrade/optimize/analysis/lookahead.py",
+            "start_line": 1,
+            "end_line": 280
+          },
+          {
+            "path": "LICENSE",
+            "start_line": 1,
+            "end_line": 35
+          }
+        ],
+        "license_file": "Pinned license header and relevant terms read"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-014",
+      "title": "microsoft/qlib pinned repository metadata and selected documentation/source",
+      "authors": [
+        "microsoft and project contributors"
+      ],
+      "publication_date": "2026-12-07T05:07:10Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/microsoft/qlib/tree/8a165037314818e6d6b93dc165841e5582063a74",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "microsoft/qlib",
+      "commit": "8a165037314818e6d6b93dc165841e5582063a74",
+      "archived": false,
+      "last_default_commit": "2026-12-07T05:07:10Z",
+      "last_pushed": "2026-12-07T05:08:49Z",
+      "license_status": "MIT (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [
+          {
+            "path": "qlib/workflow/recorder.py",
+            "start_line": 1,
+            "end_line": 180
+          }
+        ],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-015",
+      "title": "AI4Finance-Foundation/FinRL pinned repository metadata and selected documentation/source",
+      "authors": [
+        "AI4Finance-Foundation and project contributors"
+      ],
+      "publication_date": "2026-11-27T07:14:50Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/AI4Finance-Foundation/FinRL/tree/d08e638dc7cafd374a631d48573ad354b37687ad",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "AI4Finance-Foundation/FinRL",
+      "commit": "d08e638dc7cafd374a631d48573ad354b37687ad",
+      "archived": false,
+      "last_default_commit": "2026-11-27T07:14:50Z",
+      "last_pushed": "2026-12-08T00:33:51Z",
+      "license_status": "MIT (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-016",
+      "title": "quantopian/zipline pinned repository metadata and selected documentation/source",
+      "authors": [
+        "quantopian and project contributors"
+      ],
+      "publication_date": "2020-10-14T16:36:49Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/quantopian/zipline/tree/014f1fc339dc8b7671d29be2d85ce57d3daec343",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "quantopian/zipline",
+      "commit": "014f1fc339dc8b7671d29be2d85ce57d3daec343",
+      "archived": false,
+      "last_default_commit": "2020-10-14T16:36:49Z",
+      "last_pushed": "2024-02-13T08:02:51Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "Pinned README first 180-220 lines retrieved; relevant sections read",
+        "selected_source": [
+          {
+            "path": "README.rst",
+            "start_line": 1,
+            "end_line": 180
+          }
+        ],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-017",
+      "title": "stefan-jansen/zipline-reloaded pinned repository metadata and selected documentation/source",
+      "authors": [
+        "stefan-jansen and project contributors"
+      ],
+      "publication_date": "2026-12-01T14:01:48Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/stefan-jansen/zipline-reloaded/tree/bdf356fa8af4673a87fa9544d5e2040d826b78d8",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "stefan-jansen/zipline-reloaded",
+      "commit": "bdf356fa8af4673a87fa9544d5e2040d826b78d8",
+      "archived": false,
+      "last_default_commit": "2026-12-01T14:01:48Z",
+      "last_pushed": "2026-12-02T20:15:23Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [
+          {
+            "path": "src/zipline/finance/slippage.py",
+            "start_line": 1,
+            "end_line": 240
+          }
+        ],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-018",
+      "title": "mementum/backtrader pinned repository metadata and selected documentation/source",
+      "authors": [
+        "mementum and project contributors"
+      ],
+      "publication_date": "2023-04-19T14:13:08Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/mementum/backtrader/tree/b853d7c90b6721476eb5a5ea3135224e33db1f14",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "mementum/backtrader",
+      "commit": "b853d7c90b6721476eb5a5ea3135224e33db1f14",
+      "archived": false,
+      "last_default_commit": "2023-04-19T14:13:08Z",
+      "last_pushed": "2024-08-19T17:47:36Z",
+      "license_status": "GPL-3.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-019",
+      "title": "polakowo/vectorbt pinned repository metadata and selected documentation/source",
+      "authors": [
+        "polakowo and project contributors"
+      ],
+      "publication_date": "2026-11-28T12:55:13Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/polakowo/vectorbt/tree/16eae937db92ce990db544af5ac9434b1b1f4226",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "polakowo/vectorbt",
+      "commit": "16eae937db92ce990db544af5ac9434b1b1f4226",
+      "archived": false,
+      "last_default_commit": "2026-11-28T12:55:13Z",
+      "last_pushed": "2026-11-28T12:57:51Z",
+      "license_status": "Apache-2.0 plus Commons Clause 1.0; source-available restriction, not plain Apache-2.0",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "pinned full license retrieved and relevant terms read"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-020",
+      "title": "lballabio/QuantLib pinned repository metadata and selected documentation/source",
+      "authors": [
+        "lballabio and project contributors"
+      ],
+      "publication_date": "2026-12-03T15:51:08Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/lballabio/QuantLib/tree/156c70ecb0d4b86b9592a5083b48e488e3a56f91",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "lballabio/QuantLib",
+      "commit": "156c70ecb0d4b86b9592a5083b48e488e3a56f91",
+      "archived": false,
+      "last_default_commit": "2026-12-03T15:51:08Z",
+      "last_pushed": "2026-12-08T13:29:13Z",
+      "license_status": "BSD-style three-clause terms and included-component notices (LICENSE.TXT inspected)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "pinned full license retrieved and relevant terms read"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-021",
+      "title": "dcajasn/Riskfolio-Lib pinned repository metadata and selected documentation/source",
+      "authors": [
+        "dcajasn and project contributors"
+      ],
+      "publication_date": "2026-11-04T03:11:11Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/dcajasn/Riskfolio-Lib/tree/344b899eb72e5636330647f08e3c5d88a8f71a84",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "dcajasn/Riskfolio-Lib",
+      "commit": "344b899eb72e5636330647f08e3c5d88a8f71a84",
+      "archived": false,
+      "last_default_commit": "2026-11-04T03:11:11Z",
+      "last_pushed": "2026-11-04T03:11:18Z",
+      "license_status": "BSD-3-Clause (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-022",
+      "title": "skfolio/skfolio pinned repository metadata and selected documentation/source",
+      "authors": [
+        "skfolio and project contributors"
+      ],
+      "publication_date": "2026-12-02T18:31:11Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/skfolio/skfolio/tree/c2333a11dc5654476aeb43f79c9ceb3c5ea1a409",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "skfolio/skfolio",
+      "commit": "c2333a11dc5654476aeb43f79c9ceb3c5ea1a409",
+      "archived": false,
+      "last_default_commit": "2026-12-02T18:31:11Z",
+      "last_pushed": "2026-12-04T01:03:35Z",
+      "license_status": "BSD-3-Clause (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "Pinned README first 180-220 lines retrieved; relevant sections read",
+        "selected_source": [
+          {
+            "path": "README.rst",
+            "start_line": 1,
+            "end_line": 200
+          }
+        ],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-023",
+      "title": "cvxpy/cvxpy pinned repository metadata and selected documentation/source",
+      "authors": [
+        "cvxpy and project contributors"
+      ],
+      "publication_date": "2026-12-07T18:09:29Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/cvxpy/cvxpy/tree/4d653247b25a55b40da040f10e278c04fcc2f5cf",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "cvxpy/cvxpy",
+      "commit": "4d653247b25a55b40da040f10e278c04fcc2f5cf",
+      "archived": false,
+      "last_default_commit": "2026-12-07T18:09:29Z",
+      "last_pushed": "2026-12-07T18:09:29Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [
+          {
+            "path": "cvxpy/problems/problem.py",
+            "start_line": 1170,
+            "end_line": 1280
+          }
+        ],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-024",
+      "title": "pymc-devs/pymc pinned repository metadata and selected documentation/source",
+      "authors": [
+        "pymc-devs and project contributors"
+      ],
+      "publication_date": "2026-12-06T16:35:11Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/pymc-devs/pymc/tree/2175bce566b50d3a451e542505103f4e1fb97102",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "pymc-devs/pymc",
+      "commit": "2175bce566b50d3a451e542505103f4e1fb97102",
+      "archived": false,
+      "last_default_commit": "2026-12-06T16:35:11Z",
+      "last_pushed": "2026-12-06T16:35:12Z",
+      "license_status": "Apache-2.0 plus included AePPL MIT notices (LICENSE inspected)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "pinned full license retrieved and relevant terms read"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-025",
+      "title": "mlflow/mlflow pinned repository metadata and selected documentation/source",
+      "authors": [
+        "mlflow and project contributors"
+      ],
+      "publication_date": "2026-12-08T13:45:20Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/mlflow/mlflow/tree/2ff1cb4eb99a4cf5bd798f9109b4b1f6fd405384",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "mlflow/mlflow",
+      "commit": "2ff1cb4eb99a4cf5bd798f9109b4b1f6fd405384",
+      "archived": false,
+      "last_default_commit": "2026-12-08T13:45:20Z",
+      "last_pushed": "2026-12-08T13:57:13Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-026",
+      "title": "ray-project/ray pinned repository metadata and selected documentation/source",
+      "authors": [
+        "ray-project and project contributors"
+      ],
+      "publication_date": "2026-12-08T08:34:54Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/ray-project/ray/tree/a4843380ead07095e11cff09b51ef0835de49d6a",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "ray-project/ray",
+      "commit": "a4843380ead07095e11cff09b51ef0835de49d6a",
+      "archived": false,
+      "last_default_commit": "2026-12-08T08:34:54Z",
+      "last_pushed": "2026-12-08T08:34:54Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-027",
+      "title": "optuna/optuna pinned repository metadata and selected documentation/source",
+      "authors": [
+        "optuna and project contributors"
+      ],
+      "publication_date": "2026-11-29T23:59:48Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/optuna/optuna/tree/a2b99b2537717483c63a307b2fcebf921d6f4f91",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "optuna/optuna",
+      "commit": "a2b99b2537717483c63a307b2fcebf921d6f4f91",
+      "archived": false,
+      "last_default_commit": "2026-11-29T23:59:48Z",
+      "last_pushed": "2026-11-29T23:59:49Z",
+      "license_status": "MIT (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-028",
+      "title": "duckdb/duckdb pinned repository metadata and selected documentation/source",
+      "authors": [
+        "duckdb and project contributors"
+      ],
+      "publication_date": "2026-12-08T11:22:43Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/duckdb/duckdb/tree/011e458bfa753d23ce612f60958c5efd71213590",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "duckdb/duckdb",
+      "commit": "011e458bfa753d23ce612f60958c5efd71213590",
+      "archived": false,
+      "last_default_commit": "2026-12-08T11:22:43Z",
+      "last_pushed": "2026-12-08T14:05:40Z",
+      "license_status": "MIT (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-029",
+      "title": "treeverse/lakeFS pinned repository metadata and selected documentation/source",
+      "authors": [
+        "treeverse and project contributors"
+      ],
+      "publication_date": "2026-12-07T16:35:49Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/treeverse/lakeFS/tree/9ae6d089a08a369598b11b2e150a9569ae60337c",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "treeverse/lakeFS",
+      "commit": "9ae6d089a08a369598b11b2e150a9569ae60337c",
+      "archived": false,
+      "last_default_commit": "2026-12-07T16:35:49Z",
+      "last_pushed": "2026-12-07T16:35:50Z",
+      "license_status": "BUSL-1.1; lakeFS 1.87.0, unmodified/internal-use production grant and version-specific four-year change date",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "pinned full license retrieved and relevant terms read"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-030",
+      "title": "apache/iceberg pinned repository metadata and selected documentation/source",
+      "authors": [
+        "apache and project contributors"
+      ],
+      "publication_date": "2026-12-08T10:54:56Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/apache/iceberg/tree/5eae12a368508d31cb41d43c50ddbbf96abe8804",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "apache/iceberg",
+      "commit": "5eae12a368508d31cb41d43c50ddbbf96abe8804",
+      "archived": false,
+      "last_default_commit": "2026-12-08T10:54:56Z",
+      "last_pushed": "2026-12-08T13:32:37Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-031",
+      "title": "OpenLineage/OpenLineage pinned repository metadata and selected documentation/source",
+      "authors": [
+        "OpenLineage and project contributors"
+      ],
+      "publication_date": "2026-12-07T13:42:29Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/OpenLineage/OpenLineage/tree/c5c9b7bd3fe19a42ed99161f129c07cee17622a4",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "OpenLineage/OpenLineage",
+      "commit": "c5c9b7bd3fe19a42ed99161f129c07cee17622a4",
+      "archived": false,
+      "last_default_commit": "2026-12-07T13:42:29Z",
+      "last_pushed": "2026-12-08T10:07:46Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-032",
+      "title": "PyPortfolio/PyPortfolioOpt pinned repository metadata and selected documentation/source",
+      "authors": [
+        "PyPortfolio and project contributors"
+      ],
+      "publication_date": "2026-07-07T21:13:11Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/PyPortfolio/PyPortfolioOpt/tree/a6638d2e06dae6f444fd022cfd4b3c528902a85b",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "PyPortfolio/PyPortfolioOpt",
+      "commit": "a6638d2e06dae6f444fd022cfd4b3c528902a85b",
+      "archived": false,
+      "last_default_commit": "2026-07-07T21:13:11Z",
+      "last_pushed": "2026-07-07T21:18:14Z",
+      "license_status": "MIT (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [
+          {
+            "path": "pypfopt/efficient_frontier/efficient_frontier.py",
+            "start_line": 1,
+            "end_line": 220
+          },
+          {
+            "path": "tests/test_efficient_frontier.py",
+            "start_line": 1,
+            "end_line": 180
+          }
+        ],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-033",
+      "title": "treeverse/dvc pinned repository metadata and selected documentation/source",
+      "authors": [
+        "treeverse and project contributors"
+      ],
+      "publication_date": "2026-11-06T15:50:56Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/treeverse/dvc/tree/b59add99ee667f2b352cc1be337619f965fe3fea",
+      "source_type": "primary repository metadata/documentation/source",
+      "venue": "GitHub",
+      "repository": "treeverse/dvc",
+      "commit": "b59add99ee667f2b352cc1be337619f965fe3fea",
+      "archived": false,
+      "last_default_commit": "2026-11-06T15:50:56Z",
+      "last_pushed": "2026-12-01T02:02:48Z",
+      "license_status": "Apache-2.0 (GitHub detected; transitive/package-specific terms not fully audited)",
+      "read_depth": {
+        "metadata": "full GitHub repository JSON and first default-branch commit",
+        "readme": "pinned first 220 lines; selected relevant passages read",
+        "selected_source": [],
+        "license_file": "API detected only"
+      },
+      "relevant_findings": "Comparator evidence; detailed original assessment in engineering framework matrix.",
+      "limitations": "No install, strategy replication, integration run, latency/throughput benchmark or comprehensive security audit. Latest commit/activity is not a maintenance guarantee.",
+      "relevance": "Build/adopt/integrate comparison",
+      "replication_status": "Documentation/source inspected only; no external framework execution",
+      "conflicts": "Project-authored material may overstate capability or performance; all such claims treated as unverified."
+    },
+    {
+      "id": "ENG-090",
+      "title": "TradingGYM pinned local architecture/data/accounting implementation",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "publication_date": "2026-12-02T12:04:51Z",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/tree/3459570ee606ccaf9a794bd7588503891012242f",
+      "source_type": "primary repository source and documentation",
+      "venue": "GitHub/local pinned checkout",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "read_depth": "README, architecture/storage docs, ADR0002/0009, candle reader, kernel Python binding, selected accounting/candle/optimizer test sources and scoped caller searches; CI workflow, dependency groups, optional kernel fallback, forward/trading candle callsites, architecture ownership tests, prior audit reconciliation",
+      "relevant_findings": "Existing exact arithmetic, immutable vintages, publication watermark, source-rights-unknown labeling and independent oracle test sources should be preserved; some architecture ownership paths are stale. Main CI explicitly installs verification dependencies; Rust-kernel CI builds extension and runs suite. Latest-versus-as-known caller choice is implicit in some read paths, but no actual leakage is established.",
+      "limitations": "Read-only source review; these project tests not executed by G2. Documentation is not operational proof.",
+      "relevance": "Reconciliation against frozen independent baseline",
+      "replication_status": "Pinned HEAD and current remote default SHA independently verified matching; runtime not qualified",
+      "conflicts": "Project-authored evidence"
+    },
+    {
+      "id": "ENG-100",
+      "title": "H-ENG-1 synthetic temporal and replay contract experiment",
+      "authors": [
+        "Independent G2 review"
+      ],
+      "publication_date": "2026-12-08",
+      "retrieved_date": "2026-12-08",
+      "url": null,
+      "source_type": "independently executed isolated proof of concept",
+      "venue": "Local Python 3.12.16 standard library",
+      "artifact": "04-engineering-experiment-results.json",
+      "code": "04-engineering-experiment.py",
+      "relevant_findings": "Three of five naive knowledge cutoffs consumed unavailable observations; aware selector none. Thirty bounded delivery permutations and 240 restart/re-delivery cases had one exact contract state; ID-only dedup missed conflicting payload.",
+      "limitations": "Synthetic bounded model; no repository implementation, venue, database crash, concurrency, profitability or performance validation.",
+      "relevance": "Acceptance-fixture design for temporal snapshots and lifecycle replay",
+      "replication_status": "Executed successfully; hashes embedded in results",
+      "conflicts": "Authors designed fixture and expected contract; comparator intentionally naive."
+    },
+    {
+      "id": "ENG-040",
+      "title": "QuantConnect fill models — key concepts",
+      "authors": [
+        "QuantConnect"
+      ],
+      "url": "https://www.quantconnect.com/docs/v2/writing-algorithms/reality-modeling/trade-fills/key-concepts",
+      "web_ref": "turn880922133search1",
+      "relevant_findings": "Prebuilt backtest fill models assume complete fills; partial fills require a custom model. This limits automatic engine-realism claims.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "QuantConnect",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-041",
+      "title": "Freqtrade lookahead analysis",
+      "authors": [
+        "Freqtrade contributors"
+      ],
+      "url": "https://www.freqtrade.io/en/stable/lookahead-analysis/",
+      "web_ref": "turn880922133search4",
+      "relevant_findings": "Sliced-run bias diagnostics cover triggered signals; docs discuss false negatives and pairlist/limit-order false positives.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "Freqtrade contributors",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-042",
+      "title": "NautilusTrader trade-based execution",
+      "authors": [
+        "NautilusTrader contributors"
+      ],
+      "url": "https://nautilustrader.io/docs/latest/concepts/backtesting/trade-execution/",
+      "web_ref": "turn880922133search5",
+      "relevant_findings": "Trade-size consumption and queue modeling are explicit configurations; hidden orders and unknown aggressors limit realism.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "NautilusTrader contributors",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-043",
+      "title": "Hummingbot Strategies V1",
+      "authors": [
+        "Hummingbot Foundation"
+      ],
+      "url": "https://hummingbot.org/strategies/v1-strategies/",
+      "web_ref": "turn880922133search8",
+      "relevant_findings": "Foundation explicitly no longer actively maintains V1 templates while focusing on V2; community maintenance may still exist.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "Hummingbot Foundation",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-044",
+      "title": "OpenLineage Data Quality Metrics Dataset Facet",
+      "authors": [
+        "OpenLineage contributors"
+      ],
+      "url": "https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_metrics/",
+      "web_ref": "turn998836072search6",
+      "relevant_findings": "Standard vocabulary for dataset health metrics can complement custom temporal/rights facets.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "OpenLineage contributors",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-045",
+      "title": "DuckDB concurrency",
+      "authors": [
+        "DuckDB contributors"
+      ],
+      "url": "https://www.duckdb.org/docs/current/connect/concurrency",
+      "web_ref": "turn998836072search0",
+      "relevant_findings": "In-process read/write uses one writer process; current docs also describe Quack client/server multi-process mode. Do not equate embedded analytics with replacing transactional collectors.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "DuckDB contributors",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-046",
+      "title": "DVC user guide",
+      "authors": [
+        "DVC contributors"
+      ],
+      "url": "https://doc.dvc.org/user-guide",
+      "web_ref": "turn998836072search7",
+      "relevant_findings": "File metadata in Git can identify cached/remote data and pipeline stages without a mandatory tracking server.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "DVC contributors",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-047",
+      "title": "NIST SP 800-218 SSDF Version 1.1",
+      "authors": [
+        "Murugiah Souppaya",
+        "Karen Scarfone",
+        "Donna Dodson"
+      ],
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "web_ref": "turn729257131search0",
+      "relevant_findings": "High-level secure development practices designed to integrate into lifecycle and resource constraints.",
+      "publication_date": "2022-02",
+      "doi": "10.6028/NIST.SP.800-218",
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary standard/guidance",
+      "venue": "Murugiah Souppaya; Karen Scarfone; Donna Dodson",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-048",
+      "title": "NIST SSDF publication status",
+      "authors": [
+        "NIST"
+      ],
+      "url": "https://csrc.nist.gov/Projects/ssdf/publications",
+      "web_ref": "turn729257131search2",
+      "relevant_findings": "Official status page lists 1.1 final and 1.2/800-218 Rev.1 draft dated 2025-12-17; draft is not represented as a final standard.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary standard/guidance",
+      "venue": "NIST",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-049",
+      "title": "OWASP ASVS 5.0.0 overview",
+      "authors": [
+        "OWASP Foundation"
+      ],
+      "url": "https://asvs.owasp.org/",
+      "web_ref": "turn729257131search4",
+      "relevant_findings": "Verification requirements help select relevant application security controls; not a certification of this app.",
+      "publication_date": "2025-05-30",
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary standard/guidance",
+      "venue": "OWASP Foundation",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-050",
+      "title": "WCAG 2.2 Understanding SC 4.1.3 Status Messages",
+      "authors": [
+        "W3C WAI"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "web_ref": "turn729257131search5",
+      "relevant_findings": "Status changes should be available to assistive technology without unnecessary focus interruption.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary standard/guidance",
+      "venue": "W3C WAI",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-051",
+      "title": "WCAG 2.2 Understanding SC 2.4.11 Focus Not Obscured",
+      "authors": [
+        "W3C WAI"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum",
+      "web_ref": "turn729257131search6",
+      "relevant_findings": "Keyboard-focused controls must remain visible under author-created overlays.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary standard/guidance",
+      "venue": "W3C WAI",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-052",
+      "title": "The Update Framework specification",
+      "authors": [
+        "TUF contributors"
+      ],
+      "url": "https://theupdateframework.github.io/specification/latest/",
+      "web_ref": "turn729257131search8",
+      "relevant_findings": "Signed role metadata, expiry and monotone version checks address rollback/freeze risks beyond a bare file signature.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary standard/guidance",
+      "venue": "TUF contributors",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-053",
+      "title": "TLA+ Video Course",
+      "authors": [
+        "Leslie Lamport"
+      ],
+      "url": "https://lamport.azurewebsites.net/video/videos.html",
+      "web_ref": "turn188230793search0",
+      "relevant_findings": "State machines, safety/liveness and refinement offer a bounded lifecycle-specification learning path.",
+      "publication_date": "2021-10-23",
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "Leslie Lamport",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-054",
+      "title": "Convex Optimization book and course resources",
+      "authors": [
+        "Stephen Boyd",
+        "Lieven Vandenberghe"
+      ],
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "web_ref": "turn188230793search5",
+      "relevant_findings": "Convexity, duality and optimality provide foundations for solver acceptance/residual diagnostics.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "Stephen Boyd; Lieven Vandenberghe",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-055",
+      "title": "Hypothesis stateful testing",
+      "authors": [
+        "Hypothesis contributors"
+      ],
+      "url": "https://hypothesis.readthedocs.io/en/latest/stateful.html",
+      "web_ref": "turn188230793search6",
+      "relevant_findings": "Generated action sequences and invariant checks support comparison against a simpler reference model.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "Hypothesis contributors",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-056",
+      "title": "Inline markup and bidirectional text in HTML",
+      "authors": [
+        "W3C Internationalization"
+      ],
+      "url": "https://www.w3.org/International/articles/inline-bidi-markup/index.en",
+      "web_ref": "turn188230793search7",
+      "relevant_findings": "Opposite-direction inline content including numbers needs isolated direction-aware rendering.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "W3C Internationalization",
+      "read_depth": "Official search-result documentation excerpts and relevant sections; not full specification/book",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-057",
+      "title": "MLflow dataset tracking documentation via Context7",
+      "authors": [
+        "MLflow contributors"
+      ],
+      "url": "https://github.com/mlflow/mlflow/blob/master/docs/docs/classic-ml/dataset/index.mdx",
+      "web_ref": null,
+      "relevant_findings": "Dataset metadata includes name/digest/schema/source; capture underlying immutable bytes and transform identity separately.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "MLflow contributors",
+      "read_depth": "Context7-selected official documentation/source excerpts; no independent execution",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment. Context7 served rolling-branch excerpts; exact documentation commit was not established by that tool.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-058",
+      "title": "Apache Iceberg snapshot retention specification via Context7",
+      "authors": [
+        "Apache Iceberg contributors"
+      ],
+      "url": "https://github.com/apache/iceberg/blob/main/format/spec.md",
+      "web_ref": null,
+      "relevant_findings": "Snapshot expiry can remove history/data files; reproducibility requires an explicit retained reference and retention policy.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "Apache Iceberg contributors",
+      "read_depth": "Context7-selected official documentation/source excerpts; no independent execution",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment. Context7 served rolling-branch excerpts; exact documentation commit was not established by that tool.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-059",
+      "title": "NautilusTrader kernel/value-type documentation via Context7",
+      "authors": [
+        "NautilusTrader contributors"
+      ],
+      "url": "https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/concepts/overview.md",
+      "web_ref": null,
+      "relevant_findings": "Backtest/live share a kernel and fixed-point types; build precision and boundary semantics still need conformance checks.",
+      "publication_date": null,
+      "doi": null,
+      "retrieved_date": "2026-12-08",
+      "source_type": "primary documentation/educational resource",
+      "venue": "NautilusTrader contributors",
+      "read_depth": "Context7-selected official documentation/source excerpts; no independent execution",
+      "limitations": "Transferability is an engineering inference; no external framework replication or whole-standard compliance assessment. Context7 served rolling-branch excerpts; exact documentation commit was not established by that tool.",
+      "relevance": "Architecture/data/reliability/educational comparison",
+      "replication_status": "Not executed; only H-ENG-1 is independently executed",
+      "conflicts": "Project or standard author material; not independent comparative measurement."
+    },
+    {
+      "id": "ENG-091",
+      "title": "TradingGYM historical replay financial audit and due-diligence bundle index",
+      "authors": [
+        "Prior TradingGYM reviewers"
+      ],
+      "publication_date": "2026-11-22/2026-11-26",
+      "retrieved_date": "2026-12-08",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/evidence/archive/audits/2026-11-22-historical-replay-financial-audit.md",
+      "source_type": "prior internal audit artifact",
+      "venue": "TradingGYM evidence archive",
+      "read_depth": "Historical financial audit first 130 lines and due-diligence README index; not full later audit bundle",
+      "relevant_findings": "Prior audit distinguishes shared versus independent capital, overlapping windows, displayed-capacity assumptions and marked versus settled value.",
+      "limitations": "Underlying historical datasets/receipts were not replayed by G2; dated findings cannot be assumed current defects or independent confirmation.",
+      "relevance": "Challenge-and-reconcile evidence; motivates explicit simulator contracts",
+      "replication_status": "Not replicated",
+      "conflicts": "Internal historical assessment, some reported repairs."
+    }
+  ]
+}

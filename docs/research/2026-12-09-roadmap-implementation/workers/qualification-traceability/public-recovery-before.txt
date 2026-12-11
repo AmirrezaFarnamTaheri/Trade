@@ -1,0 +1,15 @@
+fatal: ambiguous argument 'f6f20afa3cbb1569f7f7364a8b637f45ad82b00f^{tree}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+Traceback (most recent call last):
+  File "/workspace/scratch/a3b28978b659/traceability-clean-public-objects/docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/build_traceability.py", line 208, in <module>
+    main()
+  File "/workspace/scratch/a3b28978b659/traceability-clean-public-objects/docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/build_traceability.py", line 138, in main
+    tree = subprocess.check_output(["git", "rev-parse", f"{ref}^{{tree}}"], cwd=REPO).decode().strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'rev-parse', 'f6f20afa3cbb1569f7f7364a8b637f45ad82b00f^{tree}']' returned non-zero exit status 128.

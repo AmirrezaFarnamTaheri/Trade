@@ -1,0 +1,44 @@
+{
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "tracked_files": 1651,
+  "tracked_bytes": 53806672,
+  "python_modules": 374,
+  "python_edges": 1640,
+  "scc": [
+    [
+      "gym.domain.accounting.capital",
+      "gym.domain.accounting.double_entry_ledger",
+      "gym.domain.accounting.order_attempt",
+      "gym.domain.forecasts.proposals"
+    ],
+    [
+      "gym.domain.blend_strategies",
+      "gym.domain.registry"
+    ],
+    [
+      "gym.domain.performance",
+      "gym.domain.portfolio_diagnostics"
+    ],
+    [
+      "gym.services.actions.execution_handlers",
+      "gym.services.actions.workflow_handlers",
+      "gym.services.research_actions"
+    ],
+    [
+      "gym.services.arm_preflight",
+      "gym.services.doctor",
+      "gym.services.trading.shadow_portfolio_journal"
+    ],
+    [
+      "gym.services.evidence",
+      "gym.services.trial_governance"
+    ]
+  ],
+  "domain_upward_edges": [],
+  "exact_body_duplicate_groups": [],
+  "definitions": {
+    "lines": "UTF-8 physical splitlines; binary files excluded from line counts",
+    "imports": "AST walk includes local and conditional imports; exact local module candidates; no sys.modules/dynamic dispatch resolution",
+    "duplicates": "Identical AST function bodies after docstring removal, physical function span >=9; runtime, scripts and astra-review Python only; parameter names/literal values retained"
+  }
+}

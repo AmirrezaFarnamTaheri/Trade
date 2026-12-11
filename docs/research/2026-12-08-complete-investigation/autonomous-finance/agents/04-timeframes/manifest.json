@@ -1,0 +1,172 @@
+{
+  "schema": "specialist-research-manifest/1",
+  "specialist": "04-timeframes",
+  "updated_utc": "2026-12-08T17:31:50.483595+00:00",
+  "status": "COMPLETE_PENDING_INDEPENDENT_AGENT_REVIEW",
+  "baseline_sha256": "f9e2b052e112276197ddb583f2213d9a742b4be33b1af4e74294aa69c917c842",
+  "original_main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "separate_unmerged_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "external_primary_source_count": 23,
+  "project_evidence_count": 16,
+  "recommendation_count": 10,
+  "matrix_rows": 25,
+  "experiment_count": 1,
+  "experiment_trial_count": 5040,
+  "experiment_path_count": 120,
+  "experiment_trade_rows": 118438,
+  "negative_finding_count": 10,
+  "open_question_count": 10,
+  "project_modifications": false,
+  "financial_actions": false,
+  "financial_authority": "NONE",
+  "files": {
+    "baseline-freeze.json": {
+      "sha256": "8d462a934b1506ad3f330152abe78210ffb296ad1095ddaccecf620eda6005c6",
+      "bytes": 719
+    },
+    "experiment/aggregates.csv": {
+      "sha256": "de6936451f4d3314057abfd0230f42fb01957503f5931f98217cf04f187daab5",
+      "bytes": 169947
+    },
+    "experiment/aggregates.json": {
+      "sha256": "e3105479fd4694acfdc74b655df148751192e168ae3cf4201937a158659125e3",
+      "bytes": 629015
+    },
+    "experiment/config.json": {
+      "sha256": "c08b972b62be7f197449bc1191cd6ed1c77bd1b0537c2897d9f795a262543013",
+      "bytes": 1730
+    },
+    "experiment/cost_cadence_synthetic.png": {
+      "sha256": "f476308e0d56927ef09f08d4751fe11f35f0b85633a3316359cd560c9b6a230c",
+      "bytes": 164956
+    },
+    "experiment/execution-code-freeze.json": {
+      "sha256": "71f8ea4d3b0d2afe2a82bae5df03f66c8f078feb91f3fbc1dc7b26e3b6567794",
+      "bytes": 279
+    },
+    "experiment/execution-log.json": {
+      "sha256": "bd87aac651d274fa4e0bf1ff1f3b505814f669b5f659981adf7a669b67718885",
+      "bytes": 591
+    },
+    "experiment/paired_comparisons.csv": {
+      "sha256": "24117fc73cecfaf619180f26bb010662e9371bac8c29bb9421f0e71f89c32229",
+      "bytes": 26472
+    },
+    "experiment/paths.csv": {
+      "sha256": "078511d7ae08e5902a90b4813c08d42b238305b88fe2893043c82f1d44e73269",
+      "bytes": 4924723
+    },
+    "experiment/plot_results.py": {
+      "sha256": "822a7762b2167ec37a436be003f4b25dee1f962a00abc58a414237a2d746eb54",
+      "bytes": 1995
+    },
+    "experiment/protocol-freeze.json": {
+      "sha256": "6a7b6c12b86407486bec1418c5af835c70029aa86502ec83cbd41031f2353cbc",
+      "bytes": 426
+    },
+    "experiment/protocol.md": {
+      "sha256": "027143a1b7a9535ed9b0f7275ecb5298c17c55dec9cbad669e8a5c518bdfd312",
+      "bytes": 9785
+    },
+    "experiment/results.md": {
+      "sha256": "7cb205f91cd4870c1ae6aa47b274a73a35a253bcd751dfb39e466f26015fabbe",
+      "bytes": 7716
+    },
+    "experiment/run_experiment.py": {
+      "sha256": "79301fb00b8a4167bc17ac89161c973f248d8a6fdb053f215d7310995f6fe720",
+      "bytes": 11669
+    },
+    "experiment/trades.csv.gz": {
+      "sha256": "ea730a9cc37a25eff020a3f2b7ccf66d0353ec00adb7f8c8c966af5d496e0cf3",
+      "bytes": 2596484
+    },
+    "experiment/trial_results.csv": {
+      "sha256": "ac0472d98c0e3dbdd9c16e8db2d80ddd2fc2d496c7b1a4d6c67be5ab816e1a1c",
+      "bytes": 1391307
+    },
+    "experiment/verification.json": {
+      "sha256": "b8cf8480ed19a1b362a194f6aa27eb436242b0b0e69846ff21c6fca8b47124e5",
+      "bytes": 1749
+    },
+    "experiment/verify_oracle.py": {
+      "sha256": "9207366c071534f448b8482e267687eaae17ace6c312149b30fcde2025fdf8d9",
+      "bytes": 6439
+    },
+    "independent-baseline.md": {
+      "sha256": "f9e2b052e112276197ddb583f2213d9a742b4be33b1af4e74294aa69c917c842",
+      "bytes": 14078
+    },
+    "mandate.md": {
+      "sha256": "1a6cdd1780ee6b7f8107632d716209e6021d2b491c2563fb5c2663a225ff457d",
+      "bytes": 1687
+    },
+    "market-instrument-horizon-strategy-matrix.csv": {
+      "sha256": "eed14984c05ad960b3b1ff3da2ce39acfa2ae0feafeae0cad544083a82998f63",
+      "bytes": 25796
+    },
+    "market-instrument-horizon-strategy-matrix.json": {
+      "sha256": "f2458e7f963ea15d94e445cd320c9c0c86bc842e6b1ba40636128983ef9a180b",
+      "bytes": 39181
+    },
+    "market-instrument-horizon-strategy-matrix.md": {
+      "sha256": "abbca75b4ddc8a90258ad484867ee6933326d05501bb73cc1d2c9f0b38df40af",
+      "bytes": 21735
+    },
+    "negative-findings-open-questions.md": {
+      "sha256": "2828cf305153d7ccea1a836424ef0949905f753b2da2ca491c4ae748c717378d",
+      "bytes": 1130
+    },
+    "negative-findings.json": {
+      "sha256": "7fa60b58d3cab4373d7473870ce861df3fcc68de5d0874506cc54b12686daaaf",
+      "bytes": 4186
+    },
+    "notes.md": {
+      "sha256": "a09082cd42295d61c3918cabc4219bd274d9a9be6b12b384ec5bee481a5912ee",
+      "bytes": 1814
+    },
+    "open-questions.json": {
+      "sha256": "256ccea3faf341cf46d11852f22efca0e9da84143a9d3ad9c48d7dece716f8e2",
+      "bytes": 3390
+    },
+    "package-validation.json": {
+      "sha256": "82b8d45f3cb05213528c66e4bfb0b25d168973376f44a1cf15c5b670c4d3c287",
+      "bytes": 710
+    },
+    "progress.md": {
+      "sha256": "e29e5d1fa9dd3e336cfa5c90a89f489f265894fc54334ce4bc1a62d6147432b5",
+      "bytes": 3084
+    },
+    "project-evidence.json": {
+      "sha256": "3d4c1f2dae6f20343c0bed4aab59d84bdf309c2388d174702018c07dcb745b9d",
+      "bytes": 19855
+    },
+    "project-reconciliation.md": {
+      "sha256": "9f956dafba03dd8b8a5cb8ed3d5efd315373919b7c2721ff50b7613f87f5338d",
+      "bytes": 10458
+    },
+    "recommendations.json": {
+      "sha256": "66fe793463296f4a1bf65e3bdd94488ccc35c2dafc0ef0b1c9d04eb92fc838c9",
+      "bytes": 40189
+    },
+    "recommendations.md": {
+      "sha256": "ba47487fca4ec929c3c2f60a65a638127b0e99164c61725eb968e67a96e4e7aa",
+      "bytes": 41803
+    },
+    "report.md": {
+      "sha256": "cca30c8d192da526db5b021119e959c9a5deb7a539e6458ee35d2693fb0d291a",
+      "bytes": 45840
+    },
+    "sources.json": {
+      "sha256": "c9e0d613fd04b3d07aca605c37645a523c25ff9f26dba4a1a07e852e10269f18",
+      "bytes": 18174
+    },
+    "write_recommendations.py": {
+      "sha256": "85e85947614f20899828964403d16ab264e754f7e0d41e3ca33646dae4941ff8",
+      "bytes": 32638
+    },
+    "experiment/manifest.json": {
+      "sha256": "e8c03da857eb0f597a61c42ada8b55990f3809154675eb5130580900d7180569",
+      "bytes": 2689
+    }
+  }
+}

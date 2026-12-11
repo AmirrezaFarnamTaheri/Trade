@@ -1,0 +1,94 @@
+{
+  "initiative_ids": [
+    "W08",
+    "W09"
+  ],
+  "actor": "finish_rl_review/independent_review",
+  "baseline_sha": "0bae8915",
+  "registered_evidence_source_commit": "1217b03a",
+  "review_worktree_head": "36b6940d",
+  "sequence": 4,
+  "recorded_at_utc": "2026-12-08T23:20:47.081539+00:00",
+  "status": "ACCEPTED_SCOPED",
+  "scope": [
+    "domain/rl_inventory.py",
+    "services/rl_challenger.py",
+    "services/investigation_checkpoint.py",
+    "registered RL and recovery evidence"
+  ],
+  "independence": "Reviewer did not author either reviewed implementation or original tests. No registered model is retrained.",
+  "last_completed": "Independent retained-evidence replay reproduced3840training transitions,9fits,640unique paths,8960policy outcomes,5exactDPvalues,20comparisons,70summaries and recovery3records/1snapshot. All89combined tests pass. Strengthened valid-prefix rollback control and fourchecker controls/lint/diffpass. Debt-basis clarification reviewed; original registered bytes unchanged.",
+  "next_action": "Coordinator cherry-picks this review evidence, verifies exact publication/readback and final-head CI. Do not retrain or advance RL2/RL3 without a new permitted protocol and external prerequisites.",
+  "acceptance": [
+    "Exact source/artifact identities verified",
+    "Independent learner information and evaluation counts audit",
+    "No result promotion beyond observed support",
+    "Interrupted recovery and external anchor guarantees assessed",
+    "Any findings preserved and coordinated before source edits"
+  ],
+  "limits": [
+    "Review cannot establish real data support, provider rights, prospective value, operational host or financial authority"
+  ],
+  "replay_result_sha256": "a4586933a486bffc7a028519ee7d9c9688b2a9718694d984af9c80f35341a03d",
+  "original_frozen_source_hashes_verified": {
+    "gym-core/src/gym/domain/rl_inventory.py": true,
+    "gym-core/src/gym/services/rl_challenger.py": true,
+    "gym-core/tests/test_rl_inventory.py": true,
+    "gym-core/tests/test_rl_challenger.py": true,
+    "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/protocol.json": true
+  },
+  "interruption_recovery": {
+    "prior_sequence": 2,
+    "prior_actor": "windows_ownership/independent_review",
+    "unfinished_results_not_assumed_passed": true,
+    "registered_experiment_rerun": false
+  },
+  "resumed_command_observations": [
+    {
+      "command": "Update checkpoint metadata using relative docs path from gym-core",
+      "outcome": "FAILED",
+      "exit_code": 1,
+      "result": "FileNotFoundError; wrong working-directory-relative path. No source/artifact modified. Corrected path in separate command."
+    },
+    {
+      "command": "Combined RL/checkpoint/checker pytest run",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "89 passed in0.95s; preserved validation-tests.txt"
+    },
+    {
+      "command": "Isolated standard-library evidence replay",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "Fresh result byte-identical to retained replay-result.json; no new registered training"
+    },
+    {
+      "command": "Initial checker-test lint",
+      "outcome": "FAILED",
+      "exit_code": 1,
+      "result": "PLW1510 missing explicit check=False; fixed in independent test only"
+    },
+    {
+      "command": "Strengthened valid-prefix checker tests plus lint and diff check",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "4passed; lint/diffclean"
+    }
+  ],
+  "dimensions": {
+    "implementation": "PASSED",
+    "tests": "PASSED",
+    "independent_agent_review": "PASSED",
+    "ci": "UNKNOWN",
+    "host": "UNOBSERVED",
+    "financial_authority": "NOT_GRANTED"
+  },
+  "remaining_gates": [
+    "Integrated final-head CI and remote evidence readback",
+    "Actual authorized reviewer identity/custody",
+    "Real action support and market calibration",
+    "Protected prospective evidence",
+    "Owner/rights/host/operator facts and financial approval"
+  ],
+  "verification_manifest_sha256": "796b08d5ba6c73c43d6156edb21a6a58e7f066a86ab52fc14fb247f23cad0655"
+}

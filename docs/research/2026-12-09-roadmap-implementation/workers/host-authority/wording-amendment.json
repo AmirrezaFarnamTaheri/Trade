@@ -1,0 +1,19 @@
+{
+  "schema": "host-authority-wording-amendment/1",
+  "original_review_commit": "9b7eea4e441a506a17bad0988734003812cc792b",
+  "purpose": "Correct stale wording claiming native approval is absent; distinguish local diagnostics from existing privileged approval.",
+  "changed_file": {
+    "path": "gym-core/src/gym/services/arm_preflight.py",
+    "sha256": "1c58ee88e9c53b185c5d313a67e44119dabde49e50d7caa62f283a0f9c5f613b"
+  },
+  "runtime_conditions_changed": false,
+  "owner_or_host_gate_relaxed": false,
+  "validation": {
+    "command": "PYTHONPATH=$PWD/src python -m pytest -q tests/test_arm_preflight.py tests/test_arm_policy_action.py --basetemp=<workspace>/pytest-qualification-wording",
+    "exit_code": 0,
+    "passed": 7,
+    "failed": 0
+  },
+  "host_evidence": "UNOBSERVED",
+  "funded_authority": false
+}

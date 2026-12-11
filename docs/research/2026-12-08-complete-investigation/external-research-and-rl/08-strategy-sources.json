@@ -1,0 +1,445 @@
+{
+  "reviewer": "G6",
+  "status": "complete",
+  "created_utc": "2026-12-08T14:41:18.980474+00:00",
+  "sources": [
+    {
+      "id": "STR01",
+      "title": "A scientific approach to entrepreneurial decision-making: Large-scale replication and extension",
+      "authors": [
+        "Arnaldo Camuffo",
+        "Alfonso Gambardella",
+        "Danilo Messinese",
+        "Elena Novelli",
+        "Emilio Paolucci",
+        "Chiara Spina"
+      ],
+      "date": "2024",
+      "version": "DOI 10.1002/smj.3580",
+      "url": "https://iris.unibocconi.it/retrieve/a0e6e21c-f804-4dfe-8b56-4e39f7d7e25a/SMJ-CamuffoGambardella-2024.pdf",
+      "venue": "Strategic Management Journal",
+      "source_type": "Peer-reviewed primary field experiments",
+      "read_depth": "Selected primary PDF pages 14,15,17,18,19,25; institutional abstract and publisher design excerpt. Not entire paper/appendix.",
+      "claim": "Four RCTs, 759 firms. Termination and focused pivots improved; original linear more-pivots result did not replicate.",
+      "limitations": "Italian/UK settings; original trial included in total; revenues are not profit; cannot infer TradingGYM demand or ROI.",
+      "transfer": "Explicit business hypotheses with termination as legitimate result.",
+      "novelty_status": "Established method; adaptation.",
+      "replication_status": "Three added RCTs plus original; not reproduced here.",
+      "conflicts": "Authors evaluate intervention they developed."
+    },
+    {
+      "id": "STR02",
+      "title": "To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making",
+      "authors": [
+        "Zana Buçinca",
+        "Maja Barbara Malaya",
+        "Krzysztof Z. Gajos"
+      ],
+      "date": "2021-04",
+      "version": "arXiv 2102.09692v1; DOI 10.1145/3449287",
+      "url": "https://arxiv.org/abs/2102.09692",
+      "venue": "PACM HCI 5 CSCW1, Article 188",
+      "source_type": "Peer-reviewed primary user experiment",
+      "read_depth": "Primary PDF pages 1,2,5,9,10,11,15,16,17.",
+      "claim": "199 retained participants in non-critical food task. Cognitive forcing helped on incorrect-AI cases, without overall performance advantage versus simple explanations. Overall overreliance contrast nonsignificant; carb-source contrast significant.",
+      "limitations": "Single nonfinancial task; exclusions/composition and usability burden limit transfer; no local effect size inferred.",
+      "transfer": "Measure decision accuracy, confidence, burden and preference separately.",
+      "novelty_status": "Established HCI prior art.",
+      "replication_status": "Not independently replicated.",
+      "conflicts": "Authors designed and evaluated interfaces."
+    },
+    {
+      "id": "STR03",
+      "title": "How the discovery phase works",
+      "authors": [
+        "UK Government Digital Service"
+      ],
+      "date": "Official page retrieved 2026-12-08",
+      "version": "Publication/update not independently pinned",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+      "venue": "GOV.UK Service Manual",
+      "source_type": "Official practice guidance",
+      "read_depth": "Relevant users, constraints, discovery and stop sections.",
+      "claim": "Establish user problem/constraints before service commitment; stopping can be appropriate.",
+      "limitations": "Public-service practice, not startup ROI evidence or binding project rule.",
+      "transfer": "Workflow discovery and no-build comparator.",
+      "novelty_status": "Established practice.",
+      "replication_status": "Not empirical treatment evidence.",
+      "conflicts": "Institution describes own practice."
+    },
+    {
+      "id": "STR04",
+      "title": "Orchestra",
+      "authors": [
+        "FIX Trading Community"
+      ],
+      "date": "Retrieved 2026-12-08",
+      "version": "Official page; Apache 2.0 stated; release unpinned",
+      "url": "https://fixtrading.org/standards/orchestra/",
+      "venue": "FIX standards",
+      "source_type": "Primary specification overview",
+      "read_depth": "Protocols, workflows, normalization and self-validation sections.",
+      "claim": "Machine-readable messaging/workflow rules support conformance testing.",
+      "limitations": "No local adapter tested; conformance does not establish economics or operational qualification.",
+      "transfer": "Prior art for venue behavior contracts; borrow limited schema/workflow concepts.",
+      "novelty_status": "Direct prior art.",
+      "replication_status": "No tool installed.",
+      "conflicts": "Standards body promotes adoption."
+    },
+    {
+      "id": "STR05",
+      "title": "Overview of the FINOS Common Domain Model",
+      "authors": [
+        "FINOS CDM community"
+      ],
+      "date": "Retrieved 2026-12-08",
+      "version": "next documentation; Community Specification License 1.0; Rune DSL Apache 2.0",
+      "url": "https://cdm.finos.org/docs/next/cdm-overview/",
+      "venue": "FINOS official documentation",
+      "source_type": "Primary standard/model documentation",
+      "read_depth": "Overview, design principles, scope, distributions and DSL.",
+      "claim": "Existing machine-readable financial products/lifecycle models; distribution capabilities differ.",
+      "limitations": "Institutional breadth may be disproportionate; next docs not pinned; local TMN coverage unverified.",
+      "transfer": "Map minimum financial meanings before inventing interchange vocabulary.",
+      "novelty_status": "Direct prior art.",
+      "replication_status": "No implementation executed.",
+      "conflicts": "Project developers promote model."
+    },
+    {
+      "id": "STR06",
+      "title": "Robust Decision Making (RDM)",
+      "authors": [
+        "Robert J. Lempert"
+      ],
+      "date": "2019-04-05",
+      "version": "DOI 10.1007/978-3-030-05252-2_2",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-030-05252-2_2",
+      "venue": "Decision Making under Deep Uncertainty, pp.23–51",
+      "source_type": "Primary-author book chapter",
+      "read_depth": "Abstract, framing and selected scenario/robustness text; not whole chapter.",
+      "claim": "Stress-test policies across plausible futures and identify vulnerabilities.",
+      "limitations": "Public-policy examples; scenario coverage/loss remain assumptions; no finance efficacy inference.",
+      "transfer": "Compare project futures and financial choices with explicit scenario switching conditions.",
+      "novelty_status": "Established methodology; adaptation.",
+      "replication_status": "Not replicated.",
+      "conflicts": "Method developer authors chapter."
+    },
+    {
+      "id": "STR07",
+      "title": "Shaping the Next One Hundred Years",
+      "authors": [
+        "Robert J. Lempert",
+        "Steven W. Popper",
+        "Steven C. Bankes"
+      ],
+      "date": "2003",
+      "version": "RAND MR-1626-RPC; DOI 10.7249/MR1626",
+      "url": "https://www.rand.org/pubs/monograph_reports/MR1626.html",
+      "venue": "RAND monograph",
+      "source_type": "Primary-author monograph",
+      "read_depth": "Official abstract/metadata; not 210-page book.",
+      "claim": "Prior art for robust decisions across plausible futures.",
+      "limitations": "Context/educational source only; no technical theorem imported.",
+      "transfer": "Scenario stress-testing learning resource.",
+      "novelty_status": "Established prior art.",
+      "replication_status": "Not replicated.",
+      "conflicts": "RAND research publication."
+    },
+    {
+      "id": "STR08",
+      "title": "Adaptive Submodularity: Theory and Applications in Active Learning and Stochastic Optimization",
+      "authors": [
+        "Daniel Golovin",
+        "Andreas Krause"
+      ],
+      "date": "2011-11",
+      "version": "JAIR42,427–486; DOI 10.1613/JAIR.3278",
+      "url": "https://ed.aaai.org/Papers/JAIR/Vol42/JAIR4212.pdf",
+      "venue": "JAIR",
+      "source_type": "Peer-reviewed primary theory",
+      "read_depth": "Primary first-page excerpt and abstract; alphaXiv PDF fetch failed; full guarantees unaudited.",
+      "claim": "Greedy guarantees require structural adaptive-submodularity assumptions.",
+      "limitations": "No proof TradingGYM acquisition satisfies assumptions; own XOR example not paper replication.",
+      "transfer": "Avoid universal greedy-VOI claim; permit small complementary bundles.",
+      "novelty_status": "Established prior art; no XOR originality claim.",
+      "replication_status": "No theorem reproduced.",
+      "conflicts": "None identified."
+    },
+    {
+      "id": "STR09",
+      "title": "A Mathematical Theory of Communication",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "date": "1948-07/1948-10",
+      "version": "Bell System Technical Journal27, corrected reprint",
+      "url": "https://cs-www.cs.yale.edu/homes/yry/readings/general/shannon1948.pdf",
+      "venue": "Bell System Technical Journal",
+      "source_type": "Foundational primary theory",
+      "read_depth": "Primary introduction excerpt.",
+      "claim": "Communication information and semantic value address different questions.",
+      "limitations": "Does not establish economic optimality or local feed quality.",
+      "transfer": "Entropy reduction is not decision utility.",
+      "novelty_status": "Established distinction.",
+      "replication_status": "Not empirical.",
+      "conflicts": "Historical Bell Laboratories research."
+    },
+    {
+      "id": "STR10",
+      "title": "An Introduction to Cybernetics",
+      "authors": [
+        "W. Ross Ashby"
+      ],
+      "date": "1956",
+      "version": "Requisite-variety §§11/6–11/7; edition not fully verified",
+      "url": "https://www.inist.org/Library/1956.Ashby.Introduction%20to%20Cybernetics.Chapman%20and%20Hall.pdf",
+      "venue": "Chapman and Hall book",
+      "source_type": "Foundational primary theory",
+      "read_depth": "Primary pp.206–207 excerpt; not book.",
+      "claim": "Modeled disturbance/action variety constrains regulation under stated assumptions.",
+      "limitations": "No proof of financial control or reason for limitless feature growth.",
+      "transfer": "Restrict scope/fallback states rather than unsupported action complexity.",
+      "novelty_status": "Established theory; bounded analogy.",
+      "replication_status": "Not tested here.",
+      "conflicts": "None identified."
+    },
+    {
+      "id": "STR11",
+      "title": "Architecture, constraints, and behavior",
+      "authors": [
+        "John C. Doyle",
+        "Marie Csete"
+      ],
+      "date": "2011-07-25 online; 2011-09-13 print",
+      "version": "PNAS108 Suppl3,15624–15630; DOI 10.1073/pnas.1103557108",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3176601/",
+      "venue": "PNAS colloquium paper",
+      "source_type": "Primary-author interdisciplinary synthesis",
+      "read_depth": "Abstract and selected architecture/robustness excerpts, not supplements.",
+      "claim": "Robustness, efficiency, architecture and fragility trade-offs span biological and engineered systems.",
+      "limitations": "Conceptual synthesis not trading evidence; no biological optimizer validated.",
+      "transfer": "Test nominal efficiency and off-design failure; preserve modular constraints.",
+      "novelty_status": "Established connection.",
+      "replication_status": "Not reproduced.",
+      "conflicts": "None identified."
+    },
+    {
+      "id": "STR12",
+      "title": "Information Foraging",
+      "authors": [
+        "Peter Pirolli",
+        "Stuart Card"
+      ],
+      "date": "1999",
+      "version": "Psychological Review106(4),643–675",
+      "url": "https://attachments.are.na/29042871/7fad202b560b6594a885b275aded29f9.pdf",
+      "venue": "Psychological Review",
+      "source_type": "Primary article hosted copy",
+      "read_depth": "First-page abstract/introduction only; host not author institution.",
+      "claim": "Models attention allocation and value gained in information seeking.",
+      "limitations": "Copy provenance weaker; no quantitative/model details imported.",
+      "transfer": "Measure decision completion and source-tracing burden, not evidence volume.",
+      "novelty_status": "Established HCI/IR transfer.",
+      "replication_status": "Not replicated.",
+      "conflicts": "Authors Xerox PARC researchers."
+    },
+    {
+      "id": "STR13",
+      "title": "ABIDES: Towards High-Fidelity Market Simulation for AI Research",
+      "authors": [
+        "David Byrd",
+        "Maria Hybinette",
+        "Tucker Balch"
+      ],
+      "date": "2019-04-26 preprint; conference 2020",
+      "version": "arXiv1904.12066; ACM SIGSIM PADS2020",
+      "url": "https://arxiv.org/abs/1904.12066",
+      "venue": "arXiv/ACM SIGSIM PADS",
+      "source_type": "Primary simulation research",
+      "read_depth": "Abstract/publication metadata only; detailed review owned by RL specialists.",
+      "claim": "Interactive agents and pairwise latency can be represented in market simulation.",
+      "limitations": "Synthetic populations do not identify local counterparties or validate impact.",
+      "transfer": "Screen complex-adaptive/game-theoretic scenarios; defer real equilibrium claims.",
+      "novelty_status": "Existing agent-based simulation.",
+      "replication_status": "Not reproduced.",
+      "conflicts": "Authors introduce simulator."
+    },
+    {
+      "id": "STR14",
+      "title": "Tonic dopamine: opportunity costs and the control of response vigor",
+      "authors": [
+        "Yael Niv",
+        "Nathaniel D. Daw",
+        "Daphna Joel",
+        "Peter Dayan"
+      ],
+      "date": "2006-10-10 online; journal2007",
+      "version": "Psychopharmacology191,507–520; DOI 10.1007/s00213-006-0502-4",
+      "url": "https://nivlab.princeton.edu/wp-content/uploads/sites/938/2025/10/s00213-006-0502-4.pdf",
+      "venue": "Psychopharmacology",
+      "source_type": "Primary computational neuroscience model",
+      "read_depth": "First-page primary abstract/method summary only.",
+      "claim": "Average-reward control represents latency as opportunity cost in behavioral model.",
+      "limitations": "No neuroscience-to-trading empirical inference; not biomedical advice.",
+      "transfer": "Count time as opportunity cost using ordinary decision theory; reject literal dopamine model.",
+      "novelty_status": "Established average-reward framing.",
+      "replication_status": "Not replicated.",
+      "conflicts": "None identified."
+    },
+    {
+      "id": "STR15",
+      "title": "OpenBB Open Data Platform and licensing FAQ",
+      "authors": [
+        "OpenBB"
+      ],
+      "date": "Retrieved 2026-12-08",
+      "version": "Official documentation as retrieved; contradicted for pinned repository code by STR16",
+      "url": "https://docs.openbb.co/odp/v4/python/faqs/license",
+      "additional_urls": [
+        "https://openbb.co/products/odp/"
+      ],
+      "venue": "Official documentation/product",
+      "source_type": "Primary developer documentation/marketing",
+      "read_depth": "Integration use cases and FAQ read; compare pinned LICENSE/README in STR16.",
+      "claim": "Existing broad-financial-data alternative; FAQ AGPL wording conflicts with pinned Apache2.0 repository license. Exact version controls the source observation.",
+      "limitations": "No installation, speed, local venue support, commercial eligibility or productivity measured.",
+      "transfer": "Broad-intelligence build must beat an existing-tool workflow.",
+      "novelty_status": "Established product alternative.",
+      "replication_status": "Not benchmarked.",
+      "conflicts": "Vendor self-description."
+    },
+    {
+      "id": "STR90",
+      "title": "Pinned TradingGYM product/capability/workflow source",
+      "authors": [
+        "TradingGYM contributors"
+      ],
+      "date": "Commit 3459570ee606ccaf9a794bd7588503891012242f",
+      "version": "Pinned local clean checkout",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/tree/3459570ee606ccaf9a794bd7588503891012242f",
+      "venue": "Repository",
+      "source_type": "Primary local source/documentation",
+      "read_depth": "README,PRODUCT,capabilities,roadmap fully; portable_report.py fully; first 150 research_jobs; first 140 trial_governance/conversion_route.",
+      "claim": "Individual researcher; explicit no customer/live-result claims; portable report, bounded FIFO queue, two-trial governance, paper conversion-route comparison and separate authority stages.",
+      "limitations": "Source is not installed operational evidence; no user telemetry or complete program audit.",
+      "transfer": "Refine existing artifact and queues; avoid duplicate infrastructure.",
+      "novelty_status": "Existing local capability.",
+      "replication_status": "No app tests run by G6.",
+      "conflicts": "Project self-description."
+    },
+    {
+      "id": "STR91",
+      "title": "G6 exact decision-value experiment",
+      "authors": [
+        "G6 reviewer"
+      ],
+      "date": "2026-12-08",
+      "version": "Script SHA256 ddccb07c4e374a05578dcd7d2897ef2c359f4970f336c9b79aa040953c3b6aec",
+      "url": "local:08-strategy-experiment.py",
+      "venue": "Isolated research artifact",
+      "source_type": "Independently implemented exact synthetic calculation",
+      "read_depth": "Full code written/executed; preregistered; 100 total rows retained.",
+      "claim": "Irrelevant high-entropy stream can lose; complementary studies defeat one-step EVSI; delay/cost erase information value.",
+      "limitations": "Constructed priors/utilities/sensors; no empirical regret, ROI, data value or scheduler superiority.",
+      "transfer": "Decision expiry and limited complementary bundles.",
+      "novelty_status": "Established phenomena illustrated independently.",
+      "replication_status": "Root read full prereg/code, manually checked arithmetic, isolated rerun byte-identical across 3 CSVs/JSON; 10-root-strategy-reproduction.json.",
+      "conflicts": "Illustrative model selected before calculation; not representative sample."
+    },
+    {
+      "id": "STR16",
+      "title": "OpenBB repository LICENSE and README at fixed commit",
+      "authors": [
+        "OpenBB contributors"
+      ],
+      "date": "2026-11-29T20:30:53Z commit; retrieved 2026-12-08",
+      "version": "97d575ea360144bafb71e986040f27f9df5d6cef; repository ID 323048702 now openbq-org/OpenBB",
+      "url": "https://github.com/openbq-org/OpenBB/tree/97d575ea360144bafb71e986040f27f9df5d6cef",
+      "additional_urls": [
+        "https://raw.githubusercontent.com/openbq-org/OpenBB/97d575ea360144bafb71e986040f27f9df5d6cef/LICENSE",
+        "https://raw.githubusercontent.com/openbq-org/OpenBB/97d575ea360144bafb71e986040f27f9df5d6cef/README.md"
+      ],
+      "venue": "GitHub source repository",
+      "source_type": "Primary pinned source/metadata",
+      "read_depth": "Full LICENSE and README; repository metadata and latest commit message inspected. No connector implementation/tests read.",
+      "claim": "Pinned LICENSE declares Apache2.0 for repository files; README agrees and describes data integration to Python, REST and downstream interfaces. Latest commit fixes moved Atlanta Fed data URLs, illustrating provider maintenance work.",
+      "limitations": "Not a legal compatibility opinion; third-party dependencies and data rights separate; no speed, correctness or local venue integration measured. Repository transfer observed, cause not investigated.",
+      "transfer": "Benchmark thin local adapter against existing data platform before building broad intelligence; retain source/version provenance.",
+      "novelty_status": "Existing external substitute/complement.",
+      "replication_status": "Not installed or benchmarked.",
+      "conflicts": "Developer self-description; metadata activity does not guarantee support."
+    },
+    {
+      "id": "STR17",
+      "title": "Learning regular sets from queries and counterexamples",
+      "authors": [
+        "Dana Angluin"
+      ],
+      "date": "1987-11",
+      "version": "Information and Computation75(2),87–106; DOI10.1016/0890-5401(87)90052-6",
+      "url": "https://www.sciencedirect.com/science/article/pii/0890540187900526",
+      "venue": "Information and Computation",
+      "source_type": "Peer-reviewed primary theory",
+      "read_depth": "Publisher abstract and first-page primary PDF excerpt; proof not read.",
+      "claim": "Query/counterexample learning has longstanding formal prior art under a minimally adequate teacher.",
+      "limitations": "Real venues provide neither a perfect equivalence oracle nor cheap/resettable financial interventions; no formal guarantee transferred.",
+      "transfer": "Prior-art constraint on H-STR9 and explicit identification of unsupported oracle assumptions.",
+      "novelty_status": "Foundational prior art; generic counterexample-directed acquisition is not novel.",
+      "replication_status": "Not replicated.",
+      "conflicts": "None identified."
+    },
+    {
+      "id": "STR18",
+      "title": "Automata Learning Through Counterexample-Guided Abstraction Refinement",
+      "authors": [
+        "Fides Aarts",
+        "Faranak Heidarian",
+        "Harco Kuppens",
+        "Petur Olsen",
+        "Frits Vaandrager"
+      ],
+      "date": "2012",
+      "version": "FM2012,LNCS7436,10–27",
+      "url": "https://sws.cs.ru.nl/publications/papers/fvaan/CEGAR12/",
+      "venue": "International Symposium on Formal Methods",
+      "source_type": "Peer-reviewed primary theory/tool research",
+      "read_depth": "Author-hosted abstract and first-page primary PDF excerpt.",
+      "claim": "Automated abstraction refinement supports model learning for a restricted extended-state-machine class allowing equality tests on data without operations.",
+      "limitations": "Financial arithmetic exceeds described restriction; behavior of real local venues is not established by learned finite traces.",
+      "transfer": "Screen H-STR9 for prior art and model/abstraction limitations; do not simply import algorithm.",
+      "novelty_status": "Established counterexample-guided model-learning approach.",
+      "replication_status": "Not executed.",
+      "conflicts": "Authors introduce the method/tool."
+    },
+    {
+      "id": "STR19",
+      "title": "A task taxonomy for conformance checking",
+      "authors": [
+        "Jana-Rebecca Rehse",
+        "Michael Grohs",
+        "Finn Klessascheck",
+        "Lisa-Marie Klein",
+        "Tatiana von Landesberger",
+        "Luise Pufahl"
+      ],
+      "date": "2026-02",
+      "version": "Information Systems136,102605; DOI10.1016/j.is.2025.102605",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0306437925000894",
+      "venue": "Information Systems",
+      "source_type": "Peer-reviewed primary taxonomy study",
+      "read_depth": "Publisher abstract, highlights, metadata and data availability; no full methods audit.",
+      "claim": "Conformance visualization usefulness depends on specifying analysis tasks; published taxonomy organizes task dimensions.",
+      "limitations": "Process-mining case studies, not local finance/product validation; no effect size or causal UI claim imported.",
+      "transfer": "State the maintainer diagnosis task before creating a conformance dashboard.",
+      "novelty_status": "Existing task-oriented conformance visualization prior art.",
+      "replication_status": "Not reproduced.",
+      "conflicts": "None identified from inspected metadata."
+    }
+  ],
+  "limitations": [
+    "Elicit unavailable; Consensus exhausted; neither retried.",
+    "Discovery records are not full reads.",
+    "Raw retrievals retained for recovery, excluded from intended delivered bundle because they contain third-party text. Source annotations are concise original synthesis."
+  ],
+  "retrieved_utc": "2026-12-08"
+}

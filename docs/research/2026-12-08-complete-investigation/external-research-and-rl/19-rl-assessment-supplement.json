@@ -1,0 +1,398 @@
+{
+  "date": "2026-12-08",
+  "purpose": "Explicit fields3/4/11 for the general17-field assessment of existing RL1 proposals; no new proposals or measurements.",
+  "records": [
+    {
+      "id": "RL-P01",
+      "foundations": "MDP/POMDP/SMDP interfaces describe observations, admitted actions, transitions and terminal outcomes; exact accounting supplies independent state invariants. A shared definition retains independent implementations as oracles.",
+      "current_capabilities_and_limits": "Existing rebalance, capital-arbiter, executor contracts and exact Rust arithmetic are useful foundations. No general RL training implementation was found in the scoped source/dependency search; observation and intervention fidelity remain unqualified.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "domain/rebalance_planner.py",
+          "services/trading/capital_arbiter.py",
+          "services/trading/executor_contract.py",
+          "executor/exec-core/src/kernel.rs"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P02",
+      "foundations": "Matched policy evaluation requires identical information, objectives, horizons, feasible actions, costs and selection budgets; a full trial census exposes adaptation and multiple testing.",
+      "current_capabilities_and_limits": "Trial governance, research protocol and prospective release records already exist. Completeness of historical attempts, independent holdouts and policy parity must be verified for the chosen task.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/trial_governance.py",
+          "services/research_protocol.py",
+          "services/prospective_release.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P03",
+      "foundations": "Contextual bandits suit locally separable choices; SMDPs model duration and carryover. Value of information is decision- and cost-dependent, with complementarity and expiry limiting greedy shortcuts.",
+      "current_capabilities_and_limits": "A durable capacity-16 queued-plus-running store and two worker threads are source-observed; trial governance separately limits active scientific trials. No workload telemetry establishes binding contention or useful adaptive scheduling.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/research_jobs.py",
+          "services/collector_catalog.py",
+          "services/probe_budget.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P04",
+      "foundations": "Dynamic programming, model-predictive control and no-trade regions explicitly value switching costs, constraints and future state; learning is a challenger to these formulations.",
+      "current_capabilities_and_limits": "Portfolio/rebalance policies and adaptive-combiner classes exist. A scoped search did not establish an operational MetaAllocator caller; model fidelity, practical benefit and reached paths remain separate questions.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "domain/portfolio_policy.py",
+          "domain/rebalance_planner.py",
+          "domain/meta_combiner.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P05",
+      "foundations": "Optimal execution and constrained control minimize cost/risk for a fixed parent obligation; finite-depth, latency and queue uncertainty make remaining quantity part of state.",
+      "current_capabilities_and_limits": "Paper TWAP, execution choice/calibration and maker-planning code exist. Local queue priority, intervention impact and completed-parent comparability require qualification; research code does not establish funded reachability.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/adaptive_twap.py",
+          "services/execution_choice.py",
+          "services/execution_calibration.py",
+          "domain/execution/maker_quote_planner.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P06",
+      "foundations": "A pinned standard actor-critic implementation provides a reproducible reference against objective-matched tabular/control baselines; clipping or entropy regularization is not independent financial admission.",
+      "current_capabilities_and_limits": "Research dependencies are separate from the installed application. A new optional trainer/adapter is proposed, not implemented or locally benchmarked in this investigation.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "new optional research adapter/runner outside core service",
+          "services/research_jobs.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P07",
+      "foundations": "Behavior cloning and conservative/offline value learning operate within explicit observational identification and support assumptions; OPE must match the sampled proposal or admitted-action process.",
+      "current_capabilities_and_limits": "Decision/protocol/reference-target records are useful starting points. Behavior probabilities, action diversity, causal sufficiency and counterfactual execution identification were not established.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "decision/outcome log contract",
+          "services/research_protocol.py",
+          "services/trading/reference_target_archive.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P08",
+      "foundations": "Robust control evaluates policies across a justified uncertainty/scenario set. Predictive fit, stylized realism and intervention validity are different properties.",
+      "current_capabilities_and_limits": "Market-model/scenario/robustness modules exist. Their presence does not establish calibrated local impact or coverage of future stress; unknown dynamics remain explicitly unknown.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/execution_market_models.py",
+          "services/trading/reference_scenarios.py",
+          "services/robustness.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P09",
+      "foundations": "Utility-, variance- or tail-risk-aware hedging/inventory control compares actions under explicit liabilities, feasible hedges and a horizon-consistent risk measure.",
+      "current_capabilities_and_limits": "Spot-risk and paper margin machinery can represent constraints and liabilities. Allowed instruments, sufficient tail observations and actual hedge execution/access were not verified.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "domain/spot_risk.py",
+          "services/margin.py",
+          "instrument/account contracts"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P10",
+      "foundations": "Hierarchical control separates clocks and decision scopes; Markov games model genuine interacting agents. Fixed interfaces and nonlearned hierarchy are necessary comparators.",
+      "current_capabilities_and_limits": "Portfolio/planner boundaries provide potential seams. No measured need for adaptive hierarchy or calibrated strategic counterparties was demonstrated; a separate lab is proposed.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "domain/target_portfolio_planner.py",
+          "services/trading/portfolio_engine.py",
+          "separate scenario lab"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P11",
+      "foundations": "A learned transition model can generate scenarios or support planning under explicit model uncertainty; policies may exploit model misspecification, so independent falsification is necessary.",
+      "current_capabilities_and_limits": "Scenario generation and market-data manifests can support a sandbox. No intervention-valid financial world model or sustainable policy performance was established.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/trading/reference_scenarios.py",
+          "market-data manifests",
+          "separate simulation package"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P12",
+      "foundations": "Finite-horizon stochastic control requires consistent reward units, discounting, time state and terminal liabilities. Optimality is conditional on the specified objective and dynamics.",
+      "current_capabilities_and_limits": "Execution-choice and performance interfaces exist, while simpler paths can omit residual obligations. RL1 discounted versus finite-reporting mismatch and RL2 matched examples provide concrete reference cases.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "environment reward contract",
+          "services/execution_choice.py",
+          "domain/performance.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P13",
+      "foundations": "Change detection plus fixed control is a strong adaptation baseline; transfer and continual learning add distributional assumptions and a new evaluation/selection process.",
+      "current_capabilities_and_limits": "Drift and adaptive-combiner implementations exist; actual operational callers and adaptation value are not established. Synthetic detector success has specified-alternative and false-alarm limitations.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/drift.py",
+          "domain/meta_combiner.py",
+          "services/prospective_release.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P14",
+      "foundations": "Graph representations are useful only when point-in-time relationships add information beyond factors and simple network statistics; learned representation is not causal structure.",
+      "current_capabilities_and_limits": "Portfolio diagnostics and cross-market models can provide explicit exposures. A validated economic graph and incremental representation value were not demonstrated.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "domain/portfolio_diagnostics.py",
+          "domain/cross_market_models.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P15",
+      "foundations": "Causal policy evaluation distinguishes identified effects, structural price-taking replay and unsupported counterfactuals; confidence must reflect support and intervention-model uncertainty.",
+      "current_capabilities_and_limits": "Execution calibration and depth replay have useful conservative/proxy boundaries. Public price/trade data does not by itself identify own-order queue or impact effects; sufficient action logs remain unknown.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/execution_calibration.py",
+          "services/l2_depth_replay.py",
+          "decision/outcome logs"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P16",
+      "foundations": "Network flow, stochastic optimization and SMDPs represent capital reservation, transit, settlement delays and competing opportunities; obligations and accessible wealth determine feasibility.",
+      "current_capabilities_and_limits": "Treasury, conversion-route and capital-arbiter foundations exist. Real access, settlement distributions, resource scarcity and a benefit over deterministic prefunding remain to be established.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "services/treasury/treasury_service.py",
+          "services/conversion_route.py",
+          "services/trading/capital_arbiter.py"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P17",
+      "foundations": "Independent financial conservation, authentication, reconciliation and permission are admissibility requirements, not learned reward preferences or probabilistic policy outputs.",
+      "current_capabilities_and_limits": "The project already separates important accounting/admission/custody responsibilities. This proposal rejects replacing those responsibilities with a learner or self-approved agent promotion.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "capital/accounting/admission/reconciliation boundaries"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    },
+    {
+      "id": "RL-P18",
+      "foundations": "Component substitution should compare semantic conformance, useful capability and lifecycle ownership cost. A finance-branded RL framework does not validate local timing, instruments or execution.",
+      "current_capabilities_and_limits": "The project has substantial exact/temporal/authority foundations and a lean runtime. External frameworks were screened, not installed or performance-benchmarked; wholesale replacement is unjustified.",
+      "integration_points": {
+        "status": "Proposed research integration points; file presence does not establish an operational caller or funded authority.",
+        "mapping_from_original": [
+          "optional benchmark adapters; do not replace core accounting"
+        ]
+      },
+      "basis": [
+        "02-rl-research.md",
+        "02-rl-environments.md",
+        "02-rl-algorithms.md",
+        "04-engineering-research.md",
+        "05-microstructure-research.md",
+        "09-rl-independent-research.md"
+      ],
+      "author": "Root integration supplement; original specialist record preserved unchanged."
+    }
+  ]
+}

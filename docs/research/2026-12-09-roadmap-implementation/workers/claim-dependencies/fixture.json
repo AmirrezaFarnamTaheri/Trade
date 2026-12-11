@@ -1,0 +1,730 @@
+{
+  "schema": "tradinggym-claim-dependencies/1",
+  "as_of": "2026-12-09T00:00:00+00:00",
+  "consumed_at": "2026-12-09T00:00:00+00:00",
+  "max_balance_age_seconds": 3600,
+  "registry": {
+    "registry_id": "fixture-registry",
+    "revision": 1,
+    "owner_id": "fixture-owner",
+    "scope": {
+      "environment": "paper",
+      "venue_id": "fixture-venue",
+      "account_id": "fixture-account"
+    },
+    "products": [
+      {
+        "ref": {
+          "id": "fixture-product-a",
+          "version": 1
+        },
+        "instrument": {
+          "venue": "fixture-venue",
+          "symbol": "WRAPAUSD",
+          "underlying_id": "WRAPA",
+          "issuer": "fixture-issuer-x",
+          "product_kind": "TOKENIZED_ETF",
+          "trading_calendar": "24X7",
+          "price_decimals": 2,
+          "qty_decimals": 0,
+          "min_qty": "1",
+          "min_notional": "0",
+          "market_order_enabled": false,
+          "post_only_supported": false,
+          "custody_eligible": true
+        },
+        "quantity_scale": {
+          "asset": "WRAPA",
+          "atomic_exponent": 0
+        },
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-product-b",
+          "version": 1
+        },
+        "instrument": {
+          "venue": "fixture-venue",
+          "symbol": "WRAPBUSD",
+          "underlying_id": "WRAPB",
+          "issuer": "fixture-issuer-x",
+          "product_kind": "TOKENIZED_ETF",
+          "trading_calendar": "24X7",
+          "price_decimals": 2,
+          "qty_decimals": 0,
+          "min_qty": "1",
+          "min_notional": "0",
+          "market_order_enabled": false,
+          "post_only_supported": false,
+          "custody_eligible": true
+        },
+        "quantity_scale": {
+          "asset": "WRAPB",
+          "atomic_exponent": 0
+        },
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-product-c",
+          "version": 1
+        },
+        "instrument": {
+          "venue": "fixture-venue",
+          "symbol": "CASHCUSDT",
+          "underlying_id": "CASHC",
+          "issuer": "fixture-issuer-y",
+          "product_kind": "TOKENIZED_ETF",
+          "trading_calendar": "24X7",
+          "price_decimals": 2,
+          "qty_decimals": 0,
+          "min_qty": "1",
+          "min_notional": "0",
+          "market_order_enabled": false,
+          "post_only_supported": false,
+          "custody_eligible": true
+        },
+        "quantity_scale": {
+          "asset": "CASHC",
+          "atomic_exponent": 0
+        },
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "ref": {
+          "id": "fixture-claim-a",
+          "version": 1
+        },
+        "product": {
+          "id": "fixture-product-a",
+          "version": 1
+        },
+        "beneficiary_id": "fixture-owner",
+        "issuer": {
+          "status": "IDENTIFIED",
+          "node": {
+            "id": "fixture-issuer-x",
+            "version": 1
+          }
+        },
+        "custodian": {
+          "status": "IDENTIFIED",
+          "node": {
+            "id": "fixture-custodian",
+            "version": 1
+          }
+        },
+        "claim_scale": {
+          "asset": "USD",
+          "atomic_exponent": 2
+        },
+        "terms": {
+          "segregation": "DECLARED_SEGREGATED",
+          "lien": "DECLARED_NONE",
+          "rehypothecation": "DECLARED_PROHIBITED",
+          "seniority": "DECLARED_UNSECURED",
+          "redemption": "DECLARED_INTERMEDIATED",
+          "enforceability": "DECLARED_SUPPORTED",
+          "route_eligibility": "DECLARED_ELIGIBLE"
+        },
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [
+          "fixture-a-issuer",
+          "fixture-a-custodian",
+          "fixture-a-bridge"
+        ],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-claim-b",
+          "version": 1
+        },
+        "product": {
+          "id": "fixture-product-b",
+          "version": 1
+        },
+        "beneficiary_id": "fixture-owner",
+        "issuer": {
+          "status": "IDENTIFIED",
+          "node": {
+            "id": "fixture-issuer-x",
+            "version": 1
+          }
+        },
+        "custodian": {
+          "status": "IDENTIFIED",
+          "node": {
+            "id": "fixture-custodian",
+            "version": 1
+          }
+        },
+        "claim_scale": {
+          "asset": "USD",
+          "atomic_exponent": 2
+        },
+        "terms": {
+          "segregation": "DECLARED_SEGREGATED",
+          "lien": "DECLARED_NONE",
+          "rehypothecation": "DECLARED_PROHIBITED",
+          "seniority": "DECLARED_UNSECURED",
+          "redemption": "DECLARED_INTERMEDIATED",
+          "enforceability": "DECLARED_SUPPORTED",
+          "route_eligibility": "DECLARED_ELIGIBLE"
+        },
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [
+          "fixture-b-issuer",
+          "fixture-b-custodian",
+          "fixture-b-bridge"
+        ],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-claim-c",
+          "version": 1
+        },
+        "product": {
+          "id": "fixture-product-c",
+          "version": 1
+        },
+        "beneficiary_id": "fixture-owner",
+        "issuer": {
+          "status": "IDENTIFIED",
+          "node": {
+            "id": "fixture-issuer-y",
+            "version": 1
+          }
+        },
+        "custodian": {
+          "status": "IDENTIFIED",
+          "node": {
+            "id": "fixture-custodian",
+            "version": 1
+          }
+        },
+        "claim_scale": {
+          "asset": "USDT",
+          "atomic_exponent": 2
+        },
+        "terms": {
+          "segregation": "DECLARED_SEGREGATED",
+          "lien": "DECLARED_NONE",
+          "rehypothecation": "DECLARED_PROHIBITED",
+          "seniority": "DECLARED_UNSECURED",
+          "redemption": "DECLARED_INTERMEDIATED",
+          "enforceability": "DECLARED_SUPPORTED",
+          "route_eligibility": "DECLARED_ELIGIBLE"
+        },
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [
+          "fixture-c-issuer",
+          "fixture-c-custodian"
+        ],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "ref": {
+          "id": "fixture-issuer-x",
+          "version": 1
+        },
+        "kind": "ISSUER",
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-issuer-y",
+          "version": 1
+        },
+        "kind": "ISSUER",
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-custodian",
+          "version": 1
+        },
+        "kind": "CUSTODIAN",
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [
+          "fixture-custodian-oracle"
+        ],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-bridge",
+          "version": 1
+        },
+        "kind": "BRIDGE",
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [
+          "fixture-bridge-oracle"
+        ],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "ref": {
+          "id": "fixture-oracle",
+          "version": 1
+        },
+        "kind": "ORACLE",
+        "dependency_coverage": "DECLARED_COMPLETE",
+        "dependency_ids": [],
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "fixture-a-issuer",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-a",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-issuer-x",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-a-custodian",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-a",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-custodian",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-a-bridge",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-a",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-bridge",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-b-issuer",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-b",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-issuer-x",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-b-custodian",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-b",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-custodian",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-b-bridge",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-b",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-bridge",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-c-issuer",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-c",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-issuer-y",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-c-custodian",
+        "source": {
+          "kind": "CLAIM",
+          "ref": {
+            "id": "fixture-claim-c",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-custodian",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-custodian-oracle",
+        "source": {
+          "kind": "DEPENDENCY",
+          "ref": {
+            "id": "fixture-custodian",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-oracle",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      {
+        "edge_id": "fixture-bridge-oracle",
+        "source": {
+          "kind": "DEPENDENCY",
+          "ref": {
+            "id": "fixture-bridge",
+            "version": 1
+          }
+        },
+        "target": {
+          "id": "fixture-oracle",
+          "version": 1
+        },
+        "materiality": "MATERIAL",
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "fixture-document",
+        "source_id": "fixture-source",
+        "series": "fixture-claim-terms",
+        "subject": "fixture-products",
+        "kind": "NEWS",
+        "unit": "text",
+        "context_id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "observation_id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "document_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "holdings": [
+    {
+      "holding_id": "fixture-holding-a",
+      "economic_id": "fixture-economic-a",
+      "owner_id": "fixture-owner",
+      "scope": {
+        "environment": "paper",
+        "venue_id": "fixture-venue",
+        "account_id": "fixture-account"
+      },
+      "claim": {
+        "id": "fixture-claim-a",
+        "version": 1
+      },
+      "quantity_scale": {
+        "asset": "WRAPA",
+        "atomic_exponent": 0
+      },
+      "quantity_quanta": 100,
+      "valuation": {
+        "scale": {
+          "asset": "USD",
+          "atomic_exponent": 2
+        },
+        "numerator": 100,
+        "denominator": 1,
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      "ownership_evidence_id": "fixture-document",
+      "observed_at": "2026-12-09T00:00:00+00:00",
+      "snapshot_ref": "fixture-snapshot-a"
+    },
+    {
+      "holding_id": "fixture-holding-b",
+      "economic_id": "fixture-economic-b",
+      "owner_id": "fixture-owner",
+      "scope": {
+        "environment": "paper",
+        "venue_id": "fixture-venue",
+        "account_id": "fixture-account"
+      },
+      "claim": {
+        "id": "fixture-claim-b",
+        "version": 1
+      },
+      "quantity_scale": {
+        "asset": "WRAPB",
+        "atomic_exponent": 0
+      },
+      "quantity_quanta": 200,
+      "valuation": {
+        "scale": {
+          "asset": "USD",
+          "atomic_exponent": 2
+        },
+        "numerator": 100,
+        "denominator": 1,
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      "ownership_evidence_id": "fixture-document",
+      "observed_at": "2026-12-09T00:00:00+00:00",
+      "snapshot_ref": "fixture-snapshot-b"
+    },
+    {
+      "holding_id": "fixture-holding-c",
+      "economic_id": "fixture-economic-c",
+      "owner_id": "fixture-owner",
+      "scope": {
+        "environment": "paper",
+        "venue_id": "fixture-venue",
+        "account_id": "fixture-account"
+      },
+      "claim": {
+        "id": "fixture-claim-c",
+        "version": 1
+      },
+      "quantity_scale": {
+        "asset": "CASHC",
+        "atomic_exponent": 0
+      },
+      "quantity_quanta": 5,
+      "valuation": {
+        "scale": {
+          "asset": "USDT",
+          "atomic_exponent": 2
+        },
+        "numerator": 100,
+        "denominator": 1,
+        "validity": {
+          "known_at": "2026-12-09T00:00:00+00:00",
+          "effective_from": "2026-12-09T00:00:00+00:00",
+          "effective_until": null,
+          "review_by": "2027-01-09T00:00:00+00:00",
+          "evidence_id": "fixture-document"
+        }
+      },
+      "ownership_evidence_id": "fixture-document",
+      "observed_at": "2026-12-09T00:00:00+00:00",
+      "snapshot_ref": "fixture-snapshot-c"
+    }
+  ],
+  "stress_scenarios": [
+    {
+      "scenario_id": "fixture-common-issuer",
+      "failed_nodes": [
+        {
+          "id": "fixture-issuer-x",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "fixture-overlapping-bridge-oracle",
+      "failed_nodes": [
+        {
+          "id": "fixture-bridge",
+          "version": 1
+        },
+        {
+          "id": "fixture-oracle",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "scenario_id": "fixture-no-failure",
+      "failed_nodes": []
+    }
+  ]
+}

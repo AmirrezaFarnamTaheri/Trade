@@ -1,0 +1,509 @@
+{
+  "schema": "target-project-gap/1",
+  "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "repair_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "scope": "Read-only source reconciliation and explicitly cited inherited local receipts; no installed-host observation or real-market qualification",
+  "records": [
+    {
+      "id": "CAP-01",
+      "capability": "Mandates, ownership and goals",
+      "original_main_evidence": "Qualification and owner-authorization concepts, account/strategy ownership and bounded proposals exist.",
+      "separate_unmerged_repairs": "Current ownership documentation is clarified.",
+      "target_gap": "A full approved IPS, goals, liability schedule, benchmark, risk capacity and tax/account perimeter.",
+      "recommendation_ids": [
+        "PORT-01",
+        "PORT-08",
+        "INV-12"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/03-architecture/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-02",
+      "capability": "Instrument and legal identity",
+      "original_main_evidence": "Scoped symbol/instrument metadata and exact commodity quantities exist.",
+      "separate_unmerged_repairs": "Selected valuation and currency semantics are corrected.",
+      "target_gap": "Versioned issuer, wrapper, holder claim, custodian, venue product and lifecycle identity across asset classes.",
+      "recommendation_ids": [
+        "MKT-01",
+        "INV-01"
+      ],
+      "evidence_files": [
+        "agents/01-markets/project-reconciliation.md",
+        "agents/05-investment/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-03",
+      "capability": "Eligibility and entitlements",
+      "original_main_evidence": "Protected native admission checks account, symbol, policy, evidence and owner scope.",
+      "separate_unmerged_repairs": "No new account, product or jurisdiction eligibility is created.",
+      "target_gap": "Evidence-backed legal/product/account and data-rights eligibility with expiry and typed unknown states.",
+      "recommendation_ids": [
+        "MKT-02",
+        "MKT-08",
+        "ARCH-03"
+      ],
+      "evidence_files": [
+        "agents/01-markets/project-reconciliation.md",
+        "agents/03-architecture/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-04",
+      "capability": "Point-in-time data",
+      "original_main_evidence": "Bar availability and causal frames coexist with ResearchProtocol immutable observations, actual receipt clocks, exact source/series/subject/kind/unit keys, and measurement/publication/revision ordering before receipt. Explicit unit-epoch conversion exists.",
+      "separate_unmerged_repairs": "Exact expected child clocks improve bar coverage; inspected research observation/derived-series sources are unchanged between the two commits.",
+      "target_gap": "Generalize existing version machinery to financial reporting bases, explicit restatement relationships, source contradictions, legal instrument identity, historical universes and data entitlements. Main does not use the isolated thesis prototype\u2019s last-ingestion-wins rule.",
+      "recommendation_ids": [
+        "TIME-03",
+        "INV-02",
+        "MKT-08",
+        "DATA-01",
+        "DATA-02",
+        "DATA-03"
+      ],
+      "evidence_files": [
+        "agents/04-timeframes/project-reconciliation.md",
+        "agents/05-investment/project-reconciliation.md",
+        "agents/09-data/report.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-05",
+      "capability": "Evidence and knowledge",
+      "original_main_evidence": "Research artifacts and numeric paper-artifact checks exist; semantic/source-authenticity grounding is not established.",
+      "separate_unmerged_repairs": "Evidence claims and unavailable states are made more explicit in selected paths.",
+      "target_gap": "Claim/evidence graph with source identity, contradictions, rights, expiration and evidence-to-command isolation.",
+      "recommendation_ids": [
+        "INV-03",
+        "INV-10",
+        "ARCH-05",
+        "DATA-04",
+        "DATA-07",
+        "DATA-08"
+      ],
+      "evidence_files": [
+        "agents/05-investment/project-reconciliation.md",
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/09-data/report.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-06",
+      "capability": "Investment intelligence",
+      "original_main_evidence": "ThesisForecast concerns event/barrier probabilities; ThesisLot provides attribution.",
+      "separate_unmerged_repairs": "These are not transformed into a fundamental investment analyst by the repairs.",
+      "target_gap": "Documentary theses, statement extraction, asset-appropriate valuation, scenario monitoring and falsification.",
+      "recommendation_ids": [
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "ARCH-08"
+      ],
+      "evidence_files": [
+        "agents/05-investment/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-07",
+      "capability": "Dynamic universe discovery",
+      "original_main_evidence": "Registered strategy families and scoped instruments support current research.",
+      "separate_unmerged_repairs": "No broad investable-universe authority is added.",
+      "target_gap": "Separate discovery, evidence-complete simulation and legally/operationally eligible execution universes.",
+      "recommendation_ids": [
+        "MKT-05",
+        "MKT-08",
+        "RL-11"
+      ],
+      "evidence_files": [
+        "agents/01-markets/project-reconciliation.md",
+        "agents/07-adaptive/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-08",
+      "capability": "Opportunity comparison",
+      "original_main_evidence": "CapitalArbiter ranks priority then regularized expected net wealth per locked capital-hour.",
+      "separate_unmerged_repairs": "Treasury budgeting, provenance and undefined/unavailable states are tightened.",
+      "target_gap": "Dated marginal portfolio utility, nonrepeatable opportunities, liabilities, correlated uncertainty and capacity.",
+      "recommendation_ids": [
+        "PORT-03",
+        "MKT-07"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/01-markets/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-09",
+      "capability": "Autonomous research",
+      "original_main_evidence": "Bounded workers, immutable TrialLedger family attempts, research artifacts and explicit failure/uncertainty conventions exist.",
+      "separate_unmerged_repairs": "Prior local repairs improve scientific labeling and evidence binding.",
+      "target_gap": "Measured research value and complementary acquisition costs, complete cross-family failed-trial memory and enforced evaluator/promotion separation.",
+      "recommendation_ids": [
+        "ARCH-05",
+        "ARCH-06",
+        "RL-06",
+        "RL-11",
+        "DATA-05",
+        "DATA-06"
+      ],
+      "evidence_files": [
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/07-adaptive/project-reconciliation.md",
+        "agents/09-data/report.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-10",
+      "capability": "Independent scientific evaluation",
+      "original_main_evidence": "Six qualification dimensions, causal/holdout registries, baseline families and consume-before-read evaluation exist. Research outputs explicitly report independent_final_evidence=false.",
+      "separate_unmerged_repairs": "DSR/power/bootstrap/undefined-statistic and cohort/hash checks are repaired in the reviewed branch.",
+      "target_gap": "Prospective independent cohorts, cost-matched decision evidence and enforced information/principal/promotion isolation; a consumed internal evaluation is not independent external confirmation.",
+      "recommendation_ids": [
+        "RL-03",
+        "TIME-10",
+        "ARCH-05",
+        "DATA-06",
+        "VAL-06"
+      ],
+      "evidence_files": [
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/04-timeframes/project-reconciliation.md",
+        "agents/07-adaptive/project-reconciliation.md",
+        "agents/09-data/report.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-11",
+      "capability": "Valuation and financial mathematics",
+      "original_main_evidence": "Exact financial arithmetic, FairPriceJournal marks and scoped valuation paths exist.",
+      "separate_unmerged_repairs": "USD/USDT dimensional NAV error is corrected in a separate branch; main/repair probe reproduced.",
+      "target_gap": "Contract-specific curves, accruals, issuer claims, statement models, Greeks and complete lifecycle valuations.",
+      "recommendation_ids": [
+        "INV-01",
+        "INV-05",
+        "PORT-12"
+      ],
+      "evidence_files": [
+        "agents/01-markets/project-reconciliation.md",
+        "agents/05-investment/project-reconciliation.md",
+        "agents/02-portfolio/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-12",
+      "capability": "Strategic portfolio management",
+      "original_main_evidence": "Equal/inverse-volatility/risk-parity/HRP and cost/uncertainty/CVaR-aware spot targets exist.",
+      "separate_unmerged_repairs": "Publication rechecks exact caps and honest unavailable states.",
+      "target_gap": "Goal/liability/tax/currency-aware strategic planning under a real mandate and calibrated input uncertainty.",
+      "recommendation_ids": [
+        "PORT-01",
+        "PORT-07",
+        "PORT-08"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-13",
+      "capability": "Tactical and multi-horizon coordination",
+      "original_main_evidence": "Slow parent/fast overlay graph, exact factorial attribution, hysteresis and capital priority exist.",
+      "separate_unmerged_repairs": "Multiperiod challenger is explicitly a bounded heuristic, not certified global optimization.",
+      "target_gap": "Consistent eight-clock contracts, protected sleeves, aggregate dated resources and purpose-aware conflict resolution.",
+      "recommendation_ids": [
+        "TIME-01",
+        "TIME-05",
+        "PORT-03",
+        "PORT-04"
+      ],
+      "evidence_files": [
+        "agents/04-timeframes/project-reconciliation.md",
+        "agents/02-portfolio/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-14",
+      "capability": "Capital admission and reservation",
+      "original_main_evidence": "CAS capital leases, settlement guards and native admission/reservation structure exist.",
+      "separate_unmerged_repairs": "Exact fractional caps and refusal atomicity improve inspected paths.",
+      "target_gap": "Product/currency/collateral and dated-resource generalization plus full adverse-event, crash/recovery and installed-host evidence.",
+      "recommendation_ids": [
+        "PORT-02",
+        "ARCH-01",
+        "RL-01"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/03-architecture/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-15",
+      "capability": "Canonical financial accounting",
+      "original_main_evidence": "Simulated exact double-entry journal, lots, attribution and native durable financial history are valuable foundations.",
+      "separate_unmerged_repairs": "Selected CashBook mutation-before-refusal and treasury double-use errors are repaired.",
+      "target_gap": "Broad instrument postings, accrued/corporate-action obligations and independently reconciled external state.",
+      "recommendation_ids": [
+        "PORT-02",
+        "ARCH-01",
+        "MKT-01"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/01-markets/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-16",
+      "capability": "Cost and capacity intelligence",
+      "original_main_evidence": "Fees/spreads, public-print impact and capacity proxies exist with modeled-estimate labels.",
+      "separate_unmerged_repairs": "Depth, cost/causality and residual-obligation honesty are improved in reviewed research paths.",
+      "target_gap": "Actual account fee tiers, impact/fill uncertainty, borrow/funding/tax/ops costs and size-dependent prospective capacity.",
+      "recommendation_ids": [
+        "TIME-06",
+        "MKT-07",
+        "PORT-11"
+      ],
+      "evidence_files": [
+        "agents/04-timeframes/project-reconciliation.md",
+        "agents/06-execution/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-17",
+      "capability": "Execution planning and routing",
+      "original_main_evidence": "Immediate/passive/opportunistic arms and protected advisory/native execution boundaries exist.",
+      "separate_unmerged_repairs": "Local conformance and gating repairs do not establish qualified venue operation.",
+      "target_gap": "Venue-specific order semantics, measured completion/shortfall, transport qualification and allowed routing evidence.",
+      "recommendation_ids": [
+        "ARCH-09",
+        "RL-08",
+        "TIME-09"
+      ],
+      "evidence_files": [
+        "agents/06-execution/project-reconciliation.md",
+        "agents/03-architecture/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-18",
+      "capability": "Order and position lifecycle",
+      "original_main_evidence": "Main explicitly separates cancel acknowledgement from terminal fill/settlement; unknown effects can retain holds.",
+      "separate_unmerged_repairs": "Carry exits preserve unavailable/partial liquidation and residual debt.",
+      "target_gap": "All relevant venues/products, late corrections, exercise/assignment/roll/corporate actions and qualified protective management.",
+      "recommendation_ids": [
+        "MKT-01",
+        "PORT-04",
+        "ARCH-09"
+      ],
+      "evidence_files": [
+        "agents/06-execution/project-reconciliation.md",
+        "agents/04-timeframes/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-19",
+      "capability": "Treasury and liquidity",
+      "original_main_evidence": "Treasury policy, yields, buffers and modeled carry/reservation pathways exist.",
+      "separate_unmerged_repairs": "Shared budgeting, usable liquidity, provenance and residual debts are corrected in selected paths.",
+      "target_gap": "Liability and collateral ladders, location/currency access, redemption rights, haircut stress and contingency resources.",
+      "recommendation_ids": [
+        "PORT-10",
+        "MKT-04",
+        "MKT-06"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/01-markets/project-reconciliation.md",
+        "agents/08-risk/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-20",
+      "capability": "Consolidated financial risk",
+      "original_main_evidence": "Scoped asset/group/cash/risk constraints and stress-oriented research structures exist.",
+      "separate_unmerged_repairs": "Exact cap publication and honest failure states strengthen bounded controls.",
+      "target_gap": "Issuer/bridge/custodian/collateral dependency graph, gross obligations, convexity, funding and stressed accessible wealth.",
+      "recommendation_ids": [
+        "PORT-06",
+        "MKT-06",
+        "RL-01"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/08-risk/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-21",
+      "capability": "Reconciliation and incident response",
+      "original_main_evidence": "Native effect handling distinguishes pre-send failure from uncertain delivery and uses financial holds.",
+      "separate_unmerged_repairs": "Fencing and uncertainty paths have local verification improvements.",
+      "target_gap": "Installed reconciliation evidence, all discrepancy workflows, external corrections and rehearsed recovery under relevant products.",
+      "recommendation_ids": [
+        "ARCH-01",
+        "ARCH-09"
+      ],
+      "evidence_files": [
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/06-execution/project-reconciliation.md",
+        "agents/08-risk/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-22",
+      "capability": "Adaptation and learning",
+      "original_main_evidence": "Adaptive heuristics, supervised inference, causal filters and paper tools exist.",
+      "separate_unmerged_repairs": "Repaired control/meta-label paths have narrower explicit labels.",
+      "target_gap": "Empirically superior bounded adaptation or RL with matched training, switching costs, support and stability evidence.",
+      "recommendation_ids": [
+        "RL-03",
+        "RL-04",
+        "RL-05",
+        "RL-08"
+      ],
+      "evidence_files": [
+        "agents/07-adaptive/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-23",
+      "capability": "Model lifecycle and promotion",
+      "original_main_evidence": "Artifact hashes, qualification dimensions and protected boundaries exist.",
+      "separate_unmerged_repairs": "Forward hashes/cohorts and virtual-versus-installed truth are strengthened.",
+      "target_gap": "Independently enforceable scoped promotion, data access, rollback/demotion and prospective evidence at actual deployment.",
+      "recommendation_ids": [
+        "ARCH-03",
+        "ARCH-05",
+        "RL-11"
+      ],
+      "evidence_files": [
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/07-adaptive/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-24",
+      "capability": "Multidimensional autonomy",
+      "original_main_evidence": "Research, prospective, economics, operational, host and owner qualification are already separate dimensions.",
+      "separate_unmerged_repairs": "No new funded authority or changed checkpoint is created.",
+      "target_gap": "Capability-by-capability grants and nine-level/twelve-dimension reporting orthogonal to the existing six evidence dimensions.",
+      "recommendation_ids": [
+        "ARCH-03",
+        "INV-12"
+      ],
+      "evidence_files": [
+        "agents/03-architecture/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-25",
+      "capability": "Operational resilience",
+      "original_main_evidence": "Rust execution boundary, fencing, durable journals and uncertainty conventions provide a real starting point.",
+      "separate_unmerged_repairs": "Local test, lint, dependency, chaos and secret-scan receipts are documented with limitations.",
+      "target_gap": "Windows/native disposable-host, real-browser, same-head remote CI and venue/operator continuity qualification.",
+      "recommendation_ids": [
+        "ARCH-01",
+        "ARCH-07",
+        "ARCH-09"
+      ],
+      "evidence_files": [
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/06-execution/project-reconciliation.md",
+        "agents/08-risk/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-26",
+      "capability": "Explanations and attribution",
+      "original_main_evidence": "Thesis lots, exact slow/fast factorial attribution, proposals and paper journals exist.",
+      "separate_unmerged_repairs": "UI/export/source truth and provenance are improved in a separate branch.",
+      "target_gap": "Complete evidence-to-thesis-to-target-to-fill-to-settlement explanation and independently measured decision contribution.",
+      "recommendation_ids": [
+        "INV-11",
+        "PORT-11",
+        "TIME-05"
+      ],
+      "evidence_files": [
+        "agents/05-investment/project-reconciliation.md",
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/04-timeframes/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-27",
+      "capability": "Economics and resource governance",
+      "original_main_evidence": "Main cost_gate compares declared round-trip edge and cost; capacity_curve uses gross edge per executed notional; CapitalArbiter ranks wealth per locked-capital hour. Dual-numeraire and maker planning include incremental operating-cost inputs. These are distinct denominators and scopes, not annual benchmark-relative business economics.",
+      "separate_unmerged_repairs": "Unavailable/undefined states and complete-cost comparisons are more explicit in selected paths.",
+      "target_gap": "Owner-specific full cost, capital, capacity, staffing, data/compute and research-VOI budgets with stop rules.",
+      "recommendation_ids": [
+        "PORT-11",
+        "TIME-06",
+        "RL-06",
+        "ECON-01",
+        "ECON-02",
+        "ECON-03",
+        "ECON-09"
+      ],
+      "evidence_files": [
+        "agents/02-portfolio/project-reconciliation.md",
+        "agents/04-timeframes/project-reconciliation.md",
+        "agents/07-adaptive/project-reconciliation.md",
+        "agents/11-economics/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    },
+    {
+      "id": "CAP-28",
+      "capability": "Institutional expansion",
+      "original_main_evidence": "Research architecture and a protected source-wired executor are foundations, not institutional qualification.",
+      "separate_unmerged_repairs": "Large local verification effort remains unmerged and operational gates remain open.",
+      "target_gap": "Real mandates, licensed data, legal/custody/clearing interfaces, independent oversight, staffing and ongoing funded authorization.",
+      "recommendation_ids": [
+        "MKT-02",
+        "ARCH-03",
+        "ARCH-07",
+        "INV-12"
+      ],
+      "evidence_files": [
+        "agents/01-markets/project-reconciliation.md",
+        "agents/03-architecture/project-reconciliation.md",
+        "agents/05-investment/project-reconciliation.md"
+      ],
+      "status": "PARTIAL_FOUNDATION_WITH_SCOPED_EVIDENCE; TARGET_NOT_QUALIFIED"
+    }
+  ]
+}

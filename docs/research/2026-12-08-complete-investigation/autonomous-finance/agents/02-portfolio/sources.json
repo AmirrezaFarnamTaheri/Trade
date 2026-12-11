@@ -1,0 +1,393 @@
+[
+  {
+    "id": "PORT-S01",
+    "title": "Standard III(C) Suitability",
+    "authors_or_organization": "CFA Institute",
+    "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-iii-c",
+    "evidence_tier": "official professional standard",
+    "publication_date": "undated current page",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn798604660search0",
+    "supported_claims": [
+      "IPS captures investor objectives, risk tolerance, liquidity, cash flows, horizons, tax/legal factors, benchmark and regular review."
+    ],
+    "limitations": [
+      "Professional standard for members/candidates, not legal determination of applicability to an unknown user."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S02",
+    "title": "Asset Allocation with Real-World Constraints",
+    "authors_or_organization": "CFA Institute",
+    "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/asset-allocation-with-real-world-constraints",
+    "evidence_tier": "official professional education",
+    "publication_date": "2026 curriculum",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn175551894search5",
+    "supported_claims": [
+      "Asset size, liquidity, horizon, tax and regulation constrain allocation; governance capacity and crisis liquidity matter; tactical deviations bounded by IPS."
+    ],
+    "limitations": [
+      "Educational framework; does not specify a suitable allocation for an unknown investor."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S03",
+    "title": "Overview of Private Wealth Management",
+    "authors_or_organization": "CFA Institute",
+    "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/overview-private-wealth-management",
+    "evidence_tier": "official professional education",
+    "publication_date": "2026 curriculum",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn798604660search3",
+    "supported_claims": [
+      "Capital sufficiency, objectives, duties, authority and constraints are central to private wealth mandates."
+    ],
+    "limitations": [
+      "Individual tax status, balance sheet and life goals unknown."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S04",
+    "title": "Liquidity Preparedness for Margin and Collateral Calls: Final report",
+    "authors_or_organization": "Financial Stability Board",
+    "url": "https://www.fsb.org/2024/12/liquidity-preparedness-for-margin-and-collateral-calls-final-report/",
+    "evidence_tier": "official institutional policy",
+    "publication_date": "2024-12-10",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn524223742view1",
+    "supported_claims": [
+      "Liquidity governance, stress tests, contingency funding, diverse liquid resources and collateral operations address margin-call stress."
+    ],
+    "limitations": [
+      "Guidance scope concerns nonbank participants; used as design evidence, not assertion of legal requirements for TradingGYM."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S05",
+    "title": "Counterparty credit risk",
+    "authors_or_organization": "Basel Committee / BIS",
+    "url": "https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/cri/40",
+    "evidence_tier": "official supervisory guidance",
+    "publication_date": "current page retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn500779929search6",
+    "supported_claims": [
+      "Complementary gross, delta, collateral and concentration metrics; idiosyncratic risks, liquidity, basis risk and wrong-way risk require attention."
+    ],
+    "limitations": [
+      "Bank supervisory guidance transferred as engineering inference; not a claim that identical rules apply to this project."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S06",
+    "title": "Multi-Period Trading via Convex Optimization",
+    "authors_or_organization": "Boyd, Busseti, Diamond, Kahn, Koh, Nystrup and Speth",
+    "url": "https://web.stanford.edu/~boyd/papers/cvx_portfolio.html",
+    "evidence_tier": "primary peer-reviewed research",
+    "publication_date": "2017-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn524223742view0",
+    "supported_claims": [
+      "Joint return/risk/transaction/holding-cost optimization; multiple planned trades but first execution; MPC framework separates allocation from forecasting."
+    ],
+    "limitations": [
+      "Forecast construction explicitly outside paper scope; modeled assumptions do not establish realized alpha."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S07",
+    "title": "Dynamic optimization for multi-goals wealth management",
+    "authors_or_organization": "Das, Ostrov, Radhakrishnan and Srivastav",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0378426621001515",
+    "evidence_tier": "primary peer-reviewed research",
+    "publication_date": "2022-07",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn664946123search4",
+    "supported_claims": [
+      "Dynamic programming addresses competing goals, partial/all-or-nothing fulfillment, finite resources and portfolio decisions."
+    ],
+    "limitations": [
+      "Model objectives and wealth-state assumptions are not personalized suitability. Author preprint: https://srdas.github.io/Papers/MultWealthGoals_4.pdf"
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S08",
+    "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
+    "authors_or_organization": "DeMiguel, Garlappi and Uppal",
+    "url": "https://doi.org/10.1093/rfs/hhm075",
+    "evidence_tier": "primary peer-reviewed research",
+    "publication_date": "2009-05; online 2007-12-03",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn798604660search7",
+    "supported_claims": [
+      "Fourteen studied estimators did not consistently outperform 1/N across seven datasets on Sharpe, certainty-equivalent return and turnover; estimation error matters."
+    ],
+    "limitations": [
+      "Historical scoped negative result, not proof equal weight dominates all future methods or asset/liability mandates."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S09",
+    "title": "Global Portfolio Optimization",
+    "authors_or_organization": "Black and Litterman",
+    "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/1992/faj-v48-n5-28",
+    "evidence_tier": "primary peer-reviewed research",
+    "publication_date": "1992-09-01",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn500779929search0",
+    "supported_claims": [
+      "Equilibrium reference returns can be tilted using investor views with explicit confidence."
+    ],
+    "limitations": [
+      "Prior, covariance, view uncertainty and horizon assumptions determine result; not guaranteed predictive advantage."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S10",
+    "title": "Robust Portfolio Selection Problems",
+    "authors_or_organization": "Goldfarb and Iyengar",
+    "url": "https://pubsonline.informs.org/doi/10.1287/moor.28.1.1.14260",
+    "evidence_tier": "primary peer-reviewed research",
+    "publication_date": "2003-02-01",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn664946123search1",
+    "supported_claims": [
+      "Structured parameter-uncertainty portfolio problems admit tractable SOCP reformulations linked to statistical confidence regions."
+    ],
+    "limitations": [
+      "Robustness holds for specified uncertainty structure; does not cover arbitrary unmodeled risks."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S11",
+    "title": "Optimization of Conditional Value-at-Risk",
+    "authors_or_organization": "Rockafellar and Uryasev",
+    "url": "https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf",
+    "evidence_tier": "primary research author copy",
+    "publication_date": "2000 journal publication; preprint dated 1999-09-05",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn664946123search7",
+    "supported_claims": [
+      "CVaR optimization can combine scenario methods with linear/nonsmooth formulations for portfolio risk."
+    ],
+    "limitations": [
+      "Scenario tail support is crucial; a finite sample tail estimate is not a maximum-loss guarantee."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S12",
+    "title": "Tax-Aware Portfolio Construction via Convex Optimization",
+    "authors_or_organization": "Moehle, Kochenderfer, Boyd and Ang",
+    "url": "https://web.stanford.edu/~boyd/papers/tax_aware_portfolio.html",
+    "evidence_tier": "primary peer-reviewed research",
+    "publication_date": "2021-05",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn664946123search3",
+    "supported_claims": [
+      "Tax-lot trade-list optimization is nonconvex; convex relaxation can improve tractability; specific assumptions include monthly trading and no simultaneous same-asset buys/sells."
+    ],
+    "limitations": [
+      "US-like assumptions are not general tax advice and require owner/jurisdiction rules; reported experiments do not establish universal optimality."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S13",
+    "title": "Optimization-based policies",
+    "authors_or_organization": "Cvxportfolio authors",
+    "url": "https://www.cvxportfolio.com/en/stable/optimization_policies.html",
+    "evidence_tier": "official software documentation",
+    "publication_date": "documentation 1.5.0 retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn876143522view1",
+    "supported_claims": [
+      "Single/MultiPeriodOptimization accept return/risk/cost objectives and constraints, horizon and terminal constraints; first planned step returned; holdings last element is cash."
+    ],
+    "limitations": [
+      "Documentation only, not installation/production validation. A policy trade vector is not live custody, authority or reconciliation."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S14",
+    "title": "Portfolio Optimization in Python",
+    "authors_or_organization": "skfolio maintainers",
+    "url": "https://skfolio.org/",
+    "evidence_tier": "official software documentation",
+    "publication_date": "retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn288854558search4",
+    "supported_claims": [
+      "Scikit-learn-style portfolio/risk model interfaces, tuning/cross-validation, Black-Litterman examples, BSD3 license."
+    ],
+    "limitations": [
+      "Do not copy arbitrary KFold examples into chronological financial validation. No package runtime validation performed."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S15",
+    "title": "DistributionallyRobustCVaR API",
+    "authors_or_organization": "skfolio maintainers",
+    "url": "https://skfolio.org/generated/skfolio.optimization.DistributionallyRobustCVaR.html",
+    "evidence_tier": "official software documentation",
+    "publication_date": "retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn524223742view2",
+    "supported_claims": [
+      "Wasserstein-ball CVaR implementation; documentation explicitly states transaction costs and regularization are unsupported in this estimator."
+    ],
+    "limitations": [
+      "Estimator-specific limit, not a mathematical impossibility for all DRO formulations. Parameter defaults are not calibrated market settings."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S16",
+    "title": "Riskfolio-Lib official documentation",
+    "authors_or_organization": "Dany Cajas / Riskfolio-Lib",
+    "url": "https://riskfolio-lib.readthedocs.io/en/latest/",
+    "evidence_tier": "official software documentation",
+    "publication_date": "documentation 7.4 retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn273134560view1",
+    "supported_claims": [
+      "CVXPY-based allocation, CVaR, risk parity, hierarchical methods, robust mean-variance, Black-Litterman, turnover/factor/integer constraints; solver-dependent cone support."
+    ],
+    "limitations": [
+      "Use narrowly selected estimators; complex measures can need commercial solvers. Documentation capability is not runtime performance validation."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S17",
+    "title": "QuantLib project and license",
+    "authors_or_organization": "QuantLib maintainers",
+    "url": "https://www.quantlib.org/",
+    "evidence_tier": "official software documentation",
+    "publication_date": "retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn288854558search0",
+    "supported_claims": [
+      "C++ quantitative-finance framework with language bindings and modified BSD licensing; useful as pricing/risk component."
+    ],
+    "limitations": [
+      "Scope is quantitative library, not complete wealth-management or financial authority stack. License confirmation: https://www.quantlib.org/license.shtml"
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S18",
+    "title": "QuantLib reference manual introduction",
+    "authors_or_organization": "QuantLib maintainers",
+    "url": "https://www.quantlib.org/reference/",
+    "evidence_tier": "official software documentation",
+    "publication_date": "reference 1.44 retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn876143522view2",
+    "supported_claims": [
+      "Official reference explicitly describes documentation as incomplete and work in progress."
+    ],
+    "limitations": [
+      "Pin tested release and verify instrument conventions; incomplete docs increase integration burden. No claim that every binding exposes every C++ model."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S19",
+    "title": "RiskBudgeting API",
+    "authors_or_organization": "skfolio maintainers",
+    "url": "https://skfolio.org/generated/skfolio.optimization.RiskBudgeting.html",
+    "evidence_tier": "official software documentation",
+    "publication_date": "retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn500779929search5",
+    "supported_claims": [
+      "Risk-budget optimization with constraints, turnover cost inputs, multiple risk measures and same-frequency assumptions."
+    ],
+    "limitations": [
+      "Risk contributions depend on model; use as a reproducible challenger rather than universal wealth objective."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S20",
+    "title": "Capital market assumptions",
+    "authors_or_organization": "BlackRock Investment Institute",
+    "url": "https://www.blackrock.com/institutions/en-global/institutional-insights/thought-leadership/capital-market-assumptions",
+    "evidence_tier": "official institutional methodology",
+    "publication_date": "current page retrieved 2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn798604660search5",
+    "supported_claims": [
+      "Institutional methodology describes multi-horizon stochastic paths, uncertain expected returns, co-dependencies, robust construction and asset/liability applications."
+    ],
+    "limitations": [
+      "First-party methodology, not independent evidence of outperformance. No BlackRock forecasts are adopted or recommended."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S21",
+    "title": "Guidelines on counterparty credit risk management — Executive Summary",
+    "authors_or_organization": "BIS Financial Stability Institute",
+    "url": "https://www.bis.org/publications/fsi-insight-guidelines-counterparty-credit-risk-management-executive-summary",
+    "evidence_tier": "official institutional summary",
+    "publication_date": "2026-11-26",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn500779929search7",
+    "supported_claims": [
+      "Current summary emphasizes legally enforceable netting/collateral mitigants and complementary current/stressed counterparty/portfolio metrics."
+    ],
+    "limitations": [
+      "Bank-focused guidance; used as design evidence only."
+    ],
+    "verification": "Retrieved primary source or official page with web tool; no secondary summary used as sole evidence."
+  },
+  {
+    "id": "PORT-S22",
+    "title": "WalkForward API",
+    "authors_or_organization": "skfolio maintainers",
+    "url": "https://skfolio.org/generated/skfolio.model_selection.WalkForward.html",
+    "evidence_tier": "official software documentation",
+    "publication_date": "current documentation",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn878538259search7",
+    "supported_claims": [
+      "Chronological walk-forward validation and purge support; purged_size0 assumes same-period observation/computation/execution and can be optimistic with latency."
+    ],
+    "limitations": [
+      "Purge length must match label overlap, data availability and execution horizon; zero shuffling alone does not guarantee causal validation."
+    ],
+    "verification": "Official maintainer documentation retrieved."
+  },
+  {
+    "id": "PORT-S23",
+    "title": "Riskfolio-Lib license",
+    "authors_or_organization": "Riskfolio-Lib maintainers",
+    "url": "https://github.com/dcajasn/Riskfolio-Lib/blob/master/LICENSE.txt",
+    "evidence_tier": "official source repository license",
+    "publication_date": "2026 copyright",
+    "retrieved_at": "2026-12-08",
+    "web_reference": "turn878538259search4",
+    "supported_claims": [
+      "Source license provides BSD-style three-clause redistribution and nonendorsement conditions."
+    ],
+    "limitations": [
+      "Separate solver licensing must also be assessed."
+    ],
+    "verification": "Official source license retrieved."
+  }
+]

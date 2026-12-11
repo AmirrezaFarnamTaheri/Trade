@@ -1,0 +1,160 @@
+{
+  "experiment_id": "G5-OBS-01",
+  "executed_utc": "2026-12-08T14:31:39.814690+00:00",
+  "python": "3.12.16",
+  "config_sha256": "61fc9c49119e5f4f2161e79d912ce2f97da7a493091835c30907883a088b32ad",
+  "code_sha256": "2e1039be0991e151dc53d8366658789b2200a215805b27616a9f5f8489e7e54c",
+  "enumerated_cases": 120,
+  "counts": {
+    "two_matching_receipts": {
+      "cases": 120,
+      "admitted": 73,
+      "over_admitted": 48,
+      "denied_despite_enough_current_cash": 5
+    },
+    "second_read_is_current_at_receipt": {
+      "cases": 120,
+      "admitted": 14,
+      "over_admitted": 7,
+      "denied_despite_enough_current_cash": 23
+    },
+    "conditional_current_version_and_atomic_reservation": {
+      "cases": 120,
+      "admitted": 14,
+      "over_admitted": 0,
+      "denied_despite_enough_current_cash": 16
+    },
+    "no_new_authority": {
+      "cases": 120,
+      "admitted": 0,
+      "over_admitted": 0,
+      "denied_despite_enough_current_cash": 30
+    }
+  },
+  "observation_equivalence_witness": {
+    "sufficient_world": {
+      "id": 45,
+      "free_quote_by_instant": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "version_by_instant": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "read_snapshot_indices": [
+        1,
+        1
+      ],
+      "visible_free_quote_receipts": [
+        1,
+        1
+      ],
+      "visible_receipt_times_ms": [
+        10,
+        20
+      ],
+      "local_receipt_age_ms": 20,
+      "request_quanta": 1,
+      "true_cash_sufficient_at_effect": true,
+      "decisions": {
+        "two_matching_receipts": true,
+        "second_read_is_current_at_receipt": false,
+        "conditional_current_version_and_atomic_reservation": true,
+        "no_new_authority": false
+      }
+    },
+    "insufficient_world": {
+      "id": 21,
+      "free_quote_by_instant": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "version_by_instant": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "read_snapshot_indices": [
+        1,
+        1
+      ],
+      "visible_free_quote_receipts": [
+        1,
+        1
+      ],
+      "visible_receipt_times_ms": [
+        10,
+        20
+      ],
+      "local_receipt_age_ms": 20,
+      "request_quanta": 1,
+      "true_cash_sufficient_at_effect": false,
+      "decisions": {
+        "two_matching_receipts": true,
+        "second_read_is_current_at_receipt": false,
+        "conditional_current_version_and_atomic_reservation": false,
+        "no_new_authority": false
+      }
+    }
+  },
+  "fresh_second_read_post_read_change_witness": {
+    "id": 35,
+    "free_quote_by_instant": [
+      2,
+      1,
+      1,
+      0
+    ],
+    "version_by_instant": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "read_snapshot_indices": [
+      1,
+      2
+    ],
+    "visible_free_quote_receipts": [
+      1,
+      1
+    ],
+    "visible_receipt_times_ms": [
+      10,
+      20
+    ],
+    "local_receipt_age_ms": 20,
+    "request_quanta": 1,
+    "true_cash_sufficient_at_effect": false,
+    "decisions": {
+      "two_matching_receipts": true,
+      "second_read_is_current_at_receipt": true,
+      "conditional_current_version_and_atomic_reservation": false,
+      "no_new_authority": false
+    }
+  },
+  "interpretation": "Finite synthetic counts are exhaustive within this model, not probabilities or measured venue failure rates.",
+  "hypotheses": {
+    "H1": "supported in bounded model",
+    "H2": "supported in bounded model",
+    "H3": "no counterexample in 120 cases; conditional on complete version and atomic reservation assumptions"
+  },
+  "repository_code_executed": false,
+  "funded_authority": false,
+  "limits": [
+    "Not a reproduction of the full Rust executor or its authorization pipeline.",
+    "No claim that any venue currently caches responses or allows the modeled external activity.",
+    "External debit is hidden environment behavior; exchange overdraft/rejection mechanics are omitted.",
+    "Over-admission is an inaccurate local cash claim, not proof of monetary loss.",
+    "The version/CAS comparator assumes venue-issued complete versions and an atomic effect primitive; local timestamps cannot provide it.",
+    "No profitability, latency, installed-host, production-readiness or trading-authority inference."
+  ]
+}

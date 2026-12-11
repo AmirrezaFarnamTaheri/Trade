@@ -1,0 +1,473 @@
+{
+  "schema": "independent-rl-recommendations/1",
+  "as_of": "2026-12-08",
+  "scoring": {
+    "scale": "1=low,2=medium,3=high; ordinal judgments, not precise measurement",
+    "benefit_axes": [
+      "expected_impact",
+      "financial_economic_value",
+      "scientific_value",
+      "architectural_value",
+      "practical_usefulness",
+      "evidence_strength",
+      "confidence",
+      "implementation_feasibility",
+      "data_readiness",
+      "strategic_importance",
+      "differentiation_potential"
+    ],
+    "cost_axes": [
+      "required_effort",
+      "maintenance_burden",
+      "operational_risk",
+      "security_implications",
+      "opportunity_cost"
+    ],
+    "aggregation": "No weighted or total score. Failed financial, security, identification or scientific gate vetoes adoption regardless of benefit scores.",
+    "confidence_note": "Axis confidence concerns the recommendation's rationale. Field16 separately identifies source confidence, local empirical confidence and unknown market benefit."
+  },
+  "recommendations": [
+    {
+      "id": "RL2-P01",
+      "title": "Make the decision horizon and terminal liability executable parts of the research contract",
+      "disposition": "Refine",
+      "priority": "foundation_now",
+      "field01_problem": "Policies and baselines can optimize different objectives even when reported under the same reward label. Episode cutoff can erase inventory, pending orders, unfinished parent quantity or resource commitments.",
+      "field02_sources_evidence": [
+        "RL2-S01",
+        "RL2-S04",
+        "RL2-C04",
+        "RL2-C06",
+        "RL2-E1"
+      ],
+      "field03_foundations": "Finite-horizon dynamic programming uses remaining time and a specified terminal value; a continuing-task truncation has different bootstrap semantics. Honest financial valuation requires every obligation to survive a reset or be explicitly settled.",
+      "field04_current_project": "Adaptive TWAP already refuses cost comparisons for unequal completion and labels missing queue evidence. Spot planner types contain exact financial constraints. No shared RL contract or exact finite-horizon optimality suite was demonstrated.",
+      "field05_proposed_approach": "Define one versioned task schema with units, availability clock, initial obligations, horizon, objective, economic termination, data truncation and terminal settlement/mark. Build tiny exact DP fixtures before connecting one optional Gymnasium adapter.",
+      "field06_alternatives": [
+        "Retain deterministic replay without a generic RL API",
+        "Use hand-audited episodic contracts per subsystem and a shared accounting oracle"
+      ],
+      "field07_expected_benefits": "Measured locally: objective matching improves the moderate-cost H20 controller by about 0.00385 arbitrary reward units per step. Expected project benefit is valid comparisons and fewer reward loopholes; no market gain measured.",
+      "field08_disadvantages_failure_modes": "A correct objective can still optimize an inaccurate model; E1 high-cost finite DP makes spurious long-horizon trades. Overgeneralizing a universal environment can obscure subsystem-specific obligations.",
+      "field09_scientific_economic_justification": "This is necessary evidence infrastructure before costly learner search. It avoids spending compute to improve a surrogate that does not represent the mandate.",
+      "field10_data_compute": "Synthetic exact fixtures and existing deterministic transitions; CPU seconds/minutes. Need real initial and terminal obligation snapshots before financial replay claims.",
+      "field11_integration_points": [
+        "gym-core/src/gym/services/adaptive_twap.py",
+        "gym-core/src/gym/domain/rebalance_planner.py",
+        "gym-core/src/gym/services/trading/capital_arbiter.py",
+        "optional isolated research adapter"
+      ],
+      "field12_effort_maintenance": "Planning estimate 1–3 engineer-weeks for one task, with modest ongoing schema/version ownership; not measured implementation effort.",
+      "field13_dependencies": "Agreed authoritative transition owner, unit conventions and terminal mandate. No dependency on a deep-learning trainer.",
+      "field14_compatibility_security_license": "Keep the existing financial kernel authoritative. Optional Gymnasium license/version would be pinned before installation; this review installs no trainer. No credentials or operational capability in environments.",
+      "field15_verification_acceptance": "Known-model finite DP weakly dominates candidate policies under exactly the scored objective; accounting/terminal trace parity; explicit truncation versus termination fixtures; reject any erased obligation. If contract cannot be specified, do not train.",
+      "field16_confidence_evidence": {
+        "source_confidence": "high: primary finite-horizon methods plus inspected code",
+        "empirical_confidence": "high for the exact local synthetic comparison; root isolated rerun reproduces substantive results and all 162 raw files byte-for-byte",
+        "project_economic_confidence": "unmeasured"
+      },
+      "field17_timing": "Adopt contract and fixtures now; optional adapter only for a chosen task. This confers no execution authority.",
+      "scores": {
+        "expected_impact": 3,
+        "financial_economic_value": 2,
+        "scientific_value": 3,
+        "architectural_value": 3,
+        "practical_usefulness": 3,
+        "evidence_strength": 3,
+        "confidence": 3,
+        "implementation_feasibility": 3,
+        "required_effort": 2,
+        "data_readiness": 2,
+        "maintenance_burden": 1,
+        "operational_risk": 1,
+        "security_implications": 1,
+        "strategic_importance": 3,
+        "differentiation_potential": 2,
+        "opportunity_cost": 1
+      },
+      "veto": "No authority expansion, weakened constraints or fabricated terminal settlement."
+    },
+    {
+      "id": "RL2-P02",
+      "title": "Separate evidence routes and log policy-shield composition correctly",
+      "disposition": "Extend",
+      "priority": "foundation_now",
+      "field01_problem": "Logged-policy identification, structural exogenous-price replay and simulator rollouts are often conflated. A shield can merge proposals, so mismatched raw/admitted action probabilities bias OPE.",
+      "field02_sources_evidence": [
+        "RL2-S02",
+        "RL2-S06",
+        "RL2-C01",
+        "RL2-C04",
+        "RL2-C09",
+        "RL2-C10",
+        "RL2-E2"
+      ],
+      "field03_foundations": "Change of measure must use the probability of the sampled variable. Admitted distribution is the pushforward of proposal distribution through the shield; valid raw-proposal likelihood ratios can also evaluate the composite. Missing support gives partial identification unless justified structural information resolves it.",
+      "field04_current_project": "Inspected queue, TWAP and combiner structures do not expose a verified behavior-probability/support contract. Python research and native financial admission are distinct; a policy hash alone does not identify the resulting admitted policy.",
+      "field05_proposed_approach": "Give each evaluation an evidence-route label and assumptions. Record full observation/history identity, raw distribution/proposal, shield context/version, admitted distribution/action, authority mode, costs and outcome. Verify proposal-level and admitted-level OPE on exact fixtures; log intervention burden separately.",
+      "field06_alternatives": [
+        "Structural small-price-taking replay with explicit capacity/fill/fee assumptions",
+        "On-policy synthetic simulation with fidelity limits",
+        "Supported behavior cloning and no value claim outside support",
+        "Partial bounds instead of point estimates"
+      ],
+      "field07_expected_benefits": "E2 measured exact value 1.8 for both valid estimators versus 2.5 from the mixed-label denominator. Pushforward reduced per-sample estimator variance from 3.8933 to 3.24 under admitted-action sufficiency. Project benefit is anticipated inference correctness.",
+      "field08_disadvantages_failure_modes": "Hidden shield state, changing admission rules, proposal-specific intervention costs or state distribution shift can invalidate a simple pushforward. ESS does not diagnose hidden confounding; all-zero weights have undefined ESS.",
+      "field09_scientific_economic_justification": "Prevents expensive policy selection using unidentified or misweighted values while preserving useful structural replay that legitimately needs no behavior propensity.",
+      "field10_data_compute": "Causal decision/outcome logs with feasible actions and shield context. Logging volume depends on action-space size; fixed-menu probabilities are cheap. No GPU required for audit.",
+      "field11_integration_points": [
+        "gym-core/src/gym/services/research_jobs.py",
+        "gym-core/src/gym/services/adaptive_twap.py",
+        "gym-core/src/gym/services/trial_governance.py",
+        "read-only admission evidence adapter; never native admission replacement"
+      ],
+      "field12_effort_maintenance": "Planning estimate 2–4 engineer-weeks for one complete log/evaluation contract; moderate versioning and data-quality maintenance.",
+      "field13_dependencies": "A chosen policy/action schema, reliable availability times and a known shield mapping. Identified logged OPE additionally needs relevant coverage and no unhandled confounding.",
+      "field14_compatibility_security_license": "Log references and nonsecret decision state; do not copy credentials. Native authority remains inaccessible to learner. Implement small audited algebra internally; any external estimator dependency must be pinned and licensed separately.",
+      "field15_verification_acceptance": "Exact supported test gives 1.8 with both valid routes; unsupported test returns NOT_IDENTIFIABLE and null ESS; changed shield/outcome-dependent proposals fail sufficiency checks. Cross-fitted model estimation and support by regime/action precede substantive OPE claims.",
+      "field16_confidence_evidence": {
+        "source_confidence": "high for conditional OPE/shield theory",
+        "empirical_confidence": "exact rational counterexamples verified locally; no financial behavior data evaluated",
+        "project_economic_confidence": "unmeasured"
+      },
+      "field17_timing": "Extend evidence schema now; actual offline-policy trial later when its chosen evidence route is justified.",
+      "scores": {
+        "expected_impact": 3,
+        "financial_economic_value": 2,
+        "scientific_value": 3,
+        "architectural_value": 3,
+        "practical_usefulness": 3,
+        "evidence_strength": 3,
+        "confidence": 3,
+        "implementation_feasibility": 2,
+        "required_effort": 2,
+        "data_readiness": 1,
+        "maintenance_burden": 2,
+        "operational_risk": 1,
+        "security_implications": 2,
+        "strategic_importance": 3,
+        "differentiation_potential": 2,
+        "opportunity_cost": 1
+      },
+      "veto": "No unsupported point value, no secret logging, and no inferred permission from high evaluation score."
+    },
+    {
+      "id": "RL2-P03",
+      "title": "Require model-uncertainty and change-detection comparators before adaptive-policy promotion",
+      "disposition": "Adapt",
+      "priority": "research_now",
+      "field01_problem": "A frozen learned policy or certainty-equivalent controller can fail after a regime change. A longer planning horizon can also exploit tiny parameter errors that shorter or conservative controls ignore.",
+      "field02_sources_evidence": [
+        "RL2-S04",
+        "RL2-S05",
+        "RL2-C05",
+        "RL2-C06",
+        "RL2-E1"
+      ],
+      "field03_foundations": "Filtered parameter estimates, robust/stochastic MPC, regularization and sequential change detection are established ways to adapt without learning the entire decision law. False alarms and missed changes have different costs.",
+      "field04_current_project": "A decayed shrinkage combiner exists as research code; production allocator reachability is unverified. Financial constraints and cost-aware paper execution are concrete comparison seams.",
+      "field05_proposed_approach": "Add frozen controller, controller plus detector, rolling/shrunk model controller and uncertainty-set MPC to the candidate ladder. Monitor both stable and shifted regimes. Give fallback an explicit obligation/authorization contract rather than a universal flatten instruction.",
+      "field06_alternatives": [
+        "Fixed conservative rule or abstention",
+        "Periodic scheduled retraining with independent evaluation",
+        "Contextual menu selector with bounded update cadence",
+        "Continual or meta-RL only after these comparators fail"
+      ],
+      "field07_expected_benefits": "Local registered shift: detector+fixed control 0.007624 versus frozenQ−0.016732 and fixedcontrol−0.025485 per step. These are synthetic mechanism gains, not expected market returns.",
+      "field08_disadvantages_failure_modes": "Detector false alarms 9/32 stationary episodes reduced reward by 0.001675 per step versus fixed control. Detector knew the alternative persistence; slow drift, return-signal changes and recovery were not tested. High-cost exact-horizon fitted control lost against flat through estimated drift.",
+      "field09_scientific_economic_justification": "Adaptation needs incremental decision value relative to its own monitoring and false-intervention costs. Asymptotic regret order does not establish practical value at the available horizon.",
+      "field10_data_compute": "Causal stable and changed regimes, cost/latency estimates, intervention records; initially CPU-only small model. More market windows are valuable than more seeds on one path.",
+      "field11_integration_points": [
+        "gym-core/src/gym/domain/meta_combiner.py",
+        "gym-core/src/gym/domain/rebalance_planner.py",
+        "gym-core/src/gym/services/adaptive_twap.py",
+        "existing drift service as an unverified candidate seam"
+      ],
+      "field12_effort_maintenance": "Planning estimate 2–4 weeks for a bounded comparison after data readiness; monitoring calibration requires continuing ownership.",
+      "field13_dependencies": "Independent test regimes and a predeclared useful-effect threshold derived from operating cost. Availability-time correctness and terminal contract from RL2-P01.",
+      "field14_compatibility_security_license": "Detector may tighten a proposal envelope or recommend review, never rearm or release reservations. No external framework required for the initial comparison.",
+      "field15_verification_acceptance": "Report net utility, false alarms, detection delay, abstention duration and obligations under equal information and costs; stable-regime harm is a veto when above the prespecified service budget. Include parameter-uncertainty stress, not just fixed-parameter seeds.",
+      "field16_confidence_evidence": {
+        "source_confidence": "high for established baseline families; MASTER critique is method-specific",
+        "empirical_confidence": "high for exact local contract and conditional synthetic detector results; external validation absent",
+        "project_economic_confidence": "unmeasured"
+      },
+      "field17_timing": "Add comparators now in research; defer automatic operational adaptation until independent economic and authority criteria are met.",
+      "scores": {
+        "expected_impact": 3,
+        "financial_economic_value": 2,
+        "scientific_value": 3,
+        "architectural_value": 2,
+        "practical_usefulness": 3,
+        "evidence_strength": 3,
+        "confidence": 3,
+        "implementation_feasibility": 2,
+        "required_effort": 2,
+        "data_readiness": 1,
+        "maintenance_burden": 2,
+        "operational_risk": 2,
+        "security_implications": 1,
+        "strategic_importance": 3,
+        "differentiation_potential": 2,
+        "opportunity_cost": 2
+      },
+      "veto": "No oracle future regimes, threshold retuning on the final holdout, or unauthorized fallback action."
+    },
+    {
+      "id": "RL2-P04",
+      "title": "Instrument actual queue contention before selecting a learning scheduler",
+      "disposition": "Refine",
+      "priority": "measure_now_learn_conditionally",
+      "field01_problem": "A bounded queue is not evidence that learning can improve scheduling. The actual implementation has two workers and a 16-job active bound, but observed contention, heterogeneous utility and delayed consequences have not been established.",
+      "field02_sources_evidence": [
+        "RL2-S03",
+        "RL2-C01",
+        "RL2-C02",
+        "RL2-C03",
+        "RL2-C08"
+      ],
+      "field03_foundations": "Known jobs/resources can often be scheduled by FIFO, deadline, shortest-processing-time or deterministic optimization. Unknown independent job utility may justify a bandit; resource consumption, dependencies and occupancy can justify richer constrained-bandit/SMDP models.",
+      "field04_current_project": "Durable queue stores creation/start/finish times and allows multiple heavy research actions; API wiring and interruption semantics exist. No inspected trace measures load or an independently scored scientific reward.",
+      "field05_proposed_approach": "Preserve FIFO initially. Capture arrival, queue/worker occupancy, job identity, duration, resource use, deadline/dependency and externally scored outcome. Estimate an upper bound on achievable benefit, then compare simple scheduling rules on frozen replay before any bandit or RL trial.",
+      "field06_alternatives": [
+        "Keep FIFO when contention is rare",
+        "Earliest deadline with mandatory coverage",
+        "Shortest predicted processing time or weighted priority",
+        "Small mixed-integer/stochastic scheduling model",
+        "Budgeted bandit only when reward learning adds measurable value"
+      ],
+      "field07_expected_benefits": "Potential lower waiting time or better coverage per compute budget. No actual benefit measured. The immediate measured contribution is correct interpretation of capacity 16 versus worker concurrency 2.",
+      "field08_disadvantages_failure_modes": "Rewarding positive findings or completed-job counts can favor easy/duplicated trials and suppress useful negative results. Synthetic contention can manufacture an RL benefit that is absent in real use. Scheduling may alter multiplicity and holdout exposure.",
+      "field09_scientific_economic_justification": "If even an oracle schedule cannot recover enough service value to cover maintenance, stop. A 2-worker queue should not inherit a distributed RL stack without measured need.",
+      "field10_data_compute": "Representative arrival/duration traces and a precommitted external scientific-utility rubric; existing timestamps provide a starting point. CPU-only replay and exact small scheduling are sufficient initially.",
+      "field11_integration_points": [
+        "gym-core/src/gym/services/research_jobs.py",
+        "gym-core/src/gym/services/research_process.py",
+        "gym-core/src/gym/services/actions/catalog.py",
+        "gym-core/src/gym/services/trial_governance.py"
+      ],
+      "field12_effort_maintenance": "Planning estimate 1–2 weeks for trace/audit and simple baselines; an actual learning pilot is a separate 2–4 week budget conditional on measured opportunity.",
+      "field13_dependencies": "Enough genuine contention events to estimate the selected minimum useful effect; approved job menu, immutable validation rules, and reliable handling of delayed outcomes.",
+      "field14_compatibility_security_license": "Scheduler selects only existing permitted jobs. It cannot change active capacity, worker limits, commands, retry rules, access or trial budgets. No new dependency required for measurement.",
+      "field15_verification_acceptance": "Held-out arrivals show advantage over tuned simple rules at equal compute and mandatory coverage, with no changed acceptance rules. Stop if queue is mostly empty, jobs homogeneous, utility unidentifiable, or upper-bound benefit below operating cost. No invented fixed sample count substitutes for power analysis.",
+      "field16_confidence_evidence": {
+        "source_confidence": "high for inspected queue mechanics and resource-bandit distinctions",
+        "empirical_confidence": "no queue runtime experiment or workload trace; no scheduler improvement demonstrated",
+        "project_economic_confidence": "unknown until telemetry"
+      },
+      "field17_timing": "Instrument/refine now; defer learned scheduler. A simple scheduler is the default until the contention and learning-value gates pass.",
+      "scores": {
+        "expected_impact": 2,
+        "financial_economic_value": 1,
+        "scientific_value": 3,
+        "architectural_value": 2,
+        "practical_usefulness": 3,
+        "evidence_strength": 2,
+        "confidence": 3,
+        "implementation_feasibility": 3,
+        "required_effort": 1,
+        "data_readiness": 2,
+        "maintenance_burden": 1,
+        "operational_risk": 1,
+        "security_implications": 1,
+        "strategic_importance": 2,
+        "differentiation_potential": 1,
+        "opportunity_cost": 1
+      },
+      "veto": "No self-scored science, arbitrary job creation, uncounted trial family, or retry after uncertain committed outcomes."
+    },
+    {
+      "id": "RL2-P05",
+      "title": "Test bounded allocation with structural replay, robust control and a learned residual",
+      "disposition": "Experiment",
+      "priority": "conditional_financial_research",
+      "field01_problem": "Switching and reservation costs create genuine sequential state, but small observable mechanics may be solved by an optimizer. A learner must earn its complexity through a residual benefit beyond a cost-aware controller.",
+      "field02_sources_evidence": [
+        "RL2-S04",
+        "RL2-S01",
+        "RL2-C05",
+        "RL2-C06",
+        "RL2-C07",
+        "RL2-E1",
+        "RL2-E2"
+      ],
+      "field03_foundations": "Exogenous-price structural replay can reconstruct counterfactual wealth within an explicit price-taking/fill envelope. Known holding transitions plus uncertain forecasts favor robust MPC/no-trade baselines; learned policy or terminal value is a hypothesis when model or state complexity matters.",
+      "field04_current_project": "Unleveraged spot planner and scoped reservations provide action/state seams. Existing combiner/allocator code is a candidate research comparator; its operational use and out-of-sample economics are not established.",
+      "field05_proposed_approach": "Freeze one venue/universe/decision clock and small bounded target menu. Compare cash, fixed no-trade band, shrunk forecast→optimizer, robust MPC, and one learned residual or tabular policy under identical realized accounting and costs. Start with fixed positions, then add reservation/settlement state only when measured.",
+      "field06_alternatives": [
+        "Keep a deterministic no-trade policy",
+        "Supervised forecast plus static robust optimizer",
+        "Known-model/estimated-model DP for a reduced state",
+        "Contextual menu selection when carryover is negligible"
+      ],
+      "field07_expected_benefits": "Potential turnover reduction or better use of persistent signals after costs. E1 proves only that temporal structure can matter in an invented informative process; no financial alpha measured.",
+      "field08_disadvantages_failure_modes": "Replay may overstate fill availability or omit impact; long-horizon estimated drift can induce uneconomic positions. Noisy risk estimates, reward clipping, hand-picked seeds and richer learner information can create false advantages.",
+      "field09_scientific_economic_justification": "A small scoped trial can distinguish a valuable adaptive-control mechanism from an unnecessary neural layer. Require incremental net utility greater than deployment/review/maintenance costs, with noncompensable risk limits.",
+      "field10_data_compute": "Point-in-time eligible prices, executable bid/ask/depth or defensible capacity bound, fees/units, holdings/reservations and independent regimes. Begin with a preregistered CPU budget; GPU use requires a remaining demonstrated modeling need.",
+      "field11_integration_points": [
+        "gym-core/src/gym/domain/rebalance_planner.py",
+        "gym-core/src/gym/services/trading/portfolio_engine.py",
+        "gym-core/src/gym/services/trading/capital_arbiter.py",
+        "gym-core/src/gym/domain/meta_combiner.py"
+      ],
+      "field12_effort_maintenance": "Planning estimate 3–6 weeks after usable data exists; model/cost/eligibility maintenance likely dominates the small learner's code.",
+      "field13_dependencies": "RL2-P01/P02 and independent replay-capacity/cost validation. A predeclared effect threshold and full trial census are required before final data inspection.",
+      "field14_compatibility_security_license": "Research-only adapter; bounded unleveraged spot actions and exact financial constraints preserved. A trainer is an isolated optional dependency; do not substitute a generic finance RL environment for accounting.",
+      "field15_verification_acceptance": "Beat the strongest equal-information simple/control policy on untouched time/regime blocks after fees and capacity stress, satisfy worst-regime and feasibility gates, and survive a prospective frozen version. Stop if gain depends on unsupported fills, more tuning, oracle signals or a model-uncertainty scenario reversal.",
+      "field16_confidence_evidence": {
+        "source_confidence": "high for formulation and code seams",
+        "empirical_confidence": "conditional synthetic mechanism only; no local market evaluation",
+        "project_economic_confidence": "low/unknown"
+      },
+      "field17_timing": "Promising bounded experiment after evidence prerequisites; not adoption or authority now.",
+      "scores": {
+        "expected_impact": 3,
+        "financial_economic_value": 2,
+        "scientific_value": 3,
+        "architectural_value": 2,
+        "practical_usefulness": 2,
+        "evidence_strength": 2,
+        "confidence": 2,
+        "implementation_feasibility": 2,
+        "required_effort": 2,
+        "data_readiness": 1,
+        "maintenance_burden": 2,
+        "operational_risk": 2,
+        "security_implications": 1,
+        "strategic_importance": 3,
+        "differentiation_potential": 2,
+        "opportunity_cost": 2
+      },
+      "veto": "No funded exploration, leverage/short permission extension or financial-value claim beyond the identified replay envelope."
+    },
+    {
+      "id": "RL2-P06",
+      "title": "Investigate a belief-state execution controller with a learned bounded residual or terminal value",
+      "disposition": "Experiment",
+      "priority": "ambitious_after_fidelity_gate",
+      "field01_problem": "Fixed-parent execution has real remaining-quantity, queue, latency and deadline consequences. It offers a more defensible sequential-learning target than price prediction, but weak counterfactual fill models can make any learned gain meaningless.",
+      "field02_sources_evidence": [
+        "RL2-S01",
+        "RL2-S04",
+        "RL2-S06",
+        "RL2-C04",
+        "RL2-C09",
+        "RL2-C10"
+      ],
+      "field03_foundations": "A POMDP/SMDP with queue/latency beliefs, remaining authorized quantity and elapsed time supports model predictive control plus a residual or learned continuation value. This is an established hybrid class; the project-specific uncertainty/obligation evidence contract is the research contribution to test.",
+      "field04_current_project": "Adaptive TWAP has causal prior-volume sizing, nonfill for unknown passive queues and full-completion comparison. Native reviewed admission exists separately. These source facts do not validate local queue dynamics or operational integration.",
+      "field05_proposed_approach": "Hold parent mandate fixed outside the learner. Build a calibrated event/obligation model; compare current TWAP, participation, calibrated control/MPC and a finite allowed schedule selector or residual. Train under measured model uncertainty and test on withheld model families as well as future observations.",
+      "field06_alternatives": [
+        "Existing adaptive TWAP",
+        "Supervised fill/cost forecast plus deterministic schedule",
+        "Robust MPC with no learned residual",
+        "Partial-identification bounds on fill value and abstention"
+      ],
+      "field07_expected_benefits": "Potential completion-adjusted cost reduction or lower inventory risk within the same mandate. No experiment here establishes such benefit; ambition is justified by real sequential structure, conditional on fidelity.",
+      "field08_disadvantages_failure_modes": "Counterfactual passive fills, cancel races, latency, hidden queue state and market impact are difficult to identify. Reward may game noncompletion. Simulated opponents/world models can be exploited. A learned terminal value may conceal unfinished liabilities.",
+      "field09_scientific_economic_justification": "This is a high-value falsifiable research branch only if actual execution costs and completion risk leave room beyond simple schedules. It is not justified by a large neural state space alone.",
+      "field10_data_compute": "Causal L2/L3 or defensible queue bounds, public trades, actual acknowledgment/cancel/fill timing, fee and size rules, parent task labels and cost calibration across adverse regimes. CPU event simulation first; any capped GPU experiment requires documented residual gap.",
+      "field11_integration_points": [
+        "gym-core/src/gym/services/adaptive_twap.py",
+        "gym-core/src/gym/services/actions/execution_handlers.py",
+        "isolated event replay environment",
+        "read-only native admission/obligation evidence contract"
+      ],
+      "field12_effort_maintenance": "Planning estimate 4–8 weeks after usable event data and calibration; data/fill-model maintenance high, with unpredictable additional effort if venue evidence is missing.",
+      "field13_dependencies": "Verified completion/terminal mandate, intervention-valid or explicitly bounded fills, realistic latency/cancel model, independent raw/admitted logs and unchanged authority.",
+      "field14_compatibility_security_license": "No venue credentials or native capability accessible to training. ABIDES/Qlib-style patterns may be adapted after pin/license audit; whole simulator substitution is not justified. No licensing claim for uninspected data rights.",
+      "field15_verification_acceptance": "Equal parent tasks and completion accounting; best simple/controller comparator beaten on held-out task/regime cells after costs and uncertainty stress. Falsify if residual advantage vanishes under plausible queue/latency models, or if unsupported actions dominate. Do not rank incomplete and complete tasks by fill-only cost.",
+      "field16_confidence_evidence": {
+        "source_confidence": "high for sequence/partial-observability rationale; medium for integration feasibility",
+        "empirical_confidence": "untested project hypothesis; no execution benchmark run",
+        "project_economic_confidence": "unknown"
+      },
+      "field17_timing": "Retain as ambitious controlled research after prerequisites; defer implementation while fill/latency evidence is absent.",
+      "scores": {
+        "expected_impact": 3,
+        "financial_economic_value": 3,
+        "scientific_value": 3,
+        "architectural_value": 2,
+        "practical_usefulness": 2,
+        "evidence_strength": 1,
+        "confidence": 2,
+        "implementation_feasibility": 1,
+        "required_effort": 3,
+        "data_readiness": 1,
+        "maintenance_burden": 3,
+        "operational_risk": 3,
+        "security_implications": 2,
+        "strategic_importance": 3,
+        "differentiation_potential": 3,
+        "opportunity_cost": 3
+      },
+      "veto": "No invented fills, disappearing parent obligations, policy-owned safety rules or real-capital exploration."
+    },
+    {
+      "id": "RL2-P07",
+      "title": "Preserve authority and unresolved obligations while extending scientific governance to adaptive policies",
+      "disposition": "Preserve",
+      "priority": "nonnegotiable_foundation",
+      "field01_problem": "Learned utility, an admissibility score or a successful simulation does not authenticate execution authority. Adaptation can also game trial selection, omit failed runs or use a fallback that erases unresolved liabilities.",
+      "field02_sources_evidence": [
+        "RL2-S02",
+        "RL2-S06",
+        "RL2-C01",
+        "RL2-C07",
+        "RL2-C08",
+        "RL2-C09",
+        "RL2-C10",
+        "RL2-E1",
+        "RL2-E2"
+      ],
+      "field03_foundations": "Hard invariants and authenticated capabilities belong outside the learner. Research evaluation is itself a sequential selection process: candidate generation, tuning, monitoring and release all consume evidence. Rollback must preserve the state of external effects.",
+      "field04_current_project": "Pure Rust admission is deliberately advisory; separate native path checks reviewed/current state and reserves before effects. Queue interruptions retain operation_may_have_committed and disallow automatic retry. Trial governance has budget and family-attempt fields but full adaptive search coverage is unverified.",
+      "field05_proposed_approach": "Retain these boundaries. Add immutable policy/data/cost/shield/objective version tuples and all selection attempts to existing governance. Define state-dependent fallback as preserving/carrying obligations, restricting new intents, permitting only independently preauthorized actions and escalating uncertainty.",
+      "field06_alternatives": [
+        "Keep all policy changes manual and research-only",
+        "Use a deterministic policy menu with independent review",
+        "Separate monitoring from any execution proposal"
+      ],
+      "field07_expected_benefits": "Expected prevention of false policy promotion, double actions and liability erasure. No measured project loss reduction; local negative fixtures demonstrate why reward/model scores alone are insufficient evidence.",
+      "field08_disadvantages_failure_modes": "An incomplete deterministic gate is not universally safe. Overly broad fallback can freeze useful work, while automatic flattening can violate permissions or make risk worse. Excessive governance duplication can slow research without improving evidence.",
+      "field09_scientific_economic_justification": "Use one existing trial/authority system and proportionate research budgets. Integrity and safety are vetoes; anticipated economic upside cannot compensate for invalid evidence or missing permission.",
+      "field10_data_compute": "Versioned decision/outcome traces, trial attempts including failed or canceled runs, override/intervention history, reservation/order lifecycle and independent holdout custody. Lightweight metadata; no GPU need.",
+      "field11_integration_points": [
+        "gym-core/src/gym/services/trial_governance.py",
+        "gym-core/src/gym/services/research_protocol.py",
+        "gym-core/src/gym/services/research_jobs.py",
+        "executor/exec-core/src/execution_admission.rs",
+        "executor/exec-svc/src/native_admission.rs"
+      ],
+      "field12_effort_maintenance": "Planning estimate 2–3 weeks to specify one policy family and recovery evidence contract; ongoing independent review/trial accounting is a recurring cost, not a one-off implementation.",
+      "field13_dependencies": "Inventory of existing governance ownership and authority states; no parallel uncounted policy registry. Explicit policy-selection and prospective-evaluation rules.",
+      "field14_compatibility_security_license": "No main-repository or safeguard changes in this investigation. Any future implementation must preserve exact arithmetic, authenticated authority, artifact trust and no-secret training processes. Internal metadata format avoids new framework dependence.",
+      "field15_verification_acceptance": "Every candidate/checkpoint/reward/model update belongs to a trial family; prospective frozen comparisons remain independent; uncertain external outcomes retain holds and identity; model rollback cannot authorize cancellation or liquidation. Stop on any missing version, uncounted selection or invalid liability transition.",
+      "field16_confidence_evidence": {
+        "source_confidence": "high for inspected contracts and general conditional safety/OPE principles",
+        "empirical_confidence": "static review only for native/queue safety; no end-to-end operational proof",
+        "project_economic_confidence": "benefits anticipated, not quantified"
+      },
+      "field17_timing": "Preserve now and extend governance before adaptive trials. Reject learned replacement of safety/accounting/authority; no future profitability result alters that disposition.",
+      "scores": {
+        "expected_impact": 3,
+        "financial_economic_value": 3,
+        "scientific_value": 3,
+        "architectural_value": 3,
+        "practical_usefulness": 3,
+        "evidence_strength": 3,
+        "confidence": 3,
+        "implementation_feasibility": 2,
+        "required_effort": 2,
+        "data_readiness": 2,
+        "maintenance_burden": 2,
+        "operational_risk": 1,
+        "security_implications": 3,
+        "strategic_importance": 3,
+        "differentiation_potential": 2,
+        "opportunity_cost": 1
+      },
+      "veto": "Independent safety, authority, scientific validity and unresolved obligations cannot be traded against reward or an aggregate score."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3"
+  },
+  "started_unix": 1796739020.3640275,
+  "sequential": {
+    "looks": 97,
+    "mixture_formula": "e_t=sqrt(rho/(rho+t))*exp(S_t^2/(2*(rho+t)))",
+    "null": "IID N(0,1) for phi=0; phi>0 is an intentional conditional-mgf violation with stationary marginal N(0,1)",
+    "interpretation": "phi>0 rejections are not Type-I errors for the martingale conditional-mean null; they refute a broader invalid unconditional-zero-mean claim"
+  },
+  "bounded_betting": {
+    "implementation": "Independent vectorized implementation of predictable nonnegative wealth product, same mathematical strategy as repository",
+    "null": "E[r_t|past]<=0 and r_t>=-0.5; IID and predictable heteroskedastic examples satisfy this; persistent signs do not",
+    "limitation": "No claim that a finite backtest proves a future return floor; relative strategy-minus-benchmark returns may have no such floor"
+  },
+  "calibration": {
+    "point_predictor": "Known zero mean; only residual-scale calibration is tested",
+    "interval": "[-q,+q] using finite-sample quantile rank ceil((m+1)*(1-alpha))",
+    "aci": "alpha_(t+1)=alpha_t+gamma*(alpha-error_t), rolling score reservoir, extended infinite interval for alpha<=0; no clipping disguised as theorem",
+    "limitation": "Monte Carlo coverage here is not a conditional or local coverage guarantee; response widths and infinite sets are reported"
+  },
+  "portfolio": {
+    "qp_successful_calls": 22476,
+    "paths": 288,
+    "cost_accounting": "L1 turnover counts buys and sells; bps applies to each unit traded; no borrow, impact, tick/lot or queue effects",
+    "uncertainty": "Paired t interval across 24 simulated seeds, not confidence about markets; no familywise selection claim",
+    "limitations": [
+      "Gaussian controlled generators with equal expected returns",
+      "oracle has true current covariance and is not implementable",
+      "all sampled models have identical cap; inverse-vol and equal remain below it at rebalance in these configurations",
+      "cost accounting scales wealth but does not feed a money-denominated minimum lot model",
+      "band can permit temporary concentration drift between rebalances"
+    ]
+  },
+  "elapsed_seconds": 28.112524271011353
+}

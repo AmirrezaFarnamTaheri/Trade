@@ -1,0 +1,89 @@
+{
+  "status": "LOCAL_MARGIN_ORACLE_REVIEW_COMPLETE",
+  "date": "2026-12-08",
+  "source_changes": [],
+  "owned_test_file": "gym-core/tests/test_followthrough_margin_oracles.py",
+  "funded_authority": false,
+  "remaining": [
+    "Root final-source integration and durable delivery"
+  ],
+  "new_parameterized_cases": 88,
+  "baseline_total_passed": 140,
+  "baseline_seconds": 0.32,
+  "baseline_log": "09-margin-independent-baseline-03.log",
+  "baseline_junit": "09-margin-independent-baseline-03.xml",
+  "initial_baseline": {
+    "passed": 82,
+    "failed": 2,
+    "reason": "Test-only Decimal serialization scale assertions; corrected to numerical equality with exact schema, no production defect"
+  },
+  "source_sha256": "69c0fd1784307ee301296643f2a6c6c3d45778a8f7e2611625eb97ae9c878af2",
+  "test_sha256": "9494e68c15a8d1fcba5ab798b56f98486063840ebbb08dfeb9bb9da82fb28ab0",
+  "mutation_scope": {
+    "total_margin": 287,
+    "actual_non_message_reruns": 260,
+    "exception_text_only_exclusions": 27,
+    "workers": 2
+  },
+  "pass_one": {
+    "completed": 260,
+    "killed": 233,
+    "survived": 27,
+    "timeout": 0,
+    "harness_error": 0,
+    "all_sources_restored": true,
+    "shared_source_unchanged": true
+  },
+  "followup_oracles": [
+    "Both insolvent directions also checked without optional depth valuation overriding the reported equity",
+    "Both insufficient-depth close directions checked while still pending, including callback state and unchanged balances/fees"
+  ],
+  "second_pass": {
+    "completed": 27,
+    "killed": 3,
+    "survived": 24,
+    "timeout": 0,
+    "harness_error": 0,
+    "all_sources_restored": true
+  },
+  "final_observed": {
+    "actual_non_message_ids": 260,
+    "killed": 236,
+    "survived": 24,
+    "message_only_not_rerun": 27,
+    "classified_ids": 287
+  },
+  "semantic_disposition_counts": {
+    "KILLED_BY_PUBLIC_CONTRACT_ORACLE": 236,
+    "DIAGNOSTIC_TEXT_ONLY": 37,
+    "SCOPED_EQUIVALENCE_PROVED": 9,
+    "UNUSED_DEPTH_VALIDATION_CHANGE": 2,
+    "PRECISION_OUTPUT_CHANGE": 1,
+    "DECIMAL_REPRESENTATION_CHANGE": 2
+  },
+  "newly_killed_previously_surviving": 214,
+  "residual_production_defect_established": false,
+  "limitations": [
+    "Public paper margin contracts and recorded ordinary Decimal context only; no funded or real-market qualification",
+    "24 actual survivors retain explicit per-ID distinctions: scoped proofs, diagnostics, unused-tail validation, Decimal representation or precision changes",
+    "27 direct exception-text-only patches are statically characterized and explicitly not rerun; not called strictly equivalent"
+  ],
+  "artifacts": {
+    "09-margin-final-ledger.json": "266520df90656ee43478f41b2d4ea13c13614986eaded38e679dcc1a74d85829",
+    "09-margin-final-ledger.csv": "746faebe19df7b8ae3ff90be703093ae0bbaab2f316fc04c285f84e3101a950c",
+    "09-margin-independent-pass-1/manifest.json": "2e51c3a5c7006def6355d03a7d0dd6a09ef6908440a4fb66371dd2e4f940053c",
+    "09-margin-independent-pass-1/results.jsonl": "a1c33d8d565aec8b662b1c9c4d7ba88d38b0abe8a29b28686c512e541397f8fe",
+    "09-margin-independent-pass-1/summary.json": "1500e303a4aa82abbf5ee91235cfca78d0e5cf3069d8f70c383f6929086bb41f",
+    "09-margin-independent-pass-2/manifest.json": "a20f8061dd0f3c5f29277b7ec60b48b56d8766232044092776a06e2c72c757ed",
+    "09-margin-independent-pass-2/results.jsonl": "40d09b60661b645986f667dee1aaca60971e61038950a612efa4dfcb225b1495",
+    "09-margin-independent-pass-2/summary.json": "418b26319c76d641fce3181fd9f9694c6ffb3207a6149765f00eb77cc018a371",
+    "09-margin-semantic-witnesses.json": "7bc03b3677781e252bfa12a95b71c15714539101b7d6662f14834107d4b4d3f0",
+    "09-margin-semantic-witnesses.py": "b779570b463d42d6c11ae5197e337c0b7d50f552c4d70283e7c1ab4b5a588b08",
+    "09-margin-independent-baseline-03.xml": "963539a4b866ef68e722f242398bc0094a6344f444f7933dddb5c000e36bcd03"
+  },
+  "verification": {
+    "scoped_ruff": "PASS",
+    "new_file_diff_check": "PASS",
+    "full_semantic_ledger_ids": 287
+  }
+}

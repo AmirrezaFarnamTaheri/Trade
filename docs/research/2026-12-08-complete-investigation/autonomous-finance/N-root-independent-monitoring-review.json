@@ -1,0 +1,104 @@
+{
+  "reviewer": "root, separate from experiment author; same model family/shared workspace",
+  "at_utc": "2026-12-08T17:48:44.131387+00:00",
+  "status": "SUPPORTED_WITH_SCOPE_QUALIFICATIONS",
+  "checked": "Protocol/code/output hashes; deterministic regeneration of same frozen noise; independent threshold/tail formulas; all450000 existing first-alarm records; summary probabilities/delays/costs",
+  "new_trials": 0,
+  "author_module_imported": false,
+  "hash_checks": {
+    "monitoring-protocol.md": true,
+    "monitoring-config.json": true,
+    "monitoring_experiment.py": true,
+    "output/noise-audit.npz": true,
+    "output/per-path-results.npz": true,
+    "output/results.csv": true,
+    "output/results.json": true,
+    "regenerated_noise": true,
+    "audit_prefix": true
+  },
+  "rows": [
+    {
+      "mean": 0,
+      "rule": "naive_per_test",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 0.0,
+      "analytic_false_probability": 0.9999649473337512
+    },
+    {
+      "mean": 0,
+      "rule": "finite_family_bonferroni",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 4.440892098500626e-15,
+      "analytic_false_probability": 0.04877652165565405
+    },
+    {
+      "mean": 0,
+      "rule": "infinite_alpha_spending",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 5.551115123125783e-16,
+      "analytic_false_probability": 0.04888387254166493
+    },
+    {
+      "mean": 1.5,
+      "rule": "naive_per_test",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 3.552713678800501e-15,
+      "analytic_false_probability": 0.994079470779666
+    },
+    {
+      "mean": 1.5,
+      "rule": "finite_family_bonferroni",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 6.52278231427772e-12,
+      "analytic_false_probability": 0.024693136318447717
+    },
+    {
+      "mean": 1.5,
+      "rule": "infinite_alpha_spending",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 7.51754214434186e-12,
+      "analytic_false_probability": 0.048649589839402374
+    },
+    {
+      "mean": 3,
+      "rule": "naive_per_test",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 6.661338147750939e-16,
+      "analytic_false_probability": 0.994079470779666
+    },
+    {
+      "mean": 3,
+      "rule": "finite_family_bonferroni",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 4.298783551348606e-13,
+      "analytic_false_probability": 0.024693136318447717
+    },
+    {
+      "mean": 3,
+      "rule": "infinite_alpha_spending",
+      "raw_first_alarm_and_delay_match": true,
+      "max_metric_error": 2.991384917550022e-11,
+      "analytic_false_probability": 0.048649589839402374
+    }
+  ],
+  "max_metric_error": 2.991384917550022e-11,
+  "minor_display_rounding": [
+    {
+      "mean": 3,
+      "rule": "finite_family_bonferroni",
+      "field": "conditional_detection_wilson95",
+      "reported": [
+        0.9999212377481855,
+        1.0000000000000002
+      ],
+      "note": "Floating rounding only; clamp presentation to[0,1]."
+    }
+  ],
+  "limitations": [
+    "Known-variance independent normal statistics only; product formulas rely on independence. Union-bound error control relies on valid marginal tests.",
+    "These are50000 shared innovation sequences, not450000 independent financial observations.",
+    "Five-standard-error verification tolerance is an implementation check, not a simultaneous inferential guarantee. Individual95%simulation intervals need not all contain exact probabilities.",
+    "First-alarm stopping without restart; no post-alarm repeated adaptation is simulated. Research/switching costs3and7are stipulated abstract units, with no switch benefit or net financial utility.",
+    "Alpha spending here is not a confidence sequence and is not asserted optimal for change detection."
+  ]
+}

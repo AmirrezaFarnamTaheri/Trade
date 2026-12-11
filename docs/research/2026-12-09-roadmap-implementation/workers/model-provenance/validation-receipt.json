@@ -1,0 +1,26 @@
+{
+  "schema": "model-provenance-software-receipt/1",
+  "recorded_at": "2026-12-09T00:05:49.750653+00:00",
+  "baseline_sha": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "planning_commit": "dd6cc71775a21f958e9ac3194cd35944d78636bb",
+  "software_commit": "39658a9185d60b0b0beec66ba4167a929d6a65d2",
+  "source_sha256": {
+    "gym-core/src/gym/domain/model_provenance.py": "93a833602e16e8472773b6e7ffcca6bbf2e3875f97c3dd811b2228f837789387",
+    "gym-core/src/gym/services/model_provenance.py": "151972852794e0cff3bb4ac49150965da36beaa949fb617f61bc38e677d24847",
+    "gym-core/tests/test_model_provenance.py": "a8cc68b53794bf58251dbb69fab371466104d4401257965236607770ed6f8bd7",
+    "docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/run_example.py": "9d56673130d5fa09630735ec5a96599f17f6679f3711f71be7d77fcbaf0a0053",
+    "docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/protocol.json": "58f2afc2c87385086e76e78de075283d57606740d116a99be80bbee0741c4fc1"
+  },
+  "targeted_tests": 59,
+  "architecture_boundary_tests": 8,
+  "ruff": "PASSED",
+  "complexity": "0 functions above 20; 0 problems",
+  "native_example": "PASSED",
+  "model_calls": 0,
+  "training_runs": 0,
+  "protected_cohort_reads": 0,
+  "source_authenticity_verified": false,
+  "independent_review": "PENDING",
+  "prospective_performance": "NOT_MEASURED",
+  "funded_authority": false
+}

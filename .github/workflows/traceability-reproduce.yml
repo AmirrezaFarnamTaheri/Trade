@@ -1,0 +1,47 @@
+name: Reproduce roadmap traceability
+on:
+  pull_request:
+    paths:
+      - 'docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/**'
+      - '.github/workflows/traceability-reproduce.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: traceability-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch the exact public source and independently regenerate twice
+        run: |
+          set -euo pipefail
+          directory=docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability
+          git fetch --no-tags --depth=1 origin 272aeff297256138195ae89772679a202967df73
+          export GIT_NO_LAZY_FETCH=1 GIT_NO_REPLACE_OBJECTS=1
+          python "$directory/build_traceability.py"
+          (
+            cd "$directory"
+            sha256sum recommendation-traceability.json recommendation-traceability.md source-manifest.json validation.json
+          ) > "$RUNNER_TEMP/traceability-sha256.txt"
+          python "$directory/build_traceability.py"
+          (cd "$directory" && sha256sum -c "$RUNNER_TEMP/traceability-sha256.txt")
+          git diff --stat -- "$directory"
+      - name: Require committed generated artifacts to match the public source
+        run: |
+          git diff --exit-code -- docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.json docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.md docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/source-manifest.json docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/validation.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: reproduced-roadmap-traceability
+          path: |
+            docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.json
+            docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.md
+            docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/source-manifest.json
+            docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/validation.json

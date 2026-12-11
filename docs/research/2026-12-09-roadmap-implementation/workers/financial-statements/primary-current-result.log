@@ -1,0 +1,47 @@
+{
+  "status": "RECONCILED_REVIEW_REQUIRED",
+  "reported_checks": [
+    {
+      "id": "balance",
+      "kind": "BALANCE_SHEET",
+      "bindings": {
+        "assets": "assets",
+        "liabilities_and_equity": "total"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "1000000.0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "f-181",
+        "f-221"
+      ],
+      "accounting_semantics_verified": false
+    },
+    {
+      "id": "cash",
+      "kind": "CASH_ROLLFORWARD",
+      "bindings": {
+        "opening": "opening",
+        "closing": "closing",
+        "change": "change"
+      },
+      "residual": "0",
+      "exact": true,
+      "rounding_to_nearest_bound": "1500000.0",
+      "within_assumed_rounding": true,
+      "status": "EXACT",
+      "fact_ids": [
+        "f-355",
+        "f-274",
+        "f-356",
+        "f-352"
+      ],
+      "accounting_semantics_verified": false
+    }
+  ],
+  "source_authenticity_verified": false,
+  "accounting_review_verified": false,
+  "excerpt_sha256": "ecf5f6ccc54f147dcbfb4c60504b241d5ba67ad6d6a2e75ff178eae89d222e5a"
+}

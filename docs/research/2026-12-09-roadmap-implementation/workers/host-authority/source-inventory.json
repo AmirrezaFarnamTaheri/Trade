@@ -1,0 +1,115 @@
+{
+  "schema": "host-authority-source-inventory/1",
+  "integration_commit": "9b7eea4e441a506a17bad0988734003812cc792b",
+  "as_of_user_date": "2026-12-09",
+  "files": [
+    {
+      "path": "scripts/windows/Install-ReadOnlyExecutor.ps1",
+      "sha256": "80ee330b2d8942c60bc35979760dcadfccf70a961dad7b0b7fcec00a366ad652",
+      "bytes": 10244,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "scripts/windows/Test-ReadOnlyExecutor.ps1",
+      "sha256": "fbe1968ea13f05947242512512c8b147d88254154c1fa1c633c9f56e2368a7a1",
+      "bytes": 10999,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "scripts/windows/Test-UnprivilegedExecutorAccess.ps1",
+      "sha256": "ae38bdd636d00ae3307215eae76d459a42f7f513f7a3a081f471939b9d7293e0",
+      "bytes": 11062,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "scripts/windows/Test-ExecutorInstalledHost.ps1",
+      "sha256": "94c4af6c8f29b546a8e891d3edafc2c4d1063bc82bdd68ae5b8c078ba189a4c6",
+      "bytes": 17261,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "scripts/windows/Test-ExecutorOperator.ps1",
+      "sha256": "18bfb0ff141a0b80a08271707d3eb141b717448574b3f47f422b779a120f2f88",
+      "bytes": 8595,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "scripts/windows/Assert-ExecutorDrillManifest.ps1",
+      "sha256": "5c604996172ff66333169b99a3640d66643d94e74f2f5de88f164408ca084e62",
+      "bytes": 3657,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "scripts/windows/Get-OperatorLogonSid.ps1",
+      "sha256": "e172f5cc530c74ed70b08a8c5842b0266807651d46a182f27b5aac80dcafc834",
+      "bytes": 5425,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "scripts/windows/Invoke-ExecutorCredentialRecovery.ps1",
+      "sha256": "712b9711546d01b00df2e4d77b0482f08fcb739eb51487de6c7a02246e9499e8",
+      "bytes": 2521,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "gym-core/src/gym/services/arm_preflight.py",
+      "sha256": "202b1490a02480a5d5530c13807bf0f1c258cf67f5ba3c76fab5867ee47da294",
+      "bytes": 16639,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "gym-core/src/gym/commands/maintenance.py",
+      "sha256": "cc1f1b888d5a81e23861b76979e142c005973d67b17f43b3f01cc05a55fcaac8",
+      "bytes": 20381,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "gym-core/src/gym/cli.py",
+      "sha256": "89417c4de9fb9666124c66c243f8a783d5326ae5b1e9e61bafd43ccda39b8d7e",
+      "bytes": 44093,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "executor/exec-core/src/arming.rs",
+      "sha256": "f5e40ea9d0d49ba1c6868d3778ba64619893fb80241e71ecc6e72481d0079583",
+      "bytes": 9732,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "executor/exec-svc/src/arm_control.rs",
+      "sha256": "61725f1a44f31e1c26b201f137ab2dc86c807bb622878ca1c7995b9c7206f620",
+      "bytes": 15422,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "executor/exec-svc/src/vault_arm.rs",
+      "sha256": "6e1f9c773dd3fdf2108e298fd55c6a3409662eb7cb4a43fb04bebe3e7951be4a",
+      "bytes": 19194,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    },
+    {
+      "path": "executor/exec-svc/src/owner_evidence.rs",
+      "sha256": "d4d51fd021bbc2023c84be5a55acd0ab5fb7749dceefb0f852d14bd7d77dbabe",
+      "bytes": 5330,
+      "review_kind": "BOUNDED_SOURCE_INSPECTION",
+      "host_execution": "NOT_PERFORMED"
+    }
+  ],
+  "limitations": [
+    "Hashes bind inspected source bytes only; they do not establish installed binaries or runtime behavior."
+  ]
+}

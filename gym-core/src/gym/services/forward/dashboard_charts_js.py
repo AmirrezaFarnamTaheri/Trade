@@ -386,6 +386,28 @@ DASHBOARD_JS_STUDIES = (
     "  if (items.length) drawBarChart('c-orth', items, { fmt: v => v.toFixed(2), bottomPad: 72 });\n"
     '}\n'
     '\n'
+    '''// Forward score presentation: missing valuations are not cash or successful evidence.
+function forwardText(value) {
+  return String(value ?? 'UNAVAILABLE').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+function forwardNumber(value, digits, prefix = '', suffix = '', scale = 1) {
+  return typeof value === 'number' && Number.isFinite(value) && Number.isFinite(value * scale)
+    ? prefix + (value * scale).toFixed(digits) + suffix : 'Unavailable';
+}
+function forwardStatus(score) {
+  return `${forwardText(score.status)}<br><small>Evidence: ${forwardText(score.evidence_status)}; Valuation: ${forwardText(score.valuation_status)}; Accounting: ${forwardText(score.accounting_status)}; Inference: ${forwardText(score.inference_status)}</small>`;
+}
+function forwardNav(score, withReturn = false) {
+  let value = forwardNumber(score.paper_nav, 2, '$');
+  if (withReturn) value += ` (${forwardNumber(score.cum_ret_pct, 2, '', '%')})`;
+  if (!Number.isFinite(score.paper_nav) && Number.isFinite(score.last_marked_nav)) {
+    value += `<br><small>Last marked only: ${forwardNumber(score.last_marked_nav, 2, '$')} (not a current valuation); basis: ${forwardText(score.last_marked_nav_basis)}</small>`;
+  }
+  return value;
+}
+
+'''
     '// Panel 8: Side-Asymmetric Smart Execution & Live Forward Champion Tracker\n'
     'function drawSmartAndForward() {\n'
     '  const groups = [];\n'
@@ -398,15 +420,15 @@ DASHBOARD_JS_STUDIES = (
     '  const f = DATA.forward_score || {};\n'
     '  const h = DATA.operational_health || {};\n'
     "  document.getElementById('t-fwd').innerHTML = `\n"
-    '    <thead><tr><th>Live Champion Forward Tracker</th><th>Status</th><th>Forward Days</th><th>Paper NAV</th><th>e-Process</th><th>Cash Weight</th><th>Live NBX / WLX Spread</th><th>Watchdog Health</th></tr></thead>\n'
+    '    <thead><tr><th>Paper Forward Tracker (DISARMED)</th><th>Status</th><th>Forward Days</th><th>Paper NAV</th><th>Diagnostic e-process (not a validated e-value)</th><th>Cash Weight</th><th>Live NBX / WLX Spread</th><th>Watchdog Health</th></tr></thead>\n'
     '    <tbody><tr class="leader-row">\n'
     '      <td>70% BASE_13_S1_S5 (XAUT) + 30% Frozen GRU-Ignition</td>\n'
-    '      <td class="pos">${f.status || \'PENDING\'}</td>\n'
-    '      <td>${f.forward_days || 0} (${f.observations || 0} snaps)</td>\n'
-    "      <td>$${(f.paper_nav || 1000).toFixed(2)} (${(f.cum_ret_pct || 0) >= 0 ? '+' : ''}${(f.cum_ret_pct || 0).toFixed(2)}%)</td>\n"
-    '      <td>${(f.e_process || 1).toFixed(4)}</td>\n'
-    '      <td>${((f.latest_cash_weight ?? 1) * 100).toFixed(1)}%</td>\n'
-    "      <td>${f.median_live_nobitex_spread_bps ?? '—'} / ${f.median_live_wallex_spread_bps ?? '—'} bps</td>\n"
+    '      <td class="acc">${forwardStatus(f)}</td>\n'
+    '      <td>${forwardNumber(f.forward_days, 2)} (${forwardNumber(f.observations, 0)} snaps)</td>\n'
+    '      <td>${forwardNav(f, true)}</td>\n'
+    '      <td>${forwardNumber(f.e_process, 4)}</td>\n'
+    '      <td>${forwardNumber(f.latest_cash_weight, 1, \'\', \'%\', 100)}</td>\n'
+    '      <td>${forwardNumber(f.median_live_nobitex_spread_bps, 2)} / ${forwardNumber(f.median_live_wallex_spread_bps, 2)} bps</td>\n'
     '      <td class="${h.overall_status === \'OK\' ? \'pos\' : \'acc\'}">${h.overall_status || \'—\'} (DISARMED)</td>\n'
     '    </tr></tbody>\n'
     '  `;\n'
@@ -460,25 +482,25 @@ DASHBOARD_JS_STUDIES = (
     '  const f1 = DATA.forward_score || {};\n'
     '  const f2 = DATA.v2_forward_score || {};\n'
     "  document.getElementById('t-v2').innerHTML = `\n"
-    '    <thead><tr><th>Parallel Live Forward Track (DISARMED)</th><th>Status</th><th>Days (Snaps)</th><th>Paper NAV</th><th>e-Process</th><th>Cash Weight</th><th>Live NBX / WLX Spread</th></tr></thead>\n'
+    '    <thead><tr><th>Parallel Paper Forward Track (DISARMED)</th><th>Status</th><th>Days (Snaps)</th><th>Paper NAV</th><th>Diagnostic e-process (not a validated e-value)</th><th>Cash Weight</th><th>Live NBX / WLX Spread</th></tr></thead>\n'
     '    <tbody>\n'
     '      <tr>\n'
     '        <td>v1 Champion: 70% BASE_13 (XAUT) + 30% 2h GRU6</td>\n'
-    '        <td class="acc">${f1.status || \'PENDING\'}</td>\n'
-    '        <td>${f1.forward_days || 0} (${f1.observations || 0})</td>\n'
-    '        <td>$${(f1.paper_nav || 1000).toFixed(2)}</td>\n'
-    '        <td>${(f1.e_process || 1).toFixed(4)}</td>\n'
-    '        <td>${((f1.latest_cash_weight ?? 1) * 100).toFixed(1)}%</td>\n'
-    "        <td>${f1.median_live_nobitex_spread_bps ?? '—'} / ${f1.median_live_wallex_spread_bps ?? '—'} bps</td>\n"
+    '        <td class="acc">${forwardStatus(f1)}</td>\n'
+    '        <td>${forwardNumber(f1.forward_days, 2)} (${forwardNumber(f1.observations, 0)})</td>\n'
+    '        <td>${forwardNav(f1)}</td>\n'
+    '        <td>${forwardNumber(f1.e_process, 4)}</td>\n'
+    '        <td>${forwardNumber(f1.latest_cash_weight, 1, \'\', \'%\', 100)}</td>\n'
+    '        <td>${forwardNumber(f1.median_live_nobitex_spread_bps, 2)} / ${forwardNumber(f1.median_live_wallex_spread_bps, 2)} bps</td>\n'
     '      </tr>\n'
     '      <tr class="leader-row">\n'
     '        <td>v2 Champion: 70% ACCEL+Metals + Joint ADMM + 30% Twin GRU11 Path-PnL (Conformal/DD)</td>\n'
-    '        <td class="pos">${f2.status || \'PENDING\'}</td>\n'
-    '        <td>${f2.forward_days || 0} (${f2.observations || 0})</td>\n'
-    '        <td>$${(f2.paper_nav || 1000).toFixed(2)}</td>\n'
-    '        <td>${(f2.e_process || 1).toFixed(4)}</td>\n'
-    '        <td>${((f2.latest_cash_weight ?? 1) * 100).toFixed(1)}%</td>\n'
-    "        <td>${f2.median_live_nobitex_spread_bps ?? '—'} / ${f2.median_live_wallex_spread_bps ?? '—'} bps</td>\n"
+    '        <td class="acc">${forwardStatus(f2)}</td>\n'
+    '        <td>${forwardNumber(f2.forward_days, 2)} (${forwardNumber(f2.observations, 0)})</td>\n'
+    '        <td>${forwardNav(f2)}</td>\n'
+    '        <td>${forwardNumber(f2.e_process, 4)}</td>\n'
+    '        <td>${forwardNumber(f2.latest_cash_weight, 1, \'\', \'%\', 100)}</td>\n'
+    '        <td>${forwardNumber(f2.median_live_nobitex_spread_bps, 2)} / ${forwardNumber(f2.median_live_wallex_spread_bps, 2)} bps</td>\n'
     '      </tr>\n'
     '    </tbody>\n'
     '  `;\n'
@@ -492,10 +514,22 @@ DASHBOARD_JS_STUDIES = (
     "    label: r.symbol.replace('USDT', ''),\n"
     '    v1: r.wlx_spread_bps,\n'
     '    v2: r.nbx_spread_bps,\n'
-    "    extra: `NBX vs WLX Basis: ${r.nbx_vs_wlx_basis_bps != null ? (r.nbx_vs_wlx_basis_bps >= 0 ? '+' : '') + r.nbx_vs_wlx_basis_bps + ' bps' : '—'}`,\n"
+    "    extra: `NBX vs WLX receipt-time basis: ${r.nbx_vs_wlx_basis_bps_exact != null ? r.nbx_vs_wlx_basis_bps_exact + ' bps' : 'Unavailable'}; ${r.comparison_status}`,\n"
     '  }));\n'
     '  if (groups.length) {\n'
     "    drawGroupedBars('c-live-venue', groups, 'Wallex Spread', 'Nobitex Spread', '#f59e0b', '#22c55e', v => v.toFixed(1) + 'bp');\n"
+    '  }\n'
+    '\n'
+    "  let status = document.getElementById('live-venue-observation-status');\n"
+    "  if (!status) { status = document.createElement('div'); status.id = 'live-venue-observation-status'; document.getElementById('c-live-venue').after(status); }\n"
+    '  status.replaceChildren();\n'
+    "  const scope = document.createElement('p');\n"
+    "  scope.textContent = `Comparison as of ${lv.as_of || 'unknown'}; receipt-age limit ${lv.comparison_policy?.max_age_seconds ?? 'unknown'}s; skew limit ${lv.comparison_policy?.max_skew_seconds ?? 'unknown'}s. Quotes are observations, not executable arbitrage or verified settlement.`;\n"
+    '  status.append(scope);\n'
+    '  for (const row of lv.spreads || []) {\n'
+    "    const line = document.createElement('p');\n"
+    "    line.textContent = `${row.symbol}: ${row.comparison_status}; NBX receipt ${row.nbx_observation?.available_at ?? 'missing'}, event ${row.nbx_observation?.event_at ?? 'not supplied'} (${row.nbx_observation?.status ?? 'unknown'}); WLX receipt ${row.wlx_observation?.available_at ?? 'missing'}, event ${row.wlx_observation?.event_at ?? 'not supplied'} (${row.wlx_observation?.status ?? 'unknown'}); receipt skew ${row.receipt_skew_seconds ?? 'unknown'}s; basis ${row.nbx_vs_wlx_basis_bps_exact ?? 'unavailable'} bps (rounded to 0.01 bps).`;\n"
+    '    status.append(line);\n'
     '  }\n'
     '\n'
     "  const priority = ['USDT', 'BTC', 'ETH', 'XRP', 'SOL', 'DOGE', 'ADA', 'LTC'];\n"

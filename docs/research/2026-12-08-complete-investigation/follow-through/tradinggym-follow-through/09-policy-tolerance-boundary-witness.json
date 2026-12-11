@@ -1,0 +1,85 @@
+{
+  "script_sha256": "4023418404a96baf15110cc446e3b18f4dfc454cf8713f9942115f1597baab68",
+  "receipt": {
+    "id": 2466,
+    "case": {
+      "name": "tolerance_boundary_alpha0.000334295753094327877840667566441592213922639410056279849615535653842399420425977069534450454940271114237589372402741172356_beta0.2",
+      "options": {
+        "method": "risk-parity",
+        "lookback": 3
+      },
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "observations": {
+        "BTCUSDT": [
+          [
+            "2026-10-29 09:00:00+00:00",
+            "100"
+          ],
+          [
+            "2026-10-30 09:00:00+00:00",
+            "90.0"
+          ],
+          [
+            "2026-10-31 09:00:00+00:00",
+            "90.0"
+          ],
+          [
+            "2026-11-01 09:00:00+00:00",
+            "99.00"
+          ]
+        ],
+        "ETHUSDT": [
+          [
+            "2026-10-29 09:00:00+00:00",
+            "100"
+          ],
+          [
+            "2026-10-30 09:00:00+00:00",
+            "101.9966570424690567212215933243355840778607736058994372015038446434615760057957402293046554954505972888576241062759725882764400"
+          ],
+          [
+            "2026-10-31 09:00:00+00:00",
+            "97.9167907607702944523727295913621607147463426616634597134436908577231129655639106201324692756325733973033191420249336847453824000000000000000000000000"
+          ],
+          [
+            "2026-11-01 09:00:00+00:00",
+            "99.8783998927164954845723261643132433627554214449434073509631509116953456423498815474626120876695531435824934162105241424537864463955100870517437620419"
+          ]
+        ]
+      }
+    },
+    "first_sweep_error": "0.000100000000000000000000000000000000000000000000000000000000",
+    "baseline": {
+      "result": "RETURN",
+      "value": {
+        "status": "READY",
+        "weights": {
+          "BTCUSDT": "0.257246110579",
+          "ETHUSDT": "0.742753889420"
+        },
+        "risk_contribution_error": "0.000100000000080303804966484680030155276384396122471597995172",
+        "risk_basis": "Realized target risk contributions after weight/correlation caps and rounding; constraints can prevent equal risk."
+      }
+    },
+    "mutant": {
+      "result": "RETURN",
+      "value": {
+        "status": "READY",
+        "weights": {
+          "BTCUSDT": "0.257284363417",
+          "ETHUSDT": "0.742715636582"
+        },
+        "risk_contribution_error": "2.3373081641205948129904829262072474064463080502507E-11",
+        "risk_basis": "Realized target risk contributions after weight/correlation caps and rounding; constraints can prevent equal risk."
+      }
+    },
+    "strict_output_equal": false,
+    "actual_mutated_sha256": "80522173957b98283114b685698f6ba58b80969522baa2ba91eec82a6f951181",
+    "attempts": 413,
+    "beta_search_count": 2
+  },
+  "note": "No production/test source changed. Boundary search uses the first-sweep equation only for fixture construction; the retained before/after values execute the actual public API."
+}

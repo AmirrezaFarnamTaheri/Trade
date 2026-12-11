@@ -1,0 +1,21 @@
+{
+  "entries": 145,
+  "ecosystems": {
+    "Python": 50,
+    "Python build declaration": 2,
+    "Cargo": 93
+  },
+  "license_statuses": {
+    "EXACT_INSTALLED_LICENSE_FILES_OBSERVED": 45,
+    "LOCKED_VERSION_NOT_INSTALLED": 3,
+    "LOCAL_REPOSITORY_LICENSE_OBSERVED": 8,
+    "DECLARED_BUILD_DEPENDENCY_NOT_INSTALLED": 2,
+    "EXACT_CACHED_CRATE_LICENSE_FILES_OBSERVED": 83,
+    "EXACT_CACHED_CRATE_MANIFEST_ONLY": 4
+  },
+  "unique_evidence_files": 364,
+  "license_files_observed": 228,
+  "cached_crate_archives_matching_lock": 87,
+  "evidence_archive_sha256": "522d446ba371b0a4ab9788d922489249c0d83e3d6155f1cee638281be28e0f9a",
+  "register_sha256": "910f5fbd310b3f173fce1c43281e442ad02daa495e203635d302d32af424752c"
+}

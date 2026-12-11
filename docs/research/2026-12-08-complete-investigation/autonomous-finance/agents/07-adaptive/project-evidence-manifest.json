@@ -1,0 +1,139 @@
+{
+  "at_utc": "2026-12-08T17:26:06.573153+00:00",
+  "baseline_preceded_inspection": true,
+  "records": [
+    {
+      "repository": "/workspace/scratch/d0ff2123179f/Trade",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "status_porcelain": "",
+      "mode": "read_only_inspection",
+      "files": [
+        {
+          "path": "gym-core/src/gym/domain/meta_combiner.py",
+          "sha256": "6fe5c74854f7ff179c39f81aa59184fd05708e47bc31d083ef82a20aff6ce449"
+        },
+        {
+          "path": "gym-core/src/gym/domain/meta_gateway.py",
+          "sha256": "3188679108c5791e3472c6d8419521179a9a43f44c7628a6f04700d15387b768"
+        },
+        {
+          "path": "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+          "sha256": "7f98bfcd02a8ec7475bbdb98dcf2604c1f44fe382fd81c86cb34173982077c2c"
+        },
+        {
+          "path": "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+          "sha256": "a761feff74c4d839a4b208450b4d81432cf293fe9e6e98e41e4edd30542344de"
+        },
+        {
+          "path": "gym-core/src/gym/domain/regime.py",
+          "sha256": "3f3a9347d9977ed439bb41e8db3d06a43bd8a968ea13e55ab1b3749dd40353f1"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecast_graph.py",
+          "sha256": "6965fcf1e50f91600dac9ef3c5337e9f8389632a2162279f62bf98cf2db83f31"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecasts/safe_model_weights.py",
+          "sha256": "404ffd71d17f646e94ac6cff093295c647fd52ef9d3e45bf8bedfd7269bf71db"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecasts/proposals.py",
+          "sha256": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecast_evaluation.py",
+          "sha256": "6ed0d6eb6239ad262dc94e4d77b11cade8828d8d1644ba05d8be3e7408d1f360"
+        },
+        {
+          "path": "gym-core/src/gym/services/adaptive_twap.py",
+          "sha256": "988b946b90bd16db2b2b4876a139a0fbdb6ed28ffa049173ca2da6119b8afee9"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/forward_helpers.py",
+          "sha256": "61c0c34c1898d4fdbc1670c3bca786d3a8647c0e157b47c343d1e257937c7a04"
+        },
+        {
+          "path": "gym-core/scripts/meta_label_fit.py",
+          "sha256": "e5096baa7717c04bf3f6ad118c28be0ecbf0c6c802ab21f1ecdeefa5482baa43"
+        },
+        {
+          "path": "gym-core/src/gym/services/governance/qualification.py",
+          "sha256": "c4fa266fd885bb27ab6ba2a75b686af4eeb70f9d3f71ee4b1d7ef33809323fcd"
+        },
+        {
+          "path": "gym-core/tests/verification_oracles/test_skfolio_oracle.py",
+          "sha256": "84f08f20d81427979a85484499659ec9583689ac7775525c71ac5510cb409013"
+        }
+      ]
+    },
+    {
+      "repository": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "status_porcelain": "",
+      "mode": "read_only_inspection",
+      "files": [
+        {
+          "path": "gym-core/src/gym/domain/meta_combiner.py",
+          "sha256": "1d4a2a991f3b477cf65b61b1115569d456ab10724d32c78d337681aa267ff134"
+        },
+        {
+          "path": "gym-core/src/gym/domain/meta_gateway.py",
+          "sha256": "3188679108c5791e3472c6d8419521179a9a43f44c7628a6f04700d15387b768"
+        },
+        {
+          "path": "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+          "sha256": "f0d3a89fbf0bbd6af7c093e22b56983a0f673a83a1ba01f6736e87c21df467f4"
+        },
+        {
+          "path": "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+          "sha256": "ef1f0c5ca78d4b7b709a5d94c1b6c6252c0aa409ebd04831266a066966d3931d"
+        },
+        {
+          "path": "gym-core/src/gym/domain/regime.py",
+          "sha256": "3f3a9347d9977ed439bb41e8db3d06a43bd8a968ea13e55ab1b3749dd40353f1"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecast_graph.py",
+          "sha256": "6965fcf1e50f91600dac9ef3c5337e9f8389632a2162279f62bf98cf2db83f31"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecasts/safe_model_weights.py",
+          "sha256": "404ffd71d17f646e94ac6cff093295c647fd52ef9d3e45bf8bedfd7269bf71db"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecasts/proposals.py",
+          "sha256": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b"
+        },
+        {
+          "path": "gym-core/src/gym/domain/forecast_evaluation.py",
+          "sha256": "6ed0d6eb6239ad262dc94e4d77b11cade8828d8d1644ba05d8be3e7408d1f360"
+        },
+        {
+          "path": "gym-core/src/gym/services/adaptive_twap.py",
+          "sha256": "988b946b90bd16db2b2b4876a139a0fbdb6ed28ffa049173ca2da6119b8afee9"
+        },
+        {
+          "path": "gym-core/src/gym/services/forward/forward_helpers.py",
+          "sha256": "61c0c34c1898d4fdbc1670c3bca786d3a8647c0e157b47c343d1e257937c7a04"
+        },
+        {
+          "path": "gym-core/scripts/meta_label_fit.py",
+          "sha256": "bc70679367fe8c2e5a3c78478fc3cf9fe819fba90604592b0012e6d78210efe8"
+        },
+        {
+          "path": "gym-core/src/gym/services/governance/qualification.py",
+          "sha256": "29925eaabb1f0cfd930c4d6a60148bd95ade107eeb6f8c7670db6a3964556139"
+        },
+        {
+          "path": "gym-core/tests/verification_oracles/test_skfolio_oracle.py",
+          "sha256": "84f08f20d81427979a85484499659ec9583689ac7775525c71ac5510cb409013"
+        }
+      ]
+    },
+    {
+      "prior_receipt": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+      "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+      "status": "read only; claimed historical verification not rerun by specialist 07"
+    }
+  ]
+}

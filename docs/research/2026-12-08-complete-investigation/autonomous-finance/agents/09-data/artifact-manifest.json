@@ -1,0 +1,200 @@
+{
+  "schema": "specialist-artifact-manifest/1",
+  "agent": "09-data",
+  "created_utc": "2026-12-08T18:06:26.278724+00:00",
+  "root": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/09-data",
+  "file_count": 37,
+  "total_bytes": 3171482,
+  "files": [
+    {
+      "path": "baseline-freeze.json",
+      "bytes": 682,
+      "sha256": "673911eb35ae3014a5c3e98bdd09d2ce9b2dac85c7282bd5e589c410a0e8f4ab"
+    },
+    {
+      "path": "experiment/config.json",
+      "bytes": 554,
+      "sha256": "983cf0fe771e85510bb46606dfde50d8073b0cb90ef33c68f8f30850bf822aff"
+    },
+    {
+      "path": "experiment/expected-fixture.json",
+      "bytes": 1928,
+      "sha256": "aae552d5261fd37e9f571c5caaaf1e0f01dad95c08ccea3a620aeb27b6f18073"
+    },
+    {
+      "path": "experiment/expected-gate.json",
+      "bytes": 1563,
+      "sha256": "248815b93ac5aaa604423ac8b9e6aa0084acd6468b9745e102a4d6abdc89adf7"
+    },
+    {
+      "path": "experiment/fixture.py",
+      "bytes": 3330,
+      "sha256": "e54601619420d1c518073048b283b6c882b4911eb4996d9a9b82f48ba30a73d9"
+    },
+    {
+      "path": "experiment/implementation-freeze.json",
+      "bytes": 479,
+      "sha256": "ca76fdcefc68f870b1ee71896405f3807129972f74e4ed3a5b129d2d2efc2ea2"
+    },
+    {
+      "path": "experiment/oracle.py",
+      "bytes": 1642,
+      "sha256": "ab64188e6b0eea65a4504e8966dbf05e7bac6f7b4e6b4ea217f590d6ee881e44"
+    },
+    {
+      "path": "experiment/protocol.md",
+      "bytes": 6746,
+      "sha256": "1bf0031814ef4356df664de4014e826abad4121578d14b212015c10eb5b0e635"
+    },
+    {
+      "path": "experiment/registration.json",
+      "bytes": 629,
+      "sha256": "1b71220b699c618f354459b1a44870faa2b82ca83191fda13c38685eccc3ccdc"
+    },
+    {
+      "path": "experiment/reproduction-stdout.json",
+      "bytes": 6170,
+      "sha256": "e9acbd0d3292deb706da7b6cb061e0e02f719c12be28e0c100708d607c50f8d0"
+    },
+    {
+      "path": "experiment/reproduction.json",
+      "bytes": 2116,
+      "sha256": "3b89990f94a9d4c57a95e5105bd765e655bb1b62a62bed17180045cd3dd774d5"
+    },
+    {
+      "path": "experiment/results/confirmation-raw.csv",
+      "bytes": 546558,
+      "sha256": "bc839b6d1808ab66a2ca74689280c0c77ff64acac7aa3d484ef65e410a5c4072"
+    },
+    {
+      "path": "experiment/results/fixture-queries.json",
+      "bytes": 5492,
+      "sha256": "f859ae8ecf8f381ba56b4b81cb026c3dd5e87b9edbf06abae660b083e202468b"
+    },
+    {
+      "path": "experiment/results/fixture-records.json",
+      "bytes": 8013,
+      "sha256": "3253f81168010778772592971a6eb83d19ad1f4ff408d2a4970399fcef245c87"
+    },
+    {
+      "path": "experiment/results/gate-results.json",
+      "bytes": 4391,
+      "sha256": "7cbfd63bd6fc4ab4f543fbcfb4a31f82f53e699f2f9fd119ba968a620d3a8ae4"
+    },
+    {
+      "path": "experiment/results/pit-all-results.json",
+      "bytes": 31623,
+      "sha256": "4d1eca46f98b73b173f619234739981fc72fad33558f25b95821c15d1b90d54f"
+    },
+    {
+      "path": "experiment/results/pit-invariance.json",
+      "bytes": 926,
+      "sha256": "762d80cee1de4804d7e8e80969dace6a1ddd4116e3222d7f40fe35fc5c2557ae"
+    },
+    {
+      "path": "experiment/results/research-mc-raw.csv",
+      "bytes": 2282235,
+      "sha256": "4beb20c75ca6e77b4e4cf582b7327a495df384da4718dd465a66494877644d63"
+    },
+    {
+      "path": "experiment/results/research-oracle-checks.json",
+      "bytes": 20576,
+      "sha256": "55bb7f6ef53c1ece1594a3dae79de9b10ff74d3761aeb51ae2da39d8b962f837"
+    },
+    {
+      "path": "experiment/results/research-subsets.json",
+      "bytes": 65265,
+      "sha256": "e42b63cd0dd72a93727c0184fa1cbbdb8690714206933635038951ef5144fa4e"
+    },
+    {
+      "path": "experiment/results/result-manifest.json",
+      "bytes": 1898,
+      "sha256": "85ea235f0b7878c84315baa7922284fbe1ab16d41f8cd090d2f71f04f4f1e404"
+    },
+    {
+      "path": "experiment/results/run-metadata.json",
+      "bytes": 351,
+      "sha256": "a320a57c785ca51fb9122946f4c874104c5ae6eb501ee02fc5e618c07a5724ba"
+    },
+    {
+      "path": "experiment/results/summary.json",
+      "bytes": 6170,
+      "sha256": "e9acbd0d3292deb706da7b6cb061e0e02f719c12be28e0c100708d607c50f8d0"
+    },
+    {
+      "path": "experiment/run.py",
+      "bytes": 13028,
+      "sha256": "234a07ebf13ad762f595dd03628d7ea9c67d6413b63e31bc321885a37ea1c0b3"
+    },
+    {
+      "path": "experiment/selector.py",
+      "bytes": 2539,
+      "sha256": "f7cb3f0854d44cb75bb20e12525dd793df7c46a9ac92cb2a79feabccd9194adc"
+    },
+    {
+      "path": "final-quality-check.json",
+      "bytes": 983,
+      "sha256": "37a1dba03bc2983f0a38be245d1caa4ebdfacbb9d2c16ca6b9f6e1ce8c5006e4"
+    },
+    {
+      "path": "independent-baseline.md",
+      "bytes": 17610,
+      "sha256": "9609bc35863d3ef9350b4ee736837a8ed5619b64612537d2f982be9aeded4d02"
+    },
+    {
+      "path": "mandate.md",
+      "bytes": 1917,
+      "sha256": "3493978b1ecc183ee165bf75e319c221f379400d289b62297f2b5bd934349c01"
+    },
+    {
+      "path": "negative-open-questions.md",
+      "bytes": 5120,
+      "sha256": "651affadd2a9df9d7875349d1fa7089c655785c458ca185b8a54b1dd440c0f5b"
+    },
+    {
+      "path": "progress.md",
+      "bytes": 1107,
+      "sha256": "606660584d71a50790bcd6c585a1a8ec915c5ab6b390a87bec0473988251a47e"
+    },
+    {
+      "path": "project-source-manifest.json",
+      "bytes": 2500,
+      "sha256": "0314c19ef598a23ebf6470f19cd4f09e2ed6bd1f09843274ee86fd19eb7b2993"
+    },
+    {
+      "path": "recommendations.json",
+      "bytes": 35090,
+      "sha256": "9d8ab1b5a8bc0125821d50a06280fbd7dc78a245571cfd9eed754aa4e9592bb3"
+    },
+    {
+      "path": "report.md",
+      "bytes": 29969,
+      "sha256": "954e9538f17ba91e8a614da44388bfe56a51b5570fa0b572806905dde5a59a48"
+    },
+    {
+      "path": "research-notes.md",
+      "bytes": 5823,
+      "sha256": "7c98a3043ecec797384f03df719f732cf49e93052ab9285b659ee57e9eff4bf7"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 17207,
+      "sha256": "4a3391e7c6850e7ba2bf7f69f0aa7c6a22b4c24d6d8c0e62dbaee5a6bb7de790"
+    },
+    {
+      "path": "technology-matrix.json",
+      "bytes": 5220,
+      "sha256": "3e20ef6fd15b5296f0f00d6ec9586ca6a62f01844f8f5ed2ff81bfdccacc8e6f"
+    },
+    {
+      "path": "write_recommendations.py",
+      "bytes": 34032,
+      "sha256": "1f4571800576eafa223cc2e1262e56a34f56ba2c6f9c81f3222e07d05eed64dc"
+    }
+  ],
+  "excluded": [
+    "__pycache__ caches",
+    "artifact-manifest.json self digest"
+  ],
+  "baseline_sha256": "9609bc35863d3ef9350b4ee736837a8ed5619b64612537d2f982be9aeded4d02"
+}

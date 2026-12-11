@@ -1,0 +1,195 @@
+{
+  "status": "SCOPED_IMPLEMENTATION_AND_VERIFICATION_COMPLETE",
+  "date": "2026-12-08",
+  "worktree": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+  "findings": {
+    "R12": "IMPLEMENTED_EXPLICIT_DEPENDENCIES_AND_COMPATIBILITY_SEAMS",
+    "ARCH-03": "ALL_SEVEN_NAMED_REVERSE_LOOKUPS_REMOVED",
+    "R19": "ASSESSED_NO_ADDITIONAL_RUNTIME_RETIREMENT_PROVEN_SAFE"
+  },
+  "inventory": [
+    {
+      "module": "services/collector_catalog.py",
+      "before_sha256": "5383966868489c4e4dab3b85a655cb0e9c1696ec1deaea256ba6e9d68558f8f3",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "b90ba0255671e102fedacac03f77415b9d2fe58a2fa3f93ca9cd850d8399248c",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "services/collector_streams.py",
+      "before_sha256": "df2515c02c30423e271325a3d3f6c8292df3d83aa6538590ff19513d4f19191c",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "222301f86dadbddd1bd15a5092a9fc740a86f4ed1d41c4936514848e79583536",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "adapters/segments.py",
+      "before_sha256": "ee93f97518d6ee5a521b7c1d371b06d1a292eb2029e744176cb6dcb898837199",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "e5d96be04687e69a570cf15f9afe2ed4a6b9b96aa03b727d0bd0e31a0bf1305d",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "adapters/persistence/store_replay.py",
+      "before_sha256": "3d3948393dbe5d13dceefdf36585e1033f60f191705379d1da9b7d889cca9d70",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "d08081c09ae64328f204542ca682bb8a5ad27f12c79a22c9978921c013961375",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "services/portfolio_replay/replay_helpers.py",
+      "before_sha256": "f67ae1ee501aef9b4b09edbccc4fcff2fe3258522d653e9ee1958800ebfda5e4",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "e02d9ad24c3cf1c84e07bc3f5142be284c3230ce6ca1c9794eba28c5fe68fe7e",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    },
+    {
+      "module": "services/forward/champion_forward_scorer.py",
+      "before_sha256": "3287857a7ed025bd483078f576bf0d913b18234ed1362c5f815c07684b6b9ffa",
+      "reverse_lookup_present_at_architecture_start": false,
+      "owner": "remaining_ledger",
+      "after_sha256": "8caab1234843c70e57b29d76fa124310bece9c42ff17e2c77bfeef83287e45a6",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_BY_REMAINING_LEDGER"
+    },
+    {
+      "module": "commands/account_maintenance.py",
+      "before_sha256": "8f201fd1ccca7073ca034d7c212e5a49f2d92de0a42adfbab403b3c61db2b10a",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation",
+      "after_sha256": "7b5f6a04d90a22c10ca9c57961c45a07686c4296841190123812dbe9c4d53fca",
+      "reverse_lookup_remaining": false,
+      "status": "MIGRATED_AND_VERIFIED"
+    }
+  ],
+  "source_sha256": {
+    "gym-core/src/gym/services/collector.py": "f333629ace21abdadb04e25888f3d21c19ef3e4b5bca642517253fc8de26d649",
+    "gym-core/src/gym/services/collector_catalog.py": "b90ba0255671e102fedacac03f77415b9d2fe58a2fa3f93ca9cd850d8399248c",
+    "gym-core/src/gym/services/collector_streams.py": "222301f86dadbddd1bd15a5092a9fc740a86f4ed1d41c4936514848e79583536",
+    "gym-core/src/gym/services/collector_policy.py": "4b2428930902ec4e82b0e30c9f5dfd5acb462bf7f15739523bc24f38caf9ba77",
+    "gym-core/src/gym/adapters/store.py": "5217417a6972be6692210ff2b820dffc7f52631541b767011ebf4ecfb41e82f6",
+    "gym-core/src/gym/adapters/segments.py": "e5d96be04687e69a570cf15f9afe2ed4a6b9b96aa03b727d0bd0e31a0bf1305d",
+    "gym-core/src/gym/adapters/storage_policy.py": "22ddaa3d575b66e9bb4c5a79b06858ff792d8ef664f36a56091fb95d921d6b6b",
+    "gym-core/src/gym/adapters/persistence/financial_store.py": "df52c01ca9aacfb1ebba52f6fb1a464977257594d3f1e6b82d9370f80ed55b2b",
+    "gym-core/src/gym/adapters/persistence/store_replay.py": "d08081c09ae64328f204542ca682bb8a5ad27f12c79a22c9978921c013961375",
+    "gym-core/src/gym/commands/maintenance.py": "cc1f1b888d5a81e23861b76979e142c005973d67b17f43b3f01cc05a55fcaac8",
+    "gym-core/src/gym/commands/account_maintenance.py": "7b5f6a04d90a22c10ca9c57961c45a07686c4296841190123812dbe9c4d53fca",
+    "gym-core/src/gym/services/portfolio.py": "6c3ba8045f005bab4e4598bc4a91c6ac92ff1aede275bcc17925f737b9cd4c90",
+    "gym-core/src/gym/services/portfolio_replay/replay_helpers.py": "e02d9ad24c3cf1c84e07bc3f5142be284c3230ce6ca1c9794eba28c5fe68fe7e",
+    "gym-core/src/gym/services/portfolio_replay/replay_setup.py": "8a722167405e44bb53fc8584e1099a383dcca981b8827b0fe93a5fee1839ffad",
+    "gym-core/src/gym/services/portfolio_replay/replay_reporting.py": "a9cf5ddde66e5fe657e2ad5aa57da10ca20b1508f7fdb0f05719fd457c4889e4",
+    "gym-core/tests/test_followthrough_architecture.py": "533c4d89c486bb1279c2d2db78c7dc252502d5eb50049e8a153b875c6788aca0"
+  },
+  "public_import_after": {
+    "exit_code": 0,
+    "stdout": "2\n",
+    "stderr": ""
+  },
+  "verification": [
+    {
+      "passed": 188,
+      "failed": 0,
+      "seconds": 17.22,
+      "warnings": 3,
+      "log": "07-architecture-pytest-01.log",
+      "tests": [
+        "test_import_boundaries.py",
+        "test_architecture.py",
+        "test_collector_catalog.py",
+        "test_rest_rate.py",
+        "test_collector_maintenance.py",
+        "test_collector_websocket.py",
+        "test_collector_publication.py",
+        "test_bybit_reference_collector.py",
+        "test_historical_metadata.py",
+        "test_storage_guards.py",
+        "test_financial_store.py",
+        "test_portfolio_workflow.py",
+        "test_portfolio_fx_risk.py",
+        "test_portfolio_venue_portability.py",
+        "test_portfolio_mixed_route.py",
+        "test_portfolio.py",
+        "test_portfolio_rules.py",
+        "test_run_identity_golden.py",
+        "test_single_engine_parity.py",
+        "test_account_workflows_callbacks.py",
+        "test_market_workflows.py",
+        "test_regressions_safety_boundaries.py"
+      ]
+    },
+    {
+      "passed": 14,
+      "failed": 0,
+      "seconds": 0.87,
+      "log": "07-architecture-pytest-03.log",
+      "tests": [
+        "test_followthrough_architecture.py"
+      ]
+    },
+    {
+      "tool": "ruff",
+      "result": "PASS",
+      "log": "07-architecture-ruff.log"
+    },
+    {
+      "tool": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "retirement": {
+    "historical_register_rows": 1651,
+    "proven_dead_runtime_implementations": 0,
+    "runtime_paths_deleted_or_moved": [],
+    "reason": "External callers and frozen/checkpoint obligations are not exhaustively discharged; preserve public compatibility paths."
+  },
+  "limitations": [
+    "Existing tests characterize known public monkeypatch seams; undocumented external consumers remain unknown",
+    "Forward scorer migration belongs to remaining_ledger and its Q07 evidence",
+    "No production or funded runtime qualification performed"
+  ],
+  "remaining": [
+    "Root integration/review"
+  ],
+  "forward_owner_receipt": {
+    "owner": "remaining_ledger",
+    "integration_passed": 100,
+    "new_tests": 38,
+    "files": {
+      "05-forward-data-remediation.md": "941945caeb7536404e1cff04a97b6dfeffc30ef7d3a6d622893524ba91db72e6",
+      "05-forward-data-results.json": "11c417accc8d63371692911718cec0f30f1e85b96f6959c15f219d3333e2c6ef",
+      "05-forward-test-final-results.xml": "f38c378415e758a92d830de5d6bab2e1e4e569820a20fdec99c9e9422400922e"
+    },
+    "scope": "Immutable recorded-only marking removes the seventh reverse facade; scoped Ruff and diff checks pass.",
+    "previous_receipt_files": {
+      "05-forward-data-remediation.md": "1fbe746469fddaa525c36f63e052c42950672dd8a724ac020f998a750c8ffad1",
+      "05-forward-data-results.json": "ccaf8040ba0c731212e079e2dc08c8004785fe4422d614c3d8228278c0918695",
+      "05-forward-test-results.xml": "dd21d5404320d5f21b14b41ba9de24fe054b3c7bf4eacb4f267467e4aa63bca3"
+    },
+    "integration_seconds": 2.17,
+    "engine_manifest_file": "05-forward-engine-manifest.json",
+    "engine_manifest_sha256": "3ca94e2cb2d3b296013c333420e497ac8677d980972f4e97dc5d479b92a58ad9",
+    "reported_engine_digest": "9f6751bd80fb98afe668f36b086c5e18068a09438bab682ce590f44a5ba93325",
+    "note": "Final owner receipt includes the frozen policy exact-cap and microstructure fixes;449 engine files. Root compares final integration snapshot and records its final receipts.",
+    "receipt_history": [
+      {
+        "files": {
+          "05-forward-data-remediation.md": "a6ca87aaddee0fcf5eddd939fe1fab78169d76d76ca19c9f87ac4390f063d163",
+          "05-forward-data-results.json": "164ce4b8934f7ac908867299bea5990dc258879d5927a8fb01352301464d5263",
+          "05-forward-test-results.xml": "b4532062ad109c026d57d39e5aae4ebe219058d33dfea0db22535d2d976f069a"
+        },
+        "reported_engine_digest": "42cee9d4e7f7474ce150494798de0feb1aa3e2ac8375030f1d34c87267f48132",
+        "note": "Latest owner refresh after scorer refactor and virtual-paper metadata; source snapshot predates subsequent microstructure correction and root must compare it with final engine snapshot."
+      }
+    ]
+  }
+}

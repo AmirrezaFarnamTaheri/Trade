@@ -1,0 +1,164 @@
+{
+  "schema": "tradinggym-worker-checkpoint/1",
+  "worker": "qualification-traceability",
+  "status": "COMPLETE_SCOPED_MAPPING",
+  "source_commit": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "purpose": "Individually map every original recommendation and capability to scoped implementation, evidence references, remaining work and external gates.",
+  "source_record_counts": {
+    "recommendations": 133,
+    "capabilities": 28
+  },
+  "completed": [
+    "Mapped all 133 recommendations and 28 capabilities individually with explicit delivery and remaining gates",
+    "Retained original priorities and exact source-record/field references for acceptance and verification",
+    "Pinned 22 evidence groups and 118 unique source/test/report paths with explicit git show reads",
+    "Inspected the complete initial-to-final source diff; generated public links from coordinator-verified exact-tree publication mapping",
+    "Validated original ID sets, unique rows, path existence, Python AST parse and absence of false full qualification",
+    "Simplified scanner-triggering ordinary prose before publication; final working-tree scan and generator lint pass",
+    "Rebuilt from independent public-only Git objects; original decisions and evidence hashes stayed identical, and invalid source controls refused before output changes"
+  ],
+  "next_step": "Coordinator integrates the public-source recovery amendment and verifies publication readback; later source changes still require scoped review rather than automatic qualification",
+  "acceptance": [
+    "Exactly all 133 recommendation IDs and 28 capability IDs with no duplicate/omission",
+    "Original priority and acceptance references retained",
+    "Each row has explicit delivered scope and remaining gate",
+    "No path existence or inherited test receipt is treated as installed or prospective qualification"
+  ],
+  "funded_authority": false,
+  "validation": {
+    "command": "python docs/research/2026-12-09-roadmap-implementation/workers/qualification-traceability/build_traceability.py",
+    "exit_code": 0,
+    "recommendations": 133,
+    "capabilities": 28,
+    "pinned_paths": 118,
+    "fresh_behavioral_tests": false,
+    "fresh_public_only_regeneration": true,
+    "recovery_checkpoint": "public-recovery-checkpoint.json"
+  },
+  "limitations": [
+    "Record completeness is not implementation completeness",
+    "Referenced test/source existence is not a new execution or independent semantic audit",
+    "Unknown owner/rights/host/prospective evidence remains unqualified",
+    "Preflight wording is a separate later amendment; full-suite execution is recorded by the coordinator, not this mapper"
+  ],
+  "artifacts": [
+    {
+      "path": "build_traceability.py",
+      "sha256": "ee20a721b5ace86c12a8c741f4f43baeb4a862946577446cd1e157ec09796687",
+      "bytes": 15888
+    },
+    {
+      "path": "capability-decisions.psv",
+      "sha256": "742fc5323221e8717b7b39ffa4d9170c6057e84b6f57808b1229b5fddb2e4891",
+      "bytes": 8578
+    },
+    {
+      "path": "public-recovery-after.txt",
+      "sha256": "38db2d3280602c2e2668db74db1cf99c24d3f2d26bfdbd073a34adf691edeab9",
+      "bytes": 104
+    },
+    {
+      "path": "public-recovery-amendment.json",
+      "sha256": "ef827bc97c945ce3e431e2fab680fe2fef4ca1fdada722b17780373f0a5d37d5",
+      "bytes": 4098
+    },
+    {
+      "path": "public-recovery-before.txt",
+      "sha256": "3ebc1fe72936fa8061fa8b0018c92b8a9d57dd9f4ca11f443c82b0a2f8605c1a",
+      "bytes": 1448
+    },
+    {
+      "path": "public-recovery-checkpoint.json",
+      "sha256": "84b61abb8b7fcee0f5d652ad4686000fc7a49ce4e900d3ef7185448b57a4979f",
+      "bytes": 1258
+    },
+    {
+      "path": "publication-checks.json",
+      "sha256": "b7b07d97b1c710258a8a3ff2440e43120ef238b0550a5ca54186d1586b35006c",
+      "bytes": 970
+    },
+    {
+      "path": "recommendation-decisions.psv",
+      "sha256": "d1368a6ab8e25b0a8267cc3d7d95524803026d8d3b2b7dd0891519926da1a4b3",
+      "bytes": 37849
+    },
+    {
+      "path": "recommendation-traceability.json",
+      "sha256": "12aea46b257302b1cb1f4f288dfab52b260ad3dc57b1c60669bfb4388621dd74",
+      "bytes": 196800
+    },
+    {
+      "path": "recommendation-traceability.md",
+      "sha256": "b7c7cb03962133685bd0bbc4dc4163ef6af2f32bf79d3f5d58d2813c8f451e7f",
+      "bytes": 93505
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "615e970ec69103773a1170baaed80ef733c2821aa9fa41522648116419f998b8",
+      "bytes": 39985
+    },
+    {
+      "path": "traceability-inputs.json",
+      "sha256": "1a0d1304a8c34e0e5e3d20124489d18ea03a6d13790222737793f0c0a456a6a3",
+      "bytes": 11758
+    },
+    {
+      "path": "validation.json",
+      "sha256": "b774f03006fc7febb0f6ca34188ee1f1ad0a359cd0f13a0254bf652197115b80",
+      "bytes": 1035
+    }
+  ],
+  "public_source_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+  "prior_artifact_snapshot": {
+    "baseline_commit": "617b36b4e5a9aee535454c71acd99958286c7a1b",
+    "artifacts": [
+      {
+        "path": "build_traceability.py",
+        "sha256": "1d96457b5ffec0b906c742533eecc29dda29b5c988d6eb55ac4f042bbbff5f7e",
+        "bytes": 14962
+      },
+      {
+        "path": "capability-decisions.psv",
+        "sha256": "742fc5323221e8717b7b39ffa4d9170c6057e84b6f57808b1229b5fddb2e4891",
+        "bytes": 8578
+      },
+      {
+        "path": "publication-checks.json",
+        "sha256": "b7b07d97b1c710258a8a3ff2440e43120ef238b0550a5ca54186d1586b35006c",
+        "bytes": 970
+      },
+      {
+        "path": "recommendation-decisions.psv",
+        "sha256": "d1368a6ab8e25b0a8267cc3d7d95524803026d8d3b2b7dd0891519926da1a4b3",
+        "bytes": 37849
+      },
+      {
+        "path": "recommendation-traceability.json",
+        "sha256": "3e22791b4b36f5ac74b08e4cf0a7f8f4f4cf162b063790f630a93d4d7dacbeeb",
+        "bytes": 196727
+      },
+      {
+        "path": "recommendation-traceability.md",
+        "sha256": "735cbe810ef93fccfa231a271c1d393a640e5b9b6c4a2d7ea0c56dc328f14584",
+        "bytes": 93148
+      },
+      {
+        "path": "source-manifest.json",
+        "sha256": "e30ff2d4c4135aab8628410296e44daf1a8e2173f663c79fe2edda48f20ba018",
+        "bytes": 39912
+      },
+      {
+        "path": "traceability-inputs.json",
+        "sha256": "1a0d1304a8c34e0e5e3d20124489d18ea03a6d13790222737793f0c0a456a6a3",
+        "bytes": 11758
+      },
+      {
+        "path": "validation.json",
+        "sha256": "d263018452fdc0b511deb131eac75b5597b8a8aa9ee0285b68abf4aaf87e24e3",
+        "bytes": 962
+      }
+    ]
+  },
+  "source_retrieval_commit": "67a030c660d41e9c4339807fa0317f7c73f36e23",
+  "recovery_amendment": "public-recovery-amendment.json"
+}

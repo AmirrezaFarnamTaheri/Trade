@@ -1,0 +1,39 @@
+{
+  "schema": "tradinggym-independent-arithmetic-after/1",
+  "reviewed_local_code_commit": "214b462e980ef1cd943c3cf2c2e88de22674cb31",
+  "original_source_token_limit": 96,
+  "fractional_places_limit": 32,
+  "computed_token_limit": 160,
+  "derivation_context": {
+    "precision": 256,
+    "Emax": 999999,
+    "Emin": -999999
+  },
+  "offset_sequences": [
+    {
+      "adjustment_order": [
+        "1",
+        "-1"
+      ],
+      "status": "RECONCILED_REVIEW_REQUIRED",
+      "normalized": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "exact_expected_result": true
+    },
+    {
+      "adjustment_order": [
+        "-1",
+        "1"
+      ],
+      "status": "RECONCILED_REVIEW_REQUIRED",
+      "normalized": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "exact_expected_result": true
+    }
+  ],
+  "ambient_exponent_case": {
+    "status": "UNRECONCILED",
+    "residual": "900",
+    "raises_overflow": false
+  },
+  "input_limits_unchanged": true,
+  "authority_unchanged": true
+}

@@ -1,0 +1,207 @@
+{
+  "schema": "tradinggym-worker-checkpoint/1",
+  "worker": "claim-dependencies",
+  "as_of_user_date": "2026-12-09",
+  "baseline_commit": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "status": "COMPLETE_SCOPED_SOFTWARE_EXTERNAL_GATES_OPEN",
+  "source_recommendation": "RISK-03",
+  "scope": "Versioned claim and material dependency registry, conservative read-only exposure assessment, strict adapter and fixture. No authority or legal adjudication.",
+  "completed": [
+    "Created isolated worktree at the published baseline",
+    "Read complete original RISK-03 recommendation",
+    "Inspected InstrumentMaster, exact asset quanta and treasury JSON/journal projection interfaces",
+    "Implemented immutable claim, product, dependency, dated evidence and exact valuation contracts",
+    "Implemented cycle-safe dependency projection and unique-economic-holding stress unions",
+    "Added strict JSON adapter, read-only existing evidence reader and gross financial-journal projection",
+    "Created a fully synthetic runnable request: USD gross 30000 quanta and USDT gross 500 quanta remain separate and BLOCKED",
+    "71 focused tests passed, including 128 generated graph cases against an independent boolean-closure oracle",
+    "Read-only financial journal test proves reserved and available balance slices count once and journal receipts remain unchanged",
+    "Read-only evidence tests preserve receipt cutoff, current withdrawal, restatement and rights-expiry behavior",
+    "Runnable fixture and deterministic result saved",
+    "Completed implementation review: unsupported product or beneficiary mappings now conservatively mark dependency coverage unqualified",
+    "80 focused tests pass; lint and function complexity ceiling 20 pass",
+    "Added report, source manifest pinned to published baseline, strict adapter instructions and explicit external qualification gates",
+    "Coordinator boundary review repaired: preparse file read cap of 1 MiB, bounded exact plain-decimal minima, UTF-8/JSON nesting controls",
+    "Added evaluate_claim_journals_body convenience bridge over both existing journals with exact JSON bindings and no caller quantities",
+    "94 focused tests pass after resource-bound and convenience-adapter controls; lint and complexity pass"
+  ],
+  "remaining": [
+    "Coordinator review, CLI integration and verified publication readback",
+    "Independently evidenced real product terms, beneficiary, owner, actual reconciled holdings, dependency inventory and authorized route remain unknown; do not infer qualification from tests"
+  ],
+  "validation_commands": [
+    {
+      "command": "ruff check src/gym/services/claims",
+      "exit_code": 1,
+      "result": "One import sorting issue; corrected with focused ruff --fix."
+    },
+    {
+      "command": "evaluate_claim_exposure_body(load_claim_request(fixture.json))",
+      "exit_code": 0,
+      "result": "Exact declared fixture gross amounts produced; missing real evidence remains BLOCKED; no authority."
+    },
+    {
+      "command": "pytest -q tests/test_claim_dependencies.py",
+      "exit_code": 1,
+      "result": "55 passed, 1 failed: input permutation changed holding-list order inside exposure buckets; canonical ordering repaired."
+    },
+    {
+      "command": "pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 0,
+      "result": "71 passed in 0.37s."
+    },
+    {
+      "command": "ruff check src/gym/services/claims tests/claim_support.py tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 1,
+      "result": "One new test import-format issue; corrected with focused ruff --fix."
+    },
+    {
+      "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/services/claims",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "PYTHONPATH=gym-core/src python docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/run_fixture.py --output docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/fixture-result.json",
+      "exit_code": 0,
+      "result": "Read-only synthetic fixture report saved; BLOCKED, no authority."
+    },
+    {
+      "command": "coverage run --source=gym.services.claims -m pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 0,
+      "result": "80 passed in 0.61s; focused new-package coverage gathered."
+    },
+    {
+      "command": "ruff check src/gym/services/claims tests/claim_support.py tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py ../docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/run_fixture.py",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/services/claims",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 0,
+      "result": "94 passed in 0.39s after coordinator review fixes."
+    },
+    {
+      "command": "ruff check src/gym/services/claims tests/claim_support.py tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py ../docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/run_fixture.py",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "ruff check --isolated --select C901 --config lint.mccabe.max-complexity=20 src/gym/services/claims",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "gitleaks detect --log-opts=38698d7e7e9573a06d9c620e3438286bfd99b284..854ae159",
+      "exit_code": 0,
+      "result": "2 commits, 127.77 KB scanned; 0 findings."
+    },
+    {
+      "command": "PYTHONPATH=src python -m coverage run --source=gym.services.claims -m pytest -q tests/test_claim_dependencies.py tests/test_claim_dependency_sources.py",
+      "exit_code": 0,
+      "result": "94 passed in 0.65s; final focused new-package coverage recorded."
+    },
+    {
+      "command": "gitleaks detect --log-opts=38698d7e7e9573a06d9c620e3438286bfd99b284..b538a8591bb338776867c7b899e3b20e5773d5a3",
+      "exit_code": 0,
+      "result": "3 committed increments scanned; 0 findings."
+    }
+  ],
+  "external_evidence": {
+    "actual_holdings": null,
+    "ownership_adjudication": null,
+    "legal_enforceability": null,
+    "authorized_route_eligibility": null
+  },
+  "funded_authority": false,
+  "implementation_local_commit": "b538a8591bb338776867c7b899e3b20e5773d5a3",
+  "validation_receipt": "validation.json",
+  "recovery_instructions": [
+    "Verify checkpoint artifact hashes against the checked-out files before resuming.",
+    "Read report.md, source-manifest.json and validation.json; retain failed and passing receipts as history.",
+    "Re-run the fictional fixture and compare its exact JSON output. Actual legal, owner and route evidence stays unknown.",
+    "For changed terms append a registry revision and explicit evidence supersession; never relabel old source identities as approved.",
+    "Run only relevant focused tests and required lint/complexity gates, commit coherent changes, then ask the coordinator for integration and publication readback."
+  ],
+  "artifacts": [
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/fixture-result.json",
+      "sha256": "f983618fcec751eb6977c5657c756f78bfcd0836034070c533590beed9209fa2",
+      "bytes": 12301
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/fixture.json",
+      "sha256": "0e083b6a420be7f968c618c37748523d803ea7acf64e4dc9891a7678aa6cdf0f",
+      "bytes": 20578
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/report.md",
+      "sha256": "bf5f6a3fd91fede838de11475c0c085209d4e13ed529c78c068e72180cb5a6c0",
+      "bytes": 12030
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/run_fixture.py",
+      "sha256": "7c31e9bb35c7fa166364e70188b89e23a22b6a032c9eb7257290ecd38bc92a23",
+      "bytes": 733
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/source-manifest.json",
+      "sha256": "54640c99bcd6d75e7273077bc3711425b3683755ab8fe2399374689c4c3b2383",
+      "bytes": 3080
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/validation.json",
+      "sha256": "e9e5a9c5ca57cd605943dbd55f95fb5f502949bed03378211675ac5880a8ace5",
+      "bytes": 3813
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/__init__.py",
+      "sha256": "2b25cd00ffcdd46a0b910873901edcb05bfc11479310573cba6d5bc623331103",
+      "bytes": 80
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/assessment.py",
+      "sha256": "db9ac967156edc868f7f466d056b5a1231a6c679699baf2603e8c9da272a70cf",
+      "bytes": 12170
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/contracts.py",
+      "sha256": "fb2bf7ddea7678f8a4d7717c4dc21d76a94c777c96af116872556c6ac4af7fbf",
+      "bytes": 12781
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/io.py",
+      "sha256": "b134d04ccef6e7eb6fbbf9627771aed7bfa307890aaac79ca16d5315ccd558f9",
+      "bytes": 9901
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/registry.py",
+      "sha256": "554a823097b2cca709aebd6dbaa5e3244c9150d58a4d74cfa29c3981531f14d9",
+      "bytes": 7350
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/sources.py",
+      "sha256": "e72ef714c34dd16883373aa3ccbec3d142632af7eeaa05793a3156e665cbb687",
+      "bytes": 5480
+    },
+    {
+      "path": "gym-core/tests/claim_support.py",
+      "sha256": "6b5865f5f9474c67117ab142cd5e6e727bbb39ed494e2faa63e693c1c1090d84",
+      "bytes": 2268
+    },
+    {
+      "path": "gym-core/tests/test_claim_dependencies.py",
+      "sha256": "5131c8f4ef06015774025e55867837c8146b8b5211c92a65047a882582b80866",
+      "bytes": 16278
+    },
+    {
+      "path": "gym-core/tests/test_claim_dependency_sources.py",
+      "sha256": "4fb1a9eaccf46de65a0e9e17b0c873a119cacdfaf6a2216a2ab64868a9e69070",
+      "bytes": 13212
+    }
+  ]
+}

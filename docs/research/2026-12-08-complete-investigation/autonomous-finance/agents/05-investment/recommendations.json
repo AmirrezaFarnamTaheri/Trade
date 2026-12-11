@@ -1,0 +1,829 @@
+{
+  "schema": "recommendation-record/1",
+  "specialist": "05-investment",
+  "created_at_utc": "2026-12-08T17:29:49.068610+00:00",
+  "phase": "B_RECONCILED_AFTER_INDEPENDENT_BASELINE",
+  "count": 12,
+  "recommendations": [
+    {
+      "id": "INV-01",
+      "title": "Instrument-to-holder claim graph and valuation gate",
+      "problem": "A shared asset name, underlying price or protocol fee total can hide different holder entitlements, seniority and exit paths.",
+      "purpose_benefit": "Prevent wrong-claim valuation and preserve a common identity layer across research and portfolio exposure.",
+      "markets_horizons": [
+        "All security/token/fund claims; days to multi-year investment horizons"
+      ],
+      "evidence": [
+        "INV-S07",
+        "INV-S08",
+        "INV-S11",
+        "INV-S16",
+        "INV-P02",
+        "INV-P11",
+        "INV-EXP-01 CLAIM-01 through CLAIM-05"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "InstrumentMaster has issuer/product/calendar/custody fields and NavReference has a share ratio; neither documents a full legal/economic claimant bridge (INV-P02).",
+        "separate_unmerged_repairs": "NavReference unit conversion and input validation are repaired separately (INV-P11); rights/issuer-solvency underwriting is still absent in inspected scope.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Version ClaimProfile records linked to instrument/issuer/chain IDs. Record beneficiaries, cashflow/redemption/indirect mechanisms, senior claims, supply, underlying mapping, conditions and evidentiary status. Gate the admissibility of each valuation method; unresolved claims may remain research-visible.",
+      "alternatives_baselines": [
+        "Expert-reviewed claim checklist and manual registry",
+        "Abstain from valuation where rights are unresolved"
+      ],
+      "data_compute": "Primary terms, charter/prospectus, corporate actions, contract state and redemption docs; modest metadata compute; substantial interpretation and version-maintenance effort.",
+      "financial_feasibility": "High potential error-prevention value with modest compute; benefit and review cost are unmeasured. Begin with a narrow declared claim type; do not purchase universal coverage prematurely.",
+      "integration_dependencies": [
+        "Existing InstrumentMaster and bitemporal reality patterns",
+        "Source rights and legal-scope ownership",
+        "INV-02",
+        "Portfolio identity/exposure service"
+      ],
+      "failure_risks": [
+        "Treating token burn or buyback as a dividend",
+        "Stale legal/contract state",
+        "Wrapper/bridge confusion",
+        "Undocumented future dilution",
+        "False assertion of enforceability"
+      ],
+      "effort_maintenance": "Medium domain/schema effort; recurring specialist review of new terms, corporate actions and protocol changes. Legal and chain interpretation may dominate engineering cost.",
+      "verification": [
+        "Independent claim-to-holder mapping review",
+        "Positive and negative DCF eligibility fixtures",
+        "Historical corporate-action/terms replay",
+        "Unit/dilution reconciliation"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Every promoted valuation names the claimant and evidenced bridge; selected absent/conditional/indirect claims are not silently capitalized as distributions.",
+        "falsification": "A registry repeatedly maps issuer/protocol revenue to holders without an adequate bridge, or fails to distinguish actual underlying ownership from synthetic exposure.",
+        "stopping": "Suspend valuation promotion for unresolved material rights or unusable evidence; retain conditional research and a precise missing-evidence record."
+      },
+      "confidence_evidence_quality": "High confidence in structural need from primary terms/mechanisms and synthetic cases; no measured investment-performance effect.",
+      "priority_prerequisites": {
+        "priority": "P0",
+        "prerequisites": [
+          "Independent baseline retained",
+          "No new financial authority",
+          "Source and scope owner identified"
+        ]
+      },
+      "decision": "build"
+    },
+    {
+      "id": "INV-02",
+      "title": "Extend bitemporal evidence to statements, terms and economic releases",
+      "problem": "Latest revised data, filing period-end and document publication are different clocks; confusing them introduces hindsight or stale decisions.",
+      "purpose_benefit": "Make every material analytical fact reproducible as known at a historical cutoff and preserve revisions/contradictions.",
+      "markets_horizons": [
+        "Equities, funds, credit, macro/FX, commodities, crypto; event review to multi-year horizons"
+      ],
+      "evidence": [
+        "INV-S01",
+        "INV-S02",
+        "INV-S13",
+        "INV-S20",
+        "INV-S23",
+        "INV-S25",
+        "INV-P01",
+        "INV-P08",
+        "INV-EXP-01 PIT-01 through PIT-06"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Market vintages and fair-price journals already retain causal market clocks; inspected field groups cover market references rather than statements or macro releases (INV-P01,P08).",
+        "separate_unmerged_repairs": "The separate rights inventory retains unresolved source grants (INV-P13); it does not supply primary-statement or ALFRED ingestion.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Adapt immutable raw-source/claim/fact records with event period, publication, first receipt, effective time, vintage, correction/supersession, units, origin and permitted use. Reject unavailable historical evidence and quarantine ambiguity.",
+      "alternatives_baselines": [
+        "Manual dated source archive with explicit availability spreadsheet",
+        "Official source snapshots without automated feature extraction"
+      ],
+      "data_compute": "Original filings/footnotes, release vintages, legal terms and chain block hashes; storage/versioning overhead is more important than model compute.",
+      "financial_feasibility": "Start with exact sources that change a defined thesis. Rights, retention and review costs must be included; a public endpoint is not universal permission.",
+      "integration_dependencies": [
+        "Existing market_vintages pattern",
+        "Evidence storage owner",
+        "Claim registry",
+        "Research replay/decision frame references"
+      ],
+      "failure_risks": [
+        "Backfilled availability clocks",
+        "Restatement overwrite",
+        "Using midnight for unknown release time",
+        "Duplicate syndicated origins",
+        "Vendor changes hidden by stable URL"
+      ],
+      "effort_maintenance": "Medium engineering effort with ongoing source-specific parser and calendar maintenance; longer-lived storage needs are predictable once scope is fixed.",
+      "verification": [
+        "Frozen original/restated event replay",
+        "Delayed-ingestion and conflicting-value cases",
+        "Exact source/version/units reconstruction",
+        "Rights-record trace to acquisition"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Every material fact can be replayed at a decision cutoff; future evidence is excluded and unknown timestamps remain unknown.",
+        "falsification": "Outputs change when later revisions are inserted despite the same earlier decision cutoff, or a date-only source is represented as an exact intraday release.",
+        "stopping": "Block affected decision frames on missing clocks/rights/contradictions; stop expansion when storage/review cost exceeds the declared research budget."
+      },
+      "confidence_evidence_quality": "High confidence in causal requirement; 6 synthetic cases passed; production extraction and availability accuracy untested.",
+      "priority_prerequisites": {
+        "priority": "P0",
+        "prerequisites": [
+          "Source usage scope",
+          "Immutable event/version schema",
+          "Exact identity and units"
+        ]
+      },
+      "decision": "adapt"
+    },
+    {
+      "id": "INV-03",
+      "title": "Full InvestmentThesis contract alongside existing forecasts and lots",
+      "problem": "Event probabilities and lot attribution do not contain the evidence, rights, assumptions, objective fit and monitoring needed for long-term investment research.",
+      "purpose_benefit": "Create a typed, falsifiable interface between specialist research, independent challenge, monitoring and a separate portfolio decision process.",
+      "markets_horizons": [
+        "All investment claims; weeks to multi-year holding periods"
+      ],
+      "evidence": [
+        "InvestmentThesis.schema.json",
+        "InvestmentThesis.fictional-example.json",
+        "contract-validation.json",
+        "INV-P03",
+        "INV-P04",
+        "INV-P09",
+        "INV-P14"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "ThesisForecast is an event/barrier proposal; ThesisLot is attribution; DecisionFrame and ResearchLedger provide reusable provenance/persistence boundaries (INV-P03,P04,P09,P14).",
+        "separate_unmerged_repairs": "Inspected repairs do not implement a full long-term documentary thesis contract.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Build immutable versioned thesis records with claim identity, source/vintages, assumptions, model ranges, probability provenance, catalysts, contradictions, objectives, opportunity cost, horizon, monitoring, expiry, falsifiers, permitted use and escalation. Keep proposed actions non-executable.",
+      "alternatives_baselines": [
+        "Structured analyst memo plus checklist",
+        "Existing event forecast retained for its original narrow purpose"
+      ],
+      "data_compute": "Typed references to evidence/model/portfolio systems; small JSON and relational/event-store workload; no foundation-model training required.",
+      "financial_feasibility": "Low incremental compute and auditability benefits; integration and schema evolution cost must be measured. No alpha claim follows from good serialization.",
+      "integration_dependencies": [
+        "INV-01",
+        "INV-02",
+        "Existing DecisionFrame/SignalProvenance",
+        "Independent reviewer",
+        "Portfolio mandate interface"
+      ],
+      "failure_risks": [
+        "False precision in scenario weights",
+        "Schema-valid but false content",
+        "Hidden BUY/order semantics",
+        "Conflating a new version with historical correction",
+        "Orphaned references"
+      ],
+      "effort_maintenance": "Small-to-medium initial schema/service effort; medium long-term migration and domain-schema governance burden.",
+      "verification": [
+        "JSON Schema and semantic checks",
+        "Adversarial time/units/claim/authority cases",
+        "Independent review of real representative thesis examples",
+        "Append-only replay"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Every material thesis field has a declared source/status; negative mutation cases reject; monitoring and portfolio consumers cannot infer new execution authority.",
+        "falsification": "A syntactically valid thesis can silently bypass source, identity, expiry or portfolio mandate requirements.",
+        "stopping": "Keep outputs research-only until a real evidence pilot and independent review succeed; reject unsupported all-market universality."
+      },
+      "confidence_evidence_quality": "High design confidence; local 15-check fixture verification only; independent contract/security review pending.",
+      "priority_prerequisites": {
+        "priority": "P0",
+        "prerequisites": [
+          "INV-01",
+          "INV-02",
+          "No trading authority in the contract"
+        ]
+      },
+      "decision": "build"
+    },
+    {
+      "id": "INV-04",
+      "title": "Primary financial-statement extraction and accounting-quality review",
+      "problem": "Normalized ratios and earnings narratives omit footnotes, reporting context, liabilities, capital needs and dilution.",
+      "purpose_benefit": "Produce source-reconciled business economics and explain adjustments that drive investment scenarios.",
+      "markets_horizons": [
+        "Company equities, corporate credit, funds and REITs; quarterly to multi-year"
+      ],
+      "evidence": [
+        "INV-S01",
+        "INV-S10",
+        "INV-S12",
+        "INV-S27",
+        "INV-P05",
+        "Scoped negative search in project-source-evidence.json"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Numeric research_grounding checks native paper artifact arithmetic and explicitly does not verify semantics; no dedicated statement/XBRL/EDGAR subsystem located in inspected scope.",
+        "separate_unmerged_repairs": "No statement-analysis subsystem added in the inspected repair diff; data grants remain source-specific and unresolved where recorded.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Integrate a scoped XBRL/Inline XBRL parser such as an evaluated pinned Arelle build, retain original filings/footnotes, reconstruct statement contexts and add a documented reported-to-normalized adjustment ledger. Use sector-specific analyst templates and independent review.",
+      "alternatives_baselines": [
+        "Manual filings/spreadsheet analysis",
+        "SEC company facts as an extraction aid with original-filing checks",
+        "Abstention for unreconciled accounts"
+      ],
+      "data_compute": "Original statements, notes, segments, corporate actions and accounting standards; CPU/light storage suffice for bounded extraction; semantic review dominates.",
+      "financial_feasibility": "Begin with a small universe and high-value fields. Automation is justified by measured review time/error reduction, not promised valuation alpha.",
+      "integration_dependencies": [
+        "INV-01",
+        "INV-02",
+        "Parser version/license review",
+        "Financial subject-matter reviewer"
+      ],
+      "failure_risks": [
+        "Wrong XBRL context/unit/period",
+        "Aggressive adjusted earnings accepted as cash",
+        "SBC/dilution double counting",
+        "Bank/insurer model mismatch",
+        "Restatement hindsight"
+      ],
+      "effort_maintenance": "Medium-to-high extraction/domain effort; recurring taxonomy, issuer-custom-tag, accounting-standard and sector-maintenance work.",
+      "verification": [
+        "Predeclared expert-reviewed filing fixtures including restatements and multiple currencies",
+        "Statement identity and cashflow reconciliation",
+        "Exact citation and adjustment audit",
+        "Parser isolation/adversarial document review"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "No unresolved material unit/identity/period errors in the declared validation set; every normalization is auditable and disputed adjustments remain visible.",
+        "falsification": "Automated extraction saves no review time or systematically hides material liabilities/denominator differences.",
+        "stopping": "Narrow to assisted manual analysis if residual error/review cost remains high; stop new-source ingestion when rights or source authenticity cannot be established."
+      },
+      "confidence_evidence_quality": "High confidence in analytical requirements; Arelle capability documentary only; no installed parser benchmark or real filing extraction performed.",
+      "priority_prerequisites": {
+        "priority": "P1",
+        "prerequisites": [
+          "INV-01",
+          "INV-02",
+          "INV-03",
+          "Independent accounting review"
+        ]
+      },
+      "decision": "integrate"
+    },
+    {
+      "id": "INV-05",
+      "title": "Asset-appropriate valuation, sensitivity and abstention",
+      "problem": "A universal valuation formula creates category errors and false precision across equity, debt, funds, commodities and noncash-flow tokens.",
+      "purpose_benefit": "Expose assumptions and method limits while providing comparable, objective-relevant scenario outputs.",
+      "markets_horizons": [
+        "Equities/funds/REITs, fixed income, cash claims, commodity and crypto scenarios; months to years"
+      ],
+      "evidence": [
+        "INV-S03",
+        "INV-S04",
+        "INV-S05",
+        "INV-S09",
+        "INV-S10",
+        "INV-S14",
+        "INV-S19",
+        "INV-S28",
+        "INV-EXP-01 DCF cases/grid"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Account valuation and token reference pricing exist; these are not intrinsic/security valuation engines (INV-P02,P10).",
+        "separate_unmerged_repairs": "Separate NavReference repair improves dimensional correctness but is not a DCF, credit or claim-underwriting subsystem (INV-P11).",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Adapt transparent FCFF/FCFE, dividend/residual, comparable, bond-cashflow, NAV/redemption and adoption/supply-demand methods under a model admissibility policy. Report range, terminal share, reverse assumptions, costs and uncertainty. Evaluate QuantLib selectively for bonds/curves after independent fixtures.",
+      "alternatives_baselines": [
+        "Manual spreadsheet and closed-form cash-flow identity",
+        "Cash/no-action or mandate benchmark",
+        "Simple scenario ranges without a point valuation"
+      ],
+      "data_compute": "Claim-consistent forecasts, curves/terms, statement bridges, peer definitions and realized-cost inputs; little compute for deterministic models, more for scenario simulation if justified.",
+      "financial_feasibility": "Transparent models are inexpensive relative to their input/review burden. Do not equate wider model coverage with profitable investability.",
+      "integration_dependencies": [
+        "INV-01",
+        "INV-02",
+        "INV-04",
+        "Portfolio objective/opportunity-cost interface",
+        "Pinned external-model review if adopted"
+      ],
+      "failure_risks": [
+        "FCFF/equity discount mismatch",
+        "Terminal domination",
+        "DCF of protocol revenue without rights",
+        "Incomparable peer selection",
+        "Credit-loss double counting",
+        "Stale NAV as exit price"
+      ],
+      "effort_maintenance": "Medium modular-model effort; high cumulative burden if broad instrument coverage is attempted too early.",
+      "verification": [
+        "Independent exact arithmetic/cash-flow fixtures",
+        "Currency, dilution, claims and curve perturbations",
+        "Full repricing versus sensitivities",
+        "Historical as-known replay",
+        "Prospective forecast calibration only where outcomes are defined"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Method admissibility and model units are explicit; arithmetic reconciles; ranges and noncalibrated assumptions are labeled; unsupported claims abstain.",
+        "falsification": "Conclusions are driven by unsupported terminal/cash-flow assumptions or alternative sensible assumptions reverse decisions without disclosure.",
+        "stopping": "Abstain rather than force value when rights/cash flows/liquidity cannot be defended; stop complex models that do not improve decision quality against simple scenarios."
+      },
+      "confidence_evidence_quality": "High arithmetic confidence for finite synthetic cases; economic values and forecasting performance wholly unestablished.",
+      "priority_prerequisites": {
+        "priority": "P1",
+        "prerequisites": [
+          "Claim/evidence gate",
+          "Reconciled financial inputs",
+          "Independent model review"
+        ]
+      },
+      "decision": "adapt"
+    },
+    {
+      "id": "INV-06",
+      "title": "Macro, curve and FX scenario transmission",
+      "problem": "Macro labels and revised economic data can become ungrounded directional signals disconnected from issuer cash flows, liabilities and currency units.",
+      "purpose_benefit": "Translate dated growth/inflation/rate/liquidity scenarios into instrument economics and portfolio objectives.",
+      "markets_horizons": [
+        "Credit, duration, FX, companies, commodities, crypto risk context; days to multi-year"
+      ],
+      "evidence": [
+        "INV-S02",
+        "INV-S13",
+        "INV-S19",
+        "INV-S20",
+        "INV-S23",
+        "INV-S24",
+        "INV-P06",
+        "INV-P08"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "DefensiveMacroController uses return factor projections, depeg adjustments and offline carry stress, not economic-release vintage analysis (INV-P06).",
+        "separate_unmerged_repairs": "Separate stress repair clarifies executable exit completeness; it does not provide macro release/cash-flow scenario capability (INV-P12).",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Build a release-aware macro registry and a scenario transmission graph to revenues, margins, financing/default, currency and discount curves. Distinguish level, surprise, revision and interpretation; retain interdependent scenario assumptions.",
+      "alternatives_baselines": [
+        "Static rate/inflation/currency shocks",
+        "Simple duration/key-rate analysis",
+        "No macro directional forecast"
+      ],
+      "data_compute": "Official economic vintages/calendars, yield/credit curves, properly licensed consensus if used, and objective currencies/liabilities; modest compute initially.",
+      "financial_feasibility": "Official series can be cheap to access but have ingestion/rights/review cost. Add paid consensus only after an incremental-decision test.",
+      "integration_dependencies": [
+        "INV-02",
+        "INV-05",
+        "Curve/currency conventions",
+        "Mandate/objective definitions",
+        "Instrument factor/exposure mapping"
+      ],
+      "failure_risks": [
+        "Revisions leak future information",
+        "Double-counted correlated risk",
+        "Macro headline treated as causal price signal",
+        "Wrong currency basis",
+        "Misclassified inflation/nominal amounts"
+      ],
+      "effort_maintenance": "Medium initial data/model effort; recurring release, revision, methodology and calendar maintenance.",
+      "verification": [
+        "Vintage/release replay",
+        "Unit and discount/FX consistency",
+        "Predeclared scenario stress comparisons",
+        "Prospective false-alarm and decision-value tracking"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Scenario-to-instrument transmission is reproducible and materially changes explained assumptions; no universal directional claim is made.",
+        "falsification": "Macro features add cost/instability without improving declared decision or stress coverage, or historical outputs depend on later revisions.",
+        "stopping": "Retain simple stress scenarios and stop directional forecasting if incremental value is not demonstrated in a protected comparison."
+      },
+      "confidence_evidence_quality": "High confidence in timing/unit/scenario need; no macro predictive model fitted or validated.",
+      "priority_prerequisites": {
+        "priority": "P1-P2",
+        "prerequisites": [
+          "INV-02",
+          "INV-05",
+          "Defined objective and base currency"
+        ]
+      },
+      "decision": "build"
+    },
+    {
+      "id": "INV-07",
+      "title": "On-chain, supply and yield-quality intelligence",
+      "problem": "Activity, nominal APR and protocol fees can be misread as sustainable holder returns while security, dilution and withdrawal dependencies are ignored.",
+      "purpose_benefit": "Separate observable chain mechanics from holder economics and reveal what produces reported yield.",
+      "markets_horizons": [
+        "Native crypto, governance/utility tokens, LP/lending/staking claims; event monitoring to years"
+      ],
+      "evidence": [
+        "INV-S06",
+        "INV-S07",
+        "INV-S15",
+        "INV-S16",
+        "INV-S21",
+        "INV-S25",
+        "INV-EXP-01 claim cases"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Inspected source has crypto market/strategy tooling but no complete chain-state/holder-yield research service was located.",
+        "separate_unmerged_repairs": "Inspected repairs do not create archive-node, contract-state or tokenomics underwriting.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Experiment with read-only finalized-state snapshots, versioned parameter/supply/unlock records, uncertain entity labels and decomposed fee/issuance/interest/incentive returns. Keep native, wrapper, bridge, LP and governance claims separate; model withdrawal and security dependencies.",
+      "alternatives_baselines": [
+        "Official protocol/contract checklist with manual state review",
+        "Price/liquidity monitoring only",
+        "No yield exposure proposal"
+      ],
+      "data_compute": "Contract addresses/version, archive/indexer data, finality/block hashes, governance events, supply schedules and holder-claim documents. Archival coverage and indexing may be expensive.",
+      "financial_feasibility": "Bound to a few economically material questions/claims. Do not fund broad chain ingestion until expected decision improvement exceeds acquisition/maintenance/review cost.",
+      "integration_dependencies": [
+        "INV-01",
+        "INV-02",
+        "Security/risk reviewers",
+        "Protocol/version registry",
+        "Source entitlement review"
+      ],
+      "failure_risks": [
+        "Sybil/wash inflation",
+        "Shared indexer mistaken for independent sources",
+        "Reorg/bridge finality mismatch",
+        "Stale governance rights",
+        "Treasury buyback mistaken for burn",
+        "APR dilution/price loss ignored"
+      ],
+      "effort_maintenance": "High domain/security and data-maintenance burden; medium software effort for a narrow read-only pilot.",
+      "verification": [
+        "Independent state-query reconciliation for selected blocks",
+        "Known upgrade/unlock and reorg cases",
+        "Yield-component reconciliation",
+        "No-claim and indirect-capture negative cases",
+        "Prospective value comparison"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Selected observations and yield components reconcile to declared claim and state; uncertainty/unknown off-chain facts remain visible.",
+        "falsification": "Metrics primarily track subsidized/wash activity or cannot be reproduced independently; interpreted fee income lacks holder rights.",
+        "stopping": "Stop coverage expansion when archival rights/costs, security understanding or marginal decision benefit are inadequate."
+      },
+      "confidence_evidence_quality": "Moderate design confidence from primary docs; no chain queries, audit or economic validation performed.",
+      "priority_prerequisites": {
+        "priority": "P2",
+        "prerequisites": [
+          "INV-01",
+          "INV-02",
+          "INV-03",
+          "No transaction or wallet authority"
+        ]
+      },
+      "decision": "experiment"
+    },
+    {
+      "id": "INV-08",
+      "title": "Stablecoin and RWA claim, reserve and redemption research",
+      "problem": "Tokens marketed as dollars, Treasuries, gold or stock may have distinct issuer, reserve, beneficial ownership and redemption risks.",
+      "purpose_benefit": "Identify the actual claimant chain and whether an apparent cash substitute or NAV discount is usable under the relevant scope.",
+      "markets_horizons": [
+        "Stablecoins, bridged claims, tokenized funds/debt/equity/commodities; continuous events to multi-year"
+      ],
+      "evidence": [
+        "INV-S08",
+        "INV-S11",
+        "INV-S22",
+        "INV-S26",
+        "INV-P02",
+        "INV-EXP-01 CLAIM-05"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Issuer/product/custody metadata and token reference prices exist, without full reserve, legal-claim or holder-specific redemption underwriting (INV-P02).",
+        "separate_unmerged_repairs": "Unit conversion is corrected separately; metadata correctness does not establish entitlement or reserve sufficiency (INV-P11).",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Build reserve/claim profiles with asset/liability date alignment, attestation/audit distinctions, issuer/SPV/custodian dependencies, actual holder eligibility, fees, delays, suspension, freeze and insolvency uncertainties. Distinguish secondary liquidity from issuer redemption.",
+      "alternatives_baselines": [
+        "Manual issuer/terms dossier",
+        "Treat as a risk-bearing claim with no cash equivalence",
+        "Abstain when redemption/rights are unresolved"
+      ],
+      "data_compute": "Issuer legal terms, financial/reserve statements, liabilities, custodian reports, subscription agreements, chain supply and current redemption mechanics. Human legal/credit review is essential.",
+      "financial_feasibility": "Can prevent a large category error at modest compute cost; actual underwriting/review/eligibility costs unknown. No real product is recommended here.",
+      "integration_dependencies": [
+        "INV-01",
+        "INV-02",
+        "Portfolio treasury policy",
+        "Applicable legal/eligibility review",
+        "Credit/counterparty exposure graph"
+      ],
+      "failure_risks": [
+        "Public reserve snapshot treated as full audit",
+        "Issuer reserve interest assigned to holder",
+        "Jurisdiction terms applied universally",
+        "Native/bridged token equivalence",
+        "Instant redemption marketing ignores caps/suspension"
+      ],
+      "effort_maintenance": "High ongoing document/credit/legal burden relative to code size; terms and reserve composition change.",
+      "verification": [
+        "Claim-chain and reserve-liability reconciliation",
+        "Dated terms/eligibility review",
+        "Depeg/redemption-delay and issuer/custodian failure scenarios",
+        "Independent evidence challenge"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Research profiles identify what the holder owns and can redeem under stated assumptions; unresolved access remains blocked for that use.",
+        "falsification": "Apparent value relies on inaccessible or legally unsubstantiated redemption, or reserve disclosures do not support the claim.",
+        "stopping": "Do not promote to cash-equivalent treatment or allocation proposals until claim, source rights and actual access are resolved."
+      },
+      "confidence_evidence_quality": "High confidence in need; primary terms checked, actual reserves/eligibility/solvency not verified.",
+      "priority_prerequisites": {
+        "priority": "P1",
+        "prerequisites": [
+          "INV-01",
+          "INV-02",
+          "No residence/eligibility inference"
+        ]
+      },
+      "decision": "build"
+    },
+    {
+      "id": "INV-09",
+      "title": "Incremental event and sentiment evidence pilot",
+      "problem": "News volume and model-generated sentiment can obscure original facts, novelty, corrections and source dependence.",
+      "purpose_benefit": "Detect evidence that changes thesis assumptions sooner while preserving causal timing and contradictions.",
+      "markets_horizons": [
+        "Company, policy, credit, commodity and protocol events; minutes for observation to years for thesis consequences"
+      ],
+      "evidence": [
+        "INV-S01",
+        "INV-P05",
+        "Proposed evidence-quality-rubric.json and research-workflow.json; no empirical event alpha evidence"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Numeric artifact claim checks exist; they explicitly do not validate prose, causality or forecast reasoning (INV-P05).",
+        "separate_unmerged_repairs": "Inspected repairs do not supply a primary event-news extraction and semantic-verification pipeline.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Experiment with original-source event extraction, timestamp/entity mapping, novelty/deduplication, corrections and uncertainty. Separate fact, speaker interpretation and sentiment. Compare with official-release monitoring before adding social/alternative feeds.",
+      "alternatives_baselines": [
+        "Official issuer/regulator announcement watchlist",
+        "Manual review",
+        "No sentiment feature"
+      ],
+      "data_compute": "Original disclosures and dated news/consensus where rights allow; LLM retrieval/extraction tokens and analyst verification cost; no bulk social scrape by default.",
+      "financial_feasibility": "Low priority until primary evidence and monitoring work. Buy/acquire only feeds with a declared decision hypothesis and bounded incremental test.",
+      "integration_dependencies": [
+        "INV-02",
+        "INV-03",
+        "INV-11",
+        "Untrusted-document isolation",
+        "Source licenses and privacy requirements"
+      ],
+      "failure_risks": [
+        "Prompt injection",
+        "Rumor amplification",
+        "Syndicated copies treated as corroboration",
+        "Retrospective timestamp assignment",
+        "False causal attribution",
+        "Coverage bias"
+      ],
+      "effort_maintenance": "Medium extraction integration; potentially high continuing rights, source-change and false-alert review cost.",
+      "verification": [
+        "Blinded event extraction against original releases",
+        "Frozen availability/correction cases",
+        "False/missed alert and reviewer time measurement",
+        "Protected incremental-value comparison"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Adds verified material events or saves measured review time beyond official-release baseline without unacceptable material errors.",
+        "falsification": "Sentiment labels do not change justified decisions or amplify false alerts; extraction cannot reliably link source and instrument.",
+        "stopping": "Stop after declared research budget or negative incremental result; retain official event monitoring without sentiment model."
+      },
+      "confidence_evidence_quality": "Moderate architectural confidence, low evidence for economic incremental value; no event strategy tested.",
+      "priority_prerequisites": {
+        "priority": "P3",
+        "prerequisites": [
+          "INV-02",
+          "INV-03",
+          "INV-11",
+          "Predeclared marginal-value study"
+        ]
+      },
+      "decision": "experiment"
+    },
+    {
+      "id": "INV-10",
+      "title": "Value-of-information research and data budgeting",
+      "problem": "More feeds, models and agents can consume resources without changing a justified financial decision.",
+      "purpose_benefit": "Allocate attention to uncertainties that can improve the best permitted objective-relative action, including no action.",
+      "markets_horizons": [
+        "All markets and research horizons; recurring research allocation"
+      ],
+      "evidence": [
+        "User brief section9/16",
+        "Proposed EVSI framework in report.md",
+        "INV-P14; no measured EVSI or research-alpha claim"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "ResearchLedger schedules and records paper hypotheses/jobs, not a demonstrated economic value-of-information allocator (INV-P14).",
+        "separate_unmerged_repairs": "Separate rights/cost inventories supply useful constraints but do not validate research acquisition ROI.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Experiment with a simple research queue scoring decision sensitivity, uncertainty reduction, relevance, expiry, source availability and full cost. Keep heuristic scores separate from estimated EVSI. Evaluate research outcomes prospectively against fixed-budget simpler queues.",
+      "alternatives_baselines": [
+        "Fixed analyst checklist and time budget",
+        "Round-robin essential data refresh",
+        "No additional feed/model acquisition"
+      ],
+      "data_compute": "Declared objective/action set, decision sensitivity, source costs/rights, analyst time, outcomes and negative trials. Lightweight compute; reliable cost/outcome logs are the main prerequisite.",
+      "financial_feasibility": "Use actual costs when available; hypothetical cost/capital ratios are arithmetic only. Reserve explicit stopping budgets; no capital amount or vendor price is assumed for owner.",
+      "integration_dependencies": [
+        "INV-02",
+        "INV-03",
+        "Research trial registry",
+        "Portfolio objective interface",
+        "Cost/rights ownership"
+      ],
+      "failure_risks": [
+        "Invented EVSI precision",
+        "Overestimating rare catastrophic benefit",
+        "Rewarding volume instead of usefulness",
+        "Ignoring delay/maintenance",
+        "Self-serving agent research allocation"
+      ],
+      "effort_maintenance": "Small heuristic pilot; high statistical/organizational burden for credible causal evaluation of research value.",
+      "verification": [
+        "Predeclared fixed-budget comparison",
+        "Independent outcome scoring",
+        "Review-time and decision-change logs",
+        "Negative-result and stopped-project retention"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Improves declared research/decision outcomes per unit of complete cost on a prospective protected comparison.",
+        "falsification": "Complex acquisition ranking fails to outperform a fixed essential-data/checklist baseline or cannot explain selection without hindsight.",
+        "stopping": "Stop or revert to simple queue when benefit cannot be measured or costs exceed budget; do not continue acquiring feeds by default."
+      },
+      "confidence_evidence_quality": "Framework confidence moderate; actual VOI, economic benefit and adaptive superiority unestablished.",
+      "priority_prerequisites": {
+        "priority": "P2",
+        "prerequisites": [
+          "Objective and permitted actions defined",
+          "Full cost tracking",
+          "Independent evaluation"
+        ]
+      },
+      "decision": "experiment"
+    },
+    {
+      "id": "INV-11",
+      "title": "Immutable thesis monitoring, review and invalidation",
+      "problem": "A persuasive thesis can persist after assumptions, rights or source freshness deteriorate; automatic sell responses can exceed research authority.",
+      "purpose_benefit": "Detect stale/conflicted/invalidated arguments, prevent new reliance and request an appropriately authorized portfolio/risk review.",
+      "markets_horizons": [
+        "All active research theses; event/scheduled observation with weeks-to-years holding horizons"
+      ],
+      "evidence": [
+        "research-workflow.json",
+        "INV-EXP-01 MON-01 through MON-05",
+        "contract-validation.json",
+        "INV-P14",
+        "INV-P09"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Paper research scheduling and typed decision/provenance exist, but no complete long-term thesis assumption/expiry/falsifier service was located (INV-P14,P09).",
+        "separate_unmerged_repairs": "Inspected repairs do not implement the proposed thesis monitoring lifecycle.",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Build deterministic rules over versioned assumptions/evidence, with source-age limits, contradiction states, hysteresis where justified, explicit expiry, append-only transition events and review queues. Separate price-based risk actions from economic thesis invalidation.",
+      "alternatives_baselines": [
+        "Quarterly analyst checklist plus official-event alerts",
+        "Manual research watchlist",
+        "No automated action from a research thesis"
+      ],
+      "data_compute": "Material disclosures/rights changes, metrics, review schedules and validated triggers; small event/queue compute; alert review and source availability dominate.",
+      "financial_feasibility": "Potentially valuable before alpha by reducing stale assumptions and missed reviews, but false alarms and human burden must be measured.",
+      "integration_dependencies": [
+        "INV-02",
+        "INV-03",
+        "Independent review queue",
+        "Portfolio/risk event interface without order privileges"
+      ],
+      "failure_risks": [
+        "False alarms from noisy estimates",
+        "Overly stale annual thresholds",
+        "Invalidation triggers treated as automatic liquidation",
+        "Historical record overwritten",
+        "Alert fatigue"
+      ],
+      "effort_maintenance": "Medium deterministic service effort and ongoing threshold/domain-rule maintenance; reviewer capacity is a hard practical dependency.",
+      "verification": [
+        "Fixed stale/conflicted/expired/invalidated fixtures",
+        "Chronological event replay",
+        "No-order and no-authority tests",
+        "Prospective missed/false alert and response-time audit"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Every active thesis has actionable monitoring/expiry; invalid states block new proposal use and produce traceable review without issuing orders.",
+        "falsification": "Material assumptions change without detection or alert volume prevents timely review; monitor writes financial actions directly.",
+        "stopping": "Suspend automated proposal use when monitoring coverage is missing or review backlog is beyond declared capacity; retain evidence and manual review."
+      },
+      "confidence_evidence_quality": "High design confidence; 5 finite monitoring cases and relevant contract rejections passed; real alert utility untested.",
+      "priority_prerequisites": {
+        "priority": "P1",
+        "prerequisites": [
+          "INV-03",
+          "INV-02",
+          "Review capacity and separate portfolio authority"
+        ]
+      },
+      "decision": "build"
+    },
+    {
+      "id": "INV-12",
+      "title": "Analysis, personalization and authority separation",
+      "problem": "Automated analysis can be mistaken for personalized advice or execution permission; unknown owner facts do not justify assuming a legal/service scope.",
+      "purpose_benefit": "Keep broad research useful while preserving mandates, suitability/eligibility decisions, disclosure responsibilities and independent financial controls.",
+      "markets_horizons": [
+        "All asset classes, jurisdictions and horizons; each intended product/use assessed separately"
+      ],
+      "evidence": [
+        "INV-S17",
+        "INV-S18",
+        "INV-S08",
+        "INV-S22",
+        "INV-P03",
+        "INV-P09",
+        "User operational boundaries"
+      ],
+      "project_capabilities_gaps": {
+        "original_main": "Typed unprivileged proposals and paper/no-funded-authority statements are reusable boundaries; they are not a complete legal/service classification (INV-P03,P09).",
+        "separate_unmerged_repairs": "Separate rights inventory and preserved disarmed scope do not grant eligibility, advisory registration or new execution authority (INV-P13).",
+        "proposed_only": "This recommendation and any local research artifacts are not integrated into either project tree.",
+        "main_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+        "repairs_commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+      },
+      "method_architecture": "Adopt explicit permitted-use, mandate and service-scope fields; require the responsible human/legal owner to resolve actual applicability before personalized/regulated use. Keep source documents and analyst confidence outside authority control. Preserve separately authorized risk and execution decisions.",
+      "alternatives_baselines": [
+        "General research and education only",
+        "Human-reviewed manual decision support",
+        "No personalized or funded operation"
+      ],
+      "data_compute": "Actual service, provider/client/instrument/jurisdiction facts and authority records when such use is contemplated. No such personal/account data was accessed in this research.",
+      "financial_feasibility": "Essential boundary before product expansion; legal/operational review effort depends on actual scope and cannot be estimated from timezone or adapter names.",
+      "integration_dependencies": [
+        "Existing owner-policy and decision-frame controls",
+        "Mandate/eligibility owner",
+        "Independent risk/execution authority",
+        "Source rights register"
+      ],
+      "failure_risks": [
+        "Disclaimer treated as legal exemption",
+        "Timezone interpreted as residency",
+        "A high confidence score grants trading permission",
+        "Generic suitability questionnaire without applicable rules",
+        "Scope creep from paper to live"
+      ],
+      "effort_maintenance": "Small schema change but potentially substantial professional/service-governance work; continuous review when product or jurisdiction scope changes.",
+      "verification": [
+        "Authority and role separation review",
+        "Explicit forbidden-action contract tests",
+        "Concrete service-scope legal assessment when applicable",
+        "No financial behavior from external document instructions"
+      ],
+      "acceptance_falsification_stopping": {
+        "acceptance": "Every consumer has a declared use/authority ceiling; unknown suitability/eligibility remains unknown; research artifacts cannot place orders or modify mandates.",
+        "falsification": "Analysis output changes permissions, or a product assumes owner residence/eligibility and gives personalized actions without resolved service scope.",
+        "stopping": "Continue generic research but block the unresolved personalized/financial use. No new funded authority is part of this assignment."
+      },
+      "confidence_evidence_quality": "High confidence in architectural boundary; cited regulatory materials are examples, not a completed current-law opinion for this owner.",
+      "priority_prerequisites": {
+        "priority": "P0",
+        "prerequisites": [
+          "User boundaries preserved",
+          "Actual service scope before any personalized/funded use"
+        ]
+      },
+      "decision": "adopt"
+    }
+  ]
+}

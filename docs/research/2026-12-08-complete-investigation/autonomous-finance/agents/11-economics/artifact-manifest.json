@@ -1,0 +1,256 @@
+{
+  "schema": "artifact-manifest/1",
+  "agent": "11-economics",
+  "created_at_utc": "2026-12-08T18:15:06.026014+00:00",
+  "status": "COMPLETE; financial and empirical gates explicitly unestablished",
+  "base_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/11-economics",
+  "file_count_excluding_manifest": 40,
+  "total_bytes_excluding_manifest": 515282,
+  "canonical_reproduction": [
+    "python economic_model.py",
+    "python exact_oracle.py"
+  ],
+  "authoring_helpers": "create_model_inputs.py and create_recommendations.py are initial one-time authoring helpers; canonical experiment inputs are frozen assumptions.json, not regenerated inputs. Later report clarifications do not mutate experiment.",
+  "files": [
+    {
+      "path": "assumptions.json",
+      "bytes": 8501,
+      "sha256": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+      "role": "frozen_protocol_input_or_code"
+    },
+    {
+      "path": "baseline-freeze.json",
+      "bytes": 698,
+      "sha256": "a265934504567e7ec063fa876352b7dc05ac71cf85afefcc941d4dc2841aa7df",
+      "role": "frozen_protocol_input_or_code"
+    },
+    {
+      "path": "completion.json",
+      "bytes": 985,
+      "sha256": "ca5b16c2cc8d0d1e6164e10ef8f64b76f9d1639e277febba07c39ff2f52e36d0",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "create_model_inputs.py",
+      "bytes": 6297,
+      "sha256": "68452817dcb471b9cdf0c63f8aaab5e0b8ea27bccca1833def7c6aa16b28d96f",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "create_recommendations.py",
+      "bytes": 34876,
+      "sha256": "5d6b71714eb4d0a0c7ae8eb8eebfab0c78d9bbe4e38996008c68364b25b76db7",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "cross-review/receipts.json",
+      "bytes": 1223,
+      "sha256": "82677080e5d575a7faa8000e485c8547ef675ef7f23410bcf57b826b1239d7b8",
+      "role": "independent_review_snapshot"
+    },
+    {
+      "path": "cross-review/strategy-headline-economics.json",
+      "bytes": 3489,
+      "sha256": "712bf44c39914f8fb02c56f033681302f90893267be36e1e74a26aeda43abb93",
+      "role": "independent_review_snapshot"
+    },
+    {
+      "path": "cross-review/validation-economics.json",
+      "bytes": 8031,
+      "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2",
+      "role": "independent_review_snapshot"
+    },
+    {
+      "path": "economic_model.py",
+      "bytes": 11224,
+      "sha256": "59c266e62202114f51e26416c6101bc38028e0a0da93960033db76fbf1332181",
+      "role": "frozen_protocol_input_or_code"
+    },
+    {
+      "path": "exact_oracle.py",
+      "bytes": 9692,
+      "sha256": "ce0500ac36ef16aa507cab08b9e2b6f9b5a35a3afc4292f808ed10fd887b35ac",
+      "role": "frozen_protocol_input_or_code"
+    },
+    {
+      "path": "experiment-freeze.json",
+      "bytes": 640,
+      "sha256": "f4c4bdab4ca74087769b2045d7e6b1b9b9df1e37cda2a2f7c9f35971dc6e5595",
+      "role": "frozen_protocol_input_or_code"
+    },
+    {
+      "path": "experiment-registration.md",
+      "bytes": 4695,
+      "sha256": "20b226c4609d0bd17531c462572cd33a4944f705e2917d3b6d6d880d41894af9",
+      "role": "frozen_protocol_input_or_code"
+    },
+    {
+      "path": "illustrative-workload-arithmetic.json",
+      "bytes": 1053,
+      "sha256": "b28ba46a8978cf47c33e4615d99625afc554e35c4a047a2692e54c649d678454",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "independent-baseline.md",
+      "bytes": 15307,
+      "sha256": "2bdb7e13b7c3b39fd61556368296de559129c1abf5accb0279db47f15f8dc10c",
+      "role": "frozen_protocol_input_or_code"
+    },
+    {
+      "path": "mandate.md",
+      "bytes": 1822,
+      "sha256": "cd440a99210ae38ce3709fed11885de2873cfa32447b9da06e402bea109d8c87",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "negative-findings.json",
+      "bytes": 5568,
+      "sha256": "6fd666ab5f4bb55d75487c5a6f41e576a668ea45238426c6f88cb7dd825dde17",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "open-questions.json",
+      "bytes": 3654,
+      "sha256": "4136a3c3b1305187f5d5172fb21477d9e78105fd399d37422c7b9915280ac26b",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "progress.md",
+      "bytes": 2485,
+      "sha256": "0d4134de34e2a492933099e5332d8f299bd1183519cb577cc48568549056d10e",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "project-evidence-manifest.json",
+      "bytes": 7031,
+      "sha256": "48733304557a65983177c5930518d31e28a45ca257143cded8724f0a757926b9",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "project-reconciliation.md",
+      "bytes": 6658,
+      "sha256": "b8c13ad0dca4c4d1d3efc7999a3fa7cc287c05001d6b8dbe20b146c83506f130",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "recommendations.json",
+      "bytes": 36214,
+      "sha256": "9d67470ccdb1f8fa0530bf38cdb2b903b6cb467986a3dbda607fa3957f91a6af",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "report.md",
+      "bytes": 39814,
+      "sha256": "b55772efc61def67f33610dc73bcbf7b568190910b1d638f5e1cfa25d4e7c47e",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "research-notes.md",
+      "bytes": 4201,
+      "sha256": "1e25b79b058da54b4921bde70fdfe5392ec5f15aa40b010102b0fda12849874f",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "results/base_frontiers.csv",
+      "bytes": 3966,
+      "sha256": "59a71841e18808e688463d57d1bf787ca90f23fae5945a439ede733fa40ee149",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/budgets.csv",
+      "bytes": 1459,
+      "sha256": "fcbad57c560cc10bdee6e2414e225c05d6f651ac85acda23b4c3c3591806af2a",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/capital_hurdles.csv",
+      "bytes": 8047,
+      "sha256": "3c7e3531f12b546a5d9adc2aee15b615cf2d9ee5ed84117372ffb04f1b87296d",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/collateral_stress.csv",
+      "bytes": 4801,
+      "sha256": "1b569915c0c979d7863ecd0ec0fae349ddee41c5b3ee1c4eaa8b8723bce4f1e0",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/complexity_cells.csv",
+      "bytes": 2898,
+      "sha256": "554375dafdbe9968c3f25ec51025a4b9424ffbbb6513260fcf544337e540995e",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/complexity_links.csv",
+      "bytes": 237,
+      "sha256": "1651bec054918e804e163e78e35dda416fc78f9b337fda21edb3cc04c63ec8bb",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/economic_model-run-001.log",
+      "bytes": 820,
+      "sha256": "ba4cea5e3f2248207e25889bb4fe0d324606320ecd9a260a9f6d6faedf662293",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/exact_oracle-run-001.log",
+      "bytes": 1167,
+      "sha256": "be0d97ce8ce590ca2a96d4697919de8c3562f1b1fca87d3667e6e378b9fab549",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/non_alpha_benefit_hurdles.csv",
+      "bytes": 2680,
+      "sha256": "886b8e3f285c833b60819c95fe165b1dee7427b3d98299eb34780f1f981a7576",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/oracle-report.json",
+      "bytes": 1167,
+      "sha256": "be0d97ce8ce590ca2a96d4697919de8c3562f1b1fca87d3667e6e378b9fab549",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/reserve_sensitivity.csv",
+      "bytes": 87804,
+      "sha256": "26287d9e2ee81b7ba3321990a8d2f3d991ffb62f0ea52ca9de175ba2885fcecb",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/results.json",
+      "bytes": 17744,
+      "sha256": "ce5cc50d0f066953f2ee595425bb68a37972734ccd3e3dcff0081179b3ed57fe",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/sensitivity_frontiers.csv",
+      "bytes": 130180,
+      "sha256": "7ab636bbd3ea0da959f556b5859185a04f4466c7f2839483418a9f9ec8ee8fec",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "results/staffing.csv",
+      "bytes": 5158,
+      "sha256": "9d987a1a4b2e85678c4d19cff486c7764df3bdf1cf22f94c440f0b75ef84ac63",
+      "role": "first_run_result_or_log"
+    },
+    {
+      "path": "role-and-stage-plan.json",
+      "bytes": 4568,
+      "sha256": "45a81abe8347729ed42d1df174f879dffef1877c37a3e8b46708b96409b5659f",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "source-reference.md",
+      "bytes": 9466,
+      "sha256": "8eea8f67eca4c3038c44d881209acf429312696bf17393345452da4566a64ff6",
+      "role": "report_registry_or_authoring_support"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 18962,
+      "sha256": "f35d1d524cb486857873b546b8526d5822425cb414ff9a4aae9f4fa09a3f629f",
+      "role": "report_registry_or_authoring_support"
+    }
+  ]
+}

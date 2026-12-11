@@ -1,0 +1,120 @@
+{
+  "classification": "Repeatability check of saved synthetic implementations; not independent replication of financial literature or venue validation",
+  "results": [
+    {
+      "script": "02-rl-experiments.py",
+      "script_sha256": "293b619fb03a25f9cab12005746440646d9efc5419e09d14bd38eafb784f2d09",
+      "author_script_unchanged": true,
+      "returncode": 0,
+      "elapsed_seconds": 54.58749782099949,
+      "comparisons": [
+        {
+          "file": "02-rl-experiment-config.json",
+          "reproduced_sha256": "ff2b02376f750dc34092ecb7d605e9dd2b712cee499ea5dd8f674fa9332189d1",
+          "original_sha256": "ff2b02376f750dc34092ecb7d605e9dd2b712cee499ea5dd8f674fa9332189d1",
+          "byte_identical": true,
+          "equal_excluding_runtime": true
+        },
+        {
+          "file": "02-rl-experiment-results.json",
+          "reproduced_sha256": "cc4454338a608a3a215989ae9c0fc33f0d6905c426bc774dd330902e8433b6f8",
+          "original_sha256": "1649535e6d802292199a80dbc17c56c032f88bffbf4a6bbd980ea89eb5aff5d7",
+          "byte_identical": false,
+          "equal_excluding_runtime": true
+        }
+      ],
+      "log": "root-reproduction/02-rl-experiments/run.log"
+    },
+    {
+      "script": "03-quant-experiments.py",
+      "script_sha256": "1a64df0784787bc0c408736d85ea5de880a19a56475dce093e45a93358976e40",
+      "author_script_unchanged": true,
+      "returncode": 0,
+      "elapsed_seconds": 28.18078844899992,
+      "comparisons": [
+        {
+          "file": "03-quant-betting-summary.csv",
+          "reproduced_sha256": "7975746eb672e36366de99f745070858de032dfe684d1a57691b7e489ca66b99",
+          "original_sha256": "7975746eb672e36366de99f745070858de032dfe684d1a57691b7e489ca66b99",
+          "byte_identical": true
+        },
+        {
+          "file": "03-quant-calibration-by-seed.csv",
+          "reproduced_sha256": "8c93f93687f8f96ebce358a0d987739f235edd04aacd8e83b62477cba8b95a72",
+          "original_sha256": "8c93f93687f8f96ebce358a0d987739f235edd04aacd8e83b62477cba8b95a72",
+          "byte_identical": true
+        },
+        {
+          "file": "03-quant-calibration-summary.csv",
+          "reproduced_sha256": "f9bbf7efdf71079c0430527ed67b747f5d05e23c0a5d524cc16a70ccdb6bf401",
+          "original_sha256": "f9bbf7efdf71079c0430527ed67b747f5d05e23c0a5d524cc16a70ccdb6bf401",
+          "byte_identical": true
+        },
+        {
+          "file": "03-quant-experiment-config.json",
+          "reproduced_sha256": "0003ecefaaee4291cbb6939b1c1f6052a9adb8da3c2d8e07f90fb01ea54511bf",
+          "original_sha256": "0003ecefaaee4291cbb6939b1c1f6052a9adb8da3c2d8e07f90fb01ea54511bf",
+          "byte_identical": true,
+          "equal_excluding_runtime": true
+        },
+        {
+          "file": "03-quant-experiment-metadata.json",
+          "reproduced_sha256": "8f333301edd198272e935086d14a76230e192e5ecd307d2dfa5395eb2314afb5",
+          "original_sha256": "3f8de6070a1508e8f5aaafa246e86bd1254764d070e7559eb92d9e5d9b1b6f31",
+          "byte_identical": false,
+          "equal_excluding_runtime": true
+        },
+        {
+          "file": "03-quant-portfolio-raw.csv",
+          "reproduced_sha256": "1bca0cf28ecfd70bfe06ffb2f7a48f8f4892fd4543ffc43f1271eb61c3dd88f1",
+          "original_sha256": "1bca0cf28ecfd70bfe06ffb2f7a48f8f4892fd4543ffc43f1271eb61c3dd88f1",
+          "byte_identical": true
+        },
+        {
+          "file": "03-quant-portfolio-summary.csv",
+          "reproduced_sha256": "98acc160dea2288e31056f9fbeb1ca3aec8427c5b1024d229ade139d8da51440",
+          "original_sha256": "98acc160dea2288e31056f9fbeb1ca3aec8427c5b1024d229ade139d8da51440",
+          "byte_identical": true
+        },
+        {
+          "file": "03-quant-sequential-raw.csv",
+          "reproduced_sha256": "90dfd8d0b8a7d07019ee1d25b6416b7603bf9e19f5db5c5bc635309407c2a72f",
+          "original_sha256": "90dfd8d0b8a7d07019ee1d25b6416b7603bf9e19f5db5c5bc635309407c2a72f",
+          "byte_identical": true
+        },
+        {
+          "file": "03-quant-sequential-summary.csv",
+          "reproduced_sha256": "ba37d82557e760a9ef38d0e643aab82e9d9bd3ca6050b142db6433e00379361e",
+          "original_sha256": "ba37d82557e760a9ef38d0e643aab82e9d9bd3ca6050b142db6433e00379361e",
+          "byte_identical": true
+        }
+      ],
+      "log": "root-reproduction/03-quant-experiments/run.log"
+    },
+    {
+      "script": "04-engineering-experiment.py",
+      "script_sha256": "fe7b52ec9ed5c6179cdee5ca87f288d564ab4d360fff609ce0cf8f19c71dac09",
+      "author_script_unchanged": true,
+      "returncode": 0,
+      "elapsed_seconds": 0.04454932499993447,
+      "comparisons": [
+        {
+          "file": "04-engineering-experiment-fixture.json",
+          "reproduced_sha256": "026abe280619a330d7195837ddadc165b61c4ed992620e287c7c1e7b5ba15d69",
+          "original_sha256": "026abe280619a330d7195837ddadc165b61c4ed992620e287c7c1e7b5ba15d69",
+          "byte_identical": true,
+          "equal_excluding_runtime": true
+        },
+        {
+          "file": "04-engineering-experiment-results.json",
+          "reproduced_sha256": "6c0aebec8b4aa5cc87d1313dc36c10a9d32fcdda444bf4e56c16ab930b87dafc",
+          "original_sha256": "6c0aebec8b4aa5cc87d1313dc36c10a9d32fcdda444bf4e56c16ab930b87dafc",
+          "byte_identical": true,
+          "equal_excluding_runtime": true
+        }
+      ],
+      "log": "root-reproduction/04-engineering-experiment/run.log"
+    }
+  ],
+  "all_exit_zero": true
+}

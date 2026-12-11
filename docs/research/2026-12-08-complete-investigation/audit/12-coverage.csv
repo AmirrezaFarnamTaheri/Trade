@@ -1,0 +1,10 @@
+path,status,notes
+gym-core/src/gym/services/research_ledger.py,full,"Complete bounded read; claim fencing, failure/recovery and scheduled publication"
+gym-core/src/gym/services/research_protocol.py,full,"Complete bounded read; registration, consume-before-read, known-at and explicit independence limits"
+gym-core/src/gym/services/market_quality.py,full,"Complete bounded read; D01 reproduced future/expired admissibility gaps"
+gym-core/src/gym/services/data_portal.py,full,"Complete bounded read; availability and effective-interval contracts"
+gym-core/src/gym/services/historical_universe.py,full,"Complete bounded read; strict prior-receipt universe and monthly vintage selection"
+gym-core/src/gym/services/cost_defaults.py,full,"Complete bounded read; source-specific fees and candid latency/slippage limits"
+gym-core/src/gym/api/diagnostics.py,targeted,"234–260 preflight route and source call-site search"
+gym-core/tests/test_market_quality_and_diagnostics_api.py,targeted,"310–365 existing future listing check and diagnostic assertions"
+gym-core/src/gym/domain/model.py,targeted,"1–90 exact parsing and timestamp helpers"

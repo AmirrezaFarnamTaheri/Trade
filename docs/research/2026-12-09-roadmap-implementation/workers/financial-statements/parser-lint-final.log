@@ -1,0 +1,459 @@
+E501 Line too long (90 > 88)
+  --> src/gym/adapters/financial_statement_xbrl.py:57:89
+   |
+55 | def _qname(value, node):
+56 |     text(value, "QName", 256)
+57 |     if not re.fullmatch(r"(?:[A-Za-z_][A-Za-z0-9_.-]*:)?[A-Za-z_][A-Za-z0-9_.-]*", value):
+   |                                                                                         ^^
+58 |         raise ValueError("invalid QName")
+59 |     prefix, local = value.split(":", 1) if ":" in value else ("", value)
+   |
+
+E501 Line too long (91 > 88)
+  --> src/gym/adapters/financial_statement_xbrl.py:67:89
+   |
+66 | def _dimensions(entity):
+67 |     segments = [child for child in entity.children if child.name == _tag(XBRLI, "segment")]
+   |                                                                                         ^^^
+68 |     if len(segments) > 1:
+69 |         raise ValueError("duplicate entity segment")
+   |
+
+E501 Line too long (100 > 88)
+  --> src/gym/adapters/financial_statement_xbrl.py:74:89
+   |
+72 |         _attributes(segment, ())
+73 |         if any(child.name == _tag(XBRLDI, "typedMember") for child in segment.children):
+74 |             raise _UnsupportedContext("typed dimensions require a qualified taxonomy-aware adapter")
+   |                                                                                         ^^^^^^^^^^^^
+75 |         _only(segment, {_tag(XBRLDI, "explicitMember")})
+76 |         for member in segment.children:
+   |
+
+E501 Line too long (96 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:105:89
+    |
+103 |         raise ValueError("non-positive duration")
+104 |     return {"basis": basis, "start": start, "end": end,
+105 |             "start_boundary": begin, "end_boundary": finish, "timezone": "UNSPECIFIED_CALENDAR"}
+    |                                                                                         ^^^^^^^^
+
+E501 Line too long (90 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:116:89
+    |
+114 |     identifier = _one(entity, XBRLI, "identifier")
+115 |     _attributes(identifier, ("scheme",), ("scheme",))
+116 |     result = {"entity": {"scheme": text(identifier.attributes["scheme"], "entity scheme"),
+    |                                                                                         ^^
+117 |                          "identifier": text(_leaf(identifier), "entity identifier")},
+118 |               **_period(_one(node, XBRLI, "period")), "dimensions": _dimensions(entity)}
+    |
+
+E501 Line too long (111 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:119:89
+    |
+117 |                          "identifier": text(_leaf(identifier), "entity identifier")},
+118 |               **_period(_one(node, XBRLI, "period")), "dimensions": _dimensions(entity)}
+119 |     return {"id": token(node.attributes["id"]), **result, "semantic_id": digest(result), "status": "SUPPORTED"}
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+E501 Line too long (95 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:125:89
+    |
+123 |     _attributes(node, ("id",), ("id",))
+124 |     identifier = token(node.attributes["id"])
+125 |     if node.text or len(node.children) != 1 or node.children[0].name != _tag(XBRLI, "measure"):
+    |                                                                                         ^^^^^^^
+126 |         return {"id": identifier, "kind": "UNSUPPORTED", "unit": None,
+127 |                 "reason": "compound/fraction units are outside this numeric profile"}
+    |
+
+E501 Line too long (102 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:135:89
+    |
+133 |         kind, unit = "MONEY", currency
+134 |     elif qname in (_tag(XBRLI, "shares"), _tag(XBRLI, "pure")):
+135 |         kind, unit = ("SHARES", "shares") if qname.endswith("}shares") else ("RATIO", "dimensionless")
+    |                                                                                         ^^^^^^^^^^^^^^
+136 |     else:
+137 |         kind, unit = "UNSUPPORTED", None
+    |
+
+E501 Line too long (115 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:154:89
+    |
+152 |     result = {"id": identifier or f"element-{node.ordinal}", "concept": node.name,
+153 |               "context_id": context_id, "unit_id": node.attributes.get("unitRef"),
+154 |               "locator": f"xml-element-ordinal={node.ordinal};id={identifier or 'absent'};contextRef={context_id}",
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+155 |               "element_ordinal": node.ordinal, "scale": 0}
+156 |     nil = node.attributes.get(_tag(XSI, "nil"), "false")
+    |
+
+E501 Line too long (97 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:167:89
+    |
+165 |             raise ValueError("numeric accuracy without an explicit unit")
+166 |         return {**result, "status": "NONNUMERIC_UNREVIEWED", "value": None,
+167 |                 "text_sha256": sha256(value.encode()).hexdigest(), "text_characters": len(value)}
+    |                                                                                         ^^^^^^^^^
+168 |     if result["unit_id"] not in units:
+169 |         raise ValueError("dangling fact unit reference")
+    |
+
+E501 Line too long (91 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:176:89
+    |
+174 |         status = "UNSUPPORTED_CONTEXT"
+175 |     return {**result, "status": status,
+176 |             "value": canonical(number(value)), "decimals": decimals, "measure": dict(unit)}
+    |                                                                                         ^^^
+
+E501 Line too long (114 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:192:89
+    |
+190 |                 item = _context(node)
+191 |             except _UnsupportedContext as error:
+192 |                 item = {"id": token(node.attributes["id"]), "status": "UNSUPPORTED_CONTEXT", "reason": str(error)}
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+193 |             contexts[item["id"]] = item
+194 |         elif node.name == _tag(XBRLI, "unit"):
+    |
+
+E501 Line too long (117 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:198:89
+    |
+196 |             units[item["id"]] = item
+197 |         elif node.name == _tag(LINK, "schemaRef"):
+198 |             _attributes(node, (_tag(XLINK, "href"), _tag(XLINK, "type")), (_tag(XLINK, "href"), _tag(XLINK, "type")))
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+199 |             if _leaf(node) or node.attributes[_tag(XLINK, "type")] != "simple":
+200 |                 raise ValueError("invalid schema reference")
+    |
+
+E501 Line too long (100 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:201:89
+    |
+199 |             if _leaf(node) or node.attributes[_tag(XLINK, "type")] != "simple":
+200 |                 raise ValueError("invalid schema reference")
+201 |             schema_refs.append(text(node.attributes[_tag(XLINK, "href")], "schema reference", 1024))
+    |                                                                                         ^^^^^^^^^^^^
+202 |     if len(contexts) > 1024 or len(units) > 128 or len(schema_refs) > 16:
+203 |         raise ValueError("XBRL definition resource limit")
+    |
+
+E501 Line too long (118 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:215:89
+    |
+213 |     root = parse_xml(xml)
+214 |     if root.name != _tag(XBRLI, "xbrl"):
+215 |         raise ValueError("only standalone XBRL instances are supported; Inline XBRL/HTML require a qualified adapter")
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+216 |     _attributes(root, ("{http://www.w3.org/XML/1998/namespace}lang", _tag(XSI, "schemaLocation")))
+217 |     if root.text:
+    |
+
+E501 Line too long (98 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:216:89
+    |
+214 |     if root.name != _tag(XBRLI, "xbrl"):
+215 |         raise ValueError("only standalone XBRL instances are supported; Inline XBRL/HTML require a qualified adapter")
+216 |     _attributes(root, ("{http://www.w3.org/XML/1998/namespace}lang", _tag(XSI, "schemaLocation")))
+    |                                                                                         ^^^^^^^^^^
+217 |     if root.text:
+218 |         raise ValueError("unexpected root mixed content")
+    |
+
+E501 Line too long (108 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:226:89
+    |
+224 |             continue
+225 |         if node.name == _tag(LINK, "footnoteLink"):
+226 |             unreviewed_links.append({"element_ordinal": node.ordinal, "status": "FOOTNOTE_LINK_UNREVIEWED"})
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^
+227 |         else:
+228 |             facts.append(_fact(node, contexts, units))
+    |
+
+E501 Line too long (91 > 88)
+   --> src/gym/adapters/financial_statement_xbrl.py:231:89
+    |
+229 |     if not facts or len(facts) > 10000:
+230 |         raise ValueError("instance must contain 1..10000 facts")
+231 |     return {"profile": PROFILE, "document_sha256": sha256(xml.encode("utf-8")).hexdigest(),
+    |                                                                                         ^^^
+232 |             "contexts": contexts, "units": units, "facts": facts,
+233 |             "schema_refs_not_loaded": schemas, "unreviewed_links": unreviewed_links,
+    |
+
+E501 Line too long (120 > 88)
+  --> src/gym/adapters/financial_xml.py:46:89
+   |
+44 |         if self.count > MAX_ELEMENTS or len(self.stack) >= MAX_DEPTH:
+45 |             raise ValueError("XML element/depth resource limit")
+46 |         if len(name) > 512 or len(attributes) > 24 or any(len(k) > 512 or len(v) > 1024 for k, v in attributes.items()):
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+47 |             raise ValueError("XML name/attribute resource limit")
+48 |         namespaces = dict(self.stack[-1].namespaces) if self.stack else {}
+   |
+
+E501 Line too long (108 > 88)
+  --> src/gym/adapters/financial_xml.py:51:89
+   |
+49 |         namespaces.update(self.pending)
+50 |         self.pending.clear()
+51 |         node = Node(expanded(name), {expanded(k): v for k, v in attributes.items()}, namespaces, self.count)
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^
+52 |         if self.stack:
+53 |             self.stack[-1].children.append(node)
+   |
+
+E501 Line too long (97 > 88)
+  --> src/gym/adapters/financial_xml.py:72:89
+   |
+71 | def _forbidden(*_args):
+72 |     raise ValueError("DTD, declared/external entities and processing instructions are forbidden")
+   |                                                                                         ^^^^^^^^^
+
+E501 Line too long (98 > 88)
+  --> src/gym/adapters/financial_xml.py:98:89
+   |
+96 |         parser.Parse(encoded, True)
+97 |     except expat.ExpatError as error:
+98 |         raise ValueError(f"malformed XML at line {error.lineno}, column {error.offset}") from None
+   |                                                                                         ^^^^^^^^^^
+99 |     return tree.root
+   |
+
+E501 Line too long (99 > 88)
+  --> src/gym/domain/financial_statements.py:23:89
+   |
+21 |     "Liabilities": ("INSTANT", "MONEY"),
+22 |     "StockholdersEquity": ("INSTANT", "MONEY"),
+23 |     "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": ("INSTANT", "MONEY"),
+   |                                                                                         ^^^^^^^^^^^
+24 |     "MinorityInterest": ("INSTANT", "MONEY"),
+25 |     "LiabilitiesAndStockholdersEquity": ("INSTANT", "MONEY"),
+   |
+
+E501 Line too long (90 > 88)
+  --> src/gym/domain/financial_statements.py:27:89
+   |
+25 |     "LiabilitiesAndStockholdersEquity": ("INSTANT", "MONEY"),
+26 |     "CashAndCashEquivalentsAtCarryingValue": ("INSTANT", "MONEY"),
+27 |     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": ("INSTANT", "MONEY"),
+   |                                                                                         ^^
+28 |     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": ("DURATION", "MO…
+29 |     "NetCashProvidedByUsedInOperatingActivities": ("DURATION", "MONEY"),
+   |
+
+E501 Line too long (140 > 88)
+  --> src/gym/domain/financial_statements.py:28:89
+   |
+26 | …NSTANT", "MONEY"),
+27 | …tedCashEquivalents": ("INSTANT", "MONEY"),
+28 | …tedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": ("DURATION", "MONEY"),
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+29 | …: ("DURATION", "MONEY"),
+30 | …: ("DURATION", "MONEY"),
+   |
+
+E501 Line too long (110 > 88)
+  --> src/gym/domain/financial_statements.py:43:89
+   |
+42 | def text(value, name, maximum=256):
+43 |     if type(value) is not str or not value.strip() or len(value) > maximum or any(ord(c) < 32 for c in value):
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^
+44 |         raise ValueError(f"invalid bounded {name}")
+45 |     return value
+   |
+
+E501 Line too long (118 > 88)
+  --> src/gym/domain/financial_statements.py:56:89
+   |
+55 | def number(value):
+56 |     if type(value) is not str or len(value) > 96 or not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", value):
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57 |         raise ValueError("statement values require bounded plain finite decimal strings")
+58 |     result = Decimal(value)
+   |
+
+E501 Line too long (89 > 88)
+  --> src/gym/domain/financial_statements.py:57:89
+   |
+55 | def number(value):
+56 |     if type(value) is not str or len(value) > 96 or not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", value):
+57 |         raise ValueError("statement values require bounded plain finite decimal strings")
+   |                                                                                         ^
+58 |     result = Decimal(value)
+59 |     if not result.is_finite() or abs(result.as_tuple().exponent) > 32:
+   |
+
+E501 Line too long (112 > 88)
+  --> src/gym/domain/financial_statements.py:72:89
+   |
+70 |     if value == "INF":
+71 |         return "INF"
+72 |     if type(value) is not str or not re.fullmatch(r"-?(?:0|[1-9][0-9]?)", value) or not -18 <= int(value) <= 18:
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+73 |         raise ValueError("decimals requires INF or an integer from -18 through 18")
+74 |     return value
+   |
+
+E501 Line too long (117 > 88)
+  --> src/gym/domain/financial_statements.py:79:89
+   |
+77 | def calendar_boundary(value, *, end):
+78 |     if type(value) is not str or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+79 |         raise ValueError("this profile requires date-only XBRL periods; zoned/datetime periods need separate review")
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+80 |     try:
+81 |         parsed = date.fromisoformat(value) + timedelta(days=int(end))
+   |
+
+E501 Line too long (123 > 88)
+   --> src/gym/domain/financial_statements.py:116:89
+    |
+114 |     namespace, local = value[1:].split("}", 1)
+115 |     if namespace != GAAP or local not in CONCEPTS:
+116 |         raise ValueError("custom, unreviewed or unsupported taxonomy concept; explicit accounting mapping review required")
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+117 |     return CONCEPTS[local]
+    |
+
+E501 Line too long (108 > 88)
+   --> src/gym/domain/financial_statements.py:130:89
+    |
+128 |         total = sum((number(row["value"]) * sign for row, sign in terms), Decimal(0))
+129 |         bound = sum((Decimal(0) if row["decimals"] == "INF" else
+130 |                      Decimal("0.5") * Decimal(10) ** -int(row["decimals"]) for row, _ in terms), Decimal(0))
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^
+131 |     return {"residual": canonical(total), "exact": total == 0,
+132 |             "rounding_to_nearest_bound": canonical(bound),
+    |
+
+E501 Line too long (100 > 88)
+  --> tests/test_financial_statement_xbrl.py:24:89
+   |
+24 | def context(identifier="close", *, instant="2025-12-31", start=None, segment="", entity="issuer-1"):
+   |                                                                                         ^^^^^^^^^^^^
+25 |     period = f"<x:instant>{instant}</x:instant>" if start is None else f"<x:startDate>{start}</x:startDate><x:endDate>{instant}</x:end…
+26 |     return (f'<x:context id="{identifier}"><x:entity><x:identifier scheme="urn:entity">{entity}</x:identifier>'
+   |
+
+E501 Line too long (140 > 88)
+  --> tests/test_financial_statement_xbrl.py:25:89
+   |
+24 | …-12-31", start=None, segment="", entity="issuer-1"):
+25 | … if start is None else f"<x:startDate>{start}</x:startDate><x:endDate>{instant}</x:endDate>"
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+26 | …tity><x:identifier scheme="urn:entity">{entity}</x:identifier>'
+27 | …iod}</x:period></x:context>')
+   |
+
+E501 Line too long (111 > 88)
+  --> tests/test_financial_statement_xbrl.py:26:89
+   |
+24 | def context(identifier="close", *, instant="2025-12-31", start=None, segment="", entity="issuer-1"):
+25 |     period = f"<x:instant>{instant}</x:instant>" if start is None else f"<x:startDate>{start}</x:startDate><x:endDate>{instant}</x:end…
+26 |     return (f'<x:context id="{identifier}"><x:entity><x:identifier scheme="urn:entity">{entity}</x:identifier>'
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+27 |             f'{segment}</x:entity><x:period>{period}</x:period></x:context>')
+   |
+
+E501 Line too long (112 > 88)
+  --> tests/test_financial_statement_xbrl.py:30:89
+   |
+30 | def fact(name="Assets", value="100", *, ctx="close", unit="usd", identifier="assets", decimals="INF", extra=""):
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+31 |     return f'<g:{name} contextRef="{ctx}" unitRef="{unit}" id="{identifier}" decimals="{decimals}" {extra}>{value}</g:{name}>'
+   |
+
+E501 Line too long (126 > 88)
+  --> tests/test_financial_statement_xbrl.py:31:89
+   |
+30 | def fact(name="Assets", value="100", *, ctx="close", unit="usd", identifier="assets", decimals="INF", extra=""):
+31 |     return f'<g:{name} contextRef="{ctx}" unitRef="{unit}" id="{identifier}" decimals="{decimals}" {extra}>{value}</g:{name}>'
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+E501 Line too long (101 > 88)
+  --> tests/test_financial_statement_xbrl.py:52:89
+   |
+50 |     assert calendar_boundary("2025-12-31", end=True) == "2026-01-01T00:00:00"
+51 |     assert calendar_boundary("2025-01-01", end=False) == "2025-01-01T00:00:00"
+52 |     parsed = parse_instance(instance(fact(ctx="year"), contexts=context("year", start="2025-01-01")))
+   |                                                                                         ^^^^^^^^^^^^^
+53 |     assert parsed["contexts"]["year"]["timezone"] == "UNSPECIFIED_CALENDAR"
+   |
+
+E501 Line too long (91 > 88)
+  --> tests/test_financial_statement_xbrl.py:81:89
+   |
+79 |     ("<html/>", "standalone"),
+80 |     ("<x>", "malformed"),
+81 |     (instance().replace('contextRef="close"', 'contextRef="absent"'), "context reference"),
+   |                                                                                         ^^^
+82 |     (instance().replace('unitRef="usd"', 'unitRef="absent"'), "unit reference"),
+83 |     (instance(fact(), fact(identifier="assets")), "duplicate XML id"),
+   |
+
+E501 Line too long (119 > 88)
+   --> tests/test_financial_statement_xbrl.py:101:89
+    |
+100 | def test_typed_dimension_context_is_visible_and_cannot_be_numeric():
+101 |     segment = '<x:segment><d:typedMember dimension="g:Axis"><custom:Value>x</custom:Value></d:typedMember></x:segment>'
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+102 |     parsed = parse_instance(instance(contexts=context(segment=segment)))
+103 |     assert parsed["contexts"]["close"]["status"] == "UNSUPPORTED_CONTEXT"
+    |
+
+E501 Line too long (145 > 88)
+   --> tests/test_financial_statement_xbrl.py:108:89
+    |
+107 | …es_and_scoped_namespaces():
+108 | …="https://example.invalid/rebound" dimension="g:Axis">g:Member</d:explicitMember></x:segment>'
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+109 | …xt(segment=segment)))
+110 | …] == {
+    |
+
+E501 Line too long (94 > 88)
+   --> tests/test_financial_statement_xbrl.py:124:89
+    |
+123 | def test_compound_units_and_nonnumeric_facts_are_visible_unreviewed():
+124 |     extra = ('<x:unit id="compound"><x:divide><x:unitNumerator><x:measure>iso:USD</x:measure>'
+    |                                                                                         ^^^^^^
+125 |              '</x:unitNumerator><x:unitDenominator><x:measure>x:shares</x:measure>'
+126 |              '</x:unitDenominator></x:divide></x:unit>'
+    |
+
+E501 Line too long (102 > 88)
+   --> tests/test_financial_statement_xbrl.py:129:89
+    |
+127 |              '<custom:Footnote contextRef="close">A &amp; B</custom:Footnote>')
+128 |     parsed = parse_instance(instance(fact(unit="compound"), extra=extra))
+129 |     assert [row["status"] for row in parsed["facts"]] == ["NONNUMERIC_UNREVIEWED", "UNSUPPORTED_UNIT"]
+    |                                                                                         ^^^^^^^^^^^^^^
+130 |     assert "text_sha256" in parsed["facts"][0] and parsed["facts"][0]["value"] is None
+    |
+
+E501 Line too long (105 > 88)
+   --> tests/test_financial_statement_xbrl.py:142:89
+    |
+141 | def test_exact_arithmetic_does_not_promote_assumed_rounding_to_exact():
+142 |     result = residual([({"value": "100", "decimals": "0"}, 1), ({"value": "99.8", "decimals": "0"}, -1)])
+    |                                                                                         ^^^^^^^^^^^^^^^^^
+143 |     assert result["residual"] == "0.2" and result["within_assumed_rounding"]
+144 |     assert result["status"] == "UNRECONCILED" and not result["exact"]
+    |
+
+E501 Line too long (105 > 88)
+   --> tests/test_financial_statement_xbrl.py:149:89
+    |
+149 | @pytest.mark.parametrize("value", [True, 1.0, None, "NaN", "Infinity", "1e6", "0." + "0" * 33, "9" * 97])
+    |                                                                                         ^^^^^^^^^^^^^^^^^
+150 | def test_non_exact_unbounded_decimal_inputs_refuse(value):
+151 |     with pytest.raises(ValueError):
+    |
+
+Found 45 errors.

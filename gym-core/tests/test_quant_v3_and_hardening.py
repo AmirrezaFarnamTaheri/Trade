@@ -153,7 +153,7 @@ def test_adr_0009_spot_only_gate_and_quant_fx_dsr_kelly() -> None:
 
     assert compute_deflated_sharpe_ratio(1.0, 2, 10) == 0.0
     dsr_single = compute_deflated_sharpe_ratio(0.20, 250, 1)
-    dsr_many = compute_deflated_sharpe_ratio(0.20, 250, 50)
+    dsr_many = compute_deflated_sharpe_ratio(0.20, 250, 50, trial_sharpe_variance=0.004)
     assert 0.99 < dsr_single <= 1.0
     assert 0.0 < dsr_many < dsr_single
 

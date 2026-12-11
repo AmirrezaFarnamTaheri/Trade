@@ -10,6 +10,7 @@ pytestmark = pytest.mark.skipif(os.name != "nt", reason="DPAPI is Windows-only")
 def test_dpapi_round_trip_never_stores_plaintext(tmp_path):
     key = "12345|abcdefghijABCDEFGHIJ0123456789"
     path = secret_store.save("read", key, tmp_path)
+    assert secret_store._owner(path) == secret_store._current_sid()
     assert key.encode() not in path.read_bytes()
     assert secret_store.load("read", tmp_path) == key
     assert secret_store.masked(key) == "12345|…6789"
@@ -34,6 +35,9 @@ def test_blobs_are_purpose_bound_and_legacy_blobs_migrate(tmp_path):
     # A read-key blob renamed into the backup-passphrase slot does not open: entropy binds it to its purpose.
     backup = tmp_path / "backup-passphrase.dpapi"
     backup.write_bytes(read.read_bytes())
+    # Test purpose binding after the independent ownership guard succeeds, even
+    # when the runner's default TokenOwner is the Administrators group.
+    secret_store._protect(backup)
     with pytest.raises(OSError):
         secret_store.load_backup_passphrase(tmp_path)
     with pytest.raises(OSError):
@@ -60,6 +64,7 @@ def test_key_file_gets_a_protected_single_user_dacl_and_a_foreign_owner_is_refus
     import subprocess
 
     path = secret_store.save("read", "123|" + "a" * 32, tmp_path)
+    assert secret_store._owner(path) == secret_store._current_sid()
     acl = subprocess.run(["icacls", str(path)], capture_output=True, text=True, check=True).stdout
     entries = [line.split(":", 1)[-1].strip() for line in acl.splitlines()[:-2] if line.strip()]
     assert len([e for e in entries if "(F)" in e or "(M)" in e or "(R" in e]) == 1, acl  # one ACE: this user

@@ -1,0 +1,10 @@
+{
+  "schema": "independent-baseline-freeze/1",
+  "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/07-adaptive/independent-baseline.md",
+  "sha256": "c0b60dbf81d3d36a2271e8d02571b49a10dd8d7ae67b719406b6f2c8b371f8bd",
+  "frozen_at_utc": "2026-12-08T17:15:29.675083+00:00",
+  "pre_repository_inspection": true,
+  "pre_old_report_inspection": true,
+  "pre_peer_conclusion_inspection": true,
+  "basis": "Complete user brief and primary external methodological/framework sources; source IDs retained in baseline."
+}

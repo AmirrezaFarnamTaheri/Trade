@@ -1,0 +1,703 @@
+{
+  "schema": "requirements-coverage/1",
+  "brief_sha256": "8d21fe43bcd14f1618a408b34d8e1d8326b705eacba351395376c7aab55da558",
+  "sections": [
+    {
+      "id": "BRIEF-01",
+      "title": "Mission and strategic objective",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "A-executive-synthesis.md",
+        "B-independent-target-capability-model.md",
+        "B-baseline-freeze.json"
+      ]
+    },
+    {
+      "id": "BRIEF-02",
+      "title": "Maintain intellectual independence and avoid anchoring",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "B-independent-target-capability-model.md",
+        "B-baseline-freeze.json",
+        "S-specialist-recovery-and-open-questions.md",
+        "S-recommendations.json",
+        "S-source-register.json",
+        "S-cross-review-register.json",
+        "agents/"
+      ]
+    },
+    {
+      "id": "BRIEF-03",
+      "title": "Multi-market and multi-asset capabilities",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "C-market-and-timeframe-guide.md",
+        "C-market-asset-timeframe-strategy-matrix.json",
+        "C-market-specializations.csv",
+        "C-strategy-horizon-combinations.csv"
+      ]
+    },
+    {
+      "id": "BRIEF-04",
+      "title": "Multi-timeframe and multi-horizon financial intelligence",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "C-market-and-timeframe-guide.md",
+        "C-market-asset-timeframe-strategy-matrix.json",
+        "C-market-specializations.csv",
+        "C-strategy-horizon-combinations.csv",
+        "F-portfolio-management-and-capital-allocation.md",
+        "agents/02-portfolio/contracts.ts"
+      ]
+    },
+    {
+      "id": "BRIEF-05",
+      "title": "Autonomous trading capabilities",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "D-autonomous-trading-blueprint.md"
+      ]
+    },
+    {
+      "id": "BRIEF-06",
+      "title": "Autonomous investment research and investment intelligence",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "E-investment-intelligence-blueprint.md",
+        "E2-data-and-autonomous-research.md",
+        "agents/05-investment/InvestmentThesis.schema.json"
+      ]
+    },
+    {
+      "id": "BRIEF-07",
+      "title": "Intelligent portfolio management and wealth allocation",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "F-portfolio-management-and-capital-allocation.md",
+        "agents/02-portfolio/contracts.ts"
+      ]
+    },
+    {
+      "id": "BRIEF-08",
+      "title": "Multi-horizon portfolio coordination and capital hierarchy",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "F-portfolio-management-and-capital-allocation.md",
+        "agents/02-portfolio/contracts.ts"
+      ]
+    },
+    {
+      "id": "BRIEF-09",
+      "title": "Autonomous opportunity discovery and market selection",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "D-autonomous-trading-blueprint.md",
+        "E-investment-intelligence-blueprint.md",
+        "E2-data-and-autonomous-research.md",
+        "agents/05-investment/InvestmentThesis.schema.json",
+        "M-innovation-opportunity-register.md",
+        "M-innovation-register.json"
+      ]
+    },
+    {
+      "id": "BRIEF-10",
+      "title": "Adaptive strategy management and intelligent decision-making",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "G-adaptive-intelligence-and-RL.md",
+        "agents/07-adaptive/framework-benchmark.md"
+      ]
+    },
+    {
+      "id": "BRIEF-11",
+      "title": "Autonomous financial agent architecture",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "H-system-and-multi-agent-architecture.md",
+        "agents/03-architecture/contracts.md",
+        "agents/03-architecture/contract-sketches.ts",
+        "figures/financial-architecture.svg"
+      ]
+    },
+    {
+      "id": "BRIEF-12",
+      "title": "Different levels and dimensions of autonomy",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "I-autonomy-and-financial-authority.md"
+      ]
+    },
+    {
+      "id": "BRIEF-13",
+      "title": "Market-specific intelligence and specialization",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "C-market-and-timeframe-guide.md",
+        "C-market-asset-timeframe-strategy-matrix.json",
+        "C-market-specializations.csv",
+        "C-strategy-horizon-combinations.csv",
+        "E-investment-intelligence-blueprint.md",
+        "E2-data-and-autonomous-research.md",
+        "agents/05-investment/InvestmentThesis.schema.json"
+      ]
+    },
+    {
+      "id": "BRIEF-14",
+      "title": "Financial risk, treasury, custody, and survival",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "J-financial-risk-treasury-and-custody.md"
+      ]
+    },
+    {
+      "id": "BRIEF-15",
+      "title": "Data, knowledge, and financial information infrastructure",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "E-investment-intelligence-blueprint.md",
+        "E2-data-and-autonomous-research.md",
+        "agents/05-investment/InvestmentThesis.schema.json"
+      ]
+    },
+    {
+      "id": "BRIEF-16",
+      "title": "Continuous learning and autonomous financial research",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "E-investment-intelligence-blueprint.md",
+        "E2-data-and-autonomous-research.md",
+        "agents/05-investment/InvestmentThesis.schema.json",
+        "G-adaptive-intelligence-and-RL.md",
+        "agents/07-adaptive/framework-benchmark.md"
+      ]
+    },
+    {
+      "id": "BRIEF-17",
+      "title": "Scientific validation and realistic experimentation",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "N-practical-experiments-and-reproducibility.md",
+        "N-independent-review-amendments.md",
+        "N-experiment-register.json",
+        "S-cross-review-register.json"
+      ]
+    },
+    {
+      "id": "BRIEF-18",
+      "title": "External benchmarking and knowledge discovery",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "L-external-technology-benchmarking.md",
+        "L-external-technology-matrix.json",
+        "S-specialist-recovery-and-open-questions.md",
+        "S-recommendations.json",
+        "S-source-register.json",
+        "S-cross-review-register.json",
+        "agents/"
+      ]
+    },
+    {
+      "id": "BRIEF-19",
+      "title": "Investigate overlooked opportunities and alternative futures",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "M-innovation-opportunity-register.md",
+        "M-innovation-register.json",
+        "Q-alternative-futures.md",
+        "Q-alternative-futures.json",
+        "R-rejected-failure-register.md",
+        "R-rejected-failure-register.json"
+      ]
+    },
+    {
+      "id": "BRIEF-20",
+      "title": "Specialist agents, delegation, and persistent research",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "S-specialist-recovery-and-open-questions.md",
+        "S-recommendations.json",
+        "S-source-register.json",
+        "S-cross-review-register.json",
+        "agents/"
+      ]
+    },
+    {
+      "id": "BRIEF-21",
+      "title": "Required deliverables",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "A-executive-synthesis.md",
+        "B-independent-target-capability-model.md",
+        "B-baseline-freeze.json",
+        "C-market-and-timeframe-guide.md",
+        "C-market-asset-timeframe-strategy-matrix.json",
+        "C-market-specializations.csv",
+        "C-strategy-horizon-combinations.csv",
+        "D-autonomous-trading-blueprint.md",
+        "E-investment-intelligence-blueprint.md",
+        "E2-data-and-autonomous-research.md",
+        "agents/05-investment/InvestmentThesis.schema.json",
+        "F-portfolio-management-and-capital-allocation.md",
+        "agents/02-portfolio/contracts.ts",
+        "G-adaptive-intelligence-and-RL.md",
+        "agents/07-adaptive/framework-benchmark.md",
+        "H-system-and-multi-agent-architecture.md",
+        "agents/03-architecture/contracts.md",
+        "agents/03-architecture/contract-sketches.ts",
+        "figures/financial-architecture.svg",
+        "I-autonomy-and-financial-authority.md",
+        "J-financial-risk-treasury-and-custody.md",
+        "K-project-capability-gap-analysis.md",
+        "K-project-capability-gaps.json",
+        "L-external-technology-benchmarking.md",
+        "L-external-technology-matrix.json",
+        "M-innovation-opportunity-register.md",
+        "M-innovation-register.json",
+        "N-practical-experiments-and-reproducibility.md",
+        "N-independent-review-amendments.md",
+        "N-experiment-register.json",
+        "S-cross-review-register.json",
+        "O-economic-feasibility.md",
+        "O-economic-scenarios.json",
+        "agents/11-economics/results/",
+        "P-prioritized-roadmap.md",
+        "P-roadmap-register.json",
+        "Q-alternative-futures.md",
+        "Q-alternative-futures.json",
+        "R-rejected-failure-register.md",
+        "R-rejected-failure-register.json",
+        "S-specialist-recovery-and-open-questions.md",
+        "S-recommendations.json",
+        "S-source-register.json",
+        "agents/"
+      ]
+    },
+    {
+      "id": "BRIEF-22",
+      "title": "Recommendation and prioritization framework",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "S-specialist-recovery-and-open-questions.md",
+        "S-recommendations.json",
+        "S-source-register.json",
+        "S-cross-review-register.json",
+        "agents/"
+      ]
+    },
+    {
+      "id": "BRIEF-23",
+      "title": "Operational boundaries",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "S-specialist-recovery-and-open-questions.md",
+        "S-recommendations.json",
+        "S-source-register.json",
+        "S-cross-review-register.json",
+        "agents/"
+      ]
+    },
+    {
+      "id": "BRIEF-24",
+      "title": "Final questions that must be answered",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "30-final-questions.md"
+      ]
+    },
+    {
+      "id": "BRIEF-25",
+      "title": "Fundamental guiding principle",
+      "status": "ADDRESSED_WITH_EXPLICIT_SCOPE_AND_OPEN_GATES",
+      "evidence": [
+        "A-executive-synthesis.md",
+        "B-independent-target-capability-model.md",
+        "B-baseline-freeze.json"
+      ]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "A",
+      "title": "Executive synthesis",
+      "required_scope": "principal findings, transformative opportunities, critical risks, and strategic conclusions.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "A-executive-synthesis.md"
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Independent target capability model",
+      "required_scope": "what a comprehensive autonomous financial intelligence system should be capable of, independently of TradingGYM.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "B-independent-target-capability-model.md",
+        "B-baseline-freeze.json"
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Market–asset–timeframe–strategy matrix",
+      "required_scope": "evaluate the suitability, economics, data requirements, and feasibility of different combinations.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "C-market-and-timeframe-guide.md",
+        "C-market-asset-timeframe-strategy-matrix.json",
+        "C-market-specializations.csv",
+        "C-strategy-horizon-combinations.csv"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Autonomous trading system blueprint",
+      "required_scope": "complete opportunity discovery, strategy selection, decision, execution, monitoring, and evaluation lifecycle.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "D-autonomous-trading-blueprint.md"
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Investment intelligence blueprint",
+      "required_scope": "fundamental, macroeconomic, quantitative, cryptocurrency, and long-term investment research capabilities.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "E-investment-intelligence-blueprint.md",
+        "E2-data-and-autonomous-research.md",
+        "agents/05-investment/InvestmentThesis.schema.json"
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Portfolio management and capital allocation architecture",
+      "required_scope": "including multi-horizon portfolios, investment mandates, strategy sleeves, treasury, and risk budgets.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "F-portfolio-management-and-capital-allocation.md",
+        "agents/02-portfolio/contracts.ts"
+      ]
+    },
+    {
+      "id": "G",
+      "title": "Adaptive intelligence and RL assessment",
+      "required_scope": "map appropriate learning, optimization, and control methodologies to specific financial responsibilities.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "G-adaptive-intelligence-and-RL.md",
+        "agents/07-adaptive/framework-benchmark.md"
+      ]
+    },
+    {
+      "id": "H",
+      "title": "Multi-agent and system architecture alternatives",
+      "required_scope": "responsibility boundaries, dependency maps, decision flows, communication contracts, and architecture diagrams.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "H-system-and-multi-agent-architecture.md",
+        "agents/03-architecture/contracts.md",
+        "agents/03-architecture/contract-sketches.ts",
+        "figures/financial-architecture.svg"
+      ]
+    },
+    {
+      "id": "I",
+      "title": "Autonomy maturity and authority model",
+      "required_scope": "capability prerequisites, approval requirements, operational boundaries, and promotion criteria.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "I-autonomy-and-financial-authority.md"
+      ]
+    },
+    {
+      "id": "J",
+      "title": "Financial risk and safety assessment",
+      "required_scope": "independent safeguards, stress scenarios, failure modes, and recovery requirements.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "J-financial-risk-treasury-and-custody.md"
+      ]
+    },
+    {
+      "id": "K",
+      "title": "Project capability gap analysis",
+      "required_scope": "compare the independent target model against TradingGYM's actual repository and validated capabilities.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "K-project-capability-gap-analysis.md",
+        "K-project-capability-gaps.json"
+      ]
+    },
+    {
+      "id": "L",
+      "title": "External technology benchmarking matrix",
+      "required_scope": "build-versus-adopt-versus-integrate-versus-replace assessments.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "L-external-technology-benchmarking.md",
+        "L-external-technology-matrix.json"
+      ]
+    },
+    {
+      "id": "M",
+      "title": "Innovation and opportunity register",
+      "required_scope": "established methods, novel hypotheses, hybrid approaches, and unexplored strategic directions.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "M-innovation-opportunity-register.md",
+        "M-innovation-register.json"
+      ]
+    },
+    {
+      "id": "N",
+      "title": "Practical experiments and reproducibility package",
+      "required_scope": "code, data references, configurations, results, limitations, and verification logs.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "N-practical-experiments-and-reproducibility.md",
+        "N-independent-review-amendments.md",
+        "N-experiment-register.json",
+        "S-cross-review-register.json"
+      ]
+    },
+    {
+      "id": "O",
+      "title": "Economic feasibility assessment",
+      "required_scope": "capital requirements, trading costs, operating expenses, data costs, capacity, staffing, expected maintenance, and opportunity cost under multiple scenarios.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "O-economic-feasibility.md",
+        "O-economic-scenarios.json",
+        "agents/11-economics/results/"
+      ]
+    },
+    {
+      "id": "P",
+      "title": "Prioritized research and implementation roadmap",
+      "required_scope": "immediate prerequisites, short-term improvements, medium-term developments, long-term capabilities, and conditional experimental research.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "P-prioritized-roadmap.md",
+        "P-roadmap-register.json"
+      ]
+    },
+    {
+      "id": "Q",
+      "title": "Alternative futures and strategic scenarios",
+      "required_scope": "compare several coherent possible destinations for TradingGYM.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "Q-alternative-futures.md",
+        "Q-alternative-futures.json"
+      ]
+    },
+    {
+      "id": "R",
+      "title": "Rejected ideas and failure register",
+      "required_scope": "document attractive approaches that should not be adopted and conditions under which they might become relevant again.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "R-rejected-failure-register.md",
+        "R-rejected-failure-register.json"
+      ]
+    },
+    {
+      "id": "S",
+      "title": "Specialist reports and recovery package",
+      "required_scope": "preserve all agent reports, intermediate evidence, machine-readable registers, sources, checkpoints, and unresolved questions.",
+      "status": "COMPLETE_RESEARCH_DELIVERABLE",
+      "artifacts": [
+        "S-specialist-recovery-and-open-questions.md",
+        "S-recommendations.json",
+        "S-source-register.json",
+        "S-cross-review-register.json",
+        "agents/"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What would the architecture of a genuinely capable autonomous financial intelligence system look like?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q02",
+      "question": "Can TradingGYM realistically evolve into such a system?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q03",
+      "question": "Which existing foundations should be preserved and generalized?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q04",
+      "question": "Which capabilities are fundamentally missing?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q05",
+      "question": "How should the system support multiple markets and asset classes?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q06",
+      "question": "How should it coordinate trading frequencies and investment horizons?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q07",
+      "question": "Should different markets use specialized decision systems?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q08",
+      "question": "How can short-term trading and long-term investment coexist?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q09",
+      "question": "How should capital be allocated between competing strategies and investment opportunities?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q10",
+      "question": "How should conflicting decisions be resolved?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q11",
+      "question": "How could the system discover new markets, assets, and strategies autonomously?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q12",
+      "question": "How could it become a sophisticated investment analyst and portfolio manager?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q13",
+      "question": "Where could reinforcement learning provide genuine advantages?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q14",
+      "question": "Where would traditional financial models and deterministic mechanisms be superior?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q15",
+      "question": "How should the system learn and adapt without becoming unstable?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q16",
+      "question": "What decisions should remain outside the authority of learned policies?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q17",
+      "question": "What additional data would provide the highest marginal value?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q18",
+      "question": "Which asset classes and trading frequencies are realistically economically feasible?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q19",
+      "question": "What could differentiate TradingGYM from existing trading and investment platforms?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q20",
+      "question": "What could make it valuable even without persistent trading alpha?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q21",
+      "question": "What innovations could emerge from combining investment intelligence, trading, portfolio management, and adaptive control?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q22",
+      "question": "What is the greatest scientifically defensible long-term potential of this project?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q23",
+      "question": "What is the most ambitious realistic architecture?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q24",
+      "question": "What is the most practical initial development path?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q25",
+      "question": "What experiments should be conducted first?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q26",
+      "question": "What capabilities should be deliberately avoided?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q27",
+      "question": "What assumptions could invalidate the entire proposed direction?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q28",
+      "question": "What important questions remain unanswered?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q29",
+      "question": "What did this investigation potentially overlook?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    },
+    {
+      "id": "Q30",
+      "question": "What should TradingGYM ultimately aspire to become?",
+      "status": "ANSWERED_WITH_QUALIFICATIONS",
+      "answer_artifact": "30-final-questions.md"
+    }
+  ],
+  "recommendation_fields": 17,
+  "status": "COMPLETE_RESEARCH_COVERAGE",
+  "completion_scope": "All brief sections, required deliverables and final questions addressed. Conditional real-world/owner/market/host/authority requirements remain open and are not represented as fulfilled.",
+  "specialist_count": 12
+}

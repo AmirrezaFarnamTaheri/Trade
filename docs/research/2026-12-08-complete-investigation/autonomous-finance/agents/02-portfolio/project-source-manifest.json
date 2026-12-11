@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-08T17:02:56.243573+00:00",
+  "independent_baseline_hash": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+  "authorization": "Root Phase B message after central B-independent-target-capability-model freeze a1ad33b2612fbbb83f2df69792dd3a17182970c920b83a75e08877d5e319281a",
+  "snapshots": [
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade",
+      "head": "3459570ee606ccaf9a794bd7588503891012242f",
+      "inspected_source_hashes": {
+        "gym-core/src/gym/domain/accounting/double_entry_ledger.py": "c907c181e36db14db5b2890731df9c63e7495f652bf029f9cdc7d3acb4fcef92",
+        "gym-core/src/gym/domain/accounting/capital.py": "66255466bfc91c65927017a2365cae51581280fc3813091c351071e35247373f",
+        "gym-core/src/gym/services/trading/capital_arbiter.py": "91b7ec4409ab5b87403d89478d78e7924edaf52fbc76cf66d7ae3bfc6feaa73f",
+        "gym-core/src/gym/domain/portfolio_policy.py": "4c84ac6a8351ac3b339a1d2a0ecd682a0e13df6828508115cedf6aa399c4e445",
+        "gym-core/src/gym/domain/target_portfolio.py": "8cad7f58d00f3f8dbe0fa73e91e34c486d34200429135b3b57542665dd02ccb4",
+        "gym-core/src/gym/domain/target_portfolio_planner.py": "31375a57fc7e3dd3710929fd98f84fc519d6c7f211398215a14dddfaaddabe97",
+        "gym-core/src/gym/services/treasury/treasury_service.py": "29d990eaace1fe6c53d885c0968c5e8308dd524a4726ab2c874549870409b6b8",
+        "gym-core/src/gym/domain/forecasts/proposals.py": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b",
+        "gym-core/src/gym/domain/accounting/lot_projection.py": "8003e89ca8747f71881ff2f8a971b70d4346debceecf8e8f8418209cd51dc2b3",
+        "gym-core/src/gym/adapters/persistence/store_replay.py": "3d3948393dbe5d13dceefdf36585e1033f60f191705379d1da9b7d889cca9d70",
+        "gym-core/src/gym/services/trading/reference_v2.py": "9b4978e839394eaa46070f6343d708e93e50cbf4cffdb968de0ba528ec17e528",
+        "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py": "a761feff74c4d839a4b208450b4d81432cf293fe9e6e98e41e4edd30542344de"
+      },
+      "scope_note": "Main files inspected directly; repair changes inspected by git diff over portfolio/treasury/accounting/persistence scope. Hash presence is not a full code review of every file."
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+      "head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "inspected_source_hashes": {
+        "gym-core/src/gym/domain/accounting/double_entry_ledger.py": "c907c181e36db14db5b2890731df9c63e7495f652bf029f9cdc7d3acb4fcef92",
+        "gym-core/src/gym/domain/accounting/capital.py": "66255466bfc91c65927017a2365cae51581280fc3813091c351071e35247373f",
+        "gym-core/src/gym/services/trading/capital_arbiter.py": "91b7ec4409ab5b87403d89478d78e7924edaf52fbc76cf66d7ae3bfc6feaa73f",
+        "gym-core/src/gym/domain/portfolio_policy.py": "bf088f183564b885c65c4b7c3cbc3f0a888b5cd1c46fbf30365e747f632972de",
+        "gym-core/src/gym/domain/target_portfolio.py": "8cad7f58d00f3f8dbe0fa73e91e34c486d34200429135b3b57542665dd02ccb4",
+        "gym-core/src/gym/domain/target_portfolio_planner.py": "31375a57fc7e3dd3710929fd98f84fc519d6c7f211398215a14dddfaaddabe97",
+        "gym-core/src/gym/services/treasury/treasury_service.py": "be4b2ef97d22f0ceb1d32935632b5be6df8383638da57569f9449d71e51eb294",
+        "gym-core/src/gym/domain/forecasts/proposals.py": "861437fde80a6f55300b4fd02a42c594b72d85bc69cbb137cc95eb7363b1764b",
+        "gym-core/src/gym/domain/accounting/lot_projection.py": "8003e89ca8747f71881ff2f8a971b70d4346debceecf8e8f8418209cd51dc2b3",
+        "gym-core/src/gym/adapters/persistence/store_replay.py": "d08081c09ae64328f204542ca682bb8a5ad27f12c79a22c9978921c013961375",
+        "gym-core/src/gym/services/trading/reference_v2.py": "9b4978e839394eaa46070f6343d708e93e50cbf4cffdb968de0ba528ec17e528",
+        "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py": "ef1f0c5ca78d4b7b709a5d94c1b6c6252c0aa409ebd04831266a066966d3931d"
+      },
+      "scope_note": "Main files inspected directly; repair changes inspected by git diff over portfolio/treasury/accounting/persistence scope. Hash presence is not a full code review of every file."
+    }
+  ]
+}

@@ -133,7 +133,7 @@ def _research_action_claim_check(root, action, value, store, at):
 
 
 def _research_action_review(root, action, value, store, at):
-    from ..research_actions import review_runs
+    from ..research_diagnostics import review_runs
 
     fields(value, "run_ids")
     return review_runs(root / "runs", value["run_ids"], as_of=parse_ts(at) if at else now_utc(), store=store)
@@ -141,7 +141,7 @@ def _research_action_review(root, action, value, store, at):
 
 def _research_action_protocol_actions(root, action, value, store, at):
     from ..actions.protocol_handlers import handle_protocol_action
-    from ..research_actions import convert_series, derived_series
+    from ..research_diagnostics import convert_series, derived_series
 
     return handle_protocol_action(
         root,

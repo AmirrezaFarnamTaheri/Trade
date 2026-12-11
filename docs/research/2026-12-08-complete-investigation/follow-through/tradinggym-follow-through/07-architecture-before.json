@@ -1,0 +1,53 @@
+{
+  "scope": "Static dependency inventory and isolated import-order reproduction; no external IO",
+  "inventory": [
+    {
+      "module": "services/collector_catalog.py",
+      "before_sha256": "5383966868489c4e4dab3b85a655cb0e9c1696ec1deaea256ba6e9d68558f8f3",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation"
+    },
+    {
+      "module": "services/collector_streams.py",
+      "before_sha256": "df2515c02c30423e271325a3d3f6c8292df3d83aa6538590ff19513d4f19191c",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation"
+    },
+    {
+      "module": "adapters/segments.py",
+      "before_sha256": "ee93f97518d6ee5a521b7c1d371b06d1a292eb2029e744176cb6dcb898837199",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation"
+    },
+    {
+      "module": "adapters/persistence/store_replay.py",
+      "before_sha256": "3d3948393dbe5d13dceefdf36585e1033f60f191705379d1da9b7d889cca9d70",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation"
+    },
+    {
+      "module": "services/portfolio_replay/replay_helpers.py",
+      "before_sha256": "f67ae1ee501aef9b4b09edbccc4fcff2fe3258522d653e9ee1958800ebfda5e4",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation"
+    },
+    {
+      "module": "services/forward/champion_forward_scorer.py",
+      "before_sha256": "3287857a7ed025bd483078f576bf0d913b18234ed1362c5f815c07684b6b9ffa",
+      "reverse_lookup_present_at_architecture_start": false,
+      "owner": "remaining_ledger"
+    },
+    {
+      "module": "commands/account_maintenance.py",
+      "before_sha256": "8f201fd1ccca7073ca034d7c212e5a49f2d92de0a42adfbab403b3c61db2b10a",
+      "reverse_lookup_present_at_architecture_start": true,
+      "owner": "financial_remediation"
+    }
+  ],
+  "public_import_before": {
+    "code": "from gym.services.collector_catalog import parse_asset_count; print(parse_asset_count(\"2\"))",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/collector_catalog.py\", line 42, in parse_asset_count\n    if not _c().MIN_ASSETS <= count <= _c().MAX_ASSETS:\n           ^^^^\n  File \"/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/collector_catalog.py\", line 20, in _c\n    return sys.modules[__package__ + \".collector\"]\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'gym.services.collector'\n"
+  }
+}

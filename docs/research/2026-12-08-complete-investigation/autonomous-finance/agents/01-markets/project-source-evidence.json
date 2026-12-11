@@ -1,0 +1,397 @@
+{
+  "scope": "Bounded read-only inspection after target freeze; matching counterpart files hashed for provenance, without claiming complete audit.",
+  "records": [
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "README.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/README.md",
+      "sha256": "eeacbb902ebd92f4727230735c47d2283316d2ffa693520a65f5e8a347305487",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "docs/venues/README.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/docs/venues/README.md",
+      "sha256": "b7846d0ccf4b3785addf7505daa16d92aa3ba32806df304f33e4380ce822afd5",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/model.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/model.py",
+      "sha256": "775ea535d3430e9f50c0769a1fd88461ca53dce373c54cb39f29163bd2c1acea",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/venue_contracts.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/venue_contracts.py",
+      "sha256": "ebede61ecdfbc56caabf3c3078d47f43ba375c7d316da45d68fc53a3de26553b",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/instruments/reality.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/instruments/reality.py",
+      "sha256": "9a36bd681316fe68c616ecfd140dd34ef0086d3dc0aae6ba10c40e75fe1f748b",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/instruments/quanta.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/instruments/quanta.py",
+      "sha256": "c74a952ef9ca74ac3f4522b4966d1fdc21d3f564a9ac4a3c493179eed654925e",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/accounting/valuation.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/accounting/valuation.py",
+      "sha256": "d31978034151b3c19ee465b8d53622563ecc703d72092224e9888c5f90094a19",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/token_and_margin_audit.py",
+      "sha256": "2e9f7ec4324913a89701089348577070c4dc9934a8496e9dbfad03ec5fc78b48",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/spot_risk.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/spot_risk.py",
+      "sha256": "d6a1fb369c4979f99875802dccde06053d093bcb6e5e79f9c356d8f5273ab9d6",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/domain/tmn_carry.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/domain/tmn_carry.py",
+      "sha256": "264810210db3daec8a450781092abc9bb9e7e85d27d46615648ab23b6abf4aef",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/adapters/abantether.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/abantether.py",
+      "sha256": "95181a3a7d026f8dab2f5b12d9635fa6cca91abb865201c4ffb8e24b052ce624",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/adapters/global_feed.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/global_feed.py",
+      "sha256": "388155d81bfdffc42513afe9118de0615c09e4361d86c296dadf70fe4d9e3932",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/adapters/instrument_timeline.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/instrument_timeline.py",
+      "sha256": "7ba9e5c03895de29db34e65dd51d86662fb37764de8b3d3b07abf66773d8a746",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/adapters/market_vintages.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/market_vintages.py",
+      "sha256": "4768123b361e342ad3876c53f179374597f498cede28fdae4ba7d045eaeaa36d",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/adapters/public_venue_metadata.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/adapters/public_venue_metadata.py",
+      "sha256": "3702acbdab73fef12527649167c74f490ec08e9bd047a41a418ed041bfc58c21",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/services/capabilities.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/capabilities.py",
+      "sha256": "b5d6eae8126f6f231be55052b4cc8e6cbcc0bc6278d58643cc6bad13585777d9",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/services/venue_facts.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/venue_facts.py",
+      "sha256": "8efcf2b0669527c6639cfa8798ecd4c75a693a5b4a54840ddf68b01a08141b8f",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/services/arm_preflight.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/arm_preflight.py",
+      "sha256": "202b1490a02480a5d5530c13807bf0f1c258cf67f5ba3c76fab5867ee47da294",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/services/treasury/treasury_service.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/treasury/treasury_service.py",
+      "sha256": "29d990eaace1fe6c53d885c0968c5e8308dd524a4726ab2c874549870409b6b8",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/services/market_quality.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/market_quality.py",
+      "sha256": "071a294b4bab53eb8c92c2e393a705350d2b5f9f972a2948a8a2b88b02caea8e",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "original_main",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "relative_path": "gym-core/src/gym/services/collector_catalog.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/collector_catalog.py",
+      "sha256": "5383966868489c4e4dab3b85a655cb0e9c1696ec1deaea256ba6e9d68558f8f3",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "README.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/README.md",
+      "sha256": "e2279ce95e357323d2726c6f6702215106d26e0bd8ef0a88198120adb67ae552",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "docs/venues/README.md",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/docs/venues/README.md",
+      "sha256": "b7846d0ccf4b3785addf7505daa16d92aa3ba32806df304f33e4380ce822afd5",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/model.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/model.py",
+      "sha256": "775ea535d3430e9f50c0769a1fd88461ca53dce373c54cb39f29163bd2c1acea",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/venue_contracts.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/venue_contracts.py",
+      "sha256": "2e1fbaa2a9fa242e4c3945e46446c51ed86df95ec26a6c4be64b7593c7bb4db7",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/instruments/reality.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/instruments/reality.py",
+      "sha256": "9a36bd681316fe68c616ecfd140dd34ef0086d3dc0aae6ba10c40e75fe1f748b",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/instruments/quanta.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/instruments/quanta.py",
+      "sha256": "c74a952ef9ca74ac3f4522b4966d1fdc21d3f564a9ac4a3c493179eed654925e",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/accounting/valuation.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/accounting/valuation.py",
+      "sha256": "d31978034151b3c19ee465b8d53622563ecc703d72092224e9888c5f90094a19",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/token_and_margin_audit.py",
+      "sha256": "2e9f7ec4324913a89701089348577070c4dc9934a8496e9dbfad03ec5fc78b48",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/spot_risk.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/spot_risk.py",
+      "sha256": "d6a1fb369c4979f99875802dccde06053d093bcb6e5e79f9c356d8f5273ab9d6",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/domain/tmn_carry.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/domain/tmn_carry.py",
+      "sha256": "e5e4ae556a392a1bb6ff942d289b830d3644ecd3043213ed3bef5aecaaec8403",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/adapters/abantether.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/adapters/abantether.py",
+      "sha256": "95181a3a7d026f8dab2f5b12d9635fa6cca91abb865201c4ffb8e24b052ce624",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/adapters/global_feed.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/adapters/global_feed.py",
+      "sha256": "388155d81bfdffc42513afe9118de0615c09e4361d86c296dadf70fe4d9e3932",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/adapters/instrument_timeline.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/adapters/instrument_timeline.py",
+      "sha256": "7ba9e5c03895de29db34e65dd51d86662fb37764de8b3d3b07abf66773d8a746",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/adapters/market_vintages.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/adapters/market_vintages.py",
+      "sha256": "4768123b361e342ad3876c53f179374597f498cede28fdae4ba7d045eaeaa36d",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/adapters/public_venue_metadata.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/adapters/public_venue_metadata.py",
+      "sha256": "3702acbdab73fef12527649167c74f490ec08e9bd047a41a418ed041bfc58c21",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/services/capabilities.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/capabilities.py",
+      "sha256": "b5d6eae8126f6f231be55052b4cc8e6cbcc0bc6278d58643cc6bad13585777d9",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/services/venue_facts.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/venue_facts.py",
+      "sha256": "8efcf2b0669527c6639cfa8798ecd4c75a693a5b4a54840ddf68b01a08141b8f",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/services/arm_preflight.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/arm_preflight.py",
+      "sha256": "202b1490a02480a5d5530c13807bf0f1c258cf67f5ba3c76fab5867ee47da294",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/services/treasury/treasury_service.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/treasury/treasury_service.py",
+      "sha256": "be4b2ef97d22f0ceb1d32935632b5be6df8383638da57569f9449d71e51eb294",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/services/market_quality.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/market_quality.py",
+      "sha256": "3645cda068cbd107ebc2634189b88019ec7f743dc5cc51e6f5a2c8ffb858b409",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "unmerged_repair",
+      "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "relative_path": "gym-core/src/gym/services/collector_catalog.py",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src/gym/services/collector_catalog.py",
+      "sha256": "b90ba0255671e102fedacac03f77415b9d2fe58a2fa3f93ca9cd850d8399248c",
+      "evidence_type": "source text or relevant source diff reviewed; not a claim that every line was audited",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "prior_evidence",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/TradingGYM-Follow-Through-Report.md",
+      "sha256": "4c2dc67b9d8b20c4f25f39ff5a5343700a9b13e57b2a6be1b186eddce15d8ca5",
+      "evidence_type": "prior report/verification receipt; not newly rerun by this specialist",
+      "access_date": "2026-12-08"
+    },
+    {
+      "snapshot": "prior_evidence",
+      "absolute_path": "/workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-verification.json",
+      "sha256": "849859caf0627e76f533d3cec060086a075dcae5906b22b65427259625825b82",
+      "evidence_type": "prior report/verification receipt; not newly rerun by this specialist",
+      "access_date": "2026-12-08"
+    }
+  ]
+}

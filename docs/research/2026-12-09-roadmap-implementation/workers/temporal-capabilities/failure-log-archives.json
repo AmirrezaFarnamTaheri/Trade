@@ -1,0 +1,31 @@
+{
+  "schema": "tradinggym-lossless-log-archive/1",
+  "reason": "The integrated diff-check found trailing whitespace in original pytest failure output. Gzip preserves every byte while keeping the source diff clean.",
+  "historical_receipts_unchanged": true,
+  "files": [
+    {
+      "original_path": "temporal-independent-before.txt",
+      "original_sha256": "f3cae29031295bab92350cf22b88fb62de6056ebbce3ab6ca7744a228e92129d",
+      "archive_path": "temporal-independent-before.txt.gz",
+      "archive_sha256": "0147b0f40e6fcffff858674695d94a7259f1c6a6d188231451dad741755c56fe",
+      "original_bytes": 7731,
+      "gzip_roundtrip_exact": true
+    },
+    {
+      "original_path": "temporal-independent-before-02.txt",
+      "original_sha256": "ad5b809369aab000b9b9e2847ac49f8432f30b296d452287f7f3e014db5cf4f6",
+      "archive_path": "temporal-independent-before-02.txt.gz",
+      "archive_sha256": "4bec2f221cf57c254d07e661e2480de98b3882f18b8cd9c201c4f7f8e8c41176",
+      "original_bytes": 7936,
+      "gzip_roundtrip_exact": true
+    },
+    {
+      "original_path": "temporal-ttl-before.txt",
+      "original_sha256": "93065b35bfa069f900ee4c459f5b83ee137577a4190845f96601e8766313ca23",
+      "archive_path": "temporal-ttl-before.txt.gz",
+      "archive_sha256": "9286cdcb5f260336466309e099aac2cebae7a9cb04db785d4abaeac15eab8f01",
+      "original_bytes": 4025,
+      "gzip_roundtrip_exact": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_SCOPED",
+  "existing_example": "example-01",
+  "original_files_unchanged": true,
+  "original_files": 5,
+  "requests": 22,
+  "native_events": 21,
+  "model_bindings_distinct": true,
+  "paired_forecasts": 12,
+  "outcomes": 2,
+  "variant_inputs": 6,
+  "distinct_variant_inputs": 6,
+  "stricter_protocol_validation": "PASSED",
+  "native_matrix_digest_matches": true,
+  "exact_loss_diagnostics_unchanged": true,
+  "historical_eligibility": false,
+  "independent_unit_identity_verified": false,
+  "model_invocations": 0,
+  "new_study_or_example_created": false,
+  "correction": "The saved native fixture already has unique per-unit input hashes. The repeated hashes were in the old unit-test helper; the saved example is not rejected by the stricter duplicate-input contract."
+}

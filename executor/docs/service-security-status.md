@@ -8,7 +8,7 @@ A compiled service, successful GET or acknowledged STOP does not establish certi
 New local source connects elevated owner approval, native balance receipts, risk
 measurements, reviewed admission, one-shot LIMIT transport and atomic settlement.
 Independent checkpoint audits, bounded identity caches and scale checks also pass.
-The full branch record is [here](../../evidence/2026-11-16-review-branches.md);
+The full branch record is [here](../../evidence/archive/executor/2026-11-16-review-branches.md);
 [native lifecycle](native-order-lifecycle.md) defines the exact boundary.
 These binaries have not been published or qualified on the installed host.
 The older installed evidence below remains dated and does not certify this source.

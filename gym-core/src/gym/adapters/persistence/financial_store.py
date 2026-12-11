@@ -112,6 +112,8 @@ from .store_order_audits import (
     _ownership,
     _previous_attempt,
     _protective_orders,
+    _record_break,
+    _record_observation,
     _scope_lots,
     _scope_risk_inputs,
     _write_lots,  # noqa: F401
@@ -145,6 +147,11 @@ _WORKFLOW_READER = ContextVar("workflow_reader", default=None)
 
 class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
     """Commit durable events in a process-safe transaction."""
+
+    @staticmethod
+    def _persist_lots(db, scope, seq, events, changed):
+        """Retain the public fault-injection seam as an explicit replay dependency."""
+        return _write_lots(db, scope, seq, events, changed)
 
     def __init__(self, path: Path):
         self.path = Path(path)
@@ -366,6 +373,24 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
         )
         observation = ObservedFactCommand(transaction, observation_id, raw, received_at)
         return self.commit_transaction(observation, committed_at=received_at)
+
+    def quarantine_observation(self, observation: ObservedFactCommand) -> str:
+        """Retain untranslated evidence and freeze admission without inventing postings.
+
+        This is deliberately separate from a financial transaction: an unknown
+        order or impossible fee cannot be safely projected into valid balances.
+        Its immutable evidence and unresolved break survive restart and replay.
+        """
+        if type(observation) is not ObservedFactCommand:
+            raise ValueError("typed observed fact required for quarantine")
+        scope = _scope(observation.transaction.scope)
+        with self._write() as db:
+            matched = _record_observation(db, scope, observation)
+            reason = "OBSERVATION_TRANSLATION_FAILED" if matched else "OBSERVATION_ID_CONFLICT"
+            _record_break(db, scope, iso(observation.ts_recv), reason, observation.obs_event_id, observation.payload)
+        if not matched:
+            raise IdempotencyConflictError("observation ID already bound to different evidence")
+        return sha256(observation.payload).hexdigest()
 
     def resolve_reconciliation(self, scope, envelope, trusted_public_key, *, committed_at=None):
         """Resolve one explicitly signed, previously posted simulated-account break."""

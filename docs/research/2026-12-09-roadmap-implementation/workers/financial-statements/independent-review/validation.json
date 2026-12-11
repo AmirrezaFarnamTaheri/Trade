@@ -1,0 +1,121 @@
+{
+  "schema": "tradinggym-independent-financial-validation/1",
+  "source_author_local_bundle_commit": "1cb171ad3b7a2529a69c2c12b22a370c877f09e7",
+  "reviewed_local_code_commit": "214b462e980ef1cd943c3cf2c2e88de22674cb31",
+  "status": "COMPLETE_SCOPED_REVIEW",
+  "tests": {
+    "command": "PYTHONPATH=src python -m coverage run --branch --source=gym.domain.financial_statements,gym.domain.financial_statement_review -m pytest -q tests/test_financial_statements_review.py tests/test_financial_statement_xbrl.py tests/test_financial_statements.py tests/test_financial_statements_primary.py",
+    "exit_code": 0,
+    "passed": 119,
+    "failed": 0,
+    "stdout": "119 passed in 0.74s",
+    "whole_repository_run": false
+  },
+  "independent_arithmetic_cases": 128,
+  "coverage": {
+    "covered_lines": 216,
+    "num_statements": 216,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "num_branches": 92,
+    "num_partial_branches": 0,
+    "covered_branches": 92,
+    "missing_branches": 0
+  },
+  "lint": {
+    "exit_code": 0,
+    "scope": "Two modified domain modules and new independent test module"
+  },
+  "complexity": {
+    "exit_code": 0,
+    "ceiling": 20,
+    "scope": "Modified domain modules"
+  },
+  "committed_delta_secret_scan": {
+    "range": "1cb171ad3b7a2529a69c2c12b22a370c877f09e7..214b462e980ef1cd943c3cf2c2e88de22674cb31",
+    "exit_code": 0,
+    "findings": 0,
+    "commits_scanned": 2,
+    "bytes_approx": 14125
+  },
+  "source_files": [
+    {
+      "path": "gym-core/src/gym/adapters/financial_xml.py",
+      "sha256": "81776618d3578c623e6a3ef30a8554bd0993394b1cbb3c32161263d47c616ace",
+      "bytes": 3721
+    },
+    {
+      "path": "gym-core/src/gym/adapters/financial_statement_xbrl.py",
+      "sha256": "b5a1299f6435f459aeb49d11b6cc30b1491d1aea8b44d56e95daf6076e531a7f",
+      "bytes": 10250
+    },
+    {
+      "path": "gym-core/src/gym/domain/financial_statements.py",
+      "sha256": "c57c3dd1c9a210af8392958559d1691d8882001551a583705d61e3895f379762",
+      "bytes": 6625
+    },
+    {
+      "path": "gym-core/src/gym/domain/financial_statement_review.py",
+      "sha256": "66568f9d4a72bc87d0369da8b64ba7c70b0314edd0aa7f0581c8e1649cfac248",
+      "bytes": 8095
+    },
+    {
+      "path": "gym-core/src/gym/services/financial_statements.py",
+      "sha256": "048d47d7a7c5fb404aa4fe0713f6a3841501a6299a3570f22af8061e444cb013",
+      "bytes": 5906
+    },
+    {
+      "path": "gym-core/src/gym/services/financial_statement_selection.py",
+      "sha256": "59177697430f0af4876ea86e2dbbe67cd068de1461ff2a3d838ef9ff88ad965c",
+      "bytes": 5954
+    },
+    {
+      "path": "gym-core/src/gym/services/financial_statement_evidence.py",
+      "sha256": "100a843ffc0b8a59f049499a1186a9f065508e97bc6e63a2e08ed324821c790a",
+      "bytes": 4519
+    },
+    {
+      "path": "gym-core/tests/test_financial_statement_xbrl.py",
+      "sha256": "23e2188fa11665da1b0c6de53fcbc7c5e5418de08c166cb6317764bcd59bd71d",
+      "bytes": 8725
+    },
+    {
+      "path": "gym-core/tests/test_financial_statements.py",
+      "sha256": "34eeab8d7e875946c5fe78f7c7392ba920d9c3ae4ada7507336029d2799a8f0e",
+      "bytes": 20611
+    },
+    {
+      "path": "gym-core/tests/test_financial_statements_primary.py",
+      "sha256": "7d71c7de7691e49e18a9dc81a0bd87d6c2888055d9c3db4465c76396e4581573",
+      "bytes": 2797
+    },
+    {
+      "path": "gym-core/tests/test_financial_statements_review.py",
+      "sha256": "81b6bd3be0fb77d825fc5627201769eb7cbdc5bf93042d7ce48979a4a6ecb6a5",
+      "bytes": 8313
+    },
+    {
+      "path": "gym-core/tests/fixtures/financial_statements/aapl-2025-numeric-excerpt.xml",
+      "sha256": "ecf5f6ccc54f147dcbfb4c60504b241d5ba67ad6d6a2e75ff178eae89d222e5a",
+      "bytes": 2727
+    },
+    {
+      "path": "gym-core/tests/fixtures/financial_statements/aapl-2025-source-manifest.json",
+      "sha256": "bbd27bdf706d6dbd3a6c2d4c7cbe3d7a5ed45ee03ca5472b701ba5a59dc87161",
+      "bytes": 5385
+    }
+  ],
+  "primary_comparison": "primary-source-comparison.json",
+  "arithmetic_before": "arithmetic-witness-before.json",
+  "arithmetic_after": "arithmetic-witness-after.json",
+  "limitations": {
+    "source_authenticity_verified": false,
+    "rights_verified": false,
+    "accounting_adjudication": null,
+    "independent_institutional_review": false,
+    "full_xbrl_or_dts_validation": false,
+    "funded_authority": false
+  }
+}

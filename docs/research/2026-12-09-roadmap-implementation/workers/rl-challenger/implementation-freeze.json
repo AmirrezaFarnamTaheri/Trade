@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-08T23:08:23.576592+00:00",
+  "before_registered_training_and_final_evaluation": true,
+  "file_sha256": {
+    "gym-core/src/gym/domain/rl_inventory.py": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef",
+    "gym-core/src/gym/services/rl_challenger.py": "c5cf1d319bddb1328b456a258aa76ade06f97d6af25f76ad20f1805421aab68e",
+    "gym-core/tests/test_rl_inventory.py": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f",
+    "gym-core/tests/test_rl_challenger.py": "2eb07fee821b23f0eb872c2b46d872c23e602ec0820ff1e89771db5bb0be52e1",
+    "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/protocol.json": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54"
+  },
+  "qa": {
+    "tests_passed": 43,
+    "lint": "PASS",
+    "complexity": "0 problems",
+    "development_fixture_profile": "Explicit non-default QA profile; no parameter selection; repeated tests check identical training freeze under different evaluation seeds."
+  },
+  "development_corrections": [
+    "Bound loop variables in immediate true-model oracle lambda to satisfy Ruff B023 before registered run; no registered fit/evaluation had occurred."
+  ]
+}

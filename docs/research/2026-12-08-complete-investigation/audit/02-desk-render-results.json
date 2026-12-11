@@ -1,0 +1,71 @@
+{
+  "test_kind": "Node VM with minimal DOM stub; no browser/layout assertion",
+  "results": [
+    {
+      "language": "en",
+      "lab": "\n      <form id=\"desk-twins-form\" class=\"toolbar\">\n        <label for=\"desk-fee-mult\"><span data-t=\"deskFeeMult\">Fee multiplier</span><input id=\"desk-fee-mult\" class=\"input\" type=\"number\" step=\"0.1\" min=\"0.5\" max=\"10\" value=\"1.5\" dir=\"ltr\"></label>\n        <label for=\"desk-crash-bps\"><span data-t=\"deskCrashBps\">Crash shock · bps</span><input id=\"desk-crash-bps\" class=\"input\" type=\"number\" step=\"50\" min=\"-5000\" max=\"0\" value=\"-500\" dir=\"ltr\"></label>\n        <label for=\"desk-depeg-bps\"><span data-t=\"deskDepegBps\">USDT depeg · bps</span><input id=\"desk-depeg-bps\" class=\"input\" type=\"number\" step=\"50\" min=\"-5000\" max=\"5000\" value=\"-200\" dir=\"ltr\"></label>\n        <label for=\"desk-delay-bars\"><span data-t=\"deskDelayBars\">Delay · bars</span><input id=\"desk-delay-bars\" class=\"input\" type=\"number\" step=\"1\" min=\"0\" max=\"20\" value=\"1\" dir=\"ltr\"></label>\n        <button id=\"desk-run-twins\" type=\"submit\" class=\"button\" data-t=\"deskRunTwins\">Run Counterfactual Twins & Stress Lab</button>\n        <button id=\"desk-incident-btn\" type=\"button\" class=\"button\" data-t=\"deskIncidentBtn\">Build scrubbed incident bundle</button>\n      </form>\n      <div id=\"desk-twins-output\" aria-live=\"polite\"></div>",
+      "results": "<p>Baseline net: <strong>12 bps</strong> · Stressed net: <strong>-55.5 bps</strong></p><div class=\"table-wrap\"><table><thead>Twin mode|Net bps</thead><tbody>NO_TRADE|0\nDELAYED|7.5\nALTERNATE_VENUE|10\nBUFFER_EDGE_VS_CENTER|13.5\nNO_RISK_OVERLAY|9</tbody></table></div>",
+      "overview": "Custody: DISARMED / PASSIVE_OBSERVE\nMarkets qualified: 0 / 0\nUSDTTMN mid: UNKNOWN\nMargin WS8B: DISABLED ($0)<div class=\"table-wrap\"><table><thead>Strategy|Family|Research|Owner</thead><tbody>maker-as-glft|MAKER|EXPLORATORY|DISARMED\nrv-cross-venue-arb|ARBITRAGE|EXPLORATORY|DISARMED\nmajors-swing-trend|MAJORS_SWING|EXPLORATORY|DISARMED\nrare-ignition-alts|RARE_ALTS|EXPLORATORY|DISARMED\ndefensive-macro-hedges|DEFENSIVE_MACRO|EXPLORATORY|DISARMED</tbody></table></div>",
+      "calls": [
+        {
+          "url": "/api/desk/overview",
+          "body": null
+        },
+        {
+          "url": "/api/desk/strategies",
+          "body": null
+        },
+        {
+          "url": "/api/desk/operations",
+          "body": null
+        },
+        {
+          "url": "/api/desk/twins",
+          "body": {
+            "gross_edge_bps": 18,
+            "cost_bps": 6,
+            "stress": {
+              "fee_multiplier": 1.5,
+              "crash_shock_bps": -500,
+              "usdt_depeg_bps": -200,
+              "delay_bars": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "language": "fa",
+      "lab": "\n      <form id=\"desk-twins-form\" class=\"toolbar\">\n        <label for=\"desk-fee-mult\"><span data-t=\"deskFeeMult\">ضریب کارمزد</span><input id=\"desk-fee-mult\" class=\"input\" type=\"number\" step=\"0.1\" min=\"0.5\" max=\"10\" value=\"1.5\" dir=\"ltr\"></label>\n        <label for=\"desk-crash-bps\"><span data-t=\"deskCrashBps\">شوک سقوط · bps</span><input id=\"desk-crash-bps\" class=\"input\" type=\"number\" step=\"50\" min=\"-5000\" max=\"0\" value=\"-500\" dir=\"ltr\"></label>\n        <label for=\"desk-depeg-bps\"><span data-t=\"deskDepegBps\">انحراف تتر · bps</span><input id=\"desk-depeg-bps\" class=\"input\" type=\"number\" step=\"50\" min=\"-5000\" max=\"5000\" value=\"-200\" dir=\"ltr\"></label>\n        <label for=\"desk-delay-bars\"><span data-t=\"deskDelayBars\">تأخیر · کندل</span><input id=\"desk-delay-bars\" class=\"input\" type=\"number\" step=\"1\" min=\"0\" max=\"20\" value=\"1\" dir=\"ltr\"></label>\n        <button id=\"desk-run-twins\" type=\"submit\" class=\"button\" data-t=\"deskRunTwins\">اجرای همزادهای متقابل و آزمون تنش</button>\n        <button id=\"desk-incident-btn\" type=\"button\" class=\"button\" data-t=\"deskIncidentBtn\">ساخت بستهٔ رویداد پاک‌سازی‌شده</button>\n      </form>\n      <div id=\"desk-twins-output\" aria-live=\"polite\"></div>",
+      "results": "<p>Baseline net: <strong>12 bps</strong> · Stressed net: <strong>-55.5 bps</strong></p><div class=\"table-wrap\"><table><thead>Twin mode|Net bps</thead><tbody>NO_TRADE|0\nDELAYED|7.5\nALTERNATE_VENUE|10\nBUFFER_EDGE_VS_CENTER|13.5\nNO_RISK_OVERLAY|9</tbody></table></div>",
+      "overview": "Custody: DISARMED / PASSIVE_OBSERVE\nMarkets qualified: 0 / 0\nUSDTTMN mid: UNKNOWN\nMargin WS8B: DISABLED ($0)<div class=\"table-wrap\"><table><thead>Strategy|Family|Research|Owner</thead><tbody>maker-as-glft|MAKER|EXPLORATORY|DISARMED\nrv-cross-venue-arb|ARBITRAGE|EXPLORATORY|DISARMED\nmajors-swing-trend|MAJORS_SWING|EXPLORATORY|DISARMED\nrare-ignition-alts|RARE_ALTS|EXPLORATORY|DISARMED\ndefensive-macro-hedges|DEFENSIVE_MACRO|EXPLORATORY|DISARMED</tbody></table></div>",
+      "calls": [
+        {
+          "url": "/api/desk/overview",
+          "body": null
+        },
+        {
+          "url": "/api/desk/strategies",
+          "body": null
+        },
+        {
+          "url": "/api/desk/operations",
+          "body": null
+        },
+        {
+          "url": "/api/desk/twins",
+          "body": {
+            "gross_edge_bps": 18,
+            "cost_bps": 6,
+            "stress": {
+              "fee_multiplier": 1.5,
+              "crash_shock_bps": -500,
+              "usdt_depeg_bps": -200,
+              "delay_bars": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "baseline-freeze.json": {
+    "sha256": "753431e926aca06d3c5ac3c45b1aea39cc9569543bf66ff0ff299e02ea552b3e",
+    "bytes": 854
+  },
+  "completion.json": {
+    "sha256": "2acc217084b16d36d6d058fea97d146d3e24d9e76f120607bbb19e61bedce230",
+    "bytes": 1010
+  },
+  "cross-review-claims.json": {
+    "sha256": "4f3fbe6c1757b1115f58b4519acfdc74cd4c75bcf52055343f69679740e0a074",
+    "bytes": 5425
+  },
+  "experiments/README.md": {
+    "sha256": "fac05edce0d20ba77608005f5a1151adc5bd3f7d73f18c410dded7637fc38a5c",
+    "bytes": 1243
+  },
+  "experiments/mechanisms-config.json": {
+    "sha256": "a3099c6a6eb9f784d8b1d0f7a5edf518b63d4ccde9c92ec38aa00f2a258a786c",
+    "bytes": 1699
+  },
+  "experiments/mechanisms-results.json": {
+    "sha256": "fb17eda0a14fd0a9726abf47b129b9f6a840bcc1b5ac02863d0cf44dfc2daa4c",
+    "bytes": 1352
+  },
+  "experiments/mechanisms.py": {
+    "sha256": "1da368139e2eaa18e33baffd687fedd2b6bb47b51e7bfa5d6d29ebf44951afaa",
+    "bytes": 1633
+  },
+  "experiments/project-nav-probe-results.json": {
+    "sha256": "1903270f7ed306d955623b5bafca274ca61e5fbbf071d062ace518f739e0dfc3",
+    "bytes": 1970
+  },
+  "experiments/project-nav-probe.py": {
+    "sha256": "c6966d2574fe6f7d8a06b9743ba38d1157970674d4e89b8e797252574b6ca620",
+    "bytes": 1732
+  },
+  "independent-baseline-amendments.md": {
+    "sha256": "1e42015324f5a22695556376d6e30ab5ac4f8108744c4bb28afbae6a4f479440",
+    "bytes": 252
+  },
+  "independent-baseline.md": {
+    "sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+    "bytes": 7808
+  },
+  "mandate.md": {
+    "sha256": "21d0ba61e59cedd03231583b995746a81f65b8d28df61362b6d5e49b5d36df1e",
+    "bytes": 1226
+  },
+  "market-specialization-matrix-phase-a.json": {
+    "sha256": "f77ed7f85740de4420dacae1019dd27164b2794badfc3bb1194299e9038bdb47",
+    "bytes": 32823
+  },
+  "market-specialization-matrix.csv": {
+    "sha256": "77cafcc631a6d03ae09b19d7211ecc37c2343b980312a507624b42885aca7564",
+    "bytes": 25097
+  },
+  "market-specialization-matrix.json": {
+    "sha256": "d9950d1ed25ec6c2096b464f12afb371ac84b2677de81201f7b27d30a45b0992",
+    "bytes": 37319
+  },
+  "market-specialization-matrix.md": {
+    "sha256": "8352319672e6738803403a5bf9f19e965bc5daac5151fd8391193cead7b4f042",
+    "bytes": 26772
+  },
+  "negative-findings.json": {
+    "sha256": "2861799e92692437f26b81036aead02b3700919f3868b3a24eca62081c8a943c",
+    "bytes": 2611
+  },
+  "open-questions.md": {
+    "sha256": "a11625b72b690949375ae47896a938a5d94c08ba0fe380ba1766fc8edccba047",
+    "bytes": 2053
+  },
+  "phase-a-completion.json": {
+    "sha256": "4ac723e81694e4129df0f496bebd29948e3f43570dd27081525b6d013e4e789b",
+    "bytes": 425
+  },
+  "progress.md": {
+    "sha256": "4bff856be991c842f6fcea5ea6d278432a5c4347b8d76e8672c35a2b05ae1390",
+    "bytes": 1686
+  },
+  "project-reconciliation.md": {
+    "sha256": "1dd8dce36057500f456d59ecc1c16c992c805051413b875f9334a8b36d357917",
+    "bytes": 14275
+  },
+  "project-source-evidence.json": {
+    "sha256": "d5b1c6720b7ca5c45fd24d48f52ad43a5a851782c37bad60a991de1d96848f49",
+    "bytes": 22746
+  },
+  "recommendations-phase-a.json": {
+    "sha256": "87cf72c0cae9a1761b925f338bce8131b333a998a3381a1da8c991a2c3b7a2a8",
+    "bytes": 30528
+  },
+  "recommendations.json": {
+    "sha256": "4cff3182af6de6d2a5bf66f25e7fc514aa574015d6903ecb92446105d15eb49b",
+    "bytes": 38118
+  },
+  "report-phase-a.md": {
+    "sha256": "fce590333289bb37eef6c537fe527be1b7be50d2b867b7d37d14218204a28820",
+    "bytes": 24965
+  },
+  "report.md": {
+    "sha256": "d77b36460d6a0b544e53a4733ec592195eba1b3c84a650cc9affee526e0a0bef",
+    "bytes": 25905
+  },
+  "research-notes.md": {
+    "sha256": "32024bce8ff47f96a01bb9d0bdf83fa674f8e6a98b323663fabf0b750bae7026",
+    "bytes": 5874
+  },
+  "sources.json": {
+    "sha256": "f1f6c51792d872b00070dcf58b2640423102fb90fd297283dfca486be5484659",
+    "bytes": 29044
+  }
+}

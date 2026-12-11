@@ -1,0 +1,329 @@
+{
+  "reviewer": "G5",
+  "status": "complete_selected_source_review",
+  "baseline_sha256": "662a9b119c4c503e1eed446968f1e1a4e6174910f11e9b243f575effd979ed09",
+  "updated_utc": "2026-12-08T14:41:35.317308+00:00",
+  "source_policy": "Primary official standards/docs and original papers; exact depth; no certification inference; long fetched text is non-deliverable cache.",
+  "sources": [
+    {
+      "id": "SAF-001",
+      "title": "Secure Software Development Framework (SSDF) Version 1.1",
+      "authors": "Souppaya; Scarfone; Dodson / NIST",
+      "date": "2022-02-03",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "source_type": "Official voluntary guidance",
+      "status": "Final 1.1; 1.2 remains initial public draft in retrieved index",
+      "read_depth": "Publication/status page plus PDF excerpts PO.2.1 (roles), PS.2.1 (release integrity), RV.3.1–3.4 (root causes and recurrence)",
+      "annotation": "Use a proportionate lifecycle vocabulary for ownership, software protection, release evidence and vulnerability response.",
+      "limitations": "No compliance audit performed; does not establish financial correctness.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210273+00:00",
+      "web_refs": [
+        "turn338040730view1",
+        "turn967840068search0",
+        "turn871784143view1",
+        "turn941778493view1",
+        "turn941778493view2",
+        "turn941778493view3"
+      ]
+    },
+    {
+      "id": "SAF-002",
+      "title": "SSDF Version 1.2, SP 800-218r1 Initial Public Draft",
+      "authors": "Booth; Ogata; Kent; Souppaya; Dodson / NIST",
+      "date": "2025-12-17",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/r1/ipd",
+      "source_type": "Official draft",
+      "status": "Initial Public Draft; comment period closed",
+      "read_depth": "Publication/status page and announcement",
+      "annotation": "Track version transition; do not describe draft 1.2 as final.",
+      "limitations": "Draft content not comprehensively reviewed or used as a mandatory gate.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210286+00:00",
+      "web_refs": [
+        "turn967840068search2"
+      ]
+    },
+    {
+      "id": "SAF-003",
+      "title": "Application Security Verification Standard 5.0.0",
+      "authors": "OWASP ASVS project",
+      "date": "2025-05-30",
+      "url": "https://asvs.owasp.org/",
+      "source_type": "Official community standard",
+      "status": "Stable 5.0.0; CC BY-SA 4.0",
+      "read_depth": "Official overview/stable listing plus V3 source excerpts: 3.4 response headers and 3.5 browser origin separation. Master branch excerpts may differ from frozen 5.0.0; use pinned release requirements for implementation.",
+      "annotation": "Tailor web security requirements to loopback token/origin, data exposure and unsafe artifact inputs.",
+      "limitations": "No complete ASVS assessment or level claim; not a Windows custody standard.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210288+00:00",
+      "web_refs": [
+        "turn967840068search6",
+        "turn967840068search8",
+        "turn718569772search4"
+      ]
+    },
+    {
+      "id": "SAF-004",
+      "title": "The Update Framework Specification 1.0.37",
+      "authors": "Cappos; Kuppusamy; Lock; Moore; Puehringer / TUF",
+      "date": "2026-10-08",
+      "url": "https://theupdateframework.github.io/specification/latest/",
+      "source_type": "Official specification",
+      "status": "Version 1.0.37",
+      "read_depth": "Version, scope/non-goals, threat model/goals, selected timestamp/snapshot/target workflow excerpts",
+      "annotation": "Authenticity, freshness, rollback resistance and key-compromise recovery are separate update properties.",
+      "limitations": "Does not install software or bootstrap the initial trust root; local operator workflow may justify narrower adoption.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210289+00:00",
+      "web_refs": [
+        "turn338040730view0",
+        "turn793240248search0"
+      ]
+    },
+    {
+      "id": "SAF-005",
+      "title": "FIX Latest as of EP284: Order State Changes",
+      "authors": "FIX Trading Community",
+      "date": "2023-11",
+      "url": "https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf",
+      "source_type": "Official protocol guidance",
+      "status": "Dated 2023 reference",
+      "read_depth": "Scenario matrix excerpt, page 6: cancellation races",
+      "annotation": "Cancellation request and cancellation completion differ; fills may arrive while cancellation is pending.",
+      "limitations": "Read excerpt only; dated EP284 reference, not asserted newest FIX; local venue does not necessarily implement FIX.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210290+00:00",
+      "web_refs": [
+        "turn793240248search3"
+      ]
+    },
+    {
+      "id": "SAF-006",
+      "title": "STPA Handbook (MIT-STAMP-001)",
+      "authors": "Nancy G. Leveson; John P. Thomas",
+      "date": "2018-03",
+      "url": "https://psas.mit.edu/get_file1.php?name=STPA_handbook.pdf",
+      "source_type": "Original methodological handbook",
+      "status": "2018 handbook, current official listing",
+      "read_depth": "PDF introduction pages 1–13 and unsafe-control-action categories excerpt page 36; official outline. No full 188-page read or workshop.",
+      "annotation": "Organize losses, hazards, control structures, unsafe actions and causal scenarios; inspect interactions beyond component failures.",
+      "limitations": "No project STPA workshop conducted; examples require adaptation, not certification.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210291+00:00",
+      "web_refs": [
+        "turn793240248search4",
+        "turn793240248search1",
+        "turn871784143view0",
+        "turn941778493view0"
+      ]
+    },
+    {
+      "id": "SAF-007",
+      "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management, SP 800-61r3",
+      "authors": "Nelson; Rekhi; Souppaya; Scarfone / NIST",
+      "date": "2025-04-03",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "source_type": "Official voluntary guidance",
+      "status": "Final; supersedes Rev. 2",
+      "read_depth": "Publication page, abstract and supersession status",
+      "annotation": "Integrate incident preparation, detection, response and recovery with ongoing risk management.",
+      "limitations": "No operational response drill performed; organizational scale must be reduced to the single-operator context.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210293+00:00",
+      "web_refs": [
+        "turn338040730view2"
+      ]
+    },
+    {
+      "id": "SAF-008",
+      "title": "Alerting on SLOs",
+      "authors": "Google SRE Workbook authors",
+      "date": "2018 (living web edition)",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source_type": "Primary practitioner book chapter",
+      "status": "Living official chapter",
+      "read_depth": "Multiple-burn-rate and multiwindow sections, parameter tradeoffs and extreme-availability limitations",
+      "annotation": "Alert on user-impacting budget consumption with time-to-action and an owner; tune parameters to the service.",
+      "limitations": "Google-scale parameters are examples, not appropriate defaults for trading; hard financial constraints have no error budget.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210294+00:00",
+      "web_refs": [
+        "turn563645760search4"
+      ]
+    },
+    {
+      "id": "SAF-009",
+      "title": "A Formal Verification Framework for Runtime Assurance",
+      "authors": "J. Tanner Slagel; Lauren M. White; Aaron Dutle; Cesar A. Munoz; Nicolas Crespo",
+      "date": "2024-06 (NASA Formal Methods)",
+      "url": "https://ntrs.nasa.gov/citations/20230017350",
+      "source_type": "Original conference paper, NASA record",
+      "status": "Conference paper; NASA Peer Committee review",
+      "read_depth": "NTRS abstract and metadata",
+      "annotation": "Simplex separates an untrusted advanced controller from trusted monitor/fallback; proofs depend on instantiated system assumptions.",
+      "limitations": "Vehicle example not market evidence; full proof not reproduced. Attempt to fetch linked full paper failed in browsing; no theorem-level assessment claimed.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210294+00:00",
+      "web_refs": [
+        "turn338040730view3"
+      ]
+    },
+    {
+      "id": "SAF-010",
+      "title": "Web Content Accessibility Guidelines 2.2",
+      "authors": "W3C Accessibility Guidelines Working Group",
+      "date": "2024-12-12",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "source_type": "Normative W3C Recommendation",
+      "status": "W3C Recommendation",
+      "read_depth": "Status/introduction and selected criteria text: 1.3.1–1.3.3, 1.4.1/1.4.3, 3.3.1–3.3.4, 4.1.3; no complete conformance audit.",
+      "annotation": "Use meaningful sequence, keyboard/focus, status messages and financial error prevention as concrete review targets.",
+      "limitations": "Automated accessibility checks do not establish full-page/process conformance or user comprehension.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210295+00:00",
+      "web_refs": [
+        "turn967840068view0",
+        "turn941778493view4",
+        "turn941778493view5"
+      ]
+    },
+    {
+      "id": "SAF-011",
+      "title": "Internationalization Best Practices for Spec Developers",
+      "authors": "W3C Internationalization Working Group",
+      "date": "2026-08-07",
+      "url": "https://www.w3.org/TR/international-specs/",
+      "source_type": "Official W3C guidance",
+      "status": "W3C Group Note; not W3C Recommendation",
+      "read_depth": "Language/direction metadata and inline bidi-isolation sections; opened current status and table of contents",
+      "annotation": "Specify language and direction separately; isolate mixed-direction fragments so punctuation and identifiers do not spill across boundaries.",
+      "limitations": "Not a task-specific EN/FA usability study.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210311+00:00",
+      "web_refs": [
+        "turn639379280search6",
+        "turn686155929view0"
+      ]
+    },
+    {
+      "id": "SAF-012",
+      "title": "Arabic & Persian Layout Requirements",
+      "authors": "W3C Arabic Layout Task Force",
+      "date": "2025-10-02",
+      "url": "https://www.w3.org/TR/alreq/",
+      "source_type": "W3C Group Draft Note",
+      "status": "Group Draft Note",
+      "read_depth": "Status and language scope",
+      "annotation": "Persian layout deserves explicit support rather than assuming all Arabic-script conventions are interchangeable.",
+      "limitations": "Draft note, not a normative financial-formatting or accessibility certification.",
+      "relevance": "Safety, security, reliability or human-factor boundary of TradingGYM",
+      "replication": "Not replicated; source/document analysis",
+      "conflict": "Authoring institution promotes its own framework; no project-specific effectiveness claim accepted",
+      "retrieved_utc": "2026-12-08T14:29:26.210312+00:00",
+      "web_refs": [
+        "turn639379280search8"
+      ]
+    },
+    {
+      "id": "SAF-013",
+      "title": "Guide to the expression of uncertainty in measurement — Part 1: Introduction (JCGM GUM-1:2023)",
+      "authors": "Joint Committee for Guides in Metrology",
+      "date": "2023",
+      "url": "https://www.bipm.org/en/doi/10.59161/jcgmgum-1-2023",
+      "doi": "10.59161/JCGMGUM-1-2023",
+      "source_type": "Official metrology guide",
+      "status": "Published guide; current BIPM index also lists 2026 amendment/examples, not reviewed here",
+      "read_depth": "Official abstract/index plus PDF excerpts sections 4.3–4.6 and 5.3–5.4",
+      "annotation": "Specify the quantity and input model before reporting precision; include correlated input uncertainty and choose effort appropriate to the decision.",
+      "limitations": "Transfer to finance is an analogy; model uncertainty, nonstationarity and unidentifiable venue facts need separate treatment, not a fictional Gaussian error bar.",
+      "web_refs": [
+        "turn718569772search6",
+        "turn718569772search7",
+        "turn718569772search2",
+        "turn686155929view2"
+      ],
+      "relevance": "Cross-disciplinary safety and assurance transfer",
+      "replication": "Not replicated; selected source analysis",
+      "conflict": "Authors present their own method; no project efficacy inference",
+      "retrieved_utc": "2026-12-08T14:33:01.933209+00:00"
+    },
+    {
+      "id": "SAF-014",
+      "title": "Dynamic Assurance Cases: Closing the Loop Between Design and Operational Assurance",
+      "authors": "Ewen Denney; Jonathan Menzies; Ganesh Pai",
+      "date": "2023-05-11/12 presentation; acquired 2023-05-19",
+      "url": "https://ntrs.nasa.gov/citations/20230007853",
+      "source_type": "Research presentation, NASA archive",
+      "status": "Presentation; NASA Peer Committee review metadata",
+      "read_depth": "NTRS abstract and metadata only",
+      "annotation": "Treat operational changes as triggers to reconsider the assurance argument rather than indefinitely reusing an old pass.",
+      "limitations": "Not an empirical demonstration for this project; full slide deck not reviewed.",
+      "web_refs": [
+        "turn686155929view1"
+      ],
+      "relevance": "Cross-disciplinary safety and assurance transfer",
+      "replication": "Not replicated; selected source analysis",
+      "conflict": "Authors present their own method; no project efficacy inference",
+      "retrieved_utc": "2026-12-08T14:33:01.933232+00:00"
+    },
+    {
+      "id": "SAF-015",
+      "title": "Specifying Systems, TLC Model Checker; High-Level View of TLA+",
+      "authors": "Leslie Lamport",
+      "date": "2002 book; living explanatory page",
+      "url": "https://lamport.azurewebsites.net/tla/book-02-03-04.pdf",
+      "related_url": "https://lamport.azurewebsites.net/tla/high-level-view.html",
+      "source_type": "Original technical book and author explanation",
+      "status": "Foundational reference; no current tool version asserted",
+      "read_depth": "Chapter 14 finite-state/model-checking excerpts; high-level view checking-properties section",
+      "annotation": "Separate finite bounds, invariants, liveness and refinement; checking a model does not establish that the real implementation or assumptions match it.",
+      "limitations": "No TLC run or implementation-refinement proof in G5; Python finite enumeration serves only the declared synthetic question.",
+      "web_refs": [
+        "turn686155929search5",
+        "turn686155929search0"
+      ],
+      "relevance": "Cross-disciplinary safety and assurance transfer",
+      "replication": "Not replicated; selected source analysis",
+      "conflict": "Authors present their own method; no project efficacy inference",
+      "retrieved_utc": "2026-12-08T14:33:01.933234+00:00"
+    },
+    {
+      "id": "SAF-090",
+      "title": "TradingGYM selected safety and reliability source inspection",
+      "authors": "TradingGYM repository contributors",
+      "date": "2026-12-08 inspection",
+      "url": "https://github.com/AmirrezaFarnamTaheri/Trade/tree/3459570ee606ccaf9a794bd7588503891012242f",
+      "source_type": "Pinned repository code/config/docs",
+      "status": "Source only unless otherwise marked",
+      "read_depth": "Full reads: validate.yml; SECURITY.md; service-security-status.md; installation-ceiling.md; native-order-lifecycle.md; disaster-recovery.md; offline-recovery-runbook.md; authority.rs; fencing.rs; spot_lifecycle.rs; available.rs; native_effect.rs; native_risk.rs; balance_receipts.rs; gym-chaos.rs; restore_gate.py; release_signing.py; workspace-utils.js; api/__init__.py; Update-ReadOnlyExecutor.ps1; ManifestSignature.ps1; test_simulated_financial_store.py. Selected excerpts: browser_smoke.cjs (axe + keyboard/RTL/fault cases); targeted searches of tests/operational health/arm/admission functions.",
+      "annotation": "Substantial conservative boundaries and test definitions exist. Audit conclusions distinguish source, configured gates, executed evidence, installed state and authority.",
+      "limitations": "No repository test suite or installed host executed in G5; no credential/account access; selected inspection is not exhaustive. Some dated installed claims exist only in docs and were not independently verified.",
+      "replication": "Only separate synthetic observation model executed; repository untouched.",
+      "conflict": "Repository documentation is project-authored; claims checked against selected source where feasible.",
+      "web_refs": []
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "decision-context/1",
+  "owner_id": "synthetic-owner",
+  "mandate_id": "research-mandate",
+  "purpose": "RESEARCH",
+  "venue_id": "paper",
+  "account_id": "sandbox",
+  "instrument_id": "BTCUSDT",
+  "snapshot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "financial_state_seq": 0,
+  "financial_state_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "evidence_sha256s": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "timing": {
+    "decision_at": "2026-12-04T12:00:00+00:00",
+    "availability_cutoff": "2026-12-04T12:00:00+00:00",
+    "knowledge_basis": "ACTUAL_RECEIPT",
+    "calendar_id": "SYNTHETIC_UTC",
+    "calendar_version": "1",
+    "clocks": [
+      {
+        "name": "observation",
+        "mode": "INTERVAL",
+        "start": "2026-12-04T11:59:00+00:00",
+        "end": "2026-12-04T12:00:00+00:00",
+        "rule": "synthetic elapsed UTC interval"
+      },
+      {
+        "name": "lookback",
+        "mode": "INTERVAL",
+        "start": "2026-12-03T12:00:00+00:00",
+        "end": "2026-12-04T12:00:00+00:00",
+        "rule": "synthetic elapsed UTC interval"
+      },
+      {
+        "name": "forecast",
+        "mode": "INTERVAL",
+        "start": "2026-12-04T12:00:00+00:00",
+        "end": "2026-12-05T12:00:00+00:00",
+        "rule": "synthetic elapsed UTC interval"
+      },
+      {
+        "name": "decision",
+        "mode": "INTERVAL",
+        "start": "2026-12-04T12:00:00+00:00",
+        "end": "2026-12-04T12:00:00+00:00",
+        "rule": "synthetic elapsed UTC interval"
+      },
+      {
+        "name": "execution",
+        "mode": "INTERVAL",
+        "start": "2026-12-04T12:00:00+00:00",
+        "end": "2026-12-04T12:05:00+00:00",
+        "rule": "synthetic elapsed UTC interval"
+      },
+      {
+        "name": "holding",
+        "mode": "EVENT",
+        "start": "2026-12-04T12:00:00+00:00",
+        "end": null,
+        "rule": "on separately verified lifecycle event; no assumed cash availability"
+      },
+      {
+        "name": "settlement",
+        "mode": "EVENT",
+        "start": "2026-12-04T12:00:00+00:00",
+        "end": null,
+        "rule": "on separately verified lifecycle event; no assumed cash availability"
+      },
+      {
+        "name": "rebalance",
+        "mode": "EVENT",
+        "start": "2026-12-04T12:00:00+00:00",
+        "end": null,
+        "rule": "on separately verified lifecycle event; no assumed cash availability"
+      }
+    ]
+  }
+}

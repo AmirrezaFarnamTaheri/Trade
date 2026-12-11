@@ -1,0 +1,169 @@
+[
+  {
+    "id": "RL2-C01",
+    "path": "gym-core/src/gym/services/research_jobs.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/research_jobs.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "f60480065b26bf40bc60dc740c27a47997eabc4a622fd4c8dfbce64d077dc21e",
+    "read_depth": "Full source read",
+    "claim": "Active bound16 counts QUEUED and RUNNING; two supervisor worker loops; FIFO claim; durable state/time fields and uncertainty-preserving interruption semantics.",
+    "reachability": "Implemented; static API wiring traced via api/server.py→api/research.py→api/research_jobs.py. No running service or real workload observed.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": [
+      {
+        "path": "gym-core/src/gym/api/research.py",
+        "sha256": "ffea513c2abea56dcc40fba14ccad84fbaa891faafca4a933bee10814dcdd082"
+      },
+      {
+        "path": "gym-core/src/gym/api/server.py",
+        "sha256": "03e52ad313ae8bfd9e700850b8aa7080069a755e0ad785296ac4d2fc53befb35"
+      }
+    ]
+  },
+  {
+    "id": "RL2-C02",
+    "path": "gym-core/src/gym/api/research_jobs.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/research_jobs.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "d8ab73a546991f400717b472b68f824c66bff781573cc0cbfd33d331929446db",
+    "read_depth": "Full source read; companion api/research.py full; server selected wiring",
+    "claim": "Conditional supervisor initialization with configured root; routes and cleanup lifecycle invoke worker owner.",
+    "reachability": "Static entry path exists; endpoint reachability depends on configured root and authentication/runtime. No endpoint invoked.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": []
+  },
+  {
+    "id": "RL2-C03",
+    "path": "gym-core/src/gym/services/research_process.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/research_process.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "21f918ecf9465b729e44d86e7a119a5666151d384c0ec2f01a658dd20fd10e75",
+    "read_depth": "Selected lines1–150 and catalog read",
+    "claim": "Allowlisted heavy work has bounded subprocess deadlines and a work-size estimate; catalog contains multiple job types.",
+    "reachability": "Variety and resource controls implemented; actual heterogeneous contention, duration distributions and scientific utility are not demonstrated.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": [
+      {
+        "path": "gym-core/src/gym/services/actions/catalog.py",
+        "sha256": "a00676f0e0230c5b84c270ed0a31288cae965fa8928cefb6f5457d731d607e85"
+      }
+    ]
+  },
+  {
+    "id": "RL2-C04",
+    "path": "gym-core/src/gym/services/adaptive_twap.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/adaptive_twap.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "988b946b90bd16db2b2b4876a139a0fbdb6ed28ffa049173ca2da6119b8afee9",
+    "read_depth": "Full source read plus execution_handlers.py selected lines85–140 and actions/catalog.py",
+    "claim": "Causal prior quotes/prints determine attempts; unknown passive queues produce nonfills; equal-completion comparison; PAPER_ONLY.",
+    "reachability": "Static handler calls implementation for observed past windows; CLI action present, catalog explicitly says no browser form yet. No runtime/fill calibration validation.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": [
+      {
+        "path": "gym-core/src/gym/services/actions/execution_handlers.py",
+        "sha256": "4a8339abcf80e17da917868c30f0317a9579ba42dc643392880d78da0c14f4b0"
+      },
+      {
+        "path": "gym-core/src/gym/services/actions/catalog.py",
+        "sha256": "a00676f0e0230c5b84c270ed0a31288cae965fa8928cefb6f5457d731d607e85"
+      }
+    ]
+  },
+  {
+    "id": "RL2-C05",
+    "path": "gym-core/src/gym/domain/meta_combiner.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/meta_combiner.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "6fe5c74854f7ff179c39f81aa59184fd05708e47bc31d083ef82a20aff6ce449",
+    "read_depth": "Full source and domain/portfolio/meta_allocator.py full source read; scoped src/gym callsite search",
+    "claim": "Decayed/shrunk realized-return scores, bounded weights and cash abstention; MetaAllocator contains a call to combiner.",
+    "reachability": "No MetaAllocator caller beyond class/import/export found in production-source search. Treat as research code baseline candidate, not operational allocator.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": [
+      {
+        "path": "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+        "sha256": "7f98bfcd02a8ec7475bbdb98dcf2604c1f44fe382fd81c86cb34173982077c2c"
+      },
+      {
+        "path": "gym-core/src/gym/domain/portfolio/__init__.py",
+        "sha256": "5fd6064f1966752c93f461e206640ead1e9dbd0973d63501361e8759683fa890"
+      }
+    ]
+  },
+  {
+    "id": "RL2-C06",
+    "path": "gym-core/src/gym/domain/rebalance_planner.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/rebalance_planner.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "65abba46df570066e70bf9295fe0608ad701a9266a50ac3fc6ba8e2c80e1919f",
+    "read_depth": "Selected types/validation lines1–170 read; plan_rebalance callsite inventory",
+    "claim": "Explicit holdings, executable quotes, age, denomination, lot and unleveraged-spot constraints.",
+    "reachability": "Static references in trading/portfolio_engine.py, reference_v2.py and shadow_portfolio_journal.py found; whole-path behavior not executed.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": []
+  },
+  {
+    "id": "RL2-C07",
+    "path": "gym-core/src/gym/services/trading/capital_arbiter.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/capital_arbiter.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "91b7ec4409ab5b87403d89478d78e7924edaf52fbc76cf66d7ae3bfc6feaa73f",
+    "read_depth": "Full source read; reference_v2.py caller inventory",
+    "claim": "Scoped simulated leases move available assets into reservation holds using ProposalAdmissionCommand and expected sequence.",
+    "reachability": "Static reference engine instantiates service; no actual funds, native authority or full journal proof inferred.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": []
+  },
+  {
+    "id": "RL2-C08",
+    "path": "gym-core/src/gym/services/trial_governance.py",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trial_governance.py",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "a5e88d01872465fca30533856fa92fd6e224bec75c99be179a931eebe39a1f26",
+    "read_depth": "Selected lines1–150 and callsite inventory read",
+    "claim": "Two-active-trial check; passive-forward exceptions documented; release fields include family attempts; research_protocol/prospective_comparisons call budget check.",
+    "reachability": "Static wiring exists; completeness of all optimizer searches and adaptive peeks is not established by field names.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": []
+  },
+  {
+    "id": "RL2-C09",
+    "path": "executor/exec-core/src/execution_admission.rs",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-core/src/execution_admission.rs",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "01bade1b883d16878cab8333fcb54061f962619d3649daedb7d976fe090775ac",
+    "read_depth": "Selected lines1–150 read",
+    "claim": "Pure checks explicitly return no funded authority, including exit constraints.",
+    "reachability": "Advisory model, distinct from native service and its authenticated/current-state admission.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": []
+  },
+  {
+    "id": "RL2-C10",
+    "path": "executor/exec-svc/src/native_admission.rs",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-svc/src/native_admission.rs",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "150726058a5ec1f30ef8e3577d88f3a568b09752d7e7566e617e2e9142f8d431",
+    "read_depth": "Full source read; vault_submit.rs lines125–205 caller inspected",
+    "claim": "Native reviewed ticket, current context/quotes/fees, available/reserved units, inventory and installation ceiling checked; policy lease and durable hold retained before admitted order.",
+    "reachability": "Static vault_submit caller and native_effect boundary observed; Windows/native runtime or security correctness not validated. Research policies receive no capability through this report.",
+    "source_confidence": "high for inspected source text; scoped absence searches are not whole-program proof",
+    "empirical_confidence": "not executed; no operational validation",
+    "supporting_file_hashes": [
+      {
+        "path": "executor/exec-svc/src/vault_submit.rs",
+        "sha256": "01fe34ca5c3b7248261dc05eab7a25e70aa7c0e789d269d259f757813acd7b7c"
+      }
+    ]
+  }
+]

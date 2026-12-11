@@ -1,0 +1,146 @@
+{
+  "status": "COMPLETE_RECHECKED",
+  "owner": "/root/desk_remediation",
+  "scope": [
+    "gym-core/scripts/instant_gate_check.py",
+    "gym-core/src/gym/services/governance/qualification.py",
+    "gym-core/src/gym/domain/quant_v3_gates.py",
+    "gym-core/src/gym/domain/signal_gatekeeper.py",
+    "scripts/windows/ManifestSignature.ps1",
+    "scripts/windows/Update-ReadOnlyExecutor.ps1"
+  ],
+  "constraints": [
+    "read-only source review unless root coordinates changes",
+    "avoid remaining_ledger bootstrap/undefined-Sharpe ownership",
+    "challenge concrete inconsistencies, no speculative new features"
+  ],
+  "findings": [
+    {
+      "id": "INT-01",
+      "status": "RESOLVED_BY_ROOT_INDEPENDENTLY_RECHECKED",
+      "severity": "P1 research numerical correctness; no execution authority",
+      "files": [
+        "gym-core/scripts/instant_gate_check.py",
+        "gym-core/src/gym/domain/signal_gatekeeper.py"
+      ],
+      "issue": "Exact nonzero constant series can acquire tiny spurious sample variance from sum/n rounding, yielding huge descriptive Sharpe and false conditional power success.",
+      "evidence": "15-integration-probes/constant-series-before.json",
+      "requested_action": "Exact constant guards with independent nonzero-constant regressions; preserve truly near-constant samples.",
+      "closure": {
+        "after": "15-integration-probes/constant-series-after-root-fix.json",
+        "result": "12 nonzero-constant metric cases return undefined Sharpe/DSR;12 constant power scenarios report zero joint rate,5 undefined draws,and no acceptance."
+      }
+    },
+    {
+      "id": "INT-02",
+      "status": "RESOLVED_BY_ROOT_INDEPENDENTLY_RECHECKED",
+      "severity": "P2 fixed-window descriptive accounting",
+      "files": [
+        "gym-core/scripts/instant_gate_check.py"
+      ],
+      "issue": "First hourly holdout factor uses development prior-open NAV and attributes pre-cutoff appreciation to the holdout.",
+      "evidence": "15-integration-probes/hourly-cutoff-before.json",
+      "fixture_result": {
+        "reported_holdout_bps": 9970,
+        "cutoff_open_to_terminal_bps": -15
+      },
+      "requested_action": "Freeze current-cutoff opening NAV before pending trades and exclude prior interval, or explicitly define/label a previous-open return-endpoint convention.",
+      "closure": {
+        "after": "15-integration-probes/hourly-cutoff-after-root-fix.json",
+        "result": "Reported holdout\u221214.999999999999458bps matches independent cutoff-open-to-terminal\u221215bps; current-open pretradeNAV recorded for both venues; earlier price interval assigned to development."
+      }
+    },
+    {
+      "id": "INT-03",
+      "status": "RESOLVED_BY_ROOT_INDEPENDENTLY_RECHECKED",
+      "severity": "P2 terminal valuation endpoint",
+      "files": [
+        "gym-core/scripts/instant_gate_check.py"
+      ],
+      "issue": "Complete fixed hourly clock still reports terminal marked NAV at final bar open, omitting held final-hour close move although that close is consumed by signals.",
+      "evidence": "15-integration-probes/hourly-terminal-before.json",
+      "fixture_result": {
+        "clock_complete": true,
+        "reported_holdout_bps": -14.977533699450651,
+        "final_bar_close_return_bps": 9970.044932601098
+      },
+      "requested_action": "Bind terminal marking to declared endpoint, or explicitly label last-open valuation and mark full endpoint coverage incomplete.",
+      "closure": {
+        "after": "15-integration-probes/hourly-terminal-after-root-fix.json",
+        "result": "Complete-window terminalNAV1.997004493260109835247129306 and9970.044932601098bps match final-close oracle; marked_at equals STOP,mark_basis final observed barclose,liquidation false."
+      }
+    }
+  ],
+  "verification": [
+    {
+      "type": "existing_regressions_before_new_findings",
+      "result": "79 passed in2.18s",
+      "log": "15-integration-probes/existing-regressions.log"
+    },
+    {
+      "type": "independent_after_regressions",
+      "result": "117 passed in2.25s",
+      "log": "15-integration-probes/independent-after.log",
+      "junit": "15-integration-probes/independent-after.xml",
+      "modules": [
+        "tests/test_instant_diagnostic_regressions.py",
+        "tests/test_followthrough_governance.py",
+        "tests/test_qualification_gates.py",
+        "tests/test_quant_v3_and_hardening.py",
+        "tests/test_windows_service_access_gates.py",
+        "tests/test_windows_vm_integration.py"
+      ]
+    },
+    {
+      "type": "independent_DSR_arithmetic",
+      "result": "Three stated scenarios matchSciPy normal-CDF/quantile formula within1.12e-16",
+      "receipt": "15-integration-probes/dsr-oracle.json"
+    },
+    {
+      "type": "root_added_shortfall_fix_independently_checked",
+      "result": "21 nonfinite-field cases and3 aggregate-overflow cases refused;finite control exact expected tupleTrue20.0,15.0",
+      "receipt": "15-integration-probes/shortfall-independent-after.json"
+    },
+    {
+      "type": "Windows",
+      "result": "Source/static checks only;pwsh absent.No native execution pass claimed."
+    }
+  ],
+  "checks_completed": {
+    "Windows_manifest": "Single acquired byte array flows through strictUTF8 parse, ECDSA verification and retained manifest; binary staging still copies pinned verified streams. No safety regression found in bounded diff. No native Windows pass claimed.",
+    "governance": "All caller supplied results remain NOT_ESTABLISHED/unbound; invalid/nonfinite/unaligned existing regressions pass; paired baselines correctly labeled exploratory and unadjusted.",
+    "DSR": "Three independent SciPy formula scenarios match primary+alias within1.12e-16; actual trial variance remains required.",
+    "scoped_tests": "79 passed in2.18s; tests predate the three reproduced edge fixtures."
+  },
+  "recheck_status": "All three original probes independently agree with corrected semantics.",
+  "completed_at": "2026-12-08T16:28:45.611949+00:00",
+  "review_outcome": "No remaining concrete blocker in the bounded source review; native Windows execution remains an independent CI gate.",
+  "source_sha256_after": {
+    "gym-core/scripts/instant_gate_check.py": "1be66a250840b70b9694fb0fe5030d42e3b6ff6caa481556778473182b80bc79",
+    "gym-core/src/gym/services/governance/qualification.py": "29925eaabb1f0cfd930c4d6a60148bd95ade107eeb6f8c7670db6a3964556139",
+    "gym-core/src/gym/domain/quant_v3_gates.py": "6dad50cfb200ceccfe237a18780c5b8935c2b85a79ce9cd425c9d21a26f664f0",
+    "gym-core/src/gym/domain/signal_gatekeeper.py": "f31da98fc17d18ae3858457db42cd72605a55186be56aac3e79383150688bb8a",
+    "scripts/windows/ManifestSignature.ps1": "8de2755f5b9542a84e75ccadac56d71acf1b483b461b3c0a88d5f8dc68eff04f",
+    "scripts/windows/Update-ReadOnlyExecutor.ps1": "010ac5d107f71d64ceea689e4cb552039d86840e7a32f56e83265513d4d1f5cc"
+  },
+  "source_unchanged_through_independent_recheck": true,
+  "ownership": {
+    "production_edits_by_reviewer": false,
+    "fix_owner": "/root",
+    "avoided_scope": "remaining_ledger performance/bootstrap ownership;no policy or engine expansion"
+  },
+  "reproduction": {
+    "python": "/workspace/scratch/d0ff2123179f/tradinggym-audit/.venv/bin/python",
+    "cwd": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core",
+    "PYTHONPATH": "/workspace/scratch/d0ff2123179f/Trade-follow-through/gym-core/src",
+    "probe": "15-integration-probes/run_diagnostic_probes.py --label NEW_LABEL",
+    "note": "Before receipts are immutable;choose a new label for further rechecks."
+  },
+  "unresolved": [
+    {
+      "gate": "Native Windows target behavior",
+      "owner": "root CI/compatible Windows host",
+      "reason": "No PowerShell/SCM runtime here;static source review cannot establish actualNTFS/SCM/token semantics."
+    }
+  ]
+}

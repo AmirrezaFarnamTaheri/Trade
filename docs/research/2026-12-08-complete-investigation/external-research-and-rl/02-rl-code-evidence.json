@@ -1,0 +1,182 @@
+[
+  {
+    "id": "RL-C01",
+    "title": "gym-core/src/gym/services/adaptive_twap.py",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/adaptive_twap.py",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Selected lines1\u2013150 read",
+    "main_claim": "Causal prior quotes/prints, explicit paper-only authority, unknown-queue nonfill, unequal completion NOT_COMPARABLE.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "988b946b90bd16db2b2b4876a139a0fbdb6ed28ffa049173ca2da6119b8afee9"
+  },
+  {
+    "id": "RL-C02",
+    "title": "gym-core/src/gym/domain/rebalance_planner.py",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/rebalance_planner.py",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Selected types/validation lines1\u2013155 and function inventory",
+    "main_claim": "Immutable spot snapshots and deterministic quote/limit/unleveraged checks; not end-to-end execution proof.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "65abba46df570066e70bf9295fe0608ad701a9266a50ac3fc6ba8e2c80e1919f"
+  },
+  {
+    "id": "RL-C03",
+    "title": "gym-core/src/gym/services/trading/capital_arbiter.py",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/capital_arbiter.py",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Full short source read",
+    "main_claim": "Scoped simulated capital leases reserve via accounting postings and proposal admission command.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "91b7ec4409ab5b87403d89478d78e7924edaf52fbc76cf66d7ae3bfc6feaa73f"
+  },
+  {
+    "id": "RL-C04",
+    "title": "gym-core/src/gym/services/trading/executor_contract.py",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/executor_contract.py",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Full short source read",
+    "main_claim": "Numeric ticket comparison validates exact quantities/bounds and returns disarmed/no funded authority.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "f9018a4132f6f416a38311af91e90dc8343f29c3c27b65bfcca71ebf486071f1"
+  },
+  {
+    "id": "RL-C05",
+    "title": "gym-core/src/gym/domain/meta_combiner.py",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/domain/meta_combiner.py",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Full short source read",
+    "main_claim": "Ordered realized outcomes, decay/shrinkage, bounded weights and abstention cash reserve.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "6fe5c74854f7ff179c39f81aa59184fd05708e47bc31d083ef82a20aff6ce449"
+  },
+  {
+    "id": "RL-C06",
+    "title": "gym-core/src/gym/services/research_jobs.py",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/research_jobs.py",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Selected queue/store source lines1\u2013140",
+    "main_claim": "Allowlisted durable jobs, capacity16, idempotency, interruption semantics and FIFO claim.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "f60480065b26bf40bc60dc740c27a47997eabc4a622fd4c8dfbce64d077dc21e"
+  },
+  {
+    "id": "RL-C07",
+    "title": "gym-core/src/gym/services/trial_governance.py",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trial_governance.py",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Selected registration/budget/release fields lines30\u2013118 plus function inventory",
+    "main_claim": "Existing active-trial budget and release/family evidence seams.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "a5e88d01872465fca30533856fa92fd6e224bec75c99be179a931eebe39a1f26"
+  },
+  {
+    "id": "RL-C08",
+    "title": "gym-core/pyproject.toml",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/pyproject.toml",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Dependency lines and scoped text search",
+    "main_claim": "Minimal dependencies/research optional NumPy/sklearn; scoped search found no named RL/Gymnasium implementation.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "ca3400192fa191a2680891d3481f7af55a5db62b9fc57dbbbe53f9bd3581f73c"
+  },
+  {
+    "id": "RL-C09",
+    "title": "executor/exec-core/src/execution_admission.rs",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-core/src/execution_admission.rs",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Selected lines1\u2013180 read; authority.rs also read",
+    "main_claim": "Pure advisory checks never grant funded authority and booleans are not authenticated capabilities.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "01bade1b883d16878cab8333fcb54061f962619d3649daedb7d976fe090775ac"
+  },
+  {
+    "id": "RL-C10",
+    "title": "executor/exec-svc/src/native_admission.rs",
+    "authors": [
+      "TradingGYM contributors"
+    ],
+    "date": "repository snapshot2026-12-08",
+    "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-svc/src/native_admission.rs",
+    "venue": "project repository",
+    "type": "primary code/static inspection",
+    "read_depth": "Keyword/function inventory only, not full service audit",
+    "main_claim": "Native service appears to check runtime/credential context, quote freshness, available assets and gate admission; behavior not verified here.",
+    "limitations": "Static scoped reading only; not complete functionality, safety, deployment or profitability validation.",
+    "replication": "No main repository modifications or live operations; independent toy experiment uses no repository imports.",
+    "conflict": "Project-authored implementation",
+    "repository_sha": "3459570ee606ccaf9a794bd7588503891012242f",
+    "file_sha256": "150726058a5ec1f30ef8e3577d88f3a568b09752d7e7566e617e2e9142f8d431"
+  }
+]

@@ -1,0 +1,31 @@
+path,status,notes
+gym-core/src/gym/domain/accounting/order_attempt.py,inspected,"Full350 lines; lifecycle, ambiguous send/cancel, terminal versus settled, proof hashes and parent sale gates; active via FinancialStore/WorkflowOMS"
+gym-core/src/gym/domain/accounting/lot_projection.py,inspected,"Full136 lines; immutable lot IDs, exact quantity/basis transitions, closed-lot no-reopen and internal-transfer conservation"
+gym-core/src/gym/domain/accounting/settlement_buy.py,inspected,Full68 lines; frozen sale-dependent buy identity/budget/price/deadline validation and digest encoding
+gym-core/src/gym/domain/accounting/sale_proceeds.py,inspected,Full57 lines; encumbered quote-proceeds validation and exact sale-specific settlement release
+gym-core/src/gym/domain/accounting/arbitrage_exposure.py,inspected,"Full89 lines; receipt-ordered exposure clock, scope-preserving inventory and persistent breach"
+gym-core/src/gym/domain/execution/feasibility.py,inspected,"Full342 lines; finite/ranged fees, exact lot/reservation, age/cross/post-only/depth constraints"
+gym-core/src/gym/domain/instruments/lot_math.py,inspected,Full16 lines; exact rational directional floor/ceil and fee cash multiplier
+gym-core/src/gym/domain/margin.py,inspected,"Full388 lines; preview validation, credit-side currency, quote-clock order, conservative whole-quantity closure, explicit residual debt"
+gym-core/src/gym/domain/tmn_carry.py,inspected,Full187 lines; fee/roll/benchmark and invented residual exit-depth Q13
+gym-core/src/gym/domain/venue_contracts.py,inspected,"Full208 lines; fee schedule, snapshots, instrument rounding, NAV unit-direction Q12"
+gym-core/src/gym/domain/model.py,inspected,"Full227 lines; exact Decimal JSON/conversion, receipt/event clocks, quality flags, BookTop"
+gym-core/src/gym/domain/token_and_margin_audit.py,inspected,Full86 lines; margin/spot residual diagnostic and token liquidation/tradability
+gym-core/src/gym/domain/dual_numeraire.py,inspected,"Full94 lines; side-dependent asset/liability FX, booked versus executable valuation, multiplicative return decomposition"
+gym-core/src/gym/adapters/abantether.py,partially_inspected,95-139 RWA quote guard; Q12 downstream use
+gym-core/tests/test_financial_engine.py,partially_inspected,45-65 fee/NAV test; non-unit basis test mirrors wrong multiply
+gym-core/tests/test_domain_regression_boundaries.py,partially_inspected,170-187 carry thin-depth regression; expected fullVWAP supports wrong behavior
+docs/profitable-system-plan.md,partially_inspected,205-240 plus carry caller searches; spec4.6 carry/dual-currency intended study
+gym-core/src/gym/domain/bars.py,inspected,"Full346 lines; availability watermark, forming/publication contract, directional-change confirmation and event-clock ordering"
+gym-core/src/gym/domain/periods.py,inspected,"Full89 lines; UTC/Tehran clock anchors, interval and period boundaries"
+gym-core/src/gym/domain/forecasts/decision_frame.py,inspected,Full103 lines; immutable scope-bound input/model/clock digest
+gym-core/src/gym/domain/forecasts/proposals.py,inspected,Full186 lines; typed immutable forecasts/proposals and digest contracts; economic validation remains downstream
+gym-core/src/gym/domain/forecasts/safe_model_weights.py,inspected,"Full255 lines; data-only bounded JSON/model shapes, strict observation/training clocks, deterministic finite inference"
+gym-core/src/gym/domain/async_covariance.py,inspected,"Full212 lines; HY overlap implementation, unconverged Jacobi repair Q14, separate common-timestamp aligned shrinkage path"
+gym-core/src/gym/domain/target_linear_program.py,inspected,"Full169 lines; bounded deterministic two-phase simplex, feasibility and final target certificate boundary"
+gym-core/src/gym/domain/execution_costs.py,inspected,"Full243 lines; bounded opt-in cost proxies, chronological split, model cutoff validation, no spread double count"
+gym-core/src/gym/domain/execution/capacity_curve.py,inspected,"Full125 lines; exact lot scaling, per-NAV independent queue replay, unit-normalized costs and explicit modeled status"
+gym-core/src/gym/domain/units.py,inspected,Full73 lines; multi-asset power-of-ten unit discontinuity detection and inferred entry freeze
+gym-core/src/gym/services/execution_market_models.py,partially_inspected,"135-220; sample cutoff/strictly prior quote, historical read snapshot, demo profiles excluded and explicit proxy limitations"
+gym-core/src/gym/services/l2_depth_replay.py,partially_inspected,128-160; capacity order bounds and counterfactual/caller-supplied cost authority labels
+gym-core/tests/test_quant_modeling.py,partially_inspected,68-91; two-symbol HY test and no medium-dimensional repair oracle

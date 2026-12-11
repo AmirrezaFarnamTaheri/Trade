@@ -1,0 +1,1115 @@
+{
+  "schema": "tradinggym-traceability-sources/1",
+  "source_commit": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+  "source_retrieval_commit": "272aeff297256138195ae89772679a202967df73",
+  "files": [
+    {
+      "path": ".github/workflows/validate.yml",
+      "bytes": 21356,
+      "sha256": "10c6474c82c28499f5856f43dadb8afb2e83951257bd46c9b4daa9143c1ae0d1",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": ".gitleaksignore",
+      "bytes": 34537,
+      "sha256": "db63c05afd884dadf567b4f5eedc59bf01fc6ff1b9cf461eeff55a383aef395e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/task-cards.json",
+      "bytes": 2837,
+      "sha256": "619d6dc02a905d878821b0b6861d04acdd6a0df33f030f485cb50c66fbc23fe1",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/report.md",
+      "bytes": 12030,
+      "sha256": "bf5f6a3fd91fede838de11475c0c085209d4e13ed529c78c068e72180cb5a6c0",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/lifecycle-cli/report.md",
+      "bytes": 1913,
+      "sha256": "e2a44e6d1796fc1b05ff3e9264c135824b2b0c9ab5deeda4c0c2244036a0cb1a",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/research-arithmetic/report.md",
+      "bytes": 2083,
+      "sha256": "df1e5c78f200bfaec0f4a527e2b236aafe623937b82fbaab7fe5dca93df46134",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/report.md",
+      "bytes": 7675,
+      "sha256": "9ef41d20f8943988191a34cd118446c46614d9f9fde3e9f5f546163b9b6a1371",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/synthetic-thesis-case.json",
+      "bytes": 6752,
+      "sha256": "fc64cda1bb86811da4bbfec8c36050c41f48372367138677e5f8c1472370f8cb",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/synthetic-thesis-report.json",
+      "bytes": 10159,
+      "sha256": "9f0873faf262b2183adff8ae2d19210408490af6b0d93ca747a88dbc046807c9",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/conformance-protocol.json",
+      "bytes": 3856,
+      "sha256": "7ad504a05e29ba543db0611f7bf2c3675ebddd9e1c081f469fb0cb0d8dd19f7e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/conformance-result-complete.json",
+      "bytes": 20256,
+      "sha256": "094047ab27a4202448e4932684ea200c0fa5feac359756ff2aa1bec5c77b2658",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/report.md",
+      "bytes": 22050,
+      "sha256": "c2de79404db7f33069c9fe8af44d1a80920a98434028970445d0318148b9dcaa",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/source-inventory.json",
+      "bytes": 48099,
+      "sha256": "53fa3b589efda05591a03ec0c1b58996316240bb8e90e840933e6e76777b1530",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-contracts/liquidity-example-result.json",
+      "bytes": 3216,
+      "sha256": "4b85bd0aefff99300a4dc5860f03bb88c71775c3bf6acd00dcb2680cf68d1390",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-contracts/report.md",
+      "bytes": 10576,
+      "sha256": "6f2ef76b31fbfaa75311329a1151650c506786ab804c3dfddc9d78719e2d7b9e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/report.md",
+      "bytes": 12812,
+      "sha256": "144844a32d913ac694244d448c36393068d65aa4f5b005be696dfecae75aa322",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/report.md",
+      "bytes": 15508,
+      "sha256": "7a6792180d9132ef3516eb4e16ef9a29b10c9f4ae8565eb8092a48e4dea30e2b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/publication-security/report.md",
+      "bytes": 4999,
+      "sha256": "8e75640ca9315e2999fb7370929cf003ac56fccc02c4259c02af228e2dfead6f",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/receipt.json",
+      "bytes": 1642,
+      "sha256": "74d4071c4ab03a10e6a82010ceaaabd81aec500189e5dac2ce9c5357da36503c",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/report.md",
+      "bytes": 8590,
+      "sha256": "c770eee52b3f4b5e835bcd03181fbecf2f922239aafa2ca10baf19c9ca2a147c",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/verify_store.py",
+      "bytes": 2562,
+      "sha256": "0155413ff4fa8afb6fc23462f578ff80b3fb783ed8c3805873ae4241d6610ab9",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/protocol.json",
+      "bytes": 5318,
+      "sha256": "cfc633cc1a0c3f113ad19da6e6d2bd21c49f35de916415998813e87f7df4dc54",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/registered-summary.json",
+      "bytes": 61444,
+      "sha256": "665cdacd77b8af729e403beecac44a73fc0962e69cc746c32e0728c2e97d1ce0",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/report.md",
+      "bytes": 13299,
+      "sha256": "83a8c78ab0be8c05c3b8b10b1a8f71715bd4621aeff91a51b1ec9b45aae0a557",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/terminal-debt-basis-amendment.json",
+      "bytes": 1613,
+      "sha256": "655ed26fb3417ab014db25f77457935f4d4d3adaa09d3f00e702f6c48a21fedd",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/temporal-capabilities/report.md",
+      "bytes": 6156,
+      "sha256": "55fee4bf28373364592023ef984ddf7651d492495e10fa72ada33879f873b971",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/trial-census/report.md",
+      "bytes": 3940,
+      "sha256": "c5a1b64ff530595e2b039cf0879b3ff8ba49628cb88e6984126854198a59a59e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/report.md",
+      "bytes": 4050,
+      "sha256": "63918fe8cf486e45952fe3572a6819c9e9d57f515ee4ddebdd48ff223a45a44d",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "executor/exec-svc/src/arm_control.rs",
+      "bytes": 15422,
+      "sha256": "61725f1a44f31e1c26b201f137ab2dc86c807bb622878ca1c7995b9c7206f620",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "executor/exec-svc/src/owner_evidence.rs",
+      "bytes": 5330,
+      "sha256": "d4d51fd021bbc2023c84be5a55acd0ab5fb7749dceefb0f852d14bd7d77dbabe",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "executor/exec-svc/tests/owner_evidence.rs",
+      "bytes": 6166,
+      "sha256": "a8b68fb0551ba57e29c7f934808fd6f7b9042b24818d5255908446e4021fa55b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "executor/exec-svc/tests/privileged_arming.rs",
+      "bytes": 13351,
+      "sha256": "0fb2d8c821c7b60de7ecafc1ec7c5e7297ab1dda8ebb4868be656ec573c077e6",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "gym-core/scripts/external_conformance.py",
+      "bytes": 17258,
+      "sha256": "77bcac773ba73a6a8a29e3939d91949c8fa8424fda408857c60cdd83c2212a80",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 17
+    },
+    {
+      "path": "gym-core/src/gym/adapters/financial_statement_xbrl.py",
+      "bytes": 10250,
+      "sha256": "b5a1299f6435f459aeb49d11b6cc30b1491d1aea8b44d56e95daf6076e531a7f",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 14
+    },
+    {
+      "path": "gym-core/src/gym/adapters/instrument_timeline.py",
+      "bytes": 4270,
+      "sha256": "7ba9e5c03895de29db34e65dd51d86662fb37764de8b3d3b07abf66773d8a746",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 4
+    },
+    {
+      "path": "gym-core/src/gym/adapters/persistence/capital_leases.py",
+      "bytes": 8156,
+      "sha256": "9bab348f8dc7d12d4feb7f51f50c2a03415ef556848722400107acb943b15fab",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 13
+    },
+    {
+      "path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+      "bytes": 26155,
+      "sha256": "49ecb49c50fd70e2d67412d756ac2d4551de042f0dcb9c8691e3151ec8e3d078",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/src/gym/adapters/secret_store.py",
+      "bytes": 10278,
+      "sha256": "1dad3583a63d9c35232e6c8ea90774eb579b3372efaa9435bcf8b826d6d6566b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 21
+    },
+    {
+      "path": "gym-core/src/gym/commands/workbench.py",
+      "bytes": 8375,
+      "sha256": "e60f8ef6966b9cd14b43558bf25a587a9ad71f6f81ac6f4e66c26e1db193f8f3",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 9
+    },
+    {
+      "path": "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+      "bytes": 11651,
+      "sha256": "c907c181e36db14db5b2890731df9c63e7495f652bf029f9cdc7d3acb4fcef92",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 9
+    },
+    {
+      "path": "gym-core/src/gym/domain/accounting/templates.py",
+      "bytes": 16372,
+      "sha256": "f4f3d69743ce5f07df9a1bbfef045e59936a354f1ceb06f6d4d97dbb1ae168ba",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 16
+    },
+    {
+      "path": "gym-core/src/gym/domain/accounting/valuation.py",
+      "bytes": 9894,
+      "sha256": "d31978034151b3c19ee465b8d53622563ecc703d72092224e9888c5f90094a19",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 10
+    },
+    {
+      "path": "gym-core/src/gym/domain/bars.py",
+      "bytes": 16814,
+      "sha256": "271773aa46ac5f7e33c1fb9e589514ed321207c4df71f0e3d00b473662332bab",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 10
+    },
+    {
+      "path": "gym-core/src/gym/domain/decision_contracts.py",
+      "bytes": 12835,
+      "sha256": "1164825d590c525d37d751a23fde6db3a9d151e98314f40d267a975cebc649ce",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 9
+    },
+    {
+      "path": "gym-core/src/gym/domain/execution/capacity_curve.py",
+      "bytes": 5947,
+      "sha256": "12a5299721f92baa51d45eef8bb8092c50728d8bdc5a0eae42f0efc74c5015d5",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/src/gym/domain/execution_costs.py",
+      "bytes": 12370,
+      "sha256": "f18434dff707bd01ede29a58a8ba7956489a9bd507b7dd55db6c540333dfed0d",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 11
+    },
+    {
+      "path": "gym-core/src/gym/domain/financial_statements.py",
+      "bytes": 6631,
+      "sha256": "673650a52ab11be504af82a3cac9eda8747a266532abf8b220de09a25254ff45",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 13
+    },
+    {
+      "path": "gym-core/src/gym/domain/forecast_evaluation.py",
+      "bytes": 3804,
+      "sha256": "6ed0d6eb6239ad262dc94e4d77b11cade8828d8d1644ba05d8be3e7408d1f360",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/src/gym/domain/forecasts/decision_frame.py",
+      "bytes": 4221,
+      "sha256": "5cf6ca20064aa8c66838a66e05297d430ade6b061b94715c9ed06e0b06ec7602",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/src/gym/domain/forecasts/proposals.py",
+      "bytes": 5693,
+      "sha256": "f6dd10c0a6c92fabdc5ade0563f1af60976633bca795f35de9e867034d787b1d",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 13
+    },
+    {
+      "path": "gym-core/src/gym/domain/instruments/quanta.py",
+      "bytes": 4031,
+      "sha256": "c74a952ef9ca74ac3f4522b4966d1fdc21d3f564a9ac4a3c493179eed654925e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/src/gym/domain/instruments/reality.py",
+      "bytes": 3173,
+      "sha256": "9a36bd681316fe68c616ecfd140dd34ef0086d3dc0aae6ba10c40e75fe1f748b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/src/gym/domain/model_provenance.py",
+      "bytes": 12888,
+      "sha256": "ec14af0fbaca54769607d408d6f0544c59cca2dc0b9e226348e286da6592b79a",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 15
+    },
+    {
+      "path": "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+      "bytes": 7270,
+      "sha256": "f0d3a89fbf0bbd6af7c093e22b56983a0f673a83a1ba01f6736e87c21df467f4",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 6
+    },
+    {
+      "path": "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+      "bytes": 6091,
+      "sha256": "ef1f0c5ca78d4b7b709a5d94c1b6c6252c0aa409ebd04831266a066966d3931d",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 3
+    },
+    {
+      "path": "gym-core/src/gym/domain/research_arithmetic.py",
+      "bytes": 832,
+      "sha256": "ac7ae82c2ad1a38e544eebea1daeab10bf834bcb1aa550d38bf2e09a5310320c",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/src/gym/domain/rl_inventory.py",
+      "bytes": 8421,
+      "sha256": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 12
+    },
+    {
+      "path": "gym-core/src/gym/domain/target_portfolio.py",
+      "bytes": 20513,
+      "sha256": "8cad7f58d00f3f8dbe0fa73e91e34c486d34200429135b3b57542665dd02ccb4",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 19
+    },
+    {
+      "path": "gym-core/src/gym/domain/target_portfolio_planner.py",
+      "bytes": 9789,
+      "sha256": "31375a57fc7e3dd3710929fd98f84fc519d6c7f211398215a14dddfaaddabe97",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/src/gym/domain/target_protocol.py",
+      "bytes": 5878,
+      "sha256": "18614e34408aa2c6fb1126853292420de2535cbb4f8d691a386d0806fc493a44",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 3
+    },
+    {
+      "path": "gym-core/src/gym/domain/task_value.py",
+      "bytes": 5351,
+      "sha256": "8fd67764151b88a6baad9869b5980cf1f6edbebcf49e59903b7297b745bc9b44",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 6
+    },
+    {
+      "path": "gym-core/src/gym/domain/timeframe_panel.py",
+      "bytes": 6995,
+      "sha256": "b02404363145d4304af67ee09c73244c0825d76e29602ce4d4610423d3a6061c",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 6
+    },
+    {
+      "path": "gym-core/src/gym/domain/tmn_carry.py",
+      "bytes": 11700,
+      "sha256": "e5e4ae556a392a1bb6ff942d289b830d3644ecd3043213ed3bef5aecaaec8403",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "bytes": 3549,
+      "sha256": "2e9f7ec4324913a89701089348577070c4dc9934a8496e9dbfad03ec5fc78b48",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/src/gym/domain/venue_contracts.py",
+      "bytes": 8615,
+      "sha256": "2e1fbaa2a9fa242e4c3945e46446c51ed86df95ec26a6c4be64b7593c7bb4db7",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/src/gym/services/arm_preflight.py",
+      "bytes": 16668,
+      "sha256": "1c58ee88e9c53b185c5d313a67e44119dabde49e50d7caa62f283a0f9c5f613b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 14
+    },
+    {
+      "path": "gym-core/src/gym/services/attribution.py",
+      "bytes": 2391,
+      "sha256": "0624a470b363f3a43c702aa90cca7897d806a360c83a0286cdfbe1178796042c",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/src/gym/services/capabilities.py",
+      "bytes": 6974,
+      "sha256": "b5d6eae8126f6f231be55052b4cc8e6cbcc0bc6278d58643cc6bad13585777d9",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 4
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/assessment.py",
+      "bytes": 12170,
+      "sha256": "db9ac967156edc868f7f466d056b5a1231a6c679699baf2603e8c9da272a70cf",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 10
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/contracts.py",
+      "bytes": 12781,
+      "sha256": "fb2bf7ddea7678f8a4d7717c4dc21d76a94c777c96af116872556c6ac4af7fbf",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 24
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/registry.py",
+      "bytes": 7350,
+      "sha256": "554a823097b2cca709aebd6dbaa5e3244c9150d58a4d74cfa29c3981531f14d9",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 10
+    },
+    {
+      "path": "gym-core/src/gym/services/experiment_registry.py",
+      "bytes": 21041,
+      "sha256": "df711c2f9dc1089ebe9fbb688a842eea62ce0a6f26286249784dd588e7d24d21",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/src/gym/services/financial_statements.py",
+      "bytes": 5906,
+      "sha256": "048d47d7a7c5fb404aa4fe0713f6a3841501a6299a3570f22af8061e444cb013",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 3
+    },
+    {
+      "path": "gym-core/src/gym/services/governance/qualification.py",
+      "bytes": 15672,
+      "sha256": "29925eaabb1f0cfd930c4d6a60148bd95ade107eeb6f8c7670db6a3964556139",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 14
+    },
+    {
+      "path": "gym-core/src/gym/services/holdout_ledger.py",
+      "bytes": 6022,
+      "sha256": "b0aeffe0551c716a335f9f6e2eb2abffb8dbf1988b3038ee57e65b2ea1fab75b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/src/gym/services/investigation_checkpoint.py",
+      "bytes": 19436,
+      "sha256": "b47ddd3a056c7207eb83e2325f621c3bcc18786729f29711ac68ebb1c485ee21",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 25
+    },
+    {
+      "path": "gym-core/src/gym/services/investment_thesis.py",
+      "bytes": 12977,
+      "sha256": "bb9776872e27b015e3ee111af20c0b3900b3ab6a98703fea7fc2d51d83b6b758",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 11
+    },
+    {
+      "path": "gym-core/src/gym/services/model_provenance.py",
+      "bytes": 20825,
+      "sha256": "9ea8a9d02a964d2d05db15f8580cbecf7762e81f127641edb58856ccb955bb51",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 4
+    },
+    {
+      "path": "gym-core/src/gym/services/prospective_holdout.py",
+      "bytes": 1685,
+      "sha256": "4b9ada8b45040118d1a16e367bf176c386759ed7f82200b13da9a91700b3cfe7",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 3
+    },
+    {
+      "path": "gym-core/src/gym/services/research_diagnostics.py",
+      "bytes": 9365,
+      "sha256": "fc2a167b2bda5ec3582fe9b4bb6fa8a7fab7645a6bf4efed0e4a9705fc236a01",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 4
+    },
+    {
+      "path": "gym-core/src/gym/services/research_observations.py",
+      "bytes": 12993,
+      "sha256": "cef48cc95dfc353abd99e209c2909dc0c8a9fbc4d53746813c37e212a12787f8",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 16
+    },
+    {
+      "path": "gym-core/src/gym/services/research_protocol.py",
+      "bytes": 31333,
+      "sha256": "7c543156835eaca09d7b12cd4535076c38b05f9797bcecaa6f1a69e5250267fc",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/src/gym/services/rl_challenger.py",
+      "bytes": 18018,
+      "sha256": "ba863d384e60f0a8e9764aa347d992c5269668e0e7bda844d49da22bbe2b1850",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 18
+    },
+    {
+      "path": "gym-core/src/gym/services/strategy_capacity.py",
+      "bytes": 4158,
+      "sha256": "00fbedadfc6bae74b49b2e274b8d5a236062cc57ff35af16bcd50b6f1c8e501b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/src/gym/services/temporal_validation.py",
+      "bytes": 7090,
+      "sha256": "f83da35d0e51c27585930d924d2cc621eebcc579ffb3d0001a30b28d598b1993",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/src/gym/services/thesis_lifecycle.py",
+      "bytes": 17902,
+      "sha256": "6b5e38bd0bd9783521397b2f72b8db3218c3671a3058e1c0346426af7e9e8975",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/src/gym/services/thesis_lifecycle_state.py",
+      "bytes": 9994,
+      "sha256": "b8b5a5dbf000b5cb6b2fae70ebdf642a32061d0be35720a9e57a880ee454143c",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 6
+    },
+    {
+      "path": "gym-core/src/gym/services/trading/capital_arbiter.py",
+      "bytes": 3568,
+      "sha256": "91b7ec4409ab5b87403d89478d78e7924edaf52fbc76cf66d7ae3bfc6feaa73f",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/src/gym/services/trading/desk_projections.py",
+      "bytes": 12090,
+      "sha256": "b965a553586193cee57817e7e0e50b725debd4ff99383beb5375a5b0f3e86789",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/src/gym/services/trading/workflow_oms.py",
+      "bytes": 16455,
+      "sha256": "c2944eba04c707f2b7ca78fe9d13bca8a78c2c331eed19abf8bac5fa351a2117",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/src/gym/services/treasury/liquidity_contracts.py",
+      "bytes": 8122,
+      "sha256": "5d9adfb391876526fe9cfb0ad7924576659a5d97d3a1a64ad9a497c1b8cfdd19",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 11
+    },
+    {
+      "path": "gym-core/src/gym/services/treasury/liquidity_io.py",
+      "bytes": 6346,
+      "sha256": "5eece48a13f6b2f6e6fc546b577acca66f733fb6ebe6aec20bfebbdda61a0922",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 10
+    },
+    {
+      "path": "gym-core/src/gym/services/treasury/liquidity_ladder.py",
+      "bytes": 9425,
+      "sha256": "4c221771288120478d5f3aa93a77c0243d241f3d1198f635793c211492ba4c28",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 13
+    },
+    {
+      "path": "gym-core/src/gym/services/treasury/treasury_service.py",
+      "bytes": 17619,
+      "sha256": "be4b2ef97d22f0ceb1d32935632b5be6df8383638da57569f9449d71e51eb294",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 11
+    },
+    {
+      "path": "gym-core/src/gym/services/trial_ledger.py",
+      "bytes": 10329,
+      "sha256": "a5dd3d01e275a7ea2d19e73f8e4e2d6ef24dd3e8b77133cfde6fe6361ac8a363",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 3
+    },
+    {
+      "path": "gym-core/src/gym/services/venue_facts.py",
+      "bytes": 10402,
+      "sha256": "8efcf2b0669527c6639cfa8798ecd4c75a693a5b4a54840ddf68b01a08141b8f",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/tests/test_architecture.py",
+      "bytes": 4380,
+      "sha256": "a5b846a6de9e5d143466cd6927ed2d6a29d7f01d7148e3e2086bb6f6b7f6b408",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/tests/test_capital_arbiter.py",
+      "bytes": 11192,
+      "sha256": "64edceb01fe1927e732b19a2dd6f8b20c66299c3cf007126442da94edc3da385",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 9
+    },
+    {
+      "path": "gym-core/tests/test_claim_dependencies.py",
+      "bytes": 16278,
+      "sha256": "5131c8f4ef06015774025e55867837c8146b8b5211c92a65047a882582b80866",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 31
+    },
+    {
+      "path": "gym-core/tests/test_decision_contracts.py",
+      "bytes": 16560,
+      "sha256": "eaa6cdea5cde35e4c94032a3dbdc3b7333cf55e8c7e1cd421a61d347d263c80a",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 25
+    },
+    {
+      "path": "gym-core/tests/test_evidence_consumers.py",
+      "bytes": 3422,
+      "sha256": "291495435035b90d5cfaebb704822dcf2bf2d6f070f9de0e268876065a55533b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/tests/test_evidence_semantics.py",
+      "bytes": 13873,
+      "sha256": "1e45f68c3e274fc332360ce4466ab56dde8615ca0d3569950590b6f3344957ac",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 17
+    },
+    {
+      "path": "gym-core/tests/test_experiment_census.py",
+      "bytes": 3877,
+      "sha256": "e7f87cd0e7476bcc0ce5f35361169b5e24a4ba1caffd3d953798334e59446703",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 6
+    },
+    {
+      "path": "gym-core/tests/test_external_conformance.py",
+      "bytes": 6728,
+      "sha256": "880723753aa696b6f4edeaef1ec1a51ed48694a7cace87a690bf66871b4a36d9",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 10
+    },
+    {
+      "path": "gym-core/tests/test_fast_sleeves_and_attribution.py",
+      "bytes": 1007,
+      "sha256": "39f1134b2c7f12468a9866b3a635ea45b69a710d9b625e0f4e42764573ff4d02",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/tests/test_financial_conservation_oracle.py",
+      "bytes": 13767,
+      "sha256": "49a59301f91aca036e7edc1149e668492ee92ce5a15737426adf4ae5ecb3ceaa",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 7
+    },
+    {
+      "path": "gym-core/tests/test_financial_statements.py",
+      "bytes": 20611,
+      "sha256": "34eeab8d7e875946c5fe78f7c7392ba920d9c3ae4ada7507336029d2799a8f0e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 30
+    },
+    {
+      "path": "gym-core/tests/test_followthrough_architecture.py",
+      "bytes": 7827,
+      "sha256": "533c4d89c486bb1279c2d2db78c7dc252502d5eb50049e8a153b875c6788aca0",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 9
+    },
+    {
+      "path": "gym-core/tests/test_followthrough_cost_model_contracts.py",
+      "bytes": 6566,
+      "sha256": "a09c988d82b49525efbbf260053218f52429ea71f0501db4a30c618f4548f2d7",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 14
+    },
+    {
+      "path": "gym-core/tests/test_followthrough_financial.py",
+      "bytes": 19939,
+      "sha256": "a82a67a19a034c282c93a4ccb227c8a99ffce6522bd8ce311e0137cdba2466e6",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 28
+    },
+    {
+      "path": "gym-core/tests/test_followthrough_forward_data.py",
+      "bytes": 27065,
+      "sha256": "66b04784079de29a82144917c6cee87346fbfd622e6ad61fa344d1a9a5eeaacc",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 32
+    },
+    {
+      "path": "gym-core/tests/test_followthrough_shared_target_contracts.py",
+      "bytes": 14185,
+      "sha256": "3edebc89af6e7bdcec9a1fb97f3abca4ce6b325513b29d5bc23ab3abce63b61a",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 19
+    },
+    {
+      "path": "gym-core/tests/test_forecast_evaluation.py",
+      "bytes": 2004,
+      "sha256": "ebe34cf57c42b7c354d0b19e84ae77f62230793dfcdc55a52ca993840c7b2e3e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/tests/test_hierarchical_risk_parity_reference.py",
+      "bytes": 802,
+      "sha256": "2b658545ee0d04ff26c32c4f2512eeb88851302e44d33d2b4317ea34b3a981bf",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 1
+    },
+    {
+      "path": "gym-core/tests/test_holdout_ledger.py",
+      "bytes": 2061,
+      "sha256": "f925c030b8cccfae2b8d50ebffcfbbed6dd103a47cc2e83e60dcef04efbb3a3c",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/tests/test_import_boundaries.py",
+      "bytes": 3205,
+      "sha256": "c4601c0e681a16d1d158103434ed23a19108b35d50756d14eb0f14857a0f41ab",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/tests/test_instrument_timeline.py",
+      "bytes": 2818,
+      "sha256": "433fe003d67f3d4a1ee4128034aed1b3a8d2497704ebf896d366ee6c122627f7",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/tests/test_investigation_checkpoint.py",
+      "bytes": 18548,
+      "sha256": "3e4281e3e5c89665bf3df1e24b1027d3ee43bbebce67d38b64a1476c5ca7ec6b",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 24
+    },
+    {
+      "path": "gym-core/tests/test_investment_thesis.py",
+      "bytes": 10224,
+      "sha256": "870bc5972f0bb4c1bcf9e8577a8d4edf9e3ffceaed1b7b850a7cf5cf59c8d108",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 8
+    },
+    {
+      "path": "gym-core/tests/test_leader_attribution_and_causal_execution.py",
+      "bytes": 5070,
+      "sha256": "e8265408831a7e82eefe21e419419d481fd8d4aa3b307d7e2e02c9b216922c4d",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/tests/test_liquidity_ladder.py",
+      "bytes": 11948,
+      "sha256": "55694e9270e4613ae3329d1a4582f1e5b2ea83f593eaee81bd9517372c187840",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 22
+    },
+    {
+      "path": "gym-core/tests/test_model_provenance.py",
+      "bytes": 27649,
+      "sha256": "2c64d6b70843a3f3fb58b1634ea964b00cf4b57dd847b3abf633c7a5e9ea86bc",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 42
+    },
+    {
+      "path": "gym-core/tests/test_research_arithmetic_context.py",
+      "bytes": 3945,
+      "sha256": "91fa31ec3e54b28ebddb0c2e728305e5db051b973eb34a40b2a882db15bf0045",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 4
+    },
+    {
+      "path": "gym-core/tests/test_return_attribution.py",
+      "bytes": 1321,
+      "sha256": "42ac78ec4dec3958932b0c84f85ae96145fca7533336db41019213aa7c417263",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 2
+    },
+    {
+      "path": "gym-core/tests/test_rl_challenger.py",
+      "bytes": 4711,
+      "sha256": "53cd063e44799cd9f17f84c34f1dd2e41fab0ca85c110d06170de6eeb0c7c846",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 9
+    },
+    {
+      "path": "gym-core/tests/test_rl_inventory.py",
+      "bytes": 6313,
+      "sha256": "5b9a74cbc0e651275bc05bfa446146e51abbdc6a32da0849391c6bc5aa9bce8f",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 9
+    },
+    {
+      "path": "gym-core/tests/test_roadmap_financial_contracts.py",
+      "bytes": 7791,
+      "sha256": "e1408a2fe4b376a2fcf304e4e9fd2b6527f50ed4e79d994464d686baa924d464",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 8
+    },
+    {
+      "path": "gym-core/tests/test_secret_store.py",
+      "bytes": 3564,
+      "sha256": "ec91fcd73fd57c479d2750e14f165e65c0310c0906628fb0c79823169c761985",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/tests/test_specialists_and_treasury.py",
+      "bytes": 29704,
+      "sha256": "126849af8631ec5ea4d34550825bc8826f6e4c10d462e23cbaaef5047dc2d0f3",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 15
+    },
+    {
+      "path": "gym-core/tests/test_strategy_capacity.py",
+      "bytes": 2354,
+      "sha256": "1d312c829e724f0a21f59237fd6289ff39e1cb8ed0dca36c3fa5955421dfbef6",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 4
+    },
+    {
+      "path": "gym-core/tests/test_target_portfolio.py",
+      "bytes": 4930,
+      "sha256": "d1d42d2d37c0ebf02786354871ddba9611c55db184c51438d16776834386591e",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 8
+    },
+    {
+      "path": "gym-core/tests/test_task_value.py",
+      "bytes": 2743,
+      "sha256": "cde2a73a7727d7a332401c6d58dfd29f415bf665741a64bd0ee85ba5e29cf2f6",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 6
+    },
+    {
+      "path": "gym-core/tests/test_thesis_lifecycle.py",
+      "bytes": 24288,
+      "sha256": "93f7a94f716e2cf476b46f7d478545d23ea2ff14be66205252152e79cf3e2134",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 30
+    },
+    {
+      "path": "gym-core/tests/test_trial_evidence.py",
+      "bytes": 6836,
+      "sha256": "fe54c71992441fb6ce104d0517b907360f150edfaf26ecdd6717f8ae61830a46",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 8
+    },
+    {
+      "path": "gym-core/tests/test_windows_service_access_gates.py",
+      "bytes": 3038,
+      "sha256": "1c8830cee64e8d311cba8e46816efcd5934c40cf4b2db3e8951a0d8752b0e2de",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/tests/test_workbench_cli.py",
+      "bytes": 4318,
+      "sha256": "89c9a7727c8f7629d37c86d48e07a44513c5b348e509751fc78a6a248228fff2",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 6
+    },
+    {
+      "path": "gym-core/tests/test_workbench_thesis_lifecycle.py",
+      "bytes": 3601,
+      "sha256": "6a33369c83caaaaeba0c0ec360bd3b44073ed915fb220e854308e1773ad19b25",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 5
+    },
+    {
+      "path": "gym-core/tests/test_workflow_oms.py",
+      "bytes": 10786,
+      "sha256": "aa2a194e8016935185e5934bb9b9855b1e8f01d6de7d8b621ca0384443dc33c1",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false,
+      "top_level_definition_count": 8
+    },
+    {
+      "path": "scripts/windows/Assert-ExecutorDrillManifest.ps1",
+      "bytes": 3657,
+      "sha256": "5c604996172ff66333169b99a3640d66643d94e74f2f5de88f164408ca084e62",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "scripts/windows/Test-ExecutorInstalledHost.ps1",
+      "bytes": 17261,
+      "sha256": "94c4af6c8f29b546a8e891d3edafc2c4d1063bc82bdd68ae5b8c078ba189a4c6",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "scripts/windows/Test-ExecutorOperator.ps1",
+      "bytes": 8595,
+      "sha256": "18bfb0ff141a0b80a08271707d3eb141b717448574b3f47f422b779a120f2f88",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "scripts/windows/Test-ReadOnlyExecutor.ps1",
+      "bytes": 10999,
+      "sha256": "fbe1968ea13f05947242512512c8b147d88254154c1fa1c633c9f56e2368a7a1",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    },
+    {
+      "path": "scripts/windows/Test-UnprivilegedExecutorAccess.ps1",
+      "bytes": 11062,
+      "sha256": "ae38bdd636d00ae3307215eae76d459a42f7f513f7a3a081f471939b9d7293e0",
+      "verification": "EXISTS_AT_PINNED_COMMIT_AND_BYTES_HASHED",
+      "fresh_behavioral_validation_by_mapper": false
+    }
+  ]
+}

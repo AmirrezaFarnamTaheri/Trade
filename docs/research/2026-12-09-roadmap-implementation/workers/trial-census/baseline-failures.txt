@@ -1,0 +1,168 @@
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+_________ test_orphan_result_cannot_hide_a_registered_pending_attempt __________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_orphan_result_cannot_hide0')
+
+    def test_orphan_result_cannot_hide_a_registered_pending_attempt(tmp_path):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+            define(registry)
+            registry.append("RESULT", None, {"attempt_id": "unregistered", "state": "COMPLETED"})
+            progress = registry.progress({"limit": 10})
+        assert progress["registered_attempts"] == 1
+>       assert progress["unreported_attempts"] == 1
+E       assert 0 == 1
+
+gym-core/tests/test_experiment_census.py:19: AssertionError
+_________ test_wrong_parent_result_cannot_replace_valid_failed_outcome _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_wrong_parent_result_canno0')
+
+    def test_wrong_parent_result_cannot_replace_valid_failed_outcome(tmp_path):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+            parent, attempt = define(registry)
+            registry.append("RESULT", parent, {"attempt_id": attempt, "state": "FAILED"})
+            other = registry.append("EXPERIMENT", None, {"definition": {"hypothesis": "different"}})["id"]
+            registry.append("RESULT", other, {"attempt_id": attempt, "state": "COMPLETED"})
+            progress = registry.progress({"limit": 10})
+>       assert progress["terminal_states"] == {"FAILED": 1}
+E       AssertionError: assert {'COMPLETED': 1} == {'FAILED': 1}
+E         
+E         Left contains 1 more item:
+E         {'COMPLETED': 1}
+E         Right contains 1 more item:
+E         {'FAILED': 1}
+E         Use -v to get more diff
+
+gym-core/tests/test_experiment_census.py:33: AssertionError
+_ test_repeated_outcomes_retain_negative_observations_without_counting_extra_trials _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_repeated_outcomes_retain_0')
+
+    def test_repeated_outcomes_retain_negative_observations_without_counting_extra_trials(tmp_path):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+            parent, attempt = define(registry)
+            registry.append("RESULT", parent, {"attempt_id": attempt, "state": "ABORTED"})
+            registry.append("RESULT", parent, {"attempt_id": attempt, "state": "FAILED"})
+            registry.append("RESULT", parent, {"attempt_id": attempt, "state": "COMPLETED"})
+            progress = registry.progress({"limit": 1})
+        assert progress["registered_attempts"] == 1 and progress["completed"] == 1
+>       assert progress["repeated_result_attempts"] == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'repeated_result_attempts'
+
+gym-core/tests/test_experiment_census.py:46: KeyError
+_____ test_cross_store_result_is_unlinked_and_does_not_close_live_attempt ______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_cross_store_result_is_unl0')
+
+    def test_cross_store_result_is_unlinked_and_does_not_close_live_attempt(tmp_path):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+            parent, attempt = define(registry)
+        with ExperimentRegistry(tmp_path, store="demo") as registry:
+            registry.append("RESULT", parent, {"attempt_id": attempt, "state": "COMPLETED"})
+            demo = registry.progress({"limit": 10})
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+            live = registry.progress({"limit": 10})
+>       assert demo["unlinked_result_records"] == 1 and demo["completed"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'unlinked_result_records'
+
+gym-core/tests/test_experiment_census.py:61: KeyError
+______ test_append_cannot_override_reserved_registry_identity_fields[id] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_append_cannot_override_re0')
+reserved = 'id'
+
+    @pytest.mark.parametrize("reserved", ["id", "kind", "parent", "store", "recorded_at", "seq", "events"])
+    def test_append_cannot_override_reserved_registry_identity_fields(tmp_path, reserved):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+>           with pytest.raises(ValueError, match="reserved"):
+E           Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_experiment_census.py:69: Failed
+_____ test_append_cannot_override_reserved_registry_identity_fields[kind] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_append_cannot_override_re1')
+reserved = 'kind'
+
+    @pytest.mark.parametrize("reserved", ["id", "kind", "parent", "store", "recorded_at", "seq", "events"])
+    def test_append_cannot_override_reserved_registry_identity_fields(tmp_path, reserved):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+>           with pytest.raises(ValueError, match="reserved"):
+E           Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_experiment_census.py:69: Failed
+____ test_append_cannot_override_reserved_registry_identity_fields[parent] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_append_cannot_override_re2')
+reserved = 'parent'
+
+    @pytest.mark.parametrize("reserved", ["id", "kind", "parent", "store", "recorded_at", "seq", "events"])
+    def test_append_cannot_override_reserved_registry_identity_fields(tmp_path, reserved):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+>           with pytest.raises(ValueError, match="reserved"):
+E           Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_experiment_census.py:69: Failed
+_____ test_append_cannot_override_reserved_registry_identity_fields[store] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_append_cannot_override_re3')
+reserved = 'store'
+
+    @pytest.mark.parametrize("reserved", ["id", "kind", "parent", "store", "recorded_at", "seq", "events"])
+    def test_append_cannot_override_reserved_registry_identity_fields(tmp_path, reserved):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+>           with pytest.raises(ValueError, match="reserved"):
+E           Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_experiment_census.py:69: Failed
+__ test_append_cannot_override_reserved_registry_identity_fields[recorded_at] __
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_append_cannot_override_re4')
+reserved = 'recorded_at'
+
+    @pytest.mark.parametrize("reserved", ["id", "kind", "parent", "store", "recorded_at", "seq", "events"])
+    def test_append_cannot_override_reserved_registry_identity_fields(tmp_path, reserved):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+>           with pytest.raises(ValueError, match="reserved"):
+E           Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_experiment_census.py:69: Failed
+______ test_append_cannot_override_reserved_registry_identity_fields[seq] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_append_cannot_override_re5')
+reserved = 'seq'
+
+    @pytest.mark.parametrize("reserved", ["id", "kind", "parent", "store", "recorded_at", "seq", "events"])
+    def test_append_cannot_override_reserved_registry_identity_fields(tmp_path, reserved):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+>           with pytest.raises(ValueError, match="reserved"):
+E           Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_experiment_census.py:69: Failed
+____ test_append_cannot_override_reserved_registry_identity_fields[events] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-5/test_append_cannot_override_re6')
+reserved = 'events'
+
+    @pytest.mark.parametrize("reserved", ["id", "kind", "parent", "store", "recorded_at", "seq", "events"])
+    def test_append_cannot_override_reserved_registry_identity_fields(tmp_path, reserved):
+        with ExperimentRegistry(tmp_path, store="live") as registry:
+>           with pytest.raises(ValueError, match="reserved"):
+E           Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_experiment_census.py:69: Failed
+=========================== short test summary info ============================
+FAILED gym-core/tests/test_experiment_census.py::test_orphan_result_cannot_hide_a_registered_pending_attempt
+FAILED gym-core/tests/test_experiment_census.py::test_wrong_parent_result_cannot_replace_valid_failed_outcome
+FAILED gym-core/tests/test_experiment_census.py::test_repeated_outcomes_retain_negative_observations_without_counting_extra_trials
+FAILED gym-core/tests/test_experiment_census.py::test_cross_store_result_is_unlinked_and_does_not_close_live_attempt
+FAILED gym-core/tests/test_experiment_census.py::test_append_cannot_override_reserved_registry_identity_fields[id]
+FAILED gym-core/tests/test_experiment_census.py::test_append_cannot_override_reserved_registry_identity_fields[kind]
+FAILED gym-core/tests/test_experiment_census.py::test_append_cannot_override_reserved_registry_identity_fields[parent]
+FAILED gym-core/tests/test_experiment_census.py::test_append_cannot_override_reserved_registry_identity_fields[store]
+FAILED gym-core/tests/test_experiment_census.py::test_append_cannot_override_reserved_registry_identity_fields[recorded_at]
+FAILED gym-core/tests/test_experiment_census.py::test_append_cannot_override_reserved_registry_identity_fields[seq]
+FAILED gym-core/tests/test_experiment_census.py::test_append_cannot_override_reserved_registry_identity_fields[events]
+11 failed in 0.23s

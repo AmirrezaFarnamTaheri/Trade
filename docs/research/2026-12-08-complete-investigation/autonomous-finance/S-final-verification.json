@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-08",
+  "checked_at_utc": "2026-12-08T18:27:07.908294+00:00",
+  "scope": "Read-only source hashes and research/publication integrity; no new project suite, protected scoring, venue action or authority change.",
+  "repositories": [
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade",
+      "head": "3459570ee606ccaf9a794bd7588503891012242f",
+      "tree": "119af894a9549ae2852d0c297a4e809730cf9f6c",
+      "status_porcelain": "",
+      "branch": "master",
+      "matches_initial": true
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+      "head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "tree": "0b88c11d47c8f95aa6275bc1f2cacb08e13d9fd7",
+      "status_porcelain": "",
+      "branch": "research/follow-through-2026-12-08",
+      "matches_initial": true
+    }
+  ],
+  "protected_source_integrity": [
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade",
+      "files_hashed": 163,
+      "mismatches": [],
+      "scope": "Tracked historical/frozen source bytes only; no statistical scoring or cohort consumption."
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+      "files_hashed": 163,
+      "mismatches": [],
+      "scope": "Tracked historical/frozen source bytes only; no statistical scoring or cohort consumption."
+    }
+  ],
+  "prior_accepted_source_manifest": {
+    "file_count": 1683,
+    "mismatches": [],
+    "manifest_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e"
+  },
+  "central_baseline_unchanged": true,
+  "registers": {
+    "status": "FINAL",
+    "specialist_directories": 12,
+    "recommendations": 133,
+    "source_records": 349,
+    "external_source_records": 304,
+    "local_evidence_records": 45,
+    "distinct_normalized_source_urls": 252,
+    "source_count_caveat": "Source records and URLs are not counts of independent studies or independently reproduced claims. Discovery-only Exa and academic-search leads are excluded.",
+    "recommendation_decisions": {
+      "adapt": 36,
+      "build": 36,
+      "experiment": 28,
+      "defer": 10,
+      "integrate": 12,
+      "reject": 3,
+      "adopt": 8
+    },
+    "issues": []
+  },
+  "specialist_baselines": [
+    {
+      "directory": "agents/01-markets",
+      "sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+      "frozen_at": "2026-12-08T17:00:15.154318+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/02-portfolio",
+      "sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+      "frozen_at": "2026-12-08T16:55:12.112731+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/03-architecture",
+      "sha256": "468e96334ac9498e4a21f8684b8b4b09eb40d5b744baf72ed2ab3e1bc4b8b0af",
+      "frozen_at": "2026-12-08T16:54:36.779647+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/04-timeframes",
+      "sha256": "f9e2b052e112276197ddb583f2213d9a742b4be33b1af4e74294aa69c917c842",
+      "frozen_at": "2026-12-08T17:13:21.990562+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/05-investment",
+      "sha256": "c98fd7bd2dc35788e89a16ae40a564de95710109871811bd47f45a96e8302e83",
+      "frozen_at": "2026-12-08T17:13:36.977285+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/06-execution",
+      "sha256": "ae33343fb1338b2dc3bf8d75f45c0c94a31c65bb6704456d67af4cc88937d4e7",
+      "frozen_at": "2026-12-08T17:35:50.739841+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/07-adaptive",
+      "sha256": "c0b60dbf81d3d36a2271e8d02571b49a10dd8d7ae67b719406b6f2c8b371f8bd",
+      "frozen_at": "2026-12-08T17:15:29.675083+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/08-risk",
+      "sha256": "b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f",
+      "frozen_at": "2026-12-08T17:37:42.889372+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/09-data",
+      "sha256": "9609bc35863d3ef9350b4ee736837a8ed5619b64612537d2f982be9aeded4d02",
+      "frozen_at": "2026-12-08T17:55:44.454564+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/10-validation",
+      "sha256": "a1faaa9e1d7ae0e7a2f6134f97fa6ced60ed4dd46d8c2ccd7591f92e343e5fe4",
+      "frozen_at": "2026-12-08T17:34:48.203238+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/11-economics",
+      "sha256": "2bdb7e13b7c3b39fd61556368296de559129c1abf5accb0279db47f15f8dc10c",
+      "frozen_at": "2026-12-08T17:59:23.121952+00:00",
+      "matches": true
+    },
+    {
+      "directory": "agents/12-strategy",
+      "sha256": "bc0b9ca22dce914185d969ac2aa53b6c8c03f6fdb4c224bd2ddc727f0cf2bc7f",
+      "frozen_at": "2026-12-08T18:05:02.358652+00:00",
+      "matches": true
+    }
+  ],
+  "coverage": {
+    "sections": 25,
+    "deliverables": 19,
+    "questions": 30,
+    "status": "COMPLETE_RESEARCH_COVERAGE"
+  },
+  "review_summary": {
+    "schema": "independent-cross-review-register/1",
+    "reviewed_claims": 80,
+    "verdict_counts": {
+      "supported": 42,
+      "narrowed": 20,
+      "failed": 16,
+      "unresolved": 2
+    },
+    "verdicts_by_reviewer": {
+      "08-risk": {
+        "supported": 16,
+        "narrowed": 2
+      },
+      "10-validation": {
+        "supported": 21,
+        "narrowed": 10,
+        "failed": 4
+      },
+      "12-strategy": {
+        "narrowed": 8,
+        "unresolved": 2,
+        "failed": 12,
+        "supported": 5
+      }
+    },
+    "strategic_claim_kind_caveat": "Some strategy rows deliberately test a tempting extrapolation that no careful author endorsed. Failed refers to that stated inference, not a new code defect. Unresolved product/market hypotheses remain evidence requirements, not unfinished calculations.",
+    "failed_components_within_supported_or_narrowed_claims": 1,
+    "scope": "Claim counts are not statistical samples or counts of independent institutions. Some reviewers check different aspects of the same study. Same model family/shared workspace; root was not blinded. No financial readiness follows from a supported scoped claim."
+  },
+  "study_count": 13,
+  "publications": [
+    {
+      "file": "TradingGYM-Autonomous-Financial-Intelligence-Report.pdf",
+      "pages": 187,
+      "bookmarks": 23,
+      "text_geometry_issues": [],
+      "sha256": "59e6d5b7c509049281636a4762bbb822a3c1d1bc94a9341ae063c07b86612d0b"
+    },
+    {
+      "file": "TradingGYM-Executive-Decision-Brief.pdf",
+      "pages": 8,
+      "bookmarks": 1,
+      "text_geometry_issues": [],
+      "sha256": "ae14656063be37c0d4cc88f73105e46248e7174bf1e847473ae3b85e221dd8b6"
+    }
+  ],
+  "workbook": {
+    "date": "2026-12-08",
+    "sheets": {
+      "Recommendations": 133,
+      "Market families": 30,
+      "Strategy horizons": 25,
+      "Capability gaps": 28,
+      "Technology": 15,
+      "Experiments": 13,
+      "Independent review": 80,
+      "Sources": 349,
+      "Requirements": 19,
+      "Brief coverage": 25,
+      "Final questions": 30,
+      "Roadmap": 12,
+      "Innovation": 14,
+      "Alternative futures": 6,
+      "Rejected and failed": 16,
+      "Economic scenarios": 6
+    },
+    "rows_verified": true,
+    "no_formulas_or_macros": true,
+    "path": "TradingGYM-Investigation-Registers.xlsx",
+    "all_cell_content_retained": true
+  },
+  "issues": [],
+  "status": "PASS_WITH_EXPLICIT_EXTERNAL_GATES"
+}

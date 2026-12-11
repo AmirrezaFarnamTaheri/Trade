@@ -1,0 +1,52 @@
+[
+  {
+    "scope": "tracked owned documentation",
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "scope": "docs/current-ownership.md",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/historical-source-index.md",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/data-dependency-rights-2026-12-08.md",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/historical-source-index.json",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/historical-source-index.csv",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/dependency-license-register-2026-12-08.json",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/dependency-license-register-2026-12-08.csv",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/data-rights-register-2026-12-08.json",
+    "returncode": 1,
+    "output": ""
+  },
+  {
+    "scope": "docs/data-rights-register-2026-12-08.csv",
+    "returncode": 1,
+    "output": ""
+  }
+]

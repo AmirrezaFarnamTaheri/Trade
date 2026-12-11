@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0",
+  "reviewer": "G3 microstructure and financial economics",
+  "as_of": "2026-12-08",
+  "repository_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "independence": "Baseline frozen before repository, old audit and peer-reviewer findings were read.",
+  "source_fields": [
+    "id",
+    "title",
+    "authors",
+    "publication_date",
+    "access_date",
+    "url",
+    "doi",
+    "venue",
+    "source_type",
+    "credibility",
+    "read_depth",
+    "supported_claim",
+    "methodological_limits",
+    "project_relevance",
+    "replication_status",
+    "conflict_of_interest",
+    "evidence_class",
+    "retrieval_refs"
+  ],
+  "sources": [
+    {
+      "id": "M01",
+      "title": "Optimal execution of portfolio transactions",
+      "authors": [
+        "Robert Almgren",
+        "Neil Chriss"
+      ],
+      "publication_date": "2001",
+      "access_date": "2026-12-08",
+      "url": "https://doi.org/10.21314/JOR.2001.041",
+      "doi": "10.21314/JOR.2001.041",
+      "venue": "Journal of Risk 3(2), 5–39",
+      "source_type": "peer-reviewed foundational research",
+      "credibility": "primary publisher record",
+      "read_depth": "Selected full-paper method pages: objective, terminal completion, price dynamics, temporary/permanent impact and static optimality assumptions; bibliographic publisher record checked",
+      "supported_claim": "Execution is a trade-off between expected temporary/permanent-impact cost and inventory price risk, with explicit liquidation horizon.",
+      "methodological_limits": "A short-horizon arithmetic-price model with independent increments, stylized linear impact and mean-variance risk. It does not calibrate local-venue liquidity, discrete queues, funding or exchange latency. Primary paper accessed through a third-party PDF host.",
+      "project_relevance": "Interpretable scheduling baseline before adaptive or RL policies.",
+      "replication_status": "Methods inspected, not independently replicated. The isolated experiment uses transparent schedules rather than claiming an Almgren–Chriss replication.",
+      "conflict_of_interest": "Authors have academic/financial-industry affiliations; no independence claim beyond primary source.",
+      "evidence_class": "externally supported",
+      "retrieval_refs": [
+        "turn815878584search1",
+        "turn165612210search0"
+      ],
+      "additional_urls": [
+        "https://www.smallake.kr/wp-content/uploads/2016/03/optliq.pdf"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Optimal trading strategy and supply/demand dynamics",
+      "authors": [
+        "Anna A. Obizhaeva",
+        "Jiang Wang"
+      ],
+      "publication_date": "2013; online 2012-09-13",
+      "access_date": "2026-12-08",
+      "url": "https://www.mit.edu/~wangj/pap/ObizhaevaWang13.pdf",
+      "doi": "10.1016/j.finmar.2012.09.001",
+      "venue": "Journal of Financial Markets 16(1), 1–32",
+      "source_type": "peer-reviewed foundational research",
+      "credibility": "author university-hosted paper plus NBER record",
+      "read_depth": "Selected full-text PDF pages including model dynamics, cost equation, optimal schedule and explicit partial-equilibrium limitations",
+      "supported_claim": "Resilience determines how depleted liquidity recovers; in the stylized block-book model an optimal schedule includes endpoint blocks and a continuous interior rate.",
+      "methodological_limits": "Exogenous/partial-equilibrium book dynamics, block shape and fixed resilience; not a calibrated model of Nobitex or Wallex.",
+      "project_relevance": "Do not infer multi-slice capacity from repeated unchanged static depth; measure and stress replenishment.",
+      "replication_status": "No direct empirical replication performed; proposed sensitivity experiment uses an explicitly synthetic transient-impact mechanism.",
+      "conflict_of_interest": "Academic author affiliations; paper acknowledges industry discussions; no venue-specific validation.",
+      "evidence_class": "externally supported",
+      "retrieval_refs": [
+        "turn815878584search10",
+        "turn815878584search6",
+        "05-microstructure-raw-batch02-ow.json"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "High-frequency trading in a limit order book",
+      "authors": [
+        "Marco Avellaneda",
+        "Sasha Stoikov"
+      ],
+      "publication_date": "2008-03-28",
+      "access_date": "2026-12-08",
+      "url": "https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf",
+      "doi": "10.1080/14697680701381228",
+      "venue": "Quantitative Finance 8(3), 217–224",
+      "source_type": "peer-reviewed foundational research",
+      "credibility": "author university-hosted paper and publisher record",
+      "read_depth": "Selected full-text PDF pages 1–4, 7–8: objective, price and order-arrival dynamics, inventory reservation price, terminal objective and simulation comparison",
+      "supported_claim": "Inventory aversion shifts a dealer's reservation price; the baseline model values terminal inventory at the mid and uses stylized Poisson fill intensities with costless quote updates.",
+      "methodological_limits": "Inventory emphasis does not identify real queue priority or adverse-selection losses; simulations are in the assumed model; a mid-valued terminal inventory is not a feasible liquidation proof.",
+      "project_relevance": "Useful transparent inventory-skew baseline with additional deterministic bounds and liquidation cost; not a ready-made market maker.",
+      "replication_status": "Not replicated here; no simulated-profit transfer claim.",
+      "conflict_of_interest": "Academic author-hosted research; model's own simulation is not independent validation.",
+      "evidence_class": "externally supported",
+      "retrieval_refs": [
+        "turn815878584search11",
+        "turn815878584search8",
+        "05-microstructure-raw-batch02-as.json"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Nobitex official API documentation: market orders and status",
+      "authors": [
+        "Nobitex"
+      ],
+      "publication_date": "Living documentation; current commit pending pin",
+      "access_date": "2026-12-08",
+      "url": "https://github.com/nobitex/docs-api/blob/master/source/includes/_market_trade.md",
+      "doi": null,
+      "venue": "Nobitex official documentation repository",
+      "source_type": "official venue specification",
+      "credibility": "primary source for documented API contract, not evidence of live service conformance",
+      "read_depth": "Official Nobitex GitHub market-order documentation read including quantity/price units, precision and order-status definitions; current documentation landing page also opened",
+      "supported_claim": "The documented quote amount is rial; order quantity is base asset. Canceled orders may have positive cumulative matchedAmount. Rounding and minimum sizes are venue rules that require a dated contract.",
+      "methodological_limits": "GitHub documentation can lag the current API. The present account tier, eligibility, priority, cancellation latency and actual acknowledgement sequences were not verified. Public access does not establish redistribution rights.",
+      "project_relevance": "Preserve cumulative fills through cancellation and compare native order state semantics to official venue documentation.",
+      "replication_status": "Documentation review only, no venue operations.",
+      "conflict_of_interest": "Venue controls its specification and may change behavior.",
+      "evidence_class": "externally supported",
+      "retrieval_refs": [
+        "turn497887354search0",
+        "turn497887354search1",
+        "turn497887354search2"
+      ],
+      "additional_urls": [
+        "https://apidocs.nobitex.ir/"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Wallex API Reference",
+      "authors": [
+        "Wallex Iran"
+      ],
+      "publication_date": "Living documentation",
+      "access_date": "2026-12-08",
+      "url": "https://api-docs.wallex.ir/",
+      "doi": null,
+      "venue": "Wallex Iran official API documentation",
+      "source_type": "official venue specification",
+      "credibility": "primary documentation; disambiguated from unrelated wallex.asia payments business",
+      "read_depth": "Search-index excerpts; full source retrieval pending",
+      "supported_claim": "The project venue's API origin is api.wallex.ir and the instrument namespace includes TMN; public reference describes order and account endpoints.",
+      "methodological_limits": "Current user eligibility, actual fee tier, API conformance and licensed data redistribution not established.",
+      "project_relevance": "Venue-specific order and denomination contracts must not be copied from an unrelated same-name provider.",
+      "replication_status": "Documentation review only.",
+      "conflict_of_interest": "Venue-maintained specification.",
+      "evidence_class": "externally supported",
+      "retrieval_refs": [
+        "turn165612210search1"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Tether Token Terms of Sale and Service",
+      "authors": [
+        "Tether International, S.A. de C.V."
+      ],
+      "publication_date": "2026-02-26",
+      "url": "https://tether.to/en/legal/?tab=terms",
+      "doi": null,
+      "venue": "Tether official legal documentation",
+      "source_type": "official issuer terms",
+      "read_depth": "Current terms page and targeted provisions on prohibited jurisdictions, issuances/redemptions, suspension and protocol support",
+      "supported_claim": "USDT is an issuer claim subject to service eligibility, minimums, suspension and network support; the retrieved terms list Iran among prohibited jurisdictions.",
+      "methodological_limits": "Describes issuer terms, not individualized legal advice or proof of this user's eligibility. Does not establish secondary-venue redemption or transfer rights.",
+      "project_relevance": "Do not treat USDT balances as unconditional USD cash or assume a local premium is redeemable arbitrage.",
+      "replication_status": "Official documentation read; no account or redemption tested.",
+      "conflict_of_interest": "Issuer-drafted terms; source is authoritative for stated terms, not an independent solvency audit.",
+      "retrieval_refs": [
+        "turn977081500search0",
+        "turn347252980view0",
+        "turn565647372view3"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary documentation; scope and access caveats retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M07",
+      "title": "Tether fee schedule and redeem-to-fiat instructions",
+      "authors": [
+        "Tether"
+      ],
+      "publication_date": "Living pages; accessed 2026-12-08",
+      "url": "https://tether.to/en/fees/",
+      "additional_urls": [
+        "https://tether.to/en/redeem-tethers-to-fiat-currency/"
+      ],
+      "doi": null,
+      "venue": "Tether official service documentation",
+      "source_type": "official issuer fee and redemption rules",
+      "read_depth": "Official indexed fee page and redemption instructions",
+      "supported_claim": "Direct minimum acquisition/redemption is USD 100,000 equivalent; listed redemption fee is greater of USD 1,000 or 0.1%; verified account is required.",
+      "methodological_limits": "These are issuer-service conditions, distinct from exchange purchase limits and fees. They can change and do not establish user access.",
+      "project_relevance": "Treasury conversion graphs need minimums, fees and unavailable redemption edges.",
+      "replication_status": "Documentation only.",
+      "conflict_of_interest": "Issuer-maintained fee schedule.",
+      "retrieval_refs": [
+        "turn977081500search1",
+        "turn977081500search2"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary documentation; scope and access caveats retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M08",
+      "title": "Gold Token Fee Schedule",
+      "authors": [
+        "TG Commodities, S.A. de C.V."
+      ],
+      "publication_date": "2025-01-27",
+      "url": "https://gold.tether.to/legal/feeschedule",
+      "doi": null,
+      "venue": "Tether Gold official terms",
+      "source_type": "official issuer fee and redemption rules",
+      "read_depth": "Official indexed fee schedule and official Relevant Information Document redemption excerpt; JavaScript-only general legal page was not readable",
+      "supported_claim": "Direct purchase minimum is 50 tokens; physical redemption uses 430-token increments adjusted to delivered bar weight; listed purchase/redemption fee is 0.25%, with delivery or sale costs additional; physical delivery is in Switzerland.",
+      "methodological_limits": "No user eligibility or redemption tested; exact currently operative full legal terms still require a readable official snapshot. A secondary venue's small lot does not confer accessible bar redemption.",
+      "project_relevance": "Separate gold reference exposure from issuer, custody, location, redemption and venue basis risks.",
+      "replication_status": "Documentation only.",
+      "conflict_of_interest": "Issuer-drafted commercial terms.",
+      "retrieval_refs": [
+        "turn977081500search3",
+        "turn977081500search7",
+        "turn347252980view1"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary documentation; scope and access caveats retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M09",
+      "title": "PAX Gold Terms and Conditions",
+      "authors": [
+        "Paxos Trust Company, NA"
+      ],
+      "publication_date": "2026-12-07",
+      "url": "https://www.paxos.com/terms-and-conditions/pax-gold-terms-conditions",
+      "doi": null,
+      "venue": "Paxos official terms",
+      "source_type": "official issuer terms",
+      "read_depth": "Current page plus targeted physical-redemption, allocated ownership, verified-customer, delay and freeze provisions",
+      "supported_claim": "PAXG represents one fine troy ounce and fractional beneficial ownership of allocated gold; direct conversion/redemption is for verified customers, allocated-bar redemption requires 430 PAXG plus fees, conversion may take business days, and freeze provisions apply.",
+      "methodological_limits": "Issuer rights and current terms do not establish actual local-venue custody, transport availability, account eligibility, or a zero-basis instrument. Exact fees may differ by pricing supplement.",
+      "project_relevance": "Track issuer and venue claims separately; test depeg, access loss, settlement delay and freeze scenarios rather than treating PAXG as physical bullion.",
+      "replication_status": "Terms reviewed; no redemption, audit or custody verification performed.",
+      "conflict_of_interest": "Issuer-drafted terms, not independent gold audit.",
+      "retrieval_refs": [
+        "turn977081500search4",
+        "turn347252980view2",
+        "turn565647372view0",
+        "turn565647372view1",
+        "turn565647372view2"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary documentation; scope and access caveats retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M10",
+      "title": "The Price Impact of Order Book Events",
+      "authors": [
+        "Rama Cont",
+        "Arseniy Kukanov",
+        "Sasha Stoikov"
+      ],
+      "publication_date": "2014; online 2013-06-07; preprint 2010",
+      "url": "https://arxiv.org/abs/1011.6402",
+      "doi": "10.1093/jjfinec/nbt003",
+      "venue": "Journal of Financial Econometrics 12(1), 47–88",
+      "source_type": "peer-reviewed empirical microstructure research",
+      "read_depth": "Selected full preprint pages including 50-stock sample, event construction, aggregation windows, regressions and price-changing-event caveat",
+      "supported_claim": "The April 2010 sample of 50 US stocks exhibits a contemporaneous OFI/price-change relation with a depth-dependent slope.",
+      "methodological_limits": "Sample and timestamp aggregation are specific to US equity TAQ. Price-changing events contribute mechanically to the relation; the paper discusses this. Contemporaneous association is not causal impact identification or a forward trading signal.",
+      "project_relevance": "Calibrate OFI against future markouts and mid/weighted-mid baselines by venue and regime; do not hardcode a universal coefficient.",
+      "replication_status": "Method and sample inspected; not reproduced on source or project data.",
+      "conflict_of_interest": "Author academic/industry affiliations; source is their own empirical analysis.",
+      "retrieval_refs": [
+        "turn805110441search0",
+        "turn805110441search1",
+        "turn805110441search2"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper or author record; read-depth caveat retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M11",
+      "title": "The micro-price: a high-frequency estimator of future prices",
+      "authors": [
+        "Sasha Stoikov"
+      ],
+      "publication_date": "2018-09-03",
+      "url": "https://doi.org/10.1080/14697688.2018.1489139",
+      "additional_urls": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2970694",
+        "https://github.com/sstoikov/microprice"
+      ],
+      "doi": "10.1080/14697688.2018.1489139",
+      "venue": "Quantitative Finance 18(12), 1959–1966",
+      "source_type": "peer-reviewed empirical/methodological research",
+      "read_depth": "Primary publisher abstract and author preprint record; author GitHub repository directory inspected",
+      "supported_claim": "Stoikov's estimator is defined through conditional expected future mid-prices and is explicitly compared against a separate weighted-mid baseline.",
+      "methodological_limits": "The empirical comparison is not replicated here. Repository listing contains a notebook and data files; no explicit LICENSE was present in that listing. No data/code redistribution entitlement is inferred.",
+      "project_relevance": "Rename/document the existing weighted-mid implementation precisely; add a fitted estimator only if venue-specific out-of-sample improvement is measurable.",
+      "replication_status": "Not replicated; code/reference disambiguation only.",
+      "conflict_of_interest": "Publisher reports no potential conflict disclosed by author.",
+      "retrieval_refs": [
+        "turn805110441search5",
+        "turn805110441search6"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper or author record; read-depth caveat retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M12",
+      "title": "VPIN and the Flash Crash",
+      "authors": [
+        "Torben G. Andersen",
+        "Oleg Bondarenko"
+      ],
+      "publication_date": "2014-01; working-paper version 2013-05-08",
+      "url": "https://doi.org/10.1016/j.finmar.2013.05.005",
+      "doi": "10.1016/j.finmar.2013.05.005",
+      "venue": "Journal of Financial Markets 17, 1–46",
+      "source_type": "peer-reviewed contrary empirical evidence",
+      "read_depth": "Publisher and author abstract; no full reproduction",
+      "supported_claim": "The authors dispute VPIN's claimed volatility/flash-crash predictive usefulness and identify sensitivity to trading intensity; benchmark testing is necessary.",
+      "methodological_limits": "A critique of particular constructions/sample does not prove every signed-volume imbalance feature fails; the project uses observed aggressor labels rather than necessarily the same bulk-volume classifier.",
+      "project_relevance": "Keep the project's VPIN-like bucket imbalance as an unvalidated feature, with missing-side and bucket-volume sensitivity; no claim that it is calibrated informed-trading probability.",
+      "replication_status": "Contrary empirical study; not independently replicated in this review.",
+      "conflict_of_interest": "Academic critique of prior research; methodological disagreement disclosed.",
+      "retrieval_refs": [
+        "turn805110441search7",
+        "turn805110441search8"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper or author record; read-depth caveat retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M13",
+      "title": "HftBacktest Order Fill documentation",
+      "authors": [
+        "HftBacktest maintainers"
+      ],
+      "publication_date": "Documentation version py-v2.2.0; accessed 2026-12-08",
+      "url": "https://hftbacktest.readthedocs.io/en/py-v2.2.0/order_fill.html",
+      "doi": null,
+      "venue": "HftBacktest official documentation",
+      "source_type": "official open-source modeling documentation",
+      "read_depth": "Full versioned Order Fill page and selected Rust queue source inspected; repository metadata and exact commit fetched",
+      "supported_claim": "Replay leaves later market data unchanged by our hypothetical orders. Queue-rank models are assumptions. The documented NoPartialFillExchange can overfill liquidity-taking size; its defaults are not a capacity oracle.",
+      "methodological_limits": "Versioned Python documentation and current Rust source may differ. No library installation or comparative benchmark was run; MIT project metadata does not license external market data.",
+      "project_relevance": "Use as a differential semantic reference, preserve TradingGYM's explicit queue sensitivities.",
+      "replication_status": "Source inspection only; no external-engine benchmark. Project synthetic experiment is separate.",
+      "conflict_of_interest": "Maintainers describe their own software.",
+      "retrieval_refs": [
+        "turn805110441search9",
+        "turn314301879view0",
+        "turn718868959view0"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary documentation; scope and access caveats retained",
+      "evidence_class": "externally supported",
+      "additional_urls": [
+        "https://github.com/nkaz001/hftbacktest/commit/5f3ec40b2afb764e0fea112f941ed85523ef4e88",
+        "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/hftbacktest/src/backtest/models/queue.rs"
+      ],
+      "code_commit": "5f3ec40b2afb764e0fea112f941ed85523ef4e88",
+      "code_blob_sha": "4e82cbe886ffd02e5a87db40f8aaf0f2cab9f3da",
+      "code_license": "MIT reported by GitHub repository metadata; retain attribution and inspect license before integration"
+    },
+    {
+      "id": "M14",
+      "title": "Limit Order Book Simulations: A Review",
+      "authors": [
+        "Konark Jain",
+        "Nick Firoozye",
+        "Jonathan Kochems",
+        "Philip Treleaven"
+      ],
+      "publication_date": "2024-03-01 arXiv v2; first submitted 2024-02-27; manuscript headed October 2023",
+      "url": "https://arxiv.org/abs/2402.17359",
+      "doi": null,
+      "venue": "arXiv q-fin.TR",
+      "source_type": "research review and comparative modeling taxonomy",
+      "read_depth": "Selected full PDF sections on motivation, model taxonomy, impact response and validation",
+      "supported_claim": "Simulation families differ in stylized-fact fit and responsiveness to inserted trading actions; validation of both matters.",
+      "methodological_limits": "Used as a research map rather than as independent verification of every reviewed result. No calibration to the project venues.",
+      "project_relevance": "Choose the smallest replay or responsive simulator that answers a declared question; do not adopt deep simulators merely for realistic-looking marginal distributions.",
+      "replication_status": "No reviewed simulator reproduced.",
+      "conflict_of_interest": "UCL and JPMorgan affiliations; paper states views are authors own.",
+      "retrieval_refs": [],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper/documentation or explicit access limitation; read depth retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M15",
+      "title": "Nobitex trading fee schedule",
+      "authors": [
+        "Nobitex"
+      ],
+      "publication_date": "Undated live schedule, accessed 2026-12-08",
+      "url": "https://nobitex.ir/pricing/",
+      "doi": null,
+      "venue": "Nobitex official website",
+      "source_type": "official current venue pricing",
+      "read_depth": "Current fee table and received-asset charging explanation",
+      "supported_claim": "The generic base TOMAN market row lists 0.25% maker and 0.25% taker, while the base Tether-market row lists 0.10% and 0.13%; fees are charged from the received asset.",
+      "methodological_limits": "Generic public tier, not a particular account or historical fee vintage. Discounts and tiers can differ. The exact historical change date is not established.",
+      "project_relevance": "At the pinned code revision, nobitex_fee_schedule has 0.20% TOMAN maker, a 5-bp mismatch to this current generic table; require dated rule provenance and never relabel constructor time as observation time.",
+      "replication_status": "Root independently opened the official page; no authenticated account fee checked.",
+      "conflict_of_interest": "Venue sets and publishes its own commercial charges.",
+      "retrieval_refs": [
+        "turn466845556view2",
+        "turn906553990view0"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper/documentation or explicit access limitation; read depth retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M16",
+      "title": "Trading and arbitrage in cryptocurrency markets",
+      "authors": [
+        "Igor Makarov",
+        "Antoinette Schoar"
+      ],
+      "publication_date": "2020-02",
+      "url": "https://doi.org/10.1016/j.jfineco.2019.07.001",
+      "additional_urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0304405X19301746/pdf",
+        "https://dspace.mit.edu/entities/publication/7f91bfb5-ba77-4d0e-9c79-ec75e104e6cc"
+      ],
+      "doi": "10.1016/j.jfineco.2019.07.001",
+      "venue": "Journal of Financial Economics 135(2), 293–319",
+      "source_type": "peer-reviewed empirical financial economics",
+      "read_depth": "Publisher abstract and substantial introduction; author repository bibliographic record",
+      "supported_claim": "Historical exchange price differences and regional segmentation are consistent with constraints on arbitrage capital; a spread is not by itself a frictionless return.",
+      "methodological_limits": "Historical cross-country sample is not a present estimate of Iranian venue risk or exploitable spread. This review did not reproduce the empirical panel.",
+      "project_relevance": "Require prefunding, transfer availability, issuer/venue basis and settlement costs before treating residual local premia as tradable.",
+      "replication_status": "Not independently replicated.",
+      "conflict_of_interest": "Academic author study; source is their own analysis.",
+      "retrieval_refs": [
+        "turn962531881search0",
+        "turn962531881search1",
+        "turn962531881search9"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper/documentation or explicit access limitation; read depth retained",
+      "evidence_class": "externally supported"
+    },
+    {
+      "id": "M17",
+      "title": "Limits to arbitrage in markets with stochastic settlement latency",
+      "authors": [
+        "Nikolaus Hautsch",
+        "Christoph Scheuch",
+        "Stefan Voigt"
+      ],
+      "publication_date": "2018 CFS Working Paper 616",
+      "url": "https://www.econstor.eu/bitstream/10419/190979/1/1043477179.pdf",
+      "doi": null,
+      "venue": "CFS Working Paper 616",
+      "source_type": "working paper, primary full text inaccessible in this review",
+      "read_depth": "Bibliographic/search discovery only; primary PDF blocked by a JavaScript proof-of-work page",
+      "supported_claim": "No technical or quantitative result from this paper is relied on in the final recommendations.",
+      "methodological_limits": "Author-method assumptions and reported estimates were not verified against readable primary full text. No attempt to bypass access protection.",
+      "project_relevance": "Useful future reading on stochastic settlement delay; current recommendation instead follows explicit cashflow accounting and M16.",
+      "replication_status": "Not read sufficiently or replicated.",
+      "conflict_of_interest": "Unverified.",
+      "retrieval_refs": [
+        "turn962531881search2"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper/documentation or explicit access limitation; read depth retained",
+      "evidence_class": "unverified"
+    },
+    {
+      "id": "M18",
+      "title": "Crypto carry",
+      "authors": [
+        "Maik Schmeling",
+        "Andreas Schrimpf",
+        "Karamfil Todorov"
+      ],
+      "publication_date": "2023-04-04",
+      "url": "https://www.bis.org/publications/working-paper-1087-crypto-carry",
+      "doi": null,
+      "venue": "BIS Working Papers 1087",
+      "source_type": "official research working paper",
+      "read_depth": "Official authors, abstract, contribution and findings sections; not full 54-page paper",
+      "supported_claim": "In its historical Bitcoin/Ether setting, spot-futures carry varies with segmentation and scarce arbitrage capital; cash-and-carry can face margin increases and liquidation risk.",
+      "methodological_limits": "Not evidence that a local TMN borrowing extension charge is a perpetual funding payment, nor that any current basis is profitable. Predictive claims are not independently evaluated here.",
+      "project_relevance": "Decompose borrowing/extension charges, collateral opportunity cost, exchange funding, expiry basis, settlement delay and rollover separately.",
+      "replication_status": "Not reproduced.",
+      "conflict_of_interest": "BIS publication states views are authors own, not necessarily BIS or member central banks.",
+      "retrieval_refs": [
+        "turn962531881search3",
+        "turn529845987view0"
+      ],
+      "access_date": "2026-12-08",
+      "credibility": "Primary paper/documentation or explicit access limitation; read depth retained",
+      "evidence_class": "externally supported"
+    }
+  ],
+  "retrieval_batches": [
+    {
+      "batch": "01",
+      "date": "2026-12-08",
+      "scope": "alphaXiv broad discovery, primary foundational-paper web search, pinned repository inventory and first direct code/doc read",
+      "raw_prefix": "05-microstructure-raw-batch01-",
+      "notes": "alphaXiv recent results remain discovery candidates until verified against primary texts."
+    },
+    {
+      "batch": "02",
+      "date": "2026-12-08",
+      "scope": "Primary PDF method reading for Obizhaeva–Wang and Avellaneda–Stoikov; official Nobitex discovery",
+      "raw_prefix": "05-microstructure-raw-batch02-",
+      "notes": "alphaXiv exact-title Almgren–Chriss lookup returned no match; alternate primary access is being sought."
+    },
+    {
+      "batch": "03",
+      "date": "2026-12-08",
+      "scope": "Wallex official source disambiguation, depth/queue/capacity code read, selected Avellaneda–Stoikov methods",
+      "raw_prefix": "05-microstructure-raw-batch03-",
+      "notes": "wallex.asia refers to a different payments provider and is excluded from venue transfer evidence."
+    },
+    {
+      "batch": "04",
+      "date": "2026-12-08",
+      "scope": "Elicit access attempt, official issuer terms, fee schedules, venue documentation, Almgren–Chriss access search",
+      "raw_prefix": "05-microstructure-raw-batch04-"
+    },
+    {
+      "batch": "05",
+      "date": "2026-12-08",
+      "scope": "OFI, micro-price, VPIN contrary evidence, HftBacktest, fresh-paper verification attempts, issuer terms and unit code inventory",
+      "raw_prefix": "05-microstructure-raw-batch05-"
+    },
+    {
+      "batch": "06",
+      "date": "2026-12-08",
+      "scope": "Issuer redemption/freeze provisions and project premium/token diagnostics",
+      "raw_prefix": "05-microstructure-raw-batch06-"
+    },
+    {
+      "batch": "07",
+      "date": "2026-12-08",
+      "scope": "Selected full OFI and simulator-review texts; official Nobitex GitHub order documentation",
+      "raw_prefix": "05-microstructure-raw-batch07-"
+    },
+    {
+      "batch": "08",
+      "date": "2026-12-08",
+      "scope": "Issuer provisions and venue precision/order-status passages",
+      "raw_prefix": "05-microstructure-raw-batch08-"
+    },
+    {
+      "batch": "09",
+      "date": "2026-12-08",
+      "scope": "Almgren–Chriss methods; HftBacktest queue source; author micro-price repository; venue current-doc check",
+      "raw_prefix": "05-microstructure-raw-batch09-"
+    },
+    {
+      "batch": "10",
+      "date": "2026-12-08",
+      "scope": "Current Nobitex fee schedule; crypto segmentation/carry research; Wallex current-doc access failure; public repository metadata",
+      "raw_prefix": "05-microstructure-raw-batch10-"
+    },
+    {
+      "batch": "11",
+      "date": "2026-12-08",
+      "scope": "Exact HftBacktest source pin; BIS carry summary; settlement-latency primary-PDF access limit",
+      "raw_prefix": "05-microstructure-raw-batch11-"
+    }
+  ],
+  "limitations": [
+    "Current user-specific eligibility, account rights and licensed redistribution are not established by public API availability.",
+    "The independent baseline is a hypothesis set, not a finding about repository capabilities.",
+    "Elicit API denied by account plan; alphaXiv and primary web sources used instead. No subscription upgrade requested.",
+    "The alphaXiv discovery candidates 2609.13597 and 2610.27100 could not be opened on arXiv through web; they are not yet treated as verified evidence.",
+    "Wallex official API reference open failed in web although indexed content is accessible; general Tether Gold legal page required JavaScript. These access limits are not license or eligibility conclusions.",
+    "M17 full primary paper was inaccessible behind a JavaScript proof-of-work page and is not used as substantive evidence. Current Wallex Iran priority/fees/funding eligibility remain unverified where source pages were unreadable."
+  ],
+  "final_source_count": 18,
+  "technical_evidence_rule": "Research papers, author repositories, official venue/issuer documents and inspected source code only. Discovery summaries and unverified candidates are not counted as technical verification."
+}

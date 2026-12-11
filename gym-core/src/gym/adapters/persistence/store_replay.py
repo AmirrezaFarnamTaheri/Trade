@@ -1,7 +1,6 @@
 """Command admission and invariant replay mixin for FinancialStore."""
 
 import json
-import sys
 from dataclasses import replace
 from datetime import datetime
 from hashlib import sha256
@@ -112,6 +111,7 @@ from .store_order_audits import (
     _scope_lots,
     _scope_risk_inputs,
     _verify_lot_commit,
+    _write_lots,
     _write_postings,
 )
 from .strategy_stops import (
@@ -126,12 +126,13 @@ from .strategy_stops import (
 )
 
 
-def _financial_store_mod():
-    return sys.modules[__package__ + ".financial_store"]
-
-
 class _FinancialReplayMixin:
     """Command admission, strategy stop, barrier, and replay validation mixin."""
+
+    @staticmethod
+    def _persist_lots(db, scope, seq, events, changed):
+        """Explicit persistence hook; the leaf owner writes canonical lot rows."""
+        return _write_lots(db, scope, seq, events, changed)
 
     def _commit_command(self, db, command, timestamp, *, allow_administrative=False, reconciliation=None):
         if type(command) not in (AccountingTransaction, ProposalAdmissionCommand, ObservedFactCommand):
@@ -432,7 +433,7 @@ class _FinancialReplayMixin:
         if tx.event_kind == EXTERNAL_ACCOUNT_CHANGE:
             _record_break(db, scope, timestamp, EXTERNAL_ACCOUNT_CHANGE, event_id, observation.payload)
         if lots:
-            _financial_store_mod()._write_lots(db, scope, seq, tx.lot_events, lots)
+            self._persist_lots(db, scope, seq, tx.lot_events, lots)
         return LedgerReceipt(seq, tx_hash)
 
     @staticmethod

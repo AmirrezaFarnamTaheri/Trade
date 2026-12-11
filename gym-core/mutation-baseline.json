@@ -19,76 +19,93 @@
       "expected_max_sharpe"
     ]
   },
-  "runner": "python -B -m pytest -x -q -p no:cacheprovider tests/test_simulation.py tests/test_stop_wire_contract.py tests/test_honest_sharpe.py tests/test_mutation_contracts.py",
-  "runner_sha256": "5d88df632cd04ff15523bd93a4ab064d5c1e87510666c1299a4418dd79e02729",
+  "runner": "python -B -m pytest -x -q -p no:cacheprovider tests/test_simulation.py tests/test_stop_wire_contract.py tests/test_honest_sharpe.py tests/test_mutation_contracts.py tests/test_followthrough_mutation_contracts.py",
+  "runner_sha256": "bd0ee91ee90acfd2b90f0d04c44da4585fe9ea46287c302750371afa0637e29f",
   "timing": {
     "test_time_base": 2.0,
     "test_time_multiplier": 2.0
   },
   "source_sha256": {
-    "src/gym/domain/sim.py": "701f855d84f202775dae54dd575ee327a34aae9797887ec912a5232fc260bacb",
-    "src/gym/contracts/stop_wire.py": "a3d6729cecb83dcaaa4b27dccc06ab98fc21ee667756e89607903e93b1d7b07b",
-    "src/gym/domain/performance.py": "817fb15b4ac36a4871b7691cbe98e80849f0488a81bf40862c8023273cbb1d43"
+    "src/gym/domain/sim.py": "353e7cd1f7a43bffc72db3a494d93dcf0d487c9d9f259b6e06ed2f808d0a9037",
+    "src/gym/contracts/stop_wire.py": "bb2a0f4aa2dbbf8da15d8e45a92ff71a74d95cbd4c73f7da15385a3ee7cdf500",
+    "src/gym/domain/performance.py": "df42d11c1e768aec0c5c4175f9b7f255c715d07045e82574d1c84ca1370bd929"
   },
   "test_sha256": {
     "tests/test_simulation.py": "cb9533c345d15cbd0d69e5d18f2720c52f3eeb507eeb28de60075ecbafed9e7f",
-    "tests/test_stop_wire_contract.py": "173b8801954e719ac195061f54125a2c87dcb93c5a610a5bb7c0466cba7b57b4",
+    "tests/test_stop_wire_contract.py": "b0929ddce9c999abe071757b2f1d0eb78309df217dc4898048ffebca661c0a3d",
     "tests/test_honest_sharpe.py": "c080d3db6612968aa0b2401c03851b05a8e1547abd6f074f77ef53b2876fb336",
-    "tests/test_mutation_contracts.py": "ee31681731e6285dbb7e241c28dd750a7ee1d60b33f59686e87fbbf082fef819"
+    "tests/test_mutation_contracts.py": "ee31681731e6285dbb7e241c28dd750a7ee1d60b33f59686e87fbbf082fef819",
+    "tests/test_followthrough_mutation_contracts.py": "468e84a8ff425d84bcf8e8c3f86b03426784d93090d9251a43bea8e5abbfa099"
   },
-  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
-  "platform": "win32",
+  "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]",
+  "platform": "linux",
   "mutants": {
-    "src/gym/domain/sim.py:61eff53a761b3a85c97819a393ac9300b9c762542451c19e64ad30406b79396d": {
-      "diff": " class CashBook:\n     \"\"\"Balances per actual currency. IRT and USDT are never netted; every change is a posting.\"\"\"\n     balances: dict[str, Decimal]\n-    postings: list[dict] = field(default_factory=list)\n+    postings: list[dict] = None\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n",
+    "src/gym/domain/sim.py:64b53ef73049b30ae1b7b14c673394c8eef762738df47ea9eaf56909971f9e36": {
+      "diff": " class CashBook:\n     \"\"\"Balances per actual currency. IRT and USDT are never netted; every change is a posting.\"\"\"\n     balances: dict[str, Decimal]\n-    postings: list[dict] = field(default_factory=list)\n+    postings: list[dict] = None\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n         balance = self.balances.get(ccy, Decimal(0)) + amount\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:6472a43a22f925a4dc46f79081c2e4150316c13ca1182055bc9bd79954bcb6e0": {
-      "diff": "     postings: list[dict] = field(default_factory=list)\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n-        self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n+        self.balances[ccy] = self.balances.get(ccy, Decimal(1)) + amount\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n",
+    "src/gym/domain/sim.py:a882312c444de9467ef16723ea4dbd326a8bd2639c05ec670ead98c97c1b2211": {
+      "diff": "     postings: list[dict] = field(default_factory=list)\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n-        balance = self.balances.get(ccy, Decimal(0)) + amount\n+        balance = self.balances.get(ccy, Decimal(1)) + amount\n         if not balance.is_finite():\n             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:4175378d289a0fa61870040d168ea3e47c051bf8a804fb3c74b94ff9a6ceedfd": {
-      "diff": "     postings: list[dict] = field(default_factory=list)\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n-        self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n+        self.balances[ccy] = self.balances.get(ccy, Decimal(0)) - amount\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n",
+    "src/gym/domain/sim.py:cb5d266b1b8078f2ba14ed27dde9f25811664a377b280ad1826408ba6fe8323b": {
+      "diff": "     postings: list[dict] = field(default_factory=list)\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n-        balance = self.balances.get(ccy, Decimal(0)) + amount\n+        balance = self.balances.get(ccy, Decimal(0)) - amount\n         if not balance.is_finite():\n             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:b9964fb48083a01a2fbd46e04910ae1e1666ebfae330efa6be766ac6df383313": {
-      "diff": "     postings: list[dict] = field(default_factory=list)\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n-        self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n+        self.balances[ccy] = None\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n",
+    "src/gym/domain/sim.py:dfe890cf3a73882a0d45806a3afeb5aa645cd9b9d7943bbe77d9271f38645cf1": {
+      "diff": "     postings: list[dict] = field(default_factory=list)\n \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n-        balance = self.balances.get(ccy, Decimal(0)) + amount\n+        balance = None\n         if not balance.is_finite():\n             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:fe574419ba59f7ab4c10ab2b1d292a60903f59d148cde006dc197b89342fe97a": {
-      "diff": " \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n-        if self.balances[ccy] < 0:\n+        if self.balances[ccy] <= 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n \n",
+    "src/gym/domain/sim.py:502bfac4f853b3b5cccde2ee626627f512a39ec1e3e140cfc24ceb3a9c8ce021": {
+      "diff": " \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n         balance = self.balances.get(ccy, Decimal(0)) + amount\n-        if not balance.is_finite():\n+        if  balance.is_finite():\n             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:1eada834c061d917c7bd04b805d6ba03ebdaa3b3106aedd3fa303125a1d6b5d0": {
-      "diff": " \n     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n-        if self.balances[ccy] < 0:\n+        if self.balances[ccy] < 1:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n \n",
+    "src/gym/domain/sim.py:eb7e8afa16d5114695ff90996bac9d4ce7954e3cd16cb61cb40bb683d4517e05": {
+      "diff": "     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n         balance = self.balances.get(ccy, Decimal(0)) + amount\n         if not balance.is_finite():\n-            raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n+            raise ArithmeticError(f\"XX{ccy} balance would go nonfinite ({kind} {ref})XX\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:ea1a34ddd4fbca71385482e872b66d9701777f2ad8ed0654defcb459a9a48681": {
-      "diff": "     def post(self, t: datetime, ccy: str, amount: Decimal, kind: str, ref: str):\n         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n         if self.balances[ccy] < 0:\n-            raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n+            raise ArithmeticError(f\"XX{ccy} balance would go negative ({kind} {ref})XX\")\n         self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n \n     def get(self, ccy: str) -> Decimal:\n",
+    "src/gym/domain/sim.py:71fae540bce46a94a1319bf609fd7a94519136b5aaa927cca1bd940f56d46b8a": {
+      "diff": "         balance = self.balances.get(ccy, Decimal(0)) + amount\n         if not balance.is_finite():\n             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n-        if balance < 0:\n+        if balance <= 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n         self.balances[ccy] = balance\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:270d5a2839d3e96f01f9ad89101505c76327a138201ffe1662ea2805843319a7": {
-      "diff": "         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n+        self.postings.append({\"XXtXX\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n \n     def get(self, ccy: str) -> Decimal:\n         return self.balances.get(ccy, Decimal(0))\n",
+    "src/gym/domain/sim.py:d5fa740b125f44b6ff307f370fabac69d12a111e9d999e7b7173fbee2dac9701": {
+      "diff": "         balance = self.balances.get(ccy, Decimal(0)) + amount\n         if not balance.is_finite():\n             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n-        if balance < 0:\n+        if balance < 1:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n         self.balances[ccy] = balance\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:816e594782a9975224c949247e78fe949df3875aa20f341678c4e0d189625515": {
-      "diff": "         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n+        self.postings.append({\"t\": iso(t), \"XXccyXX\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n \n     def get(self, ccy: str) -> Decimal:\n         return self.balances.get(ccy, Decimal(0))\n",
+    "src/gym/domain/sim.py:1a76476f9d65dd97553593c617f4c534001cd15a49d6bdc11c78a6fa42eafb02": {
+      "diff": "         if not balance.is_finite():\n             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n-            raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n+            raise ArithmeticError(f\"XX{ccy} balance would go negative ({kind} {ref})XX\")\n         posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n         self.balances[ccy] = balance\n         self.postings.append(posting)\n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:c037ceee56256c60fe3cfc96bca93bb67dc1f3b9c9a77178730d58d01c0cf99c": {
-      "diff": "         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n+        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"XXamountXX\": str(amount), \"kind\": kind, \"ref\": ref})\n \n     def get(self, ccy: str) -> Decimal:\n         return self.balances.get(ccy, Decimal(0))\n",
+    "src/gym/domain/sim.py:be08400b36fe2cd10e76a89a94c771b5bcc7e6851610dbb88f46739a033b2000": {
+      "diff": "             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n+        posting = {\"XXtXX\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n         self.balances[ccy] = balance\n         self.postings.append(posting)\n \n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:3f7a4fa06babb658aa44b7d9d817d675ada09d4937d15791ee4af58d0a1bf472": {
-      "diff": "         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n+        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"XXkindXX\": kind, \"ref\": ref})\n \n     def get(self, ccy: str) -> Decimal:\n         return self.balances.get(ccy, Decimal(0))\n",
+    "src/gym/domain/sim.py:154abb1ae420e52b41ee2f98d4839cf6ee3627a4b78d675aea1c307ccc25a569": {
+      "diff": "             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n+        posting = {\"t\": iso(t), \"XXccyXX\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n         self.balances[ccy] = balance\n         self.postings.append(posting)\n \n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:2b2f994a5cbace5b7e4f2ba0aeb7c0b5de19cc3af13e12a7100a1521b75b8ac7": {
-      "diff": "         self.balances[ccy] = self.balances.get(ccy, Decimal(0)) + amount\n         if self.balances[ccy] < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n+        self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"XXrefXX\": ref})\n \n     def get(self, ccy: str) -> Decimal:\n         return self.balances.get(ccy, Decimal(0))\n",
+    "src/gym/domain/sim.py:ee9eb25d0b511a1eefde94c704d7b2d99b0b199c7dee7444ef6bf5aebeafef72": {
+      "diff": "             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n+        posting = {\"t\": iso(t), \"ccy\": ccy, \"XXamountXX\": str(amount), \"kind\": kind, \"ref\": ref}\n         self.balances[ccy] = balance\n         self.postings.append(posting)\n \n",
       "status": "killed"
     },
-    "src/gym/domain/sim.py:bc1fc2c09df2ae14a323ba5687ef6cc94005bbbd8a5d80fe98fe86e739f758de": {
-      "diff": "         self.postings.append({\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref})\n \n     def get(self, ccy: str) -> Decimal:\n-        return self.balances.get(ccy, Decimal(0))\n+        return self.balances.get(ccy, Decimal(1))\n \n     def equity(self, inst: InstrumentId, bid: Decimal) -> Decimal:\n         \"\"\"Mark-to-venue-bid in the quote currency.\"\"\"\n",
+    "src/gym/domain/sim.py:9854bdea1e72e0fca193507d9d0d3b3f2869623c9c057612c1207e1add471db3": {
+      "diff": "             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n+        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"XXkindXX\": kind, \"ref\": ref}\n         self.balances[ccy] = balance\n         self.postings.append(posting)\n \n",
+      "status": "killed"
+    },
+    "src/gym/domain/sim.py:50a4b1e154986505eede5e5ceb4a396fe6d3052ceb27a4e0a414a1b10f251f35": {
+      "diff": "             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n+        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"XXrefXX\": ref}\n         self.balances[ccy] = balance\n         self.postings.append(posting)\n \n",
+      "status": "killed"
+    },
+    "src/gym/domain/sim.py:b37ba0239272309dd8174e3805443bc06ed4ed11e82a91088c01d3f61e367f84": {
+      "diff": "             raise ArithmeticError(f\"{ccy} balance would go nonfinite ({kind} {ref})\")\n         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n-        posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n+        posting = None\n         self.balances[ccy] = balance\n         self.postings.append(posting)\n \n",
+      "status": "killed"
+    },
+    "src/gym/domain/sim.py:7ffe9a8f40a9f65f3a97132321cfc45be083c70435d8e46552dd54faa6c7c966": {
+      "diff": "         if balance < 0:\n             raise ArithmeticError(f\"{ccy} balance would go negative ({kind} {ref})\")\n         posting = {\"t\": iso(t), \"ccy\": ccy, \"amount\": str(amount), \"kind\": kind, \"ref\": ref}\n-        self.balances[ccy] = balance\n+        self.balances[ccy] = None\n         self.postings.append(posting)\n \n     def get(self, ccy: str) -> Decimal:\n",
+      "status": "killed"
+    },
+    "src/gym/domain/sim.py:2bd93fb7e62a744e32ffcd732e222318cbe2c76096f55c398b0c8522bc7eae8a": {
+      "diff": "         self.postings.append(posting)\n \n     def get(self, ccy: str) -> Decimal:\n-        return self.balances.get(ccy, Decimal(0))\n+        return self.balances.get(ccy, Decimal(1))\n \n     def equity(self, inst: InstrumentId, bid: Decimal) -> Decimal:\n         \"\"\"Mark-to-venue-bid in the quote currency.\"\"\"\n",
       "status": "killed"
     },
     "src/gym/domain/sim.py:fc96f98fbcdfb26ebb6875b21b957b2376a7a1d5da82bf9e19b4d83556be3b44": {
@@ -106,7 +123,6 @@
     "src/gym/domain/sim.py:c9b561c369a2ee1e28287d8a164facd280023a58c4cbff7d54487e6f6022dcb8": {
       "diff": " \n \n def _floor(x: Decimal, decimals: int | None) -> Decimal:\n-    return x if decimals is None else x.quantize(Decimal(1).scaleb(-decimals), ROUND_DOWN)\n+    return x if decimals is None else x.quantize(Decimal(2).scaleb(-decimals), ROUND_DOWN)\n \n \n MARKET_PRICE_GUARD = Decimal(\"0.02\")\n",
       "status": "equivalent",
-      "observed_status": "survived",
       "reason": "Decimal.quantize uses only the target exponent, not its nonzero coefficient; Decimal(1).scaleb(-places) and Decimal(2).scaleb(-places) supply the same exponent. None branch is unchanged. Confirmed by 10560 paired cases including positive/negative/zero, exponent bounds, five precisions, eight rounding modes, traps on/off and every signal flag; see tests/test_mutation_contracts.py::test_floor_quantum_coefficient_mutation_is_equivalent_under_decimal_contexts and https://docs.python.org/3.11/library/decimal.html#decimal.Decimal.quantize"
     },
     "src/gym/domain/sim.py:86b0356fa044508849a1654b18efec5c5fefede22b7d63d0b461610ba80aa5ec": {
@@ -139,6 +155,18 @@
     },
     "src/gym/contracts/stop_wire.py:3211d14346abce7b8aefa2e4892f8122994bbb5bbd9ff3e0dcd58cad65cdde4e": {
       "diff": "     command, epoch, correlation = decode_request(request)\n     result, mode, changed, reply_epoch, reply_id = decode_reply(reply)\n     if reply_id != correlation or result != StopResult.ACK or reply_epoch != epoch:\n-        raise ValueError(\"stop has not been acknowledged for this request\")\n+        raise ValueError(\"XXstop has not been acknowledged for this requestXX\")\n     required = {\n         StopCommand.STATUS: StopMode.DISARMED,\n         StopCommand.PAUSE_ENTRIES: StopMode.PAUSED,\n",
+      "status": "killed"
+    },
+    "src/gym/contracts/stop_wire.py:f14b7ddc8e91b0556418d4570039d7e36b6d4acabc6aa4904d339d183d4553c7": {
+      "diff": "     result, mode, changed, reply_epoch, reply_id = decode_reply(reply)\n     if reply_id != correlation or result != StopResult.ACK or reply_epoch != epoch:\n         raise ValueError(\"stop has not been acknowledged for this request\")\n-    required = {\n-        StopCommand.STATUS: StopMode.DISARMED,\n-        StopCommand.PAUSE_ENTRIES: StopMode.PAUSED,\n-        StopCommand.EXIT_ONLY: StopMode.EXIT_ONLY,\n-        StopCommand.HALT: StopMode.HALTED,\n-    }[command]\n+    required = None\n     if mode.stop_level < required.stop_level:\n         raise ValueError(\"acknowledgment does not confirm the requested stop level\")\n     return mode, changed\n",
+      "status": "killed"
+    },
+    "src/gym/contracts/stop_wire.py:ad40293b974862ef88dd498b8f25191772796dc0eb3207a176433177d9b206df": {
+      "diff": "         StopCommand.EXIT_ONLY: StopMode.EXIT_ONLY,\n         StopCommand.HALT: StopMode.HALTED,\n     }[command]\n-    if mode.stop_level < required.stop_level:\n+    if mode.stop_level <= required.stop_level:\n         raise ValueError(\"acknowledgment does not confirm the requested stop level\")\n     return mode, changed\n",
+      "status": "killed"
+    },
+    "src/gym/contracts/stop_wire.py:7c74f6210f5e12d426b70f1507cbdf0e9e8d1fc392062dc560973b69f7302d51": {
+      "diff": "         StopCommand.HALT: StopMode.HALTED,\n     }[command]\n     if mode.stop_level < required.stop_level:\n-        raise ValueError(\"acknowledgment does not confirm the requested stop level\")\n+        raise ValueError(\"XXacknowledgment does not confirm the requested stop levelXX\")\n     return mode, changed\n",
       "status": "killed"
     },
     "src/gym/domain/performance.py:bcc7e64a3833b06a04bb8fab9bb623d5e26ccdf5322a9245ed5363c375f88d0e": {
@@ -224,19 +252,19 @@
     "src/gym/domain/performance.py:690437eb100504f1bb4cb3c8e301799f503836c6adfb124da6446fdf3b6257fb": {
       "diff": "     if trials < 2 or sharpe_variance <= 0:\n         return 0.0\n     return math.sqrt(sharpe_variance) * ((1 - EULER) * _N.inv_cdf(1 - 1 / trials)\n-                                         + EULER * _N.inv_cdf(1 - 1 / (trials * math.e)))\n+                                         + EULER * _N.inv_cdf(1 - 1 / (trials / math.e)))\n \n \n def deflated_sharpe(sharpe: float, observations: int, skew: float, kurtosis: float,\n",
       "status": "killed"
-    },
-    "src/gym/contracts/stop_wire.py:ad40293b974862ef88dd498b8f25191772796dc0eb3207a176433177d9b206df": {
-      "diff": "         StopCommand.EXIT_ONLY: StopMode.EXIT_ONLY,\n         StopCommand.HALT: StopMode.HALTED,\n     }[command]\n-    if mode.stop_level < required.stop_level:\n+    if mode.stop_level <= required.stop_level:\n         raise ValueError(\"acknowledgment does not confirm the requested stop level\")\n     return mode, changed\n",
-      "status": "killed"
-    },
-    "src/gym/contracts/stop_wire.py:f14b7ddc8e91b0556418d4570039d7e36b6d4acabc6aa4904d339d183d4553c7": {
-      "diff": "     result, mode, changed, reply_epoch, reply_id = decode_reply(reply)\n     if reply_id != correlation or result != StopResult.ACK or reply_epoch != epoch:\n         raise ValueError(\"stop has not been acknowledged for this request\")\n-    required = {\n-        StopCommand.STATUS: StopMode.DISARMED,\n-        StopCommand.PAUSE_ENTRIES: StopMode.PAUSED,\n-        StopCommand.EXIT_ONLY: StopMode.EXIT_ONLY,\n-        StopCommand.HALT: StopMode.HALTED,\n-    }[command]\n+    required = None\n     if mode.stop_level < required.stop_level:\n         raise ValueError(\"acknowledgment does not confirm the requested stop level\")\n     return mode, changed\n",
-      "status": "killed"
-    },
-    "src/gym/contracts/stop_wire.py:7c74f6210f5e12d426b70f1507cbdf0e9e8d1fc392062dc560973b69f7302d51": {
-      "diff": "         StopCommand.HALT: StopMode.HALTED,\n     }[command]\n     if mode.stop_level < required.stop_level:\n-        raise ValueError(\"acknowledgment does not confirm the requested stop level\")\n+        raise ValueError(\"XXacknowledgment does not confirm the requested stop levelXX\")\n     return mode, changed\n",
-      "status": "killed"
     }
   },
-  "qualification": "COMPLETE"
+  "qualification": "COMPLETE",
+  "review": {
+    "reason": "CashBook calculate-validate-serialize-assign fixes refused-posting mutation of balances and rejects nonfinite results before assignment.",
+    "before_count": 49,
+    "after_count": 53,
+    "removed": 13,
+    "added": 17,
+    "unchanged": 36,
+    "result": "52 killed; 1 unchanged, previously proved Decimal quantize coefficient equivalent.",
+    "evidence": "tradinggym-follow-through/09-critical-cohort-delta.json",
+    "candidate_results_sha256": "9406e9942c28bc067982a76e447d4fa29c3b623d91a0291310f815baa9060a26",
+    "test_format_note": "Subsequent Ruff-only import formatting is validated by the normal gate; candidate hashes preserve its exact executed test source."
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "experiment": "VAL-EXP-01",
+  "paths": 50000,
+  "horizon": 200,
+  "change_index_zero_based": 100,
+  "means_after_change": [0, 1.5, 3],
+  "alpha": 0.05,
+  "seed": 2026120810,
+  "generator": "NumPy PCG64",
+  "research_cost_per_first_alarm": 3,
+  "switching_cost_per_first_alarm": 7,
+  "raw_noise_audit_paths": 256
+}

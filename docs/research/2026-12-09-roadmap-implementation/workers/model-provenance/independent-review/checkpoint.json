@@ -1,0 +1,20 @@
+{
+  "status": "REVIEW_COMPLETE_SCOPED",
+  "baseline": "7904e827dc20c41dbf829d3a341a91225950de1b",
+  "branch": "rnd/model-provenance-review-2026-12-09",
+  "reviewer": "finish_finance_review",
+  "scope": "Independent DATA-08 software review: native clocks, attempt/outcome freeze, identity aliases, input independence, census/idempotency, non-authority claims",
+  "last_completed": "Initial model guards eb098ab0 validated with76 tests; saved original example preserved and verified. Follow-up proved3 census initialization/journal-mode writes and replaced constructor use with current-schema read-only connection.79 focused integration tests plus1 live-WAL/read-protection regression pass; Ruff/C90120 pass.",
+  "next_step": "Coordinator integrates the narrow read-only follow-up and review receipts, then final CLI/security/CI publication; no remaining worker test session.",
+  "candidates": [
+    "Baseline and candidate local versions can resolve to one exact served-model binding",
+    "Repeated input variant digests can inflate independent-unit declarations or evade cross-protocol overlap",
+    "Outcome freeze is attempt-local rather than protocol-wide",
+    "Census can create a missing registry"
+  ],
+  "limits": "Independent software execution only; no real provider/model calls, external reviewer credentials, contamination adjudication or full suite. Source/test/worker review files only; security configuration belongs to coordinator.",
+  "last_command": "census-readonly-lint.json",
+  "last_command_status": "COMPLETE",
+  "last_command_exit_code": 0,
+  "example_correction": "Saved example-01 and run_example.py already use six distinct variant inputs. Only the old unit-test helper reused three hashes. Original example rejection was an unverified overgeneralization, corrected after reading saved bytes."
+}

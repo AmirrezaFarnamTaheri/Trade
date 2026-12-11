@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "status": "PROPOSED_RESEARCH_BACKLOG_NOT_AUTHORIZATION",
+  "as_of": "2026-12-08",
+  "repository_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "priority_rule": "Financial/causal prerequisites first; upside does not override gates. No calendar or staffing commitment is asserted.",
+  "items": [
+    {
+      "id": "G3-R1",
+      "title": "Make economic units and fee evidence executable contracts",
+      "owner_role": "Financial-kernel and venue-adapter maintainers",
+      "timing": "NOW",
+      "depends_on": [],
+      "hard_prerequisites": [
+        "Preserve the pinned exact-arithmetic and dated instrument-reality contracts.",
+        "Confirm the semantic convention of USD-per-USDT before changing callers; document all affected research results.",
+        "Use current official generic rules only as generic rules; account-specific rates require separate evidence."
+      ],
+      "reviewable_output": "Direction/fee evidence specification; affected caller inventory; exact reciprocal and fee-vintage fixtures; dated rule-snapshot schema.",
+      "acceptance": "USD-per-USDT 0.9/1/1.1 and IRR/TMN reciprocal roundtrips obey dimensions. Received-asset fees reconcile gross/net quantities. A simulated fee revision uses the correct historical version; unknown account tier cannot claim a discount.",
+      "stop_rule": "Do not publish directional premium or cost comparisons while unit convention or historical rule selection is unresolved. Stop scope expansion once traced fixtures and integration contract are satisfied.",
+      "effort_and_maintenance": "Small-to-medium bounded refactor plus periodic rule review. Prioritize a dated rule registry over continual patching of duplicate constants.",
+      "evidence": "M04/M15; independent read-only helper probes; venue_contracts.py, adapters/nobitex.py and their tests. Root later identified the FX finding as corroboration of existing Q12, not a new independent risk count.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    },
+    {
+      "id": "G3-R2",
+      "title": "Measure parent obligations and capacity jointly with execution cost",
+      "owner_role": "Execution research and accounting maintainers",
+      "timing": "NOW",
+      "depends_on": [
+        "G3-R1"
+      ],
+      "hard_prerequisites": [
+        "Declare whether parent objective is a gross fill, net inventory target, liquidation or discretionary admission.",
+        "Keep resource/depth/lifecycle invariants as hard constraints independent of the score.",
+        "Choose real qualification thresholds only from an explicit use case and evidence; synthetic defaults are not venue requirements."
+      ],
+      "reviewable_output": "Parent-order outcome schema and report; completion/cost frontier; complete per-parent residual and inflight records.",
+      "acceptance": "Zero-trade cannot qualify after a committed parent objective; a canceled partial order keeps fills and residual. No reuse of liquidity or reservations. Report exact denominators. A policy ranking must show cost and completion separately under queue/depth sensitivities.",
+      "stop_rule": "Fail qualification for unresolved parent requirements even if filled cost or proxy reward is attractive. Stop experiments on conservation/depth/resource failures and preserve failure records.",
+      "effort_and_maintenance": "Medium schema and reporting work; low recurring maintenance once parent semantics are shared.",
+      "evidence": "Isolated frozen experiment and all scenario results; domain/execution/capacity_curve.py direct read. M01 motivates a terminal obligation but does not set project thresholds.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    },
+    {
+      "id": "G3-R3",
+      "title": "Consolidate lifecycle semantics and expose queue uncertainty",
+      "owner_role": "Replay and execution-qualification maintainers",
+      "timing": "NOW",
+      "depends_on": [
+        "G3-R1"
+      ],
+      "hard_prerequisites": [
+        "Keep conservative, central and optimistic queue outcomes distinct.",
+        "Do not assume matching priority or aggressor labels without a dated venue contract.",
+        "Use only licensed/publicly permitted test fixtures; avoid authenticated order submission."
+      ],
+      "reviewable_output": "Cross-module lifecycle fixture pack; queue sensitivity card; narrowly scoped external semantic comparison only if needed.",
+      "acceptance": "Duplicate/reordered cumulative reports post once; fills arriving after cancel request persist; replacements cannot overlap reserved quantity; no double counting trade-induced depth reduction; all queue assumptions reconcile cash and inventory.",
+      "stop_rule": "Stop at any duplicate posting, released unresolved reservation, impossible queue priority, overlapping replacement or reused depth. Do not select one queue result merely because it gives better PnL.",
+      "effort_and_maintenance": "Medium consolidation; retain targeted regression fixtures. External differential harness is optional and should remain narrow.",
+      "evidence": "M04/M13; direct depth_replay.py and queue_replay.py inspection; separate exact cancel-race and queue-ambiguity fixtures.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    },
+    {
+      "id": "G3-R4",
+      "title": "Calibrate liquidity and impact by side, scale and regime",
+      "owner_role": "Market-data and execution research maintainers",
+      "timing": "SHORT_TERM_AFTER_PREREQUISITES",
+      "depends_on": [
+        "G3-R1",
+        "G3-R2",
+        "G3-R3"
+      ],
+      "hard_prerequisites": [
+        "Dated complete-enough depth/trade windows with gap and clock quality flags.",
+        "Separate observed depth walk from modeled subsequent market response.",
+        "R1–R3 measurement and lifecycle contracts; no claimed impact estimate from unobserved hypothetical interventions."
+      ],
+      "reviewable_output": "Venue/side/size/regime support matrix; chronological holdout error/calibration cards; assumptions and unavailable outcomes.",
+      "acceptance": "Predeclare supported participation/size bands and holdout comparison; calibration residuals and interval coverage are reported per side/regime. Reject improvement that vanishes under conservative depth or depends on out-of-support extrapolation.",
+      "stop_rule": "Stop if data cannot identify simple baselines or chronological improvement vanishes outside calibration support. Do not fit a complex simulator to conceal missing coverage.",
+      "effort_and_maintenance": "Medium research effort and ongoing recalibration; stop before building a large simulator when sparse data cannot identify even simple models.",
+      "evidence": "M01/M02/M10/M13; execution_costs.py and depth_replay.py; paired synthetic impact/latency sensitivity with all negative outcomes retained.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    },
+    {
+      "id": "G3-R5",
+      "title": "Validate microstructure features and inventory quoting against simple baselines",
+      "owner_role": "Feature and passive-strategy researchers",
+      "timing": "SHORT_TERM_AFTER_PREREQUISITES",
+      "depends_on": [
+        "G3-R1",
+        "G3-R2",
+        "G3-R3"
+      ],
+      "hard_prerequisites": [
+        "Causal feature cutoffs and dated trade-side semantics.",
+        "R2/R3 completion and queue-aware fill evaluation.",
+        "Feature names distinguish a calculation from an empirically validated predictive interpretation."
+      ],
+      "reviewable_output": "Feature naming contract; untouched-block future-markout study against mid/weighted-mid and no-signal baselines.",
+      "acceptance": "Compare against mid/weighted-mid and no-signal policy on untouched time blocks; report net markouts, completion and uncertainty. Stop if effect changes sign under realistic costs, queue assumptions or label/volume-bucket sensitivity.",
+      "stop_rule": "Do not retain a predictive claim that fails realistic cost/queue or aggressor-label/bucket sensitivity. Freeze the holdout; record all tried variants.",
+      "effort_and_maintenance": "Small naming/documentation task plus medium bounded benchmarking. Maintain only features with an explicit use and evidence card.",
+      "evidence": "M03/M10/M11/M12; domain/microstructure.py; passive/markout paths. Contrary VPIN evidence is relevant to claims, not proof this implementation fails.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    },
+    {
+      "id": "G3-R6",
+      "title": "Extend treasury stress to issuer, venue, FX and settlement dependencies",
+      "owner_role": "Treasury, instrument and risk maintainers",
+      "timing": "NOW_FOR_CONTRACTS_LATER_FOR_CALIBRATION",
+      "depends_on": [
+        "G3-R1",
+        "G3-R2"
+      ],
+      "hard_prerequisites": [
+        "Distinguish instrument exposure from issuer claim, custody location, network and venue account.",
+        "Mark unavailable or unknown redemption/transfer routes unavailable; public documentation does not prove user eligibility.",
+        "Use actual rule/cashflow evidence before assigning empirical loss probabilities."
+      ],
+      "reviewable_output": "Issuer/venue/network claim-access map; joint stress results; explicit unavailable conversion routes and source dates.",
+      "acceptance": "Blocked withdrawal preserves restricted wealth and removes spendability; redemption minimum/eligibility failure disables only that edge. Issuer and venue shocks can coexist. Depeg tests obey FX dimensions and cap aggregation across all balance states.",
+      "stop_rule": "Disable an analytical execution edge when necessary access, denomination, fee or transfer evidence is unknown. A document can describe terms without confirming user eligibility; do not personalize it.",
+      "effort_and_maintenance": "Medium schema/scenario work; regular document review and mapping maintenance. Start with explicit stress assumptions, not unsupported probability estimation.",
+      "evidence": "M06–M09/M16/M18; treasury_service.py, instrument master, prefunded arbitrage_route_planner.py, token_and_margin_audit.py and spot_risk.py.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    },
+    {
+      "id": "G3-R7",
+      "title": "Consolidate paper carry closeout with explicit liabilities and finite depth",
+      "owner_role": "Margin research and financial-kernel maintainers",
+      "timing": "NOW_FOR_RESEARCH_CORRECTION",
+      "depends_on": [
+        "G3-R1",
+        "G3-R2",
+        "G3-R3",
+        "G3-R6"
+      ],
+      "hard_prerequisites": [
+        "Preserve SpotOnlyAdmissionGate and zero funded margin authority.",
+        "Specify contract recourse, fee timing and collateral rules as known/unknown; do not assume negative-balance protection.",
+        "Reuse a shared partial-fill/settlement contract before labeling a position closed."
+      ],
+      "reviewable_output": "Unified paper carry adapter or marked-analytical status; exact partial-close, insolvency, accrual and renewal outcomes.",
+      "acceptance": "The two probe cases return residual exposure/debt rather than unconditional closed status. A full-depth insolvent close preserves 800 TMN debt in the example unless an evidenced rule writes it off. Fees continue accruing on unresolved debt per the declared contract.",
+      "stop_rule": "Never label thin-depth closeout complete or omit remaining debt unless an evidenced contract resolves it. Preserve all funded-margin gates; a research correction does not authorize margin.",
+      "effort_and_maintenance": "Medium consolidation; lower long-term maintenance than parallel fee/debt implementations.",
+      "evidence": "Exact pinned helper probes and direct tmn_carry.py read; margin.py and ADR0009; M18 only for distinguishing cashflows. Root reported corroboration of existing same-pin Q13 after independent discovery.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    },
+    {
+      "id": "G3-R8",
+      "title": "Compare constrained execution controllers only after simulator qualification",
+      "owner_role": "Execution researcher with dedicated RL reviewers",
+      "timing": "LATER_AFTER_R1_TO_R4",
+      "depends_on": [
+        "G3-R1",
+        "G3-R2",
+        "G3-R3",
+        "G3-R4"
+      ],
+      "hard_prerequisites": [
+        "R1–R4 contracts and empirical coverage for the intended venue/size band.",
+        "Parent deadline/completion, costs and independent inventory limits remain hard constraints.",
+        "No funded exploration; no reward objective may relax risk or authority."
+      ],
+      "reviewable_output": "Predeclared policy comparison; paired uncertainty and completion/tail-risk results; negative outcomes and compute stop record.",
+      "acceptance": "Predeclare economically material cost improvement subject to equal completion/tail-risk constraints; assess paired uncertainty and conservative queue/impact sensitivity. Stop if gains vanish under realistic fees, depend on violations, or fail untouched blocks.",
+      "stop_rule": "Reject gains driven by violations, terminal truncation, arbitrary shadow penalties or out-of-support liquidity. Stop optional RL if simpler controls meet service levels or gains fail untouched blocks.",
+      "effort_and_maintenance": "Medium classical-control experiment; high optional RL effort. Prefer the least complex policy that meets the same service level.",
+      "evidence": "M01–M03/M13/M14; frozen synthetic experiment including negative results; existing replay/capacity primitives. Dedicated RL reviewers own algorithm-specific assessment.",
+      "authority": "Offline research/proposal only; implementation or operational changes need task-specific authorization."
+    }
+  ]
+}

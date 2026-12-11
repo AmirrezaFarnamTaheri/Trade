@@ -1,0 +1,630 @@
+{
+  "status": "complete assigned strategy/outside-in comparison scope; not whole-repository or installed-host certification",
+  "reviewer": "outside_in",
+  "date": "2026-12-08",
+  "source_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "baseline": {
+    "file": "01-outside-in.md",
+    "sha256": "9ff9d9a008077afd33209745edbc126c913e90f0051cbb16af27d0d88ab668fc"
+  },
+  "report": "05-strategy-gaps-benchmarking.md",
+  "coverage_csv": "05-strategy-coverage.csv",
+  "findings": [
+    {
+      "id": "SG-01",
+      "title": "Explicit research and authority boundaries are valuable",
+      "classification": "Confirmed strength",
+      "severity": "P4",
+      "confidence": "verified for documentation; installed state unverified",
+      "authority_scope": "Personal research/paper; zero funded authority",
+      "source_references": [
+        {
+          "path": "PRODUCT.md",
+          "lines": "11-27,39,69-94",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/PRODUCT.md"
+        },
+        {
+          "path": "gym-core/docs/capabilities.md",
+          "lines": "9-18",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/capabilities.md"
+        },
+        {
+          "path": "README.md",
+          "lines": "7-26",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/README.md"
+        }
+      ],
+      "recommended_resolution": "Preserve source/installed/qualified/armed distinction and zero budget",
+      "acceptance_criteria": [
+        "Every status resolves to artifact, scope and evidence",
+        "source availability never grants authority"
+      ],
+      "stopping_rule": "source availability never grants authority",
+      "residual_risk": "Documentation cannot establish actual installed behavior",
+      "implementation_complexity": "Small maintenance; large effort for further stages",
+      "dependencies": "Canonical status owner",
+      "provenance": "First independent comparison, before peer reports",
+      "complete_evidence_and_reasoning": "### SG-01 — Preserve the explicit product boundary and evidence-stage language\n\n**Classification:** Confirmed documentation strength; source-to-installed accuracy remains unverified. **Importance:** P1 to preserve. **Confidence:** verified for the documents.\n\n`PRODUCT.md:11–27,39,69–94` identifies an individual researcher, distinguishes observation from spendability, prohibits models from order authority, limits funded loss to zero, and declines to claim qualified live results. `capabilities.md:9–18` separates source, installed, qualified, and armed states. This closely matches the independent baseline's evidence grades and authority model. `README.md:7–26` explicitly describes autonomy as a goal rather than a capability.\n\n**Implication:** The correct comparison is a local research/decision-support product with a separately protected potential executor, not an already authorized trading platform or a proven commercial SaaS business. External customer demand is therefore an optional business-expansion question; the immediate economics are the owner's research time, data/compute cost, capital opportunity cost, and operational burden.\n\n**Preserve:** zero funded-loss budget; no browser arming; explicit unverified observations; fixed research artifacts and failed-trial retention. Do not replace these with a generic all-in-one trading framework merely to increase feature count.",
+      "domain": "Product/governance",
+      "affected_component": "PRODUCT; capabilities; README",
+      "expected_behavior": "Research, installation, qualification and authority are distinct",
+      "actual_behavior": "Documents state distinct stages and zero funded-loss budget",
+      "root_cause": "Deliberate authority separation",
+      "impact": "Reduces accidental promotion of research into spending permission",
+      "existing_mitigations": [
+        "Separate protected executor",
+        "No model order authority"
+      ],
+      "alternative_resolutions": [
+        "Keep research-only scope permanently"
+      ],
+      "affected_downstream_components": "PRODUCT; capabilities; README",
+      "supporting_evidence": {
+        "report_section": "SG-01",
+        "source_references": [
+          {
+            "path": "PRODUCT.md",
+            "lines": "11-27,39,69-94",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/PRODUCT.md"
+          },
+          {
+            "path": "gym-core/docs/capabilities.md",
+            "lines": "9-18",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/capabilities.md"
+          },
+          {
+            "path": "README.md",
+            "lines": "7-26",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/README.md"
+          }
+        ],
+        "executed_probe": null,
+        "details": "### SG-01 — Preserve the explicit product boundary and evidence-stage language\n\n**Classification:** Confirmed documentation strength; source-to-installed accuracy remains unverified. **Importance:** P1 to preserve. **Confidence:** verified for the documents.\n\n`PRODUCT.md:11–27,39,69–94` identifies an individual researcher, distinguishes observation from spendability, prohibits models from order authority, limits funded loss to zero, and declines to claim qualified live results. `capabilities.md:9–18` separates source, installed, qualified, and armed states. This closely matches the independent baseline's evidence grades and authority model. `README.md:7–26` explicitly describes autonomy as a goal rather than a capability.\n\n**Implication:** The correct comparison is a local research/decision-support product with a separately protected potential executor, not an already authorized trading platform or a proven commercial SaaS business. External customer demand is therefore an optional business-expansion question; the immediate economics are the owner's research time, data/compute cost, capital opportunity cost, and operational burden.\n\n**Preserve:** zero funded-loss budget; no browser arming; explicit unverified observations; fixed research artifacts and failed-trial retention. Do not replace these with a generic all-in-one trading framework merely to increase feature count."
+      }
+    },
+    {
+      "id": "SG-02",
+      "title": "Checkpoint policy has competing elapsed and instant definitions",
+      "classification": "Confirmed defect",
+      "severity": "P1",
+      "confidence": "verified",
+      "authority_scope": "Decision-governance ambiguity; no direct capital side effect",
+      "source_references": [
+        {
+          "path": "PRODUCT.md",
+          "lines": "41-54",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/PRODUCT.md"
+        },
+        {
+          "path": "gym-core/docs/roadmap.md",
+          "lines": "43-52",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/roadmap.md"
+        },
+        {
+          "path": "docs/2027-02-08-checkpoint-protocol.md",
+          "lines": "9-16,20-49",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+        },
+        {
+          "path": "gym-core/src/gym/services/governance/checkpoint_2027_02_08.py",
+          "lines": "6-18",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/governance/checkpoint_2027_02_08.py"
+        }
+      ],
+      "recommended_resolution": "Ratify one policy version; map each sentence to evaluator and receipt; preserve prior versions",
+      "acceptance_criteria": [
+        "Two reviewers derive identical result",
+        "instant health is not elapsed reliability",
+        "block ambiguous advancement"
+      ],
+      "stopping_rule": "block ambiguous advancement",
+      "residual_risk": "A coherent policy can still choose scientifically insufficient evidence",
+      "implementation_complexity": "Small policy change; medium evidence integration",
+      "dependencies": "Policy owner and current intended scope",
+      "provenance": "Independent source comparison",
+      "complete_evidence_and_reasoning": "### SG-02 — The February checkpoint has competing policy definitions\n\n**Classification:** Confirmed governance inconsistency. **Severity:** P1. **Confidence:** verified from current documents and source; no claim is made about the provenance or legitimacy of the recorded owner directive.\n\n`PRODUCT.md:41–54` requires a preceding 30-day feed-quality record and independently consumed holdout. `docs/2027-02-08-checkpoint-protocol.md:9–16` calls its thresholds non-relaxable but replaces elapsed feed/forward waits with Instant Mode under a recorded November 24 owner directive. The same protocol still requires the 30-day coverage table and prospective continuity audit at lines 27–36, while `roadmap.md:45–52` retains the registered prospective checkpoint. `services/governance/checkpoint_2027_02_08.py:6–18` pins the protocol bytes, date, and trial count; a digest can freeze contradictory semantics without reconciling them.\n\n**Expected:** one explicit owner-ratified policy version states the gate's decision, applicable time windows, evidence claims, and dependencies. A changed policy preserves the prior version and the reason for change; historical diagnostics do not imply observed future reliability.\n\n**Low-cost falsification:** construct a policy traceability table connecting each gate sentence to its evaluator and required receipt. Ask whether two independent reviewers using only current normative documents reach the same go/no-go result on a single fixed evidence packet. Any disagreement caused by contradictory definitions fails the checkpoint's determinacy, not necessarily the underlying strategy.\n\n**Stopping rule:** until resolved, the gate is BLOCKED/ambiguous; neither a source hash nor an Instant PASS may authorize expanding funded-path work. This does not alter the owner's existing authorization; it is an audit recommendation and does not reopen frozen data.",
+      "domain": "Governance/scientific validity",
+      "affected_component": "Checkpoint protocol; PRODUCT; roadmap; checkpoint constants",
+      "expected_behavior": "One coherent current policy produces a determinate decision",
+      "actual_behavior": "Instant replacement of calendar waits coexists with current 30-day/prospective requirements",
+      "root_cause": "Multiple normative sources changed without resolving their semantic relationship",
+      "impact": "Reviewers can disagree on what PASS permits or which evidence is required",
+      "existing_mitigations": [
+        "Owner directive is recorded; no claim it is invalid",
+        "PASS explicitly does not arm"
+      ],
+      "alternative_resolutions": [
+        "Retain Instant Mode only for exploratory diagnostics; use stronger prospective route"
+      ],
+      "affected_downstream_components": "Checkpoint protocol; PRODUCT; roadmap; checkpoint constants",
+      "supporting_evidence": {
+        "report_section": "SG-02",
+        "source_references": [
+          {
+            "path": "PRODUCT.md",
+            "lines": "41-54",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/PRODUCT.md"
+          },
+          {
+            "path": "gym-core/docs/roadmap.md",
+            "lines": "43-52",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/roadmap.md"
+          },
+          {
+            "path": "docs/2027-02-08-checkpoint-protocol.md",
+            "lines": "9-16,20-49",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+          },
+          {
+            "path": "gym-core/src/gym/services/governance/checkpoint_2027_02_08.py",
+            "lines": "6-18",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/governance/checkpoint_2027_02_08.py"
+          }
+        ],
+        "executed_probe": null,
+        "details": "### SG-02 — The February checkpoint has competing policy definitions\n\n**Classification:** Confirmed governance inconsistency. **Severity:** P1. **Confidence:** verified from current documents and source; no claim is made about the provenance or legitimacy of the recorded owner directive.\n\n`PRODUCT.md:41–54` requires a preceding 30-day feed-quality record and independently consumed holdout. `docs/2027-02-08-checkpoint-protocol.md:9–16` calls its thresholds non-relaxable but replaces elapsed feed/forward waits with Instant Mode under a recorded November 24 owner directive. The same protocol still requires the 30-day coverage table and prospective continuity audit at lines 27–36, while `roadmap.md:45–52` retains the registered prospective checkpoint. `services/governance/checkpoint_2027_02_08.py:6–18` pins the protocol bytes, date, and trial count; a digest can freeze contradictory semantics without reconciling them.\n\n**Expected:** one explicit owner-ratified policy version states the gate's decision, applicable time windows, evidence claims, and dependencies. A changed policy preserves the prior version and the reason for change; historical diagnostics do not imply observed future reliability.\n\n**Low-cost falsification:** construct a policy traceability table connecting each gate sentence to its evaluator and required receipt. Ask whether two independent reviewers using only current normative documents reach the same go/no-go result on a single fixed evidence packet. Any disagreement caused by contradictory definitions fails the checkpoint's determinacy, not necessarily the underlying strategy.\n\n**Stopping rule:** until resolved, the gate is BLOCKED/ambiguous; neither a source hash nor an Instant PASS may authorize expanding funded-path work. This does not alter the owner's existing authorization; it is an audit recommendation and does not reopen frozen data."
+      }
+    },
+    {
+      "id": "SG-03",
+      "title": "Instant evaluator passes stale feed and omitted G2 conditions",
+      "classification": "Confirmed defect",
+      "severity": "P1",
+      "confidence": "verified by isolated source execution",
+      "authority_scope": "On-demand CLI/report; read-only DB queries plus report output; no tracked scheduler invocation found in inspected paths; no capital authority",
+      "source_references": [
+        {
+          "path": "gym-core/scripts/instant_gate_check.py",
+          "lines": "105-152,452-474,478-558,561-589",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/instant_gate_check.py"
+        },
+        {
+          "path": "docs/2027-02-08-checkpoint-protocol.md",
+          "lines": "13-16",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+        }
+      ],
+      "recommended_resolution": "Enforce typed finite aligned artifacts, exact sample bounds and every required diagnostic; otherwise demote/retire gate",
+      "acceptance_criteria": [
+        "Stale/empty depth fails",
+        "failed holdout or placebo fails regardless of full DSR",
+        "post-end data cannot extend sample",
+        "no G2 use until satisfied"
+      ],
+      "stopping_rule": "no G2 use until satisfied",
+      "residual_risk": "Mocked Candidate B diagnostics isolate decision contract, not economic edge; no actual invalid funded promotion",
+      "implementation_complexity": "Small expression/schema changes; medium report regeneration",
+      "dependencies": "SG-02 canonical policy and canonical accounting",
+      "provenance": "Independently observed and reproduced; root repeated",
+      "complete_evidence_and_reasoning": "### SG-03 — The instant evaluator does not enforce its own stated G1/G2 evidence contract\n\n**Classification:** Confirmed source-level gate omissions; outcome on real data not exercised. **Severity:** P1. **Confidence:** verified in source.\n\n`scripts/instant_gate_check.py:105–152` records `lag_s`, but the pass expression at line 142 does not use it, does not measure source freshness, and checks only that any depth/non-Wallex rows exist. That cannot establish the protocol's zero lag/current recorded feed, much less 30-day reliability. Candidate B at lines 452–474 reports holdout metrics and placebo but gates on **full-sample** DSR, positive holdout Sharpe, a causality check, and PBO; it does not require the reported placebo p-value below 0.05 or holdout DSR at least 0.95. Holdout selection at lines 453–454 has a lower date bound but no fixed end bound.\n\nThe Candidate A mark calculation at lines 199–229 first changes holdings at the current open and then applies that new holding state to the preceding open-to-open return. That is a strongly supported timing-defect hypothesis; an isolated independent fixture is still needed before treating measured output corruption as reproduced.\n\n**Mitigations:** `write_instant_report` now leaves G3 UNKNOWN without a provided receipt (lines 490–508), and G4 remains OPEN; source returns/report labels do not themselves arm the protected executor. The report's claim “Caveats Resolved” (line 497) is therefore stronger than the inspected evaluator justifies.\n\n**Action:** demote Instant Mode to exploratory diagnostics until each gate has an exact testable contract, typed provenance, fixed samples, and independent verification. Reuse valid diagnostics; do not infer that the entire research platform lacks stronger evaluation paths.",
+      "demonstrated": {
+        "G1": {
+          "lag_seconds": 864000,
+          "depth_value": "{}",
+          "nobitex_row_count": 1,
+          "passed": true
+        },
+        "Candidate_B": {
+          "full_dsr": 0.99,
+          "holdout_dsr": 0.01,
+          "placebo_p": 0.99,
+          "passes_g2_instant": true
+        }
+      },
+      "reproduction": {
+        "file": "05-instant-gate-probes.py",
+        "lines": "32-56,109-126",
+        "result": "05-instant-gate-probe-results.json",
+        "command": "PYTHONDONTWRITEBYTECODE=1 python tradinggym-audit/05-instant-gate-probes.py",
+        "real_data_or_network": false,
+        "mocks": "G1 URL response and temporary SQLite; Candidate B numerical diagnostics and optimizer, actual final decision expression"
+      },
+      "domain": "Scientific validity/data quality",
+      "affected_component": "check_g1_instant; eval_candidate_b_sealed_holdout",
+      "expected_behavior": "Freshness, depth, exact sample and all mandatory diagnostics govern the same result",
+      "actual_behavior": "Stale/empty depth accepted; full DSR permits Candidate B PASS despite failed holdout/placebo; no upper sample bound",
+      "root_cause": "Required reported values omitted from decision predicates",
+      "impact": "Unsupported research gate labels may influence checkpoint continuation",
+      "existing_mitigations": [
+        "G3 UNKNOWN without receipt",
+        "G4 OPEN",
+        "No protected-submit call in evaluated functions"
+      ],
+      "alternative_resolutions": [
+        "Retire this promotion path after migration; retain historical diagnostic reproducer"
+      ],
+      "affected_downstream_components": "check_g1_instant; eval_candidate_b_sealed_holdout",
+      "supporting_evidence": {
+        "report_section": "SG-03",
+        "source_references": [
+          {
+            "path": "gym-core/scripts/instant_gate_check.py",
+            "lines": "105-152,452-474,478-558,561-589",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/instant_gate_check.py"
+          },
+          {
+            "path": "docs/2027-02-08-checkpoint-protocol.md",
+            "lines": "13-16",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/2027-02-08-checkpoint-protocol.md"
+          }
+        ],
+        "executed_probe": {
+          "file": "05-instant-gate-probes.py",
+          "lines": "32-56,109-126",
+          "result": "05-instant-gate-probe-results.json",
+          "command": "PYTHONDONTWRITEBYTECODE=1 python tradinggym-audit/05-instant-gate-probes.py",
+          "real_data_or_network": false,
+          "mocks": "G1 URL response and temporary SQLite; Candidate B numerical diagnostics and optimizer, actual final decision expression"
+        },
+        "details": "### SG-03 — The instant evaluator does not enforce its own stated G1/G2 evidence contract\n\n**Classification:** Confirmed source-level gate omissions; outcome on real data not exercised. **Severity:** P1. **Confidence:** verified in source.\n\n`scripts/instant_gate_check.py:105–152` records `lag_s`, but the pass expression at line 142 does not use it, does not measure source freshness, and checks only that any depth/non-Wallex rows exist. That cannot establish the protocol's zero lag/current recorded feed, much less 30-day reliability. Candidate B at lines 452–474 reports holdout metrics and placebo but gates on **full-sample** DSR, positive holdout Sharpe, a causality check, and PBO; it does not require the reported placebo p-value below 0.05 or holdout DSR at least 0.95. Holdout selection at lines 453–454 has a lower date bound but no fixed end bound.\n\nThe Candidate A mark calculation at lines 199–229 first changes holdings at the current open and then applies that new holding state to the preceding open-to-open return. That is a strongly supported timing-defect hypothesis; an isolated independent fixture is still needed before treating measured output corruption as reproduced.\n\n**Mitigations:** `write_instant_report` now leaves G3 UNKNOWN without a provided receipt (lines 490–508), and G4 remains OPEN; source returns/report labels do not themselves arm the protected executor. The report's claim “Caveats Resolved” (line 497) is therefore stronger than the inspected evaluator justifies.\n\n**Action:** demote Instant Mode to exploratory diagnostics until each gate has an exact testable contract, typed provenance, fixed samples, and independent verification. Reuse valid diagnostics; do not infer that the entire research platform lacks stronger evaluation paths."
+      }
+    },
+    {
+      "id": "SG-04",
+      "title": "Desk mixes static verification and assumed arithmetic with observations",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified in source; peer UI-contract corroboration",
+      "authority_scope": "Active authenticated local read-only routes; funded false",
+      "source_references": [
+        {
+          "path": "gym-core/src/gym/api/server.py",
+          "lines": "571-575",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/server.py"
+        },
+        {
+          "path": "gym-core/src/gym/api/desk.py",
+          "lines": "51-58",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/desk.py"
+        },
+        {
+          "path": "gym-core/src/gym/services/trading/desk_projections.py",
+          "lines": "121-154,186-209,219-267",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/desk_projections.py"
+        }
+      ],
+      "recommended_resolution": "Show per-field provenance; UNKNOWN for absent receipts; label calculator assumptions or use canonical replay",
+      "acceptance_criteria": [
+        "Empty stores cannot look verified",
+        "real results link exact artifacts",
+        "no qualification from static projection"
+      ],
+      "stopping_rule": "no qualification from static projection",
+      "residual_risk": "Modeled replay is still not observed venue behavior",
+      "implementation_complexity": "Small labels; medium real evidence integration",
+      "dependencies": "ARCH-01/02 and canonical status owner",
+      "provenance": "Initial source comparison then peer corroboration",
+      "complete_evidence_and_reasoning": "### SG-04 — New Desk presents static capability assertions beside real observations\n\n**Classification:** Confirmed implementation/documentation mismatch and potential decision-support risk. **Severity:** P2. **Confidence:** verified in source; browser interpretation not yet observed.\n\nDesk is installed by `api/server.py:571–575`, exposes routes in `api/desk.py:51–58`, and reads actual collector data for some projections. However, `desk_projections.py:121–154` creates five specialist qualification records with hard-coded `operational_integration=\"VERIFIED\"`, `prospective_evidence=\"NONE\"`, and `economic_qualification=\"UNQUALIFIED\"`. The latter two labels also differ from the documented `QualificationRecord` enumerations. Lines 186–209 hard-code paper-readiness and custody state instead of deriving them from qualified-host or capability receipts. Lines 219–267 calculate “counterfactual twins” from user-supplied/default basis-point arithmetic; no saved event stream, holdings path, or fill model is an input.\n\n**Positive boundary:** these outputs explicitly set `funded_authority=False`; the route does not submit orders. **Risk:** a hypothetical arithmetic calculator and registry declarations can be read as verified operational/replay evidence if the interface does not expose their provenance and limitations.\n\n**Smallest intervention:** label each field as observed, declared, assumed, computed, or independently verified, with source/timestamp/artifact references where applicable; rename or limit the twins as a supplied-input sensitivity calculator unless they replay a concrete artifact. Never fabricate a confirmed custody state where actual state is unavailable.",
+      "domain": "Operator UX/governance",
+      "affected_component": "Desk API and projections",
+      "expected_behavior": "Verified readiness and empirical scenarios derive from scoped receipts and artifacts",
+      "actual_behavior": "Readiness and verification are static; twins use supplied/default arithmetic without event replay",
+      "root_cause": "Projection combines observed, declared and assumed values without uniform provenance",
+      "impact": "Operator can mistake illustrative or declared state for demonstrated capability",
+      "existing_mitigations": [
+        "Funded authority false",
+        "Read-only routes",
+        "Other qualification dimensions unqualified/pending"
+      ],
+      "alternative_resolutions": [
+        "Remove duplicate projection; consume existing reference replay/evidence owners"
+      ],
+      "affected_downstream_components": "Desk API and projections",
+      "supporting_evidence": {
+        "report_section": "SG-04",
+        "source_references": [
+          {
+            "path": "gym-core/src/gym/api/server.py",
+            "lines": "571-575",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/server.py"
+          },
+          {
+            "path": "gym-core/src/gym/api/desk.py",
+            "lines": "51-58",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/desk.py"
+          },
+          {
+            "path": "gym-core/src/gym/services/trading/desk_projections.py",
+            "lines": "121-154,186-209,219-267",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/desk_projections.py"
+          }
+        ],
+        "executed_probe": null,
+        "details": "### SG-04 — New Desk presents static capability assertions beside real observations\n\n**Classification:** Confirmed implementation/documentation mismatch and potential decision-support risk. **Severity:** P2. **Confidence:** verified in source; browser interpretation not yet observed.\n\nDesk is installed by `api/server.py:571–575`, exposes routes in `api/desk.py:51–58`, and reads actual collector data for some projections. However, `desk_projections.py:121–154` creates five specialist qualification records with hard-coded `operational_integration=\"VERIFIED\"`, `prospective_evidence=\"NONE\"`, and `economic_qualification=\"UNQUALIFIED\"`. The latter two labels also differ from the documented `QualificationRecord` enumerations. Lines 186–209 hard-code paper-readiness and custody state instead of deriving them from qualified-host or capability receipts. Lines 219–267 calculate “counterfactual twins” from user-supplied/default basis-point arithmetic; no saved event stream, holdings path, or fill model is an input.\n\n**Positive boundary:** these outputs explicitly set `funded_authority=False`; the route does not submit orders. **Risk:** a hypothetical arithmetic calculator and registry declarations can be read as verified operational/replay evidence if the interface does not expose their provenance and limitations.\n\n**Smallest intervention:** label each field as observed, declared, assumed, computed, or independently verified, with source/timestamp/artifact references where applicable; rename or limit the twins as a supplied-input sensitivity calculator unless they replay a concrete artifact. Never fabricate a confirmed custody state where actual state is unavailable."
+      }
+    },
+    {
+      "id": "SG-05",
+      "title": "New qualification helper trusts incomplete supplied evidence",
+      "classification": "Confirmed defect in helper; integration risk",
+      "severity": "P1 if promotion consumer; P2 in currently established reach",
+      "confidence": "verified in source; peer negative fixtures executed and root repeated",
+      "authority_scope": "Definitions/reexports/tests found; no production promotion caller established; funded false",
+      "source_references": [
+        {
+          "path": "gym-core/src/gym/services/governance/qualification.py",
+          "lines": "45-80,156-238",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/governance/qualification.py"
+        },
+        {
+          "path": "gym-core/src/gym/services/prospective_release.py",
+          "lines": "20-134",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/prospective_release.py"
+        }
+      ],
+      "recommended_resolution": "Consume existing prospective evidence owners; harden or retire parallel wrapper while preserving useful dimensions",
+      "acceptance_criteria": [
+        "Q01 malformed packet set rejects",
+        "valid control passes only intended stage",
+        "no promotion wiring before contract"
+      ],
+      "stopping_rule": "no promotion wiring before contract",
+      "residual_risk": "Upstream validation could mitigate a use but requires actual caller evidence",
+      "implementation_complexity": "Medium integration; small validation subset",
+      "dependencies": "Q01/Q02, canonical prospective owner and promotion scope",
+      "provenance": "Independent source concern; later quant peer fixtures",
+      "complete_evidence_and_reasoning": "### SG-05 — Qualification is a promising multidimensional vocabulary, not yet self-authenticating evidence\n\n**Classification:** Confirmed useful design plus partial implementation/evidence-binding gaps. **Severity:** P1 if used to promote strategy claims; otherwise P2. **Confidence:** verified in inspected function; upstream caller guarantees not yet established.\n\n`qualification.py:45–80` distinguishes research, prospective, economic, operational, host, and authorization dimensions and sets conjunctive eligibility. This is aligned with the independent baseline and should be preserved. In `evaluate_strategy_qualification` (lines 156–238), however, `common_timestamps` is only counted; policy digests are checked for truthiness; custody verification is an input boolean; scalar DSR/placebo/stability claims arrive from the caller; computed SPA is reported without governing the verdict; and cost arrays are checked for key presence without a common-sample contract. These observations establish a boundary that needs a verified upstream evidence assembler, not proof that all callers are malicious or that live authority exists.\n\n**Low-cost falsification:** submit mismatched timestamp/return lengths, malformed digests, unsupported estimand labels, NaN statistics, empty stress surfaces, and clearly losing benchmark-relative returns using isolated fixtures. A QUALIFIED result should require a complete, internally coherent, finite, authenticated evidence packet rather than trusting supplied labels.",
+      "domain": "Scientific governance",
+      "affected_component": "evaluate_strategy_qualification",
+      "expected_behavior": "Qualified result requires aligned finite authenticated sample/cost/benchmark evidence",
+      "actual_behavior": "Timestamps counted only; supplied digest/custody/statistical fields trusted; peer malformed packets qualify",
+      "root_cause": "New wrapper duplicates policy without consuming canonical evidence assembler",
+      "impact": "Future consumers may inherit unsupported qualified claims; current live bypass unproven",
+      "existing_mitigations": [
+        "No established production caller",
+        "Funded false",
+        "Stronger prospective contracts already present"
+      ],
+      "alternative_resolutions": [
+        "Retire wrapper; derive status from verified canonical release while keeping dimensional vocabulary"
+      ],
+      "affected_downstream_components": "evaluate_strategy_qualification",
+      "supporting_evidence": {
+        "report_section": "SG-05",
+        "source_references": [
+          {
+            "path": "gym-core/src/gym/services/governance/qualification.py",
+            "lines": "45-80,156-238",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/governance/qualification.py"
+          },
+          {
+            "path": "gym-core/src/gym/services/prospective_release.py",
+            "lines": "20-134",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/prospective_release.py"
+          }
+        ],
+        "executed_probe": null,
+        "details": "### SG-05 — Qualification is a promising multidimensional vocabulary, not yet self-authenticating evidence\n\n**Classification:** Confirmed useful design plus partial implementation/evidence-binding gaps. **Severity:** P1 if used to promote strategy claims; otherwise P2. **Confidence:** verified in inspected function; upstream caller guarantees not yet established.\n\n`qualification.py:45–80` distinguishes research, prospective, economic, operational, host, and authorization dimensions and sets conjunctive eligibility. This is aligned with the independent baseline and should be preserved. In `evaluate_strategy_qualification` (lines 156–238), however, `common_timestamps` is only counted; policy digests are checked for truthiness; custody verification is an input boolean; scalar DSR/placebo/stability claims arrive from the caller; computed SPA is reported without governing the verdict; and cost arrays are checked for key presence without a common-sample contract. These observations establish a boundary that needs a verified upstream evidence assembler, not proof that all callers are malicious or that live authority exists.\n\n**Low-cost falsification:** submit mismatched timestamp/return lengths, malformed digests, unsupported estimand labels, NaN statistics, empty stress surfaces, and clearly losing benchmark-relative returns using isolated fixtures. A QUALIFIED result should require a complete, internally coherent, finite, authenticated evidence packet rather than trusting supplied labels."
+      }
+    },
+    {
+      "id": "SG-06",
+      "title": "Scope freeze and newer expansion lack one current decision reference",
+      "classification": "Improvement opportunity with confirmed document divergence",
+      "severity": "P2",
+      "confidence": "verified divergence; strategic cost is inference",
+      "authority_scope": "Product effort allocation; no unauthorized-expansion conclusion",
+      "source_references": [
+        {
+          "path": "gym-core/docs/roadmap.md",
+          "lines": "17-20,31-35",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/roadmap.md"
+        },
+        {
+          "path": "docs/architecture/tradinggym-v5.1-implementation.md",
+          "lines": "3-21,38-47",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/architecture/tradinggym-v5.1-implementation.md"
+        }
+      ],
+      "recommended_resolution": "Ratify current scope; measure one research/recovery workflow; spend on evidence before added families",
+      "acceptance_criteria": [
+        "Each addition solves measured bottleneck",
+        "compare fair simple alternative",
+        "stop unsupported breadth"
+      ],
+      "stopping_rule": "stop unsupported breadth",
+      "residual_risk": "Actual owner utility and cost were not measured",
+      "implementation_complexity": "Small decision experiment; medium possible consolidation",
+      "dependencies": "Owner time/cost budget and SG-02 policy",
+      "provenance": "Initial concern refined by newer supplied v5.1 specification",
+      "complete_evidence_and_reasoning": "### SG-06 — Scope is expanding faster than the stated freeze can explain\n\n**Classification:** Confirmed documentation divergence; strategic consequence is an inference. **Severity:** P2. **Confidence:** strongly supported.\n\nThe current roadmap freezes new views and executor changes pending G2 (`roadmap.md:17–20`) and limits active hypothesis trials (`:31–35`). Active Desk source introduces five specialist families and five allocator paradigms; treasury introduces cross-venue transfer suggestions; qualification introduces a new promotion vocabulary. The documentation need not forbid every implementation, and source availability is not deployment. Nevertheless, the present owner needs a versioned decision showing which freeze is current and which additions solve a measured bottleneck. Otherwise “finished work is in Git” does not provide a usable allocation-of-effort policy.\n\n**Proposal to test:** preserve the observation/research/evidence core; narrow the immediate product to one reproducible research decision and one operator recovery workflow. Price any broader specialist/treasury/allocator work against the same scarce research time and unresolved evidence gaps.\n\n**Initial comparison milestone:** SG-01 through SG-06 were written before reading any peer or historical review conclusions. The initial hypothesis about candidate-A timing remains explicitly unexercised. Subsequent supporting or conflicting reviewer material will be labeled as reconciliation evidence.",
+      "domain": "Product/economics/documentation",
+      "affected_component": "Roadmap and v5.1 expansion",
+      "expected_behavior": "One current scope decision ties scarce effort to measured user need",
+      "actual_behavior": "Older freeze coexists with newer supplied specification and broader implementation",
+      "root_cause": "Current guidance and acceptance are not reconciled across generations",
+      "impact": "Small-team time may fund breadth before reliable evidence or measured utility",
+      "existing_mitigations": [
+        "New supplied spec disconfirms unauthorized-expansion allegation",
+        "Zero-funded scope remains"
+      ],
+      "alternative_resolutions": [
+        "Local observatory",
+        "Evidence packager",
+        "Periodic decision support with manual execution"
+      ],
+      "affected_downstream_components": "Roadmap and v5.1 expansion",
+      "supporting_evidence": {
+        "report_section": "SG-06",
+        "source_references": [
+          {
+            "path": "gym-core/docs/roadmap.md",
+            "lines": "17-20,31-35",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/docs/roadmap.md"
+          },
+          {
+            "path": "docs/architecture/tradinggym-v5.1-implementation.md",
+            "lines": "3-21,38-47",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/docs/architecture/tradinggym-v5.1-implementation.md"
+          }
+        ],
+        "executed_probe": null,
+        "details": "### SG-06 — Scope is expanding faster than the stated freeze can explain\n\n**Classification:** Confirmed documentation divergence; strategic consequence is an inference. **Severity:** P2. **Confidence:** strongly supported.\n\nThe current roadmap freezes new views and executor changes pending G2 (`roadmap.md:17–20`) and limits active hypothesis trials (`:31–35`). Active Desk source introduces five specialist families and five allocator paradigms; treasury introduces cross-venue transfer suggestions; qualification introduces a new promotion vocabulary. The documentation need not forbid every implementation, and source availability is not deployment. Nevertheless, the present owner needs a versioned decision showing which freeze is current and which additions solve a measured bottleneck. Otherwise “finished work is in Git” does not provide a usable allocation-of-effort policy.\n\n**Proposal to test:** preserve the observation/research/evidence core; narrow the immediate product to one reproducible research decision and one operator recovery workflow. Price any broader specialist/treasury/allocator work against the same scarce research time and unresolved evidence gaps.\n\n**Initial comparison milestone:** SG-01 through SG-06 were written before reading any peer or historical review conclusions. The initial hypothesis about candidate-A timing remains explicitly unexercised. Subsequent supporting or conflicting reviewer material will be labeled as reconciliation evidence."
+      }
+    },
+    {
+      "id": "SG-07",
+      "title": "Candidate A attributes pre-entry movement to a new holding",
+      "classification": "Confirmed defect",
+      "severity": "P1",
+      "confidence": "verified by independent synthetic fixture",
+      "authority_scope": "On-demand research/report evaluator; no funded side effect; no claim other registered engines share defect",
+      "source_references": [
+        {
+          "path": "gym-core/scripts/instant_gate_check.py",
+          "lines": "199-229,247-266",
+          "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+          "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/instant_gate_check.py"
+        }
+      ],
+      "recommended_resolution": "Attribute preceding interval before current-open fills; reconcile cash/inventory/trade/daily histories; supersede and regenerate affected reports",
+      "acceptance_criteria": [
+        "Entry/exit gaps both signs agree with independent ledger",
+        "flat post-entry prices earn zero gross",
+        "no G2 use before reconciliation"
+      ],
+      "stopping_rule": "no G2 use before reconciliation",
+      "residual_risk": "Synthetic signal/data prove metric corruption, not overall Candidate A PASS or real dataset result",
+      "implementation_complexity": "Small repair; medium/unknown evidence regeneration",
+      "dependencies": "Report consumer inventory and SG-02 gate scope",
+      "provenance": "Independent derivation and reproduction; root repeated",
+      "complete_evidence_and_reasoning": "### SG-07 — Candidate A awards pre-entry price movement to a new holding\n\n**Classification:** Confirmed defect, independently reproduced. **Severity:** P1; blocks use of this evaluator for a checkpoint or edge claim. **Confidence:** verified. **Affected source:** `gym-core/scripts/instant_gate_check.py:199–229` at commit `3459570ee606ccaf9a794bd7588503891012242f`.\n\n**Expected:** A position entered at the current open earns returns only after entry. Holdings that existed during the preceding open-to-open interval own that interval's P&L. Closed-trade results and daily performance should describe the same economic history.\n\n**Actual / reproduction:** `05-instant-gate-probes.py` imports the source module without running its CLI, supplies 201 synthetic hourly bars and a one-entry signal, and executes the original event loop and metrics. Five equally weighted assets rise from 100 to 200 before the buy at the second open, then remain 200. All five trades therefore earn zero gross return and lose the modeled entry/exit fees. The evaluator's closed-trade sum is **−150 basis points** (five trades × −30 bp), but its daily curve reports **+99.55%**, annualized Sharpe **6.358**, and a 100-percentage-point unearned pre-entry return. Under the same aggregated daily fee assumptions, the independently computed compounded return is approximately **−0.299775%**.\n\n**Root cause:** `holding` is changed by a pending entry/exit before the code attributes `(current_open / previous_open) - 1` using that changed position. This credits pre-entry gains and omits the corresponding return on an exit bar. The tested fixture does not establish that the complete Candidate A gate passes, nor that any registered forward journal shares this defect; it establishes corruption of this evaluator's performance series.\n\n**Impact:** Invalid Sharpe/DSR/return inputs in any report generated by this path; contradictory trade and portfolio evidence; unsupported checkpoint decisions if those metrics are consumed. **Mitigations:** separate order-book condition, G3/G4, and zero-funded authority reduce immediate execution risk but do not repair the evidence.\n\n**Smallest repair recommendation:** attribute the interval with the pre-fill holding state, then apply open-time fills and fees; add entry-gap and exit-gap independent accounting fixtures plus trade-vs-daily reconciliation. Mark previously produced results from this function superseded and recompute from retained inputs; preserve the originals for history. Effort estimate: small implementation change, potentially larger evidence regeneration depending on downstream usage. **Stopping rule:** no new G2 claim from this function until the fixture, opposite-sign gaps, and consistent cash/position reconstruction pass.",
+      "demonstrated": {
+        "fixture": "5 equal-weight assets; entry at 200 after 100-to-200 gap; later prices 200",
+        "actual_return_pct": 99.55,
+        "same_daily_fee_expected_return_pct": -0.299775,
+        "closed_trade_net_bps_sum": -150,
+        "unearned_pre_entry_return": 1.0,
+        "ann_sharpe": 6.358
+      },
+      "reproduction": {
+        "file": "05-instant-gate-probes.py",
+        "lines": "59-106",
+        "result": "05-instant-gate-probe-results.json",
+        "command": "PYTHONDONTWRITEBYTECODE=1 python tradinggym-audit/05-instant-gate-probes.py",
+        "real_data_or_network": false,
+        "mocks": "Synthetic one-entry signal, candle data and FX; actual hourly event loop and _metrics retained"
+      },
+      "domain": "Financial/scientific correctness",
+      "affected_component": "eval_candidate_a_hourly_causal daily metrics",
+      "expected_behavior": "Only existing holdings earn the preceding interval; trade and daily P&L reconcile",
+      "actual_behavior": "Flat post-entry prices plus fees produce +99.55% daily result but -150bp aggregate closed trades in isolated fixture",
+      "root_cause": "Holding changed at current open before previous interval attribution",
+      "impact": "Invalid return/Sharpe/DSR inputs and contradictory checkpoint evidence",
+      "existing_mitigations": [
+        "Complete Candidate A PASS not demonstrated",
+        "Separate orderbook condition and G3/G4",
+        "No funded authority"
+      ],
+      "alternative_resolutions": [
+        "Move consumers to a verified self-financing evaluator; retain old artifacts for reproducibility"
+      ],
+      "affected_downstream_components": "eval_candidate_a_hourly_causal daily metrics",
+      "supporting_evidence": {
+        "report_section": "SG-07",
+        "source_references": [
+          {
+            "path": "gym-core/scripts/instant_gate_check.py",
+            "lines": "199-229,247-266",
+            "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+            "url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/scripts/instant_gate_check.py"
+          }
+        ],
+        "executed_probe": {
+          "file": "05-instant-gate-probes.py",
+          "lines": "59-106",
+          "result": "05-instant-gate-probe-results.json",
+          "command": "PYTHONDONTWRITEBYTECODE=1 python tradinggym-audit/05-instant-gate-probes.py",
+          "real_data_or_network": false,
+          "mocks": "Synthetic one-entry signal, candle data and FX; actual hourly event loop and _metrics retained"
+        },
+        "details": "### SG-07 — Candidate A awards pre-entry price movement to a new holding\n\n**Classification:** Confirmed defect, independently reproduced. **Severity:** P1; blocks use of this evaluator for a checkpoint or edge claim. **Confidence:** verified. **Affected source:** `gym-core/scripts/instant_gate_check.py:199–229` at commit `3459570ee606ccaf9a794bd7588503891012242f`.\n\n**Expected:** A position entered at the current open earns returns only after entry. Holdings that existed during the preceding open-to-open interval own that interval's P&L. Closed-trade results and daily performance should describe the same economic history.\n\n**Actual / reproduction:** `05-instant-gate-probes.py` imports the source module without running its CLI, supplies 201 synthetic hourly bars and a one-entry signal, and executes the original event loop and metrics. Five equally weighted assets rise from 100 to 200 before the buy at the second open, then remain 200. All five trades therefore earn zero gross return and lose the modeled entry/exit fees. The evaluator's closed-trade sum is **−150 basis points** (five trades × −30 bp), but its daily curve reports **+99.55%**, annualized Sharpe **6.358**, and a 100-percentage-point unearned pre-entry return. Under the same aggregated daily fee assumptions, the independently computed compounded return is approximately **−0.299775%**.\n\n**Root cause:** `holding` is changed by a pending entry/exit before the code attributes `(current_open / previous_open) - 1` using that changed position. This credits pre-entry gains and omits the corresponding return on an exit bar. The tested fixture does not establish that the complete Candidate A gate passes, nor that any registered forward journal shares this defect; it establishes corruption of this evaluator's performance series.\n\n**Impact:** Invalid Sharpe/DSR/return inputs in any report generated by this path; contradictory trade and portfolio evidence; unsupported checkpoint decisions if those metrics are consumed. **Mitigations:** separate order-book condition, G3/G4, and zero-funded authority reduce immediate execution risk but do not repair the evidence.\n\n**Smallest repair recommendation:** attribute the interval with the pre-fill holding state, then apply open-time fills and fees; add entry-gap and exit-gap independent accounting fixtures plus trade-vs-daily reconciliation. Mark previously produced results from this function superseded and recompute from retained inputs; preserve the originals for history. Effort estimate: small implementation change, potentially larger evidence regeneration depending on downstream usage. **Stopping rule:** no new G2 claim from this function until the fixture, opposite-sign gaps, and consistent cash/position reconstruction pass."
+      }
+    },
+    {
+      "id": "SG-08",
+      "title": "Dataset rights require artifact and intended-use provenance",
+      "classification": "Potential risk / missing evidence; current external terms verified",
+      "severity": "P1 before relevant broader use",
+      "confidence": "verified external text; governing artifact terms unverified",
+      "authority_scope": "Conditional; no violation, user-location, personal sanctions or legal-status conclusion",
+      "source_references": [],
+      "recommended_resolution": "Maintain hash/acquisition-date/terms/use rights register; obtain grant or use replacement for changed scope",
+      "acceptance_criteria": [
+        "Trace three checkpoint datasets to governing rights",
+        "no broader entitlement from public availability or code MIT label"
+      ],
+      "stopping_rule": "no broader entitlement from public availability or code MIT label",
+      "residual_risk": "Prior download terms or separate agreement may differ; applicability requires facts",
+      "implementation_complexity": "Small initial register; license/replacement cost unknown",
+      "dependencies": "Exact acquisition records, intended service scope and appropriate advice",
+      "provenance": "Independent baseline rights requirement; later primary-source discovery",
+      "complete_evidence_and_reasoning": "## SG-08 — Dataset rights need artifact-level provenance before a broader product or funded use\n\n**Classification:** Verified current external terms; repository applicability remains unresolved. **Priority:** P1 before external monetization or use outside the established research scope; not proof of a present violation. **Confidence:** verified for the published text, unverified for the owner's governing agreement/download history.\n\nThe official Binance public-data README separately links dataset terms while listing MIT for the repository. The retrieved dataset terms are dated August 26, 2026 and describe a noncommercial grant, personal non-production research limits, restrictions on live proprietary execution/paid signal uses, and separate commercial licensing. They also preserve prior downloads under their earlier terms. [D1–D2] Thus a code-license label or archive checksum cannot alone answer the rights question for a particular historical dataset, derived output, or proposed product. This audit has not established which terms governed each retained download, whether a separate agreement exists, or how the intended use is legally classified.\n\n**Required decision:** maintain a register keyed by exact dataset/version/hash and acquisition date, with provider, applicable archived terms, intended internal/derived/redistributed/live use, retention rights, and owner approval. If the intended use cannot be supported, keep the affected artifact within a documented allowed research scope, obtain appropriate rights, or replace it with a suitable source. Do not destroy retained scientific evidence without a separate retention decision. **Cheap falsification:** select the three datasets actually underpinning the next checkpoint; an independent reviewer should be able to trace each intended use to its governing grant. **Stop:** no assertion that a free public download or MIT source license automatically permits a commercial or live-use product.",
+      "external_sources": [
+        {
+          "url": "https://github.com/binance/binance-public-data/blob/master/README.md",
+          "retrieved": "2026-12-08"
+        },
+        {
+          "url": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+          "retrieved": "2026-12-08",
+          "observed_version": "1.0; dated 2026-08-26"
+        }
+      ],
+      "domain": "Data rights/product feasibility",
+      "affected_component": "Archive-derived research and proposed broader use",
+      "expected_behavior": "Exact artifact acquisition and governing agreement support each intended use",
+      "actual_behavior": "Current official terms separate dataset rights from repository code license; governing retained-download terms unavailable",
+      "root_cause": "Data rights and derived-use provenance require ownership separate from integrity hashes",
+      "impact": "May change feasible data source or business scope before relevant external/live use",
+      "existing_mitigations": [
+        "Private research scope",
+        "Prior-download terms or separate agreement may differ"
+      ],
+      "alternative_resolutions": [
+        "Stay within documented allowed research scope",
+        "Obtain appropriate rights",
+        "Use suitable replacement data"
+      ],
+      "affected_downstream_components": "Archive-derived research and proposed broader use",
+      "supporting_evidence": {
+        "report_section": "SG-08",
+        "source_references": [],
+        "executed_probe": null,
+        "details": "## SG-08 — Dataset rights need artifact-level provenance before a broader product or funded use\n\n**Classification:** Verified current external terms; repository applicability remains unresolved. **Priority:** P1 before external monetization or use outside the established research scope; not proof of a present violation. **Confidence:** verified for the published text, unverified for the owner's governing agreement/download history.\n\nThe official Binance public-data README separately links dataset terms while listing MIT for the repository. The retrieved dataset terms are dated August 26, 2026 and describe a noncommercial grant, personal non-production research limits, restrictions on live proprietary execution/paid signal uses, and separate commercial licensing. They also preserve prior downloads under their earlier terms. [D1–D2] Thus a code-license label or archive checksum cannot alone answer the rights question for a particular historical dataset, derived output, or proposed product. This audit has not established which terms governed each retained download, whether a separate agreement exists, or how the intended use is legally classified.\n\n**Required decision:** maintain a register keyed by exact dataset/version/hash and acquisition date, with provider, applicable archived terms, intended internal/derived/redistributed/live use, retention rights, and owner approval. If the intended use cannot be supported, keep the affected artifact within a documented allowed research scope, obtain appropriate rights, or replace it with a suitable source. Do not destroy retained scientific evidence without a separate retention decision. **Cheap falsification:** select the three datasets actually underpinning the next checkpoint; an independent reviewer should be able to trace each intended use to its governing grant. **Stop:** no assertion that a free public download or MIT source license automatically permits a commercial or live-use product."
+      }
+    }
+  ]
+}

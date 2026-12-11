@@ -1,0 +1,10 @@
+{
+  "schema": "lossless-test-receipts/1",
+  "artifacts": [
+    {
+      "path": "development-tests-01.txt.gz",
+      "decompressed_sha256": "81b3b48d757fabaf64dd86094abfee708a68389af97ed2e76a25b246c253a8fe",
+      "cause": "Test fixture omitted its evidence-directory mkdir; 3 queue tests passed and 28 fixture setups errored. No production code change was needed."
+    }
+  ]
+}

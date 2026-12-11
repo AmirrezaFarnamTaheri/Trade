@@ -1,0 +1,491 @@
+{
+  "as_of": "2026-12-09T00:00:00+00:00",
+  "authorization_gate": "INDEPENDENT_OWNER_LEGAL_AND_ROUTE_QUALIFICATION_REQUIRED",
+  "blocking_reasons": [
+    "BALANCE_UNVERIFIED",
+    "EVIDENCE_JOURNAL_UNAVAILABLE",
+    "OWNERSHIP_EVIDENCE_UNAVAILABLE",
+    "PRODUCT_EVIDENCE_JOURNAL_UNAVAILABLE",
+    "RECONCILIATION_NOT_CLEAR",
+    "VALUATION_EVIDENCE_JOURNAL_UNAVAILABLE"
+  ],
+  "consumed_at": "2026-12-09T00:00:00+00:00",
+  "dependency_exposures": [
+    {
+      "by_currency": [
+        {
+          "declared_marked_gross_quanta": 30000,
+          "holding_ids": [
+            "fixture-holding-a",
+            "fixture-holding-b"
+          ],
+          "scale": {
+            "asset": "USD",
+            "atomic_exponent": 2
+          }
+        }
+      ],
+      "dependency": {
+        "id": "fixture-bridge",
+        "version": 1
+      },
+      "unvalued_holding_ids": []
+    },
+    {
+      "by_currency": [
+        {
+          "declared_marked_gross_quanta": 30000,
+          "holding_ids": [
+            "fixture-holding-a",
+            "fixture-holding-b"
+          ],
+          "scale": {
+            "asset": "USD",
+            "atomic_exponent": 2
+          }
+        },
+        {
+          "declared_marked_gross_quanta": 500,
+          "holding_ids": [
+            "fixture-holding-c"
+          ],
+          "scale": {
+            "asset": "USDT",
+            "atomic_exponent": 2
+          }
+        }
+      ],
+      "dependency": {
+        "id": "fixture-custodian",
+        "version": 1
+      },
+      "unvalued_holding_ids": []
+    },
+    {
+      "by_currency": [
+        {
+          "declared_marked_gross_quanta": 30000,
+          "holding_ids": [
+            "fixture-holding-a",
+            "fixture-holding-b"
+          ],
+          "scale": {
+            "asset": "USD",
+            "atomic_exponent": 2
+          }
+        }
+      ],
+      "dependency": {
+        "id": "fixture-issuer-x",
+        "version": 1
+      },
+      "unvalued_holding_ids": []
+    },
+    {
+      "by_currency": [
+        {
+          "declared_marked_gross_quanta": 500,
+          "holding_ids": [
+            "fixture-holding-c"
+          ],
+          "scale": {
+            "asset": "USDT",
+            "atomic_exponent": 2
+          }
+        }
+      ],
+      "dependency": {
+        "id": "fixture-issuer-y",
+        "version": 1
+      },
+      "unvalued_holding_ids": []
+    },
+    {
+      "by_currency": [
+        {
+          "declared_marked_gross_quanta": 30000,
+          "holding_ids": [
+            "fixture-holding-a",
+            "fixture-holding-b"
+          ],
+          "scale": {
+            "asset": "USD",
+            "atomic_exponent": 2
+          }
+        },
+        {
+          "declared_marked_gross_quanta": 500,
+          "holding_ids": [
+            "fixture-holding-c"
+          ],
+          "scale": {
+            "asset": "USDT",
+            "atomic_exponent": 2
+          }
+        }
+      ],
+      "dependency": {
+        "id": "fixture-oracle",
+        "version": 1
+      },
+      "unvalued_holding_ids": []
+    }
+  ],
+  "evidence_resolution": [
+    {
+      "evidence_id": "fixture-document",
+      "reason": "EVIDENCE_JOURNAL_UNAVAILABLE",
+      "status": "UNAVAILABLE"
+    }
+  ],
+  "funded_authority": false,
+  "gross_claims": {
+    "by_currency": [
+      {
+        "declared_marked_gross_quanta": 30000,
+        "holding_ids": [
+          "fixture-holding-a",
+          "fixture-holding-b"
+        ],
+        "scale": {
+          "asset": "USD",
+          "atomic_exponent": 2
+        }
+      },
+      {
+        "declared_marked_gross_quanta": 500,
+        "holding_ids": [
+          "fixture-holding-c"
+        ],
+        "scale": {
+          "asset": "USDT",
+          "atomic_exponent": 2
+        }
+      }
+    ],
+    "unvalued_holding_ids": []
+  },
+  "holdings": [
+    {
+      "balance_source": "CALLER_SUPPLIED_UNVERIFIED",
+      "claim": {
+        "id": "fixture-claim-a",
+        "version": 1
+      },
+      "cycle_edges": [],
+      "declared_marked_gross_quanta": 10000,
+      "dependency_coverage_unqualified": true,
+      "economic_id": "fixture-economic-a",
+      "holding_id": "fixture-holding-a",
+      "issues": [
+        "BALANCE_UNVERIFIED",
+        "EVIDENCE_JOURNAL_UNAVAILABLE",
+        "OWNERSHIP_EVIDENCE_UNAVAILABLE",
+        "PRODUCT_EVIDENCE_JOURNAL_UNAVAILABLE",
+        "RECONCILIATION_NOT_CLEAR",
+        "VALUATION_EVIDENCE_JOURNAL_UNAVAILABLE"
+      ],
+      "marked_scale": {
+        "asset": "USD",
+        "atomic_exponent": 2
+      },
+      "quantity_quanta": 100,
+      "quantity_scale": {
+        "asset": "WRAPA",
+        "atomic_exponent": 0
+      },
+      "reachable_dependencies": [
+        {
+          "id": "fixture-bridge",
+          "version": 1
+        },
+        {
+          "id": "fixture-custodian",
+          "version": 1
+        },
+        {
+          "id": "fixture-issuer-x",
+          "version": 1
+        },
+        {
+          "id": "fixture-oracle",
+          "version": 1
+        }
+      ],
+      "snapshot_ref": "fixture-snapshot-a"
+    },
+    {
+      "balance_source": "CALLER_SUPPLIED_UNVERIFIED",
+      "claim": {
+        "id": "fixture-claim-b",
+        "version": 1
+      },
+      "cycle_edges": [],
+      "declared_marked_gross_quanta": 20000,
+      "dependency_coverage_unqualified": true,
+      "economic_id": "fixture-economic-b",
+      "holding_id": "fixture-holding-b",
+      "issues": [
+        "BALANCE_UNVERIFIED",
+        "EVIDENCE_JOURNAL_UNAVAILABLE",
+        "OWNERSHIP_EVIDENCE_UNAVAILABLE",
+        "PRODUCT_EVIDENCE_JOURNAL_UNAVAILABLE",
+        "RECONCILIATION_NOT_CLEAR",
+        "VALUATION_EVIDENCE_JOURNAL_UNAVAILABLE"
+      ],
+      "marked_scale": {
+        "asset": "USD",
+        "atomic_exponent": 2
+      },
+      "quantity_quanta": 200,
+      "quantity_scale": {
+        "asset": "WRAPB",
+        "atomic_exponent": 0
+      },
+      "reachable_dependencies": [
+        {
+          "id": "fixture-bridge",
+          "version": 1
+        },
+        {
+          "id": "fixture-custodian",
+          "version": 1
+        },
+        {
+          "id": "fixture-issuer-x",
+          "version": 1
+        },
+        {
+          "id": "fixture-oracle",
+          "version": 1
+        }
+      ],
+      "snapshot_ref": "fixture-snapshot-b"
+    },
+    {
+      "balance_source": "CALLER_SUPPLIED_UNVERIFIED",
+      "claim": {
+        "id": "fixture-claim-c",
+        "version": 1
+      },
+      "cycle_edges": [],
+      "declared_marked_gross_quanta": 500,
+      "dependency_coverage_unqualified": true,
+      "economic_id": "fixture-economic-c",
+      "holding_id": "fixture-holding-c",
+      "issues": [
+        "BALANCE_UNVERIFIED",
+        "EVIDENCE_JOURNAL_UNAVAILABLE",
+        "OWNERSHIP_EVIDENCE_UNAVAILABLE",
+        "PRODUCT_EVIDENCE_JOURNAL_UNAVAILABLE",
+        "RECONCILIATION_NOT_CLEAR",
+        "VALUATION_EVIDENCE_JOURNAL_UNAVAILABLE"
+      ],
+      "marked_scale": {
+        "asset": "USDT",
+        "atomic_exponent": 2
+      },
+      "quantity_quanta": 5,
+      "quantity_scale": {
+        "asset": "CASHC",
+        "atomic_exponent": 0
+      },
+      "reachable_dependencies": [
+        {
+          "id": "fixture-custodian",
+          "version": 1
+        },
+        {
+          "id": "fixture-issuer-y",
+          "version": 1
+        },
+        {
+          "id": "fixture-oracle",
+          "version": 1
+        }
+      ],
+      "snapshot_ref": "fixture-snapshot-c"
+    }
+  ],
+  "input_sha256": "8e0e6529df0d46379e3b09c58b49a5772c5a461e5a5b6528ba8814442c993768",
+  "legal_approval": null,
+  "limitations": [
+    "Dependency buckets overlap and must not be added as independent assets.",
+    "Stress is reachability under declared marks, not a loss forecast or enforceable recovery.",
+    "Unvalued holdings remain unknown; distinct currencies are not converted or netted.",
+    "Documentary availability and a reconciled simulation balance cannot grant ownership or route authority."
+  ],
+  "new_exposure_blocked": true,
+  "order_submitted": false,
+  "owner_id": "fixture-owner",
+  "ownership_adjudication": null,
+  "registry_id": "fixture-registry",
+  "registry_revision": 1,
+  "schema": "tradinggym-claim-dependencies/1",
+  "scope": {
+    "account_id": "fixture-account",
+    "environment": "paper",
+    "venue_id": "fixture-venue"
+  },
+  "source_authenticity_verified": false,
+  "status": "BLOCKED",
+  "stress_scenarios": [
+    {
+      "declared_affected": {
+        "by_currency": [
+          {
+            "declared_marked_gross_quanta": 30000,
+            "holding_ids": [
+              "fixture-holding-a",
+              "fixture-holding-b"
+            ],
+            "scale": {
+              "asset": "USD",
+              "atomic_exponent": 2
+            }
+          }
+        ],
+        "unvalued_holding_ids": []
+      },
+      "declared_affected_holding_ids": [
+        "fixture-holding-a",
+        "fixture-holding-b"
+      ],
+      "failed_nodes": [
+        {
+          "id": "fixture-issuer-x",
+          "version": 1
+        }
+      ],
+      "possible_affected": {
+        "by_currency": [
+          {
+            "declared_marked_gross_quanta": 30000,
+            "holding_ids": [
+              "fixture-holding-a",
+              "fixture-holding-b"
+            ],
+            "scale": {
+              "asset": "USD",
+              "atomic_exponent": 2
+            }
+          },
+          {
+            "declared_marked_gross_quanta": 500,
+            "holding_ids": [
+              "fixture-holding-c"
+            ],
+            "scale": {
+              "asset": "USDT",
+              "atomic_exponent": 2
+            }
+          }
+        ],
+        "unvalued_holding_ids": []
+      },
+      "possible_affected_holding_ids": [
+        "fixture-holding-a",
+        "fixture-holding-b",
+        "fixture-holding-c"
+      ],
+      "qualification": "UNQUALIFIED_UNKNOWN_DEPENDENCIES",
+      "scenario_id": "fixture-common-issuer"
+    },
+    {
+      "declared_affected": {
+        "by_currency": [],
+        "unvalued_holding_ids": []
+      },
+      "declared_affected_holding_ids": [],
+      "failed_nodes": [],
+      "possible_affected": {
+        "by_currency": [],
+        "unvalued_holding_ids": []
+      },
+      "possible_affected_holding_ids": [],
+      "qualification": "DECLARED_GRAPH_ONLY",
+      "scenario_id": "fixture-no-failure"
+    },
+    {
+      "declared_affected": {
+        "by_currency": [
+          {
+            "declared_marked_gross_quanta": 30000,
+            "holding_ids": [
+              "fixture-holding-a",
+              "fixture-holding-b"
+            ],
+            "scale": {
+              "asset": "USD",
+              "atomic_exponent": 2
+            }
+          },
+          {
+            "declared_marked_gross_quanta": 500,
+            "holding_ids": [
+              "fixture-holding-c"
+            ],
+            "scale": {
+              "asset": "USDT",
+              "atomic_exponent": 2
+            }
+          }
+        ],
+        "unvalued_holding_ids": []
+      },
+      "declared_affected_holding_ids": [
+        "fixture-holding-a",
+        "fixture-holding-b",
+        "fixture-holding-c"
+      ],
+      "failed_nodes": [
+        {
+          "id": "fixture-bridge",
+          "version": 1
+        },
+        {
+          "id": "fixture-oracle",
+          "version": 1
+        }
+      ],
+      "possible_affected": {
+        "by_currency": [
+          {
+            "declared_marked_gross_quanta": 30000,
+            "holding_ids": [
+              "fixture-holding-a",
+              "fixture-holding-b"
+            ],
+            "scale": {
+              "asset": "USD",
+              "atomic_exponent": 2
+            }
+          },
+          {
+            "declared_marked_gross_quanta": 500,
+            "holding_ids": [
+              "fixture-holding-c"
+            ],
+            "scale": {
+              "asset": "USDT",
+              "atomic_exponent": 2
+            }
+          }
+        ],
+        "unvalued_holding_ids": []
+      },
+      "possible_affected_holding_ids": [
+        "fixture-holding-a",
+        "fixture-holding-b",
+        "fixture-holding-c"
+      ],
+      "qualification": "DECLARED_GRAPH_ONLY",
+      "scenario_id": "fixture-overlapping-bridge-oracle"
+    }
+  ],
+  "unknown_dependency_holding_ids": [
+    "fixture-holding-a",
+    "fixture-holding-b",
+    "fixture-holding-c"
+  ]
+}

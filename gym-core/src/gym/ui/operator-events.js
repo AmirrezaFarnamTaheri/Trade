@@ -14,7 +14,7 @@ async function writeOfflineReview(button, action, value) {
     const result = await api("/api/offline-ticket-reviews", { method: "POST", body: JSON.stringify({ action, value }) });
     if (action === "record" && currentPreview === value) setHTML("ticket-output", `<p role="status">${esc(t("journalSaved"))} · ${code(result.preview_sha256)}</p>`);
     else if (action === "review") status.textContent = `${t("journalSaved")} · ${result.state}`;
-    await offlineReviews();
+    await offlineReviews({reset: true});
   } catch { if (action !== "record" || currentPreview === value) status.textContent = t("reviewWriteError"); }
   finally { if (button.isConnected) button.disabled = false; }
 }
@@ -23,6 +23,24 @@ $("ticket-output").addEventListener("click", event => {
   if (button && currentPreview) writeOfflineReview(button, "record", currentPreview);
 });
 $("offline-review-events").addEventListener("click", event => {
+  const latest = event.target.closest?.("[data-review-refresh]");
+  if (latest) {
+    latest.disabled = true;
+    offlineReviews({reset: true}).catch(() => {}).finally(() => {
+      const target = $("offline-review-events").querySelector("[data-review-refresh]");
+      if (target) { target.disabled = false; target.focus({preventScroll: true}); }
+    });
+    return;
+  }
+  const more = event.target.closest?.("[data-review-more]");
+  if (more) {
+    more.disabled = true;
+    offlineReviews({append: true}).catch(() => {}).finally(() => {
+      const target = $("offline-review-events").querySelector("[data-review-more]") || $("offline-review-page-status");
+      target?.focus({preventScroll: true});
+    });
+    return;
+  }
   const button = event.target.closest?.("[data-review-key]");
   if (button) writeOfflineReview(button, "review", { preview_sha256: button.dataset.reviewKey, decision: button.dataset.decision });
 });

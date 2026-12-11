@@ -1,0 +1,76 @@
+{
+  "pdf_pages": 11,
+  "selected_visual_review_pages": [
+    1,
+    7,
+    9,
+    11
+  ],
+  "unresolved_template_tokens": false,
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 3507,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 2,
+      "text_chars": 3873,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 3,
+      "text_chars": 3938,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 4,
+      "text_chars": 3860,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 5,
+      "text_chars": 4157,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 6,
+      "text_chars": 2507,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 7,
+      "text_chars": 2903,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 8,
+      "text_chars": 2813,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 9,
+      "text_chars": 2109,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 10,
+      "text_chars": 3257,
+      "out_of_page_or_margin_blocks": []
+    },
+    {
+      "page": 11,
+      "text_chars": 1418,
+      "out_of_page_or_margin_blocks": []
+    }
+  ],
+  "text_search_claims": {
+    "3,098": true,
+    "3,116": true,
+    "1,425": true,
+    "93.824%": true,
+    "48": true,
+    "109": true,
+    "user rejected MCP tool call": true
+  }
+}

@@ -14,9 +14,12 @@ class AsyncCovarianceReport:
     joint_coverage_ratio: float
     effective_overlap_ratio: float
     stale_mark_share: float
+    repair_frobenius_norm: float = 0.0
 
 
 def _log_return_intervals(series: list[tuple[datetime, float]]) -> list[tuple[float, float, float]]:
+    if any(at.utcoffset() is None or not math.isfinite(price) or price <= 0 for at, price in series):
+        raise ValueError("covariance observations require aware times and positive finite prices")
     ordered = sorted(series, key=lambda x: x[0])
     out: list[tuple[float, float, float]] = []
     for idx in range(1, len(ordered)):
@@ -47,11 +50,32 @@ def _hy_pair(
     return cov, overlaps
 
 
-def _jacobi_eigen_symmetric(mat: list[list[float]], max_iter: int = 80) -> tuple[list[float], list[list[float]]]:
-    """Pure-Python Jacobi eigenvalue decomposition for small/medium symmetric matrices."""
+def _jacobi_eigen_symmetric(
+    mat: list[list[float]], max_iter: int | None = None,
+) -> tuple[list[float], list[list[float]]]:
+    """Bounded pure-Python Jacobi decomposition for at most 64 dimensions.
+
+    The default rotation budget scales with dimension. The remaining
+    off-diagonal Frobenius norm must be below 1e-13 of the input norm;
+    exhaustion raises rather than silently discarding that residual.
+    """
     n = len(mat)
+    if n > 64 or any(len(row) != n for row in mat):
+        raise ValueError("Jacobi decomposition requires a square matrix of at most 64 dimensions")
+    if any(not math.isfinite(value) for row in mat for value in row):
+        raise ValueError("covariance matrix must be finite")
+    if any(mat[i][j] != mat[j][i] for i in range(n) for j in range(i)):
+        raise ValueError("covariance matrix must be symmetric")
+    if max_iter is None:
+        max_iter = max(80, 40 * n * n)
+    if type(max_iter) is not int or max_iter < 0:
+        raise ValueError("Jacobi rotation budget must be a nonnegative integer")
     a = [row[:] for row in mat]
     v = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    scale = math.hypot(*(value for row in mat for value in row))
+    if not math.isfinite(scale):
+        raise ValueError("covariance matrix norm exceeds the finite numerical contract")
+    tolerance = scale * 1e-13
     for _ in range(max_iter):
         max_val = 0.0
         p, q = 0, 1
@@ -60,10 +84,11 @@ def _jacobi_eigen_symmetric(mat: list[list[float]], max_iter: int = 80) -> tuple
                 if abs(a[i][j]) > max_val:
                     max_val = abs(a[i][j])
                     p, q = i, j
-        if max_val < 1e-12:
+        residual = math.hypot(*(a[i][j] for i in range(n) for j in range(n) if i != j))
+        if residual <= tolerance:
             break
         diff = a[q][q] - a[p][p]
-        theta = 0.5 * math.atan2(2.0 * a[p][q], diff) if abs(diff) > 1e-15 else math.pi / 4.0
+        theta = 0.5 * math.atan2(2.0 * a[p][q], diff)
         c, s = math.cos(theta), math.sin(theta)
         for i in range(n):
             if i != p and i != q:
@@ -78,23 +103,33 @@ def _jacobi_eigen_symmetric(mat: list[list[float]], max_iter: int = 80) -> tuple
             vip, viq = v[i][p], v[i][q]
             v[i][p] = c * vip - s * viq
             v[i][q] = s * vip + c * viq
+    residual = math.hypot(*(a[i][j] for i in range(n) for j in range(n) if i != j))
+    if residual > tolerance or any(not math.isfinite(a[i][i]) for i in range(n)):
+        raise ArithmeticError("Jacobi eigendecomposition did not converge within its rotation budget")
     return [a[i][i] for i in range(n)], v
 
 
 def _psd_repair(mat: list[list[float]], floor: float = 1e-12) -> tuple[list[list[float]], float]:
+    if not math.isfinite(floor) or floor < 0:
+        raise ValueError("spectral floor must be finite and nonnegative")
     n = len(mat)
     if n == 0:
         return [], 0.0
-    if n == 1:
-        val = max(floor, mat[0][0])
-        return [[val]], abs(val - mat[0][0])
     eigvals, eigvecs = _jacobi_eigen_symmetric(mat)
+    if min(eigvals) >= floor:
+        # A converged decomposition certifies that clipping is unnecessary;
+        # keep the original entries instead of introducing reconstruction error.
+        return [row[:] for row in mat], 0.0
     clipped = [max(floor, ev) for ev in eigvals]
-    repair_trace = sum(abs(c - e) for c, e in zip(clipped, eigvals, strict=True))
     repaired = [[0.0] * n for _ in range(n)]
     for i in range(n):
-        for j in range(n):
-            repaired[i][j] = sum(eigvecs[i][k] * clipped[k] * eigvecs[j][k] for k in range(n))
+        for j in range(i, n):
+            repaired[i][j] = repaired[j][i] = sum(
+                eigvecs[i][k] * clipped[k] * eigvecs[j][k] for k in range(n)
+            )
+    delta = [[repaired[i][j] - mat[i][j] for j in range(n)] for i in range(n)]
+    change_eigenvalues, _ = _jacobi_eigen_symmetric(delta)
+    repair_trace = sum(abs(value) for value in change_eigenvalues)
     return repaired, repair_trace
 
 
@@ -104,6 +139,8 @@ def hayashi_yoshida_covariance(
     stale_gap_s: float = 600.0,
 ) -> AsyncCovarianceReport:
     """Compute O(M_i + M_j) Hayashi-Yoshida overlap covariance with PSD repair and coverage diagnostics."""
+    if not math.isfinite(stale_gap_s) or stale_gap_s <= 0:
+        raise ValueError("stale gap must be positive and finite")
     symbols = tuple(sorted(series_by_symbol))
     n = len(symbols)
     intervals = {s: _log_return_intervals(series_by_symbol[s]) for s in symbols}
@@ -137,6 +174,9 @@ def hayashi_yoshida_covariance(
         joint_coverage_ratio=joint_cov,
         effective_overlap_ratio=overlap_ratio,
         stale_mark_share=stale_share,
+        repair_frobenius_norm=math.hypot(*(
+            repaired[i][j] - raw[i][j] for i in range(n) for j in range(n)
+        )),
     )
 
 

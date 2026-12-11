@@ -1,0 +1,86 @@
+{
+  "status": "COMPLETE_LOCAL_LABEL_CORRECTION_AND_CONFIRMED_VWAP_FIX",
+  "date": "2026-12-08",
+  "findings": [
+    "G3-R5 feature naming",
+    "Confirmed UNKNOWN-side VWAP population mismatch"
+  ],
+  "scope_extension": "Parent explicitly authorized minimal VWAP/eligible-trade correction after observed300 versus independent150 counterexample",
+  "source_changes": [
+    "gym-core/src/gym/domain/microstructure.py",
+    "gym-core/tests/test_followthrough_microstructure.py"
+  ],
+  "before_regression_results": {
+    "failed": 8,
+    "passed": 6,
+    "log": "10b-microstructure-before-pytest.log"
+  },
+  "after_regression_results": {
+    "passed": 18,
+    "failed": 0,
+    "seconds": 0.13,
+    "log": "10b-microstructure-after-pytest.log"
+  },
+  "verification": {
+    "weighted_mid_arithmetic_ast_unchanged": true,
+    "legacy_dataclass_field_names_unchanged": true,
+    "legacy_function_compatibility_samples_passed": 3,
+    "weighted_mid_formula": "(bid * ask_qty + ask * bid_qty) / (bid_qty + ask_qty), legacy nonpositive-total fallback preserved",
+    "unknown_side_vwap_before": "300",
+    "unknown_side_vwap_after": "150",
+    "expected_independent_cashflow_vwap": "150",
+    "public_fields_added_or_removed": [],
+    "public_value_semantics_corrected": [
+      "vwap uses all positive finite price/quantity prints",
+      "MicrostructureBar.total_trade_vol includes eligible unknown-aggressor volume"
+    ],
+    "metadata": {
+      "RichSnapshot": {
+        "microprice": {
+          "calculation": "L1_OPPOSITE_SIZE_WEIGHTED_MID",
+          "predictive_validation": "UNVALIDATED"
+        },
+        "vwap": {
+          "population": "ALL_POSITIVE_FINITE_TRADES_INCLUDING_UNKNOWN_AGGRESSOR"
+        },
+        "vpin": {
+          "calculation": "OBSERVED_AGGRESSOR_VOLUME_BUCKET_IMBALANCE",
+          "probability_calibration": "NOT_ESTABLISHED"
+        }
+      },
+      "MicrostructureBar": {
+        "open_micro": {
+          "calculation": "L1_OPPOSITE_SIZE_WEIGHTED_MID"
+        },
+        "high_micro": {
+          "calculation": "L1_OPPOSITE_SIZE_WEIGHTED_MID"
+        },
+        "low_micro": {
+          "calculation": "L1_OPPOSITE_SIZE_WEIGHTED_MID"
+        },
+        "close_micro": {
+          "calculation": "L1_OPPOSITE_SIZE_WEIGHTED_MID"
+        },
+        "total_trade_vol": {
+          "population": "ALL_POSITIVE_FINITE_TRADES_INCLUDING_UNKNOWN_AGGRESSOR"
+        },
+        "vwap": {
+          "population": "ALL_POSITIVE_FINITE_TRADES_INCLUDING_UNKNOWN_AGGRESSOR"
+        },
+        "vpin": {
+          "calculation": "OBSERVED_AGGRESSOR_VOLUME_BUCKET_IMBALANCE",
+          "probability_calibration": "NOT_ESTABLISHED"
+        }
+      }
+    },
+    "source_sha256": {
+      "gym-core/src/gym/domain/microstructure.py": "864e986a923ac856e41ce0f54cf080a338652fc0347605e41f472110019d7a29",
+      "gym-core/tests/test_followthrough_microstructure.py": "7ed259c9d53367d8b17df82d8865e6c6ae39d73e7ab7321caf398be9ed9ec5ca"
+    }
+  },
+  "ruff": "PASS",
+  "remaining": [
+    "Untouched-block future-markout, execution-cost/queue and aggressor/bucket-sensitivity validation requires separately justified data and preregistration"
+  ],
+  "funded_authority": false
+}

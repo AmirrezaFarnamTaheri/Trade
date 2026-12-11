@@ -1,0 +1,306 @@
+{
+  "schema": "tradinggym-traceability-inputs/1",
+  "source_commit": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+  "as_of_user_date": "2026-12-09",
+  "evidence_groups": {
+    "INSTR": {
+      "title": "Scoped instrument identity and venue semantics",
+      "paths": [
+        "gym-core/src/gym/domain/instruments/quanta.py",
+        "gym-core/src/gym/domain/instruments/reality.py",
+        "gym-core/src/gym/domain/venue_contracts.py",
+        "gym-core/src/gym/adapters/instrument_timeline.py",
+        "gym-core/tests/test_instrument_timeline.py",
+        "gym-core/tests/test_followthrough_financial.py"
+      ]
+    },
+    "AUTH": {
+      "title": "Existing independent capability and native approval boundaries",
+      "paths": [
+        "gym-core/src/gym/services/capabilities.py",
+        "gym-core/src/gym/services/venue_facts.py",
+        "gym-core/src/gym/services/governance/qualification.py",
+        "executor/exec-svc/src/arm_control.rs",
+        "executor/exec-svc/src/owner_evidence.rs",
+        "executor/exec-svc/tests/privileged_arming.rs",
+        "executor/exec-svc/tests/owner_evidence.rs"
+      ]
+    },
+    "HOST": {
+      "title": "Source-defined host and operator qualification, not an installed receipt",
+      "paths": [
+        "scripts/windows/Test-ExecutorInstalledHost.ps1",
+        "scripts/windows/Test-ExecutorOperator.ps1",
+        "scripts/windows/Test-ReadOnlyExecutor.ps1",
+        "scripts/windows/Test-UnprivilegedExecutorAccess.ps1",
+        "scripts/windows/Assert-ExecutorDrillManifest.ps1",
+        "gym-core/src/gym/services/arm_preflight.py",
+        "gym-core/tests/test_windows_service_access_gates.py"
+      ]
+    },
+    "FIN": {
+      "title": "Canonical exact accounting, observed-fact quarantine and lifecycle",
+      "paths": [
+        "gym-core/src/gym/domain/accounting/templates.py",
+        "gym-core/src/gym/domain/accounting/double_entry_ledger.py",
+        "gym-core/src/gym/services/trading/workflow_oms.py",
+        "gym-core/src/gym/adapters/persistence/financial_store.py",
+        "gym-core/tests/test_roadmap_financial_contracts.py",
+        "gym-core/tests/test_workflow_oms.py",
+        "gym-core/tests/test_financial_conservation_oracle.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/financial-contracts/report.md"
+      ]
+    },
+    "LIQ": {
+      "title": "New read-only exact dated-liquidity scope",
+      "paths": [
+        "gym-core/src/gym/services/treasury/liquidity_contracts.py",
+        "gym-core/src/gym/services/treasury/liquidity_ladder.py",
+        "gym-core/src/gym/services/treasury/liquidity_io.py",
+        "gym-core/tests/test_liquidity_ladder.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/financial-contracts/liquidity-example-result.json"
+      ]
+    },
+    "TREASURY": {
+      "title": "Preserved scoped treasury classification and unreserved advice",
+      "paths": [
+        "gym-core/src/gym/services/treasury/treasury_service.py",
+        "gym-core/src/gym/domain/accounting/valuation.py",
+        "gym-core/tests/test_specialists_and_treasury.py",
+        "gym-core/tests/test_followthrough_financial.py"
+      ]
+    },
+    "TARGET": {
+      "title": "Existing constrained spot targets and simple portfolio baselines",
+      "paths": [
+        "gym-core/src/gym/domain/target_portfolio.py",
+        "gym-core/src/gym/domain/target_portfolio_planner.py",
+        "gym-core/src/gym/domain/portfolio/meta_allocator.py",
+        "gym-core/src/gym/domain/portfolio/multiperiod_challenger.py",
+        "gym-core/tests/test_target_portfolio.py",
+        "gym-core/tests/test_hierarchical_risk_parity_reference.py"
+      ]
+    },
+    "CAPITAL": {
+      "title": "Existing exact ranked capital leases",
+      "paths": [
+        "gym-core/src/gym/services/trading/capital_arbiter.py",
+        "gym-core/src/gym/adapters/persistence/capital_leases.py",
+        "gym-core/tests/test_capital_arbiter.py"
+      ]
+    },
+    "CONTRACTS": {
+      "title": "Existing typed forecasts, proposals and decision frame",
+      "paths": [
+        "gym-core/src/gym/domain/forecasts/proposals.py",
+        "gym-core/src/gym/domain/forecasts/decision_frame.py",
+        "gym-core/src/gym/domain/target_protocol.py",
+        "gym-core/tests/test_followthrough_shared_target_contracts.py"
+      ]
+    },
+    "ATTRIBUTION": {
+      "title": "Preserved scoped attribution and slow/fast sleeve paths",
+      "paths": [
+        "gym-core/src/gym/services/attribution.py",
+        "gym-core/tests/test_fast_sleeves_and_attribution.py",
+        "gym-core/tests/test_leader_attribution_and_causal_execution.py",
+        "gym-core/tests/test_return_attribution.py"
+      ]
+    },
+    "COST": {
+      "title": "Existing bounded proxy/observed cost and capacity diagnostics",
+      "paths": [
+        "gym-core/src/gym/domain/execution_costs.py",
+        "gym-core/src/gym/domain/execution/capacity_curve.py",
+        "gym-core/src/gym/services/strategy_capacity.py",
+        "gym-core/src/gym/domain/token_and_margin_audit.py",
+        "gym-core/src/gym/domain/tmn_carry.py",
+        "gym-core/tests/test_followthrough_cost_model_contracts.py",
+        "gym-core/tests/test_strategy_capacity.py"
+      ]
+    },
+    "VALUE": {
+      "title": "New strict paired task quality and complete declared costs",
+      "paths": [
+        "gym-core/src/gym/domain/task_value.py",
+        "gym-core/tests/test_task_value.py",
+        "gym-core/src/gym/commands/workbench.py",
+        "gym-core/tests/test_workbench_cli.py"
+      ]
+    },
+    "TASKS": {
+      "title": "Two concrete task cards with actual owner facts unknown",
+      "paths": [
+        "docs/research/2026-12-09-roadmap-implementation/task-cards.json"
+      ]
+    },
+    "EVIDENCE": {
+      "title": "New semantic source evidence and consumption checks",
+      "paths": [
+        "gym-core/src/gym/services/research_observations.py",
+        "gym-core/src/gym/services/research_protocol.py",
+        "gym-core/src/gym/services/research_diagnostics.py",
+        "gym-core/tests/test_evidence_semantics.py",
+        "gym-core/tests/test_evidence_consumers.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/report.md"
+      ]
+    },
+    "THESIS": {
+      "title": "New bounded common-equity thesis/scenario evaluator",
+      "paths": [
+        "gym-core/src/gym/services/investment_thesis.py",
+        "gym-core/tests/test_investment_thesis.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/synthetic-thesis-case.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/synthetic-thesis-report.json"
+      ]
+    },
+    "EVALUATION": {
+      "title": "Existing protected research and repaired complete trial census",
+      "paths": [
+        "gym-core/src/gym/services/experiment_registry.py",
+        "gym-core/src/gym/services/trial_ledger.py",
+        "gym-core/src/gym/services/holdout_ledger.py",
+        "gym-core/src/gym/services/prospective_holdout.py",
+        "gym-core/src/gym/services/research_protocol.py",
+        "gym-core/tests/test_experiment_census.py",
+        "gym-core/tests/test_trial_evidence.py",
+        "gym-core/tests/test_holdout_ledger.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/trial-census/report.md"
+      ]
+    },
+    "RECOVERY": {
+      "title": "New transactional investigation custody and independent finite drill",
+      "paths": [
+        "gym-core/src/gym/services/investigation_checkpoint.py",
+        "gym-core/tests/test_investigation_checkpoint.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/verify_store.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/drill/receipt.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/recovery-evaluation/report.md"
+      ]
+    },
+    "RL": {
+      "title": "New frozen synthetic RL0/RL1 challenger with no adoption",
+      "paths": [
+        "gym-core/src/gym/domain/rl_inventory.py",
+        "gym-core/src/gym/services/rl_challenger.py",
+        "gym-core/tests/test_rl_inventory.py",
+        "gym-core/tests/test_rl_challenger.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/protocol.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/registered-summary.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/terminal-debt-basis-amendment.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/rl-challenger/report.md"
+      ]
+    },
+    "EXTERNAL": {
+      "title": "Pinned source review and frozen rejected replacement configuration",
+      "paths": [
+        "gym-core/scripts/external_conformance.py",
+        "gym-core/tests/test_external_conformance.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/source-inventory.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/conformance-protocol.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/conformance-result-complete.json",
+        "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation/report.md"
+      ]
+    },
+    "CADENCE": {
+      "title": "Existing causal timeframes, forecasts and cadence baselines",
+      "paths": [
+        "gym-core/src/gym/domain/bars.py",
+        "gym-core/src/gym/domain/timeframe_panel.py",
+        "gym-core/src/gym/services/temporal_validation.py",
+        "gym-core/src/gym/domain/forecast_evaluation.py",
+        "gym-core/tests/test_forecast_evaluation.py",
+        "gym-core/tests/test_followthrough_forward_data.py"
+      ]
+    },
+    "BOUNDARIES": {
+      "title": "Enforced source dependency/writer/frozen compatibility boundaries",
+      "paths": [
+        "gym-core/tests/test_architecture.py",
+        "gym-core/tests/test_import_boundaries.py",
+        "gym-core/tests/test_followthrough_architecture.py",
+        "gym-core/src/gym/services/trading/desk_projections.py"
+      ]
+    },
+    "SECURITY": {
+      "title": "Incremental security/publication and Windows key-owner repairs",
+      "paths": [
+        ".github/workflows/validate.yml",
+        ".gitleaksignore",
+        "gym-core/src/gym/adapters/secret_store.py",
+        "gym-core/tests/test_secret_store.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/publication-security/report.md",
+        "docs/research/2026-12-09-roadmap-implementation/workers/windows-ownership/report.md"
+      ]
+    },
+    "STATEMENTS": {
+      "title": "Bounded offline XBRL and statement reconciliation; accounting adjudication remains unverified",
+      "paths": [
+        "gym-core/src/gym/adapters/financial_statement_xbrl.py",
+        "gym-core/src/gym/domain/financial_statements.py",
+        "gym-core/src/gym/services/financial_statements.py",
+        "gym-core/tests/test_financial_statements.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/report.md"
+      ]
+    },
+    "CLAIMS": {
+      "title": "Versioned legal-claim and dependency projections over existing journals",
+      "paths": [
+        "gym-core/src/gym/services/claims/contracts.py",
+        "gym-core/src/gym/services/claims/assessment.py",
+        "gym-core/src/gym/services/claims/registry.py",
+        "gym-core/tests/test_claim_dependencies.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/report.md"
+      ]
+    },
+    "MODEL": {
+      "title": "Declared model knowledge clocks, paired protocols and complete attempt census",
+      "paths": [
+        "gym-core/src/gym/domain/model_provenance.py",
+        "gym-core/src/gym/services/model_provenance.py",
+        "gym-core/tests/test_model_provenance.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/model-provenance/report.md"
+      ]
+    },
+    "CLOCKS": {
+      "title": "Explicit eight-clock decision context in supported proposal consumers",
+      "paths": [
+        "gym-core/src/gym/domain/decision_contracts.py",
+        "gym-core/tests/test_decision_contracts.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/temporal-capabilities/report.md"
+      ]
+    },
+    "LIFECYCLE": {
+      "title": "Invocation-driven immutable thesis lifecycle and bounded review capacity",
+      "paths": [
+        "gym-core/src/gym/services/thesis_lifecycle.py",
+        "gym-core/src/gym/services/thesis_lifecycle_state.py",
+        "gym-core/tests/test_thesis_lifecycle.py",
+        "gym-core/tests/test_workbench_thesis_lifecycle.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/lifecycle-cli/report.md"
+      ]
+    },
+    "ARITHMETIC": {
+      "title": "Caller-independent Decimal arithmetic in bounded offline research",
+      "paths": [
+        "gym-core/src/gym/domain/research_arithmetic.py",
+        "gym-core/tests/test_research_arithmetic_context.py",
+        "docs/research/2026-12-09-roadmap-implementation/workers/coordinator/research-arithmetic/report.md"
+      ]
+    }
+  },
+  "scope_states": {
+    "PARTIAL": "A concrete implemented or preserved scope is evidenced; the complete original recommendation remains unqualified.",
+    "BOUNDARY": "An existing/new restriction is preserved; this is not a grant or broad capability certification.",
+    "EXPERIMENT": "The bounded experiment is complete; negative/mixed/conformance-failure results do not authorize adoption.",
+    "BLOCKED": "Actual owner/data/rights/economics/host/prospective evidence is absent; infrastructure alone cannot close the item.",
+    "DEFERRED": "The original conditional gate or stopping rule does not justify advancing the proposed integration/expansion now.",
+    "UNIMPLEMENTED": "The named broader feature is not delivered in this increment; related foundations are explicitly distinguished."
+  },
+  "publication_equivalence": {
+    "local_sha": "8561bba9a9944ec67bc33f0fa941c8f7d2e0576a",
+    "remote_sha": "272aeff297256138195ae89772679a202967df73",
+    "tree_sha": "35b04398939b7f97e7a62c31b44edc21efc7225c",
+    "basis": "Exact recorded validated tree recovered from retained Git objects; published via expected-head fast-forward. Original local commit objects are unavailable."
+  }
+}

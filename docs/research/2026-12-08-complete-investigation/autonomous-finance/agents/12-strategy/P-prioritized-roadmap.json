@@ -1,0 +1,258 @@
+{
+  "schema": "strategy-gated-roadmap/1",
+  "as_of": "2026-12-08",
+  "principle": "Research completion, owner choice, data rights, host integration, economics, prospective evidence, operating eligibility and funded authority are distinct gates. Q-A/B/F can be final destinations.",
+  "records": [
+    {
+      "id": "P-00",
+      "title": "Close the research package and preserve dissent",
+      "gate_domain": "research completion",
+      "dependencies": [],
+      "recommendation_ids": [
+        "STRAT-08",
+        "STRAT-14"
+      ],
+      "concrete_deliverable": "Frozen independent baselines, primary sources, all negative experiments, claim review, full recommendations and recovery manifest.",
+      "acceptance": "Required questions and artifacts covered; hashes valid; author claims qualified by independent counterexamples; unresolved owner/host/economic facts marked.",
+      "falsification_stopping": "Do not count publication as implementation, economics or funded qualification. Stop extra generic toy experiments when no specific decision uncertainty remains.",
+      "hypothetical_effort_person_weeks": "Completed in this investigation; no estimate of future staffing",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Research deliverables complete on final manifest; external institutional audit and real-market validation not performed",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-01",
+      "title": "Choose a concrete owner problem and feasible comparator",
+      "gate_domain": "owner objective and product economics",
+      "dependencies": [
+        "P-00"
+      ],
+      "recommendation_ids": [
+        "STRAT-08",
+        "STRAT-12"
+      ],
+      "concrete_deliverable": "A task card selecting thesis monitoring, liquidity planning, research review or execution diagnostics; known owner/mandate, baseline, success measure, budget and stop date. Compare at least thesis and liquidity candidates if both relevant.",
+      "acceptance": "A recurring costly decision can be observed and judged against current workflow; commercial path additionally needs adoption evidence. Missing facts remain explicit.",
+      "falsification_stopping": "Stop platform investment if no material task advantage can be identified; keep research-only work if learning is the explicit objective.",
+      "hypothetical_effort_person_weeks": "1–3",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Owner, user, budget, capital and target commercial/private role unknown; research can prepare task fixtures without inventing them",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-02",
+      "title": "Consolidate source identities and existing financial contracts",
+      "gate_domain": "source and implementation review",
+      "dependencies": [
+        "P-00"
+      ],
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-07",
+        "STRAT-10"
+      ],
+      "concrete_deliverable": "Map current proposals, observations, leases, accounting and six qualifications to target contracts. Review existing separate repair branch through authorized workflow; record main versus repair versus installed artifacts.",
+      "acceptance": "No duplicate financial source of truth; branch status and accepted receipt remain distinct; revisions preserve existing safeguards and failed-prototype lessons.",
+      "falsification_stopping": "Stop a new generic core if existing interfaces can be extended; do not treat local test receipts as installed host or venue evidence.",
+      "hypothetical_effort_person_weeks": "2–5",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Source mapping done in investigation; repair merge/deploy and installed-host qualification are not completed here",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-03",
+      "title": "Build one semantic evidence path for the selected workflow",
+      "gate_domain": "data rights and semantic validity",
+      "dependencies": [
+        "P-01",
+        "P-02"
+      ],
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-02",
+        "STRAT-10"
+      ],
+      "concrete_deliverable": "An authorized source→knowledge-time→fact→evidence→decision path with identity, units, reporting context, revision/supersession, conflicts, missingness and rights.",
+      "acceptance": "Independent gold cases cover old-late ingestion, conflicting sources, restatements, invalid units and publication/receipt differences; actual source entitlement documented for intended use.",
+      "falsification_stopping": "Stop/replace source when rights or historical semantics cannot support evaluation; no agent may infer authenticity from schema validity.",
+      "hypothetical_effort_person_weeks": "3–8",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Fixture mechanisms available; real workflow-specific data/rights and external source grounding remain unestablished",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-04",
+      "title": "Prove task value in a complete read-only vertical",
+      "gate_domain": "workflow and economic evidence",
+      "dependencies": [
+        "P-01",
+        "P-03"
+      ],
+      "recommendation_ids": [
+        "STRAT-02",
+        "STRAT-03",
+        "STRAT-08",
+        "STRAT-12"
+      ],
+      "concrete_deliverable": "Either evidence-backed thesis monitoring tied to portfolio consequence, or dated cash/liability scenarios with static reserve baseline; actual choice follows P-01.",
+      "acceptance": "Blinded task quality and reviewer/time/cash-planning measures improve over baseline; no critical unsupported financial claim; total integration/run cost measured.",
+      "falsification_stopping": "Stop or choose a different future if quality-adjusted benefit cannot cover ongoing work; do not force a thesis workflow on a liquidity problem.",
+      "hypothetical_effort_person_weeks": "4–10",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Not established by new synthetic experiments; a product-quality experiment with permitted real tasks remains future work",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-05",
+      "title": "Integrate one engine and full paper lifecycle",
+      "gate_domain": "host integration semantics and model economics",
+      "dependencies": [
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-05",
+        "STRAT-10",
+        "STRAT-11"
+      ],
+      "concrete_deliverable": "Versioned adapter and complete paper proposal→reservation→order/fill→settlement→reconciliation workflow; realistic costs and no-action/static comparators.",
+      "acceptance": "Exact units and balances; instrument lifecycle and fee/partial/late-fill semantics pass independent conformance; unsupported states explicit; runtime/resources measured.",
+      "falsification_stopping": "Stop adoption if semantic mismatch requires recreating the engine or returns disappear under credible frictions; paper passing does not prove live fills.",
+      "hypothetical_effort_person_weeks": "4–12",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "External docs and finite prototypes exist; complete installed adapter conformance and real fill/capacity observations unresolved",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-06",
+      "title": "Coordinate multiple horizons and capital only when real conflicts exist",
+      "gate_domain": "portfolio utility and financial correctness",
+      "dependencies": [
+        "P-04",
+        "P-05"
+      ],
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-04",
+        "STRAT-08"
+      ],
+      "concrete_deliverable": "Two meaningful sleeves plus reserve/liability schedule; compare isolated accounts, fixed sleeves, priority and cost-aware dated allocation under common forecasts.",
+      "acceptance": "Net benefit after maintenance, correct gross/net exposure and protected hedge intent, dated feasibility and independently recomputed attribution; malformed events and unresolved commitments handled.",
+      "falsification_stopping": "Stop pooled optimization/netting if simple budgets dominate, attribution is incomplete or legal account separation is required.",
+      "hypothetical_effort_person_weeks": "4–10",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Finite coordination/LP mechanisms supported; original toy safety helpers have counterexamples and are not reusable control certification",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-07",
+      "title": "Run bounded higher-risk research without coupling it to authority",
+      "gate_domain": "scientific evaluation",
+      "dependencies": [
+        "P-03",
+        "P-04"
+      ],
+      "recommendation_ids": [
+        "STRAT-06",
+        "STRAT-13",
+        "STRAT-14"
+      ],
+      "concrete_deliverable": "Fixed-budget VOI/bundle queue and/or decision-focused learner tested against simple baselines with complete trials. Select only a named unresolved decision question.",
+      "acceptance": "Fresh budget-matched evidence of net utility, calibrated forecast/score semantics and no criterion changes; no-acquisition and classical control retained.",
+      "falsification_stopping": "Stop on budget limit or lack of incremental value; abandon novel-method requirement if established methods suffice.",
+      "hypothetical_effort_person_weeks": "3–8 per bounded question",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Established methods and toy witnesses available; real gains, joint probabilities and generalization unknown",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-08",
+      "title": "Observe prospective shadow decisions under protected evaluation",
+      "gate_domain": "prospective evidence and evaluator independence",
+      "dependencies": [
+        "P-04",
+        "P-05"
+      ],
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-08",
+        "STRAT-14"
+      ],
+      "concrete_deliverable": "New authorized prospective observation protocol; frozen scope, independent data/criteria ownership, decision/cost logs and failure policies. Existing protected cohorts remain untouched unless their owner protocol authorizes future use.",
+      "acceptance": "Relevant sample and uncertainty requirements met with actual information sets; independent reviewer can reproduce outcomes; no hidden retuning; shadow value measured against human/static baseline.",
+      "falsification_stopping": "Stop or demote on contamination, missing data, inability to identify costs, adverse utility or insufficient evidence by budget/date.",
+      "hypothetical_effort_person_weeks": "2–6 setup; elapsed evidence-collection duration depends on independent observations and cannot be promised",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Prospective evidence not supplied by this investigation; same-model reviewers and local hashes are not protected institutional evaluation",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-09",
+      "title": "Qualify actual host, venue and operational coverage",
+      "gate_domain": "installed host, venue and operating readiness",
+      "dependencies": [
+        "P-05",
+        "P-08"
+      ],
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-08",
+        "STRAT-10",
+        "STRAT-11"
+      ],
+      "concrete_deliverable": "Exact installed artifact identity, relevant native/browser/CI gates, real transport/conformance, account reconciliation, recovery drills, named coverage and residual-obligation wind-down.",
+      "acceptance": "Actual supported host/venue/operator evidence reviewed independently; unknown delivery, crashes, malformed events, delayed fills and inaccessible funds have qualified handling.",
+      "falsification_stopping": "No financial expansion while required host/venue/coverage facts remain missing; stopping a process does not eliminate debt or orders.",
+      "hypothetical_effort_person_weeks": "6–18 for a bounded prototype/qualification effort is illustrative only; actual assurance scope requires scoping",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Installed state UNOBSERVED; historical native Windows, real-browser and same-head remote CI gates remain open in accepted repair evidence",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-10",
+      "title": "Consider a separately authorized bounded financial capability",
+      "gate_domain": "eligibility, economic, owner and funded authority",
+      "dependencies": [
+        "P-01",
+        "P-06",
+        "P-08",
+        "P-09"
+      ],
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-08",
+        "STRAT-11"
+      ],
+      "concrete_deliverable": "A concrete narrowly scoped mandate/capability proposal with legal/account/data access, capital/loss/liquidity limits, economic/capacity case and independent grant owner.",
+      "acceptance": "All applicable prerequisites jointly evidenced; existing governance explicitly authorizes exact capability; no paper/scientific badge substitutes for permission.",
+      "falsification_stopping": "Remain research/decision-support if any binding requirement fails; do not silently change existing 8 February 2027 checkpoint or promotion policy.",
+      "hypothetical_effort_person_weeks": "No credible estimate until owner/venue/mandate are known; implementation work cannot estimate authorization",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Unresolved and not authorized by this assignment; research completion is independent of this gate",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    },
+    {
+      "id": "P-11",
+      "title": "Expand markets, models and distribution only after cell-level evidence",
+      "gate_domain": "expansion and product economics",
+      "dependencies": [
+        "P-04",
+        "P-05"
+      ],
+      "recommendation_ids": [
+        "STRAT-09",
+        "STRAT-11",
+        "STRAT-12"
+      ],
+      "concrete_deliverable": "New market/instrument/horizon dossier or new customer workflow with incremental data/rights, cost, capacity, support and lifecycle requirements. Financial expansion additionally depends on P-10 for its exact scope.",
+      "acceptance": "Incremental utility or task adoption exceeds added cost; cross-market transfer demonstrated rather than presumed; existing obligations remain serviceable.",
+      "falsification_stopping": "Defer HFT, illiquid/private/exotic execution, individualized taxes and broad service extraction until their specific economics/rights/evidence exist.",
+      "hypothetical_effort_person_weeks": "1–3 evaluation plus 3–10 bounded integration per cell; not a universal market-launch estimate",
+      "effort_assumptions": "Illustrative one-workflow engineering/research effort, not a quoted schedule, staffing claim or funded readiness estimate. Excludes vendor procurement latency, recruitment, legal qualification and production assurance unless explicitly stated. Ranges overlap and must not be summed as an overall program promise.",
+      "current_status": "Broad research universe is a design option; no owner-specific feasible/profitable trading universe established",
+      "authority_effect": "No gate here changes existing checkpoints, protected evaluation policy or financial authority. Acceptance evidence must be reviewed through the existing authorized process."
+    }
+  ]
+}

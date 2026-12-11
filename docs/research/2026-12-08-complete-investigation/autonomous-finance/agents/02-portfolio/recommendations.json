@@ -1,0 +1,373 @@
+[
+  {
+    "id": "PORT-01",
+    "title": "Executable investment mandate and prioritized goal registry",
+    "problem": "Allocation cannot be judged successful without owner-specific objectives, liabilities, authority and constraints.",
+    "purpose_benefit": "Translate an approved IPS into explicit eligibility, goals, risk capacity, liquidity requirements and change authority.",
+    "markets_horizons": "All eligible markets; intraday authority must remain subordinate to contractual cash flows and multi-year goals.",
+    "evidence": [
+      "PORT-S01",
+      "PORT-S02",
+      "PORT-S03",
+      "Independent baseline sections1,2,8"
+    ],
+    "project_capabilities_gaps": "Main has bounded paper PortfolioPolicy and typed strategy proposals. A full owner/beneficial-owner IPS, dated discretionary goals and contractual liability registry were not evidenced in inspected contracts/searches.",
+    "method_architecture": "Versioned signed mandate, legal/account perimeter, currencies, liability calendar, goal priority/utility, approved override waterfall and review triggers. Risk layer compiles admissible constraints.",
+    "alternatives_baselines": "Minimal fixed mandate with a cash floor and no discretionary trading; manual IPS maintained with machine validation before richer goal optimization.",
+    "data_compute": "Authorized owner/account metadata, cash-flow schedule, goals and risk capacity; small deterministic validation workload.",
+    "financial_feasibility": "Needed before personalized wealth management; no allocation or legal eligibility can be inferred while owner/jurisdiction remains unknown.",
+    "integration_dependencies": "Extend PortfolioPolicy and proposal provenance; bind every admission to mandate version and one ledger snapshot.",
+    "failure_risks": "Conflating risk willingness with capacity; model invents tax/legal status; discretionary goal silently replaces due liability.",
+    "effort_maintenance": "Moderate domain/schema effort; continuing reviews when owner, rules or goals change.",
+    "verification": "Unknown mandate blocks personalized allocation; incompatible authority/version rejects; changed liability propagates to all future commitments.",
+    "acceptance_falsification_stopping": "Accept when every proposed commitment traces to an approved policy and mandatory dated obligation set. Stop automation where goals or authority are unresolved.",
+    "confidence_evidence_quality": "High professional-practice and design confidence; no project implementation or investor suitability validation claimed.",
+    "priority_prerequisites": "P0 prerequisite for wealth/allocation autonomy; owner and jurisdiction input required.",
+    "decision": "build",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-02",
+    "title": "Preserve one ledger and add dated resource availability",
+    "problem": "Shared strategies can double-count cash, reserve unsettled proceeds, or ignore payment dates and legal boundaries.",
+    "purpose_benefit": "Make settlement, margin, liability and capital availability authoritative across all horizons.",
+    "markets_horizons": "Every account/currency; particularly settlement delays, derivatives margin and short-term trading versus strategic holdings.",
+    "evidence": [
+      "PORT-EXP-01",
+      "PORT-S04",
+      "main DoubleEntryLedger and CapitalLeaseService"
+    ],
+    "project_capabilities_gaps": "Main already has integer-quanta per-commodity DoubleEntryLedger, simulation environments, lots, order/lease events, CAS admission and release guards. Preserve these. Dated multi-goal resource vectors and beneficial-owner perimeter are beyond inspected contracts.",
+    "method_architecture": "Extend canonical ledger projections with resource calendars and settlement commitments; use atomic reservations. Keep actual positions, attribution lots and plan forecasts distinct.",
+    "alternatives_baselines": "Conservative cash-only reserve for all due obligations; no reuse until settlement confirmation.",
+    "data_compute": "Settlement schedules, collateral haircuts, account-transfer latency and ledger snapshots; event replay plus small time-expanded cash networks.",
+    "financial_feasibility": "Prevents infeasible plans and duplicate spending without needing alpha; incremental value depends on capital reuse and operational burden.",
+    "integration_dependencies": "FinancialStore, capital.py, order_attempt.py, valuation and treasury; all claims reconcile to existing ledger events.",
+    "failure_risks": "Subtracting both reservation and its filled liability; releasing unknown orders; treating cross-account resources as instantly fungible.",
+    "effort_maintenance": "High integration burden; exact financial semantics and reconciliation dominate numerical complexity.",
+    "verification": "Replay/idempotency/CAS, partial fill, delayed settlement, cancel uncertainty, multi-currency and transfer-boundary fixtures; independent accounting oracle.",
+    "acceptance_falsification_stopping": "Zero duplicate claims, premature releases or ledger/attribution imbalance. Any unexplained financial state stops new risk.",
+    "confidence_evidence_quality": "High invariant confidence; source inspection confirms useful main foundations; synthetic evidence is not production certification.",
+    "priority_prerequisites": "P0 preserve and generalize before adding sleeves or venue scope.",
+    "decision": "adapt",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-03",
+    "title": "Compare cross-horizon proposals by dated marginal portfolio value",
+    "problem": "Return per locked capital-hour ignores competing liabilities, future resource availability, overlapping exposures and nonrepeatable opportunities.",
+    "purpose_benefit": "Allocate scarce capital to the feasible plan with greatest mandate-aligned incremental economic value.",
+    "markets_horizons": "Trading, tactical investments, strategic holdings, hedges and reserves across unequal horizons.",
+    "evidence": [
+      "PORT-S06",
+      "PORT-S07",
+      "PORT-EXP-01 analytical dual certificate"
+    ],
+    "project_capabilities_gaps": "Main CapitalArbiter ranks by priority then expected net wealth divided by regularized capital-hours. NormalizedTargetProblem is richer but single-horizon spot; multiperiod_challenger is a glide heuristic.",
+    "method_architecture": "Add time-expanded deterministic LP/MPC baseline, scenario recourse later; compare with/without proposal continuation value and local dual shadow prices.",
+    "alternatives_baselines": "Current priority/capital-hour rank, fixed feasible sleeves, no-action, static allocation and exact DP for small state spaces.",
+    "data_compute": "Dated expected cash-flow scenarios, uncertainty, costs, settlement, constraints; LP/QP/SOCP depending objective; solve time budget plus feasible fallback.",
+    "financial_feasibility": "Synthetic joint plan beat feasible ranking by1.1450526 CU on100 CU initial capital; not an estimate of live returns or annual alpha.",
+    "integration_dependencies": "PORT-01/02; TargetPortfolioPlanner and resource calendars; immutable proposal/decision receipts.",
+    "failure_risks": "Invented repeatability, hindsight recourse, wrong terminal value, unstable dual prices, latent cash risk and model-boundary fragility.",
+    "effort_maintenance": "Moderate prototype, high production integration; scenario/forecast calibration requires ongoing ownership.",
+    "verification": "Analytical/DP/LP oracle checks; identical costs/constraints; chronological holdouts; settlement/return/liability stress and robust fallback.",
+    "acceptance_falsification_stopping": "Accept only if feasible net utility improves versus simpler methods outside training while accounting for operating costs. Stop if gains require violated obligations or forecast certainty.",
+    "confidence_evidence_quality": "High mathematical mechanism confidence; low confidence in future economic gain without observed-market validation.",
+    "priority_prerequisites": "P1 isolated research after ledger/mandate resource model; no funded authority.",
+    "decision": "experiment",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-04",
+    "title": "Typed strategic, tactical and execution contracts",
+    "problem": "Asynchronous agents can issue ambiguous SELL/HOLD requests, duplicate decisions or alter responsibility boundaries.",
+    "purpose_benefit": "Separate prediction, global allocation, hard admission and execution while preserving traceable reasons and horizons.",
+    "markets_horizons": "All sleeves and frequencies; observation, forecast, decision, holding, execution and settlement clocks remain distinct.",
+    "evidence": [
+      "contracts.ts",
+      "Independent baseline sections3–5",
+      "main domain/forecasts/proposals.py"
+    ],
+    "project_capabilities_gaps": "Main already has immutable DirectionalForecast, TargetExposure, CapitalBudgetRequest, ReservationReceipt and SettlementReceipt. Proposed extension adds dated resource vectors, owner/mandate, purpose, scenario links and arbitration/netting evidence.",
+    "method_architecture": "Extend existing typed objects with versioned references; one global allocator owns signed target deltas; independent risk admission and executor consume approved contracts.",
+    "alternatives_baselines": "Modular monolith with deterministic policy functions and serialized arbitration; independent AI agents are optional.",
+    "data_compute": "Existing snapshots plus schema/version registry; negligible cost relative to market data and optimization.",
+    "financial_feasibility": "Reduces integration ambiguity and forensic cost; no reason to create a costly distributed agent system before scale demands it.",
+    "integration_dependencies": "Existing provenance/frame hashes, FinancialStore sequence, target/lease receipts; PORT-01/02.",
+    "failure_risks": "Duplicated absolute targets, unsupported schema, stale decisions, circular dependencies and natural-language authority leakage.",
+    "effort_maintenance": "Moderate; schema compatibility and consumers require disciplined migrations.",
+    "verification": "Duplicate/reordered/stale proposals; target-versus-delta distinction; dependencies; forbidden mandate changes; missing risk coverage.",
+    "acceptance_falsification_stopping": "Every decision resolves to snapshot+mandate+evidence+owner and explicit disposition. Reject unsupported/ambiguous inputs.",
+    "confidence_evidence_quality": "High architecture confidence; proposed TypeScript is a design specification, not validated production integration.",
+    "priority_prerequisites": "P1 extend existing contracts before multiplying controllers.",
+    "decision": "adapt",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-05",
+    "title": "Purpose-aware netting and protected hedges",
+    "problem": "Opposing sleeves can pay unnecessary costs or inadvertently remove strategic holdings and portfolio hedges.",
+    "purpose_benefit": "Reduce genuine external turnover while conserving inventory/basis and respecting hedge ownership and legal accounts.",
+    "markets_horizons": "Same-owner compatible spot inventory and separately authorized derivative overlays; all horizons.",
+    "evidence": [
+      "PORT-EXP-01 netting and hedge subcases",
+      "main ThesisLotProjection"
+    ],
+    "project_capabilities_gaps": "Main already supports INTERNAL_XFER_IN/OUT, quantity/basis conservation and forbids financial postings for internal transfers. Full netting eligibility, owner/tax perimeter and protected portfolio hedge purpose require explicit extension.",
+    "method_architecture": "Net eligible signed deltas centrally; maintain internal allocation transfers and external fills separately; check all residual/fill-subset risks and hedge dependencies.",
+    "alternatives_baselines": "Reject conflicting proposals; fixed priority and no internal crossing; separate physical accounts when legally needed.",
+    "data_compute": "Owner/account/instrument/settlement keys, lot basis, hedge targets and cost schedules; deterministic matching and post-net risk checks.",
+    "financial_feasibility": "Synthetic10 buy/15 sell netted to5 external units, saving0.020 CU at0.001/unit. Real savings require actual eligibility and fees.",
+    "integration_dependencies": "ThesisLotProjection, FinancialStore, protected exit/barrier authority, execution allocation and tax-lot adapters.",
+    "failure_risks": "Fake fills/P&L, transferring between owners, cost attribution gaming, basis changes, assuming cross-venue netting, unresolved hedge legs.",
+    "effort_maintenance": "Moderate for one owner/spot; high for multi-account, tax and derivatives.",
+    "verification": "Conserve actual/sleeve units and basis; deny unauthorized hedge cancellation; compare gross financial exposures versus virtual sleeve gross.",
+    "acceptance_falsification_stopping": "Zero fictitious gain or unauthorized cross-owner transfer; retain explicit full cost and risk attribution. Stop netting where eligibility uncertain.",
+    "confidence_evidence_quality": "High accounting logic confidence; synthetic arithmetic and source inspection only.",
+    "priority_prerequisites": "P1 after ownership/mandate definitions and aggregate admission.",
+    "decision": "adapt",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-06",
+    "title": "Consolidated actual and contingent exposure constraints",
+    "problem": "Net directional exposure hides gross funding, factor, counterparty and partial-fill risks.",
+    "purpose_benefit": "Enforce account and global bounds over current holdings plus every admissible order outcome.",
+    "markets_horizons": "Spot first; explicit instrument risk adapters before derivatives, credit, foreign currency or tokenized assets.",
+    "evidence": [
+      "PORT-S04",
+      "PORT-S05",
+      "PORT-S21",
+      "main NormalizedTargetProblem",
+      "PORT-EXP-01 stress"
+    ],
+    "project_capabilities_gaps": "Main target model contains gross, cash, turnover, venue, issuer and factor constraints and paper latches; this is useful scoped spot support, not proof of global derivative/counterparty/multicurrency coverage.",
+    "method_architecture": "Independent risk service computes actual and committed worst-fill exposure, legal netting sets, issuer/counterparty aggregation and dated margin stress; reject incomplete required inputs.",
+    "alternatives_baselines": "Unlevered long-only eligible instruments with conservative per-asset/account caps.",
+    "data_compute": "Instrument multipliers, valuation timestamps, factor mapping, credit/collateral and netting metadata; bounded scenario stress.",
+    "financial_feasibility": "Complex instrument scope increases data and governance cost; restrict scope when protection cannot be economically maintained.",
+    "integration_dependencies": "Canonical ledger/exposure projection, venue order states, treasury, mandate registry and immutable risk model versions.",
+    "failure_risks": "Perfect-hedge assumption, stale marks, model-dependent risk treated as certainty, gaps crossing limits and legal netting incorrectly assumed.",
+    "effort_maintenance": "High; asset-specific risk adapters and reconciliation require continuing validation.",
+    "verification": "Price/FX gaps, partial fills, hedge outage, correlated issuer stress, margin spikes, gross/net divergence and false netting.",
+    "acceptance_falsification_stopping": "Admission never uses missing/stale required risk inputs; breached states invoke authorized remediation. Hard admission rules are not promises against arbitrary market jumps.",
+    "confidence_evidence_quality": "High need and institutional-practice evidence; operational completeness unverified.",
+    "priority_prerequisites": "P0 for any scope expansion; derivative authority remains absent.",
+    "decision": "build",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-07",
+    "title": "Uncertainty-aware allocation challengers and transparent simpler baselines",
+    "problem": "Estimated expected returns, correlations and tail risks can make mathematically optimal portfolios unstable.",
+    "purpose_benefit": "Determine when Bayesian, robust, CVaR and risk-budget methods add after-cost value over simple allocation.",
+    "markets_horizons": "Mandate-eligible liquid assets, daily to strategic horizons with aligned return/scenario definitions.",
+    "evidence": [
+      "PORT-S08",
+      "PORT-S09",
+      "PORT-S10",
+      "PORT-S11",
+      "main PortfolioPolicy and NormalizedTargetProblem"
+    ],
+    "project_capabilities_gaps": "Main already offers equal/inverse-vol/risk-parity/HRP, shrinkage, volatility/ES scaling and uncertainty/CVaR penalties in target optimization. Avoid rebuilding these; Black–Litterman and calibrated cross-horizon robust models were not evidenced.",
+    "method_architecture": "Pinned estimator interface; calibrate priors/view covariance and uncertainty sets chronologically; identical exposure/cost gates; compare economic and goal outcomes.",
+    "alternatives_baselines": "Cash, static equal weight, threshold rebalance, shrinkage minimum variance, existing HRP/risk parity and simple forecast shrinkage.",
+    "data_compute": "Point-in-time adjusted returns, aligned factors, forecast versions and tail stress scenarios; moderate solvers, potentially large scenario count.",
+    "financial_feasibility": "Forecast-estimation burden may outweigh improvements; no complex method is automatically preferred.",
+    "integration_dependencies": "Existing model/target infrastructure, independent evaluation and SOURCE registry; financial contracts unchanged.",
+    "failure_risks": "Double-counted views, wrong horizon scaling, tail undercoverage, excessive DRO conservatism and data-mined method selection.",
+    "effort_maintenance": "Moderate to high research burden; minimize supported estimator families.",
+    "verification": "Frozen hypothesis, chronological nested comparison, holdout preservation, sensitivity and negative results; stress transaction/holding costs.",
+    "acceptance_falsification_stopping": "Adopt only repeatable after-cost improvement over strong baselines with equal operational constraints; stop family expansion when gains are uncertain or maintenance dominates.",
+    "confidence_evidence_quality": "High mathematical literature support, mixed empirical support, no demonstrated project alpha.",
+    "priority_prerequisites": "P2 research after P0 accounting/mandates; preserve already implemented baselines.",
+    "decision": "experiment",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-08",
+    "title": "Goal, liability, currency and tax-aware planning",
+    "problem": "Single-horizon mark-to-market targets cannot express future withdrawals, inflation, purchasing power or jurisdiction-specific after-tax wealth.",
+    "purpose_benefit": "Measure capital sufficiency and prioritize obligations before discretionary investment utility.",
+    "markets_horizons": "Wealth and institutional accounts; daily liquidity through multi-year goals; only eligible currencies/instruments.",
+    "evidence": [
+      "PORT-S02",
+      "PORT-S03",
+      "PORT-S07",
+      "PORT-S12"
+    ],
+    "project_capabilities_gaps": "Main records borrowing liabilities and thesis cost basis and some USDT/TMN risk semantics; these are not a full external-liability calendar, household plan or tax-lot rule engine.",
+    "method_architecture": "Liability-relative scenario engine and DP/MPC; inflation and base/goal-currency paths; isolated jurisdiction-specific tax adapters and lot dispositions.",
+    "alternatives_baselines": "Deterministic cash-flow matching, reserve ladder and manual tax review; mandatory liabilities as hard constraints.",
+    "data_compute": "Authorized goals/inflows/withdrawals, inflation/FX scenarios, tax basis/acquisition dates/account rules; DP dimensions may require approximations.",
+    "financial_feasibility": "Potential practical value without directional alpha, but personalization cannot start without actual financial/legal context.",
+    "integration_dependencies": "PORT-01/02, instrument/settlement master, valuation and cash-flow performance measures.",
+    "failure_risks": "Wrong tax jurisdiction, implicit borrow/sell permission, false precision in goal probability, double-counted outside wealth and hidden currency mismatch.",
+    "effort_maintenance": "High for general wealth/tax product; narrow one-mandate prototype first.",
+    "verification": "Analytical cash-flow cases, dated liabilities, inflation/FX stress, tax-law fixtures reviewed by qualified domain owners and no-hindsight recourse.",
+    "acceptance_falsification_stopping": "Every goal probability identifies assumptions; mandatory payments remain funded in admitted scenarios. Defer tax automation when legal rules or ownership are unknown.",
+    "confidence_evidence_quality": "High need; established model families, uncertain application suitability and long-horizon calibration.",
+    "priority_prerequisites": "P1 liability contracts; P2 goal planning; tax integration conditional on jurisdiction.",
+    "decision": "build",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-09",
+    "title": "Learned allocation as a constrained, independently evaluated challenger",
+    "problem": "A universal learned allocator can conceal infeasibility and overfit weak comparisons.",
+    "purpose_benefit": "Reserve learning for dynamic decisions where it provides measured value beyond deterministic control.",
+    "markets_horizons": "Research/simulation first; bounded strategy selection or value-function approximation where dynamic state is material.",
+    "evidence": [
+      "PORT-S06",
+      "PORT-S07",
+      "PORT-S08",
+      "PORT-EXP-01"
+    ],
+    "project_capabilities_gaps": "Existing deterministic constrained target planner and research multiperiod heuristic provide comparison points; no inspection establishes a need for RL as central portfolio authority.",
+    "method_architecture": "Same ledger/state, hard action gate, costs and forecast inputs for learned and classical controllers; independent evaluator controls promotion.",
+    "alternatives_baselines": "Static allocation, rank rules, exact DP on small instances, robust MPC and constrained convex optimization.",
+    "data_compute": "Point-in-time trajectories with realistic delayed fills/fees/margins and protected holdouts; learning adds compute and tuning records.",
+    "financial_feasibility": "Require incremental economic value after model/data/monitoring costs; simulation gains cannot authorize live capital.",
+    "integration_dependencies": "Typed proposals, hard admission, research ledger, model versioning and independent confirmation pipeline.",
+    "failure_risks": "Reward hacking, hidden constraint relaxation, benchmark underimplementation, distribution shift and self-approved deployment.",
+    "effort_maintenance": "High; best deferred until a specific dynamic limitation is evidenced.",
+    "verification": "Matched baselines, independent oracles, adversarial stress, chronological holdouts, full failed-trial records and maintenance accounting.",
+    "acceptance_falsification_stopping": "Stop if benefit vanishes under realistic costs or stronger baselines; never grant accounting/mandate/custody authority to the model.",
+    "confidence_evidence_quality": "High authority-boundary confidence; advantage of RL for this portfolio use case unproven.",
+    "priority_prerequisites": "P2 conditional research, not P0 architecture; all core controls first.",
+    "decision": "defer",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-10",
+    "title": "Preserve treasury repairs and extend them to liability-aware buffers",
+    "problem": "Transfer suggestions can reuse the same surplus or infer issuer headroom from incomplete marks; fixed buffers lack dated liabilities.",
+    "purpose_benefit": "Make liquidity recommendations conservative, globally budgeted and clear about whether money is actually reserved.",
+    "markets_horizons": "Venue cash/stablecoin balances and settlement windows; all future approved account scopes.",
+    "evidence": [
+      "PORT-S04",
+      "main versus repair treasury diff",
+      "accepted local verification17-accepted-verification.json"
+    ],
+    "project_capabilities_gaps": "Main treasury classifies available/restricted balances and suggests transfers. Unmerged repair adds shared source consumption, destination status checks, valuation provenance/reconciled NAV, explicit unavailable issuer values and suggestions_reserved=False.",
+    "method_architecture": "Retain repair behavior after separate authorized integration; add dated liabilities, contingency margin resources and execution/reservation handoff only through canonical ledger.",
+    "alternatives_baselines": "No transfers; conservative venue-local fixed reserves and manual recommendations.",
+    "data_compute": "Timestamped holdings/marks, venue status, fee/latency/transfer eligibility and future obligations; deterministic flow planning.",
+    "financial_feasibility": "Useful risk/cost control without alpha. Transfers remain proposals and cannot be treated as instant funds.",
+    "integration_dependencies": "Accepted repair branch, canonical valuation, FinancialStore and PORT-01/02.",
+    "failure_risks": "Confusing suggested transfer with reserved/settled funds; custody concentration; source restrictions; uncertain recipient availability.",
+    "effort_maintenance": "Moderate repair integration; high ongoing multi-currency/venue policy extension.",
+    "verification": "Shared-source exhaustion, multiple deficits, status changes, stale/missing prices, NAV mismatch and blocked transfer posting; later scenario timing tests.",
+    "acceptance_falsification_stopping": "Every suggestion fits shared available resources and explicit eligibility; missing marks produce unavailable risk. No real transfer or merge was authorized here.",
+    "confidence_evidence_quality": "High source-level distinction; prior local verification is reported evidence, not rerun by this specialist or funded-readiness proof.",
+    "priority_prerequisites": "P0 preserve accepted repairs; integration requires root/user repository workflow authorization.",
+    "decision": "adapt",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-11",
+    "title": "Portfolio economics, attribution and cost-of-complexity reporting",
+    "problem": "Standalone strategy profit can hide fees, capital lock, liabilities, hedges, duplicate turnover and maintenance costs.",
+    "purpose_benefit": "Identify value from execution/capital coordination and measure manager performance separately from owner goal progress.",
+    "markets_horizons": "All sleeves, currencies and planning horizons; long-horizon goals plus short-horizon implementation.",
+    "evidence": [
+      "PORT-EXP-01",
+      "PORT-S02",
+      "main valuation/cash-flow and thesis-lot structures"
+    ],
+    "project_capabilities_gaps": "Main has explicit fees/borrow/transfer ledger classes, lot P&L and cash-flow attribution hooks. Full mandate-level capital shadow charges, goal progress and operational-cost attribution remain proposed.",
+    "method_architecture": "True external turnover, time-weighted investment performance, money-weighted owner progress, dated liability coverage and ex ante hedge/capital cost allocation.",
+    "alternatives_baselines": "Simple reconciled NAV plus external cash-flow and fee reporting; no speculative risk-avoidance dollar values.",
+    "data_compute": "Canonical cash flows, marks, fees, financing, hedges, strategy ownership and actual data/compute/review expenses.",
+    "financial_feasibility": "Break-even uses measured annual savings or validated after-cost investment benefit minus total operating costs; unknown capital/costs prevent a numeric feasibility claim.",
+    "integration_dependencies": "One ledger, valuation, proposal outcomes and accounting attributions; source cost ownership.",
+    "failure_risks": "Internal transfers reported as trades, withdrawals as losses, gross returns as net, hedges charged unfairly and annualized one-time benefits.",
+    "effort_maintenance": "Moderate; reconciliation and metric definitions more important than dashboard sophistication.",
+    "verification": "Conservation from sleeve contributions to total change; costs exactly once; cash-flow timing and basis fixtures.",
+    "acceptance_falsification_stopping": "All reported value reconciles to actual economics and benchmark; remove complexity that cannot justify total cost.",
+    "confidence_evidence_quality": "High accounting/economic logic; monetary live benefit unmeasured.",
+    "priority_prerequisites": "P1 after core ledger projections; needed for every adaptive method evaluation.",
+    "decision": "build",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  },
+  {
+    "id": "PORT-12",
+    "title": "Integrate mature analytics behind financial adapters",
+    "problem": "Reimplementing optimizers and instrument analytics increases validation cost, but adopting an entire library does not supply financial authority.",
+    "purpose_benefit": "Reuse tested numerical methods while preserving TradingGYM ledger, risk and evaluation boundaries.",
+    "markets_horizons": "Cvxportfolio/skfolio/Riskfolio for allocation research; QuantLib for specifically eligible instrument cash-flow/valuation/risk functions.",
+    "evidence": [
+      "PORT-S13",
+      "PORT-S14",
+      "PORT-S15",
+      "PORT-S16",
+      "PORT-S17",
+      "PORT-S18",
+      "PORT-S22",
+      "PORT-S23"
+    ],
+    "project_capabilities_gaps": "Main has custom normalized target solver/certificate and its own policies. External packages are candidates for independent reference/selected integration, not wholesale replacement.",
+    "method_architecture": "Pin version+solver; compare functions to exact fixtures; use adapter contracts; choose one primary research allocation interface and additional packages as independent references.",
+    "alternatives_baselines": "Retain exact small custom LP/DP oracles; use scipy/CVXPY directly for narrow financial models.",
+    "data_compute": "Versioned instrument conventions and input arrays; solver licenses/dependencies; CI fixtures; no market-data license assumed.",
+    "financial_feasibility": "Open-source license does not eliminate model/solver/data/governance cost. Complex cone solvers may introduce licensing and operational burden.",
+    "integration_dependencies": "Approved dependency policy, model versioning, instrument master and independent validation.",
+    "failure_risks": "Unpinned API changes, convention errors, estimator-specific cost omissions, inappropriate CV split and a library name mistaken for economic validation.",
+    "effort_maintenance": "Moderate targeted integrations; high if supporting every estimator. QuantLib docs incomplete; verify actual binding surface.",
+    "verification": "Analytical cash-flow/option/bond fixtures for chosen instruments; optimizer feasibility/KKT comparisons; chronological purge/latency tests; no new dependency without concrete purpose.",
+    "acceptance_falsification_stopping": "Integrate only capabilities with reproducible advantage or reduced maintenance. skfolio DRO CVaR cannot be assumed to include transaction costs; substitute validated formulation.",
+    "confidence_evidence_quality": "Official documentation verified as of2026-12-08; no external package installation/runtime benchmark performed.",
+    "priority_prerequisites": "P1 reference integration; broader models conditional on instrument/mandate need.",
+    "decision": "integrate",
+    "independent_basis_sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+    "reconciled_against": {
+      "main": "3459570ee606ccaf9a794bd7588503891012242f",
+      "unmerged_repair": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a"
+    }
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "experiment_id": "G4-E1-forecast-versus-decision",
+  "registered_before_results": "2026-12-08",
+  "purpose": "Controlled synthetic demonstration; no market profitability or paper replication claim",
+  "hypotheses": [
+    "A forecast's predictive ranking need not equal its cost-adjusted policy ranking.",
+    "A nonlinear model can help when interactions exist and fail to justify its complexity otherwise.",
+    "A frozen predictive advantage can disappear after a reversal of a fast signal.",
+    "No action is competitive or superior in the null-signal scenario."
+  ],
+  "seeds": [1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031],
+  "n_observations": 2400,
+  "train_end_exclusive": 1200,
+  "validation_end_exclusive": 1600,
+  "one_step_gap_before_validation_and_test": 1,
+  "slow_ar_coefficient": 0.97,
+  "slow_signal_coefficient": 0.0006,
+  "fast_signal_coefficient": 0.0010,
+  "noise_std": 0.004,
+  "n_nuisance_features": 8,
+  "scenarios": ["stationary_linear", "stationary_nonlinear", "fast_reversal_at_test", "null_signal"],
+  "models": {
+    "zero": {"fixed": true},
+    "train_mean": {"fixed": true},
+    "slow_ridge": {"features": ["slow"], "alpha_grid": [0.1,10.0,100.0], "scaler": "fit within each training prefix"},
+    "full_ridge": {"features": "slow, fast, 8 nuisance", "alpha_grid": [0.1,10.0,100.0], "scaler": "fit within each training prefix"},
+    "hist_boost": {"max_depth_grid": [1,2,3], "max_iter": 100, "learning_rate": 0.05, "min_samples_leaf": 40, "l2_regularization": 1.0, "early_stopping": false},
+    "oracle_mean": {"fixed": true, "role": "unattainable information reference; not candidate for adoption"}
+  },
+  "selection": "Minimum validation MSE per model family; tie by ascending candidate index. Refit selected configuration on prefix through index 1598. Never inspect test to select.",
+  "cost_bps_per_unit_turnover": [0.0,2.0,5.0,10.0,20.0],
+  "policies": ["long_if_prediction_positive", "deterministic_cost_hysteresis"],
+  "hysteresis": "Choose long when forecast > cost, flat when forecast < -cost, retain prior position otherwise. Start flat; charge entry, changes and terminal liquidation. No utility optimality claim.",
+  "constraints": "Long/flat only, unit notional, no leverage, no borrowing; synthetic one-asset process, no realistic impact/capacity/funding model.",
+  "predictive_metrics": ["mse", "mse_vs_zero", "spearman", "pearson"],
+  "decision_metrics": ["gross_bps_per_step", "net_bps_per_step", "turnover_per_step", "average_exposure", "additive_max_drawdown_bps"],
+  "uncertainty": "Across 32 independently generated worlds, paired bootstrap of mean differences with 2000 resamples and seed 900000; no iid-time confidence interval.",
+  "planned_contrasts": [
+    "full_ridge minus slow_ridge on prediction MSE and raw-sign net utility, all costs and scenarios",
+    "hist_boost minus full_ridge on MSE and raw-sign net utility, all costs and scenarios",
+    "hysteresis minus raw-sign net utility for full_ridge, all costs and scenarios",
+    "each candidate versus zero/no-action net utility, all costs and scenarios"
+  ],
+  "trial_census": "Every candidate fit and final refit, all seeds, all scenarios, all costs/policies, failures and runtime recorded; no post-result changes or hidden reruns.",
+  "stop_rule": "One complete prescribed run. If a correctness failure prevents evaluation, record failure and preregister a separately numbered correction before rerun. No search for favorable DGP parameters.",
+  "acceptance_scope": "Methodological evidence only. Market adoption requires an independently registered real point-in-time dataset, venue-specific costs/constraints, exposure controls and prospective confirmation."
+}

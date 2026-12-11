@@ -1,0 +1,51 @@
+{
+  "initiative_id": "W03 and W05",
+  "run_id": "evidence-vertical-2026-12-09",
+  "sequence": 3,
+  "actor": "windows_ownership/evidence_vertical",
+  "baseline_sha": "fb1d24a3",
+  "branch": "rnd/evidence-vertical-2026-12-09",
+  "status": "REVIEW_PENDING",
+  "last_completed": "W05 read-only common-equity thesis service implemented with exact finite DCF scenarios, explicit invalidation and abstention. End-to-end synthetic JSON fixture reproduced report; combined 79 tests passed, lint and complexity ratchet passed.",
+  "next_action": "Root reviews and cherry-picks both W03 and W05 increments; integrates callable evaluate_thesis API in its CLI; runs integrated suite and remote CI. Real source, entitlement, task and prospective gates remain open.",
+  "intended_files": [
+    "gym-core/src/gym/services/research_protocol.py",
+    "gym-core/src/gym/services/research_observations.py",
+    "gym-core/src/gym/services/investment_thesis.py",
+    "gym-core/tests/test_evidence_semantics.py",
+    "gym-core/tests/test_investment_thesis.py"
+  ],
+  "acceptance": [
+    "Do not replace receipt history or legacy source identity",
+    "Source revisions cannot cross authority chains",
+    "Equal-vintage material conflicts abstain",
+    "Typed dimensions, expiry, withdrawals and declared rights are enforced",
+    "DCF is bounded, source-linked, dimensionally checked and explicitly hypothetical",
+    "No financial writer, order, promotion or claim of empirical task utility"
+  ],
+  "limits": [
+    "Actual pilot source authenticity and usage rights are unknown",
+    "Synthetic test fixtures do not establish prospective task utility",
+    "Root owns CLI composition"
+  ],
+  "timestamp_utc": "2026-12-08T23:01:34.557877+00:00",
+  "tests": {
+    "passed": 79,
+    "failed": 0,
+    "skipped": 0,
+    "lint": "PASS",
+    "complexity_ratchet": "PASS",
+    "synthetic_end_to_end": "PASS",
+    "independent_review": "PENDING"
+  },
+  "artifact_sha256": {
+    "gym-core/src/gym/services/research_protocol.py": "54eea18aebdfecfc40a3105ddd9af281b0d3bbd708f02d6bcc24481c9f8322ba",
+    "gym-core/src/gym/services/research_observations.py": "ea2bb272e6f0ab78070d43a05c43ca22a594f23c763910160f81e619f16cfe79",
+    "gym-core/src/gym/services/investment_thesis.py": "662e7e4aeb096ccc5c6e00f11137a220d903040d109bc1ea7981e997d9cc8f22",
+    "gym-core/tests/test_evidence_semantics.py": "1317bb293dd18e92f8643e92bf608ed755f864caa4116a0ac4153e4845119a08",
+    "gym-core/tests/test_investment_thesis.py": "870bc5972f0bb4c1bcf9e8577a8d4edf9e3ffceaed1b7b850a7cf5cf59c8d108",
+    "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/synthetic-thesis-case.json": "fc64cda1bb86811da4bbfec8c36050c41f48372367138677e5f8c1472370f8cb",
+    "docs/research/2026-12-09-roadmap-implementation/workers/evidence-vertical/synthetic-thesis-report.json": "9f0873faf262b2183adff8ae2d19210408490af6b0d93ca747a88dbc046807c9"
+  },
+  "w03_commit": "9c687698f8a6032dd93f7e22d5c44267a7de42a3"
+}

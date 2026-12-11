@@ -1,0 +1,286 @@
+{
+  "schema": "strategy-rejected-failure-register/1",
+  "as_of": "2026-12-08",
+  "preservation": "Rejected claims are retained; defer is conditional rather than a permanent ban on narrow research.",
+  "records": [
+    {
+      "id": "R-01",
+      "idea": "Universal learned agent owns research, permission, accounting and funds",
+      "decision": "reject",
+      "reason": "Collapses epistemic judgment and financial truth/authority; cannot independently approve itself.",
+      "failed_or_unresolved_assumption": "One intelligent model can substitute for external account truth and mandate enforcement.",
+      "reconsideration_conditions": "A bounded proposal-only policy behind independent semantics/controls is a different acceptable design.",
+      "preferred_alternative": "Hybrid responsibility boundaries and deterministic financial core",
+      "recommendation_ids": [
+        "STRAT-07"
+      ],
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20"
+      ]
+    },
+    {
+      "id": "R-02",
+      "idea": "Build one autonomous agent per institutional job title",
+      "decision": "reject as default",
+      "reason": "Adds communication and correlated errors without demonstrating useful decomposition.",
+      "failed_or_unresolved_assumption": "More roles necessarily create independent expertise or economic value.",
+      "reconsideration_conditions": "A concrete task exceeds one context or needs separate trust/latency/ownership; equal-budget comparison shows improvement.",
+      "preferred_alternative": "Modular deterministic/analytic functions and selectively isolated research workflows",
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-08"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S22"
+      ]
+    },
+    {
+      "id": "R-03",
+      "idea": "Claim uniqueness from integrated AI multi-market platform",
+      "decision": "reject claim",
+      "reason": "Whole-portfolio, treasury, research and portfolio analytics products already document integrated capabilities.",
+      "failed_or_unresolved_assumption": "Broad feature combination is itself a competitive moat.",
+      "reconsideration_conditions": "Task-level gap and independently demonstrated adoption/cost/quality advantage against actual alternatives.",
+      "preferred_alternative": "Specific thesis/portfolio/liquidity workflow differentiation",
+      "recommendation_ids": [
+        "STRAT-12"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S02",
+        "STRAT-S03",
+        "STRAT-S04"
+      ]
+    },
+    {
+      "id": "R-04",
+      "idea": "Market synthetic results as trading alpha or production safety",
+      "decision": "reject",
+      "reason": "Exact arithmetic and finite conformance witnesses validate assumptions/mechanisms, not market distributions or installed systems.",
+      "failed_or_unresolved_assumption": "A correct simulator equals a validated real-world financial process.",
+      "reconsideration_conditions": "Fresh market/operational evidence with independent protocol and applicable authority; clearly separate claims.",
+      "preferred_alternative": "Explicit evidence tiers and critical counterexample register",
+      "recommendation_ids": [
+        "STRAT-08",
+        "STRAT-14"
+      ],
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S20"
+      ]
+    },
+    {
+      "id": "R-05",
+      "idea": "Use Boyd illustrative forecast performance as predictive evidence",
+      "decision": "reject interpretation",
+      "reason": "Illustrations use noisy realized returns; authors exclude forecast generation.",
+      "failed_or_unresolved_assumption": "Illustrative forecasts were tradable out of sample.",
+      "reconsideration_conditions": "An independently supplied causal forecast tested with realistic costs and confirmation protocol.",
+      "preferred_alternative": "Use paper for optimization/control mechanics only",
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-13"
+      ],
+      "evidence": [
+        "STRAT-S06"
+      ]
+    },
+    {
+      "id": "R-06",
+      "idea": "Expand into HFT before venue, queue, capital and continuity evidence",
+      "decision": "defer",
+      "reason": "Economic feasibility is highly conditional; generic API speed and public L2 do not supply identifiable fills or a viable business.",
+      "failed_or_unresolved_assumption": "Latency/capacity/fee advantages and sufficient capital already exist.",
+      "reconsideration_conditions": "Venue-specific lawful access, feed/queue evidence, size-dependent costs, operator coverage and robust net edge.",
+      "preferred_alternative": "Lower-turnover decision support and execution analytics on actual flow",
+      "recommendation_ids": [
+        "STRAT-05",
+        "STRAT-11"
+      ],
+      "evidence": [
+        "STRAT-S14",
+        "STRAT-S20",
+        "STRAT-S22"
+      ]
+    },
+    {
+      "id": "R-07",
+      "idea": "Treat stablecoin, tokenized claim or high nominal yield as interchangeable cash",
+      "decision": "reject",
+      "reason": "Redemption, issuer, collateral, FX, bridge, funding and settlement risks differ.",
+      "failed_or_unresolved_assumption": "Denomination or price correlation establishes economic equivalence and immediate liquidity.",
+      "reconsideration_conditions": "Explicit holder rights, usable redemption routes, scenarios and independently accepted risk tradeoff.",
+      "preferred_alternative": "Instrument-specific rights and liquidity model",
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-09"
+      ],
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S19",
+        "STRAT-S20"
+      ]
+    },
+    {
+      "id": "R-08",
+      "idea": "Acquire every dataset or always rank by prediction accuracy",
+      "decision": "reject",
+      "reason": "Information can be redundant, irrelevant to feasible actions or more expensive than its benefit.",
+      "failed_or_unresolved_assumption": "More information/accuracy always increases net utility.",
+      "reconsideration_conditions": "Named decision contribution survives full cost/rights/time and redundancy analysis.",
+      "preferred_alternative": "Budgeted decision-value queue with no-acquisition baseline",
+      "recommendation_ids": [
+        "STRAT-06"
+      ],
+      "evidence": [
+        "STRAT-S10",
+        "STRAT-S21"
+      ]
+    },
+    {
+      "id": "R-09",
+      "idea": "Use positive marginal greedy VOI as universally optimal",
+      "decision": "reject general claim",
+      "reason": "Complementary individually uninformative evidence can invalidate greedy selection.",
+      "failed_or_unresolved_assumption": "Information value is always additive or submodular with applicable guarantees.",
+      "reconsideration_conditions": "Prove structure for the actual problem or compare bounded bundle search and cheap-first.",
+      "preferred_alternative": "Transparent dependency-aware scheduling and sensitivity to unknown joint distributions",
+      "recommendation_ids": [
+        "STRAT-06"
+      ],
+      "evidence": [
+        "STRAT-S10",
+        "STRAT-S21"
+      ]
+    },
+    {
+      "id": "R-10",
+      "idea": "Count gross harvested losses or nominal yield as net wealth gain",
+      "decision": "reject accounting",
+      "reason": "Terminal taxes, usable offsets, flows, financing and new risk can reverse apparent benefits.",
+      "failed_or_unresolved_assumption": "Every dollar harvested or yield quoted is an incremental realized benefit.",
+      "reconsideration_conditions": "Eligible owner facts, terminal assumptions, counterfactual risk and costs independently checked.",
+      "preferred_alternative": "Terminal after-tax/after-financing scenarios",
+      "recommendation_ids": [
+        "STRAT-09",
+        "STRAT-08"
+      ],
+      "evidence": [
+        "STRAT-S05",
+        "STRAT-S16"
+      ]
+    },
+    {
+      "id": "R-11",
+      "idea": "Infer installed readiness from source defaults, tests or package docs",
+      "decision": "reject inference",
+      "reason": "Code, repaired code, installed binary, host qualification, external venue and owner authority are distinct states.",
+      "failed_or_unresolved_assumption": "A local passing suite or DISARMED default describes observed host state.",
+      "reconsideration_conditions": "Exact installed artifact and qualified host/venue/operator evidence from authorized process.",
+      "preferred_alternative": "Maintain source/repair/research/host/economic/authority states separately",
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-10"
+      ],
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20"
+      ]
+    },
+    {
+      "id": "R-12",
+      "idea": "Build broad microservices/knowledge graph before a decision need",
+      "decision": "defer",
+      "reason": "Raises migration, consistency, on-call and maintenance cost without measured scaling or query benefit.",
+      "failed_or_unresolved_assumption": "Architectural breadth is a value mechanism.",
+      "reconsideration_conditions": "Recurring multi-hop questions or fault/latency/scale needs demonstrate a cheaper/better outcome.",
+      "preferred_alternative": "Relational evidence store and modular application; extract only justified boundaries",
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-10"
+      ],
+      "evidence": [
+        "STRAT-S02",
+        "STRAT-S21",
+        "STRAT-S22"
+      ]
+    },
+    {
+      "id": "R-13",
+      "idea": "Let a research generator change success criteria or reuse protected confirmation",
+      "decision": "reject",
+      "reason": "Destroys independent evidence and can accelerate overfitting.",
+      "failed_or_unresolved_assumption": "Append-only local logs or another agent name supply protected evaluator independence.",
+      "reconsideration_conditions": "Separate actual identities/access/criteria/promotion with authorized confirmation protocol.",
+      "preferred_alternative": "Bounded development with complete failures and independent evaluation",
+      "recommendation_ids": [
+        "STRAT-06",
+        "STRAT-14"
+      ],
+      "evidence": [
+        "STRAT-S08",
+        "STRAT-S19",
+        "STRAT-S20",
+        "STRAT-S21"
+      ]
+    },
+    {
+      "id": "R-14",
+      "idea": "Treat scenario capital ranges as owner minimum capital or grid frequency as success probability",
+      "decision": "reject interpretation",
+      "reason": "Budgets, edge and capacity are stipulated; scenario density is chosen by authors.",
+      "failed_or_unresolved_assumption": "Arithmetic intersections estimate real attainable edge, capacity or business likelihood.",
+      "reconsideration_conditions": "Owner facts, verified cost/flow and independently supported performance distributions.",
+      "preferred_alternative": "Symbolic hurdles and assumptions-labeled sensitivity",
+      "recommendation_ids": [
+        "STRAT-08"
+      ],
+      "evidence": [
+        "STRAT-S22"
+      ]
+    },
+    {
+      "id": "R-15",
+      "idea": "Continue building because autonomy is the only acceptable endpoint",
+      "decision": "reject strategic premise",
+      "reason": "A valuable research, portfolio or treasury system can be a coherent success without autonomous funded trading.",
+      "failed_or_unresolved_assumption": "Alpha failure implies total project failure, or completed research mandates further spending.",
+      "reconsideration_conditions": "Only choose expanded authority if it adds measured net value and all prerequisites exist.",
+      "preferred_alternative": "Choose Q-A/B/C/D/F or stop according to observed task value",
+      "recommendation_ids": [
+        "STRAT-12",
+        "STRAT-08"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S02",
+        "STRAT-S03",
+        "STRAT-S04"
+      ]
+    },
+    {
+      "id": "R-16",
+      "idea": "Treat switching off software as a financial exit",
+      "decision": "reject",
+      "reason": "Orders, inventory, debt, margin, settlement and client reliance survive process termination.",
+      "failed_or_unresolved_assumption": "Local shutdown eliminates external obligations.",
+      "reconsideration_conditions": "Reconciled cancellation/settlement and approved wind-down plan with actual residual accounting.",
+      "preferred_alternative": "Separate stop-new-risk, drain/reconcile and flat-and-settled states",
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-07"
+      ],
+      "evidence": [
+        "STRAT-S19",
+        "STRAT-S20",
+        "STRAT-S22"
+      ]
+    }
+  ],
+  "central_provenance": {
+    "file": "agents/12-strategy/R-rejected-failure-register.json",
+    "sha256": "7c9d69e31b3671d3a1c7430d2e1ae783fce3129cdf5d2dd34bb383e220934978"
+  }
+}

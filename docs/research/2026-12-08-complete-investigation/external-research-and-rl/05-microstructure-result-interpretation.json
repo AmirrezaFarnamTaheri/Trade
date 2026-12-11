@@ -1,0 +1,235 @@
+{
+  "analysis_status": "POST_RUN_INTERPRETATION_WITH_NO_MODEL_OR_PARAMETER_CHANGE",
+  "numerical_tie_tolerance_bps": 1e-06,
+  "materiality_diagnostic_bps": 1.0,
+  "caution": "Raw winner-label changes may be floating-point ties. The 1-bp sensitivity is descriptive, chosen after the run and not a preregistered acceptance test. Neither metric estimates live performance.",
+  "impact": {
+    "paired_groups": 64,
+    "disjoint_best_sets_count": 22,
+    "both_regrets_at_least_1bp_count": 10,
+    "material_examples": [
+      {
+        "from_case": [
+          "asymmetric_rising",
+          "SELL",
+          100.0,
+          0,
+          0.0
+        ],
+        "from_best_set": [
+          "catchup_twap",
+          "twap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 3.62407512102844,
+        "new_best_regret_in_old_scenario_bps": 10.069590064274642
+      },
+      {
+        "from_case": [
+          "asymmetric_rising",
+          "SELL",
+          100.0,
+          2,
+          0.0
+        ],
+        "from_best_set": [
+          "catchup_twap",
+          "twap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 4.570353435786828,
+        "new_best_regret_in_old_scenario_bps": 9.218672017199601
+      },
+      {
+        "from_case": [
+          "asymmetric_rising",
+          "SELL",
+          300.0,
+          0,
+          0.0
+        ],
+        "from_best_set": [
+          "catchup_twap",
+          "twap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 11.227152955055615,
+        "new_best_regret_in_old_scenario_bps": 3.356530021424888
+      },
+      {
+        "from_case": [
+          "asymmetric_rising",
+          "SELL",
+          300.0,
+          2,
+          0.0
+        ],
+        "from_best_set": [
+          "catchup_twap",
+          "twap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 11.541507764566887,
+        "new_best_regret_in_old_scenario_bps": 3.072890672399879
+      },
+      {
+        "from_case": [
+          "liquidity_drought",
+          "SELL",
+          25.0,
+          0,
+          0.0
+        ],
+        "from_best_set": [
+          "participation_cap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 1.024803439865229,
+        "new_best_regret_in_old_scenario_bps": 2.1881212931951435
+      },
+      {
+        "from_case": [
+          "liquidity_drought",
+          "SELL",
+          25.0,
+          2,
+          0.0
+        ],
+        "from_best_set": [
+          "participation_cap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 1.2653085720722235,
+        "new_best_regret_in_old_scenario_bps": 2.006498914406029
+      },
+      {
+        "from_case": [
+          "thin_flat",
+          "BUY",
+          300.0,
+          0,
+          0.0
+        ],
+        "from_best_set": [
+          "catchup_twap",
+          "twap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 3.512659104400484,
+        "new_best_regret_in_old_scenario_bps": 3.8145878591906666
+      },
+      {
+        "from_case": [
+          "thin_flat",
+          "BUY",
+          300.0,
+          2,
+          0.0
+        ],
+        "from_best_set": [
+          "catchup_twap",
+          "twap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 3.930505723457742,
+        "new_best_regret_in_old_scenario_bps": 3.412093320703036
+      }
+    ]
+  },
+  "latency": {
+    "paired_groups": 64,
+    "disjoint_best_sets_count": 6,
+    "both_regrets_at_least_1bp_count": 4,
+    "material_examples": [
+      {
+        "from_case": [
+          "liquidity_drought",
+          "BUY",
+          100.0,
+          0,
+          0.0
+        ],
+        "from_best_set": [
+          "participation_cap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 5.362182169092691,
+        "new_best_regret_in_old_scenario_bps": 4.884681267032121
+      },
+      {
+        "from_case": [
+          "liquidity_drought",
+          "BUY",
+          100.0,
+          0,
+          30.0
+        ],
+        "from_best_set": [
+          "participation_cap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 6.8880257876316335,
+        "new_best_regret_in_old_scenario_bps": 2.6996833538620137
+      },
+      {
+        "from_case": [
+          "liquidity_drought",
+          "SELL",
+          100.0,
+          0,
+          0.0
+        ],
+        "from_best_set": [
+          "participation_cap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 2.022783498781493,
+        "new_best_regret_in_old_scenario_bps": 6.8470952123954945
+      },
+      {
+        "from_case": [
+          "liquidity_drought",
+          "SELL",
+          100.0,
+          0,
+          30.0
+        ],
+        "from_best_set": [
+          "participation_cap"
+        ],
+        "to_best_set": [
+          "immediate_ioc"
+        ],
+        "old_best_regret_in_new_scenario_bps": 3.4917281463608134,
+        "new_best_regret_in_old_scenario_bps": 4.734484912652576
+      }
+    ]
+  },
+  "negative_outcomes": [
+    "TWAP and catch-up TWAP are identical in numerous zero-overshoot scenarios; raw unique-winner labels are not substantive distinctions.",
+    "Some policy changes reflect the declared residual shadow cost and include policies that fail completion. Capacity gating remains separate.",
+    "The synthetic model has no strategic adverse selection; the separate queue/markout fixture illustrates it without estimating its frequency."
+  ]
+}

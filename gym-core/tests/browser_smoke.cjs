@@ -236,7 +236,12 @@ function assertPortfolioEntryPoints(receipt) {
   assert.equal(routes.length, 9);
   // Axe scans each view in both languages and themes. Critical violations fail; serious ones are reported.
   let axeSource = null;
-  try { axeSource = fs.readFileSync(process.env.AXE_PATH || require.resolve('axe-core/axe.min.js'), 'utf8'); } catch {}
+  if (process.env.AXE_PATH) {
+    // CI explicitly requests this audit: a missing library must not skip it.
+    axeSource = fs.readFileSync(process.env.AXE_PATH, 'utf8');
+  } else {
+    try { axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch {}
+  }
   const accessibility = {};
   async function display(theme, language) {
     await evaluate(`(() => {
@@ -632,6 +637,8 @@ function assertPortfolioEntryPoints(receipt) {
     document.querySelector('#tab-compare').click();`);
   await send('Page.reload');
   await until(() => evaluate('document.querySelector("#compare-fee")?.value === "0.001" && !document.querySelector("#comparison-fields")?.disabled'), 'persisted research inputs');
+  // Reload creates a new global object; later populated-Desk audits need axe in this document too.
+  if (axeSource) await evaluate(axeSource + '; true');
   const theme = await evaluate('document.documentElement.dataset.theme');
   await evaluate('document.querySelector("#theme-toggle").click()');
   assert.notEqual(await evaluate('document.documentElement.dataset.theme'), theme);
@@ -768,7 +775,7 @@ function assertPortfolioEntryPoints(receipt) {
     await screenshot('overview-forward-demo.png');
   }
   await evaluate('window.__restoreEvidence()');
-  // Exercise read-only Multi-Engine Desk Overview and Counterfactual Twins / Stress Lab in browser.
+  // Exercise read-only Desk and explicitly illustrative arithmetic in a real browser.
   await evaluate(`(() => {
     const deskOverview = document.querySelector('#desk-overview-panel')?.closest('details');
     if (deskOverview) deskOverview.open = true;
@@ -785,11 +792,59 @@ function assertPortfolioEntryPoints(receipt) {
     if (deskLab) deskLab.open = true;
     document.querySelector('#desk-run-twins')?.click();
   })()`);
-  await until(() => evaluate('document.querySelectorAll("#desk-twins-output tbody tr").length === 5'), 'desk 5 counterfactual twins');
+  await until(() => evaluate('document.querySelectorAll("#desk-twins-output table").length === 3'), 'desk variations and both assumption tables');
+  assert.equal(await evaluate('document.querySelector("#desk-twins-output table tbody").rows.length'), 5, 'five illustrative variations');
+  await evaluate(`(() => {
+    window.__deskDraft = document.querySelector('#desk-gross-bps');
+    window.__deskDraft.value = '35.5';
+    window.__deskDraft.focus();
+  })()`);
+  const deskChecks = [];
+  for (const width of [1280, 375]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width === 375 });
+    for (const language of ['en', 'fa']) {
+      await display('light', language);
+      const observed = await evaluate(`(() => {
+        const output = document.querySelector('#desk-twins-output').textContent;
+        return { language: document.documentElement.lang, direction: document.documentElement.dir,
+          assumptionVisible: output.includes(t('deskGrossEdge')) && output.includes(t('deskDefaultInput')),
+          illustrativeVisible: output.includes(t('deskIllustrativeTitle')) && output.includes(t('deskNoReplay')),
+          overviewTranslated: document.querySelector('#desk-overview-body').textContent.includes(t('deskCustody')),
+          draftPreserved: document.querySelector('#desk-gross-bps') === window.__deskDraft && window.__deskDraft.value === '35.5',
+          focusPreserved: document.activeElement === window.__deskDraft,
+          overflow: document.documentElement.scrollWidth > innerWidth + 1,
+          labelBound: !!document.querySelector('label[for="desk-gross-bps"]'),
+          liveOutput: document.querySelector('#desk-twins-output').getAttribute('aria-live') };
+      })()`);
+      assert.deepEqual(observed, {language, direction: language === 'fa' ? 'rtl' : 'ltr',
+        assumptionVisible: true, illustrativeVisible: true, overviewTranslated: true,
+        draftPreserved: true, focusPreserved: true, overflow: false, labelBound: true, liveOutput: 'polite'},
+      `populated Desk ${width}px ${language}`);
+      if (axeSource) {
+        const violations = await evaluate(`axe.run(document.querySelector('#desk-workbench'), {
+          runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa']
+        }).then(result => result.violations.map(v => ({id: v.id, impact: v.impact})))`);
+        assert.deepEqual(violations.filter(v => ['serious', 'critical'].includes(v.impact)), [], 'populated Desk accessibility');
+        observed.accessibility = violations;
+      }
+      await evaluate(`document.querySelector('#desk-workbench').scrollIntoView()`);
+      await screenshot(`desk-${width}-${language}.png`);
+      deskChecks.push({width, ...observed});
+    }
+  }
+  await evaluate(`document.querySelector('#desk-gross-bps').dispatchEvent(new Event('input', {bubbles: true}))`);
+  assert.ok(await evaluate(`document.querySelector('#desk-twins-output').textContent.includes(t('deskInputsChanged'))`), 'edited assumptions invalidate the rendered result');
+  await evaluate(`document.querySelector('#desk-incident-btn').click()`);
+  await until(() => evaluate(`document.querySelector('#desk-twins-output pre')?.textContent.includes('tradinggym-incident-bundle/2')`), 'bounded incident export');
+  assert.deepEqual(await evaluate(`(() => {
+    const data = JSON.parse(document.querySelector('#desk-twins-output pre').textContent);
+    return [data.funded_authority, data.order_submitted, data.free_text_included, data.custody_state];
+  })()`), [false, false, false, 'NOT_OBSERVED'], 'incident export cannot assert custody or carry arbitrary free text');
+  await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
   await evaluate('document.querySelector("nav [data-view=overview]").click()');
   assert.deepEqual(errors, [], 'browser exceptions');
   const report = { mode: 'DEMO', routes, comparison_id: comparison.comparison_id,
-    accessibility: axeSource ? accessibility : 'axe-core not installed', mobileTargets, keyboardFocus, screenshots,
+    accessibility: axeSource ? accessibility : 'axe-core not installed', mobileTargets, keyboardFocus, screenshots, deskChecks,
     checks: [`${routes.length} real views`, 'real paired replay and result rendering', 'identical decision/data windows', 'persisted form inputs', 'theme switch', 'EN/FA RTL switch', 'desktop/mobile overflow', '44px mobile action, tab and market-selection targets at 375px/600px in both languages and themes', 'keyboard focus', 'confirmation dialog cancel', 'named failing source and recovery', 'no JavaScript exceptions'] };
   fs.writeFileSync(path.join(artifacts, 'browser-report.json'), JSON.stringify(report, null, 2));
   console.log(`PASS: real browser UI (${path.basename(browserPath)}); screenshots/report: ${artifacts}`);

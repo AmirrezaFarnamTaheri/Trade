@@ -1,0 +1,17 @@
+{
+  "05-microstructure-independent-baseline_unchanged": true,
+  "05-microstructure-experiment-config_unchanged": true,
+  "recommendations": 8,
+  "required_fields": 136,
+  "qualitative_scores": 128,
+  "source_records": 18,
+  "csv_counts": {
+    "05-microstructure-per-seed.csv": 24576,
+    "05-microstructure-scenario-summary.csv": 768,
+    "05-microstructure-capacity-frontier.csv": 128
+  },
+  "frozen_result_hashes_match": true,
+  "report_links_exist": true,
+  "report_words": 4630,
+  "recommendation_words": 6530
+}

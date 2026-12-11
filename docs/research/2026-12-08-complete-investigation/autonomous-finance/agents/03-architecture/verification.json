@@ -1,0 +1,17 @@
+{
+  "baseline_hash_valid": true,
+  "experiment_freezes_valid": true,
+  "recommendations_schema_valid": true,
+  "recommendations": 10,
+  "external_sources": 14,
+  "project_evidence_records": 35,
+  "fixed_cases": 17,
+  "random_steps": 5000,
+  "fixed_failures": 0,
+  "random_failures": 0,
+  "naive_interleaving_failures": 4,
+  "guarded_interleaving_failures": 0,
+  "completed_at_utc": "2026-12-08T17:12:27.952483+00:00",
+  "source_mutations": false,
+  "independent_review": "pending assignment10"
+}

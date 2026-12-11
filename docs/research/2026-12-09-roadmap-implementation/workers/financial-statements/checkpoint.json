@@ -1,0 +1,21 @@
+{
+  "worker": "financial-statements",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "baseline": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "branch": "rnd/financial-statements-2026-12-09",
+  "scope": "INV-04 bounded standalone XBRL numeric extraction; exact statement and cash reconciliation; auditable reported-to-normalized adjustments; existing evidence bridge",
+  "last_completed": "Strict source/context selection, exact statement and cash reconciliation, preserved disputed adjustments, native evidence bridge and real SEC numeric example implemented. 106 focused tests pass; 213 new domain statements/92 branches covered, 100%. Existing 33 evidence/architecture tests passed in 122-case integration. Configured lint and complexity 20 pass.",
+  "next_step": "Independent financial implementation review, coordinator CLI integration and final remote CI; original expert-reviewed research acceptance remains partial.",
+  "dependency_decision": "Use Python standard library only. No runtime or lock changes. Do not claim full XBRL/DTS/Inline validation or Arelle qualification.",
+  "acceptance_unknowns": [
+    "Actual independently reviewed primary filing gold set",
+    "Source authenticity and actual entitlement",
+    "Accounting judgment and sector-specific normalization quality",
+    "Pinned offline taxonomy and full Inline XBRL parser validation",
+    "Prospective review-time and error-rate comparison"
+  ],
+  "recovery": "Inspect this checkpoint, git status and latest commits; preserve failed receipts. Resume the next incomplete step. Run targeted tests using the shared venv with explicit PYTHONPATH from this worktree/gym-core and workspace basetemp. Root publishes commits. Never infer completion from an uncommitted or started command.",
+  "last_command_receipt": "statement-committing-lint.json",
+  "last_command_exit_code": 0,
+  "last_command_status": "COMPLETE"
+}

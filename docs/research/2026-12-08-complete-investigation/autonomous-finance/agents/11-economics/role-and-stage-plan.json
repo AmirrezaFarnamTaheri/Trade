@@ -1,0 +1,25 @@
+{
+  "schema":"economic-role-stage-plan/1",
+  "status":"proposed research and conditional operating design; no appointments, contracts, spending or financial authority",
+  "owner_and_team_facts":"unknown",
+  "common_accountable_roles":[
+    {"role":"Mandate and budget owner","responsibility":"Chooses actual purpose, constraints, stage budget and escalation decisions; does not waive independent evidence by calling a hypothesis profitable."},
+    {"role":"Research/model owner","responsibility":"Proposes hypotheses, records every trial and cost, compares simple baselines; cannot self-promote financial operation."},
+    {"role":"Independent evaluator","responsibility":"Checks scientific/economic claims and boundary conditions independently of hypothesis generation."},
+    {"role":"Operations and execution owner","responsibility":"Maintains authorized service, handles unresolved orders and incidents within scope; qualified backup required for the chosen envelope."},
+    {"role":"Risk and treasury owner","responsibility":"Checks independent limits, reserves, collateral, dated/located liquidity and accessible funding."},
+    {"role":"Accounting and reconciliation owner","responsibility":"Preserves actual claims, cash flows, debt and discrepancies; stopping a strategy does not erase obligations."},
+    {"role":"Security/custody and recovery owner","responsibility":"Maintains bounded privileged access, tested recovery and external-state reconciliation without learned-policy authority over credentials."},
+    {"role":"Data rights and professional-services owner","responsibility":"Maintains actual license/use classifications, commercial distribution terms and jurisdiction-specific professional advice as required."}
+  ],
+  "stages":[
+    {"scenario":"E0","scope":"Research-only","paid_fte_assumption":0,"owner_hours_per_year_assumption":600,"service_envelope":"Pausable; no real financial obligations created.","next_gate":"Reproducible task and useful evidence under owner-chosen resource cap."},
+    {"scenario":"E1","scope":"Decision support","paid_fte_assumption":0,"owner_hours_per_year_assumption":800,"service_envelope":"Defined support/review hours; no assumed24x7 reliance.","next_gate":"Measured equal-quality time/decision utility, actual rights and support burden."},
+    {"scenario":"E2","scope":"Lower-turnover paper/shadow","paid_fte_assumption":0,"owner_hours_per_year_assumption":1200,"service_envelope":"Named data/research failure owner and independent evaluation; no funded operation.","next_gate":"Prospective independently reviewed evidence; financial stages separately authorized."},
+    {"scenario":"E3","scope":"Conditional lower-turnover operation","paid_fte_assumption":0.75,"owner_hours_per_year_assumption":600,"service_envelope":"Narrow monitored service with trained backup and separately qualified outstanding-obligation management; not24x7 staffing.","next_gate":"Actual capital/capacity interval, liquidity plan, qualified people, platform and financial authority."},
+    {"scenario":"E4","scope":"Conditional intraday24x7","paid_fte_assumption":8,"owner_hours_per_year_assumption":0,"service_envelope":"Hypothetical6 front-line staff plus2 engineering/research/control roles and external review; only one continuously staffed-seat arithmetic, no full organization certification.","next_gate":"Actual roster/skills/incident/recovery proof plus supported net economics and permission."},
+    {"scenario":"E5","scope":"Conditional institutional HFT","paid_fte_assumption":12,"owner_hours_per_year_assumption":0,"service_envelope":"Specialist quant, feed/execution/platform, operations, risk, finance and access/licensing coverage; instrument-specific calendar and off-hours obligations.","next_gate":"Complete venue-specific business case with measured costs/capacity/latency and independently qualified financial controls."}
+  ],
+  "staffing_arithmetic":{"weekly_one_seat_no_absence_fte":4.2,"weekly_one_seat_20pct_absence_fte":5.25,"whole_people_one_seat_20pct_absence":6,"whole_people_two_pooled_seats_20pct_absence":11,"whole_people_two_distinct_skill_pools_20pct_absence":12,"warning":"Hours bounds only; no hiring availability, legal compliance, leave roster, skill sufficiency or general safety proof."},
+  "build_vs_adopt":"Keep existing ledger/cost/authority seams; integrate actual data/custody/broker services where they satisfy semantics; prefer a simple reporting/optimization layer over a second balance/authority system. Compare any proposed rebuild with maintained tools and its full support burden."
+}

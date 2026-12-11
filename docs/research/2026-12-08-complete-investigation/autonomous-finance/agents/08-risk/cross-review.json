@@ -1,0 +1,697 @@
+{
+  "schema": "independent-risk-source-cross-review/1",
+  "as_of": "2026-12-08",
+  "reviewed_at_utc": "2026-12-08T17:50:09.068415+00:00",
+  "baseline_sha256": "b6dd3d2e5975a5b0e4811b58058e9081b586bc3066fedc8bc79ec50eb744a92f",
+  "scope": "Ten market claims, five investment claims, two architecture authority claims and one portfolio obligation claim. Research review, not personal legal clearance.",
+  "reviews": [
+    {
+      "claim_id": "MKT-CR01",
+      "original_claim": "A token can confer direct/indirect ownership or synthetic third-party exposure; ownership and default rights must be explicit.",
+      "original_source_ids": [
+        "MKT-S03",
+        "MKT-S40"
+      ],
+      "status": "supported",
+      "review_result": "The taxonomy distinguishes legal ownership/beneficial interests from a third-party issuer or synthetic exposure. Token form cannot supply missing rights.",
+      "sources_checked": [
+        {
+          "id": "RISK-S07",
+          "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
+          "version": "Staff statement, last reviewed 2026-01-30"
+        },
+        {
+          "id": "RISK-S08",
+          "url": "https://www.esma.europa.eu/sites/default/files/2025-03/ESMA75453128700-1323_Guidelines_on_the_conditions_and_criteria_for_the_qualification_of_CAs_as_FIs.pdf",
+          "version": "ESMA75453128700-1323 final guidelines"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "SEC source is a staff statement with no legal force; it is not Commission approval or a binding classification.",
+        "ESMA guidelines have defined participant/authority and instrument-classification scope; examples do not classify a specific issue."
+      ],
+      "remaining_external_requirements": [
+        "Actual issuer, token contract, governing documents, custody chain, transfer validity, seniority, insolvency jurisdiction and enforceability; counsel where material."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR02",
+      "original_claim": "Eligibility is exact entity/client/product/service/jurisdiction dependent; current UK retail derivative and qualifying cETN branches differ.",
+      "original_source_ids": [
+        "MKT-S01",
+        "MKT-S02",
+        "MKT-S19",
+        "MKT-S20",
+        "MKT-S21",
+        "MKT-S22"
+      ],
+      "status": "supported",
+      "review_result": "Exact entity, customer, product, service, geography and date determine the access question. The UK retail derivative restriction and qualifying cETN branch remain distinct.",
+      "sources_checked": [
+        {
+          "id": "RISK-S09",
+          "url": "https://handbook.fca.org.uk/handbook/cobs22/cobs22s6",
+          "version": "COBS 22.6.5 R effective 8 October 2025; official result current as of 2026-11-28"
+        },
+        {
+          "id": "RISK-S10",
+          "url": "https://www.fca.org.uk/news/statements/information-firms-offer-crypto-exchange-traded-notes",
+          "version": "Updated 2026-02-06 without content change"
+        },
+        {
+          "id": "RISK-S21",
+          "url": "https://support.kraken.com/articles/360023786632-kraken-derivatives-eligibility",
+          "version": "Official eligibility support page"
+        },
+        {
+          "id": "RISK-S22",
+          "url": "https://support.kraken.com/articles/derivatives-eligibility-requirements-eea",
+          "version": "Official EEA product support page"
+        },
+        {
+          "id": "RISK-S23",
+          "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica",
+          "version": "Displayed register update 2026-11-05; retrieved 2026-12-08"
+        },
+        {
+          "id": "RISK-S24",
+          "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-109-register-crypto-asset-white",
+          "version": "Current official consolidated presentation at retrieval"
+        },
+        {
+          "id": "RISK-S38",
+          "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-8-notification-crypto-asset-white",
+          "version": "Current official consolidated presentation at retrieval"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "FCA COBS 22.6.5 R controls the specific branch; explanatory press/support pages are not universal permission.",
+        "MiCA white-paper listing is notification, not approval of a token; provider records require service/status/date interpretation.",
+        "Kraken support pages describe conditions, not this user\u2019s status. UTC timezone establishes none of these facts."
+      ],
+      "remaining_external_requirements": [
+        "Verified residence and relevant legal statuses, client categorisation, exact product/account agreements, entity permissions and current register/date, tax/sanctions/marketing constraints."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR03",
+      "original_claim": "Stablecoin, deposit, money market fund, bill and tokenized fund balances have distinct claims and liquidity.",
+      "original_source_ids": [
+        "MKT-S04",
+        "MKT-S16",
+        "MKT-S25",
+        "MKT-S34",
+        "MKT-S39"
+      ],
+      "status": "supported",
+      "review_result": "These balances differ in claim, holder rights, NAV/price, redemption route, custody and time-to-cash; nominal dollar labels cannot be aggregated as immediately spendable dollars.",
+      "sources_checked": [
+        {
+          "id": "RISK-S11",
+          "url": "https://www.circle.com/legal/usdc-terms",
+          "version": "Non-EEA terms version displayed at retrieval"
+        },
+        {
+          "id": "RISK-S12",
+          "url": "https://www.circle.com/legal/mica-redemption-policy",
+          "version": "EEA policy version displayed at retrieval"
+        },
+        {
+          "id": "RISK-S15",
+          "url": "https://ondo.finance/ousg",
+          "version": "Current issuer product page retrieved 2026-12-08"
+        },
+        {
+          "id": "RISK-S25",
+          "url": "https://www.treasurydirect.gov/marketable-securities/understanding-pricing/",
+          "version": "Current US Treasury educational page"
+        },
+        {
+          "id": "RISK-S26",
+          "url": "https://www.fdic.gov/deposit-insurance/deposit-insurance-glance-brochure-english.pdf",
+          "version": "Official brochure indexed in 2026; document date not asserted"
+        },
+        {
+          "id": "RISK-S27",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated-12",
+          "version": "Staff educational bulletin"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "Circle USDC terms used in MKT-S04 are NON-EEA; the separate EEA retail redemption policy creates a different conditional route.",
+        "OUSG product-page claims are LP interests/qualified-access fund terms, not direct Treasury ownership or guaranteed instant stress liquidity.",
+        "FDIC coverage attaches to eligible insured-bank deposits under specific rules; neither money market funds nor stablecoins thereby become insured deposits."
+      ],
+      "remaining_external_requirements": [
+        "Actual account ownership and coverage, issuer/fund governing terms, eligibility/onboarding, supported chain/token version, redemption cutoffs and bank route, fees/holds/settlement."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR04",
+      "original_claim": "Coinbase documentation describes an October 2026 venue migration while older pages persist; evidence freshness must be reconciled.",
+      "original_source_ids": [
+        "MKT-S17",
+        "MKT-S18"
+      ],
+      "status": "narrowed",
+      "review_result": "The October 2026 migration/freshness warning is corroborated, but MKT-S18 has an incorrect institutional title for its URL. The actual institutional FAQ and Deribit institutional guide independently support the narrower institutional-cohort migration claim.",
+      "sources_checked": [
+        {
+          "id": "RISK-S16",
+          "url": "https://help.coinbase.com/en/international-exchange/deribit/coinbase-faqs",
+          "version": "Current page describes October 1, 2026 migration"
+        },
+        {
+          "id": "RISK-S17",
+          "url": "https://help.coinbase.com/en/international-exchange/getting-started/getting-started-with-your-international-exchange-account",
+          "version": "Older official onboarding page still indexed at retrieval"
+        },
+        {
+          "id": "RISK-S18",
+          "url": "https://help.coinbase.com/en/international-exchange/deribit/institutional-faqs",
+          "version": "Current institutional migration FAQ retrieved 2026-12-08"
+        },
+        {
+          "id": "RISK-S19",
+          "url": "https://support.deribit.com/hc/en-us/articles/39354139215389-Institutional-Client-Migration-Guide",
+          "version": "Current migration guide retrieved 2026-12-08"
+        },
+        {
+          "id": "RISK-S20",
+          "url": "https://www.coinbase.com/en-nl/global-exchange",
+          "version": "Current product/legal disclosures retrieved 2026-12-08"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "The coinbase-faqs URL is titled Coinbase User FAQs and is not the institutional-faqs URL.",
+        "A trading name, execution venue, broker, custodian and primary counterparty are different roles. Current pages describe different customer routes; none establishes an actual user migration.",
+        "The legacy onboarding URL remains indexed; its persistence does not override newer cohort-specific documentation."
+      ],
+      "remaining_external_requirements": [
+        "Current signed institutional/retail agreements, migration notice for exact account, legal entity/role record and product access."
+      ],
+      "component_findings": [
+        {
+          "status": "failed",
+          "original_source_id": "MKT-S18",
+          "item": "Source title/cohort attribution",
+          "reason": "The cited /coinbase-faqs page is Coinbase User FAQs, not Institutional FAQs.",
+          "corrected_primary_urls": [
+            "https://help.coinbase.com/en/international-exchange/deribit/institutional-faqs",
+            "https://support.deribit.com/hc/en-us/articles/39354139215389-Institutional-Client-Migration-Guide"
+          ]
+        },
+        {
+          "status": "supported",
+          "item": "Cohort-specific migration described for 1 October 2026",
+          "reason": "Correct institutional primary documents corroborate that limited statement."
+        }
+      ],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR05",
+      "original_claim": "No-warning or passing sell simulation does not certify speculative-token safety.",
+      "original_source_ids": [
+        "MKT-S13",
+        "MKT-S37",
+        "MKT-S41"
+      ],
+      "status": "supported",
+      "review_result": "Absence of warnings and a state-specific sell simulation do not certify a token. Official warnings are explicitly nonexhaustive; protocol docs acknowledge contract/oracle/liquidity risks.",
+      "sources_checked": [
+        {
+          "id": "RISK-S28",
+          "url": "https://support.uniswap.org/hc/en-us/articles/8723118437133-What-are-token-warnings",
+          "version": "Official support documentation"
+        },
+        {
+          "id": "RISK-S29",
+          "url": "https://developers.uniswap.org/docs/protocols/v2/concepts/pricing",
+          "version": "Current v2 documentation"
+        },
+        {
+          "id": "RISK-S39",
+          "url": "https://aave.com/docs/resources/risks",
+          "version": "Current protocol documentation retrieved 2026-12-08"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "No numerical false-negative rate is established.",
+        "V2 pricing is a specific mechanism, not a simulator for arbitrary mutable token code, v4 hooks, blacklist changes, MEV or future liquidity.",
+        "MKT-S41 overview was not necessary to independently support the limited conclusion and was not fully reaudited."
+      ],
+      "remaining_external_requirements": [
+        "Versioned contract/admin/upgrade analysis, source/bytecode match, simulation state and block provenance, realistic exit capacity, monitoring and independent security assessment."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR06",
+      "original_claim": "The saved AMM and yield examples demonstrate capacity/cost mechanisms only.",
+      "original_source_ids": [
+        "MKT-S37",
+        "MKT-S38"
+      ],
+      "status": "supported",
+      "review_result": "Independent exact-rational recalculation reproduces all three AMM and two yield examples within output rounding tolerance.",
+      "sources_checked": [
+        {
+          "id": "RISK-S29",
+          "url": "https://developers.uniswap.org/docs/protocols/v2/concepts/pricing",
+          "version": "Current v2 documentation"
+        },
+        {
+          "id": "RISK-S13",
+          "url": "https://developers.uniswap.org/docs/get-started/concepts/fees",
+          "version": "Current documentation retrieved 2026-12-08"
+        }
+      ],
+      "local_evidence": [
+        "cross-review/arithmetic-review.py",
+        "cross-review/arithmetic-review.json"
+      ],
+      "qualifications": [
+        "Constant-product with the stated 0.3% fee produces 9066.10894 and 6653.31999 proceeds at the two depths. A 100% transfer charge is an abstract cash-flow boundary, not a contract execution test.",
+        "Fixed annual simple yield minus fixed round-trip cost gives -37.80822 at 10000 and +701.91781 at 100000; no actual quote, probability or alpha inference."
+      ],
+      "remaining_external_requirements": [
+        "Real market liquidity, dynamic fees/rates, gas, MEV, adverse selection, credit loss, taxes, access and costs before a deployable financial claim."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR07",
+      "original_claim": "Common control interfaces should coexist with specialized payoff/lifecycle/valuation models; universal model claims require separate evidence.",
+      "original_source_ids": [
+        "MKT-S07",
+        "MKT-S09",
+        "MKT-S32",
+        "MKT-S33",
+        "MKT-S36"
+      ],
+      "status": "supported",
+      "review_result": "Shared identifiers/control interfaces can coexist with instrument-specific payoff and lifecycle logic. FINOS documents support structured common representations and specialised processes; historical CME notice illustrates non-generic obligations.",
+      "sources_checked": [
+        {
+          "id": "RISK-S30",
+          "url": "https://cdm.finos.org/docs/product-model/",
+          "version": "Displayed version 7.0.0"
+        },
+        {
+          "id": "RISK-S41",
+          "url": "https://cdm.finos.org/docs/process-model/",
+          "version": "Displayed version 7.0.0"
+        },
+        {
+          "id": "RISK-S40",
+          "url": "https://www.cmegroup.com/notices/ser/2020/05/SER-8595.pdf",
+          "version": "Historical official notice concerning CL/HCL negative settlement"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "This is an architectural conclusion drawn from sources, not a theorem that one design dominates.",
+        "FINOS docs displayed version 7.0.0; some process functions are partial and must be implemented.",
+        "CME notice is historical, not a complete current rulebook audit. T+1 and leveraged-ETF sources were not independently reaudited in this scoped review."
+      ],
+      "remaining_external_requirements": [
+        "Actual target instruments and current governing rulebooks, verified lifecycle engines and venue mapping; separate scientific evidence for any shared learned model."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR08",
+      "original_claim": "Data rights, public API vintages, transaction prints and executable quotes are separate capability gates.",
+      "original_source_ids": [
+        "MKT-S23",
+        "MKT-S24",
+        "MKT-S26",
+        "MKT-S27"
+      ],
+      "status": "supported",
+      "review_result": "Data acquisition/use rights, known-at vintages and execution evidence are separate. Public filings are not a ready-made historical knowledge state; reported trades are not executable quotes.",
+      "sources_checked": [
+        {
+          "id": "RISK-S31",
+          "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+          "version": "Reviewed 2025-04-08"
+        },
+        {
+          "id": "RISK-S32",
+          "url": "https://www.nyse.com/publicdocs/nyse/data/NYSE_Market_Data_Pricing.pdf",
+          "version": "Dated official guide; agreements govern"
+        },
+        {
+          "id": "RISK-S33",
+          "url": "https://www.nyse.com/publicdocs/nyse/data/NYSE_Proprietary_Market_Data_Comprehensive_Policy_Package.pdf",
+          "version": "Version 2.3 official published policy package"
+        },
+        {
+          "id": "RISK-S34",
+          "url": "https://syndication.finra.org/content/what-trace-and-how-can-it-help-me",
+          "version": "Official educational description"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "NYSE 2022 policy must be reconciled with current agreements and 2026 pricing. No actual licence or training/redistribution right is inferred.",
+        "FINRA education supports transaction-report semantics only; old reporting-delay and coverage facts were not treated as current."
+      ],
+      "remaining_external_requirements": [
+        "Use-specific data agreements and entitlements; archived ingestion/publication clocks and revision history; quotes/depth/order events for execution claims."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR09",
+      "original_claim": "No actual capital, access, cost or latency facts establish feasible profitable multi-market operation or HFT.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "The provided brief establishes no actual owner capital, account access, complete cost schedule or measured latency; profitable multi-market operation/HFT remains conditional.",
+      "sources_checked": [],
+      "local_evidence": [
+        "../../00-investigation-brief.md"
+      ],
+      "qualifications": [
+        "Absence of evidence of feasibility is not a proof of impossibility.",
+        "Synthetic study size and assumed costs are not actual owner capital or venue terms."
+      ],
+      "remaining_external_requirements": [
+        "Owner mandate/capital/liabilities, current contracts and eligibility, realistic fees/borrow/funding/data/infra cost and latency/capacity observations."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "MKT-CR10",
+      "original_claim": "Original NavReference multiplies USD per USDT; separate unmerged repair divides, matching dimensional oracle in the saved three-input probe.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "At the inspected exact commits, main multiplies a USD-per-USDT basis and the unmerged repair divides. Independent unit arithmetic reproduces the three-input defect/repair comparison: main mismatches at 0.8 and 1.2, matches only at 1.0; repair matches all three.",
+      "sources_checked": [],
+      "local_evidence": [
+        "project-source-manifest.json",
+        "cross-review/arithmetic-review.json"
+      ],
+      "qualifications": [
+        "100 USD per token divided by 0.8 USD per USDT equals 125 USDT per token, not 80.",
+        "Static expression/hash verification and independent arithmetic are bounded; no project import, production mark or live execution test.",
+        "Repair commit is not an ancestor of inspected main; both working trees were clean at inspection."
+      ],
+      "remaining_external_requirements": [
+        "Merge/review decisions and required same-head qualification remain separate; actual market basis and feed/unit provenance need verification."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "INV-XR01",
+      "original_claim": "The experiment excludes unavailable vintages and quarantines an impossible future-period actual observation; latest-now baseline disagrees with 4 of 5 selected dates.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "Independent selection using both publication and ingestion cutoffs reproduces all five dates and retains the same-time conflict. The impossible future-period actual is excluded; latest-now 70 disagrees at four dates.",
+      "sources_checked": [
+        {
+          "id": "RISK-S31",
+          "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+          "version": "Reviewed 2025-04-08"
+        }
+      ],
+      "local_evidence": [
+        "cross-review/arithmetic-review.json"
+      ],
+      "qualifications": [
+        "This is a fixed synthetic illustration of availability leakage. It does not validate real filing extraction, macro vintage coverage or causal forecasting.",
+        "Observation type matters: a forecast can refer to a future period; the fixture labels this observation as an actual."
+      ],
+      "remaining_external_requirements": [
+        "Actual source identity and timestamp evidence, statement revisions, period semantics, cross-source conflicts and rights."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "INV-XR02",
+      "original_claim": "Holder-fee semantic gates distinguish direct, absent, conditional, indirect and redemption claims without equating unsupported DCF with zero economic value.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "Direct, conditional, indirect, governance and redemption claims require different valuation bridges. Current docs distinguish UNI burn mechanics from reserve-held AAVE purchases; neither is an automatic cash distribution to every holder.",
+      "sources_checked": [
+        {
+          "id": "RISK-S11",
+          "url": "https://www.circle.com/legal/usdc-terms",
+          "version": "Non-EEA terms version displayed at retrieval"
+        },
+        {
+          "id": "RISK-S12",
+          "url": "https://www.circle.com/legal/mica-redemption-policy",
+          "version": "EEA policy version displayed at retrieval"
+        },
+        {
+          "id": "RISK-S13",
+          "url": "https://developers.uniswap.org/docs/get-started/concepts/fees",
+          "version": "Current documentation retrieved 2026-12-08"
+        },
+        {
+          "id": "RISK-S14",
+          "url": "https://aave.com/docs/ecosystem/aave",
+          "version": "Current documentation retrieved 2026-12-08"
+        }
+      ],
+      "local_evidence": [],
+      "qualifications": [
+        "Unsupported direct holder DCF does not imply zero market/economic value.",
+        "LP positions, staking/reward programs, governance tokens and stablecoin reserve claims are distinct instruments.",
+        "Documentation is not on-chain implementation verification or a promise of future policy."
+      ],
+      "remaining_external_requirements": [
+        "Exact token/class/beneficiary rights, operative contracts and chain state, governance change conditions, dilution and eligible distribution/redemption routes."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "INV-XR03",
+      "original_claim": "The DCF grid spans 17.7289\u201355.0064; central 28.7145 has 72.63% terminal EV contribution.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "Independent rational valuation of all nine fixed FCFF grid points reproduces the 17.72891558\u201355.00636195 per-share range and central 28.71452314 with terminal EV fraction 0.72630095.",
+      "sources_checked": [],
+      "local_evidence": [
+        "cross-review/arithmetic-review.json"
+      ],
+      "qualifications": [
+        "Uses end-year discounting, terminal FCFF5\u00d7(1+g)/(r\u2212g), then enterprise minus debt plus cash over diluted shares.",
+        "Unchanged FCFF sensitivity grid is not a calibrated scenario distribution, valuation of a real security, or price target."
+      ],
+      "remaining_external_requirements": [
+        "Verified holder claim and actual cash flows, consistent risk/discount/currency/tax assumptions, capital structure/dilution, independent model validation."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "INV-XR04",
+      "original_claim": "The proposed contract has no executable BUY or funded authority and requires monitoring/expiry/portfolio context; 15 bounded checks match expected outcomes.",
+      "original_source_ids": [],
+      "status": "narrowed",
+      "review_result": "Static review supports the research-only schema: funded_authority is false, orders_submitted is zero, source documents are not instructions, and decision outcomes contain no BUY. It does not support production semantic/authority completeness.",
+      "sources_checked": [],
+      "local_evidence": [
+        "../05-investment/InvestmentThesis.schema.json",
+        "../05-investment/thesis_contract.py",
+        "../05-investment/contract-validation.json"
+      ],
+      "qualifications": [
+        "The 15 reported finite checks were inspected but not rerun here.",
+        "model.inputs and scenario input_overrides are unconstrained objects; holder_bridge_verified_for_scope is used via truthiness, so type/provenance assurance is incomplete.",
+        "An empirically_calibrated probability requires a non-null calibration_ref but the validator does not resolve that reference to evidence or verify calibration.",
+        "Expiry is checked against artifact as_of; a consumer must enforce current-time expiry, revocation and authority before using it.",
+        "Self-asserted rights/verification flags and syntactically valid hashes do not authenticate an issuer, owner or permission."
+      ],
+      "remaining_external_requirements": [
+        "Typed method-specific inputs, strict boolean/enum semantics, evidence reference resolution and signed provenance, use-time expiry checks, consumer-side permission boundary, broader hostile-input review before integration."
+      ],
+      "component_findings": [
+        {
+          "status": "supported",
+          "item": "No executable/funded authority in proposed schema",
+          "reason": "Explicit false/zero constants and bounded non-order consequences."
+        },
+        {
+          "status": "narrowed",
+          "item": "Semantic assurance from 15 checks",
+          "reason": "Bounded checks do not cover the noted static-reference, input-typing and consumption-time boundaries."
+        }
+      ],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "INV-XR05",
+      "original_claim": "Main capabilities, unmerged repairs and proposals are distinguished; full InvestmentThesis is not claimed to be already implemented.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "Source hashes and exact commits distinguish main, separate unmerged repairs and local proposed artifacts. Main has narrower ThesisForecast and thesis-attributed lot/account valuation models; the full InvestmentThesis remains a proposal.",
+      "sources_checked": [],
+      "local_evidence": [
+        "project-source-manifest.json",
+        "project-reconciliation.md"
+      ],
+      "qualifications": [
+        "This is bounded static inspection rather than proof of global repository absence or current installed state.",
+        "Previously accepted follow-through tests are historical evidence, not independently rerun here."
+      ],
+      "remaining_external_requirements": [
+        "Integration design, source review, actual current-host qualification and explicit authority decision if ever pursuing funded capability."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "ARCH-XR01",
+      "original_claim": "Scientific quality, operational readiness and financial delegation are separate; typed contracts cannot authenticate themselves.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "The architecture capability lattice and contracts preserve a valid separation of proposal, independent gates, deterministic records and privileged custody. Project admission/role modules themselves state that plain values carry no funded authority.",
+      "sources_checked": [
+        {
+          "id": "RISK-S01",
+          "url": "https://www.bis.org/bcbs/publ/d516.htm",
+          "version": "Current guidance page; March 2021 final PDF"
+        },
+        {
+          "id": "RISK-S36",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "version": "Final"
+        },
+        {
+          "id": "RISK-S37",
+          "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+          "version": "SSDF version 1.1 final"
+        }
+      ],
+      "local_evidence": [
+        "../03-architecture/autonomy-model.md",
+        "../03-architecture/contracts.md",
+        "project-source-manifest.json"
+      ],
+      "qualifications": [
+        "Architecture documents are proposals. Their existence does not install a permission verifier, outbox/reconciliation service or qualify a host.",
+        "Reduce-only/exit-only labels require action-specific quantity, unresolved-order, venue, collateral and authority checks. HALT is not proof of flat positions or canceled orders."
+      ],
+      "remaining_external_requirements": [
+        "Named principal and evidence verifier, exact scoped grant, epoch/revocation/use-time checks, independent incident owners, host/credential/venue qualification."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "ARCH-XR02",
+      "original_claim": "Bank model-risk guidance may inform control design but does not confer agentic-AI approval or financial authority.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "The current 17 April 2026 revised Fed guidance explicitly excludes generative and agentic AI from its scope. The architecture qualification is correct.",
+      "sources_checked": [
+        {
+          "id": "RISK-S35",
+          "url": "https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm",
+          "version": "SR 26-2 revised guidance; inspected footnote 3"
+        }
+      ],
+      "local_evidence": [
+        "../03-architecture/autonomy-model.md"
+      ],
+      "qualifications": [
+        "Its traditional-model challenge principles can inform a proposed design by analogy; that does not make an agentic system compliant.",
+        "Supervisory guidance is not itself enforceable law and has specified banking scope."
+      ],
+      "remaining_external_requirements": [
+        "Applicable actual entity/product legal requirements and a separate agentic-system governance argument; no jurisdiction inferred."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    },
+    {
+      "claim_id": "PORT-XR01",
+      "original_claim": "Dated obligations and location-specific cash constraints must survive portfolio netting and capital reuse.",
+      "original_source_ids": [],
+      "status": "supported",
+      "review_result": "The portfolio mandate/dated-liability hierarchy agrees with the independent risk baseline and the stress evidence. Virtual sleeves and net wealth cannot create cash at the required location/time.",
+      "sources_checked": [
+        {
+          "id": "RISK-S01",
+          "url": "https://www.bis.org/bcbs/publ/d516.htm",
+          "version": "Current guidance page; March 2021 final PDF"
+        },
+        {
+          "id": "RISK-S02",
+          "url": "https://www.bis.org/publ/bcbs248.htm",
+          "version": "Final standard; official page says consolidated into Basel Framework"
+        },
+        {
+          "id": "RISK-S03",
+          "url": "https://www.bis.org/publ/bcbs239.htm",
+          "version": "Official page says Current"
+        }
+      ],
+      "local_evidence": [
+        "../02-portfolio/report.md",
+        "independent-baseline.md",
+        "experiments/summary.json"
+      ],
+      "qualifications": [
+        "Portfolio synthetic cash floors and coefficients are demonstration inputs, not recommended owner allocations.",
+        "Our independent study verifies a related treasury mechanism; it is not an independent rerun of every portfolio implementation case.",
+        "Scenario-known feasible reallocation is a counterfactual, not an implementable forecast policy."
+      ],
+      "remaining_external_requirements": [
+        "Actual dated obligations, cash currencies/accounts/settlement routes, reserve preferences, eligibility and independent gates before any capital move."
+      ],
+      "component_findings": [],
+      "eligibility_or_funded_authority": "NOT DETERMINED / NOT GRANTED",
+      "review_method": "Independent primary-source inspection and scoped static/arithmetic review after independent baseline freeze; no account or credential access."
+    }
+  ],
+  "summary": {
+    "claim_count": 18,
+    "supported": 16,
+    "narrowed": 2,
+    "failed_whole_claims": 0,
+    "failed_components": 1,
+    "actual_user_eligibility": "UNDETERMINED",
+    "funded_authority": "NONE"
+  }
+}

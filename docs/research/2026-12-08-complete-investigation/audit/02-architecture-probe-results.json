@@ -1,0 +1,245 @@
+{
+  "empty_twins": {
+    "schema": "desk-counterfactual-twins/1",
+    "funded_authority": false,
+    "read_only": true,
+    "baseline_net_bps": 12.0,
+    "stressed_net_bps": 12.0,
+    "stress_inputs": {
+      "fee_multiplier": 1.0,
+      "spread_multiplier": 1.0,
+      "fill_prob_multiplier": 1.0,
+      "delay_bars": 0,
+      "crash_shock_bps": 0.0,
+      "usdt_depeg_bps": 0.0,
+      "venue_outage": false
+    },
+    "twins_net_bps": {
+      "NO_TRADE": 0.0,
+      "DELAYED": 7.5,
+      "ALTERNATE_VENUE": 10.0,
+      "BUFFER_EDGE_VS_CENTER": 13.5,
+      "NO_RISK_OVERLAY": 9.0
+    }
+  },
+  "ui_defaults_twins": {
+    "schema": "desk-counterfactual-twins/1",
+    "funded_authority": false,
+    "read_only": true,
+    "baseline_net_bps": 12.0,
+    "stressed_net_bps": -55.5,
+    "stress_inputs": {
+      "fee_multiplier": 1.5,
+      "spread_multiplier": 1.0,
+      "fill_prob_multiplier": 1.0,
+      "delay_bars": 1,
+      "crash_shock_bps": -500.0,
+      "usdt_depeg_bps": -200.0,
+      "venue_outage": false
+    },
+    "twins_net_bps": {
+      "NO_TRADE": 0.0,
+      "DELAYED": 7.5,
+      "ALTERNATE_VENUE": 10.0,
+      "BUFFER_EDGE_VS_CENTER": 13.5,
+      "NO_RISK_OVERLAY": 9.0
+    }
+  },
+  "operations_with_no_collector_or_rules": {
+    "schema": "desk-operations/1",
+    "as_of": "2026-12-08T13:16:04.510258Z",
+    "funded_authority": false,
+    "treasury": {
+      "venue_statuses": [
+        "HEALTHY",
+        "DEGRADED",
+        "WITHDRAWAL_HALTED",
+        "TRADING_HALTED",
+        "RECONCILE_LOCK"
+      ],
+      "rule": "WITHDRAWAL_HALTED remains locally spendable/closable on-venue while blocked as transfer source."
+    },
+    "hedged_margin": {
+      "ws8a_paper_ready": true,
+      "ws8b_margin_authority_enabled": false,
+      "tmn_borrow_stress_paper_ready": true,
+      "margin_authority_enabled": false,
+      "ipc_contract": "spot-only active; margin compiled-disabled"
+    },
+    "custody": {
+      "authority_state": "Disarmed",
+      "operating_mode": "PassiveObserve",
+      "implicit_authority_escalation": false
+    },
+    "twin_modes": [
+      "NO_TRADE",
+      "DELAYED",
+      "ALTERNATE_VENUE",
+      "BUFFER_EDGE_VS_CENTER",
+      "NO_RISK_OVERLAY"
+    ]
+  },
+  "strategies": {
+    "schema": "desk-strategies/1",
+    "funded_authority": false,
+    "specialists": [
+      {
+        "strategy_id": "maker-as-glft",
+        "family_id": "MAKER",
+        "role": "Continuous passive maker spread capture",
+        "controller": "MakerSpecialistController",
+        "benchmarks": [
+          "no_quote",
+          "fixed_offset",
+          "inventory_neutral"
+        ],
+        "eligible_for_paper_allocator": false,
+        "eligible_for_custody_consideration": false,
+        "qualification": {
+          "research_evidence": "EXPLORATORY",
+          "prospective_evidence": "NONE",
+          "economic_qualification": "UNQUALIFIED",
+          "operational_integration": "VERIFIED",
+          "host_certification": "PENDING",
+          "owner_authorization": "DISARMED"
+        }
+      },
+      {
+        "strategy_id": "rv-cross-venue-arb",
+        "family_id": "ARBITRAGE",
+        "role": "Cross-venue / cross-quote atomic arbitrage",
+        "controller": "RelativeValueArbController",
+        "benchmarks": [
+          "no_route",
+          "fixed_threshold",
+          "replenishment_adjusted"
+        ],
+        "eligible_for_paper_allocator": false,
+        "eligible_for_custody_consideration": false,
+        "qualification": {
+          "research_evidence": "EXPLORATORY",
+          "prospective_evidence": "NONE",
+          "economic_qualification": "UNQUALIFIED",
+          "operational_integration": "VERIFIED",
+          "host_certification": "PENDING",
+          "owner_authorization": "DISARMED"
+        }
+      },
+      {
+        "strategy_id": "majors-swing-trend",
+        "family_id": "MAJORS_SWING",
+        "role": "Majors trend, vol-target & hedged funding",
+        "controller": "MajorsSwingController",
+        "benchmarks": [
+          "reference_spot_v1_frozen",
+          "buy_and_hold",
+          "exposure_matched_trend"
+        ],
+        "eligible_for_paper_allocator": false,
+        "eligible_for_custody_consideration": false,
+        "qualification": {
+          "research_evidence": "EXPLORATORY",
+          "prospective_evidence": "NONE",
+          "economic_qualification": "UNQUALIFIED",
+          "operational_integration": "VERIFIED",
+          "host_certification": "PENDING",
+          "owner_authorization": "DISARMED"
+        }
+      },
+      {
+        "strategy_id": "rare-ignition-alts",
+        "family_id": "RARE_ALTS",
+        "role": "High-conviction altcoin ignition & trail",
+        "controller": "RareConvictionAltsController",
+        "benchmarks": [
+          "matched_prevalence_random_episodes",
+          "deterministic_breakout"
+        ],
+        "eligible_for_paper_allocator": false,
+        "eligible_for_custody_consideration": false,
+        "qualification": {
+          "research_evidence": "EXPLORATORY",
+          "prospective_evidence": "NONE",
+          "economic_qualification": "UNQUALIFIED",
+          "operational_integration": "VERIFIED",
+          "host_certification": "PENDING",
+          "owner_authorization": "DISARMED"
+        }
+      },
+      {
+        "strategy_id": "defensive-macro-hedges",
+        "family_id": "DEFENSIVE_MACRO",
+        "role": "Gold parity & USDTTMN macro carry buffer",
+        "controller": "DefensiveMacroController",
+        "benchmarks": [
+          "cash",
+          "static_gold_usdt_split"
+        ],
+        "eligible_for_paper_allocator": false,
+        "eligible_for_custody_consideration": false,
+        "qualification": {
+          "research_evidence": "EXPLORATORY",
+          "prospective_evidence": "NONE",
+          "economic_qualification": "UNQUALIFIED",
+          "operational_integration": "VERIFIED",
+          "host_certification": "PENDING",
+          "owner_authorization": "DISARMED"
+        }
+      }
+    ],
+    "meta_allocator_paradigms": [
+      "MVO_SHRINKAGE",
+      "HRP",
+      "HERC",
+      "NCO",
+      "EQUAL_RISK"
+    ]
+  },
+  "actual_meta_allocator_paradigms": [
+    "STATIC_EQUAL",
+    "EQUAL_RISK_CONTRIBUTION",
+    "BLACK_LITTERMAN_UNCERTAINTY",
+    "OPPORTUNITY_CONDITIONED"
+  ],
+  "import_order": [
+    {
+      "source": "from gym.services.collector_catalog import parse_asset_count; print(parse_asset_count('2'))",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/collector_catalog.py\", line 42, in parse_asset_count\n    if not _c().MIN_ASSETS <= count <= _c().MAX_ASSETS:\n           ^^^^\n  File \"/workspace/scratch/d0ff2123179f/Trade/gym-core/src/gym/services/collector_catalog.py\", line 20, in _c\n    return sys.modules[__package__ + \".collector\"]\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'gym.services.collector'\n"
+    },
+    {
+      "source": "import gym.services.collector; from gym.services.collector_catalog import parse_asset_count; print(parse_asset_count('2'))",
+      "returncode": 0,
+      "stdout": "2\n",
+      "stderr": ""
+    }
+  ],
+  "asynchronous_dashboard_spreads": [
+    {
+      "symbol": "BTCUSDT",
+      "nbx_spread_bps": 200.0,
+      "wlx_spread_bps": 100.0,
+      "nbx_vs_wlx_basis_bps": -5000.0
+    }
+  ],
+  "malformed_stress": [
+    {
+      "stress": [
+        1
+      ],
+      "exception": "AttributeError",
+      "message": "'list' object has no attribute 'get'"
+    },
+    {
+      "stress": "invalid",
+      "exception": "AttributeError",
+      "message": "'str' object has no attribute 'get'"
+    },
+    {
+      "stress": 7,
+      "exception": "AttributeError",
+      "message": "'int' object has no attribute 'get'"
+    }
+  ]
+}

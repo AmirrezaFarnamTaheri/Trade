@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "worker": "publication-security",
+  "baseline_sha": "a51d8a94",
+  "status": "REVIEW_PENDING",
+  "sequence": 5,
+  "timestamp_utc": "2026-12-08T22:55:01.607795+00:00",
+  "branch": "rnd/publication-security-2026-12-09",
+  "last_completed": "Full reachable HEAD history at 4f6b7851 scanned clean with Gitleaks 8.24.3: 776 commits, 184282666 bytes. Scoped PR range, tracked-ignore guard and synthetic future-commit detector control also passed.",
+  "next_action": "Coordinator review/cherry-pick worker commits; run remote integrated CI and preserve separate host/authority gates.",
+  "scope": [
+    ".gitleaksignore",
+    ".gitignore",
+    ".github/workflows/validate.yml",
+    "docs/research/2026-12-09-roadmap-implementation/workers/publication-security"
+  ],
+  "acceptance": [
+    "Pinned gitleaks PR range passes without broad suppression",
+    "No tracked ignored files",
+    "Historical evidence preserved and native security gates retained"
+  ],
+  "open_questions": [
+    "remote integrated CI not yet executed",
+    "executive PDF digest discrepancy remains separate"
+  ],
+  "implementation_commit": "a1b1e07a"
+}

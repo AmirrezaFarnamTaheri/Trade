@@ -10,6 +10,7 @@
 param([string]$BinaryDirectory, [string]$HashManifest, [string]$Signature, [switch]$SelfTest)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ManifestSignature.ps1')
 $names = @('gym-stopctl.exe','gym-hardstop.exe','gym-provision.exe','gym-account-read.exe',
     'gym-ceiling.exe','gym-review.exe','gym-arm.exe','gym-submit.exe','gym-executor.exe')
 function Read-BundleHashes([string]$Text) {
@@ -44,6 +45,19 @@ if ($SelfTest) {
     [void][IO.Directory]::CreateDirectory($root)
     $source, $target, $backup = (Join-Path $root 'source'), (Join-Path $root 'target'), (Join-Path $root 'backup')
     try {
+        # The staging path may change after acquisition. Parsing and retention
+        # must still describe the acquired bytes, as signature verification does.
+        [IO.File]::WriteAllBytes($source, [Text.Encoding]::UTF8.GetBytes($valid))
+        $snapshot = Read-ManifestBytes $source
+        [IO.File]::WriteAllBytes($source, [Text.Encoding]::UTF8.GetBytes($valid.Replace('1','2')))
+        if ((Read-BundleHashes ([Text.Encoding]::UTF8.GetString($snapshot)))['gym-review.exe'] -cne ('1' * 64)) {
+            throw 'Manifest snapshot changed with staging path.'
+        }
+        [IO.File]::WriteAllBytes($backup, $snapshot)
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($backup)) -cne [Convert]::ToBase64String($snapshot)) {
+            throw 'Retained manifest differs from the snapshot.'
+        }
+        [IO.File]::Delete($backup)
         [IO.File]::WriteAllText($source,'new'); [IO.File]::WriteAllText($target,'old')
         $pinned=[IO.File]::Open($source,'Open','Read','Read')
         try {
@@ -79,14 +93,16 @@ if (Test-Path -LiteralPath $marker) { throw 'An earlier incomplete update is pre
 foreach ($path in @($BinaryDirectory,$HashManifest)) {
     if (-not $path -or $path -notmatch '^[A-Za-z]:\\' -or $path.Substring(3) -match '[:"\r\n]' -or $path -match '(^|\\)\.\.?($|\\)') { throw 'Explicit local absolute bundle paths required.' }
 }
-$manifestFile=Get-Item -LiteralPath $HashManifest
-if ($manifestFile.PSIsContainer -or ($manifestFile.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $manifestFile.Length -gt 4096) { throw 'Regular bounded hash manifest required.' }
-$expected=Read-BundleHashes ([IO.File]::ReadAllText($manifestFile.FullName))
+$manifestBytes=Read-ManifestBytes $HashManifest
+$utf8=[Text.UTF8Encoding]::new($false,$true)
+$manifestText=$utf8.GetString($manifestBytes)
+# Preserve the prior ReadAllText BOM behavior without changing signed/retained bytes.
+if ($manifestText.StartsWith([string][char]0xFEFF)) { $manifestText=$manifestText.Substring(1) }
+$expected=Read-BundleHashes $manifestText
 $pinnedKey=Join-Path $code 'update-signing.pub'
 if (Test-Path -LiteralPath $pinnedKey) {
     if (-not $Signature -or $Signature -notmatch '^[A-Za-z]:\\' -or $Signature -match '(^|\\)\.\.?($|\\)') { throw 'A pinned update key requires an explicit local -Signature for the manifest.' }
-    . (Join-Path $PSScriptRoot 'ManifestSignature.ps1')
-    if (-not (Test-ManifestSignature $manifestFile.FullName $Signature $pinnedKey)) { throw 'Manifest signature does not verify against the pinned update key.' }
+    if (-not (Test-ManifestSignatureBytes -ManifestBytes $manifestBytes -Signature $Signature -PublicKey $pinnedKey)) { throw 'Manifest signature does not verify against the pinned update key.' }
     $report_signature='VERIFIED'
 } else { $report_signature='NO_PINNED_KEY' }
 $serviceSid=([Security.Principal.NTAccount]::new('NT SERVICE\TradingGYMExecutor')).Translate([Security.Principal.SecurityIdentifier]).Value
@@ -154,7 +170,7 @@ try {
     # Keep the approved manifest beside the code: helper launches compare each binary against it.
     $kept=Join-Path $code 'bundle.sha256'
     $keptStage=Join-Path $backupRoot 'bundle.sha256'
-    [IO.File]::Copy($manifestFile.FullName,$keptStage,$false)
+    [IO.File]::WriteAllBytes($keptStage,$manifestBytes)
     if ([IO.File]::Exists($kept)) { [IO.File]::Replace($keptStage,$kept,$null) } else { [IO.File]::Move($keptStage,$kept) }
     Seal $kept $false $true $true
     $report.status='PUBLISHED_STOPPED_DISABLED'

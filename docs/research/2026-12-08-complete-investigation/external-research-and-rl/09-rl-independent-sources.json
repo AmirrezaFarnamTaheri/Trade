@@ -1,0 +1,216 @@
+{
+  "status": "primary-source-reading-complete-for-bounded-disputes",
+  "as_of": "2026-12-08",
+  "sources": [
+    {
+      "id": "RL2-S01",
+      "title": "Time Limits in Reinforcement Learning",
+      "authors": [
+        "Fabio Pardo",
+        "Arash Tavakoli",
+        "Vitaly Levdik",
+        "Petar Kormushev"
+      ],
+      "date": "2018-07; inspected arXiv v4 dated2022-01-27",
+      "url": "https://proceedings.mlr.press/v80/pardo18a.html",
+      "secondary_primary_url": "https://arxiv.org/abs/1712.00378",
+      "venue": "ICML2018, PMLR80:4045–4054",
+      "source_type": "peer-reviewed primary methods paper; author preprint selected text",
+      "read_depth": "Primary selected pages1–4 read, including time-awareness and partial-episode bootstrapping; official proceedings abstract/metadata checked. Remaining extracted pages not claimed fully read.",
+      "claims": [
+        "A true finite decision horizon belongs in the state; artificial truncation of a continuing task has different bootstrapping semantics."
+      ],
+      "limits": [
+        "Benchmarks are control tasks; not financial evidence. The paper does not choose the correct terminal economic liability for this project."
+      ],
+      "prior_art": "Established finite-horizon control/DP principle applied carefully to RL.",
+      "replication": "Not replicated; independent E1 uses exact finite-horizon DP to test the analogous contract issue.",
+      "source_confidence": "high for stated methodological distinction",
+      "empirical_confidence": "none for local market outcomes",
+      "web_refs": [
+        "turn612431079view1"
+      ],
+      "accessed": "2026-12-08",
+      "conflicts": "Method authors describe their own contributions; funding/industry author affiliations where present are not evidence of independent replication."
+    },
+    {
+      "id": "RL2-S02",
+      "title": "Doubly Robust Off-policy Value Evaluation for Reinforcement Learning",
+      "authors": [
+        "Nan Jiang",
+        "Lihong Li"
+      ],
+      "date": "2016-06; inspected arXiv v3 dated2016-05-26",
+      "url": "https://proceedings.mlr.press/v48/jiang16.html",
+      "secondary_primary_url": "https://arxiv.org/abs/1511.03722",
+      "venue": "ICML2016, PMLR48:652–661",
+      "source_type": "peer-reviewed primary methods paper",
+      "read_depth": "Selected introduction, finite-horizon setup, IS/DR equations, unbiasedness/variance theorem and structural-knowledge lower-bound discussion inspected; not a full proof audit.",
+      "claims": [
+        "DR combines model and propensity information in sequential evaluation; importance ratios and independent trajectory assumptions are material.",
+        "Structural knowledge changes the difficulty of policy evaluation."
+      ],
+      "limits": [
+        "No general guarantee for unobserved unsupported actions, unknown confounding, or arbitrary misspecified nuisance models. Correct external structural models are an additional evidence route, not a deduction from missing-action logs."
+      ],
+      "prior_art": "Established OPE reference; raw-versus-admitted pushforward derivation in E2 is elementary change of measure, not claimed novel.",
+      "replication": "Published empirical benchmarks not replicated. Independent E2 exact supported/support-failure examples implemented.",
+      "source_confidence": "high for selected formulas and conditional theory",
+      "empirical_confidence": "high only for exact local construction; none for financial OPE",
+      "web_refs": [
+        "turn612431079search0",
+        "turn612431079search5"
+      ],
+      "accessed": "2026-12-08",
+      "conflicts": "Method authors describe their own contributions; funding/industry author affiliations where present are not evidence of independent replication."
+    },
+    {
+      "id": "RL2-S03",
+      "title": "Bandits with Knapsacks",
+      "authors": [
+        "Ashwinkumar Badanidiyuru",
+        "Robert Kleinberg",
+        "Aleksandrs Slivkins"
+      ],
+      "date": "2013-05; FOCS2013 extended abstract; inspected revision2017-09-05",
+      "url": "https://arxiv.org/abs/1305.2545",
+      "venue": "FOCS2013 extended abstract; expanded author manuscript",
+      "source_type": "primary theoretical research",
+      "read_depth": "Selected pages1,3–4 read in full, including model, budget stopping, iid latent arm distributions, dynamic benchmark and fixed-mixture example; additional returned sections not claimed fully read.",
+      "claims": [
+        "Budget consumption couples arm choices even without an arbitrary physical MDP.",
+        "Dynamic policy value can exceed the best fixed arm; simple mixtures can also capture some resource benefit."
+      ],
+      "limits": [
+        "Base model has fixed per-arm iid reward/resource distributions and observed consumption; it is not automatically a model of parallel workers, delayed scientific utility, job dependencies or replenishing compute resources."
+      ],
+      "prior_art": "Resource-aware learning and bandit/optimization hybrids are established; proposed queue adaptation is not scientific novelty.",
+      "replication": "No paper replication; queue suitability assessed by static source only.",
+      "source_confidence": "high for formal setting",
+      "empirical_confidence": "unestablished for actual queue benefit",
+      "web_refs": [
+        "turn612431079academia8"
+      ],
+      "accessed": "2026-12-08",
+      "conflicts": "Method authors describe their own contributions; funding/industry author affiliations where present are not evidence of independent replication."
+    },
+    {
+      "id": "RL2-S04",
+      "title": "Multi-Period Trading via Convex Optimization",
+      "authors": [
+        "Stephen Boyd",
+        "Enzo Busseti",
+        "Steven Diamond",
+        "Ronald N. Kahn",
+        "Kwangmoo Koh",
+        "Peter Nystrup",
+        "Jan Speth"
+      ],
+      "date": "2017; inspected arXiv v1 dated2017-04-29",
+      "url": "https://arxiv.org/abs/1705.00109",
+      "doi": "10.1561/2400000023",
+      "venue": "Foundations and Trends in Optimization3(1):1–76",
+      "source_type": "primary methodological tutorial/research monograph",
+      "read_depth": "Abstract and selected model/limitations/forecast-utility/MPC sections read, including extracted pages18–19,46–47 and terminal-target discussion. Official institutional bibliographic record checked; no full monograph audit.",
+      "claims": [
+        "Planning multiple trades and executing the first is an established MPC formulation that can account for costs and constraints.",
+        "The model distinguishes requested and realized trades and explicitly limits multiperiod price impact."
+      ],
+      "limits": [
+        "Forecast construction is outside scope; immediate-trade, cost and impact approximations require project calibration. This is not a venue-specific alpha guarantee."
+      ],
+      "prior_art": "Forecast→convex optimizer/MPC is a mandatory serious alternative to RL, not a new hybrid invention.",
+      "replication": "No paper empirical reproduction; local E1 is a discrete finite-horizon analogue, not this solver.",
+      "source_confidence": "high for methodological architecture and stated limits",
+      "empirical_confidence": "none for local venue economics",
+      "web_refs": [
+        "turn612431079academia6",
+        "turn612431079search1"
+      ],
+      "accessed": "2026-12-08",
+      "conflicts": "Method authors describe their own contributions; funding/industry author affiliations where present are not evidence of independent replication."
+    },
+    {
+      "id": "RL2-S05",
+      "title": "Is Prior-Free Black-Box Non-Stationary Reinforcement Learning Feasible?",
+      "authors": [
+        "Argyrios Gerogiannis",
+        "Yu-Han Huang",
+        "Venugopal V. Veeravalli"
+      ],
+      "date": "AISTATS2025; inspected arXiv v2 dated2024-10-21",
+      "url": "https://proceedings.mlr.press/v258/gerogiannis25a.html",
+      "secondary_primary_url": "https://arxiv.org/abs/2410.13772",
+      "venue": "AISTATS2025, PMLR258:2692–2700",
+      "source_type": "peer-reviewed critical primary methods paper; earlier author manuscript inspected",
+      "read_depth": "Official proceedings metadata/abstract plus selected preprint pages1,3–6,14 and experimental summary/caption inspected; exact final-version theorem correspondence not independently audited.",
+      "claims": [
+        "An asymptotic nonstationary-RL guarantee can be practically uninformative at reachable horizons.",
+        "Paper tests simpler change-detection/restarting approaches in piecewise-stationary bandits."
+      ],
+      "limits": [
+        "Critique applies to the analyzed MASTER construction and assumptions, not all nonstationary RL. Empirical special case is bandits. The local CUSUM trial is not a replication and uses a known alternative."
+      ],
+      "prior_art": "Detection plus existing control/policy is established; useful baseline rather than new scientific method.",
+      "replication": "Paper benchmarks not replicated; local frozen detector/control comparison independently implemented.",
+      "source_confidence": "high for published stated conclusion; medium for un-audited preprint/final theorem identity",
+      "empirical_confidence": "conditional synthetic evidence only",
+      "web_refs": [
+        "turn612431079view0",
+        "turn332634806search4"
+      ],
+      "accessed": "2026-12-08",
+      "conflicts": "Method authors describe their own contributions; funding/industry author affiliations where present are not evidence of independent replication."
+    },
+    {
+      "id": "RL2-S06",
+      "title": "Safe Reinforcement Learning via Shielding",
+      "authors": [
+        "Mohammed Alshiekh",
+        "Roderick Bloem",
+        "Rüdiger Ehlers",
+        "Bettina Könighofer",
+        "Scott Niekum",
+        "Ufuk Topcu"
+      ],
+      "date": "AAAI2018; inspected arXiv v2 dated2017-09-03",
+      "url": "https://arxiv.org/abs/1708.08611",
+      "venue": "AAAI2018",
+      "source_type": "peer-reviewed primary formal-methods research; author preprint selected text",
+      "read_depth": "Selected pages1–2,6,11–12 and abstraction/conclusion passages inspected; correct model abstraction and product state requirements checked. No full proof or code replication.",
+      "claims": [
+        "Preemptive masks and postposed action correction are distinct shield constructions.",
+        "Guarantees are relative to the specification and faithful environment abstraction; permanent shielding may still be necessary."
+      ],
+      "limits": [
+        "No guarantee against arbitrary financial loss, hidden state outside the abstraction, incorrect balances, venue default or authorization failure. Projection/intervention propensity algebra is separately derived in this review."
+      ],
+      "prior_art": "Independent enforcement around learned proposals is established; project-specific logging/authority integration is adaptation.",
+      "replication": "No paper benchmark reproduction; E2 uses a tiny deterministic many-to-one shield solely to check probability semantics.",
+      "source_confidence": "high for specified conditional guarantee",
+      "empirical_confidence": "none for project end-to-end safety",
+      "web_refs": [
+        "turn612431079academia7"
+      ],
+      "accessed": "2026-12-08",
+      "conflicts": "Method authors describe their own contributions; funding/industry author affiliations where present are not evidence of independent replication."
+    }
+  ],
+  "tool_limitations": [
+    "Elicit unavailable and Consensus exhausted according to parent assignment; neither retried.",
+    "Only selected source passages read; no exhaustive framework/literature resurvey.",
+    "Raw retrieved third-party text is reading scratch and should be excluded from redistributed deliverables.",
+    "No proprietary venue logs, runtime queue trace, market alpha or deep-RL benchmark evaluated."
+  ],
+  "search_log": [
+    {
+      "tool": "alphaXiv answer_pdf_queries",
+      "scope": "Six known primary papers targeted to horizon handling, OPE, resource bandits, MPC, nonstationarity criticism and shielding.",
+      "raw_scratch": "09-rl-independent-reading-*.json"
+    },
+    {
+      "tool": "primary web search/open",
+      "scope": "Official proceedings, arXiv and author/institutional publication metadata checked. Nonprimary shield search hits not relied upon."
+    }
+  ]
+}

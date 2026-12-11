@@ -1,0 +1,94 @@
+{
+  "script_sha256": "1a7681ab5f15f25fb6bc8ea7fb05500d43a1cfcb8de698d99ccba94b289643d9",
+  "receipts": [
+    {
+      "id": 2438,
+      "case": {
+        "name": "risk_parity_alpha-1_beta0.12109375",
+        "options": {
+          "method": "risk-parity",
+          "lookback": 3
+        },
+        "symbols": [
+          "BTCUSDT",
+          "ETHUSDT"
+        ],
+        "observations": {
+          "BTCUSDT": [
+            [
+              "2026-10-29 09:00:00+00:00",
+              "100"
+            ],
+            [
+              "2026-10-30 09:00:00+00:00",
+              "90.0"
+            ],
+            [
+              "2026-10-31 09:00:00+00:00",
+              "90.0"
+            ],
+            [
+              "2026-11-01 09:00:00+00:00",
+              "99.00"
+            ]
+          ],
+          "ETHUSDT": [
+            [
+              "2026-10-29 09:00:00+00:00",
+              "100"
+            ],
+            [
+              "2026-10-30 09:00:00+00:00",
+              "111.210937500"
+            ],
+            [
+              "2026-10-31 09:00:00+00:00",
+              "108.517547607421875000"
+            ],
+            [
+              "2026-11-01 09:00:00+00:00",
+              "98.979872524738311767578125000"
+            ]
+          ]
+        }
+      },
+      "baseline": {
+        "result": "RETURN",
+        "value": {
+          "status": "NO_CONVERGENCE",
+          "weights": {
+            "BTCUSDT": "0",
+            "ETHUSDT": "0"
+          },
+          "risk_contribution_error": null
+        }
+      },
+      "mutant": {
+        "result": "RETURN",
+        "value": {
+          "status": "READY",
+          "weights": {
+            "BTCUSDT": "0.505380176821",
+            "ETHUSDT": "0.494619823178"
+          },
+          "risk_contribution_error": "0.000092484305790451886186093667421225037097584939130508870306",
+          "risk_basis": "Realized target risk contributions after weight/correlation caps and rounding; constraints can prevent equal risk."
+        }
+      },
+      "iterations_searched": 7,
+      "actual_mutated_sha256": "df964b2fe8bb56db24e17e6d4c6a188dc2314ca6ac6804a0358f8286a5347d59",
+      "strict_output_equal": false
+    },
+    {
+      "id": 2466,
+      "found": false,
+      "search_steps": 300,
+      "final_bracket": [
+        "0.00167147876547163938920333783220796106961319705028139924794999999999999999999999999999999997500173843898550164568843947114",
+        "0.00167147876547163938920333783220796106961319705028139924795000000000000000000000000000000002409267309196276717664615902100"
+      ],
+      "last_intermediate_error": "2.3257212953683615509561742819864086807954816345986E-11"
+    }
+  ],
+  "note": "Solver helper used only for tuning/observing the boundary; final recorded baseline/mutant outputs are unmodified public PortfolioPolicy.weights calls with the complete accepted finite input."
+}

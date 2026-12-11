@@ -1,0 +1,285 @@
+{
+  "schema": "tradinggym-root-findings/1",
+  "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "findings": [
+    {
+      "id": "E01",
+      "title": "Funded lifecycle lacks native cancellation transport and installed-host qualification",
+      "domain": [
+        "K",
+        "L",
+        "O"
+      ],
+      "affected_component": "Protected native executor; current deployment/permissions not inspected. This is an advancement blocker, not a demonstrated authorization bypass.",
+      "classification": "Missing capability",
+      "severity": "P1",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "executor/exec-svc/src/service_account.rs",
+          "lines": [
+            1,
+            180
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-svc/src/service_account.rs#L1-L180"
+        },
+        {
+          "path": "executor/exec-core/src/spot_lifecycle.rs",
+          "lines": [
+            1,
+            100
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-core/src/spot_lifecycle.rs#L1-L100"
+        },
+        {
+          "path": "executor/README.md",
+          "lines": [
+            1,
+            62
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/README.md#L1-L62"
+        }
+      ],
+      "supporting_evidence": [
+        "04-execution-security-operations.md",
+        "ci-evidence.json",
+        "https://github.com/AmirrezaFarnamTaheri/Trade/issues/13"
+      ],
+      "reproduction": {
+        "scope": "See evidence artifacts and 04-execution-security-operations.md; no live orders or source changes",
+        "artifacts": [
+          "04-execution-security-operations.md",
+          "ci-evidence.json",
+          "https://github.com/AmirrezaFarnamTaheri/Trade/issues/13"
+        ]
+      },
+      "expected_behavior": "Advancement requires a complete native lifecycle and exact-build/principal/venue qualification.",
+      "actual_behavior": "Restricted native GET/POST source exists; DELETE/protective-close transport absent. Open release issue13 and private host receipt gaps remain.",
+      "root_cause": "Core policy types and source tests do not establish native transport or actual installed operation.",
+      "impact": "Funded lifecycle lacks native cancellation transport and installed-host qualification; evaluated within the stated reach and mitigations.",
+      "active_caller_and_operational_reach": "Protected native executor; current deployment/permissions not inspected. This is an advancement blocker, not a demonstrated authorization bypass.",
+      "affected_downstream_components": "Protected native executor; current deployment/permissions not inspected. This is an advancement blocker, not a demonstrated authorization bypass.",
+      "existing_mitigations": [
+        "Zero loss budget",
+        "Durable ambiguity/reservation and immediate pre-send admission",
+        "One-attempt disarm",
+        "Separate STOP path"
+      ],
+      "recommended_resolution": "Retain BLOCKED state; qualify complete lifecycle only after economic/governance gates and separately authorized host/venue work.",
+      "alternative_resolutions": [
+        "Keep the observatory research-only permanently and do not implement funded lifecycle."
+      ],
+      "implementation_complexity": "Large/uncertain",
+      "dependencies": "Versioned intended-use contract, owner policy and source-specific acceptance fixtures",
+      "acceptance_criteria": [
+        "Exact-build principal/DPAPI/ACL and active STOP receipts",
+        "Ambiguous send, cancel, late fill, settlement and restore independently reconciled",
+        "Explicit separate capital authority, never checkpoint auto-arming"
+      ],
+      "residual_risk": "Exchange, host and network failure remain possible; source tests cannot certify the owner's installation."
+    },
+    {
+      "id": "E02",
+      "title": "Future-dated authenticated fencing anchor can pass freshness",
+      "domain": [
+        "L",
+        "M",
+        "T"
+      ],
+      "affected_component": "Definition/export/tests only found. Source-confirmed by two reviewers; no native Rust execution or service bypass demonstrated.",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "executor/exec-core/src/fencing.rs",
+          "lines": [
+            49,
+            82
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-core/src/fencing.rs#L49-L82"
+        },
+        {
+          "path": "executor/exec-core/tests/spot_lifecycle_c01_c15.rs",
+          "lines": [
+            52,
+            92
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/executor/exec-core/tests/spot_lifecycle_c01_c15.rs#L52-L92"
+        }
+      ],
+      "supporting_evidence": [
+        "root-security-probes.py",
+        "root-security-probe-results.json",
+        "04-execution-security-operations.md"
+      ],
+      "reproduction": {
+        "scope": "See evidence artifacts and 04-execution-security-operations.md; no live orders or source changes",
+        "artifacts": [
+          "root-security-probes.py",
+          "root-security-probe-results.json",
+          "04-execution-security-operations.md"
+        ]
+      },
+      "expected_behavior": "Clock freshness accepts only a valid nonnegative age within the declared skew/age bound.",
+      "actual_behavior": "Signed i64 age is negative for a future anchor; the sole age>maximum check is false and Fresh is returned after matching signature/head/epoch.",
+      "root_cause": "Future timestamp and nonnegative maximum-age validation omitted.",
+      "impact": "Future-dated authenticated fencing anchor can pass freshness; evaluated within the stated reach and mitigations.",
+      "active_caller_and_operational_reach": "Definition/export/tests only found. Source-confirmed by two reviewers; no native Rust execution or service bypass demonstrated.",
+      "affected_downstream_components": "Definition/export/tests only found. Source-confirmed by two reviewers; no native Rust execution or service bypass demonstrated.",
+      "existing_mitigations": [
+        "No service caller found",
+        "Matching authentication/head/epoch still required"
+      ],
+      "recommended_resolution": "Validate max_age>=0 and future-clock/skew policy explicitly; use reviewed standard authentication construction before integration.",
+      "alternative_resolutions": [
+        "Use a specified monotonic external freshness protocol instead of unqualified wall-clock freshness."
+      ],
+      "implementation_complexity": "Low validation; medium protocol integration",
+      "dependencies": "Versioned intended-use contract, owner policy and source-specific acceptance fixtures",
+      "acceptance_criteria": [
+        "Future signer clock and verifier rollback rejected per explicit skew policy",
+        "Exact boundary, overflow and negative maximum-age cases covered",
+        "Service integration separately reviewed if introduced"
+      ],
+      "residual_risk": "External clock and anchor custody assumptions persist. Arithmetic trace is not executed Rust."
+    },
+    {
+      "id": "O01",
+      "title": "Current scheduled assurance is incomplete after scanner failure and untriaged mutation survivors",
+      "domain": [
+        "M",
+        "O",
+        "Q"
+      ],
+      "affected_component": "GitHub Actions validation/assurance; no plaintext key leak established and survivors are not a runtime-defect count.",
+      "classification": "Missing evidence",
+      "severity": "P2",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": ".github/workflows/validate.yml",
+          "lines": [
+            140,
+            164
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/.github/workflows/validate.yml#L140-L164"
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "lines": [
+            201,
+            252
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/.github/workflows/validate.yml#L201-L252"
+        }
+      ],
+      "supporting_evidence": [
+        "ci-evidence.json",
+        "ci-success-details.json",
+        "weekly-mutation-evidence.zip",
+        "weekly-mutation-evidence/exit.json"
+      ],
+      "reproduction": {
+        "scope": "See evidence artifacts and 04-execution-security-operations.md; no live orders or source changes",
+        "artifacts": [
+          "ci-evidence.json",
+          "ci-success-details.json",
+          "weekly-mutation-evidence.zip",
+          "weekly-mutation-evidence/exit.json"
+        ]
+      },
+      "expected_behavior": "Current exact-commit scan and dependency results are independently visible; meaningful mutation survivors have dispositions.",
+      "actual_behavior": "Scheduled run47811604209 failed. Three inspected scanner matches are apparent digest/prose false positives; pip/cargo audits skipped. Extended cohort:2057 killed,1421 survived,4timeouts.",
+      "root_cause": "Sequential CI gating obscures dependency checks; broad mutation outcomes require semantic/equivalence/test-runner triage.",
+      "impact": "Current scheduled assurance is incomplete after scanner failure and untriaged mutation survivors; evaluated within the stated reach and mitigations.",
+      "active_caller_and_operational_reach": "GitHub Actions validation/assurance; no plaintext key leak established and survivors are not a runtime-defect count.",
+      "affected_downstream_components": "GitHub Actions validation/assurance; no plaintext key leak established and survivors are not a runtime-defect count.",
+      "existing_mitigations": [
+        "Historical exact-head push passed",
+        "Critical49-mutant cohort passed",
+        "Weekly failures preserved rather than hidden"
+      ],
+      "recommended_resolution": "Review narrow scanner fingerprints; independently report dependencies; triage mutants with exact tool/config/source provenance and meaningful oracles.",
+      "alternative_resolutions": [
+        "Separate scans into independent jobs retaining all failures and evidence."
+      ],
+      "implementation_complexity": "Low CI change; medium-large triage",
+      "dependencies": "Versioned intended-use contract, owner policy and source-specific acceptance fixtures",
+      "acceptance_criteria": [
+        "All current dependency scans execute at exact audited/repaired SHA",
+        "Only reviewed false positives suppressed; history scanning retained",
+        "Non-equivalent meaningful survivors killed or explicitly blocked; no lowered financial gates"
+      ],
+      "residual_risk": "Passing coverage/mutation/security tools cannot prove absence of bugs or compromised dependencies."
+    },
+    {
+      "id": "S01",
+      "title": "Generic incident scrubber preserves common credential field names",
+      "domain": [
+        "M",
+        "R"
+      ],
+      "affected_component": "Authenticated incident export returns the caller payload. Current UI sends a static note; no actual secret leak or external transmission observed.",
+      "classification": "Confirmed defect",
+      "severity": "P2",
+      "confidence": "verified",
+      "commit": "3459570ee606ccaf9a794bd7588503891012242f",
+      "locations": [
+        {
+          "path": "gym-core/src/gym/services/trading/desk_projections.py",
+          "lines": [
+            23,
+            90
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/services/trading/desk_projections.py#L23-L90"
+        },
+        {
+          "path": "gym-core/src/gym/api/desk.py",
+          "lines": [
+            1,
+            58
+          ],
+          "commit_pinned_reference": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/3459570ee606ccaf9a794bd7588503891012242f/gym-core/src/gym/api/desk.py#L1-L58"
+        }
+      ],
+      "supporting_evidence": [
+        "root-security-probes.py",
+        "root-security-probe-results.json"
+      ],
+      "reproduction": {
+        "scope": "See evidence artifacts and 04-execution-security-operations.md; no live orders or source changes",
+        "artifacts": [
+          "root-security-probes.py",
+          "root-security-probe-results.json"
+        ]
+      },
+      "expected_behavior": "Export marked scrubbed must not preserve common credential fields or imply arbitrary free text is safe.",
+      "actual_behavior": "Synthetic client_secret,access_token and nested X-API-Key survive; api_key redacts.",
+      "root_cause": "Small exact-key denylist and narrow value regex applied to arbitrary schema.",
+      "impact": "Generic incident scrubber preserves common credential field names; evaluated within the stated reach and mitigations.",
+      "active_caller_and_operational_reach": "Authenticated incident export returns the caller payload. Current UI sends a static note; no actual secret leak or external transmission observed.",
+      "affected_downstream_components": "Authenticated incident export returns the caller payload. Current UI sends a static note; no actual secret leak or external transmission observed.",
+      "existing_mitigations": [
+        "Authenticated local access",
+        "Current static UI input",
+        "No automatic external sending"
+      ],
+      "recommended_resolution": "Export a versioned allowlist of server-owned non-secret fields; normalize known key variants and label any supplemental free text for review.",
+      "alternative_resolutions": [
+        "Remove arbitrary input export and retain only bounded diagnostic identifiers."
+      ],
+      "implementation_complexity": "Low",
+      "dependencies": "Versioned intended-use contract, owner policy and source-specific acceptance fixtures",
+      "acceptance_criteria": [
+        "Unknown secret-bearing fields rejected/omitted",
+        "Synthetic nested key/header variants covered",
+        "No unsupported guarantee for arbitrary free text"
+      ],
+      "residual_risk": "Human-provided text may include secrets; schema limitation must be explicit."
+    }
+  ]
+}

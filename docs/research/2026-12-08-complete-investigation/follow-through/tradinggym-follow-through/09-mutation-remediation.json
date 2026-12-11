@@ -1,0 +1,111 @@
+{
+  "schema": "tradinggym-historical-mutation-disposition/1",
+  "as_of": "2026-12-08T16:46:13.050651+00:00",
+  "status": "COMPLETE",
+  "total": 1425,
+  "counts": {
+    "DIAGNOSTIC_TEXT_ONLY": 66,
+    "KILLED_BY_CONTRACT_ORACLE": 1252,
+    "MALFORMED_LEGACY_VALIDATION_CHANGE": 2,
+    "HARMFUL_NONTERMINATION_OBSERVED": 4,
+    "SCOPED_EQUIVALENCE_PROVED": 32,
+    "EQUIVALENCE_PROVED": 5,
+    "SUPERSEDED_BY_SOURCE_REPAIR": 1,
+    "TYPE_METADATA_CHANGE": 12,
+    "DIAGNOSTIC_TEXT_OR_ERROR_PRECEDENCE_CHANGE": 24,
+    "DECIMAL_REPRESENTATION_CHANGE": 7,
+    "UNUSED_DEPTH_VALIDATION_OR_REPRESENTATION_CHANGE": 1,
+    "RECEIPT_PRECISION_OUTPUT_CHANGE": 1,
+    "DIAGNOSTIC_ARGUMENT_CHANGE": 2,
+    "FINITE_PRECISION_OUTPUT_CHANGE": 1,
+    "FINITE_PRECISION_SEED_SCALING_CHANGE": 2,
+    "ITERATIVE_ALGORITHM_CHANGE": 5,
+    "BOUNDED_ITERATION_CHANGE": 1,
+    "CONDITIONAL_FAILURE_MODE_DIFFERENCE": 1,
+    "CONDITIONAL_STATUS_DIAGNOSTIC_DIFFERENCE": 1,
+    "STOP_TOLERANCE_BOUNDARY_CHANGE": 1,
+    "READY_PATH_REDUNDANT_FAILED_PATH_DIAGNOSTIC": 1,
+    "UNUSED_DEPTH_VALIDATION_CHANGE": 2,
+    "PRECISION_OUTPUT_CHANGE": 1
+  },
+  "file_counts": {
+    "src/gym/domain/performance.py": 360,
+    "src/gym/domain/sim.py": 439,
+    "src/gym/domain/portfolio_policy.py": 339,
+    "src/gym/domain/margin.py": 287
+  },
+  "original_status_counts": {
+    "bad_survived": 1421,
+    "bad_timeout": 4
+  },
+  "current_operation_counts": {
+    "EXACT_CHANGED_EXPRESSION_PRESERVED": 1418,
+    "EXPLICIT_SUCCESSOR_OPERATOR_OR_KEY_REVIEWED_AND_KILLED": 5,
+    "SUPERSEDED_NO_CORRESPONDING_CURRENT_EXPRESSION": 1,
+    "INDENTATION_ONLY_OPERATION_REBASED_AND_KILLED": 1
+  },
+  "exact_id_union": {
+    "expected": 1425,
+    "actual": 1425,
+    "missing": [],
+    "extra": [],
+    "duplicates": 0
+  },
+  "behaviorally_rerun_unique_ids": 1369,
+  "static_only_unique_ids": 56,
+  "source_sha256": {
+    "src/gym/domain/sim.py": "353e7cd1f7a43bffc72db3a494d93dcf0d487c9d9f259b6e06ed2f808d0a9037",
+    "src/gym/domain/performance.py": "3d8925e272e93138450aa270520229f860b195760b8af14a0581560d524bee86",
+    "src/gym/domain/portfolio_policy.py": "bf088f183564b885c65c4b7c3cbc3f0a888b5cd1c46fbf30365e747f632972de",
+    "src/gym/domain/margin.py": "69c0fd1784307ee301296643f2a6c6c3d45778a8f7e2611625eb97ae9c878af2"
+  },
+  "original_cache_sha256": "312f6555f08c9f937c32027f62f9d2f948c02eaac17c76bde1d97359cc763b91",
+  "original_cache_unchanged": true,
+  "historical_evidence_edited": false,
+  "critical_gate": {
+    "receipt": "09-critical-source-final/results.json",
+    "outcome": "COMPLETE",
+    "cohort": 53,
+    "counts": {
+      "killed": 52,
+      "survived": 1
+    }
+  },
+  "interpretation": "Complete triage means every historical ID has a traced disposition. It does not mean 1,425 defects, a 100% kill score, universal equivalence, or a full new all-module mutation enumeration. Scoped/representation/precision/diagnostic cases remain explicit. Proposed policy changes are not silently adopted.",
+  "owner": "remaining_ledger",
+  "source_ids": [
+    "R09",
+    "O01"
+  ],
+  "report": "09-mutation-remediation.md",
+  "artifacts": {
+    "full_json": "09-final-mutation-ledger.json",
+    "csv": "09-final-mutation-ledger.csv",
+    "summary": "09-final-mutation-summary.json",
+    "critical_delta": "09-critical-cohort-delta.json",
+    "weekly_runner": "09-weekly-runner-tests.json"
+  },
+  "production_repairs": [
+    "CashBook failed-posting atomicity and nonfinite refusal",
+    "Exact constant observations and undefined bootstrap Sharpe availability",
+    "Independent financial exact policy cash/group/weight cap enforcement"
+  ],
+  "authority": {
+    "external_writes": false,
+    "funded_execution": false,
+    "historical_data_backfill": false,
+    "installed_host_observation": false
+  },
+  "tests": {
+    "owned_final": "09-owned-contracts-final-2.xml",
+    "owned_cases": 102,
+    "forward_final": "05-forward-test-final-results.xml",
+    "forward_cases": 100
+  },
+  "limitations": [
+    "Historical problematic cohort reviewed; not a new all-module mutant enumeration",
+    "Scoped proofs require their recorded caller/input invariants",
+    "Characterized precision/representation/solver differences are not automatically defects or mandatory feature changes",
+    "Remote/installed-host and empirical strategy qualifications are outside this local mutation receipt"
+  ]
+}

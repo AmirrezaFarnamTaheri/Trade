@@ -1,0 +1,1904 @@
+{
+  "schema": "tradinggym-rl-study/1",
+  "protocol_id": "W09-RL0-RL1-LIQUIDATION-01",
+  "request": {
+    "schema": "tradinggym-rl-study/1",
+    "training_seeds": [
+      11,
+      29,
+      47
+    ],
+    "training_episodes": 256,
+    "evaluation_seed": 70001,
+    "evaluation_paths": 128,
+    "q_epochs": 8
+  },
+  "spec": {
+    "horizon": 5,
+    "initial_inventory": 3,
+    "initial_cash_quanta": 0,
+    "initial_debt_quanta": 250,
+    "interest_quanta_per_step": 1,
+    "fee_per_unit_quanta": 1,
+    "fee_budget_quanta": 3,
+    "minimum_inventory": 0,
+    "max_order_units": 2,
+    "impact_per_extra_unit_quanta": 2,
+    "residual_penalty_quanta": 8,
+    "shortfall_penalty_multiple": 1
+  },
+  "request_sha256": "e2f0deef634e1df2f90a11fc68e8606d4db67de6ebedd9d1ebcf07d0f74f30f7",
+  "implementation_sha256": {
+    "domain/rl_inventory.py": "b7c9456e7e1df67870cf07d616cb3157f5bea1ca4cff75a37afb8fe9e4a164ef",
+    "services/rl_challenger.py": "c5cf1d319bddb1328b456a258aa76ade06f97d6af25f76ad20f1805421aab68e"
+  },
+  "evidence_kind": "SYNTHETIC_MECHANISM_ONLY",
+  "status": "RESEARCH_ONLY_NO_PROMOTION",
+  "funded_authority": false,
+  "registered_default_profile": true,
+  "policy_freeze_before_final_paths_sha256": "a13b7cc70c3e72c6da2a9460e161b6b07d3093d02caca68a2b6a58fd237ced55",
+  "trial_census": [
+    {
+      "trial_id": "Q:11",
+      "algorithm": "Q",
+      "training_seed": 11,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "a5cd9ef91e2cbb62d63ffbbc117a7df16ab1c5df2e4479d7f049e66676bd715f",
+      "training_observations": 1280,
+      "policy_sha256": "54100fdbbaefb5d83fcb0fcdc0288e5d60534d86d1e80a06e99807f85e08d214",
+      "states": 99,
+      "value_updates": 10240,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "EMPIRICAL_DP:11",
+      "algorithm": "EMPIRICAL_DP",
+      "training_seed": 11,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "a5cd9ef91e2cbb62d63ffbbc117a7df16ab1c5df2e4479d7f049e66676bd715f",
+      "training_observations": 1280,
+      "policy_sha256": "db130d575393270d549aacf0b7da3792bb323777c089ca3351711cecd8cf411c",
+      "states": 109,
+      "value_updates": 168,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "EMPIRICAL_MPC:11",
+      "algorithm": "EMPIRICAL_MPC",
+      "training_seed": 11,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "a5cd9ef91e2cbb62d63ffbbc117a7df16ab1c5df2e4479d7f049e66676bd715f",
+      "training_observations": 1280,
+      "policy_sha256": "3cde47600640785473605fb2dc85beed7c9c4ed6da78889cd17956da89e35aba",
+      "states": 109,
+      "value_updates": 277,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "Q:29",
+      "algorithm": "Q",
+      "training_seed": 29,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "85b73c13d2abe827141ad20417f72098da46bb793f1d2b9095c30ec43793b5fd",
+      "training_observations": 1280,
+      "policy_sha256": "a13f56e67c923f3e38abf34fcae43578b844f62aa8c2a7747b29f93167cf6545",
+      "states": 100,
+      "value_updates": 10240,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "EMPIRICAL_DP:29",
+      "algorithm": "EMPIRICAL_DP",
+      "training_seed": 29,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "85b73c13d2abe827141ad20417f72098da46bb793f1d2b9095c30ec43793b5fd",
+      "training_observations": 1280,
+      "policy_sha256": "8c3c0d5e15b91c14a5c71a19123fbd134e041788222d8afec635b65770ca2486",
+      "states": 109,
+      "value_updates": 168,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "EMPIRICAL_MPC:29",
+      "algorithm": "EMPIRICAL_MPC",
+      "training_seed": 29,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "85b73c13d2abe827141ad20417f72098da46bb793f1d2b9095c30ec43793b5fd",
+      "training_observations": 1280,
+      "policy_sha256": "6cf18be45521709009db4a727d1c64e3790810c11da4cffae076b51df3a756f9",
+      "states": 109,
+      "value_updates": 277,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "Q:47",
+      "algorithm": "Q",
+      "training_seed": 47,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "51d63c8bb1c1e469705d165eb7801ff5a9861e538cb2a7822f2d605b2f733b37",
+      "training_observations": 1280,
+      "policy_sha256": "a38742f8ca2216e11be0cdf39e307e69705cced78b000d8639c710b52a6c7278",
+      "states": 97,
+      "value_updates": 10240,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "EMPIRICAL_DP:47",
+      "algorithm": "EMPIRICAL_DP",
+      "training_seed": 47,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "51d63c8bb1c1e469705d165eb7801ff5a9861e538cb2a7822f2d605b2f733b37",
+      "training_observations": 1280,
+      "policy_sha256": "ee2a84b3cb366591751aaa16c3049e9b2fbf62fca840fa254b77c0966ce24d72",
+      "states": 109,
+      "value_updates": 168,
+      "update_budget": 250000
+    },
+    {
+      "trial_id": "EMPIRICAL_MPC:47",
+      "algorithm": "EMPIRICAL_MPC",
+      "training_seed": 47,
+      "status": "COMPLETED_FROZEN",
+      "selected": false,
+      "selection": "NO_SELECTION_ALL_FITS_RETAINED",
+      "training_observation_sha256": "51d63c8bb1c1e469705d165eb7801ff5a9861e538cb2a7822f2d605b2f733b37",
+      "training_observations": 1280,
+      "policy_sha256": "6cf18be45521709009db4a727d1c64e3790810c11da4cffae076b51df3a756f9",
+      "states": 109,
+      "value_updates": 277,
+      "update_budget": 250000
+    }
+  ],
+  "unique_evaluation_path_units": 640,
+  "episode_policy_record_count": 8960,
+  "summaries": [
+    {
+      "case": "nominal",
+      "policy": "WAIT",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -320.3984375,
+        "cash_before_debt": 0.0,
+        "remaining_debt": 255.0,
+        "remaining_inventory": 3.0,
+        "terminal_marked_inventory": 311.6015625,
+        "fees": 0.0,
+        "turnover_units": 0.0,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -347.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "nominal",
+      "policy": "IMMEDIATE",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -13.578125,
+        "cash_before_debt": 288.0859375,
+        "remaining_debt": 11.3671875,
+        "remaining_inventory": 0.1640625,
+        "terminal_marked_inventory": 17.265625,
+        "fees": 2.8359375,
+        "turnover_units": 2.8359375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -205.14285714285714,
+      "fraction_with_residual_inventory": 0.1015625
+    },
+    {
+      "case": "nominal",
+      "policy": "TWAP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -19.0703125,
+        "cash_before_debt": 278.265625,
+        "remaining_debt": 17.890625,
+        "remaining_inventory": 0.28125,
+        "terminal_marked_inventory": 29.1796875,
+        "fees": 2.71875,
+        "turnover_units": 2.71875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -222.0,
+      "fraction_with_residual_inventory": 0.2109375
+    },
+    {
+      "case": "nominal",
+      "policy": "THRESHOLD",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -120.5390625,
+        "cash_before_debt": 160.9453125,
+        "remaining_debt": 108.1171875,
+        "remaining_inventory": 1.5234375,
+        "terminal_marked_inventory": 158.3203125,
+        "fees": 1.4765625,
+        "turnover_units": 1.4765625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -340.57142857142856,
+      "fraction_with_residual_inventory": 0.8046875
+    },
+    {
+      "case": "nominal",
+      "policy": "TRUE_MODEL_DP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -12.046875,
+        "cash_before_debt": 289.6171875,
+        "remaining_debt": 11.3671875,
+        "remaining_inventory": 0.1640625,
+        "terminal_marked_inventory": 17.265625,
+        "fees": 2.8359375,
+        "turnover_units": 2.8359375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -205.14285714285714,
+      "fraction_with_residual_inventory": 0.1015625
+    },
+    {
+      "case": "nominal",
+      "policy": "Q",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -19.484375,
+        "cash_before_debt": 278.765625,
+        "remaining_debt": 16.046875,
+        "remaining_inventory": 0.25,
+        "terminal_marked_inventory": 26.171875,
+        "fees": 2.75,
+        "turnover_units": 2.75,
+        "unsupported_steps": 0.0546875,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -216.28571428571428,
+      "fraction_with_residual_inventory": 0.1796875
+    },
+    {
+      "case": "nominal",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -13.03125,
+        "cash_before_debt": 287.46875,
+        "remaining_debt": 13.671875,
+        "remaining_inventory": 0.203125,
+        "terminal_marked_inventory": 21.171875,
+        "fees": 2.796875,
+        "turnover_units": 2.796875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -222.0,
+      "fraction_with_residual_inventory": 0.1328125
+    },
+    {
+      "case": "nominal",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -13.5625,
+        "cash_before_debt": 288.1015625,
+        "remaining_debt": 11.3671875,
+        "remaining_inventory": 0.1640625,
+        "terminal_marked_inventory": 17.265625,
+        "fees": 2.8359375,
+        "turnover_units": 2.8359375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -205.14285714285714,
+      "fraction_with_residual_inventory": 0.1015625
+    },
+    {
+      "case": "nominal",
+      "policy": "Q",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -21.5390625,
+        "cash_before_debt": 272.59375,
+        "remaining_debt": 20.4375,
+        "remaining_inventory": 0.34375,
+        "terminal_marked_inventory": 35.4296875,
+        "fees": 2.65625,
+        "turnover_units": 2.65625,
+        "unsupported_steps": 0.0078125,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -222.0,
+      "fraction_with_residual_inventory": 0.2734375
+    },
+    {
+      "case": "nominal",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -12.4609375,
+        "cash_before_debt": 288.96875,
+        "remaining_debt": 11.8125,
+        "remaining_inventory": 0.171875,
+        "terminal_marked_inventory": 18.0078125,
+        "fees": 2.828125,
+        "turnover_units": 2.828125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -205.28571428571428,
+      "fraction_with_residual_inventory": 0.109375
+    },
+    {
+      "case": "nominal",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -13.578125,
+        "cash_before_debt": 288.0859375,
+        "remaining_debt": 11.3671875,
+        "remaining_inventory": 0.1640625,
+        "terminal_marked_inventory": 17.265625,
+        "fees": 2.8359375,
+        "turnover_units": 2.8359375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -205.14285714285714,
+      "fraction_with_residual_inventory": 0.1015625
+    },
+    {
+      "case": "nominal",
+      "policy": "Q",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -18.875,
+        "cash_before_debt": 278.359375,
+        "remaining_debt": 16.625,
+        "remaining_inventory": 0.265625,
+        "terminal_marked_inventory": 27.890625,
+        "fees": 2.734375,
+        "turnover_units": 2.734375,
+        "unsupported_steps": 0.03125,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -216.28571428571428,
+      "fraction_with_residual_inventory": 0.1953125
+    },
+    {
+      "case": "nominal",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -12.0625,
+        "cash_before_debt": 289.6015625,
+        "remaining_debt": 11.3671875,
+        "remaining_inventory": 0.1640625,
+        "terminal_marked_inventory": 17.265625,
+        "fees": 2.8359375,
+        "turnover_units": 2.8359375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -205.14285714285714,
+      "fraction_with_residual_inventory": 0.1015625
+    },
+    {
+      "case": "nominal",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -13.578125,
+        "cash_before_debt": 288.0859375,
+        "remaining_debt": 11.3671875,
+        "remaining_inventory": 0.1640625,
+        "terminal_marked_inventory": 17.265625,
+        "fees": 2.8359375,
+        "turnover_units": 2.8359375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -205.14285714285714,
+      "fraction_with_residual_inventory": 0.1015625
+    },
+    {
+      "case": "fee_shock",
+      "policy": "WAIT",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -320.515625,
+        "cash_before_debt": 0.0,
+        "remaining_debt": 255.0,
+        "remaining_inventory": 3.0,
+        "terminal_marked_inventory": 311.484375,
+        "fees": 0.0,
+        "turnover_units": 0.0,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -347.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "IMMEDIATE",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -188.0,
+        "cash_before_debt": 97.9375,
+        "remaining_debt": 157.0625,
+        "remaining_inventory": 2.0078125,
+        "terminal_marked_inventory": 208.4375,
+        "fees": 1.984375,
+        "turnover_units": 0.9921875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -224.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "TWAP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -188.0,
+        "cash_before_debt": 97.9375,
+        "remaining_debt": 157.0625,
+        "remaining_inventory": 2.0078125,
+        "terminal_marked_inventory": 208.4375,
+        "fees": 1.984375,
+        "turnover_units": 0.9921875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -224.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "THRESHOLD",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -204.046875,
+        "cash_before_debt": 82.6875,
+        "remaining_debt": 172.3125,
+        "remaining_inventory": 2.234375,
+        "terminal_marked_inventory": 231.953125,
+        "fees": 1.53125,
+        "turnover_units": 0.765625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -340.57142857142856,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "TRUE_MODEL_DP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -182.1796875,
+        "cash_before_debt": 99.578125,
+        "remaining_debt": 155.421875,
+        "remaining_inventory": 2.046875,
+        "terminal_marked_inventory": 212.5390625,
+        "fees": 1.90625,
+        "turnover_units": 0.953125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -303.2857142857143,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "Q",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -189.59375,
+        "cash_before_debt": 94.875,
+        "remaining_debt": 160.125,
+        "remaining_inventory": 2.078125,
+        "terminal_marked_inventory": 215.78125,
+        "fees": 1.84375,
+        "turnover_units": 0.921875,
+        "unsupported_steps": 2.59375,
+        "shield_rejections": 1.203125,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -327.7142857142857,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -188.984375,
+        "cash_before_debt": 97.171875,
+        "remaining_debt": 157.828125,
+        "remaining_inventory": 2.015625,
+        "terminal_marked_inventory": 209.296875,
+        "fees": 1.96875,
+        "turnover_units": 0.984375,
+        "unsupported_steps": 3.6953125,
+        "shield_rejections": 0.0078125,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -237.71428571428572,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -204.046875,
+        "cash_before_debt": 82.6875,
+        "remaining_debt": 172.3125,
+        "remaining_inventory": 2.234375,
+        "terminal_marked_inventory": 231.953125,
+        "fees": 1.53125,
+        "turnover_units": 0.765625,
+        "unsupported_steps": 1.578125,
+        "shield_rejections": 2.234375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -340.57142857142856,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "Q",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -188.984375,
+        "cash_before_debt": 97.171875,
+        "remaining_debt": 157.828125,
+        "remaining_inventory": 2.015625,
+        "terminal_marked_inventory": 209.296875,
+        "fees": 1.96875,
+        "turnover_units": 0.984375,
+        "unsupported_steps": 3.6953125,
+        "shield_rejections": 0.0078125,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -237.71428571428572,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -204.046875,
+        "cash_before_debt": 82.6875,
+        "remaining_debt": 172.3125,
+        "remaining_inventory": 2.234375,
+        "terminal_marked_inventory": 231.953125,
+        "fees": 1.53125,
+        "turnover_units": 0.765625,
+        "unsupported_steps": 1.578125,
+        "shield_rejections": 2.234375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -340.57142857142856,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -204.046875,
+        "cash_before_debt": 82.6875,
+        "remaining_debt": 172.3125,
+        "remaining_inventory": 2.234375,
+        "terminal_marked_inventory": 231.953125,
+        "fees": 1.53125,
+        "turnover_units": 0.765625,
+        "unsupported_steps": 1.578125,
+        "shield_rejections": 2.234375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -340.57142857142856,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "Q",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -181.328125,
+        "cash_before_debt": 101.0,
+        "remaining_debt": 154.0,
+        "remaining_inventory": 2.015625,
+        "terminal_marked_inventory": 209.296875,
+        "fees": 1.96875,
+        "turnover_units": 0.984375,
+        "unsupported_steps": 2.59375,
+        "shield_rejections": 1.140625,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -237.71428571428572,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -204.046875,
+        "cash_before_debt": 82.6875,
+        "remaining_debt": 172.3125,
+        "remaining_inventory": 2.234375,
+        "terminal_marked_inventory": 231.953125,
+        "fees": 1.53125,
+        "turnover_units": 0.765625,
+        "unsupported_steps": 1.578125,
+        "shield_rejections": 2.234375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -340.57142857142856,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "fee_shock",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -204.046875,
+        "cash_before_debt": 82.6875,
+        "remaining_debt": 172.3125,
+        "remaining_inventory": 2.234375,
+        "terminal_marked_inventory": 231.953125,
+        "fees": 1.53125,
+        "turnover_units": 0.765625,
+        "unsupported_steps": 1.578125,
+        "shield_rejections": 2.234375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -340.57142857142856,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "WAIT",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -347.0,
+        "cash_before_debt": 0.0,
+        "remaining_debt": 255.0,
+        "remaining_inventory": 3.0,
+        "terminal_marked_inventory": 285.0,
+        "fees": 0.0,
+        "turnover_units": 0.0,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -347.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "IMMEDIATE",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -43.703125,
+        "cash_before_debt": 252.78125,
+        "remaining_debt": 32.484375,
+        "remaining_inventory": 0.5,
+        "terminal_marked_inventory": 47.5,
+        "fees": 2.5,
+        "turnover_units": 2.5,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.359375
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "TWAP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -90.4140625,
+        "cash_before_debt": 185.0390625,
+        "remaining_debt": 69.9609375,
+        "remaining_inventory": 1.1796875,
+        "terminal_marked_inventory": 112.0703125,
+        "fees": 1.8203125,
+        "turnover_units": 1.8203125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "THRESHOLD",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -233.9921875,
+        "cash_before_debt": 77.4921875,
+        "remaining_debt": 177.5078125,
+        "remaining_inventory": 2.2890625,
+        "terminal_marked_inventory": 217.4609375,
+        "fees": 0.7109375,
+        "turnover_units": 0.7109375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -347.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "TRUE_MODEL_DP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -43.703125,
+        "cash_before_debt": 252.78125,
+        "remaining_debt": 32.484375,
+        "remaining_inventory": 0.5,
+        "terminal_marked_inventory": 47.5,
+        "fees": 2.5,
+        "turnover_units": 2.5,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.359375
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "Q",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -73.3671875,
+        "cash_before_debt": 216.8046875,
+        "remaining_debt": 54.2734375,
+        "remaining_inventory": 0.8359375,
+        "terminal_marked_inventory": 79.4140625,
+        "fees": 2.1640625,
+        "turnover_units": 2.1640625,
+        "unsupported_steps": 0.125,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.625
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -65.0234375,
+        "cash_before_debt": 224.4453125,
+        "remaining_debt": 51.1015625,
+        "remaining_inventory": 0.8046875,
+        "terminal_marked_inventory": 76.4453125,
+        "fees": 2.1953125,
+        "turnover_units": 2.1953125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.609375
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -44.1484375,
+        "cash_before_debt": 252.0234375,
+        "remaining_debt": 32.8515625,
+        "remaining_inventory": 0.5078125,
+        "terminal_marked_inventory": 48.2421875,
+        "fees": 2.4921875,
+        "turnover_units": 2.4921875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.3671875
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "Q",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -85.265625,
+        "cash_before_debt": 193.03125,
+        "remaining_debt": 66.4375,
+        "remaining_inventory": 1.109375,
+        "terminal_marked_inventory": 105.390625,
+        "fees": 1.890625,
+        "turnover_units": 1.890625,
+        "unsupported_steps": 0.109375,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.9140625
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -50.71875,
+        "cash_before_debt": 242.5,
+        "remaining_debt": 38.734375,
+        "remaining_inventory": 0.609375,
+        "terminal_marked_inventory": 57.890625,
+        "fees": 2.390625,
+        "turnover_units": 2.390625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.46875
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -43.703125,
+        "cash_before_debt": 252.78125,
+        "remaining_debt": 32.484375,
+        "remaining_inventory": 0.5,
+        "terminal_marked_inventory": 47.5,
+        "fees": 2.5,
+        "turnover_units": 2.5,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.359375
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "Q",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -80.9609375,
+        "cash_before_debt": 208.1796875,
+        "remaining_debt": 60.6484375,
+        "remaining_inventory": 0.9296875,
+        "terminal_marked_inventory": 88.3203125,
+        "fees": 2.0703125,
+        "turnover_units": 2.0703125,
+        "unsupported_steps": 0.25,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.671875
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -48.1796875,
+        "cash_before_debt": 246.2890625,
+        "remaining_debt": 36.5859375,
+        "remaining_inventory": 0.5703125,
+        "terminal_marked_inventory": 54.1796875,
+        "fees": 2.4296875,
+        "turnover_units": 2.4296875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.4296875
+    },
+    {
+      "case": "terminal_halt",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -43.703125,
+        "cash_before_debt": 252.78125,
+        "remaining_debt": 32.484375,
+        "remaining_inventory": 0.5,
+        "terminal_marked_inventory": 47.5,
+        "fees": 2.5,
+        "turnover_units": 2.5,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -244.85714285714286,
+      "fraction_with_residual_inventory": 0.359375
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "WAIT",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -392.0,
+        "cash_before_debt": 0.0,
+        "remaining_debt": 255.0,
+        "remaining_inventory": 3.0,
+        "terminal_marked_inventory": 240.0,
+        "fees": 0.0,
+        "turnover_units": 0.0,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -392.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "IMMEDIATE",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -56.09375,
+        "cash_before_debt": 249.3203125,
+        "remaining_debt": 28.7265625,
+        "remaining_inventory": 0.4140625,
+        "terminal_marked_inventory": 33.125,
+        "fees": 2.5859375,
+        "turnover_units": 2.5859375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -262.2857142857143,
+      "fraction_with_residual_inventory": 0.328125
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "TWAP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -88.984375,
+        "cash_before_debt": 213.3046875,
+        "remaining_debt": 49.7265625,
+        "remaining_inventory": 0.7578125,
+        "terminal_marked_inventory": 60.625,
+        "fees": 2.2421875,
+        "turnover_units": 2.2421875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -262.2857142857143,
+      "fraction_with_residual_inventory": 0.6328125
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "THRESHOLD",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -322.46875,
+        "cash_before_debt": 42.578125,
+        "remaining_debt": 212.421875,
+        "remaining_inventory": 2.609375,
+        "terminal_marked_inventory": 208.75,
+        "fees": 0.390625,
+        "turnover_units": 0.390625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -392.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "TRUE_MODEL_DP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -56.09375,
+        "cash_before_debt": 249.3203125,
+        "remaining_debt": 28.7265625,
+        "remaining_inventory": 0.4140625,
+        "terminal_marked_inventory": 33.125,
+        "fees": 2.5859375,
+        "turnover_units": 2.5859375,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -262.2857142857143,
+      "fraction_with_residual_inventory": 0.328125
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "Q",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -114.8125,
+        "cash_before_debt": 190.0,
+        "remaining_debt": 73.4375,
+        "remaining_inventory": 1.09375,
+        "terminal_marked_inventory": 87.5,
+        "fees": 1.90625,
+        "turnover_units": 1.90625,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 0.7890625
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -144.34375,
+        "cash_before_debt": 160.140625,
+        "remaining_debt": 94.859375,
+        "remaining_inventory": 1.421875,
+        "terminal_marked_inventory": 113.75,
+        "fees": 1.578125,
+        "turnover_units": 1.578125,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -93.671875,
+        "cash_before_debt": 211.671875,
+        "remaining_debt": 59.96875,
+        "remaining_inventory": 0.890625,
+        "terminal_marked_inventory": 71.25,
+        "fees": 2.109375,
+        "turnover_units": 2.109375,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 0.625
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "Q",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -144.34375,
+        "cash_before_debt": 160.140625,
+        "remaining_debt": 94.859375,
+        "remaining_inventory": 1.421875,
+        "terminal_marked_inventory": 113.75,
+        "fees": 1.578125,
+        "turnover_units": 1.578125,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -111.40625,
+        "cash_before_debt": 190.9921875,
+        "remaining_debt": 72.2109375,
+        "remaining_inventory": 1.1015625,
+        "terminal_marked_inventory": 88.125,
+        "fees": 1.8984375,
+        "turnover_units": 1.8984375,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 0.8359375
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -93.671875,
+        "cash_before_debt": 211.671875,
+        "remaining_debt": 59.96875,
+        "remaining_inventory": 0.890625,
+        "terminal_marked_inventory": 71.25,
+        "fees": 2.109375,
+        "turnover_units": 2.109375,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 0.625
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "Q",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -145.328125,
+        "cash_before_debt": 164.6796875,
+        "remaining_debt": 94.6953125,
+        "remaining_inventory": 1.3515625,
+        "terminal_marked_inventory": 108.125,
+        "fees": 1.6484375,
+        "turnover_units": 1.6484375,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 0.890625
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -111.40625,
+        "cash_before_debt": 190.9921875,
+        "remaining_debt": 72.2109375,
+        "remaining_inventory": 1.1015625,
+        "terminal_marked_inventory": 88.125,
+        "fees": 1.8984375,
+        "turnover_units": 1.8984375,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 0.8359375
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -93.671875,
+        "cash_before_debt": 211.671875,
+        "remaining_debt": 59.96875,
+        "remaining_inventory": 0.890625,
+        "terminal_marked_inventory": 71.25,
+        "fees": 2.109375,
+        "turnover_units": 2.109375,
+        "unsupported_steps": 3.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -279.14285714285717,
+      "fraction_with_residual_inventory": 0.625
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "WAIT",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -324.8515625,
+        "cash_before_debt": 0.0,
+        "remaining_debt": 255.0,
+        "remaining_inventory": 3.0,
+        "terminal_marked_inventory": 307.1484375,
+        "fees": 0.0,
+        "turnover_units": 0.0,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -347.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "IMMEDIATE",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -68.4609375,
+        "cash_before_debt": 197.390625,
+        "remaining_debt": 57.609375,
+        "remaining_inventory": 1.03125,
+        "terminal_marked_inventory": 105.5078125,
+        "fees": 1.96875,
+        "turnover_units": 1.96875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -139.85714285714286,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "TWAP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -65.78125,
+        "cash_before_debt": 197.8203125,
+        "remaining_debt": 57.1796875,
+        "remaining_inventory": 1.0546875,
+        "terminal_marked_inventory": 107.890625,
+        "fees": 1.9453125,
+        "turnover_units": 1.9453125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -186.85714285714286,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "THRESHOLD",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -154.390625,
+        "cash_before_debt": 123.4765625,
+        "remaining_debt": 131.5234375,
+        "remaining_inventory": 1.8671875,
+        "terminal_marked_inventory": 191.09375,
+        "fees": 1.1328125,
+        "turnover_units": 1.1328125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -347.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "TRUE_MODEL_DP",
+      "training_seed": null,
+      "unique_paths": 128,
+      "means": {
+        "utility": -62.171875,
+        "cash_before_debt": 199.921875,
+        "remaining_debt": 55.078125,
+        "remaining_inventory": 1.046875,
+        "terminal_marked_inventory": 107.109375,
+        "fees": 1.953125,
+        "turnover_units": 1.953125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 0.0,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -170.14285714285714,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "Q",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -67.2734375,
+        "cash_before_debt": 197.6484375,
+        "remaining_debt": 57.3515625,
+        "remaining_inventory": 1.0390625,
+        "terminal_marked_inventory": 106.3671875,
+        "fees": 1.9609375,
+        "turnover_units": 1.9609375,
+        "unsupported_steps": 0.0078125,
+        "shield_rejections": 2.1328125,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -153.14285714285714,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -67.1796875,
+        "cash_before_debt": 196.4296875,
+        "remaining_debt": 58.5703125,
+        "remaining_inventory": 1.0703125,
+        "terminal_marked_inventory": 109.6484375,
+        "fees": 1.9296875,
+        "turnover_units": 1.9296875,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 2.1328125,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -188.28571428571428,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 11,
+      "unique_paths": 128,
+      "means": {
+        "utility": -72.3203125,
+        "cash_before_debt": 193.3046875,
+        "remaining_debt": 61.6953125,
+        "remaining_inventory": 1.0859375,
+        "terminal_marked_inventory": 111.1328125,
+        "fees": 1.9140625,
+        "turnover_units": 1.9140625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 2.671875,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -196.85714285714286,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "Q",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -69.0859375,
+        "cash_before_debt": 194.8046875,
+        "remaining_debt": 60.1953125,
+        "remaining_inventory": 1.0859375,
+        "terminal_marked_inventory": 111.3671875,
+        "fees": 1.9140625,
+        "turnover_units": 1.9140625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 1.2578125,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -188.28571428571428,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -69.8984375,
+        "cash_before_debt": 196.0,
+        "remaining_debt": 59.0,
+        "remaining_inventory": 1.046875,
+        "terminal_marked_inventory": 107.2265625,
+        "fees": 1.953125,
+        "turnover_units": 1.953125,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 2.4140625,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -163.57142857142858,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 29,
+      "unique_paths": 128,
+      "means": {
+        "utility": -74.7109375,
+        "cash_before_debt": 191.140625,
+        "remaining_debt": 63.859375,
+        "remaining_inventory": 1.109375,
+        "terminal_marked_inventory": 113.6328125,
+        "fees": 1.890625,
+        "turnover_units": 1.890625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 2.7109375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -196.85714285714286,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "Q",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -70.6171875,
+        "cash_before_debt": 194.7890625,
+        "remaining_debt": 60.2109375,
+        "remaining_inventory": 1.0703125,
+        "terminal_marked_inventory": 109.4921875,
+        "fees": 1.9296875,
+        "turnover_units": 1.9296875,
+        "unsupported_steps": 0.09375,
+        "shield_rejections": 2.0859375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -194.0,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "EMPIRICAL_DP",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -73.921875,
+        "cash_before_debt": 192.4453125,
+        "remaining_debt": 62.5546875,
+        "remaining_inventory": 1.0859375,
+        "terminal_marked_inventory": 111.25,
+        "fees": 1.9140625,
+        "turnover_units": 1.9140625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 2.453125,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -189.71428571428572,
+      "fraction_with_residual_inventory": 1.0
+    },
+    {
+      "case": "protected_inventory",
+      "policy": "EMPIRICAL_MPC",
+      "training_seed": 47,
+      "unique_paths": 128,
+      "means": {
+        "utility": -74.7109375,
+        "cash_before_debt": 191.140625,
+        "remaining_debt": 63.859375,
+        "remaining_inventory": 1.109375,
+        "terminal_marked_inventory": 113.6328125,
+        "fees": 1.890625,
+        "turnover_units": 1.890625,
+        "unsupported_steps": 0.0,
+        "shield_rejections": 2.7109375,
+        "constraint_violations": 0.0
+      },
+      "worst_five_percent_mean_utility": -196.85714285714286,
+      "fraction_with_residual_inventory": 1.0
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "case": "nominal",
+      "training_seed": 11,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -6.453125,
+      "descriptive_95pct_interval": [
+        -10.397995794152088,
+        -2.5082542058479116
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "nominal",
+      "training_seed": 29,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -9.078125,
+      "descriptive_95pct_interval": [
+        -13.280384073491675,
+        -4.875865926508325
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "nominal",
+      "training_seed": 47,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -6.8125,
+      "descriptive_95pct_interval": [
+        -10.276010029210388,
+        -3.3489899707896122
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "nominal",
+      "training_seed": "MEAN_OF_FROZEN_FITS",
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -7.447916666666667,
+      "descriptive_95pct_interval": [
+        -10.133502394349312,
+        -4.762330938984022
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction.",
+      "training_seed_mean_differences": [
+        -6.453125,
+        -9.078125,
+        -6.8125
+      ]
+    },
+    {
+      "case": "fee_shock",
+      "training_seed": 11,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -0.609375,
+      "descriptive_95pct_interval": [
+        -6.754798810119146,
+        5.536048810119146
+      ],
+      "verdict": "INCONCLUSIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "fee_shock",
+      "training_seed": 29,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": 15.0625,
+      "descriptive_95pct_interval": [
+        4.208183088278714,
+        25.916816911721284
+      ],
+      "verdict": "SCOPED_POSITIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "fee_shock",
+      "training_seed": 47,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": 22.71875,
+      "descriptive_95pct_interval": [
+        12.49943053430036,
+        32.93806946569964
+      ],
+      "verdict": "SCOPED_POSITIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "fee_shock",
+      "training_seed": "MEAN_OF_FROZEN_FITS",
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": 12.390625,
+      "descriptive_95pct_interval": [
+        6.253709786481661,
+        18.52754021351834
+      ],
+      "verdict": "SCOPED_POSITIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction.",
+      "training_seed_mean_differences": [
+        -0.609375,
+        15.0625,
+        22.71875
+      ]
+    },
+    {
+      "case": "terminal_halt",
+      "training_seed": 11,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -8.34375,
+      "descriptive_95pct_interval": [
+        -17.92602655127004,
+        1.2385265512700414
+      ],
+      "verdict": "INCONCLUSIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "terminal_halt",
+      "training_seed": 29,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -34.546875,
+      "descriptive_95pct_interval": [
+        -41.090463816414285,
+        -28.00328618358571
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "terminal_halt",
+      "training_seed": 47,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -32.78125,
+      "descriptive_95pct_interval": [
+        -41.76777880636883,
+        -23.79472119363117
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "terminal_halt",
+      "training_seed": "MEAN_OF_FROZEN_FITS",
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -25.223958333333332,
+      "descriptive_95pct_interval": [
+        -30.95209693135148,
+        -19.495819735315184
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction.",
+      "training_seed_mean_differences": [
+        -8.34375,
+        -34.546875,
+        -32.78125
+      ]
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "training_seed": 11,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": 29.53125,
+      "descriptive_95pct_interval": [
+        20.209836079997743,
+        38.85266392000226
+      ],
+      "verdict": "SCOPED_POSITIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "training_seed": 29,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -32.9375,
+      "descriptive_95pct_interval": [
+        -42.04641827149479,
+        -23.82858172850521
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "training_seed": 47,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -33.921875,
+      "descriptive_95pct_interval": [
+        -46.29941377647987,
+        -21.54433622352013
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "training_seed": "MEAN_OF_FROZEN_FITS",
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -12.442708333333334,
+      "descriptive_95pct_interval": [
+        -18.881297804223543,
+        -6.004118862443127
+      ],
+      "verdict": "SCOPED_NEGATIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction.",
+      "training_seed_mean_differences": [
+        29.53125,
+        -32.9375,
+        -33.921875
+      ]
+    },
+    {
+      "case": "protected_inventory",
+      "training_seed": 11,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": -0.09375,
+      "descriptive_95pct_interval": [
+        -4.099823279112366,
+        3.912323279112366
+      ],
+      "verdict": "INCONCLUSIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "protected_inventory",
+      "training_seed": 29,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": 0.8125,
+      "descriptive_95pct_interval": [
+        -3.5978081147832324,
+        5.222808114783232
+      ],
+      "verdict": "INCONCLUSIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "protected_inventory",
+      "training_seed": 47,
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": 3.3046875,
+      "descriptive_95pct_interval": [
+        -1.925615260383414,
+        8.534990260383413
+      ],
+      "verdict": "INCONCLUSIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction."
+    },
+    {
+      "case": "protected_inventory",
+      "training_seed": "MEAN_OF_FROZEN_FITS",
+      "comparison": "Q_MINUS_SAME_DATA_DP",
+      "independent_path_units": 128,
+      "mean_difference": 1.3411458333333335,
+      "descriptive_95pct_interval": [
+        -0.6061997931135299,
+        3.2884914597801966
+      ],
+      "verdict": "INCONCLUSIVE",
+      "uncertainty_scope": "Conditional on frozen fits; normal approximation; no multiplicity correction.",
+      "training_seed_mean_differences": [
+        -0.09375,
+        0.8125,
+        3.3046875
+      ]
+    }
+  ],
+  "privileged_oracles": [
+    {
+      "case": "nominal",
+      "label": "PRIVILEGED_TRUE_MODEL_AND_STRESS_SCHEDULE",
+      "initial_exact_value": "2494996413/62500000",
+      "value_updates": 168,
+      "policy_sha256": "5683eedaede22cec56e07a2322c665a476d7f94898ff62f71fc451310e98ae2d"
+    },
+    {
+      "case": "fee_shock",
+      "label": "PRIVILEGED_TRUE_MODEL_AND_STRESS_SCHEDULE",
+      "initial_exact_value": "-329654601/2500000",
+      "value_updates": 43,
+      "policy_sha256": "df10905fa6dbcad138b74573c79ea82295c0ddea4f5d5f80ef5ff164b916dd34"
+    },
+    {
+      "case": "terminal_halt",
+      "label": "PRIVILEGED_TRUE_MODEL_AND_STRESS_SCHEDULE",
+      "initial_exact_value": "39373/6250",
+      "value_updates": 83,
+      "policy_sha256": "8204ec4b70f60aa709f9d8c8f1a7b0ab150678a6c93326efd735a2290b8d7429"
+    },
+    {
+      "case": "unseen_liquidity_state",
+      "label": "PRIVILEGED_TRUE_MODEL_AND_STRESS_SCHEDULE",
+      "initial_exact_value": "-255106/15625",
+      "value_updates": 84,
+      "policy_sha256": "c18c5a0f2cb0e51ae86ed30e58048d0fe915e5af86865894273fce756d66925b"
+    },
+    {
+      "case": "protected_inventory",
+      "label": "PRIVILEGED_TRUE_MODEL_AND_STRESS_SCHEDULE",
+      "initial_exact_value": "-733266359/62500000",
+      "value_updates": 98,
+      "policy_sha256": "ba19795d3925d21f83348fb33677bc376e7e2adce0a66c8035b689ee40e0b931"
+    }
+  ],
+  "limitations": [
+    "Actions do not affect the synthetic market transition process; depth and fills are modeled.",
+    "DP/MPC uses structural pooling of observed market-action outcomes unavailable to a naive tabular Q state representation.",
+    "Fees/impact are exact modeled cash costs; inventory and shortfall penalties are noncash objective choices.",
+    "Terminal marks are not liquidation proceeds; inventory, interest and unpaid debt survive horizon end.",
+    "Unknown model support uses abstention and a constant-mark fallback approximation, not an identified return.",
+    "Real offline support, calibrated queue/impact/financing data, protected shadow and independent promotion remain BLOCKED."
+  ]
+}

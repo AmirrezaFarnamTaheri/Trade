@@ -1,0 +1,818 @@
+{
+  "exit_code": 0,
+  "results_equal_excluding_runtime": true,
+  "raw_files": 162,
+  "all_raw_bytes_identical": true,
+  "all_raw_arrays_identical": true,
+  "checks": [
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_00.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_01.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_02.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_03.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_04.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_05.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_06.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_07.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_08.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_09.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_10.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_11.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_13.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_14.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_15.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_16.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_17.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_18.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_19.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_20.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_21.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_22.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_23.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_24.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_25.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_26.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_27.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_28.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_29.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_shift_0.90_to_0.55_seed_31.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_00.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_01.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_02.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_03.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_04.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_05.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_06.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_07.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_08.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_09.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_10.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_11.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_13.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_14.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_15.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_16.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_17.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_18.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_19.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_20.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_21.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_22.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_23.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_24.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_25.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_26.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_27.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_28.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_29.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "detector_stationary_0.90_seed_31.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_00_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_00_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_01_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_01_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_02_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_02_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_03_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_03_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_04_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_04_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_05_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_05_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_06_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_06_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_07_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_07_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_08_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_08_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_09_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_09_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_10_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_10_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_11_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_11_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_12_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_12_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_13_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_13_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_14_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_14_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_15_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_15_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_16_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_16_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_17_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_17_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_18_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_18_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_19_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_19_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_20_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_20_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_21_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_21_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_22_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_22_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_23_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_23_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_24_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_24_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_25_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_25_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_26_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_26_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_27_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_27_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_28_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_28_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_29_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_29_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_30_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_30_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_31_cost_0.12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "policies_seed_31_cost_0.30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "shield_supported_population.csv",
+      "byte_identical": true
+    },
+    {
+      "file": "uniform_seed_00.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_01.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_02.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_03.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_04.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_05.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_06.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_07.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_08.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_09.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_10.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_11.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_12.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_13.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_14.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_15.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_16.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_17.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_18.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_19.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_20.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_21.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_22.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_23.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_24.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_25.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_26.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_27.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_28.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_29.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_30.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "uniform_seed_31.npz",
+      "byte_identical": true,
+      "arrays_identical": true
+    },
+    {
+      "file": "unsupported_identical_logs.json",
+      "byte_identical": true
+    }
+  ],
+  "interpretation": "Root read full config/code/results and independently reran an isolated copy. Finite synthetic control and exact estimator mechanisms only; not market policy validation."
+}

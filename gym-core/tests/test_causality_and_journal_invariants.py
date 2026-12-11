@@ -85,8 +85,8 @@ def test_instant_gate_never_hardcodes_g3_pass(tmp_path) -> None:
     assert "41 passed" not in txt
 
 
-def test_forward_journal_immutable_after_db_growth_and_valid_e_process(tmp_path) -> None:
-    """Appending 200 later daily candles must not rewrite a 2-day journal's paper_nav, and e-process must be valid under asymmetric mean-zero null."""
+def test_forward_journal_missing_mark_remains_unavailable_after_db_growth(tmp_path) -> None:
+    """Later candles cannot supply missing immutable marks or qualify a legacy path."""
     import json
     import sqlite3
 
@@ -116,7 +116,9 @@ def test_forward_journal_immutable_after_db_growth_and_valid_e_process(tmp_path)
         encoding="utf-8",
     )
     score_before = score_champion_forward_journal(jpath, db, leg_fee_bps=0)
-    assert score_before["paper_nav"] == pytest.approx(1100.0, abs=1e-6)
+    assert score_before["paper_nav"] is None
+    assert score_before["valuation_status"] == "PROVISIONAL_STALE_MARKS"
+    assert score_before["unvalued_holdings"] == ["BTCUSDT"]
 
     t_base = datetime(2025, 1, 3, tzinfo=UTC)
     for k in range(200):
@@ -126,9 +128,14 @@ def test_forward_journal_immutable_after_db_growth_and_valid_e_process(tmp_path)
     con.close()
 
     score_after = score_champion_forward_journal(jpath, db, leg_fee_bps=0)
-    assert score_after["paper_nav"] == score_before["paper_nav"] == pytest.approx(1100.0, abs=1e-6)
-    assert score_after["peak_nav"] == pytest.approx(1100.0, abs=1e-6)
+    assert score_after["paper_nav"] is score_before["paper_nav"] is None
+    assert score_after["peak_nav"] is None and score_after["e_process"] is None
+    assert score_after["last_marked_nav"] == score_before["last_marked_nav"] == 995.0
+    assert score_after["qualified_for_inference"] is False
+    assert score_after["e_process_is_valid_e_value"] is False
 
+    # This toy mean-zero multiplier identity is not qualification of the actual
+    # selected, dependent, incompletely valued journal's sequential procedure.
     e_mult = 0.9 * (1.0 + 0.5 * 0.05) + 0.1 * (1.0 + 0.5 * (-0.45))
     assert e_mult <= 1.0 + 1e-12
 

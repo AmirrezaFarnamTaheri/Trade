@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_financial_statement_xbrl.py",
+    "tests/test_financial_statements.py",
+    "--basetemp=/workspace/scratch/a3b28978b659/pytest-financial-review-fixed"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/financial-statements/gym-core",
+  "PYTHONPATH": "/workspace/scratch/a3b28978b659/financial-statements/gym-core/src",
+  "started_utc": "2026-12-09T00:04:11.837289+00:00",
+  "head": "df6b511c7141c2a7333b76313797bc9deb8a32f7",
+  "worktree_status": " M docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/checkpoint.json\n M gym-core/src/gym/domain/financial_statements.py\n M gym-core/tests/test_financial_statement_xbrl.py\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-first.json\n?? docs/research/2026-12-09-roadmap-implementation/workers/financial-statements/review-tests-first.log\n?? gym-core/src/gym/domain/financial_statement_review.py\n?? gym-core/src/gym/services/financial_statement_evidence.py\n?? gym-core/src/gym/services/financial_statement_selection.py\n?? gym-core/src/gym/services/financial_statements.py\n?? gym-core/tests/test_financial_statements.py\n",
+  "log": "review-tests-import-corrected.log",
+  "exit_code": 1,
+  "completed_utc": "2026-12-09T00:04:12.274379+00:00",
+  "log_sha256": "c26948b1093bc7697cb469a277fed3fa345e4ff4ba920021d51076e75bc007e4"
+}

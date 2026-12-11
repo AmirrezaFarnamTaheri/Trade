@@ -1,0 +1,27 @@
+{
+  "attempt_id": "complexity-core",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/ruff",
+    "check",
+    "--isolated",
+    "--select",
+    "C901",
+    "--config",
+    "lint.mccabe.max-complexity=20",
+    "src/gym/domain/sim.py"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+  "environment": {
+    "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+    "GYM_RUST_KERNEL": null,
+    "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+    "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+  },
+  "exit_code": null,
+  "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/complexity-core.log",
+  "profile": "default",
+  "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "started_at_utc": "2026-12-08T23:21:33.634807+00:00",
+  "status": "STARTED"
+}

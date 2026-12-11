@@ -1,0 +1,10 @@
+{
+  "baseline_path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/02-portfolio/independent-baseline.md",
+  "sha256": "21b959c6953e4a933017b76921b6837d8e39f090d7ea5c7836b048c0141f4caf",
+  "frozen_at": "2026-12-08T16:55:12.112731+00:00",
+  "scope": "Independent professional portfolio management, executable investment mandates, liabilities/liquidity, capital hierarchy, multiperiod opportunity cost and strategy/order coordination. No repository/prior audits/other-agent conclusions inspected.",
+  "immutable": true,
+  "amendments_policy": "Separate amendments only; never edit frozen baseline.",
+  "phase": "A",
+  "project_reconciliation_authorized": false
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "test-count-basis-amendment/1",
+  "original_result_receipts_preserved": true,
+  "reason": "Pytest9 JUnit includes each subtest as an additional entry; initial machine receipts used generic passed/tests labels for those aggregate entries. These are not primary-case or independent-research-unit counts.",
+  "counts": {
+    "default": {
+      "primary_test_cases_passed": 3369,
+      "subtests_passed": 35,
+      "skipped_primary_test_cases": 11,
+      "primary_case_count": 3380,
+      "failures": 0,
+      "errors": 0,
+      "junit_passed_entries": 3404,
+      "junit_total_entries": 3415,
+      "pytest_seconds": 246.39,
+      "wrapper_elapsed_seconds": 248.458,
+      "console_summary": "3369 passed, 11 skipped, 3 warnings, 35 subtests passed in 246.39s (0:04:06)",
+      "skip_reasons": {
+        "DPAPI is Windows-only": 5,
+        "Manifest byte binding requires native Windows PowerShell": 1,
+        "Windows Job Objects are only available on Windows": 1,
+        "Windows PowerShell publication self-check requires Windows": 2,
+        "Windows scheduled-task tools": 2
+      }
+    },
+    "kernel": {
+      "primary_test_cases_passed": 3369,
+      "subtests_passed": 35,
+      "skipped_primary_test_cases": 11,
+      "primary_case_count": 3380,
+      "failures": 0,
+      "errors": 0,
+      "junit_passed_entries": 3404,
+      "junit_total_entries": 3415,
+      "pytest_seconds": 162.79,
+      "wrapper_elapsed_seconds": 164.568,
+      "console_summary": "3369 passed, 11 skipped, 3 warnings, 35 subtests passed in 162.79s (0:02:42)",
+      "skip_reasons": {
+        "DPAPI is Windows-only": 5,
+        "Manifest byte binding requires native Windows PowerShell": 1,
+        "Windows Job Objects are only available on Windows": 1,
+        "Windows PowerShell publication self-check requires Windows": 2,
+        "Windows scheduled-task tools": 2
+      }
+    }
+  },
+  "reporting_rule": "Report 3,369 main tests plus 35 subtests and 11 skips per backend. Do not add overlapping executions as distinct tests or scientific samples."
+}

@@ -1,0 +1,98 @@
+{
+  "initiative_id": "DATA-08",
+  "baseline_sha": "38698d7e7e9573a06d9c620e3438286bfd99b284",
+  "branch": "rnd/model-provenance-2026-12-09",
+  "actor": "finish_rl_review",
+  "status": "REVIEW_PENDING",
+  "sequence": 6,
+  "recorded_at_utc": "2026-12-09T00:06:32.824560+00:00",
+  "scope": [
+    "new model provenance/contamination contracts and service",
+    "targeted tests",
+    "workers/model-provenance docs/example"
+  ],
+  "purpose": "Version model knowledge and fail closed on unsupported clean historical/prospective claims without invoking models or consuming protected cohorts.",
+  "acceptance": [
+    "Immutable model versions, unknown updates and model/receipt/forecast/outcome clocks",
+    "Existing ExperimentRegistry trial census preserves every planned attempt and negative/incomplete outcome",
+    "Paired original/anonymized/counterfactual loss and baseline comparisons with explicit non-causal diagnostic limits",
+    "No clean skill, independent custody or actual model provenance inferred from supplied metadata",
+    "Strict bounded adapter and runnable synthetic example"
+  ],
+  "last_completed": "59 targeted tests plus 8 architecture/import-boundary checks passed. Native-clock example retained 2 attempts, 12 forecasts, 2 outcomes and 21 native events; historical claim blocked. Original database/export/journals and exact mixed-sign diagnostics saved in example-01. Scoped secret scan produced four identity-digest false positives; exact derivations retained in secret-scan-review.json and sent to coordinator.",
+  "next_action": "Independent implementation review and coordinator disposition of four synthetic binding-digest scanner findings; then CLI/publication. External provenance/custody/performance gates remain open.",
+  "commands": [
+    {
+      "command": "Source/registry inspection and public38698 recovery readback",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "Public recovery3records15snapshots47d77bce anchor matches; two priorunfinishedattempts retained"
+    },
+    {
+      "command": "pytest tests/test_model_provenance.py (development-tests-01.txt)",
+      "outcome": "FAILED_COLLECTION",
+      "exit_code": 2,
+      "result": "Reserved pytest parameter name request; no product tests ran"
+    },
+    {
+      "command": "pytest tests/test_model_provenance.py (development-tests-02.txt)",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "33 passed"
+    },
+    {
+      "command": "ruff check new modules/test",
+      "outcome": "FAILED",
+      "exit_code": 1,
+      "result": "One test import sorting issue; no production lint findings"
+    },
+    {
+      "command": "python scripts/complexity_ratchet.py",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "0 functions above 20; 0 problems"
+    },
+    {
+      "command": "pytest -q tests/test_model_provenance.py tests/test_experiment_census.py (development-tests-03.txt)",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "59 passed"
+    },
+    {
+      "command": "ruff check --fix new modules/test; python scripts/complexity_ratchet.py; git diff --check",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "One test import formatting correction; 0 functions above 20; no whitespace errors"
+    },
+    {
+      "command": "pytest -q tests/test_architecture.py tests/test_import_boundaries.py",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "8 passed (architecture-tests.txt)"
+    },
+    {
+      "command": "run_example.py --root new --output new",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "2 attempts: INCOMPLETE and COMPLETED; 21 events; historical eligibility false; candidate sensitivity -0.24/+0.56; zero model/training/protected access"
+    },
+    {
+      "command": "ruff check source/tests/run_example.py",
+      "outcome": "PASSED",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "command": "gitleaks git --redact --log-opts=38698d7e..82de1ead",
+      "outcome": "FOUR_DERIVED_IDENTITY_MATCHES",
+      "exit_code": 1,
+      "result": "Two nonsecret model binding digests repeated across two saved files; recomputation verified; no zero-findings claim"
+    }
+  ],
+  "external_unknowns": [
+    "Real provider/pretraining/adaptation provenance",
+    "Real model artifact/authenticity and provider update guarantees",
+    "Actual inference/retrieval evidence and outcome custody",
+    "Independent authorized reviewer and prospective performance"
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "technology": "Qlib",
+    "verified_as_of": "2026-12-08",
+    "version": "v0.9.8 latest release displayed",
+    "version_detail": "Latest documentation identifies 0.9.8.dev11; stable documentation observed as0.9.7. Context7 supplied v0.9.8 PIT source. Main has unreleased artifact-loading migration; pin package/commit.",
+    "release_url": "https://github.com/microsoft/qlib/releases",
+    "license": "MIT",
+    "license_source": "DATA-S05",
+    "scope": "Modular quantitative research pipeline and ML paradigms; versioned report-period data available through PIT implementation.",
+    "limits": "Documented PIT database is quarterly/annual; fallback estimated publication lags are not observed timestamps. It does not by itself establish all-market identity, provider rights, input authenticity, independent evaluation or production custody.",
+    "adoption_role": "Adapt a replaceable research/data adapter and baseline comparison harness; preserve native accounting/authority rather than migrating everything.",
+    "alternatives": "Existing native research pipeline, a small SQL/Parquet vintage table and direct model baselines.",
+    "costs": "No purchase price inferred; connector mapping, storage, dependency pinning, regression and schema maintenance dominate integration effort.",
+    "acceptance": "Pinned version replay matches an independent golden vintage/units dataset and native baseline on identical costs/splits; reject lossy metadata conversion.",
+    "primary_sources": [
+      "DATA-S03",
+      "DATA-S04",
+      "DATA-S05",
+      "DATA-S06",
+      "DATA-S19"
+    ],
+    "verification_limit": "Documentation/release/license verified; no Qlib installation or performance benchmark run."
+  },
+  {
+    "technology": "OpenBB",
+    "verified_as_of": "2026-12-08",
+    "version": "openbb-v5.0.0 (metapackage5.0.0; component versions differ)",
+    "version_detail": "Official release OpenBB V5, September30,2026; source develop pyproject also5.0.0. Current docs served when Context7 lacked version-specific5.0.0 index.",
+    "release_url": "https://github.com/openbq-org/OpenBB/releases",
+    "license": "Apache-2.0 for V5; AGPL-3.0-only remains for V4/earlier releases",
+    "license_source": "DATA-S08",
+    "scope": "Provider connector and research interface layer with provider-owned namespaces in V5; coverage and source data live at providers.",
+    "limits": "Software license does not license returned data; provider rate/coverage/retention terms are separate. Breaking namespaces/provider availability require tag-specific tests. No automatic universal PIT semantics or rights clearance.",
+    "adoption_role": "Integrate selected official-data connectors behind native typed ingestion adapters; direct source API remains a low-complexity baseline.",
+    "alternatives": "Direct SEC/ALFRED/official source adapters for small source count; existing collectors.",
+    "costs": "Connector package is not the full acquisition cost; count provider entitlements, operations, data retention and migration work. No paid plan assumed.",
+    "acceptance": "Two selected connectors preserve original units, timestamps, accession/vintage and entitlement metadata and show lower maintenance or better coverage than direct adapters.",
+    "primary_sources": [
+      "DATA-S07",
+      "DATA-S08",
+      "DATA-S09"
+    ],
+    "verification_limit": "Official V5 release/license/docs verified; pinned-tag license URL access failed; no SDK install/provider request or credential access."
+  },
+  {
+    "technology": "OR-Tools",
+    "verified_as_of": "2026-12-08",
+    "version": "v9.15 / build9.15.6755",
+    "version_detail": "Official release January12,2026; version-pinned Context7 examples retrieved.",
+    "release_url": "https://github.com/google/or-tools/releases",
+    "license": "Apache-2.0; inspect optional solver/backend dependencies separately",
+    "license_source": "DATA-S23",
+    "scope": "Combinatorial scheduling/assignment, constraints, flows and linear/integer optimization; CP-SAT relevant to research budgets/dependencies.",
+    "limits": "CP-SAT constraints require integer representation. Feasible/optimal/infeasible/invalid/unknown are distinct. Solver quality cannot validate estimated research value. Not every continuous financial optimization belongs in CP-SAT.",
+    "adoption_role": "Adopt only when task counts/dependencies outgrow exact enumeration or a simple priority queue; use explicit cost/utility scaling and resource bounds.",
+    "alternatives": "Exact subset enumeration for small catalogs, dynamic programming/knapsack or transparent fixed queue.",
+    "costs": "Open-source solver avoids inventing a scheduler, but objective estimation, numerical scaling and integration tests remain necessary.",
+    "acceptance": "Matches exact small-instance oracle and constraint certificates; meets time budget, records optimality gap/status and beats simple queue in measured decision value or scheduling efficiency.",
+    "primary_sources": [
+      "DATA-S10",
+      "DATA-S11",
+      "DATA-S12",
+      "DATA-S23"
+    ],
+    "verification_limit": "Version/scope/license/docs verified; no OR-Tools runtime benchmark; DATA-X1 uses exact standard-library enumeration."
+  }
+]

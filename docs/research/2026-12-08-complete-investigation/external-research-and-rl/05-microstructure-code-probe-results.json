@@ -1,0 +1,82 @@
+{
+  "status": "COMPLETED_READ_ONLY_PINNED_HELPER_PROBES",
+  "repository_commit": "3459570ee606ccaf9a794bd7588503891012242f",
+  "code_sha256": "c40fee70991469fafe694111b477d2b0e4cae8bdab30e70d05fb1ccf4b3bc7b6",
+  "nav_cases": [
+    {
+      "usd_per_underlying": "100",
+      "usd_per_usdt": "0.9",
+      "actual_usdt_per_token": "90.0",
+      "dimensional_expected_usdt_per_token": "111.1111111111111111111111111",
+      "relative_error": "-0.1899999999999999999999999999",
+      "matches": false
+    },
+    {
+      "usd_per_underlying": "100",
+      "usd_per_usdt": "1",
+      "actual_usdt_per_token": "100",
+      "dimensional_expected_usdt_per_token": "100",
+      "relative_error": "0",
+      "matches": true
+    },
+    {
+      "usd_per_underlying": "100",
+      "usd_per_usdt": "1.1",
+      "actual_usdt_per_token": "110.0",
+      "dimensional_expected_usdt_per_token": "90.90909090909090909090909091",
+      "relative_error": "0.210000000000000000000000000",
+      "matches": false
+    }
+  ],
+  "carry_cases": [
+    {
+      "initial_base": "20",
+      "initial_debt_tmn": "1000",
+      "visible_bid_qty": "1",
+      "max_visible_fill_base": "1",
+      "unfilled_base_after_visible_depth": "19",
+      "visible_proceeds_tmn": "10",
+      "remaining_debt_if_all_proceeds_repay": "990",
+      "actual_result": {
+        "symbol": "SYNTH_TMN",
+        "status": "LIQUIDATED",
+        "initial_collateral_tmn": "1000",
+        "final_levered_equity_tmn": "0",
+        "final_unlevered_1x_equity_tmn": "100",
+        "excess_over_1x_tmn": "-100",
+        "total_extend_fees_tmn": "0",
+        "total_roll_fees_tmn": "0",
+        "roll_count": 0,
+        "warning_events": 1,
+        "liquidation_price_tmn": "58.82352941176470588235294118",
+        "liquidation_fill_price_tmn": "10"
+      }
+    },
+    {
+      "initial_base": "20",
+      "initial_debt_tmn": "1000",
+      "visible_bid_qty": "100",
+      "max_visible_fill_base": "20",
+      "unfilled_base_after_visible_depth": "0",
+      "visible_proceeds_tmn": "200",
+      "remaining_debt_if_all_proceeds_repay": "800",
+      "actual_result": {
+        "symbol": "SYNTH_TMN",
+        "status": "LIQUIDATED",
+        "initial_collateral_tmn": "1000",
+        "final_levered_equity_tmn": "0",
+        "final_unlevered_1x_equity_tmn": "100",
+        "excess_over_1x_tmn": "-100",
+        "total_extend_fees_tmn": "0",
+        "total_roll_fees_tmn": "0",
+        "roll_count": 0,
+        "warning_events": 1,
+        "liquidation_price_tmn": "58.82352941176470588235294118",
+        "liquidation_fill_price_tmn": "10"
+      }
+    }
+  ],
+  "scope": "Specific Python research helpers and their documented units. These calls demonstrate helper semantics, not an installed live path, venue execution, customer debt recourse or an account's current contract.",
+  "interpretation": "Off-peg NavReference multiplication contradicts its USD-per-USDT field description. Carry helper extrapolates beyond displayed bid depth and returns zero equity without a residual-debt field. The independent shared depth/queue and margin liability implementations have stronger semantics.",
+  "corroboration": "After independent code discovery, root reported these match existing same-pin audit findings Q12/Q13. The old audit was not read to obtain these probes."
+}

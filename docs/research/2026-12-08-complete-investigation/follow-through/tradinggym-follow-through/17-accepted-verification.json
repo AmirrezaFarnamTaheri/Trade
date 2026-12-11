@@ -1,0 +1,104 @@
+{
+  "schema": "tradinggym-local-verification-final/2",
+  "date": "2026-12-08",
+  "commit": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+  "tree": "0b88c11d47c8f95aa6275bc1f2cacb08e13d9fd7",
+  "manifest": "17-accepted-source-manifest.json",
+  "manifest_digest": "0cc30a1cb09080ff04b69aaa16496f0c69ec9364b98c8ef27bc0680ad4f42bb6",
+  "all_production_inputs_unchanged_across_final_runs": true,
+  "test_only_followup": {
+    "changed_paths": [
+      "gym-core/tests/test_followthrough_performance_contracts.py"
+    ],
+    "reason": "Six additional assertions in an existing deterministic bootstrap test: defined zero Sharpe is not strictly positive. No test cases or production inputs added after collection.",
+    "final_test_sha256": "e06c4637509df3b0a161790e70328fbebbae7eaccd1cc2d0525eb37e0628b64f",
+    "both_modes": {
+      "default": {
+        "passed": 55,
+        "log": "17-final-assertion-default.log",
+        "junit": "17-final-assertion-default.xml"
+      },
+      "kernel": {
+        "passed": 55,
+        "log": "17-final-assertion-kernel.log",
+        "junit": "17-final-assertion-kernel.xml"
+      }
+    }
+  },
+  "checks": {
+    "default": {
+      "passed": 3098,
+      "skipped": 29,
+      "subtests_passed": 35,
+      "seconds": 247.37,
+      "failures": 0,
+      "errors": 0,
+      "log": "17-corrected-default.log",
+      "junit": "17-corrected-default.xml"
+    },
+    "kernel": {
+      "passed": 3116,
+      "skipped": 11,
+      "subtests_passed": 35,
+      "seconds": 164.55,
+      "failures": 0,
+      "errors": 0,
+      "log": "17-final-kernel.log",
+      "junit": "17-final-kernel.xml"
+    },
+    "coverage_domain": {
+      "exit_code": 0,
+      "log": "17-accepted-coverage-domain.log",
+      "output": "93.824",
+      "floor_percent": 93,
+      "observed_percent": 93.824
+    },
+    "coverage_core": {
+      "exit_code": 0,
+      "log": "17-accepted-coverage-core.log",
+      "output": "88.307",
+      "floor_percent": 86,
+      "observed_percent": 88.307
+    },
+    "coverage_forward": {
+      "exit_code": 0,
+      "log": "17-accepted-coverage-forward.log",
+      "output": "72.913",
+      "floor_percent": 50,
+      "observed_percent": 72.913
+    },
+    "coverage_json": {
+      "exit_code": 0,
+      "log": "17-accepted-coverage-json.log",
+      "output": "Wrote JSON report to /workspace/scratch/d0ff2123179f/tradinggym-follow-through/17-accepted-coverage.json"
+    },
+    "ruff": {
+      "exit_code": 0,
+      "log": "17-accepted-ruff.log",
+      "output": "All checks passed!"
+    },
+    "complexity": {
+      "exit_code": 0,
+      "log": "17-accepted-complexity.log",
+      "output": "0 functions above 20; 0 problems"
+    },
+    "diff": {
+      "exit_code": 0,
+      "log": "17-accepted-diff.log",
+      "output": ""
+    }
+  },
+  "all_local_gates_pass": true,
+  "environment_corrections": [
+    "17-kernel-environment-repair.json",
+    "17-disk-guard-environment-repair.json",
+    "17-default-environment-repair.json"
+  ],
+  "supersedes_for_acceptance": "17-final-verification.json (earlier mixed-environment attempt retained unchanged)",
+  "open_platform_gates": [
+    "Native Windows tests and disposable-host integration",
+    "Real browser EN/FA keyboard/layout/axe smoke",
+    "Same-head remote CI: publishing was rejected by approval layer"
+  ],
+  "funded_authority": false
+}

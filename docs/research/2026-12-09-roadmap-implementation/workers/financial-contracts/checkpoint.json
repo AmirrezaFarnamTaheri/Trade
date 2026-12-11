@@ -1,0 +1,54 @@
+{
+  "initiative_id": [
+    "W02",
+    "W06",
+    "W07"
+  ],
+  "run_id": "roadmap-implementation-2026-12-09",
+  "sequence": 3,
+  "actor": "financial-contracts",
+  "base_sha": "a51d8a94",
+  "branch": "rnd/financial-contracts-2026-12-09",
+  "status": "REVIEW_PENDING",
+  "last_completed_action": "Increment 1 committed ad3e305e; implemented and validated read-only dated liquidity with 222 combined tests, then 24 liquidity tests after final refinements.",
+  "exact_next_action": "Coordinator reviews and cherry-picks this increment, connects evaluate_liquidity_body to readonly CLI, runs final-head local/remote gates. External owner/host/venue evidence remains open.",
+  "intended_files": [
+    "gym-core/src/gym/services/trading/workflow_oms.py",
+    "gym-core/src/gym/domain/accounting/",
+    "gym-core/src/gym/adapters/persistence/",
+    "gym-core/src/gym/services/treasury/",
+    "gym-core/tests/test_workflow_oms.py",
+    "gym-core/tests/test_financial_store.py"
+  ],
+  "acceptance": [
+    "Exact nonfinite/fractional/type rejection before ordinary mutation",
+    "Unknown and cancel holds retained across replay",
+    "Authentic discrepancies are retained without admitting new risk",
+    "Independent financial oracle and adverse-event regression tests",
+    "No inferred ownership, leverage or real financial authority"
+  ],
+  "external_gates": [
+    "Native CI",
+    "real venue qualification",
+    "actual owner liabilities and rights",
+    "independent human authorization"
+  ],
+  "timestamp_utc": "2026-12-08T23:00:44.090659+00:00",
+  "test_results": {
+    "baseline_passed": 120,
+    "targeted_passed": 156,
+    "combined_passed": 222,
+    "latest_liquidity_module_passed": 24,
+    "previously_disk_blocked_test": "PASS with workspace basetemp; no guard changes",
+    "ruff": "PASS",
+    "complexity": "0 problems"
+  },
+  "implemented_commits": [
+    "ad3e305e"
+  ],
+  "artifact_hashes": {
+    "liquidity-example.json": "a6f983ea0e310f020b8e396fa93eacfa2caff2e721e8a8db1f9e45bcb7950897",
+    "liquidity-example-result.json": "4b85bd0aefff99300a4dc5860f03bb88c71775c3bf6acd00dcb2680cf68d1390",
+    "report.md": "6f2ef76b31fbfaa75311329a1151650c506786ab804c3dfddc9d78719e2d7b9e"
+  }
+}

@@ -1,0 +1,2394 @@
+{
+  "run_id": 48171732937,
+  "job_id": 147851168726,
+  "gitleaks_version": "8.24.3",
+  "range": "--no-merges --first-parent 4f42313eb19f699fca4246da575013a29a2e5413^..8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+  "findings": [
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:669",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 669,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:729",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 729,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:748",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 748,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1256",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1256,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1266",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1266,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1267",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1267,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1268",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1268,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1297",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1297,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1324",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1324,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1340",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1340,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1344",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1344,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1402",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1402,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1413",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1413,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1420",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1420,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1497",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1497,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1502",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1502,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1522",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1522,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1527",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1527,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1570",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1570,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1604",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1604,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv:generic-api-key:1606",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "rule": "generic-api-key",
+      "line": 1606,
+      "blob_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "disposition": "FALSE_POSITIVE_TEST_DISPOSITION_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/autonomous-finance/S-recommendations.json:generic-api-key:2126",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/S-recommendations.json",
+      "rule": "generic-api-key",
+      "line": 2126,
+      "blob_sha256": "2abfa4df8815b26074554a48261b98508f4e82f24429fcd8360bbc1cf7bdc6be",
+      "disposition": "FALSE_POSITIVE_INV07_ASSET_SCOPE_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/autonomous-finance/S-recommendations.csv:generic-api-key:48",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/S-recommendations.csv",
+      "rule": "generic-api-key",
+      "line": 48,
+      "blob_sha256": "b8e5bbf227598abf79bf675f1f2cc26c02f86634279795f9b3effecf3c7b8b58",
+      "disposition": "FALSE_POSITIVE_INV07_ASSET_SCOPE_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/autonomous-finance/agents/05-investment/recommendations.json:generic-api-key:429",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/agents/05-investment/recommendations.json",
+      "rule": "generic-api-key",
+      "line": 429,
+      "blob_sha256": "5027d82a8def4bcd4fbbb742109806792c1e286b3b0738aae2dfe39675d4f23c",
+      "disposition": "FALSE_POSITIVE_INV07_ASSET_SCOPE_PROSE"
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest-pre-final.json:generic-api-key:75",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest-pre-final.json",
+      "rule": "generic-api-key",
+      "line": 75,
+      "blob_sha256": "d18b6e3e3270b6e38c7c5f690eea74f4f3b3a53a91150b9f88dd967b289280a4",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest-pre-final.json:generic-api-key:119",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest-pre-final.json",
+      "rule": "generic-api-key",
+      "line": 119,
+      "blob_sha256": "d18b6e3e3270b6e38c7c5f690eea74f4f3b3a53a91150b9f88dd967b289280a4",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest-pre-final.json:generic-api-key:265",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest-pre-final.json",
+      "rule": "generic-api-key",
+      "line": 265,
+      "blob_sha256": "d18b6e3e3270b6e38c7c5f690eea74f4f3b3a53a91150b9f88dd967b289280a4",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest.json:generic-api-key:75",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest.json",
+      "rule": "generic-api-key",
+      "line": 75,
+      "blob_sha256": "3ca94e2cb2d3b296013c333420e497ac8677d980972f4e97dc5d479b92a58ad9",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest.json:generic-api-key:119",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest.json",
+      "rule": "generic-api-key",
+      "line": 119,
+      "blob_sha256": "3ca94e2cb2d3b296013c333420e497ac8677d980972f4e97dc5d479b92a58ad9",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest.json:generic-api-key:265",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/05-forward-engine-manifest.json",
+      "rule": "generic-api-key",
+      "line": 265,
+      "blob_sha256": "3ca94e2cb2d3b296013c333420e497ac8677d980972f4e97dc5d479b92a58ad9",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/10-protected-source-before.json:generic-api-key:29",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/10-protected-source-before.json",
+      "rule": "generic-api-key",
+      "line": 29,
+      "blob_sha256": "c037e4f33f52a00696c931a7e12e2360b7bfa3c7177bb650664312aadc6cd883",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "evidence/archive/early-trials/2026-11-18-tokenised-premiums.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:59",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 59,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:103",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 103,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:249",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 249,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:454",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 454,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_account_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:464",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 464,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:465",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 465,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_contract.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:466",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 466,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_guard.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:495",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 495,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_chaos_report_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:522",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 522,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_design_tokens.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:539",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 539,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_executor_service_token_gate.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:543",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 543,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_external_journal_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:607",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 607,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_market_quality_and_diagnostics_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:618",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 618,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_native_extensions_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:625",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 625,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_offline_review_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:702",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 702,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:707",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 707,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_jobs_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:727",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 727,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_run_api_responsiveness.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:732",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 732,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:775",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 775,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:809",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 809,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_windows_service_access_gates.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json:generic-api-key:811",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/12-coverage-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 811,
+      "blob_sha256": "bd2cb380a627db2b1176d734bfb2b2d9de61d56cd135ce876e2d4975c3be3c78",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_workbench_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:418",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 418,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.json",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:419",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 419,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:497",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 497,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "evidence/archive/early-trials/2026-11-18-tokenised-premiums.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:682",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 682,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-ipc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:715",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 715,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/src/credential_vault.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:742",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 742,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:761",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 761,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/windows_token_probe.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:789",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 789,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/docs/wallex-api.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:851",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 851,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:895",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 895,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1041",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1041,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1274",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1274,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_account_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1284",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1284,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1285",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1285,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_contract.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1286",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1286,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_guard.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1315",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1315,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_chaos_report_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1342",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1342,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_design_tokens.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1359",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1359,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_executor_service_token_gate.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1363",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1363,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_external_journal_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1435",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1435,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_market_quality_and_diagnostics_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1446",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1446,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_native_extensions_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1453",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1453,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_offline_review_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1530",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1530,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1535",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1535,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_jobs_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1555",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1555,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_run_api_responsiveness.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1560",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1560,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1603",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1603,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1637",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1637,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_windows_service_access_gates.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1639",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1639,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_workbench_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1674",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1674,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Invoke-ExecutorCredentialRecovery.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json:generic-api-key:1683",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-accepted-source-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1683,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Test-UnprivilegedExecutorAccess.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-forward-engine-manifest.json:generic-api-key:75",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-forward-engine-manifest.json",
+      "rule": "generic-api-key",
+      "line": 75,
+      "blob_sha256": "21bc685f85ab4e570a55032a7e7fe08fd4279a705868e0ffa38c45c941bd5e1c",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-forward-engine-manifest.json:generic-api-key:119",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-forward-engine-manifest.json",
+      "rule": "generic-api-key",
+      "line": 119,
+      "blob_sha256": "21bc685f85ab4e570a55032a7e7fe08fd4279a705868e0ffa38c45c941bd5e1c",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-forward-engine-manifest.json:generic-api-key:265",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-forward-engine-manifest.json",
+      "rule": "generic-api-key",
+      "line": 265,
+      "blob_sha256": "21bc685f85ab4e570a55032a7e7fe08fd4279a705868e0ffa38c45c941bd5e1c",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:418",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 418,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.json",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:419",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 419,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:497",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 497,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "evidence/archive/early-trials/2026-11-18-tokenised-premiums.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:682",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 682,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-ipc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:715",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 715,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/src/credential_vault.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:742",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 742,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:761",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 761,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/windows_token_probe.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:789",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 789,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/docs/wallex-api.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:851",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 851,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:895",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 895,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1041",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1041,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1274",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1274,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_account_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1284",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1284,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1285",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1285,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_contract.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1286",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1286,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_guard.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1315",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1315,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_chaos_report_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1342",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1342,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_design_tokens.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1359",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1359,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_executor_service_token_gate.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1363",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1363,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_external_journal_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1435",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1435,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_market_quality_and_diagnostics_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1446",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1446,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_native_extensions_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1453",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1453,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_offline_review_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1530",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1530,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1535",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1535,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_jobs_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1555",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1555,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_run_api_responsiveness.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1560",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1560,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1603",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1603,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1637",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1637,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_windows_service_access_gates.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1639",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1639,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_workbench_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1674",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1674,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Invoke-ExecutorCredentialRecovery.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json:generic-api-key:1683",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-finish-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1683,
+      "blob_sha256": "4e5555e34138bc6882d4e18547887a72bd8ef94a7a720c8b93e71ee1da2d722e",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Test-UnprivilegedExecutorAccess.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:418",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 418,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.json",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:419",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 419,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:497",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 497,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "evidence/archive/early-trials/2026-11-18-tokenised-premiums.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:682",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 682,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-ipc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:715",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 715,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/src/credential_vault.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:742",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 742,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:761",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 761,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/windows_token_probe.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:789",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 789,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/docs/wallex-api.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:851",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 851,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:895",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 895,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1041",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1041,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1274",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1274,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_account_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1284",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1284,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1285",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1285,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_contract.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1286",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1286,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_guard.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1315",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1315,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_chaos_report_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1342",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1342,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_design_tokens.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1359",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1359,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_executor_service_token_gate.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1363",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1363,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_external_journal_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1435",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1435,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_market_quality_and_diagnostics_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1446",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1446,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_native_extensions_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1453",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1453,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_offline_review_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1530",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1530,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1535",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1535,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_jobs_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1555",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1555,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_run_api_responsiveness.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1560",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1560,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1603",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1603,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1637",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1637,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_windows_service_access_gates.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1639",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1639,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_workbench_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1674",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1674,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Invoke-ExecutorCredentialRecovery.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json:generic-api-key:1683",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-final-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1683,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Test-UnprivilegedExecutorAccess.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:418",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 418,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.json",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:419",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 419,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "docs/architecture/due-diligence-2026-11-26/evidence/dd-offline-api-repro.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:497",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 497,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "evidence/archive/early-trials/2026-11-18-tokenised-premiums.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:682",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 682,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-ipc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:715",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 715,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/src/credential_vault.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:742",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 742,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/credential_provisioning.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:761",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 761,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "executor/exec-svc/tests/windows_token_probe.rs",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:789",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 789,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/docs/wallex-api.md",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:851",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 851,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/scripts/token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:895",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 895,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/adapters/secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1041",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1041,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/src/gym/domain/token_and_margin_audit.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1274",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1274,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_account_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1284",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1284,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1285",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1285,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_contract.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1286",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1286,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_api_guard.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1315",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1315,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_chaos_report_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1342",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1342,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_design_tokens.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1359",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1359,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_executor_service_token_gate.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1363",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1363,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_external_journal_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1435",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1435,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_market_quality_and_diagnostics_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1446",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1446,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_native_extensions_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1453",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1453,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_offline_review_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1530",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1530,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1535",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1535,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_research_jobs_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1555",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1555,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_run_api_responsiveness.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1560",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1560,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_secret_store.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1603",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1603,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_token_premium.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1637",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1637,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_windows_service_access_gates.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1639",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1639,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "gym-core/tests/test_workbench_api.py",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1674",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1674,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Invoke-ExecutorCredentialRecovery.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    },
+    {
+      "fingerprint": "8f66cfeb0b6f6840718a6f274c2640f9177a9714:docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json:generic-api-key:1683",
+      "commit": "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+      "path": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-follow-through/17-start-manifest.json",
+      "rule": "generic-api-key",
+      "line": 1683,
+      "blob_sha256": "1fc3bec9e12b7e423c6c20de34992ad25cfa8a08812bf1624754b4ca39284283",
+      "disposition": "FALSE_POSITIVE_SOURCE_SHA256_METADATA",
+      "digest_target_path": "scripts/windows/Test-UnprivilegedExecutorAccess.ps1",
+      "digest_matches_source_at": [
+        "8f66cfeb0b6f6840718a6f274c2640f9177a9714",
+        "3459570ee606ccaf9a794bd7588503891012242f"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "baseline-freeze/1",
+  "path": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/05-investment/independent-baseline.md",
+  "sha256": "c98fd7bd2dc35788e89a16ae40a564de95710109871811bd47f45a96e8302e83",
+  "frozen_at_utc": "2026-12-08T17:13:36.977285+00:00",
+  "project_inspected": false,
+  "inputs": [
+    "00-investigation-brief.md (complete)",
+    "00-recommendation-schema.json",
+    "INV-S01 through INV-S08 primary public evidence",
+    "independent reasoning"
+  ],
+  "amendments_policy": "Do not modify baseline; use independent-baseline-amendments.md."
+}

@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-12-08T17:06:04.759473+00:00",
+  "scope": "Read-only repository state for new investigation; no new source modifications authorized",
+  "repositories": [
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade",
+      "head": "3459570ee606ccaf9a794bd7588503891012242f",
+      "tree": "119af894a9549ae2852d0c297a4e809730cf9f6c",
+      "status_porcelain": "",
+      "branch": "master"
+    },
+    {
+      "path": "/workspace/scratch/d0ff2123179f/Trade-follow-through",
+      "head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "tree": "0b88c11d47c8f95aa6275bc1f2cacb08e13d9fd7",
+      "status_porcelain": "",
+      "branch": "research/follow-through-2026-12-08"
+    }
+  ]
+}

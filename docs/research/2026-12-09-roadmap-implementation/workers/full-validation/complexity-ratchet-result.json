@@ -1,0 +1,26 @@
+{
+  "attempt_id": "complexity-ratchet",
+  "command": [
+    "/workspace/scratch/9001c67c5568/Trade/gym-core/.venv/bin/python",
+    "scripts/complexity_ratchet.py"
+  ],
+  "cwd": "/workspace/scratch/a3b28978b659/final-validation/gym-core",
+  "elapsed_seconds": 0.099,
+  "environment": {
+    "COVERAGE_FILE": "/workspace/scratch/a3b28978b659/full-validation-logs/default.coverage",
+    "GYM_RUST_KERNEL": null,
+    "PYTHONPATH": "/workspace/scratch/a3b28978b659/final-validation/gym-core/src",
+    "TMPDIR": "/workspace/scratch/a3b28978b659/full-validation-logs/runtime-default"
+  },
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-08T23:21:33.749892+00:00",
+  "head_unchanged": true,
+  "log_bytes": 33,
+  "log_path": "/workspace/scratch/a3b28978b659/full-validation-logs/complexity-ratchet.log",
+  "log_sha256": "2320f43b083454f0ddb89cc245a9764ee99f7457681d2309b9c469852ae87bd2",
+  "profile": "default",
+  "source_head": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+  "source_tree": "8324fb114014efdca7734c6f493d3f99705859d4",
+  "started_at_utc": "2026-12-08T23:21:33.650134+00:00",
+  "status": "PASSED"
+}

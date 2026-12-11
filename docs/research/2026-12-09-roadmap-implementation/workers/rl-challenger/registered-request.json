@@ -1,0 +1,12 @@
+{
+  "schema": "tradinggym-rl-study/1",
+  "training_seeds": [
+    11,
+    29,
+    47
+  ],
+  "training_episodes": 256,
+  "evaluation_seed": 70001,
+  "evaluation_paths": 128,
+  "q_epochs": 8
+}

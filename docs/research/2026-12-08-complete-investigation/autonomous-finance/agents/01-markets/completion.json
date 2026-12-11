@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE_PHASE_A_AND_B",
+  "completed_at_utc": "2026-12-08T17:10:07.881527+00:00",
+  "baseline_sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+  "web_primary_sources": 41,
+  "market_matrix_rows": 30,
+  "recommendations_with_all_17_fields": 8,
+  "cross_review_claims": 10,
+  "independent_mechanism_scenarios": 5,
+  "paired_source_probe_inputs": 3,
+  "source_snapshots_per_probe_input": 2,
+  "project_source_hash_records": 44,
+  "negative_findings": 11,
+  "source_changes": false,
+  "financial_authority": false,
+  "git_states": {
+    "/workspace/scratch/d0ff2123179f/Trade": {
+      "head": "3459570ee606ccaf9a794bd7588503891012242f",
+      "worktree_clean": true
+    },
+    "/workspace/scratch/d0ff2123179f/Trade-follow-through": {
+      "head": "3ffad5a060a6a8b62f13c30b3d04fdda9f98f78a",
+      "worktree_clean": true
+    }
+  },
+  "validation": "Schema, IDs, report source URLs, baseline hash and clean unchanged commit identities checked; no broad suite rerun."
+}

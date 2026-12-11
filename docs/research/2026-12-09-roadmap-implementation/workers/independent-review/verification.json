@@ -1,0 +1,84 @@
+{
+  "schema": "independent-roadmap-review/1",
+  "reviewed_baseline_sha": "0bae8915672cb0c879d1bd4af493da574371758e",
+  "repaired_source_commit": "8edb458778b6fd412c0e9a7696f440354ec1af53",
+  "status": "SCOPED_REVIEW_COMPLETED_FINDINGS_REPAIRED",
+  "date": "2026-12-09",
+  "user_timezone": "Asia/Tehran",
+  "verified_findings": [
+    {
+      "id": "IR-01",
+      "finding": "Accessibility library lost after browser document reload",
+      "repair_commit": "6488bfea0bf00ef88cbacc297d4efd9aa66215c5",
+      "local_validation": "Node syntax and diff checks pass",
+      "remote_validation": "UNOBSERVED_ON_REPAIRED_HEAD",
+      "original_failure": "original-chrome-failure.txt"
+    },
+    {
+      "id": "IR-02",
+      "finding": "Unsuperseded material corroboration falsely treated as supersession",
+      "repair_commit": "8edb458778b6fd412c0e9a7696f440354ec1af53",
+      "counterexample_before": {
+        "failed": 2,
+        "passed": 2,
+        "deselected": 22
+      },
+      "counterexample_artifact": "evidence-before.txt",
+      "after": "Included in 175-test combined pass"
+    }
+  ],
+  "combined_tests": {
+    "passed": 175,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 2.38,
+    "scope": [
+      "roadmap_financial_contracts",
+      "workflow_oms",
+      "financial_store",
+      "liquidity_ladder",
+      "evidence_semantics",
+      "evidence_consumers",
+      "investment_thesis",
+      "task_value",
+      "workbench_cli",
+      "research_protocol",
+      "research_series",
+      "research_diagnostics"
+    ],
+    "overlap_warning": "Do not add this count to the earlier 135 or other overlapping suite counts."
+  },
+  "cash_oracle": {
+    "receipt": "cash-conservation-receipt.json",
+    "script": "check_cash_conservation.py",
+    "cases": 288,
+    "scenarios": 864,
+    "preserved_receipt_reproduced": true,
+    "basis": "ENUMERATED_SYNTHETIC_MECHANISMS_NOT_MARKET_SAMPLES"
+  },
+  "other_checks": {
+    "ruff": "PASS",
+    "complexity_functions_above_20": 0,
+    "complexity_problems": 0,
+    "node_syntax": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "independence": {
+    "cross_worker_review": true,
+    "cash_oracle_uses_production_private_payment_helpers": false,
+    "externally_authorized_human_review": false,
+    "excluded": [
+      "investigation checkpoint implementation",
+      "trial census implementation",
+      "later RL CLI addition"
+    ]
+  },
+  "unknowns": [
+    "Repaired-head remote Chrome/axe execution",
+    "Actual installed host and operator",
+    "Actual source authenticity and data rights",
+    "Actual task benefit and financial efficacy"
+  ],
+  "funded_authority": false,
+  "prospective_efficacy": "UNESTABLISHED"
+}

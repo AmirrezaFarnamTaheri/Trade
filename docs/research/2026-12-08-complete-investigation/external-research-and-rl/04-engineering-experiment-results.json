@@ -1,0 +1,135 @@
+{
+  "experiment_id": "H-ENG-1",
+  "classification": "independently executed synthetic contract proof",
+  "python": "3.12.16",
+  "code_sha256": "fe7b52ec9ed5c6179cdee5ca87f288d564ab4d360fff609ce0cf8f19c71dac09",
+  "fixture_sha256": "576431d304ceff03a49885b3d0c0d570ea139e96e8d26452c471e5eecd6cde1a",
+  "snapshot_sha256": "690a8cd366d5370af32628ce2ff859d1bf39b56593ba125fedaab1d533739671",
+  "temporal": [
+    {
+      "decision_time": 15,
+      "naive_id": "bar0-v0",
+      "naive_value": 100,
+      "naive_consumed_unavailable": false,
+      "aware_id": "bar0-v0",
+      "aware_value": 100,
+      "aware_consumed_unavailable": false
+    },
+    {
+      "decision_time": 25,
+      "naive_id": "bar1-v1",
+      "naive_value": 200,
+      "naive_consumed_unavailable": true,
+      "aware_id": "bar1-v0",
+      "aware_value": 101,
+      "aware_consumed_unavailable": false
+    },
+    {
+      "decision_time": 35,
+      "naive_id": "bar2-v1",
+      "naive_value": 202,
+      "naive_consumed_unavailable": true,
+      "aware_id": "bar2-v0",
+      "aware_value": 102,
+      "aware_consumed_unavailable": false
+    },
+    {
+      "decision_time": 45,
+      "naive_id": "bar3-v0",
+      "naive_value": 103,
+      "naive_consumed_unavailable": true,
+      "aware_id": "bar2-v1",
+      "aware_value": 202,
+      "aware_consumed_unavailable": false
+    },
+    {
+      "decision_time": 65,
+      "naive_id": "bar3-v0",
+      "naive_value": 103,
+      "naive_consumed_unavailable": false,
+      "aware_id": "bar3-v0",
+      "aware_value": 103,
+      "aware_consumed_unavailable": false
+    }
+  ],
+  "temporal_summary": {
+    "decisions": 5,
+    "naive_unavailable_reads": 3,
+    "aware_unavailable_reads": 0,
+    "same_immutable_snapshot_used": true
+  },
+  "replay": {
+    "contract_final_state": {
+      "free_tmn": 96997,
+      "held_tmn": 0,
+      "paid_tmn": 3003,
+      "base_units": 3,
+      "cancel_requested": true,
+      "cancel_acknowledged": true,
+      "reconciled": true,
+      "seen": {
+        "reserve-1": "7585b6addcd078171f62569406f2048669d61c0b9497d0c198b282e3c58841b9",
+        "fill-a": "a2fda93bdc1387e470e472e595fbba63588229e5dcfb907772d4ed228cd9f8eb",
+        "cancel-request-1": "31257cd5221574bd26cb7922c3f11d03e410100f229edb3c910269abd200bcab",
+        "cancel-ack-1": "c215de269d154a1ba24613783b3ee75343bccec7874a2c5a78d24a30b364b878",
+        "fill-b": "18c64ba7d1207c532acaecd8e2abbe5c1c4eeef6e7e1099d6cca6e9f2f9ed500",
+        "reconcile-1": "04dad803acd176145e2c5a2219295efd7ff6a045149df98d80756946abd9738a"
+      }
+    },
+    "contract_invariant_failures": [],
+    "contract_error": null,
+    "naive_final_state": {
+      "free_tmn": 97998,
+      "held_tmn": -3003,
+      "paid_tmn": 5005,
+      "base_units": 5,
+      "cancel_requested": true,
+      "cancel_acknowledged": true,
+      "reconciled": false,
+      "seen": {}
+    },
+    "naive_invariant_failures": [
+      {
+        "index": 4,
+        "event_id": "fill-b",
+        "free_tmn": 97998,
+        "held_tmn": -1001
+      },
+      {
+        "index": 5,
+        "event_id": "fill-a",
+        "free_tmn": 97998,
+        "held_tmn": -3003
+      }
+    ],
+    "naive_error": {
+      "index": 6,
+      "event_id": "reconcile-1",
+      "message": "local/venue cumulative fills disagree"
+    },
+    "no_dedup_only_final_base_units": 5,
+    "no_dedup_only_error": {
+      "index": 6,
+      "event_id": "reconcile-1",
+      "message": "local/venue cumulative fills disagree"
+    },
+    "delivery_permutations": 30,
+    "unique_contract_state_digests": 1,
+    "restart_cases": 240,
+    "restart_state_equality_passes": 240,
+    "conflicting_payload_rejected": true,
+    "id_only_dedup_silently_ignores_conflict": true,
+    "denomination_mismatch_rejected": true,
+    "new_fill_after_completeness_fence_rejected": true
+  },
+  "limitations": [
+    "Synthetic exact expected outcomes; no confidence interval or market profitability metric applies.",
+    "No performance or framework-superiority claim. No network, exchange, database or concurrent writer exercised.",
+    "Permutations cover only this bounded event alphabet and fixed payload set; not a formal proof for all histories.",
+    "Snapshot/replay durability is represented by JSON round trip, not tested crash-consistent storage.",
+    "Canonical JSON here is constrained ASCII/integer data; not a general cross-language canonicalization standard.",
+    "Availability timestamps and final reconciliation evidence are assumed trustworthy inputs.",
+    "No missing-volume, negative-price, derivative, funding, FX conversion or multi-order margin model.",
+    "Findings support conformance tests for existing code; they do not establish that TradingGYM contains these naive bugs."
+  ]
+}

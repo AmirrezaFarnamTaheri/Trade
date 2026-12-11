@@ -1,0 +1,422 @@
+{
+  "schema": "strategy-artifact-manifest/1",
+  "created_utc": "2026-12-08T18:17:55.296373+00:00",
+  "status": "COMPLETE research deliverables; owner/data/economic/host/prospective/financial-authority gates remain unresolved",
+  "baseline_sha256": "bc0b9ca22dce914185d969ac2aa53b6c8c03f6fdb4c224bd2ddc727f0cf2bc7f",
+  "final_report": "report.md",
+  "core_artifacts": [
+    "M-innovation-opportunity-register.md",
+    "M-innovation-opportunity-register.json",
+    "P-prioritized-roadmap.md",
+    "P-prioritized-roadmap.json",
+    "Q-alternative-futures.md",
+    "Q-alternative-futures.json",
+    "R-rejected-failure-register.md",
+    "R-rejected-failure-register.json",
+    "recommendations.json",
+    "sources.json",
+    "critical-cross-review.md",
+    "critical-cross-review.json",
+    "open-questions.json",
+    "30-question-support.json"
+  ],
+  "publication_exclusions": [
+    "primary-paper-0-extract.json",
+    "primary-paper-1-extract.json"
+  ],
+  "reproduction_note": "Do not rerun construction scripts over evidence originals. Headline verifier is read-only except its reviewer output and uses retained frozen assumptions. Primary publisher extracts are unnecessary and excluded. Manuscripts/registers are original deliverables; their hashes preserve exact state.",
+  "files": [
+    {
+      "path": "30-question-support.json",
+      "bytes": 18095,
+      "sha256": "fbe28d48ccfd2d27bb529827b8e108d655bab406986cfb21bf77100ef7501e34",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "M-innovation-opportunity-register.csv",
+      "bytes": 11703,
+      "sha256": "28dce54288bf7198cd38b3a95876b8feeb86c53b807472ffbe042104435ed84b",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "M-innovation-opportunity-register.json",
+      "bytes": 16575,
+      "sha256": "2d5dac33c3e5554b16cb211e9936ef0025df2c9474606c421599e69d231d9683",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "M-innovation-opportunity-register.md",
+      "bytes": 4283,
+      "sha256": "a128ad67fdb6a67a496ea7451e12b005092227d1338f4f21d9ab3dc9d8a5ac28",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "P-prioritized-roadmap.csv",
+      "bytes": 16145,
+      "sha256": "07c092b633199ec2bd7ed35f1fd9dbe41da9d546735db0f0fa5147cd6ccd02d6",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "P-prioritized-roadmap.json",
+      "bytes": 20770,
+      "sha256": "b77763bee7815090a7feca827129518e2e2b17466b7fa08d881f84549bf04ca6",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "P-prioritized-roadmap.md",
+      "bytes": 8615,
+      "sha256": "3849b9219665c6cef45e4e542b9abe5c74e0b3e329c8402ec9efd0e20c399e08",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "Q-alternative-futures.csv",
+      "bytes": 6733,
+      "sha256": "f271e68cf9227abf72fe2126da9c041195f8b4d1c0deb6005dd250306c707699",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "Q-alternative-futures.json",
+      "bytes": 9489,
+      "sha256": "806c15acee9939986134ab85a7656f3551861f5bb7a5339815f1a5d0b620f139",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "Q-alternative-futures.md",
+      "bytes": 4439,
+      "sha256": "b7c9b2830e0c13e1809ea23aaea22358339ece4b5787fd14e8e97cf4ac7edf99",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "R-rejected-failure-register.csv",
+      "bytes": 7945,
+      "sha256": "7c351a15f07fd6af98a2fe17b95bc00a5a9728f9674b58410f4afb565bbaccd4",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "R-rejected-failure-register.json",
+      "bytes": 12550,
+      "sha256": "7c9d69e31b3671d3a1c7430d2e1ae783fce3129cdf5d2dd34bb383e220934978",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "R-rejected-failure-register.md",
+      "bytes": 4970,
+      "sha256": "8992140b46044d3f2ac7e905303af080d170438d65f71567293420909f0b1f17",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "baseline-amendments.md",
+      "bytes": 1970,
+      "sha256": "7493853052fb79048d2a50ad91a96dc26f33683a012dc6c1be88399c173880c1",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "baseline-freeze.json",
+      "bytes": 704,
+      "sha256": "52dfaeccbed68d0486ef718e44780d36af71b5a8da496f36123b53ae8c6723ff",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "build-critical-review.py",
+      "bytes": 21211,
+      "sha256": "26982da4565bf76bcbf6fe51c6eceec586a2c1465afdb31e814fb8ddbd3be106",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "build-portfolio-of-futures.py",
+      "bytes": 35141,
+      "sha256": "27329f85762e789f568d0337aa68cc949528604250dc74c2c733da22ff6ae9c9",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "build-roadmap.py",
+      "bytes": 13788,
+      "sha256": "596cbf3b74cdce0da62e651ff7a35409215955b1e0255f846016c63359d34df0",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "build-strategic-registers.py",
+      "bytes": 37807,
+      "sha256": "aa8381b8a3cf4292620beda9914a6acaf994b4ed00f050459cd2ab73079cd395",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "critical-cross-review.csv",
+      "bytes": 16665,
+      "sha256": "e8d03e0b1bdf492cfc2ae39b5cd65ef68621728305213e5d7a702954e087a276",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "critical-cross-review.json",
+      "bytes": 25870,
+      "sha256": "4a1ceb98e59a8cbcbdec18fa5f5c051d64f48a40e47c7e5d09b685f75d03ebff",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "critical-cross-review.md",
+      "bytes": 8157,
+      "sha256": "a4f4839c6c26a8d73fecc87ef8118c09f4815af72aad659fc35a46a38e567d2a",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "final-wave-review-inputs.json",
+      "bytes": 793,
+      "sha256": "7e3efe61705397f40d833c11a87bc26a2eb1842a3619bdd81648b7c5ca3d3832",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "headline-economics-review.json",
+      "bytes": 3489,
+      "sha256": "712bf44c39914f8fb02c56f033681302f90893267be36e1e74a26aeda43abb93",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "independent-baseline.md",
+      "bytes": 23507,
+      "sha256": "bc0b9ca22dce914185d969ac2aa53b6c8c03f6fdb4c224bd2ddc727f0cf2bc7f",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "mandate.md",
+      "bytes": 975,
+      "sha256": "4570eb1fcfe012fbacc2c3568365a011ffb241c9c173ce6d111594516e4a1dfc",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "open-questions.json",
+      "bytes": 5268,
+      "sha256": "ed6b2483bd0c47816e442f0b8a24aecfbfb31b3d808412adef21c41f480497fa",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "primary-paper-0-extract.json",
+      "bytes": 36762,
+      "sha256": "e9cf24835f621a4e18c95342b58440b823fdabfa2558123503dd0d2e46eef749",
+      "publication_include": false,
+      "role": "temporary publisher source-reading extract; exclude from all public/durable publication packages; not needed to reproduce analysis"
+    },
+    {
+      "path": "primary-paper-1-extract.json",
+      "bytes": 39539,
+      "sha256": "62bbd5319f83206b9a189cd10854949c7b303322a790ffdd5d4effaa064b924f",
+      "publication_include": false,
+      "role": "temporary publisher source-reading extract; exclude from all public/durable publication packages; not needed to reproduce analysis"
+    },
+    {
+      "path": "progress.md",
+      "bytes": 985,
+      "sha256": "8ca1519e3f69b82acc23f3ad24d93f7395d251f4cc565779a008860030e4dc42",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "project-source-manifest.json",
+      "bytes": 2163,
+      "sha256": "c55b6da95cba34dbb4c5383b33defd1b4484eb59728a8a22f36fa29df3466733",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "recommendations-independent-draft.json",
+      "bytes": 45964,
+      "sha256": "57a11862f11f7c47713558f0e82e557cc5075ece80211e49860f499268cafe95",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "recommendations.csv",
+      "bytes": 41702,
+      "sha256": "98c9392835b0106b0797981ce245e1379380fdfff33a20756547ceace1724df3",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "recommendations.json",
+      "bytes": 48754,
+      "sha256": "5b764bd1c59783febf1f134254e3a0d4fed563acf5629ca989316cde0753acfb",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "reconcile-strategy.py",
+      "bytes": 12669,
+      "sha256": "20b61f51a6d0a9283583885703e8f89dd28254fd97a40c4298b21a2fbc2a95b3",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "reconciliation-release.json",
+      "bytes": 387,
+      "sha256": "2284be0c95743976c4e83cdfa916cea410138836d54e9f2bd1aadf9ea443e54f",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "report.md",
+      "bytes": 20813,
+      "sha256": "a3649711ab3b8eb2fdda74e7a745aa694f9a0d7183eef8a6c0feb7cf878d2192",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "research-notes.md",
+      "bytes": 4265,
+      "sha256": "f418f98e1c0710a1a961a7c907dec51149bd0fa027d643bd9bd2e49cc0d9d0f2",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "review-input-manifest.json",
+      "bytes": 4900,
+      "sha256": "32316c23b9e6cd0b418f7ef811d63a4f13ecbd08e0debcffe4bf3076b299377b",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "review-snapshots/30-final-questions.md",
+      "bytes": 20967,
+      "sha256": "357edc02efd49d7a3738b0a1ba8fda531c7e884b6a0808cbbc1429ea68d4c22f",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/K-project-capability-gap-analysis.md",
+      "bytes": 21738,
+      "sha256": "1ec65c59456cd8013f5a3381a5ee5d0ac585afa81eb6dfe0f877b188e14631a4",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/N-independent-review-amendments.md",
+      "bytes": 14711,
+      "sha256": "68b1846d7ced532bd977c40806b4e22943833579456654405566d4ed9de9cb3d",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/N-practical-experiments-and-reproducibility.md",
+      "bytes": 9316,
+      "sha256": "fb1aecc18f68dd4c23ee41944b30f0a465ebd5b1133ffdc673a5346f359bb8e9",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/agents__03-architecture__report.md",
+      "bytes": 26149,
+      "sha256": "3ec497159bb9c6ec68be769603bad6b9cb76ee5fd60cafa04c91cb95ceb228e5",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/agents__09-data__report.md",
+      "bytes": 29969,
+      "sha256": "954e9538f17ba91e8a614da44388bfe56a51b5570fa0b572806905dde5a59a48",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/agents__10-validation__report.md",
+      "bytes": 25633,
+      "sha256": "61cb16f74afcff50c809e43e900dfab8f5b7fcbb2f053e9bf9cc927b1fe69efd",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/agents__11-economics__assumptions.json",
+      "bytes": 8501,
+      "sha256": "c94d7a4aaf7fcc8e2e79d07ee5e22657bdf2bc68d22ae37cba59e4f7e223ab0e",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/agents__11-economics__report.md",
+      "bytes": 38030,
+      "sha256": "f129cd5fbba4cf5aa78be0f38ae000fa5864567525ebf4e10c783699196fb527",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/agents__11-economics__results__oracle-report.json",
+      "bytes": 1167,
+      "sha256": "be0d97ce8ce590ca2a96d4697919de8c3562f1b1fca87d3667e6e378b9fab549",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/agents__11-economics__results__results.json",
+      "bytes": 17744,
+      "sha256": "ce5cc50d0f066953f2ee595425bb68a37972734ccd3e3dcff0081179b3ed57fe",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/validation-final-data.json",
+      "bytes": 7075,
+      "sha256": "b40bdc6441a6ee768092a0305aa872c343db5f1225d052822a51e569d4a39b36",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "review-snapshots/validation-final-economics.json",
+      "bytes": 8031,
+      "sha256": "0a3b7fb7e55aa9f74634ac8e94cd371afb5a5c9e1e47e27428fc84575748cbb2",
+      "publication_include": true,
+      "role": "read-only evidence snapshot"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 17113,
+      "sha256": "ac7b1f3e0413d0c28b61faa10ea1d3e2fa8f53008a25c5b848a4c724d0ca9352",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "validate-and-manifest.py",
+      "bytes": 4798,
+      "sha256": "ee920f586fa73df4f549d58f634cc9e17ce56ddbe30c41906cd75fb987aa6e72",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "validation-report.json",
+      "bytes": 650,
+      "sha256": "0f1c8c58ffc0538ff76a8b6582125438c2d5b80b7880d154e89dc99cce46f471",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    },
+    {
+      "path": "verify-headline-economics.py",
+      "bytes": 2522,
+      "sha256": "11185e19705fa3333166a2ef41efb16d52870689e3b6c216f2beb3d1fbcc491b",
+      "publication_include": true,
+      "role": "original analysis, register, verification code or recovery metadata"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "baseline_file": "/workspace/scratch/d0ff2123179f/tradinggym-autonomous-investigation/agents/03-architecture/independent-baseline.md",
+  "sha256": "468e96334ac9498e4a21f8684b8b4b09eb40d5b744baf72ed2ab3e1bc4b8b0af",
+  "frozen_at_utc": "2026-12-08T16:54:36.779647+00:00",
+  "scope": "Independent first-principles entire-system capability and architecture/authority model; assignment brief only project input; no repository, prior reports, audits, other conclusions, or remediation workspace inspected.",
+  "immutability": "Do not modify baseline; use separate dated amendments.",
+  "project_reconciliation_released": false
+}

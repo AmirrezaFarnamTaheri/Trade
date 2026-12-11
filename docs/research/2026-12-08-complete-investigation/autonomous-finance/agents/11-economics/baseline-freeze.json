@@ -1,0 +1,19 @@
+{
+  "schema": "independent-baseline-freeze/1",
+  "agent": "11-economics",
+  "baseline_file": "independent-baseline.md",
+  "sha256": "2bdb7e13b7c3b39fd61556368296de559129c1abf5accb0279db47f15f8dc10c",
+  "frozen_at_utc": "2026-12-08T17:59:23.121952+00:00",
+  "phase": "A-independent",
+  "repository_inspected": false,
+  "prior_reports_inspected": false,
+  "peer_reports_inspected": false,
+  "experiment_results_inspected": false,
+  "inputs": [
+    "00-investigation-brief.md (read entirely)",
+    "00-recommendation-schema.json",
+    "external primary sources ECON-S01..ECON-S12"
+  ],
+  "immutable": true,
+  "amendments_policy": "Separate append-only amendment file; original baseline not edited."
+}

@@ -1,0 +1,62 @@
+{
+  "source_head": "0375f5497643be430153517e78a3bb25f1ac79b2",
+  "scope": "Four documented synthetic command paths; not the registered RL study",
+  "results": [
+    {
+      "command": [
+        "gymctl",
+        "workbench",
+        "task-value",
+        "examples/task-value-synthetic.json"
+      ],
+      "exit_code": 0,
+      "input_sha256": "3e88c581ca235f39366f1aac87850385cc60ce9ca2e573d22a5815394528c0a1",
+      "funded_authority": false,
+      "status": "LOWER_DECLARED_COST",
+      "schema": "research-task-value/1",
+      "incremental_value": "3.000000"
+    },
+    {
+      "command": [
+        "gymctl",
+        "workbench",
+        "liquidity",
+        "workers/financial-contracts/liquidity-example.json"
+      ],
+      "exit_code": 0,
+      "input_sha256": "a6f983ea0e310f020b8e396fa93eacfa2caff2e721e8a8db1f9e45bcb7950897",
+      "funded_authority": false,
+      "status": null,
+      "schema": "tradinggym-liquidity-ladder/1"
+    },
+    {
+      "command": [
+        "gymctl",
+        "workbench",
+        "thesis-fixture",
+        "workers/evidence-vertical/synthetic-thesis-case.json"
+      ],
+      "exit_code": 0,
+      "input_sha256": "fc64cda1bb86811da4bbfec8c36050c41f48372367138677e5f8c1472370f8cb",
+      "funded_authority": false,
+      "status": "HYPOTHETICAL_REVIEW",
+      "schema": "documentary-investment-thesis/1"
+    },
+    {
+      "command": [
+        "gymctl",
+        "workbench",
+        "rl-study",
+        "examples/rl-smoke.json"
+      ],
+      "exit_code": 0,
+      "input_sha256": "59092fa835228677a254a3879bb413e20599f81032eeb269225b340e7ebc9898",
+      "funded_authority": false,
+      "status": "RESEARCH_ONLY_NO_PROMOTION",
+      "schema": "tradinggym-rl-study/1",
+      "registered_default_profile": false,
+      "unique_path_units": 40,
+      "policy_path_records": 320
+    }
+  ]
+}

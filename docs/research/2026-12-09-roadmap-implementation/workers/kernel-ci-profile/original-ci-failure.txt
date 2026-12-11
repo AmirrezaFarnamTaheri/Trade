@@ -1,0 +1,17 @@
+2026-12-08T23:29:43.6729081Z ==================================== ERRORS ====================================
+2026-12-08T23:29:43.6730356Z _______________ ERROR collecting tests/test_liquidity_ladder.py ________________
+2026-12-08T23:29:43.6732057Z ImportError while importing test module '/home/runner/work/Trade/Trade/gym-core/tests/test_liquidity_ladder.py'.
+2026-12-08T23:29:43.6733419Z Hint: make sure your test modules/packages have valid Python names.
+2026-12-08T23:29:43.6734200Z Traceback:
+2026-12-08T23:29:43.6735325Z ../../../_temp/uv-python-dir/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-12-08T23:29:43.6736649Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-12-08T23:29:43.6737572Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T23:29:43.6738289Z tests/test_liquidity_ladder.py:9: in <module>
+2026-12-08T23:29:43.6739051Z     from hypothesis import given
+2026-12-08T23:29:43.6739761Z E   ModuleNotFoundError: No module named 'hypothesis'
+2026-12-08T23:29:43.6740856Z =========================== short test summary info ============================
+2026-12-08T23:29:43.6741731Z ERROR tests/test_liquidity_ladder.py
+2026-12-08T23:29:43.6742577Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2026-12-08T23:29:43.6743429Z 3 skipped, 1 error in 7.48s
+2026-12-08T23:29:43.8899566Z ##[error]Process completed with exit code 2.
+2026-12-08T23:29:43.9026771Z

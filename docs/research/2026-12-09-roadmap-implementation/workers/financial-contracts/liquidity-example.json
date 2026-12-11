@@ -1,0 +1,47 @@
+{
+  "schema": "tradinggym-liquidity-ladder/1",
+  "as_of": "2026-12-09T00:00:00+00:00",
+  "evidence_kind": "SYNTHETIC",
+  "accounts": [
+    {
+      "node_id": "bank",
+      "scope": {
+        "environment": "paper",
+        "venue_id": "bank",
+        "account_id": "a"
+      },
+      "owner_id": "owner",
+      "scale": {
+        "asset": "USD",
+        "atomic_exponent": 0
+      },
+      "available_quanta": 25,
+      "receivable_quanta": 30,
+      "evidence_ref": "synthetic:snapshot"
+    }
+  ],
+  "liabilities": [
+    {
+      "liability_id": "due",
+      "node_id": "bank",
+      "owner_id": "owner",
+      "scale": {
+        "asset": "USD",
+        "atomic_exponent": 0
+      },
+      "amount_quanta": 46,
+      "due_at": "2026-12-09T01:00:00+00:00",
+      "evidence_ref": "synthetic:debt"
+    }
+  ],
+  "receivables": [
+    {
+      "receipt_id": "receipt",
+      "node_id": "bank",
+      "amount_quanta": 30,
+      "earliest_at": "2026-12-09T00:00:00+00:00",
+      "latest_at": "2026-12-09T02:00:00+00:00",
+      "evidence_ref": "synthetic:claim"
+    }
+  ]
+}

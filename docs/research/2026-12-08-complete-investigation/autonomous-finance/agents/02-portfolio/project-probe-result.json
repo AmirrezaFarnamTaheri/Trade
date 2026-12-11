@@ -1,0 +1,12 @@
+{
+  "evidence_type": "isolated synthetic source probe, no repository writes",
+  "source_sha256": "a761feff74c4d839a4b208450b4d81432cf293fe9e6e98e41e4edd30542344de",
+  "weights": [
+    0.25,
+    0.25
+  ],
+  "aggregate_absolute_turnover": 0.5,
+  "configured_max_step_turnover": 0.25,
+  "observation": "Parameter limits each coordinate; it is not an enforced portfolio aggregate-turnover bound. This is a glide heuristic, not a jointly solved dated liability plan.",
+  "production_readiness_claim": false
+}

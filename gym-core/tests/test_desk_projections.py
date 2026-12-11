@@ -39,10 +39,10 @@ def test_counterfactual_twins_and_secret_scrubbing():
         "nested": ["ok", {"passphrase": "horse-battery-staple"}],
         "msg": "leaked sk-1234567890abcdef token",
     })
-    assert scrubbed["api_key"] == "[REDACTED]"
-    assert scrubbed["headers"]["Authorization"] == "[REDACTED]"
-    assert scrubbed["nested"][1]["passphrase"] == "[REDACTED]"
-    assert "1234567890abcdef" not in scrubbed["msg"]
+    assert scrubbed["schema"] == "tradinggym-incident-bundle/2"
+    assert not {"api_key", "headers", "nested", "msg"} & scrubbed.keys()
+    assert scrubbed["request_fields_omitted"] == 4
+    assert scrubbed["free_text_included"] is False
     assert not scrubbed["funded_authority"]
     assert len(scrubbed["bundle_sha256"]) == 64
 
@@ -64,7 +64,9 @@ def test_desk_endpoints_require_token_and_return_read_only_sections(tmp_path):
                 if path == "/api/desk/operations":
                     assert data["schema"] == "desk-operations/1"
                     margin = data["hedged_margin"]
-                    assert margin["ws8a_paper_ready"] == margin["tmn_borrow_stress_paper_ready"] is True
+                    assert margin["ws8a_paper_ready"] == margin["tmn_borrow_stress_paper_ready"] is None
+                    assert margin["paper_readiness"] == "UNKNOWN"
+                    assert margin["runtime_evidence"] is None
                     assert margin["ws8b_margin_authority_enabled"] == margin["margin_authority_enabled"] is False
 
             twins_resp = await client.post("/api/desk/twins", headers=headers, json={"stress": {"fee_multiplier": 2.0}})
@@ -79,7 +81,7 @@ def test_desk_endpoints_require_token_and_return_read_only_sections(tmp_path):
             )
             assert inc_resp.status == 200
             inc_data = await inc_resp.json()
-            assert inc_data["token"] == "[REDACTED]"
-            assert inc_data["note"] == "safe"
+            assert "token" not in inc_data and "note" not in inc_data
+            assert inc_data["input_policy"] == "ARBITRARY_REQUEST_FIELDS_EXCLUDED"
 
     asyncio.run(check())

@@ -1,0 +1,20 @@
+{
+  "action": "register_model",
+  "model": {
+    "adaptation_cutoff": null,
+    "adaptation_status": "NONE_DECLARED",
+    "checkpoint_sha256": "d58f81131562ab72cbad8386ac477f786df72cb921947ba447e1f81de72ca810",
+    "model_key": "synthetic-baseline",
+    "pretraining_cutoff": "2022-01-01T00:00:00Z",
+    "provenance_refs": [
+      "fixture:synthetic-metadata-not-provider-evidence"
+    ],
+    "provenance_status": "DECLARED_DOCUMENTED",
+    "provider": "no-provider-invoked",
+    "provider_version": "declared-fixture-v1",
+    "released_at": "2023-01-01T00:00:00Z",
+    "version_tag": "fixture-v1"
+  },
+  "request_id": "documented-model-registration-v1",
+  "schema": "tradinggym-model-provenance/1"
+}

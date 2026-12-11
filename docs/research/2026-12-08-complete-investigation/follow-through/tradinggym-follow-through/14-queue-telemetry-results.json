@@ -1,0 +1,179 @@
+{
+  "actual_workload_measured": false,
+  "cases": {
+    "empty": {
+      "arrivals": 0,
+      "as_of": "2026-12-08T00:00:12+00:00",
+      "automatic_scheduling_or_authority_changes": false,
+      "availability_provenance": "NOT_RECORDED_BY_QUEUE_SCHEMA",
+      "censored_waits": 0,
+      "compute_cost_observed": false,
+      "future_arrivals_excluded": 0,
+      "jobs": [],
+      "learning_decision": "NOT_ESTABLISHED",
+      "mandatory_coverage_contract": "NOT_SUPPLIED",
+      "observation_horizon_microseconds": 0,
+      "peak_queued": 0,
+      "peak_running": 0,
+      "query_mode": "RETROSPECTIVE_EVENT_TIME_VIEW_OF_CURRENT_SNAPSHOT",
+      "queue_area_job_microseconds": 0,
+      "queued_fraction_of_observed_horizon": null,
+      "queued_union_microseconds": 0,
+      "schema": "research-queue-telemetry/1",
+      "source_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "states_at_cutoff": {},
+      "utility_observed": false
+    },
+    "future": {
+      "arrivals": 0,
+      "as_of": "2026-12-08T00:00:12+00:00",
+      "automatic_scheduling_or_authority_changes": false,
+      "availability_provenance": "NOT_RECORDED_BY_QUEUE_SCHEMA",
+      "censored_waits": 0,
+      "compute_cost_observed": false,
+      "future_arrivals_excluded": 1,
+      "jobs": [],
+      "learning_decision": "NOT_ESTABLISHED",
+      "mandatory_coverage_contract": "NOT_SUPPLIED",
+      "observation_horizon_microseconds": 0,
+      "peak_queued": 0,
+      "peak_running": 0,
+      "query_mode": "RETROSPECTIVE_EVENT_TIME_VIEW_OF_CURRENT_SNAPSHOT",
+      "queue_area_job_microseconds": 0,
+      "queued_fraction_of_observed_horizon": null,
+      "queued_union_microseconds": 0,
+      "schema": "research-queue-telemetry/1",
+      "source_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "states_at_cutoff": {},
+      "utility_observed": false
+    },
+    "no_contention": {
+      "arrivals": 2,
+      "as_of": "2026-12-08T00:00:12+00:00",
+      "automatic_scheduling_or_authority_changes": false,
+      "availability_provenance": "NOT_RECORDED_BY_QUEUE_SCHEMA",
+      "censored_waits": 0,
+      "compute_cost_observed": false,
+      "future_arrivals_excluded": 0,
+      "jobs": [
+        {
+          "id": "a",
+          "queue_wait_microseconds": 0,
+          "run_microseconds": 2000000,
+          "run_right_censored": false,
+          "state_at_cutoff": "FINISHED",
+          "wait_right_censored": false
+        },
+        {
+          "id": "b",
+          "queue_wait_microseconds": 0,
+          "run_microseconds": 2000000,
+          "run_right_censored": false,
+          "state_at_cutoff": "FINISHED",
+          "wait_right_censored": false
+        }
+      ],
+      "learning_decision": "NOT_ESTABLISHED",
+      "mandatory_coverage_contract": "NOT_SUPPLIED",
+      "observation_horizon_microseconds": 12000000,
+      "peak_queued": 0,
+      "peak_running": 1,
+      "query_mode": "RETROSPECTIVE_EVENT_TIME_VIEW_OF_CURRENT_SNAPSHOT",
+      "queue_area_job_microseconds": 0,
+      "queued_fraction_of_observed_horizon": 0.0,
+      "queued_union_microseconds": 0,
+      "schema": "research-queue-telemetry/1",
+      "source_rows_sha256": "583a9f2a5a2e5bedb08e3739bf25df8c2d300e4609f7e20ccffa33d351018fa7",
+      "states_at_cutoff": {
+        "FINISHED": 2
+      },
+      "utility_observed": false
+    },
+    "queued_overlap": {
+      "arrivals": 3,
+      "as_of": "2026-12-08T00:00:12+00:00",
+      "automatic_scheduling_or_authority_changes": false,
+      "availability_provenance": "NOT_RECORDED_BY_QUEUE_SCHEMA",
+      "censored_waits": 0,
+      "compute_cost_observed": false,
+      "future_arrivals_excluded": 0,
+      "jobs": [
+        {
+          "id": "a",
+          "queue_wait_microseconds": 0,
+          "run_microseconds": 8000000,
+          "run_right_censored": false,
+          "state_at_cutoff": "FINISHED",
+          "wait_right_censored": false
+        },
+        {
+          "id": "b",
+          "queue_wait_microseconds": 6000000,
+          "run_microseconds": 2000000,
+          "run_right_censored": false,
+          "state_at_cutoff": "FINISHED",
+          "wait_right_censored": false
+        },
+        {
+          "id": "c",
+          "queue_wait_microseconds": 4000000,
+          "run_microseconds": 2000000,
+          "run_right_censored": false,
+          "state_at_cutoff": "FINISHED",
+          "wait_right_censored": false
+        }
+      ],
+      "learning_decision": "NOT_ESTABLISHED",
+      "mandatory_coverage_contract": "NOT_SUPPLIED",
+      "observation_horizon_microseconds": 12000000,
+      "peak_queued": 2,
+      "peak_running": 1,
+      "query_mode": "RETROSPECTIVE_EVENT_TIME_VIEW_OF_CURRENT_SNAPSHOT",
+      "queue_area_job_microseconds": 10000000,
+      "queued_fraction_of_observed_horizon": 0.6666666666666666,
+      "queued_union_microseconds": 8000000,
+      "schema": "research-queue-telemetry/1",
+      "source_rows_sha256": "62e54633d3a86b17598a1c81f1202a34a94a3b54e524139d0ab9ce5a31b05b3e",
+      "states_at_cutoff": {
+        "FINISHED": 3
+      },
+      "utility_observed": false
+    },
+    "right_censor": {
+      "arrivals": 1,
+      "as_of": "2026-12-08T00:00:12+00:00",
+      "automatic_scheduling_or_authority_changes": false,
+      "availability_provenance": "NOT_RECORDED_BY_QUEUE_SCHEMA",
+      "censored_waits": 1,
+      "compute_cost_observed": false,
+      "future_arrivals_excluded": 0,
+      "jobs": [
+        {
+          "id": "c",
+          "queue_wait_microseconds": 6000000,
+          "run_microseconds": null,
+          "run_right_censored": false,
+          "state_at_cutoff": "QUEUED",
+          "wait_right_censored": true
+        }
+      ],
+      "learning_decision": "NOT_ESTABLISHED",
+      "mandatory_coverage_contract": "NOT_SUPPLIED",
+      "observation_horizon_microseconds": 6000000,
+      "peak_queued": 1,
+      "peak_running": 0,
+      "query_mode": "RETROSPECTIVE_EVENT_TIME_VIEW_OF_CURRENT_SNAPSHOT",
+      "queue_area_job_microseconds": 6000000,
+      "queued_fraction_of_observed_horizon": 1.0,
+      "queued_union_microseconds": 6000000,
+      "schema": "research-queue-telemetry/1",
+      "source_rows_sha256": "8e53da7a9d134181a468c90bbca5f545a508d709e2b5219a520d5346425982d1",
+      "states_at_cutoff": {
+        "QUEUED": 1
+      },
+      "utility_observed": false
+    }
+  },
+  "invalid_clock_refused": true,
+  "status": "SYNTHETIC_ORACLES_PASS"
+}

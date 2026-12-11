@@ -146,8 +146,16 @@ class NavReference:
     observed_at: datetime
     session_open: bool                    # evaluated from exchange calendar (handles EDT/EST DST & early closes)
 
+    def __post_init__(self) -> None:
+        prices = (self.underlying_usd_price, self.usdt_usd_basis, self.fx_usdt_to_quote, self.share_ratio)
+        if any(type(value) is not Decimal or not value.is_finite() or value <= 0 for value in prices):
+            raise ValueError("NAV prices, FX rates and share ratio must be positive finite Decimals")
+        if self.observed_at.utcoffset() is None:
+            raise ValueError("NAV observation requires an aware timestamp")
+
     def fair_quote_price(self) -> Decimal:
-        return self.underlying_usd_price * self.share_ratio * self.usdt_usd_basis * self.fx_usdt_to_quote
+        """USD/token ÷ USD/USDT × quote/USDT = quote/token."""
+        return self.underlying_usd_price * self.share_ratio / self.usdt_usd_basis * self.fx_usdt_to_quote
 
 
 def wallex_l1_fee_schedule(quote_asset: str, *, observed_at: datetime | None = None) -> FeeSchedule:

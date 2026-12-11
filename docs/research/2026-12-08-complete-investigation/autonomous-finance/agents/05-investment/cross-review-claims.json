@@ -1,0 +1,58 @@
+{
+  "schema": "cross-review-request/1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "independence_limits": "Same specialist designed/implemented local study; all 4 agent slots occupied. Root requested later independent cross-review.",
+  "claims": [
+    {
+      "id": "INV-XR01",
+      "claim": "The experiment excludes unavailable vintages and quarantines an impossible future-period actual observation; latest-now baseline disagrees with 4 of 5 selected dates.",
+      "evidence": [
+        "experiments/protocol-freeze.json",
+        "experiments/cases.json",
+        "experiments/run_mechanisms.py",
+        "experiments/raw-results.json"
+      ],
+      "requested_challenge": "Verify cutoff/first-seen semantics, retained conflicts, expected outputs and no tuned financial claims."
+    },
+    {
+      "id": "INV-XR02",
+      "claim": "Holder-fee semantic gates distinguish direct, absent, conditional, indirect and redemption claims without equating unsupported DCF with zero economic value.",
+      "evidence": [
+        "experiments/raw-results.json",
+        "report.md sections3.6\u20133.8",
+        "sources.json INV-S07,S08,S16,S22"
+      ],
+      "requested_challenge": "Check that no protocol or reserve revenue is automatically attributed to holders, and current docs are described only within documentary scope."
+    },
+    {
+      "id": "INV-XR03",
+      "claim": "The DCF grid spans 17.7289\u201355.0064; central 28.7145 has 72.63% terminal EV contribution.",
+      "evidence": [
+        "experiments/cases.json",
+        "experiments/raw-results.json",
+        "experiments/run_mechanisms.py"
+      ],
+      "requested_challenge": "Independently recompute, inspect terminal convention, debt/cash/share bridge and caveat that unchanged FCFF grid is not a calibrated scenario distribution."
+    },
+    {
+      "id": "INV-XR04",
+      "claim": "The proposed contract has no executable BUY or funded authority and requires monitoring/expiry/portfolio context; 15 bounded checks match expected outcomes.",
+      "evidence": [
+        "InvestmentThesis.schema.json",
+        "InvestmentThesis.fictional-example.json",
+        "thesis_contract.py",
+        "contract-validation.json"
+      ],
+      "requested_challenge": "Find semantic or authority holes; do not treat these finite tests as production readiness."
+    },
+    {
+      "id": "INV-XR05",
+      "claim": "Main capabilities, unmerged repairs and proposals are distinguished; full InvestmentThesis is not claimed to be already implemented.",
+      "evidence": [
+        "project-reconciliation.md",
+        "project-source-evidence.json"
+      ],
+      "requested_challenge": "Verify actual source/commit boundaries, bounded negative search and existing narrower ThesisForecast/ThesisLot semantics."
+    }
+  ]
+}

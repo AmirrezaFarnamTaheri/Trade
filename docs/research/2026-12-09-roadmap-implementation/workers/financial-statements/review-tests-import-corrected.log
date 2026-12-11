@@ -1,0 +1,23 @@
+........................................................................ [ 88%]
+F........                                                                [100%]
+=================================== FAILURES ===================================
+_____ test_owner_equity_needs_nci_and_total_equity_cannot_double_count_it ______
+
+    def test_owner_equity_needs_nci_and_total_equity_cannot_double_count_it():
+        body = request()
+        body["checks"][1]["bindings"]["noncontrolling_interest"] = None
+        with pytest.raises(ValueError, match="explicit NCI"):
+            review_financial_statements(body, now=NOW)
+        body = request()
+        replace_xml(body, "StockholdersEquity ", TOTAL_EQUITY + " ")
+        replace_xml(body, "</g:StockholdersEquity>", "</g:" + TOTAL_EQUITY + ">")
+        body["selections"][2]["concept"] = "{" + GAAP + "}" + TOTAL_EQUITY
+>       with pytest.raises(ValueError, match="count NCI twice"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'count NCI twice'
+E         Actual message: 'malformed XML at line 5, column 1293'
+
+tests/test_financial_statements.py:230: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_financial_statements.py::test_owner_equity_needs_nci_and_total_equity_cannot_double_count_it
+1 failed, 80 passed in 0.25s

@@ -2,6 +2,7 @@
 import itertools
 from datetime import datetime, timedelta
 from decimal import ROUND_DOWN, Decimal, localcontext
+from fractions import Fraction
 from math import isfinite
 from operator import mul
 
@@ -212,20 +213,48 @@ class PortfolioPolicy:
         total = sum(weights)
         weights = [min(self.rates["max_weight"], value / total * (1 - self.rates["cash_buffer"])) for value in weights]
         if self.description["correlation_limit"] is not None:
-            groups = [{i} for i in range(n)]
-            for i in range(n):
-                for j in range(i):
-                    corr = covariance[i][j] / (covariance[i][i] * covariance[j][j]).sqrt()
-                    if corr >= self.rates["correlation_limit"]:
-                        joined = groups[i] | groups[j]
-                        for k in joined:
-                            groups[k] = joined
-            for group in {frozenset(group) for group in groups}:
+            for group in self._correlation_groups(covariance, n):
                 total = sum(weights[i] for i in group)
                 if total > self.rates["correlation_cap"]:
                     for i in group:
                         weights[i] *= self.rates["correlation_cap"] / total
         return weights
+
+    def _correlation_groups(self, covariance, n):
+        """Use the same observed correlation membership before and after rounding."""
+        groups = [{i} for i in range(n)]
+        for i in range(n):
+            for j in range(i):
+                corr = covariance[i][j] / (covariance[i][i] * covariance[j][j]).sqrt()
+                if corr >= self.rates["correlation_limit"]:
+                    joined = groups[i] | groups[j]
+                    for k in joined:
+                        groups[k] = joined
+        return {frozenset(group) for group in groups}
+
+    def _publication_weights(self, weights, covariance, n):
+        """Round targets down without exceeding exact cash or concentration caps.
+
+        Statistical estimates use a bounded Decimal context. Accepted policy
+        limits can have more digits than that context, so recheck their exact
+        values before publishing. Only reduce existing exposure; unused cap
+        headroom remains cash and is never redistributed.
+        """
+        cap = Fraction(self.rates["max_weight"])
+        values = [min(Fraction(value), cap) for value in weights]
+        bounds = [(range(n), Fraction(1) - Fraction(self.rates["cash_buffer"]))]
+        if self.description["correlation_limit"] is not None:
+            bounds.extend((group, Fraction(self.rates["correlation_cap"]))
+                          for group in self._correlation_groups(covariance, n))
+        for indices, bound in bounds:
+            total = sum((values[i] for i in indices), Fraction(0))
+            if total > bound:
+                factor = bound / total
+                for i in indices:
+                    values[i] *= factor
+        # Integer division is an exact downward quantization at the public
+        # 12-place weight resolution, independent of the working precision.
+        return [Decimal(value.numerator * 10**12 // value.denominator).scaleb(-12) for value in values]
 
     def _volatility_scaled(self, weights, covariance, result, n):
         """Scale down (never up) to the per-bar portfolio volatility target."""
@@ -282,7 +311,8 @@ class PortfolioPolicy:
 
     def _publish(self, weights, covariance, result, n):
         """Rounded published weights and, for risk parity, the realised risk contributions."""
-        result["weights"] = {s: str(value.quantize(Decimal("0.000000000001"), rounding=ROUND_DOWN)) for s, value in zip(self.symbols, weights)}
+        published = self._publication_weights(weights, covariance, n)
+        result["weights"] = {s: str(value) for s, value in zip(self.symbols, published)}
         if self.description["method"] == "risk-parity":
             actual = [Decimal(result["weights"][s]) for s in self.symbols]
             contributions = [actual[i] * sum(covariance[i][j] * actual[j] for j in range(n)) for i in range(n)]

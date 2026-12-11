@@ -1,0 +1,20 @@
+{
+  "schema": "independent-cash-review/1",
+  "cases": 288,
+  "scenarios": 864,
+  "checks": [
+    "aggregate cash budget",
+    "nonnegative cash",
+    "reserved funds unchanged",
+    "liability conservation",
+    "late payment never erases missed deadline",
+    "fees only on settled scenario transfers",
+    "input permutation invariance",
+    "authority remains false"
+  ],
+  "result_sha256": "8fd2e77ed5a59989b21f50f53bb7e0fe1fa40ceaf7ef8f3ec828e27a0559e0dc",
+  "script_sha256": "128af0ea321311f2335c4e6b6ffa1d28f47c39d5c3dba942e7e9af19a5fcc596",
+  "result": "PASS",
+  "evidence": "SYNTHETIC_ONLY",
+  "funded_authority": false
+}

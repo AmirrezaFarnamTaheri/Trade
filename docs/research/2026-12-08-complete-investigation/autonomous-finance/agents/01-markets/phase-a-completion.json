@@ -1,0 +1,12 @@
+{
+  "status": "PHASE_A_COMPLETE",
+  "completed_at_utc": "2026-12-08T17:05:22.690680+00:00",
+  "baseline_sha256": "e6c0c17ef47b830cb6224d6bc4cd0dd66d816b76b1cc4133edc6b8e3743afbde",
+  "sources": 41,
+  "matrix_rows": 30,
+  "recommendations": 8,
+  "cross_review_claims": 9,
+  "synthetic_scenarios": 5,
+  "project_materials_read": false,
+  "next": "Authorized Phase B read-only reconciliation; preserve all Phase A originals."
+}

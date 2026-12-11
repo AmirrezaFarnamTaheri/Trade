@@ -1,0 +1,701 @@
+{
+  "schema": "strategy-question-support/1",
+  "coverage_count": 30,
+  "records": [
+    {
+      "question": 1,
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-07"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S09",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S12",
+        "STRAT-S15"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 2,
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-08"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S19",
+        "STRAT-S03",
+        "STRAT-S07",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S16",
+        "STRAT-S22"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "Q-alternative-futures.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 3,
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-10"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S09",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S02",
+        "STRAT-S12",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S23"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 4,
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-02",
+        "STRAT-03"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S09",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S02",
+        "STRAT-S11",
+        "STRAT-S03",
+        "STRAT-S07"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 5,
+      "recommendation_ids": [
+        "STRAT-09",
+        "STRAT-11"
+      ],
+      "evidence": [
+        "STRAT-S05",
+        "STRAT-S16",
+        "STRAT-S15",
+        "STRAT-S12",
+        "STRAT-S19",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S06"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 6,
+      "recommendation_ids": [
+        "STRAT-04"
+      ],
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S01",
+        "STRAT-S19"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 7,
+      "recommendation_ids": [
+        "STRAT-09",
+        "STRAT-11"
+      ],
+      "evidence": [
+        "STRAT-S05",
+        "STRAT-S16",
+        "STRAT-S15",
+        "STRAT-S12",
+        "STRAT-S19",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S06"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 8,
+      "recommendation_ids": [
+        "STRAT-04"
+      ],
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S01",
+        "STRAT-S19"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 9,
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-08"
+      ],
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S06",
+        "STRAT-S07",
+        "STRAT-S19",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S16",
+        "STRAT-S22"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 10,
+      "recommendation_ids": [
+        "STRAT-04",
+        "STRAT-07"
+      ],
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S01",
+        "STRAT-S19",
+        "STRAT-S12",
+        "STRAT-S15"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 11,
+      "recommendation_ids": [
+        "STRAT-06",
+        "STRAT-11"
+      ],
+      "evidence": [
+        "STRAT-S10",
+        "STRAT-S09",
+        "STRAT-S08",
+        "STRAT-S19",
+        "STRAT-S21",
+        "STRAT-S12",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S06"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 12,
+      "recommendation_ids": [
+        "STRAT-02",
+        "STRAT-03"
+      ],
+      "evidence": [
+        "STRAT-S02",
+        "STRAT-S11",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S03",
+        "STRAT-S06",
+        "STRAT-S07"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 13,
+      "recommendation_ids": [
+        "STRAT-13"
+      ],
+      "evidence": [
+        "STRAT-S09",
+        "STRAT-S17",
+        "STRAT-S07",
+        "STRAT-S06",
+        "STRAT-S19"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 14,
+      "recommendation_ids": [
+        "STRAT-03",
+        "STRAT-07",
+        "STRAT-13"
+      ],
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S06",
+        "STRAT-S07",
+        "STRAT-S19",
+        "STRAT-S01",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S09",
+        "STRAT-S17"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 15,
+      "recommendation_ids": [
+        "STRAT-06",
+        "STRAT-07",
+        "STRAT-13"
+      ],
+      "evidence": [
+        "STRAT-S10",
+        "STRAT-S09",
+        "STRAT-S08",
+        "STRAT-S19",
+        "STRAT-S21",
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S17",
+        "STRAT-S07"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 16,
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-14"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S19",
+        "STRAT-S08",
+        "STRAT-S07"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 17,
+      "recommendation_ids": [
+        "STRAT-02",
+        "STRAT-06"
+      ],
+      "evidence": [
+        "STRAT-S02",
+        "STRAT-S11",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S09",
+        "STRAT-S08",
+        "STRAT-S21"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "M-innovation-opportunity-register.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 18,
+      "recommendation_ids": [
+        "STRAT-08",
+        "STRAT-11"
+      ],
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S07",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S16",
+        "STRAT-S19",
+        "STRAT-S22",
+        "STRAT-S12",
+        "STRAT-S06"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 19,
+      "recommendation_ids": [
+        "STRAT-12"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S02",
+        "STRAT-S03",
+        "STRAT-S04",
+        "STRAT-S19"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "Q-alternative-futures.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 20,
+      "recommendation_ids": [
+        "STRAT-02",
+        "STRAT-03",
+        "STRAT-05",
+        "STRAT-14"
+      ],
+      "evidence": [
+        "STRAT-S02",
+        "STRAT-S11",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S03",
+        "STRAT-S06",
+        "STRAT-S07",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S08",
+        "STRAT-S12"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "Q-alternative-futures.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 21,
+      "recommendation_ids": [
+        "STRAT-04",
+        "STRAT-06",
+        "STRAT-13"
+      ],
+      "evidence": [
+        "STRAT-S06",
+        "STRAT-S01",
+        "STRAT-S19",
+        "STRAT-S10",
+        "STRAT-S09",
+        "STRAT-S08",
+        "STRAT-S21",
+        "STRAT-S17",
+        "STRAT-S07"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "M-innovation-opportunity-register.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 22,
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-12"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S19",
+        "STRAT-S02",
+        "STRAT-S03",
+        "STRAT-S04"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "Q-alternative-futures.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 23,
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-07",
+        "STRAT-10"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S09",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S02",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S23"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "Q-alternative-futures.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 24,
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-02",
+        "STRAT-03",
+        "STRAT-12"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S09",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S02",
+        "STRAT-S11",
+        "STRAT-S03",
+        "STRAT-S07",
+        "STRAT-S04"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "P-prioritized-roadmap.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 25,
+      "recommendation_ids": [
+        "STRAT-02",
+        "STRAT-03",
+        "STRAT-04",
+        "STRAT-06"
+      ],
+      "evidence": [
+        "STRAT-S02",
+        "STRAT-S11",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S03",
+        "STRAT-S06",
+        "STRAT-S07",
+        "STRAT-S01",
+        "STRAT-S09",
+        "STRAT-S08",
+        "STRAT-S21"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "P-prioritized-roadmap.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 26,
+      "recommendation_ids": [
+        "STRAT-07",
+        "STRAT-09",
+        "STRAT-11"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S19",
+        "STRAT-S05",
+        "STRAT-S16",
+        "STRAT-S13",
+        "STRAT-S14"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "R-rejected-failure-register.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 27,
+      "recommendation_ids": [
+        "STRAT-08",
+        "STRAT-12"
+      ],
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S07",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S16",
+        "STRAT-S19",
+        "STRAT-S22",
+        "STRAT-S01",
+        "STRAT-S02",
+        "STRAT-S04"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "Q-alternative-futures.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 28,
+      "recommendation_ids": [
+        "STRAT-08",
+        "STRAT-12"
+      ],
+      "evidence": [
+        "STRAT-S03",
+        "STRAT-S07",
+        "STRAT-S13",
+        "STRAT-S14",
+        "STRAT-S16",
+        "STRAT-S19",
+        "STRAT-S22",
+        "STRAT-S01",
+        "STRAT-S02",
+        "STRAT-S04"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "P-prioritized-roadmap.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 29,
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-09",
+        "STRAT-14"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S09",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S05",
+        "STRAT-S16",
+        "STRAT-S15",
+        "STRAT-S12",
+        "STRAT-S08",
+        "STRAT-S07"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "M-innovation-opportunity-register.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    },
+    {
+      "question": 30,
+      "recommendation_ids": [
+        "STRAT-01",
+        "STRAT-07",
+        "STRAT-12"
+      ],
+      "evidence": [
+        "STRAT-S01",
+        "STRAT-S06",
+        "STRAT-S09",
+        "STRAT-S10",
+        "STRAT-S19",
+        "STRAT-S12",
+        "STRAT-S15",
+        "STRAT-S02",
+        "STRAT-S03",
+        "STRAT-S04"
+      ],
+      "supporting_files": [
+        "report.md",
+        "recommendations.json",
+        "Q-alternative-futures.json"
+      ],
+      "scope": "Specialist strategic support; root supplies direct integrated answer. No question is answered with assumed owner facts or inferred financial authority."
+    }
+  ]
+}

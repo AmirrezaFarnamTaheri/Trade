@@ -1,0 +1,13 @@
+{
+  "reviewer": "06-execution",
+  "author": "10-validation",
+  "review_mode": "Read-only mathematical/source/result inspection, no rerun",
+  "at_utc": "2026-12-08T17:51:06.617324+00:00",
+  "source_hashes": {
+    "monitoring-protocol.md": "c360c3aaf944573eb2d023d0ab32a6409d81ed7104c01737a39e39fe2e6bed62",
+    "monitoring-config.json": "237f2dd6ec49b6892dc8ecf750c72f497bb0730ce30f4972439f2b2e54d888ae",
+    "monitoring_experiment.py": "ab21ecf9172a0648307d9d4a762ee8a635bc15bd3c73109ee3f9d91942e51f5b",
+    "monitoring-output/results.json": "8b669327a29cbe5f235f390b67187eff82b5f9b8fc452e59033a13caca9b2564"
+  },
+  "decision": "SUPPORTED_WITH_SCOPE_AND_PRESENTATION_NARROWINGS"
+}

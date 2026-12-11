@@ -1,4 +1,4 @@
-"""Deferred Multi-Period Portfolio Lookahead Challenger (Cvxportfolio Pattern, v5.1 §12.3)."""
+"""Deferred, cost-aware comparison of a few portfolio trajectories; not an optimizer."""
 
 from __future__ import annotations
 
@@ -22,6 +22,15 @@ class MultiPeriodTrajectoryResult:
     steps: tuple[MultiPeriodStep, ...]
     total_utility: float
     first_step_weights: tuple[float, ...]
+    selected_candidate: str
+    candidate_utilities: tuple[tuple[str, float], ...]
+    method: str = "BOUNDED_HEURISTIC_COMPARISON"
+    optimality_certified: bool = False
+    funded_authority: bool = False
+
+    def __post_init__(self) -> None:
+        if self.optimality_certified is not False or self.funded_authority is not False:
+            raise ValueError("deferred trajectory heuristics cannot certify optimality or funded authority")
 
 
 def evaluate_multiperiod_challenger(
@@ -38,43 +47,81 @@ def evaluate_multiperiod_challenger(
     gamma_var: float = 1.0,
     max_step_turnover: float = 0.25,
 ) -> MultiPeriodTrajectoryResult:
-    """Solve a smooth multi-period trajectory over horizon H planning forecast decay and future lock costs."""
-    if horizon < 1 or nav_quote <= 0:
+    """Evaluate glide, cash-glide and hold-current candidates on one net objective.
+
+    The existing forecast/variance glide remains a heuristic. Costs select among
+    these explicitly bounded candidates; no global or local optimality is
+    claimed. Cash is the residual of the long-only simplex, turnover is the
+    aggregate L1 change per step, and there is no invented terminal liquidation.
+    """
+    if type(horizon) is not int or horizon < 1 or not math.isfinite(nav_quote) or nav_quote <= 0:
         raise ValueError("positive horizon and NAV required")
     n = len(current_weights)
-    w_traj = [list(current_weights) for _ in range(horizon)]
-    steps: list[MultiPeriodStep] = []
-    # Coordinate-ascent gradual glide toward decaying long-only simplex targets
-    for h in range(horizon):
-        prev = current_weights if h == 0 else tuple(w_traj[h - 1])
-        cur_mu = [forecast_returns[i] * (forecast_decay_per_step[i] ** h) for i in range(n)]
-        raw_tgt = [max(0.0, cur_mu[i] / max(1e-8, 2.0 * gamma_var * covariance_diag[i])) for i in range(n)]
-        s = sum(raw_tgt)
-        if s > 1.0:
-            raw_tgt = [x / s for x in raw_tgt]
-        # Glide smoothly across remaining horizon steps (H - h) respecting turnover cap
-        rem_h = max(1, horizon - h)
-        step_w = []
-        tcost = 0.0
-        for i in range(n):
-            delta = (raw_tgt[i] - prev[i]) / rem_h
-            delta = max(-max_step_turnover, min(max_step_turnover, delta))
-            w_i = max(0.0, prev[i] + delta)
-            step_w.append(w_i)
-            lin = (linear_cost_bps[i] / 10_000.0) * abs(delta)
-            imp = impact_coeffs[i] * (abs(delta) ** 1.5) * math.sqrt(nav_quote / max(1.0, volume_quote[i]))
-            tcost += lin + imp
-        tot_w = sum(step_w)
-        if tot_w > 1.0:
-            step_w = [x / tot_w for x in step_w]
-        w_traj[h] = step_w
-        er = sum(cur_mu[i] * step_w[i] for i in range(n))
-        vp = gamma_var * sum(covariance_diag[i] * (step_w[i] ** 2) for i in range(n))
-        u = er - vp - tcost
-        steps.append(MultiPeriodStep(h, tuple(step_w), er, vp, tcost, u))
+    vectors = (current_weights, forecast_returns, forecast_decay_per_step, covariance_diag,
+               linear_cost_bps, impact_coeffs, volume_quote)
+    if not n or any(len(values) != n or any(not math.isfinite(v) for v in values) for values in vectors):
+        raise ValueError("finite, equally sized nonempty trajectory inputs required")
+    if any(w < 0 for w in current_weights) or math.fsum(current_weights) > 1:
+        raise ValueError("current weights must lie in the long-only simplex")
+    if (any(not 0 <= d <= 1 for d in forecast_decay_per_step)
+            or any(v < 0 for v in (*covariance_diag, *linear_cost_bps, *impact_coeffs))
+            or any(v <= 0 for v in volume_quote)
+            or not math.isfinite(gamma_var) or gamma_var < 0
+            or not math.isfinite(max_step_turnover) or not 0 <= max_step_turnover <= 2):
+        raise ValueError("invalid decay, risk, cost, volume or turnover assumptions")
+
+    def candidate(kind: str) -> tuple[MultiPeriodStep, ...]:
+        prev = current_weights
+        steps = []
+        for h in range(horizon):
+            cur_mu = [forecast_returns[i] * forecast_decay_per_step[i] ** h for i in range(n)]
+            if kind == "HOLD_CURRENT":
+                target = list(prev)
+            elif kind == "CASH_GLIDE":
+                target = [0.0] * n
+            else:
+                target = [max(0.0, cur_mu[i] / max(1e-8, 2 * gamma_var * covariance_diag[i]))
+                          for i in range(n)]
+                if any(not math.isfinite(w) for w in target):
+                    raise ValueError("trajectory target overflowed its finite numerical contract")
+                total = math.fsum(target)
+                if total > 1:
+                    target = [w / total for w in target]
+            delta = [(target[i] - prev[i]) / (horizon - h) for i in range(n)]
+            turnover = math.fsum(abs(d) for d in delta)
+            fraction = min(1.0, max_step_turnover / turnover) if turnover else 1.0
+            weights = tuple(max(0.0, prev[i] + fraction * delta[i]) for i in range(n))
+            total = math.fsum(weights)
+            if total > 1:
+                # Only a floating-point boundary correction: both endpoints
+                # were feasible, so this convex combination is mathematically feasible.
+                weights = tuple(w / total for w in weights)
+            actual_delta = [weights[i] - prev[i] for i in range(n)]
+            cost = math.fsum(
+                linear_cost_bps[i] / 10_000 * abs(actual_delta[i])
+                + impact_coeffs[i] * abs(actual_delta[i]) ** 1.5 * math.sqrt(nav_quote / volume_quote[i])
+                for i in range(n)
+            )
+            expected = math.fsum(cur_mu[i] * weights[i] for i in range(n))
+            variance = gamma_var * math.fsum(covariance_diag[i] * weights[i] ** 2 for i in range(n))
+            utility = expected - variance - cost
+            if not all(math.isfinite(v) for v in (cost, expected, variance, utility)):
+                raise ValueError("trajectory arithmetic overflowed its finite numerical contract")
+            steps.append(MultiPeriodStep(h, weights, expected, variance, cost, utility))
+            prev = weights
+        return tuple(steps)
+
+    candidates = {name: candidate(name) for name in ("HOLD_CURRENT", "CASH_GLIDE", "FORECAST_GLIDE")}
+    utilities = {name: math.fsum(s.net_utility for s in steps) for name, steps in candidates.items()}
+    if any(not math.isfinite(value) for value in utilities.values()):
+        raise ValueError("trajectory utility overflowed its finite numerical contract")
+    selected = max(utilities, key=utilities.__getitem__)  # Ties retain HOLD_CURRENT first.
+    steps = candidates[selected]
     return MultiPeriodTrajectoryResult(
         horizon=horizon,
-        steps=tuple(steps),
-        total_utility=sum(s.net_utility for s in steps),
+        steps=steps,
+        total_utility=utilities[selected],
         first_step_weights=steps[0].weights,
+        selected_candidate=selected,
+        candidate_utilities=tuple(utilities.items()),
     )

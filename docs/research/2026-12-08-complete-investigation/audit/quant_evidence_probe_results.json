@@ -1,0 +1,130 @@
+{
+  "GRU_full_small_model_gradient_oracle": {
+    "regression": {
+      "checked_parameters": 58,
+      "max_absolute_error": 3.9995080576386843e-10,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    "binary": {
+      "checked_parameters": 58,
+      "max_absolute_error": 1.047454570995976e-10,
+      "tolerance": 1e-06,
+      "passed": true
+    }
+  },
+  "champion_default_fee_vs_explicit_16bps": {
+    "default": {
+      "status": "TRACKING",
+      "paper_nav": 999.9,
+      "cash_usdt": 0.0,
+      "cum_ret_pct": -0.01,
+      "fills": 1,
+      "total_fees_usdt": 0.0,
+      "e_process": 1.0,
+      "unpriced_symbols": [],
+      "cohort_label": "CLEAN_SINGLE_COHORT"
+    },
+    "explicit_16bps": {
+      "status": "TRACKING",
+      "paper_nav": 998.3,
+      "cash_usdt": 0.0,
+      "cum_ret_pct": -0.17,
+      "fills": 1,
+      "total_fees_usdt": 1.6,
+      "e_process": 1.0,
+      "unpriced_symbols": [],
+      "cohort_label": "CLEAN_SINGLE_COHORT"
+    }
+  },
+  "champion_revised_candle_changes_frozen_journal": {
+    "before": {
+      "status": "TRACKING",
+      "paper_nav": 999.9,
+      "cash_usdt": 0.0,
+      "cum_ret_pct": -0.01,
+      "fills": 1,
+      "total_fees_usdt": 0.0,
+      "e_process": 1.0,
+      "unpriced_symbols": [
+        "BTCUSDT"
+      ],
+      "cohort_label": "CLEAN_SINGLE_COHORT"
+    },
+    "after": {
+      "status": "TRACKING",
+      "paper_nav": 1999.8,
+      "cash_usdt": 0.0,
+      "cum_ret_pct": 99.98,
+      "fills": 1,
+      "total_fees_usdt": 0.0,
+      "e_process": 1.4999,
+      "unpriced_symbols": [
+        "BTCUSDT"
+      ],
+      "cohort_label": "CLEAN_SINGLE_COHORT"
+    },
+    "journal_unchanged": true
+  },
+  "replay_manifest": {
+    "total": 22,
+    "matching": 22,
+    "mismatches": [],
+    "missing": [],
+    "verified_paths": [
+      "capacity_bounded_optimizer.csv",
+      "capacity_bounded_resets.csv",
+      "capacity_matched_exposure.csv",
+      "entry_and_crash_controls.csv",
+      "exposure_matched_volatility.csv",
+      "global_reference_first_receipts.json",
+      "lot_checked_preview_receipt.json",
+      "maker_side_asymmetry.csv",
+      "reference_shadow_enrollment.json",
+      "replays/capacity_bounded_optimizer.py",
+      "replays/capacity_matched_exposure.py",
+      "replays/capture_global_reference.py",
+      "replays/clustered_risk_budget.py",
+      "replays/entry_and_crash_controls.py",
+      "replays/exposure_matched_volatility.py",
+      "replays/ledger_migration_ablation.py",
+      "replays/maker_execution_replay.py",
+      "replays/maker_side_asymmetry.py",
+      "replays/monthly_universe_replay.py",
+      "replays/replay_paths.py",
+      "replays/volatility_efficiency_replay.py",
+      "v3_members.csv"
+    ]
+  },
+  "raw_archive_availability": [
+    {
+      "path": "data\\research-archives\\market-extension\\rare_precision_events.csv.gz",
+      "exists": false,
+      "expected_bytes": 7834406,
+      "expected_sha256": "269b81d36c15a47d8ab6158c003da91b737195030c4e793631f66f47935dc1a6"
+    },
+    {
+      "path": "data\\research-archives\\market-extension\\wide_events.csv.gz",
+      "exists": false,
+      "expected_bytes": 8865738,
+      "expected_sha256": "a97ea088abcd740213b18cf545e7165414db03ba0841698aa622712aa880f6f8"
+    }
+  ],
+  "development_parity_receipt_summary": {
+    "cohort": "REFERENCE_SPOT_LEDGER_PARITY",
+    "funded_authority": false,
+    "matched": 366,
+    "scope": "RESEARCH_BAR_OPEN_EXACT_PARITY",
+    "status": "MATCH",
+    "transition_count": 366,
+    "transitions_count": 366,
+    "transitions_first_keys": [
+      "at",
+      "audit_sha256",
+      "differences",
+      "v1_sha256"
+    ],
+    "transitions_mismatched_hashes": 0,
+    "transitions_nonempty_diffs": 0
+  }
+}

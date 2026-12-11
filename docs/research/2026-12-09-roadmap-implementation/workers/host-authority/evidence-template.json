@@ -1,0 +1,119 @@
+{
+  "schema": "tradinggym-host-authority-dossier-template/1",
+  "template_only": true,
+  "status": "BLOCKED_EXTERNAL_EVIDENCE",
+  "as_of_user_date": "2026-12-09",
+  "source_commit": "9b7eea4e441a506a17bad0988734003812cc792b",
+  "run_id": null,
+  "qualified_host": false,
+  "funded_authority": false,
+  "order_submitted": false,
+  "fields": {
+    "artifact_identity": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "machine_runtime": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "custody": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "operator_identity": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "stop_containment": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "reconciliation": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "venue_instruments_rights": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "continuity": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "economic_scope": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "protected_prospective_decision": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    },
+    "owner_approval": {
+      "status": "UNOBSERVED",
+      "value": null,
+      "evidence_refs": [],
+      "observed_at_utc": null,
+      "evidence_owner": null,
+      "independent_reviewer": null
+    }
+  },
+  "native_scope": {
+    "owner_id": null,
+    "account_id": null,
+    "venue_id": null,
+    "instrument_allowlist": null,
+    "policy_sha256": null,
+    "runtime_epoch": null,
+    "credential_generation_ref": null,
+    "expires_at_utc": null,
+    "cumulative_budget": null
+  },
+  "command_attempts": [],
+  "decisions": [],
+  "limitations": [
+    "This is not an arm-policy.json or arm-evidence.json file and must not be installed as one.",
+    "No automatic default or asserted PASS can grant financial authority.",
+    "Future protected checkpoint and external facts remain prerequisites."
+  ]
+}

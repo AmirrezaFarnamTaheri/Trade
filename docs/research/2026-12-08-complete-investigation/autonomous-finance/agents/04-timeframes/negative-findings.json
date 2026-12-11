@@ -1,0 +1,102 @@
+[
+  {
+    "id": "NEG-TIME-01",
+    "finding": "More frequent action is not universally better",
+    "evidence": [
+      "TF-CAD-01"
+    ],
+    "actual_record": "At synthetic 5 bps, slow-edge minute sign mean is -0.862692 USD, below slower fixed rules and hysteresis; fast-edge minute sign loses 9.502602 USD.",
+    "limitations": "Synthetic causal/accounting mechanism only; no real-market frequency optimum."
+  },
+  {
+    "id": "NEG-TIME-02",
+    "finding": "Cost-aware turnover reduction does not cure forecast misspecification",
+    "evidence": [
+      "TF-CAD-01"
+    ],
+    "actual_record": "Hysteresis loses 0.793090 USD in wrong-sign and 0.089932 USD in structural-break scenario at 5 bps.",
+    "limitations": "Frozen heuristic, not all cost-aware methods; negative means over 24 registered seeds."
+  },
+  {
+    "id": "NEG-TIME-03",
+    "finding": "Abstention can miss realized gains",
+    "evidence": [
+      "TF-CAD-01"
+    ],
+    "actual_record": "Fast-edge 1 bp hysteresis cash is zero while buy-hold mean is +0.079111 USD; no-edge sample hold gains also appear.",
+    "limitations": "Finite-sample outcome, not proof of expected opportunity cost or cash inferiority."
+  },
+  {
+    "id": "NEG-TIME-04",
+    "finding": "The toy does not measure observational value or capacity",
+    "evidence": [
+      "TF-CAD-01"
+    ],
+    "actual_record": "All policies receive the same minute observations and perfect synthetic fills; no impact, queue, financing or fixed operating cost is modeled.",
+    "limitations": "Cannot infer real HFT, optimum data sampling or feasible capital."
+  },
+  {
+    "id": "NEG-TIME-05",
+    "finding": "Fine sampling without noise modeling can worsen estimation",
+    "evidence": [
+      "S02"
+    ],
+    "actual_record": "Primary paper distinguishes microstructure-noise-aware inference from naive high-frequency statistics.",
+    "limitations": "Model-dependent statistical result, not a universal instruction to discard data."
+  },
+  {
+    "id": "NEG-TIME-06",
+    "finding": "Funded HFT readiness is unestablished",
+    "evidence": [
+      "P13",
+      "S06",
+      "S11",
+      "S12",
+      "S13"
+    ],
+    "actual_record": "Current documentation states funded disarmed and unqualified transport boundaries; this inspection contains no direct-feed, latency, queue or staffed economics evidence.",
+    "limitations": "Unknown feasibility, not proof of permanent technical impossibility."
+  },
+  {
+    "id": "NEG-TIME-07",
+    "finding": "Original aggregation completeness is weaker than exact clocks",
+    "evidence": [
+      "P01",
+      "P14"
+    ],
+    "actual_record": "Original minute aggregation permits 80-percent count; separate unmerged repair requires exact expected distinct closed child clocks.",
+    "limitations": "Do not count the unmerged repair as original-main state; selected source/test inspection, not suite rerun."
+  },
+  {
+    "id": "NEG-TIME-08",
+    "finding": "Historical multi-horizon lineage is not current operational proof",
+    "evidence": [
+      "P13",
+      "P16"
+    ],
+    "actual_record": "Current README lineage references are pinned by historical-source index; no MultiHorizonBook class found in current inspected Python sources.",
+    "limitations": "Historical source existence or performance claims were not independently renewed."
+  },
+  {
+    "id": "NEG-TIME-09",
+    "finding": "Weighted-mid and flow imbalance are not calibrated profitability/toxicity models",
+    "evidence": [
+      "P11",
+      "S05"
+    ],
+    "actual_record": "Unmerged microstructure labels correctly distinguish observed weighted-mid and aggressor imbalance from predictive/calibrated models.",
+    "limitations": "No criticism of usefulness as features; forecast/execution validation remains required."
+  },
+  {
+    "id": "NEG-TIME-10",
+    "finding": "Capacity and carry estimates remain model-dependent",
+    "evidence": [
+      "P07",
+      "P09",
+      "P12",
+      "S08"
+    ],
+    "actual_record": "Public-print/paper capacity proxies, assumed carry entries and financing terms do not establish executable scalable net returns.",
+    "limitations": "Actual terms and matched execution evidence are still missing."
+  }
+]

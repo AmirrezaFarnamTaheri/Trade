@@ -141,8 +141,8 @@ jobs:
         with:
           version: "0.11.23"
       - run: uv sync --locked
-      - name: Windows launcher previews and native signature verification
-        run: uv run --no-sync pytest -q tests/test_collector_startup.py tests/test_release_signing.py
+      - name: Windows launcher, vault, worker and publication contracts
+        run: uv run --no-sync pytest -q tests/test_collector_startup.py tests/test_release_signing.py tests/test_executor_publication.py tests/test_secret_store.py tests/test_research_jobs.py
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
@@ -158,23 +158,55 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Record audit source identity
+        run: |
+          mkdir -p "$RUNNER_TEMP/supply-chain"
+          git rev-parse HEAD > "$RUNNER_TEMP/supply-chain/source-commit.txt"
       - name: Scan history for committed secrets
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: 8.24.3
+          # Keep the read-only token; scan findings remain in logs and SARIF.
+          GITLEAKS_ENABLE_COMMENTS: "false"
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        if: always()
         with:
           version: "0.11.23"
       - name: Python dependencies (pip-audit)
+        if: always()
         working-directory: gym-core
         run: |
           uv export --locked --group research --no-hashes --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
-          uvx pip-audit --strict -r "$RUNNER_TEMP/requirements.txt"
+          set +e
+          uvx pip-audit --strict -r "$RUNNER_TEMP/requirements.txt" > "$RUNNER_TEMP/supply-chain/pip-audit.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/supply-chain/pip-audit.log"
+          exit "$status"
       - uses: taiki-e/install-action@f84dff0ad3f25ff0e5dc531e626734a4e7d11ac7 # cargo-audit
+        if: always()
       - name: Rust dependencies (cargo audit)
-        run: cargo audit
+        if: always()
+        run: |
+          set +e
+          cargo audit > "$RUNNER_TEMP/supply-chain/cargo-workspace.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/supply-chain/cargo-workspace.log"
+          exit "$status"
       - name: Rust kernel dependencies (cargo audit; its lockfile is outside the workspace)
-        run: cargo audit --file executor/exec-kernel-py/Cargo.lock
+        if: always()
+        run: |
+          set +e
+          cargo audit --file executor/exec-kernel-py/Cargo.lock > "$RUNNER_TEMP/supply-chain/cargo-kernel.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/supply-chain/cargo-kernel.log"
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: supply-chain-evidence
+          path: ${{ runner.temp }}/supply-chain
+          if-no-files-found: error
 
   mutation-critical:
     name: Mutation regression gate (critical cohort)
@@ -224,7 +256,7 @@ jobs:
       - name: Run complete weekly assessment and preserve its original exit
         run: |
           paths="src/gym/domain/performance.py,src/gym/domain/sim.py,src/gym/domain/portfolio.py,src/gym/domain/portfolio_policy.py,src/gym/domain/margin.py"
-          runner="python -m pytest -x -q tests/test_performance.py tests/test_simulation.py tests/test_run_identity_golden.py tests/test_portfolio.py tests/test_portfolio_policy.py tests/test_margin.py tests/test_margin_depth_valuation.py tests/test_honest_sharpe.py tests/test_open_time_annualization.py tests/test_research_diagnostics.py tests/test_paper_sweep.py tests/test_mutation_contracts.py"
+          runner="python -m pytest -x -q tests/test_performance.py tests/test_simulation.py tests/test_run_identity_golden.py tests/test_portfolio.py tests/test_portfolio_policy.py tests/test_margin.py tests/test_margin_depth_valuation.py tests/test_honest_sharpe.py tests/test_open_time_annualization.py tests/test_research_diagnostics.py tests/test_paper_sweep.py tests/test_mutation_contracts.py tests/test_followthrough_mutation_contracts.py tests/test_followthrough_performance_contracts.py tests/test_followthrough_execution_contracts.py tests/test_followthrough_policy_contracts.py tests/test_followthrough_margin_oracles.py tests/test_followthrough_shared_target_contracts.py tests/test_followthrough_cost_model_contracts.py tests/test_shared_account_tape.py tests/test_promoted_strategies.py tests/test_single_engine_parity.py tests/test_risk_sizing.py tests/test_parkinson_volatility.py tests/test_calibrated_cost_defaults.py tests/test_impact_cost_models.py tests/test_postfill_costs.py tests/test_fractional_sizing_action.py tests/test_covariance_shrinkage.py tests/test_hierarchical_risk_parity.py tests/test_volatility_model_consumers.py tests/test_regressions_market_models.py tests/test_rebalance_comparison.py tests/test_compound_execution.py tests/test_regressions_execution_gates.py tests/test_price_band_and_reopening.py tests/test_frozen_spot_settlement.py tests/test_kernel_sizing.py"
           printf '%s\n' "mutmut==2.5.1" "paths=$paths" "tests-dir=tests" "runner=$runner" > "$RUNNER_TEMP/mutation-weekly/configuration.txt"
           set +e
           uv run --with mutmut==2.5.1 mutmut run --paths-to-mutate "$paths" --tests-dir tests --runner "$runner" > "$RUNNER_TEMP/mutation-weekly/mutmut.log" 2>&1
@@ -301,8 +333,10 @@ jobs:
           version: "0.11.23"
       - run: cargo fmt --manifest-path ../executor/exec-kernel-py/Cargo.toml --check
       - run: cargo clippy --locked --manifest-path ../executor/exec-kernel-py/Cargo.toml -- -D warnings
-      - run: uv sync --locked --group dev --group research
-      - run: uvx --from "maturin>=1.7,<2" maturin build --release -m ../executor/exec-kernel-py/Cargo.toml -o dist
+      # The whole suite includes test-only property and external-oracle checks.
+      # Match the Python job's verification profile before installing the kernel.
+      - run: uv sync --locked --group dev --group research --group verification
+      - run: uvx --from "maturin>=1.7,<2" maturin build --locked --release -m ../executor/exec-kernel-py/Cargo.toml -o dist
       - run: uv pip install --no-deps dist/*.whl
       - name: Whole suite on the Rust kernel
         run: GYM_RUST_KERNEL=1 uv run --no-sync pytest -q

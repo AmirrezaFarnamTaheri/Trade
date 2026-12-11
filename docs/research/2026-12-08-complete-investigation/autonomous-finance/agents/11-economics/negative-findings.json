@@ -1,0 +1,92 @@
+{
+  "schema": "negative-findings/1",
+  "agent": "11-economics",
+  "as_of": "2026-12-08",
+  "evidence_class": "hypothetical mechanism results and scoped evidence limitations",
+  "findings": [
+    {
+      "id": "ECON-N01",
+      "finding": "No finite capital repairs negative variable economics.",
+      "evidence": "E4 gross-edge hypotheses through10% fail before fixed-cost dilution; results/base_frontiers.csv.",
+      "limit": "Conditional on declared cost, turnover, funding and reserve assumptions; not a conclusion about all intraday strategies."
+    },
+    {
+      "id": "ECON-N02",
+      "finding": "E3 at2% gross-edge hypothesis has empty capital/capacity intersection.",
+      "evidence": "Cost floor51388888.8889 USD exceeds synthetic exit cap15625000 USD.",
+      "limit": "Assumed inputs, not owner capital requirement or observed market capacity."
+    },
+    {
+      "id": "ECON-N03",
+      "finding": "E4 at20% gross-edge hypothesis has empty capital/capacity intersection.",
+      "evidence": "Cost floor24210526.3158 USD exceeds synthetic exit cap14285714.2857 USD.",
+      "limit": "An assumed very high edge does not establish achievable alpha or safe funding."
+    },
+    {
+      "id": "ECON-N04",
+      "finding": "E5 at10% gross-edge hypothesis has empty capital/capacity intersection.",
+      "evidence": "Cost floor900000000 USD exceeds synthetic annual-notional cap105000000 USD.",
+      "limit": "Institutional frontier arithmetic only; no universal HFT impossibility claim."
+    },
+    {
+      "id": "ECON-N05",
+      "finding": "The E5 interval at20% gross edge disappears if side cost doubles.",
+      "evidence": "At0.10bps/side, minimum105882352.9412 USD exceeds105000000 USD cap; sensitivity_frontiers.csv, cost multiplier2, liquidity1, labor1.",
+      "limit": "Base0.05bps side cost itself is unverified and favorable."
+    },
+    {
+      "id": "ECON-N06",
+      "finding": "Outside reserves do not guarantee same-deadline collateral liquidity.",
+      "evidence": "Three of27 frozen linear collateral cases fail; E5 doubled variation stress with unavailable external reserve leaves0.12 of total equity cash shortfall.",
+      "limit": "Not a calibrated probability, full liquidation engine or insolvency conclusion."
+    },
+    {
+      "id": "ECON-N07",
+      "finding": "Cash budgets materially understate resource cost when owner labor is unpaid.",
+      "evidence": "E0 cash6000 versus full42000; E1 cash24000 versus full84000 USD/year, under stated shadow rates.",
+      "limit": "Owner opportunity value is not known; learning/leisure value may justify a noncommercial objective."
+    },
+    {
+      "id": "ECON-N08",
+      "finding": "Arithmetic coverage is not operational continuity.",
+      "evidence": "One active24x7 seat at20% absence requires at least6 whole people; two distinct-role pools12. Actual skills/roster/incident competence were not supplied.",
+      "limit": "No universal headcount requirement or staffing certification; pager duty differs from an active seat."
+    },
+    {
+      "id": "ECON-N09",
+      "finding": "Databento current numerical price quote was not accepted.",
+      "evidence": "Direct extraction returned JavaScript instructions; search excerpt contained an obsolete2025 transition reference. ECON-S12.",
+      "limit": "This is a source-access/quality limitation, not an assessment of the vendor or its price competitiveness."
+    },
+    {
+      "id": "ECON-N10",
+      "finding": "Direct opens of older Sharpe and Berk-Green primary pages failed.",
+      "evidence": "Primary search reprint/abstract available; direct web open internal errors retained in research notes. ECON-S01,S02.",
+      "limit": "Only limited benchmark arithmetic and theoretical decreasing-returns claims are used; full independent paper replication not performed."
+    },
+    {
+      "id": "ECON-N11",
+      "finding": "Existing project cost/capacity components do not establish full economic feasibility.",
+      "evidence": "Inspected source explicitly labels public-print/queue outputs modeled and unfunded. Expected-edge declarations and operating-cost inputs exist but do not validate their values. ECON-S13\u2013S20.",
+      "limit": "Scoped read-only finding; do not claim no economic handling exists."
+    },
+    {
+      "id": "ECON-N12",
+      "finding": "Prior accepted repair tests are not merged or funded readiness evidence.",
+      "evidence": "Separate commit3ffad5a receipt leaves nativeWindows/browser/remoteCI gates open and funded_authority false. ECON-S21.",
+      "limit": "No rerun by this specialist; no source modification or protected cohort consumption."
+    },
+    {
+      "id": "ECON-N13",
+      "finding": "No actual alpha, owner-specific resources, customer demand or capacity has been estimated.",
+      "evidence": "ECON-X01 has no financial return samples or customer data. All operating, liquidity and edge values are assumptions.",
+      "limit": "Feasibility-grid counts are not probabilities; benefit hurdles are not revenue."
+    },
+    {
+      "id": "ECON-N14",
+      "finding": "The annual strategy-equity frontier is not a whole-owner or multi-year business valuation.",
+      "evidence": "Operating runway and setup are separately quantified, but external-runway alternative yield, borrowed business working-capital interest, investor tax and full dated NPV are not estimated.",
+      "limit": "Extend the perimeter consistently before owner affordability/return claims; never add a generic opportunity-cost charge twice or setup both upfront and amortized."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "thesis-lifecycle-review-commit-proof/1",
+  "recorded_utc": "2026-12-09T00:26:20.815196+00:00",
+  "source_commit": "347b413606951f6181afede3e0b4f0bc9b1db96f",
+  "validated_source_bytes": {
+    "gym-core/src/gym/services/thesis_lifecycle.py": {
+      "sha256": "6b5e38bd0bd9783521397b2f72b8db3218c3671a3058e1c0346426af7e9e8975",
+      "matches_validated_bytes": true
+    },
+    "gym-core/src/gym/services/thesis_lifecycle_state.py": {
+      "sha256": "b8b5a5dbf000b5cb6b2fae70ebdf642a32061d0be35720a9e57a880ee454143c",
+      "matches_validated_bytes": true
+    },
+    "gym-core/tests/test_thesis_lifecycle.py": {
+      "sha256": "93f7a94f716e2cf476b46f7d478545d23ea2ff14be66205252152e79cf3e2134",
+      "matches_validated_bytes": true
+    }
+  },
+  "committed_delta_check": "committed-delta-check.json",
+  "scope": "Exact runtime/test bytes from final-focused.json are present in the committed patch. This proves correspondence, not final remote CI acceptance."
+}
