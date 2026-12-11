@@ -11,7 +11,6 @@ from ..domain.model import iso, now_utc
 from ..domain.paper_financial_actions import require_spot_financial_controls
 from ..domain.paper_instruments import (
     MULTI_QUOTE_ACCOUNT_SCHEMA,
-    declared_quote,
     require_decision_instruments,
 )
 from ..domain.paper_order_actions import (
