@@ -30,9 +30,10 @@ from ..domain.rl_inventory import (
 )
 
 SCHEMA = "tradinggym-rl-study/1"
-PROTOCOL_ID = "W09-RL0-RL1-LIQUIDATION-01"
+PROTOCOL_ID = "W09-RL0-RL1-LIQUIDATION-02"
 UPDATE_BUDGET = 250000
 DEFAULT_REQUEST = {"schema": SCHEMA, "training_seeds": [11, 29, 47], "training_episodes": 256,
+                   "validation_seed": 60001, "validation_paths": 64,
                    "evaluation_seed": 70001, "evaluation_paths": 128, "q_epochs": 8}
 
 
@@ -60,11 +61,13 @@ def _request(body):
         raise ValueError("one to five integer training seeds required")
     if len(set(seeds)) != len(seeds):
         raise ValueError("duplicate training seed would duplicate a fit")
-    for seed in (*seeds, config["evaluation_seed"]):
+    cohort_seeds = (*seeds, config["validation_seed"], config["evaluation_seed"])
+    for seed in cohort_seeds:
         _bounded(seed, 0, 10**8, "seed")
-    if config["evaluation_seed"] in seeds:
-        raise ValueError("training and evaluation seeds must be disjoint")
+    if len(set(cohort_seeds)) != len(cohort_seeds):
+        raise ValueError("training, validation and final-test seeds must be disjoint")
     _bounded(config["training_episodes"], 8, 512, "training episodes")
+    _bounded(config["validation_paths"], 2, 512, "validation paths")
     _bounded(config["evaluation_paths"], 2, 512, "evaluation paths")
     _bounded(config["q_epochs"], 1, 32, "Q epochs")
     if type(config.get("spec", {})) is not dict:
@@ -126,14 +129,25 @@ def _empirical_model(data):
     return lambda state, action: outcomes.get((state.market, action), ())
 
 
-def _fit_q(spec, data, seed, epochs):
+def _q_policy(support, values):
+    return {InventoryState(*state): max(actions, key=lambda action: (values[state, action], -action))
+            for state, actions in support.items()}
+
+
+def _validation_score(spec, paths, seed, policy):
+    return fmean(_rollout(spec, "nominal", path["path_id"], path, "Q", seed, policy,
+                          retain_trace=False)["utility"] for path in paths)
+
+
+def _fit_q(spec, data, seed, epochs, validation_paths):
     support = defaultdict(set)
     for row in data:
         support[tuple(row["state"])].add(row["action"])
     values = dict.fromkeys(((state, action) for state, actions in support.items() for action in actions), 0.0)
     replay = _rng("Q-replay", seed)
     order = list(range(len(data)))
-    for _ in range(epochs):
+    history, best_policy, best_score, best_epoch = [], None, None, 0
+    for epoch in range(1, epochs + 1):
         replay.shuffle(order)
         for index in order:
             row = data[index]
@@ -145,18 +159,24 @@ def _fit_q(spec, data, seed, epochs):
                     marked_value(spec, replace(InventoryState(*successor), time=spec.horizon)),
                 ))
             values[state, action] += 0.1 * (target - values[state, action])
-    return {InventoryState(*state): max(actions, key=lambda action: (values[state, action], -action))
-            for state, actions in support.items()}
+        policy = _q_policy(support, values)
+        score = _validation_score(spec, validation_paths, seed, policy)
+        history.append({"epoch": epoch, "mean_validation_utility": score})
+        if best_score is None or score > best_score:
+            best_policy, best_score, best_epoch = policy, score, epoch
+    return best_policy, {"selected_epoch": best_epoch, "mean_validation_utility": best_score,
+                         "selection_rule": "BEST_MEAN_VALIDATION_UTILITY_EARLIEST_EPOCH_TIE_BREAK",
+                         "history": history}
 
 
 def _policy_rows(policy):
     return [[state.key(), action] for state, action in sorted(policy.items())]
 
 
-def _fit(spec, config, seed):
+def _fit(spec, config, seed, validation_paths):
     data = _training_data(spec, seed, config["training_episodes"])
     start = perf_counter()
-    q_policy = _fit_q(spec, data, seed, config["q_epochs"])
+    q_policy, selection = _fit_q(spec, data, seed, config["q_epochs"], validation_paths)
     q_seconds = perf_counter() - start
     model = _empirical_model(data)
     start = perf_counter()
@@ -170,15 +190,28 @@ def _fit(spec, config, seed):
     mpc_seconds = perf_counter() - start
     policies = {"Q": q_policy, "EMPIRICAL_DP": dp.policy, "EMPIRICAL_MPC": mpc.policy}
     raw_policies = {name: _policy_rows(policy) for name, policy in policies.items()}
-    trials = [{"trial_id": f"{name}:{seed}", "algorithm": name, "training_seed": seed,
-               "status": "COMPLETED_FROZEN", "selected": False, "selection": "NO_SELECTION_ALL_FITS_RETAINED",
-               "training_observation_sha256": _digest(data), "training_observations": len(data),
-               "policy_sha256": _digest(raw_policies[name]), "states": len(policies[name]),
-               "value_updates": updates, "update_budget": UPDATE_BUDGET, "runtime_seconds": seconds}
-              for name, updates, seconds in (("Q", len(data) * config["q_epochs"], q_seconds),
-                                              ("EMPIRICAL_DP", dp.updates, dp_seconds),
-                                              ("EMPIRICAL_MPC", mpc.updates, mpc_seconds))]
-    return policies, {"training_seed": seed, "observations": data, "policies": raw_policies, "trials": trials}
+    validation_records = [
+        _rollout(spec, "nominal", path["path_id"], path, name, seed, policy, retain_trace=index < 2)
+        for name, policy in policies.items() for index, path in enumerate(validation_paths)
+    ]
+    validation_scores = {name: fmean(row["utility"] for row in validation_records if row["policy"] == name)
+                         for name in policies}
+    path_identity = _digest([row["path_sha256"] for row in validation_paths])
+    trials = [{
+        "trial_id": f"{name}:{seed}", "algorithm": name, "training_seed": seed,
+        "status": "COMPLETED_FROZEN", "selected": False,
+        "selection": (selection["selection_rule"] if name == "Q" else "FIXED_SOLVER_NO_VALIDATION_SELECTION"),
+        "selected_epoch": selection["selected_epoch"] if name == "Q" else None,
+        "validation_mean_utility": validation_scores[name], "validation_paths_sha256": path_identity,
+        "training_observation_sha256": _digest(data), "training_observations": len(data),
+        "policy_sha256": _digest(raw_policies[name]), "states": len(policies[name]),
+        "value_updates": updates, "update_budget": UPDATE_BUDGET, "runtime_seconds": seconds,
+    } for name, updates, seconds in (("Q", len(data) * config["q_epochs"], q_seconds),
+                                     ("EMPIRICAL_DP", dp.updates, dp_seconds),
+                                     ("EMPIRICAL_MPC", mpc.updates, mpc_seconds))]
+    return policies, {"training_seed": seed, "observations": data, "policies": raw_policies,
+                      "validation_selection": {**selection, "validation_paths_sha256": path_identity},
+                      "validation_records": validation_records, "trials": trials}
 
 
 def _fixed_action(name, spec, state):
@@ -291,15 +324,20 @@ def _difference(case, seed, values):
 
 
 def evaluate_rl_study(request):
-    """Return reproducible research artifacts; source data and all fits are retained."""
+    """Fit on training episodes, select Q epochs on validation paths, and freeze before final tests."""
     config, spec = _request(request)
+    validation_paths = []
+    for index in range(config["validation_paths"]):
+        path = _path(spec, "nominal", _rng("validation", config["validation_seed"], index))
+        validation_paths.append({"path_id": f"validation:nominal:{index:05}", "path_sha256": _digest(path), **path})
     fits, artifacts = {}, []
     for seed in config["training_seeds"]:
-        fits[seed], artifact = _fit(spec, config, seed)
+        fits[seed], artifact = _fit(spec, config, seed, validation_paths)
         artifacts.append(artifact)
     freeze = [{key: value for key, value in trial.items() if key != "runtime_seconds"}
               for artifact in artifacts for trial in artifact["trials"]]
     policy_freeze = _digest(freeze)  # Bound before generating any final trajectory.
+    validation_rows = [row for artifact in artifacts for row in artifact["validation_records"]]
     rows, paths, oracle_receipts = [], [], []
     for case in CASES:
         actual = case_spec(spec, case)
@@ -328,6 +366,10 @@ def evaluate_rl_study(request):
             "debt_settlement_performed": False,
             "terminal_debt_diagnostic_basis": "HYPOTHETICAL_FULL_CASH_REPAYMENT_WITHOUT_SETTLEMENT",
             "registered_default_profile": config == DEFAULT_REQUEST and spec == InventorySpec(),
+            "cohort_roles": {"training": "FIT_ONLY", "validation": "Q_EARLY_STOPPING_AND_DIAGNOSTICS",
+                             "final_test": "FROZEN_POLICY_EVALUATION_ONLY"},
+            "validation_seed": config["validation_seed"], "validation_paths": validation_paths,
+            "validation_policy_records": validation_rows, "validation_summaries": _summaries(validation_rows),
             "policy_freeze_before_final_paths_sha256": policy_freeze, "training_runs": artifacts,
             "trial_census": freeze, "evaluation_paths": paths, "episode_policy_records": rows,
             "unique_evaluation_path_units": len(paths), "episode_policy_record_count": len(rows),
@@ -339,4 +381,5 @@ def evaluate_rl_study(request):
                             "Terminal marks are not liquidation proceeds; inventory, interest and unpaid debt survive horizon end.",
                             "cash_after_debt and remaining_debt describe hypothetical full-cash repayment; cash_before_debt and gross_debt remain the actual modeled balances, with no settlement transition.",
                             "Unknown model support uses abstention and a constant-mark fallback approximation, not an identified return.",
+                            "Validation and final-test paths are disjoint synthetic cohorts, not real-market out-of-sample evidence.",
                             "Real offline support, calibrated queue/impact/financing data, protected shadow and independent promotion remain BLOCKED."]}
