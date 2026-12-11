@@ -314,8 +314,26 @@ def _journal_paths(root, destination_root):
     return paths
 
 
+def _restore_journal_modes(conn, original_modes):
+    failures = []
+    for schema in reversed(("main", "peer")):
+        original = original_modes.get(schema)
+        if original is None:
+            continue
+        try:
+            current = conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0]
+            if current != original:
+                current = conn.execute(f"PRAGMA {schema}.journal_mode={original}").fetchone()[0]
+            if current != original:
+                failures.append(f"{schema}: expected {original}, got {current}")
+        except sqlite3.Error as error:
+            failures.append(f"{schema}: {error}")
+    if failures:
+        raise RuntimeError("could not restore original SQLite journal modes: " + "; ".join(failures))
+
+
 def _cross_journal_transfer(root, destination_root, request, *, store):
-    """Use SQLite's attached rollback journals, never independent WAL commits."""
+    """Use attached rollback journals atomically, then restore each database's mode."""
     if store not in ("demo", "live"):
         raise ValueError("invalid experiment store")
     paths = _journal_paths(root, destination_root)
@@ -326,30 +344,39 @@ def _cross_journal_transfer(root, destination_root, request, *, store):
         conn.execute("ATTACH DATABASE ? AS peer", (paths["destination"].as_uri() + "?mode=rw",))
         for schema in ("main", "peer"):
             verify_schema(conn, schema=schema)
-        for schema in ("main", "peer"):
-            # SQLite's super-journal protocol is not atomic across WAL databases.
-            if conn.execute(f"PRAGMA {schema}.journal_mode=DELETE").fetchone()[0] != "delete":
-                raise ValueError("cross-journal settlement requires exclusive rollback-journal access")
-            conn.execute(f"PRAGMA {schema}.synchronous=EXTRA")
-        conn.execute("BEGIN EXCLUSIVE")
+        original_modes = {}
         try:
             for schema in ("main", "peer"):
-                if (conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0] != "delete"
-                        or conn.execute(f"PRAGMA {schema}.synchronous").fetchone()[0] != 3):
-                    raise ValueError("cross-journal settlement requires durable rollback journals")
-                verify_schema(conn, schema=schema)
-            registries = {side: RegistryEventView(conn, paths[side].parent, store=store, schema=schema)
-                          for side, schema in zip(SIDES, ("main", "peer"))}
-            # Root binding is path-specific, not an authenticated custody identity.
-            refs = {side: digest(str(paths[side])) for side in SIDES}
-            result = _settle_cross_journals(registries, refs, request, now_utc(), store)
-            conn.commit()
-            return result
-        except BaseException:
-            conn.rollback()
+                original_modes[schema] = conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0]
+            for schema in ("main", "peer"):
+                # SQLite's super-journal protocol is not atomic across WAL databases.
+                if conn.execute(f"PRAGMA {schema}.journal_mode=DELETE").fetchone()[0] != "delete":
+                    raise ValueError("cross-journal settlement requires exclusive rollback-journal access")
+                conn.execute(f"PRAGMA {schema}.synchronous=EXTRA")
+            conn.execute("BEGIN EXCLUSIVE")
+            try:
+                for schema in ("main", "peer"):
+                    if (conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0] != "delete"
+                            or conn.execute(f"PRAGMA {schema}.synchronous").fetchone()[0] != 3):
+                        raise ValueError("cross-journal settlement requires durable rollback journals")
+                    verify_schema(conn, schema=schema)
+                registries = {side: RegistryEventView(conn, paths[side].parent, store=store, schema=schema)
+                              for side, schema in zip(SIDES, ("main", "peer"))}
+                # Root binding is path-specific, not an authenticated custody identity.
+                refs = {side: digest(str(paths[side])) for side in SIDES}
+                result = _settle_cross_journals(registries, refs, request, now_utc(), store)
+                conn.commit()
+            except BaseException:
+                conn.rollback()
+                raise
+        except BaseException as error:
+            try:
+                _restore_journal_modes(conn, original_modes)
+            except BaseException as restore_error:
+                error.add_note(f"SQLite journal-mode restoration also failed: {restore_error!r}")
             raise
-
-
+        _restore_journal_modes(conn, original_modes)
+        return result
 def _settle_cross_journals(registries, refs, request, consumed, store):
     identity = digest({"request": request, "store": store})
     existing = {side: find_batches(registry, "request_id", request["request_id"])
