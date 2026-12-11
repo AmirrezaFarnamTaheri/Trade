@@ -236,6 +236,24 @@ def _balance_residuals(old, new, expected):
     return rows
 
 
+def _validate_order_selection(orders):
+    """Require bounded, distinct orders with explicit asset denominations."""
+    if type(orders) is not list or not 1 <= len(orders) <= 64:
+        raise ValueError("one through 64 explicitly selected orders required")
+    seen = set()
+    for order in orders:
+        if type(order) is not dict or set(order) != {"client_id", "base_asset", "quote_asset"}:
+            raise ValueError("explicit order identity and asset denominations required")
+        ident = order["client_id"]
+        if not isinstance(ident, str) or not 1 <= len(ident) <= 96 or ident in seen:
+            raise ValueError("bounded distinct order identities required")
+        seen.add(ident)
+        base, quote = order["base_asset"], order["quote_asset"]
+        if (any(not isinstance(asset, str) or not re.fullmatch(r"[A-Z0-9]{1,20}", asset)
+                for asset in (base, quote)) or base == quote):
+            raise ValueError("invalid or identical asset denominations")
+
+
 class ExternalJournal:
     """Append-only display projection. This is NOT the Executor money ledger."""
     def __init__(self, path: Path, *, readonly: bool = False):
@@ -386,20 +404,7 @@ class ExternalJournal:
                 raise ValueError("use either one order or an explicit order set")
         else:
             orders = [{"client_id": client_id, "base_asset": base_asset, "quote_asset": quote_asset}]
-        if type(orders) is not list or not 1 <= len(orders) <= 64:
-            raise ValueError("one through 64 explicitly selected orders required")
-        seen = set()
-        for order in orders:
-            if type(order) is not dict or set(order) != {"client_id", "base_asset", "quote_asset"}:
-                raise ValueError("explicit order identity and asset denominations required")
-            ident = order["client_id"]
-            if not isinstance(ident, str) or not 1 <= len(ident) <= 96 or ident in seen:
-                raise ValueError("bounded distinct order identities required")
-            seen.add(ident)
-            base, quote = order["base_asset"], order["quote_asset"]
-            if (any(not isinstance(asset, str) or not re.fullmatch(r"[A-Z0-9]{1,20}", asset)
-                    for asset in (base, quote)) or base == quote):
-                raise ValueError("invalid or identical asset denominations")
+        _validate_order_selection(orders)
         before_at, after_at = _utc(before_at), _utc(after_at)
         if before_at >= after_at:
             raise ValueError("balance comparison needs increasing observation times")

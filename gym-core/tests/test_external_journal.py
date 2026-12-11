@@ -479,3 +479,26 @@ def test_balance_history_rejects_missing_or_ambiguous_intermediate_checkpoint(tm
         operator_action(tmp_path, "external-order-balance-check", {"account_id": "main",
             "checkpoints": checkpoints, "balance_basis": "VALUE_IS_TOTAL",
             "orders": [{"client_id": "manual-1", "base_asset": "BTC", "quote_asset": "USDT"}]})
+
+
+@pytest.mark.parametrize("selection, match", [
+    ({"orders": []}, "one through 64"),
+    ({"orders": [{}]}, "explicit order identity"),
+    ({"orders": [{"client_id": "", "base_asset": "BTC", "quote_asset": "USDT"}]}, "bounded distinct"),
+    ({"orders": [{"client_id": "manual-1", "base_asset": "btc", "quote_asset": "USDT"}]}, "denominations"),
+    ({"orders": [{"client_id": "manual-1", "base_asset": "BTC", "quote_asset": "BTC"}]}, "denominations"),
+    ({"orders": [{"client_id": "manual-1", "base_asset": "BTC", "quote_asset": "USDT"}] * 65}, "one through 64"),
+    ({"orders": [{"client_id": "manual-1", "base_asset": "BTC", "quote_asset": "USDT"}],
+      "client_id": "manual-1"}, "either one order"),
+    ({"client_id": "manual-1", "base_asset": "BTC", "quote_asset": None}, "denominations"),
+])
+def test_balance_comparison_rejects_malformed_order_selection_before_readback(tmp_path, selection, match):
+    path = tmp_path / "external_journal.db"
+    with ExternalJournal(path):
+        pass
+    original = path.read_bytes()
+    with ExternalJournal(path, readonly=True) as journal:
+        with pytest.raises(ValueError, match=match):
+            journal.compare_reported_fills(account_id="main", before_at="2026-10-31T15:00:00Z",
+                after_at="2026-10-31T15:01:00Z", balance_basis="VALUE_IS_TOTAL", **selection)
+    assert path.read_bytes() == original
