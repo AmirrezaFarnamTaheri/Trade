@@ -96,7 +96,7 @@ def test_invalid_or_leaky_protocol_is_rejected_before_fitting(changes):
 def test_validation_cohort_is_disjoint_and_used_before_final_holdout(study):
     assert study["cohort_roles"] == {
         "training": "FIT_ONLY",
-        "validation": "Q_EARLY_STOPPING_AND_DIAGNOSTICS",
+        "validation": "Q_CHECKPOINT_SELECTION_AND_DIAGNOSTICS",
         "final_test": "FROZEN_POLICY_EVALUATION_ONLY",
     }
     assert study["validation_seed"] == 701
