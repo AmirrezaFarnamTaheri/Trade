@@ -12,6 +12,8 @@ from ..domain.persistent_paper import account_predecessor_cutoff
 from ..domain.portfolio_horizon_arbitration import arbitrate_horizons
 from ..domain.portfolio_horizon_review import (
     MAX_REVIEWS,
+    MULTI_QUOTE_SCHEMA,
+    review_quote,
     validate_consumption,
     validate_request,
 )
@@ -45,11 +47,13 @@ def _records(registry, account_id, request_id):
     return count, previous, found
 
 
-def _pending_at(registry, account_id, through_seq):
+def _pending_at(registry, account_id, through_seq, *, multi=False):
+    kinds = ("'DECISION','TREASURY_ACTION','ORDER_ACTION','ACCOUNT_TRANSFER_LEG'"
+             + (",'FINANCIAL_ACTION'" if multi else ""))
     rows = registry.conn.execute("SELECT a.id FROM events a WHERE a.seq<=? "
         "AND json_extract(a.body,'$.family')=? AND json_extract(a.body,'$.account_id')=? "
         "AND json_extract(a.body,'$.store')=? "
-        "AND json_extract(a.body,'$.record_type') IN ('DECISION','TREASURY_ACTION','ORDER_ACTION','ACCOUNT_TRANSFER_LEG') "
+        f"AND json_extract(a.body,'$.record_type') IN ({kinds}) "
         "AND NOT EXISTS (SELECT 1 FROM events r WHERE r.seq<=? AND r.parent=a.id "
         "AND json_extract(r.body,'$.family')=? AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE') ORDER BY a.seq",
         (through_seq, ACCOUNT_FAMILY, account_id, registry.store, through_seq, ACCOUNT_FAMILY))
@@ -59,8 +63,7 @@ def _pending_at(registry, account_id, through_seq):
 def _account_guard(request, account, previous, consumed_at):
     if any(request[key] != account[key] for key in ("owner_id", "mandate_id", "account_id")):
         raise ValueError("horizon review cannot cross the canonical account mandate")
-    if request.get("quote_asset", "USDT") != account.get("quote_asset", "USDT"):
-        raise ValueError("horizon review quote differs from the canonical account denomination")
+    review_quote(request, account)
     if request["expected_account_revision"] != account["revision"]:
         raise ValueError("stale expected account revision")
     bound = account_predecessor_cutoff(account)
@@ -115,7 +118,7 @@ def _response(registry, record):
         (through, ACCOUNT_FAMILY, request["account_id"], registry.store)).fetchone()
     if source != (record["parent"],):
         raise ValueError("horizon review registry snapshot does not select its canonical parent")
-    pending = _pending_at(registry, request["account_id"], through)
+    pending = _pending_at(registry, request["account_id"], through, multi=request["schema"] == MULTI_QUOTE_SCHEMA)
     expected = arbitrate_horizons(request, account, consumed, pending)
     expected["source_manifest_sha256"] = record["source_identity"]["manifest_sha256"]
     if report != expected:
@@ -140,7 +143,8 @@ def _append(registry, request, account, previous):
         consumed = now_utc()
         _account_guard(request, account, previous, consumed)
         through = registry.conn.execute("SELECT max(seq) FROM events").fetchone()[0]
-        report = arbitrate_horizons(request, account, consumed, _pending_at(registry, request["account_id"], through))
+        pending = _pending_at(registry, request["account_id"], through, multi=request["schema"] == MULTI_QUOTE_SCHEMA)
+        report = arbitrate_horizons(request, account, consumed, pending)
         report["source_manifest_sha256"] = manifest["manifest_sha256"]
         if len(json.dumps(report, allow_nan=False).encode()) > 1024 * 1024:
             raise ValueError("horizon review report exceeds one MiB")

@@ -13,9 +13,17 @@ from .decision_workflow import BASE_EXPONENT, SYMBOLS
 from .execution.feasibility import compute_worst_case_fee_envelope
 from .market_models import instant
 from .model import iso
-from .paper_instruments import cash_scale
+from .paper_financial_actions import pending_cash_fx
+from .paper_instruments import (
+    CASH_SCALES,
+    account_instruments,
+    cash_scale,
+    instrument_set,
+    require_available,
+)
 from .persistent_paper_treasury import require_trading_access, reserved_quanta
 from .portfolio_evidence_review import ASSET_CLASSES
+from .portfolio_horizon_review import MULTI_QUOTE_SCHEMA, review_quote
 from .portfolio_review_routing import holding_exposure
 
 
@@ -25,9 +33,9 @@ def _ceil(value):
 
 def _instruments(account, request, consumed_at, quote):
     if "instruments" in account:
-        from .paper_instruments import instrument_set, require_available
-
-        contracts = {bundle.base.asset: bundle for bundle in instrument_set(account["instruments"], quote_scale=quote).values()}
+        bundles = (account_instruments(account) if request["schema"] == MULTI_QUOTE_SCHEMA
+                   else instrument_set(account["instruments"], quote_scale=quote))
+        contracts = {bundle.base.asset: bundle for bundle in bundles.values() if bundle.quote == quote}
         unavailable = []
         for asset, bundle in contracts.items():
             try:
@@ -39,13 +47,15 @@ def _instruments(account, request, consumed_at, quote):
     return {}, []
 
 
-def _scales(account, contracts, quote):
+def _scales(account, contracts, quote, *, multi=False):
     if "instruments" in account:
         scales = {asset: bundle.base.atomic_exponent for asset, bundle in contracts.items()}
     else:
         scales = {symbol[:-4]: BASE_EXPONENT for symbol in SYMBOLS}
+    canonical = ({**CASH_SCALES, **{bundle.base.asset: bundle.base.atomic_exponent
+                  for bundle in account_instruments(account).values()}} if multi else {**scales, quote.asset: quote.atomic_exponent})
     for row in account["report"]["account"]["balances"]:
-        expected = quote.atomic_exponent if row["asset"] == quote.asset else scales.get(row["asset"])
+        expected = canonical.get(row["asset"])
         if expected is None or row["atomic_exponent"] != expected:
             raise ValueError("holding denomination differs from the canonical instrument contract")
     return scales
@@ -61,9 +71,8 @@ def _balances(account, category):
 
 def _resources(request, account, consumed_at):
     projection = account["report"]["account"]
-    quote = cash_scale(request.get("quote_asset", "USDT"))
-    if account.get("quote_asset", "USDT") != quote.asset:
-        raise ValueError("horizon review quote differs from canonical account denomination")
+    quote = review_quote(request, account)
+    multi = request["schema"] == MULTI_QUOTE_SCHEMA
     exposure = holding_exposure(projection, request["marks"], quote_asset=quote.asset)
     values = [value for asset, value in exposure["values"].items() if asset != quote.asset]
     gross = None if any(value is None for value in values) else _ceil(sum(values, Fraction(0)) * 10**quote.atomic_exponent)
@@ -72,16 +81,18 @@ def _resources(request, account, consumed_at):
     contracts, unavailable = _instruments(account, request, consumed_at, quote)
     return {"available": available, "holdings": _balances(account, ASSET_CLASSES), "gross": gross,
             "cash": max(0, cash - request["minimum_cash_quanta"]), "native_cash": cash,
-            "missing_assets": exposure["missing_assets"], "scales": _scales(account, contracts, quote),
+            "missing_assets": exposure["missing_assets"], "scales": _scales(account, contracts, quote, multi=multi),
             "quote": quote, "contracts": contracts, "unavailable_instruments": unavailable}
 
 
-def _account_blockers(account, consumed_at, pending):
+def _account_blockers(account, consumed_at, pending, *, multi=False):
     result = []
     if account["report"]["account"]["reconciliation_breaks"]:
         result.append("NATIVE_RECONCILIATION_BREAK")
     if account["pending_order_ids"] or account["pending_treasury_movements"] or pending:
         result.append("NATIVE_OPERATIONS_PENDING")
+    if multi and pending_cash_fx(account["report"]["account"]["balances"]):
+        result.append("NATIVE_FX_SETTLEMENT_PENDING")
     try:
         require_trading_access(account["treasury"], consumed_at)
     except ValueError:
@@ -207,7 +218,8 @@ def source_account(account):
 def arbitrate_horizons(request, account, consumed_at, pending=()):
     resources = _resources(request, account, consumed_at)
     ranked, objectives, marks = _ranked(request, resources)
-    blockers = _account_blockers(account, consumed_at, pending)
+    multi = request["schema"] == MULTI_QUOTE_SCHEMA
+    blockers = _account_blockers(account, consumed_at, pending, multi=multi)
     budget = {"cash": resources["cash"], "entry": 0, "gross_added": 0, "objectives": {}}
     conflicts, used, items = _conflicts(ranked), set(), []
     for row in ranked:
@@ -225,13 +237,18 @@ def arbitrate_horizons(request, account, consumed_at, pending=()):
             "declared_fee_quote_quanta": str(row["fee_quote_quanta"])})
     selected = [row["proposal_id"] for row in items if row["status"].startswith("SELECTED_")]
     gross = resources["gross"]
+    primary = cash_scale(account.get("quote_asset", "USDT"))
+    protected = reserved_quanta(account["treasury"])
     return {"status": "SCENARIO_SELECTED" if selected else "NO_SCENARIO_ACTION",
         "as_of": request["as_of"], "expires_at": request["expires_at"], "consumed_at": iso(consumed_at),
         "source_account": source_account(account), "items": items, "selected_proposal_ids": selected,
         "pending_operation_ids": list(pending), "account_blockers": blockers,
         "resources": {"quote_asset": resources["quote"].asset, "quote_atomic_exponent": resources["quote"].atomic_exponent,
             "native_available_quote_quanta": str(resources["native_cash"]),
-            "protected_treasury_quote_quanta": str(reserved_quanta(account["treasury"])),
+            "protected_treasury_quote_quanta": str(protected if primary == resources["quote"] else 0),
+            **({"primary_treasury_reserve": {"asset": primary.asset, "atomic_exponent": primary.atomic_exponent,
+                                           "quanta": str(protected)},
+                "execution_sleeve_assets": sorted(resources["scales"])} if multi else {}),
             "minimum_cash_quanta": str(request["minimum_cash_quanta"]),
             "remaining_scenario_cash_quanta": str(budget["cash"]),
             "selected_entry_quote_quanta": str(budget["entry"]),
@@ -242,7 +259,8 @@ def arbitrate_horizons(request, account, consumed_at, pending=()):
             "missing_mark_assets": resources["missing_assets"],
             "unavailable_instrument_assets": resources["unavailable_instruments"]},
         "ranking_policy": "NATIVE_CAPITAL_ARBITER_DECLARED_RANK_EXACT_VALUE_PER_CAPITAL_TIME",
-        "risk_basis": "POSITIVE_NONCASH_HOLDINGS_AT_BID_PLUS_ENTRY_PRINCIPAL_AT_ASK_NO_EXIT_NETTING",
+        "risk_basis": ("ALL_POSITIVE_NONSELECTED_QUOTE_HOLDINGS_AT_BID_PLUS_ENTRY_PRINCIPAL_AT_ASK_NO_EXIT_NETTING"
+                       if multi else "POSITIVE_NONCASH_HOLDINGS_AT_BID_PLUS_ENTRY_PRINCIPAL_AT_ASK_NO_EXIT_NETTING"),
         "scenario_basis": "DECLARED_UNQUALIFIED_PROPOSALS_AND_QUOTES_NOT_EXECUTION_FEASIBILITY",
         "financial_arbitration": "OBSERVATIONAL_SCENARIO_STRAT_04_RUNTIME_GATE_RETAINED",
         "projected_exit_proceeds_used_as_cash": False, "scenario_allocations_are_reservations": False,

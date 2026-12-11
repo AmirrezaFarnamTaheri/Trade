@@ -553,3 +553,58 @@ def test_horizon_budget_uses_quote_and_cannot_spend_reserve(tmp_path, monkeypatc
     assert result["resources"]["remaining_scenario_cash_quanta"] == str(96*units)
     assert accounts.read_paper_account(root, "case-1") == initial
     assert review.assess_portfolio_horizons(root, value) == receipt
+
+
+def multi_quote_scenario(tmp_path, monkeypatch):
+    from tests.test_paper_order_actions import multi_quote_opening
+
+    root, initial, value, clock = setup(tmp_path, monkeypatch, initial=multi_quote_opening(),
+        positions=[{"symbol": "SOLUSDT", "quantity": "1", "cost_basis_quote": "100"}])
+    value.update(schema="tradinggym-portfolio-horizon-review/3", quote_asset="USD",
+        marks=[mark("ETH"), mark("SOL"), {**mark("USDT"), "bid_quote": "1", "ask_quote": "1"}],
+        minimum_cash_quanta=10000, max_entry_quote_quanta=100000, max_gross_exposure_quote_quanta=200000)
+    value["proposals"] = [proposal("entry", "ETH", "long-term", 1000000)]
+    value["proposals"][0]["fee_quote_quanta"] = 100
+    return root, initial, value, clock
+
+
+def test_multi_quote_horizon_preserves_selected_cash_and_marks_all_held_assets(tmp_path, monkeypatch):
+    root, initial, value, clock = multi_quote_scenario(tmp_path, monkeypatch)
+    receipt = review.assess_portfolio_horizons(root, value)
+    report = receipt["report"]
+    assert report["selected_proposal_ids"] == ["entry"]
+    assert report["resources"]["native_available_quote_quanta"] == "100000"
+    assert report["resources"]["protected_treasury_quote_quanta"] == "0"
+    assert report["resources"]["primary_treasury_reserve"] == {
+        "asset": "USDT", "atomic_exponent": 6, "quanta": "300000000"}
+    assert report["resources"]["initial_gross_exposure_quote_quanta"] == "110000"
+    assert report["resources"]["risk_test_gross_exposure_quote_quanta"] == "120000"
+    assert report["resources"]["remaining_scenario_cash_quanta"] == "79900"
+    assert report["resources"]["execution_sleeve_assets"] == ["ETH"]
+    assert report["risk_basis"].startswith("ALL_POSITIVE_NONSELECTED_QUOTE_HOLDINGS")
+    assert report["order_submitted"] is False and report["funded_authority"] is False
+    assert accounts.read_paper_account(root, "case-1") == initial
+    clock["at"] += timedelta(days=1)
+    assert review.assess_portfolio_horizons(root, value) == receipt
+
+
+@pytest.mark.parametrize("missing", ["USDT", "SOL"])
+def test_multi_quote_horizon_does_not_ignore_other_currency_exposure(tmp_path, monkeypatch, missing):
+    root, _, value, _ = multi_quote_scenario(tmp_path, monkeypatch)
+    value["marks"] = [row for row in value["marks"] if row["asset"] != missing]
+    result = review.assess_portfolio_horizons(root, value)["report"]
+    assert result["items"][0]["status"] == "WAIT_UNKNOWN_HOLDING_EXPOSURE"
+    assert result["resources"]["missing_mark_assets"] == [missing]
+
+
+def test_multi_quote_horizon_rejects_cross_sleeve_orders_and_wrong_contract(tmp_path, monkeypatch):
+    root, initial, value, _ = multi_quote_scenario(tmp_path, monkeypatch)
+    with pytest.raises(ValueError, match="multi-quote|sleeve"):
+        review.assess_portfolio_horizons(root, {**value, "schema": "tradinggym-portfolio-horizon-review/2"})
+    with pytest.raises(ValueError, match="sleeve"):
+        review.assess_portfolio_horizons(root, {**value, "quote_asset": "IRR"})
+    value["proposals"] = [proposal("outside", "SOL", "long-term", 1000000, signal="EXIT")]
+    result = review.assess_portfolio_horizons(root, value)["report"]
+    assert result["items"][0]["status"] == "WAIT_UNSUPPORTED_INSTRUMENT"
+    assert not result["selected_proposal_ids"]
+    assert accounts.read_paper_account(root, "case-1") == initial
