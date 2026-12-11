@@ -6,7 +6,13 @@ from fractions import Fraction
 
 from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
 from gym.domain.spot_risk import SpotGrossRiskPolicy, illustrative_spot_stresses
-from gym.services import paper_controller, paper_controller_source, paper_financial_actions, paper_market_producer, persistent_paper
+from gym.services import (
+    paper_controller,
+    paper_controller_source,
+    paper_financial_actions,
+    paper_market_producer,
+    persistent_paper,
+)
 from gym.services.persistent_paper_snapshots import account_scope
 from tests.test_paper_market_producer import setup
 from tests.test_paper_native_controller import inline, new_falling_cut, run

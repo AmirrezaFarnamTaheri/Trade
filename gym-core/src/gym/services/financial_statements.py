@@ -12,7 +12,11 @@ from ..domain.financial_statements import FOOTNOTE_PROFILE, PROFILE
 from ..domain.market_models import fields, instant
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest
-from .financial_statement_evidence import evidence_candidates, footnote_candidates, footnote_review
+from .financial_statement_evidence import (
+    evidence_candidates,
+    footnote_candidates,
+    footnote_review,
+)
 from .financial_statement_selection import (
     StatementUnavailable,
     consumption_time,

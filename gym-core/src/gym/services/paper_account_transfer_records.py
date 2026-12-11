@@ -2,7 +2,6 @@
 
 from ..domain.decision_contracts import digest_ref
 from ..domain.market_models import fields, instant
-from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.paper_account_transfers import (
     BATCH_NET_SCHEMA,
     NET_OPERATIONS,
@@ -23,6 +22,7 @@ from ..domain.paper_account_transfers import (
 from ..domain.paper_instruments import declared_quote, instrument_set
 from ..domain.paper_treasury_actions import quanta
 from ..domain.paper_treasury_transition import plan_treasury_transition
+from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import treasury_state
 from ..domain.strategy import digest
 from .paper_account_verification import verify_account_state

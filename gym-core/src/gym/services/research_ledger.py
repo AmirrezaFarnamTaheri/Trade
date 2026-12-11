@@ -9,7 +9,11 @@ from uuid import uuid4
 
 from ..adapters.run_store import save_run
 from ..adapters.sqlite_access import open_readonly_sqlite
-from ..adapters.sqlite_migrations import enable_wal, immediate_transaction, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    immediate_transaction,
+    preflight_schema,
+)
 from ..domain.bars import BarSpec
 from ..domain.market_models import decimal, fields, quote, rate
 from ..domain.model import iso, parse_ts
@@ -17,7 +21,11 @@ from ..domain.registry import create_strategy
 from ..domain.sim import CostModel
 from ..domain.strategy import digest
 from .paper import paper
-from .research_ledger_schema import migrate_research_ledger, research_ledger_schema_version, verify_research_ledger
+from .research_ledger_schema import (
+    migrate_research_ledger,
+    research_ledger_schema_version,
+    verify_research_ledger,
+)
 from .research_worker_limits import MULTICURRENCY_WORKER_SECONDS
 from .session import ENGINE_VERSION
 

@@ -26,10 +26,16 @@ from pathlib import Path
 
 from .trading.ticket_feasibility import (
     POLICY as POLICY,
+)
+from .trading.ticket_feasibility import (
     _item,
-    check_reference_cohort_policy as check_reference_cohort_policy,
-    check_venue_instrument_feasibility as check_venue_instrument_feasibility,
     ticket_feasibility,
+)
+from .trading.ticket_feasibility import (
+    check_reference_cohort_policy as check_reference_cohort_policy,
+)
+from .trading.ticket_feasibility import (
+    check_venue_instrument_feasibility as check_venue_instrument_feasibility,
 )
 
 OBSERVATION_FRESH = timedelta(minutes=5)

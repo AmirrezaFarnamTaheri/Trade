@@ -13,7 +13,13 @@ from datetime import UTC, datetime, time
 from pathlib import Path
 
 from ..adapters.sqlite_access import open_readonly_sqlite
-from ..adapters.sqlite_migrations import enable_wal, execute_schema, fixed_schema_layout, preflight_schema, require_schema_layout
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    fixed_schema_layout,
+    preflight_schema,
+    require_schema_layout,
+)
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS looks(seq INTEGER PRIMARY KEY AUTOINCREMENT, window TEXT NOT NULL, spec TEXT NOT NULL,

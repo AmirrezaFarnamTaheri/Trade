@@ -4,12 +4,16 @@ from decimal import Decimal
 
 from gym.adapters.persistence.financial_store import FinancialStore
 from gym.domain.accounting.order_attempt import SpotOrderTerms
-from tests.test_scoped_risk import A, B, BTC, CASH, START, opening, risk
+from tests.test_scoped_risk import BTC, CASH, START, A, B, opening, risk
 
 
 def test_workflow_oms_preserves_portfolio_gate_on_feasible_direct_order(tmp_path):
     from gym.domain.execution.feasibility import (
-        FeasibilityBook, OrderFeasibilityRequest, OrderSide, PriceIntentMode, VenueInstrumentRules,
+        FeasibilityBook,
+        OrderFeasibilityRequest,
+        OrderSide,
+        PriceIntentMode,
+        VenueInstrumentRules,
         evaluate_order_feasibility,
     )
     from gym.services.trading.workflow_oms import WorkflowOMS

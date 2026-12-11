@@ -514,7 +514,10 @@ def test_cross_journal_protects_native_reserves_in_each_currency(tmp_path, monke
 
 
 def test_cross_journal_paged_history_is_scoped_to_its_own_database(tmp_path, monkeypatch):
-    from gym.services.paper_history_storage import inspect_paper_history_storage, migrate_paper_history
+    from gym.services.paper_history_storage import (
+        inspect_paper_history_storage,
+        migrate_paper_history,
+    )
 
     roots, clock, source, destination = separate_accounts(tmp_path, monkeypatch)
     for root, prior in zip(roots, (source, destination)):
@@ -534,6 +537,7 @@ def test_cross_journal_paged_history_is_scoped_to_its_own_database(tmp_path, mon
 
 def test_cross_journal_cli_explicit_destination(tmp_path, monkeypatch, capsys):
     import json
+
     from gym.cli import main
     from tests.test_workbench_cli import write
 

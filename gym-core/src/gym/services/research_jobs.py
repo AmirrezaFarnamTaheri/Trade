@@ -9,7 +9,11 @@ from pathlib import Path
 from uuid import uuid4
 
 from ..adapters.sqlite_access import open_existing_writable_sqlite, open_readonly_sqlite
-from ..adapters.sqlite_migrations import enable_wal, immediate_transaction, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    immediate_transaction,
+    preflight_schema,
+)
 from ..domain.model import iso, now_utc
 from .process_owner import ProcessOwner
 from .research_jobs_schema import jobs_schema_version, migrate_jobs_schema

@@ -8,7 +8,11 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 
 from ..adapters.run_store import save_run
-from ..adapters.sqlite_migrations import enable_wal, immediate_transaction, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    immediate_transaction,
+    preflight_schema,
+)
 from ..domain.bars import BarSpec
 from ..domain.market_models import decimal, fields, rate
 from ..domain.model import iso, now_utc, parse_ts

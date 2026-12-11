@@ -18,7 +18,6 @@ from .research_observations import (
     scaled_value,
 )
 
-
 BANK_RESIDUAL_INCOME = "BANK_RESIDUAL_INCOME"
 
 

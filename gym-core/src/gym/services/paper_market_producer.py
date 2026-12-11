@@ -6,7 +6,6 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from ..domain.market_models import instant
-from ..domain.persistent_paper import MAX_REVISIONS, account_publication_cutoff
 from ..domain.model import iso, now_utc
 from ..domain.paper_market_producer import (
     INPUT_SCHEMA_V2,
@@ -17,6 +16,7 @@ from ..domain.paper_market_producer import (
     validate_request,
 )
 from ..domain.persistent_paper import INSTRUMENT_SCHEMA as INSTRUMENT_DECISION_SCHEMA
+from ..domain.persistent_paper import MAX_REVISIONS, account_publication_cutoff
 from ..domain.persistent_paper import SCHEMA as DECISION_SCHEMA
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
@@ -24,10 +24,10 @@ from ._journal_lock import journal_lock
 from .autonomous_paper_sources import freeze_source, frozen_market
 from .experiment_registry import ExperimentRegistry
 from .local_data_files import safe_path
-from .paper_snapshot_pages import JournalRecordSequence
+from .paper_account_history import pending_account_operations, read_account_history
 from .paper_controller_inputs import publish_controller_input
 from .paper_market_producer_source import evaluate_source
-from .paper_account_history import read_account_history, pending_account_operations
+from .paper_snapshot_pages import JournalRecordSequence
 from .persistent_paper import read_paper_account
 from .readonly_experiment_registry import ReadOnlyExperimentRegistry
 from .research_observations import validate_evidence

@@ -5,10 +5,14 @@ from decimal import Decimal
 from pathlib import Path
 
 from ..domain.decision_contracts import digest_ref
-from ..domain.paper_instruments import declared_quote
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
-from ..domain.paper_controller import MANAGED_SCHEMAS, require_fresh_input, require_scheduled_risk
+from ..domain.paper_controller import (
+    MANAGED_SCHEMAS,
+    require_fresh_input,
+    require_scheduled_risk,
+)
+from ..domain.paper_instruments import declared_quote
 from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest

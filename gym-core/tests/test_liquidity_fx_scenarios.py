@@ -13,7 +13,11 @@ from gym.services.treasury.liquidity_contracts import (
     DatedTransfer,
     LiquidityAccount,
 )
-from gym.services.treasury.liquidity_io import LIQUIDITY_FX_SCHEMA, LIQUIDITY_SCHEMA, evaluate_liquidity_body
+from gym.services.treasury.liquidity_io import (
+    LIQUIDITY_FX_SCHEMA,
+    LIQUIDITY_SCHEMA,
+    evaluate_liquidity_body,
+)
 from gym.services.treasury.liquidity_ladder import evaluate_liquidity_ladder
 from gym.services.treasury.treasury_service import VenueOperationalStatus as Access
 

@@ -13,7 +13,12 @@ import sqlite3
 from pathlib import Path
 
 from ..adapters.sqlite_access import open_readonly_sqlite
-from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    inspect_versioned_schema,
+    preflight_schema,
+)
 from ..domain.assisted_ticket import (
     CONTINGENT_ON_SETTLEMENT,
     EXECUTABLE_NOW,

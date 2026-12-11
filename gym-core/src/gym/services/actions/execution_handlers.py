@@ -4,7 +4,8 @@ from __future__ import annotations
 import re
 from datetime import timedelta
 
-from ...adapters.store import MarketDB, open_research_market_db as _market_db
+from ...adapters.store import MarketDB
+from ...adapters.store import open_research_market_db as _market_db
 from ...domain.market_models import decimal, fields
 from ...domain.model import iso, now_utc, parse_ts
 from ..data_portal import DataPortal

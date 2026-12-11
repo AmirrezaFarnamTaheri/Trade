@@ -125,6 +125,7 @@ def test_replay_freezes_only_start_known_zero_fee_and_reports_effective_account_
 
 def test_fee_readback_does_not_migrate_legacy_external_journal(tmp_path):
     import sqlite3
+
     from gym.services.external_journal import SCHEMA
 
     path = tmp_path / "external_journal.db"

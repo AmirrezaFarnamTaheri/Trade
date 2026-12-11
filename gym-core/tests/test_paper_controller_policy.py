@@ -100,7 +100,10 @@ def test_controller_cycle_reuses_native_history_and_retains_exact_retry(tmp_path
 def test_non_usdt_controller_rolls_exact_quote_budget_and_replays(tmp_path, monkeypatch):
     from gym.services import paper_controller_cycle as cycles
     from gym.services import paper_controller_records as records
-    from gym.services.paper_controller_inputs import acquire_controller_input, publish_controller_input
+    from gym.services.paper_controller_inputs import (
+        acquire_controller_input,
+        publish_controller_input,
+    )
     from tests.test_paper_instruments import denominated_account, denominated_decision
 
     for module in (persistent_paper, experiment_registry, records, cycles):

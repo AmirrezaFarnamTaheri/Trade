@@ -3,20 +3,28 @@
 import json
 
 from ..domain.market_models import instant
-from ..domain.persistent_paper import FAMILY, LEGACY_MAX_REVISIONS, MAX_REVISIONS, account_publication_cutoff
 from ..domain.model import iso
 from ..domain.paper_treasury_actions import validate_consumption, validate_request
 from ..domain.paper_treasury_transition import plan_treasury_transition
+from ..domain.persistent_paper import (
+    FAMILY,
+    LEGACY_MAX_REVISIONS,
+    MAX_REVISIONS,
+    account_publication_cutoff,
+)
 from ..domain.persistent_paper_treasury import treasury_state, validate_state
 from ..domain.strategy import digest
-from .paper_account_transfer_records import pending_transfers, require_unpaired_treasury_action, verify_account_transfer_lineage
+from .paper_account_transfer_records import (
+    pending_transfers,
+    require_unpaired_treasury_action,
+    verify_account_transfer_lineage,
+)
 from .paper_financial_records import verify_financial_lineage
 from .paper_history_policy import storage_migration
 from .paper_order_records import verify_order_lineage
 from .paper_snapshot_pages import FORMAT as PAGE_FORMAT
 from .paper_snapshot_pages import JournalRecordSequence, bind_state, store_snapshot
 from .persistent_paper_snapshots import LEGACY_MAX_SNAPSHOT_BYTES
-
 
 # Legacy import; the record sequence is owned by snapshot storage.
 AccountHistory = JournalRecordSequence

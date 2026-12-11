@@ -6,7 +6,11 @@ from ..domain.decision_contracts import digest_ref
 from ..domain.decision_workflow import integer
 from ..domain.market_models import fields
 from ..domain.model import now_utc
-from ..domain.paper_controller import MANAGED_NATIVE_SCHEMA, NATIVE_SCHEMAS, require_scheduled_risk
+from ..domain.paper_controller import (
+    MANAGED_NATIVE_SCHEMA,
+    NATIVE_SCHEMAS,
+    require_scheduled_risk,
+)
 from ..domain.paper_market_producer import NoNewNativeBar
 from ..domain.persistent_paper import MAX_REVISIONS
 from ..domain.strategy import digest

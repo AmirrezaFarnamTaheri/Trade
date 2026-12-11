@@ -11,7 +11,10 @@ from .paper_financial_actions import pending_cash_fx
 from .paper_instruments import CASH_SCALES
 from .paper_treasury_actions import SCHEMA as TREASURY_SCHEMA
 from .paper_treasury_actions import quanta, validate_facts
-from .paper_treasury_transition import plan_pending_reciprocal_cash, plan_reciprocal_cash
+from .paper_treasury_transition import (
+    plan_pending_reciprocal_cash,
+    plan_reciprocal_cash,
+)
 from .persistent_paper import MAX_REVISIONS
 from .persistent_paper_treasury import movement_scale, pending_movements, treasury_state
 

@@ -76,7 +76,10 @@ def test_sqlite_event_rows_are_immutable(tmp_path):
 
 @pytest.mark.parametrize("changed", ["side", "quantity", "fee"])
 def test_conflicting_order_detail_and_page_cannot_enter_journal(tmp_path, changed):
-    from gym.adapters.wallex_order_evidence import parse_manual_order_evidence, parse_order_page
+    from gym.adapters.wallex_order_evidence import (
+        parse_manual_order_evidence,
+        parse_order_page,
+    )
 
     row = {"clientOrderId": "manual-1", "status": "partial", "symbol": "BTCUSDT",
            "side": "BUY", "origQty": "1", "executedQty": "0.25",
@@ -102,7 +105,10 @@ def test_conflicting_order_detail_and_page_cannot_enter_journal(tmp_path, change
 
 
 def test_agreeing_order_detail_and_page_remain_observational(tmp_path):
-    from gym.adapters.wallex_order_evidence import parse_manual_order_evidence, parse_order_page
+    from gym.adapters.wallex_order_evidence import (
+        parse_manual_order_evidence,
+        parse_order_page,
+    )
 
     row = {"clientOrderId": "manual-1", "status": "partial", "symbol": "BTCUSDT",
            "side": "BUY", "origQty": "1", "executedQty": "0.25"}
@@ -121,7 +127,10 @@ def test_agreeing_order_detail_and_page_remain_observational(tmp_path):
 
 def detailed_observation(at, *, side="BUY", requested="1", filled="0.25", fills=None,
                          account="main", symbol="BTCUSDT", via_page=False, balances=None):
-    from gym.adapters.wallex_order_evidence import parse_manual_order_evidence, parse_order_page
+    from gym.adapters.wallex_order_evidence import (
+        parse_manual_order_evidence,
+        parse_order_page,
+    )
 
     order = {"clientOrderId": "manual-1", "status": "partial", "symbol": symbol,
              "side": side, "origQty": requested, "executedQty": filled}
@@ -295,6 +304,7 @@ def test_external_balance_check_rejects_missing_or_ambiguous_exact_cutoffs(tmp_p
 def test_balance_check_cli_uses_exact_read_only_receipts_and_ignores_ambient_decimal_context(tmp_path, capsys):
     import json
     from decimal import Inexact, localcontext
+
     from gym.cli import main
 
     live = tmp_path / "live"

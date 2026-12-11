@@ -2,7 +2,11 @@
 
 from functools import lru_cache
 
-from ..adapters.sqlite_migrations import execute_schema, layout_from_ddl, require_schema_layout
+from ..adapters.sqlite_migrations import (
+    execute_schema,
+    layout_from_ddl,
+    require_schema_layout,
+)
 
 SCHEMA_V1 = """
 CREATE TABLE evaluations(id TEXT PRIMARY KEY, body TEXT NOT NULL, registered_at TEXT NOT NULL,

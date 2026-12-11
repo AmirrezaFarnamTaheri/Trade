@@ -16,7 +16,14 @@ from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.domain.model import iso
 from gym.services import paper_financial_actions, paper_workspace
 from gym.services.trading import account_twin
-from tests.test_cash_fx_settlement import ACCOUNT, AT, OTHER, execute, open_account, terms
+from tests.test_cash_fx_settlement import (
+    ACCOUNT,
+    AT,
+    OTHER,
+    execute,
+    open_account,
+    terms,
+)
 from tests.test_persistent_financial_actions import account as account
 from tests.test_persistent_financial_actions import balances, instruction
 
@@ -153,7 +160,11 @@ def test_persistent_workspace_valuation_binds_exact_account_state_and_fx_settlem
 
 def test_persistent_portfolio_counts_paired_cash_in_transit_exactly_once(tmp_path, monkeypatch):
     from gym.services import paper_account_transfers
-    from tests.test_paper_account_transfers import acknowledgement, setup_accounts, transfer_request
+    from tests.test_paper_account_transfers import (
+        acknowledgement,
+        setup_accounts,
+        transfer_request,
+    )
 
     root, clock, source, destination = setup_accounts(tmp_path, monkeypatch)
     monkeypatch.setattr(paper_workspace, "now_utc", lambda: clock[0])
@@ -180,7 +191,11 @@ def test_persistent_portfolio_counts_paired_cash_in_transit_exactly_once(tmp_pat
 def paper_risk_packet(source, destination, at, *, proposal="destination", reserve=20_000_000, quantity=10_000_000):
     from fractions import Fraction
 
-    from gym.domain.spot_risk import SpotAdmissionRisk, SpotGrossRiskPolicy, illustrative_spot_stresses
+    from gym.domain.spot_risk import (
+        SpotAdmissionRisk,
+        SpotGrossRiskPolicy,
+        illustrative_spot_stresses,
+    )
 
     marks = {"BTC": Fraction(100), "ETH": Fraction(10)}
     policy = SpotGrossRiskPolicy("USDT", marks, Fraction(1, 2), illustrative_spot_stresses(marks, "USDT"))
@@ -289,7 +304,11 @@ def test_persistent_portfolio_assessment_cli_and_same_journal(tmp_path, monkeypa
 def test_persistent_mixed_quote_assessment_keeps_each_denomination_and_cash_custody(tmp_path, monkeypatch):
     from fractions import Fraction
 
-    from gym.domain.spot_risk import SpotAdmissionRisk, SpotGrossRiskPolicy, illustrative_spot_stresses
+    from gym.domain.spot_risk import (
+        SpotAdmissionRisk,
+        SpotGrossRiskPolicy,
+        illustrative_spot_stresses,
+    )
     from gym.services import experiment_registry, persistent_paper
     from tests.test_paper_instruments import denominated_account
     from tests.test_persistent_paper import opening
@@ -350,7 +369,11 @@ def test_persistent_portfolio_risk_counts_independent_working_orders_and_treasur
 def test_persistent_portfolio_rejects_non_cash_risk_classification(tmp_path, monkeypatch):
     from fractions import Fraction
 
-    from gym.domain.spot_risk import SpotAdmissionRisk, SpotGrossRiskPolicy, illustrative_spot_stresses
+    from gym.domain.spot_risk import (
+        SpotAdmissionRisk,
+        SpotGrossRiskPolicy,
+        illustrative_spot_stresses,
+    )
     from tests.test_paper_account_transfers import separate_accounts
 
     roots, clock, source, destination = separate_accounts(tmp_path, monkeypatch)

@@ -115,7 +115,8 @@ def test_native_envelope_version_cannot_drop_the_pinned_contract(tmp_path, monke
 
 @pytest.mark.parametrize(("asset", "exponent"), [("USD", 2), ("TMN", 0), ("IRR", 0)])
 def test_native_quote_producer_and_controller_use_same_denomination(tmp_path, monkeypatch, asset, exponent):
-    from tests.test_paper_native_controller import inline, run as run_native
+    from tests.test_paper_native_controller import inline
+    from tests.test_paper_native_controller import run as run_native
     from tests.test_paper_order_actions import balance
 
     root, initial, value, controls, clock = setup(tmp_path, monkeypatch, asset, exponent)

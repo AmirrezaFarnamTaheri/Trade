@@ -6,15 +6,28 @@ from fractions import Fraction
 
 import pytest
 
-from gym.adapters.persistence.financial_store import FinancialStore, ProposalAdmissionCommand, StaleAdmissionError
+from gym.adapters.persistence.financial_store import (
+    FinancialStore,
+    ProposalAdmissionCommand,
+    StaleAdmissionError,
+)
 from gym.domain.accounting.double_entry_ledger import AccountClass as C
 from gym.domain.accounting.double_entry_ledger import AccountingTransaction, transfer
-from gym.domain.accounting.order_attempt import OrderEvent, OrderEventKind, SpotOrderTerms
+from gym.domain.accounting.order_attempt import (
+    OrderEvent,
+    OrderEventKind,
+    SpotOrderTerms,
+)
 from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
-from gym.domain.spot_risk import SpotAdmissionRisk, SpotGrossRiskPolicy, SpotRiskDenied, illustrative_spot_stresses
+from gym.domain.spot_risk import (
+    SpotAdmissionRisk,
+    SpotGrossRiskPolicy,
+    SpotRiskDenied,
+    illustrative_spot_stresses,
+)
 from gym.services.trading.workflow_oms import WorkflowOMS
-from tests.test_scoped_risk import A, B, BTC, CASH, START
+from tests.test_scoped_risk import BTC, CASH, START, A, B
 
 USD = AssetScaleSpec("USD", 2)
 TMN = AssetScaleSpec("TMN", 0)

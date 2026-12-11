@@ -181,8 +181,8 @@ def test_only_matching_execution_can_settle_and_namespace_is_reserved(tmp_path):
 
 
 def test_replay_rejects_rehashed_execution_with_false_terms(tmp_path):
-    from hashlib import sha256
     import json
+    from hashlib import sha256
 
     store = FinancialStore(tmp_path / "ledger.sqlite")
     first = open_account(store)

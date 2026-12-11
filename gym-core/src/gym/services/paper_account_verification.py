@@ -4,11 +4,21 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..domain.persistent_paper import TREASURY_HOLD
-from ..domain.persistent_paper_treasury import pending_movements, reserved_quanta, treasury_scale, treasury_state, validate_projection
+from ..domain.persistent_paper_treasury import (
+    pending_movements,
+    reserved_quanta,
+    treasury_scale,
+    treasury_state,
+    validate_projection,
+)
 from ..domain.strategy import digest
 from .paper_order_projection import order_projection
 from .paper_snapshot_pages import bind_snapshot
-from .persistent_paper_snapshots import account_projection, require_history_prefix, restore_journal
+from .persistent_paper_snapshots import (
+    account_projection,
+    require_history_prefix,
+    restore_journal,
+)
 
 
 def verify_account_state(record, *, ancestor_heads=(), registry=None):

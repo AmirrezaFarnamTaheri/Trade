@@ -134,8 +134,8 @@ def test_risk_enrollment_renewal_and_exact_historical_response(account):
 
 
 def test_pending_fx_rejected_before_decision_registration(account):
-    from gym.services.persistent_paper_decisions import _account_preflight
     from gym.services.experiment_registry import ExperimentRegistry
+    from gym.services.persistent_paper_decisions import _account_preflight
     from tests.test_persistent_paper import decision
 
     root, _, _, _ = account
@@ -269,7 +269,7 @@ def test_workspace_exposes_financial_controls_without_mutation(account, monkeypa
 def test_controller_uses_registered_policy_without_reenrollment(tmp_path, monkeypatch):
     from gym.services import paper_controller_cycle as cycles
     from tests.support import START
-    from tests.test_paper_controller import setup, run
+    from tests.test_paper_controller import run, setup
 
     root, initial, value, clock, _ = setup(tmp_path, monkeypatch)
     monkeypatch.setattr(actions, "now_utc", lambda: clock[0])
@@ -342,7 +342,8 @@ def test_registered_permissive_policy_and_decision_local_check_both_hold(tmp_pat
 
 @pytest.mark.parametrize("explicit_order", [False, True])
 def test_settled_foreign_cash_stays_outside_spot_trading_sleeve(tmp_path, monkeypatch, explicit_order):
-    from gym.services import paper_order_actions, paper_workspace, persistent_paper as workflow
+    from gym.services import paper_order_actions, paper_workspace
+    from gym.services import persistent_paper as workflow
     from tests.support import START
     from tests.test_paper_order_actions import admission, observe, settle, submit
     from tests.test_persistent_paper_recovery import records, setup

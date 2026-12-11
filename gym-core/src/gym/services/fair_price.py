@@ -4,7 +4,12 @@ import sqlite3
 from pathlib import Path
 
 from ..adapters.sqlite_access import open_readonly_sqlite
-from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    inspect_versioned_schema,
+    preflight_schema,
+)
 from ..domain.market_models import decimal
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest

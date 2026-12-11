@@ -13,8 +13,14 @@ from ..domain.market_models import instant
 from ..domain.model import now_utc
 from ..domain.persistent_paper import (
     FAMILY as FAMILY,
+)
+from ..domain.persistent_paper import (
     LEGACY_MAX_REVISIONS as LEGACY_MAX_REVISIONS,
+)
+from ..domain.persistent_paper import (
     MAX_REVISIONS as MAX_REVISIONS,
+)
+from ..domain.persistent_paper import (
     TREASURY_HOLD as TREASURY_HOLD,
 )
 from ..domain.persistent_paper import treasury_reserve, validate_opening
@@ -24,16 +30,23 @@ from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
 from .paper_account_history import (
     AccountHistory as AccountHistory,
+)
+from .paper_account_history import (
     append_account_state,
-    pending_account_operations as pending_account_operations,
     read_account_history,
     validate_treasury_registration,
     verify_treasury_lineage,
 )
+from .paper_account_history import (
+    pending_account_operations as pending_account_operations,
+)
 from .paper_account_verification import verify_account_state
-from .persistent_paper_snapshots import account_projection, capture_journal, opening_journal
+from .persistent_paper_snapshots import (
+    account_projection,
+    capture_journal,
+    opening_journal,
+)
 from .readonly_experiment_registry import ReadOnlyExperimentRegistry
-
 
 # Legacy import paths remain aliases until their consumers are qualified.
 _history = read_account_history

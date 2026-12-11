@@ -39,8 +39,14 @@ from .segments import (
     storage_forecast as _storage_forecast,
 )
 from .sqlite_access import open_existing_writable_sqlite, open_readonly_sqlite
-from .sqlite_migrations import enable_wal, execute_schema, immediate_transaction, preflight_schema
+from .sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    immediate_transaction,
+    preflight_schema,
+)
 from .storage_policy import MIN_FREE_BYTES
+
 
 class SegmentWriter(_SegmentWriter):
     """Retain the public store floor override without a reverse dependency."""

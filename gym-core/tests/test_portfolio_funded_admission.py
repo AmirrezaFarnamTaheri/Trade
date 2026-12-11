@@ -7,14 +7,28 @@ from fractions import Fraction
 
 import pytest
 
-from gym.adapters.persistence.financial_store import FinancialStore, ProposalAdmissionCommand, StaleAdmissionError
+from gym.adapters.persistence.financial_store import (
+    FinancialStore,
+    ProposalAdmissionCommand,
+    StaleAdmissionError,
+)
 from gym.domain.accounting.capital import LeaseEvent, LeaseEventKind, LeaseGrant
 from gym.domain.accounting.double_entry_ledger import AccountClass as C
-from gym.domain.accounting.double_entry_ledger import AccountingTransaction, LedgerAccount, transfer
-from gym.domain.accounting.order_attempt import MakerOrderTerms, OrderEvent, OrderEventKind, SpotOrderTerms, maker_order_ids
+from gym.domain.accounting.double_entry_ledger import (
+    AccountingTransaction,
+    LedgerAccount,
+    transfer,
+)
+from gym.domain.accounting.order_attempt import (
+    MakerOrderTerms,
+    OrderEvent,
+    OrderEventKind,
+    SpotOrderTerms,
+    maker_order_ids,
+)
 from gym.domain.spot_risk import SpotRiskDenied
 
-from .test_scoped_risk import A, B, BTC, CASH, START, opening, risk
+from .test_scoped_risk import BTC, CASH, START, A, B, opening, risk
 
 
 def grant(store, scope, revision, amount, scale=CASH):

@@ -12,7 +12,12 @@ from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
-from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    inspect_versioned_schema,
+    preflight_schema,
+)
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest
 from .governance.trial_multiplicity import GOVERNANCE_SCHEMA, migrate_governance

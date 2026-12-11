@@ -10,20 +10,44 @@ from ..domain.accounting.cash_fx import CashFXPhase
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
 from ..domain.paper_financial_actions import (
-    REGISTER_RISK, SCHEMA as SCHEMA, pending_cash_fx, validate_consumption, validate_request,
+    REGISTER_RISK,
+    pending_cash_fx,
+    validate_consumption,
+    validate_request,
+)
+from ..domain.paper_financial_actions import (
+    SCHEMA as SCHEMA,
 )
 from ..domain.paper_instruments import declared_quote, instrument_set
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
-from ..domain.persistent_paper_treasury import pending_movements, require_trading_access, treasury_state
+from ..domain.persistent_paper_treasury import (
+    pending_movements,
+    require_trading_access,
+    treasury_state,
+)
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
-from .paper_account_history import append_account_state, pending_account_operations, read_account_history
+from .paper_account_history import (
+    append_account_state,
+    pending_account_operations,
+    read_account_history,
+)
 from .paper_account_verification import verify_account_state
-from .paper_financial_records import RECORD_TYPE, instruction_identity, require_unused_quote, verify_financial_lineage
+from .paper_financial_records import (
+    RECORD_TYPE,
+    instruction_identity,
+    require_unused_quote,
+    verify_financial_lineage,
+)
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
 from .paper_snapshot_pages import bind_state
 from .persistent_paper_decisions import _saved
-from .persistent_paper_snapshots import account_projection, account_scope, capture_journal, restore_journal
+from .persistent_paper_snapshots import (
+    account_projection,
+    account_scope,
+    capture_journal,
+    restore_journal,
+)
 
 
 def _existing(registry, request):

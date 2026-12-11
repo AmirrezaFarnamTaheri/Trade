@@ -16,7 +16,12 @@ from decimal import Decimal
 from pathlib import Path
 
 from ..adapters.sqlite_access import open_readonly_sqlite
-from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    inspect_versioned_schema,
+    preflight_schema,
+)
 from ..adapters.wallex_account_read import (
     ReadUncertain,
     parse_account_json,

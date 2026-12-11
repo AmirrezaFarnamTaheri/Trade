@@ -4,21 +4,21 @@ import json
 from pathlib import Path
 
 from ..domain.market_models import instant
-from ..domain.persistent_paper import account_publication_cutoff
 from ..domain.model import iso, now_utc
 from ..domain.paper_treasury_reassessment import (
     MAX_ASSESSMENTS,
     validate_consumption,
     validate_request,
 )
+from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
+from ..domain.persistent_paper import account_publication_cutoff
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
-from .paper_treasury_projection import treasury_projection
-from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from .paper_account_history import read_account_history
 from .paper_account_verification import verify_account_state
+from .paper_treasury_projection import treasury_projection
 from .trading.reproducibility import compute_reproducibility_manifest
 
 FAMILY = "PAPER_TREASURY_REASSESSMENT_V1"

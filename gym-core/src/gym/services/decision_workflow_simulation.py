@@ -42,7 +42,12 @@ from ..domain.instruments.quanta import AssetScaleSpec
 from ..domain.market_models import instant
 from ..domain.model import iso
 from ..domain.paper_financial_actions import require_spot_financial_controls
-from ..domain.paper_instruments import base_scale, declared_quote, execution_rules, instrument_set
+from ..domain.paper_instruments import (
+    base_scale,
+    declared_quote,
+    execution_rules,
+    instrument_set,
+)
 from ..domain.paper_ledger import LedgerFill
 from ..domain.persistent_paper import TREASURY_HOLD
 from ..domain.rebalance_planner import (
@@ -53,7 +58,11 @@ from ..domain.rebalance_planner import (
     MarketQuoteSnapshot,
 )
 from ..domain.research_arithmetic import research_decimal_context
-from ..domain.spot_risk import SpotAdmissionRisk, SpotGrossRiskPolicy, illustrative_spot_stresses
+from ..domain.spot_risk import (
+    SpotAdmissionRisk,
+    SpotGrossRiskPolicy,
+    illustrative_spot_stresses,
+)
 from ..domain.strategy import digest
 from .decision_workflow_sources import decision_context
 from .trading.account_twin import AccountDigitalTwin, decimal_amount

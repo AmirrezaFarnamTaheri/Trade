@@ -7,7 +7,11 @@ from fractions import Fraction
 
 import pytest
 
-from gym.adapters.persistence.financial_store import FinancialStore, ProposalAdmissionCommand, StaleAdmissionError
+from gym.adapters.persistence.financial_store import (
+    FinancialStore,
+    ProposalAdmissionCommand,
+    StaleAdmissionError,
+)
 from gym.domain.accounting.double_entry_ledger import AccountClass as C
 from gym.domain.accounting.double_entry_ledger import (
     AccountingTransaction,
@@ -15,7 +19,11 @@ from gym.domain.accounting.double_entry_ledger import (
     LedgerScope,
     transfer,
 )
-from gym.domain.accounting.order_attempt import OrderEvent, OrderEventKind, SpotOrderTerms
+from gym.domain.accounting.order_attempt import (
+    OrderEvent,
+    OrderEventKind,
+    SpotOrderTerms,
+)
 from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.domain.spot_risk import (
     SpotAdmissionRisk,
@@ -284,7 +292,10 @@ def test_atomic_portfolio_gate_persists_revision_vector_and_historical_retry(tmp
 
 
 def test_atomic_gate_fails_closed_on_nonlocal_untranslated_observation(tmp_path):
-    from gym.adapters.persistence.financial_store import AdmissionsFrozenError, ObservedFactCommand
+    from gym.adapters.persistence.financial_store import (
+        AdmissionsFrozenError,
+        ObservedFactCommand,
+    )
 
     store = FinancialStore(tmp_path / "ledger.sqlite")
     first = opening(store, A, 100)

@@ -15,7 +15,12 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
-from ..adapters.sqlite_migrations import enable_wal, execute_schema, inspect_versioned_schema, preflight_schema
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    inspect_versioned_schema,
+    preflight_schema,
+)
 
 _KINDS = {
     "BALANCES": "ACCOUNT_BALANCES",

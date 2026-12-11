@@ -60,9 +60,10 @@ def test_arm_record_digest_matches_the_rust_fixture():
 
 def test_account_readiness_is_causal_and_does_not_migrate_legacy_receipts(tmp_path):
     import sqlite3
+
     from gym.domain.account_observations import project_account
     from gym.services.arm_preflight import _account
-    from gym.services.external_journal import ExternalJournal, SCHEMA
+    from gym.services.external_journal import SCHEMA, ExternalJournal
 
     path = tmp_path / "external_journal.db"
     with sqlite3.connect(path) as db:

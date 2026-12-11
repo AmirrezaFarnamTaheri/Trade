@@ -5,8 +5,9 @@ from fractions import Fraction
 from pathlib import Path
 
 from ..domain.market_models import instant
-from ..domain.persistent_paper import account_publication_cutoff
 from ..domain.model import iso, now_utc
+from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
+from ..domain.persistent_paper import account_publication_cutoff
 from ..domain.portfolio_evidence_review import (
     MAX_REVIEWS,
     SCHEMA,
@@ -22,7 +23,6 @@ from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
-from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from .paper_account_verification import verify_account_state
 from .persistent_paper import read_paper_account
 from .portfolio_evidence_sources import capture_review_sources

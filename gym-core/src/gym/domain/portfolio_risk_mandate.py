@@ -4,7 +4,11 @@ import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from .accounting.double_entry_ledger import PORTFOLIO_RISK_MANDATE, FinancialEnvironment, LedgerScope
+from .accounting.double_entry_ledger import (
+    PORTFOLIO_RISK_MANDATE,
+    FinancialEnvironment,
+    LedgerScope,
+)
 from .model import iso, parse_ts
 from .risk_envelope import STRESS_SCENARIOS
 from .spot_risk import SpotAdmissionRisk, SpotGrossRiskPolicy

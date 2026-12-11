@@ -122,7 +122,7 @@ def test_current_owned_names_with_wrong_columns_are_not_adopted(tmp_path, kind, 
 
 
 def test_protocol_v1_upgrade_keeps_observation_identity_and_unknown_receipt(tmp_path):
-    path = _store_path(tmp_path, "protocol")
+    _store_path(tmp_path, "protocol")
     with ResearchProtocol(tmp_path) as protocol:
         protocol.conn.execute("INSERT INTO observations VALUES('original','{}','2026-01-01T00:00:00Z',NULL)")
         protocol.conn.execute("ALTER TABLE observations DROP COLUMN received_at")

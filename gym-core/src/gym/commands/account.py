@@ -55,7 +55,10 @@ def key_cmd(args) -> int:
 def account_cmd(args) -> int:
     """Sanitized account observations from the selected read-only transport."""
     from ..adapters.wallex_account_read import ReadUncertain
-    from ..adapters.wallex_order_evidence import InvalidOrderEvidence, merge_agreeing_order_observations
+    from ..adapters.wallex_order_evidence import (
+        InvalidOrderEvidence,
+        merge_agreeing_order_observations,
+    )
     from ..domain.account_observations import project_account
     from ..services.external_journal import ExternalJournal
 

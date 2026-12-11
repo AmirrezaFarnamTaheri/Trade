@@ -3,12 +3,29 @@
 import json
 from dataclasses import dataclass
 
-from ...domain.accounting.double_entry_ledger import AccountClass, AccountingTransaction, LedgerAccount
+from ...domain.accounting.double_entry_ledger import (
+    AccountClass,
+    AccountingTransaction,
+    LedgerAccount,
+)
 from ...domain.accounting.order_attempt import OrderEventKind
 from ...domain.model import parse_ts
-from ...domain.portfolio_risk_mandate import MANDATE_EVENT, MANDATE_PREFIX, PortfolioRiskMandate
-from ...domain.spot_risk import SpotAdmissionRisk, SpotRiskDenied, SpotRiskInputsUnavailable
-from .store_contracts import StaleAdmissionError, _portfolio_revision_body, _read_portfolio_revisions, _scope
+from ...domain.portfolio_risk_mandate import (
+    MANDATE_EVENT,
+    MANDATE_PREFIX,
+    PortfolioRiskMandate,
+)
+from ...domain.spot_risk import (
+    SpotAdmissionRisk,
+    SpotRiskDenied,
+    SpotRiskInputsUnavailable,
+)
+from .store_contracts import (
+    StaleAdmissionError,
+    _portfolio_revision_body,
+    _read_portfolio_revisions,
+    _scope,
+)
 
 
 @dataclass(frozen=True, slots=True)

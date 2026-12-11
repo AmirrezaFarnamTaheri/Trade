@@ -56,8 +56,13 @@ def test_implementation_owner_does_not_import_its_facades(owner, facades):
 
 
 def test_history_compatibility_exports_resolve_to_one_owner():
-    from gym.services import paper_account_history, paper_account_verification, paper_history_policy
-    from gym.services import paper_history_storage, persistent_paper
+    from gym.services import (
+        paper_account_history,
+        paper_account_verification,
+        paper_history_policy,
+        paper_history_storage,
+        persistent_paper,
+    )
 
     assert persistent_paper._history is paper_account_history.read_account_history
     assert persistent_paper._append_state is paper_account_history.append_account_state
@@ -68,7 +73,11 @@ def test_history_compatibility_exports_resolve_to_one_owner():
 
 
 def test_native_controller_compatibility_exports_have_one_owner():
-    from gym.services import paper_controller, paper_controller_source, paper_native_controller
+    from gym.services import (
+        paper_controller,
+        paper_controller_source,
+        paper_native_controller,
+    )
 
     assert paper_native_controller.execute_native_producer_step is paper_controller_source.execute_native_producer_step
     assert paper_native_controller._matches_plan is paper_controller_source.verify_source_binding
@@ -78,7 +87,10 @@ def test_native_controller_compatibility_exports_have_one_owner():
 
 def test_account_clocks_preserve_distinct_publication_and_consumption_bounds():
     from gym.domain.market_models import instant
-    from gym.domain.persistent_paper import account_predecessor_cutoff, account_publication_cutoff
+    from gym.domain.persistent_paper import (
+        account_predecessor_cutoff,
+        account_publication_cutoff,
+    )
     from gym.services.paper_order_records import predecessor_cutoff
 
     row = {"decision_as_of": "2026-12-01T01:00:00Z", "recorded_at": "2026-12-01T02:00:00Z",

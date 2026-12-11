@@ -5,8 +5,8 @@ import json
 
 from .decision_contracts import identifier
 from .decision_workflow import INSTRUMENT_SCHEMA as INSTRUMENT_DECISION_SCHEMA
-from .decision_workflow import SYMBOLS, amount, integer
 from .decision_workflow import SCHEMA as DECISION_SCHEMA
+from .decision_workflow import SYMBOLS, amount, integer
 from .decision_workflow import validate_request as validate_isolated_request
 from .market_models import fields, instant
 from .paper_instruments import base_scale, cash_scale, declared_quote, instrument_set

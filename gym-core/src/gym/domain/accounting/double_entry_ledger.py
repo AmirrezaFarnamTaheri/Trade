@@ -19,7 +19,6 @@ from .order_attempt import (
 )
 from .settlement_buy import CONTINGENT_BUY_PLAN, PLAN_PREFIX, ContingentBuyPlan
 
-
 PORTFOLIO_RISK_MANDATE = "PORTFOLIO_RISK_MANDATE"
 
 class AccountClass(StrEnum):

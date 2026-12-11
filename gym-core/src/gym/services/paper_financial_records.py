@@ -8,7 +8,12 @@ from tempfile import TemporaryDirectory
 from ..adapters.sqlite_access import open_readonly_sqlite
 from ..domain.accounting.cash_fx import CashFXEvent, CashFXPhase
 from ..domain.market_models import instant
-from ..domain.paper_financial_actions import REGISTER_RISK, SCHEMA, validate_consumption, validate_request
+from ..domain.paper_financial_actions import (
+    REGISTER_RISK,
+    SCHEMA,
+    validate_consumption,
+    validate_request,
+)
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import treasury_state
 from ..domain.strategy import digest

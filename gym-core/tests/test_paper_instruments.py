@@ -264,7 +264,15 @@ def test_non_usdt_persistent_buy_sell_preserves_quote_quanta(tmp_path, monkeypat
 
 def test_non_usdt_native_admission_and_explicit_settlement(tmp_path, monkeypatch):
     from gym.services import paper_order_actions
-    from tests.test_paper_order_actions import action, balance, native_order, observe, settle, setup, submit
+    from tests.test_paper_order_actions import (
+        action,
+        balance,
+        native_order,
+        observe,
+        settle,
+        setup,
+        submit,
+    )
 
     root, clock, initial = setup(tmp_path, monkeypatch, denominated_account("USD", 2))
     source_fixture(tmp_path / "evidence", symbol="SOLUSD")

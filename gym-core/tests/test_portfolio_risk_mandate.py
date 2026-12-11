@@ -10,11 +10,15 @@ import pytest
 from gym.adapters.persistence.financial_store import FinancialStore, StaleAdmissionError
 from gym.domain.accounting.double_entry_ledger import AccountClass as C
 from gym.domain.accounting.double_entry_ledger import AccountingTransaction, transfer
-from gym.domain.accounting.order_attempt import OrderEvent, OrderEventKind, SpotOrderTerms
+from gym.domain.accounting.order_attempt import (
+    OrderEvent,
+    OrderEventKind,
+    SpotOrderTerms,
+)
 from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
 from gym.domain.spot_risk import SpotRiskDenied
 
-from .test_scoped_risk import A, B, BTC, CASH, START, opening, portfolio_command, risk
+from .test_scoped_risk import BTC, CASH, START, A, B, opening, portfolio_command, risk
 
 
 def register(store):
@@ -79,7 +83,11 @@ def test_mandate_does_not_allow_untyped_policy_events(tmp_path):
 
 def test_mandate_oms_resolves_current_group_and_rechecks_before_send(tmp_path):
     from gym.domain.execution.feasibility import (
-        FeasibilityBook, OrderFeasibilityRequest, OrderSide, PriceIntentMode, VenueInstrumentRules,
+        FeasibilityBook,
+        OrderFeasibilityRequest,
+        OrderSide,
+        PriceIntentMode,
+        VenueInstrumentRules,
         evaluate_order_feasibility,
     )
     from gym.services.trading.workflow_oms import WorkflowOMS

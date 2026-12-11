@@ -11,9 +11,16 @@ from ..domain.instruments.lot_math import ceil_fraction
 from ..domain.market_models import fields, instant
 from ..domain.model import iso, now_utc
 from ..domain.paper_financial_actions import (
-    pending_cash_fx, require_spot_financial_controls,
+    pending_cash_fx,
+    require_spot_financial_controls,
 )
-from ..domain.paper_instruments import CASH_SCALES, base_scale, declared_quote, instrument_set, require_available
+from ..domain.paper_instruments import (
+    CASH_SCALES,
+    base_scale,
+    declared_quote,
+    instrument_set,
+    require_available,
+)
 from ..domain.persistent_paper import SYMBOLS, account_predecessor_cutoff
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
@@ -23,10 +30,14 @@ from .paper_account_verification import verified_account_snapshot, verify_accoun
 from .paper_history_policy import account_revision_limit, storage_migration
 from .paper_treasury_reassessment import _assessments, _pending, _response
 from .paper_workspace_activity import controller_activity, portfolio_review_activity
-from .portfolio_horizon_review import horizon_activity
 from .persistent_paper_snapshots import account_scope
+from .portfolio_horizon_review import horizon_activity
 from .readonly_experiment_registry import ReadOnlyExperimentRegistry
-from .trading.account_twin import parse_portfolio_order, parse_portfolio_policy, risk_bounds
+from .trading.account_twin import (
+    parse_portfolio_order,
+    parse_portfolio_policy,
+    risk_bounds,
+)
 from .trading.account_valuation import ValuationScenario, projection_balances
 
 SCHEMA = "tradinggym-paper-workspace/1"

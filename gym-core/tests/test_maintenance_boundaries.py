@@ -152,7 +152,11 @@ def test_other_journal_initializers_refuse_foreign_files(tmp_path, kind, version
 def test_financial_write_does_not_recreate_missing_database(tmp_path):
     from datetime import UTC, datetime
 
-    from gym.domain.accounting.double_entry_ledger import AccountClass, AccountingTransaction, transfer
+    from gym.domain.accounting.double_entry_ledger import (
+        AccountClass,
+        AccountingTransaction,
+        transfer,
+    )
     from gym.domain.instruments.quanta import AssetScaleSpec
 
     path = tmp_path / "ledger.sqlite3"
@@ -215,9 +219,19 @@ def test_shared_intent_capture_enforces_exact_limit():
 def test_financial_legacy_schema_upgrades_and_preserves_opening(tmp_path, version):
     from datetime import UTC, datetime
 
-    from gym.adapters.persistence.store_schema import _IMMUTABLE, _LOT_SCHEMA, _SCHEMA, _lock_evidence_rows
+    from gym.adapters.persistence.store_schema import (
+        _IMMUTABLE,
+        _LOT_SCHEMA,
+        _SCHEMA,
+        _lock_evidence_rows,
+    )
     from gym.adapters.sqlite_migrations import execute_schema
-    from gym.domain.accounting.double_entry_ledger import AccountClass, AccountingTransaction, LedgerAccount, transfer
+    from gym.domain.accounting.double_entry_ledger import (
+        AccountClass,
+        AccountingTransaction,
+        LedgerAccount,
+        transfer,
+    )
     from gym.domain.instruments.quanta import AssetScaleSpec
 
     path = tmp_path / 'legacy.sqlite3'

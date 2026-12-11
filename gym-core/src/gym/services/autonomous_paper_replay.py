@@ -6,7 +6,12 @@ from functools import partial
 from ..domain.autonomous_paper import SCHEMA_V2, cost_model
 from ..domain.market_models import instant
 from ..domain.research_arithmetic import research_decimal_context
-from .autonomous_paper_results import _conservation, capture_intent, native_result, report_result
+from .autonomous_paper_results import (
+    _conservation,
+    capture_intent,
+    native_result,
+    report_result,
+)
 from .autonomous_paper_sources import frozen_market, market_preflight
 from .autonomous_paper_treasury import reserve_treasury
 from .portfolio import portfolio

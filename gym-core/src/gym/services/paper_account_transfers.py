@@ -39,7 +39,11 @@ from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry, RegistryEventView
 from .experiment_registry_schema import verify_schema
-from .paper_account_history import append_account_state, pending_account_operations, read_account_history
+from .paper_account_history import (
+    append_account_state,
+    pending_account_operations,
+    read_account_history,
+)
 from .paper_account_transfer_records import (
     BATCH,
     FAMILY,

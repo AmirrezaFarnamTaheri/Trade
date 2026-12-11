@@ -25,6 +25,12 @@ from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .decision_workflow_sources import capture_sources
 from .experiment_registry import ExperimentRegistry
+from .paper_account_history import (
+    append_account_state,
+    pending_account_operations,
+    read_account_history,
+)
+from .paper_account_verification import verify_account_state
 from .paper_history_policy import (
     account_revision_limit,
     require_revision_capacity,
@@ -36,8 +42,6 @@ from .paper_order_records import (
     verify_order_lineage,
 )
 from .paper_order_replay import replay_order_action
-from .paper_account_history import append_account_state, read_account_history, pending_account_operations
-from .paper_account_verification import verify_account_state
 from .persistent_paper_decisions import _failure, _saved
 from .trading.reproducibility import compute_reproducibility_manifest
 

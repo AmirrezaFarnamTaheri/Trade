@@ -6,7 +6,13 @@ import time
 
 from ..domain.model import iso, now_utc
 from ..domain.paper_controller import (
-    MANAGED_NATIVE_SCHEMA, MANAGED_SCHEMA, MANAGED_SCHEMAS, NATIVE_SCHEMA, NATIVE_SCHEMAS, SCHEMA, validate_plan,
+    MANAGED_NATIVE_SCHEMA,
+    MANAGED_SCHEMA,
+    MANAGED_SCHEMAS,
+    NATIVE_SCHEMA,
+    NATIVE_SCHEMAS,
+    SCHEMA,
+    validate_plan,
 )
 from ..domain.strategy import digest
 from .experiment_registry import ExperimentRegistry
@@ -25,7 +31,12 @@ from .paper_controller_risk import ensure_scheduled_risk
 from .paper_controller_source import registered_source, verify_source_receipt
 from .paper_market_producer import source_path_identity
 from .process_owner import ProcessOwner
-from .research_process import CONTROLLER_CYCLE, NATIVE_PRODUCER, ResearchProcessFailure, calculate
+from .research_process import (
+    CONTROLLER_CYCLE,
+    NATIVE_PRODUCER,
+    ResearchProcessFailure,
+    calculate,
+)
 
 __all__ = ["read_paper_controller", "run_native_paper_controller", "run_paper_controller"]
 

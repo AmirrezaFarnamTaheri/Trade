@@ -10,7 +10,11 @@ from ..domain.market_models import instant
 from ..domain.model import iso
 from ..domain.paper_treasury_reassessment import treasury_facts
 from ..domain.persistent_paper import treasury_reserve
-from ..domain.persistent_paper_treasury import reserved_quanta, treasury_scale, treasury_state
+from ..domain.persistent_paper_treasury import (
+    reserved_quanta,
+    treasury_scale,
+    treasury_state,
+)
 from .persistent_paper_snapshots import restore_journal
 from .treasury.liquidity_contracts import DatedLiability, LiquidityAccount
 from .treasury.liquidity_io import accounts_from_journal

@@ -25,7 +25,8 @@ from ...domain.strategy import digest as data_digest
 from .._journal_lock import append_jsonl, journal_lock
 from .reproducibility import compute_reproducibility_manifest
 from .shadow_operations import ShadowOperations, policy_rollover_tz
-from .ticket_feasibility import ticket_feasibility, validate_quote as validate_quote
+from .ticket_feasibility import ticket_feasibility
+from .ticket_feasibility import validate_quote as validate_quote
 
 JOURNAL = "allocation/reference-portfolio-journal.jsonl"
 POLICY_JOURNAL = "allocation/reference-portfolio-policy-journal.jsonl"

@@ -55,6 +55,13 @@ from .capital_leases import (
     return_order_residual,
 )
 from .cash_fx import validate_fx_command, validate_fx_history, validate_fx_state
+from .portfolio_mandates import (
+    mandated_send_policy,
+    revalidate_reserved_order,
+    validate_mandated_admission,
+    validate_registration_command,
+    validate_registration_history,
+)
 from .protective_exits import (
     other_lot_reductions,
     protective_fill_lot_event,
@@ -70,13 +77,6 @@ from .settlement_buys import (
     contingent_payload,
     validate_contingent_admission,
     validate_queued_buy,
-)
-from .portfolio_mandates import (
-    mandated_send_policy,
-    revalidate_reserved_order,
-    validate_mandated_admission,
-    validate_registration_command,
-    validate_registration_history,
 )
 from .store_contracts import (
     _GENESIS,

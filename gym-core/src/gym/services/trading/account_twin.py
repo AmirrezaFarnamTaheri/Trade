@@ -5,8 +5,8 @@ from dataclasses import asdict
 from ...adapters.persistence.financial_store import FinancialStore
 from ...domain.market_models import decimal, fields
 from ...domain.model import iso
-
-from .account_valuation import ValuationScenario, decimal_amount as decimal_amount
+from .account_valuation import ValuationScenario
+from .account_valuation import decimal_amount as decimal_amount
 
 
 def _lease_projection(lease):

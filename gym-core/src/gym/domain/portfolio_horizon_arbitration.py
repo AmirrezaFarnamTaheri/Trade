@@ -4,7 +4,11 @@ from datetime import timedelta
 from decimal import Decimal
 from fractions import Fraction
 
-from .accounting.capital import CapitalArbiter, CapitalBudgetRequest, RankedCapitalRequest
+from .accounting.capital import (
+    CapitalArbiter,
+    CapitalBudgetRequest,
+    RankedCapitalRequest,
+)
 from .decision_workflow import BASE_EXPONENT, SYMBOLS
 from .execution.feasibility import compute_worst_case_fee_envelope
 from .market_models import instant

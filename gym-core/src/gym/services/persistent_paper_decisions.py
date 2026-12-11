@@ -7,9 +7,13 @@ from tempfile import TemporaryDirectory
 
 from ..domain.decision_workflow import validate_simulation_instruments
 from ..domain.market_models import instant
-from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff, validate_decision
 from ..domain.paper_financial_actions import require_spot_financial_controls
 from ..domain.paper_instruments import declared_quote, instrument_set
+from ..domain.persistent_paper import (
+    FAMILY,
+    account_predecessor_cutoff,
+    validate_decision,
+)
 from ..domain.persistent_paper_treasury import (
     pending_movements,
     require_trading_access,
@@ -22,10 +26,14 @@ from ._journal_lock import journal_lock
 from .decision_workflow_simulation import PaperDecisionSimulation
 from .decision_workflow_sources import capture_sources
 from .experiment_registry import ExperimentRegistry
+from .paper_account_history import (
+    append_account_state,
+    pending_account_operations,
+    read_account_history,
+)
+from .paper_account_verification import verify_account_state
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
 from .paper_snapshot_pages import bind_state
-from .paper_account_history import append_account_state, read_account_history, pending_account_operations
-from .paper_account_verification import verify_account_state
 from .persistent_paper_snapshots import (
     capture_journal,
     require_history_prefix,

@@ -1,11 +1,10 @@
 """Scope, predecessor and frozen-transition verification for native order actions."""
 
 from ..domain.market_models import instant
-from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.paper_order_actions import SCHEMA, validate_consumption, validate_request
+from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import treasury_state
 from ..domain.strategy import digest
-
 
 # Preserve the legacy callable without duplicating chronology.
 predecessor_cutoff = account_predecessor_cutoff

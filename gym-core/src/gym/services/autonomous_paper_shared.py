@@ -9,8 +9,8 @@ from ..domain.bars import qualified
 from ..domain.market_models import instant
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.shared_execution_capacity import SharedExecutionCapacity
-from .autonomous_paper_results import _conservation, capture_intent as _capture
-from .autonomous_paper_results import native_result, report_result
+from .autonomous_paper_results import _conservation, native_result, report_result
+from .autonomous_paper_results import capture_intent as _capture
 from .autonomous_paper_sources import frozen_market, market_preflight
 from .autonomous_paper_treasury import reserve_treasury
 from .data_portal import DataPortal
