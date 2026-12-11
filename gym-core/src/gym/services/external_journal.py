@@ -36,6 +36,7 @@ from ..adapters.wallex_order_evidence import (
 )
 from ..contracts.account_receipt import service_receipts
 from ..domain.account_observations import project_account
+from ..domain.market_models import decimal, fields
 from ..domain.research_arithmetic import research_decimal_context
 
 SCHEMA = """
@@ -193,7 +194,10 @@ def _utc(text: str) -> str:
         raise ValueError("invalid external observation time") from None
     if stamp.utcoffset() is None:
         raise ValueError("external observation time needs timezone")
-    return stamp.astimezone(UTC).isoformat(timespec="microseconds")
+    try:
+        return stamp.astimezone(UTC).isoformat(timespec="microseconds")
+    except OverflowError:
+        raise ValueError("external observation time is out of range") from None
 
 
 def _schema_version(conn):
@@ -236,10 +240,10 @@ def _balance_residuals(old, new, expected):
     return rows
 
 
-def _validate_order_selection(orders):
+def _validate_order_selection(orders, *, allow_empty=False):
     """Require bounded, distinct orders with explicit asset denominations."""
-    if type(orders) is not list or not 1 <= len(orders) <= 64:
-        raise ValueError("one through 64 explicitly selected orders required")
+    if type(orders) is not list or not (0 if allow_empty else 1) <= len(orders) <= 64:
+        raise ValueError("one through 64 explicitly selected orders required (zero only in a movement scenario)")
     seen = set()
     for order in orders:
         if type(order) is not dict or set(order) != {"client_id", "base_asset", "quote_asset"}:
@@ -252,6 +256,100 @@ def _validate_order_selection(orders):
         if (any(not isinstance(asset, str) or not re.fullmatch(r"[A-Z0-9]{1,20}", asset)
                 for asset in (base, quote)) or base == quote):
             raise ValueError("invalid or identical asset denominations")
+
+
+_MOVEMENT_SIGNS = {"DEPOSIT": 1, "WITHDRAWAL": -1, "TRANSFER_IN": 1, "TRANSFER_OUT": -1,
+                   "FINANCING_CREDIT": 1, "FINANCING_DEBIT": -1, "NONTRADE_FEE": -1}
+
+
+def _validate_movements(rows, start, end):
+    if type(rows) is not list or not 1 <= len(rows) <= 128:
+        raise ValueError("one through 128 declared movements required")
+    seen, movements = set(), []
+    for row in rows:
+        fields(row, "movement_id asset kind amount effective_at evidence_ref")
+        ident = row["movement_id"]
+        if not isinstance(ident, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}", ident) or ident in seen:
+            raise ValueError("bounded distinct movement identities required")
+        seen.add(ident)
+        asset, kind, evidence = (row[key] for key in ("asset", "kind", "evidence_ref"))
+        if not isinstance(asset, str) or not re.fullmatch(r"[A-Z0-9]{1,20}", asset):
+            raise ValueError("invalid movement asset")
+        if not isinstance(kind, str) or kind not in _MOVEMENT_SIGNS:
+            raise ValueError("unsupported movement kind")
+        if not isinstance(evidence, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}", evidence):
+            raise ValueError("bounded movement evidence reference required")
+        amount = decimal(row["amount"], "movement amount", positive=True)
+        stamp = row["effective_at"]
+        if not isinstance(stamp, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})", stamp
+        ):
+            raise ValueError("movement effective time must be zoned ISO time with at most six fractional digits")
+        at = _utc(stamp)
+        if not start < at <= end:
+            raise ValueError("movement effective time must be inside the comparison interval")
+        movements.append({**row, "amount": format(amount, "f"), "effective_at": at})
+    return sorted(movements, key=lambda row: (row["effective_at"], row["movement_id"]))
+
+
+def _interval_summary(intervals, overall):
+    missing = {"INSUFFICIENT_ORDER_EVIDENCE", "INCOMPLETE_BALANCE_EVIDENCE"}
+    incomplete = sum(row["status"] in missing for row in intervals)
+    unexplained = sum(row["status"] == "UNEXPLAINED_BALANCE_CHANGE" for row in intervals)
+    if incomplete or overall["status"] in missing:
+        status = "INCOMPLETE_INTERVAL_EVIDENCE"
+    elif unexplained or overall["status"] == "UNEXPLAINED_BALANCE_CHANGE":
+        status = "UNEXPLAINED_INTERVAL_CHANGE"
+    else:
+        status = overall["status"]
+    return {"status": status, "intervals": intervals, "end_to_end": overall,
+            "incomplete_interval_count": incomplete, "unexplained_interval_count": unexplained}
+
+
+def _adjusted_movement_rows(fill_rows, movements):
+    reported = {row["asset"]: row for row in fill_rows}
+    with research_decimal_context(256):
+        deltas = defaultdict(Decimal)
+        for movement in movements:
+            deltas[movement["asset"]] += _MOVEMENT_SIGNS[movement["kind"]] * Decimal(movement["amount"])
+        rows = []
+        for asset in sorted(reported.keys() | deltas.keys()):
+            fill = reported.get(asset, {})
+            fill_delta = Decimal(fill.get("expected_delta", "0"))
+            expected = fill_delta + deltas[asset]
+            observed = fill.get("observed_delta")
+            residual = None if observed is None else Decimal(observed) - expected
+            rows.append({"asset": asset, "reported_fill_delta": format(fill_delta, "f"),
+                         "declared_movement_delta": format(deltas[asset], "f"),
+                         "expected_delta": format(expected, "f"), "observed_delta": observed,
+                         "residual": None if residual is None else format(residual, "f") if residual else "0"})
+    return rows
+
+
+def _movement_interval(report, movements):
+    out = {key: report[key] for key in ("before_at", "after_at", "before_sha256", "after_sha256")}
+    out.update(status="INSUFFICIENT_ORDER_EVIDENCE", assets=[],
+               movement_ids=[row["movement_id"] for row in movements])
+    if report["status"] == "INSUFFICIENT_ORDER_EVIDENCE":
+        return out
+    rows = _adjusted_movement_rows(report["assets"], movements)
+    if any(row["residual"] is None for row in rows):
+        status = "INCOMPLETE_BALANCE_EVIDENCE"
+    elif any(Decimal(row["residual"]) != 0 for row in rows):
+        status = "UNEXPLAINED_BALANCE_CHANGE"
+    else:
+        status = "MATCHES_DECLARED_ORDER_AND_MOVEMENT_DELTAS"
+    return {**out, "status": status, "assets": rows}
+
+
+def _movement_scenario(intervals, overall, movements):
+    adjusted = [_movement_interval(row, [move for move in movements
+                if row["before_at"] < move["effective_at"] <= row["after_at"]]) for row in intervals]
+    return {**_interval_summary(adjusted, _movement_interval(overall, movements)),
+            "declared_movements": movements, "movement_evidence_verified": False,
+            "collection_complete": False, "settlement": "UNKNOWN", "economic_effect": "UNVERIFIED",
+            "authority": "READ_ONLY", "funded_authority": False, "origin_authenticated": False,
+            "snapshot_atomic": False}
 
 
 class ExternalJournal:
@@ -394,10 +492,6 @@ class ExternalJournal:
         signed deltas before computing residuals. No missing fill is zero.
         This does not establish an exclusive cause or venue settlement.
         """
-        if not self.readonly:
-            raise ValueError("balance comparison requires a read-only journal snapshot")
-        if not isinstance(account_id, str) or not 1 <= len(account_id) <= 96:
-            raise ValueError("bounded account and order identities required")
         batch = orders is not None
         if batch:
             if any(value is not None for value in (client_id, base_asset, quote_asset)):
@@ -405,6 +499,13 @@ class ExternalJournal:
         else:
             orders = [{"client_id": client_id, "base_asset": base_asset, "quote_asset": quote_asset}]
         _validate_order_selection(orders)
+        return self._compare_selected_fills(account_id, before_at, after_at, balance_basis, orders, batch=batch)
+
+    def _compare_selected_fills(self, account_id, before_at, after_at, balance_basis, orders, *, batch=True):
+        if not self.readonly:
+            raise ValueError("balance comparison requires a read-only journal snapshot")
+        if not isinstance(account_id, str) or not 1 <= len(account_id) <= 96:
+            raise ValueError("bounded account and order identities required")
         before_at, after_at = _utc(before_at), _utc(after_at)
         if before_at >= after_at:
             raise ValueError("balance comparison needs increasing observation times")
@@ -448,10 +549,11 @@ class ExternalJournal:
         elif any(Decimal(row["residual"]) != 0 for row in rows):
             report["status"] = "UNEXPLAINED_BALANCE_CHANGE"
         else:
-            report["status"] = "MATCHES_DECLARED_FILL_DELTAS" if count else "NO_NEW_REPORTED_FILLS"
+            report["status"] = ("MATCHES_DECLARED_FILL_DELTAS" if count else
+                                "NO_NEW_REPORTED_FILLS" if orders else "NO_ORDERS_SELECTED")
         return report
 
-    def compare_fill_intervals(self, *, account_id, checkpoints, balance_basis, orders):
+    def compare_fill_intervals(self, *, account_id, checkpoints, balance_basis, orders, declared_movements=None):
         """Keep interval residuals visible even when the end-to-end balance matches."""
         if not self.readonly:
             raise ValueError("balance comparison requires a read-only journal snapshot")
@@ -460,26 +562,20 @@ class ExternalJournal:
         times = [_utc(value) for value in checkpoints]
         if any(before >= after for before, after in zip(times, times[1:])):
             raise ValueError("balance checkpoints must be strictly increasing")
-        selection = {"account_id": account_id, "balance_basis": balance_basis, "orders": orders}
-        intervals = [self.compare_reported_fills(**selection, before_at=before, after_at=after)
+        _validate_order_selection(orders, allow_empty=declared_movements is not None)
+        movements = None if declared_movements is None else _validate_movements(declared_movements, times[0], times[-1])
+        intervals = [self._compare_selected_fills(account_id, before, after, balance_basis, orders)
                      for before, after in zip(times, times[1:])]
         overall = (intervals[0] if len(intervals) == 1 else
-                   self.compare_reported_fills(**selection, before_at=times[0], after_at=times[-1]))
-        missing = {"INSUFFICIENT_ORDER_EVIDENCE", "INCOMPLETE_BALANCE_EVIDENCE"}
-        incomplete = sum(row["status"] in missing for row in intervals)
-        unexplained = sum(row["status"] == "UNEXPLAINED_BALANCE_CHANGE" for row in intervals)
-        if incomplete or overall["status"] in missing:
-            status = "INCOMPLETE_INTERVAL_EVIDENCE"
-        elif unexplained or overall["status"] == "UNEXPLAINED_BALANCE_CHANGE":
-            status = "UNEXPLAINED_INTERVAL_CHANGE"
-        else:
-            status = overall["status"]
-        return {"account_id": account_id, "checkpoints": times, "balance_basis": balance_basis,
-                "status": status, "intervals": intervals, "end_to_end": overall,
-                "incomplete_interval_count": incomplete, "unexplained_interval_count": unexplained,
-                "collection_complete": False, "settlement": "UNKNOWN", "economic_effect": "UNVERIFIED",
-                "authority": "READ_ONLY", "funded_authority": False, "origin_authenticated": False,
-                "snapshot_atomic": False}
+                   self._compare_selected_fills(account_id, times[0], times[-1], balance_basis, orders))
+        report = {"account_id": account_id, "checkpoints": times, "balance_basis": balance_basis,
+                  **_interval_summary(intervals, overall),
+                  "collection_complete": False, "settlement": "UNKNOWN", "economic_effect": "UNVERIFIED",
+                  "authority": "READ_ONLY", "funded_authority": False, "origin_authenticated": False,
+                  "snapshot_atomic": False}
+        if movements is not None:
+            report["movement_scenario"] = _movement_scenario(intervals, overall, movements)
+        return report
 
     def _verify_order_history(self, snapshot, previously_seen):
         """Check the latest known terms and latest complete fill witness.

@@ -502,3 +502,133 @@ def test_balance_comparison_rejects_malformed_order_selection_before_readback(tm
             journal.compare_reported_fills(account_id="main", before_at="2026-10-31T15:00:00Z",
                 after_at="2026-10-31T15:01:00Z", balance_basis="VALUE_IS_TOTAL", **selection)
     assert path.read_bytes() == original
+
+
+def _movement_request(root, *, include_order=True, missing_order=False, missing_asset=False):
+    checkpoints = [f"2026-10-31T15:0{i}:00Z" for i in range(3)]
+    with ExternalJournal(root / "external_journal.db") as journal:
+        for index, (at, usdt) in enumerate(zip(checkpoints, ("100", "84.99", "81.99"))):
+            filled = include_order and index > 0
+            balances = {"BTC": {"value": "1.25" if filled else "1", "locked": "0"},
+                        "USDT": {"value": usdt if include_order else ("100", "110", "107")[index], "locked": "0"}}
+            if missing_asset and index == 1:
+                del balances["USDT"]
+            if include_order:
+                snapshot = detailed_observation(at, filled="0.25" if filled else "0",
+                                                fills=[venue_fill()] if filled else [], balances=balances)
+                if missing_order and index == 1:
+                    del snapshot["order_evidence"]
+            else:
+                snapshot = project_account("main", at, balances=balances)
+            journal.record(snapshot)
+    return {"account_id": "main", "balance_basis": "VALUE_IS_TOTAL", "checkpoints": checkpoints,
+            "orders": [{"client_id": "manual-1", "base_asset": "BTC", "quote_asset": "USDT"}] if include_order else [],
+            "declared_movements": [
+                {"movement_id": "deposit-1", "asset": "USDT", "kind": "DEPOSIT", "amount": "10",
+                 "effective_at": "2026-10-31T16:01:00+01:00", "evidence_ref": "deposit-receipt-1"},
+                {"movement_id": "withdrawal-1", "asset": "USDT", "kind": "WITHDRAWAL", "amount": "3",
+                 "effective_at": checkpoints[2], "evidence_ref": "withdrawal-receipt-1"},
+            ]}
+
+
+@pytest.mark.parametrize("include_order", [True, False])
+def test_cash_movement_scenario_keeps_fill_only_residuals_and_causal_interval_attribution(tmp_path, include_order):
+    from gym.services.operator_actions import operator_action
+
+    request = _movement_request(tmp_path, include_order=include_order)
+    original = (tmp_path / "external_journal.db").read_bytes()
+    report = operator_action(tmp_path, "external-order-balance-check", request)
+    assert report["status"] == "UNEXPLAINED_INTERVAL_CHANGE"
+    assert [row["assets"][-1]["residual"] for row in report["intervals"]] == (
+        ["10.00", "-3.00"] if include_order else ["10", "-3"])
+    scenario = report["movement_scenario"]
+    assert scenario["status"] == "MATCHES_DECLARED_ORDER_AND_MOVEMENT_DELTAS"
+    assert scenario["unexplained_interval_count"] == scenario["incomplete_interval_count"] == 0
+    assert scenario["movement_evidence_verified"] is False
+    assert scenario["funded_authority"] is False and scenario["settlement"] == "UNKNOWN"
+    assert scenario["economic_effect"] == "UNVERIFIED" and scenario["collection_complete"] is False
+    assert [row["movement_ids"] for row in scenario["intervals"]] == [["deposit-1"], ["withdrawal-1"]]
+    assert [row["assets"][-1]["declared_movement_delta"] for row in scenario["intervals"]] == ["10", "-3"]
+    assert all(asset["residual"] == "0" for row in scenario["intervals"] for asset in row["assets"])
+    assert scenario["end_to_end"]["assets"][-1]["declared_movement_delta"] == "7"
+    assert scenario["declared_movements"][0]["effective_at"] == report["checkpoints"][1]
+    assert report["funded_authority"] is False and report["origin_authenticated"] is False
+    assert (tmp_path / "external_journal.db").read_bytes() == original
+
+
+@pytest.mark.parametrize("missing_order,missing_asset", [(True, False), (False, True)])
+def test_declared_cash_movements_never_repair_missing_native_evidence(tmp_path, missing_order, missing_asset):
+    from gym.services.operator_actions import operator_action
+
+    request = _movement_request(tmp_path, missing_order=missing_order, missing_asset=missing_asset)
+    report = operator_action(tmp_path, "external-order-balance-check", request)
+    scenario = report["movement_scenario"]
+    assert report["status"] == scenario["status"] == "INCOMPLETE_INTERVAL_EVIDENCE"
+    assert scenario["incomplete_interval_count"] == 2
+    assert scenario["end_to_end"]["status"] == "MATCHES_DECLARED_ORDER_AND_MOVEMENT_DELTAS"
+    if missing_order:
+        assert scenario["intervals"][0]["assets"] == []
+    else:
+        assert scenario["intervals"][0]["assets"][-1]["residual"] is None
+
+
+@pytest.mark.parametrize("change,match", [
+    ({"amount": 10.0}, "decimal"), ({"amount": "0"}, "positive"),
+    ({"amount": "1e1000"}, "decimal"), ({"kind": "BUY"}, "movement kind"),
+    ({"asset": "usdt"}, "asset"), ({"evidence_ref": ""}, "evidence"),
+    ({"effective_at": "2026-10-31T15:00:00Z"}, "interval"),
+    ({"effective_at": "2026-10-31T15:01:00.0000001Z"}, "time"),
+    ({"effective_at": "0001-01-01T00:00:00+01:00"}, "time"),
+    ({"effective_at": "2026-10-31T15:03:00Z"}, "interval"),
+    ({"movement_id": "withdrawal-1"}, "distinct"), ({"extra": "unsafe"}, "fields"),
+])
+def test_declared_movement_scenario_rejects_ambiguous_or_unbounded_input(tmp_path, change, match):
+    from gym.services.operator_actions import operator_action
+
+    request = _movement_request(tmp_path)
+    request["declared_movements"][0].update(change)
+    with pytest.raises(ValueError, match=match):
+        operator_action(tmp_path, "external-order-balance-check", request)
+
+
+def test_declared_cash_movements_do_not_treat_missing_assets_as_zero(tmp_path):
+    from gym.services.operator_actions import operator_action
+
+    request = _movement_request(tmp_path)
+    request["declared_movements"][0]["asset"] = "USD"
+    report = operator_action(tmp_path, "external-order-balance-check", request)
+    scenario = report["movement_scenario"]
+    assert scenario["status"] == "INCOMPLETE_INTERVAL_EVIDENCE"
+    row = next(asset for asset in scenario["intervals"][0]["assets"] if asset["asset"] == "USD")
+    assert row["observed_delta"] is None and row["residual"] is None
+
+
+def test_cash_movement_scenario_cannot_hide_opposing_interval_errors(tmp_path):
+    from gym.services.operator_actions import operator_action
+
+    request = _movement_request(tmp_path)
+    deposit, withdrawal = request["declared_movements"]
+    deposit["effective_at"], withdrawal["effective_at"] = withdrawal["effective_at"], deposit["effective_at"]
+    scenario = operator_action(tmp_path, "external-order-balance-check", request)["movement_scenario"]
+    assert scenario["end_to_end"]["status"] == "MATCHES_DECLARED_ORDER_AND_MOVEMENT_DELTAS"
+    assert scenario["status"] == "UNEXPLAINED_INTERVAL_CHANGE"
+    assert scenario["unexplained_interval_count"] == 2
+
+
+def test_cash_movement_scenario_cli_is_exact_under_ambient_decimal_context(tmp_path, capsys):
+    import json
+    from decimal import Inexact, localcontext
+
+    from gym.cli import main
+
+    root = tmp_path / "live"
+    root.mkdir()
+    request = _movement_request(root)
+    path = tmp_path / "scenario.json"
+    path.write_text(json.dumps(request), encoding="utf-8")
+    with localcontext() as ctx:
+        ctx.prec = 2
+        ctx.traps[Inexact] = True
+        assert main(["--data", str(tmp_path), "research", "external-order-balance-check", str(path)]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["movement_scenario"]["status"] == "MATCHES_DECLARED_ORDER_AND_MOVEMENT_DELTAS"

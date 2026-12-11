@@ -24,6 +24,22 @@ def _record_external(root, observed):
     return {"recorded_observations": count, "origin_authenticated": False, "funded_authority": False}
 
 
+def _external_balance_check(root, value):
+    series = type(value) is dict and "checkpoints" in value
+    batch = type(value) is dict and "orders" in value
+    common = "account_id balance_basis" + (" checkpoints" if series else " before_at after_at")
+    movements = " declared_movements" if series and "declared_movements" in value else ""
+    fields(value, common + (" orders" if batch or series else " client_id base_asset quote_asset") + movements)
+    if movements and type(value["declared_movements"]) is not list:
+        raise ValueError("explicit declared movement set required")
+    if (batch or series) and type(value["orders"]) is not list:
+        raise ValueError("explicit order set required")
+    with ExternalJournal(root / "external_journal.db", readonly=True) as journal:
+        if series:
+            return journal.compare_fill_intervals(**value)
+        return journal.compare_reported_fills(**value)
+
+
 def operator_action(root, action, value, *, store="live"):
     if action == "otc-quote-preview":
         return quote_preview(value)
@@ -53,16 +69,7 @@ def operator_action(root, action, value, *, store="live"):
         observed["order_pages"] = [page]
         return {**page, **_record_external(root, observed)}
     if action == "external-order-balance-check":
-        series = type(value) is dict and "checkpoints" in value
-        batch = type(value) is dict and "orders" in value
-        common = "account_id balance_basis" + (" checkpoints" if series else " before_at after_at")
-        fields(value, common + (" orders" if batch or series else " client_id base_asset quote_asset"))
-        if (batch or series) and type(value["orders"]) is not list:
-            raise ValueError("explicit order set required")
-        with ExternalJournal(root / "external_journal.db", readonly=True) as journal:
-            if series:
-                return journal.compare_fill_intervals(**value)
-            return journal.compare_reported_fills(**value)
+        return _external_balance_check(root, value)
     if action == "conversion-report":
         fields(value, "instruction fills mark_price observed_at")
         fields(value["instruction"], "instruction_id account symbol side requested_base arrival_price fee_rate started_at deadline max_spread_bps quote_budget")

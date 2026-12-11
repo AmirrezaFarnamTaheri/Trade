@@ -295,6 +295,40 @@ This compares supplied arithmetic, not the fill execution interval, exclusive
 cause, authenticated account history or settlement. It never posts cash or grants
 funded authority. Read-only checks do not initialize or migrate the journal.
 
+For a separate nontrade movement scenario, add `declared_movements` to the
+checkpoint-series input (including a series of just two checkpoints). Each of
+1–128 distinct declarations has exactly these fields:
+
+```json
+{
+  "movement_id": "deposit-1",
+  "asset": "USDT",
+  "kind": "DEPOSIT",
+  "amount": "10.00",
+  "effective_at": "2026-10-31T15:01:00Z",
+  "evidence_ref": "deposit-receipt-1"
+}
+```
+
+Supported kinds are `DEPOSIT`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`,
+`FINANCING_CREDIT`, `FINANCING_DEBIT` and `NONTRADE_FEE`. Amounts are positive
+plain decimal strings; the kind determines the sign. Use only nontrade fees
+here: order fill fees are already included in the original comparison. An empty
+`orders` array is allowed only with an explicit nonempty movement scenario and
+means no orders were selected, not that no orders occurred. Effective times
+belong to `(before, after]`, so a movement at an intermediate checkpoint is
+allocated once, to the preceding interval. Use zoned ISO timestamps with at
+most six fractional second digits.
+
+The original report and every fill-only residual remain unchanged. The separate
+`movement_scenario` reports declared movement deltas, adjusted residuals,
+interval counts and original snapshot hashes. Missing order or balance evidence
+still prevents a complete comparison; movements cannot hide interval failures
+behind an end-to-end match. Movement references are declarations, not verified
+receipts. A scenario match is arithmetic only: it is not proof of venue
+settlement, authenticated origin, complete collection or available funds. No
+new journal schema, mutation, credential or financial permission is introduced.
+
 ### Financial statement reconciliation
 
 The existing `gymctl workbench statements` review accepts `CASH_FLOW_COMPONENTS`
