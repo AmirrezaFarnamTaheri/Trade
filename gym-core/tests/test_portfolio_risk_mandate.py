@@ -167,3 +167,64 @@ def test_mandate_admission_cannot_precede_another_member_clock(tmp_path):
     with pytest.raises(StaleAdmissionError, match="member clock"):
         store.commit_transaction(portfolio_command(A, revisions, "buy", 1), committed_at=START)
     assert store.verify() == future
+
+
+def _misspelled_risk(coordinate):
+    from gym.domain.risk_envelope import StressScenario
+
+    base = risk()
+    stresses = tuple(StressScenario(row.name, {coordinate: Fraction(1, 2)})
+                     if row.name == "CRASH_GAP" else row for row in base.policy.stresses)
+    return replace(base, policy=replace(base.policy, stresses=stresses))
+
+
+@pytest.mark.parametrize("coordinate", ["holding:BTCC", "quote_cash:USD", "funding_cost", "scope:0:quote_cash"])
+def test_unknown_stress_coordinates_refused_before_new_risk_publication(tmp_path, coordinate):
+    from gym.services.trading.account_twin import parse_portfolio_policy
+
+    store = FinancialStore(tmp_path / "ledger.sqlite")
+    first = opening(store, A, 100)
+    last = opening(store, B, 100)
+    revisions = ((A, first.seq), (B, last.seq))
+    invalid = _misspelled_risk(coordinate)
+    with pytest.raises(ValueError, match="stress.*coordinate"):
+        parse_portfolio_policy(invalid.body())
+    terms = SpotOrderTerms(BTC, CASH, "BUY")
+    with pytest.raises(ValueError, match="stress.*coordinate"):
+        store.assess_spot_risk(A, first.seq, invalid, terms, 1, 10)
+    with pytest.raises(ValueError, match="stress.*coordinate"):
+        store.assess_portfolio_spot_risk(store.path, dict(revisions), A, invalid, terms, 1, 10)
+    with pytest.raises(ValueError, match="stress.*coordinate"):
+        store.commit_transaction(portfolio_command(A, revisions, "invalid", 1, invalid), committed_at=START)
+    mandate = PortfolioRiskMandate("invalid-policy", (A, B), invalid.policy, START,
+                                  START + timedelta(minutes=5), "declared-marks", "declared-rights")
+    with pytest.raises(ValueError, match="stress.*coordinate"):
+        store.register_portfolio_risk(mandate, revisions, committed_at=START)
+    assert store.verify() == last
+
+
+def test_legacy_unknown_stress_policy_replays_but_cannot_authorize_new_risk(tmp_path, monkeypatch):
+    from gym.domain.spot_risk import SpotGrossRiskPolicy
+    from gym.services.trading.workflow_oms import WorkflowOMS
+
+    store = FinancialStore(tmp_path / "ledger.sqlite")
+    first = opening(store, A, 100)
+    last = opening(store, B, 100)
+    invalid = _misspelled_risk("holding:BTCC")
+    mandate = PortfolioRiskMandate("legacy-policy", (A, B), invalid.policy, START,
+                                  START + timedelta(minutes=5), "declared-marks", "declared-rights")
+    revisions = ((A, first.seq), (B, last.seq))
+    with monkeypatch.context() as legacy:
+        legacy.setattr(SpotGrossRiskPolicy, "validate_stress_coordinates", lambda self: None)
+        registered = store.register_portfolio_risk(mandate, revisions, committed_at=START)
+        vector = ((A, registered.seq), (B, last.seq))
+        command = portfolio_command(A, vector, "legacy-buy", 1, invalid)
+        admitted = store.commit_transaction(command, committed_at=START)
+    assert store.verify() == admitted
+    assert store.register_portfolio_risk(mandate, revisions, committed_at=START) == registered
+    assert store.commit_transaction(command, committed_at=START) == admitted
+    with pytest.raises(ValueError, match="stress.*coordinate"):
+        WorkflowOMS(store, A).observe("send-legacy", OrderEvent("legacy-buy", OrderEventKind.BEGIN_SEND), at=START)
+    with pytest.raises(ValueError, match="stress.*coordinate"):
+        store.commit_transaction(portfolio_command(A, ((A, admitted.seq), (B, last.seq)), "new-buy", 1, invalid), committed_at=START)
+    assert store.verify() == admitted

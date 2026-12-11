@@ -79,6 +79,18 @@ class SpotGrossRiskPolicy:
                          for stress in self.stresses},
         }
 
+    def validate_stress_coordinates(self):
+        """Reject unknown shocks on new requests; historical replay keeps its original semantics."""
+        allowed = {self.asset_key(asset) for asset in self.marks} | self.cash_equity_terms().keys()
+        # These named shocks are explicit non-applicable placeholders for this unleveraged spot model.
+        inactive = {"WITHDRAWAL_FREEZE": "withdrawal_quote_cash", "FUNDING_SPIKE": "funding_cost",
+                    "BORROW_SPIKE": "borrow_cost"}
+        for stress in self.stresses:
+            if any(key.startswith("scope:") for key in stress.multipliers):
+                raise ValueError("spot risk stress cannot name internal scope coordinates")
+            if stress.multipliers.keys() - allowed - {inactive.get(stress.name)}:
+                raise ValueError("spot risk stress names an unsupported coordinate")
+
     def mark(self, asset):
         if asset == self.quote_asset:
             return Fraction(1)

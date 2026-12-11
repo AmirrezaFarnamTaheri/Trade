@@ -138,7 +138,9 @@ def parse_portfolio_policy(body):
     if any(type(number) is not str or len(number) > 64 for number in numbers):
         raise ValueError("bounded canonical rational strings required")
     try:
-        return SpotAdmissionRisk.from_body(body)
+        risk = SpotAdmissionRisk.from_body(body)
+        risk.policy.validate_stress_coordinates()
+        return risk
     except (TypeError, KeyError, ZeroDivisionError) as error:
         raise ValueError("invalid portfolio risk policy") from error
 

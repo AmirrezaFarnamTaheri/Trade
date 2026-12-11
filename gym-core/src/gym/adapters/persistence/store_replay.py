@@ -153,6 +153,7 @@ def _check_proposal_risk(db, command, tx, scope, timestamp):
     validate_mandated_admission(db, tx, command.spot_risk, command.portfolio_scope_revisions,
                                  timestamp, 2**63 - 1)
     if command.spot_risk is not None:
+        command.spot_risk.policy.validate_stress_coordinates()
         _enforce_spot_risk(command.spot_risk, tx, *_scope_risk_inputs(db, scope))
     if command.portfolio_scope_revisions:
         _enforce_portfolio_risk(command.spot_risk, tx, _portfolio_commit_inputs(db, command.portfolio_scope_revisions))
@@ -440,9 +441,10 @@ class _FinancialReplayMixin:
         head = db.execute("SELECT seq,tx_sha256 FROM ledger_transactions ORDER BY seq DESC LIMIT 1").fetchone()
         seq, previous_hash = (1, _GENESIS) if head is None else (head[0] + 1, head[1])
         validate_fx_history(db, tx, timestamp, seq)
-        validate_registration_history(db, mandate_registration, timestamp, seq)
+        validate_registration_history(db, mandate_registration, timestamp, seq, new_policy=True)
         mandate = mandated_send_policy(db, tx, timestamp, seq)
         if mandate is not None:
+            mandate.policy.validate_stress_coordinates()
             if any(has_open_break(db, _scope(member)) for member in mandate.scopes):
                 raise AdmissionsFrozenError("portfolio mandate transmission frozen pending reconciliation")
             revalidate_reserved_order(db, tx, mandate,

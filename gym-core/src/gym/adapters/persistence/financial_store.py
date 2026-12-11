@@ -261,6 +261,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             return result
 
     def assess_spot_risk(self, scope, expected_seq, risk, terms, quantity, quote_reserve):
+        risk.policy.validate_stress_coordinates()
         with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             scope = _scope(scope)
@@ -523,6 +524,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
                 or any(type(seq) is not int or seq < 0 for seq in scope_sequences.values())
                 or type(risk) is not SpotAdmissionRisk):
             raise ValueError("explicit scoped revision vector and typed risk required")
+        risk.policy.validate_stress_coordinates()
         snapshots = cls.scopes_snapshot(path, tuple(scope_sequences))
         for scope, snapshot in snapshots.items():
             if snapshot.scope_seq != scope_sequences[scope]:

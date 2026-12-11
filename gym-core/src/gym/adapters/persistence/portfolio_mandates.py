@@ -83,10 +83,12 @@ def scope_prefix(db, scope, before_seq):
     ).fetchone()
 
 
-def validate_registration_history(db, registration, timestamp, before_seq):
+def validate_registration_history(db, registration, timestamp, before_seq, *, new_policy=False):
     if registration is None:
         return
     mandate = registration.mandate
+    if new_policy:
+        mandate.policy.validate_stress_coordinates()
     if parse_ts(timestamp) != mandate.valid_from:
         raise ValueError("mandate registration must match its declared validity start")
     if db.execute("SELECT 1 FROM ledger_transactions WHERE environment=? AND event_kind=? AND idempotency_key=? "
