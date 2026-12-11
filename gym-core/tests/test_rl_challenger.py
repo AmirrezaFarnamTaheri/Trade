@@ -103,7 +103,7 @@ def test_validation_cohort_is_disjoint_and_used_before_final_holdout(study):
     assert study["validation_seed"] not in {*study["request"]["training_seeds"], study["request"]["evaluation_seed"]}
     validation = study["validation_paths"]
     final_test = study["evaluation_paths"]
-    assert len(validation) == len(final_test) // len(study["case_names"])
+    assert len(validation) == study["request"]["validation_paths"]
     assert not ({row["path_sha256"] for row in validation} & {row["path_sha256"] for row in final_test})
     assert len({row["path_sha256"] for row in validation}) == len(validation)
     q_trial = next(row for row in study["trial_census"] if row["algorithm"] == "Q")
@@ -111,10 +111,11 @@ def test_validation_cohort_is_disjoint_and_used_before_final_holdout(study):
     assert q_trial["selection"] == "BEST_MEAN_VALIDATION_UTILITY_EARLIEST_EPOCH_TIE_BREAK"
     assert len(study["validation_policy_records"]) == 3 * len(validation)
     assert all(row["constraint_violations"] == 0 for row in study["validation_policy_records"])
+    spec = InventorySpec(**study["spec"])
     for row in study["validation_policy_records"]:
         for step in row.get("trace", []):
             state = InventoryState(*step["state"])
-            assert step["action"] in feasible_actions(study["spec_object"], state)
+            assert step["action"] in feasible_actions(spec, state)
 
 
 def test_validation_selection_is_deterministic_and_final_test_cannot_change_it(study):
