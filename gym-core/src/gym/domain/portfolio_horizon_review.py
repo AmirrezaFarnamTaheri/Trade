@@ -8,7 +8,11 @@ from .accounting.capital import validate_lease_id
 from .decision_contracts import PURPOSES, identifier
 from .decision_workflow import amount, integer
 from .market_models import fields, instant
-from .paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA, account_instruments, cash_scale
+from .paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    account_instruments,
+    cash_scale,
+)
 from .persistent_paper import MAX_REVISIONS
 from .portfolio_evidence_review import signed_number
 

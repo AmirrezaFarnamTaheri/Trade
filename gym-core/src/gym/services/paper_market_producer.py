@@ -7,7 +7,10 @@ from pathlib import Path
 
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
-from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA, require_decision_instruments
+from ..domain.paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    require_decision_instruments,
+)
 from ..domain.paper_market_producer import (
     INPUT_SCHEMA_V2,
     INPUT_SCHEMA_V3,

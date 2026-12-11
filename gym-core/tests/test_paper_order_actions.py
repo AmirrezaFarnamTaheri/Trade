@@ -704,7 +704,11 @@ def test_multi_quote_atomic_decision_uses_sleeve_attribution_and_turnover(tmp_pa
 
 
 def test_managed_multi_quote_controller_uses_primary_risk_and_selected_budget(tmp_path, monkeypatch):
-    from gym.services import paper_controller, paper_controller_cycle, paper_controller_records
+    from gym.services import (
+        paper_controller,
+        paper_controller_cycle,
+        paper_controller_records,
+    )
     from gym.services.paper_controller_inputs import publish_controller_input
     from tests.test_paper_controller import run
     from tests.test_paper_controller_contracts import envelope
