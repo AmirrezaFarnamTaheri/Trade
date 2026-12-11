@@ -53,6 +53,7 @@ from ..domain.paper_instruments import (
     declared_quote,
     execution_rules,
     instrument_set,
+    other_quote_assets,
     require_decision_instruments,
 )
 from ..domain.paper_ledger import LedgerFill
@@ -98,8 +99,8 @@ class PaperDecisionSimulation:
         self.account_opening = account_opening
         self.other_sleeve_assets = set()
         if account_opening is not None:
-            if not existing_account or lease_seconds is None:
-                raise ValueError("multi-quote account context requires a native order action")
+            if not existing_account:
+                raise ValueError("multi-quote account context requires an existing canonical account")
             require_decision_instruments(account_opening, request)
         if (type(protected_quote_quanta) is not int or protected_quote_quanta < 0
                 or (protected_quote_quanta and not existing_account)):
@@ -161,10 +162,8 @@ class PaperDecisionSimulation:
         self.opening = state.head
         self.cash = self.quote_scale.amount(self.balance(self.quote_scale))
         if self.account_opening is not None:
-            contracts = account_instruments(self.account_opening)
-            self.other_sleeve_assets = ({bundle.base.asset for bundle in contracts.values()
-                                        if bundle.quote != self.quote_scale}
-                                       | (set(self.registered_risk.policy.cash_assets) - {self.quote_scale.asset}))
+            self.other_sleeve_assets = other_quote_assets(self.account_opening, self.quote_scale.asset,
+                                                         self.registered_risk.policy.cash_assets)
             self.excluded_foreign_cash.pop(self.quote_scale.asset, None)
         for account, quantity in state.balances:
             if (account.account_class == C.ASSET_AVAILABLE and account.scale != self.quote_scale and quantity
@@ -411,7 +410,8 @@ class PaperDecisionSimulation:
         units = {symbol: base_scale(self.request, symbol).amount(self.balance(base_scale(self.request, symbol)))
                  for symbol in self.markets}
         marks = {symbol: quote.mark for symbol, quote in self.quotes.items()}
-        protected = self.quote_scale.amount(self.protected_quote_quanta)
+        protected = self.quote_scale.amount(self.protected_quote_quanta if self.account_opening is None
+            or declared_quote(self.account_opening) == self.quote_scale else 0)
         waterfall = spot_interval_attribution(self.cash + protected, self.opening_positions, self.quote_scale.amount(self.balance(self.quote_scale)) + protected,
                                               units, marks, marks, self.fills)
         attribution = {key: ({name: decimal_amount(value) for name, value in item.items()} if type(item) is dict

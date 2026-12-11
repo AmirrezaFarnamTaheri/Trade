@@ -12,6 +12,8 @@ from ..domain.paper_instruments import (
     MULTI_QUOTE_ACCOUNT_SCHEMA,
     declared_quote,
     instrument_set,
+    other_quote_assets,
+    require_decision_instruments,
 )
 from ..domain.persistent_paper import (
     FAMILY,
@@ -72,14 +74,17 @@ def _account_preflight(registry, request, consumed_at):
     if request["expected_account_revision"] != previous["revision"]:
         raise ValueError("stale expected account revision")
     opening = previous["opening_declaration"]
-    if opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
-        raise ValueError("multi-quote accounts require an explicit native order action")
-    if request.get("instruments") != opening.get("instruments"):
+    multi = opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA
+    if multi:
+        require_decision_instruments(opening, request)
+    elif request.get("instruments") != opening.get("instruments"):
         raise ValueError("decision must retain the account's immutable instrument contracts")
     if "instruments" in request:
         instrument_set(request["instruments"], consumed_at, quote_scale=declared_quote(request))
-    if any(request["mandate"][key] != opening[key]
-           for key in ("owner_id", "mandate_id", "account_id", "venue_id", "quote_asset")):
+    scope_keys = ("owner_id", "mandate_id", "account_id", "venue_id")
+    if not multi:
+        scope_keys += ("quote_asset",)
+    if any(request["mandate"][key] != opening[key] for key in scope_keys):
         raise ValueError("decision mandate cannot cross its initialized paper account scope")
     account = verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"]
                                 for row in history[:-1]])["report"]["account"]
@@ -94,9 +99,12 @@ def _account_preflight(registry, request, consumed_at):
     if min(instant(request["as_of"]), consumed_at) < through:
         raise ValueError("decision clock precedes authoritative account history")
     symbols = {row["symbol"] for row in request["markets"]}
-    quote_asset = opening["quote_asset"]
+    quote_asset = declared_quote(request).asset
+    excluded = set(foreign_cash)
+    if multi:
+        excluded = other_quote_assets(opening, quote_asset, {*foreign_cash, opening["quote_asset"]})
     if any(row["class"] == "ASSET_AVAILABLE" and row["asset"] != quote_asset and int(row["quanta"])
-           and row["asset"] not in foreign_cash
+           and row["asset"] not in excluded
            and row["asset"] + quote_asset not in symbols for row in account["balances"]):
         raise ValueError("every existing position requires its supported current decision quote")
     return previous
@@ -166,7 +174,9 @@ def _simulate(registration, previous):
         path = directory / "financial.sqlite3"
         restore_journal(previous["financial_journal_snapshot"], previous["account_id"], path)
         simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True,
-            protected_quote_quanta=reserved_quanta(treasury_state(previous)))
+            protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            account_opening=(previous["opening_declaration"]
+                             if previous["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA else None))
         report = simulation.run()
         require_history_prefix(path, [previous["financial_journal_snapshot"]["head"]])
         artifact = capture_journal(simulation.store, simulation.scope, directory / "snapshot.sqlite3")
@@ -195,6 +205,9 @@ def _publish(registry, registration):
         source_manifest_sha256=registration["source_identity"]["manifest_sha256"],
         consumed_at=registration["pinned_sources"]["consumed_at"],
         financial_journal={key: value for key, value in artifact.items() if key != "base64"})
+    if previous["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        quote = declared_quote(registration["request"])
+        report["principal_quote"] = {"asset": quote.asset, "atomic_exponent": quote.atomic_exponent}
     if registration.get("automation_source") is not None:
         report.update(proposal_basis="AUTONOMOUS_POLICY_ALLOCATION_NOT_COPIED_ORDER_SIGNALS",
                       automation_source=registration["automation_source"])

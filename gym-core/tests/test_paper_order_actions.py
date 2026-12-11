@@ -479,9 +479,9 @@ def test_multi_quote_requires_complete_current_mandate_and_pinned_sleeve(tmp_pat
         enroll_multi_quote(root, state, clock, monkeypatch, foreign=False)
     state = enroll_multi_quote(root, state, clock, monkeypatch)
     request = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0])
-    with pytest.raises(ValueError, match="explicit.*order"):
-        persistent_paper.persistent_paper_decision(root, request["operation"]["decision"], evidence_root=tmp_path / "evidence")
     request["operation"]["decision"]["instruments"][0] = {**initial["instruments"][1], "source_ref": "different"}
+    with pytest.raises(ValueError, match="immutable.*instrument"):
+        persistent_paper.persistent_paper_decision(root, request["operation"]["decision"], evidence_root=tmp_path / "evidence")
     with pytest.raises(ValueError, match="immutable.*instrument"):
         paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
     assert persistent_paper.read_paper_account(root, "case-1") == state
@@ -678,3 +678,158 @@ def test_multi_quote_unsettled_sale_proceeds_cannot_fund_another_sleeve(tmp_path
     assert balance(closed, "USD") == 109_990 and balance(closed, "USD", "CLEARING_UNSETTLED") == 0
     assert balance(closed, "USDT") == balance(admitted, "USDT")
     assert persistent_paper.read_paper_account(root, "case-1") == closed
+
+
+def test_multi_quote_atomic_decision_uses_sleeve_attribution_and_turnover(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    source_fixture(tmp_path / "evidence", symbol="ETHUSD")
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    request = multi_quote_admission(initial, "USD", revision=state["revision"], at=clock[0])["operation"]["decision"]
+    result = persistent_paper.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence")
+    assert result["report"]["status"] == "SIMULATED"
+    assert result["report"]["principal_quote"] == {"asset": "USD", "atomic_exponent": 2}
+    assert result["report"]["attribution"]["opening_nav"] == "1000"
+    assert balance(result, "USDT") == balance(state, "USDT") == 900_000_000
+    assert balance(result, "USDT", "RESERVATION_HOLD") == 100_000_000
+    principal = sum(fill["fill"]["quote_quanta"] for order in result["report"]["orders"] for fill in order["fills"])
+    assert principal > 0 and balance(result, "USD") < 100_000
+    with ExperimentRegistry(root, store="demo") as registry:
+        budget = rolling_budget(registry, {"request": {**plan(), "quote_asset": "USD"}}, result, clock[0])
+        assert budget["committed_principal_quote_quanta"] == principal
+        assert budget["committed_principal_by_quote"]["USDT"]["quanta"] == 0
+        assert budget["committed_decisions"] == 1
+    assert persistent_paper.persistent_paper_decision(root, request, evidence_root=tmp_path / "evidence") == result
+    assert persistent_paper.read_paper_account(root, "case-1") == result
+
+
+def test_managed_multi_quote_controller_uses_primary_risk_and_selected_budget(tmp_path, monkeypatch):
+    from gym.services import paper_controller, paper_controller_cycle, paper_controller_records
+    from gym.services.paper_controller_inputs import publish_controller_input
+    from tests.test_paper_controller import run
+    from tests.test_paper_controller_contracts import envelope
+
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    source_fixture(tmp_path / "evidence", symbol="ETHUSD")
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    for module in (paper_controller, paper_controller_cycle, paper_controller_records):
+        monkeypatch.setattr(module, "now_utc", lambda: clock[0])
+    controls = {**plan(), "schema": "tradinggym-paper-controller/3", "quote_asset": "USD",
+                "risk_numeraire": "USDT", "max_cycles": 2, "max_new_cycles": 1, "wall_seconds": 30,
+                "risk_schedule": [state["report"]["account"]["portfolio_risk_mandate"]]}
+    controls["rolling"]["max_notional_quote"] = "110"
+
+    def input_for(sequence):
+        native = multi_quote_admission(initial, "USD", revision=1, at=clock[0])["operation"]["decision"]
+        del native["request_id"], native["expected_account_revision"]
+        return {**envelope(sequence), "decision": native, "produced_at": iso(clock[0])}
+
+    async def inline(root, _action, value, **_kwargs):
+        return paper_controller_cycle.execute_controller_cycle(root, value["cycle_id"])
+
+    monkeypatch.setattr(paper_controller, "calculate", inline)
+    publish_controller_input(tmp_path / "inbox", input_for(1))
+    first = run(root, controls, tmp_path)
+    assert first["state"] == "PAUSED_CYCLE_BUDGET", first
+    receipt = paper_controller_cycle.saved_controller_cycle(root, first["cycles"][0]["cycle_id"])
+    assert receipt["report"]["state"] == "COMPLETED"
+    bought = persistent_paper.read_paper_account(root, "case-1")
+    assert bought["report"]["status"] == "SIMULATED" and balance(bought, "USD") < 100_000
+    assert balance(bought, "USDT") == 900_000_000
+    clock[0] += timedelta(seconds=10)
+    publish_controller_input(tmp_path / "inbox", input_for(2))
+    second = run(root, controls, tmp_path)
+    assert second["state"] == "COMPLETED", second
+    final = persistent_paper.read_paper_account(root, "case-1")
+    with ExperimentRegistry(root, store="demo") as registry:
+        budget = rolling_budget(registry, {"request": controls}, final, clock[0])
+        assert 0 < budget["committed_principal_quote_quanta"] <= 11_000
+        assert budget["committed_decisions"] == 2
+        assert budget["committed_principal_by_quote"]["USDT"]["quanta"] == 0
+    assert balance(final, "USDT") == 900_000_000
+    assert run(root, controls, tmp_path)["workers_started"] == 0
+    assert persistent_paper.read_paper_account(root, "case-1") == final
+
+
+def test_multi_quote_atomic_decision_refuses_unresolved_orders_in_other_sleeve(tmp_path, monkeypatch):
+    initial = multi_quote_opening()
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    for symbol in ("SOLUSDT", "ETHUSD"):
+        source_fixture(tmp_path / "evidence", symbol=symbol)
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    admitted = paper_order_actions.apply_paper_order_action(root,
+        multi_quote_admission(initial, "USDT", revision=state["revision"], at=clock[0]),
+        evidence_root=tmp_path / "evidence")
+    clock[0] += timedelta(seconds=1)
+    native = multi_quote_admission(initial, "USD", revision=admitted["revision"], at=clock[0])["operation"]["decision"]
+    with pytest.raises(ValueError, match="unresolved native orders"):
+        persistent_paper.persistent_paper_decision(root, native, evidence_root=tmp_path / "evidence")
+    assert persistent_paper.read_paper_account(root, "case-1") == admitted
+
+
+def test_multi_quote_native_controller_uses_actual_sleeve_signal_and_retains_other_holdings(tmp_path, monkeypatch):
+    from decimal import Decimal
+
+    from gym.domain.model import BookTop, InstrumentId
+    from gym.services import (
+        paper_controller,
+        paper_controller_cycle,
+        paper_controller_records,
+        paper_controller_source,
+        paper_market_producer,
+    )
+    from tests.support import market_db
+    from tests.test_paper_market_producer_source import request as producer_request
+    from tests.test_paper_native_controller import inline, run
+
+    initial = multi_quote_opening()
+    initial["opening_positions"] = [{"symbol": "SOLUSDT", "quantity": "1", "cost_basis_quote": "100"}]
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    state = enroll_multi_quote(root, state, clock, monkeypatch)
+    for module in (paper_controller, paper_controller_cycle, paper_controller_records, paper_controller_source, paper_market_producer):
+        monkeypatch.setattr(module, "now_utc", lambda: clock[0])
+    seed = producer_request(state["state_id"])
+    seed.update(schema="tradinggym-paper-market-producer/2", expected_account_revision=state["revision"],
+                symbols=["ETHUSD"], instruments=[initial["instruments"][1]])
+    seed["mandate"]["quote_asset"] = "USD"
+    controls = {**plan(), "schema": "tradinggym-paper-controller/3", "quote_asset": "USD",
+                "risk_numeraire": "USDT", "max_cycles": 2, "max_new_cycles": 2, "wall_seconds": 60,
+                "execution_policy": "DECLARED_ENTRY_EXIT_V1",
+                "risk_schedule": [state["report"]["account"]["portfolio_risk_mandate"]]}
+    controls["rolling"]["max_notional_quote"] = "2000"
+    db = market_db(tmp_path / "market", [])
+    db.upsert_instrument(InstrumentId.wallex("ETHUSD", "ETH", "USD"), {},
+                         {"stepSize": 6, "minQty": "0.001", "minNotional": "5"}, "SYNTHETIC_PRODUCER_TERMS", START)
+    for i in range(31):
+        bid = Decimal(100 + i)
+        db.add_book_top(BookTop("ETHUSD", START + timedelta(seconds=i * 10), bid, bid + 1,
+            Decimal(100), Decimal(100), frozenset()), "synthetic-multi-quote")
+    clock[0] = START + timedelta(minutes=5)
+    db.c.execute("INSERT INTO collector_publication VALUES(1,?)", (iso(clock[0]),))
+    db.c.close()
+    completed = []
+
+    def falling_cut():
+        from gym.adapters.store import MarketDB
+
+        completed.append(persistent_paper.read_paper_account(root, "case-1"))
+        if len(completed) == 1:
+            # Keep within the registered policy window while publishing a new closed bar.
+            later = MarketDB(tmp_path / "market" / "market.db")
+            for i in range(31, 55):
+                bid = Decimal(160 - i)
+                later.add_book_top(BookTop("ETHUSD", START + timedelta(seconds=i * 10), bid, bid + 1,
+                    Decimal(100), Decimal(100), frozenset()), "synthetic-multi-quote")
+            clock[0] = START + timedelta(minutes=9)
+            later.c.execute("UPDATE collector_publication SET through=?", (iso(clock[0]),))
+            later.c.close()
+
+    inline(monkeypatch, after_cycle=falling_cut)
+    result = run(root, controls, seed, tmp_path)
+    assert result["state"] == "COMPLETED", result
+    assert len(completed) == 2
+    assert [row["report"]["orders"][0]["side"] for row in completed] == ["BUY", "SELL"]
+    assert all(balance(row, "SOL") == 1_000_000 and balance(row, "USDT") == 900_000_000 for row in completed)
+    assert balance(completed[-1], "ETH") == 0
+    assert completed[-1]["report"]["principal_quote"] == {"asset": "USD", "atomic_exponent": 2}

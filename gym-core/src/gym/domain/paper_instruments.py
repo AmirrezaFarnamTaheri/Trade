@@ -121,6 +121,12 @@ def require_decision_instruments(opening, decision):
         raise ValueError("order admission must retain the account's immutable instrument contracts")
 
 
+def other_quote_assets(opening, quote, cash_assets):
+    """Exclude other declared sleeve holdings and priced cash, never unknown assets."""
+    return ({bundle.base.asset for bundle in account_instruments(opening).values()
+             if bundle.quote.asset != quote} | (set(cash_assets) - {quote}))
+
+
 def require_available(bundle, at):
     if (bundle.market_status != "ACTIVE" or max(bundle.effective_from, bundle.known_from) > at
             or (bundle.effective_to is not None and at >= bundle.effective_to)):

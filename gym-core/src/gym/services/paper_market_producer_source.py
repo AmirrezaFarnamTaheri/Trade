@@ -5,6 +5,12 @@ from datetime import timedelta
 
 from ..domain.bars import BarSpec, Consolidator, qualified
 from ..domain.model import iso
+from ..domain.paper_financial_actions import require_spot_financial_controls
+from ..domain.paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    other_quote_assets,
+    require_decision_instruments,
+)
 from ..domain.registry import create_strategy
 from ..domain.strategy import Snapshot, digest
 from .autonomous_paper_sources import _validate_native_clocks, frozen_market
@@ -87,6 +93,21 @@ def _strategy(request, symbol, tops, through, holding, consumed_at):
             "warmup_bars": len(bars), "warmup_policy": "RECOMPUTE_FIXED_DECLARED_WINDOW_NO_ASSUMED_HISTORICAL_FILLS"}
 
 
+def _sleeve_holdings(account, request, consumed_at):
+    projection = account["report"]["account"]
+    holdings = {row["asset"] for row in projection["balances"]
+                if row["class"] == "ASSET_AVAILABLE" and int(row["quanta"]) > 0}
+    if account.get("schema") == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        require_decision_instruments(account, request)
+        opening = {"schema": account["schema"], "instruments": account["instruments"],
+                   "quote_asset": account.get("quote_asset", "USDT")}
+        foreign = require_spot_financial_controls(projection, opening, consumed_at,
+                                                  markets=[{"symbol": symbol} for symbol in request["symbols"]])
+        holdings -= other_quote_assets(opening, request["mandate"]["quote_asset"],
+                                       {*foreign, opening["quote_asset"]})
+    return holdings
+
+
 def evaluate_source(root, source, request, account, consumed_at):
     with frozen_market(root, source) as database:
         _validate_native_clocks(database, {"accounts": [{"venue": request["venue"], "symbols": request["symbols"]}]})
@@ -99,8 +120,7 @@ def evaluate_source(root, source, request, account, consumed_at):
             raise ValueError("native collector publication requires a canonical fixed-width UTC timestamp")
         spec = BarSpec(request["resolution"])
         start = spec.bucket(through) - spec.step * request["lookback_bars"]
-        holdings = {row["asset"] for row in account["report"]["account"]["balances"]
-                    if row["class"] == "ASSET_AVAILABLE" and int(row["quanta"]) > 0}
+        holdings = _sleeve_holdings(account, request, consumed_at)
         quote = request["mandate"]["quote_asset"]
         if holdings - {quote, *(symbol.removesuffix(quote) for symbol in request["symbols"])}:
             raise ValueError("producer must quote every existing canonical holding")

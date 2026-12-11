@@ -7,6 +7,7 @@ from pathlib import Path
 
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
+from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA, require_decision_instruments
 from ..domain.paper_market_producer import (
     INPUT_SCHEMA_V2,
     INPUT_SCHEMA_V3,
@@ -63,10 +64,13 @@ def saved_producer_result(registry, record):
 
 def _account(root, request, store):
     account = read_paper_account(root, request["mandate"]["account_id"], store=store)
-    if account.get("quote_asset", "USDT") != request["mandate"]["quote_asset"]:
-        raise ValueError("native producer quote denomination differs from the canonical account")
-    if account.get("instruments") != request.get("instruments"):
-        raise ValueError("native producer must retain the account's immutable instrument contracts")
+    if account["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        require_decision_instruments(account, request)
+    else:
+        if account.get("quote_asset", "USDT") != request["mandate"]["quote_asset"]:
+            raise ValueError("native producer quote denomination differs from the canonical account")
+        if account.get("instruments") != request.get("instruments"):
+            raise ValueError("native producer must retain the account's immutable instrument contracts")
     require_instruments(request, now_utc())
     if (account["state_id"] != request["expected_account_state_id"]
             or account["revision"] != request["expected_account_revision"]):

@@ -10,10 +10,12 @@ from ..domain.paper_controller import (
     MAX_INPUT_BYTES,
     NATIVE_SCHEMAS,
     require_scheduled_risk,
+    risk_schedule,
     validate_input,
     validate_plan,
 )
-from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA
+from ..domain.paper_financial_actions import require_account_risk_policy
+from ..domain.paper_instruments import MULTI_QUOTE_ACCOUNT_SCHEMA, account_instruments
 from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from ..domain.persistent_paper import validate_decision
 from ..domain.strategy import digest
@@ -82,10 +84,17 @@ def register_plan(root, request, paths, store):
                 if not history or any(history[0]["opening_declaration"][key] != request[key]
                                       for key in ("owner_id", "mandate_id", "account_id")):
                     raise ValueError("controller requires the existing declared account scope")
-                if history[0]["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
-                    raise ValueError("multi-quote accounts require a denomination-aware controller; use native order actions")
-                if history[0]["opening_declaration"]["quote_asset"] != request.get("quote_asset", "USDT"):
+                opening = history[0]["opening_declaration"]
+                selected = request.get("quote_asset", "USDT")
+                if opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+                    if request["schema"] not in MANAGED_SCHEMAS or selected not in {
+                            bundle.quote.asset for bundle in account_instruments(opening).values()}:
+                        raise ValueError("multi-quote controller requires a managed plan and a declared quote sleeve")
+                elif opening["quote_asset"] != selected:
                     raise ValueError("controller quote must match its immutable account quote")
+                if request["schema"] in MANAGED_SCHEMAS:
+                    for mandate in risk_schedule(request):
+                        require_account_risk_policy(opening, mandate.policy)
                 plan = registry.append("EXPERIMENT", None, {"family": FAMILY, "record_type": "PLAN",
                     "controller_id": request["controller_id"], "account_id": request["account_id"],
                     "request": request, "paths": paths, "binding_sha256": digest(binding), "funded_authority": False})

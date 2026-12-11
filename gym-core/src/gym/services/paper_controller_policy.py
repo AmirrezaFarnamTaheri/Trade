@@ -11,6 +11,8 @@ from ..domain.paper_instruments import (
     MULTI_QUOTE_ACCOUNT_SCHEMA,
     account_instruments,
     cash_scale,
+    declared_quote,
+    require_decision_instruments,
 )
 from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
 from ..domain.strategy import digest
@@ -51,15 +53,7 @@ def rolling_budget(registry, plan, account, consumed_at):
             continue
         count += decisions
         included.append(row["id"])
-        charge_asset = quote.asset
-        if multi:
-            if parent.get("record_type") != "ORDER_ACTION":
-                raise ValueError("multi-quote turnover requires a denomination-bound native order action")
-            contract = contracts.get(report["order_contract"]["symbol"])
-            if contract is None or report.get("principal_quote") != {
-                    "asset": contract.quote.asset, "atomic_exponent": contract.quote.atomic_exponent}:
-                raise ValueError("multi-quote turnover differs from the native order denomination")
-            charge_asset = contract.quote.asset
+        charge_asset = _multi_quote_charge_asset(opening, contracts, parent, report) if multi else quote.asset
         by_quote[charge_asset] += principal
     notional = by_quote[quote.asset]
     maximum = quote.quanta(Decimal(window["max_notional_quote"]))
@@ -72,6 +66,20 @@ def rolling_budget(registry, plan, account, consumed_at):
             **({"quote_asset": quote.asset, "quote_atomic_exponent": quote.atomic_exponent} if multi or quote.asset != "USDT" else {}),
             **({"committed_principal_by_quote": {asset: {"atomic_exponent": scales[asset].atomic_exponent,
                                                         "quanta": by_quote[asset]} for asset in sorted(scales)}} if multi else {})}
+
+
+def _multi_quote_charge_asset(opening, contracts, parent, report):
+    if parent.get("record_type") == "DECISION":
+        require_decision_instruments(opening, parent["request"])
+        scale = declared_quote(parent["request"])
+    else:
+        contract = contracts.get(report["order_contract"]["symbol"])
+        if contract is None:
+            raise ValueError("multi-quote turnover requires a declared instrument")
+        scale = contract.quote
+    if report.get("principal_quote") != {"asset": scale.asset, "atomic_exponent": scale.atomic_exponent}:
+        raise ValueError("multi-quote turnover differs from the native order denomination")
+    return scale.asset
 
 
 def _native_charge(parent, report):
@@ -89,9 +97,10 @@ def _native_charge(parent, report):
 
 def _position_quanta(account):
     quote = account.get("quote_asset", "USDT")
-    bases = {row["rules"]["base_asset"] for row in account["instruments"]} if "instruments" in account else {"BTC", "ETH"}
-    return {"paper:" + row["asset"] + quote: int(row["quanta"])
-            for row in account["report"]["account"]["balances"] if row["class"] == "ASSET_AVAILABLE" and row["asset"] in bases}
+    instruments = ({row["rules"]["base_asset"]: "paper:" + row["symbol"] for row in account["instruments"]}
+                   if "instruments" in account else {base: "paper:" + base + quote for base in ("BTC", "ETH")})
+    return {instruments[row["asset"]]: int(row["quanta"]) for row in account["report"]["account"]["balances"]
+            if row["class"] == "ASSET_AVAILABLE" and row["asset"] in instruments}
 
 
 def gate_proposals(value, policy, account, *, consumed_signals=()):

@@ -34,6 +34,7 @@ def validate_plan(value, store):
            "max_new_cycles wall_seconds worker_seconds poll_seconds source_max_age_seconds rolling"
            + (" native_producer max_source_attempts" if native else "")
            + (" risk_schedule" if managed else "")
+           + (" risk_numeraire" if managed and "risk_numeraire" in value else "")
            + (" quote_asset" if type(value) is dict and "quote_asset" in value else ""))
     if value["schema"] not in (SCHEMA, NATIVE_SCHEMA, MANAGED_SCHEMA, MANAGED_NATIVE_SCHEMA) or store not in ("demo", "live"):
         raise ValueError("unsupported PAPER controller schema/store")
@@ -67,11 +68,12 @@ def risk_schedule(plan):
         raise ValueError("a bounded nonempty controller risk schedule is required")
     result = []
     seen = set()
+    numeraire = cash_scale(plan.get("risk_numeraire", plan.get("quote_asset", "USDT"))).asset
     for body in bodies:
         mandate = PortfolioRiskMandate.from_body(body)
         if (len(json.dumps(body, allow_nan=False).encode()) > 32 * 1024
                 or mandate.body()["scopes"] != [["paper", "paper", plan["account_id"]]]
-                or mandate.policy.quote_asset != plan.get("quote_asset", "USDT") or mandate.mandate_id in seen):
+                or mandate.policy.quote_asset != numeraire or mandate.mandate_id in seen):
             raise ValueError("controller risk schedule requires unique bounded policies for its own PAPER scope")
         if result:
             previous = result[-1]
