@@ -1,0 +1,178 @@
+{
+  "schema": "tradinggym-source-publication/2",
+  "repository": "AmirrezaFarnamTaheri/Trade",
+  "branch": "fix/end-to-end-audit-2026-12-09",
+  "published_source_head": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+  "tree": "df885b56de7d7a4d7cbb7648ad9da5f2f16750d2",
+  "readback": "GitHub PR head and git ls-remote both observed published_source_head after an initially stale PR read; no ref write repeated",
+  "mappings": [
+    {
+      "local_commit": "de4814474e246c74cbebb0699706bc0ec989cc2b",
+      "remote_commit": "e36016687c58268740a517fe319dead69db3b502",
+      "tree": "847c7dd414d288360114308c64f8bb4dc6d7d65a",
+      "message": "Verify investigation exports against external anchors and exact SQLite bytes",
+      "parent": "4caf6472e85b7d8970faa7c508f75aa07adcfaad"
+    },
+    {
+      "local_commit": "a70b279205a33756aa910b64f4e7cae4eec49d29",
+      "remote_commit": "aea1fcc056d0b87e1cc4ddb2ee3a8867c7b7b8b2",
+      "tree": "8ce45fb91629b6581122703141734ea899466dc8",
+      "message": "Run serial thesis monitoring with recoverable local report delivery",
+      "parent": "e36016687c58268740a517fe319dead69db3b502"
+    },
+    {
+      "local_commit": "8410d835e51a64a99c5d61db8e0dc6fe9dc1856b",
+      "remote_commit": "b1ed87945bf662e0a33af9f0ac61ab4626f81cbc",
+      "tree": "c310efe0f8ff947eb908a62f2366b3aae414a318",
+      "message": "Report heartbeat faults separately after committed monitor delivery",
+      "parent": "aea1fcc056d0b87e1cc4ddb2ee3a8867c7b7b8b2"
+    },
+    {
+      "local_commit": "135a076013aa6f77a7b614b35dd32ea61019cfac",
+      "remote_commit": "6f9f62c95fdf78c088f24300de116da00e2ae444",
+      "tree": "83832e89228260d7bbbcbfb911e476ca78062d44",
+      "message": "Define bounded source-bound paper decision requests",
+      "parent": "b1ed87945bf662e0a33af9f0ac61ab4626f81cbc"
+    },
+    {
+      "local_commit": "132fde3a43364d2c8a834d33ebc6b31abe615307",
+      "remote_commit": "684987a5ba7b7c3ec95e793f93c86a37c14f4140",
+      "tree": "8db72eab16cc8d4a4c7a109ecfd1faf7f5a2bf8f",
+      "message": "Compose recoverable evidence-bound paper decisions through canonical OMS",
+      "parent": "6f9f62c95fdf78c088f24300de116da00e2ae444"
+    },
+    {
+      "local_commit": "4d37e66dd4420d11a831c99dd14081d4fceee370",
+      "remote_commit": "f54b9a583951c03a391e42e02c8fac8b1e7c1ae1",
+      "tree": "64813f55e7e22678e917c2f294888a102945fed2",
+      "message": "Expose recoverable paper workflows and continuous thesis monitoring in the workbench",
+      "parent": "684987a5ba7b7c3ec95e793f93c86a37c14f4140"
+    },
+    {
+      "local_commit": "569466c17afe4981d5878fb053eb30f742ae5f22",
+      "remote_commit": "541969319eac713e70bb5b96e05af362a1f24340",
+      "tree": "2235b3e4bf4404079096ef9ae72450aa6092b095",
+      "message": "Exercise unknown and late paper fills with scoped mandates and honest recovery receipts",
+      "parent": "f54b9a583951c03a391e42e02c8fac8b1e7c1ae1"
+    },
+    {
+      "local_commit": "cf9749c201ce399da1ecb54f75e71fd0427f138b",
+      "remote_commit": "9516a9af14f76343b0511f7729ed52b103c8463a",
+      "tree": "b82b92768771e4f648b9ac362a2b2e61aa8af43e",
+      "message": "Checkpoint reviewed paper integration and selected autonomous portfolio treasury workflow",
+      "parent": "541969319eac713e70bb5b96e05af362a1f24340"
+    },
+    {
+      "local_commit": "2e8ad6a00e4dbc2c10b6a5b71b2cce07882f5d64",
+      "remote_commit": "1e40e90fc38630b2e1af8ed67e40fa278124ad38",
+      "tree": "1cd8d23fabdf2cf5fed06ed534997c90344294eb",
+      "message": "Document runnable paper monitoring commands and retained venue calibration limits",
+      "parent": "9516a9af14f76343b0511f7729ed52b103c8463a"
+    },
+    {
+      "local_commit": "cb20be53be74ba88063355e6bbe6ddaae84860b8",
+      "remote_commit": "279573fa49e8b79e0823cf20931209e26991f8b9",
+      "tree": "64da8b84f91ae6b715306cf103cd18060c7251a6",
+      "message": "Preserve native-clock paper examples and clarify undiscounted Nobitex fee scenarios",
+      "parent": "1e40e90fc38630b2e1af8ed67e40fa278124ad38"
+    },
+    {
+      "local_commit": "816b5548c8f5dc07d86a34b030b27531ed81f2d9",
+      "remote_commit": "cb25e70f9b5689f696ca79f1a24071781b4aabba",
+      "tree": "c8de14bff0e0a60dd1f3ca96cdd103cda7e81366",
+      "message": "Record green published core CI and verify current provider data contracts",
+      "parent": "279573fa49e8b79e0823cf20931209e26991f8b9"
+    },
+    {
+      "local_commit": "a81fdc9acc244a3ac92135316f6631e3b8f93887",
+      "remote_commit": "d18f65af61df729425a964421b85584e38fa7e56",
+      "tree": "c5888b7f9b0bdb52298c46d21f28eca7320eee20",
+      "message": "Retain independent checkpoint contents and publication provenance inspection",
+      "parent": "cb25e70f9b5689f696ca79f1a24071781b4aabba"
+    },
+    {
+      "local_commit": "24f8211cc1104d154f8eff03901b18cb96e2ae31",
+      "remote_commit": "2e3ffeea6f6c94f05112814737f569870dfc18ed",
+      "tree": "0da4f32a6aaa63665a906d2145abdc7d855d5582",
+      "message": "Checkpoint autonomous paper and treasury coordination contract",
+      "parent": "d18f65af61df729425a964421b85584e38fa7e56"
+    },
+    {
+      "local_commit": "c9911c5057ff968420e78dfd9529a599c956d9e3",
+      "remote_commit": "425d1149b70cc010bc2292b94ae80a6bee33bc8c",
+      "tree": "b21250e5f95383c83988f85b5e8fa4c85ce3d5e7",
+      "message": "Define frozen autonomous portfolio scope and exact treasury ring-fencing",
+      "parent": "2e3ffeea6f6c94f05112814737f569870dfc18ed"
+    },
+    {
+      "local_commit": "1f3f732b87f412139876f656d51e63c17ea34182",
+      "remote_commit": "a961af97d11810f2d409f123b95abaf51e2ab4a2",
+      "tree": "56c62a8c6c4ab5c4ab242f7c5865937b2e1098c6",
+      "message": "feat(research): freeze and replay treasury-scoped autonomous portfolios",
+      "parent": "425d1149b70cc010bc2292b94ae80a6bee33bc8c"
+    },
+    {
+      "local_commit": "9a1dd520cd799ecd1d9cb385f03c32108c7a3445",
+      "remote_commit": "796b6af23c7e7889d800d774ba7a4832951b23b2",
+      "tree": "fe33f075b47ffad71c9155538e79a51f3c46a15d",
+      "message": "Adapt pinned local data with explicit dated venue stress scenarios",
+      "parent": "a961af97d11810f2d409f123b95abaf51e2ab4a2"
+    },
+    {
+      "local_commit": "236dd26ad34f7109a808f1320d2b6fd468ef9471",
+      "remote_commit": "2a1770ec4619e5ceff42a41bf3cd9944656ccfee",
+      "tree": "ffe80a996f29b966a2fdbaade477dd17727dc259",
+      "message": "Record bounded local adaptation example and correct runnable paths",
+      "parent": "796b6af23c7e7889d800d774ba7a4832951b23b2"
+    },
+    {
+      "local_commit": "b0337ae07f1ff98e0e46695fb23103a52192f11b",
+      "remote_commit": "3593ee5020c770586b1191f18ea15772f1f9cbc3",
+      "tree": "25631d27a3bba06d5843229ffe585c256928a632",
+      "message": "Record independent pinned local adaptation review",
+      "parent": "2a1770ec4619e5ceff42a41bf3cd9944656ccfee"
+    },
+    {
+      "local_commit": "fb030798f7ed77500ca57f5e9f0fe42b866115fc",
+      "remote_commit": "1a1caa722f70d76fa67c5fd4af7eb107983fdbdb",
+      "tree": "16d9804163f9a5ce846cea1126e8e32e7c3b49f7",
+      "message": "feat(research): project causal adapted scenarios without inventing quote clocks",
+      "parent": "3593ee5020c770586b1191f18ea15772f1f9cbc3"
+    },
+    {
+      "local_commit": "0ec1ff3dee17713843b3fee3e2aecc0f7ab52012",
+      "remote_commit": "ce3f4f27d997911827b3ab7f942fe1ec25ebfaa7",
+      "tree": "11d2c8c7d11588dbc38e9fca3da3d5be563006e1",
+      "message": "Expose pinned local adaptation and autonomous treasury replay through the workbench",
+      "parent": "1a1caa722f70d76fa67c5fd4af7eb107983fdbdb"
+    },
+    {
+      "local_commit": "6ef47370aa477a7f8c20556fcb9004b900818493",
+      "remote_commit": "49c65435c4ee238606588175bb3c2f98ca296af5",
+      "tree": "8f578fc5fce02ac506334eb46f5e04607b8edb83",
+      "message": "docs(research): expose execution rounding and separate capacity scenarios",
+      "parent": "ce3f4f27d997911827b3ab7f942fe1ec25ebfaa7"
+    },
+    {
+      "local_commit": "236b1f7483e48eecdd7cc87fe81da87442f045e7",
+      "remote_commit": "fbf524a2d29c29eecc75e6741aa88288ff83745e",
+      "tree": "52acfbfbf014a1dfd8963065e809482d684c070c",
+      "message": "fix(research): consume the exact verified frozen market bytes",
+      "parent": "49c65435c4ee238606588175bb3c2f98ca296af5"
+    },
+    {
+      "local_commit": "00eb525ffa05c077705c74cec08225449fe07f17",
+      "remote_commit": "b1d67ca38ce81b7050b4b4a8d04a5cdfed677202",
+      "tree": "9962b69beb385d7eb1ab5c62e09d77a4c04a00f5",
+      "message": "fix(research): validate canonical native ordering clocks before replay",
+      "parent": "fbf524a2d29c29eecc75e6741aa88288ff83745e"
+    },
+    {
+      "local_commit": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+      "remote_commit": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+      "tree": "df885b56de7d7a4d7cbb7648ad9da5f2f16750d2",
+      "message": "docs(research): record autonomous portfolio scope and reproducible example",
+      "parent": "b1d67ca38ce81b7050b4b4a8d04a5cdfed677202"
+    }
+  ]
+}

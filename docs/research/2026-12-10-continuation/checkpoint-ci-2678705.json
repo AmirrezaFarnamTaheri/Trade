@@ -1,0 +1,99 @@
+{
+  "schema": "tradinggym-published-continuation-ci/1",
+  "date": "2026-12-10",
+  "user_timezone": "Asia/Tehran",
+  "repository": "AmirrezaFarnamTaheri/Trade",
+  "pull_request": 123,
+  "head": "267870508def71846c0d01bbdcaed65c1d2d32e7",
+  "tree": "0dc7a5ff09f3406986028537598be99580de9537",
+  "run_id": 48437640613,
+  "conclusion": "success",
+  "applicable_jobs_passed": 10,
+  "scheduled_only_jobs_skipped": 2,
+  "default_tests_passed": 4294,
+  "native_kernel_tests_passed": 4312,
+  "subtests_each": 35,
+  "jobs": [
+    {
+      "id": 148780563625,
+      "name": "Mutation regression gate (critical cohort)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780563853,
+      "name": "B3 encrypt synthetic ledger on Linux runner",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780563930,
+      "name": "rust-kernel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780563956,
+      "name": "rust (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780564035,
+      "name": "sbom",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780564045,
+      "name": "Real-browser UI smoke (Edge, Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780564086,
+      "name": "Secrets and dependency audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780564103,
+      "name": "rust (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780564296,
+      "name": "python",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148780566199,
+      "name": "Extended mutation assessment of money and statistics (weekly)",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 148780566251,
+      "name": "Disposable Windows SCM + access-control integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 148780702943,
+      "name": "B3 decrypt and verify on independent Windows runner",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "default_log_lines": [
+    "2026-12-10T00:22:56.6695326Z 4294 passed, 29 skipped, 3 warnings, 35 subtests passed in 599.18s (0:09:59)",
+    "2026-12-10T00:23:02.6150389Z TOTAL                                                 15264    929  93.91%",
+    "2026-12-10T00:24:33.2992321Z PASS: real browser UI (google-chrome); screenshots/report: /home/runner/work/Trade/Trade/.pi/ui-verification"
+  ],
+  "native_log_lines": [
+    "2026-12-10T00:18:28.6099338Z 4312 passed, 11 skipped, 3 warnings, 35 subtests passed in 308.56s (0:05:08)"
+  ],
+  "scope": "Persistent account foundation, opening inventory, modeled shared capacity and prepared runner; later treasury reserve, allocation bridge and reassessment need their own final-head checks."
+}

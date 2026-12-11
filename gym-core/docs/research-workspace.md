@@ -17,6 +17,37 @@ Duplicate/nonfinite JSON is rejected. Object input is at most 64 KiB, delivered
 JSON at most 2 MiB. Per-action read, time and work limits apply independently.
 Actions use the actual clock and reject `--at` overrides.
 
+## Persistent account workspace
+
+The **Persistent paper accounts** panel in Research → Workbench reads selected
+canonical accounts from the configured research root. Enter the declared owner,
+mandate and one to eight account IDs. The panel verifies account ancestry and
+financial snapshots, then shows exact balances by asset and balance class,
+unfinished decisions, current treasury state, open lots, the last five account
+revisions and the latest dated treasury assessment. Its detail disclosure retains
+the exact state, report and financial journal references.
+
+Available amounts, reserves, in-transit cash and unsettled balances remain
+separate. The view does not add different assets into a portfolio value without
+fresh marks. An assessment from another account revision or an expired declared
+time window is labeled historical. A failed refresh or changed account selection
+clears the old result. English/Persian switching preserves the entered account
+selection and any in-flight request identity.
+
+The same bounded service is available as `paper-workspace` in the advanced console,
+the token-protected research API and the research CLI:
+
+```text
+gymctl --data DATA research paper-workspace workspace.json --demo
+```
+
+For that command, initialize the accounts under `DATA/demo`. Without `--demo`,
+the configured root is `DATA/live`; this namespace still provides PAPER accounts.
+The strict request contains `owner_id`, `mandate_id`, `account_ids` and
+`history_limit` (1..25). The view returns one coherent journal snapshot and appends
+no account or assessment events. Owner/mandate matching checks declared scope;
+it does not authenticate ownership.
+
 ## Paper premium, lag, TWAP and future comparison
 
 | Action | Purpose |

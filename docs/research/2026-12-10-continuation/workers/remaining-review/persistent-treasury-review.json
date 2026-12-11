@@ -1,0 +1,38 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewer": "remaining-review",
+  "as_of_user_date": "2026-12-10",
+  "status": "PASS_SCOPED",
+  "source": "ad117bff4547eb6dddf9e9c3b3b6f0cb3b9b71bf",
+  "scope": "Immutable declared USDT buffer and liabilities retained as a native canonical reservation hold across PAPER account continuation.",
+  "test_run": {
+    "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=src:. /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_persistent_paper_treasury.py /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/persistent_treasury_witnesses.py",
+    "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-persistent/gym-core",
+    "repository_cases": 3,
+    "independent_cases": 3,
+    "passed": 6,
+    "failed": 0,
+    "seconds": 4.95,
+    "exit_code": 0
+  },
+  "witness_file": "persistent_treasury_witnesses.py",
+  "witness_sha256": "420a9d0f3b097970cab9813030696d95e565a39d44d0cbd24c0b20a636c59e79",
+  "independent_witnesses": [
+    "All quote cash reserved still permits existing inventory reduction; full NAV includes reserve and lot basis is conserved.",
+    "Private partial-fill interruption leaves prior authoritative account and reserve unchanged; retry promotes once with the same reserve.",
+    "ABSTAIN preserves canonical account/journal and named reserve exactly, with no payment claim."
+  ],
+  "static_review": [
+    "Opening declaration reserves all stated liabilities plus minimum buffer in whole USDT quanta and refuses underfunded cash.",
+    "Native ProposalAdmissionCommand moves available quote into a dedicated named RESERVATION_HOLD; core financial guard remains unchanged.",
+    "Continuation accepts only the exact immutable protected reserve and still rejects other unresolved commitments.",
+    "Readback verifies protected balance against immutable opening declaration.",
+    "Spendable cash excludes protected quanta; full attribution NAV includes them."
+  ],
+  "limits": [
+    "Reserve is retained, not an actual or simulated liability-payment service; treasury_payments_executed is false.",
+    "No automatic release on due date, renewed liabilities, withdrawal/custody authority, authentic owner/account obligations or installed treasury monitor is established.",
+    "Autonomous strategy-to-canonical target bridge remains a separate subsequent slice.",
+    "No final integrated source suite or hosted CI claimed here."
+  ]
+}

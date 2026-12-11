@@ -1,0 +1,24 @@
+{
+  "account_id": "treasury-example",
+  "initialization_id": "treasury-example-opening",
+  "mandate_id": "read-only-treasury",
+  "opened_at": "2026-12-10T00:15:21.778555Z",
+  "opening_cash": "1000",
+  "opening_positions": [],
+  "owner_id": "declared-example-owner",
+  "quote_asset": "USDT",
+  "schema": "tradinggym-persistent-paper-account/1",
+  "treasury": {
+    "liabilities": [
+      {
+        "amount": "200",
+        "due_at": "2026-12-10T01:15:21.778555Z",
+        "evidence_ref": "synthetic:obligation-1",
+        "liability_id": "due-1",
+        "priority": 0
+      }
+    ],
+    "minimum_buffer": "100"
+  },
+  "venue_id": "paper"
+}

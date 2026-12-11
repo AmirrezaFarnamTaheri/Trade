@@ -23,7 +23,7 @@ _N = NormalDist()
 def sampled_drawdown(out):
     """Exact peak-to-trough diagnostic on recorded marks, including initial cash."""
     result = out["result"]
-    initial = result.get("start_cash")
+    initial = result.get("start_equity", result.get("start_cash"))
     curve = result.get("curve", [])
     if initial is None or not curve:
         return {"status": "UNAVAILABLE", "basis": "RECORDED_MARK_TO_BID"}
@@ -53,15 +53,19 @@ def sampled_drawdown(out):
             "continuous_path_verified": False}
 
 
-def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, postings=None) -> dict:
+def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, postings=None, opening_lot=None, exact=False) -> dict:
     """Match filled sells to earlier buys first-in-first-out.
 
     Prefer the booked gross quote amount to reconstructing it from a rounded execution price.
     Fees and rebates affect either base inventory or quote cash according to their currency.
     Positions represented only by order receipts use the receipt quantity and price.
     """
+    if opening_lot is not None or exact:
+        from .opening_trade_ledger import opening_trade_ledger
+
+        return opening_trade_ledger(orders, base, quote, booked_notionals(orders, quote, postings), opening_lot)
     with localcontext() as context:
-        context.prec = 28  # the simulator's posting precision; a caller's wider context must not split dust
+        context.prec = 28  # preserve the simulator's historical cash-only posting precision
         return _ledger(orders, base, quote, booked_notionals(orders, quote, postings))
 
 
@@ -103,7 +107,7 @@ def result_trade_ledger(result: dict) -> dict:
 def _ledger(orders, base, quote, booked):
     lots: deque[list] = deque()  # [base quantity left, quote cost left, opened at]
     trades = []
-    held, held_cost = Decimal(0), Decimal(0)  # average-cost view of the same position
+    held, held_cost = Decimal(0), Decimal(0)
     for order in orders:
         if order.get("status") != "FILLED":
             continue
@@ -460,7 +464,7 @@ def performance(record: dict, drawdown: dict | None = None, *, enhanced: bool = 
         if result.get("postings") is None:
             raise ValueError("modern paper result is missing its posting ledger")
     start, end = parse_ts(inputs["from"]), parse_ts(inputs["to"])
-    cash = Decimal(result["start_cash"])
+    cash = Decimal(result.get("start_equity", result["start_cash"]))
     final = result.get("end") if (result.get("end") or {}).get("equity") is not None else None
     if "cash_by_currency" in inputs:
         return {"status": "MARKED_RETURN_ONLY" if final else "UNAVAILABLE", "currency": result["quote"],
@@ -468,6 +472,8 @@ def performance(record: dict, drawdown: dict | None = None, *, enhanced: bool = 
                 "total_return_pct": str((Decimal(final["equity"]) / cash - 1) * 100) if final else None}
     status = "PROVISIONAL" if final and final.get("valuation_status") == "STALE_VALUATION" else "AVAILABLE"
     out: dict = {"status": status, "currency": result["quote"], "starting_cash": str(cash), "window_days": (end - start).total_seconds() / 86400}
+    if "start_equity" in result:
+        out.update(starting_cash=result["start_cash"], starting_equity=str(cash))
 
     # Equity path: starting cash, each recorded mark, then the end mark.
     points = [(start, cash)] + [(parse_ts(t), Decimal(v)) for t, v in result.get("curve", [])]

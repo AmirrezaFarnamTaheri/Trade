@@ -1,0 +1,34 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewer": "remaining-review",
+  "as_of_user_date": "2026-12-10",
+  "status": "PASS_SCOPED",
+  "source": "875608ebe832261a9c7a93c581c2ab29ade2ea59",
+  "scope": "Prepared autonomous research cannot newly execute before its frozen registration clock; historical committed result retrieval remains allowed.",
+  "test_runs": [
+    {
+      "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-runner/gym-core",
+      "environment": "Own locked editable virtual environment; isolated worker source check retained in runner-final-review.json.",
+      "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp .venv/bin/python -m pytest -q tests/test_autonomous_paper_preparation.py /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/autonomous_runner_witnesses.py",
+      "test_file_note": "At execution, the review runner file temporarily included the completed-result clock witness. It was then separated unchanged in meaning into prepared_clock_witnesses.py to preserve the earlier runner witness file hash.",
+      "repository_cases": 5,
+      "independent_cases": 4,
+      "passed": 9,
+      "failed": 0,
+      "seconds": 9.89,
+      "exit_code": 0
+    }
+  ],
+  "witness_file": "prepared_clock_witnesses.py",
+  "witness_sha256": "f0a545026b3ab634763ef1ab802e9b736f5e10146dd1d4c4f2a02e90194b8de9",
+  "static_review": [
+    "New publication compares actual execution time against frozen registration recorded_at before replay.",
+    "Full native bounded historical-window validation runs again at new publication.",
+    "Saved committed result lookup bypasses new-publication execution guards while still verifying source, report and registration identity.",
+    "A refused attempt records no terminal result and later replay reuses the exact registration."
+  ],
+  "limits": [
+    "No claims about wall-clock authentication or installed host clock discipline.",
+    "No complete integrated suite or hosted CI claimed here."
+  ]
+}

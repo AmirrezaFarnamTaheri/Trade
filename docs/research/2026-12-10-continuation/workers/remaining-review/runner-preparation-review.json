@@ -1,0 +1,21 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewed_commit": "cd85e7db3907289c8ff9e5c91cf6cdf608fce6cc",
+  "reviewed_tree": "a4c3d5b3c022f3227496611c7b0bcf9d67820581",
+  "scope": "Autonomous preparation/resume/saved-result APIs only; runner not reviewed by this receipt.",
+  "status": "PASS_SCOPED",
+  "tests": 4,
+  "seconds": 2.06,
+  "exit_code": 0,
+  "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=src /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_autonomous_paper_preparation.py",
+  "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-runner/gym-core",
+  "findings": [],
+  "observed": [
+    "Source freeze independent of execution",
+    "Exact registration content and research namespace bound",
+    "Captured native source survives original removal",
+    "Unfinished engine mismatch refused; completed result read does not rerun",
+    "Missing saved-result read does not create journal",
+    "Response schema follows registered request"
+  ]
+}

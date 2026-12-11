@@ -1,0 +1,54 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__ test_new_assessment_cannot_precede_prior_receipt_or_publication[90-75-80] ___
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-93/test_new_assessment_cannot_pre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8baaa0e1b0>
+published = 90, second_cutoff = 75, second_consumption = 80
+
+    @pytest.mark.parametrize("published,second_cutoff,second_consumption", [(90, 75, 80), (95, 92, 96)])
+    def test_new_assessment_cannot_precede_prior_receipt_or_publication(
+            tmp_path, monkeypatch, published, second_cutoff, second_consumption):
+        root = tmp_path / "account"
+        clock(monkeypatch, START)
+        initial = accounts.initialize_paper_account(root, opening(300000000, 100000000, 200000000))
+        clock(monkeypatch, START + timedelta(seconds=90))
+        monkeypatch.setattr(experiment_registry, "now_utc", lambda: START + timedelta(seconds=published))
+        original = request(100000000, 200000000)
+        saved = treasury.reassess_paper_treasury(root, original)
+        before = events(root)
+        clock(monkeypatch, START + timedelta(seconds=second_consumption))
+        backdated = request(100000000, 200000000, at=START + timedelta(seconds=second_cutoff), key="after-future-receipt")
+>       with pytest.raises(ValueError, match="precedes authoritative"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../docs/research/2026-12-10-continuation/workers/persistent-accounts/treasury-reassessment-review/test_reassessment_witnesses.py:273: Failed
+__ test_new_assessment_cannot_precede_prior_receipt_or_publication[95-92-96] ___
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-93/test_new_assessment_cannot_pre1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8baaa40950>
+published = 95, second_cutoff = 92, second_consumption = 96
+
+    @pytest.mark.parametrize("published,second_cutoff,second_consumption", [(90, 75, 80), (95, 92, 96)])
+    def test_new_assessment_cannot_precede_prior_receipt_or_publication(
+            tmp_path, monkeypatch, published, second_cutoff, second_consumption):
+        root = tmp_path / "account"
+        clock(monkeypatch, START)
+        initial = accounts.initialize_paper_account(root, opening(300000000, 100000000, 200000000))
+        clock(monkeypatch, START + timedelta(seconds=90))
+        monkeypatch.setattr(experiment_registry, "now_utc", lambda: START + timedelta(seconds=published))
+        original = request(100000000, 200000000)
+        saved = treasury.reassess_paper_treasury(root, original)
+        before = events(root)
+        clock(monkeypatch, START + timedelta(seconds=second_consumption))
+        backdated = request(100000000, 200000000, at=START + timedelta(seconds=second_cutoff), key="after-future-receipt")
+>       with pytest.raises(ValueError, match="precedes authoritative"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../docs/research/2026-12-10-continuation/workers/persistent-accounts/treasury-reassessment-review/test_reassessment_witnesses.py:273: Failed
+=========================== short test summary info ============================
+FAILED ../docs/research/2026-12-10-continuation/workers/persistent-accounts/treasury-reassessment-review/test_reassessment_witnesses.py::test_new_assessment_cannot_precede_prior_receipt_or_publication[90-75-80]
+FAILED ../docs/research/2026-12-10-continuation/workers/persistent-accounts/treasury-reassessment-review/test_reassessment_witnesses.py::test_new_assessment_cannot_precede_prior_receipt_or_publication[95-92-96]
+2 failed, 13 deselected in 1.84s

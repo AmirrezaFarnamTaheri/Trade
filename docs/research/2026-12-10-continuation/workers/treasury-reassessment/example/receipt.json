@@ -1,0 +1,19 @@
+{
+  "account_revision": 1,
+  "account_state_id": "5e4ddd593e7cbbcdd467caa6d61e771f6d06330b906c3290d0cbc1b904f78878",
+  "additional_reserve_needed_quanta": 750000001,
+  "assessment_id": "dc49000afd53f35dc391b5354028b82d0e1242adac5ffb9c258c8bc22e748411",
+  "canonical_account_unchanged": true,
+  "clocks": "ACTUAL_NATIVE_RECEIPT_CLOCKS_NO_REWRITTEN_HISTORY",
+  "exact_retry": true,
+  "financial_account_updated": false,
+  "funded_authority": false,
+  "physical_cash_backing_quanta": 1000000000,
+  "physical_cash_backing_shortfall_quanta": 50000001,
+  "protected_treasury_quote_quanta": 300000000,
+  "report_sha256": "e7c977e6ed536f43675d437e628ac96a09cf9377ea39295b6421a72440bf2668",
+  "required_reserve_quanta": 1050000001,
+  "runtime_source_matches_pin": true,
+  "source_commit": "f855e15c8063e38b2c984a16b3119cd074246461",
+  "synthetic": true
+}

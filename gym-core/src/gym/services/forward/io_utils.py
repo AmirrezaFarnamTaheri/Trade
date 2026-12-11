@@ -9,6 +9,7 @@ import platform
 from pathlib import Path
 
 from ...adapters.atomic_text import write_text
+from ...adapters.snapshot_io import encode_jsonl_record
 from ...adapters.snapshot_io import read_jsonl_records as read_jsonl_records
 from ...adapters.snapshot_io import readonly_snapshot as readonly_snapshot
 from .._journal_lock import append_jsonl, journal_lock
@@ -51,7 +52,7 @@ def write_text_atomic(path: Path, text: str) -> None:
 
 def write_json_atomic(path: Path, payload: dict) -> None:
     """Atomically write pretty-printed JSON so readers never see partial writes."""
-    write_text_atomic(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    write_text_atomic(path, json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n")
 
 
 
@@ -61,6 +62,7 @@ def append_jsonl_locked(journal_path: Path, record: dict, *, timeout_s: float = 
 
     Returns True if appended, False if an identical slot_key already existed in the journal.
     """
+    line = encode_jsonl_record(record)
     with journal_lock(journal_path, timeout=timeout_s):
         slot_key = record.get("slot_key")
         if slot_key is not None and journal_path.is_file():
@@ -75,5 +77,5 @@ def append_jsonl_locked(journal_path: Path, record: dict, *, timeout_s: float = 
                     fh.write(b"\n")
                     fh.flush()
                     os.fsync(fh.fileno())
-        append_jsonl(journal_path, json.dumps(record, sort_keys=True))
+        append_jsonl(journal_path, line)
         return True

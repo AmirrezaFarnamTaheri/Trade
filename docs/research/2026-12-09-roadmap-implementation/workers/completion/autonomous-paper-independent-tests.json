@@ -1,0 +1,35 @@
+{
+  "observed_at_utc": "2026-12-09T18:41:44.425005+00:00",
+  "source_head_before": "4cf08f22135be7aa5cdb3807e1e064fb29fa5be0",
+  "source_head_after": "4cf08f22135be7aa5cdb3807e1e064fb29fa5be0",
+  "status_after": "",
+  "implementation_pin": "e0970aea6cdd8c5ca1ee12468a495da75b61495c",
+  "command": [
+    "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_autonomous_paper.py",
+    "tests/test_autonomous_paper_adaptation.py",
+    "--basetemp=/workspace/scratch/ccc213fb78bf/ci-review-autonomous-pinned"
+  ],
+  "cwd": "/workspace/scratch/ccc213fb78bf/Trade-autonomous/gym-core",
+  "environment_overrides": {
+    "PYTHONPATH": "src",
+    "TMPDIR": "/workspace/scratch/ccc213fb78bf/tmp"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 12.419,
+  "log": "/workspace/scratch/ccc213fb78bf/autonomous-paper-independent-pytest.log",
+  "log_sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915",
+  "files": {
+    "gym-core/src/gym/services/autonomous_paper.py": "3a5fd316ca46979aaf03b9dacc74e5111b253c80e43b35f9fd63ff88b660ff87",
+    "gym-core/src/gym/services/autonomous_paper_adaptation.py": "3fc0bb9c1b6a0dfdad88eb0382c3891e37cfdc0c286e7965392cc44734e68a1e",
+    "gym-core/src/gym/services/autonomous_paper_replay.py": "07356753ce0b61c77e2b486984e946f09626aca18e3b2291a53f6d35c487fc17",
+    "gym-core/src/gym/services/autonomous_paper_sources.py": "1a20f8f75f5b11d8feb80c195f0b50a0619ae8489aa9bd7faacb122e94eed81e",
+    "gym-core/src/gym/services/autonomous_paper_treasury.py": "a9789cfaa8175084b4d54077fe4189f4892fd978c01a42ae191fbeb66e989561",
+    "gym-core/src/gym/domain/autonomous_paper.py": "1bc02c0ae40e9b2a1c4737fe4a7d7e14f3ad17ade3727b2d1f251d2e2eb80c52",
+    "gym-core/tests/test_autonomous_paper.py": "0fab20e517f35fbfec99af2fa7bf86622fb4c0ae85e40088b57bc42387a543ed",
+    "gym-core/tests/test_autonomous_paper_adaptation.py": "0b4ec2662c4db0a9160f8699050c0ca0e21c52cf786265214da5fb65e963c500"
+  }
+}

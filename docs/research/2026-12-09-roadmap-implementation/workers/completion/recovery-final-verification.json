@@ -1,0 +1,16 @@
+{
+  "schema": "independent-investigation-export-verification/1",
+  "status": "PASS_SCOPED",
+  "verifier": "Python standard library; no application imports; exact-byte read-only SQLite snapshot",
+  "records_verified": 6,
+  "unique_artifact_snapshots_verified": 37,
+  "artifact_references_verified": 42,
+  "baseline_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+  "head_sha256": "f9bfd122032622d1b8db770fbd0ac1203532673ab75e39e6793e595df3eb3413",
+  "database_sha256": "10759d718c643c46adadb035dfdfb319e7e038074706f4e239cedf183ecbb5f2",
+  "history_sha256": "b5ef2fb262cf4fca304144d33eb69d150c696532b25efbea479f86912ddfd708",
+  "unfinished_attempt_ids": [],
+  "independent_human_review": false,
+  "independent_custody": false,
+  "funded_authority": false
+}

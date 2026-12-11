@@ -100,7 +100,82 @@ uv run --no-sync gymctl workbench task-value ../docs/research/2026-12-09-roadmap
 
 This example has one synthetic paired task. Its independently calculable cost is 10 baseline versus 7 candidate, including labor, compute and review. It does not estimate a real user's savings. Costs must share a declared period/currency and include labor, data, compute, operations, review, incidents, migration and capital. `null` remains unknown and produces `INCOMPLETE_INPUTS`; an explicit zero is a claim requiring justification. A candidate that misses the declared quality floor or permitted quality loss fails the quality gate even if it is faster. Reused independent-unit identifiers do not become new independent observations.
 
-The two owner task cards in `task-cards.json` remain unselected. Actual recurring tasks, owner, sources, budget and acceptance thresholds must be supplied before either vertical can be qualified for useful real work.
+The selected workflow in `task-cards.json` is autonomous trading with multi-asset portfolio and treasury management. The owner also authorized ordinary libraries/providers and adapting local data using the retained Wallex/Nobitex studies. Actual dataset bytes, account scope, liabilities, capital/risk budget and empirical acceptance thresholds remain explicit inputs. The earlier thesis and dated-liquidity cards remain useful components of that selected workflow.
+
+## Source-bound PAPER decisions
+
+```text
+gymctl workbench paper-workflow RUN_ROOT REQUEST.json --evidence-root EXISTING_EVIDENCE_ROOT --store demo
+```
+
+This command composes existing native evidence, portfolio planning, independent risk, capital leases, `FinancialStore`, `WorkflowOMS`, lot accounting, reconciliation and attribution. Requests use `tradinggym-paper-decision-workflow/1`, an explicit `paper` environment, a unique request ID, a declared mandate and source-backed target proposals. The strict schema and a fresh-clock synthetic request generator are in `services/decision_workflow_example.py`; complete behavior and validation are documented in [the paper workflow report](workers/paper-decision-workflow/report.md).
+
+The mandate declares owner/account scope, allowed purposes, minimum/maximum holding horizon, cash, gross risk, order/notional limits and evidence/quote ages. Actual native receipt time is required. Missing, stale, unauthorized-for-use or receipt-unknown evidence abstains. Targets and priorities remain declarations; resolving a fact does not itself infer a profitable trade. This adapter supports isolated unleveraged BTC/ETH–USDT scenarios. The broader autonomous portfolio coordinator is tracked separately.
+
+Choose `FULL_FILL_AT_SUPPLIED_BOOK` or `UNKNOWN_DELIVERY_LATE_FILL`. The latter retains native holds through delivery uncertainty, cancellation acknowledgment, a partial fill and an unmatched terminal report; a later fill permits verified settlement. The report includes all intermediate quantities, held cash and financial heads. These schedules are synthetic scenarios, not measured exchange fill probabilities.
+
+Registration freezes request, evidence and source/runtime identity before private calculation. An exact retry returns the saved result and verified financial snapshot; changed content under the same ID is refused. An interrupted unfinished private scenario is recomputed from its frozen inputs. This is isolated replay recovery, not continuation of a shared running financial account. The optional `live` store name selects an evidence namespace only; execution remains PAPER.
+
+## Continuous local thesis monitoring
+
+```text
+gymctl workbench thesis-monitor-watch ROOT WATCH.json --evidence-root EXISTING_EVIDENCE_ROOT --delivery-root REPORT_DIRECTORY --store demo
+```
+
+The request is exactly `{"schema":"tradinggym-thesis-monitor-watch/1","policy_id":"EXISTING_POLICY_EVENT_SHA256","max_evaluations":8,"interval_seconds":60,"max_cycles":10}`. The policy must already exist. Set `max_cycles` to `null` only for an explicitly continuous invocation. The process uses existing ownership and heartbeat mechanisms, runs ticks serially, recovers already committed report deliveries before producing more work, and writes immutable local reports identified by evaluation events.
+
+Report-delivery failure never discards the committed evaluation. Restart with the same policy and destination to recover missing files; conflicting content is refused. Completion exits 0, interruption 130, tick failure 2, delivery failure 3 and exhausted lifecycle capacity 4. Local process liveness is observed only while this invocation runs. Installing a service, sending a human notification and ranking actual portfolio consequences remain separate work. See [the watcher guide](workers/coordinator/thesis-monitor-watch.md) for the actual-clock two-cycle receipt and fault behavior.
+
+## Pinned local data and autonomous portfolio/treasury research
+
+```text
+gymctl workbench adapt-local-data ADAPTATION.json --output-root BUNDLE_DIRECTORY
+gymctl workbench autonomous-paper RUN_ROOT AUTONOMOUS.json --adapted-manifest BUNDLE.json --adapted-manifest-sha256 EXACT_SHA256 --store demo
+gymctl workbench autonomous-paper RUN_ROOT AUTONOMOUS.json --market-root EXISTING_MARKET_DIRECTORY --store demo
+```
+
+Choose exactly one source for `autonomous-paper`: a native market directory containing `market.db`, or the exact adaptation bundle and its external SHA-256 pin. All input paths must be explicit, absolute or relative to the invocation directory, without parent traversal. The adaptation request and its complete field contract are in [the local-data guide](workers/local-data-adaptation/report.md). It accepts bounded pinned OHLCV CSV files or an offline native candle-vintages snapshot. Original files remain unchanged. Actual source receipts remain distinct from assumed period-end availability; missing source clocks do not become observed quotes.
+
+The retained Wallex/Nobitex studies supply dated spread/depth evidence, sample counts and calibration knowledge times. The request supplies fees, instrument precision/minimums, stress multipliers, order caps and participation assumptions explicitly. The older report's assumed 30% Nobitex fee discount is excluded. No current fee tier, historical order-book ladder or private account data is inferred. Explicit IRR/RLS-to-TMN conversion also scales quote-denominated volume; base-denominated volume is preserved. The adapter creates bars and clearly marked synthetic quote scenarios. It refuses to call those scenarios real exchange observations.
+
+The original study databases referenced `D:/Github/Trade/data/live/` on the owner's machine. Those bytes are not available in this checkout. To use them, export a bounded frozen CSV or self-contained SQLite snapshot, compute its SHA-256, and set its exact path, units, columns and clock policy in `ADAPTATION.json`. The adapter verifies the pin before publication. A real user's dataset is not included in the repository examples. Public provider contracts and retained study limits are recorded in [the provider readback](workers/completion/provider-contract-readback.md) and [the venue review](workers/completion/iranian-venue-calibration-review.md).
+
+The original autonomous schema `tradinggym-autonomous-paper-research/1` uses an explicit `paper` environment, a unique request ID, a bounded historical window, a native strategy, a declared mandate and separately scoped accounts. Each account declares its venue, quote currency/scale, opening cash, empty opening holdings, liabilities, minimum cash buffer, access status/expiry, symbols, policy and execution cost assumptions. All fields are required where the strict schema expects them; missing account facts are not guessed. The [autonomous worker report](workers/autonomous-paper/report.md) documents the contract and executable example.
+
+The coordinator protects dated liabilities and the cash buffer before assigning investable cash. It then generates targets through the existing causal native strategy and portfolio replay. Account, venue and currency scopes stay separate. Frozen, expired, underfunded or stale-data scenarios produce retained no-trade outcomes; a later cash surplus does not erase a missed obligation. A verified causal adaptation can feed this replay, while retrospective calibration and mismatched fees are refused. Registration retains the complete frozen source and request before calculation. Exact retries return the saved result, even if the original source later changes or disappears.
+
+The execution engine is `NATIVE_PORTFOLIO_BOOKED_NOTIONAL_V1`. Its balances use native Decimal booked notionals and may retain fractions smaller than financial-journal quanta. Under schema `/1`, accounts replay independently and may reuse the same displayed tape capacity. Explicit schema `/2` adds declared opening portfolios and shared modeled receipt capacity; it retains native booked-notional accounting. Canonical persistent PAPER accounts use the separate commands below. Cross-venue transfers remain unsupported, and none of these commands grants funded authority.
+
+The hourly synthetic data example intentionally has no fresh quote at its decision boundary under the native 120-second quote-age limit. Its no-trade result is retained. The separate one-minute autonomous example exercises automatic decisions and simulated fills without relaxing that limit or inventing observations between bars. Both examples are software evidence, not estimates of investment returns or live fill probability.
+
+## Opening portfolios, shared capacity and prepared execution
+
+The explicit schema `tradinggym-autonomous-paper-research/2` retains the bounded autonomous request and adds a capacity declaration, for example `capacity={"mode":"SHARED_BEST_LEVEL_V1","max_participation":"0.5","allocation":"ACCOUNT_SCOPE_PRIORITY_V1"}`. It accepts explicit opening inventory with quantity, entry price, acquisition/knowledge clocks and evidence reference. A fresh strictly prior quote values the opening portfolio without inventing an opening trade. Shared execution uses one gross receipt budget per venue/symbol/side and deterministic account priority. See the [complete contract and example](../2026-12-10-continuation/workers/portfolio-capacity/report.md); `/1` historical records retain their original semantics.
+
+```text
+gymctl workbench autonomous-prepare RUN_ROOT RESEARCH.json --market-root MARKET_ROOT --store demo
+gymctl workbench autonomous-runner RUN_ROOT PLAN.json --delivery-root REPORT_DIRECTORY --store demo
+```
+
+Preparation can instead use the same adapted-manifest path and exact pin accepted by `autonomous-paper`. It freezes the registration before replay. A `tradinggym-autonomous-runner/1` plan includes 1–16 distinct prepared registrations, their exact request/source hashes, `not_before` times and explicit job/wall/worker budgets. The runner verifies all pins, uses an isolated native worker, recovers existing committed results first and publishes immutable local reports. Paused, stopped, uncertain and delivery-failed outcomes remain distinct. It runs finite frozen research jobs and does not roll canonical capital between them or install a recurring controller. [Runner specification](../2026-12-10-continuation/workers/runner/report.md).
+
+## Persistent canonical PAPER accounts and treasury
+
+```text
+gymctl workbench paper-account-init ACCOUNT_ROOT OPENING.json --store demo
+gymctl workbench paper-account ACCOUNT_ROOT ACCOUNT_ID --store demo
+gymctl workbench paper-account-decision ACCOUNT_ROOT DECISION.json --evidence-root EVIDENCE_ROOT --store demo
+gymctl workbench paper-account-bridge ACCOUNT_ROOT BRIDGE.json --autonomous-root RUN_ROOT --evidence-root EVIDENCE_ROOT --store demo
+gymctl workbench paper-treasury-reassess ACCOUNT_ROOT ASSESSMENT.json --store demo
+```
+
+Initialization binds the declared owner, mandate, account, USDT cash and supported BTC/ETH positions/basis exactly once. Optional `treasury` declares minimum buffer and dated liabilities; the native named reservation protects their entire amount. Later decisions require the expected revision and current causal evidence/books. They consume the verified predecessor account through native risk, capital leases, OMS and accounting. Exact retries return the original result without resetting capital or reverting the latest revision. Missing/abstained proposals retain existing holdings. [Persistent account contract](../2026-12-10-continuation/workers/persistent-accounts/report.md).
+
+The bridge request uses `tradinggym-autonomous-paper-account-bridge/1`, exact source registration/result/report/target identities and an explicit source-venue-to-`paper` mapping. `POLICY_ALLOCATION_NOT_COPIED_ORDER_SIGNALS` makes a selected historical READY allocation a new rebalance proposal using fresh evidence and books. Source balances, fills, fees and strategy-entry orders are not copied. The canonical account and independent native risk remain authoritative. The source and account must share the declared mandate and complete immutable treasury contract. [Bridge fields and executable synthetic demonstration](../2026-12-10-continuation/workers/persistent-accounts/treasury-and-allocation-bridge.md).
+
+The reassessment schema is `tradinggym-paper-treasury-reassessment/1`. It binds expected account revision, owner/mandate/account, cutoff, expiry and fresh declared facts containing the complete liability/buffer and access snapshot. The existing journal and native liquidity ladder produce separate physical-backing, reserve-increase, access and available-cash deadline findings. Noncash holdings are excluded from cash backing; protected cash remains unavailable to the no-release ladder. The command appends an immutable observational receipt without changing canonical financial state. Exact historical receipts remain retrievable after later account revisions. It performs no payment, reserve change or automatic trading intervention. [Full reassessment contract](../2026-12-10-continuation/workers/treasury-reassessment/report.md).
+
+These commands have strict bounded JSON inputs. Historical example clocks are retained evidence; new decisions and assessments need genuinely new facts and current observation/receipt clocks. `store=live` names a separate research namespace and does not change the required PAPER financial environment. The [continuation guide](../2026-12-10-continuation/README.md) distinguishes software acceptance from broader recurring operation, account authenticity and installed-host qualification.
 
 ## Isolated RL smoke and retained research evidence
 

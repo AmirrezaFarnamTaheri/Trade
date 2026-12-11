@@ -1,0 +1,22 @@
+{
+  "initiative_id": "TradingGYM-roadmap-completion",
+  "run_id": "completion-2026-12-09",
+  "actor": "coordinator",
+  "baseline_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+  "branch": "fix/end-to-end-audit-2026-12-09",
+  "purpose": "Complete executable paper integration, continuous local monitoring, independent repair and publication/recovery qualification; preserve external and scientific gates.",
+  "protocol": {
+    "financial_authority": false,
+    "publication": "Exact source tree equality, fast-forward expected-head lease, provider readback",
+    "validation": "Locked dependencies; original CI coverage floors93/86/50 unchanged; current combined source tests and independent semantic review",
+    "research": "Preserve original negative RL and external-engine results; no protected-cohort reuse",
+    "scope": "C01-C08 executable closure plus C09 exact missing export documented; original 161 recommendations remain individual acceptance decisions"
+  },
+  "acceptance_criteria": [
+    "Strict evidence and mandate scope reaches canonical PAPER OMS, risk, reconciliation and attribution without external financial effects",
+    "Native monitor cycles preserve committed evaluations and recover local report delivery",
+    "Actual recorded source, review, test and publication identities; no inferred remote success",
+    "A new anchored checkpoint export passes native and independent exact-byte verification",
+    "Retain broader software backlog and actual owner/source/host/prospective gates without false completion claims"
+  ]
+}

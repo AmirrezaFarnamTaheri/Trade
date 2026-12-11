@@ -1,0 +1,17 @@
+{
+  "schema": "tradinggym-local-data-receipt/1",
+  "manifest_path": "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/bundles/2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8.json",
+  "manifest_sha256": "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8",
+  "bars": 60,
+  "scenarios": 2,
+  "quotes": 60,
+  "pre_calibration_quotes_excluded": 0,
+  "stale_price_quotes_excluded": 0,
+  "eligibility": {
+    "live_execution": false,
+    "funded": false,
+    "promotion": false,
+    "independent_fill_evidence": false,
+    "historical_l2_reconstruction": false
+  }
+}

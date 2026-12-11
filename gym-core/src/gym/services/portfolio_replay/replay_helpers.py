@@ -10,6 +10,7 @@ from decimal import Decimal, localcontext
 from ...domain.bars import qualified
 from ...domain.execution_costs import modeled_execution_cost
 from ...domain.model import iso, parse_ts
+from ...domain.opening_inventory import opening_lot
 from ...domain.performance import trade_ledger
 from ...domain.portfolio_policy import PortfolioPolicy
 from ...domain.sim import CashBook
@@ -207,7 +208,7 @@ def _portfolio_version(controller, cost, policy, universe_selection):
 
 
 def _market_summaries(sessions, instruments, tops, book, marks, mark_times, t1, *, booked_accounting, quote_counts=None,
-                      trade_routes=None):
+                      trade_routes=None, opening_inventory=None):
     """Per-market fills, trades, holdings and mark freshness at the end of the window."""
     markets = {}
     postings = defaultdict(list)
@@ -217,7 +218,9 @@ def _market_summaries(sessions, instruments, tops, book, marks, mark_times, t1, 
     for s, session in sessions.items():
         orders = session.orders
         ledger = trade_ledger(orders, instruments[s].base, quote=instruments[s].quote,
-                              postings=postings[s] if booked_accounting else None)
+                              postings=postings[s] if booked_accounting else None,
+                              opening_lot=opening_lot((opening_inventory or {}).get(instruments[s].base)),
+                              exact=bool(opening_inventory))
         quantity = book.get(instruments[s].base)
         if trade_routes is not None and trade_routes.get(instruments[s].base) != s:
             quantity = Decimal(0)

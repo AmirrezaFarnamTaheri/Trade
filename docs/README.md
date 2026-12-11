@@ -6,7 +6,7 @@ Top-level governance, architecture decisions, and system specifications. Start w
 
 | Document | Role |
 | --- | --- |
-| [current-ownership.md](current-ownership.md) | December 8 documentation and source-owner map; current local corrective scope and unresolved acceptance boundaries |
+| [current-ownership.md](current-ownership.md) | Dated documentation and source-owner map, including the December 10 persistent portfolio/treasury continuation |
 | [2027-02-08-checkpoint-protocol.md](2027-02-08-checkpoint-protocol.md) | Frozen funded-path stop/go gate (`G1–G4`) and decision ownership matrix *(path pinned by contract tests)* |
 | [checkpoint-diagnostic-contract.md](checkpoint-diagnostic-contract.md) | Current diagnostic behavior and unresolved policy reconciliation; does not amend the frozen protocol or grant qualification |
 | [data-dependency-rights-2026-12-08.md](data-dependency-rights-2026-12-08.md) | Software declarations, retained license evidence, dataset acquisition/use gaps and dated supporting registers |
@@ -39,3 +39,7 @@ Top-level governance, architecture decisions, and system specifications. Start w
 ## Completed independent investigations
 
 The [8 December 2026 report collection](research/2026-12-08-complete-investigation/README.md) contains the full audit, external research and RL, local repair follow-through, autonomous-finance investigation, complete evidence archives, and accepted verification receipts.
+
+## Persistent portfolio and treasury continuation
+
+The [10 December continuation](research/2026-12-10-continuation/README.md) documents the prepared runner, canonical accounts, opening inventory/shared capacity, treasury protection, allocation bridge, read-only reassessment and exact validation limits. The [public workbench guide](research/2026-12-09-roadmap-implementation/workbench.md), [current tracker](research/2026-12-09-roadmap-implementation/progress.json) and [qualification record](research/2026-12-10-continuation/qualification.md) connect the source, evidence and remaining work.

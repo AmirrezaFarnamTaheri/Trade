@@ -1,0 +1,58 @@
+{
+  "schema": "tradinggym-autonomous-paper-research/1",
+  "request_id": "autonomous-minute-demo-v1",
+  "environment": "paper",
+  "from": "2026-11-30T00:00:00Z",
+  "to": "2026-11-30T00:31:00Z",
+  "resolution": "1min",
+  "strategy": {
+    "id": "ema-trend",
+    "params": {
+      "fast": 2,
+      "slow": 3
+    }
+  },
+  "mandate": {
+    "owner_id": "declared-owner",
+    "mandate_id": "autonomous-research"
+  },
+  "accounts": [
+    {
+      "account_id": "paper-1",
+      "venue": "wallex",
+      "quote_asset": "USDT",
+      "quote_exponent": 6,
+      "opening_cash": "1000",
+      "opening_holdings": {},
+      "minimum_buffer": "100",
+      "status": "ACTIVE",
+      "access_expires_at": null,
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "liabilities": [
+        {
+          "liability_id": "due-1",
+          "amount": "200",
+          "due_at": "2026-11-30T00:15:00Z",
+          "priority": 0,
+          "evidence_ref": "declared:due-1"
+        }
+      ],
+      "policy": {
+        "method": "equal",
+        "max_weight": "0.4",
+        "cash_buffer": "0.2",
+        "rebalance": true
+      },
+      "cost": {
+        "fee_rate": "0.0013",
+        "latency_ms": 0,
+        "max_wait_s": 60,
+        "max_participation": "1",
+        "fee_assumption": "fee-in-received-asset"
+      }
+    }
+  ]
+}

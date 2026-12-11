@@ -1,0 +1,18 @@
+{
+  "schema": "tradinggym-regression-receipt/1",
+  "source": "f855e15c8063e38b2c984a16b3119cd074246461",
+  "discovery": "Author self-review; independent reviewer separately noticed the same seam.",
+  "test": "test_new_assessment_cannot_precede_prior_native_consumption_even_with_a_later_as_of",
+  "first_assessment": {
+    "as_of_offset_seconds": 60,
+    "consumed_at_offset_seconds": 90
+  },
+  "new_assessment": {
+    "as_of_offset_seconds": 75,
+    "consumed_at_offset_seconds": 80
+  },
+  "expected": "Refuse a new assessment before previous native consumption/publication.",
+  "observed": "DID NOT RAISE ValueError; 1 failed in 1.05 seconds.",
+  "correction": "The minimum new cutoff now includes prior as_of, actual consumed_at and recorded_at. Exact historical retrieval is unchanged.",
+  "financial_effects": "None; defect affected read-only observation chronology, not cash or financial state."
+}

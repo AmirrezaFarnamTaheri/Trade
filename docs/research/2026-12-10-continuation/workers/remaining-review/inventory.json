@@ -1,0 +1,215 @@
+{
+  "schema": "tradinggym-remaining-review/1",
+  "as_of_user_date": "2026-12-10",
+  "timezone": "Asia/Tehran",
+  "reviewed_source": "559e7028f59c6a532f9088ca4ccf4a2e898b22a3",
+  "crosswalk_sha256": "7a3783813993df76091dfbf1562afcdb6de793fa0c63d16856908c2e2a602e72",
+  "original_record_counts": {
+    "recommendations": 133,
+    "capabilities": 28
+  },
+  "original_disposition_counts": {
+    "recommendations": {
+      "BLOCKED": 18,
+      "BOUNDARY": 9,
+      "DEFERRED": 23,
+      "EXPERIMENT": 9,
+      "PARTIAL": 74
+    },
+    "capabilities": {
+      "BLOCKED": 2,
+      "EXPERIMENT": 1,
+      "PARTIAL": 25
+    }
+  },
+  "original_all_acceptance_true": 0,
+  "current_software_items": [
+    {
+      "id": "NOW-01",
+      "title": "Persistent canonical PAPER working accounts",
+      "status": "IMPLEMENTING_BY_PERSISTENT_ACCOUNTS",
+      "workstreams": [
+        "W02",
+        "W06"
+      ],
+      "priority": "P0",
+      "existing": [
+        "services/decision_workflow.py",
+        "services/decision_workflow_simulation.py",
+        "adapters/persistence/financial_store.py",
+        "services/trading/workflow_oms.py"
+      ],
+      "acceptance": [
+        "Explicit scope and once-only initialization",
+        "Sequential decisions consume prior cash, positions and unresolved holds",
+        "Identical request returns original result; changed request ID payload conflicts",
+        "Interrupted or unknown-commit retries do not duplicate financial effects",
+        "Native financial quanta and independent risk preserved",
+        "No external transport, financial permission or installed-host qualification inferred"
+      ],
+      "remaining_after": "Real venue recovery and wider product semantics remain separate."
+    },
+    {
+      "id": "NOW-02",
+      "title": "Nonempty opening portfolios",
+      "status": "IMPLEMENTING_BY_PORTFOLIO_CAPACITY",
+      "workstreams": [
+        "W07"
+      ],
+      "priority": "P0",
+      "existing": [
+        "domain/autonomous_paper.py",
+        "services/autonomous_paper_replay.py",
+        "services/portfolio.py"
+      ],
+      "acceptance": [
+        "Explicit venue/account/asset quantities",
+        "Causal initial valuation and zero/missing price refusal",
+        "Preserve assets when trading abstains",
+        "Native fees and sales cannot overspend holdings",
+        "Cash obligations remain ring-fenced without implicitly spending asset value"
+      ],
+      "remaining_after": "Real holdings and basis/tax facts remain unavailable."
+    },
+    {
+      "id": "NOW-03",
+      "title": "Joint market capacity for same-venue account scenarios",
+      "status": "IMPLEMENTING_BY_PORTFOLIO_CAPACITY",
+      "workstreams": [
+        "W07"
+      ],
+      "priority": "P0",
+      "existing": [
+        "services/autonomous_paper_replay.py",
+        "services/portfolio_replay/replay_engine.py"
+      ],
+      "acceptance": [
+        "Explicit new joint execution mode; old independent mode unchanged",
+        "Per-time/venue/symbol/side capacity consumed once across accounts",
+        "Stable explicit allocation order or proportional policy",
+        "Partial fills and fees reconcile per account and in aggregate",
+        "No future quote substitution or cash pooling"
+      ],
+      "remaining_after": "Modeled L1 capacity still does not identify real own queue fills."
+    },
+    {
+      "id": "NOW-04",
+      "title": "Recoverable local request scheduling and report delivery",
+      "status": "CANDIDATE_ROOT_INTEGRATION",
+      "workstreams": [
+        "W05",
+        "W08"
+      ],
+      "priority": "P1",
+      "existing": [
+        "services/research_jobs.py",
+        "services/process_owner.py",
+        "services/thesis_monitor_watch.py",
+        "services/autonomous_paper.py"
+      ],
+      "acceptance": [
+        "Explicit finite request/window/source manifest and bound",
+        "No overlapping ownership; cancel/heartbeat semantics retained",
+        "Request identity and frozen source reused after interruption",
+        "Committed undelivered results delivered before new work",
+        "Reports immutable and output limit enforced",
+        "Explicit local invocation; no installed-service claim"
+      ],
+      "remaining_after": "Actual host continuity and meaningful prospective operation require intended host and data."
+    },
+    {
+      "id": "NOW-05",
+      "title": "Treasury monitoring independent of alpha cadence",
+      "status": "CANDIDATE_AFTER_PERSISTENT_CONTRACT",
+      "workstreams": [
+        "W05",
+        "W07"
+      ],
+      "priority": "P1",
+      "existing": [
+        "services/treasury/liquidity_ladder.py",
+        "services/treasury/liquidity_io.py",
+        "services/thesis_monitor_watch.py"
+      ],
+      "acceptance": [
+        "Explicit clock and fresh source snapshot",
+        "Dated obligations, access expiry and buffers evaluated even when alpha abstains",
+        "No claim that read-only modeled payments are executed",
+        "Per-owner/account/currency separation",
+        "Recoverable immutable findings with verified source identity"
+      ],
+      "remaining_after": "Actual funding, redemption and account/operator facts required."
+    },
+    {
+      "id": "NOW-06",
+      "title": "Current tracker and publication closure",
+      "status": "ROOT_PUBLISHING_APPROVED_PACKAGE",
+      "workstreams": [
+        "W01",
+        "W08"
+      ],
+      "priority": "P0",
+      "acceptance": [
+        "Exact approved43-file tree equality",
+        "Applicable final-head hosted CI observed",
+        "Public PR/Page links current and private artifact links not needed",
+        "Fix stale top-level validation source while preserving historical receipts",
+        "Explicit remaining clauses and source pins maintained"
+      ],
+      "remaining_after": "Missing original f37f21b5 export cannot be replaced by new verified export."
+    }
+  ],
+  "external_gates": [
+    {
+      "gate": "Actual market source bytes",
+      "missing": "The user-owned Windows databases are not mounted; retained calibration files are available.",
+      "action": "Use existing explicit pinned CSV/native-snapshot adapter once accessible; do not manufacture authentic prices or event/receipt clocks."
+    },
+    {
+      "gate": "Account, mandate and treasury facts",
+      "missing": "Verified starting cash/holdings, owner scope, liabilities, rights, actual fee tier and operating budget.",
+      "action": "Keep explicit supplied declarations and unverified labels; no implicit authenticated owner or fee discount."
+    },
+    {
+      "gate": "Venue and execution qualification",
+      "missing": "Own fills, queue priority, latency, market impact, venue permissions and actual transport reconciliation.",
+      "action": "Retain bounded modeled fills and empirical uncertainty."
+    },
+    {
+      "gate": "Installed host and continuity",
+      "missing": "Intended installed artifact/config, SCM/access drill, operator coverage, custody and recovery evidence.",
+      "action": "Local tests and hosted CI do not substitute for intended host."
+    },
+    {
+      "gate": "Prospective usefulness and independent evaluation",
+      "missing": "Frozen permitted real cohort, full costs and independently retained outcomes.",
+      "action": "Retain protected8February2027 checkpoint; no empirical profit/adoption inference from examples."
+    },
+    {
+      "gate": "Financial authority",
+      "missing": "Separately issued owner/account/instrument/venue/artifact/budget/expiry grant.",
+      "action": "Keep funded/order/transfer authority false; implementation approval is not financial authority."
+    },
+    {
+      "gate": "Original missing continuation export",
+      "missing": "Exact bytes for external anchorf37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3.",
+      "action": "Preserve identity requirement; new anchored export is additional evidence."
+    }
+  ],
+  "protected_decisions": [
+    "FrozenRL0/RL1NO_ADOPTION retained",
+    "External engine failed conformance/no runtime replacement retained",
+    "8February2027 prospective checkpoint unchanged",
+    "No merge or funded authority inferred"
+  ],
+  "stale_tracker_fields": [
+    {
+      "path": "docs/research/2026-12-09-roadmap-implementation/progress.json",
+      "field": "local_full_validation_source",
+      "observed": "f6f20afa3cbb1569f7f7364a8b637f45ad82b00f",
+      "current_embedded_receipt": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+      "remedy": "Use additive current source/receipt field update; do not edit immutable historical receipt."
+    }
+  ],
+  "original_scope_limit": "All161historical acceptance flags remain false; their original acceptance includes broader product, empirical and operational clauses. Counts are not a completion percentage."
+}

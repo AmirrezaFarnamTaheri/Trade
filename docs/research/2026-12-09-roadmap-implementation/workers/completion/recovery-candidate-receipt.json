@@ -1,0 +1,10 @@
+{
+  "destination": "/workspace/scratch/ccc213fb78bf/completion-recovery-completed-candidate",
+  "head_sha256": "9bc535b5146365c45ff918e4ba687abc6ec777e7c250b550d6446e77c58812b5",
+  "head_sequence": 4,
+  "artifact_snapshots": 40,
+  "database_sha256": "9f62d55890f4f95ad5b889e1327eed7ef45e0a346afe69c0fa66d23504527215",
+  "funded_authority": false,
+  "independent_custody": false,
+  "durable_upload_verified": false
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "tradinggym-local-validation-receipt/2",
+  "source_before": "21b64c7d9c103107937532878344675d3a3f78ce",
+  "source_tree": "b5c2a4f347192851bace5d5bdf3d1989e26abbcb",
+  "status_before": "",
+  "working_directory": "/workspace/scratch/ccc213fb78bf/Trade/gym-core",
+  "profile": "DEFAULT_PYTHON_WITH_RESEARCH_AND_VERIFICATION",
+  "steps": [
+    {
+      "name": "ruff",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "check",
+        "src",
+        "tests"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-10T00:18:00.669356+00:00",
+      "finished_at": "2026-12-10T00:18:00.759450+00:00",
+      "path": "docs/research/2026-12-10-continuation/validation/ruff.log",
+      "bytes": 175,
+      "sha256": "77413bbcbf3dac6bf1baa72bf02723307412080b6228d34510e4e9665c505c26",
+      "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/ruff.log"
+    },
+    {
+      "name": "complexity",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "scripts/complexity_ratchet.py"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-10T00:18:00.759827+00:00",
+      "finished_at": "2026-12-10T00:18:00.829627+00:00",
+      "path": "docs/research/2026-12-10-continuation/validation/complexity.log",
+      "bytes": 189,
+      "sha256": "f67416f0efc5ddf589486d1c2c6ee8bb19966777c412bc9ab3f4615322aebd43",
+      "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/complexity.log"
+    },
+    {
+      "name": "lock",
+      "command": [
+        "uv",
+        "lock",
+        "--check"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-10T00:18:00.830000+00:00",
+      "finished_at": "2026-12-10T00:18:00.846157+00:00",
+      "path": "docs/research/2026-12-10-continuation/validation/lock.log",
+      "bytes": 50,
+      "sha256": "b4819f1e8027cce4379bbb4c867ee9431929d203e1a122fd107f7fabadbbbf6e",
+      "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/lock.log"
+    },
+    {
+      "name": "default-tests",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--group",
+        "research",
+        "--group",
+        "verification",
+        "--with",
+        "coverage==7.6.10",
+        "coverage",
+        "run",
+        "--source=src/gym",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-10T00:18:00.846318+00:00",
+      "finished_at": "2026-12-10T00:26:11.442668+00:00",
+      "path": "docs/research/2026-12-10-continuation/validation/default-tests.log",
+      "bytes": 6200,
+      "sha256": "49b80d33179b93d364201aa87cfaf6c8666770369897e0900e268cac7fcf189d",
+      "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/default-tests.log"
+    },
+    {
+      "name": "coverage-domain",
+      "command": [
+        "uv",
+        "run",
+        "--with",
+        "coverage==7.6.10",
+        "coverage",
+        "report",
+        "--include=src/gym/domain/*",
+        "--show-missing",
+        "--sort=cover",
+        "--precision=2",
+        "--fail-under=93"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-10T00:26:11.443243+00:00",
+      "finished_at": "2026-12-10T00:26:12.224010+00:00",
+      "path": "docs/research/2026-12-10-continuation/validation/coverage-domain.log",
+      "bytes": 14391,
+      "sha256": "e16ea8961079f846e9e47d6f6bf6637338fcf318f315c17ee8585b1ca762c6d1",
+      "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/coverage-domain.log"
+    },
+    {
+      "name": "coverage-core",
+      "command": [
+        "uv",
+        "run",
+        "--with",
+        "coverage==7.6.10",
+        "coverage",
+        "report",
+        "--format=total",
+        "--precision=4",
+        "--fail-under=86"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-10T00:26:12.224371+00:00",
+      "finished_at": "2026-12-10T00:26:14.544372+00:00",
+      "path": "docs/research/2026-12-10-continuation/validation/coverage-core.log",
+      "bytes": 8,
+      "sha256": "36e0ce5cb3d4c31cf69c1058d41d7aa353cee1e02f170e9717117ed4cdbe9d03",
+      "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/coverage-core.log"
+    },
+    {
+      "name": "coverage-forward",
+      "command": [
+        "uv",
+        "run",
+        "--with",
+        "coverage==7.6.10",
+        "coverage",
+        "report",
+        "--include=src/gym/services/forward/champion_forward_journal.py,src/gym/services/forward/champion_forward_scorer.py,src/gym/services/forward/champion_v2_journal.py,src/gym/services/forward/operational_health.py,src/gym/services/forward/gru_engine.py",
+        "--format=total",
+        "--precision=4",
+        "--fail-under=50"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-10T00:26:14.545110+00:00",
+      "finished_at": "2026-12-10T00:26:14.769627+00:00",
+      "path": "docs/research/2026-12-10-continuation/validation/coverage-forward.log",
+      "bytes": 8,
+      "sha256": "6bdeda3652a3450ae465e15a504b1143f69777713d9a0beb61d3acfdf62b646a",
+      "original_workspace_path": "/workspace/scratch/ccc213fb78bf/continuation-validation/coverage-forward.log"
+    }
+  ],
+  "source_after": "21b64c7d9c103107937532878344675d3a3f78ce",
+  "source_tree_after": "b5c2a4f347192851bace5d5bdf3d1989e26abbcb",
+  "status_after": "",
+  "python": "Python 3.11.18",
+  "coverage_floors_unchanged": true,
+  "worktree_clean_before_and_after": true,
+  "exact_tree_unchanged": true,
+  "status": "PASS",
+  "pytest": {
+    "passed": 4332,
+    "skipped": 29,
+    "warnings": 3,
+    "subtests_passed": 35,
+    "seconds": 474.3,
+    "failures": 0
+  },
+  "coverage": {
+    "domain": {
+      "percent": 93.89,
+      "floor": 93
+    },
+    "core": {
+      "percent": 89.0493,
+      "floor": 86
+    },
+    "forward": {
+      "percent": 72.9133,
+      "floor": 50
+    },
+    "floors_unchanged": true
+  },
+  "public_equivalent_runtime_commit": "6d429fc49f7155f25af7b246a794bb0112eeb28a",
+  "publication_identity_note": "GitHub object has the identical runtime-validation tree; branch/final-head observations are recorded separately after publication.",
+  "not_established": [
+    "HOSTED_FINAL_HEAD_BY_THIS_LOCAL_RECEIPT",
+    "EXHAUSTIVE_ALL_FILES_SEMANTIC_REVIEW",
+    "INSTALLED_HOST_OR_PROSPECTIVE_FINANCIAL_QUALIFICATION"
+  ]
+}

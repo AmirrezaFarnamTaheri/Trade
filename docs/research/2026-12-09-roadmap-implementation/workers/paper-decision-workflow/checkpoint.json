@@ -1,0 +1,13 @@
+{
+  "status": "IMPLEMENTED_PENDING_COORDINATOR_REVIEW",
+  "baseline_sha": "455ad4f84d5a47fc77138e5ecb432946f76b15a2",
+  "scope": "Bounded source-bound PAPER decision composition; canonical simulated accounting only",
+  "owned_paths": ["gym-core/src/gym/domain/decision_workflow.py", "gym-core/src/gym/services/decision_workflow*.py", "gym-core/tests/test_decision_workflow.py"],
+  "completed": "Strict declared purpose/horizon mandate; native receipt/right/clock pinning; deterministic arbitration; mandatory canonical planner/risk/capital/OMS/lots/reconciliation/attribution; full and UNKNOWN/partial/late scenarios; intermediate hold traces; verified SQLite backup and atomic publication; runnable actual-receipt synthetic example. Independent review receipt and migrated-receipt issues fixed with regressions.",
+  "verification": {"new_workflow_tests": 29, "focused_native_integration_tests": 171, "pytest_result": "171 passed in 12.43s", "ruff": "PASS", "mccabe_maximum_gate": 20},
+  "next_action": "Coordinator cherry-pick, independent pinned-source re-review, CLI integration and complete repository validation",
+  "acceptance": "A reproducible isolated cash-only BTC/ETH-USDT PAPER demonstration completes the native evidence-to-attribution chain without bypass. Exact retry and private interruption replay preserve frozen inputs and one final publication.",
+  "limitations": ["No shared persistent paper-account saga continuation", "No venue submission or empirical fill model", "Declared targets and mandate are unauthenticated", "No source-authenticity or independently verified rights claim", "No original broad roadmap full-acceptance change"],
+  "report": "docs/research/2026-12-09-roadmap-implementation/workers/paper-decision-workflow/report.md",
+  "external_authority": false
+}

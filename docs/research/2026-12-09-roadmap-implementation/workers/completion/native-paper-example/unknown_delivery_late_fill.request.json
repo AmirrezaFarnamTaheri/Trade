@@ -1,0 +1,63 @@
+{
+  "schema": "tradinggym-paper-decision-workflow/1",
+  "request_id": "example-5c2a9690c408fccc-late",
+  "environment": "paper",
+  "simulation": "UNKNOWN_DELIVERY_LATE_FILL",
+  "as_of": "2026-12-09T18:23:01.761104Z",
+  "expires_at": "2026-12-09T18:28:01.761104Z",
+  "mandate": {
+    "owner_id": "synthetic-owner",
+    "mandate_id": "synthetic-research",
+    "account_id": "paper-example",
+    "venue_id": "paper",
+    "quote_asset": "USDT",
+    "opening_cash": "1000",
+    "max_gross_weight": "0.5",
+    "max_order_quote": "500",
+    "max_total_notional": "700",
+    "max_evidence_age_seconds": 3600,
+    "max_quote_age_seconds": 60,
+    "allowed_purposes": [
+      "STRATEGIC",
+      "TACTICAL"
+    ],
+    "min_horizon_seconds": 60,
+    "max_horizon_seconds": 86400
+  },
+  "markets": [
+    {
+      "symbol": "BTCUSDT",
+      "bid": "99",
+      "ask": "100",
+      "bid_size": "100",
+      "ask_size": "100",
+      "observed_at": "2026-12-09T18:23:01.761104Z",
+      "available_at": "2026-12-09T18:23:01.761104Z",
+      "fee_rate": "0.001"
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "example-target",
+      "owner_id": "synthetic-owner",
+      "mandate_id": "synthetic-research",
+      "account_id": "paper-example",
+      "venue_id": "paper",
+      "instrument_id": "paper:BTCUSDT",
+      "purpose": "STRATEGIC",
+      "available_at": "2026-12-09T18:23:01.761104Z",
+      "horizon_seconds": 3600,
+      "target_weight": "0.4",
+      "priority": 1,
+      "evidence": [
+        {
+          "source_id": "paper-workflow-example",
+          "series": "paper-example-48470b8d2bb3d0c5",
+          "subject": "paper:BTCUSDT",
+          "kind": "FUNDAMENTAL",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ]
+}

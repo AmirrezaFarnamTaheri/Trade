@@ -1,0 +1,105 @@
+{
+  "account_id": "paper-example",
+  "decision_as_of": "2026-12-09T23:57:57.687496Z",
+  "previous_state_id": null,
+  "recorded_at": "2026-12-09T23:57:57.702650Z",
+  "report": {
+    "account": {
+      "balances": [
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "50000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "EQUITY_OPENING",
+          "quanta": "-50000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "1000000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "EQUITY_OPENING",
+          "quanta": "-1000000000",
+          "sub_key": ""
+        }
+      ],
+      "funded_authority": false,
+      "head": {
+        "seq": 1,
+        "tx_sha256": "b2c952cb6dc0081bbf01c187e23507193d9b13e36a00c32f6deb011babced499"
+      },
+      "journal_through": "2026-12-09T23:57:57.687496Z",
+      "leases": [],
+      "lots": [
+        {
+          "cost_basis_quanta": 40000000,
+          "identity": {
+            "cost_basis_asset": "USDT",
+            "engine_id": "persistent-paper",
+            "holding_asset": "BTC",
+            "lot_id": "opening:BTCUSDT",
+            "origin_instrument_id": "paper:BTCUSDT",
+            "position_side": "LONG",
+            "strategy_id": "declared-opening",
+            "thesis_id": "example-65833774c5b75cb7-opening"
+          },
+          "last_tx_seq": 1,
+          "open_quanta": 50000000,
+          "opened_tx_seq": 1,
+          "realized_pnl_quanta": 0
+        }
+      ],
+      "orders": [],
+      "reconciliation_breaks": 0,
+      "schema": "account-digital-twin/1",
+      "scope": {
+        "account_id": "paper-example",
+        "environment": "paper",
+        "venue_id": "paper"
+      },
+      "scope_seq": 1,
+      "status": "VERIFIED"
+    },
+    "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
+    "financial_account_updated": true,
+    "financial_head": {
+      "seq": 1,
+      "tx_sha256": "b2c952cb6dc0081bbf01c187e23507193d9b13e36a00c32f6deb011babced499"
+    },
+    "financial_journal": {
+      "bytes": 94208,
+      "format": "SQLITE3",
+      "head": {
+        "seq": 1,
+        "tx_sha256": "b2c952cb6dc0081bbf01c187e23507193d9b13e36a00c32f6deb011babced499"
+      },
+      "scope": {
+        "account_id": "paper-example",
+        "environment": "paper",
+        "venue_id": "paper"
+      },
+      "sha256": "509aad61305fac24dc29f967468a2d8a6ea30c53f0c07235af30b98dda2a1833"
+    },
+    "funded_authority": false,
+    "opening_balance_basis": "EXPLICIT_UNVERIFIED_DECLARATION",
+    "order_submitted": false,
+    "status": "INITIALIZED"
+  },
+  "report_sha256": "b35ebf1bc78d40d1433e3d3656c146a8a353295b8cb1684ae04a3d0aafe2c106",
+  "request_id": "example-65833774c5b75cb7-opening",
+  "revision": 1,
+  "schema": "tradinggym-persistent-paper-account/1",
+  "state_id": "81b8b63a8152c4cbb6731a8ba30fc53231f2c16c94fcd2955a225674a3e54b1b"
+}

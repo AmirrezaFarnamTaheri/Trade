@@ -1,0 +1,46 @@
+{
+  "kind": "ACTUAL_NATIVE_CLOCK_EXECUTION_OF_EXPLICIT_SYNTHETIC_SCENARIO",
+  "runtime_commit": "9502eed",
+  "execution_at": "2026-12-10T00:10:09.720882Z",
+  "original_autonomous_root": "/workspace/scratch/ccc213fb78bf/final-autonomous-cli-example/workbench",
+  "result_id": "674b4fab9e6e72bc43c89a07f91847e99335eba0556b6a0f3d8196ef9dbe0def",
+  "selected_target": {
+    "at": "2026-11-30T00:31:00.000000Z",
+    "kind": "TARGETS",
+    "status": "READY",
+    "weights": {
+      "BTCUSDT": "0.400000000000",
+      "ETHUSDT": "0.400000000000"
+    },
+    "risk_contribution_error": null,
+    "reserved_quote": "0"
+  },
+  "selected_target_sha256": "2ddb9d03e804c96818369e23031b57890f9948276f6832d07e06a9231b1b55e0",
+  "autonomous_source_cash": "1000",
+  "canonical_declared_cash": "1500",
+  "canonical_declared_btc": "0.5",
+  "protected_quote_quanta": 300000000,
+  "opening_nav": "1549.75",
+  "investable_equity_at_supplied_mids": "1249.75",
+  "source_balances_or_fills_imported": false,
+  "initial_revision": 1,
+  "final_revision": 2,
+  "initial_financial_head": {
+    "seq": 2,
+    "tx_sha256": "c43578292a8c1168f9e2559bd114152316a63e8d318acd1c1263733e20a6eb78"
+  },
+  "final_financial_head": {
+    "seq": 18,
+    "tx_sha256": "66e29838d1bcb9935726a09a339fdf8b641dcc414a43f15bdc227f8007cfebec"
+  },
+  "exact_retry_equal": true,
+  "verified_readback_equal": true,
+  "orders": 2,
+  "funded_authority": false,
+  "order_submitted": false,
+  "treasury_payments_executed": false,
+  "strategy_entry_signal_continuity_claimed": false,
+  "native_clock_monkeypatching": false,
+  "historical_quotes_retimestamped": false,
+  "source_quality": "Historical synthetic autonomous artifact; newly created synthetic paper books and evidence"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "reviewer": "remaining-review",
+  "as_of_user_date": "2026-12-10",
+  "status": "PASS_SCOPED",
+  "source": "813d66ba5e234529dd2937843b8c35db586e8d27",
+  "prior_source": "29f97abefca407cc01078f4d542e48cd7bcbe82f",
+  "scope": "Generic declared opening inventory, causal valuation, rational FIFO basis and inherited allocation constraints; shared account capacity is reviewed separately.",
+  "prior_findings": [
+    {
+      "finding": "Accepted 18-place opening quantity and basis rounded through the old 28-digit FIFO even without trades; exact attribution failed.",
+      "fix": "EXACT_RATIONAL_FIFO_V1 preserves exact cost and P&L fractions; rendered decimal residual is disclosed separately."
+    },
+    {
+      "finding": "False, empty list, zero and empty string opening inputs silently treated as omission.",
+      "fix": "Validate the explicit input before the empty-inventory branch."
+    },
+    {
+      "finding": "Generic opening route accepted unknown point-in-time lot and minimum terms.",
+      "fix": "Require known quantity precision, minimum quantity and minimum notional before seeding opening inventory."
+    }
+  ],
+  "test_runs": [
+    {
+      "prior_source": "29f97abefca407cc01078f4d542e48cd7bcbe82f",
+      "independent_witnesses": 6,
+      "passed": 0,
+      "failed": 6,
+      "retained_output": "opening-witnesses-initial.log"
+    },
+    {
+      "source": "813d66ba5e234529dd2937843b8c35db586e8d27",
+      "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp PYTHONPATH=src:. /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_opening_inventory.py /workspace/scratch/ccc213fb78bf/Trade-remaining-review/docs/research/2026-12-10-continuation/workers/remaining-review/opening_inventory_witnesses.py",
+      "working_directory": "/workspace/scratch/ccc213fb78bf/Trade-independent-capacity/gym-core",
+      "repository_cases": 17,
+      "independent_cases": 6,
+      "passed": 23,
+      "failed": 0,
+      "seconds": 0.68,
+      "exit_code": 0
+    }
+  ],
+  "witness_file": "opening_inventory_witnesses.py",
+  "witness_sha256": "5c399303bb77ff9aac4e74f5099dda26c11d2866492ee4daaac7f5bb519c48fa",
+  "static_review": [
+    "No synthetic BUY or fee added for declared initial holdings.",
+    "Fresh strictly prior bid marks initial equity separately from cash and acquisition basis.",
+    "Inherited max-weight/cash-buffer breach blocks new BUY risk and preserves reducing SELL paths.",
+    "Exact rational cost/P&L fields are authoritative; 160-place rendered decimal values are presentation.",
+    "Old cash-only accounting path retains its existing decimal behavior."
+  ],
+  "limits": [
+    "No authentic user holdings or tax lots established.",
+    "Single-currency booked market execution scope; broader product lifecycles are separate.",
+    "No full integrated source suite or hosted CI claimed by this review."
+  ]
+}

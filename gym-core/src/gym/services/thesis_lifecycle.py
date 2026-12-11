@@ -7,6 +7,7 @@ notifications, and queue reads cannot initialize a missing journal.
 
 import json
 import sqlite3
+from datetime import timedelta
 from pathlib import Path
 
 from ..domain.decision_contracts import digest_ref
@@ -32,6 +33,7 @@ _FIELDS = {"register_policy": "policy", "register_version": "policy_id version",
            "review": "version_id evaluation_id disposition reviewer_id reason", "retire": "version_id reason",
            "queue": "policy_id through as_of"}
 _TYPES = {"POLICY", "VERSION", "EVALUATION", "REVIEW", "RETIREMENT"}
+MONITOR_SCHEMA = "tradinggym-thesis-monitor/1"
 
 
 def _records(conn, store, through=None):
@@ -75,6 +77,10 @@ class _Lifecycle:
         return digest({"request": self.request, "explicit_evidence_root": source})
 
     def append(self, kind, parent, body):
+        # Appending beyond the read bound would make even the existing history
+        # unreadable. Exact retries are resolved before this capacity check.
+        if len(self.records) >= MAX_RECORDS:
+            raise ValueError("thesis lifecycle exceeds bounded journal review scope")
         event = self.registry.append("EXPERIMENT" if kind == "POLICY" else "RESEARCH_NOTES", parent,
             {"family": FAMILY, "record_type": kind, "operation_id": self.request["request_id"],
              "request_sha256": self.operation_digest,
@@ -296,3 +302,82 @@ def _mutate(registry, request, evidence_root):
     except BaseException:
         registry.conn.rollback()
         raise
+
+
+def _monitor_candidates(projection):
+    """Choose active versions by native due time, never an inferred risk rank."""
+    candidates = []
+    for key, version in projection.versions.items():
+        if projection.items[key]["lifecycle"] != "ACTIVE":
+            continue
+        evaluation = projection.evaluations.get(key)
+        if evaluation is None:
+            due = parse_ts(version["recorded_at"])
+        elif evaluation["report"].get("reason") == "THESIS_EXPIRED":
+            continue
+        else:
+            # Cadence is anchored to the last completed native attempt.
+            # The separate reference gate still checks actual evidence age.
+            expires = parse_ts(version["version"]["thesis"]["expires_at"])
+            cadence = timedelta(seconds=projection.rules["max_evaluation_age_seconds"])
+            due = min(parse_ts(evaluation["recorded_at"]) + cadence, expires)
+        candidates.append((due, key))
+    return sorted(candidates)
+
+
+def _scheduled_evaluation(registry, policy_id, key, due, previous, evidence_root):
+    operation_id = "monitor-" + digest({"policy": policy_id, "version": key,
+                                       "due_at": iso(due), "previous_evaluation_id": previous})
+    request = {"schema": SCHEMA, "action": "evaluate", "request_id": operation_id, "version_id": key}
+    worker = _Lifecycle(registry, request, evidence_root)
+    if any(row["operation_id"] == operation_id for row in worker.records):
+        raise ValueError("scheduled operation identity already exists outside its due state")
+    event = worker.evaluate()
+    return {"version_id": key, "evaluation_id": event["id"], "operation_id": operation_id,
+            "scheduled_due_at": iso(due), "report_status": event["report"]["status"],
+            "report_reason": event["report"].get("reason"), "pending_review": event["pending_review"]}
+
+
+def _monitor_in_transaction(registry, request, evidence_root):
+    service = _Lifecycle(registry, request, evidence_root)
+    policy_id = request["policy_id"]
+    projection = ThesisProjection(service.records, service.policy(policy_id), service.now)
+    due = [(at, key) for at, key in _monitor_candidates(projection) if at <= service.now]
+    remaining = MAX_RECORDS - len(service.records)
+    limit = min(remaining, request["max_evaluations"])
+    events = [_scheduled_evaluation(registry, policy_id, key, at,
+              projection.items[key]["latest_evaluation_id"], evidence_root)
+              for at, key in due[:limit]]
+    return {"schema": MONITOR_SCHEMA, "policy_id": policy_id, "as_of": iso(service.now),
+            "due_count": len(due), "processed_count": len(events),
+            "deferred_count": len(due) - len(events), "journal_capacity_remaining": remaining - len(events),
+            "evaluations": events, "ordering": "OLDEST_DUE_THEN_VERSION_ID",
+            "funded_authority": False, "order_submitted": False, "promotion_authority": False,
+            "eligible_for_research_reference": False, "reviewer_authenticated": False,
+            "process_liveness": "UNKNOWN", "delivery": "LOCAL_RECEIPT_ONLY"}
+
+
+def thesis_monitor_tick(root, request, *, evidence_root=None, store="demo"):
+    """Run one bounded scheduler tick against existing native journals.
+
+    Repeated or concurrent invocations recompute due state under the native
+    write transaction. No second journal, automatic review, order, notification
+    or caller-supplied clock is introduced. An external scheduler may invoke
+    this command periodically; this receipt alone cannot establish liveness.
+    """
+    if type(request) is not dict or request.get("schema") != MONITOR_SCHEMA or store not in ("demo", "live"):
+        raise ValueError("unsupported thesis monitor request/store")
+    fields(request, "schema policy_id max_evaluations")
+    digest_ref(request["policy_id"], "policy_id")
+    integer(request["max_evaluations"], 1, 32, "monitor evaluation budget")
+    # Read-only preflight refuses an absent, uninitialized or unsupported store.
+    _queue(root, {"policy_id": request["policy_id"], "through": None, "as_of": None}, store)
+    with ExperimentRegistry(root, store=store) as registry:
+        registry.conn.execute("BEGIN IMMEDIATE")
+        try:
+            result = _monitor_in_transaction(registry, request, evidence_root)
+            registry.conn.commit()
+            return result
+        except BaseException:
+            registry.conn.rollback()
+            raise

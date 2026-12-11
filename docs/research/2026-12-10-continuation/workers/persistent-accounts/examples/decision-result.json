@@ -1,0 +1,629 @@
+{
+  "account_id": "paper-example",
+  "decision_as_of": "2026-12-09T23:57:57.687496Z",
+  "previous_state_id": "81b8b63a8152c4cbb6731a8ba30fc53231f2c16c94fcd2955a225674a3e54b1b",
+  "recorded_at": "2026-12-09T23:57:58.346491Z",
+  "report": {
+    "account": {
+      "balances": [
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "422010050",
+          "sub_key": ""
+        },
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "CLEARING_EXCHANGE_SWAP",
+          "quanta": "-372010050",
+          "sub_key": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0:fill-0"
+        },
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "EQUITY_OPENING",
+          "quanta": "-50000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "627617939",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "CLEARING_EXCHANGE_SWAP",
+          "quanta": "372010050",
+          "sub_key": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0:fill-0"
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "EQUITY_OPENING",
+          "quanta": "-1000000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "EXPENSE_FEE",
+          "quanta": "372011",
+          "sub_key": ""
+        }
+      ],
+      "funded_authority": false,
+      "head": {
+        "seq": 9,
+        "tx_sha256": "afb1fdd69c37fca85c28966b7042e741c4162d525b5517d89f9a305f8ada4c75"
+      },
+      "journal_through": "2026-12-09T23:57:59.687496Z",
+      "leases": [
+        {
+          "asset": "USDT",
+          "expires_at": "2026-12-09T23:58:57.687496Z",
+          "granted_quanta": "372382061",
+          "id": "paper-lease-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+          "state": "EXPIRED_RELEASED"
+        }
+      ],
+      "lots": [
+        {
+          "cost_basis_quanta": 40000000,
+          "identity": {
+            "cost_basis_asset": "USDT",
+            "engine_id": "persistent-paper",
+            "holding_asset": "BTC",
+            "lot_id": "opening:BTCUSDT",
+            "origin_instrument_id": "paper:BTCUSDT",
+            "position_side": "LONG",
+            "strategy_id": "declared-opening",
+            "thesis_id": "example-65833774c5b75cb7-opening"
+          },
+          "last_tx_seq": 1,
+          "open_quanta": 50000000,
+          "opened_tx_seq": 1,
+          "realized_pnl_quanta": 0
+        },
+        {
+          "cost_basis_quanta": 372382061,
+          "identity": {
+            "cost_basis_asset": "USDT",
+            "engine_id": "paper-spot",
+            "holding_asset": "BTC",
+            "lot_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+            "origin_instrument_id": "paper:BTCUSDT",
+            "position_side": "LONG",
+            "strategy_id": "paper-decision",
+            "thesis_id": "example-target"
+          },
+          "last_tx_seq": 5,
+          "open_quanta": 372010050,
+          "opened_tx_seq": 5,
+          "realized_pnl_quanta": 0
+        }
+      ],
+      "orders": [
+        {
+          "filled_quanta": "372010050",
+          "id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+          "requested_quanta": "372010050",
+          "side": "BUY",
+          "state": "CLOSED"
+        }
+      ],
+      "reconciliation_breaks": 0,
+      "schema": "account-digital-twin/1",
+      "scope": {
+        "account_id": "paper-example",
+        "environment": "paper",
+        "venue_id": "paper"
+      },
+      "scope_seq": 9,
+      "status": "VERIFIED"
+    },
+    "accounting": "CANONICAL_FINANCIAL_QUANTA",
+    "arbitration": [
+      {
+        "instrument_id": "paper:BTCUSDT",
+        "priority": 1,
+        "proposal_id": "example-target",
+        "status": "SELECTED"
+      }
+    ],
+    "attribution": {
+      "closing_nav": "1047.51793875",
+      "committed_capital": "419.89999975",
+      "components": {
+        "exchange_fees": "-0.372011",
+        "execution_slippage": "-1.86005025",
+        "financing_interest": "0",
+        "fx_translation": "0",
+        "mid_price_appreciation": "0",
+        "passive_spread_capture": "0",
+        "settled_maker_rebates": "0",
+        "transfer_fees": "0",
+        "write_off_and_rounding": "0"
+      },
+      "net_pnl": "-2.23206125",
+      "opening_nav": "1049.75"
+    },
+    "consumed_at": "2026-12-09T23:57:57.795445Z",
+    "contexts": {
+      "example-target": {
+        "body": {
+          "account_id": "paper-example",
+          "evidence_sha256s": [
+            "5943fb88c8f44dbcf769dd16ed192549634925fa0a66f9eac88974f23a237152"
+          ],
+          "financial_state_seq": 1,
+          "financial_state_sha256": "b2c952cb6dc0081bbf01c187e23507193d9b13e36a00c32f6deb011babced499",
+          "instrument_id": "paper:BTCUSDT",
+          "mandate_id": "synthetic-research",
+          "owner_id": "synthetic-owner",
+          "purpose": "STRATEGIC",
+          "schema": "decision-context/1",
+          "snapshot_id": "cc8adc1caaec26e9ecb97ab2aa9d0c1a8bb8ba70438f4825cb911d842c2c3e95",
+          "timing": {
+            "availability_cutoff": "2026-12-09T23:57:57.687496+00:00",
+            "calendar_id": "PAPER_CONTINUOUS",
+            "calendar_version": "1",
+            "clocks": [
+              {
+                "end": "2026-12-09T23:57:57.685585+00:00",
+                "mode": "INTERVAL",
+                "name": "observation",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-09T23:57:57.682064+00:00"
+              },
+              {
+                "end": "2026-12-09T23:57:57.682064+00:00",
+                "mode": "INTERVAL",
+                "name": "lookback",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-09T23:57:57.682064+00:00"
+              },
+              {
+                "end": "2026-12-10T00:57:57.687496+00:00",
+                "mode": "INTERVAL",
+                "name": "forecast",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-09T23:57:57.687496+00:00"
+              },
+              {
+                "end": "2026-12-09T23:57:57.687496+00:00",
+                "mode": "INTERVAL",
+                "name": "decision",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-09T23:57:57.687496+00:00"
+              },
+              {
+                "end": "2026-12-09T23:57:59.687496+00:00",
+                "mode": "INTERVAL",
+                "name": "execution",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-09T23:57:57.687496+00:00"
+              },
+              {
+                "end": "2026-12-10T00:57:57.687496+00:00",
+                "mode": "INTERVAL",
+                "name": "holding",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-09T23:57:58.687496+00:00"
+              },
+              {
+                "end": "2026-12-09T23:57:59.687496+00:00",
+                "mode": "INTERVAL",
+                "name": "settlement",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-09T23:57:59.687496+00:00"
+              },
+              {
+                "end": "2026-12-10T00:57:57.687496+00:00",
+                "mode": "INTERVAL",
+                "name": "rebalance",
+                "rule": "Declared bounded spot paper scenario",
+                "start": "2026-12-10T00:57:57.687496+00:00"
+              }
+            ],
+            "decision_at": "2026-12-09T23:57:57.687496+00:00",
+            "knowledge_basis": "ACTUAL_RECEIPT"
+          },
+          "venue_id": "paper"
+        },
+        "sha256": "169009370e2f67242ba2fd1b9d1d0fadde003d76b37ec5a32bf37caa71a54332"
+      }
+    },
+    "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
+    "execution_assumptions": {
+      "empirical_fill_model": false,
+      "fee_rounding": "PER_FILL_CEILING",
+      "price": "SUPPLIED_BOOK_LIMIT",
+      "principal_rounding": "BUY_CEILING_SELL_FLOOR"
+    },
+    "execution_trace": [
+      {
+        "at": "2026-12-09T23:57:57.687496Z",
+        "available_quote_quanta": 627617939,
+        "cancellation": "NONE",
+        "effect": "NONE",
+        "event": "BEGIN_SEND",
+        "filled_quanta": 0,
+        "financial_head": {
+          "seq": 4,
+          "tx_sha256": "d148138d4d90433a2f693c7ab5eb884c12dab468b885343ec125c368e7465589"
+        },
+        "lifecycle": "SUBMITTING",
+        "order_holds": {
+          "USDT": 372382061
+        },
+        "order_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+        "requested_quanta": 372010050,
+        "settlement": "UNVERIFIED",
+        "terminal_reported_quanta": null
+      },
+      {
+        "at": "2026-12-09T23:57:58.687496Z",
+        "available_quote_quanta": 627617939,
+        "cancellation": "NONE",
+        "effect": "FULL",
+        "event": "FILL",
+        "filled_quanta": 372010050,
+        "financial_head": {
+          "seq": 5,
+          "tx_sha256": "1a8de73f815d9f91fa03fb13cf170385e6993d7a03db53a2ab4ca33c917c7160"
+        },
+        "lifecycle": "SUBMITTING",
+        "order_holds": {},
+        "order_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+        "requested_quanta": 372010050,
+        "settlement": "UNVERIFIED",
+        "terminal_reported_quanta": null
+      },
+      {
+        "at": "2026-12-09T23:57:59.687496Z",
+        "available_quote_quanta": 627617939,
+        "cancellation": "NONE",
+        "effect": "FULL",
+        "event": "TERMINAL",
+        "filled_quanta": 372010050,
+        "financial_head": {
+          "seq": 6,
+          "tx_sha256": "95fdce9c134fd5e000c6baf619140914ede121c57df783fa66369570d909d974"
+        },
+        "lifecycle": "TERMINAL_REPORTED",
+        "order_holds": {},
+        "order_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+        "requested_quanta": 372010050,
+        "settlement": "PENDING",
+        "terminal_reported_quanta": 372010050
+      },
+      {
+        "at": "2026-12-09T23:57:59.687496Z",
+        "available_quote_quanta": 627617939,
+        "cancellation": "NONE",
+        "effect": "FULL",
+        "event": "SETTLED",
+        "filled_quanta": 372010050,
+        "financial_head": {
+          "seq": 7,
+          "tx_sha256": "478415d507c8ed21bb42d6d8991df5e91b3007afcf32f8f308cc1fac15cd1d9b"
+        },
+        "lifecycle": "CLOSED",
+        "order_holds": {},
+        "order_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+        "requested_quanta": 372010050,
+        "settlement": "SETTLED",
+        "terminal_reported_quanta": 372010050
+      },
+      {
+        "at": "2026-12-09T23:57:59.687496Z",
+        "available_quote_quanta": 627617939,
+        "cancellation": "NONE",
+        "effect": "FULL",
+        "event": "LEASE_RELEASED",
+        "filled_quanta": 372010050,
+        "financial_head": {
+          "seq": 9,
+          "tx_sha256": "afb1fdd69c37fca85c28966b7042e741c4162d525b5517d89f9a305f8ada4c75"
+        },
+        "lifecycle": "CLOSED",
+        "order_holds": {},
+        "order_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+        "requested_quanta": 372010050,
+        "settlement": "SETTLED",
+        "terminal_reported_quanta": 372010050
+      }
+    ],
+    "financial_account_updated": true,
+    "financial_head": {
+      "seq": 9,
+      "tx_sha256": "afb1fdd69c37fca85c28966b7042e741c4162d525b5517d89f9a305f8ada4c75"
+    },
+    "financial_journal": {
+      "bytes": 110592,
+      "format": "SQLITE3",
+      "head": {
+        "seq": 9,
+        "tx_sha256": "afb1fdd69c37fca85c28966b7042e741c4162d525b5517d89f9a305f8ada4c75"
+      },
+      "scope": {
+        "account_id": "paper-example",
+        "environment": "paper",
+        "venue_id": "paper"
+      },
+      "sha256": "4737ba7b51941e4c601a4ae9c78328319e21b3330650381772cc507869eab186"
+    },
+    "freshness_scope": "AT_REGISTRATION_ONLY_RETRIES_ARE_HISTORICAL",
+    "funded_authority": false,
+    "inputs_sha256": "ffeea6fd42980908e1bc13a25deba8e216141c8b771d5f39ec66e79dfe1c540a",
+    "opening_financial_head": {
+      "seq": 1,
+      "tx_sha256": "b2c952cb6dc0081bbf01c187e23507193d9b13e36a00c32f6deb011babced499"
+    },
+    "order_submitted": false,
+    "orders": [
+      {
+        "admission_receipt": {
+          "seq": 3,
+          "tx_sha256": "07cce2880a7797f50016e616439703bea761a0c13cca2997159c3ee8d2d31570"
+        },
+        "context_sha256": "169009370e2f67242ba2fd1b9d1d0fadde003d76b37ec5a32bf37caa71a54332",
+        "executable_quantity": "3.72010050",
+        "fill": {
+          "base_quanta": 372010050,
+          "fee_asset": {
+            "asset": "USDT",
+            "atomic_exponent": 6
+          },
+          "fee_quanta": 372011,
+          "fill_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0:fill-0",
+          "quote_quanta": 372010050,
+          "unsettled": false
+        },
+        "fill_receipt": {
+          "seq": 5,
+          "tx_sha256": "1a8de73f815d9f91fa03fb13cf170385e6993d7a03db53a2ab4ca33c917c7160"
+        },
+        "fills": [
+          {
+            "at": "2026-12-09T23:57:58.687496Z",
+            "fill": {
+              "base_quanta": 372010050,
+              "fee_asset": {
+                "asset": "USDT",
+                "atomic_exponent": 6
+              },
+              "fee_quanta": 372011,
+              "fill_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0:fill-0",
+              "quote_quanta": 372010050,
+              "unsettled": false
+            },
+            "receipt": {
+              "seq": 5,
+              "tx_sha256": "1a8de73f815d9f91fa03fb13cf170385e6993d7a03db53a2ab4ca33c917c7160"
+            }
+          }
+        ],
+        "lease_receipt": {
+          "seq": 2,
+          "tx_sha256": "e3d30c232d15d075c3de515cf437286cb058b4cc9d6c27d4e1052be46c23e3d2"
+        },
+        "lease_release_receipt": {
+          "seq": 9,
+          "tx_sha256": "afb1fdd69c37fca85c28966b7042e741c4162d525b5517d89f9a305f8ada4c75"
+        },
+        "modeled_price": "100.000000",
+        "order_id": "paper-order-cc8adc1caaec26e9ecb97ab2aa9d0c1a-0",
+        "planned_quantity": "3.72010050",
+        "proposal_id": "example-target",
+        "reason": "WITHIN_LIMITS",
+        "risk": {
+          "allowed": true,
+          "bounds": [
+            {
+              "completed": "-830871757/8380143510",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-3801/8398",
+              "scenario": "HARD",
+              "worst": "-830871757/8380143510"
+            },
+            {
+              "completed": "-627617939/1000000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-1000",
+              "scenario": "HARD",
+              "worst": "-627617939/1000000"
+            },
+            {
+              "completed": "-5003087027/30161374042",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-15403/33194",
+              "scenario": "BOOK_VANISH",
+              "worst": "-5003087027/30161374042"
+            },
+            {
+              "completed": "-627617939/1000000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-1000",
+              "scenario": "BOOK_VANISH",
+              "worst": "-627617939/1000000"
+            },
+            {
+              "completed": "-830871757/8380143510",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-3801/8398",
+              "scenario": "BORROW_SPIKE",
+              "worst": "-830871757/8380143510"
+            },
+            {
+              "completed": "-627617939/1000000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-1000",
+              "scenario": "BORROW_SPIKE",
+              "worst": "-627617939/1000000"
+            },
+            {
+              "completed": "-3341343513/13401087022",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-7801/16398",
+              "scenario": "CRASH_GAP",
+              "worst": "-3341343513/13401087022"
+            },
+            {
+              "completed": "-627617939/1000000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-1000",
+              "scenario": "CRASH_GAP",
+              "worst": "-627617939/1000000"
+            },
+            {
+              "completed": "-830871757/8380143510",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-3801/8398",
+              "scenario": "FUNDING_SPIKE",
+              "worst": "-830871757/8380143510"
+            },
+            {
+              "completed": "-627617939/1000000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-1000",
+              "scenario": "FUNDING_SPIKE",
+              "worst": "-627617939/1000000"
+            },
+            {
+              "completed": "-830871757/8380143510",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-3801/8398",
+              "scenario": "GOLD_DEPEG",
+              "worst": "-830871757/8380143510"
+            },
+            {
+              "completed": "-627617939/1000000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-1000",
+              "scenario": "GOLD_DEPEG",
+              "worst": "-627617939/1000000"
+            },
+            {
+              "completed": "-1643887029/36879774038",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-3001/6798",
+              "scenario": "STABLECOIN_DEPEG",
+              "worst": "-1643887029/36879774038"
+            },
+            {
+              "completed": "-627617939/1250000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-800",
+              "scenario": "STABLECOIN_DEPEG",
+              "worst": "-627617939/1250000"
+            },
+            {
+              "completed": "-830871757/8380143510",
+              "custody": "False",
+              "name": "gross_spot_weight",
+              "previous": "-3801/8398",
+              "scenario": "WITHDRAWAL_FREEZE",
+              "worst": "-830871757/8380143510"
+            },
+            {
+              "completed": "-627617939/1000000",
+              "custody": "True",
+              "name": "quote_cash_depletion",
+              "previous": "-1000",
+              "scenario": "WITHDRAWAL_FREEZE",
+              "worst": "-627617939/1000000"
+            }
+          ],
+          "reason": "WITHIN_LIMITS"
+        },
+        "settlement_receipt": {
+          "seq": 7,
+          "tx_sha256": "478415d507c8ed21bb42d6d8991df5e91b3007afcf32f8f308cc1fac15cd1d9b"
+        },
+        "side": "BUY",
+        "simulated_balance_evidence_sha256": "aacabd69ca7b4379567deb6dd116b38f31da3610f0209182c1c5b85c8950a319",
+        "status": "SETTLED_SIMULATION",
+        "symbol": "BTCUSDT"
+      }
+    ],
+    "owner_authenticated": false,
+    "planner_trace": [
+      {
+        "intended_quantity": "3.72010050",
+        "reason": "BUY",
+        "symbol": "BTCUSDT",
+        "target_weight": "0.4"
+      }
+    ],
+    "promotion_authority": false,
+    "proposal_basis": "DECLARED_TARGETS_NO_RETURN_INFERENCE",
+    "prospective_efficacy": "NOT_ESTABLISHED",
+    "recovery_scope": "ATOMIC_PRIVATE_PAPER_REPLAY_NOT_EXTERNAL_ORDER_SAGA",
+    "request_sha256": "6f16f92a0be2325c56049c9855b102dbcff0ceced5f6fdae154936b6ed94fc9d",
+    "rights_verified": false,
+    "risk_policy": {
+      "marks": {
+        "BTC": "199/2"
+      },
+      "max_gross_weight": "1/2",
+      "quote_asset": "USDT",
+      "schema": "gross-spot-risk/1",
+      "stresses": {
+        "BOOK_VANISH": {
+          "holding:BTC": "3/4"
+        },
+        "BORROW_SPIKE": {
+          "borrow_cost": "3"
+        },
+        "CRASH_GAP": {
+          "holding:BTC": "1/2"
+        },
+        "FUNDING_SPIKE": {
+          "funding_cost": "3"
+        },
+        "GOLD_DEPEG": {
+          "quote_cash": "1"
+        },
+        "STABLECOIN_DEPEG": {
+          "excluded_quote_cash": "4/5",
+          "quote_cash": "4/5"
+        },
+        "WITHDRAWAL_FREEZE": {
+          "withdrawal_quote_cash": "0"
+        }
+      }
+    },
+    "source_authenticity_verified": false,
+    "source_manifest_sha256": "419f446f0c3335bd4b83fde807081a5ccb96cae35adc8ac016d8237ca70c4ec4",
+    "status": "SIMULATED",
+    "targets": {
+      "BTCUSDT": "0.4"
+    },
+    "unresolved_order_holds": []
+  },
+  "report_sha256": "8b50689f4f67f2e15bea850c768daeb1c51c10c7f38522a3bbaf2d6e33b87b17",
+  "request_id": "example-65833774c5b75cb7",
+  "revision": 2,
+  "schema": "tradinggym-persistent-paper-account/1",
+  "state_id": "a268a411fc0222666e271152b8afe61776d43db256b40052379d4a6446c51ebd"
+}

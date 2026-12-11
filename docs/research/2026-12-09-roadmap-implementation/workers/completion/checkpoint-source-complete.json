@@ -1,0 +1,124 @@
+{
+  "record": {
+    "kind": "CHECKPOINT",
+    "sequence": 4,
+    "previous_sha256": "bc65e99ce1d9b8af265538187b397c704bf9d5feb7a31d9977a55500a771be57",
+    "recorded_at": "2026-12-09T18:53:38.114949+00:00",
+    "request_sha256": "e1f509e568f30f5ebb2b93d0007a057f556718d089a87ea79bc485dba62d3dc8",
+    "request": {
+      "request_id": "complete-source-validation-and-publication",
+      "expected_previous_sha256": "bc65e99ce1d9b8af265538187b397c704bf9d5feb7a31d9977a55500a771be57",
+      "actor": "coordinator",
+      "head_sha": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+      "status": "CHECKPOINTED",
+      "last_completed": "Published exact integrated source; full locked local suite4210 plus35subtests passes unchanged coverage floors; hosted source run48377272438 passes all10applicablejobs including4228 native-kernel tests; independent reviews and actual CLI exact-retry evidence retained.",
+      "next_action": "Export this completed-source continuation, verify its external anchor, close export attempt with observed result, then publish final recovery/evidence package and inspect its exact head checks.",
+      "dimensions": {
+        "implementation": "PASSED",
+        "tests": "PASSED",
+        "review": "PASSED",
+        "ci": "PASSED",
+        "host": "BLOCKED",
+        "authority": "BLOCKED"
+      },
+      "artifacts": [
+        {
+          "path": "validation/full-default-final.json",
+          "sha256": "20b220df2a79069d8dcb7440423b2332231fff954d1c015d07ac079c0f0be08f"
+        },
+        {
+          "path": "validation/published-autonomous-ci.json",
+          "sha256": "fef7a8c04cc98fb0978a609db3ae0f51f11916718e8f5624dea9333582f76f98"
+        },
+        {
+          "path": "validation/full-default-final.log",
+          "sha256": "7622c3e476461b3f8ba81450c88c876afd269dd5a6e071552c49952d98d1b887"
+        },
+        {
+          "path": "autonomous-cli-example/receipt.json",
+          "sha256": "31be0ecc72163b792a1ddbe6cbab13b1cd8a6c1f4495d037f93a7b52fda25358"
+        },
+        {
+          "path": "autonomous-cli-example/commands.json",
+          "sha256": "8aa264bd8ff9f82a37f7ad302160c7968af9e2e07fde88d16756ca4348ad0e73"
+        },
+        {
+          "path": "autonomous-cli-example/autonomous-result.json",
+          "sha256": "ce9977a4dfafcc31d07388a0d4c8ca7066e26f2a360c035b23b1e5c1df81fa32"
+        },
+        {
+          "path": "autonomous-cli-example/adapted-bundle.json",
+          "sha256": "2279ff96e466511d9fd671fefd88a1d08450f62879b94a924166810d925470b8"
+        },
+        {
+          "path": "autonomous-paper-review.md",
+          "sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162"
+        },
+        {
+          "path": "autonomous-paper-review-receipt.json",
+          "sha256": "18640f95d99cdfc8afce075455b72a2c9dea2a4951b4f42d738dc00b1ab03514"
+        },
+        {
+          "path": "autonomous-paper-spec-review.md",
+          "sha256": "ab1913f54fc9f62a080df45e1362f4fe8e7f635ad16205a6da9dc949f3c6e1e7"
+        },
+        {
+          "path": "completion-final-overlay.md",
+          "sha256": "d1444bc77b0525bc61413951f79fb49e82feedf0aa84d06e26f543460bf4a872"
+        },
+        {
+          "path": "final-qualification.md",
+          "sha256": "e058864ac6e974c3bdc348e05ee64a7060296bb1a27396a8d002a2a0d55d46eb"
+        },
+        {
+          "path": "source-publication-through-autonomy.json",
+          "sha256": "0754b1395f145d9acff2bc1999718b23926958a1c51ab11ae05985fd1f87fe3a"
+        },
+        {
+          "path": "roadmap-completion-amendment.md",
+          "sha256": "af7345a3ab2d4671a45468236bd09e8eeb9bf090cae19ec2bcfca35564674891"
+        },
+        {
+          "path": "local-data-adaptation-review.md",
+          "sha256": "72b95d0894f9ba2ff0cdf56248a944d7f097ccaaa2df0cf6528fd25bc4f828c6"
+        },
+        {
+          "path": "autonomous-paper-independent-tests.json",
+          "sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363"
+        }
+      ],
+      "commands": [
+        {
+          "attempt_id": "combined-validation-retry",
+          "command": "Validate the integrated code with locked Python dependencies, lint, complexity and hosted default/native/Windows jobs",
+          "outcome": "PASSED",
+          "exit_code": 0,
+          "result": "Local4210passed/35subtests/29skips; unchanged93/86/50coverage floors pass at93.92/88.92/72.91. Hosted48377272438 all10applicablejobspass; default4210/native4228 and35subtests each,29/11skips.2scheduled-onlyjobs skipped; installedhost notqualified."
+        },
+        {
+          "attempt_id": "final-publication",
+          "command": "Publish exact Git source and evidence; inspect remote tree and latest PR heads",
+          "outcome": "PASSED",
+          "exit_code": 0,
+          "result": "Published source2208751c3979c1d74de5173944e11ccc0b938bdb tree df885b56de7d7a4d7cbb7648ad9da5f2f16750d2.24incremental remote trees match local originals; PR and independent Git ref readbacks agree. Final recovery/evidence-only package is a subsequent publication recorded on PR/Page."
+        }
+      ],
+      "open_questions": [
+        "Original continuation export at f37f21b54f80a126f3af8db009e4819220f3844ea55812114fc4b5b5a27022a3 remains unavailable",
+        "Actual dataset/account/fee/liability/risk inputs, installed host and prospective outcomes remain unobserved"
+      ],
+      "blockers": [
+        "Original broad software/product acceptance conditions remain individually open",
+        "No financial authority, installed-host qualification or prospective investment benefit established"
+      ]
+    },
+    "sha256": "9bc535b5146365c45ff918e4ba687abc6ec777e7c250b550d6446e77c58812b5"
+  },
+  "record_sha256": "9bc535b5146365c45ff918e4ba687abc6ec777e7c250b550d6446e77c58812b5",
+  "head_sha256": "9bc535b5146365c45ff918e4ba687abc6ec777e7c250b550d6446e77c58812b5",
+  "head_sequence": 4,
+  "idempotent": false,
+  "funded_authority": false,
+  "independent_custody": false,
+  "qualification_statuses_are_self_reported": true
+}

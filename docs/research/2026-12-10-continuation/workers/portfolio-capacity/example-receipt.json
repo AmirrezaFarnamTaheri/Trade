@@ -1,0 +1,75 @@
+{
+  "source_commit": "17bd1976ecd17db05414621b43ed1ce0e8e93785",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "request_schema": "tradinggym-autonomous-paper-research/2",
+  "report_sha256": "5d2ae93adea48de8e2bdecd2599c32cb2bc959d621d9c8a9de40bff4467e9bd4",
+  "adaptation_manifest_sha256": "74974b56f7e7e892c971f6700ddcc586f1c541d47d5f146444a9c841f52b2361",
+  "request_file_sha256": "4eaac629035518b192cf11af51e35ad066294dbdb8eaebfe3b190a9958637d62",
+  "retry_identical": true,
+  "cross_account_capacity": "SHARED_BEST_LEVEL_RECEIPT_BUDGET_V1",
+  "capacity_events": 33,
+  "all_observed_gross_capacity_bounds_pass": true,
+  "source_is_synthetic": true,
+  "accounts": [
+    {
+      "account": {
+        "environment": "paper",
+        "venue_id": "wallex",
+        "account_id": "portfolio-a"
+      },
+      "status": "REPLAYED",
+      "fills": 12,
+      "opening_equity": "779.888445000",
+      "group_source_sha256": "ad3fb3dac65bbff3c05bcf349db5d22f37e8d3144818d8d639763af1ed25915b",
+      "conservation": {
+        "status": "EXACT",
+        "quote_asset": "USDT",
+        "opening_cash": "1000",
+        "trading_opening_cash": "700",
+        "modeled_liability_payments": "200",
+        "treasury_closing_cash": "100",
+        "trading_quote_postings": "-543.61594897850523",
+        "minimum_trading_quote_cash": "156.38405102149477",
+        "combined_balances": {
+          "USDT": "256.38405102149477",
+          "BTC": "0.005121225433",
+          "ETH": "0.153669256849"
+        },
+        "opening_holdings": {
+          "BTC": "0.001",
+          "ETH": "0.01"
+        },
+        "identity": "opening cash - modeled liabilities + trading quote postings = combined closing quote cash",
+        "liability_payments_executed": false
+      }
+    },
+    {
+      "account": {
+        "environment": "paper",
+        "venue_id": "wallex",
+        "account_id": "portfolio-b"
+      },
+      "status": "REPLAYED",
+      "fills": 11,
+      "opening_equity": "500.000000",
+      "group_source_sha256": "ad3fb3dac65bbff3c05bcf349db5d22f37e8d3144818d8d639763af1ed25915b",
+      "conservation": {
+        "status": "EXACT",
+        "quote_asset": "USDT",
+        "opening_cash": "800",
+        "trading_opening_cash": "500",
+        "modeled_liability_payments": "200",
+        "treasury_closing_cash": "100",
+        "trading_quote_postings": "-400.00968603669737",
+        "minimum_trading_quote_cash": "99.99031396330263",
+        "combined_balances": {
+          "USDT": "199.99031396330263",
+          "BTC": "0.003242619108",
+          "ETH": "0.097448681811"
+        },
+        "identity": "opening cash - modeled liabilities + trading quote postings = combined closing quote cash",
+        "liability_payments_executed": false
+      }
+    }
+  ]
+}

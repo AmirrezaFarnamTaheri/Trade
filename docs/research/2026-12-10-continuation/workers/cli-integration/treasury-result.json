@@ -1,0 +1,199 @@
+{
+  "schema": "tradinggym-paper-treasury-reassessment/1",
+  "record_id": "d1bdb95c60cad7a32f0fd2268d7a6a67f50a29c6772dfc6ba575d1182b3aa695",
+  "request_id": "cli-fresh-treasury-e07670e9a05c4767",
+  "account_id": "paper-1",
+  "request_sha256": "825dd74c551439836fcd511fe9cb7800d17ae2af55a5c996d77f1970a245e868",
+  "report_sha256": "e281e4d715af6ec6f22fd96ba5151fadcf6b02b5445a01c8398a387c46e1db81",
+  "report": {
+    "scope": {
+      "environment": "paper",
+      "venue_id": "paper",
+      "account_id": "paper-1"
+    },
+    "quote_asset": "USDT",
+    "quote_exponent": 6,
+    "canonical_available_quote_quanta": 241681082,
+    "protected_treasury_quote_quanta": 300000000,
+    "other_reserved_quote_quanta": 0,
+    "physical_cash_backing_quanta": 541681082,
+    "required_reserve_quanta": 800000001,
+    "reserve_delta_quanta": 500000001,
+    "additional_reserve_needed_quanta": 500000001,
+    "reserve_surplus_review_only_quanta": 0,
+    "physical_cash_backing_shortfall_quanta": 258318919,
+    "currently_accessible_available_quanta": 0,
+    "access_available_at_cutoff": false,
+    "effective_access_status": "FROZEN",
+    "access_expires_at": null,
+    "additional_reservation_accessible_cash_gap_quanta": 500000001,
+    "available_cash_ladder": {
+      "as_of": "2026-12-10 00:28:38.304905+00:00",
+      "evidence_kind": "CALLER_SUPPLIED_UNVERIFIED",
+      "baseline": {
+        "name": "CURRENT_CASH_NO_TRANSFER",
+        "feasible_on_declared_deadlines": false,
+        "liabilities": [
+          {
+            "liability_id": "fresh-synthetic-obligation",
+            "node_id": "paper:paper-1:USDT",
+            "due_at": "2026-12-10 01:28:38.304905+00:00",
+            "amount_quanta": 650000001,
+            "paid_on_time_quanta": 0,
+            "paid_late_quanta": 0,
+            "missed_at_due_quanta": 650000001,
+            "remaining_quanta": 650000001
+          }
+        ],
+        "transfers": [],
+        "balances": [
+          {
+            "node_id": "paper:paper-1:USDT",
+            "owner_id": "declared-owner",
+            "environment": "paper",
+            "venue_id": "paper",
+            "account_id": "paper-1",
+            "asset": "USDT",
+            "atomic_exponent": 6,
+            "evidence_ref": "financial-journal:40c6c3f2f49b0c3c28cb082cb199454b3f08c277ee720e40db7f275b5d9d2f6e",
+            "observed_at": "2026-12-10 00:28:36.046720+00:00",
+            "available_quanta": 241681082,
+            "receivable_quanta": 0,
+            "reserved_quanta": 300000000,
+            "remaining_scheduled_debt_quanta": 650000001,
+            "unscheduled_gross_debt_quanta": 0
+          }
+        ]
+      },
+      "earliest_settlement": {
+        "name": "EARLIEST_SETTLEMENT",
+        "feasible_on_declared_deadlines": false,
+        "liabilities": [
+          {
+            "liability_id": "fresh-synthetic-obligation",
+            "node_id": "paper:paper-1:USDT",
+            "due_at": "2026-12-10 01:28:38.304905+00:00",
+            "amount_quanta": 650000001,
+            "paid_on_time_quanta": 0,
+            "paid_late_quanta": 0,
+            "missed_at_due_quanta": 650000001,
+            "remaining_quanta": 650000001
+          }
+        ],
+        "transfers": [],
+        "balances": [
+          {
+            "node_id": "paper:paper-1:USDT",
+            "owner_id": "declared-owner",
+            "environment": "paper",
+            "venue_id": "paper",
+            "account_id": "paper-1",
+            "asset": "USDT",
+            "atomic_exponent": 6,
+            "evidence_ref": "financial-journal:40c6c3f2f49b0c3c28cb082cb199454b3f08c277ee720e40db7f275b5d9d2f6e",
+            "observed_at": "2026-12-10 00:28:36.046720+00:00",
+            "available_quanta": 241681082,
+            "receivable_quanta": 0,
+            "reserved_quanta": 300000000,
+            "remaining_scheduled_debt_quanta": 650000001,
+            "unscheduled_gross_debt_quanta": 0
+          }
+        ]
+      },
+      "latest_settlement": {
+        "name": "LATEST_SETTLEMENT",
+        "feasible_on_declared_deadlines": false,
+        "liabilities": [
+          {
+            "liability_id": "fresh-synthetic-obligation",
+            "node_id": "paper:paper-1:USDT",
+            "due_at": "2026-12-10 01:28:38.304905+00:00",
+            "amount_quanta": 650000001,
+            "paid_on_time_quanta": 0,
+            "paid_late_quanta": 0,
+            "missed_at_due_quanta": 650000001,
+            "remaining_quanta": 650000001
+          }
+        ],
+        "transfers": [],
+        "balances": [
+          {
+            "node_id": "paper:paper-1:USDT",
+            "owner_id": "declared-owner",
+            "environment": "paper",
+            "venue_id": "paper",
+            "account_id": "paper-1",
+            "asset": "USDT",
+            "atomic_exponent": 6,
+            "evidence_ref": "financial-journal:40c6c3f2f49b0c3c28cb082cb199454b3f08c277ee720e40db7f275b5d9d2f6e",
+            "observed_at": "2026-12-10 00:28:36.046720+00:00",
+            "available_quanta": 241681082,
+            "receivable_quanta": 0,
+            "reserved_quanta": 300000000,
+            "remaining_scheduled_debt_quanta": 650000001,
+            "unscheduled_gross_debt_quanta": 0
+          }
+        ]
+      },
+      "warnings": [
+        "READ_ONLY_SCENARIO_NOT_ACCOUNT_AUTHORITY",
+        "SETTLEMENT_WINDOWS_AND_RIGHTS_ARE_CALLER_SUPPLIED",
+        "RESERVATIONS_AND_COLLATERAL_EXCLUDED_FROM_SPENDABLE_CASH"
+      ],
+      "funded_authority": false
+    },
+    "incremental_buffer_in_available_cash_quanta": 50000000,
+    "available_buffer_gap_quanta": 50000000,
+    "liquidity_scope": "AVAILABLE_CASH_ONLY_NO_RESERVED_CASH_RELEASE_OR_INVENTORY_LIQUIDATION",
+    "buffer_scope": "EXISTING_DECLARED_BUFFER_STAYS_PROTECTED_ONLY_ITS_INCREASE_REDUCES_AVAILABLE_CASH",
+    "reserved_cash_may_back_obligations_but_is_not_spendable": true,
+    "inventory_used_as_cash": false,
+    "receivables_assumed_settled": false,
+    "treasury_payments_executed": false,
+    "reservation_changed": false,
+    "findings": [
+      "RESERVE_INCREASE_REQUIRES_SEPARATE_ACTION",
+      "PHYSICAL_CASH_BACKING_SHORTFALL",
+      "ACCOUNT_ACCESS_UNAVAILABLE",
+      "AVAILABLE_CASH_ONLY_DEADLINE_GAP",
+      "INCREMENTAL_BUFFER_UNAVAILABLE"
+    ],
+    "account_state_id": "8b77ef555e97abceba2a7bd135ecb228ad20f24ff47b56962fadbfc6a450309b",
+    "account_revision": 2,
+    "owner_id": "declared-owner",
+    "mandate_id": "autonomous-research",
+    "financial_head": {
+      "seq": 18,
+      "tx_sha256": "40c6c3f2f49b0c3c28cb082cb199454b3f08c277ee720e40db7f275b5d9d2f6e"
+    },
+    "financial_journal_sha256": "6a4ea6580c0f55e24e73217543e5d506a9ee8cec6311a50b1acb505fe00d5743",
+    "as_of": "2026-12-10T00:28:38.304905Z",
+    "consumed_at": "2026-12-10T00:28:38.599133Z",
+    "facts": {
+      "minimum_buffer": "150",
+      "liabilities": [
+        {
+          "liability_id": "fresh-synthetic-obligation",
+          "amount": "650.000001",
+          "due_at": "2026-12-10T01:28:38.304905Z",
+          "priority": 0,
+          "evidence_ref": "synthetic:cli-current-obligation"
+        }
+      ],
+      "status": "FROZEN",
+      "access_expires_at": null,
+      "observed_at": "2026-12-10T00:28:38.304905Z",
+      "known_at": "2026-12-10T00:28:38.304905Z",
+      "evidence_ref": "synthetic:cli-current-treasury"
+    },
+    "pending_decision_ids": [],
+    "source_manifest_sha256": "8e37765b0282470702d840f595303720b226a701a38f3eec67185f329169374f",
+    "financial_account_updated": false,
+    "funded_authority": false,
+    "order_submitted": false,
+    "owner_authenticated": false,
+    "facts_authenticity_verified": false,
+    "facts_basis": "CALLER_SUPPLIED_UNVERIFIED_WITH_DECLARED_CLOCKS",
+    "scheduling": "EXPLICIT_READ_ONLY_INVOCATION_NO_INSTALLED_SERVICE"
+  }
+}

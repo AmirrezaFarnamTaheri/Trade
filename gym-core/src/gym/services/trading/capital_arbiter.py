@@ -15,6 +15,7 @@ from ...domain.accounting.double_entry_ledger import (
     AccountingTransaction,
     transfer,
 )
+from ...domain.periods import instant
 
 
 class CapitalLeaseService:
@@ -22,6 +23,7 @@ class CapitalLeaseService:
         self.store, self.scope = store, scope
 
     def grant(self, candidate, scale, frame_id, expected_seq, *, at, additional_allocations=(), strategy_id=None):
+        at = instant(at)
         request = candidate.request
         if (request.venue_id, request.account_id, request.asset) != (self.scope.venue_id, self.scope.account_id, scale.asset):
             raise ValueError("capital request cannot cross its venue, account or denomination")

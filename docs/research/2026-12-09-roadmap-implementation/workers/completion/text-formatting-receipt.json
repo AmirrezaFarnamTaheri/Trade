@@ -1,0 +1,23 @@
+{
+  "change": "Whitespace-only readable formatting; original exact bytes retained in gzip and any existing checkpoint snapshots. No semantic content changed.",
+  "files": [
+    {
+      "path": "prerequisite-ci-receipt.json",
+      "original_sha256": "f70240887b5ec426e2c5eadacda02ee246c20ccafd7f2df35ac3b0583d7575c7",
+      "formatted_sha256": "efbb2b3554ec2c23bad5e129cb9058cf7cca7288ebee5d773b42577dd91868b2",
+      "original_archive": "original-text/prerequisite-ci-receipt.json.gz"
+    },
+    {
+      "path": "remaining-requirements.md",
+      "original_sha256": "6d35e4986e9f750bd586af2331e0afe101386c4a4d81a97018c75ce217987630",
+      "formatted_sha256": "8fb57d1b0248858b14a369ffa41df7cfd92f428142509e97194b5f49a218db7a",
+      "original_archive": "original-text/remaining-requirements.md.gz"
+    },
+    {
+      "path": "roadmap-completion-amendment.md",
+      "original_sha256": "535f644e52afd478f6ee8fdcab9483f38e62f0b95a6df6753383ac7b6695c2d6",
+      "formatted_sha256": "13776208fac3e67c7638abbeee16cd8e86a18e10e76c2ca5088d2afc5857848d",
+      "original_archive": "original-text/roadmap-completion-amendment.md.gz"
+    }
+  ]
+}

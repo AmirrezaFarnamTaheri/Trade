@@ -1,0 +1,62 @@
+{
+  "status": "IMPLEMENTED_AND_SCOPED_VERIFIED",
+  "source_commit": "8e4d279e63ac9e28f52adb141dcf3ce6bd5ffda8",
+  "source_tree": "e09c7cd2ef2a661bd16b7f433b32fb34d684b5ca",
+  "base_commit": "559e7028f59c6a532f9088ca4ccf4a2e898b22a3",
+  "worktree": "Trade-persistent-accounts",
+  "python": "3.12.16",
+  "dependencies": "uv sync --locked --group dev --group research --group verification",
+  "tests": {
+    "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp .venv/bin/python -m pytest -q tests/test_persistent_paper.py tests/test_persistent_paper_recovery.py tests/test_decision_workflow.py tests/test_workflow_oms.py tests/test_financial_store.py tests/test_capital_arbiter.py tests/test_spot_risk_admission.py",
+    "passed": 76,
+    "duration_seconds": 28.24,
+    "new_worker_cases": 27,
+    "counts_overlap": true
+  },
+  "independent_review": {
+    "core_commit": "0b8d78a",
+    "repository_cases": 26,
+    "separate_semantic_witnesses": 3,
+    "passed": 29,
+    "duration_seconds": 16.6,
+    "finding_repaired": "NO_ACTION and ABSTAIN decision chronology rewind",
+    "remaining_blockers_in_finite_contract": []
+  },
+  "verification": {
+    "ruff": "PASS",
+    "complexity_functions_above_20": 0,
+    "complexity_problems": 0,
+    "uv_lock_check": "PASS",
+    "native_clock_example": "PASS",
+    "exact_retry": "PASS",
+    "same_readback": "PASS"
+  },
+  "apis": [
+    "initialize_paper_account",
+    "persistent_paper_decision",
+    "read_paper_account"
+  ],
+  "limits": {
+    "financial_environment": "paper",
+    "venue_id": "paper",
+    "quote_asset": "USDT",
+    "base_assets": [
+      "BTC",
+      "ETH"
+    ],
+    "max_revisions": 128,
+    "max_snapshot_bytes": 8388608,
+    "budgets": "PER_DECISION",
+    "authority": false,
+    "recovery": "PRIVATE_TRANSACTIONAL_PAPER_REPLAY_NOT_EXTERNAL_ORDER_SAGA"
+  },
+  "not_claimed": [
+    "installed recurring service",
+    "strategy-to-persistent-account coordination",
+    "treasury liability transactions",
+    "external unresolved order recovery",
+    "live financial authority",
+    "empirical strategy efficacy"
+  ],
+  "next": "Root CLI/integration and current-head full validation; then assess source-bound autonomous target bridge with explicit treasury reservation semantics"
+}

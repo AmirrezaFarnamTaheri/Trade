@@ -1,0 +1,37 @@
+{
+  "schema": "tradinggym-local-validation/1",
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--group",
+    "research",
+    "--group",
+    "verification",
+    "--with",
+    "coverage==7.6.10",
+    "coverage",
+    "run",
+    "--source=src/gym",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "cwd": "/workspace/scratch/ccc213fb78bf/Trade/gym-core",
+  "commit": "569466c17afe4981d5878fb053eb30f742ae5f22",
+  "tree": "2235b3e4bf4404079096ef9ae72450aa6092b095",
+  "started_at": "2026-12-09T18:14:20.563319+00:00",
+  "log": "full-default.log",
+  "exit_code": 1,
+  "finished_at": "2026-12-09T18:19:42.315948+00:00",
+  "result": {
+    "passed": 4041,
+    "failed": 89,
+    "errors": 11,
+    "skipped": 29,
+    "subtests": 35
+  },
+  "environment_diagnosis": "The /tmp tmpfs capacity is below the existing collector 5 GiB free-space threshold; all observed exception families arise from DiskLow. No application guard changed. Retry uses TMPDIR on the 17 GiB free workspace filesystem.",
+  "raw_log_sha256": "95518d022d17c696100d590404de2ff372d5b9b78894f63cf3798027abb26d6d",
+  "compressed_log_sha256": "662cc402c6bd20a203d3ec02dc503b97146a851563d9f0ef9147c2c5af710271"
+}

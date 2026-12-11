@@ -27,6 +27,8 @@ DEADLINE_HEADROOM = 2.5
 DEADLINE_WARN = 0.75  # a run above this share of its deadline is one data-growth step from failing
 MAX_OUTPUT = 2 * 1024 * 1024
 MAX_STDERR = 8192
+AUTONOMOUS_RESUME = "internal-autonomous-paper-resume"
+_WORKER_ACTIONS = HEAVY_ACTIONS | {AUTONOMOUS_RESUME}
 
 
 def _sanitize_stderr_tail(raw: bytes) -> str:
@@ -158,7 +160,7 @@ def _checked_result(raw):
 
 async def calculate(root, action, value=None, *, store="live", at=None, timeout_seconds=None, background=False):
     """Execute an allowlisted bounded research request in an isolated child."""
-    if action not in HEAVY_ACTIONS or store not in ("live", "demo"):
+    if action not in _WORKER_ACTIONS or store not in ("live", "demo"):
         raise ValueError("unsupported supervised paper calculation")
     mixed_portfolio = (action in ("portfolio-replay", "replay-checkpoint", "replay-resume")
                        and await asyncio.to_thread(_long_portfolio_request, root, action, value, store))
@@ -279,9 +281,11 @@ def _serve_request():
             raise ValueError("paper input exceeds bound")
         request = parse_account_json(raw)
         fields(request, "root action value store at")
-        if request["action"] not in HEAVY_ACTIONS or request["store"] not in ("live", "demo"):
+        if request["action"] not in _WORKER_ACTIONS or request["store"] not in ("live", "demo"):
             raise ValueError("unsupported supervised paper calculation")
-        if request["action"] in ("comparison", "validation"):
+        if request["action"] == AUTONOMOUS_RESUME:
+            result = _autonomous_resume(request)
+        elif request["action"] in ("comparison", "validation"):
             from .research import saved_comparison
             result = saved_comparison(Path(request["root"]), request["value"], store=request["store"],
                                       validation=request["action"] == "validation")
@@ -297,6 +301,17 @@ def _serve_request():
         # The mutation may already be committed; never report rollback or retry it.
         encoded = b'{"error":"paper result exceeds delivery bound; inspect saved state","kind":"DELIVERY"}'
     sys.stdout.buffer.write(encoded)
+
+
+def _autonomous_resume(request):
+    from .autonomous_paper import resume_autonomous_paper_research
+
+    fields(request["value"], "registration_id")
+    result = resume_autonomous_paper_research(request["root"], request["value"]["registration_id"],
+                                             store=request["store"])
+    # The complete report stays in the native journal. Do not widen the shared
+    # worker's 2 MiB response limit for a report that can be up to 16 MiB.
+    return {key: result[key] for key in ("record_id", "registration_id", "request_id", "report_sha256")}
 
 
 if __name__ == "__main__":

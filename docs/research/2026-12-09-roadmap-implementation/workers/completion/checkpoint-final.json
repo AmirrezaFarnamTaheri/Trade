@@ -1,0 +1,61 @@
+{
+  "record": {
+    "kind": "CHECKPOINT",
+    "sequence": 5,
+    "previous_sha256": "9bc535b5146365c45ff918e4ba687abc6ec777e7c250b550d6446e77c58812b5",
+    "recorded_at": "2026-12-09T18:53:55.677955+00:00",
+    "request_sha256": "251456263ddd91279aa944726c070b0a8f3438fcf2d9cf8cddd899ee58e4354c",
+    "request": {
+      "request_id": "complete-verified-recovery-export",
+      "expected_previous_sha256": "9bc535b5146365c45ff918e4ba687abc6ec777e7c250b550d6446e77c58812b5",
+      "actor": "coordinator",
+      "head_sha": "2208751c3979c1d74de5173944e11ccc0b938bdb",
+      "status": "ACCEPTED_SCOPED",
+      "last_completed": "The completed-source continuation exported successfully to a fresh directory. The independent standard-library verifier checked five records, 35 distinct snapshots and 40 references against the external anchor; only the export command itself remained open before this result was recorded.",
+      "next_action": "Publish the final recovery and evidence package, verify its exact remote bytes and documentation-head CI, and synchronize PR/Page. Broader product, real-data, host and prospective conditions remain explicitly open.",
+      "dimensions": {
+        "implementation": "PASSED",
+        "tests": "PASSED",
+        "review": "PASSED",
+        "ci": "PASSED",
+        "host": "BLOCKED",
+        "authority": "BLOCKED"
+      },
+      "artifacts": [
+        {
+          "path": "recovery-candidate-receipt.json",
+          "sha256": "0ba218a450ed95be6ea1ea85a300e00f2945ee45b926424977ff27163443adfe"
+        },
+        {
+          "path": "recovery-candidate-verification.json",
+          "sha256": "c007bdbbd6fa5ff39a8a623d4ada70d5ab0718e1c1f4a4817575711715957cf1"
+        }
+      ],
+      "commands": [
+        {
+          "attempt_id": "checkpoint-export",
+          "command": "Export the completed continuation to a fresh directory; verify native history and independent external anchor",
+          "outcome": "PASSED",
+          "exit_code": 0,
+          "result": "Fresh candidate export at anchor 9bc535b5146365c45ff918e4ba687abc6ec777e7c250b550d6446e77c58812b5 independently verified. Exact database/history hashes and all five records/35 unique snapshots are retained in the attached verification receipt. A final export will include this observed command result."
+        }
+      ],
+      "open_questions": [
+        "Original missing continuation export remains unavailable; this new export has a distinct identity",
+        "Actual dataset/account/fee/liability/risk inputs and prospective outcomes remain unobserved"
+      ],
+      "blockers": [
+        "Original broad software/product acceptance conditions remain individually open",
+        "Installed-host qualification and financial authority remain unestablished"
+      ]
+    },
+    "sha256": "f9bfd122032622d1b8db770fbd0ac1203532673ab75e39e6793e595df3eb3413"
+  },
+  "record_sha256": "f9bfd122032622d1b8db770fbd0ac1203532673ab75e39e6793e595df3eb3413",
+  "head_sha256": "f9bfd122032622d1b8db770fbd0ac1203532673ab75e39e6793e595df3eb3413",
+  "head_sequence": 5,
+  "idempotent": false,
+  "funded_authority": false,
+  "independent_custody": false,
+  "qualification_statuses_are_self_reported": true
+}

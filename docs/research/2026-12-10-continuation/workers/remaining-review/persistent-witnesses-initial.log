@@ -1,0 +1,66 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+__ test_no_effect_revision_still_advances_account_decision_cutoff[NO_ACTION] ___
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-47/test_no_effect_revision_still_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f46e0db6b40>
+mode = 'NO_ACTION'
+
+    @pytest.mark.parametrize("mode", ["NO_ACTION", "ABSTAIN"])
+    def test_no_effect_revision_still_advances_account_decision_cutoff(tmp_path, monkeypatch, mode):
+        source_fixture(tmp_path / "evidence", uses=("RESEARCH_READ", "DERIVE") if mode == "ABSTAIN"
+                       else ("RESEARCH_READ", "DERIVE", "STORE", "DISPLAY"))
+        root = tmp_path / "account"
+        monkeypatch.setattr(workflow, "now_utc", lambda: START)
+        workflow.initialize_paper_account(root, opening())
+        previous_time = START + timedelta(seconds=30)
+        first = _at(decision(), previous_time)
+        if mode == "ABSTAIN":
+            first["proposals"] = [proposal()]
+        monkeypatch.setattr(workflow, "now_utc", lambda: previous_time)
+        retained = workflow.persistent_paper_decision(root, first, evidence_root=tmp_path / "evidence")
+        assert retained["report"]["status"] == mode
+        assert retained["revision"] == 2
+        second = _at(decision(), START + timedelta(seconds=5))
+        second.update(request_id="rewind-after-no-effect", expected_account_revision=2)
+        second["proposals"] = [proposal()]
+        monkeypatch.setattr(workflow, "now_utc", lambda: START + timedelta(seconds=35))
+>       with pytest.raises(ValueError, match="clock|decision|precedes|cutoff"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-continuation/workers/remaining-review/persistent_account_witnesses.py:41: Failed
+___ test_no_effect_revision_still_advances_account_decision_cutoff[ABSTAIN] ____
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-47/test_no_effect_revision_still_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f46e0def530>
+mode = 'ABSTAIN'
+
+    @pytest.mark.parametrize("mode", ["NO_ACTION", "ABSTAIN"])
+    def test_no_effect_revision_still_advances_account_decision_cutoff(tmp_path, monkeypatch, mode):
+        source_fixture(tmp_path / "evidence", uses=("RESEARCH_READ", "DERIVE") if mode == "ABSTAIN"
+                       else ("RESEARCH_READ", "DERIVE", "STORE", "DISPLAY"))
+        root = tmp_path / "account"
+        monkeypatch.setattr(workflow, "now_utc", lambda: START)
+        workflow.initialize_paper_account(root, opening())
+        previous_time = START + timedelta(seconds=30)
+        first = _at(decision(), previous_time)
+        if mode == "ABSTAIN":
+            first["proposals"] = [proposal()]
+        monkeypatch.setattr(workflow, "now_utc", lambda: previous_time)
+        retained = workflow.persistent_paper_decision(root, first, evidence_root=tmp_path / "evidence")
+        assert retained["report"]["status"] == mode
+        assert retained["revision"] == 2
+        second = _at(decision(), START + timedelta(seconds=5))
+        second.update(request_id="rewind-after-no-effect", expected_account_revision=2)
+        second["proposals"] = [proposal()]
+        monkeypatch.setattr(workflow, "now_utc", lambda: START + timedelta(seconds=35))
+>       with pytest.raises(ValueError, match="clock|decision|precedes|cutoff"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-continuation/workers/remaining-review/persistent_account_witnesses.py:41: Failed
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/persistent_account_witnesses.py::test_no_effect_revision_still_advances_account_decision_cutoff[NO_ACTION]
+FAILED docs/research/2026-12-10-continuation/workers/remaining-review/persistent_account_witnesses.py::test_no_effect_revision_still_advances_account_decision_cutoff[ABSTAIN]
+2 failed, 1 passed in 3.79s

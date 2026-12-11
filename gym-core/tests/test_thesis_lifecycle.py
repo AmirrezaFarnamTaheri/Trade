@@ -500,3 +500,114 @@ def test_queue_refuses_backward_native_receipts_even_when_event_hashes_are_valid
         })
     with pytest.raises(ValueError, match="clock regressed"):
         h.queue()
+
+
+def monitor(h, *, max_evaluations=1, **overrides):
+    request = {"schema": service.MONITOR_SCHEMA, "policy_id": h.policy["id"],
+               "max_evaluations": max_evaluations, **overrides}
+    return service.thesis_monitor_tick(h.root, request, evidence_root=h.evidence)
+
+
+def test_lifecycle_record_limit_preserves_readable_history(h, monkeypatch):
+    h.setup()
+    monkeypatch.setattr(service, "MAX_RECORDS", 2)
+    before = h.queue()
+    with pytest.raises(ValueError, match="bounded journal"):
+        h.evaluate()
+    assert h.queue() == before
+    result = monitor(h)
+    assert result["due_count"] == result["deferred_count"] == 1
+    assert result["processed_count"] == result["journal_capacity_remaining"] == 0
+    assert h.queue() == before
+
+
+def test_monitor_native_cadence_detects_revision_and_never_approves(h):
+    h.setup()
+    first = monitor(h)
+    assert first["processed_count"] == 1
+    initial = first["evaluations"][0]
+    assert initial["report_status"] == "HYPOTHETICAL_REVIEW"
+    assert initial["pending_review"]
+    assert monitor(h)["processed_count"] == 0
+    h.now += timedelta(seconds=59)
+    assert monitor(h)["processed_count"] == 0
+    h.revise("70")
+    result = monitor(h)
+    event = result["evaluations"][0]
+    assert event["report_status"] == "INVALIDATED" and event["pending_review"]
+    assert event["evaluation_id"] != initial["evaluation_id"]
+    assert not result["funded_authority"] and not result["order_submitted"]
+    assert not result["eligible_for_research_reference"] and not result["reviewer_authenticated"]
+    assert result["delivery"] == "LOCAL_RECEIPT_ONLY"
+    assert h.queue()["queue_items"][0]["latest_evaluation_id"] == event["evaluation_id"]
+
+
+def test_monitor_budget_defers_due_versions_without_duplicate_effects(h):
+    h.setup()
+    other = h.call("register_version", policy_id=h.policy["id"], version=version("other-thesis"))
+    assert other["admitted"]
+    first = monitor(h)
+    assert (first["due_count"], first["processed_count"], first["deferred_count"]) == (2, 1, 1)
+    second = monitor(h)
+    assert second["processed_count"] == 1 and second["deferred_count"] == 0
+    assert {first["evaluations"][0]["version_id"], second["evaluations"][0]["version_id"]} == {
+        h.version["id"], other["id"],
+    }
+    assert monitor(h)["processed_count"] == 0
+
+
+def test_monitor_concurrent_ticks_share_native_due_state(h):
+    h.setup()
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        results = list(workers.map(lambda _: monitor(h), range(2)))
+    assert sum(result["processed_count"] for result in results) == 1
+    assert h.queue()["versions"][0]["latest_evaluation_id"]
+
+
+def test_monitor_expired_and_retired_versions_are_not_repeated(h):
+    h.setup()
+    monitor(h)
+    h.now = START + timedelta(days=1)
+    expired = monitor(h)
+    assert expired["evaluations"][0]["report_reason"] == "THESIS_EXPIRED"
+    assert monitor(h)["processed_count"] == 0
+    h.call("retire", version_id=h.version["id"], reason="Retain unresolved terminal obligation")
+    assert monitor(h)["processed_count"] == 0
+    assert h.queue()["queue_items"][0]["lifecycle"] == "RETIRED"
+
+
+def test_monitor_interruption_rolls_back_whole_batch(h, monkeypatch):
+    h.setup()
+    before = h.queue()
+    original = ExperimentRegistry.append
+
+    def interrupted(registry, *args, **kwargs):
+        original(registry, *args, **kwargs)
+        raise KeyboardInterrupt("synthetic monitor interruption")
+
+    monkeypatch.setattr(ExperimentRegistry, "append", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        monitor(h)
+    assert h.queue() == before
+    monkeypatch.setattr(ExperimentRegistry, "append", original)
+    assert monitor(h)["processed_count"] == 1
+    assert monitor(h)["processed_count"] == 0
+
+
+@pytest.mark.parametrize("budget", [0, 33, True, 1.5])
+def test_monitor_rejects_invalid_budget_without_writes(h, budget):
+    h.setup()
+    before = h.queue()
+    with pytest.raises(ValueError, match="monitor evaluation budget"):
+        monitor(h, max_evaluations=budget)
+    assert h.queue() == before
+
+
+def test_monitor_refuses_absent_registry_and_caller_supplied_clock(tmp_path):
+    root = tmp_path / "absent"
+    request = {"schema": service.MONITOR_SCHEMA, "policy_id": "a" * 64, "max_evaluations": 1}
+    with pytest.raises(ValueError):
+        service.thesis_monitor_tick(root, request)
+    with pytest.raises(ValueError, match="fields"):
+        service.thesis_monitor_tick(root, {**request, "as_of": START.isoformat()})
+    assert not root.exists()

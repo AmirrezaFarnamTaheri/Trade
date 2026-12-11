@@ -1,0 +1,101 @@
+{
+  "schema": "independent-autonomous-paper-semantic-review/1",
+  "observed_at_utc": "2026-12-09T18:43:34.627752+00:00",
+  "reviewer": "ci_review",
+  "implementation_pin": "e0970aea6cdd8c5ca1ee12468a495da75b61495c",
+  "clean_docs_head": "4cf08f22135be7aa5cdb3807e1e064fb29fa5be0",
+  "integration_pin": "f52198957e0321f5f27e8a3433c0e69e4a3510be",
+  "integration_source_and_test_equivalence": {
+    "gym-core/src/gym/services/autonomous_paper.py": {
+      "sha256": "3a5fd316ca46979aaf03b9dacc74e5111b253c80e43b35f9fd63ff88b660ff87",
+      "matches_reviewed_worker": true
+    },
+    "gym-core/src/gym/services/autonomous_paper_adaptation.py": {
+      "sha256": "3fc0bb9c1b6a0dfdad88eb0382c3891e37cfdc0c286e7965392cc44734e68a1e",
+      "matches_reviewed_worker": true
+    },
+    "gym-core/src/gym/services/autonomous_paper_replay.py": {
+      "sha256": "07356753ce0b61c77e2b486984e946f09626aca18e3b2291a53f6d35c487fc17",
+      "matches_reviewed_worker": true
+    },
+    "gym-core/src/gym/services/autonomous_paper_sources.py": {
+      "sha256": "1a20f8f75f5b11d8feb80c195f0b50a0619ae8489aa9bd7faacb122e94eed81e",
+      "matches_reviewed_worker": true
+    },
+    "gym-core/src/gym/services/autonomous_paper_treasury.py": {
+      "sha256": "a9789cfaa8175084b4d54077fe4189f4892fd978c01a42ae191fbeb66e989561",
+      "matches_reviewed_worker": true
+    },
+    "gym-core/src/gym/domain/autonomous_paper.py": {
+      "sha256": "1bc02c0ae40e9b2a1c4737fe4a7d7e14f3ad17ade3727b2d1f251d2e2eb80c52",
+      "matches_reviewed_worker": true
+    },
+    "gym-core/tests/test_autonomous_paper.py": {
+      "sha256": "0fab20e517f35fbfec99af2fa7bf86622fb4c0ae85e40088b57bc42387a543ed",
+      "matches_reviewed_worker": true
+    },
+    "gym-core/tests/test_autonomous_paper_adaptation.py": {
+      "sha256": "0b4ec2662c4db0a9160f8699050c0ca0e21c52cf786265214da5fb65e963c500",
+      "matches_reviewed_worker": true
+    }
+  },
+  "scope": [
+    "native snapshot and temporal cutoff integrity",
+    "frozen input replay and uncertain commit",
+    "accepted request account/symbol hypothesis census",
+    "exact treasury reserve and conservation",
+    "account venue and currency isolation"
+  ],
+  "conclusion": "NO_UNRESOLVED_BLOCKER_IDENTIFIED_WITHIN_REVIEWED_FINITE_HISTORICAL_PAPER_SCOPE",
+  "findings": [
+    {
+      "id": "F1",
+      "status": "FIXED_AND_INDEPENDENTLY_REVERIFIED",
+      "initial_witness": "A with 360 native book rows replaced by valid B with 0 rows after path digest; 0 rows consumed under A identity; restore A preserved final hash",
+      "fix_commit": "16b2ec502b1a1004ee91585d11dda626a01d58a8",
+      "fix": "Bounded verified captured bytes deserialized into private query-only native reader",
+      "regression": "test_frozen_market_consumes_exact_verified_bytes_during_path_replacement"
+    },
+    {
+      "id": "F2",
+      "status": "FIXED_AND_INDEPENDENTLY_REVERIFIED",
+      "initial_witness": "Offset-encoded specification valid_from represented 09:20 UTC but selected at 09:15 UTC by lexical as-of query",
+      "fix_commit": "e0970aea6cdd8c5ca1ee12468a495da75b61495c",
+      "fix": "Canonical native UTC stored clock validation before temporal queries, bounded scan, availability relationship checks",
+      "regressions": [
+        "test_noncanonical_native_clock_cannot_select_future_inputs_before_registration[specification]",
+        "test_noncanonical_native_clock_cannot_select_future_inputs_before_registration[book_availability]",
+        "test_noncanonical_native_clock_cannot_select_future_inputs_before_registration[rule_known_at]",
+        "test_native_availability_cannot_precede_received_or_proven_event_time[ts_recv]",
+        "test_native_availability_cannot_precede_received_or_proven_event_time[ts_event]"
+      ]
+    }
+  ],
+  "observed_test_result": {
+    "passed": 29,
+    "failed": 0,
+    "exit_code": 0,
+    "pytest_seconds": 12.21,
+    "process_wall_seconds": 12.419,
+    "receipt_path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-independent-tests.json",
+    "receipt_sha256": "9be7c5674a21d956ba368bc3cc8c300021b20c5eadf0fc67f96aadb0c0ccd363",
+    "log_path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-independent-pytest.log",
+    "log_sha256": "64ea5ebc23aa0bd7251c6e2556ee88173181514f71deeea2e9806e4b34374915"
+  },
+  "report_path": "/workspace/scratch/ccc213fb78bf/autonomous-paper-review.md",
+  "report_sha256": "9cd72b6ae23e7285a14758bef51a7de48aa3b66536fbe6dddf9271d2b9b92162",
+  "source_edited_by_reviewer": false,
+  "review_limitations": [
+    "Not a whole-repository or full financial subsystem audit",
+    "No new independent coordinator-specific multiprocess contention test",
+    "Complete hypothesis mapping is per accepted request, not a global prospective trial denominator",
+    "Native Decimal booked notionals are not canonical FinancialStore quanta",
+    "Independent account tape capacity is not globally consumed",
+    "Historical isolated research is not persistent working-account or recurring service recovery",
+    "Root owns CLI, integrated full suite and hosted validation",
+    "Separate reviewer owns finite SPEC and adapted-data bridge"
+  ],
+  "financial_authority_granted": false,
+  "publication_authorized_by_review": false,
+  "all_original_roadmap_acceptance_asserted": false
+}

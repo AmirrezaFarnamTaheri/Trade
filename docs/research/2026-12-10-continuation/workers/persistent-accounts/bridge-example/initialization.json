@@ -1,0 +1,30 @@
+{
+  "schema": "tradinggym-persistent-paper-account/1",
+  "initialization_id": "bridge-example-3eab817ea6d6a8c4-opening",
+  "owner_id": "declared-owner",
+  "mandate_id": "autonomous-research",
+  "account_id": "paper-1",
+  "venue_id": "paper",
+  "quote_asset": "USDT",
+  "opened_at": "2026-12-10T00:10:08.859071Z",
+  "opening_cash": "1500",
+  "opening_positions": [
+    {
+      "symbol": "BTCUSDT",
+      "quantity": "0.5",
+      "cost_basis_quote": "40"
+    }
+  ],
+  "treasury": {
+    "minimum_buffer": "100",
+    "liabilities": [
+      {
+        "liability_id": "due-1",
+        "amount": "200",
+        "due_at": "2026-11-30T00:15:00Z",
+        "priority": 0,
+        "evidence_ref": "declared:due-1"
+      }
+    ]
+  }
+}

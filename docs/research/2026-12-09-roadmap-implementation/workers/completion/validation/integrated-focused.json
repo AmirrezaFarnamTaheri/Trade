@@ -1,0 +1,9 @@
+{
+  "source_commit": "541969319eac713e70bb5b96e05af362a1f24340",
+  "source_tree": "2235b3e4bf4404079096ef9ae72450aa6092b095",
+  "command": "TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp uv run --no-sync pytest -q tests/test_account_workflows_callbacks.py tests/test_decision_workflow.py tests/test_workbench_paper_workflow.py tests/test_thesis_monitor_watch.py tests/test_workbench_thesis_lifecycle.py tests/test_investigation_export_verifier.py tests/test_capital_lease_clock_order.py",
+  "exit_code": 0,
+  "passed": 91,
+  "duration_seconds": 16.6,
+  "scope": "Integrated CLI, paper workflow, monitor, verifier, capital time guards and the first formerly DiskLow-blocked callback regression. This is a focused suite; counts overlap prior agent tests."
+}

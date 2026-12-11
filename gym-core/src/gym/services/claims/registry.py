@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from ...domain.model import parse_ts
 from ..research_observations import EvidenceUnavailable, require_usable
-from .contracts import ClaimRegistry, GraphRef, RecordValidity
+from .contracts import ClaimRegistry, GraphRef, RecordValidity, instant
 
 
 def _unique(rows, key, label):
@@ -48,6 +48,7 @@ def index_registry(registry: ClaimRegistry) -> RegistryIndex:
 
 def resolve_evidence(index, resolver, *, as_of, consumed_at):
     """A supplied document label cannot make an unavailable journal row usable."""
+    as_of, consumed_at = instant(as_of), instant(consumed_at)
     if resolver is not None and not callable(resolver):
         raise ValueError("read-only evidence resolver must be callable")
     result = {}
@@ -85,6 +86,7 @@ def _binding_reason(binding, resolved, as_of, consumed_at):
 
 
 def validity_issues(validity: RecordValidity, evidence, *, as_of, consumed_at):
+    as_of, consumed_at = instant(as_of), instant(consumed_at)
     reasons = set()
     if validity.known_at > as_of:
         reasons.add("RECORD_NOT_KNOWN_AT_CUTOFF")
@@ -106,7 +108,7 @@ def validity_issues(validity: RecordValidity, evidence, *, as_of, consumed_at):
 def version_issues(row, records, *, as_of, consumed_at):
     """No newest-version heuristic can resolve concurrently effective records."""
     reasons = set()
-    for at in (as_of, consumed_at):
+    for at in (instant(as_of), instant(consumed_at)):
         active = [candidate for candidate in records.values() if candidate.ref.id == row.ref.id
                   and candidate.validity.known_at <= at and candidate.validity.effective_from <= at
                   and (candidate.validity.effective_until is None or at < candidate.validity.effective_until)]

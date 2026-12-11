@@ -1,0 +1,28 @@
+{
+  "schema": "tradinggym-owner-workflow-selection/1",
+  "recorded_date": "2026-12-09",
+  "user_timezone": "Asia/Tehran",
+  "selected_workflow": "AUTONOMOUS_MULTI_ASSET_PORTFOLIO_TREASURY",
+  "owner_statement": "Autonomous Trading agent and Multi-Asset porfolio and treasury management",
+  "data_instruction": "If you need something, just use normal libraries and data providers. I have my own data on local, just see what previous experiments identified about wallex, nobitex, their specifications like spread, etc and tryy to adjust data such that matches them.",
+  "authorized_work": [
+    "Research and paper software implementation",
+    "Ordinary libraries and data providers",
+    "Read prior Wallex and Nobitex studies",
+    "Create provenance-preserving derived scenarios from explicit local data"
+  ],
+  "observed_local_paths": {
+    "prior_host": "D:/Github/Trade/data/live/",
+    "market_db_available_in_current_checkout": false,
+    "multi_venue_quotes_db_available_in_current_checkout": false
+  },
+  "operational_constraints": {
+    "real_account_owner": null,
+    "account_fee_tier": null,
+    "actual_liabilities": null,
+    "funded_budget": null,
+    "installed_host_qualified": false,
+    "live_orders_authorized": false
+  },
+  "calibration_policy": "Use measured values only with venue, market, unit, period, sample and source identity. Fee discounts, latency, fills and historical specifications require separate evidence; otherwise retain labeled scenario assumptions. Never overwrite source data."
+}

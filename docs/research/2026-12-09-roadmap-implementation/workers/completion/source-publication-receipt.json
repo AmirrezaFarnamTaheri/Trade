@@ -1,0 +1,65 @@
+{
+  "base": "4caf6472e85b7d8970faa7c508f75aa07adcfaad",
+  "remote_parent": "541969319eac713e70bb5b96e05af362a1f24340",
+  "remote_tree": "2235b3e4bf4404079096ef9ae72450aa6092b095",
+  "created": [
+    {
+      "local_commit": "de4814474e246c74cbebb0699706bc0ec989cc2b",
+      "remote_commit": "e36016687c58268740a517fe319dead69db3b502",
+      "tree": "847c7dd414d288360114308c64f8bb4dc6d7d65a",
+      "message": "Verify investigation exports against external anchors and exact SQLite bytes",
+      "parent": "4caf6472e85b7d8970faa7c508f75aa07adcfaad"
+    },
+    {
+      "local_commit": "a70b279205a33756aa910b64f4e7cae4eec49d29",
+      "remote_commit": "aea1fcc056d0b87e1cc4ddb2ee3a8867c7b7b8b2",
+      "tree": "8ce45fb91629b6581122703141734ea899466dc8",
+      "message": "Run serial thesis monitoring with recoverable local report delivery",
+      "parent": "e36016687c58268740a517fe319dead69db3b502"
+    },
+    {
+      "local_commit": "8410d835e51a64a99c5d61db8e0dc6fe9dc1856b",
+      "remote_commit": "b1ed87945bf662e0a33af9f0ac61ab4626f81cbc",
+      "tree": "c310efe0f8ff947eb908a62f2366b3aae414a318",
+      "message": "Report heartbeat faults separately after committed monitor delivery",
+      "parent": "aea1fcc056d0b87e1cc4ddb2ee3a8867c7b7b8b2"
+    },
+    {
+      "local_commit": "135a076013aa6f77a7b614b35dd32ea61019cfac",
+      "remote_commit": "6f9f62c95fdf78c088f24300de116da00e2ae444",
+      "tree": "83832e89228260d7bbbcbfb911e476ca78062d44",
+      "message": "Define bounded source-bound paper decision requests",
+      "parent": "b1ed87945bf662e0a33af9f0ac61ab4626f81cbc"
+    },
+    {
+      "local_commit": "132fde3a43364d2c8a834d33ebc6b31abe615307",
+      "remote_commit": "684987a5ba7b7c3ec95e793f93c86a37c14f4140",
+      "tree": "8db72eab16cc8d4a4c7a109ecfd1faf7f5a2bf8f",
+      "message": "Compose recoverable evidence-bound paper decisions through canonical OMS",
+      "parent": "6f9f62c95fdf78c088f24300de116da00e2ae444"
+    },
+    {
+      "local_commit": "4d37e66dd4420d11a831c99dd14081d4fceee370",
+      "remote_commit": "f54b9a583951c03a391e42e02c8fac8b1e7c1ae1",
+      "tree": "64813f55e7e22678e917c2f294888a102945fed2",
+      "message": "Expose recoverable paper workflows and continuous thesis monitoring in the workbench",
+      "parent": "684987a5ba7b7c3ec95e793f93c86a37c14f4140"
+    },
+    {
+      "local_commit": "569466c17afe4981d5878fb053eb30f742ae5f22",
+      "remote_commit": "541969319eac713e70bb5b96e05af362a1f24340",
+      "tree": "2235b3e4bf4404079096ef9ae72450aa6092b095",
+      "message": "Exercise unknown and late paper fills with scoped mandates and honest recovery receipts",
+      "parent": "f54b9a583951c03a391e42e02c8fac8b1e7c1ae1"
+    }
+  ],
+  "blob_shas": [
+    "2b8f274eeaeb0f2bef25eed5929f3546973b7cae",
+    "7b1d20e17f46aa74ea75806fb3403fcb6279afd8",
+    "29428f4817ed78f718c2f0f52a2aafb7d0a74e9f",
+    "d86113e4fc0ef1494669a3778d6c4ef76b27e608",
+    "8478920495387a4a9edb885655918255bee841da",
+    "02dd2b532a8493f6767d66dbd44cf9471146b307"
+  ],
+  "published_head": "541969319eac713e70bb5b96e05af362a1f24340"
+}

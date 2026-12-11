@@ -1,0 +1,2 @@
+warning: Using incompatible environment (`.venv`) due to `--no-sync` (The project environment's Python version does not satisfy the request: `Python 3.11`)
+0 functions above 20; 0 problems

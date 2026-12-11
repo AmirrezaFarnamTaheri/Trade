@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import re
+from contextlib import nullcontext
 from datetime import datetime
 from decimal import Decimal
 
 from ..adapters.store import MarketDB
 from ..domain.bars import BarSpec
+from ..domain.research_arithmetic import research_decimal_context
 from ..domain.sim import CostModel
 from .data_portal import DataPortal
 from .portfolio_rank import PortfolioRank
@@ -63,25 +65,28 @@ def portfolio(db: MarketDB, symbols: list[str], t0: datetime, t1: datetime, *, r
               cash_by_currency: dict | None = None, dynamic_routes: bool = False,
               funding_legs: list | None = None, fx_rebalance: dict | None = None, margin_plans=None,
               venue: str = "wallex", rank_gate: dict | None = None, valuation_symbol: str | None = None,
-              intent_sink=None) -> dict:
+              intent_sink=None, opening_holdings=None) -> dict:
     """Replay one shared-cash portfolio using a read-isolated chronological snapshot."""
     if db.c.in_transaction:
         raise ValueError("portfolio requires its own read snapshot")
     db.c.execute("BEGIN")
     try:
-        return _portfolio(DataPortal(db, venue=venue), symbols, t0, t1, resolution=resolution, cash=cash, cost=cost,
-                          strategy_id=strategy_id, params=params, rules_mode=rules_mode, store=store,
-                          policy=policy, checkpoint=checkpoint, universe_selection=universe_selection,
-                          booked_accounting=booked_accounting, cash_by_currency=cash_by_currency, dynamic_routes=dynamic_routes,
-                          funding_legs=funding_legs, fx_rebalance=fx_rebalance, margin_plans=margin_plans,
-                          rank_gate=rank_gate, valuation_symbol=valuation_symbol, intent_sink=intent_sink)
+        context = research_decimal_context(160) if opening_holdings is not None else nullcontext()
+        with context:
+            return _portfolio(DataPortal(db, venue=venue), symbols, t0, t1, resolution=resolution, cash=cash, cost=cost,
+                              strategy_id=strategy_id, params=params, rules_mode=rules_mode, store=store,
+                              policy=policy, checkpoint=checkpoint, universe_selection=universe_selection,
+                              booked_accounting=booked_accounting, cash_by_currency=cash_by_currency, dynamic_routes=dynamic_routes,
+                              funding_legs=funding_legs, fx_rebalance=fx_rebalance, margin_plans=margin_plans,
+                              rank_gate=rank_gate, valuation_symbol=valuation_symbol, intent_sink=intent_sink,
+                              opening_holdings=opening_holdings)
     finally:
         db.c.rollback()
 
 
 def _portfolio(portal, symbols, t0, t1, *, resolution, cash, cost, strategy_id, params, rules_mode, store, policy, checkpoint,
                universe_selection, booked_accounting, cash_by_currency, dynamic_routes, funding_legs, fx_rebalance,
-               margin_plans, rank_gate, valuation_symbol, intent_sink=None):
+               margin_plans, rank_gate, valuation_symbol, intent_sink=None, opening_holdings=None):
     """Replay strictly prior market observations against a shared simulated cash book."""
     cash_by_currency = portfolio_currency_inputs(portal.venue, cash_by_currency, valuation_symbol)
     if intent_sink is not None and (cost.order_type != "market" or cost.carry_remainder or margin_plans
@@ -105,4 +110,5 @@ def _portfolio(portal, symbols, t0, t1, *, resolution, cash, cost, strategy_id, 
                    cash_by_currency=cash_by_currency, dynamic_routes=dynamic_routes, funding_legs=funding_legs,
                    fx_rebalance=fx_rebalance, margin_plans=margin_plans,
                    rank_gate=rank_gate, valuation_symbol=valuation_symbol, intent_sink=intent_sink,
+                   opening_holdings=opening_holdings,
                    observation_limit=observation_limit).run()

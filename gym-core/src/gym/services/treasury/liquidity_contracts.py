@@ -5,7 +5,7 @@ financial journal. Reserved collateral is never treated as spendable cash.
 """
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 from ...domain.accounting.double_entry_ledger import LedgerScope
 from ...domain.instruments.quanta import AssetScaleSpec
@@ -18,8 +18,10 @@ def identity(value, label):
 
 
 def instant(value):
+    """Normalize to UTC before ordering or grouping actual instants."""
     if not isinstance(value, datetime) or value.utcoffset() is None:
         raise ValueError("timezone-aware liquidity time required")
+    return value.astimezone(UTC)
 
 
 def quanta(value, *, positive=False):
@@ -55,9 +57,9 @@ class LiquidityAccount:
         if type(self.status) is not VenueOperationalStatus:
             raise ValueError("typed account access status required")
         if self.access_expires_at is not None:
-            instant(self.access_expires_at)
+            object.__setattr__(self, "access_expires_at", instant(self.access_expires_at))
         if self.observed_at is not None:
-            instant(self.observed_at)
+            object.__setattr__(self, "observed_at", instant(self.observed_at))
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,7 +79,7 @@ class DatedLiability:
             identity(value, label)
         quanta(self.amount_quanta, positive=True)
         quanta(self.priority)
-        instant(self.due_at)
+        object.__setattr__(self, "due_at", instant(self.due_at))
         if type(self.scale) is not AssetScaleSpec:
             raise ValueError("typed liability denomination required")
 
@@ -96,9 +98,9 @@ class DatedReceivable:
                              (self.evidence_ref, "settlement evidence")):
             identity(value, label)
         quanta(self.amount_quanta, positive=True)
-        instant(self.earliest_at)
+        object.__setattr__(self, "earliest_at", instant(self.earliest_at))
         if self.latest_at is not None:
-            instant(self.latest_at)
+            object.__setattr__(self, "latest_at", instant(self.latest_at))
             if self.latest_at < self.earliest_at:
                 raise ValueError("settlement window is reversed")
 
@@ -124,8 +126,8 @@ class DatedTransfer:
             identity(value, label)
         quanta(self.amount_quanta, positive=True)
         quanta(self.fee_quanta)
-        for value in (self.send_at, self.arrive_at, self.rights_expires_at):
-            instant(value)
+        for field in ("send_at", "arrive_at", "rights_expires_at"):
+            object.__setattr__(self, field, instant(getattr(self, field)))
         if type(self.scale) is not AssetScaleSpec or self.source_node == self.destination_node:
             raise ValueError("typed transfer denomination and distinct accounts required")
         if self.arrive_at <= self.send_at:
@@ -133,7 +135,7 @@ class DatedTransfer:
 
 
 def validate_inputs(as_of, accounts, liabilities, receivables, transfers):
-    instant(as_of)
+    as_of = instant(as_of)
     groups = ((accounts, LiquidityAccount, "node_id"), (liabilities, DatedLiability, "liability_id"),
               (receivables, DatedReceivable, "receipt_id"), (transfers, DatedTransfer, "transfer_id"))
     for rows, cls, key in groups:

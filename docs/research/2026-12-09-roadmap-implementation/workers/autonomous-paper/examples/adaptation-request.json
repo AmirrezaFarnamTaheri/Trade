@@ -1,0 +1,120 @@
+{
+  "calibration_application": "CAUSAL_FROM_KNOWN_AT",
+  "datasets": [
+    {
+      "availability": {
+        "lag_seconds": 0,
+        "mode": "MODELED_PERIOD_END"
+      },
+      "base": "BTC",
+      "columns": {
+        "available_at": null,
+        "close": "close",
+        "high": "high",
+        "low": "low",
+        "open": "open",
+        "received_at": null,
+        "start": "start",
+        "volume": "volume"
+      },
+      "format": "OHLCV_CSV_V1",
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/synthetic-minute-btcusdt.csv",
+      "period_seconds": 60,
+      "quote": "USDT",
+      "sha256": "0fd8a0d9dc3c7c7cb09567e4c85d1450115810ea55e26f316b32a2bb9977b439",
+      "source_price_unit": "USDT",
+      "source_venue": "synthetic",
+      "symbol": "BTCUSDT",
+      "time_format": "ISO8601",
+      "volume_unit": "BASE"
+    },
+    {
+      "availability": {
+        "lag_seconds": 0,
+        "mode": "MODELED_PERIOD_END"
+      },
+      "base": "ETH",
+      "columns": {
+        "available_at": null,
+        "close": "close",
+        "high": "high",
+        "low": "low",
+        "open": "open",
+        "received_at": null,
+        "start": "start",
+        "volume": "volume"
+      },
+      "format": "OHLCV_CSV_V1",
+      "path": "docs/research/2026-12-09-roadmap-implementation/workers/autonomous-paper/examples/synthetic-minute-ethusdt.csv",
+      "period_seconds": 60,
+      "quote": "USDT",
+      "sha256": "7694ed540b21756f86a129cdc61747f1bae1ce5f4bf521dd9cb7b968e42886d1",
+      "source_price_unit": "USDT",
+      "source_venue": "synthetic",
+      "symbol": "ETHUSDT",
+      "time_format": "ISO8601",
+      "volume_unit": "BASE"
+    }
+  ],
+  "purpose": "PAPER_EXECUTION_SCENARIO",
+  "scenarios": [
+    {
+      "depth_multiplier": "0.5",
+      "fee": {
+        "basis": "DECLARED_SCENARIO",
+        "known_at": "2026-11-29T00:00:00Z",
+        "maker_rate": "0.0010",
+        "taker_rate": "0.0013"
+      },
+      "max_order_quote": "100",
+      "max_price_age_seconds": 60,
+      "participation_rate": "0.25",
+      "scenario_id": "wallex-BTCUSDT",
+      "specification": {
+        "basis": "DECLARED_SCENARIO",
+        "known_at": "2026-11-29T00:00:00Z",
+        "min_notional": "1",
+        "min_qty": "0.00000001",
+        "price_decimals": 6,
+        "qty_decimals": 8
+      },
+      "spread_multiplier": "1.5",
+      "symbol": "BTCUSDT",
+      "venue": "wallex",
+      "volume_cap": "COMPLETED_BAR_PROXY"
+    },
+    {
+      "depth_multiplier": "0.5",
+      "fee": {
+        "basis": "DECLARED_SCENARIO",
+        "known_at": "2026-11-29T00:00:00Z",
+        "maker_rate": "0.0010",
+        "taker_rate": "0.0013"
+      },
+      "max_order_quote": "100",
+      "max_price_age_seconds": 60,
+      "participation_rate": "0.25",
+      "scenario_id": "wallex-ETHUSDT",
+      "specification": {
+        "basis": "DECLARED_SCENARIO",
+        "known_at": "2026-11-29T00:00:00Z",
+        "min_notional": "1",
+        "min_qty": "0.00000001",
+        "price_decimals": 6,
+        "qty_decimals": 8
+      },
+      "spread_multiplier": "1.5",
+      "symbol": "ETHUSDT",
+      "venue": "wallex",
+      "volume_cap": "COMPLETED_BAR_PROXY"
+    }
+  ],
+  "schema": "tradinggym-local-data-adaptation/1",
+  "study": {
+    "format": "VENUE_EXECUTION_COST_JSON",
+    "known_at": "2026-11-28T12:00:00Z",
+    "path": "evidence/studies/execution-and-venues/venue-execution-cost.json",
+    "sha256": "c8b3b547b48aba4538bd9d6ff0ce8037859aca0d3531e04e6e878c99a8f5a438"
+  },
+  "synthetic_quotes": true
+}

@@ -96,6 +96,11 @@ class _ReplayReportingMixin:
             inputs["portfolio_version"] = 25
         if self.rank_gate:
             inputs.update(portfolio_version=26, rank_gate=self.rank_gate.config, rank_evidence=digest(self.rank_gate.events))
+        if self.opening_inventory:
+            inputs.update(portfolio_version=28, opening_inventory=self.opening_inventory,
+                          opening_policy_state=self.opening_policy_state)
+        if self.shared_execution is not None:
+            inputs.update(portfolio_version=29, shared_execution=self.shared_execution)
         return inputs
 
     def _output(self):
@@ -127,6 +132,7 @@ class _ReplayReportingMixin:
             inputs.update(portfolio_version=27, valuation_symbol=self.valuation_symbol)
         markets = _market_summaries(self.sessions, self.instruments, None, self.book, self.marks, self.mark_times, t1,
                                     booked_accounting=self.booked_accounting, quote_counts=self.quote_counts,
+                                    opening_inventory=self.opening_inventory,
                                     trade_routes=self.trade_routes if self.variable_routes else None)
         if inputs["params"].get("exit_venue_stop") == 3:
             for symbol, session in self.sessions.items():
@@ -162,4 +168,6 @@ class _ReplayReportingMixin:
             policy_events=self.policy_events if self.policy is not None else None,
             policy_weights=self.weights if self.policy is not None else None,
             multicurrency=self.multicurrency,
+            opening_inventory=self.opening_inventory,
+            starting_equity=self.starting_equity,
         )

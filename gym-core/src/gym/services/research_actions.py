@@ -110,7 +110,14 @@ def _research_action_margin_markets(root, action, value, store, at):
     return handle_margin_markets(root, action, value, store, at)
 
 
+def _research_action_paper_workspace(root, action, value, store, at):
+    from .paper_workspace import paper_workspace
+
+    return paper_workspace(root, value, store=store)
+
+
 _RESEARCH_HANDLERS = (
+    (("paper-workspace",), _research_action_paper_workspace),
     (("shadow-portfolio-score", "shadow-portfolio-record"), _portfolio_journal_action),
     (frozenset(("raw-replay-audit",)), _research_action_raw_audit),
     (frozenset(("l2-replay-inputs",)), _research_action_l2_inputs),
