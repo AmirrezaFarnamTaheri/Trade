@@ -47,12 +47,17 @@ def validate_plan(value, store):
     for key, maximum in (("wall_seconds", 3600), ("worker_seconds", 600), ("poll_seconds", 60),
                          ("source_max_age_seconds", 3600)):
         integer(value[key], key, 1, maximum)
-    fields(value["rolling"], "window_seconds max_notional_quote max_decisions")
+    rolling = value["rolling"]
+    aggregate = managed and type(rolling) is dict and "max_notional_numeraire" in rolling
+    fields(rolling, "window_seconds max_notional_quote max_decisions" + (" max_notional_numeraire" if aggregate else ""))
     integer(value["rolling"]["window_seconds"], "rolling window", 1, 31 * 86400)
     integer(value["rolling"]["max_decisions"], "rolling decisions", 1, MAX_REVISIONS - 1)
     quote = cash_scale(value.get("quote_asset", "USDT"))
     with research_decimal_context(160):
-        quote.quanta(amount(value["rolling"]["max_notional_quote"], "rolling principal notional", positive=True))
+        quote.quanta(amount(rolling["max_notional_quote"], "rolling principal notional", positive=True))
+        if aggregate:
+            numeraire = cash_scale(value.get("risk_numeraire", quote.asset))
+            numeraire.quanta(amount(rolling["max_notional_numeraire"], "aggregate rolling principal", positive=True))
     if native:
         _native_plan(value)
     if managed:

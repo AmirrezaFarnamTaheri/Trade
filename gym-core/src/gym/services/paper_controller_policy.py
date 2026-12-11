@@ -5,8 +5,10 @@ from datetime import timedelta
 from decimal import Decimal
 from fractions import Fraction
 
+from ..domain.instruments.lot_math import ceil_fraction, floor_fraction
 from ..domain.market_models import instant
 from ..domain.model import iso
+from ..domain.paper_controller import scheduled_risk_at
 from ..domain.paper_instruments import (
     MULTI_QUOTE_ACCOUNT_SCHEMA,
     account_instruments,
@@ -57,15 +59,47 @@ def rolling_budget(registry, plan, account, consumed_at):
         by_quote[charge_asset] += principal
     notional = by_quote[quote.asset]
     maximum = quote.quanta(Decimal(window["max_notional_quote"]))
+    remaining = max(0, maximum - notional)
+    aggregate = {}
+    if "max_notional_numeraire" in window:
+        aggregate, available = _aggregate_turnover(plan["request"], account, consumed_at, scales, by_quote, quote)
+        remaining = min(remaining, available)
     return {"window_start_exclusive": iso(cutoff), "window_end_inclusive": iso(consumed_at),
             "committed_principal_quote_quanta": notional, "committed_decisions": count,
-            "remaining_principal_quote_quanta": max(0, maximum - notional),
+            "remaining_principal_quote_quanta": remaining,
             "remaining_decisions": max(0, window["max_decisions"] - count), "account_state_id": account["state_id"],
             "included_state_ids": included, "scope": "ALL_NATIVE_ACCOUNT_DECISIONS_AND_ORDER_FILLS_BY_ACTUAL_PUBLICATION_TIME",
             "fees_included": False,
+            **({"aggregate_turnover": aggregate} if aggregate else {}),
             **({"quote_asset": quote.asset, "quote_atomic_exponent": quote.atomic_exponent} if multi or quote.asset != "USDT" else {}),
             **({"committed_principal_by_quote": {asset: {"atomic_exponent": scales[asset].atomic_exponent,
                                                         "quanta": by_quote[asset]} for asset in sorted(scales)}} if multi else {})}
+
+
+def _aggregate_turnover(plan, account, at, scales, by_quote, selected):
+    """Revalue window principal at the current enrolled cash marks, not historical FX fills."""
+    mandate = scheduled_risk_at(plan, at)
+    if mandate is None or account["report"]["account"].get("portfolio_risk_mandate") != mandate.body():
+        raise ValueError("aggregate turnover requires the exact current scheduled risk policy")
+    policy = mandate.policy
+    numeraire = cash_scale(policy.quote_asset)
+    if not set(scales) <= set(policy.cash_assets):
+        raise ValueError("aggregate turnover requires a cash mark for every declared quote")
+    marks = {asset: policy.mark(asset) for asset in scales}
+    # Exact numeraire quanta per native principal quantum; retain fractional
+    # FX marks and round only the final debit, never the individual fills.
+    rates = {asset: mark * Fraction(10**numeraire.atomic_exponent, 10**scales[asset].atomic_exponent)
+             for asset, mark in marks.items()}
+    committed = ceil_fraction(sum((by_quote[asset] * rate for asset, rate in rates.items()), Fraction(0)))
+    maximum = numeraire.quanta(Decimal(plan["rolling"]["max_notional_numeraire"]))
+    remaining = max(0, maximum - committed)
+    available = floor_fraction(Fraction(remaining) / rates[selected.asset])
+    return {"numeraire": numeraire.asset, "atomic_exponent": numeraire.atomic_exponent,
+            "policy_id": mandate.mandate_id, "policy_sha256": digest(mandate.body()),
+            "marks": {asset: str(mark) for asset, mark in sorted(marks.items())},
+            "basis": "CURRENT_DECLARED_RISK_CASH_MARKS_NOT_HISTORICAL_EXECUTION_FX",
+            "maximum_principal_quanta": maximum, "committed_principal_quanta": committed,
+            "remaining_principal_quanta": remaining, "selected_quote_budget_quanta": available}, available
 
 
 def _multi_quote_charge_asset(opening, contracts, parent, report):

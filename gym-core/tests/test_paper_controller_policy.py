@@ -133,3 +133,140 @@ def test_non_usdt_controller_rolls_exact_quote_budget_and_replays(tmp_path, monk
         assert budget["remaining_principal_quote_quanta"] == 700 - principal
         assert budget["committed_decisions"] == 1
     assert cycles.execute_controller_cycle(root, cycle["id"]) == receipt
+
+
+def _aggregate_plan(*, marks=None, limit="250"):
+    from fractions import Fraction
+
+    from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+    from gym.domain.spot_risk import (
+        SpotGrossRiskPolicy,
+        illustrative_spot_stresses,
+    )
+    from gym.services.persistent_paper_snapshots import account_scope
+
+    cash = {"USD": Fraction(5, 4), "IRR": Fraction(1, 3_000_000), "TMN": Fraction(1, 300_000)} if marks is None else marks
+    bases = {"SOL": Fraction(100), "ETH": Fraction(100), "BTC": Fraction(100), "XRP": Fraction(100)}
+    policy = SpotGrossRiskPolicy("USDT", bases, Fraction(1), illustrative_spot_stresses(bases, "USDT", cash), cash)
+    mandate = PortfolioRiskMandate("aggregate-policy", (account_scope("case-1"),), policy, START,
+                                  START + timedelta(minutes=5), "declared-fx-marks", "declared-rights")
+    result = {**plan(), "schema": "tradinggym-paper-controller/3", "quote_asset": "USD",
+              "risk_numeraire": "USDT", "risk_schedule": [mandate.body()]}
+    result["rolling"]["max_notional_numeraire"] = limit
+    return result
+
+
+def test_aggregate_turnover_contract_is_opt_in_managed_and_exact():
+    from gym.domain.paper_controller import validate_plan
+
+    controls = _aggregate_plan()
+    assert validate_plan(controls, "demo") == controls
+    legacy = plan()
+    legacy["rolling"]["max_notional_numeraire"] = "250"
+    with pytest.raises(ValueError):
+        validate_plan(legacy, "demo")
+    for invalid in ("0", "-1", "0.0000001", 250, True, None, "NaN", "1000000000001"):
+        bad = _aggregate_plan(limit=invalid)
+        with pytest.raises(ValueError):
+            validate_plan(bad, "demo")
+
+
+def _aggregate_history(monkeypatch, controls):
+    from gym.domain.persistent_paper import FAMILY
+    from gym.domain.strategy import digest
+    from gym.services import paper_controller_policy
+    from tests.test_paper_instruments import instruments
+
+    contracts, receipts, parents = [], [], {}
+    for asset, base, exponent, principal in (("USDT", "SOL", 6, 100_000_000), ("USD", "ETH", 2, 8_000),
+                                               ("IRR", "BTC", 0, 1), ("TMN", "XRP", 0, 1)):
+        contract = instruments()[0]
+        symbol = base + asset
+        contract["symbol"] = symbol
+        contract["rules"].update(instrument_id="paper:" + symbol, base_asset=base, quote_asset=asset,
+                                 quote_exponent=exponent, price_tick="1")
+        contracts.append(contract)
+        key = "decision-" + asset
+        parents[key] = {"family": FAMILY, "record_type": "DECISION",
+                        "request": {"instruments": [contract], "mandate": {"quote_asset": asset}}}
+        report = {"principal_quote": {"asset": asset, "atomic_exponent": exponent},
+                  "orders": [{"fills": [{"fill": {"quote_quanta": principal}}]}]}
+        receipts.append({"id": "receipt-" + asset, "parent": key, "recorded_at": iso(START),
+                         "report": report, "report_sha256": digest(report)})
+    initial = {"schema": "tradinggym-persistent-paper-account/3", "quote_asset": "USDT", "instruments": contracts}
+    history = [{"id": "opening", "parent": None, "opening_declaration": initial, "recorded_at": iso(START),
+                "report": {}, "report_sha256": digest({})}, *receipts]
+    monkeypatch.setattr(paper_controller_policy, "read_account_history", lambda *_: history)
+
+    class Registry:
+        def read(self, key):
+            return parents[key]
+
+    account = {"state_id": history[-1]["id"], "report": {"account": {
+        "portfolio_risk_mandate": controls["risk_schedule"][0]}}}
+    return Registry(), account
+
+
+def test_aggregate_turnover_converts_all_four_denominations_without_rounding_down(monkeypatch):
+    controls = _aggregate_plan()
+    registry, account = _aggregate_history(monkeypatch, controls)
+    budget = rolling_budget(registry, {"request": controls}, account, START)
+    aggregate = budget["aggregate_turnover"]
+    assert aggregate["numeraire"] == "USDT" and aggregate["atomic_exponent"] == 6
+    assert aggregate["policy_id"] == "aggregate-policy"
+    assert aggregate["marks"] == {"USDT": "1", "USD": "5/4", "IRR": "1/3000000", "TMN": "1/300000"}
+    assert aggregate["committed_principal_quanta"] == 200_000_004
+    assert aggregate["remaining_principal_quanta"] == 49_999_996
+    assert budget["committed_principal_quote_quanta"] == 8_000
+    assert budget["remaining_principal_quote_quanta"] == 3_999
+    assert budget["committed_decisions"] == 4
+    controls["rolling"]["max_notional_quote"] = "100"
+    assert rolling_budget(registry, {"request": controls}, account, START)["remaining_principal_quote_quanta"] == 2_000
+    controls["rolling"]["max_notional_numeraire"] = "200"
+    assert rolling_budget(registry, {"request": controls}, account, START)["remaining_principal_quote_quanta"] == 0
+
+
+@pytest.mark.parametrize("failure", ["missing_mark", "expired", "different_policy"])
+def test_aggregate_turnover_refuses_unpriced_or_unregistered_conversion(monkeypatch, failure):
+    from fractions import Fraction
+
+    controls = _aggregate_plan(marks={"USD": Fraction(5, 4), "IRR": Fraction(1, 3_000_000)} if failure == "missing_mark" else None)
+    registry, account = _aggregate_history(monkeypatch, controls)
+    at = START + timedelta(minutes=5) if failure == "expired" else START
+    if failure == "different_policy":
+        account["report"]["account"]["portfolio_risk_mandate"] = None
+    with pytest.raises(ValueError, match="risk policy|cash mark"):
+        rolling_budget(registry, {"request": controls}, account, at)
+
+
+def test_aggregate_turnover_cap_limits_actual_controller_orders_and_survives_retry(tmp_path, monkeypatch):
+    from dataclasses import replace
+    from fractions import Fraction
+
+    from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+    from gym.services import paper_controller, paper_financial_actions
+    from tests.test_controller_risk_schedule import policies
+    from tests.test_paper_controller import run, setup
+
+    root, _, controls, clock, _ = setup(tmp_path, monkeypatch)
+    for module in (paper_controller, paper_financial_actions):
+        monkeypatch.setattr(module, "now_utc", lambda: clock[0])
+    initial = policies()[0]
+    mandate = replace(initial, policy=replace(initial.policy, max_gross_weight=Fraction(1)),
+                      expires_at=START + timedelta(minutes=5))
+    assert isinstance(mandate, PortfolioRiskMandate)
+    controls.update(schema="tradinggym-paper-controller/3", risk_schedule=[mandate.body()], max_cycles=1)
+    controls["rolling"]["max_notional_numeraire"] = "110"
+    outcome = run(root, controls, tmp_path)
+    assert outcome["state"] == "COMPLETED", outcome
+    final = persistent_paper.read_paper_account(root, "case-1")
+    principal = sum(fill["fill"]["quote_quanta"] for order in final["report"]["orders"] for fill in order["fills"])
+    assert 0 < principal <= 110_000_000
+    with ExperimentRegistry(root, store="demo") as registry:
+        budget = rolling_budget(registry, {"request": controls}, final, clock[0])
+        assert budget["aggregate_turnover"]["committed_principal_quanta"] == principal
+        assert budget["remaining_principal_quote_quanta"] == 110_000_000 - principal
+    clock[0] = mandate.expires_at
+    retry = run(root, controls, tmp_path)
+    assert retry["state"] == "COMPLETED" and retry["workers_started"] == 0
+    assert persistent_paper.read_paper_account(root, "case-1") == final
