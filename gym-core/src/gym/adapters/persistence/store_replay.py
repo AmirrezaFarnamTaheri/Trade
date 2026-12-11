@@ -37,6 +37,7 @@ from ...domain.model import (
     iso,
     parse_ts,
 )
+from ...domain.spot_risk import SpotRiskDenied
 from .barrier_triggers import (
     load_trigger,
     trigger_payload,
@@ -56,8 +57,11 @@ from .capital_leases import (
 )
 from .cash_fx import validate_fx_command, validate_fx_history, validate_fx_state
 from .portfolio_mandates import (
+    admitted_portfolio_risk,
+    assess_reserved_order,
     mandated_send_policy,
     revalidate_reserved_order,
+    scope_prefix,
     validate_mandated_admission,
     validate_registration_command,
     validate_registration_history,
@@ -137,12 +141,15 @@ from .strategy_stops import (
 )
 
 
-def _portfolio_commit_inputs(db, revisions):
+def _portfolio_commit_inputs(db, revisions, timestamp):
     inputs = {}
     for selected, revision in revisions:
         key = _scope(selected)
-        if _scope_seq(db, key) != revision:
+        actual, known = scope_prefix(db, selected, 2**63 - 1)
+        if actual != revision:
             raise StaleAdmissionError("portfolio scope changed since decision")
+        if known is not None and parse_ts(timestamp) < parse_ts(known):
+            raise StaleAdmissionError("portfolio risk decision precedes a member clock")
         if has_open_break(db, key):
             raise AdmissionsFrozenError("portfolio scope frozen pending reconciliation")
         inputs[selected] = _scope_risk_inputs(db, key)
@@ -156,7 +163,31 @@ def _check_proposal_risk(db, command, tx, scope, timestamp):
         command.spot_risk.policy.validate_stress_coordinates()
         _enforce_spot_risk(command.spot_risk, tx, *_scope_risk_inputs(db, scope))
     if command.portfolio_scope_revisions:
-        _enforce_portfolio_risk(command.spot_risk, tx, _portfolio_commit_inputs(db, command.portfolio_scope_revisions))
+        _enforce_portfolio_risk(command.spot_risk, tx, _portfolio_commit_inputs(db, command.portfolio_scope_revisions, timestamp))
+
+
+
+def _check_new_send_risk(db, tx, timestamp, seq):
+    if tx.order_event is None or tx.order_event.kind != OrderEventKind.BEGIN_SEND:
+        return
+    mandate = mandated_send_policy(db, tx, timestamp, seq)
+    admission = admitted_portfolio_risk(db, tx, seq)
+    if mandate is None and admission is None:
+        return
+    if mandate is not None:
+        if admission is not None and not set(admission[1]) <= set(mandate.scopes):
+            raise SpotRiskDenied("current portfolio mandate cannot narrow admitted membership")
+        mandate.policy.validate_stress_coordinates()
+        members = mandate.scopes
+    else:
+        risk, members = admission
+        risk.policy.validate_stress_coordinates()
+    revisions = tuple((member, scope_prefix(db, member, seq)[0]) for member in members)
+    inputs = _portfolio_commit_inputs(db, revisions, timestamp)
+    if mandate is not None:
+        revalidate_reserved_order(db, tx, mandate, inputs, seq)
+    else:
+        assess_reserved_order(tx, risk, inputs)
 
 
 class _FinancialReplayMixin:
@@ -442,13 +473,7 @@ class _FinancialReplayMixin:
         seq, previous_hash = (1, _GENESIS) if head is None else (head[0] + 1, head[1])
         validate_fx_history(db, tx, timestamp, seq)
         validate_registration_history(db, mandate_registration, timestamp, seq, new_policy=True)
-        mandate = mandated_send_policy(db, tx, timestamp, seq)
-        if mandate is not None:
-            mandate.policy.validate_stress_coordinates()
-            if any(has_open_break(db, _scope(member)) for member in mandate.scopes):
-                raise AdmissionsFrozenError("portfolio mandate transmission frozen pending reconciliation")
-            revalidate_reserved_order(db, tx, mandate,
-                                      {member: _scope_risk_inputs(db, _scope(member)) for member in mandate.scopes}, seq)
+        _check_new_send_risk(db, tx, timestamp, seq)
         if tx.fx_event is not None:
             validate_fx_state(tx, _scope_balances(db, scope))
         try:

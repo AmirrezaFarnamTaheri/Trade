@@ -136,7 +136,33 @@ def mandated_send_policy(db, tx, timestamp, before_seq):
     return _effective_mandate(db, tx, timestamp, before_seq)
 
 
+def admitted_portfolio_risk(db, tx, before_seq):
+    """Find the immutable admission by order identity, not a caller-chosen event key."""
+    row = db.execute(
+        "SELECT payload_json FROM ledger_transactions WHERE (environment,venue_id,account_id)=(?,?,?) "
+        "AND seq<? AND json_extract(payload_json,'$.order_event.kind')='ADMIT' "
+        "AND json_extract(payload_json,'$.order_event.order_id')=?",
+        (*_scope(tx.scope), before_seq, tx.order_event.order_id),
+    ).fetchone()
+    if row is None:
+        return None
+    body = json.loads(row[0])
+    if "portfolio_scope_revisions" not in body:
+        return None
+    return (SpotAdmissionRisk.from_body(body["spot_risk"]),
+            tuple(scope for scope, _ in _read_portfolio_revisions(body["portfolio_scope_revisions"])))
+
+
 def revalidate_reserved_order(db, tx, mandate, scope_inputs, before_seq):
+    """Retain the historical mandated-send interpretation for journal replay."""
+    prior = db.execute("SELECT json_extract(payload_json,'$.spot_risk') FROM ledger_transactions WHERE "
+                       "(environment,venue_id,account_id,idempotency_key)=(?,?,?,?) AND seq<?",
+                       (*_scope(tx.scope), "admit:" + tx.order_event.order_id, before_seq)).fetchone()
+    proceeds = SpotAdmissionRisk.from_body(json.loads(prior[0])).minimum_quote_proceeds if prior and prior[0] else 0
+    assess_reserved_order(tx, SpotAdmissionRisk(mandate.policy, proceeds), scope_inputs)
+
+
+def assess_reserved_order(tx, risk, scope_inputs):
     """Reprice the reserved order exactly once as a potential independent fill.
 
     Reclassification is for risk arithmetic only. No actual lease or order hold is released.
@@ -157,13 +183,8 @@ def revalidate_reserved_order(db, tx, mandate, scope_inputs, before_seq):
     if not funding:
         raise SpotRiskInputsUnavailable("mandated transmission has no reserved funding")
     reserve = sum(amount for account, amount in funding if account.scale == attempt.terms.quote)
-    prior = db.execute("SELECT json_extract(payload_json,'$.spot_risk') FROM ledger_transactions WHERE "
-                       "(environment,venue_id,account_id,idempotency_key)=(?,?,?,?) AND seq<?",
-                       (*_scope(tx.scope), "admit:" + order_id, before_seq)).fetchone()
-    proceeds = SpotAdmissionRisk.from_body(json.loads(prior[0])).minimum_quote_proceeds if prior and prior[0] else 0
     inputs = dict(scope_inputs)
     inputs[tx.scope] = (tuple(holdings.items()), tuple(row for row in working if row.order_id != order_id))
-    risk = SpotAdmissionRisk(mandate.policy, proceeds)
     report = risk.assess_scopes(inputs, tx.scope, attempt.terms, attempt.requested_quanta, reserve,
                                 funding=tuple(funding))
     if not report.allowed:

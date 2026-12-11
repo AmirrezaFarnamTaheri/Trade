@@ -338,3 +338,112 @@ def test_atomic_gate_replay_rejects_rehashed_invalid_historical_vector(tmp_path)
                    (forged, digest, head, receipt.seq))
     with pytest.raises(ValueError, match="historical journal prefix"):
         store.verify()
+
+
+def test_optional_portfolio_admission_cannot_consume_future_member_balance(tmp_path):
+    from datetime import timedelta
+
+    store = FinancialStore(tmp_path / "ledger.sqlite")
+    first = opening(store, A, 100)
+    opening(store, B, 100)
+    future = store.commit_transaction(AccountingTransaction(B, "future", "DEPOSIT", transfer(
+        CASH, 50, C.EQUITY_EXTERNAL_FLOW, C.ASSET_AVAILABLE)), committed_at=START + timedelta(minutes=1))
+    command = portfolio_command(A, ((A, first.seq), (B, future.seq)), "buy", 1)
+    with pytest.raises(StaleAdmissionError, match="member clock"):
+        store.commit_transaction(command, committed_at=START)
+    assert store.verify() == future and store.attempt(A, "buy") is None
+
+
+@pytest.mark.parametrize("change", ["exposure", "quarantine", "future_clock", "smaller_mandate"])
+def test_optional_portfolio_gate_rechecks_original_members_before_send(tmp_path, change):
+    from datetime import timedelta
+
+    from gym.adapters.persistence.financial_store import (
+        AdmissionsFrozenError,
+        ObservedFactCommand,
+    )
+    from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+    from gym.domain.spot_risk import SpotRiskDenied
+    from gym.services.trading.workflow_oms import WorkflowOMS
+
+    store = FinancialStore(tmp_path / "ledger.sqlite")
+    first = opening(store, A, 100)
+    second = opening(store, B, 100)
+    command = portfolio_command(A, ((A, first.seq), (B, second.seq)), "buy", 1)
+    admitted = store.commit_transaction(command, committed_at=START)
+    at = START + timedelta(minutes=1)
+    if change == "exposure":
+        store.commit_transaction(AccountingTransaction(B, "additional", "DEPOSIT", transfer(
+            BTC, 50, C.EQUITY_EXTERNAL_FLOW, C.ASSET_AVAILABLE)), committed_at=START)
+        error, message = SpotRiskDenied, "RISK_LIMIT_BREACH"
+    elif change == "quarantine":
+        store.quarantine_observation(ObservedFactCommand(AccountingTransaction(B, "unknown", "UNKNOWN", ()),
+            "unknown", b"untranslated simulated evidence", START))
+        error, message = AdmissionsFrozenError, "portfolio.*reconciliation"
+    elif change == "future_clock":
+        store.commit_transaction(AccountingTransaction(B, "future", "DEPOSIT", transfer(
+            CASH, 50, C.EQUITY_EXTERNAL_FLOW, C.ASSET_AVAILABLE)), committed_at=at)
+        error, message = StaleAdmissionError, "member clock"
+    else:
+        mandate = PortfolioRiskMandate("smaller", (A,), risk().policy, START,
+                                      START + timedelta(minutes=5), "marks", "rights")
+        store.register_portfolio_risk(mandate, ((A, admitted.seq),), committed_at=START)
+        error, message = SpotRiskDenied, "portfolio.*membership"
+    before = store.verify()
+    oms = WorkflowOMS(store, A)
+    event = OrderEvent("buy", OrderEventKind.BEGIN_SEND)
+    with pytest.raises(error, match=message):
+        oms.observe("send", event, at=START)
+    assert store.verify() == before
+    assert store.reservations(A, "buy") == {CASH: 10}
+    if change == "future_clock":
+        sent = oms.observe("send", event, at=at)
+        assert store.verify() == sent
+        assert oms.observe("send", event, at=at) == sent
+    else:
+        assert oms.void_unsent("buy", {CASH: 10}, at=at) == store.verify()
+
+
+def test_optional_portfolio_send_uses_order_identity_and_preserves_exact_retry(tmp_path):
+    from gym.domain.spot_risk import SpotRiskDenied
+    from gym.services.trading.workflow_oms import WorkflowOMS
+
+    store = FinancialStore(tmp_path / "ledger.sqlite")
+    first = opening(store, A, 100)
+    second = opening(store, B, 100)
+    command = portfolio_command(A, ((A, first.seq), (B, second.seq)), "buy", 1)
+    command = replace(command, transaction=replace(command.transaction, idempotency_key="custom-admission"))
+    store.commit_transaction(command, committed_at=START)
+    deposit = store.commit_transaction(AccountingTransaction(B, "additional", "DEPOSIT", transfer(
+        BTC, 50, C.EQUITY_EXTERNAL_FLOW, C.ASSET_AVAILABLE)), committed_at=START)
+    oms = WorkflowOMS(store, A)
+    with pytest.raises(SpotRiskDenied, match="RISK_LIMIT_BREACH"):
+        oms.observe("send", OrderEvent("buy", OrderEventKind.BEGIN_SEND), at=START)
+    assert store.verify() == deposit
+    store.commit_transaction(AccountingTransaction(B, "withdraw", "WITHDRAWAL", transfer(
+        BTC, 50, C.ASSET_AVAILABLE, C.EQUITY_EXTERNAL_FLOW)), committed_at=START)
+    sent = oms.observe("send", OrderEvent("buy", OrderEventKind.BEGIN_SEND), at=START)
+    changed = store.commit_transaction(AccountingTransaction(B, "new-deposit", "DEPOSIT", transfer(
+        BTC, 50, C.EQUITY_EXTERNAL_FLOW, C.ASSET_AVAILABLE)), committed_at=START)
+    assert oms.observe("send", OrderEvent("buy", OrderEventKind.BEGIN_SEND), at=START) == sent
+    assert store.verify() == changed
+
+
+def test_legacy_optional_portfolio_send_history_is_not_rewritten(tmp_path, monkeypatch):
+    from gym.adapters.persistence import store_replay
+    from gym.services.trading.workflow_oms import WorkflowOMS
+
+    store = FinancialStore(tmp_path / "ledger.sqlite")
+    first = opening(store, A, 100)
+    second = opening(store, B, 100)
+    command = portfolio_command(A, ((A, first.seq), (B, second.seq)), "buy", 1)
+    store.commit_transaction(command, committed_at=START)
+    store.commit_transaction(AccountingTransaction(B, "additional", "DEPOSIT", transfer(
+        BTC, 50, C.EQUITY_EXTERNAL_FLOW, C.ASSET_AVAILABLE)), committed_at=START)
+    oms = WorkflowOMS(store, A)
+    event = OrderEvent("buy", OrderEventKind.BEGIN_SEND)
+    with monkeypatch.context() as legacy:
+        legacy.setattr(store_replay, "_check_new_send_risk", lambda *args: None)
+        sent = oms.observe("legacy-send", event, at=START)
+    assert store.verify() == sent
+    assert oms.observe("legacy-send", event, at=START) == sent
