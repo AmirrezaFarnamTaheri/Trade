@@ -366,7 +366,7 @@ def evaluate_rl_study(request):
             "debt_settlement_performed": False,
             "terminal_debt_diagnostic_basis": "HYPOTHETICAL_FULL_CASH_REPAYMENT_WITHOUT_SETTLEMENT",
             "registered_default_profile": config == DEFAULT_REQUEST and spec == InventorySpec(),
-            "cohort_roles": {"training": "FIT_ONLY", "validation": "Q_EARLY_STOPPING_AND_DIAGNOSTICS",
+            "cohort_roles": {"training": "FIT_ONLY", "validation": "Q_CHECKPOINT_SELECTION_AND_DIAGNOSTICS",
                              "final_test": "FROZEN_POLICY_EVALUATION_ONLY"},
             "validation_seed": config["validation_seed"], "validation_paths": validation_paths,
             "validation_policy_records": validation_rows, "validation_summaries": _summaries(validation_rows),
