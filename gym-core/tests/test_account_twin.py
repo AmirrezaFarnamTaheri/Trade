@@ -11,7 +11,11 @@ import pytest
 from gym.adapters.persistence.financial_store import FinancialStore
 from gym.cli import main
 from gym.domain.accounting.double_entry_ledger import AccountClass as C
-from gym.domain.accounting.double_entry_ledger import AccountingTransaction, LedgerAccount, transfer
+from gym.domain.accounting.double_entry_ledger import (
+    AccountingTransaction,
+    LedgerAccount,
+    transfer,
+)
 from gym.domain.accounting.valuation import (
     VALUATION_COMPONENTS,
     CashFlowMark,

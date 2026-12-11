@@ -19,7 +19,7 @@ def test_interrupt_after_complete_initial_contents_cannot_publish_a_partial_cons
         def execute(self, sql, *args):
             result = super().execute(sql, *args)
             if ((kind == "probe" and sql.strip().startswith("INSERT INTO probe_limits"))
-                    or (kind == "experiment" and sql.strip().upper() == "PRAGMA QUICK_CHECK")):
+                    or (kind == "experiment" and sql.strip().upper() == "PRAGMA MAIN.QUICK_CHECK")):
                 raise KeyboardInterrupt("after complete initial contents before commit")
             return result
 

@@ -159,7 +159,7 @@ def test_legacy_snapshot_budget_failure_can_migrate_and_retry_exact_operation(tm
     root, initial, request, _ = fixture(tmp_path, monkeypatch)
     value = decision()
     value["proposals"] = [proposal()]
-    monkeypatch.setattr(accounts, "LEGACY_MAX_SNAPSHOT_BYTES", 1)
+    monkeypatch.setattr("gym.services.paper_account_history.LEGACY_MAX_SNAPSHOT_BYTES", 1)
     with pytest.raises(ValueError, match="durable history migration"):
         accounts.persistent_paper_decision(root, value, evidence_root=tmp_path / "evidence")
     assert accounts.read_paper_account(root, "case-1") == initial
