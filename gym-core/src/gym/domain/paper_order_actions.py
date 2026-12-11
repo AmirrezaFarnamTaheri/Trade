@@ -3,20 +3,21 @@
 import json
 from datetime import timedelta
 
-from .decision_contracts import identifier
+from .decision_contracts import digest_ref, identifier
 from .decision_workflow import integer
 from .market_models import fields, instant
 from .paper_instruments import MAX_ASSET_QUANTA
 from .persistent_paper import MAX_REVISIONS, validate_decision
 
 SCHEMA = "tradinggym-paper-order-action/1"
+GUARD_SCHEMA = "tradinggym-paper-order-portfolio-guard/1"
 OBSERVATIONS = frozenset({"WORKING", "DELIVERY_UNKNOWN", "NOT_SENT", "BEGIN_SEND", "BEGIN_CANCEL",
                           "CANCEL_NOT_SENT", "CANCEL_UNKNOWN", "CANCEL_ACK", "TERMINAL", "REJECTED"})
 
 
 def validate_request(value):
     fields(value, "schema request_id owner_id mandate_id account_id expected_account_revision as_of expires_at "
-           "max_observation_age_seconds evidence operation")
+           "max_observation_age_seconds evidence operation" + (" portfolio_guard" if type(value) is dict and "portfolio_guard" in value else ""))
     if value["schema"] != SCHEMA or len(json.dumps(value, allow_nan=False).encode()) > 256 * 1024:
         raise ValueError("a bounded explicit PAPER order action is required")
     for key in ("request_id", "owner_id", "mandate_id", "account_id"):
@@ -41,6 +42,55 @@ def validate_request(value):
         _admission(value)
     else:
         _continuation(operation)
+    if "portfolio_guard" in value:
+        if not admission_instruction(value):
+            raise ValueError("portfolio guard is only valid for admission or new transmission")
+        _validate_guard(value["portfolio_guard"], value["account_id"])
+
+
+def _validate_guard(guard, account_id):
+    fields(guard, "schema journal_refs members risk")
+    if guard["schema"] != GUARD_SCHEMA:
+        raise ValueError("unsupported order portfolio guard")
+    refs, members = guard["journal_refs"], guard["members"]
+    if type(refs) is not list or not 1 <= len(refs) <= 8:
+        raise ValueError("portfolio guard requires 1..8 explicit journals")
+    for ref in refs:
+        digest_ref(ref, "portfolio guard journal reference")
+    if len(set(refs)) != len(refs) or type(members) is not list or not 1 <= len(members) <= 8:
+        raise ValueError("portfolio guard requires distinct journals and 1..8 members")
+    identities, indices = set(), set()
+    for row in members:
+        fields(row, "journal_index account_id expected_state_id")
+        index = row["journal_index"]
+        if type(index) is not int or not 0 <= index < len(refs):
+            raise ValueError("portfolio guard member journal is outside the declared group")
+        identifier(row["account_id"], "portfolio guard account")
+        digest_ref(row["expected_state_id"], "portfolio guard state")
+        if row["account_id"] in identities or (row["account_id"] == account_id and index != 0):
+            raise ValueError("portfolio guard requires unique accounts and a local proposal member")
+        identities.add(row["account_id"])
+        indices.add(index)
+    if account_id not in identities or indices != set(range(len(refs))):
+        raise ValueError("portfolio guard must include the local account and every declared journal")
+    if type(guard["risk"]) is not dict or guard["risk"].get("minimum_quote_proceeds") != "0":
+        raise ValueError("portfolio guard conservatively requires zero projected sale proceeds")
+
+
+def require_guard_continuity(origin, request):
+    if not admission_instruction(request):
+        return
+    original, current = origin.get("portfolio_guard"), request.get("portfolio_guard")
+    if original is None:
+        if current is not None:
+            raise ValueError("portfolio guard must be declared at the original admission")
+        return
+    if current is None:
+        raise ValueError("guarded order transmission requires its original portfolio guard")
+    def membership(guard):
+        return {(guard["journal_refs"][row["journal_index"]], row["account_id"]) for row in guard["members"]}
+    if membership(original) != membership(current) or original["risk"] != current["risk"]:
+        raise ValueError("guarded order transmission requires the same portfolio membership and policy")
 
 
 def _admission(request):

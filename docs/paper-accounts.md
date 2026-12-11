@@ -40,7 +40,7 @@ uv run --no-sync gymctl workbench paper-account ACCOUNT_ROOT ACCOUNT_ID
 | `paper-portfolio-assess ROOT INPUT` | Repeat `--peer-root PATH`, `--store` | Assess an explicit current portfolio and hypothetical spot order across local journals |
 | `paper-account-decision ROOT INPUT` | `--evidence-root PATH`, `--store` | Execute one fresh canonical PAPER decision |
 | `paper-account-bridge ROOT INPUT` | `--autonomous-root PATH`, `--evidence-root PATH`, `--store` | Turn a verified policy allocation into a new canonical proposal |
-| `paper-order-action ROOT INPUT` | `--evidence-root PATH` for new admission, `--store` | Admit, observe, cancel, replace or settle a native PAPER order |
+| `paper-order-action ROOT INPUT` | `--evidence-root PATH` for new admission, repeat `--peer-root PATH` for a portfolio guard, `--store` | Admit, observe, cancel, replace or settle a native PAPER order |
 | `paper-treasury-reassess ROOT INPUT` | `--store` | Produce an observational liquidity and reserve assessment |
 | `paper-financial-action ROOT INPUT` | `--store` | Execute or settle declared cash FX; register or renew a single-account spot risk mandate |
 | `paper-treasury-action ROOT INPUT` | `--store` | Apply an explicit reserve or obligation movement lifecycle operation |
@@ -86,7 +86,7 @@ The [spot review](research/2026-12-10-review-completion/workers/spot-independent
 
 ### Scoped portfolio risk
 
-The [scoped risk continuation](research/2026-12-10-scoped-risk/README.md) documents a verified same-journal multi-account observation and an optional atomic risk gate for ordinary direct-cash native spot admissions. It keeps cash constraints separate for each selected account and records the admitted revision vector for historical replay. The [native financial implementation](research/2026-12-10-financial-implementation/README.md) extends the gate to lease-backed and grouped admissions and adds registered policies. Persistent control now enforces a registered single-account policy. Explicit local and managed-native schedules now support enrollment and renewal. The native financial journal accepts `gross-spot-risk/2` with declared foreign-cash marks and denomination-specific custody constraints. The account-twin risk report accepts either canonical policy version. Persistent decisions use the account's single immutable quote, with settled other-denomination cash separately marked by the registered policy. Cross-journal portfolio observation is available through the command below; atomic cross-journal order admission and recurring portfolio-wide enforcement remain open. Caller-supplied marks and scope membership are not authenticated owner facts.
+The [scoped risk continuation](research/2026-12-10-scoped-risk/README.md) documents a verified same-journal multi-account observation and an optional atomic risk gate for ordinary direct-cash native spot admissions. It keeps cash constraints separate for each selected account and records the admitted revision vector for historical replay. The [native financial implementation](research/2026-12-10-financial-implementation/README.md) extends the gate to lease-backed and grouped admissions and adds registered policies. Persistent control now enforces a registered single-account policy. Explicit local and managed-native schedules now support enrollment and renewal. The native financial journal accepts `gross-spot-risk/2` with declared foreign-cash marks and denomination-specific custody constraints. The account-twin risk report accepts either canonical policy version. Persistent decisions use the account's single immutable quote, with settled other-denomination cash separately marked by the registered policy. Cross-journal portfolio observation and explicit guarded order admission are available through the commands below. Mandatory portfolio-wide enrollment and recurring enforcement across independent journals remain open. Caller-supplied marks and scope membership are not authenticated owner facts.
 
 ### Verified local portfolio preflight
 
@@ -105,6 +105,25 @@ The `tradinggym-paper-portfolio-assessment/1` request contains exactly:
 The preflight acquires the existing account locks in stable path order, reads the journals without modifying financial events, verifies the selected latest state vector and native histories, and checks historical cross-journal settlement receipts against both original journal paths. A peer can be supplied solely for counterpart verification without including its account in `members`. Stale state IDs, missing counterpart histories, unresolved registered operations and reconciliation breaks fail closed. Local locks serialize cooperating account writers; they are not protection against external database manipulation or filesystem failure. Paged and legacy histories use the same verified snapshot owner.
 
 The existing native spot risk oracle then evaluates aggregate gross exposure and independent working-order outcomes while keeping custody constraints separate by account and denomination. The optional valuation projects the same snapshots per member and in aggregate. The result preserves selected state and journal identities, risk bounds and verified counterpart hashes. `allowed` is a conditional scenario result, not order permission: it does not evaluate local order admission, fee sufficiency, actual liquidity, current market evidence, authenticated owner/mark facts or portfolio-membership completeness. No order or financial state is written. It is not a reservation across journals, a substitute for the existing native admission gate, or proof of cross-host settlement.
+
+### Guarded native order publication
+
+An explicit `paper-order-action` admission may include `portfolio_guard`:
+
+- `schema`: `tradinggym-paper-order-portfolio-guard/1`.
+- `journal_refs`: exact ordered journal references from `paper-portfolio-assess`; root first, then each `--peer-root` argument in the same order.
+- `members`: the assessment member format above with exact current state IDs, one through eight unique accounts, including the target account in journal 0 and at least one member per supplied journal.
+- `risk`: the same canonical admission policy, with `minimum_quote_proceeds` set to `"0"` (conservative for a sale). The actual order terms, quantity and holds are obtained from the native private replay, not from caller-provided hypothetical quantities.
+
+```sh
+uv run --no-sync gymctl workbench paper-order-action ACCOUNT_ROOT ORDER.json --evidence-root EVIDENCE_ROOT --peer-root SECOND_ROOT
+```
+
+The guard obtains the existing file locks and SQLite write transactions in stable path order. It verifies all selected current states, clocks, ownership declarations and cross-journal settlement counterparts; evaluates native reserved-order risk across the group; and commits the registration and simulated order result together in the target journal. The peer transactions have no financial writes and remain locked until target publication completes. Risk denial, stale input or an interrupted publication does not leave a partial order registration or financial result. The report retains the selected state IDs, policy-bound digest, verified counterpart identities, exact risk bounds and resulting native financial head.
+
+For a guarded order, every later `BEGIN_SEND` requires the original guard membership and policy with refreshed state IDs. A guard must be declared at original admission, not attached to an already admitted unguarded order. Cancellation, fills, and settlement remain on the existing lifecycle path; they cannot be blocked by a missing new guard. Exact historical retries return the saved result, not a fresh approval. Local historical verification validates the retained proof's identity and lineage; it does not authenticate peer custody or independently recreate historical marks.
+
+This is explicit selected-group authorization for a simulated action with one journal write, not a distributed multi-writer commit, mandatory enrollment of every account, authenticated market evidence or permission for funded trading. Other order entry paths do not acquire a global cross-journal mandate. The supplied journals must be existing, distinct local regular files; operating-system file replacement and cross-host writers remain outside the guarantee.
 
 ## Financial controls
 

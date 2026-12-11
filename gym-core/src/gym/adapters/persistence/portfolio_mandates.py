@@ -189,3 +189,4 @@ def assess_reserved_order(tx, risk, scope_inputs):
                                 funding=tuple(funding))
     if not report.allowed:
         raise SpotRiskDenied(report.reason)
+    return report

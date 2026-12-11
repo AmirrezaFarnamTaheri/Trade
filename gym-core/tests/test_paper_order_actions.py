@@ -206,3 +206,174 @@ def test_rolling_budget_counts_admission_once_and_only_new_partial_fill_principa
     assert budget["committed_principal_quote_quanta"] == 150000000
     assert budget["included_state_ids"] == [opened["state_id"], partial["state_id"], second["state_id"]]
     assert budget["remaining_principal_quote_quanta"] == 550000000
+
+
+def guarded_fixture(tmp_path, monkeypatch, *, gross=Fraction(1, 2)):
+    from gym.domain.spot_risk import (
+        SpotAdmissionRisk,
+        SpotGrossRiskPolicy,
+        illustrative_spot_stresses,
+    )
+    from gym.domain.strategy import digest
+
+    root, clock, initial = setup(tmp_path, monkeypatch)
+    peer = tmp_path / "peer"
+    other = persistent_paper.initialize_paper_account(peer, {
+        **opening(), "account_id": "peer", "initialization_id": "peer-opening",
+        "opening_cash": "100", "opening_positions": []})
+    marks = {"BTC": Fraction(100), "ETH": Fraction(10)}
+    policy = SpotGrossRiskPolicy("USDT", marks, gross, illustrative_spot_stresses(marks, "USDT"))
+    guard = {"schema": "tradinggym-paper-order-portfolio-guard/1",
+             "journal_refs": [digest(str((path / "experiments.sqlite3").resolve())) for path in (root, peer)],
+             "members": [{"journal_index": index, "account_id": row["account_id"],
+                          "expected_state_id": row["state_id"]} for index, row in enumerate((initial, other))],
+             "risk": SpotAdmissionRisk(policy, 0).body()}
+    return root, peer, clock, initial, other, {**admission(), "portfolio_guard": guard}
+
+
+def test_guarded_order_checks_exact_native_order_and_preserves_peer(tmp_path, monkeypatch):
+    root, peer, clock, initial, other, request = guarded_fixture(tmp_path, monkeypatch)
+    peer_before = (peer / "experiments.sqlite3").read_bytes()
+    result = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence",
+                                                        peer_roots=[peer])
+    proof = result["report"]["portfolio_guard"]
+    assert proof["allowed"] and proof["atomic_local_publication"] and not result["report"]["funded_authority"]
+    assert proof["order_id"] == result["pending_order_ids"][0]
+    assert proof["members"] == request["portfolio_guard"]["members"]
+    assert proof["financial_head"] == result["report"]["financial_head"]
+    assert persistent_paper.read_paper_account(peer, "peer") == other
+    assert (peer / "experiments.sqlite3").read_bytes() == peer_before
+    clock[0] += timedelta(minutes=10)
+    assert paper_order_actions.apply_paper_order_action(root, request, peer_roots=[peer]) == result
+    assert persistent_paper.read_paper_account(root, "case-1") == result
+
+
+def test_guarded_order_denial_rolls_back_registration_and_financial_state(tmp_path, monkeypatch):
+    root, peer, _, initial, other, request = guarded_fixture(tmp_path, monkeypatch, gross=Fraction(0))
+    with pytest.raises(ValueError, match="RISK_LIMIT_BREACH"):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    assert persistent_paper.read_paper_account(root, "case-1") == initial
+    assert persistent_paper.read_paper_account(peer, "peer") == other
+    with ExperimentRegistry(root, store="demo") as registry:
+        assert registry.conn.execute("SELECT count(*) FROM events WHERE json_extract(body,'$.record_type')='ORDER_ACTION'").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("mutation", ["state", "path", "member", "missing_peer"])
+def test_guarded_order_rejects_unbound_peer_inputs(tmp_path, monkeypatch, mutation):
+    root, peer, _, initial, _, request = guarded_fixture(tmp_path, monkeypatch)
+    guard = request["portfolio_guard"]
+    peers = [peer]
+    if mutation == "state":
+        guard["members"][1]["expected_state_id"] = "0" * 64
+    elif mutation == "path":
+        guard["journal_refs"][1] = "0" * 64
+    elif mutation == "member":
+        guard["members"].pop(0)
+    else:
+        peers = []
+    with pytest.raises(ValueError):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=peers)
+    assert persistent_paper.read_paper_account(root, "case-1") == initial
+
+
+def test_guarded_order_locks_peer_and_rolls_back_after_publication_failure(tmp_path, monkeypatch):
+    import sqlite3
+    from contextlib import closing
+
+    root, peer, _, initial, other, request = guarded_fixture(tmp_path, monkeypatch)
+    publish = paper_order_actions._publish
+
+    def interrupted(registry, registration):
+        with closing(sqlite3.connect(peer / "experiments.sqlite3", timeout=0)) as competing:
+            with pytest.raises(sqlite3.OperationalError, match="locked"):
+                competing.execute("BEGIN IMMEDIATE")
+        publish(registry, registration)
+        raise RuntimeError("interrupted before atomic commit")
+
+    with monkeypatch.context() as fault:
+        fault.setattr(paper_order_actions, "_publish", interrupted)
+        with pytest.raises(RuntimeError, match="before atomic commit"):
+            paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    assert persistent_paper.read_paper_account(root, "case-1") == initial
+    assert persistent_paper.read_paper_account(peer, "peer") == other
+    result = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    assert result["revision"] == 2
+
+
+def test_guarded_order_resend_requires_same_group_and_policy(tmp_path, monkeypatch):
+    import copy
+
+    root, peer, clock, _, _, request = guarded_fixture(tmp_path, monkeypatch)
+    opened = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    clock[0] += timedelta(seconds=1)
+    order_id = opened["pending_order_ids"][0]
+    not_sent = paper_order_actions.apply_paper_order_action(root, action({"type": "OBSERVE", "order_id": order_id,
+        "event": "NOT_SENT", "quantity_quanta": None}, revision=2, at=clock[0]))
+    clock[0] += timedelta(seconds=1)
+    resend = action({"type": "OBSERVE", "order_id": order_id, "event": "BEGIN_SEND", "quantity_quanta": None},
+                    revision=3, at=clock[0])
+    with pytest.raises(ValueError, match="portfolio guard"):
+        paper_order_actions.apply_paper_order_action(root, resend)
+    resend["portfolio_guard"] = copy.deepcopy(request["portfolio_guard"])
+    resend["portfolio_guard"]["members"][0]["expected_state_id"] = not_sent["state_id"]
+    changed = copy.deepcopy(resend)
+    changed["portfolio_guard"]["risk"]["max_gross_weight"] = "1"
+    with pytest.raises(ValueError, match="same.*policy"):
+        paper_order_actions.apply_paper_order_action(root, changed, peer_roots=[peer])
+    sent = paper_order_actions.apply_paper_order_action(root, resend, peer_roots=[peer])
+    assert sent["revision"] == 4 and sent["report"]["portfolio_guard"]["order_id"] == order_id
+    assert native_order(sent)["send_attempts"] == 2
+
+
+def test_guard_must_be_declared_at_original_admission(tmp_path, monkeypatch):
+    root, peer, clock, _, _, request = guarded_fixture(tmp_path, monkeypatch)
+    guard = request.pop("portfolio_guard")
+    opened = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    clock[0] += timedelta(seconds=1)
+    order_id = opened["pending_order_ids"][0]
+    not_sent = paper_order_actions.apply_paper_order_action(root, action({"type": "OBSERVE", "order_id": order_id,
+        "event": "NOT_SENT", "quantity_quanta": None}, revision=2, at=clock[0]))
+    clock[0] += timedelta(seconds=1)
+    resend = action({"type": "OBSERVE", "order_id": order_id, "event": "BEGIN_SEND", "quantity_quanta": None},
+                    revision=3, at=clock[0])
+    guard["members"][0]["expected_state_id"] = not_sent["state_id"]
+    with pytest.raises(ValueError, match="original admission"):
+        paper_order_actions.apply_paper_order_action(root, {**resend, "portfolio_guard": guard}, peer_roots=[peer])
+    assert persistent_paper.read_paper_account(root, "case-1") == not_sent
+
+
+@pytest.mark.parametrize("value", [None, 42, False])
+def test_order_request_rejects_nonobjects(value):
+    with pytest.raises(ValueError):
+        validate_request(value)
+
+
+def test_guarded_cli_and_retry_after_peer_state_changes(tmp_path, monkeypatch, capsys):
+    import json
+
+    from gym.cli import main
+    from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+    from gym.domain.spot_risk import SpotAdmissionRisk
+    from gym.services import paper_financial_actions
+    from gym.services.persistent_paper_snapshots import account_scope
+    from tests.test_persistent_financial_actions import instruction
+
+    root, peer, clock, _, other, request = guarded_fixture(tmp_path, monkeypatch)
+    request_path = tmp_path / "order.json"
+    request_path.write_text(json.dumps(request), encoding="utf-8")
+    args = ["workbench", "paper-order-action", str(root), str(request_path),
+            "--evidence-root", str(tmp_path / "evidence"), "--peer-root", str(peer)]
+    assert main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["report"]["portfolio_guard"]["allowed"]
+    clock[0] += timedelta(seconds=1)
+    monkeypatch.setattr(paper_financial_actions, "now_utc", lambda: clock[0])
+    risk = SpotAdmissionRisk.from_body(request["portfolio_guard"]["risk"])
+    mandate = PortfolioRiskMandate("peer-policy", (account_scope("peer"),), risk.policy, clock[0],
+                                 clock[0] + timedelta(minutes=5), "declared-marks", "declared-rights")
+    change = instruction(clock[0], 1, "REGISTER_PORTFOLIO_RISK", mandate.body(), account_id="peer")
+    change.update(owner_id=other["owner_id"], mandate_id=other["mandate_id"])
+    advanced = paper_financial_actions.apply_paper_financial_action(peer, change)
+    assert advanced["state_id"] != other["state_id"]
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out) == result

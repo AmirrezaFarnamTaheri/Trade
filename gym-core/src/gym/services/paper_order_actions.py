@@ -1,6 +1,8 @@
 """Revision-bound canonical PAPER order lifecycles with exact historical recovery."""
 
 import json
+import sqlite3
+from contextlib import ExitStack, closing
 from datetime import timedelta
 from pathlib import Path
 
@@ -10,6 +12,7 @@ from ..domain.paper_financial_actions import require_spot_financial_controls
 from ..domain.paper_order_actions import (
     SCHEMA,
     admission_instruction,
+    require_guard_continuity,
     validate_consumption,
     validate_request,
 )
@@ -24,7 +27,8 @@ from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .decision_workflow_sources import capture_sources
-from .experiment_registry import ExperimentRegistry
+from .experiment_registry import ExperimentRegistry, RegistryEventView
+from .experiment_registry_schema import verify_schema
 from .paper_account_history import (
     append_account_state,
     pending_account_operations,
@@ -122,7 +126,7 @@ def _unique_observation(registry, request):
         raise ValueError("order observation identity already belongs to a different canonical request")
 
 
-def _register(registry, request, evidence_root, consumed_at):
+def _register(registry, request, evidence_root, consumed_at, *, portfolio=None):
     supplied = str(Path(evidence_root).resolve()) if evidence_root is not None else None
     admission = request["operation"]["type"] == "ADMIT"
     registered = _existing(registry, request)
@@ -140,6 +144,7 @@ def _register(registry, request, evidence_root, consumed_at):
         pinned = _sources(request["operation"]["decision"], source, registry.store, consumed_at)
     else:
         origin = order_origin(registry, request["account_id"], request["operation"]["order_id"])
+        require_guard_continuity(origin["request"], request)
         contract, origin_id = origin["order_contract"], origin["id"]
         pinned = {"kind": "DECLARED_PAPER_SCENARIO", "consumed_at": iso(consumed_at),
                   "evidence": request["evidence"], "origin_registration_id": origin_id}
@@ -155,7 +160,12 @@ def _register(registry, request, evidence_root, consumed_at):
         "treasury_state_sha256": digest(treasury_state(previous)), "order_contract": contract,
         "origin_registration_id": origin_id, "transition_version": 1,
         "source_identity": _engine_identity(), "funded_authority": False}
-    contract, planned, _ = replay_order_action(body, previous)
+    contract, planned, artifact = replay_order_action(body, previous)
+    if portfolio is not None:
+        from .paper_workspace import assess_order_guard
+
+        pinned["portfolio_guard"] = assess_order_guard(*portfolio, request, contract, artifact)
+        body["inputs_sha256"] = digest(pinned)
     _closure_headroom(previous, request, planned, limit=account_revision_limit(registry, previous["account_id"]))
     body.update(order_contract=contract, planned_transition_sha256=digest(planned))
     return registry.append("EXPERIMENT", previous["id"], body)
@@ -207,6 +217,11 @@ def _publish(registry, registration):
         "as_of": request["as_of"], "consumed_at": registration["consumed_at"],
         "source_manifest_sha256": registration["source_identity"]["manifest_sha256"],
         "financial_journal": {key: value for key, value in artifact.items() if key != "base64"}}
+    if "portfolio_guard" in registration["request"]:
+        proof = registration["pinned_sources"]["portfolio_guard"]
+        if proof["financial_head"] != artifact["head"]:
+            raise ValueError("guarded native replay differs from its assessed journal")
+        report["portfolio_guard"] = proof
     return append_account_state(registry, registration["id"], previous["opening_declaration"], previous,
                          report, artifact, registration["request_id"], decision_as_of=request["as_of"])
 
@@ -220,11 +235,49 @@ def _response(registry, record, registration):
     return verify_account_state(record, ancestor_heads=[previous["financial_journal_snapshot"]["head"]])
 
 
-def apply_paper_order_action(root, request, *, evidence_root=None, store="demo"):
+def _apply_guarded_order(root, request, evidence_root, store, peer_roots):
+    from .paper_workspace import _assessment_paths
+
+    paths = _assessment_paths(root, peer_roots)
+    refs = [digest(str(path)) for path in paths]
+    if refs != request["portfolio_guard"]["journal_refs"]:
+        raise ValueError("portfolio guard journal path binding differs")
+    with research_decimal_context(160), ExitStack() as stack:
+        for path in sorted(paths):
+            stack.enter_context(journal_lock(path.parent / "persistent-paper"))
+        registries = {}
+        for path in sorted(paths):
+            conn = stack.enter_context(closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True,
+                                                               timeout=5, isolation_level=None)))
+            # Lock every writer, including those not using the cooperative file lock.
+            conn.execute("PRAGMA synchronous=FULL")
+            conn.execute("BEGIN IMMEDIATE")
+            stack.callback(conn.rollback)
+            verify_schema(conn)
+            if conn.execute("PRAGMA journal_mode").fetchone()[0] not in ("wal", "delete", "truncate", "persist"):
+                raise ValueError("portfolio guard requires durable journal mode")
+            registries[digest(str(path))] = RegistryEventView(conn, path.parent, store=store, schema="main")
+        registry = registries[refs[0]]
+        existing = _existing(registry, request)
+        registration = _register(registry, request, evidence_root, now_utc(), portfolio=(registries, refs))
+        record = _saved(registry, registration)
+        if record is None and existing is not None:
+            raise ValueError("guarded order has no atomic result; investigate journal integrity")
+        result = _response(registry, record if record is not None else _publish(registry, registration), registration)
+        # Only the target journal writes. Peer transactions remain locked until this commit succeeds.
+        registry.conn.commit()
+        return result
+
+
+def apply_paper_order_action(root, request, *, evidence_root=None, store="demo", peer_roots=()):
     """Apply one explicit native PAPER order step once, retaining pending holds across revisions."""
     request = json.loads(json.dumps(request, allow_nan=False))
     with research_decimal_context(160):
         validate_request(request)
+    if "portfolio_guard" in request:
+        return _apply_guarded_order(root, request, evidence_root, store, peer_roots)
+    if peer_roots:
+        raise ValueError("peer journals require an explicit portfolio guard")
     journal = Path(root) / "experiments.sqlite3"
     if not journal.is_file() or journal.is_symlink():
         raise ValueError("an existing regular paper account journal is required")

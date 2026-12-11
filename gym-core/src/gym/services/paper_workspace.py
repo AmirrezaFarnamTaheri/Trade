@@ -5,7 +5,11 @@ from contextlib import ExitStack
 from datetime import timedelta
 from fractions import Fraction
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from ..adapters.persistence.portfolio_mandates import assess_reserved_order
+from ..domain.accounting.double_entry_ledger import AccountingTransaction
+from ..domain.accounting.order_attempt import OrderEvent, OrderEventKind
 from ..domain.decision_contracts import digest_ref, identifier
 from ..domain.instruments.lot_math import ceil_fraction
 from ..domain.market_models import fields, instant
@@ -30,7 +34,7 @@ from .paper_account_verification import verified_account_snapshot, verify_accoun
 from .paper_history_policy import account_revision_limit, storage_migration
 from .paper_treasury_reassessment import _assessments, _pending, _response
 from .paper_workspace_activity import controller_activity, portfolio_review_activity
-from .persistent_paper_snapshots import account_scope
+from .persistent_paper_snapshots import account_scope, restore_journal
 from .portfolio_horizon_review import horizon_activity
 from .readonly_experiment_registry import ReadOnlyExperimentRegistry
 from .trading.account_twin import (
@@ -400,6 +404,39 @@ def _assessment_inputs(registries, refs, members, request, at, order, risk, scen
             projection["valuation"] = scenario.project(native.balances, gross=True)
         projections.append(projection)
     return inputs, projections, _verified_peer_pairs(registries, histories), proposal_scope
+
+
+def assess_order_guard(registries, refs, request, contract, artifact):
+    """Assess the exact unpublished native order while every selected journal is write-locked."""
+    guard, at = request["portfolio_guard"], instant(request["as_of"])
+    if guard["journal_refs"] != refs:
+        raise ValueError("portfolio guard journal path binding differs")
+    risk = parse_portfolio_policy(guard["risk"])
+    if not set(risk.policy.cash_assets) <= CASH_SCALES.keys():
+        raise ValueError("portfolio guard requires supported cash denominations")
+    proposal = account_scope(request["account_id"])
+    histories, inputs = [], {}
+    for member in guard["members"]:
+        ref = refs[member["journal_index"]]
+        history, _, native = _assessment_state(registries[ref], member, request, at)
+        histories.append((ref, history))
+        _assessment_cash_policy(history[-1]["opening_declaration"], native, risk.policy)
+        inputs[account_scope(member["account_id"])] = (native.balances, native.orders)
+    pairs = _verified_peer_pairs(registries, histories)
+    with TemporaryDirectory(prefix="tradinggym-order-guard-") as temporary:
+        planned = restore_journal(artifact, request["account_id"], Path(temporary) / "financial.sqlite3")
+    if planned.reconciliation_breaks:
+        raise ValueError("portfolio guard cannot authorize an unreconciled order")
+    inputs[proposal] = (planned.balances, planned.orders)
+    order_id = contract["order_id"]
+    scenario = AccountingTransaction(proposal, "portfolio-guard", "RISK_SCENARIO", (),
+                                     order_event=OrderEvent(order_id, OrderEventKind.BEGIN_SEND))
+    report = assess_reserved_order(scenario, risk, inputs)
+    return {"guard_sha256": digest(guard), "journal_refs": refs, "members": guard["members"],
+            "order_id": order_id, "financial_head": artifact["head"], "allowed": report.allowed,
+            "reason": report.reason, "bounds": risk_bounds(report), "cross_journal_pairs_verified": pairs,
+            "atomic_local_publication": True, "funded_authority": False,
+            "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
 
 
 def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):

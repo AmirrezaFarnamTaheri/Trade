@@ -1,7 +1,12 @@
 """Scope, predecessor and frozen-transition verification for native order actions."""
 
 from ..domain.market_models import instant
-from ..domain.paper_order_actions import SCHEMA, validate_consumption, validate_request
+from ..domain.paper_order_actions import (
+    SCHEMA,
+    require_guard_continuity,
+    validate_consumption,
+    validate_request,
+)
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import treasury_state
 from ..domain.strategy import digest
@@ -53,11 +58,30 @@ def verify_order_lineage(registry, record, previous, *, historical=False):
             or any(report.get(key) != report["order_transition"].get(key)
                    for key in ("account", "financial_head", "orders", "order_continuity", "status"))):
         raise ValueError("order action report differs from its frozen native transition or chronology")
+    _verify_guard(parent, previous, report)
     _verify_contract(registry, parent, previous, report,
                      through_state_id=record["id"] if historical else None)
     from .paper_order_lineage import verify_native_transition
 
     verify_native_transition(registry, parent, previous, report)
+
+
+def _verify_guard(parent, previous, report):
+    guard = parent["request"].get("portfolio_guard")
+    proof = parent["pinned_sources"].get("portfolio_guard")
+    if guard is None:
+        if proof is not None or "portfolio_guard" in report:
+            raise ValueError("unguarded order cannot invent portfolio authorization")
+        return
+    if (type(proof) is not dict or report.get("portfolio_guard") != proof
+            or proof.get("guard_sha256") != digest(guard) or proof.get("allowed") is not True
+            or proof.get("atomic_local_publication") is not True or proof.get("funded_authority") is not False
+            or proof.get("journal_refs") != guard["journal_refs"] or proof.get("members") != guard["members"]
+            or proof.get("order_id") != parent["order_contract"]["order_id"]
+            or proof.get("financial_head") != report["financial_head"]
+            or not any(row["journal_index"] == 0 and row["account_id"] == previous["account_id"]
+                       and row["expected_state_id"] == previous["id"] for row in guard["members"])):
+        raise ValueError("order portfolio guard proof differs from its registered action")
 
 
 def _verify_contract(registry, parent, previous, report, *, through_state_id=None):
@@ -70,6 +94,7 @@ def _verify_contract(registry, parent, previous, report, *, through_state_id=Non
     else:
         origin = order_origin(registry, parent["account_id"], operation["order_id"],
                               through_state_id=through_state_id)
+        require_guard_continuity(origin["request"], parent["request"])
         if (parent["origin_registration_id"] != origin["id"] or contract != origin["order_contract"]
                 or origin["previous_revision"] >= previous["revision"]
                 or instant(origin["consumed_at"]) > instant(parent["consumed_at"])):
