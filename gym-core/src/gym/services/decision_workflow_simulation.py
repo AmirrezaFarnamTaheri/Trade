@@ -97,6 +97,7 @@ class PaperDecisionSimulation:
         self.request, self.pinned = request, pinned
         self.existing_account = existing_account
         self.account_opening = account_opening
+        self.explicit_order = lease_seconds is not None
         self.other_sleeve_assets = set()
         if account_opening is not None:
             if not existing_account:
@@ -178,16 +179,21 @@ class PaperDecisionSimulation:
         """Permit only native obligations belonging to other quote sleeves."""
         pending = [order for order in state.orders if order.lifecycle != OrderLifecycle.CLOSED]
         permitted = {protected}
-        if pending and self.account_opening is None:
+        if pending and (self.account_opening is None or not self.explicit_order):
             raise ValueError("persistent paper continuation cannot hide unresolved account obligations")
         if pending:
             contracts = account_instruments(self.account_opening)
             for order in pending:
                 terms = order.terms
-                instrument = contracts.get(terms.base.asset + terms.quote.asset)
-                if (terms.quote == self.quote_scale or instrument is None
-                        or (terms.base, terms.quote) != (instrument.base, instrument.quote)):
-                    raise ValueError("existing native orders in this quote sleeve require explicit settlement")
+                symbol = terms.base.asset + terms.quote.asset
+                instrument = contracts.get(symbol)
+                if instrument is None or (terms.base, terms.quote) != (instrument.base, instrument.quote):
+                    raise ValueError("pending order differs from its canonical instrument terms")
+                if terms.quote == self.quote_scale:
+                    if any(row["instrument_id"] == "paper:" + symbol for row in self.request["proposals"]):
+                        raise ValueError("existing native orders on this instrument require explicit settlement")
+                    if symbol not in self.markets:
+                        raise ValueError("pending native order requires its supported current decision quote")
                 lease = self.store.order_funding_lease(self.scope, order.order_id)
                 if lease is None:
                     raise ValueError("pending order lacks its canonical funding lease")

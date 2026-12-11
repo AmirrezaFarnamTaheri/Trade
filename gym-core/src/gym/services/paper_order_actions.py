@@ -107,11 +107,11 @@ def _preflight(registry, request, consumed_at):
             raise ValueError("pending treasury or quarantined native account forbids order admission")
     if request["operation"]["type"] == "ADMIT" and current["pending_order_ids"]:
         opening = previous["opening_declaration"]
-        quote = declared_quote(request["operation"]["decision"]).asset
+        instrument = request["operation"]["decision"]["proposals"][0]["instrument_id"]
         if opening["schema"] != MULTI_QUOTE_ACCOUNT_SCHEMA or any(
-                row["quote"]["asset"] == quote for row in current["order_continuity"]["orders"]
+                row["instrument_id"] == instrument for row in current["order_continuity"]["orders"]
                 if row["order_id"] in current["pending_order_ids"]):
-            raise ValueError("existing native orders in this quote sleeve require explicit settlement before new admission or replacement")
+            raise ValueError("existing native orders on this instrument require explicit settlement before new admission or replacement")
     return previous
 
 

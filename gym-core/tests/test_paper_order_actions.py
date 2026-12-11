@@ -837,3 +837,73 @@ def test_multi_quote_native_controller_uses_actual_sleeve_signal_and_retains_oth
     assert all(balance(row, "SOL") == 1_000_000 and balance(row, "USDT") == 900_000_000 for row in completed)
     assert balance(completed[-1], "ETH") == 0
     assert completed[-1]["report"]["principal_quote"] == {"asset": "USD", "atomic_exponent": 2}
+
+
+
+def test_multi_quote_distinct_instruments_share_one_quote_without_sharing_holds(tmp_path, monkeypatch):
+    from tests.test_paper_instruments import instruments
+
+    initial = multi_quote_opening()
+    second = instruments()[0]
+    second.update(symbol="XRPUSDT", denomination_epoch="XRP-6")
+    second["rules"].update(instrument_id="paper:XRPUSDT", base_asset="XRP")
+    initial["instruments"].append(second)
+    root, clock, state = setup(tmp_path, monkeypatch, initial)
+    for symbol in ("SOLUSDT", "XRPUSDT"):
+        source_fixture(tmp_path / "evidence", symbol=symbol)
+    state = enroll_multi_quote(root, state, clock, monkeypatch, gross=Fraction(1))
+
+    def request(symbol, revision, *, include_pending_mark=True):
+        value = multi_quote_admission(initial, "USDT", revision=revision, at=clock[0], target="0.1")
+        native = value["operation"]["decision"]
+        native["mandate"]["max_gross_weight"] = "1"
+        native["markets"][0]["symbol"] = symbol
+        other = "XRPUSDT" if symbol == "SOLUSDT" else "SOLUSDT"
+        if include_pending_mark:
+            native["markets"].append({**native["markets"][0], "symbol": other})
+        native["proposals"][0]["instrument_id"] = "paper:" + symbol
+        native["proposals"][0]["evidence"][0]["subject"] = "paper:" + symbol
+        return value
+
+    first_request = request("SOLUSDT", state["revision"])
+    first = paper_order_actions.apply_paper_order_action(root, first_request, evidence_root=tmp_path / "evidence")
+    first_id = first["pending_order_ids"][0]
+    first_hold = native_order(first, first_id)["residual_holds"]
+    clock[0] += timedelta(seconds=1)
+    with pytest.raises(ValueError, match="settlement"):
+        paper_order_actions.apply_paper_order_action(root, request("SOLUSDT", first["revision"]),
+                                                     evidence_root=tmp_path / "evidence")
+    with pytest.raises(ValueError, match="current decision quote"):
+        paper_order_actions.apply_paper_order_action(root, request("XRPUSDT", first["revision"], include_pending_mark=False),
+                                                     evidence_root=tmp_path / "evidence")
+    capped = request("XRPUSDT", first["revision"])
+    capped["operation"]["decision"]["mandate"]["max_gross_weight"] = "0.15"
+    with pytest.raises(ValueError, match="RISK_LIMIT_BREACH"):
+        paper_order_actions.apply_paper_order_action(root, capped, evidence_root=tmp_path / "evidence")
+    assert persistent_paper.read_paper_account(root, "case-1") == first
+    second_request = request("XRPUSDT", first["revision"])
+    pending = paper_order_actions.apply_paper_order_action(root, second_request, evidence_root=tmp_path / "evidence")
+    second_id = next(item for item in pending["pending_order_ids"] if item != first_id)
+    assert len(pending["pending_order_ids"]) == 2
+    assert native_order(pending, first_id)["residual_holds"] == first_hold
+    second_hold = native_order(pending, second_id)["residual_holds"]
+    assert balance(pending, "USDT", "RESERVATION_HOLD") == 100_000_000 + first_hold["USDT"] + second_hold["USDT"]
+    assert balance(pending, "USDT") == 900_000_000 - first_hold["USDT"] - second_hold["USDT"]
+    assert balance(pending, "USD") == 100_000
+
+    for order_id, base in ((second_id, "XRP"), (first_id, "SOL")):
+        pending, _ = submit(tmp_path, clock, pending, {"type": "FILL", "order_id": order_id, "quantity_quanta": 500_000})
+        assert balance(pending, base) == 500_000
+        pending, _ = submit(tmp_path, clock, pending, {"type": "OBSERVE", "order_id": order_id,
+                                                       "event": "TERMINAL", "quantity_quanta": 500_000})
+        pending, _ = submit(tmp_path, clock, pending, {"type": "SETTLE", "order_id": order_id,
+            "filled_quanta": 500_000, "residual_holds": native_order(pending, order_id)["residual_holds"]})
+        if order_id == second_id:
+            assert pending["pending_order_ids"] == [first_id]
+            assert native_order(pending, first_id)["residual_holds"] == first_hold
+    assert pending["pending_order_ids"] == []
+    assert balance(pending, "USDT") == 799_900_000
+    assert balance(pending, "USDT", "RESERVATION_HOLD") == 100_000_000
+    assert balance(pending, "USD") == 100_000
+    assert paper_order_actions.apply_paper_order_action(root, first_request) == first
+    assert persistent_paper.read_paper_account(root, "case-1") == pending
