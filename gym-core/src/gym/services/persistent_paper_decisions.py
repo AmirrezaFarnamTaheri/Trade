@@ -36,6 +36,7 @@ from .paper_account_history import (
     append_account_state,
     pending_account_operations,
     read_account_history,
+    require_journal_portfolio_members,
 )
 from .paper_account_verification import verify_account_state
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
@@ -129,6 +130,8 @@ def _register(registry, request, evidence_root, consumed_at, source_context):
             raise ValueError("persistent request identity is bound to different inputs")
         return registration
     previous = _account_preflight(registry, request, consumed_at)
+    opening = previous["opening_declaration"]
+    require_journal_portfolio_members(registry, opening["owner_id"], opening["mandate_id"], (account_id,))
     if source_context is not None:
         _match_automation(treasury_state(previous)["contract"], source_context, consumed_at)
     pending = pending_account_operations(registry, account_id)
@@ -192,6 +195,8 @@ def _publish(registry, registration):
         raise ValueError("persistent paper frozen evidence identity mismatch")
     if _engine_identity() != registration["source_identity"]:
         raise ValueError("unfinished persistent replay requires its registered source and runtime")
+    opening = previous["opening_declaration"]
+    require_journal_portfolio_members(registry, opening["owner_id"], opening["mandate_id"], (registration["account_id"],))
     report, artifact = _simulate(registration, previous)
     report.update(effect_scope="PERSISTENT_CANONICAL_PAPER_ACCOUNT", funded_authority=False,
         financial_account_updated=artifact["head"] != previous["financial_journal_snapshot"]["head"],

@@ -243,3 +243,23 @@ For explicit mixed-currency valuation, `account-twin --valuation FILE` accepts `
 The research workspace accepts a versioned request `tradinggym-paper-workspace/2`: the existing `owner_id`, `mandate_id`, `account_ids` and `history_limit` fields, plus `schema`, `expected_states` (account ID to exact current state ID) and `valuation` (the same four mark-scenario fields). Existing `/1` UI requests remain unchanged. Both paths report per-account and aggregate NAV, gross debt, encumbrances and suspense, with explicit missing marks or reconciliation breaks. The valuation clock cannot precede the verified state; workspace marks cannot be valued after its read clock. These are ledger-only scenarios, not authentic marks, spendable balances or admission permission. The [coherent valuation checkpoint](research/2026-12-10-coherent-valuation/README.md) describes the scope and limitations.
 
 For repository checks, use the [validation workflow](../.github/workflows/validate.yml), [test guide](../gym-core/tests/README.md) and the source-specific [completion record](research/2026-12-10-review-completion/README.md). Never copy a passing count or percentage from a previous revision onto changed source. On pull-request events, extended mutation is schedule-only and the Windows SCM/access-control job skips because it runs on push or schedule; these are different skip conditions.
+
+### Declared account-group coverage
+
+Before new persistent PAPER decisions, native order admissions and new sends,
+the writer checks initialized accounts in its locked journal and store sharing
+the same immutable declared owner and mandate. A single-account execution
+cannot bypass another member of that group. Explicit portfolio-guarded native
+orders must cover every such account in every supplied, write-locked journal,
+using the existing exact-state and risk checks. The eight-member guard bound
+still applies; unsupported groups fail closed. Direct decisions and managed
+controllers cannot execute as isolated accounts within a multi-account group
+until a coordinated guarded route is available.
+
+Already completed exact retries remain historical; observations, cancellation,
+fills, settlement and unsent-order closure are not blocked by this new
+membership check. An unsent order requiring a new send must meet current
+admission controls. Independent, unsupplied journal files cannot be discovered
+by this check, and declared owners and mandates are not authenticated.
+Global portfolio enrollment, coordinated rebalancing and funded authority
+are not established.

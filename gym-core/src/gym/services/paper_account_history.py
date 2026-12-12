@@ -29,6 +29,32 @@ from .persistent_paper_snapshots import LEGACY_MAX_SNAPSHOT_BYTES
 # Legacy import; the record sequence is owned by snapshot storage.
 AccountHistory = JournalRecordSequence
 
+
+def require_journal_portfolio_members(registry, owner_id, mandate_id, account_ids):
+    """Require the entire declared owner/mandate group in this locked journal.
+
+    This cannot discover independent journal files or authenticate ownership.
+    """
+    rows = registry.event_query("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
+        "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? "
+        "AND json_extract(body,'$.revision')=1 AND json_extract(body,'$.opening_declaration.owner_id')=? "
+        "AND json_extract(body,'$.opening_declaration.mandate_id')=? LIMIT 9",
+        (FAMILY, registry.store, owner_id, mandate_id)).fetchall()
+    if len(rows) > 8:
+        raise ValueError("portfolio guard supports at most eight accounts in a journal")
+    known = set()
+    for key, body in rows:
+        record = registry.read_record(key, body)
+        opening = record["opening_declaration"]
+        account_id = record["account_id"]
+        if (account_id in known or account_id != opening["account_id"]
+                or record["opening_sha256"] != digest(opening)):
+            raise ValueError("inconsistent portfolio opening membership")
+        known.add(account_id)
+    if known != set(account_ids):
+        raise ValueError("portfolio guard must include every initialized account with this owner and mandate in the journal")
+
+
 def read_account_history(registry, account_id):
     """Load every revision and verify its immutable predecessor and transition."""
     rows = registry.event_query("SELECT id FROM {events} WHERE json_extract(body,'$.family')=? "

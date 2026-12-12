@@ -37,6 +37,7 @@ from .paper_account_history import (
     append_account_state,
     pending_account_operations,
     read_account_history,
+    require_journal_portfolio_members,
 )
 from .paper_account_verification import verify_account_state
 from .paper_history_policy import (
@@ -143,6 +144,8 @@ def _register(registry, request, evidence_root, consumed_at, *, portfolio=None):
             raise ValueError("order action identity is bound to different immutable inputs")
         return registered
     previous = _preflight(registry, request, consumed_at)
+    if admission_instruction(request) and "portfolio_guard" not in request:
+        require_journal_portfolio_members(registry, request["owner_id"], request["mandate_id"], (request["account_id"],))
     _unique_observation(registry, request)
     source, contract, origin_id = supplied if admission else None, None, None
     if admission:
@@ -199,6 +202,9 @@ def _publish(registry, registration):
     if (previous["id"] != registration["previous_state_id"]
             or previous["revision"] != registration["previous_revision"]):
         raise ValueError("registered order predecessor is no longer authoritative")
+    request = registration["request"]
+    if admission_instruction(request) and "portfolio_guard" not in request:
+        require_journal_portfolio_members(registry, request["owner_id"], request["mandate_id"], (request["account_id"],))
     verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"] for row in history[:-1]])
     if (registration["transition_version"] != 1 or _engine_identity() != registration["source_identity"]
             or digest(registration["pinned_sources"]) != registration["inputs_sha256"]):
@@ -206,7 +212,6 @@ def _publish(registry, registration):
     contract, transition, artifact = replay_order_action(registration, previous)
     if contract != registration["order_contract"] or digest(transition) != registration["planned_transition_sha256"]:
         raise ValueError("native order replay differs from its frozen registered transition")
-    request = registration["request"]
     report = {**transition, "order_action_schema": SCHEMA, "operation": request["operation"],
         "order_contract": contract, "order_transition": transition,
         "transition_sha256": registration["planned_transition_sha256"],

@@ -907,3 +907,65 @@ def test_multi_quote_distinct_instruments_share_one_quote_without_sharing_holds(
     assert balance(pending, "USD") == 100_000
     assert paper_order_actions.apply_paper_order_action(root, first_request) == first
     assert persistent_paper.read_paper_account(root, "case-1") == pending
+
+
+def test_shared_journal_requires_portfolio_guard_for_new_execution(tmp_path, monkeypatch):
+    root, _, initial = setup(tmp_path, monkeypatch)
+    peer = persistent_paper.initialize_paper_account(root, {**opening(), "account_id": "peer",
+        "initialization_id": "peer-opening"})
+    request = admission()
+    with pytest.raises(ValueError, match="portfolio guard"):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    with pytest.raises(ValueError, match="portfolio guard"):
+        persistent_paper.persistent_paper_decision(root, request["operation"]["decision"],
+                                                  evidence_root=tmp_path / "evidence")
+    assert persistent_paper.read_paper_account(root, "case-1") == initial
+    assert persistent_paper.read_paper_account(root, "peer") == peer
+    with ExperimentRegistry(root, store="demo") as registry:
+        assert not registry.conn.execute("SELECT id FROM events WHERE json_extract(body,'$.record_type') "
+                                         "IN ('DECISION','ORDER_ACTION')").fetchall()
+
+
+def test_portfolio_membership_does_not_merge_distinct_mandates(tmp_path, monkeypatch):
+    root, _, _ = setup(tmp_path, monkeypatch)
+    persistent_paper.initialize_paper_account(root, {**opening(), "account_id": "peer",
+        "initialization_id": "peer-opening", "mandate_id": "separate-mandate"})
+    result = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+    assert result["revision"] == 2 and result["pending_order_ids"]
+
+
+def test_shared_journal_expansion_preserves_retries_and_order_closure(tmp_path, monkeypatch):
+    root, clock, _ = setup(tmp_path, monkeypatch)
+    request = admission()
+    opened = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    persistent_paper.initialize_paper_account(root, {**opening(), "account_id": "peer",
+        "initialization_id": "peer-opening"})
+    assert paper_order_actions.apply_paper_order_action(root, request) == opened
+    not_sent = observe(tmp_path, clock, opened, "NOT_SENT")
+    clock[0] += timedelta(seconds=1)
+    resend = action({"type": "OBSERVE", "order_id": opened["pending_order_ids"][0],
+        "event": "BEGIN_SEND", "quantity_quanta": None}, revision=not_sent["revision"], at=clock[0])
+    with pytest.raises(ValueError, match="portfolio guard"):
+        paper_order_actions.apply_paper_order_action(root, resend)
+    closed, _ = submit(tmp_path, clock, not_sent, {"type": "VOID_UNSENT", "order_id": opened["pending_order_ids"][0]})
+    assert not closed["pending_order_ids"] and balance(closed, "USDT") == 1000000000
+
+
+@pytest.mark.parametrize("journal_index", [0, 1])
+def test_guarded_order_requires_every_account_in_supplied_journals(tmp_path, monkeypatch, journal_index):
+    root, peer, _, initial, other, request = guarded_fixture(tmp_path, monkeypatch)
+    third_root = (root, peer)[journal_index]
+    third = persistent_paper.initialize_paper_account(third_root, {
+        **opening(), "account_id": "third", "initialization_id": "third-opening"})
+    with pytest.raises(ValueError, match="portfolio guard must include every"):
+        paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    assert persistent_paper.read_paper_account(root, "case-1") == initial
+    assert persistent_paper.read_paper_account(peer, "peer") == other
+    assert persistent_paper.read_paper_account(third_root, "third") == third
+    request["portfolio_guard"]["members"].append({"journal_index": journal_index, "account_id": "third",
+                                                  "expected_state_id": third["state_id"]})
+    result = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    assert result["report"]["portfolio_guard"]["allowed"]
+    assert result["report"]["portfolio_guard"]["members"] == request["portfolio_guard"]["members"]
+    assert not result["report"]["portfolio_guard"]["complete_portfolio_membership_verified"]
+    assert not result["report"]["funded_authority"]

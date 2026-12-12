@@ -29,7 +29,11 @@ from ..domain.paper_instruments import (
 from ..domain.persistent_paper import SYMBOLS, account_predecessor_cutoff
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
-from .paper_account_history import pending_account_operations, read_account_history
+from .paper_account_history import (
+    pending_account_operations,
+    read_account_history,
+    require_journal_portfolio_members,
+)
 from .paper_account_transfer_records import pending_transfers
 from .paper_account_verification import verified_account_snapshot, verify_account_state
 from .paper_history_policy import account_revision_limit, storage_migration
@@ -416,6 +420,9 @@ def assess_order_guard(registries, refs, request, contract, artifact):
     guard, at = request["portfolio_guard"], instant(request["as_of"])
     if guard["journal_refs"] != refs:
         raise ValueError("portfolio guard journal path binding differs")
+    for index, ref in enumerate(refs):
+        require_journal_portfolio_members(registries[ref], request["owner_id"], request["mandate_id"],
+            (member["account_id"] for member in guard["members"] if member["journal_index"] == index))
     risk = parse_portfolio_policy(guard["risk"])
     if not set(risk.policy.cash_assets) <= CASH_SCALES.keys():
         raise ValueError("portfolio guard requires supported cash denominations")
