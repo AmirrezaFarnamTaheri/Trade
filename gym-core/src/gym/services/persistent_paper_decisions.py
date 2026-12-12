@@ -36,7 +36,7 @@ from .paper_account_history import (
     append_account_state,
     pending_account_operations,
     read_account_history,
-    require_journal_portfolio_members,
+    require_single_account_portfolio,
 )
 from .paper_account_verification import verify_account_state
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
@@ -108,6 +108,10 @@ def _account_preflight(registry, request, consumed_at):
            and row["asset"] not in excluded
            and row["asset"] + quote_asset not in symbols for row in account["balances"]):
         raise ValueError("every existing position requires its supported current decision quote")
+    pending = pending_account_operations(registry, account_id)
+    if pending:
+        raise ValueError("paper account has an unfinished registered decision or treasury action; retry that exact request")
+    require_single_account_portfolio(registry, history)
     return previous
 
 
@@ -130,13 +134,8 @@ def _register(registry, request, evidence_root, consumed_at, source_context):
             raise ValueError("persistent request identity is bound to different inputs")
         return registration
     previous = _account_preflight(registry, request, consumed_at)
-    opening = previous["opening_declaration"]
-    require_journal_portfolio_members(registry, opening["owner_id"], opening["mandate_id"], (account_id,))
     if source_context is not None:
         _match_automation(treasury_state(previous)["contract"], source_context, consumed_at)
-    pending = pending_account_operations(registry, account_id)
-    if pending:
-        raise ValueError("paper account has an unfinished registered decision or treasury action; retry that exact request")
     if any(consumed_at - instant(row["observed_at"]) > timedelta(seconds=request["mandate"]["max_quote_age_seconds"])
            for row in request["markets"]):
         raise ValueError("declared quotes are stale at native consumption time")
@@ -187,7 +186,8 @@ def _simulate(registration, previous):
 
 
 def _publish(registry, registration):
-    previous = read_account_history(registry, registration["account_id"])[-1]
+    history = read_account_history(registry, registration["account_id"])
+    previous = history[-1]
     if (previous["id"] != registration["previous_state_id"]
             or previous["revision"] != registration["previous_revision"]):
         raise ValueError("registered decision predecessor is no longer authoritative")
@@ -195,8 +195,7 @@ def _publish(registry, registration):
         raise ValueError("persistent paper frozen evidence identity mismatch")
     if _engine_identity() != registration["source_identity"]:
         raise ValueError("unfinished persistent replay requires its registered source and runtime")
-    opening = previous["opening_declaration"]
-    require_journal_portfolio_members(registry, opening["owner_id"], opening["mandate_id"], (registration["account_id"],))
+    require_single_account_portfolio(registry, history)
     report, artifact = _simulate(registration, previous)
     report.update(effect_scope="PERSISTENT_CANONICAL_PAPER_ACCOUNT", funded_authority=False,
         financial_account_updated=artifact["head"] != previous["financial_journal_snapshot"]["head"],

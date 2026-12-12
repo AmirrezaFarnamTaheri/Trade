@@ -55,6 +55,48 @@ def require_journal_portfolio_members(registry, owner_id, mandate_id, account_id
         raise ValueError("portfolio guard must include every initialized account with this owner and mandate in the journal")
 
 
+def require_recorded_portfolio_members(registry, history, member_states):
+    """Keep previously observed membership and peer state ancestry in new execution.
+
+    The caller has verified the account history and holds the journal locks.
+    Receipts link known local accounts, not undiscovered journals or authenticated owners.
+    """
+    opening = history[-1]["opening_declaration"]
+    rows = registry.event_query("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
+        "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? "
+        "AND json_extract(body,'$.account_id')=? AND (json_type(body,'$.report.portfolio_guard')='object' "
+        "OR json_type(body,'$.report.paired_transfer.journal_refs')='object')",
+        (FAMILY, registry.store, opening["account_id"]))
+    verified = set(history.identities)
+    for key, body in rows:
+        if key not in verified:
+            raise ValueError("recorded portfolio member evidence is outside canonical history")
+        report = registry.read_record(key, body)["report"]
+        proof = report.get("portfolio_guard")
+        if proof is not None:
+            for member in proof["members"]:
+                identity = (proof["journal_refs"][member["journal_index"]], member["account_id"])
+                if identity not in member_states:
+                    raise ValueError("recorded portfolio member requires its original journal and account")
+                if member["expected_state_id"] not in member_states[identity]:
+                    raise ValueError("recorded portfolio member history omits a previously observed state")
+        receipt = report.get("paired_transfer", {})
+        if "journal_refs" in receipt and all(receipt[side]["mandate_id"] == opening["mandate_id"]
+                                             for side in ("source", "destination")):
+            required = {(receipt["journal_refs"][side], receipt[side]["account_id"])
+                        for side in ("source", "destination")}
+            if not required <= member_states.keys():
+                raise ValueError("recorded portfolio member requires its original journal and account")
+
+
+def require_single_account_portfolio(registry, history):
+    opening = history[-1]["opening_declaration"]
+    account_id = opening["account_id"]
+    require_journal_portfolio_members(registry, opening["owner_id"], opening["mandate_id"], (account_id,))
+    ref = digest(str((registry.root / "experiments.sqlite3").resolve()))
+    require_recorded_portfolio_members(registry, history, {(ref, account_id): set(history.identities)})
+
+
 def read_account_history(registry, account_id):
     """Load every revision and verify its immutable predecessor and transition."""
     rows = registry.event_query("SELECT id FROM {events} WHERE json_extract(body,'$.family')=? "

@@ -33,6 +33,7 @@ from .paper_account_history import (
     pending_account_operations,
     read_account_history,
     require_journal_portfolio_members,
+    require_recorded_portfolio_members,
 )
 from .paper_account_transfer_records import pending_transfers
 from .paper_account_verification import verified_account_snapshot, verify_account_state
@@ -427,13 +428,16 @@ def assess_order_guard(registries, refs, request, contract, artifact):
     if not set(risk.policy.cash_assets) <= CASH_SCALES.keys():
         raise ValueError("portfolio guard requires supported cash denominations")
     proposal = account_scope(request["account_id"])
-    histories, inputs = [], {}
+    histories, inputs, member_states = [], {}, {}
     for member in guard["members"]:
         ref = refs[member["journal_index"]]
         history, _, native = _assessment_state(registries[ref], member, request, at)
         histories.append((ref, history))
+        member_states[ref, member["account_id"]] = set(history.identities)
         _assessment_cash_policy(history[-1]["opening_declaration"], native, risk.policy)
         inputs[account_scope(member["account_id"])] = (native.balances, native.orders)
+    for ref, history in histories:
+        require_recorded_portfolio_members(registries[ref], history, member_states)
     pairs = _verified_peer_pairs(registries, histories)
     with TemporaryDirectory(prefix="tradinggym-order-guard-") as temporary:
         planned = restore_journal(artifact, request["account_id"], Path(temporary) / "financial.sqlite3")

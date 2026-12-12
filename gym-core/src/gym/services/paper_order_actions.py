@@ -37,7 +37,7 @@ from .paper_account_history import (
     append_account_state,
     pending_account_operations,
     read_account_history,
-    require_journal_portfolio_members,
+    require_single_account_portfolio,
 )
 from .paper_account_verification import verify_account_state
 from .paper_history_policy import (
@@ -112,6 +112,8 @@ def _preflight(registry, request, consumed_at):
                 row["instrument_id"] == instrument for row in current["order_continuity"]["orders"]
                 if row["order_id"] in current["pending_order_ids"]):
             raise ValueError("existing native orders on this instrument require explicit settlement before new admission or replacement")
+    if admission_instruction(request) and "portfolio_guard" not in request:
+        require_single_account_portfolio(registry, history)
     return previous
 
 
@@ -144,8 +146,6 @@ def _register(registry, request, evidence_root, consumed_at, *, portfolio=None):
             raise ValueError("order action identity is bound to different immutable inputs")
         return registered
     previous = _preflight(registry, request, consumed_at)
-    if admission_instruction(request) and "portfolio_guard" not in request:
-        require_journal_portfolio_members(registry, request["owner_id"], request["mandate_id"], (request["account_id"],))
     _unique_observation(registry, request)
     source, contract, origin_id = supplied if admission else None, None, None
     if admission:
@@ -204,7 +204,7 @@ def _publish(registry, registration):
         raise ValueError("registered order predecessor is no longer authoritative")
     request = registration["request"]
     if admission_instruction(request) and "portfolio_guard" not in request:
-        require_journal_portfolio_members(registry, request["owner_id"], request["mandate_id"], (request["account_id"],))
+        require_single_account_portfolio(registry, history)
     verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"] for row in history[:-1]])
     if (registration["transition_version"] != 1 or _engine_identity() != registration["source_identity"]
             or digest(registration["pinned_sources"]) != registration["inputs_sha256"]):

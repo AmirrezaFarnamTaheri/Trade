@@ -969,3 +969,96 @@ def test_guarded_order_requires_every_account_in_supplied_journals(tmp_path, mon
     assert result["report"]["portfolio_guard"]["members"] == request["portfolio_guard"]["members"]
     assert not result["report"]["portfolio_guard"]["complete_portfolio_membership_verified"]
     assert not result["report"]["funded_authority"]
+
+@pytest.mark.parametrize("side,index", [("source", 0), ("destination", 1)])
+def test_cross_journal_settlement_requires_guard_for_new_execution(tmp_path, monkeypatch, side, index):
+    from gym.services import paper_account_transfers
+    from tests.test_paper_account_transfers import cross_request, separate_accounts
+
+    roots, clock, _, _ = separate_accounts(tmp_path, monkeypatch)
+    monkeypatch.setattr(paper_order_actions, "now_utc", lambda: clock[0])
+    source_fixture(tmp_path / "evidence")
+    transfer = cross_request(clock, amount="2", reverse="0")
+    settled = paper_account_transfers.apply_paper_account_transfer(roots[0], transfer, destination_root=roots[1])
+    state = settled[side]
+    clock[0] += timedelta(seconds=1)
+    request = admission(revision=state["revision"], at=clock[0])
+    request["account_id"] = state["account_id"]
+    native = request["operation"]["decision"]
+    native["mandate"]["account_id"] = state["account_id"]
+    native["proposals"][0]["account_id"] = state["account_id"]
+    with pytest.raises(ValueError, match="recorded portfolio member"):
+        persistent_paper.persistent_paper_decision(roots[index], native, evidence_root=tmp_path / "evidence")
+    with pytest.raises(ValueError, match="recorded portfolio member"):
+        paper_order_actions.apply_paper_order_action(roots[index], request, evidence_root=tmp_path / "evidence")
+    for member, root in zip(("source", "destination"), roots, strict=True):
+        assert persistent_paper.read_paper_account(root, settled[member]["account_id"]) == settled[member]
+    assert paper_account_transfers.apply_paper_account_transfer(roots[0], transfer, destination_root=roots[1]) == settled
+
+
+def test_cross_journal_transfer_between_distinct_mandates_does_not_enroll(tmp_path, monkeypatch):
+    from gym.services import paper_account_transfers
+    from tests.test_paper_account_transfers import cross_request
+
+    root, clock, _ = setup(tmp_path, monkeypatch)
+    peer = tmp_path / "peer"
+    monkeypatch.setattr(paper_account_transfers, "now_utc", lambda: clock[0])
+    persistent_paper.initialize_paper_account(peer, {**opening(), "account_id": "destination",
+        "initialization_id": "peer-opening", "mandate_id": "independent-mandate"})
+    transfer = cross_request(clock, amount="2", reverse="0")
+    transfer["destination"]["mandate_id"] = "independent-mandate"
+    settled = paper_account_transfers.apply_paper_account_transfer(root, transfer, destination_root=peer)
+    clock[0] += timedelta(seconds=1)
+    request = admission(revision=settled["source"]["revision"], at=clock[0])
+    result = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+    assert result["revision"] == 3 and result["pending_order_ids"]
+
+
+def test_guarded_history_refuses_omitted_members_and_restored_peer_state(tmp_path, monkeypatch):
+    import copy
+    import sqlite3
+    from contextlib import closing
+
+    root, peer, clock, _, other, request = guarded_fixture(tmp_path, monkeypatch)
+    peer_path = peer / "experiments.sqlite3"
+    earlier, later = tmp_path / "earlier.sqlite", tmp_path / "later.sqlite"
+    with closing(sqlite3.connect(peer_path)) as current, closing(sqlite3.connect(earlier)) as saved:
+        current.backup(saved)
+    advance = decision()
+    advance["request_id"] = "peer-state"
+    advance["mandate"]["account_id"] = "peer"
+    advanced = persistent_paper.persistent_paper_decision(peer, advance, evidence_root=tmp_path / "evidence")
+    assert advanced["revision"] == other["revision"] + 1
+    with closing(sqlite3.connect(peer_path)) as current, closing(sqlite3.connect(later)) as saved:
+        current.backup(saved)
+    request["portfolio_guard"]["members"][1]["expected_state_id"] = advanced["state_id"]
+    opened = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    not_sent = observe(tmp_path, clock, opened, "NOT_SENT")
+    closed, _ = submit(tmp_path, clock, not_sent, {"type": "VOID_UNSENT", "order_id": opened["pending_order_ids"][0]})
+    clock[0] += timedelta(seconds=1)
+    new = admission(revision=closed["revision"], at=clock[0])
+    with pytest.raises(ValueError, match="recorded portfolio member"):
+        persistent_paper.persistent_paper_decision(root, new["operation"]["decision"], evidence_root=tmp_path / "evidence")
+    with pytest.raises(ValueError, match="recorded portfolio member"):
+        paper_order_actions.apply_paper_order_action(root, new, evidence_root=tmp_path / "evidence")
+    guard = copy.deepcopy(request["portfolio_guard"])
+    guard["members"][0]["expected_state_id"] = closed["state_id"]
+    new["portfolio_guard"] = guard
+    smaller = copy.deepcopy(new)
+    smaller["portfolio_guard"]["journal_refs"] = guard["journal_refs"][:1]
+    smaller["portfolio_guard"]["members"] = guard["members"][:1]
+    with pytest.raises(ValueError, match="recorded portfolio member"):
+        paper_order_actions.apply_paper_order_action(root, smaller, evidence_root=tmp_path / "evidence")
+    with closing(sqlite3.connect(earlier)) as saved, closing(sqlite3.connect(peer_path)) as current:
+        saved.backup(current)
+    guard["members"][1]["expected_state_id"] = other["state_id"]
+    with pytest.raises(ValueError, match="previously observed state"):
+        paper_order_actions.apply_paper_order_action(root, new, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    assert persistent_paper.read_paper_account(root, "case-1") == closed
+    with closing(sqlite3.connect(later)) as saved, closing(sqlite3.connect(peer_path)) as current:
+        saved.backup(current)
+    guard["members"][1]["expected_state_id"] = advanced["state_id"]
+    result = paper_order_actions.apply_paper_order_action(root, new, evidence_root=tmp_path / "evidence", peer_roots=[peer])
+    assert result["report"]["portfolio_guard"]["allowed"] and not result["report"]["funded_authority"]
+    assert paper_order_actions.apply_paper_order_action(root, request, peer_roots=[peer]) == opened
+

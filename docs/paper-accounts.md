@@ -263,3 +263,21 @@ admission controls. Independent, unsupplied journal files cannot be discovered
 by this check, and declared owners and mandates are not authenticated.
 Global portfolio enrollment, coordinated rebalancing and funded authority
 are not established.
+
+New execution also retains known dependencies from verified canonical history.
+A committed same-owner, same-mandate cross-journal settlement requires both
+participants on subsequent guarded admissions and sends; the recorded
+relationship exists in both journals. A successful guard additionally pins
+its selected members and the observed state ancestry in the target journal:
+subsequent orders may not omit those members or assess a peer restored before
+an already observed state. Exact completed retries and non-admission lifecycle
+closure remain available. The settlement and unfinished-operation barriers
+are checked before the membership gate.
+
+This is conservative dependency retention, not universal registration of a
+portfolio or its risk policy. A guard alone still writes only the target
+journal; it cannot enroll an otherwise unlinked peer for that peer's future
+independent actions. A transfer across distinct mandates does not merge them.
+Independent journals not yet linked or recorded, cross-host consensus,
+coordinated controller execution, and authenticated external rights remain
+outside this contract.
