@@ -452,10 +452,11 @@ Use `gymctl workbench paper-fx-plan ROOT INPUT --peer-root PEER` with
 the same enrolled group as FX execution. Schema
 `tradinggym-paper-fx-plan/1` has the batch fields `schema`,
 `request_id`, `portfolio_guard`, and `actions`, plus
-`target_cash_weights` and `max_marked_loss_quote`. One to eight distinct
-account conversions may be supplied. The first candidate belongs to the
-primary journal; all registered members, including verification-only
-accounts, must still be selected. Targets cover exactly the registered
+`target_cash_weights` and `max_marked_loss_quote`. One to sixteen candidate conversions may be supplied for up to eight
+accounts, with at most four alternatives per account and 1,024 possible
+combinations. Candidate request IDs must be unique. The first candidate
+belongs to the primary journal; all registered members, including
+verification-only accounts, must still be selected. Targets cover exactly the registered
 cash denominations and sum to one. Weights and the loss cap are bounded
 nonnegative decimal or rational strings, not floats.
 
@@ -465,18 +466,23 @@ spendable custody. Candidate native FX effects are prepared without writing
 to the account journals. Every supplied instruction must satisfy native
 revision, clock, quote, rights, denomination and cash requirements; invalid
 candidate instructions fail closed instead of being silently dropped.
-The exhaustive bounded search considers up to 256 subsets, including no
-trade, with exact rational arithmetic. It minimizes the sum of absolute
+The exhaustive bounded search considers every combination of zero or one
+candidate per account, including no trade, with exact rational arithmetic.
+Alternative sizes may share a finite quote only within one account and
+with identical denominations, rates, capacity, fees, rights and clocks.
+Quotes cannot be reused across accounts. Native batch execution still
+requires distinct accounts and distinct quote references. It minimizes the sum of absolute
 marked denomination gaps to target values fixed at preconversion cash
 wealth, then the sum of positive per-leg marked losses, leg count and
-account identity. The loss cap is expressed in the registered quote asset;
+account/candidate identity. The loss cap is expressed in the registered quote asset;
 apparent marked gains cannot offset positive losses for this budget.
 Each potentially better subset is evaluated as one indivisible native
 cash effect under the existing aggregate stressed risk policy. A subset
 must strictly improve the target deviation to be proposed.
 
 The result includes exact marked values, deviations, loss, selected
-accounts and a proposed existing financial-action or FX-batch request.
+account and request IDs, and a proposed existing financial-action or
+FX-batch request containing only the selected instructions.
 Journal references are reordered if the chosen primary account differs
 from the planning primary. No operation is emitted if no feasible subset
 improves the target. Planning holds the existing cooperative journal locks

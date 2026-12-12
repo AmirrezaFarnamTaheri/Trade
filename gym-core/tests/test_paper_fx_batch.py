@@ -363,3 +363,68 @@ def test_fx_plan_cli_is_read_only(batch, tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["read_only"] is True
     assert journal_metadata(roots) == before
     assert_unchanged(batch)
+
+
+def test_fx_plan_selects_one_exact_size_per_account_and_preserves_quote_capacity(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, accounts, packet = batch
+    smaller = copy.deepcopy(packet["actions"][0])
+    smaller["request_id"] = "small-conversion"
+    quote = CashFXTerms.from_body(smaller["operation"]["terms"])
+    smaller["operation"]["terms"] = replace(quote, source_quanta=500_000, conversion_id="small-exchange").body()
+    packet["actions"].insert(1, smaller)
+    before = journal_metadata(roots)
+    result = plan_paper_fx_batch(roots[0], plan_packet(packet, weights={
+        "USDT": str(Fraction(2017, 2020)), "USD": str(Fraction(1, 1010)), "TMN": str(Fraction(1, 2020))}),
+                                peer_roots=roots[1:])
+    assert result["selected_account_ids"] == sorted(row["account_id"] for row in accounts)
+    assert result["selected_request_ids"] == ["small-conversion", packet["actions"][2]["request_id"]]
+    assert result["subsets_considered"] == 6
+    execution = result["execution"]
+    assert execution["command"] == "paper-fx-batch"
+    assert execution["request"]["actions"] == [smaller, packet["actions"][2]]
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+    with pytest.raises(ValueError, match="distinct account"):
+        apply(batch)
+    executed = apply((*batch[:3], execution["request"]))
+    first = executed["states"][accounts[0]["account_id"]]
+    assert balances(first)["TMN", "CLEARING_UNSETTLED", "cash-fx:small-exchange"] == 59900
+    assert balances(first)["USDT", "ASSET_AVAILABLE", ""] == 999490000
+
+
+@pytest.mark.parametrize("batch", [True], indirect=True)
+def test_fx_plan_rejects_duplicate_candidate_ids_and_inconsistent_shared_quotes(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, _, packet = batch
+    duplicate = copy.deepcopy(packet["actions"][0])
+    packet["actions"].insert(1, duplicate)
+    with pytest.raises(ValueError, match="distinct candidate request"):
+        plan_paper_fx_batch(roots[0], plan_packet(packet), peer_roots=roots[1:])
+    duplicate["request_id"] = "alternate"
+    quote = CashFXTerms.from_body(duplicate["operation"]["terms"])
+    duplicate["operation"]["terms"] = replace(quote, rate_numerator=quote.rate_numerator + 1).body()
+    with pytest.raises(ValueError, match="distinct quote evidence"):
+        plan_paper_fx_batch(roots[0], plan_packet(packet), peer_roots=roots[1:])
+    packet["actions"].pop(1)
+    packet["actions"][1]["operation"]["terms"]["quote_evidence_ref"] = packet["actions"][0]["operation"]["terms"]["quote_evidence_ref"]
+    with pytest.raises(ValueError, match="distinct quote evidence"):
+        plan_paper_fx_batch(roots[0], plan_packet(packet), peer_roots=roots[1:])
+    assert_unchanged(batch)
+
+
+@pytest.mark.parametrize("batch", [True], indirect=True)
+def test_fx_plan_rejects_excessive_alternatives_before_native_preparation(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, _, packet = batch
+    source = packet["actions"][0]
+    for index in range(4):
+        candidate = copy.deepcopy(source)
+        candidate["request_id"] = f"additional-choice-{index}"
+        packet["actions"].append(candidate)
+    with pytest.raises(ValueError, match="four alternatives"):
+        plan_paper_fx_batch(roots[0], plan_packet(packet), peer_roots=roots[1:])
+    assert_unchanged(batch)

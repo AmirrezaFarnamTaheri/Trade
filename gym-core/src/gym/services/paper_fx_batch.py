@@ -1,6 +1,7 @@
 """Atomic FX allocation across a fixed, enrolled group of PAPER accounts."""
 
 import json
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,7 +12,7 @@ from ..domain.model import iso
 from ..domain.paper_financial_actions import validate_request
 from ..domain.paper_order_actions import validate_portfolio_guard
 from ..domain.persistent_paper import FAMILY
-from ..domain.portfolio.paper_sizing import choose_cash_allocation
+from ..domain.portfolio.paper_sizing import cash_choice_count, choose_cash_alternatives
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from . import paper_financial_actions as financial
@@ -38,14 +39,36 @@ def _local_guard(guard, index):
             "members": [{**row, "journal_index": indices.index(row["journal_index"])} for row in guard["members"]]}
 
 
-def _actions(packet, refs, *, minimum=2):
+def _validate_action_choices(actions, *, planning):
+    counts = Counter(request["account_id"] for request in actions)
+    if planning:
+        cash_choice_count(counts.values())
+        if len({request["request_id"] for request in actions}) != len(actions):
+            raise ValueError("FX allocation requires distinct candidate request identities")
+    elif len(counts) != len(actions):
+        raise ValueError("FX batch requires distinct account conversions")
+    quotes = {}
+    for request in actions:
+        terms = request["operation"]["terms"]
+        ref = terms["quote_evidence_ref"]
+        # The same finite quote can offer alternative sizes to one account.
+        # Its denomination, rate, capacity, fees, rights and clocks must agree.
+        binding = (request["account_id"], {key: value for key, value in terms.items()
+                   if key not in ("conversion_id", "source_quanta")})
+        if ref in quotes and (not planning or quotes[ref] != binding):
+            raise ValueError("FX batch requires distinct quote evidence references across accounts or differing quote terms")
+        quotes[ref] = binding
+
+
+def _actions(packet, refs, *, planning=False):
     fields(packet, "schema request_id portfolio_guard actions")
     if packet["schema"] != SCHEMA or len(json.dumps(packet, allow_nan=False).encode()) > 512 * 1024:
         raise ValueError("a bounded PAPER FX batch is required")
     identifier(packet["request_id"], "FX batch request")
     actions, guard = packet["actions"], packet["portfolio_guard"]
-    if type(actions) is not list or not minimum <= len(actions) <= 8:
-        raise ValueError(f"FX allocation requires {minimum} to eight distinct account conversions")
+    minimum, maximum = (1, 16) if planning else (2, 8)
+    if type(actions) is not list or not minimum <= len(actions) <= maximum:
+        raise ValueError(f"FX allocation requires {minimum} to {maximum} conversion candidates")
     for request in actions:
         validate_request(request)
         if request["operation"]["type"] != CashFXPhase.EXECUTE.value or "portfolio_guard" in request:
@@ -56,10 +79,7 @@ def _actions(packet, refs, *, minimum=2):
         raise ValueError("portfolio guard journal path binding differs")
     if any(any(request[key] != first[key] for key in ("owner_id", "mandate_id", "as_of")) for request in actions):
         raise ValueError("FX batch requires one owner, mandate and execution cutoff")
-    if len({request["account_id"] for request in actions}) != len(actions):
-        raise ValueError("FX batch requires distinct account conversions")
-    if len({request["operation"]["terms"]["quote_evidence_ref"] for request in actions}) != len(actions):
-        raise ValueError("FX batch requires distinct quote evidence references")
+    _validate_action_choices(actions, planning=planning)
     membership = {row["account_id"]: row["journal_index"] for row in guard["members"]}
     localized = []
     for request in actions:
@@ -135,7 +155,7 @@ def verify_batch_leg(registry, registration, state):
         raise ValueError("FX batch leg lacks its local atomic completion receipt")
 
 
-def _prepare_candidates(registries, actions, assessment, consumed):
+def _prepare_candidates(registries, actions, assessment, consumed, *, planning=False):
     risk = assessment[0]
     effects, post_states = [], {}
     for ref, request, terms in actions:
@@ -152,8 +172,13 @@ def _prepare_candidates(registries, actions, assessment, consumed):
         if native.reconciliation_breaks:
             raise ValueError("FX batch cannot authorize an unreconciled cash effect")
         _assessment_cash_policy(previous["opening_declaration"], native, risk.policy)
-        post_states[account_scope(request["account_id"])] = (native.balances, native.orders)
-        effects.append((ref, request, identity, previous, effect))
+        scope = account_scope(request["account_id"])
+        state = (native.balances, native.orders)
+        if planning:
+            post_states.setdefault(scope, {})[request["request_id"]] = state
+        else:
+            post_states[scope] = state
+            effects.append((ref, request, identity, previous, effect))
     return effects, post_states
 
 
@@ -227,7 +252,7 @@ def apply_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
 
 
 def _execution_packet(packet, selected):
-    chosen = [request for request in packet["actions"] if request["account_id"] in selected]
+    chosen = [request for request in packet["actions"] if request["request_id"] in selected]
     if not chosen:
         return None
     guard = packet["portfolio_guard"]
@@ -249,27 +274,29 @@ def plan_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
     paths = _assessment_paths(root, peer_roots)
     refs = [digest(str(path)) for path in paths]
     batch = {"schema": SCHEMA, **{key: packet[key] for key in ("request_id", "portfolio_guard", "actions")}}
-    actions = _actions(batch, refs, minimum=1)
+    actions = _actions(batch, refs, planning=True)
     first = actions[0][1]
     with research_decimal_context(160), read_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
         if _reciprocal(registries, first, request_id=packet["request_id"]) is not None:
             raise ValueError("FX allocation plan requires an unused batch request identity")
         consumed = financial.now_utc()
         assessment = prepare_enrolled_cash_guard(registries, refs, first, consumed_at=consumed)
-        _, post_states = _prepare_candidates(registries, actions, assessment, consumed)
+        _, post_states = _prepare_candidates(registries, actions, assessment, consumed, planning=True)
         risk, _, inputs, enrollment, _ = assessment
-        choice = choose_cash_allocation(risk.policy, inputs, post_states, packet["target_cash_weights"],
-                                       packet["max_marked_loss_quote"])
+        choice = choose_cash_alternatives(risk.policy, inputs, post_states, packet["target_cash_weights"],
+                                         packet["max_marked_loss_quote"])
     selected = [scope.account_id for scope in choice["selected"]]
+    request_ids = [key for _, key in choice["selected_candidates"]]
     report = choice["risk_report"]
     return {"schema": PLAN_SCHEMA, "status": "PROPOSED" if selected else "NO_IMPROVING_FEASIBLE_ALLOCATION",
             "request_sha256": digest({"request": packet, "store": store}), "enrollment_sha256": enrollment,
             "as_of": first["as_of"], "observed_at": iso(consumed), "quote_asset": risk.policy.quote_asset,
-            "selected_account_ids": selected, "subsets_considered": choice["subsets_considered"],
+            "selected_account_ids": selected, "selected_request_ids": request_ids,
+            "subsets_considered": choice["subsets_considered"],
             **{key: {asset: str(value) for asset, value in choice[key].items()}
                for key in ("before_values", "target_values", "projected_values")},
             **{key: str(choice[key]) for key in ("deviation_before", "deviation_after",
                                                 "marked_loss_budget_used", "net_marked_loss")},
             "risk_bounds": risk_bounds(report) if report is not None else [],
-            "execution": _execution_packet(batch, selected), "read_only": True, "atomic_admission": False,
+            "execution": _execution_packet(batch, request_ids), "read_only": True, "atomic_admission": False,
             "financial_account_updated": False, "funded_authority": False, "marks_authenticity_verified": False}
