@@ -1,0 +1,94 @@
+[
+  {
+    "evidence": {
+      "document": {
+        "authority": "UNKNOWN",
+        "locator": "synthetic:value",
+        "sha256": "09a270d6275d619ba7e6359c9152d3ac1e0e3c6a3af9e074f26a6523d6ccf4f9",
+        "uri": "urn:tradinggym:synthetic:synthetic-note"
+      },
+      "expires_at": "2026-12-10T10:34:24.947522Z",
+      "measure": {
+        "currency": null,
+        "kind": "TEXT",
+        "scale": 0
+      },
+      "reporting_context": {
+        "basis": "INSTANT",
+        "concept": "CustodyRestriction",
+        "dimensions": {},
+        "period_end": "2026-12-10T09:34:24.947522Z",
+        "period_start": "2026-12-10T09:34:24.947522Z",
+        "taxonomy": "synthetic-example"
+      },
+      "revision": 0,
+      "rights": {
+        "basis": "New synthetic demonstration authored for this run, not a real market or issuer statement",
+        "expires_at": null,
+        "status": "DECLARED_ALLOWED",
+        "uses": [
+          "RESEARCH_READ",
+          "DERIVE",
+          "STORE",
+          "DISPLAY"
+        ]
+      },
+      "status": "ACTIVE",
+      "supersedes": []
+    },
+    "kind": "NEWS",
+    "published_at": "2026-12-10T09:34:24.947522Z",
+    "revision_at": null,
+    "series": "synthetic-example",
+    "source_id": "synthetic-note",
+    "subject": "paper:BTCUSDT",
+    "unit": "text",
+    "value": "Synthetic custody access is restricted."
+  },
+  {
+    "evidence": {
+      "document": {
+        "authority": "UNKNOWN",
+        "locator": "synthetic:value",
+        "sha256": "91539d7445b231b3612c4f68bd077160bb791bd7b826df57ce0ee7f2807986cb",
+        "uri": "urn:tradinggym:synthetic:synthetic-macro"
+      },
+      "expires_at": "2026-12-10T10:34:24.947522Z",
+      "measure": {
+        "currency": null,
+        "kind": "RATIO",
+        "scale": 0
+      },
+      "reporting_context": {
+        "basis": "INSTANT",
+        "concept": "InflationScenario",
+        "dimensions": {},
+        "period_end": "2026-12-10T09:34:24.947522Z",
+        "period_start": "2026-12-10T09:34:24.947522Z",
+        "taxonomy": "synthetic-example"
+      },
+      "revision": 0,
+      "rights": {
+        "basis": "New synthetic demonstration authored for this run, not a real market or issuer statement",
+        "expires_at": null,
+        "status": "DECLARED_ALLOWED",
+        "uses": [
+          "RESEARCH_READ",
+          "DERIVE",
+          "STORE",
+          "DISPLAY"
+        ]
+      },
+      "status": "ACTIVE",
+      "supersedes": []
+    },
+    "kind": "MACRO",
+    "published_at": "2026-12-10T09:34:24.947522Z",
+    "revision_at": null,
+    "series": "synthetic-example",
+    "source_id": "synthetic-macro",
+    "subject": "scenario-inflation",
+    "unit": "dimensionless",
+    "value": "0.07"
+  }
+]

@@ -7,6 +7,7 @@ from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
 from ..domain.bars import qualified
 from ..domain.execution_costs import fit_square_root_impact
 from ..domain.market_models import fields, instant
@@ -24,7 +25,7 @@ def _hourly_fees(root: Path, symbol, start, end):
         return {}
     conn = None
     try:
-        conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+        conn = open_readonly_sqlite(path)
         raw = conn.execute(
             "SELECT observed_at,snapshot_json FROM external_account_snapshots "
             "WHERE account_id='main' ORDER BY sequence DESC LIMIT 10000").fetchall()

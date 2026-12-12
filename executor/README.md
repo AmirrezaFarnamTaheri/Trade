@@ -1,13 +1,14 @@
 # Rust Executor
 
-The Windows service remains **DISARMED / NOT CERTIFIED**. In source, an elevated owner step can arm a one-shot
-LIMIT submission (ADR 0007); that build is not installed, not qualified and not armed. The installed service has no
-funded submission path. Neither has cancellation or protective-exit transport.
+The source starts **DISARMED** and includes a separately gated, elevated-owner path for one-shot
+LIMIT submission (ADR 0007). Source implementation does not establish installed-host qualification or
+funded authority. The last dated installed evidence describes a read-only bundle; it does not establish current
+host state. No certified cancellation or protective-exit transport is claimed.
 Stages: [capabilities](../gym-core/docs/capabilities.md#stages).
 
 - `exec-core`: authority/stop policies, exact order/reservation state and seeded Fake Venue scenarios.
 - `exec-store`: single-writer SQLite WAL ledger with FULL-synchronous commits and stored-byte hash verification.
-- `exec-ipc`: bounded stop, credential provisioning and read-only account contracts.
+- `exec-ipc`: bounded stop, credential provisioning, account, operator-review, arming and submission contracts.
 - `exec-svc`: restricted LocalService host, independent authenticated STOP listener,
   elevated provisioning/account-read pipe, service-context DPAPI custody and explicit recovery startup.
 
@@ -38,8 +39,8 @@ cargo test --locked --workspace --all-targets
 cargo clippy --locked --workspace --all-targets -- -D warnings
 ```
 
-Earlier read-only, offline-recovery, backup and order-ticket preparation PRs have merged. The current combined work is
-in PR #18; merging code does not certify a money path. See
+Current source ownership is recorded in the [repository ownership map](../docs/current-ownership.md) and the
+[control-client ownership guide](docs/control-client-ownership.md). Merging code does not certify a money path. See
 [service security status](docs/service-security-status.md) for implemented
 boundaries and installed-host/venue gates, and
 [Windows setup](docs/windows-service-bootstrap.md) for protected installation.
@@ -55,8 +56,13 @@ boundaries and installed-host/venue gates, and
    The script verifies with .NET's ECDSA only (no user-writable code) and keeps the manifest as `bundle.sha256`, against
    which the Python adapters re-hash `gym-account-read.exe` and `gym-review.exe` before every launch.
 
-## Test-only and unwired paths
+## Mounted source and retained recovery contracts
 
-`exec_ipc::review_v2` (TGREVW02), `offline_recovery::reserve_prepared_intent`, `exec_core::holds`,
-`exec_core::arming` and `exec_core::available` are exported and tested but not mounted by the service. They
-belong to the funded flow, which stays absent until the pre-funding checks pass; see ADRs 0003 and 0006.
+`exec_ipc::review_v2` (TGREVW02) is mounted by `operate_pipe`. Native balance receipt validation uses
+`exec_core::available`; owner-evidence and arming services use `exec_core::arming`; durable order recovery uses
+`exec_core::holds`. These source consumers retain their independent authority and evidence checks.
+
+`offline_recovery::reserve_prepared_intent` remains an exported offline/test entry point into the shared reservation
+implementation. Native admission uses `reserve_prepared_with_hold` to include the conservative outgoing-base fee.
+Both contracts and legacy replay remain because stored histories and reviewed callers use their distinct semantics.
+See the [native lifecycle](docs/native-order-lifecycle.md) for source behavior and the dated installed-host limits.

@@ -8,6 +8,7 @@ import json
 from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal, localcontext
 
+from ..adapters.snapshot_io import read_legacy_jsonl
 from ..domain.allocation import daily_target
 from ..domain.bars import qualified
 from ..domain.model import UTC, iso
@@ -21,11 +22,7 @@ DAY = timedelta(days=1)
 
 
 def journal(root):
-    path = root / JOURNAL
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8") as lines:
-        return [json.loads(line) for line in lines if line.strip()]
+    return read_legacy_jsonl(root / JOURNAL)
 
 
 def run_day(db, root, symbols, now, *, cash=Decimal(1000), fee_rate=Decimal("0.001"),

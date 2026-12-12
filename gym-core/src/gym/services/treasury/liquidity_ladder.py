@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from .liquidity_contracts import (
+    DatedFXConversion,
     DatedLiability,
     DatedReceivable,
     DatedTransfer,
@@ -41,6 +42,20 @@ class TransferOutcome:
 
 
 @dataclass(frozen=True, slots=True)
+class FXConversionOutcome:
+    conversion_id: str
+    status: str
+    source_node: str
+    destination_node: str
+    source_debit_quanta: int
+    destination_credit_quanta: int
+    source_fee_quanta: int
+    destination_fee_quanta: int
+    quote_evidence_ref: str
+    rights_evidence_ref: str
+
+
+@dataclass(frozen=True, slots=True)
 class LiquidityBalance:
     node_id: str
     owner_id: str
@@ -65,6 +80,7 @@ class LiquidityScenario:
     liabilities: tuple[LiabilityOutcome, ...]
     transfers: tuple[TransferOutcome, ...]
     balances: tuple[LiquidityBalance, ...]
+    conversions: tuple[FXConversionOutcome, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,6 +101,7 @@ class LiquidityLadderReport:
 def evaluate_liquidity_ladder(
     *, as_of: datetime, accounts: tuple[LiquidityAccount, ...], liabilities: tuple[DatedLiability, ...],
     receivables: tuple[DatedReceivable, ...] = (), transfers: tuple[DatedTransfer, ...] = (),
+    conversions: tuple[DatedFXConversion, ...] = (),
     evidence_kind: str = "CALLER_SUPPLIED_UNVERIFIED",
 ) -> LiquidityLadderReport:
     """Assess exact cash by account, denomination and deadline without mutations.
@@ -98,7 +115,7 @@ def evaluate_liquidity_ladder(
     if evidence_kind not in ("SYNTHETIC", "CALLER_SUPPLIED_UNVERIFIED"):
         raise ValueError("liquidity inputs cannot assert verified financial authority")
     as_of = instant(as_of)
-    nodes = validate_inputs(as_of, accounts, liabilities, receivables, transfers)
+    nodes = validate_inputs(as_of, accounts, liabilities, receivables, transfers, conversions)
     warnings = ["READ_ONLY_SCENARIO_NOT_ACCOUNT_AUTHORITY", "SETTLEMENT_WINDOWS_AND_RIGHTS_ARE_CALLER_SUPPLIED"]
     if any(row.observed_at is None for row in accounts):
         warnings.append("ACCOUNT_SNAPSHOT_TIME_NOT_INDEPENDENTLY_BOUND")
@@ -108,14 +125,16 @@ def evaluate_liquidity_ladder(
         warnings.append("PAST_DUE_OBLIGATIONS_AT_SNAPSHOT")
     if any(row.reserved_quanta for row in accounts):
         warnings.append("RESERVATIONS_AND_COLLATERAL_EXCLUDED_FROM_SPENDABLE_CASH")
-    args = as_of, nodes, liabilities, receivables, transfers
+    if conversions:
+        warnings.append("FX_QUOTES_ARE_DECLARED_FINITE_SCENARIOS_NOT_EXECUTED_SETTLEMENTS")
+    args = as_of, nodes, liabilities, receivables, transfers, conversions
     results = tuple(_scenario(name, *args) for name in ("CURRENT_CASH_NO_TRANSFER", "EARLIEST_SETTLEMENT", "LATEST_SETTLEMENT"))
     if any(row.unscheduled_gross_debt_quanta for row in results[0].balances):
         warnings.append("UNSCHEDULED_GROSS_DEBT_REQUIRES_DUE_DATE_EVIDENCE")
     return LiquidityLadderReport(as_of, evidence_kind, *results, tuple(warnings))
 
 
-def _events(name, as_of, liabilities, receivables, transfers):
+def _events(name, as_of, liabilities, receivables, transfers, conversions):
     events = {as_of: []}
     for row in liabilities:
         events.setdefault(max(as_of, row.due_at), []).append(("DUE", row))
@@ -127,6 +146,9 @@ def _events(name, as_of, liabilities, receivables, transfers):
         for row in transfers:
             events.setdefault(row.send_at, []).append(("SEND", row))
             events.setdefault(row.arrive_at, []).append(("ARRIVE", row))
+        for row in conversions:
+            events.setdefault(row.send_at, []).append(("FX_SEND", row))
+            events.setdefault(row.arrive_at, []).append(("FX_ARRIVE", row))
     return events
 
 
@@ -165,7 +187,25 @@ def _send(row, at, nodes, cash):
     return reason
 
 
-def _apply_arrivals(rows, cash, receivable, transfers):
+def _send_fx(row, at, nodes, cash):
+    source, target = nodes[row.source_node], nodes[row.destination_node]
+    if at >= row.quote_expires_at:
+        return "QUOTE_EXPIRED"
+    if at >= row.rights_expires_at:
+        return "RIGHTS_EXPIRED"
+    if row.source_quanta > row.max_source_quanta:
+        return "QUOTE_CAPACITY_EXCEEDED"
+    if not _accessible(source, at, withdrawal=True):
+        return "SOURCE_ACCESS_UNAVAILABLE"
+    if not _accessible(target, row.arrive_at, withdrawal=True):
+        return "DESTINATION_ACCESS_UNAVAILABLE"
+    if cash[row.source_node] - source.minimum_buffer_quanta < row.source_debit_quanta:
+        return "INSUFFICIENT_ACCESSIBLE_CASH"
+    cash[row.source_node] -= row.source_debit_quanta
+    return "IN_TRANSIT"
+
+
+def _apply_arrivals(rows, cash, receivable, transfers, conversions):
     for kind, row in rows:
         if kind == "RECEIPT":
             cash[row.node_id] += row.amount_quanta
@@ -173,24 +213,31 @@ def _apply_arrivals(rows, cash, receivable, transfers):
         elif kind == "ARRIVE" and transfers.get(row.transfer_id) == "IN_TRANSIT":
             cash[row.destination_node] += row.amount_quanta
             transfers[row.transfer_id] = "SETTLED_IN_SCENARIO"
+        elif kind == "FX_ARRIVE" and conversions.get(row.conversion_id) == "IN_TRANSIT":
+            cash[row.destination_node] += row.destination_credit_quanta
+            conversions[row.conversion_id] = "SETTLED_IN_SCENARIO"
 
 
-def _scenario(name, as_of, nodes, liabilities, receivables, transfers):
+def _scenario(name, as_of, nodes, liabilities, receivables, transfers, conversions):
     cash = {key: row.available_quanta for key, row in nodes.items()}
     receivable = {key: row.receivable_quanta for key, row in nodes.items()}
     payments = {row.liability_id: [0, 0] for row in liabilities}
     missed, due = {}, {}
     moves = dict.fromkeys((row.transfer_id for row in transfers), "NOT_APPLIED_BASELINE")
-    for at, rows in sorted(_events(name, as_of, liabilities, receivables, transfers).items()):
-        _apply_arrivals(rows, cash, receivable, moves)
+    exchanges = dict.fromkeys((row.conversion_id for row in conversions), "NOT_APPLIED_BASELINE")
+    for at, rows in sorted(_events(name, as_of, liabilities, receivables, transfers, conversions).items()):
+        _apply_arrivals(rows, cash, receivable, moves, exchanges)
         due.update((row.liability_id, row) for kind, row in rows if kind == "DUE")
         _pay_due(at, nodes, cash, due, payments)
         for kind, row in rows:
             if kind == "DUE":
                 missed[row.liability_id] = row.amount_quanta - payments[row.liability_id][0]
-        for kind, row in sorted(rows, key=lambda event: getattr(event[1], "transfer_id", "")):
+        outgoing = ((kind, row) for kind, row in rows if kind in ("SEND", "FX_SEND"))
+        for kind, row in sorted(outgoing, key=lambda event: _movement_id(*event)):
             if kind == "SEND":
                 moves[row.transfer_id] = _send(row, at, nodes, cash)
+            else:
+                exchanges[row.conversion_id] = _send_fx(row, at, nodes, cash)
     outcomes = tuple(LiabilityOutcome(
         row.liability_id, row.node_id, row.due_at, row.amount_quanta,
         *payments[row.liability_id], missed[row.liability_id], row.amount_quanta - sum(payments[row.liability_id]),
@@ -203,7 +250,21 @@ def _scenario(name, as_of, nodes, liabilities, receivables, transfers):
     feasible = not any(row.missed_at_due_quanta for row in outcomes) and not any(
         row.unscheduled_gross_debt_quanta for row in balances
     )
-    return LiquidityScenario(name, feasible, outcomes, transfer_outcomes, balances)
+    return LiquidityScenario(name, feasible, outcomes, transfer_outcomes, balances,
+                             tuple(_fx_outcome(row, exchanges[row.conversion_id])
+                                   for row in sorted(conversions, key=lambda row: row.conversion_id)))
+
+
+def _movement_id(kind, row):
+    return row.transfer_id if kind == "SEND" else row.conversion_id
+
+
+def _fx_outcome(row, status):
+    settled = status == "SETTLED_IN_SCENARIO"
+    return FXConversionOutcome(row.conversion_id, status, row.source_node, row.destination_node,
+        row.source_debit_quanta if settled else 0, row.destination_credit_quanta if settled else 0,
+        row.source_fee_quanta if settled else 0, row.destination_fee_quanta if settled else 0,
+        row.quote_evidence_ref, row.rights_evidence_ref)
 
 
 def _balances(nodes, liabilities, outcomes, cash, receivable):

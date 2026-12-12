@@ -10,13 +10,13 @@ Run from gym-core: `uv run --no-sync python scripts/implied_rate.py --db ../data
 from __future__ import annotations
 
 import argparse
-import sqlite3
 import sys
 from datetime import datetime
 from math import log
 from pathlib import Path
 from statistics import fmean, median, pvariance
 
+from gym.adapters.sqlite_access import open_readonly_sqlite
 from gym.domain.performance import _moments, deflated_sharpe, probabilistic_sharpe
 
 HOURS, THRESHOLDS = (24, 72), (0.005, 0.01, 0.02)
@@ -105,7 +105,7 @@ def closes(connection, symbol: str) -> dict[str, float]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--db", type=Path, required=True)
-    connection = sqlite3.connect(f"file:{parser.parse_args().db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(parser.parse_args().db)
     rows = gaps(*(closes(connection, symbol) for symbol in ("USDTTMN", "BTCTMN", "BTCUSDT")))
     if len(rows) < 1000:
         print(f"only {len(rows)} shared hourly closes; backfill the three markets first", file=sys.stderr)

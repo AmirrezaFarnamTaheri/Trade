@@ -17,8 +17,8 @@ from ..domain.model import (
     iso,
     parse_ts,
 )
-from .market_schema_v8 import MARKET_SCHEMA_V8
-from .public_venue_metadata import PUBLIC_METADATA_SCHEMA
+from .market_schema import MIGRATIONS as MIGRATIONS
+from .market_schema import market_schema_version, migrate_market_schema
 from .segments import (  # noqa: F401
     DiskLow,
     _vintage_digest,
@@ -38,55 +38,14 @@ from .segments import (
 from .segments import (
     storage_forecast as _storage_forecast,
 )
-from .sqlite_migrations import enable_wal, execute_schema
+from .sqlite_access import open_existing_writable_sqlite, open_readonly_sqlite
+from .sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    immediate_transaction,
+    preflight_schema,
+)
 from .storage_policy import MIN_FREE_BYTES
-
-# Forward-only migrations; index = schema version - 1.
-MIGRATIONS = [
-    """
-    create table instruments(instrument_id text primary key, venue text, symbol text, base text, quote text,
-        kind text, names text);
-    create table instrument_specs(instrument_id text, valid_from text, valid_to text, spec text, source text,
-        primary key(instrument_id, valid_from));
-    create table trades(instrument_id text, ts_event text, ts_avail text, price text, qty text, aggressor text,
-        seg_ref text);
-    create index trades_avail on trades(instrument_id, ts_avail);
-    create table book_top(instrument_id text, ts_event text, ts_avail text, bid text, ask text, bid_qty text,
-        ask_qty text, depth_ref text, flags text);
-    create index book_top_avail on book_top(instrument_id, ts_avail);
-    create table quality_events(ts text, instrument_id text, flag text, detail text);
-    create table segments(seg_id text primary key, path text, seq_from integer, seq_to integer, sha256 text,
-        bytes integer, closed_at text);
-    create table regime_events(seq integer primary key autoincrement, ts text, op text, rule_id text,
-        body text, actor text);
-    """,
-    """
-    create table venue_candles(instrument_id text, resolution text, t text, o text, h text, l text, c text, v text,
-        fetched_at text, primary key(instrument_id, resolution, t));
-    """,
-    """
-    create table candle_vintages(instrument_id text, resolution text, t text, o text, h text, l text, c text, v text,
-        fetched_at text, primary key(instrument_id, resolution, t, fetched_at));
-    insert into candle_vintages select * from venue_candles;
-    create trigger retain_candle_vintage before delete on candle_vintages begin select raise(abort,'retain candle vintage'); end;
-    create trigger freeze_candle_vintage before update on candle_vintages begin select raise(abort,'immutable candle vintage'); end;
-    """,
-    """
-    create table collector_publication(singleton integer primary key check(singleton=1), through text not null);
-    """,
-    """
-    alter table book_top add column depth text;
-    """,
-    """
-    create index trades_event on trades(instrument_id, ts_event);
-    create index book_top_time on book_top(ts_avail);
-    """,
-    """
-    alter table book_top add column bid_ref text;
-    alter table book_top add column ask_ref text;
-    """,
-    MARKET_SCHEMA_V8,
-]
 
 
 class SegmentWriter(_SegmentWriter):
@@ -124,48 +83,29 @@ def _clock_values(row) -> tuple:
 class MarketDB:
     def __init__(self, path: Path, *, readonly=False, publication_writer=False):
         if readonly or publication_writer:
-            mode = "ro" if readonly else "rw"
-            self.c = sqlite3.connect(path.resolve().as_uri() + f"?mode={mode}", uri=True,
-                                     isolation_level=None, timeout=0 if publication_writer else 30.0)
+            if readonly:
+                self.c = open_readonly_sqlite(path, isolation_level=None, timeout=0 if publication_writer else 30.0)
+            else:
+                self.c = open_existing_writable_sqlite(path, isolation_level=None, timeout=0)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             self.c = sqlite3.connect(path, isolation_level=None, timeout=30.0)
         try:
             if publication_writer:
-                self.schema_version = self.c.execute("PRAGMA user_version").fetchone()[0]
-                if readonly or self.schema_version != len(MIGRATIONS):
-                    raise ValueError("publication requires a current writable market store")
+                self.schema_version = preflight_schema(
+                    self.c, lambda conn: market_schema_version(conn, readonly=readonly, publication=True))
                 self.c.execute("PRAGMA synchronous=NORMAL")
                 self.c.execute("PRAGMA wal_autocheckpoint=0")
                 return
-            self.c.execute("pragma busy_timeout=30000")
-            v = self.c.execute("pragma user_version").fetchone()[0]
-            if not readonly and v <= len(MIGRATIONS):
-                enable_wal(self.c)
-                self.c.execute("pragma synchronous=NORMAL")
-                self.c.execute("BEGIN IMMEDIATE")
-                # Reject future layouts before journal mutation; recheck under the migration lock.
-                v = self.c.execute("pragma user_version").fetchone()[0]
-            # Schema 6 already has every replay column except the two new nullable side references.
-            if v > len(MIGRATIONS) or (readonly and v not in (6, 7, len(MIGRATIONS))):
-                raise ValueError(f"unsupported market schema {v}; expected {len(MIGRATIONS)}. "
-                                 "Older stores require a writable open to migrate before read-only use.")
-            if not readonly:
-                for i, sql in enumerate(MIGRATIONS[v:], v + 1):
-                    execute_schema(self.c, sql)
-                    self.c.execute(f"pragma user_version={i}")
-                self.c.execute(
-                    "CREATE TABLE IF NOT EXISTS collector_connection_epochs ("
-                    "epoch INTEGER PRIMARY KEY AUTOINCREMENT, shard INTEGER NOT NULL, connected_at TEXT NOT NULL)"
-                )
-                self.c.execute(
-                    "CREATE TABLE IF NOT EXISTS l2_dataset_windows ("
-                    "dataset_id TEXT PRIMARY KEY, descriptor_json TEXT NOT NULL)"
-                )
-                execute_schema(self.c, PUBLIC_METADATA_SCHEMA)
-                self.c.commit()
-                v = len(MIGRATIONS)
-            self.schema_version = v
+            self.c.execute("PRAGMA busy_timeout=30000")
+            if readonly:
+                self.schema_version = preflight_schema(self.c, lambda conn: market_schema_version(conn, readonly=True))
+                return
+            preflight_schema(self.c, market_schema_version)
+            enable_wal(self.c)
+            self.c.execute("PRAGMA synchronous=NORMAL")
+            with immediate_transaction(self.c):
+                self.schema_version = migrate_market_schema(self.c, execute=execute_schema)
         except BaseException:
             self.c.rollback()
             self.c.close()
@@ -436,3 +376,11 @@ class MarketDB:
         return self.c.execute(
             f"SELECT seg_id,sha256,bytes,closed_at,{alias} FROM segments WHERE seg_id>=? ORDER BY seg_id", (since,),
         )
+
+
+def open_research_market_db(root: Path) -> MarketDB:
+    """Open an existing research market store without creating a root."""
+    path = root / "market.db"
+    if not path.is_file():
+        raise ValueError("research requires an existing market store")
+    return MarketDB(path, readonly=True)

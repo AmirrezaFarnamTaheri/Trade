@@ -34,7 +34,6 @@ from .actions.execution_handlers import (
     _research_action_execution_model_calibrate,
     _research_action_experiment_scorecard,
     _research_action_fairprice_observe,
-    _research_action_feed_divergence_screen,
     _research_action_fractional_sizing,
     _research_action_market_products,
     _research_action_operator_actions,
@@ -46,6 +45,9 @@ from .actions.execution_handlers import (
     _research_action_universe_manifest,
     _research_action_walk_forward,
     _research_action_watchlists,
+)
+from .actions.execution_handlers import (
+    _research_action_feed_divergence_screen as _feed_divergence_handler,
 )
 from .actions.market_reports import handle_market_report as _research_action_technicals
 from .actions.workflow_handlers import (
@@ -83,6 +85,10 @@ from .research_diagnostics import convert_series as convert_series
 from .research_diagnostics import derived_series as derived_series
 from .research_diagnostics import review_runs as review_runs
 from .research_ledger import ResearchLedger
+
+
+def _research_action_feed_divergence_screen(root, action, value, store, at):
+    return _feed_divergence_handler(root, action, value, store, at, clock=now_utc)
 
 
 def _research_action_portfolio_replay(root, action, value, store, at):

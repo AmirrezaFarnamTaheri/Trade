@@ -11,6 +11,8 @@ import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
+
 # (source, file, SQL returning (at, kind, summary) newest first with one LIMIT parameter)
 SOURCES = (
     ("feed-quality", "market.db",
@@ -72,7 +74,7 @@ def timeline(root: Path, *, limit: int = 100, sources: set[str] | None = None) -
             status[name] = "absent"
             continue
         try:
-            conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+            conn = open_readonly_sqlite(path)
             try:
                 rows = conn.execute(sql, (limit,)).fetchall()
             finally:

@@ -13,6 +13,7 @@ import aiohttp
 
 from ..adapters import global_feed, wallex
 from ..adapters.positioned_publications import PositionedPublications
+from ..adapters.sqlite_access import open_existing_writable_sqlite
 from ..adapters.store import MarketDB, move_raw_days
 from ..domain.model import iso, loads
 from .bybit_capture import BybitDepthCapture
@@ -176,8 +177,7 @@ class _CollectorStreamsMixin:
                 await self._maintain(self._checkpoint_market_wal)
 
     def _checkpoint_market_wal(self):
-        uri = self.db_path.resolve().as_uri() + "?mode=rw"
-        with closing(sqlite3.connect(uri, uri=True, isolation_level=None, timeout=0)) as db:
+        with closing(open_existing_writable_sqlite(self.db_path, isolation_level=None, timeout=0)) as db:
             db.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchone()
 
     async def _publication_loop(self):

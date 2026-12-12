@@ -1,13 +1,15 @@
 # Documentation
 
-Start with [current ownership](../../docs/current-ownership.md), [capabilities](capabilities.md), the [trial log](trial-log.md) and the [roadmap](roadmap.md). Current navigation was reconciled on December 8, 2026; dated historical receipts and frozen research definitions retain their original scope.
+Start with [current ownership](../../docs/current-ownership.md), [PAPER account operations](../../docs/paper-accounts.md), [capabilities](capabilities.md) and the [trial log](trial-log.md). Current navigation was reconciled on December 10, 2026. The [research index](../../docs/research/README.md) separates present instructions from dated reports; historical receipts, the dated roadmap and frozen definitions retain their original scope.
 
 ## Source-of-truth hierarchy (`G012`)
 
 | Document | Authoritative role |
 | --- | --- |
 | [PRODUCT.md](../../PRODUCT.md) | Product, research, custody and funded-loss boundaries; preserved owner record |
-| [current-ownership.md](../../docs/current-ownership.md) | Dated document/source ownership and local corrective scope; no new product or funded approval |
+| [current-ownership.md](../../docs/current-ownership.md) | Current document/source ownership and implementation scope; financial authority remains separate |
+| [paper-accounts.md](../../docs/paper-accounts.md) | Current account/controller/history/treasury/review and notification command contracts |
+| [maintenance-and-retention.md](../../docs/maintenance-and-retention.md) | Cleanup, migration ownership, compatibility and historical evidence retention |
 | [README.md](../../README.md) | First use, current DISARMED/research-only status, and local verification commands |
 | [capabilities.md](capabilities.md) | Verified product boundary, venue coverage matrix, and source-vs-installed stages |
 | [trial-log.md](trial-log.md) | Frozen preregistered hypotheses, pass marks, and empirical outcomes |
@@ -58,4 +60,4 @@ A later implementation document does not, by date alone, resolve a conflict in o
 
 ## Persistent portfolio and treasury continuation
 
-The [10 December continuation guide](../../docs/research/2026-12-10-continuation/README.md) and [workbench commands](../../docs/research/2026-12-09-roadmap-implementation/workbench.md) cover prepared autonomous runs, opening portfolios/shared liquidity, canonical account continuation, treasury reserves, the allocation bridge and immutable treasury reassessment. Current source ownership is listed in the [ownership map](../../docs/current-ownership.md). Historical research and operational records retain their original scope.
+The [current PAPER account guide](../../docs/paper-accounts.md) covers recurring control, pinned instruments, opening portfolios, native order continuity, rolling risk, treasury actions, paired transfers, durable history, evidence/horizon review, notification recovery and the read-only workspace. The [current maintenance checkpoint](../../docs/research/2026-12-10-storage-ownership/README.md) records the current scoped persistence and consolidation validation; the [earlier review](../../docs/research/2026-12-10-review-completion/README.md) retains its historical source scope. The earlier [continuation guide](../../docs/research/2026-12-10-continuation/README.md) and [general research workbench](../../docs/research/2026-12-09-roadmap-implementation/workbench.md) retain their original scope.

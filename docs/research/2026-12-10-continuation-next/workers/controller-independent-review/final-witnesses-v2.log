@@ -1,0 +1,15 @@
+........F                                                                [100%]
+=================================== FAILURES ===================================
+_ test_bridge_and_manual_decisions_share_controller_principal_and_count_budget _
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-152/test_bridge_and_manual_decisio0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1778e05b10>
+
+    def test_bridge_and_manual_decisions_share_controller_principal_and_count_budget(tmp_path, monkeypatch):
+>       from gym.domain.model import instant, iso
+E       ImportError: cannot import name 'instant' from 'gym.domain.model' (/workspace/scratch/ccc213fb78bf/Trade-controller-independent/gym-core/src/gym/domain/model.py)
+
+../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py:178: ImportError
+=========================== short test summary info ============================
+FAILED ../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py::test_bridge_and_manual_decisions_share_controller_principal_and_count_budget
+1 failed, 8 passed in 17.23s

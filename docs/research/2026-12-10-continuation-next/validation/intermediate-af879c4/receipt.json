@@ -1,0 +1,115 @@
+{
+  "schema": "tradinggym-hosted-validation/1",
+  "scope": "INTERMEDIATE_CHECKPOINT_ONLY",
+  "pr": 123,
+  "run_id": 48515856253,
+  "url": "https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48515856253",
+  "head_sha": "af879c4f3f88366adea83266bebe7d7d2f617839",
+  "head_tree": "bbf084a10bf17658e6149179af3e5c2d62573072",
+  "checkout_merge_sha": "dc871cef518dad641f49716996556f54c429fe70",
+  "checkout_merge_tree": "bbf084a10bf17658e6149179af3e5c2d62573072",
+  "base_sha": "ce898683bb47588738cfdf31ad31dddbf11c030b",
+  "exact_tree_equality": true,
+  "observed_at": "2026-12-10T09:53:48.131Z",
+  "user_timezone": "Asia/Tehran",
+  "jobs": [
+    {
+      "id": 149045617610,
+      "name": "sbom",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045617893,
+      "name": "rust (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045617926,
+      "name": "Secrets and dependency audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045618103,
+      "name": "python",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045618122,
+      "name": "rust-kernel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045618147,
+      "name": "B3 encrypt synthetic ledger on Linux runner",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045618176,
+      "name": "Real-browser UI smoke (Edge, Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045618297,
+      "name": "Mutation regression gate (critical cohort)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045618348,
+      "name": "rust (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149045619903,
+      "name": "Disposable Windows SCM + access-control integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 149045621170,
+      "name": "Extended mutation assessment of money and statistics (weekly)",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 149045775993,
+      "name": "B3 decrypt and verify on independent Windows runner",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "default_python": {
+    "passed": 4390,
+    "skipped": 29,
+    "warnings": 3,
+    "subtests_passed": 35,
+    "seconds": 767.41
+  },
+  "native_kernel": {
+    "passed": 4408,
+    "skipped": 11,
+    "warnings": 3,
+    "subtests_passed": 35,
+    "seconds": 481.25
+  },
+  "coverage": {
+    "domain_percent": 93.88,
+    "core_reported_rounded_percent": 89,
+    "forward_reported_rounded_percent": 73,
+    "floors": [
+      93,
+      86,
+      50
+    ],
+    "floors_unchanged": true
+  },
+  "not_installed_host_qualification": true
+}

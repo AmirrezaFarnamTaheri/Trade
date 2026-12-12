@@ -1,0 +1,698 @@
+﻿2026-12-10T09:34:07.7587816Z Current runner version: '2.338.2'
+2026-12-10T09:34:07.7613200Z ##[group]Runner Image Provisioner
+2026-12-10T09:34:07.7614178Z Hosted Compute Agent
+2026-12-10T09:34:07.7614795Z Version: 20261111.635
+2026-12-10T09:34:07.7615503Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T09:34:07.7616327Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T09:34:07.7617011Z Worker ID: {289cb393-04ee-4506-b39c-607a844e80a2}
+2026-12-10T09:34:07.7617811Z Region: northcentralus
+2026-12-10T09:34:07.7618414Z Cloud: Azure
+2026-12-10T09:34:07.7619010Z ##[endgroup]
+2026-12-10T09:34:07.7620394Z ##[group]Operating System
+2026-12-10T09:34:07.7621416Z Ubuntu
+2026-12-10T09:34:07.7622129Z 26.04.1
+2026-12-10T09:34:07.7622676Z LTS
+2026-12-10T09:34:07.7623249Z ##[endgroup]
+2026-12-10T09:34:07.7623880Z ##[group]Runner Image
+2026-12-10T09:34:07.7624523Z Image: ubuntu-26.04
+2026-12-10T09:34:07.7625168Z Version: 20261129.15.1
+2026-12-10T09:34:07.7626719Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T09:34:07.7628340Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T09:34:07.7629338Z ##[endgroup]
+2026-12-10T09:34:07.7630552Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T09:34:07.7632946Z Contents: read
+2026-12-10T09:34:07.7633719Z Metadata: read
+2026-12-10T09:34:07.7634342Z ##[endgroup]
+2026-12-10T09:34:07.7636783Z Secret source: Actions
+2026-12-10T09:34:07.7637894Z Cache mode: write
+2026-12-10T09:34:07.7638757Z Prepare workflow directory
+2026-12-10T09:34:07.8055469Z Prepare all required actions
+2026-12-10T09:34:07.8123842Z Getting action download info
+2026-12-10T09:34:08.1858216Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-10T09:34:08.2618270Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-10T09:34:08.6290204Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-10T09:34:08.6807570Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-10T09:34:08.8917227Z Complete job name: python
+2026-12-10T09:34:08.9831482Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-10T09:34:08.9832732Z with:
+2026-12-10T09:34:08.9833463Z   persist-credentials: false
+2026-12-10T09:34:08.9834183Z   repository: AmirrezaFarnamTaheri/Trade
+2026-12-10T09:34:08.9838393Z   token: ***
+2026-12-10T09:34:08.9839267Z   ssh-strict: true
+2026-12-10T09:34:08.9839845Z   ssh-user: git
+2026-12-10T09:34:08.9840493Z   clean: true
+2026-12-10T09:34:08.9841304Z   sparse-checkout-cone-mode: true
+2026-12-10T09:34:08.9842021Z   fetch-depth: 1
+2026-12-10T09:34:08.9842664Z   fetch-tags: false
+2026-12-10T09:34:08.9843264Z   show-progress: true
+2026-12-10T09:34:08.9843998Z   lfs: false
+2026-12-10T09:34:08.9844578Z   submodules: false
+2026-12-10T09:34:08.9845257Z   set-safe-directory: true
+2026-12-10T09:34:08.9845977Z   allow-unsafe-pr-checkout: false
+2026-12-10T09:34:08.9846915Z ##[endgroup]
+2026-12-10T09:34:09.2060071Z Syncing repository: AmirrezaFarnamTaheri/Trade
+2026-12-10T09:34:09.2065001Z ##[group]Getting Git version info
+2026-12-10T09:34:09.2066721Z Working directory is '/home/runner/work/Trade/Trade'
+2026-12-10T09:34:09.2069348Z [command]/usr/bin/git version
+2026-12-10T09:34:09.2071150Z git version 2.56.1
+2026-12-10T09:34:09.2080242Z ##[endgroup]
+2026-12-10T09:34:09.2095316Z Temporarily overriding HOME='/home/runner/work/_temp/6077d333-bdf7-4485-bfe1-ea6f70cb0c9c' before making global git config changes
+2026-12-10T09:34:09.2098048Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T09:34:09.2103764Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trade/Trade
+2026-12-10T09:34:09.2160154Z Deleting the contents of '/home/runner/work/Trade/Trade'
+2026-12-10T09:34:09.2163513Z ##[group]Determining repository object format
+2026-12-10T09:34:09.2165710Z ##[endgroup]
+2026-12-10T09:34:09.2167400Z ##[group]Initializing the repository
+2026-12-10T09:34:09.2170114Z [command]/usr/bin/git init /home/runner/work/Trade/Trade
+2026-12-10T09:34:09.2253973Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T09:34:09.2255355Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T09:34:09.2256671Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T09:34:09.2257485Z hint: call:
+2026-12-10T09:34:09.2257948Z hint:
+2026-12-10T09:34:09.2258546Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T09:34:09.2259245Z hint:
+2026-12-10T09:34:09.2259902Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T09:34:09.2261195Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T09:34:09.2262514Z hint:
+2026-12-10T09:34:09.2262999Z hint: 	git branch -m <name>
+2026-12-10T09:34:09.2263534Z hint:
+2026-12-10T09:34:09.2264238Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T09:34:09.2276240Z Initialized empty Git repository in /home/runner/work/Trade/Trade/.git/
+2026-12-10T09:34:09.2289046Z [command]/usr/bin/git remote add origin https://github.com/AmirrezaFarnamTaheri/Trade
+2026-12-10T09:34:09.2341125Z ##[endgroup]
+2026-12-10T09:34:09.2342679Z ##[group]Disabling automatic garbage collection
+2026-12-10T09:34:09.2344200Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T09:34:09.2412131Z ##[endgroup]
+2026-12-10T09:34:09.2413917Z ##[group]Setting up auth
+2026-12-10T09:34:09.2414886Z Removing SSH command configuration
+2026-12-10T09:34:09.2416050Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T09:34:09.2452757Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T09:34:09.2867599Z Removing HTTP extra header
+2026-12-10T09:34:09.2882667Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T09:34:09.2923405Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T09:34:09.3233821Z Removing includeIf entries pointing to credentials config files
+2026-12-10T09:34:09.3238772Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T09:34:09.3274375Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T09:34:09.3571576Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T09:34:09.3612876Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Trade/Trade/.git.path /home/runner/work/_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:09.3645735Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Trade/Trade/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:09.3682807Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:09.3716959Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:09.3749469Z ##[endgroup]
+2026-12-10T09:34:09.3750313Z ##[group]Fetching the repository
+2026-12-10T09:34:09.3756151Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dc871cef518dad641f49716996556f54c429fe70:refs/remotes/pull/123/merge
+2026-12-10T09:34:12.0214677Z From https://github.com/AmirrezaFarnamTaheri/Trade
+2026-12-10T09:34:12.0215751Z  * [new ref]         dc871cef518dad641f49716996556f54c429fe70 -> pull/123/merge
+2026-12-10T09:34:12.0219771Z ##[endgroup]
+2026-12-10T09:34:12.0221034Z ##[group]Determining the checkout info
+2026-12-10T09:34:12.0221768Z ##[endgroup]
+2026-12-10T09:34:12.0226118Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T09:34:12.0278729Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T09:34:12.0313858Z ##[group]Checking out the ref
+2026-12-10T09:34:12.0317918Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/123/merge
+2026-12-10T09:34:12.7465432Z Note: switching to 'refs/remotes/pull/123/merge'.
+2026-12-10T09:34:12.7465999Z 
+2026-12-10T09:34:12.7466327Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T09:34:12.7467140Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T09:34:12.7467930Z state without impacting any branches by switching back to a branch.
+2026-12-10T09:34:12.7468658Z 
+2026-12-10T09:34:12.7470498Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T09:34:12.7471761Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T09:34:12.7472233Z 
+2026-12-10T09:34:12.7472406Z   git switch -c <new-branch-name>
+2026-12-10T09:34:12.7472702Z 
+2026-12-10T09:34:12.7472873Z Or undo this operation with:
+2026-12-10T09:34:12.7473163Z 
+2026-12-10T09:34:12.7473308Z   git switch -
+2026-12-10T09:34:12.7473537Z 
+2026-12-10T09:34:12.7473895Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T09:34:12.7474454Z 
+2026-12-10T09:34:12.7475036Z HEAD is now at dc871ce Merge af879c4f3f88366adea83266bebe7d7d2f617839 into ce898683bb47588738cfdf31ad31dddbf11c030b
+2026-12-10T09:34:12.7517307Z ##[endgroup]
+2026-12-10T09:34:12.7579931Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T09:34:12.7612385Z dc871cef518dad641f49716996556f54c429fe70
+2026-12-10T09:34:12.7622367Z ##[group]Removing auth
+2026-12-10T09:34:12.7623083Z Removing SSH command configuration
+2026-12-10T09:34:12.7627752Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T09:34:12.7663509Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T09:34:12.7973065Z Removing HTTP extra header
+2026-12-10T09:34:12.7973700Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T09:34:12.8005618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T09:34:12.8299478Z Removing includeIf entries pointing to credentials config files
+2026-12-10T09:34:12.8304236Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T09:34:12.8332468Z includeif.gitdir:/home/runner/work/Trade/Trade/.git.path
+2026-12-10T09:34:12.8333194Z includeif.gitdir:/home/runner/work/Trade/Trade/.git/worktrees/*.path
+2026-12-10T09:34:12.8333839Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T09:34:12.8334222Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T09:34:12.8341321Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Trade/Trade/.git.path
+2026-12-10T09:34:12.8367489Z /home/runner/work/_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:12.8380740Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Trade/Trade/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3fbd0d3e\-214c\-4e04\-b320\-a5cdeed95d2c\.config
+2026-12-10T09:34:12.8418916Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Trade/Trade/.git/worktrees/*.path
+2026-12-10T09:34:12.8445209Z /home/runner/work/_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:12.8454488Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Trade/Trade/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3fbd0d3e\-214c\-4e04\-b320\-a5cdeed95d2c\.config
+2026-12-10T09:34:12.8498081Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T09:34:12.8522968Z /github/runner_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:12.8531649Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3fbd0d3e\-214c\-4e04\-b320\-a5cdeed95d2c\.config
+2026-12-10T09:34:12.8572013Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T09:34:12.8598584Z /github/runner_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config
+2026-12-10T09:34:12.8606805Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3fbd0d3e\-214c\-4e04\-b320\-a5cdeed95d2c\.config
+2026-12-10T09:34:12.8642283Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T09:34:12.8932570Z Removing credentials config '/home/runner/work/_temp/git-credentials-3fbd0d3e-214c-4e04-b320-a5cdeed95d2c.config'
+2026-12-10T09:34:12.8941969Z ##[endgroup]
+2026-12-10T09:34:12.9230568Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-10T09:34:12.9231249Z with:
+2026-12-10T09:34:12.9231467Z   version: 0.11.23
+2026-12-10T09:34:12.9231726Z   activate-environment: false
+2026-12-10T09:34:12.9231992Z   no-project: false
+2026-12-10T09:34:12.9232259Z   working-directory: /home/runner/work/Trade/Trade
+2026-12-10T09:34:12.9232589Z   require-checksums: false
+2026-12-10T09:34:12.9235029Z   github-token: ***
+2026-12-10T09:34:12.9235262Z   enable-cache: auto
+2026-12-10T09:34:12.9235836Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-10T09:34:12.9236443Z   restore-cache: true
+2026-12-10T09:34:12.9236672Z   save-cache: auto
+2026-12-10T09:34:12.9236896Z   prune-cache: false
+2026-12-10T09:34:12.9237122Z   cache-python: false
+2026-12-10T09:34:12.9237378Z   ignore-nothing-to-cache: false
+2026-12-10T09:34:12.9237706Z   ignore-empty-workdir: false
+2026-12-10T09:34:12.9237991Z   download-from-astral-mirror: true
+2026-12-10T09:34:12.9238277Z   add-problem-matchers: true
+2026-12-10T09:34:12.9238524Z   quiet: false
+2026-12-10T09:34:12.9238759Z   resolution-strategy: highest
+2026-12-10T09:34:12.9239020Z ##[endgroup]
+2026-12-10T09:34:13.0964475Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-10T09:34:13.1750572Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.11.23/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-10T09:34:13.4013901Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/dcc19cd6-962d-4ec9-8d31-2a354d74477d -f /home/runner/work/_temp/d670d497-7b9f-49ef-94e1-e4ddc2af50ed
+2026-12-10T09:34:13.7601300Z Added /home/runner/.local/bin to the path
+2026-12-10T09:34:13.7605251Z Added /opt/hostedtoolcache/uv/0.11.23/x86_64 to the path
+2026-12-10T09:34:13.7606739Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:34:13.7607340Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-10T09:34:13.7631704Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:34:13.7632394Z Successfully installed uv version 0.11.23
+2026-12-10T09:34:13.8370179Z Searching files using cache dependency glob: /home/runner/work/Trade/Trade/**/*requirements*.txt,/home/runner/work/Trade/Trade/**/*requirements*.in,/home/runner/work/Trade/Trade/**/*constraints*.txt,/home/runner/work/Trade/Trade/**/*constraints*.in,/home/runner/work/Trade/Trade/**/pyproject.toml,/home/runner/work/Trade/Trade/**/uv.lock,/home/runner/work/Trade/Trade/**/*.py.lock
+2026-12-10T09:34:14.0351985Z /home/runner/work/Trade/Trade/executor/exec-kernel-py/pyproject.toml
+2026-12-10T09:34:14.0458431Z /home/runner/work/Trade/Trade/gym-core/pyproject.toml
+2026-12-10T09:34:14.1174000Z /home/runner/work/Trade/Trade/gym-core/uv.lock
+2026-12-10T09:34:14.1210277Z Found 3 files to hash.
+2026-12-10T09:34:14.1285160Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-dc214423acd110cb95ea7761f1a8a4689b4341bdf86afd2220db500c565499a7
+2026-12-10T09:34:14.2471519Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-dc214423acd110cb95ea7761f1a8a4689b4341bdf86afd2220db500c565499a7
+2026-12-10T09:34:14.8968071Z Received 25615760 of 25615760 (100.0%), 47.3 MBs/sec
+2026-12-10T09:34:14.8968471Z Cache Size: ~24 MB (25615760 B)
+2026-12-10T09:34:14.8991748Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a656aaa6-04ed-43e9-b6b1-1883052809d3/cache.tzst -P -C /home/runner/work/Trade/Trade --use-compress-program unzstd
+2026-12-10T09:34:15.0734589Z Cache restored successfully
+2026-12-10T09:34:15.0750613Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-dc214423acd110cb95ea7761f1a8a4689b4341bdf86afd2220db500c565499a7
+2026-12-10T09:34:15.1967231Z ##[group]Run uv lock --check
+2026-12-10T09:34:15.1967584Z [36;1muv lock --check[0m
+2026-12-10T09:34:15.2009929Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:34:15.2010206Z env:
+2026-12-10T09:34:15.2010510Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:34:15.2011234Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:34:15.2011554Z ##[endgroup]
+2026-12-10T09:34:15.3287903Z Downloading cpython-3.11.15-linux-x86_64-gnu (download) (29.4MiB)
+2026-12-10T09:34:16.0681257Z  Downloaded cpython-3.11.15-linux-x86_64-gnu (download)
+2026-12-10T09:34:16.2007778Z Using CPython 3.11.15
+2026-12-10T09:34:16.2110345Z Resolved 50 packages in 0.94ms
+2026-12-10T09:34:16.2180220Z ##[group]Run uv sync --locked --group dev --group research --group verification
+2026-12-10T09:34:16.2181316Z [36;1muv sync --locked --group dev --group research --group verification[0m
+2026-12-10T09:34:16.2220273Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:34:16.2220540Z env:
+2026-12-10T09:34:16.2220957Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:34:16.2221377Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:34:16.2221691Z ##[endgroup]
+2026-12-10T09:34:16.3762316Z Using CPython 3.11.15
+2026-12-10T09:34:16.3762794Z Creating virtual environment at: .venv
+2026-12-10T09:34:16.3949886Z Resolved 50 packages in 1ms
+2026-12-10T09:34:16.4104712Z    Building gym-core @ file:///home/runner/work/Trade/Trade/gym-core
+2026-12-10T09:34:16.4561884Z       Built gym-core @ file:///home/runner/work/Trade/Trade/gym-core
+2026-12-10T09:34:16.4893495Z Downloading numpy (16.1MiB)
+2026-12-10T09:34:16.4909455Z Downloading scipy (33.7MiB)
+2026-12-10T09:34:16.4910002Z Downloading plotly (9.3MiB)
+2026-12-10T09:34:16.4910406Z Downloading clarabel (1.1MiB)
+2026-12-10T09:34:16.4911003Z Downloading scikit-learn (8.9MiB)
+2026-12-10T09:34:16.4911443Z Downloading pandas (11.8MiB)
+2026-12-10T09:34:16.4911874Z Downloading qdldl (1.4MiB)
+2026-12-10T09:34:16.4912252Z Downloading cvxpy (4.2MiB)
+2026-12-10T09:34:16.4912625Z Downloading highspy (3.1MiB)
+2026-12-10T09:34:16.4913047Z Downloading skfolio (1.4MiB)
+2026-12-10T09:34:16.4913439Z Downloading scs (41.3MiB)
+2026-12-10T09:34:16.4913847Z Downloading sparsediffpy (11.6MiB)
+2026-12-10T09:34:16.4915245Z Downloading cvxpy-base (4.2MiB)
+2026-12-10T09:34:16.4915988Z Downloading hypothesis (1.1MiB)
+2026-12-10T09:34:16.6744540Z  Downloaded clarabel
+2026-12-10T09:34:16.7433862Z  Downloaded qdldl
+2026-12-10T09:34:16.8137756Z  Downloaded hypothesis
+2026-12-10T09:34:16.9475544Z  Downloaded highspy
+2026-12-10T09:34:17.0039391Z  Downloaded skfolio
+2026-12-10T09:34:17.3376174Z  Downloaded cvxpy
+2026-12-10T09:34:17.3390615Z  Downloaded cvxpy-base
+2026-12-10T09:34:17.5618705Z  Downloaded scikit-learn
+2026-12-10T09:34:17.9089876Z  Downloaded sparsediffpy
+2026-12-10T09:34:18.0059410Z  Downloaded plotly
+2026-12-10T09:34:18.1031307Z  Downloaded pandas
+2026-12-10T09:34:18.1525803Z  Downloaded numpy
+2026-12-10T09:34:18.5488253Z  Downloaded scs
+2026-12-10T09:34:18.6004313Z  Downloaded scipy
+2026-12-10T09:34:18.6006903Z Prepared 25 packages in 2.20s
+2026-12-10T09:34:18.7122852Z Installed 46 packages in 110ms
+2026-12-10T09:34:18.7123362Z  + aiohappyeyeballs==2.7.1
+2026-12-10T09:34:18.7123751Z  + aiohttp==3.14.5
+2026-12-10T09:34:18.7124089Z  + aiosignal==1.4.0
+2026-12-10T09:34:18.7124458Z  + attrs==26.1.0
+2026-12-10T09:34:18.7124767Z  + cffi==2.1.1
+2026-12-10T09:34:18.7125076Z  + clarabel==0.11.1
+2026-12-10T09:34:18.7125422Z  + cloudpickle==3.1.2
+2026-12-10T09:34:18.7125769Z  + cryptography==50.0.2
+2026-12-10T09:34:18.7126111Z  + cvxpy==1.9.4
+2026-12-10T09:34:18.7126426Z  + cvxpy-base==1.9.4
+2026-12-10T09:34:18.7126760Z  + frozenlist==1.8.0
+2026-12-10T09:34:18.7127284Z  + gym-core==0.2.0 (from file:///home/runner/work/Trade/Trade/gym-core)
+2026-12-10T09:34:18.7127868Z  + highspy==1.16.0
+2026-12-10T09:34:18.7128199Z  + hypothesis==6.170.23
+2026-12-10T09:34:18.7128534Z  + idna==3.20
+2026-12-10T09:34:18.7128851Z  + iniconfig==2.3.1
+2026-12-10T09:34:18.7129165Z  + jinja2==3.1.6
+2026-12-10T09:34:18.7129472Z  + joblib==1.6.0
+2026-12-10T09:34:18.7129775Z  + markupsafe==3.0.4
+2026-12-10T09:34:18.7130122Z  + multidict==7.2.1
+2026-12-10T09:34:18.7130434Z  + narwhals==2.28.0
+2026-12-10T09:34:18.7130741Z  + numpy==2.4.6
+2026-12-10T09:34:18.7131186Z  + osqp==1.1.3
+2026-12-10T09:34:18.7131509Z  + packaging==26.3
+2026-12-10T09:34:18.7131828Z  + pandas==3.1.1
+2026-12-10T09:34:18.7132134Z  + plotly==7.2.0
+2026-12-10T09:34:18.7132443Z  + pluggy==1.7.0
+2026-12-10T09:34:18.7132753Z  + propcache==0.5.4
+2026-12-10T09:34:18.7133088Z  + pycparser==3.12
+2026-12-10T09:34:18.7133402Z  + pygments==2.21.0
+2026-12-10T09:34:18.7133715Z  + pytest==9.2.0
+2026-12-10T09:34:18.7134366Z  + python-dateutil==4.0.0
+2026-12-10T09:34:18.7134752Z  + qdldl==0.1.9.post1
+2026-12-10T09:34:18.7135075Z  + ruff==0.17.6
+2026-12-10T09:34:18.7135389Z  + scikit-learn==1.9.1
+2026-12-10T09:34:18.7135724Z  + scipy==1.17.1
+2026-12-10T09:34:18.7136038Z  + scs==3.3.2
+2026-12-10T09:34:18.7136341Z  + setuptools==84.2.1
+2026-12-10T09:34:18.7136663Z  + skfolio==1.15.5
+2026-12-10T09:34:18.7136988Z  + sortedcontainers==2.4.0
+2026-12-10T09:34:18.7137365Z  + sparsediffpy==0.10.0
+2026-12-10T09:34:18.7137713Z  + threadpoolctl==3.8.0
+2026-12-10T09:34:18.7138031Z  + typing-extensions==4.16.0
+2026-12-10T09:34:18.7138394Z  + tzdata==2026.6
+2026-12-10T09:34:18.7138768Z  + yarl==1.25.1
+2026-12-10T09:34:18.7139084Z  + zstandard==0.25.0
+2026-12-10T09:34:18.7234560Z ##[group]Run uv run --no-sync ruff check src tests
+2026-12-10T09:34:18.7234985Z [36;1muv run --no-sync ruff check src tests[0m
+2026-12-10T09:34:18.7270983Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:34:18.7271313Z env:
+2026-12-10T09:34:18.7271609Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:34:18.7272027Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:34:18.7272341Z ##[endgroup]
+2026-12-10T09:34:18.9982529Z All checks passed!
+2026-12-10T09:34:19.0046952Z ##[group]Run uv run --no-sync ruff check --isolated --select C901 --config "lint.mccabe.max-complexity=20" src/gym/domain/sim.py
+2026-12-10T09:34:19.0047869Z [36;1muv run --no-sync ruff check --isolated --select C901 --config "lint.mccabe.max-complexity=20" src/gym/domain/sim.py[0m
+2026-12-10T09:34:19.0084425Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:34:19.0084694Z env:
+2026-12-10T09:34:19.0085172Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:34:19.0085588Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:34:19.0085900Z ##[endgroup]
+2026-12-10T09:34:19.0371179Z All checks passed!
+2026-12-10T09:34:19.0429379Z ##[group]Run uv run --no-sync python scripts/complexity_ratchet.py
+2026-12-10T09:34:19.0429883Z [36;1muv run --no-sync python scripts/complexity_ratchet.py[0m
+2026-12-10T09:34:19.0465109Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:34:19.0465387Z env:
+2026-12-10T09:34:19.0465705Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:34:19.0466115Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:34:19.0466446Z ##[endgroup]
+2026-12-10T09:34:19.2705457Z 0 functions above 20; 0 problems
+2026-12-10T09:34:19.2815895Z ##[group]Run uv run --locked --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q
+2026-12-10T09:34:19.2816844Z [36;1muv run --locked --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q[0m
+2026-12-10T09:34:19.2852520Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:34:19.2852784Z env:
+2026-12-10T09:34:19.2853084Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:34:19.2853496Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:34:19.2853813Z ##[endgroup]
+2026-12-10T09:34:19.4906070Z Installed 1 package in 3ms
+2026-12-10T09:34:49.5310695Z ........................................................................ [  1%]
+2026-12-10T09:34:57.2449040Z ........................................................................ [  3%]
+2026-12-10T09:36:10.9003070Z ........................................................................ [  4%]
+2026-12-10T09:38:00.5463710Z ........................................................................ [  6%]
+2026-12-10T09:38:06.2075847Z ........................................................................ [  8%]
+2026-12-10T09:38:06.2913655Z ........................................................................ [  9%]
+2026-12-10T09:38:06.3697361Z ........................................................................ [ 11%]
+2026-12-10T09:38:07.3231177Z ........................................................................ [ 13%]
+2026-12-10T09:38:07.9669078Z ........................................................................ [ 14%]
+2026-12-10T09:38:21.1017594Z ............................................................ss.......... [ 16%]
+2026-12-10T09:38:21.6453486Z ........................................................................ [ 17%]
+2026-12-10T09:38:26.9065050Z ........................................................................ [ 19%]
+2026-12-10T09:38:28.0964210Z ........................................................................ [ 21%]
+2026-12-10T09:39:53.0891362Z ........................................................................ [ 22%]
+2026-12-10T09:39:59.5852713Z ........................................................................ [ 24%]
+2026-12-10T09:40:00.9306536Z ..............ss........................................................ [ 26%]
+2026-12-10T09:40:02.5386256Z ........................................................................ [ 27%]
+2026-12-10T09:40:03.1106820Z ........................................................................ [ 29%]
+2026-12-10T09:40:04.8239632Z ........................................................................ [ 30%]
+2026-12-10T09:40:05.0378326Z ........................................................................ [ 32%]
+2026-12-10T09:40:05.6659523Z ........................................................................ [ 34%]
+2026-12-10T09:40:05.8052274Z ........................................................................ [ 35%]
+2026-12-10T09:40:05.8899292Z ........................................................................ [ 37%]
+2026-12-10T09:40:06.1494916Z ........................................................................ [ 39%]
+2026-12-10T09:40:08.0608464Z ........................................................................ [ 40%]
+2026-12-10T09:40:17.1859375Z ........................................................................ [ 42%]
+2026-12-10T09:40:41.0367644Z ........................................................................ [ 43%]
+2026-12-10T09:40:52.9007426Z ........................................................................ [ 45%]
+2026-12-10T09:40:55.8818375Z ...........................................ssss.s.ssssssssssss.......... [ 47%]
+2026-12-10T09:40:57.6963438Z ........................................................................ [ 48%]
+2026-12-10T09:41:13.8944478Z ........................................................................ [ 50%]
+2026-12-10T09:41:19.5145785Z .......................................................................s..................................... [ 52%]
+2026-12-10T09:41:20.8284151Z ........................................................................ [ 54%]
+2026-12-10T09:41:27.7928466Z ........................................................................ [ 56%]
+2026-12-10T09:41:29.9139543Z ........................................................................ [ 57%]
+2026-12-10T09:42:12.7838650Z ........................................................................ [ 59%]
+2026-12-10T09:42:18.5434957Z ........................................................................ [ 61%]
+2026-12-10T09:43:45.2071289Z ........................................................................ [ 62%]
+2026-12-10T09:43:49.4246510Z ........................................................................ [ 64%]
+2026-12-10T09:44:01.7268358Z ........................................................................ [ 66%]
+2026-12-10T09:44:17.4003768Z ........................................................................ [ 67%]
+2026-12-10T09:44:17.8540357Z ........................................................................ [ 69%]
+2026-12-10T09:44:40.7232624Z ........................................................................ [ 70%]
+2026-12-10T09:44:47.5175504Z .......................................................s................ [ 72%]
+2026-12-10T09:45:01.1542686Z ........................................................................ [ 74%]
+2026-12-10T09:45:13.4772353Z ......................................s................................. [ 75%]
+2026-12-10T09:45:25.6693677Z ........................................................................ [ 77%]
+2026-12-10T09:45:26.9093837Z ........................................................................ [ 79%]
+2026-12-10T09:45:32.4112732Z ........................................................................ [ 80%]
+2026-12-10T09:45:32.7429132Z ...............sssss.................................................... [ 82%]
+2026-12-10T09:45:53.4565073Z ........................................................................ [ 83%]
+2026-12-10T09:45:56.4660426Z ........................................................................ [ 85%]
+2026-12-10T09:46:01.3578989Z ........................................................................ [ 87%]
+2026-12-10T09:46:03.3564905Z ........................................................................ [ 88%]
+2026-12-10T09:46:10.3293916Z ........................................................................ [ 90%]
+2026-12-10T09:46:17.8748557Z ........................................................................ [ 92%]
+2026-12-10T09:46:19.0673182Z ........................................................................ [ 93%]
+2026-12-10T09:46:25.5551611Z ........................................................................ [ 95%]
+2026-12-10T09:46:32.2494271Z ........................................................................ [ 96%]
+2026-12-10T09:46:53.6592765Z ........................................................................ [ 98%]
+2026-12-10T09:47:08.3217461Z ..............................................................           [100%]
+2026-12-10T09:47:08.3218717Z =============================== warnings summary ===============================
+2026-12-10T09:47:08.3219591Z tests/test_collector_websocket.py::test_handshake_order_against_local_websocket_server
+2026-12-10T09:47:08.3220628Z tests/test_collector_websocket.py::test_local_websocket_reconnects_after_publication_lock_delay
+2026-12-10T09:47:08.3221840Z tests/test_collector_websocket.py::test_local_websocket_reconnects_after_publication_lock_delay
+2026-12-10T09:47:08.3223455Z   /home/runner/work/Trade/Trade/gym-core/.venv/lib/python3.11/site-packages/aiohttp/client.py:1756: DeprecationWarning: float parameter 'receive_timeout' is deprecated, please use parameter 'timeout=ClientWSTimeout(ws_receive=...)'
+2026-12-10T09:47:08.3225094Z     self._resp: _RetType_co = await self._coro
+2026-12-10T09:47:08.3225740Z 
+2026-12-10T09:47:08.3226088Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-10T09:47:08.3226941Z 4390 passed, 29 skipped, 3 warnings, 35 subtests passed in 767.41s (0:12:47)
+2026-12-10T09:47:09.5798808Z ##[group]Run uv run --with coverage==7.6.10 coverage report --skip-covered --sort=cover | tail -40
+2026-12-10T09:47:09.5799524Z [36;1muv run --with coverage==7.6.10 coverage report --skip-covered --sort=cover | tail -40[0m
+2026-12-10T09:47:09.5800210Z [36;1m# Ratchet: floors sit just under the 2026-11-09 measurement (domain 94%, core package 87%); raise, never lower.[0m
+2026-12-10T09:47:09.5801276Z [36;1m# Historical research runners were archived; enforce the existing core floor on the entire active package.[0m
+2026-12-10T09:47:09.5801808Z [36;1mstatus=0[0m
+2026-12-10T09:47:09.5802067Z [36;1mecho "Domain coverage (minimum 93%)"[0m
+2026-12-10T09:47:09.5802751Z [36;1muv run --with coverage==7.6.10 coverage report --include="src/gym/domain/*" --show-missing --sort=cover --precision=2 --fail-under=93 || status=$?[0m
+2026-12-10T09:47:09.5803401Z [36;1mecho "Core coverage (minimum 86%)"[0m
+2026-12-10T09:47:09.5803895Z [36;1muv run --with coverage==7.6.10 coverage report --format=total --fail-under=86 || status=$?[0m
+2026-12-10T09:47:09.5804406Z [36;1mecho "Forward research coverage (minimum 50%)"[0m
+2026-12-10T09:47:09.5805727Z [36;1muv run --with coverage==7.6.10 coverage report --include="src/gym/services/forward/champion_forward_journal.py,src/gym/services/forward/champion_forward_scorer.py,src/gym/services/forward/champion_v2_journal.py,src/gym/services/forward/operational_health.py,src/gym/services/forward/gru_engine.py" --format=total --fail-under=50 || status=$?[0m
+2026-12-10T09:47:09.5807138Z [36;1muv run --with coverage==7.6.10 coverage html -d "$RUNNER_TEMP/coverage"[0m
+2026-12-10T09:47:09.5807602Z [36;1mif [ "$status" -ne 0 ]; then exit "$status"; fi[0m
+2026-12-10T09:47:09.5842716Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:47:09.5842982Z env:
+2026-12-10T09:47:09.5843281Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:47:09.5843690Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:47:09.5844037Z ##[endgroup]
+2026-12-10T09:47:13.8002712Z src/gym/domain/covariance_models.py                              156      4    97%
+2026-12-10T09:47:13.8003672Z src/gym/services/feed_crosscheck.py                               39      1    97%
+2026-12-10T09:47:13.8004489Z src/gym/domain/strategies/relative_value_arb.py                   80      2    98%
+2026-12-10T09:47:13.8005365Z src/gym/services/portfolio_replay/receipts.py                     41      1    98%
+2026-12-10T09:47:13.8006111Z src/gym/domain/intraday.py                                       127      3    98%
+2026-12-10T09:47:13.8006762Z src/gym/services/prospective_inference.py                         43      1    98%
+2026-12-10T09:47:13.8007252Z src/gym/adapters/snapshot_io.py                                   44      1    98%
+2026-12-10T09:47:13.8007725Z src/gym/services/paper_stop.py                                    44      1    98%
+2026-12-10T09:47:13.8008443Z src/gym/domain/strategy_sleeves.py                               134      3    98%
+2026-12-10T09:47:13.8009530Z src/gym/domain/forecast_graph.py                                  90      2    98%
+2026-12-10T09:47:13.8010010Z src/gym/domain/strategies/maker_quoting.py                       136      3    98%
+2026-12-10T09:47:13.8010523Z src/gym/services/financial_statements.py                          47      1    98%
+2026-12-10T09:47:13.8011459Z src/gym/domain/target_portfolio_planner.py                       146      3    98%
+2026-12-10T09:47:13.8012213Z src/gym/services/paper.py                                        195      4    98%
+2026-12-10T09:47:13.8012820Z src/gym/domain/indicators.py                                      51      1    98%
+2026-12-10T09:47:13.8013269Z src/gym/domain/trend_replay.py                                    54      1    98%
+2026-12-10T09:47:13.8013746Z src/gym/services/decision_workflow_sources.py                     54      1    98%
+2026-12-10T09:47:13.8014236Z src/gym/services/technical_analysis.py                            61      1    98%
+2026-12-10T09:47:13.8014950Z src/gym/domain/strategy.py                                       189      3    98%
+2026-12-10T09:47:13.8015450Z src/gym/domain/technical_features.py                             128      2    98%
+2026-12-10T09:47:13.8015960Z src/gym/services/diagnostics.py                                   66      1    98%
+2026-12-10T09:47:13.8016481Z src/gym/domain/rebalance_planner.py                              273      4    99%
+2026-12-10T09:47:13.8016993Z src/gym/domain/strategies/forward_signals.py                     138      2    99%
+2026-12-10T09:47:13.8017528Z src/gym/domain/strategies/majors_swing.py                        141      2    99%
+2026-12-10T09:47:13.8018029Z src/gym/domain/instruments/quanta.py                              73      1    99%
+2026-12-10T09:47:13.8018509Z src/gym/services/allocation.py                                    77      1    99%
+2026-12-10T09:47:13.8018979Z src/gym/services/market_statistics.py                             78      1    99%
+2026-12-10T09:47:13.8019439Z src/gym/api/__init__.py                                           85      1    99%
+2026-12-10T09:47:13.8019855Z src/gym/domain/model.py                                          184      2    99%
+2026-12-10T09:47:13.8020299Z src/gym/domain/quant_v3_gates.py                                  94      1    99%
+2026-12-10T09:47:13.8020753Z src/gym/domain/performance.py                                    428      4    99%
+2026-12-10T09:47:13.8021499Z src/gym/domain/sim.py                                            393      3    99%
+2026-12-10T09:47:13.8021961Z src/gym/services/governance/capability_scope.py                  146      1    99%
+2026-12-10T09:47:13.8022446Z src/gym/domain/margin.py                                         298      2    99%
+2026-12-10T09:47:13.8022895Z src/gym/domain/portfolio_policy.py                               303      2    99%
+2026-12-10T09:47:13.8023376Z src/gym/domain/decision_contracts.py                             184      1    99%
+2026-12-10T09:47:13.8023853Z ----------------------------------------------------------------------------------
+2026-12-10T09:47:13.8024257Z TOTAL                                                          51591   5632    89%
+2026-12-10T09:47:13.8024490Z 
+2026-12-10T09:47:13.8024619Z 54 files skipped due to complete coverage.
+2026-12-10T09:47:13.8024942Z Domain coverage (minimum 93%)
+2026-12-10T09:47:15.1593597Z Name                                                  Stmts   Miss   Cover   Missing
+2026-12-10T09:47:15.1594420Z ------------------------------------------------------------------------------------
+2026-12-10T09:47:15.1595225Z src/gym/domain/research_arithmetic.py                     5      1  80.00%   19
+2026-12-10T09:47:15.1596255Z src/gym/domain/account_observations.py                   96     16  83.33%   18, 26, 42, 45-46, 48, 63, 69, 83, 89, 93, 107, 110, 125, 131, 153
+2026-12-10T09:47:15.1597370Z src/gym/domain/venue_contracts.py                       132     21  84.09%   33, 35, 49, 76-77, 80-81, 106, 112, 154, 169, 190-206
+2026-12-10T09:47:15.1599044Z src/gym/domain/autonomous_paper.py                      122     18  85.25%   26, 34, 42, 44, 47, 56, 59, 69, 78, 85, 89, 91, 94, 98, 116, 123, 128, 138
+2026-12-10T09:47:15.1600074Z src/gym/domain/paper_ledger.py                          123     18  85.37%   35, 53, 61, 81, 93, 129, 139, 149-159
+2026-12-10T09:47:15.1601238Z src/gym/domain/instruments/public_spot.py                63      9  85.71%   14, 18, 21, 30, 38, 41, 48, 58, 82
+2026-12-10T09:47:15.1602586Z src/gym/domain/execution_qualification.py               255     36  85.88%   31, 55, 57, 67, 71, 77, 79, 81, 103, 105, 107, 124, 133, 162, 193, 211, 265, 267, 269, 271, 296, 303, 310-321, 411, 413, 415, 432, 442, 468, 473, 502, 504, 506, 508
+2026-12-10T09:47:15.1604135Z src/gym/domain/accounting/templates.py                  151     21  86.09%   58, 65, 67, 69, 98, 120, 140, 157, 215, 221, 282, 309, 311, 321-322, 346, 351, 353, 357, 370-371
+2026-12-10T09:47:15.1605987Z src/gym/domain/accounting/order_attempt.py              259     36  86.10%   66, 89, 91, 94, 96, 101, 125, 127, 131, 137, 143, 145, 148, 163, 165, 167, 171, 173, 176, 194, 196, 200, 202, 204, 210, 215, 220, 225, 227, 237, 240, 245, 275, 278, 303, 323
+2026-12-10T09:47:15.1607423Z src/gym/domain/meta_gateway.py                          196     27  86.22%   30-37, 70-73, 78, 85-87, 93-94, 98-101, 119, 190, 194-195, 224, 243
+2026-12-10T09:47:15.1608486Z src/gym/domain/accounting/reconciliation.py             103     14  86.41%   34, 36, 39, 61, 74, 80, 99, 101, 103, 123, 126, 133-134, 136
+2026-12-10T09:47:15.1609629Z src/gym/domain/execution_costs.py                       153     20  86.93%   19, 22-23, 25, 57, 66, 73, 85, 117, 123, 130, 146, 152, 156, 158, 160, 163, 166, 182, 198
+2026-12-10T09:47:15.1610970Z src/gym/domain/accounting/capital.py                    147     19  87.07%   17, 38, 40, 50, 55, 80, 97, 99, 102, 106, 109, 111, 131, 134, 156, 166, 183, 191, 197
+2026-12-10T09:47:15.1612086Z src/gym/domain/accounting/lot_projection.py             101     13  87.13%   42, 47, 69, 73, 76, 80, 95, 109, 117, 125, 128, 132, 134
+2026-12-10T09:47:15.1612985Z src/gym/domain/regime.py                                 55      7  87.27%   48, 53, 55-57, 63-64
+2026-12-10T09:47:15.1613791Z src/gym/domain/paper_treasury_reassessment.py            40      5  87.50%   24, 31, 37, 44, 49
+2026-12-10T09:47:15.1614781Z src/gym/domain/execution/queue_replay.py                209     26  87.56%   39-41, 71, 92, 98, 109, 111, 113, 115, 121, 123-128, 152, 207, 240-247
+2026-12-10T09:47:15.1615870Z src/gym/domain/microstructure.py                        186     23  87.63%   71, 86, 91, 105, 109, 112, 116, 140, 186-196, 206-209, 213, 265
+2026-12-10T09:47:15.1616852Z src/gym/domain/forecasts/decision_frame.py               76      9  88.16%   12, 22, 34, 46, 52, 75, 77, 83, 94
+2026-12-10T09:47:15.1617810Z src/gym/domain/signals.py                               136     16  88.24%   61, 115, 117, 119, 130-133, 145, 162-163, 165-167, 169-170
+2026-12-10T09:47:15.1618878Z src/gym/domain/model_provenance.py                      184     21  88.59%   16, 21, 28, 46, 48, 51, 55, 57, 59, 61, 66, 79, 82, 95, 97, 105, 112, 122, 129, 155, 180
+2026-12-10T09:47:15.1619880Z src/gym/domain/meta_combiner.py                          79      9  88.61%   26, 28, 30, 60, 62, 64, 66, 81, 96
+2026-12-10T09:47:15.1620800Z src/gym/domain/conversion.py                            123     14  88.62%   34-35, 54, 59, 74, 90, 92, 107, 127, 133, 140, 153, 160, 163
+2026-12-10T09:47:15.1621921Z src/gym/domain/execution/workflows.py                    81      9  88.89%   17, 31, 33, 54, 57, 77, 79, 82, 103
+2026-12-10T09:47:15.1622802Z src/gym/domain/persistent_paper_treasury.py              72      8  88.89%   56, 60-64, 70, 74
+2026-12-10T09:47:15.1623622Z src/gym/domain/token_and_margin_audit.py                 36      4  88.89%   49, 56, 68, 73
+2026-12-10T09:47:15.1624415Z src/gym/domain/cross_market_models.py                    46      5  89.13%   16, 18, 26, 56, 66
+2026-12-10T09:47:15.1625511Z src/gym/domain/convex_optimizer.py                      242     26  89.26%   79, 98-102, 114, 118, 125, 145, 148-150, 173, 185, 198-200, 205, 246, 313-314, 323-324, 332-333
+2026-12-10T09:47:15.1626824Z src/gym/domain/accounting/sale_proceeds.py               38      4  89.47%   40, 44, 52, 57
+2026-12-10T09:47:15.1627672Z src/gym/domain/autonomous_paper_bridge.py                48      5  89.58%   28, 36, 49, 53, 58
+2026-12-10T09:47:15.1628522Z src/gym/domain/quoting_policy.py                         98     10  89.80%   56, 140, 142, 146, 148-151, 153, 157
+2026-12-10T09:47:15.1629320Z src/gym/domain/opening_price_gap.py                      20      2  90.00%   17, 19
+2026-12-10T09:47:15.1630146Z src/gym/domain/assisted_ticket.py                       126     12  90.48%   42, 45-46, 74, 76, 97, 100, 115, 127, 202, 208, 217
+2026-12-10T09:47:15.1631320Z src/gym/domain/portfolio/multiperiod_challenger.py       75      7  90.67%   58, 63, 65, 71, 98, 109, 117
+2026-12-10T09:47:15.1632450Z src/gym/domain/kalman_models.py                         118     11  90.68%   24, 28, 35, 77, 79, 81, 87, 94, 178, 192-193
+2026-12-10T09:47:15.1633652Z src/gym/domain/execution/arbitrage_route_planner.py     264     24  90.91%   91, 115, 126, 136, 138, 173, 233, 238, 264, 272, 283, 285, 303, 334-335, 353, 355, 361, 368, 375, 380, 387, 424, 439
+2026-12-10T09:47:15.1634831Z src/gym/domain/shared_execution_capacity.py              68      6  91.18%   42, 52, 54, 58, 61, 72
+2026-12-10T09:47:15.1635885Z src/gym/domain/execution/maker_quote_planner.py         227     19  91.63%   46, 50, 55, 69, 73, 93, 99, 105, 110, 112, 137, 149, 154, 160, 167, 172, 216, 347, 485
+2026-12-10T09:47:15.1637049Z src/gym/domain/accounting/valuation.py                  158     13  91.77%   33, 36, 38, 63, 104, 119, 141, 154, 167, 184, 186, 199, 205
+2026-12-10T09:47:15.1638095Z src/gym/domain/statistical_inference.py                 184     15  91.85%   29, 61, 84, 88, 110, 114, 129, 175, 204, 207, 213, 227, 248, 268-269
+2026-12-10T09:47:15.1639022Z src/gym/domain/credit.py                                 86      7  91.86%   22, 49, 72, 77-78, 83-84
+2026-12-10T09:47:15.1639797Z src/gym/domain/otc.py                                   101      8  92.08%   16, 25, 49, 76, 96, 103, 115, 118
+2026-12-10T09:47:15.1640559Z src/gym/domain/opening_inventory.py                      26      2  92.31%   17, 22
+2026-12-10T09:47:15.1641692Z src/gym/domain/forecasts/safe_model_weights.py          197     15  92.39%   40, 50, 56, 73, 83, 104, 110, 118, 126, 144, 160, 164, 167, 172, 189
+2026-12-10T09:47:15.1642834Z src/gym/domain/research_prototypes.py                   145     11  92.41%   32, 48-49, 93, 137, 146, 193, 195, 199, 201, 211
+2026-12-10T09:47:15.1643811Z src/gym/domain/portfolio/paper_sizing.py                120      9  92.50%   33, 40, 43, 46, 80, 102, 133, 151, 168
+2026-12-10T09:47:15.1644657Z src/gym/domain/multiple_testing.py                       27      2  92.59%   23-24
+2026-12-10T09:47:15.1645487Z src/gym/domain/decision_workflow.py                     127      9  92.91%   59, 65, 69, 84, 100, 107, 124, 129, 137
+2026-12-10T09:47:15.1646291Z src/gym/domain/hrp.py                                    57      4  92.98%   20, 22, 25, 58
+2026-12-10T09:47:15.1647104Z src/gym/domain/cross_market_strategies.py               117      8  93.16%   48, 50, 56, 115, 135-136, 138-139
+2026-12-10T09:47:15.1647952Z src/gym/domain/exit_policy.py                            74      5  93.24%   28, 54, 58, 62-63
+2026-12-10T09:47:15.1648885Z src/gym/domain/portfolio_diagnostics.py                 178     12  93.26%   89, 100-101, 113, 120, 164, 167, 183, 194, 208, 231, 236
+2026-12-10T09:47:15.1649811Z src/gym/domain/spot_risk.py                             104      7  93.27%   52, 77, 86, 95, 146, 150, 166
+2026-12-10T09:47:15.1650567Z src/gym/domain/mix.py                                    15      1  93.33%   14
+2026-12-10T09:47:15.1651439Z src/gym/domain/streaming_features.py                     30      2  93.33%   13, 28
+2026-12-10T09:47:15.1652337Z src/gym/domain/portfolio_evidence_review.py             122      8  93.44%   36, 41, 54, 73, 86, 99, 104, 121
+2026-12-10T09:47:15.1655919Z src/gym/domain/execution_schedule.py                    200     13  93.50%   85, 105, 144, 148, 152, 175, 199, 206-209, 214-217, 230, 334
+2026-12-10T09:47:15.1656938Z src/gym/domain/signal_gatekeeper.py                     139      9  93.53%   55, 57, 59, 61, 63, 69, 80, 143, 161
+2026-12-10T09:47:15.1657785Z src/gym/domain/forecast_evaluation.py                    47      3  93.62%   10, 16, 29
+2026-12-10T09:47:15.1658514Z src/gym/domain/triggers.py                               47      3  93.62%   57, 74, 77
+2026-12-10T09:47:15.1659231Z src/gym/domain/cost_gate.py                              16      1  93.75%   18
+2026-12-10T09:47:15.1659969Z src/gym/domain/risk_envelope.py                         100      6  94.00%   19, 32, 51, 85, 120, 141
+2026-12-10T09:47:15.1660719Z src/gym/domain/task_value.py                             67      4  94.03%   18, 24, 34, 60
+2026-12-10T09:47:15.1662230Z src/gym/domain/tmn_carry.py                             169     10  94.08%   39, 46, 96, 103, 108, 113-114, 136, 138, 207
+2026-12-10T09:47:15.1663300Z src/gym/domain/execution/feasibility.py                 254     15  94.09%   37, 39, 125, 164, 172, 174, 178, 187, 193, 197, 199, 246, 283, 287, 290
+2026-12-10T09:47:15.1664378Z src/gym/domain/async_covariance.py                      170     10  94.12%   72, 77, 114, 117, 143, 192, 195-196, 225, 242
+2026-12-10T09:47:15.1665272Z src/gym/domain/passive_execution.py                     206     12  94.17%   72-78, 96, 98, 103, 124, 139, 298
+2026-12-10T09:47:15.1666130Z src/gym/domain/target_linear_program.py                 139      8  94.24%   68, 75-83, 110
+2026-12-10T09:47:15.1666962Z src/gym/domain/rules.py                                 209     12  94.26%   57, 59, 62, 64, 81, 84, 86, 88, 106, 111-112, 254
+2026-12-10T09:47:15.1667776Z src/gym/domain/registry.py                               71      4  94.37%   120, 124, 127, 133
+2026-12-10T09:47:15.1668691Z src/gym/domain/target_portfolio.py                      318     17  94.65%   24, 65, 70, 144, 146, 150, 160, 163, 301, 304, 324, 334, 337, 351, 372, 374, 398
+2026-12-10T09:47:15.1669637Z src/gym/domain/opening_trade_ledger.py                   60      3  95.00%   33, 59, 63
+2026-12-10T09:47:15.1670417Z src/gym/domain/tca_markout.py                           144      7  95.14%   152, 169, 178, 193, 195, 199, 204
+2026-12-10T09:47:15.1671356Z src/gym/domain/allocation.py                             21      1  95.24%   24
+2026-12-10T09:47:15.1672101Z src/gym/domain/target_protocol.py                        64      3  95.31%   37, 75, 80
+2026-12-10T09:47:15.1672846Z src/gym/domain/volatility_models.py                      43      2  95.35%   39, 60
+2026-12-10T09:47:15.1673594Z src/gym/domain/channel_strategies.py                     44      2  95.45%   26, 47
+2026-12-10T09:47:15.1674375Z src/gym/domain/rl_inventory.py                          132      6  95.45%   44, 46, 86, 169, 181-182
+2026-12-10T09:47:15.1675153Z src/gym/domain/dual_numeraire.py                         46      2  95.65%   16, 39
+2026-12-10T09:47:15.1675917Z src/gym/domain/persistent_paper.py                       70      3  95.71%   30, 52, 76
+2026-12-10T09:47:15.1676738Z src/gym/domain/forecasts/proposals.py                   164      7  95.73%   16, 51, 182-183, 198-200
+2026-12-10T09:47:15.1677605Z src/gym/domain/bars.py                                  248     10  95.97%   30, 53, 103, 105, 212, 226, 266, 268, 276, 307
+2026-12-10T09:47:15.1678390Z src/gym/domain/volatility.py                             25      1  96.00%   16
+2026-12-10T09:47:15.1679160Z src/gym/domain/strategies/defensive_macro.py             79      3  96.20%   44, 59, 144
+2026-12-10T09:47:15.1679953Z src/gym/domain/execution/venue_rules_codec.py            27      1  96.30%   21
+2026-12-10T09:47:15.1680766Z src/gym/domain/compound_strategies.py                   163      6  96.32%   29, 33, 78, 98, 175-176
+2026-12-10T09:47:15.1681776Z src/gym/domain/execution/capacity_curve.py               82      3  96.34%   38, 41, 44
+2026-12-10T09:47:15.1682838Z src/gym/domain/quote_hazard.py                          112      4  96.43%   48, 71, 106, 151
+2026-12-10T09:47:15.1683664Z src/gym/domain/portfolio_review_routing.py               57      2  96.49%   17, 36
+2026-12-10T09:47:15.1684485Z src/gym/domain/blend_strategies.py                      115      4  96.52%   38, 42, 87, 144
+2026-12-10T09:47:15.1685338Z src/gym/domain/accounting/arbitrage_exposure.py          58      2  96.55%   62, 64
+2026-12-10T09:47:15.1686255Z src/gym/domain/accounting/double_entry_ledger.py        161      5  96.89%   160, 163, 187-188, 190
+2026-12-10T09:47:15.1687149Z src/gym/domain/technical_strategies.py                   66      2  96.97%   20, 23
+2026-12-10T09:47:15.1688017Z src/gym/domain/market_models.py                         269      8  97.03%   38-39, 84, 93, 146, 151, 222, 321
+2026-12-10T09:47:15.1688914Z src/gym/domain/portfolio/meta_allocator.py              115      3  97.39%   48, 73, 178
+2026-12-10T09:47:15.1689962Z src/gym/domain/covariance_models.py                     156      4  97.44%   34, 199, 237-238
+2026-12-10T09:47:15.1691012Z src/gym/domain/strategies/relative_value_arb.py          80      2  97.50%   49, 146
+2026-12-10T09:47:15.1691807Z src/gym/domain/intraday.py                              127      3  97.64%   47, 49, 128
+2026-12-10T09:47:15.1692547Z src/gym/domain/strategy_sleeves.py                      134      3  97.76%   63, 148, 165
+2026-12-10T09:47:15.1693305Z src/gym/domain/forecast_graph.py                         90      2  97.78%   27, 59
+2026-12-10T09:47:15.1694103Z src/gym/domain/strategies/maker_quoting.py              136      3  97.79%   125, 173, 238
+2026-12-10T09:47:15.1694940Z src/gym/domain/target_portfolio_planner.py              146      3  97.95%   118, 162, 189
+2026-12-10T09:47:15.1695708Z src/gym/domain/indicators.py                             51      1  98.04%   54
+2026-12-10T09:47:15.1696381Z src/gym/domain/trend_replay.py                           54      1  98.15%   24
+2026-12-10T09:47:15.1697051Z src/gym/domain/strategy.py                              189      3  98.41%   25, 71, 138
+2026-12-10T09:47:15.1697743Z src/gym/domain/technical_features.py                    128      2  98.44%   16, 44
+2026-12-10T09:47:15.1698492Z src/gym/domain/rebalance_planner.py                     273      4  98.53%   114, 250, 252, 369
+2026-12-10T09:47:15.1699260Z src/gym/domain/strategies/forward_signals.py            138      2  98.55%   191, 207
+2026-12-10T09:47:15.1700079Z src/gym/domain/strategies/majors_swing.py               141      2  98.58%   132, 164
+2026-12-10T09:47:15.1701041Z src/gym/domain/instruments/quanta.py                     73      1  98.63%   58
+2026-12-10T09:47:15.1701754Z src/gym/domain/model.py                                 184      2  98.91%   191, 236
+2026-12-10T09:47:15.1702462Z src/gym/domain/quant_v3_gates.py                         94      1  98.94%   180
+2026-12-10T09:47:15.1703211Z src/gym/domain/performance.py                           428      4  99.07%   181, 395, 433-434
+2026-12-10T09:47:15.1703967Z src/gym/domain/sim.py                                   393      3  99.24%   70, 80, 384
+2026-12-10T09:47:15.1704651Z src/gym/domain/margin.py                                298      2  99.33%   92, 195
+2026-12-10T09:47:15.1705380Z src/gym/domain/portfolio_policy.py                      303      2  99.34%   202, 440
+2026-12-10T09:47:15.1706141Z src/gym/domain/decision_contracts.py                    184      1  99.46%   204
+2026-12-10T09:47:15.1706858Z src/gym/domain/__init__.py                                0      0 100.00%
+2026-12-10T09:47:15.1707551Z src/gym/domain/accounting/__init__.py                     0      0 100.00%
+2026-12-10T09:47:15.1708274Z src/gym/domain/accounting/settlement_buy.py              46      0 100.00%
+2026-12-10T09:47:15.1708974Z src/gym/domain/artifact_evaluation.py                    18      0 100.00%
+2026-12-10T09:47:15.1709660Z src/gym/domain/breadth.py                                16      0 100.00%
+2026-12-10T09:47:15.1710355Z src/gym/domain/execution/__init__.py                      0      0 100.00%
+2026-12-10T09:47:15.1711482Z src/gym/domain/execution/depth_replay.py                121      0 100.00%
+2026-12-10T09:47:15.1712147Z src/gym/domain/financial_statement_review.py            130      0 100.00%
+2026-12-10T09:47:15.1712785Z src/gym/domain/financial_statements.py                   87      0 100.00%
+2026-12-10T09:47:15.1713417Z src/gym/domain/forecasts/__init__.py                      0      0 100.00%
+2026-12-10T09:47:15.1714038Z src/gym/domain/instruments/__init__.py                    0      0 100.00%
+2026-12-10T09:47:15.1714658Z src/gym/domain/instruments/lot_math.py                    8      0 100.00%
+2026-12-10T09:47:15.1715292Z src/gym/domain/instruments/reality.py                    48      0 100.00%
+2026-12-10T09:47:15.1715911Z src/gym/domain/periods.py                                60      0 100.00%
+2026-12-10T09:47:15.1716506Z src/gym/domain/portfolio/__init__.py                      4      0 100.00%
+2026-12-10T09:47:15.1717320Z src/gym/domain/promoted_strategies.py                   113      0 100.00%
+2026-12-10T09:47:15.1717966Z src/gym/domain/strategies/__init__.py                     6      0 100.00%
+2026-12-10T09:47:15.1718607Z src/gym/domain/strategies/rare_conviction_alts.py        89      0 100.00%
+2026-12-10T09:47:15.1719316Z src/gym/domain/timeframe_panel.py                        97      0 100.00%
+2026-12-10T09:47:15.1719958Z src/gym/domain/units.py                                  45      0 100.00%
+2026-12-10T09:47:15.1720624Z ------------------------------------------------------------------------------------
+2026-12-10T09:47:15.1721392Z TOTAL                                                 15626    957  93.88%
+2026-12-10T09:47:15.1930399Z Core coverage (minimum 86%)
+2026-12-10T09:47:19.2396455Z 89
+2026-12-10T09:47:19.2684054Z Forward research coverage (minimum 50%)
+2026-12-10T09:47:19.5735139Z 73
+2026-12-10T09:47:30.6471697Z Wrote HTML report to /home/runner/work/_temp/coverage/index.html
+2026-12-10T09:47:30.6903356Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-10T09:47:30.6903803Z with:
+2026-12-10T09:47:30.6904021Z   name: coverage-html
+2026-12-10T09:47:30.6904285Z   path: /home/runner/work/_temp/coverage
+2026-12-10T09:47:30.6904586Z   if-no-files-found: warn
+2026-12-10T09:47:30.6904847Z   compression-level: 6
+2026-12-10T09:47:30.6905091Z   overwrite: false
+2026-12-10T09:47:30.6905325Z   include-hidden-files: false
+2026-12-10T09:47:30.6905573Z   archive: true
+2026-12-10T09:47:30.6905783Z env:
+2026-12-10T09:47:30.6906067Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:47:30.6906457Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:47:30.6906766Z ##[endgroup]
+2026-12-10T09:47:30.9163027Z With the provided path, there will be 455 files uploaded
+2026-12-10T09:47:30.9163868Z Artifact name is valid!
+2026-12-10T09:47:30.9164276Z Root directory input is valid!
+2026-12-10T09:47:31.1714378Z Uploading artifact: coverage-html.zip
+2026-12-10T09:47:31.1749594Z Beginning upload of artifact content to blob storage
+2026-12-10T09:47:32.2388506Z Uploaded bytes 3549057
+2026-12-10T09:47:32.2778214Z Finished uploading artifact content to blob storage!
+2026-12-10T09:47:32.2779311Z SHA256 digest of uploaded artifact is 5b0c1114d3a2fd0c3e977dd7955bc6ae1059c48ff8273ca4691c3511336b7238
+2026-12-10T09:47:32.2780289Z Finalizing artifact upload
+2026-12-10T09:47:32.6705507Z Artifact coverage-html successfully finalized. Artifact ID 16390667237
+2026-12-10T09:47:32.6706495Z Artifact coverage-html has been successfully uploaded! Final size is 3549057 bytes. Artifact ID is 16390667237
+2026-12-10T09:47:32.6709966Z Artifact download URL: https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48515856253/artifacts/16390667237
+2026-12-10T09:47:32.6938000Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-10T09:47:32.6938424Z with:
+2026-12-10T09:47:32.6938646Z   node-version: 22
+2026-12-10T09:47:32.6938897Z   check-latest: false
+2026-12-10T09:47:32.6941459Z   token: ***
+2026-12-10T09:47:32.6941901Z   package-manager-cache: true
+2026-12-10T09:47:32.6942170Z env:
+2026-12-10T09:47:32.6942466Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:47:32.6942878Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:47:32.6943213Z ##[endgroup]
+2026-12-10T09:47:32.8291290Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T09:47:32.8992127Z ##[group]Environment details
+2026-12-10T09:47:33.2112244Z node: v22.23.5
+2026-12-10T09:47:33.2112650Z npm: 10.9.9
+2026-12-10T09:47:33.2112959Z yarn: 1.22.22
+2026-12-10T09:47:33.2113497Z ##[endgroup]
+2026-12-10T09:47:33.2256005Z ##[group]Run npm install --no-save --prefix "$RUNNER_TEMP/axe" axe-core@4.10.2
+2026-12-10T09:47:33.2256578Z [36;1mnpm install --no-save --prefix "$RUNNER_TEMP/axe" axe-core@4.10.2[0m
+2026-12-10T09:47:33.2295894Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:47:33.2296177Z env:
+2026-12-10T09:47:33.2296483Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:47:33.2296919Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:47:33.2297247Z ##[endgroup]
+2026-12-10T09:47:34.0540764Z 
+2026-12-10T09:47:34.0548126Z added 1 package in 766ms
+2026-12-10T09:47:34.1003465Z ##[group]Run node tests/browser_smoke.cjs
+2026-12-10T09:47:34.1003841Z [36;1mnode tests/browser_smoke.cjs[0m
+2026-12-10T09:47:34.1041465Z shell: /usr/bin/bash -e {0}
+2026-12-10T09:47:34.1041751Z env:
+2026-12-10T09:47:34.1042052Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:47:34.1042471Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:47:34.1042815Z   GYM_BROWSER: /usr/bin/google-chrome
+2026-12-10T09:47:34.1043205Z   AXE_PATH: /home/runner/work/_temp/axe/node_modules/axe-core/axe.min.js
+2026-12-10T09:47:34.1043595Z ##[endgroup]
+2026-12-10T09:48:39.1652071Z Keyboard focus: {"id":"zone-toggle","html":"<button type=\"button\" id=\"zone-toggle\" class=\"button button-quiet\" aria-label=\"Show times in another zone: UTC\">UTC</button>","visible":true,"documentFocused":true,"outlineStyle":"solid"}
+2026-12-10T09:48:43.7251566Z PASS: real browser UI (google-chrome); screenshots/report: /home/runner/work/Trade/Trade/.pi/ui-verification
+2026-12-10T09:48:43.8035851Z Post job cleanup.
+2026-12-10T09:48:43.9415403Z Post job cleanup.
+2026-12-10T09:48:44.0679055Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+2026-12-10T09:48:44.0682271Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-12-10T09:48:44.0688001Z Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-dc214423acd110cb95ea7761f1a8a4689b4341bdf86afd2220db500c565499a7, not saving cache.
+2026-12-10T09:48:44.1839493Z Post job cleanup.
+2026-12-10T09:48:44.2780384Z [command]/usr/bin/git version
+2026-12-10T09:48:44.2832466Z git version 2.56.1
+2026-12-10T09:48:44.2868068Z Temporarily overriding HOME='/home/runner/work/_temp/2867472b-7eee-482a-bd48-ed8de3b0a6a4' before making global git config changes
+2026-12-10T09:48:44.2869903Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T09:48:44.2873706Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trade/Trade
+2026-12-10T09:48:44.2916729Z Removing SSH command configuration
+2026-12-10T09:48:44.2918430Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T09:48:44.2958109Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T09:48:44.3302010Z Removing HTTP extra header
+2026-12-10T09:48:44.3317691Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T09:48:44.3362513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T09:48:44.3693981Z Removing includeIf entries pointing to credentials config files
+2026-12-10T09:48:44.3703075Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T09:48:44.3742089Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T09:48:44.4197321Z Cleaning up orphan processes

@@ -12,6 +12,15 @@ import sqlite3
 from datetime import UTC, datetime, time
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    fixed_schema_layout,
+    preflight_schema,
+    require_schema_layout,
+)
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS looks(seq INTEGER PRIMARY KEY AUTOINCREMENT, window TEXT NOT NULL, spec TEXT NOT NULL,
     configurations INTEGER NOT NULL CHECK(configurations > 0), at TEXT NOT NULL, purpose TEXT NOT NULL);
@@ -57,18 +66,46 @@ class HoldoutRefused(ValueError):
     """The window was already scored and no rescore was requested."""
 
 
+def _inspect_layout(conn, *, initialized=False):
+    # The historical holdout format intentionally has no user_version.
+    error = ValueError("unsupported holdout ledger schema")
+    if conn.execute("PRAGMA user_version").fetchone()[0] != 0:
+        raise error
+    has_objects = conn.execute(
+        "SELECT 1 FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*' LIMIT 1"
+    ).fetchone() is not None
+    if initialized or has_objects:
+        require_schema_layout(conn, fixed_schema_layout((_SCHEMA,)), error)
+
+
+
 class HoldoutLedger:
     def __init__(self, path: Path, *, read_only=False):
         if path.is_symlink():
             raise ValueError("holdout ledger must not be a symlink")
         if read_only:
-            self.conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, isolation_level=None, timeout=5)
+            self.conn = open_readonly_sqlite(path, isolation_level=None, timeout=5)
+            try:
+                preflight_schema(self.conn, lambda conn: _inspect_layout(conn, initialized=True))
+            except BaseException:
+                self.conn.close()
+                raise
             return
         path.parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(path, isolation_level=None, timeout=5)
-        self.conn.execute("PRAGMA journal_mode=WAL")
-        self.conn.execute("PRAGMA synchronous=FULL")
-        self.conn.executescript(_SCHEMA)
+        try:
+            preflight_schema(self.conn, _inspect_layout)
+            enable_wal(self.conn)
+            self.conn.execute("PRAGMA synchronous=FULL")
+            self.conn.execute("BEGIN IMMEDIATE")
+            _inspect_layout(self.conn)
+            execute_schema(self.conn, _SCHEMA)
+            _inspect_layout(self.conn, initialized=True)
+            self.conn.commit()
+        except BaseException:
+            self.conn.rollback()
+            self.conn.close()
+            raise
 
     def close(self):
         self.conn.close()
@@ -99,6 +136,7 @@ class HoldoutLedger:
             raise ValueError("a look needs the number of configurations behind it")
         self.conn.execute("BEGIN IMMEDIATE")
         try:
+            _inspect_layout(self.conn, initialized=True)
             rows = self.conn.execute("SELECT window, spec, configurations, at FROM looks ORDER BY seq")
             prior = [(n, at) for key, previous, n, at in rows
                      if key == window or _overlaps(spec, json.loads(previous))]

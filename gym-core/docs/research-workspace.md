@@ -260,8 +260,122 @@ does not authenticate interpretation or create a trading signal.
 The native helper maps explicit open/history pages (1..1000, size 1..100) to fixed
 service GETs. `gymctl account` opts in; it does not infer complete account state,
 absence or settlement. `order-page-import` validates/sanitizes a supplied page
-without invoking the helper or authenticating the content. Native source changes
-require a reviewed matching protected installation before use.
+without invoking the helper or authenticating the content. Imported sanitized fill
+details are retained; later snapshots cannot replace known order terms or previously
+reported fills, including across sparse observations. This is an observation
+continuity check, not a proof of venue execution. Native source changes require
+a reviewed matching protected installation before use.
+
+### Compare recorded order and balance observations
+
+Run `gymctl --data DATA research external-order-balance-check packet.json` with
+`account_id`, `client_id`, `before_at`, `after_at`, `base_asset`, `quote_asset` and
+`balance_basis`. Select two exact, unambiguous recorded observation times with
+both the order detail and relevant asset balances present. Declare `VALUE_IS_TOTAL`
+when value already includes locked funds, or `VALUE_PLUS_LOCKED` when the two
+fields represent separate amounts. The report compares newly reported cumulative
+fills against balance changes, including fees in other assets, and returns the
+saved receipt hashes and per-asset residuals. Missing balance rows remain unknown.
+For one interval containing multiple orders, replace `client_id`, `base_asset` and
+`quote_asset` with an `orders` array of 1–64 distinct objects containing those three
+fields. The report aggregates signed newly reported fills and fees before computing
+residuals, preserving the before/after receipt hashes. Every selected order needs
+both observations and complete incremental fill evidence. Otherwise all aggregate
+residuals are withheld. `collection_complete=false` means the selected set is not a
+certified inventory of all account activity. The legacy single-order input and
+report remain supported. For a sequence of observations, supply `checkpoints`
+instead of `before_at` and `after_at`, together with the explicit `orders` array.
+Select 2–33 strictly increasing, exact, unambiguous observation times. The report
+retains each adjacent interval and the end-to-end comparison, including hashes,
+residuals and counts of incomplete and unexplained intervals. Opposing unexplained
+changes cannot cancel into a clean series result. Missing evidence in any interval
+remains incomplete even if the endpoints match. The checks use one read-only
+journal snapshot, not an authenticated or necessarily complete account history.
+This compares supplied arithmetic, not the fill execution interval, exclusive
+cause, authenticated account history or settlement. It never posts cash or grants
+funded authority. Read-only checks do not initialize or migrate the journal.
+
+For a separate nontrade movement scenario, add `declared_movements` to the
+checkpoint-series input (including a series of just two checkpoints). Each of
+1–128 distinct declarations has exactly these fields:
+
+```json
+{
+  "movement_id": "deposit-1",
+  "asset": "USDT",
+  "kind": "DEPOSIT",
+  "amount": "10.00",
+  "effective_at": "2026-10-31T15:01:00Z",
+  "evidence_ref": "deposit-receipt-1"
+}
+```
+
+Supported kinds are `DEPOSIT`, `WITHDRAWAL`, `TRANSFER_IN`, `TRANSFER_OUT`,
+`FINANCING_CREDIT`, `FINANCING_DEBIT` and `NONTRADE_FEE`. Amounts are positive
+plain decimal strings; the kind determines the sign. Use only nontrade fees
+here: order fill fees are already included in the original comparison. An empty
+`orders` array is allowed only with an explicit nonempty movement scenario and
+means no orders were selected, not that no orders occurred. Effective times
+belong to `(before, after]`, so a movement at an intermediate checkpoint is
+allocated once, to the preceding interval. Use zoned ISO timestamps with at
+most six fractional second digits.
+
+The original report and every fill-only residual remain unchanged. The separate
+`movement_scenario` reports declared movement deltas, adjusted residuals,
+interval counts and original snapshot hashes. Missing order or balance evidence
+still prevents a complete comparison; movements cannot hide interval failures
+behind an end-to-end match. Movement references are declarations, not verified
+receipts. A scenario match is arithmetic only: it is not proof of venue
+settlement, authenticated origin, complete collection or available funds. No
+new journal schema, mutation, credential or financial permission is introduced.
+
+### Financial statement reconciliation
+
+The existing `gymctl workbench statements` review accepts `CASH_FLOW_COMPONENTS`
+with bindings `change`, `operating`, `investing`, `financing` and `fx`. All five
+facts must be explicitly selected from the supported FASB 2025 profile, with the
+same entity, dimensions, period and money unit. The exchange-rate effect must be
+the total inclusive concept, not a continuing-operations-only substitute (see
+[XBRL US cash-flow guidance](https://xbrl.us/data-rule/guid-cashflowspr/)). Missing
+facts do not default to zero. A zero residual is arithmetic agreement, not a
+full taxonomy, accounting-semantic or source-authenticity review.
+
+Two additional explicitly selected duration checks share this contract:
+`GROSS_PROFIT_BRIDGE` binds `revenue` (Revenues), `gross_profit` (GrossProfit) and
+`cost_of_revenue` (CostOfRevenue); `PROFIT_ATTRIBUTION` binds `profit_loss`
+(ProfitLoss), `owner_income` (NetIncomeLoss) and `noncontrolling_income`
+(NetIncomeLossAttributableToNoncontrollingInterest). Both subtract the latter two
+signed facts from the first; no missing values, custom tags or inferred signs.
+
+### Bank residual-income valuation
+
+The existing `gymctl workbench thesis` accepts the explicit
+`valuation_model` value `BANK_RESIDUAL_INCOME`. Replace `cashflow_reference` with
+`book_equity_reference` to a monetary CommonEquityBookValue instant. The share
+count and book equity must use the same reporting instant; all three facts
+(including common-equity holder rights) must declare the same claim ID and the
+`banking` sector. Existing source rights, freshness and invalidation checks still
+apply. In each scenario replace `growth_rates` with matched annual
+`return_on_equity` and `payout_ratios` arrays of 1–30 plain decimal strings.
+`discount_rate` is the positive cost of equity; `terminal_multiple` multiplies the
+last year's residual income, not book equity. The model rolls book equity forward
+by earnings less dividends, adds discounted residual income to opening book,
+and divides by fixed shares. Negative earnings require zero proportional payout;
+nonpositive projected book equity is unsupported. Clean surplus, sector, payout
+legality, capital adequacy and terminal economics are not independently verified.
+The existing annual holder-cash-flow model is unchanged when this option is absent.
+
+### Reciprocal transfer comparison
+
+The existing `gymctl workbench liquidity` input schema
+`tradinggym-liquidity-ladder/2` optionally accepts `netting_sets`: 1–64 objects
+with `netting_id`, two `transfer_ids`, `agreement_evidence_ref` and
+`agreement_expires_at`. Each pair must be disjoint, reciprocal, same-owner and
+same-denomination with identical departure and settlement instants. Declared
+rights and active access must extend through settlement. The diagnostic reports
+exact gross principal, each-direction offset, net direction and unchanged gross
+fees. It does not modify baseline or conditional cash feasibility, establish
+legal offset rights, post a net transfer or infer cross-journal finality.
 
 ## Recorded backup/restore status
 

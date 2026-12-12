@@ -8,9 +8,15 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 from uuid import uuid4
 
-from ..adapters.sqlite_migrations import enable_wal, execute_schema
+from ..adapters.sqlite_access import open_existing_writable_sqlite, open_readonly_sqlite
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    immediate_transaction,
+    preflight_schema,
+)
 from ..domain.model import iso, now_utc
 from .process_owner import ProcessOwner
+from .research_jobs_schema import jobs_schema_version, migrate_jobs_schema
 from .research_process import (
     HEAVY_ACTIONS,
     MAX_OUTPUT,
@@ -21,17 +27,6 @@ from .research_process import (
 QUEUE_ACTIONS = HEAVY_ACTIONS - {"tick", "job-catch-up"}
 _CAPACITY = 16
 _KEY = re.compile(r"[A-Za-z0-9._:-]{1,128}\Z")
-_SCHEMA = """
-CREATE TABLE research_jobs (
-    seq INTEGER PRIMARY KEY AUTOINCREMENT,
-    id TEXT NOT NULL UNIQUE, request_key TEXT NOT NULL UNIQUE, request_json TEXT NOT NULL,
-    state TEXT NOT NULL CHECK(state IN ('QUEUED','RUNNING','COMPLETED','FAILED','CANCELLED','INTERRUPTED')),
-    cancel_requested INTEGER NOT NULL DEFAULT 0 CHECK(cancel_requested IN (0,1)),
-    created_at TEXT NOT NULL, started_at TEXT, finished_at TEXT, outcome_json TEXT
-);
-CREATE INDEX idx_research_jobs_queue ON research_jobs(state,seq);
-PRAGMA user_version=1;
-"""
 
 
 class JobCapacityError(ValueError):
@@ -65,22 +60,21 @@ class ResearchJobStore:
         self.path = Path(root) / "research-jobs.sqlite3"
         if self.path.is_symlink() or (self.path.exists() and not self.path.is_file()):
             raise ValueError("research jobs require a regular local database")
-        with self._write(initialize=True) as db:
-            version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version == 0 and not db.execute("SELECT 1 FROM sqlite_schema WHERE type='table'").fetchone():
-                execute_schema(db, _SCHEMA)
-            elif version != 1:
-                raise ValueError("unsupported research jobs schema")
+        with closing(sqlite3.connect(self.path, timeout=5, isolation_level=None)) as db:
+            preflight_schema(db, lambda conn: jobs_schema_version(conn, allow_empty=True))
+            enable_wal(db)
+            db.execute("PRAGMA synchronous=FULL")
+            with immediate_transaction(db):
+                migrate_jobs_schema(db)
 
     @contextmanager
-    def _write(self, *, initialize=False):
-        with closing(sqlite3.connect(self.path, timeout=5)) as db, db:
+    def _write(self):
+        with closing(open_existing_writable_sqlite(self.path, timeout=5, isolation_level=None)) as db:
             db.row_factory = sqlite3.Row
-            if initialize:
-                enable_wal(db)
             db.execute("PRAGMA synchronous=FULL")
-            db.execute("BEGIN IMMEDIATE")
-            yield db
+            with immediate_transaction(db):
+                jobs_schema_version(db)
+                yield db
 
     @staticmethod
     def _get(db, job_id):
@@ -117,14 +111,18 @@ class ResearchJobStore:
         path = Path(root) / "research-jobs.sqlite3"
         if path.is_symlink() or not path.is_file():
             return None
-        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(path)) as db:
             db.row_factory = sqlite3.Row
+            db.execute("BEGIN")
+            jobs_schema_version(db)
             row = cls._get(db, job_id)
             return None if row is None else _report(row)
 
     def recent(self):
-        with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.row_factory = sqlite3.Row
+            db.execute("BEGIN")
+            jobs_schema_version(db)
             rows = db.execute("SELECT id,state,cancel_requested,created_at,started_at,finished_at,request_json,"
                               "NULL AS outcome_json FROM research_jobs ORDER BY seq DESC LIMIT 20")
             return [_report(row) for row in rows]

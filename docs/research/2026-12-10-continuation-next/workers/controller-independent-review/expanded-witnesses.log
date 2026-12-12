@@ -1,0 +1,66 @@
+.......F                                                                 [100%]
+=================================== FAILURES ===================================
+___ test_two_instrument_principal_rounding_stays_within_exact_rolling_quanta ___
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-145/test_two_instrument_principal_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5d857278d0>
+
+    def test_two_instrument_principal_rounding_stays_within_exact_rolling_quanta(tmp_path, monkeypatch):
+        root, _, plan, _, _ = setup(tmp_path, monkeypatch)
+        source_fixture(tmp_path / "evidence", symbol="ETHUSDT")
+        plan["max_cycles"] = 1
+        plan["rolling"]["max_notional_quote"] = "0.200000"
+        for path in (tmp_path / "inbox").iterdir():
+            path.unlink()
+        source = envelope()
+        source["decision"]["markets"][0].update(bid="7.123456788", ask="7.123456789")
+        source["decision"]["markets"].append({**source["decision"]["markets"][0], "symbol": "ETHUSDT"})
+        btc = {**proposal(), "target_weight": "0.0001"}
+        eth = copy.deepcopy(btc)
+        eth.update(proposal_id="independent-eth", instrument_id="paper:ETHUSDT")
+        eth["evidence"][0]["subject"] = "paper:ETHUSDT"
+        source["decision"]["proposals"] = [btc, eth]
+>       publish_controller_input(tmp_path / "inbox", source)
+
+../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/paper_controller_inputs.py:15: in publish_controller_input
+    value = validate_input(value)
+            ^^^^^^^^^^^^^^^^^^^^^
+src/gym/domain/paper_controller.py:59: in validate_input
+    validate_decision(decision)
+src/gym/domain/persistent_paper.py:83: in validate_decision
+    return validate_isolated_request(common)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/domain/decision_workflow.py:93: in validate_request
+    symbols = validate_markets(value["markets"], at, value["mandate"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/domain/decision_workflow.py:70: in validate_markets
+    QUOTE.quanta(bid)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = AssetScaleSpec(asset='USDT', atomic_exponent=6)
+amount = Decimal('7.123456788')
+
+    def quanta(self, amount: Decimal) -> int:
+        if not isinstance(amount, Decimal) or not amount.is_finite():
+            raise ValueError("finite exact Decimal required")
+        sign, digits, exponent = amount.as_tuple()
+        coefficient = 0
+        for digit in digits:
+            coefficient = coefficient * 10 + digit
+        if not coefficient:
+            return 0
+        shift = exponent + self.atomic_exponent
+        if shift < 0:
+            if -shift >= len(digits):
+                raise ValueError("amount is not a whole asset quantum")
+            coefficient, remainder = divmod(coefficient, 10 ** -shift)
+            if remainder:
+>               raise ValueError("amount is not a whole asset quantum")
+E               ValueError: amount is not a whole asset quantum
+
+src/gym/domain/instruments/quanta.py:43: ValueError
+=========================== short test summary info ============================
+FAILED ../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py::test_two_instrument_principal_rounding_stays_within_exact_rolling_quanta
+1 failed, 7 passed in 14.03s

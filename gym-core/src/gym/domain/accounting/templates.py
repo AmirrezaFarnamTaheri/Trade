@@ -340,8 +340,13 @@ def forced_liquidation_postings(
     repaid_interest_quanta: int,
     liquidation_fee_quanta: int,
     deficit_quanta: int = 0,
+    debt_proceeds_quanta: int | None = None,
 ) -> tuple[JournalPosting, ...]:
-    """Template 10: Extinguish liquidated debt, expense liquidation penalty, and retain unmasked deficit."""
+    """Template 10: Account for declared liquidation proceeds, fees and any remaining deficit.
+
+    Different collateral and debt assets require the converted proceeds in debt
+    quanta. This verifies arithmetic, not conversion execution or venue terms.
+    """
     if not liquidation_id or not margin_pos_id:
         raise ValueError("liquidation_id and margin_pos_id required")
     if any(
@@ -355,26 +360,24 @@ def forced_liquidation_postings(
     debt_total = repaid_principal_quanta + repaid_interest_quanta + liquidation_fee_quanta
     if debt_total <= 0:
         raise ValueError("forced liquidation requires debt or fee settlement")
-    if collateral_scale == debt_scale:
-        if seized_collateral_quanta + deficit_quanta != debt_total:
-            raise AccountingInvariantError("same-asset liquidation does not conserve debt settlement vs collateral+deficit")
-        if seized_collateral_quanta:
-            rows += transfer(
-                collateral_scale,
-                seized_collateral_quanta,
-                AccountClass.ASSET_AVAILABLE,
-                AccountClass.CLEARING_EXCHANGE_SWAP,
-                destination_key=f"liq:{liquidation_id}",
-            )
-    else:
-        if seized_collateral_quanta:
-            rows += transfer(
-                collateral_scale,
-                seized_collateral_quanta,
-                AccountClass.ASSET_AVAILABLE,
-                AccountClass.CLEARING_EXCHANGE_SWAP,
-                destination_key=f"liq:{liquidation_id}",
-            )
+    same_asset = collateral_scale == debt_scale
+    if collateral_scale.asset == debt_scale.asset and not same_asset:
+        raise AccountingInvariantError("liquidation scales disagree for the same asset")
+    proceeds = seized_collateral_quanta if same_asset and debt_proceeds_quanta is None else debt_proceeds_quanta
+    if type(proceeds) is not int or proceeds < 0:
+        raise ValueError("liquidation requires exact nonnegative debt proceeds")
+    if (same_asset and proceeds != seized_collateral_quanta) or (not seized_collateral_quanta and proceeds):
+        raise AccountingInvariantError("declared proceeds disagree with seized collateral")
+    if proceeds + deficit_quanta != debt_total:
+        raise AccountingInvariantError("liquidation does not conserve debt settlement vs proceeds+deficit")
+    if seized_collateral_quanta:
+        rows += transfer(
+            collateral_scale,
+            seized_collateral_quanta,
+            AccountClass.ASSET_AVAILABLE,
+            AccountClass.CLEARING_EXCHANGE_SWAP,
+            destination_key=f"liq:{liquidation_id}",
+        )
     if deficit_quanta:
         rows += transfer(
             debt_scale,

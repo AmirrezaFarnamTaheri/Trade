@@ -1,0 +1,26 @@
+{
+  "base_commit": "6a35833652f5bd1bec90fd5dedba51ca843b8b1d",
+  "source_sha256": {
+    "gym-core/src/gym/domain/portfolio_notifications.py": "a5bb8c4b45e822c1be1a5ff2d4aa8955ce4e8464bfbb9c414dd21149e9b35ff1",
+    "gym-core/src/gym/adapters/notification_webhook.py": "ee1977f9cf8fe0dffe8a2ab8a03a331e4f1e06f9913dc3160d7d0c3a2fcbf4f3",
+    "gym-core/src/gym/services/portfolio_notification_records.py": "d3d9c71dd71ca63dfa9a2e0383756ca8afb377875cfa40daef08ebae3e45f1d8",
+    "gym-core/src/gym/services/portfolio_notifications.py": "cebbd46033c0e8b01a64152de9825e99991636ad409d880555102c73b2009b3b",
+    "gym-core/tests/test_portfolio_notifications.py": "bb65682ce039eca1c775674e5345104f32033039674e54045ea9f1c214e1bd11",
+    "gym-core/tests/test_notification_webhook.py": "3bbe8a2e6ff791823025795d9c120051137da7b06656a0379e3467d146a07703"
+  },
+  "source_manifest_sha256": "499fa787545ad83bf09ed6a8b30f49c8ac0670a1acb0b264a8f1c93904b6cf12",
+  "test_command": "env PYTHONPATH=src:tests /workspace/scratch/3774ab1f4c05/Trade/gym-core/.venv/bin/python -m pytest -q tests/test_portfolio_notifications.py tests/test_notification_webhook.py tests/test_portfolio_evidence_review.py tests/test_portfolio_evidence_contract.py",
+  "result": {
+    "passed": 129,
+    "failed": 0,
+    "seconds": 21.81
+  },
+  "ruff": "PASS_CHANGED_FILES",
+  "complexity": {
+    "functions_above_20": 0,
+    "problems": 0
+  },
+  "external_notifications_sent": 0,
+  "real_transport_exercised": false,
+  "validation_scope": "SCOPED_LOCAL_FAKE_TRANSPORT_AND_NATIVE_PORTFOLIO_REVIEW_REGRESSION"
+}

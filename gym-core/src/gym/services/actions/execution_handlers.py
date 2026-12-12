@@ -5,20 +5,13 @@ import re
 from datetime import timedelta
 
 from ...adapters.store import MarketDB
+from ...adapters.store import open_research_market_db as _market_db
 from ...domain.market_models import decimal, fields
 from ...domain.model import iso, now_utc, parse_ts
 from ..data_portal import DataPortal
 from ..experiment_registry import ExperimentRegistry
 from ..operator_actions import operator_action
 from ..research_protocol import ResearchProtocol
-
-
-def _market_db(root):
-    """Open the existing research market store read-only without creating a new root."""
-    path = root / "market.db"
-    if not path.is_file():
-        raise ValueError("research requires an existing market store")
-    return MarketDB(path, readonly=True)
 
 
 def _research_action_premium_research(root, action, value, store, at):
@@ -159,14 +152,13 @@ def _research_action_fairprice_observe(root, action, value, store, at):
     return fairprice_action(root, action, value, received_at=now_utc())
 
 
-def _research_action_feed_divergence_screen(root, action, value, store, at):
+def _research_action_feed_divergence_screen(root, action, value, store, at, *, clock=now_utc):
     from ..feed_divergence import evaluate_divergence, persist_paper_feed_lock
 
     lock = action == "feed-divergence-lock"
     fields(value, "symbol wallex reference as_of training_samples alert_sigma"
            + (" duration_seconds" if lock else ""))
-    from .. import research_actions as _ra
-    when, now = parse_ts(value["as_of"]), _ra.now_utc()
+    when, now = parse_ts(value["as_of"]), clock()
     if when > now or (lock and now - when > timedelta(minutes=5)):
         raise ValueError("feed reference check requires a recent past observation")
     result = evaluate_divergence(

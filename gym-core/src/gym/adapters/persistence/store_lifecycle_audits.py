@@ -12,6 +12,7 @@ from ...domain.accounting.capital import (
     LEASE_PREFIX,
     StrategyStop,
 )
+from ...domain.accounting.cash_fx import CashFXEvent
 from ...domain.accounting.double_entry_ledger import (
     AccountClass,
     AccountingInvariantError,
@@ -60,17 +61,24 @@ from .capital_leases import (
     load_lease,
     read_lease_event,
 )
+from .cash_fx import validate_fx_command, validate_fx_history
+from .portfolio_mandates import (
+    MandateRegistration,
+    validate_mandated_admission,
+    validate_registration_command,
+    validate_registration_history,
+)
 from .reconciliation_resolutions import resolution_transaction
 from .settlement_buys import contingent_payload
 from .store_contracts import (
-    _TRANSACTION_TABLE,
-    _TX_DECISION_INDEX,
     ArbitrageRecoverySlot,
     ProposalAdmissionCommand,
     StaleAdmissionError,
     _account_key,
     _digest,
     _encode,
+    _portfolio_revision_body,
+    _read_portfolio_revisions,
     _scope,
     _scope_seq,
 )
@@ -88,6 +96,10 @@ from .store_order_audits import (
     _record_break,
     _route_order_ids,
     _unwind_ids,
+)
+from .store_schema import (
+    _lock_evidence_rows,  # noqa: F401
+    _migrate_transaction_class,  # noqa: F401
 )
 from .strategy_stops import strategy_stop_payload
 
@@ -405,6 +417,16 @@ def _checked_order(previous, event):
         raise AccountingInvariantError(str(error)) from error
 
 
+def _audit_portfolio_revisions(body, tx, risk, command, observation):
+    if "portfolio_scope_revisions" not in body:
+        return ()
+    revisions = _read_portfolio_revisions(body["portfolio_scope_revisions"])
+    if command != "PROPOSAL_ADMISSION" or observation is not None:
+        raise ValueError("portfolio revision vector requires proposal admission")
+    ProposalAdmissionCommand(tx, dict(revisions).get(tx.scope), risk, revisions)
+    return revisions
+
+
 def _audit_transaction(db, row, expected_seq, previous_hash):
     (seq, env, venue, owner, key, decision, frame, command, kind, committed_at, payload,
      payload_hash, previous, tx_hash) = row
@@ -449,7 +471,15 @@ def _audit_transaction(db, row, expected_seq, previous_hash):
         decision, frame, tuple(events), order, lease, body.get("capital_lease_id"),
         tuple(ParentSettlement(**receipt) for receipt in body.get("parent_settlements", ())),
         stop, trigger, contingent_buy,
+        CashFXEvent.from_body(body["fx_event"]) if "fx_event" in body else None,
     )
+    validate_fx_command(tx, command, observation)
+    validate_fx_history(db, tx, committed_at, seq)
+    revisions = _audit_portfolio_revisions(body, tx, risk, command, observation)
+    registration = MandateRegistration.from_body(body["portfolio_mandate"]) if "portfolio_mandate" in body else None
+    validate_registration_command(tx, registration, command, observation)
+    validate_registration_history(db, registration, committed_at, seq)
+    validate_mandated_admission(db, tx, risk, revisions, committed_at, seq)
     resolution = _audit_reconciliation_resolution(db, tx, body, committed_at, seq, command, observation)
     if kind == EXTERNAL_ACCOUNT_CHANGE and db.execute(
         "SELECT 1 FROM reconciliation_breaks WHERE (environment,venue_id,account_id,obs_event_id,payload_sha256)=(?,?,?,?,?) "
@@ -468,12 +498,15 @@ def _audit_transaction(db, row, expected_seq, previous_hash):
         **strategy_stop_payload(tx),
         **trigger_payload(tx),
         **contingent_payload(tx),
+        **({"fx_event": tx.fx_event.body()} if tx.fx_event is not None else {}),
+        **({"portfolio_mandate": registration.body()} if registration is not None else {}),
         **resolution,
         **({"spot_risk": risk.body()} if risk is not None else {}),
+        **({"portfolio_scope_revisions": _portfolio_revision_body(revisions)} if revisions else {}),
     })
     if expected != payload:
         raise ValueError("financial transaction rows disagree with committed payload")
-    return tx, risk
+    return tx, risk, revisions
 
 
 def _audit_reconciliation_resolution(db, tx, body, timestamp, seq, classification, observation):
@@ -489,25 +522,6 @@ def _audit_reconciliation_resolution(db, tx, body, timestamp, seq, classificatio
     if expected != tx:
         raise ValueError("recorded reconciliation postings differ from the signed resolution")
     return {"reconciliation_resolution": envelope}
-
-
-def _lock_evidence_rows(db, table):
-    for operation in ("UPDATE", "DELETE"):
-        db.execute(f"CREATE TRIGGER {table}_{operation.lower()} BEFORE {operation} ON {table} "
-                   "BEGIN SELECT RAISE(ABORT, 'immutable financial evidence'); END")
-
-
-def _migrate_transaction_class(db):
-    # The journal tables referencing this table retain the same parent name after the swap.
-    # Connection-level FK enforcement resumes for every regular write.
-    db.execute(_TRANSACTION_TABLE.format(name="ledger_transactions_upgrade"))
-    db.execute("INSERT INTO ledger_transactions_upgrade SELECT * FROM ledger_transactions")
-    db.execute("DROP TABLE ledger_transactions")
-    db.execute("ALTER TABLE ledger_transactions_upgrade RENAME TO ledger_transactions")
-    db.execute(_TX_DECISION_INDEX)
-    _lock_evidence_rows(db, "ledger_transactions")
-    if db.execute("PRAGMA foreign_key_check").fetchone() is not None:
-        raise ValueError("financial journal migration found inconsistent transaction references")
 
 
 def _arbitrage_launch_group(db, environment, keys, before_seq=2**63 - 1):

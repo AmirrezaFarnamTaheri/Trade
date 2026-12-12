@@ -1,0 +1,23 @@
+............F.....                                                       [100%]
+=================================== FAILURES ===================================
+_ test_known_not_sent_retry_respects_original_lease_then_safe_void[1-EXPIRED] __
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-183/test_known_not_sent_retry_resp0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fe03804b190>
+lease_seconds = 1, expected = 'EXPIRED'
+
+    @pytest.mark.parametrize("lease_seconds,expected", [(1, "EXPIRED"), (60, "RETRIED")])
+    def test_known_not_sent_retry_respects_original_lease_then_safe_void(tmp_path, monkeypatch, lease_seconds, expected):
+        root, clock, _ = setup(tmp_path, monkeypatch)
+        request = admission()
+        request["operation"]["lease_seconds"] = lease_seconds
+        opened = paper_order_actions.apply_paper_order_action(root, request, evidence_root=tmp_path / "evidence")
+        state = observe(tmp_path, clock, opened, "NOT_SENT")
+        if expected == "EXPIRED":
+>           with pytest.raises(ValueError):
+E           Failed: DID NOT RAISE ValueError
+
+tests/test_paper_order_recovery.py:143: Failed
+=========================== short test summary info ============================
+FAILED tests/test_paper_order_recovery.py::test_known_not_sent_retry_respects_original_lease_then_safe_void[1-EXPIRED]
+1 failed, 17 passed in 65.61s (0:01:05)

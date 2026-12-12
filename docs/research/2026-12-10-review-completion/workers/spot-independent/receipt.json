@@ -1,0 +1,18 @@
+{
+  "schema": "tradinggym-independent-review/1",
+  "date": "2026-12-10",
+  "original_commit": "48d52765f33119c085bf0fc5691877914b255a2c",
+  "corrected_commit": "6a35833",
+  "reviewer": "treasury_products_independent_spot_review",
+  "reported_defects": 3,
+  "original_failing_cases": 4,
+  "original_additional_boundary_passes": 3,
+  "corrected_unchanged_cases": {"passed": 7, "failed": 0, "seconds": 8.63},
+  "additional_isolated_cases": {"passed": 2, "failed": 0, "seconds": 0.24},
+  "source_changes_by_reviewer": false,
+  "assertions_weakened": false,
+  "all_reported_defects_corrected": true,
+  "overlaps_coordinator_regressions": true,
+  "funded_authority": false,
+  "review_scope": "Versioned declared PAPER spot instrument contracts, canonical simulation preflight and native observation settlement bounds"
+}

@@ -5,16 +5,9 @@ import re
 from datetime import timedelta
 from pathlib import Path
 
-from ...adapters.store import MarketDB
+from ...adapters.store import open_research_market_db as _open_market_db
 from ...domain.market_models import decimal, fields
 from ...domain.model import now_utc, parse_ts
-
-
-def _open_market_db(root: Path) -> MarketDB:
-    path = root / "market.db"
-    if not path.is_file():
-        raise ValueError("research requires an existing market store")
-    return MarketDB(path, readonly=True)
 
 
 def handle_market_report(root: Path, action: str, value, store: str, at):

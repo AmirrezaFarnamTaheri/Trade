@@ -14,15 +14,18 @@ from ...domain.accounting.double_entry_ledger import (
 )
 from ...domain.instruments.quanta import AssetScaleSpec
 from .liquidity_contracts import (
+    DatedFXConversion,
     DatedLiability,
     DatedReceivable,
     DatedTransfer,
     LiquidityAccount,
+    identity,
 )
 from .liquidity_ladder import evaluate_liquidity_ladder
 from .treasury_service import VenueOperationalStatus
 
 LIQUIDITY_SCHEMA = "tradinggym-liquidity-ladder/1"
+LIQUIDITY_FX_SCHEMA = "tradinggym-liquidity-ladder/2"
 
 
 def _keys(body, required, optional=()):
@@ -81,14 +84,31 @@ def _transfer(value):
     return DatedTransfer(**row)
 
 
+def _conversion(value):
+    _keys(value, ("conversion_id", "source_node", "destination_node", "owner_id", "source_scale",
+                  "destination_scale", "source_quanta", "source_fee_quanta", "rate_numerator",
+                  "rate_denominator", "destination_fee_quanta", "max_source_quanta", "quote_observed_at",
+                  "quote_known_at", "quote_expires_at", "send_at", "arrive_at", "rights_expires_at",
+                  "quote_evidence_ref", "rights_evidence_ref"))
+    row = {**value, "source_scale": _scale(value["source_scale"]),
+           "destination_scale": _scale(value["destination_scale"])}
+    row.update((field, _time(row[field])) for field in ("quote_observed_at", "quote_known_at",
+               "quote_expires_at", "send_at", "arrive_at", "rights_expires_at"))
+    return DatedFXConversion(**row)
+
+
 def evaluate_liquidity_body(body):
     """Return a JSON-serializable exact-quanta report; never execute a plan."""
-    _keys(body, ("schema", "as_of", "accounts", "liabilities"), ("receivables", "transfers", "evidence_kind"))
-    if body["schema"] != LIQUIDITY_SCHEMA:
+    schema = body.get("schema") if type(body) is dict else None
+    if schema not in (LIQUIDITY_SCHEMA, LIQUIDITY_FX_SCHEMA):
         raise ValueError("unsupported liquidity schema")
+    optional = ("receivables", "transfers", "evidence_kind")
+    if schema == LIQUIDITY_FX_SCHEMA:
+        optional += ("conversions", "netting_sets")
+    _keys(body, ("schema", "as_of", "accounts", "liabilities"), optional)
     rows = {}
     for field, parser in (("accounts", _account), ("liabilities", _liability),
-                           ("receivables", _receivable), ("transfers", _transfer)):
+                           ("receivables", _receivable), ("transfers", _transfer), ("conversions", _conversion)):
         raw = body.get(field, [])
         if type(raw) is not list:
             raise ValueError("liquidity collections require JSON arrays")
@@ -98,7 +118,58 @@ def evaluate_liquidity_body(body):
     )
     canonical = json.dumps(body, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
     report = json.loads(json.dumps(asdict(result), default=lambda value: value.isoformat(), allow_nan=False))
-    return {"schema": LIQUIDITY_SCHEMA, "input_sha256": sha256(canonical.encode("ascii")).hexdigest(), **report}
+    if schema == LIQUIDITY_SCHEMA:
+        for scenario in ("baseline", "earliest_settlement", "latest_settlement"):
+            report[scenario].pop("conversions")
+    if "netting_sets" in body:
+        report["netting_comparison"] = _netting_comparison(body["netting_sets"], rows["transfers"], rows["accounts"])
+    return {"schema": schema, "input_sha256": sha256(canonical.encode("ascii")).hexdigest(), **report}
+
+
+def _netting_comparison(raw, transfers, accounts):
+    """Compare explicitly paired reciprocal principal only; never change cash feasibility."""
+    if type(raw) is not list or not 1 <= len(raw) <= 64:
+        raise ValueError("netting requires one through 64 declared sets")
+    moves = {row.transfer_id: row for row in transfers}
+    nodes = {row.node_id: row for row in accounts}
+    seen_sets, seen_transfers, results = set(), set(), []
+    for item in raw:
+        _keys(item, ("netting_id", "transfer_ids", "agreement_evidence_ref", "agreement_expires_at"))
+        key, refs = item["netting_id"], item["transfer_ids"]
+        identity(key, "netting identity")
+        identity(item["agreement_evidence_ref"], "netting agreement evidence")
+        if key in seen_sets:
+            raise ValueError("duplicate netting identity")
+        if (type(refs) is not list or len(refs) != 2 or any(type(ref) is not str for ref in refs)
+                or refs[0] == refs[1] or any(ref not in moves or ref in seen_transfers for ref in refs)):
+            raise ValueError("netting requires two distinct known transfers unused by another set")
+        a, b = (moves[ref] for ref in sorted(refs))
+        if ((a.source_node, a.destination_node) != (b.destination_node, b.source_node)
+                or (a.owner_id, a.scale, a.send_at, a.arrive_at) != (b.owner_id, b.scale, b.send_at, b.arrive_at)):
+            raise ValueError("netting requires reciprocal accounts, common owner, denomination and settlement window")
+        expiry = _time(item["agreement_expires_at"])
+        if min(expiry, a.rights_expires_at, b.rights_expires_at) <= a.arrive_at:
+            raise ValueError("netting agreement and transfer rights must cover the entire settlement window")
+        for node in (nodes[a.source_node], nodes[a.destination_node]):
+            if node.status != VenueOperationalStatus.ACTIVE or (
+                    node.access_expires_at is not None and node.access_expires_at <= a.arrive_at):
+                raise ValueError("netting comparison requires declared active access through settlement")
+        seen_sets.add(key)
+        seen_transfers.update(refs)
+        offset = min(a.amount_quanta, b.amount_quanta)
+        principal = abs(a.amount_quanta - b.amount_quanta)
+        outgoing = a if a.amount_quanta > b.amount_quanta else b
+        results.append({"netting_id": key, "transfer_ids": sorted(refs), "owner_id": a.owner_id,
+                        "scale": asdict(a.scale), "send_at": a.send_at.isoformat(), "arrive_at": a.arrive_at.isoformat(),
+                        "agreement_evidence_ref": item["agreement_evidence_ref"],
+                        "gross_principal_quanta": a.amount_quanta + b.amount_quanta,
+                        "offset_each_direction_quanta": offset, "net_principal_quanta": principal,
+                        "net_source_node": outgoing.source_node if principal else None,
+                        "net_destination_node": outgoing.destination_node if principal else None,
+                        "gross_fees_by_source": {a.source_node: a.fee_quanta, b.source_node: b.fee_quanta},
+                        "status": "HYPOTHETICAL_PRINCIPAL_COMPARISON_ONLY"})
+    return {"sets": sorted(results, key=lambda row: row["netting_id"]), "agreement_verified": False,
+            "cash_feasibility_changed": False, "settlement_executed": False, "funded_authority": False}
 
 
 def accounts_from_journal(path: Path, scope: LedgerScope, owner_id: str) -> tuple[LiquidityAccount, ...]:
@@ -109,7 +180,22 @@ def accounts_from_journal(path: Path, scope: LedgerScope, owner_id: str) -> tupl
     collateral or protected hedge therefore never becomes spendable simply by
     supplying an optimistic future receipt. Reconciliation breaks freeze access.
     """
-    snapshot = FinancialStore.scope_snapshot(Path(path), scope)
+    return accounts_from_journal_scopes(path, {scope: owner_id})
+
+
+def accounts_from_journal_scopes(path: Path, owners: dict[LedgerScope, str]) -> tuple[LiquidityAccount, ...]:
+    """Project selected scopes at one journal head; never net balances or infer ownership."""
+    if type(owners) is not dict:
+        raise ValueError("explicit scope-to-owner mapping required")
+    snapshots = FinancialStore.scopes_snapshot(Path(path), tuple(owners))
+    accounts = tuple(row for scope, snapshot in snapshots.items()
+                     for row in _project_accounts(scope, owners[scope], snapshot))
+    if len({row.node_id for row in accounts}) != len(accounts):
+        raise ValueError("ambiguous projected liquidity node identities")
+    return accounts
+
+
+def _project_accounts(scope, owner_id, snapshot):
     amounts = {}
     for account, quantity in snapshot.balances:
         kind = account.account_class
@@ -118,7 +204,11 @@ def accounts_from_journal(path: Path, scope: LedgerScope, owner_id: str) -> tupl
             continue
         entry = amounts.setdefault(account.scale, {})
         entry[field] = entry.get(field, 0) + (-quantity if field == "gross_debt_quanta" else quantity)
-    status = VenueOperationalStatus.FROZEN if snapshot.reconciliation_breaks else VenueOperationalStatus.ACTIVE
+    unresolved = snapshot.reconciliation_breaks or any(
+        account.account_class == AccountClass.SUSPENSE_UNRECONCILED and quantity
+        for account, quantity in snapshot.balances
+    )
+    status = VenueOperationalStatus.FROZEN if unresolved else VenueOperationalStatus.ACTIVE
     return tuple(LiquidityAccount(
         node_id=f"{scope.venue_id}:{scope.account_id}:{scale.asset}", scope=scope, owner_id=owner_id,
         scale=scale, available_quanta=quantities.pop("available_quanta", 0),

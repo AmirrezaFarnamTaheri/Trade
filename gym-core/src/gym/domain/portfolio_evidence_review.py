@@ -9,6 +9,7 @@ from fractions import Fraction
 from .decision_contracts import identifier
 from .decision_workflow import amount, integer
 from .market_models import fields, instant
+from .persistent_paper import MAX_REVISIONS
 
 SCHEMA = "tradinggym-portfolio-evidence-review/1"
 MAX_REVIEWS = 1024
@@ -63,7 +64,8 @@ def _rule(rule, reference):
 def _event(event, at):
     fields(event, "event_id category reference affected_assets association rule severity horizon_seconds review_due_at")
     identifier(event["event_id"], "event ID")
-    if event["category"] not in ("EVENT", "MACRO", "FOOTNOTE") or event["severity"] not in SEVERITY:
+    if (event["category"] not in ("EVENT", "MACRO", "FOOTNOTE") or type(event["severity"]) is not str
+            or event["severity"] not in SEVERITY):
         raise ValueError("unsupported event category or declared severity")
     reference = event["reference"]
     fields(reference, "source_id series subject kind unit context_id")
@@ -128,7 +130,7 @@ def validate_request(request):
         raise ValueError("unsupported or oversized portfolio evidence review")
     for key in ("request_id", "owner_id", "mandate_id", "account_id"):
         identifier(request[key], key)
-    integer(request["expected_account_revision"], "account revision", 1, 128)
+    integer(request["expected_account_revision"], "account revision", 1, MAX_REVISIONS)
     integer(request["max_evidence_age_seconds"], "evidence age", 1, 366 * 86400)
     age = integer(request["max_mark_age_seconds"], "mark age", 1, 86400)
     at, expires = instant(request["as_of"]), instant(request["expires_at"])

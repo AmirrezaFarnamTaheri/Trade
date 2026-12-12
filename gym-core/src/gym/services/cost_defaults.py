@@ -144,14 +144,14 @@ def _recent_calibration(root: Path, symbol: str, now: datetime) -> tuple[int, st
 
 
 def _recent_fees(root: Path, symbol: str, now: datetime) -> tuple[Decimal, Decimal, str, dict] | None:
-    """Use only a recent authenticated GET account snapshot for exact maker/taker fee rates."""
+    """Use a recent recorded GET observation for reported maker/taker rates."""
     path = root / "external_journal.db"
     if path.is_symlink() or not path.is_file():
         return None
     from .external_journal import ExternalJournal
 
     try:
-        with ExternalJournal(path) as journal:
+        with ExternalJournal(path, readonly=True) as journal:
             row = journal.latest_snapshot("main", at=now)
     except (ValueError, sqlite3.Error, OSError):
         return None

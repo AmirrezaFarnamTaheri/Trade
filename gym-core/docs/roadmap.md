@@ -3,7 +3,9 @@
 One question governs the work: is there a net edge on Wallex after costs, against holding USDT?
 The [trial log](trial-log.md) holds the answer so far. This page lists open work only; finished work is in Git.
 
-## Current baseline & scope freeze (2026-11-25)
+The baseline below records the **25 November 2026** plan and reported host state. It does not establish current process liveness or installation. Use [current ownership](../../docs/current-ownership.md), the [PAPER account guide](../../docs/paper-accounts.md), and the [research index](../../docs/research/README.md) for subsequent implementation and evidence. The dated research decisions and checkpoint conditions below remain unchanged.
+
+## Historical baseline & scope freeze (2026-11-25)
 
 To keep engineering focused on untouched forward evidence and execution efficiency rather than backtest overfitting:
 

@@ -1,0 +1,17 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+____ test_saved_result_redelivery_survives_absent_original_market_directory ____
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/directory_recovery_witnesses.py:21: in test_saved_result_redelivery_survives_absent_original_market_directory
+    recovered = produce(root, value, tmp_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:39: in produce
+    return producer.produce_paper_controller_input(root, value, market_root=tmp_path / "market",
+gym-core/src/gym/services/paper_market_producer.py:213: in produce_paper_controller_input
+    paths = {"market_root": str(safe_path(market_root, directory=True)),
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/local_data_files.py:30: in safe_path
+    raise ValueError("local data path does not exist") from None
+E   ValueError: local data path does not exist
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/directory_recovery_witnesses.py::test_saved_result_redelivery_survives_absent_original_market_directory
+1 failed, 1 passed in 1.29s

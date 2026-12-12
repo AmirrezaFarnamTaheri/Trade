@@ -1,0 +1,504 @@
+{
+  "schema": "python-sqlite-seams/1",
+  "module_count": 38,
+  "direct_connection_sites": 78,
+  "scope": "Static direct sqlite3.connect sites; role/authority requires semantic review",
+  "modules": [
+    {
+      "path": "gym-core/src/gym/adapters/candle_reader.py",
+      "sha256": "01a4b97f6e993eff585b47af0a354f44546b092b0873106823de85e31456ab15",
+      "direct_connect_lines": [
+        14
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/adapters/persistence/financial_store.py",
+      "sha256": "49ecb49c50fd70e2d67412d756ac2d4551de042f0dcb9c8691e3151ec8e3d078",
+      "direct_connect_lines": [
+        181,
+        192,
+        215,
+        226,
+        235,
+        240,
+        244,
+        248,
+        253,
+        259,
+        267,
+        272,
+        307,
+        312,
+        316,
+        323,
+        345,
+        422
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/adapters/persistence/store_workflows.py",
+      "sha256": "d8fca8e98cdac3ff9536e0a4e641aecd8353f9e0bd9f7507ba6cdfba8725a294",
+      "direct_connect_lines": [
+        210,
+        440,
+        481
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/adapters/store.py",
+      "sha256": "5217417a6972be6692210ff2b820dffc7f52631541b767011ebf4ecfb41e82f6",
+      "direct_connect_lines": [
+        128,
+        132
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/commands/maintenance.py",
+      "sha256": "cc1f1b888d5a81e23861b76979e142c005973d67b17f43b3f01cc05a55fcaac8",
+      "direct_connect_lines": [
+        435
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/autonomous_paper_sources.py",
+      "sha256": "d0453a23723a882c4db47e45f80f357b399ef55043a8e05f56637c2d15fdd8d2",
+      "direct_connect_lines": [
+        115,
+        44,
+        67
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/backup_status.py",
+      "sha256": "dba482f009486aa828dfc872a4be967fe01ea09b058b9c8e1f1c38a50d4cf8df",
+      "direct_connect_lines": [
+        87,
+        39
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/claims/sources.py",
+      "sha256": "e72ef714c34dd16883373aa3ccbec3d142632af7eeaa05793a3156e665cbb687",
+      "direct_connect_lines": [
+        32
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/collector_streams.py",
+      "sha256": "222301f86dadbddd1bd15a5092a9fc740a86f4ed1d41c4936514848e79583536",
+      "direct_connect_lines": [
+        180
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/decision_workflow_simulation.py",
+      "sha256": "85817256c72da6e49b9c912402c1188e2f7b431ee9c20e02f4765a87660c8cd1",
+      "direct_connect_lines": [
+        360,
+        360
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/doctor.py",
+      "sha256": "77bc1819bd4c102e2dc4997ddbbd72c4b34cadc50c85d83320aad2270bb43f8c",
+      "direct_connect_lines": [
+        108
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/encrypted_backup.py",
+      "sha256": "e72f889573b36d77e2c3bfb19fa762b3ffdef87ff64f3c3c428aa3b5e2d25ec3",
+      "direct_connect_lines": [
+        70,
+        71
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/execution_market_models.py",
+      "sha256": "47862146e521014234bc70ca9448ca29270c97f58b36f1d4a6bec6dd120eab1d",
+      "direct_connect_lines": [
+        27
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/experiment_registry.py",
+      "sha256": "5ba1f5c60953a51705b2271935fe8af4c0dcb94ae40b5cea20c2d9a55f5cf66e",
+      "direct_connect_lines": [
+        33
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/external_journal.py",
+      "sha256": "382cb8ca6ecde5dcaea5ef4fa6a7c0042af27b722b11981e9bfdfbc864eac252",
+      "direct_connect_lines": [
+        171
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/fair_price.py",
+      "sha256": "4b2caf263faea889686688e572eb7a1a43b1562006e44a5ef49ddb1687da7d3f",
+      "direct_connect_lines": [
+        60
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/holdout_ledger.py",
+      "sha256": "d956de56dafb45c555943fc57cde6f4236de5d03e779eca62b471d4d3fac7251",
+      "direct_connect_lines": [
+        70,
+        67
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/investigation_checkpoint.py",
+      "sha256": "b47ddd3a056c7207eb83e2325f621c3bcc18786729f29711ac68ebb1c485ee21",
+      "direct_connect_lines": [
+        173,
+        362
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/ledger_anchors.py",
+      "sha256": "2a25a12e6d3c62eeacf676504984c5183307346abeaa3d3a9f691297de892da2",
+      "direct_connect_lines": [
+        43
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/local_data_inputs.py",
+      "sha256": "3152d38e585e4ecef0bdedd6e71c60911b5676bb1f72d4cf22c421dae8ac2cd2",
+      "direct_connect_lines": [
+        182
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/offline_review_journal.py",
+      "sha256": "86a516a57a8af75bcb3c45b3238a11ddaf977c192992adee31ccf2c8096c5641",
+      "direct_connect_lines": [
+        131,
+        116
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/operator_timeline.py",
+      "sha256": "4061d41177e5664c7cb634ee6a265e20ce1a7cb5c87b6e7905faf0038304ab6a",
+      "direct_connect_lines": [
+        75
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/paper_order_replay.py",
+      "sha256": "55c9bb4fd1d2f66ae91333edcefb9fc1ffaa0c68cc91ed0348f271fb86aa1e36",
+      "direct_connect_lines": [
+        36
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/paper_sweep.py",
+      "sha256": "630710eaff09813359c0b22d11b3bee3afa3d29d840602465a86d7c52d680842",
+      "direct_connect_lines": [
+        240
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": true
+    },
+    {
+      "path": "gym-core/src/gym/services/persistent_paper_snapshots.py",
+      "sha256": "7562c7bc3a39fdbaf4eee9b417bad0fb450fbc0bf67058f0ca63a407e71e56f3",
+      "direct_connect_lines": [
+        65,
+        65,
+        100,
+        108
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/probe_budget.py",
+      "sha256": "61d22d33d241a805f64b5ad95018bd3694e1e4ee281cb9d95bd57c381f1d9b11",
+      "direct_connect_lines": [
+        144
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/readonly_experiment_registry.py",
+      "sha256": "226ef5c4980f88d8c48a5217c6ca9b9d3e2a06406662d75d461c048d420b81ba",
+      "direct_connect_lines": [
+        25
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/research_backup.py",
+      "sha256": "9505e5b9ac816465c83cdc0739b2a71cb02875884dcfdae0c793021d02a433e2",
+      "direct_connect_lines": [
+        185,
+        186,
+        276,
+        415
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/research_jobs.py",
+      "sha256": "f60480065b26bf40bc60dc740c27a47997eabc4a622fd4c8dfbce64d077dc21e",
+      "direct_connect_lines": [
+        77,
+        120,
+        126
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/research_ledger.py",
+      "sha256": "165db69e111909a4ed5199a57c69136a5fdfe5f77c4836fac7b9ba8c12e34625",
+      "direct_connect_lines": [
+        133,
+        133
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/research_process.py",
+      "sha256": "5fe718efc1b77d7b2a5fbcd9aaf1d5408cc5d9c5ea581e2f0eb1bc628602e291",
+      "direct_connect_lines": [
+        81,
+        107,
+        128
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/research_protocol.py",
+      "sha256": "7c543156835eaca09d7b12cd4535076c38b05f9797bcecaa6f1a69e5250267fc",
+      "direct_connect_lines": [
+        49
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/restore_gate.py",
+      "sha256": "8955e338aac931d97f598d5f52fb12cb47e73089956dcaf1afa0784b8d971496",
+      "direct_connect_lines": [
+        30
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/trading/paper_ticket_ledger.py",
+      "sha256": "b55995d2c4b4e30e563e9227f46a7e4b7e714d6026a23dda9fc567a9947a40dc",
+      "direct_connect_lines": [
+        32
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": false,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/trading/protective_replay.py",
+      "sha256": "6667b79fde3cc453e8668e6802000d9ac1cf261cda8f9d9725f9b529d9ca5531",
+      "direct_connect_lines": [
+        52,
+        53
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/trial_governance.py",
+      "sha256": "a5e88d01872465fca30533856fa92fd6e224bec75c99be179a931eebe39a1f26",
+      "direct_connect_lines": [
+        67
+      ],
+      "shared_migration_primitives": [],
+      "contains_readonly_uri": true,
+      "mentions_user_version": false,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/trial_ledger.py",
+      "sha256": "06df9007c1fb49a949ff29ff8403ebe77d4ba2a15956be5457a5ee4c9302323f",
+      "direct_connect_lines": [
+        58
+      ],
+      "shared_migration_primitives": [
+        "enable_wal"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    },
+    {
+      "path": "gym-core/src/gym/services/venue_facts.py",
+      "sha256": "7f48e198005dad13191d581fa1e31e6de2b35a2e5031caf450545b1e3d350596",
+      "direct_connect_lines": [
+        125
+      ],
+      "shared_migration_primitives": [
+        "enable_wal",
+        "execute_schema"
+      ],
+      "contains_readonly_uri": false,
+      "mentions_user_version": true,
+      "contains_executescript_call": false
+    }
+  ]
+}

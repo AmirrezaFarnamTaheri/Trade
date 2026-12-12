@@ -1,0 +1,9 @@
+F.....                                                                   [100%]
+=================================== FAILURES ===================================
+_____ test_native_instrument_kind_cannot_be_reinterpreted_as_spot[wallex] ______
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/source_witnesses.py:67: in test_native_instrument_kind_cannot_be_reinterpreted_as_spot
+    with pytest.raises(ValueError, match="spot"):
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/source_witnesses.py::test_native_instrument_kind_cannot_be_reinterpreted_as_spot[wallex]
+1 failed, 5 passed in 0.33s

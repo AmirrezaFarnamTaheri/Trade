@@ -67,6 +67,13 @@ def test_operator_review_needs_no_service_process_access_and_authenticates_the_p
     )[0]
     assert "validate_config(&self.service)?" in verification
     assert "status.current_state == ServiceState::Running" in verification
-    helper = (ROOT / "executor/exec-svc/src/bin/gym-review.rs").read_text("utf-8")
-    assert helper.count("authenticate_pipe(pipe.as_handle(), pinned.pid)") == 2
-    assert helper.count("pinned.verify()") == 2
+    exchange = control.split("pub fn exchange_control", 1)[1].split("pub fn random_correlation", 1)[0]
+    assert "let pinned = pin_readonly()" in exchange
+    assert exchange.count("authenticate_pipe(pipe.as_handle(), pinned.pid)") == 2
+    assert exchange.count("pinned.verify()") == 2
+    assert exchange.index("authenticate_pipe(") < exchange.index("pipe.write_all(")
+    assert exchange.rindex("authenticate_pipe(") > exchange.index("pipe.read_exact(")
+    for name in ("gym-review", "gym-arm", "gym-submit"):
+        helper = (ROOT / f"executor/exec-svc/src/bin/{name}.rs").read_text("utf-8")
+        assert "exchange_control::<" in helper
+        assert "CreateFileW" not in helper

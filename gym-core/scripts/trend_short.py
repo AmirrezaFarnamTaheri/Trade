@@ -6,7 +6,6 @@ scores the best window and ratio once on Wallex margin markets no trend trial ha
     uv run --no-sync python scripts/trend_short.py --db ../data/live/market.db
 """
 import argparse
-import sqlite3
 import sys
 from math import sqrt
 from pathlib import Path
@@ -15,6 +14,7 @@ from statistics import fmean, pvariance
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import long_history_study as study  # noqa: E402
 from edge_screen import venue_daily  # noqa: E402
+from gym.adapters.sqlite_access import open_readonly_sqlite  # noqa: E402
 
 from gym.domain.performance import _moments, deflated_sharpe  # noqa: E402
 
@@ -92,7 +92,7 @@ def main(argv) -> int:
     parser.add_argument("--db", type=Path, required=True)
     args = parser.parse_args(argv)
     rank_source = {symbol: study.load(symbol, "1d", study.CACHE) for symbol in RANK_COINS}
-    connection = sqlite3.connect(f"file:{args.db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(args.db)
     held_source = {symbol: venue_daily(connection, symbol) for symbol in HELD_OUT}
     verdict(rank_source, held_source)
     return 0

@@ -1,0 +1,215 @@
+"""Atomic FX allocation across a fixed, enrolled group of PAPER accounts."""
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ..domain.accounting.cash_fx import CashFXPhase
+from ..domain.decision_contracts import identifier
+from ..domain.market_models import fields
+from ..domain.paper_financial_actions import validate_request
+from ..domain.paper_order_actions import validate_portfolio_guard
+from ..domain.persistent_paper import FAMILY
+from ..domain.strategy import digest
+from . import paper_financial_actions as financial
+from .paper_account_transfers import atomic_paper_journals
+from .paper_financial_records import instruction_identity, require_unused_quote
+from .paper_workspace import (
+    _assessment_cash_policy,
+    _assessment_paths,
+    prepare_enrolled_cash_guard,
+)
+from .persistent_paper_snapshots import account_scope, restore_journal
+from .trading.account_twin import risk_bounds
+
+SCHEMA = "tradinggym-paper-fx-batch/1"
+RECORD = "PAPER_FX_BATCH_RESULT"
+
+
+def _local_guard(guard, index):
+    refs = guard["journal_refs"]
+    indices = [index, *(i for i in range(len(refs)) if i != index)]
+    return {**guard, "journal_refs": [refs[i] for i in indices],
+            "members": [{**row, "journal_index": indices.index(row["journal_index"])} for row in guard["members"]]}
+
+
+def _actions(packet, refs):
+    fields(packet, "schema request_id portfolio_guard actions")
+    if packet["schema"] != SCHEMA or len(json.dumps(packet, allow_nan=False).encode()) > 512 * 1024:
+        raise ValueError("a bounded PAPER FX batch is required")
+    identifier(packet["request_id"], "FX batch request")
+    actions, guard = packet["actions"], packet["portfolio_guard"]
+    if type(actions) is not list or not 2 <= len(actions) <= 8:
+        raise ValueError("FX batch requires two to eight distinct account conversions")
+    for request in actions:
+        validate_request(request)
+        if request["operation"]["type"] != CashFXPhase.EXECUTE.value or "portfolio_guard" in request:
+            raise ValueError("FX batch accepts only new native FX execution instructions without individual guards")
+    first = actions[0]
+    validate_portfolio_guard(guard, first["account_id"])
+    if guard["journal_refs"] != refs:
+        raise ValueError("portfolio guard journal path binding differs")
+    if any(any(request[key] != first[key] for key in ("owner_id", "mandate_id", "as_of")) for request in actions):
+        raise ValueError("FX batch requires one owner, mandate and execution cutoff")
+    if len({request["account_id"] for request in actions}) != len(actions):
+        raise ValueError("FX batch requires distinct account conversions")
+    if len({request["operation"]["terms"]["quote_evidence_ref"] for request in actions}) != len(actions):
+        raise ValueError("FX batch requires distinct quote evidence references")
+    membership = {row["account_id"]: row["journal_index"] for row in guard["members"]}
+    localized = []
+    for request in actions:
+        index = membership.get(request["account_id"])
+        if index is None:
+            raise ValueError("FX batch account is outside the declared portfolio")
+        local = {**request, "portfolio_guard": _local_guard(guard, index)}
+        localized.append((refs[index], local, validate_request(local)))
+    return localized
+
+
+def _receipt(registry, owner, mandate, *, request_id=None, identity=None):
+    sql = ("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
+           "AND json_extract(body,'$.record_type')=? AND json_extract(body,'$.store')=? "
+           "AND json_extract(body,'$.batch.owner_id')=? AND json_extract(body,'$.batch.mandate_id')=?")
+    params = (FAMILY, RECORD, registry.store, owner, mandate)
+    if request_id is not None:
+        sql += " AND json_extract(body,'$.batch.request_id')=?"
+        params += (request_id,)
+    if identity is not None:
+        sql += " AND json_extract(body,'$.batch.batch_sha256')=?"
+        params += (identity,)
+    rows = registry.event_query(sql + " ORDER BY seq DESC LIMIT 2", params).fetchall()
+    if not rows:
+        return None
+    if (request_id is not None or identity is not None) and len(rows) != 1:
+        raise ValueError("duplicate FX batch receipt identity")
+    record = registry.read_record(*rows[0])
+    body = record["batch"]
+    ref = digest(str((registry.root / "experiments.sqlite3").resolve()))
+    if (body["schema"] != SCHEMA or record.get("funded_authority") is not False
+            or ref not in body["journal_refs"] or record.get("batch_receipt_sha256") != digest(body)):
+        raise ValueError("invalid FX batch receipt journal binding")
+    return body
+
+
+def _reciprocal(registries, request, **lookup):
+    records = [_receipt(registry, request["owner_id"], request["mandate_id"], **lookup)
+               for registry in registries.values()]
+    if all(record is None for record in records):
+        return None
+    if any(record is None for record in records):
+        raise ValueError("FX batch receipt counterpart is missing")
+    if any(record != records[0] for record in records):
+        raise ValueError("FX batch receipt counterparts disagree")
+    return records[0]
+
+
+def validate_batch_anchors(registries, request, member_states):
+    """A surviving group must retain the most recent batch's reciprocal state anchors."""
+    body = _reciprocal(registries, request)
+    if body is None:
+        return
+    anchors = {(row["journal_ref"], row["account_id"]): row["state_id"] for row in body["members"]}
+    if set(body["journal_refs"]) != set(registries) or anchors.keys() != member_states.keys():
+        raise ValueError("FX batch receipt membership differs")
+    if any(state_id not in member_states[key] for key, state_id in anchors.items()):
+        raise ValueError("FX batch history omits a previously observed member state")
+
+
+def _leg_binding(ref, registration, state):
+    return {"journal_ref": ref, "account_id": state["account_id"], "registration_id": registration["id"],
+            "request_sha256": registration["request_sha256"], "state_id": state["id"],
+            "proof_sha256": digest(state["report"]["portfolio_guard"])}
+
+
+def verify_batch_leg(registry, registration, state):
+    proof, request = state["report"]["portfolio_guard"], registration["request"]
+    body = _receipt(registry, request["owner_id"], request["mandate_id"], identity=proof["fx_batch_sha256"])
+    ref = digest(str((registry.root / "experiments.sqlite3").resolve()))
+    binding = _leg_binding(ref, registration, state)
+    if body is None or ref != proof["journal_refs"][0] or binding not in body["legs"]:
+        raise ValueError("FX batch leg lacks its local atomic completion receipt")
+
+
+def _prepare_effects(registries, actions, assessment, consumed):
+    risk, _, inputs, _, _ = assessment
+    effects, post_states = [], {}
+    for ref, request, terms in actions:
+        registry = registries[ref]
+        if financial._existing(registry, request) is not None:
+            raise ValueError("FX batch leg is already registered outside this batch identity")
+        for peer in registries.values():
+            require_unused_quote(peer, request)
+        previous = financial._predecessor(registry, request, terms, consumed)
+        identity = instruction_identity(request, registry.store)
+        effect = financial._apply_native(previous, request, terms, identity)
+        with TemporaryDirectory(prefix="tradinggym-fx-batch-") as temporary:
+            native = restore_journal(effect[0], request["account_id"], Path(temporary) / "financial.sqlite3")
+        if native.reconciliation_breaks:
+            raise ValueError("FX batch cannot authorize an unreconciled cash effect")
+        _assessment_cash_policy(previous["opening_declaration"], native, risk.policy)
+        post_states[account_scope(request["account_id"])] = (native.balances, native.orders)
+        effects.append((ref, request, identity, previous, effect))
+    result = risk.policy.assess_cash_batch(inputs, post_states)
+    if not result.allowed:
+        raise ValueError(result.reason)
+    return effects, result
+
+
+def _response(registries, actions, body):
+    states = {}
+    for ref, request, _ in actions:
+        registry = registries[ref]
+        registration = financial._existing(registry, request)
+        if registration is None or registration["request"] != request:
+            raise ValueError("FX batch receipt lacks its original leg registration")
+        state = financial._saved_response(registry, registration)
+        if not any(row["state_id"] == state["state_id"] and row["registration_id"] == registration["id"]
+                   for row in body["legs"]):
+            raise ValueError("FX batch receipt differs from its leg result")
+        states[request["account_id"]] = state
+    return {"schema": SCHEMA, "batch_sha256": body["batch_sha256"], "states": states, "funded_authority": False}
+
+
+def _execute(registries, refs, packet, actions, identity):
+    first = actions[0][1]
+    existing = _reciprocal(registries, first, request_id=packet["request_id"])
+    if existing is not None:
+        if existing["batch_sha256"] != identity:
+            raise ValueError("FX batch identity is bound to different inputs")
+        return _response(registries, actions, existing)
+    consumed = financial.now_utc()
+    assessment = prepare_enrolled_cash_guard(registries, refs, first, consumed_at=consumed)
+    effects, result = _prepare_effects(registries, actions, assessment, consumed)
+    _, histories, _, enrollment, pairs = assessment
+    anchors = {(ref, history[-1]["account_id"]): history[-1]["id"] for ref, history in histories}
+    legs = []
+    for ref, request, leg_identity, previous, effect in effects:
+        guard = request["portfolio_guard"]
+        proof = {"guard_sha256": digest(guard), "journal_refs": guard["journal_refs"], "members": guard["members"],
+                 "enrollment_sha256": enrollment, "financial_head": effect[0]["head"], "allowed": True,
+                 "reason": result.reason, "bounds": risk_bounds(result), "cross_journal_pairs_verified": pairs,
+                 "atomic_local_publication": True, "funded_authority": False, "fx_batch_sha256": identity,
+                 "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
+        registration, state = financial.publish_financial_effect(registries[ref], request, leg_identity, consumed,
+                                                           previous, effect, {"portfolio_guard": proof})
+        anchors[ref, state["account_id"]] = state["id"]
+        legs.append(_leg_binding(ref, registration, state))
+    body = {"schema": SCHEMA, "request_id": packet["request_id"], "batch_sha256": identity,
+            "owner_id": first["owner_id"], "mandate_id": first["mandate_id"], "journal_refs": refs,
+            "members": [{"journal_ref": ref, "account_id": account, "state_id": state}
+                        for (ref, account), state in sorted(anchors.items())], "legs": legs}
+    for registry in registries.values():
+        registry.append("RESULT", None, {"family": FAMILY, "record_type": RECORD, "batch": body,
+                                        "batch_receipt_sha256": digest(body), "funded_authority": False})
+    return _response(registries, actions, body)
+
+
+def apply_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
+    """Publish two to eight independently funded conversions, or none of them."""
+    packet = json.loads(json.dumps(packet, allow_nan=False))
+    paths = _assessment_paths(root, peer_roots)
+    refs = [digest(str(path)) for path in paths]
+    actions = _actions(packet, refs)
+    identity = digest({"request": packet, "store": store})
+    with atomic_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
+        return _execute(registries, refs, packet, actions, identity)

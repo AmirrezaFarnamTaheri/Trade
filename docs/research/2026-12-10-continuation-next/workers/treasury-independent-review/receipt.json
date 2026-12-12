@@ -1,0 +1,63 @@
+{
+  "author_fix": "561ce6da4582e3a801e24f46cd0eb8d04053c72c",
+  "confirmed_findings": [
+    {
+      "corrected": true,
+      "finding": "Foreign treasury lineage scope"
+    },
+    {
+      "corrected": true,
+      "finding": "Older access fact regression"
+    },
+    {
+      "corrected": true,
+      "finding": "Decision cutoff preceding prior native consumption/publication"
+    }
+  ],
+  "evidence_files": {
+    "access-baseline-witnesses.log": "a5be44b186569ba07acc23143585e9d0174ff4847f7edd3c02c0cfa4d9642281",
+    "baseline-witnesses.log": "5b784f306cdba7c68bbd222bb79b5dacf5276188045121edfc1708c78d9aeee6",
+    "consumption-baseline-witness.log": "c4397b9336299c162c5e3c5e6a9faf08fe0d2ad46f4c97f3802e8e080e13e09b",
+    "corrected-witnesses.log": "5845557aeb64fb929686e254ecd662656dc672c852b6edf3cfad4a3e91603419",
+    "corrective-branches.log": "6447ba60398227b295939fc51c63d23d947470e380ea89d6a58061ec69954299",
+    "corrective_witnesses.py": "560fa72139171f4c33f83e3990846204611ce72d3789285ce8636c33d18adbfb",
+    "runtime-manifest.json": "1d5e7cea8692cfd5649f2a2ec85f57be591d4923eec66369448991afc2c87ca1",
+    "witnesses.py": "6a8bea88917202904e11b9a25b273d13126844757e903e4ee5b3ca66a902773e"
+  },
+  "full_suite_or_host_qualification": false,
+  "funded_authority": false,
+  "independent_custodian": false,
+  "original_witness_assertions_changed_for_pass": false,
+  "reviewed_at": "2026-12-10T09:45:36.612514+00:00",
+  "reviewer_implementation_edits": false,
+  "schema": "independent-treasury-review/1",
+  "source_commit": "c283c6e2ad75f3b6048a36261f8f5ab462156318",
+  "source_files": {
+    "gym-core/src/gym/domain/paper_treasury_actions.py": "79ae88df84196d6f3b2689068fe1fd3b5a9f2484b0f68a2fafbcf4cd5e6b3993",
+    "gym-core/src/gym/domain/paper_treasury_transition.py": "a30295cc94b16b478644f23305f8c270af2d5b64b378868805037235885a8045",
+    "gym-core/src/gym/domain/persistent_paper_treasury.py": "1b0ab9f93425a1b6c0c7cacf44ae431a1a20096b6de727a36acac361cf3ca65e",
+    "gym-core/src/gym/services/paper_treasury_actions.py": "0178a615cf429998576a4ed05a31c4723d271ac6ba04a4d26b6a50e8492e5964",
+    "gym-core/src/gym/services/persistent_paper.py": "05b79171729f9f57d5a5723b8eb6841688adb9e00a73c655c7dc76fbf4ae4c13",
+    "gym-core/src/gym/services/persistent_paper_decisions.py": "d1e1d679ab4b75141aef0d7cae8f913edb5e024f65e6bd718b2ff5f6010c5d74"
+  },
+  "source_manifest_sha256": "1b70f08077215b7171f9bef36d25baa3d1f3578c1e789d6844a3f6f2caee9491",
+  "source_tree": "4034f7e5b6262b499ac3534de3ecee57715a59cc",
+  "tests": [
+    {
+      "command": "PYTHONPATH=<review-worktree>/gym-core/src TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp <locked-python> -m pytest -q docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py --tb=short",
+      "elapsed_seconds": 14.36,
+      "exit_code": 0,
+      "failed": 0,
+      "file": "witnesses.py",
+      "passed": 15
+    },
+    {
+      "command": "PYTHONPATH=<review-worktree>/gym-core/src TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp <locked-python> -m pytest -q docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/corrective_witnesses.py --tb=short",
+      "elapsed_seconds": 12.2,
+      "exit_code": 0,
+      "failed": 0,
+      "file": "corrective_witnesses.py",
+      "passed": 8
+    }
+  ]
+}

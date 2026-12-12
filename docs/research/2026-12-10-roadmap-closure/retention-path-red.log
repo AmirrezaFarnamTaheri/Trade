@@ -1,0 +1,20 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_directory_spelling_collision_refused_before_copy _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_directory_spelling_collis0')
+
+    def test_directory_spelling_collision_refused_before_copy(tmp_path):
+        root, _, rows = fixture(tmp_path)
+        other = root / 'Reports'
+        other.mkdir()
+        (other / 'new.txt').write_bytes(b'x')
+        anchor = manifest(root, rows + [record('Reports/new.txt', b'x')])
+>       with pytest.raises(ValueError, match='spelling collision'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_historical_evidence_store.py:133: Failed
+=========================== short test summary info ============================
+FAILED tests/test_historical_evidence_store.py::test_directory_spelling_collision_refused_before_copy - Failed: DID NOT RAISE <class 'ValueError'>
+1 failed, 18 deselected in 0.14s

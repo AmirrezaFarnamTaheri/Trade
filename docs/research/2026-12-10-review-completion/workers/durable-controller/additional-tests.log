@@ -1,0 +1,42 @@
+...........................F.............F............................   [100%]
+=================================== FAILURES ===================================
+___ test_actual_clock_producer_input_is_consumed_by_the_real_isolated_worker ___
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31/test_actual_clock_producer_inp0')
+
+    def test_actual_clock_producer_input_is_consumed_by_the_real_isolated_worker(tmp_path):
+        root, value, observed, end = current_inputs(tmp_path)
+        produced = produce(root, value, tmp_path)
+        controls = plan()
+        controls.update(max_cycles=1, wall_seconds=60, worker_seconds=30, execution_policy="DECLARED_ENTRY_EXIT_V1")
+        outcome = run(root, controls, tmp_path)
+>       assert outcome["state"] == "COMPLETED", outcome
+E       AssertionError: {'schema': 'tradinggym-paper-controller/1', 'controller_id': 'daily-controller', 'account_id': 'case-1', 'state': 'RUN_FAILED', ...}
+E       assert 'RUN_FAILED' == 'COMPLETED'
+E         
+E         - COMPLETED
+E         + RUN_FAILED
+
+gym-core/tests/test_paper_market_producer.py:179: AssertionError
+__ test_real_owned_producer_and_controller_workers_use_actual_receipt_clocks ___
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31/test_real_owned_producer_and_c0')
+
+    def test_real_owned_producer_and_controller_workers_use_actual_receipt_clocks(tmp_path):
+        root, value, observed, end = current_inputs(tmp_path)
+        controls = plan()
+        controls.update(max_cycles=1, max_new_cycles=1, wall_seconds=60, worker_seconds=30,
+                        execution_policy="DECLARED_ENTRY_EXIT_V1")
+        result = run(root, controls, value, tmp_path)
+>       assert result["state"] == "COMPLETED", result
+E       AssertionError: {'schema': 'tradinggym-paper-controller/2', 'controller_id': 'daily-controller', 'account_id': 'case-1', 'state': 'RUN_FAILED', ...}
+E       assert 'RUN_FAILED' == 'COMPLETED'
+E         
+E         - COMPLETED
+E         + RUN_FAILED
+
+gym-core/tests/test_paper_native_controller.py:177: AssertionError
+=========================== short test summary info ============================
+FAILED gym-core/tests/test_paper_market_producer.py::test_actual_clock_producer_input_is_consumed_by_the_real_isolated_worker
+FAILED gym-core/tests/test_paper_native_controller.py::test_real_owned_producer_and_controller_workers_use_actual_receipt_clocks
+2 failed, 68 passed, 1 deselected in 70.28s (0:01:10)

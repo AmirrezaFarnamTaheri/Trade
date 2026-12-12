@@ -10,7 +10,8 @@ import hashlib
 import sqlite3
 from contextlib import closing
 from pathlib import Path
-from urllib.parse import quote
+
+from ..adapters.sqlite_access import open_readonly_sqlite
 
 
 class RestoreUnsafe(ValueError):
@@ -26,8 +27,7 @@ def inspect_ledger(source: Path | str) -> dict:
     previous = bytes(32)
     sequence = 0
     try:
-        uri = "file:" + quote(str(path.resolve()), safe="/:") + "?mode=ro&immutable=1"
-        with closing(sqlite3.connect(uri, uri=True, timeout=1)) as db:
+        with closing(open_readonly_sqlite(path, timeout=1, immutable=True)) as db:
             db.execute("PRAGMA query_only=ON")
             version = db.execute("PRAGMA user_version").fetchone()[0]
             if version != 1:

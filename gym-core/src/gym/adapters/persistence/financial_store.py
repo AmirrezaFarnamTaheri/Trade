@@ -13,12 +13,15 @@ from ...domain.accounting.capital import (
     LEASE_PREFIX,
     validate_lease_id,
 )
+from ...domain.accounting.cash_fx import CashFXEvent, CashFXPhase
 from ...domain.accounting.double_entry_ledger import (
     AccountClass,
     AccountingTransaction,
     DoubleEntryLedger,
+    FinancialEnvironment,
     LedgerAccount,
     LedgerScope,
+    cash_fx_transaction,
 )
 from ...domain.accounting.lot_projection import ThesisLot
 from ...domain.accounting.order_attempt import (
@@ -44,14 +47,24 @@ from ...domain.model import (
     now_utc,
     parse_ts,
 )
+from ...domain.spot_risk import SpotAdmissionRisk, SpotRiskInputsUnavailable
+from ..sqlite_access import open_existing_writable_sqlite, open_readonly_sqlite
 from ..sqlite_migrations import (
     enable_wal,
-    execute_schema,
+    preflight_schema,
 )
 from .barrier_triggers import load_trigger
 from .capital_leases import (
     funding_lease,
     load_lease,
+)
+from .cash_fx import validate_fx_state
+from .portfolio_mandates import (
+    MandateRegistration,
+    mandated_send_policy,
+    registered_mandate,
+    revalidate_reserved_order,
+    scope_prefix,
 )
 from .reconciliation_resolutions import (
     pending_reconciliations,
@@ -65,10 +78,6 @@ from .settlement_buys import (
 )
 from .store_contracts import (
     _GENESIS,
-    _IMMUTABLE,  # noqa: F401
-    _LOT_SCHEMA,  # noqa: F401
-    _ORDER_INDEX,  # noqa: F401
-    _SCHEMA,  # noqa: F401
     MAX_ARBITRAGE_UNWIND_ATTEMPTS,
     AdmissionsFrozenError,
     ArbitrageRecoverySlot,
@@ -81,12 +90,14 @@ from .store_contracts import (
     LedgerReceipt,
     MakerCancellationProgress,
     ObservedFactCommand,
+    PortfolioRiskObservation,
     ProposalAdmissionCommand,
     StaleAdmissionError,
     VerifiedScope,
     _account_key,
     _encode,
     _known_ns,
+    _read_portfolio_revisions,
     _scales_and_balances,
     _scope,
     _scope_seq,
@@ -98,13 +109,12 @@ from .store_lifecycle_audits import (
     _check_parent,
     _checked_order,
     _hold_balances,
-    _lock_evidence_rows,  # noqa: F401
-    _migrate_transaction_class,
     _settlement_record,
     _validate_order_postings,
 )
 from .store_order_audits import (
     _apply_lots,
+    _enforce_portfolio_risk,
     _enforce_spot_risk,
     _lot_body,
     _lot_from_body,
@@ -119,6 +129,16 @@ from .store_order_audits import (
     _write_lots,  # noqa: F401
 )
 from .store_replay import _FinancialReplayMixin
+from .store_schema import (
+    _IMMUTABLE,  # noqa: F401
+    _LOT_SCHEMA,  # noqa: F401
+    _ORDER_INDEX,  # noqa: F401
+    _SCHEMA,  # noqa: F401
+    _lock_evidence_rows,  # noqa: F401
+    _migrate_transaction_class,  # noqa: F401
+    financial_schema_version,
+    migrate_financial_schema,
+)
 from .store_workflows import _FinancialWorkflowsMixin
 from .strategy_stops import strategy_stop_for
 
@@ -145,6 +165,37 @@ __all__ = [
 _WORKFLOW_READER = ContextVar("workflow_reader", default=None)
 
 
+def _verified_scope(db, receipt, scope, balances, lots, orders, capital, strategies, barriers, clocks):
+    breaks = pending_reconciliations(db, scope)
+    accounts = balances.get(scope, {})
+    return VerifiedScope(
+        receipt, _scope_seq(db, scope),
+        tuple((account, accounts[account]) for account in sorted(accounts, key=_account_key) if accounts[account]),
+        tuple(lots.get(scope, {}).values()), tuple(orders.get(scope, {}).values()),
+        tuple(capital.get(scope, {}).values()), len(breaks), clocks.get(scope),
+        tuple(strategies.get(scope, {}).values()), tuple(barriers.get(scope, {}).values()), breaks,
+        registered_mandate(db, LedgerScope(FinancialEnvironment(scope[0]), *scope[1:])),
+    )
+
+
+def _portfolio_replay_inputs(portfolio, revisions, balances, orders):
+    inputs = {}
+    for selected, revision in portfolio:
+        key = _scope(selected)
+        if revisions.get(key, 0) != revision:
+            raise ValueError("portfolio revision disagrees with historical journal prefix")
+        inputs[selected] = (tuple(balances.get(key, {}).items()), tuple(orders.get(key, {}).values()))
+    return inputs
+
+
+def _replay_admission_risk(tx, risk, portfolio, revisions, balances, orders):
+    if risk is not None:
+        key = _scope(tx.scope)
+        _enforce_spot_risk(risk, tx, balances[key].items(), orders[key].values())
+    if portfolio:
+        _enforce_portfolio_risk(risk, tx, _portfolio_replay_inputs(portfolio, revisions, balances, orders))
+
+
 class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
     """Commit durable events in a process-safe transaction."""
 
@@ -158,30 +209,17 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
         if self.path.is_symlink() or (self.path.exists() and not self.path.is_file()):
             raise ValueError("financial journal must be a regular unsymlinked file")
         with self._write(initialize=True) as db:
-            version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version == 4:
-                return
-            if version not in (0, 1, 2, 3) or (version == 0 and db.execute(
-                "SELECT 1 FROM sqlite_schema WHERE type='table'"
-            ).fetchone()):
-                raise ValueError("unsupported financial journal schema")
-            if not version:
-                execute_schema(db, _SCHEMA)
-                for table in _IMMUTABLE:
-                    _lock_evidence_rows(db, table)
-            if version < 2:
-                execute_schema(db, _LOT_SCHEMA)
-            if version:
-                _migrate_transaction_class(db)
-            db.execute(_ORDER_INDEX)
-            db.execute("PRAGMA user_version=4")
+            migrate_financial_schema(db)
 
     @contextmanager
     def _write(self, *, initialize=False):
-        with closing(sqlite3.connect(self.path, timeout=5)) as db, db:
+        connection = (sqlite3.connect(self.path, timeout=5) if initialize
+                      else open_existing_writable_sqlite(self.path, timeout=5))
+        with closing(connection) as db, db:
             db.execute("PRAGMA foreign_keys=OFF" if initialize else "PRAGMA foreign_keys=ON")
             db.execute("PRAGMA synchronous=FULL")
             if initialize:
+                preflight_schema(db, financial_schema_version)
                 enable_wal(db)
             db.execute("BEGIN IMMEDIATE")
             yield db
@@ -189,7 +227,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
     @contextmanager
     def workflow_reader(self):
         """Reuse a read-only handle while giving every poll query a fresh transaction."""
-        with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             token = _WORKFLOW_READER.set((self, db))
             try:
                 yield
@@ -212,7 +250,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             return _scope_seq(db, _scope(scope))
 
     def available_capital_snapshot(self, accounts):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             result = {}
             for scope, scales in accounts.items():
@@ -223,7 +261,8 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             return result
 
     def assess_spot_risk(self, scope, expected_seq, risk, terms, quantity, quote_reserve):
-        with closing(sqlite3.connect(self.path)) as db:
+        risk.policy.validate_stress_coordinates()
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             scope = _scope(scope)
             if _scope_seq(db, scope) != expected_seq:
@@ -232,31 +271,31 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
         return risk.assess(balances, attempts, terms, quantity, quote_reserve)
 
     def balance(self, scope: LedgerScope, account: LedgerAccount) -> int:
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             return _scales_and_balances(db, _scope(scope), (account,))[account]
 
     def lots(self, scope: LedgerScope) -> tuple[ThesisLot, ...]:
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             return tuple(_scope_lots(db, _scope(scope)).values())
 
     def attempt(self, scope: LedgerScope, order_id: str):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             return _previous_attempt(db, _scope(scope), order_id)
 
     def reservations(self, scope: LedgerScope, order_id: str):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             return {account.scale: qty for account, qty in _hold_balances(db, _scope(scope), order_id).items() if qty}
 
     def capital_lease(self, scope: LedgerScope, lease_id: str):
         validate_lease_id(lease_id)
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             return load_lease(db, _scope(scope), lease_id)
 
     def capital_lease_snapshot(self, scope: LedgerScope, lease_id: str):
         validate_lease_id(lease_id)
         scope_key = _scope(scope)
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             sequence = _scope_seq(db, scope_key)
             lease = load_lease(db, scope_key, lease_id)
@@ -264,12 +303,12 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             return sequence, lease, {account.scale: qty for account, qty in amounts.items() if qty}
 
     def order_funding_lease(self, scope: LedgerScope, order_id: str):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             return funding_lease(db, _scope(scope), order_id)
 
     def barrier_state(self, scope: LedgerScope, lot_id: str) -> BarrierState:
         scope_key = _scope(scope)
-        with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             row = db.execute(
                 "SELECT lot_json FROM thesis_lots_projection WHERE "
@@ -304,23 +343,23 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             return BarrierSchedule(seq, parse_ts(through) if through is not None else None, tuple(positions))
 
     def has_unsettled_protective_exit(self, scope: LedgerScope, lot_id: str) -> bool:
-        with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             return any(order.lifecycle != OrderLifecycle.CLOSED for order in _protective_orders(db, _scope(scope), lot_id))
 
     def protective_attempt_count(self, scope, lot_id):
-        with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             return sum(1 for _ in _protective_orders(db, _scope(scope), lot_id))
 
     def settled_parent(self, scope: LedgerScope, order_id: str):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             row = _settlement_record(db, _scope(scope), order_id)
         return ParentSettlement(order_id, row[0]) if row else None
 
     def contingent_buy_state(self, scope, order_id):
         scope_key = _scope(scope)
         before_seq = 2**63 - 1
-        with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             registered = load_contingent_buy(db, scope_key, order_id, before_seq)
             if registered is None:
@@ -342,7 +381,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
                                       LedgerReceipt(*admitted) if admitted else None)
 
     def pending_contingent_buys(self, scope, instrument_id, *, at):
-        with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             rows = pending_buy_keys(db, _scope(scope), epoch_ns(at), instrument_id)
             return tuple(order_id for order_id, _ in rows)
 
@@ -408,18 +447,100 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             raise result
         return result
 
+    def register_portfolio_risk(self, mandate, expected_revisions, *, committed_at):
+        """Commit a fixed-membership simulated risk policy or its explicit successor."""
+        if not isinstance(committed_at, datetime) or committed_at.utcoffset() is None:
+            raise ValueError("aware portfolio mandate registration time required")
+        registration = MandateRegistration(mandate, expected_revisions)
+        with self._write() as db:
+            result = self._commit_command(db, registration.transaction(), iso(committed_at),
+                                          mandate_registration=registration)
+        if isinstance(result, ValueError):
+            raise result
+        return result
+
+    def portfolio_admission_context(self, scope, expected_seq, *, order_id=None):
+        """Read the mandate and one coherent scope vector for a decision; commit rechecks both."""
+        with closing(open_readonly_sqlite(self.path)) as db:
+            db.execute("BEGIN")
+            if order_id is not None:
+                prior = db.execute("SELECT payload_json FROM ledger_transactions WHERE "
+                                   "(environment,venue_id,account_id,idempotency_key)=(?,?,?,?)",
+                                   (*_scope(scope), "admit:" + order_id)).fetchone()
+                if prior is not None:
+                    body = json.loads(prior[0])
+                    if "portfolio_scope_revisions" not in body:
+                        return None
+                    vector = _read_portfolio_revisions(body["portfolio_scope_revisions"])
+                    if dict(vector).get(scope) != expected_seq:
+                        raise StaleAdmissionError("retry requires its original portfolio revision")
+                    return SpotAdmissionRisk.from_body(body["spot_risk"]).policy, vector
+            mandate = registered_mandate(db, scope)
+            if mandate is None:
+                return None
+            vector = tuple((member, scope_prefix(db, member, 2**63 - 1)[0]) for member in mandate.scopes)
+            if dict(vector)[scope] != expected_seq:
+                raise StaleAdmissionError("portfolio mandate scope changed since decision")
+            return mandate.policy, vector
+
+    def execute_cash_fx(self, scope, terms, expected_seq, *, origin_frame_id, committed_at):
+        """Commit a finite simulated FX quote against a current scoped cash revision."""
+        if not isinstance(committed_at, datetime) or committed_at.utcoffset() is None:
+            raise ValueError("aware FX execution time required")
+        event = CashFXEvent(CashFXPhase.EXECUTE, terms)
+        transaction = cash_fx_transaction(scope, event, origin_frame_id)
+        return self.commit_transaction(ProposalAdmissionCommand(transaction, expected_seq), committed_at=committed_at)
+
+    def settle_cash_fx(self, scope, terms, *, committed_at):
+        """Release an already recorded FX receivable after its modeled arrival."""
+        if not isinstance(committed_at, datetime) or committed_at.utcoffset() is None:
+            raise ValueError("aware FX settlement time required")
+        transaction = cash_fx_transaction(scope, CashFXEvent(CashFXPhase.SETTLE, terms))
+        return self.commit_transaction(transaction, committed_at=committed_at)
+
     def verify(self) -> LedgerReceipt:
         return self._verify_file(self.path)
 
     @classmethod
     def scope_snapshot(cls, path: Path, scope: LedgerScope) -> VerifiedScope:
         """Rebuild one simulated account in a read-only SQLite snapshot."""
-        return cls._verify_file(path, _scope(scope))
+        return cls.scopes_snapshot(path, (scope,))[scope]
 
     @classmethod
-    def _verify_file(cls, path, target_scope=None):
+    def scopes_snapshot(cls, path: Path, scopes: tuple[LedgerScope, ...]) -> dict[LedgerScope, VerifiedScope]:
+        """Verify selected scopes against one immutable read transaction and journal head."""
+        if (type(scopes) is not tuple or not 1 <= len(scopes) <= 64
+                or any(type(scope) is not LedgerScope for scope in scopes) or len(set(scopes)) != len(scopes)):
+            raise ValueError("a bounded tuple of unique ledger scopes is required")
+        if len({scope.environment for scope in scopes}) != 1:
+            raise ValueError("portfolio snapshot cannot mix financial environments")
+        snapshots = cls._verify_file(Path(path), tuple(map(_scope, scopes)))
+        return dict(zip(scopes, snapshots, strict=True))
+
+    @classmethod
+    def assess_portfolio_spot_risk(cls, path, scope_sequences, proposal_scope, risk, terms, quantity, quote_reserve):
+        """Read-only preflight; local order admission remains independently mandatory."""
+        if (type(scope_sequences) is not dict or proposal_scope not in scope_sequences
+                or any(type(seq) is not int or seq < 0 for seq in scope_sequences.values())
+                or type(risk) is not SpotAdmissionRisk):
+            raise ValueError("explicit scoped revision vector and typed risk required")
+        risk.policy.validate_stress_coordinates()
+        snapshots = cls.scopes_snapshot(path, tuple(scope_sequences))
+        for scope, snapshot in snapshots.items():
+            if snapshot.scope_seq != scope_sequences[scope]:
+                raise StaleAdmissionError("portfolio scope changed since decision")
+            if not snapshot.scope_seq or snapshot.reconciliation_breaks:
+                raise SpotRiskInputsUnavailable("portfolio scope is empty or unreconciled")
+        report = risk.assess_scopes({scope: (snapshot.balances, snapshot.orders)
+                                     for scope, snapshot in snapshots.items()},
+                                    proposal_scope, terms, quantity, quote_reserve)
+        return PortfolioRiskObservation(next(iter(snapshots.values())).head,
+                                        tuple(scope_sequences.items()), proposal_scope, report)
+
+    @classmethod
+    def _verify_file(cls, path, target_scopes=None):
         """Replay a single read snapshot and compare its journal, evidence and balance projection."""
-        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(open_readonly_sqlite(path)) as db:
             db.execute("PRAGMA query_only=ON")
             db.execute("BEGIN")
             if db.execute("PRAGMA integrity_check").fetchone() != ("ok",) or db.execute(
@@ -434,6 +555,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             balances, lot_state, order_state = {}, {}, {}
             capital_state, capital_orders, settlements = {}, {}, {}
             strategy_state, barrier_state, known_through = {}, {}, {}
+            revisions = {}
             seq, head = 0, _GENESIS
             rows = db.execute(
                 "SELECT seq,environment,venue_id,account_id,idempotency_key,decision_id,origin_frame_id,command_class,"
@@ -441,13 +563,19 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
                 "FROM ledger_transactions ORDER BY seq"
             )
             for row in rows:
-                tx, risk = _audit_transaction(db, row, seq + 1, head)
+                tx, risk, portfolio = _audit_transaction(db, row, seq + 1, head)
                 scope = _scope(tx.scope)
                 state = balances.setdefault(scope, {})
                 orders = order_state.setdefault(scope, {})
                 prior_order = orders.get(tx.order_event.order_id) if tx.order_event is not None else None
-                if risk is not None:
-                    _enforce_spot_risk(risk, tx, state.items(), orders.values())
+                _replay_admission_risk(tx, risk, portfolio, revisions, balances, order_state)
+                mandate = mandated_send_policy(db, tx, row[9], row[0])
+                if mandate is not None:
+                    revalidate_reserved_order(db, tx, mandate, {
+                        member: (tuple(balances.get(_scope(member), {}).items()),
+                                 tuple(order_state.get(_scope(member), {}).values())) for member in mandate.scopes
+                    }, row[0])
+                validate_fx_state(tx, state.items())
                 _validate_order_postings(tx, state, orders, prior_order)
                 _audit_maker_lifecycle(db, scope, tx, row[9], row[0], prior_order)
                 _audit_arbitrage_launch(tx, row[9], prior_order)
@@ -479,6 +607,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
                 lots.update(_apply_lots(lots, tx.lot_events, row[0]))
                 _ownership(lots, _owned_quantities({_account_key(account): qty for account, qty in state.items()}))
                 seq, head = row[0], row[-1]
+                revisions[scope] = seq
             cls._verify_retired_leases(strategy_state, capital_state, capital_orders, order_state)
             expected = {(*scope, *_account_key(account)): str(quanta)
                         for scope, accounts in balances.items() for account, quanta in accounts.items()}
@@ -495,23 +624,10 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
             if stored_lots != expected_lots:
                 raise ValueError("thesis lot projection disagrees with committed events")
             receipt = LedgerReceipt(seq, head)
-            if target_scope is None:
+            if target_scopes is None:
                 return receipt
-            breaks = pending_reconciliations(db, target_scope)
-            accounts = balances.get(target_scope, {})
-            through, = db.execute(
-                "SELECT max(ts_committed) FROM ledger_transactions WHERE (environment,venue_id,account_id)=(?,?,?)",
-                target_scope,
-            ).fetchone()
-            return VerifiedScope(
-                receipt, _scope_seq(db, target_scope),
-                tuple((account, accounts[account]) for account in sorted(accounts, key=_account_key) if accounts[account]),
-                tuple(lot_state.get(target_scope, {}).values()), tuple(order_state.get(target_scope, {}).values()),
-                tuple(capital_state.get(target_scope, {}).values()), len(breaks), parse_ts(through) if through else None,
-                tuple(strategy_state.get(target_scope, {}).values()),
-                tuple(barrier_state.get(target_scope, {}).values()),
-                breaks,
-            )
+            return tuple(_verified_scope(db, receipt, scope, balances, lot_state, order_state, capital_state,
+                                         strategy_state, barrier_state, known_through) for scope in target_scopes)
 
     def commit_transaction(
         self,

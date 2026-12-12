@@ -47,6 +47,17 @@ def test_workspace_aggregates_only_owned_balance_classes_without_inventing_marks
     assert len(json.dumps(value).encode()) < 2 * 1024 * 1024
 
 
+def test_workspace_preserves_large_lot_basis_in_browser_json_without_altering_account(tmp_path):
+    initial = initialize_paper_account(tmp_path, {**opening(), "opening_positions": [
+        {"symbol": "BTCUSDT", "quantity": "0.00000001", "cost_basis_quote": "9007199254.740993"}]})
+    before = events(tmp_path)
+    projection = desk.paper_workspace(tmp_path, request())
+    assert projection["accounts"][0]["open_lots"][0]["cost_basis_quanta"] == "9007199254740993"
+    assert initial["report"]["account"]["lots"][0]["cost_basis_quanta"] == 9007199254740993
+    assert projection["read_only"] is True and projection["funded_authority"] is False
+    assert events(tmp_path) == before
+
+
 @pytest.mark.parametrize("change", [
     {"account_ids": []}, {"account_ids": ["case-1", "case-1"]},
     {"account_ids": [f"account-{i}" for i in range(9)]}, {"account_ids": "case-1"},
@@ -106,6 +117,53 @@ def test_workspace_refuses_a_mismatched_assessment_report(tmp_path, monkeypatch)
     monkeypatch.setattr(desk, "_assessments", altered)
     with pytest.raises(ValueError, match="canonical source"):
         desk.paper_workspace(root, request())
+
+
+@pytest.mark.parametrize("boundary", ["access", "recorded", "facts"])
+def test_workspace_current_label_respects_access_publication_and_fact_freshness(tmp_path, monkeypatch, boundary):
+    from datetime import timedelta
+
+    from gym.domain.market_models import instant
+    from gym.services import experiment_registry
+
+    root, _, facts, run = setup(tmp_path, monkeypatch)
+    cutoff = instant(facts["as_of"])
+    if boundary == "access":
+        facts["facts"]["access_expires_at"] = (cutoff + timedelta(seconds=10)).isoformat()
+        at = cutoff + timedelta(seconds=10)
+    elif boundary == "recorded":
+        monkeypatch.setattr(experiment_registry, "now_utc", lambda: cutoff + timedelta(seconds=10))
+        at = cutoff + timedelta(seconds=5)
+    else:
+        at = cutoff + timedelta(seconds=31)  # observation was 30 seconds before cutoff; age cap is 60.
+    original = run()
+    monkeypatch.setattr(desk, "now_utc", lambda: at)
+    value = desk.paper_workspace(root, request())["accounts"][0]["latest_treasury_assessment"]
+    assert not value["within_declared_time_window"]
+    assert value["effective_access_status"] == original["report"]["effective_access_status"]
+    assert value["as_of"] == original["report"]["as_of"]
+    assert value["facts_fresh_at_read"] == (boundary != "facts")
+
+
+def test_workspace_exposes_an_interrupted_treasury_operation_before_any_cash_leg(tmp_path, monkeypatch):
+    from gym.services import paper_treasury_actions as actions
+    from tests.test_paper_treasury_actions import operation
+    from tests.test_paper_treasury_actions import setup as action_setup
+    from tests.test_paper_treasury_actions_contract import initiation
+
+    root, clock, initial = action_setup(tmp_path, monkeypatch)
+    value = operation(clock, 1, initiation())
+
+    def interrupt(*_args):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(actions, "_simulate", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        actions.apply_paper_treasury_action(root, value)
+    account = desk.paper_workspace(root, request())["accounts"][0]
+    assert len(account["pending_operation_ids"]) == 1
+    assert account["pending_decision_ids"] == account["pending_treasury_movements"] == []
+    assert account["state_id"] == initial["state_id"]
 
 
 def test_workspace_is_the_same_bounded_token_protected_http_and_cli_action(tmp_path, capsys):

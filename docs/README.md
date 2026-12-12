@@ -1,12 +1,14 @@
 # TradingGYM Documentation Index
 
-Top-level governance, architecture decisions, and system specifications. Start with [current ownership](current-ownership.md) for the dated authority map and the distinction between source, tests, installation and qualification. For `gym-core` application, research contract, and runbook documentation, see [gym-core/docs/README.md](../gym-core/docs/README.md). For dated quantitative study reports and forward tracking records, see [evidence/README.md](../evidence/README.md) and [evidence/studies/SUMMARY.md](../evidence/studies/SUMMARY.md).
+Top-level governance, architecture decisions, and system specifications. Start with [current ownership](current-ownership.md) for the authority map and [PAPER accounts](paper-accounts.md) for current account/controller operations. [Maintenance and retention](maintenance-and-retention.md) records consolidation, compatibility and document ownership. For `gym-core` application contracts and runbooks, see [gym-core/docs/README.md](../gym-core/docs/README.md). Dated investigations are indexed in [research](research/README.md); quantitative studies and forward records are indexed in [evidence](../evidence/README.md).
 
 ## Governance, Safety & Checkpoints
 
 | Document | Role |
 | --- | --- |
-| [current-ownership.md](current-ownership.md) | Dated documentation and source-owner map, including the December 10 persistent portfolio/treasury continuation |
+| [current-ownership.md](current-ownership.md) | Current document and source-owner map; source, testing, installation and qualification are distinct |
+| [paper-accounts.md](paper-accounts.md) | Canonical PAPER commands, recurring control, history, treasury, transfers, reviews and notification recovery |
+| [maintenance-and-retention.md](maintenance-and-retention.md) | Migration ownership, compatibility review, document classification and retained evidence |
 | [2027-02-08-checkpoint-protocol.md](2027-02-08-checkpoint-protocol.md) | Frozen funded-path stop/go gate (`G1–G4`) and decision ownership matrix *(path pinned by contract tests)* |
 | [checkpoint-diagnostic-contract.md](checkpoint-diagnostic-contract.md) | Current diagnostic behavior and unresolved policy reconciliation; does not amend the frozen protocol or grant qualification |
 | [data-dependency-rights-2026-12-08.md](data-dependency-rights-2026-12-08.md) | Software declarations, retained license evidence, dataset acquisition/use gaps and dated supporting registers |
@@ -40,6 +42,6 @@ Top-level governance, architecture decisions, and system specifications. Start w
 
 The [8 December 2026 report collection](research/2026-12-08-complete-investigation/README.md) contains the full audit, external research and RL, local repair follow-through, autonomous-finance investigation, complete evidence archives, and accepted verification receipts.
 
-## Persistent portfolio and treasury continuation
+## Current completion and consolidation
 
-The [10 December continuation](research/2026-12-10-continuation/README.md) documents the prepared runner, canonical accounts, opening inventory/shared capacity, treasury protection, allocation bridge, read-only reassessment and exact validation limits. The [public workbench guide](research/2026-12-09-roadmap-implementation/workbench.md), [current tracker](research/2026-12-09-roadmap-implementation/progress.json) and [qualification record](research/2026-12-10-continuation/qualification.md) connect the source, evidence and remaining work.
+The [current architecture checkpoint](research/2026-12-10-architecture-ownership/README.md) describes the latest scoped consolidation and remaining engineering gates. The [earlier 10 December review](research/2026-12-10-review-completion/README.md) retains its original implementation and validation scope. The [PAPER account guide](paper-accounts.md) owns current operation instructions. The [earlier continuation](research/2026-12-10-continuation/README.md), [original tracker](research/2026-12-09-roadmap-implementation/progress.json) and [qualification record](research/2026-12-10-continuation/qualification.md) retain their dates and acceptance criteria; newer source does not rewrite historical results or the original broad acceptance flags.

@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import json
-import sqlite3
 from contextlib import closing
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
 from ..domain.model import iso
 from ..domain.strategy import digest
 from ._journal_lock import append_jsonl, journal_lock
@@ -31,7 +31,7 @@ PASSIVE_FORWARD_MONITORS = frozenset({
 
 def check_registration_budget(root, store, now, new_id, *, supersedes=None, include_background_monitors: bool = False):
     """Read both registries while the caller owns the shared registration lock."""
-    from .evidence import TRIAL_LOG, trials
+    from .trial_catalog import TRIAL_LOG, trials
 
     active = []
     if store == "live":
@@ -64,7 +64,7 @@ def active_sqlite_trials(root, store):
         if path.is_symlink():
             raise ValueError("trial registry must be a regular file")
         if path.exists():
-            with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
+            with closing(open_readonly_sqlite(path)) as conn:
                 active.extend(key for (key,) in conn.execute(query, (store,)))
     return active
 

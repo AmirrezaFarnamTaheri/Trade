@@ -17,11 +17,11 @@ import struct
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
-from urllib.parse import quote
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
+from ..adapters.sqlite_access import open_readonly_sqlite
 from .restore_gate import RestoreUnsafe, inspect_ledger, inspect_pinned_ledger
 
 _MAGIC = b"TGBKUP01"
@@ -66,8 +66,7 @@ def _regular_file(path: Path, label: str) -> None:
 
 
 def _snapshot_database(source: Path, destination: Path) -> None:
-    source_uri = "file:" + quote(str(source.resolve()), safe="/:") + "?mode=ro"
-    src = sqlite3.connect(source_uri, uri=True, timeout=5)
+    src = open_readonly_sqlite(source, timeout=5)
     dst = sqlite3.connect(destination, timeout=5)
     try:
         src.backup(dst, pages=256, sleep=0.05)

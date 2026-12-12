@@ -8,10 +8,11 @@ from pathlib import Path
 from ..domain.model import BookTop, TradeTick, dec, iso, parse_ts
 from ..domain.timeframe_panel import BarPoint, build_bar_points_from_rows
 from .snapshot_io import readonly_snapshot as readonly_snapshot
+from .sqlite_access import open_readonly_sqlite
 
 
 def open_readonly_market_db(db_path: Path) -> sqlite3.Connection:
-    return sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True, timeout=10.0)
+    return open_readonly_sqlite(db_path, timeout=10.0)
 
 
 def candle_instrument(con, symbol):

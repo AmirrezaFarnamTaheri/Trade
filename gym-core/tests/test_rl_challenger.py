@@ -2,12 +2,13 @@
 
 import pytest
 
-from gym.domain.rl_inventory import InventorySpec
+from gym.domain.rl_inventory import InventorySpec, InventoryState, feasible_actions
 from gym.services.rl_challenger import SCHEMA, _rollout, evaluate_rl_study
 
 
 def request():
     return {"schema": SCHEMA, "training_seeds": [3], "training_episodes": 16,
+            "validation_seed": 701, "validation_paths": 8,
             "evaluation_seed": 901, "evaluation_paths": 8, "q_epochs": 2,
             "spec": {"horizon": 3, "initial_inventory": 2}}
 
@@ -82,10 +83,52 @@ def test_q_selects_only_observed_state_action_pairs(study):
 
 
 @pytest.mark.parametrize("changes", [
-    {"training_seeds": [3, 3]}, {"evaluation_seed": 3}, {"training_seeds": [True]},
-    {"training_episodes": 0}, {"evaluation_paths": True}, {"q_epochs": 0},
+    {"training_seeds": [3, 3]}, {"evaluation_seed": 3}, {"validation_seed": 3},
+    {"validation_seed": 901}, {"training_seeds": [True]},
+    {"training_episodes": 0}, {"validation_paths": 1}, {"evaluation_paths": True}, {"q_epochs": 0},
     {"schema": "unknown"}, {"live": True}, {"spec": {"initial_inventory": 1.5}},
 ])
 def test_invalid_or_leaky_protocol_is_rejected_before_fitting(changes):
     with pytest.raises(ValueError):
         evaluate_rl_study({**request(), **changes})
+
+
+def test_validation_cohort_is_disjoint_and_used_before_final_holdout(study):
+    assert study["cohort_roles"] == {
+        "training": "FIT_ONLY",
+        "validation": "Q_CHECKPOINT_SELECTION_AND_DIAGNOSTICS",
+        "final_test": "FROZEN_POLICY_EVALUATION_ONLY",
+    }
+    assert study["validation_seed"] == 701
+    assert study["validation_seed"] not in {*study["request"]["training_seeds"], study["request"]["evaluation_seed"]}
+    validation = study["validation_paths"]
+    final_test = study["evaluation_paths"]
+    assert len(validation) == study["request"]["validation_paths"]
+    assert not ({row["path_sha256"] for row in validation} & {row["path_sha256"] for row in final_test})
+    assert len({row["path_sha256"] for row in validation}) == len(validation)
+    q_trial = next(row for row in study["trial_census"] if row["algorithm"] == "Q")
+    assert 1 <= q_trial["selected_epoch"] <= study["request"]["q_epochs"]
+    assert q_trial["selection"] == "BEST_MEAN_VALIDATION_UTILITY_EARLIEST_EPOCH_TIE_BREAK"
+    selection = study["training_runs"][0]["validation_selection"]
+    history = selection["history"]
+    best = max(row["mean_validation_utility"] for row in history)
+    assert selection["mean_validation_utility"] == best
+    assert selection["selected_epoch"] == next(row["epoch"] for row in history
+                                                if row["mean_validation_utility"] == best)
+    assert len(study["validation_policy_records"]) == 3 * len(validation)
+    assert all(row["constraint_violations"] == 0 for row in study["validation_policy_records"])
+    spec = InventorySpec(**study["spec"])
+    for row in study["validation_policy_records"]:
+        for step in row.get("trace", []):
+            state = InventoryState(*step["state"])
+            assert step["action"] in feasible_actions(spec, state)
+
+
+def test_validation_selection_is_deterministic_and_final_test_cannot_change_it(study):
+    rerun = evaluate_rl_study({**request(), "evaluation_seed": 902})
+    first = study["training_runs"][0]["validation_selection"]
+    second = rerun["training_runs"][0]["validation_selection"]
+    assert first == second
+    assert study["policy_freeze_before_final_paths_sha256"] == rerun["policy_freeze_before_final_paths_sha256"]
+    assert study["validation_paths"] == rerun["validation_paths"]
+    assert study["evaluation_paths"] != rerun["evaluation_paths"]

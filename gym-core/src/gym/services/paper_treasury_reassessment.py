@@ -7,17 +7,18 @@ from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
 from ..domain.paper_treasury_reassessment import (
     MAX_ASSESSMENTS,
-    SCHEMA,
     validate_consumption,
     validate_request,
 )
+from ..domain.persistent_paper import FAMILY as ACCOUNT_FAMILY
+from ..domain.persistent_paper import account_publication_cutoff
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
+from .paper_account_history import read_account_history
+from .paper_account_verification import verify_account_state
 from .paper_treasury_projection import treasury_projection
-from .persistent_paper import FAMILY as ACCOUNT_FAMILY
-from .persistent_paper import _history, _verified_response
 from .trading.reproducibility import compute_reproducibility_manifest
 
 FAMILY = "PAPER_TREASURY_REASSESSMENT_V1"
@@ -38,13 +39,13 @@ def _response(record, state):
             or record["parent"] != state["id"] or report["account_state_id"] != state["id"]
             or report["financial_journal_sha256"] != state["financial_journal_snapshot"]["sha256"]):
         raise ValueError("treasury assessment disagrees with its canonical source")
-    return {"schema": SCHEMA, "record_id": record["id"], "request_id": record["request_id"],
+    return {"schema": record["request"]["schema"], "record_id": record["id"], "request_id": record["request_id"],
             "account_id": record["account_id"], "request_sha256": record["request_sha256"],
             "report_sha256": record["report_sha256"], "report": report}
 
 
 def _account(registry, request):
-    history = _history(registry, request["account_id"])
+    history = read_account_history(registry, request["account_id"])
     if not history:
         raise ValueError("paper account is not initialized")
     return history
@@ -52,7 +53,7 @@ def _account(registry, request):
 
 def _verify_state(history, state):
     prior = [row["financial_journal_snapshot"]["head"] for row in history if row["revision"] < state["revision"]]
-    return _verified_response(state, ancestor_heads=prior)
+    return verify_account_state(state, ancestor_heads=prior)
 
 
 def _validate_current(request, state, previous, consumed_at):
@@ -60,8 +61,9 @@ def _validate_current(request, state, previous, consumed_at):
         raise ValueError("stale expected account revision")
     if any(request[key] != state["opening_declaration"][key] for key in ("owner_id", "mandate_id", "account_id")):
         raise ValueError("treasury facts cannot cross the initialized account mandate")
-    cutoff = max(instant(state["decision_as_of"]), instant(state["recorded_at"]),
-                 instant(state["report"]["account"]["journal_through"]))
+    if state["opening_declaration"]["quote_asset"] != request.get("quote_asset", "USDT"):
+        raise ValueError("treasury reassessment quote denomination differs from initialized account")
+    cutoff = account_publication_cutoff(state)
     if previous:
         prior = previous[-1]
         cutoff = max(cutoff, instant(prior["request"]["as_of"]),

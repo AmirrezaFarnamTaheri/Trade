@@ -6,7 +6,6 @@ scores the best once on Wallex margin markets no trial has scored.
     uv run --no-sync python scripts/strongest_coin.py --db ../data/live/market.db
 """
 import argparse
-import sqlite3
 import sys
 from math import sqrt
 from pathlib import Path
@@ -16,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import long_history_study as study  # noqa: E402
 from edge_screen import venue_daily  # noqa: E402
 from rule_selector import block_probability, total  # noqa: E402
+from gym.adapters.sqlite_access import open_readonly_sqlite  # noqa: E402
 
 from gym.domain.performance import _moments, deflated_sharpe  # noqa: E402
 
@@ -100,7 +100,7 @@ def main(argv) -> int:
     args = parser.parse_args(argv)
     rank_source = {coin: study.load(coin, "1d", study.CACHE) for coin in RANK_COINS}
     rank_source = {coin: ([d[:10] for d in days], closes) for coin, (days, closes) in rank_source.items()}
-    connection = sqlite3.connect(f"file:{args.db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(args.db)
     held = {coin: venue_daily(connection, coin) for coin in HELD_OUT}
     verdict(rank_source, {coin: ([d[:10] for d in days], closes) for coin, (days, closes) in held.items()})
     return 0

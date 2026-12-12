@@ -78,3 +78,38 @@ def test_treasury_state_digest_is_verified_independently_of_opening():
     record["treasury_state"]["contract"]["minimum_buffer"] = "99"
     with pytest.raises(ValueError, match="identity"):
         treasury_state(record)
+
+
+def test_changed_contract_requires_a_registered_account_transition(tmp_path, monkeypatch):
+    from gym.services.experiment_registry import ExperimentRegistry
+
+    monkeypatch.setattr(accounts, "now_utc", lambda: START)
+    accounts.initialize_paper_account(tmp_path, opening())
+    with ExperimentRegistry(tmp_path, store="demo") as registry:
+        previous = accounts._history(registry, "case-1")[-1]
+        changed = initial_state(opening())
+        changed["contract"]["minimum_buffer"] = "1"
+        registry.conn.execute("BEGIN IMMEDIATE")
+        accounts._append_state(registry, previous["id"], opening(), previous, previous["report"],
+            previous["financial_journal_snapshot"], "unregistered-change", decision_as_of=START.isoformat(),
+            current_treasury=changed)
+        registry.conn.commit()
+    with pytest.raises(ValueError, match="without its registered"):
+        accounts.read_paper_account(tmp_path, "case-1")
+
+
+def test_foreign_transit_requires_exact_explicit_denomination():
+    from gym.domain.persistent_paper_treasury import MULTICURRENCY_SCHEMA
+
+    value = state()
+    value['schema'] = MULTICURRENCY_SCHEMA
+    value['movements'][0].update(kind='TRANSFER', liability_id=None, asset='TMN',
+                                atomic_exponent=0, amount_quanta=12345)
+    validate_state(value)
+    balance = {'asset': 'TMN', 'atomic_exponent': 0, 'class': 'ASSET_IN_TRANSIT',
+               'sub_key': 'paper-treasury:payment-1', 'quanta': '12345'}
+    validate_projection(value, [balance])
+    for wrong in ({k: v for k, v in balance.items() if k != 'atomic_exponent'},
+                  {**balance, 'atomic_exponent': 6}, {**balance, 'asset': 'IRR'}):
+        with pytest.raises(ValueError, match='canonical in-transit'):
+            validate_projection(value, [wrong])

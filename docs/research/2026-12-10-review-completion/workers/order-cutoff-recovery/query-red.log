@@ -1,0 +1,93 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_______ test_later_duplicate_origin_does_not_invalidate_historical_state _______
+
+journal = <tests.test_paper_order_origin_cutoff.Journal object at 0x7f053e4fd160>
+
+    def test_later_duplicate_origin_does_not_invalidate_historical_state(journal):
+        origin = journal.append(admission("original"))
+        state = journal.append({"family": FAMILY, "record_type": "ACCOUNT_STATE", "account_id": "case-1", "revision": 3})
+        journal.append(admission("later-inconsistent"))
+>       assert order_origin(journal, "case-1", "order-1", through_state_id=state)["id"] == origin
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+
+tests/test_paper_order_origin_cutoff.py:54: TypeError
+_____________ test_duplicate_within_historical_cutoff_is_rejected ______________
+
+journal = <tests.test_paper_order_origin_cutoff.Journal object at 0x7f053e5ffd90>
+
+    def test_duplicate_within_historical_cutoff_is_rejected(journal):
+        journal.append(admission("original"))
+        journal.append(admission("earlier-inconsistent"))
+        state = journal.append({"family": FAMILY, "record_type": "ACCOUNT_STATE", "account_id": "case-1", "revision": 3})
+        with pytest.raises(ValueError, match="one native explicit admission"):
+>           order_origin(journal, "case-1", "order-1", through_state_id=state)
+E           TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+
+tests/test_paper_order_origin_cutoff.py:64: TypeError
+______________ test_future_origin_and_unknown_cutoff_are_rejected ______________
+
+journal = <tests.test_paper_order_origin_cutoff.Journal object at 0x7f053e5c8690>
+
+    def test_future_origin_and_unknown_cutoff_are_rejected(journal):
+        state = journal.append({"family": FAMILY, "record_type": "ACCOUNT_STATE", "account_id": "case-1", "revision": 3})
+        journal.append(admission("future"))
+        for cutoff in (state, "0" * 64):
+            with pytest.raises(ValueError, match="one native explicit admission"):
+>               order_origin(journal, "case-1", "order-1", through_state_id=cutoff)
+E               TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+
+tests/test_paper_order_origin_cutoff.py:72: TypeError
+_________ test_other_account_or_store_does_not_create_origin_conflict __________
+
+journal = <tests.test_paper_order_origin_cutoff.Journal object at 0x7f053e6d1220>
+
+    def test_other_account_or_store_does_not_create_origin_conflict(journal):
+        origin = journal.append(admission("original"))
+        journal.append(admission("other-account", account_id="foreign"))
+        journal.append(admission("other-store", store="live"))
+        state = journal.append({"family": FAMILY, "record_type": "ACCOUNT_STATE", "account_id": "case-1", "revision": 3})
+>       assert order_origin(journal, "case-1", "order-1", through_state_id=state)["id"] == origin
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+
+tests/test_paper_order_origin_cutoff.py:80: TypeError
+_____________ test_cutoff_must_be_state_of_same_account_and_store ______________
+
+journal = <tests.test_paper_order_origin_cutoff.Journal object at 0x7f053e6d1350>
+
+    def test_cutoff_must_be_state_of_same_account_and_store(journal):
+        journal.append(admission("original"))
+        for changes in ({"account_id": "foreign"}, {"store": "live"}, {"record_type": "ORDER_ACTION"}):
+            state = journal.append({"family": FAMILY, "record_type": "ACCOUNT_STATE", "account_id": "case-1",
+                                    "revision": 3, **changes})
+            with pytest.raises(ValueError, match="one native explicit admission"):
+>               order_origin(journal, "case-1", "order-1", through_state_id=state)
+E               TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+
+tests/test_paper_order_origin_cutoff.py:90: TypeError
+______________ test_cutoff_body_must_match_its_immutable_identity ______________
+
+journal = <tests.test_paper_order_origin_cutoff.Journal object at 0x7f053e5a0710>
+
+    def test_cutoff_body_must_match_its_immutable_identity(journal):
+        journal.append(admission("original"))
+        body = {"kind": "PORTFOLIO_CHECKPOINT", "store": "demo", "family": FAMILY,
+                "record_type": "ACCOUNT_STATE", "account_id": "case-1", "revision": 3}
+        false_id = "f" * 64
+        journal.conn.execute("INSERT INTO events(id,kind,parent,body) VALUES(?,?,?,?)",
+                             (false_id, body["kind"], None, json.dumps(body)))
+        with pytest.raises(ValueError, match="digest/store mismatch"):
+>           order_origin(journal, "case-1", "order-1", through_state_id=false_id)
+E           TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+
+tests/test_paper_order_origin_cutoff.py:101: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_paper_order_origin_cutoff.py::test_later_duplicate_origin_does_not_invalidate_historical_state - TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+FAILED tests/test_paper_order_origin_cutoff.py::test_duplicate_within_historical_cutoff_is_rejected - TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+FAILED tests/test_paper_order_origin_cutoff.py::test_future_origin_and_unknown_cutoff_are_rejected - TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+FAILED tests/test_paper_order_origin_cutoff.py::test_other_account_or_store_does_not_create_origin_conflict - TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+FAILED tests/test_paper_order_origin_cutoff.py::test_cutoff_must_be_state_of_same_account_and_store - TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+FAILED tests/test_paper_order_origin_cutoff.py::test_cutoff_body_must_match_its_immutable_identity - TypeError: order_origin() got an unexpected keyword argument 'through_state_id'
+6 failed in 0.20s

@@ -1,0 +1,55 @@
+FF.FFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+_ test_native_production_has_no_financial_effect_then_single_consumption_conserves_capital _
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:76: in test_native_production_has_no_financial_effect_then_single_consumption_conserves_capital
+    receipts = evidence_rows(tmp_path, clock[0])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:65: in evidence_rows
+    return protocol.conn.execute("SELECT id,known_at,received_at FROM observations ORDER BY seq").fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: no such column: seq
+_ test_saved_input_delivery_after_expiry_does_not_read_deleted_market_or_refresh_clocks _
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:103: in test_saved_input_delivery_after_expiry_does_not_read_deleted_market_or_refresh_clocks
+    receipts = evidence_rows(tmp_path, clock[0])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:65: in evidence_rows
+    return protocol.conn.execute("SELECT id,known_at,received_at FROM observations ORDER BY seq").fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: no such column: seq
+_ test_producer_result_scope_cannot_differ_from_its_native_registration[producer_id] _
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:148: in test_producer_result_scope_cannot_differ_from_its_native_registration
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+_ test_producer_result_scope_cannot_differ_from_its_native_registration[account_id] _
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:148: in test_producer_result_scope_cannot_differ_from_its_native_registration
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+_ test_published_source_context_is_exactly_bound_to_original_derivation[market_snapshot_sha256-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee] _
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:168: in test_published_source_context_is_exactly_bound_to_original_derivation
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+_ test_published_source_context_is_exactly_bound_to_original_derivation[max_bar_age_seconds-86400] _
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:168: in test_published_source_context_is_exactly_bound_to_original_derivation
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+_ test_published_source_context_is_exactly_bound_to_original_derivation[bar_available_at-2026-12-10T09:05:01.000000Z] _
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:168: in test_published_source_context_is_exactly_bound_to_original_derivation
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+__ test_signal_cannot_rebind_to_account_advanced_during_producer_publication ___
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py:194: in test_signal_cannot_rebind_to_account_advanced_during_producer_publication
+    assert result["report"]["state"] == "REFUSED_NO_NATIVE_EFFECT"
+E   AssertionError: assert 'COMPLETED' == 'REFUSED_NO_NATIVE_EFFECT'
+E     
+E     - REFUSED_NO_NATIVE_EFFECT
+E     + COMPLETED
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_native_production_has_no_financial_effect_then_single_consumption_conserves_capital
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_saved_input_delivery_after_expiry_does_not_read_deleted_market_or_refresh_clocks
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_producer_result_scope_cannot_differ_from_its_native_registration[producer_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_producer_result_scope_cannot_differ_from_its_native_registration[account_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_published_source_context_is_exactly_bound_to_original_derivation[market_snapshot_sha256-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee]
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_published_source_context_is_exactly_bound_to_original_derivation[max_bar_age_seconds-86400]
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_published_source_context_is_exactly_bound_to_original_derivation[bar_available_at-2026-12-10T09:05:01.000000Z]
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py::test_signal_cannot_rebind_to_account_advanced_during_producer_publication
+8 failed, 1 passed in 12.26s

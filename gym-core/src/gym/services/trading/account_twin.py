@@ -1,21 +1,12 @@
 """Read-only simulated account projections rebuilt from a verified journal."""
 
 from dataclasses import asdict
-from datetime import timedelta
-from decimal import Context, Decimal, localcontext
 
 from ...adapters.persistence.financial_store import FinancialStore
-from ...domain.accounting.valuation import ValuationMark, value_account
-from ...domain.market_models import decimal, fields, instant
+from ...domain.market_models import decimal, fields
 from ...domain.model import iso
-
-
-def decimal_amount(value):
-    if value is None:
-        return None
-    precision = len(str(abs(value.numerator))) + len(str(value.denominator)) * 4 + 1
-    with localcontext(Context(prec=precision)):
-        return format(Decimal(value.numerator) / Decimal(value.denominator), "f")
+from .account_valuation import ValuationScenario
+from .account_valuation import decimal_amount as decimal_amount
 
 
 def _lease_projection(lease):
@@ -70,6 +61,8 @@ class AccountDigitalTwin:
                 for lease in state.leases
             ],
         }
+        if state.portfolio_risk_mandate is not None:
+            report["portfolio_risk_mandate"] = state.portfolio_risk_mandate.body()
         if valuation_request is not None:
             report["valuation"] = self._valuation(valuation_request)
         if state.strategy_stops:
@@ -88,42 +81,128 @@ class AccountDigitalTwin:
         return report
 
     def _valuation(self, request):
-        fields(request, "numeraire at max_age_seconds marks")
-        numeraire, max_age = request["numeraire"], request["max_age_seconds"]
-        if numeraire not in ("IRR", "TMN", "USDT", "USD"):
-            raise ValueError("valuation numeraire must be IRR, TMN, USDT or USD")
-        if type(max_age) is not int or not 0 < max_age <= 86_400:
-            raise ValueError("max age must be positive and no greater than 86400 seconds")
-        at, marks = instant(request["at"]), _marks(request["marks"])
+        scenario = ValuationScenario.from_request(request)
         state = self.snapshot
-        if state.through is not None and at < state.through:
-            raise ValueError("valuation clock precedes the verified journal projection")
-        value = value_account(state.balances, numeraire, marks, at, timedelta(seconds=max_age),
-                              unresolved=bool(state.reconciliation_breaks))
-        return {
-            "numeraire": numeraire, "at": iso(at), "mark_basis": "SUPPLIED_SCENARIO",
-            "marked_nav": decimal_amount(value.marked),
-            "executable_nav": decimal_amount(value.executable),
-            "stress_nav": decimal_amount(value.stress),
-            "encumbered_marked": decimal_amount(value.encumbered_marked),
-            "missing_assets": value.missing_assets,
-            "status": ("MISSING_MARKS" if value.missing_assets else
-                       "UNRECONCILED" if value.executable is None else "VALUED"),
-            "source_refs": {asset: mark.source_ref for asset, mark in sorted(marks.items())},
-        }
+        scenario.require_cutoff(state.through)
+        return scenario.project(state.balances, unresolved=bool(state.reconciliation_breaks))
 
 
-def _marks(rows):
-    if not isinstance(rows, list) or len(rows) > 256:
-        raise ValueError("valuation accepts at most 256 supplied market marks")
-    marks = {}
+def _portfolio_scopes(rows, environment):
+    from ...domain.accounting.double_entry_ledger import LedgerScope
+
+    if type(rows) is not list or not 1 <= len(rows) <= 64:
+        raise ValueError("portfolio risk requires 1..64 scope revisions")
+    revisions = {}
     for row in rows:
-        fields(row, "asset observed_at available_at mid bid ask stress_bid stress_ask source_ref")
-        asset, source = row["asset"], row["source_ref"]
-        if (not isinstance(asset, str) or not 1 <= len(asset) <= 24 or not asset.isascii()
-                or not asset.isalnum() or asset.upper() != asset or asset in marks
-                or not isinstance(source, str) or not 1 <= len(source) <= 256):
-            raise ValueError("mark needs a unique asset and a valid source reference")
-        prices = [decimal(row[key], key, positive=True) for key in ("mid", "bid", "ask", "stress_bid", "stress_ask")]
-        marks[asset] = ValuationMark(asset, instant(row["observed_at"]), instant(row["available_at"]), *prices, source)
-    return marks
+        fields(row, "venue_id account_id scope_seq")
+        scope = LedgerScope(environment, row["venue_id"], row["account_id"])
+        if scope in revisions:
+            raise ValueError("duplicate portfolio scope revision")
+        if type(row["scope_seq"]) is not int or row["scope_seq"] < 0:
+            raise ValueError("exact nonnegative scope revision required")
+        revisions[scope] = row["scope_seq"]
+    return revisions
+
+
+def parse_portfolio_order(row):
+    from ...domain.accounting.order_attempt import SpotOrderTerms
+    from ...domain.instruments.quanta import AssetScaleSpec
+
+    fields(row, "base quote side limit_price proceeds_on_settlement")
+    scales = []
+    for key in ("base", "quote"):
+        fields(row[key], "asset atomic_exponent")
+        scale = AssetScaleSpec(**row[key])
+        if scale.atomic_exponent > 18 or len(scale.asset) > 24:
+            raise ValueError("portfolio risk requires bounded instrument scales")
+        scales.append(scale)
+    limit = row["limit_price"]
+    return SpotOrderTerms(*scales, row["side"], None if limit is None else decimal(limit, positive=True),
+                          row["proceeds_on_settlement"])
+
+
+def parse_portfolio_policy(body):
+    from ...domain.spot_risk import SpotAdmissionRisk
+
+    mixed = isinstance(body, dict) and body.get("schema") == "gross-spot-risk/2"
+    fields(body, "schema quote_asset marks max_gross_weight stresses minimum_quote_proceeds" + (" cash_marks" if mixed else ""))
+    marks, stresses = body["marks"], body["stresses"]
+    if type(marks) is not dict or len(marks) > 256 or type(stresses) is not dict or len(stresses) != 7:
+        raise ValueError("bounded marks and seven explicit stress scenarios required")
+    maps = [marks, *stresses.values()] + ([body["cash_marks"]] if mixed else [])
+    if (mixed and (type(body["cash_marks"]) is not dict or not 1 <= len(body["cash_marks"]) <= 256)
+            or any(type(mapping) is not dict or len(mapping) > 512 for mapping in maps)):
+        raise ValueError("bounded rational maps required")
+    numbers = [body["max_gross_weight"], body["minimum_quote_proceeds"],
+               *(value for mapping in maps for value in mapping.values())]
+    if any(type(number) is not str or len(number) > 64 for number in numbers):
+        raise ValueError("bounded canonical rational strings required")
+    try:
+        risk = SpotAdmissionRisk.from_body(body)
+        risk.policy.validate_stress_coordinates()
+        return risk
+    except (TypeError, KeyError, ZeroDivisionError) as error:
+        raise ValueError("invalid portfolio risk policy") from error
+
+
+def risk_bounds(report):
+    return [{**asdict(bound), **{key: str(getattr(bound, key)) for key in ("previous", "worst", "completed")}}
+            for bound in report.bounds]
+
+
+def portfolio_risk_report(path, proposal_scope, request):
+    """Strict scenario report over one verified journal; it never submits orders."""
+    from ...domain.strategy import digest
+
+    fields(request, "schema scope_revisions risk terms quantity_quanta quote_reserve_quanta")
+    if request["schema"] != "portfolio-spot-risk/1":
+        raise ValueError("unsupported portfolio risk schema")
+    revisions = _portfolio_scopes(request["scope_revisions"], proposal_scope.environment)
+    order = parse_portfolio_order(request["terms"])
+    risk = parse_portfolio_policy(request["risk"])
+    quantity, reserve = request["quantity_quanta"], request["quote_reserve_quanta"]
+    if any(type(value) is not int or not 0 <= value <= 10**30 for value in (quantity, reserve)):
+        raise ValueError("bounded exact integer order quantities required")
+    observation = FinancialStore.assess_portfolio_spot_risk(path, revisions, proposal_scope, risk, order, quantity, reserve)
+    return {"schema": request["schema"], "status": "VERIFIED", "head": asdict(observation.head),
+            "scope_revisions": request["scope_revisions"], "proposal_scope": asdict(proposal_scope),
+            "request_sha256": digest({"proposal_scope": asdict(proposal_scope), "request": request}),
+            "scenario_basis": "CALLER_SUPPLIED_MARKS_AND_LIMITS", "atomic_admission": False,
+            "funded_authority": observation.funded_authority, "allowed": observation.risk.allowed,
+            "reason": observation.risk.reason,
+            "bounds": risk_bounds(observation.risk)}
+
+
+def portfolio_valuation_report(path, selected_scope, request):
+    """Value explicitly selected account revisions at one verified native journal head."""
+    from ...domain.strategy import digest
+
+    fields(request, "schema scope_revisions numeraire at max_age_seconds marks")
+    if request["schema"] != "portfolio-valuation/1":
+        raise ValueError("unsupported portfolio valuation schema")
+    revisions = _portfolio_scopes(request["scope_revisions"], selected_scope.environment)
+    if selected_scope not in revisions:
+        raise ValueError("portfolio valuation must include the selected scope")
+    scenario = ValuationScenario.from_request({key: request[key] for key in
+                                              ("numeraire", "at", "max_age_seconds", "marks")})
+    snapshots = FinancialStore.scopes_snapshot(path, tuple(revisions))
+    accounts, balances = [], []
+    unresolved = False
+    for scope, state in snapshots.items():
+        if state.scope_seq != revisions[scope]:
+            raise ValueError("portfolio scope changed since valuation request")
+        if not state.scope_seq:
+            raise ValueError("portfolio valuation cannot include an empty scope")
+        scenario.require_cutoff(state.through)
+        broken = bool(state.reconciliation_breaks)
+        unresolved |= broken
+        balances.extend(state.balances)
+        accounts.append({"scope": asdict(scope), "scope_seq": state.scope_seq, "journal_through": iso(state.through),
+                         "reconciliation_breaks": state.reconciliation_breaks,
+                         "valuation": scenario.project(state.balances, unresolved=broken, gross=True)})
+    return {"schema": request["schema"], "status": "VERIFIED", "head": asdict(next(iter(snapshots.values())).head),
+            "request_sha256": digest({"selected_scope": asdict(selected_scope), "request": request}),
+            "scope_revisions": request["scope_revisions"], "accounts": accounts,
+            "valuation": scenario.project(balances, unresolved=unresolved, gross=True),
+            "scope": "SELECTED_NATIVE_JOURNAL_ACCOUNTS", "read_only": True, "funded_authority": False,
+            "atomic_admission": False}

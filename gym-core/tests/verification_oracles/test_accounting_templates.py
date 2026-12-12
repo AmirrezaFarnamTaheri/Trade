@@ -225,3 +225,38 @@ def test_same_asset_liquidation_rejects_deficit_shortfall():
             ),
             {},
         )
+
+
+@pytest.mark.parametrize("proceeds", [None, 99, 101, True])
+def test_cross_asset_liquidation_requires_exact_declared_conversion_proceeds(proceeds):
+    values = {"liquidation_id": "cross-liq", "margin_pos_id": "position",
+              "collateral_scale": AssetScaleSpec("BTC", 8), "seized_collateral_quanta": 1000,
+              "debt_scale": AssetScaleSpec("USDT", 6), "repaid_principal_quanta": 100,
+              "repaid_interest_quanta": 5, "liquidation_fee_quanta": 1, "deficit_quanta": 6}
+    if proceeds is not None:
+        values["debt_proceeds_quanta"] = proceeds
+    with pytest.raises((ValueError, AccountingInvariantError), match="proceeds|conserve"):
+        forced_liquidation_postings(**values)
+
+
+def test_cross_asset_liquidation_conserves_declared_proceeds_and_retains_deficit(tmp_path):
+    store = FinancialStore(tmp_path / "ledger.sqlite3")
+    scope = LedgerScope(FinancialEnvironment.PAPER, "nobitex", "margin-lab")
+    btc, usdt = AssetScaleSpec("BTC", 8), AssetScaleSpec("USDT", 6)
+    seq = _commit(store, scope, 0, "open-btc", "OPENING_BALANCE", opening_balance_postings(btc, 1000))
+    seq = _commit(store, scope, seq, "draw", "MARGIN_BORROW", margin_borrow_draw_postings(usdt, 100, "pos"))
+    seq = _commit(store, scope, seq, "interest", "MARGIN_INTEREST", margin_interest_accrual_postings(usdt, 5, "pos"))
+    postings = forced_liquidation_postings(liquidation_id="cross", margin_pos_id="pos", collateral_scale=btc,
+        seized_collateral_quanta=1000, debt_scale=usdt, repaid_principal_quanta=100,
+        repaid_interest_quanta=5, liquidation_fee_quanta=1, deficit_quanta=6, debt_proceeds_quanta=100)
+    head = _commit(store, scope, seq, "liquidation", "FORCED_LIQUIDATION", postings)
+    snapshot = FinancialStore.scope_snapshot(store.path, scope)
+    rows = {(account.scale.asset, account.account_class, account.sub_key): qty for account, qty in snapshot.balances}
+    assert snapshot.head.seq == head
+    assert rows.get(("BTC", AccountClass.ASSET_AVAILABLE, ""), 0) == 0
+    assert rows[("USDT", AccountClass.ASSET_AVAILABLE, "")] == 100  # no fabricated spendable cash
+    assert rows.get(("USDT", AccountClass.LIABILITY_PRINCIPAL, "pos"), 0) == 0
+    assert rows.get(("USDT", AccountClass.LIABILITY_INTEREST, "pos"), 0) == 0
+    assert rows[("USDT", AccountClass.LIABILITY_DEFICIT, "deficit:pos")] == -6
+    assert rows[("USDT", AccountClass.CLEARING_EXCHANGE_SWAP, "liq:cross")] == -100
+    assert rows[("BTC", AccountClass.CLEARING_EXCHANGE_SWAP, "liq:cross")] == 1000

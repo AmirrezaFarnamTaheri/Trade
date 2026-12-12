@@ -5,22 +5,42 @@ from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ..domain.decision_workflow import validate_simulation_instruments
 from ..domain.market_models import instant
-from ..domain.persistent_paper import validate_decision
-from ..domain.persistent_paper_treasury import reserved_quanta, treasury_state
+from ..domain.paper_financial_actions import require_spot_financial_controls
+from ..domain.paper_instruments import (
+    MULTI_QUOTE_ACCOUNT_SCHEMA,
+    declared_quote,
+    instrument_set,
+    other_quote_assets,
+    require_decision_instruments,
+)
+from ..domain.persistent_paper import (
+    FAMILY,
+    account_predecessor_cutoff,
+    validate_decision,
+)
+from ..domain.persistent_paper_treasury import (
+    pending_movements,
+    require_trading_access,
+    reserved_quanta,
+    treasury_state,
+)
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .decision_workflow_simulation import PaperDecisionSimulation
 from .decision_workflow_sources import capture_sources
 from .experiment_registry import ExperimentRegistry
-from .persistent_paper import (
-    FAMILY,
-    _append_state,
-    _history,
-    _verified_response,
+from .paper_account_history import (
+    append_account_state,
     pending_account_operations,
+    read_account_history,
+    require_single_account_portfolio,
 )
+from .paper_account_verification import verify_account_state
+from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
+from .paper_snapshot_pages import bind_state
 from .persistent_paper_snapshots import (
     capture_journal,
     require_history_prefix,
@@ -36,35 +56,62 @@ def _engine_identity():
 
 
 def _saved(registry, registration):
-    rows = registry.conn.execute("SELECT id,body FROM events WHERE parent=? AND json_extract(body,'$.family')=? "
+    rows = registry.event_query("SELECT id,body FROM {events} WHERE parent=? AND json_extract(body,'$.family')=? "
         "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? LIMIT 2",
         (registration["id"], FAMILY, registry.store)).fetchall()
     if len(rows) > 1:
         raise ValueError("duplicate persistent paper terminal states")
-    return registry.read_record(*rows[0]) if rows else None
+    return bind_state(registry, registry.read_record(*rows[0])) if rows else None
 
 
-def _account_preflight(registry, request):
+def _account_preflight(registry, request, consumed_at):
     account_id = request["mandate"]["account_id"]
-    history = _history(registry, account_id)
+    history = read_account_history(registry, account_id)
     if not history:
         raise ValueError("paper account is not initialized")
     previous = history[-1]
+    require_revision_capacity(registry, previous)
+    require_snapshot_headroom(registry, previous)
     if request["expected_account_revision"] != previous["revision"]:
         raise ValueError("stale expected account revision")
     opening = previous["opening_declaration"]
-    if any(request["mandate"][key] != opening[key]
-           for key in ("owner_id", "mandate_id", "account_id", "venue_id", "quote_asset")):
+    multi = opening["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA
+    if multi:
+        require_decision_instruments(opening, request)
+    elif request.get("instruments") != opening.get("instruments"):
+        raise ValueError("decision must retain the account's immutable instrument contracts")
+    if "instruments" in request:
+        instrument_set(request["instruments"], consumed_at, quote_scale=declared_quote(request))
+    scope_keys = ("owner_id", "mandate_id", "account_id", "venue_id")
+    if not multi:
+        scope_keys += ("quote_asset",)
+    if any(request["mandate"][key] != opening[key] for key in scope_keys):
         raise ValueError("decision mandate cannot cross its initialized paper account scope")
-    account = _verified_response(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"]
+    account = verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"]
                                 for row in history[:-1]])["report"]["account"]
-    through = max(instant(account["journal_through"]), instant(previous["decision_as_of"]))
-    if instant(request["as_of"]) < through:
+    foreign_cash = require_spot_financial_controls(account, opening, instant(request["as_of"]),
+                                                   consumed_at, markets=request["markets"])
+    if account["reconciliation_breaks"] or any(row["state"] != "CLOSED" for row in account["orders"]):
+        raise ValueError("unresolved native orders or reconciliation require explicit order continuation before trading")
+    if pending_movements(treasury_state(previous)):
+        raise ValueError("unsettled treasury movements require explicit acknowledgement before trading")
+    require_trading_access(treasury_state(previous), consumed_at)
+    through = account_predecessor_cutoff(previous)
+    if min(instant(request["as_of"]), consumed_at) < through:
         raise ValueError("decision clock precedes authoritative account history")
     symbols = {row["symbol"] for row in request["markets"]}
-    if any(row["class"] == "ASSET_AVAILABLE" and row["asset"] != "USDT" and int(row["quanta"])
-           and row["asset"] + "USDT" not in symbols for row in account["balances"]):
+    quote_asset = declared_quote(request).asset
+    excluded = set(foreign_cash)
+    if multi:
+        excluded = other_quote_assets(opening, quote_asset, {*foreign_cash, opening["quote_asset"]})
+    if any(row["class"] == "ASSET_AVAILABLE" and row["asset"] != quote_asset and int(row["quanta"])
+           and row["asset"] not in excluded
+           and row["asset"] + quote_asset not in symbols for row in account["balances"]):
         raise ValueError("every existing position requires its supported current decision quote")
+    pending = pending_account_operations(registry, account_id)
+    if pending:
+        raise ValueError("paper account has an unfinished registered decision or treasury action; retry that exact request")
+    require_single_account_portfolio(registry, history)
     return previous
 
 
@@ -86,15 +133,13 @@ def _register(registry, request, evidence_root, consumed_at, source_context):
         if registration["request_sha256"] != identity:
             raise ValueError("persistent request identity is bound to different inputs")
         return registration
-    previous = _account_preflight(registry, request)
+    previous = _account_preflight(registry, request, consumed_at)
     if source_context is not None:
         _match_automation(treasury_state(previous)["contract"], source_context, consumed_at)
-    pending = pending_account_operations(registry, account_id)
-    if pending:
-        raise ValueError("paper account has an unfinished registered decision or treasury action; retry that exact request")
     if any(consumed_at - instant(row["observed_at"]) > timedelta(seconds=request["mandate"]["max_quote_age_seconds"])
            for row in request["markets"]):
         raise ValueError("declared quotes are stale at native consumption time")
+    validate_simulation_instruments(request)
     pinned = capture_sources(request, source_path, registry.store, consumed_at)
     if len(json.dumps(pinned, allow_nan=False).encode()) > 512 * 1024:
         raise ValueError("persistent paper evidence exceeds 512 KiB")
@@ -124,14 +169,16 @@ def _simulate(registration, previous):
     if unavailable:
         artifact = previous["financial_journal_snapshot"]
         return {"status": "ABSTAIN", "reason": "REQUIRED_EVIDENCE_UNAVAILABLE", "source_failures": unavailable,
-                "orders": [], "account": _verified_response(previous)["report"]["account"],
+                "orders": [], "account": verify_account_state(previous)["report"]["account"],
                 "financial_head": artifact["head"]}, artifact
     with TemporaryDirectory(prefix="tradinggym-account-decision-") as temporary:
         directory = Path(temporary)
         path = directory / "financial.sqlite3"
         restore_journal(previous["financial_journal_snapshot"], previous["account_id"], path)
         simulation = PaperDecisionSimulation(path, request, pinned, existing_account=True,
-            protected_quote_quanta=reserved_quanta(treasury_state(previous)))
+            protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            account_opening=(previous["opening_declaration"]
+                             if previous["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA else None))
         report = simulation.run()
         require_history_prefix(path, [previous["financial_journal_snapshot"]["head"]])
         artifact = capture_journal(simulation.store, simulation.scope, directory / "snapshot.sqlite3")
@@ -139,7 +186,8 @@ def _simulate(registration, previous):
 
 
 def _publish(registry, registration):
-    previous = _history(registry, registration["account_id"])[-1]
+    history = read_account_history(registry, registration["account_id"])
+    previous = history[-1]
     if (previous["id"] != registration["previous_state_id"]
             or previous["revision"] != registration["previous_revision"]):
         raise ValueError("registered decision predecessor is no longer authoritative")
@@ -147,6 +195,7 @@ def _publish(registry, registration):
         raise ValueError("persistent paper frozen evidence identity mismatch")
     if _engine_identity() != registration["source_identity"]:
         raise ValueError("unfinished persistent replay requires its registered source and runtime")
+    require_single_account_portfolio(registry, history)
     report, artifact = _simulate(registration, previous)
     report.update(effect_scope="PERSISTENT_CANONICAL_PAPER_ACCOUNT", funded_authority=False,
         financial_account_updated=artifact["head"] != previous["financial_journal_snapshot"]["head"],
@@ -160,10 +209,13 @@ def _publish(registry, registration):
         source_manifest_sha256=registration["source_identity"]["manifest_sha256"],
         consumed_at=registration["pinned_sources"]["consumed_at"],
         financial_journal={key: value for key, value in artifact.items() if key != "base64"})
+    if previous["opening_declaration"]["schema"] == MULTI_QUOTE_ACCOUNT_SCHEMA:
+        quote = declared_quote(registration["request"])
+        report["principal_quote"] = {"asset": quote.asset, "atomic_exponent": quote.atomic_exponent}
     if registration.get("automation_source") is not None:
         report.update(proposal_basis="AUTONOMOUS_POLICY_ALLOCATION_NOT_COPIED_ORDER_SIGNALS",
                       automation_source=registration["automation_source"])
-    return _append_state(registry, registration["id"], previous["opening_declaration"], previous,
+    return append_account_state(registry, registration["id"], previous["opening_declaration"], previous,
                          report, artifact, registration["request_id"], decision_as_of=registration["request"]["as_of"])
 
 
@@ -174,7 +226,7 @@ def _decision_response(record, registration):
             or record["report"]["request_sha256"] != registration["request_sha256"]
             or record["report"]["inputs_sha256"] != registration["inputs_sha256"]):
         raise ValueError("saved persistent result does not match its registration")
-    return _verified_response(record)
+    return verify_account_state(record)
 
 
 def _failure(registry, registration, error):

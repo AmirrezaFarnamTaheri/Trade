@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "command": "PYTHONPATH=<worktree>/gym-core/src TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp <locked-venv>/bin/python -m pytest -q tests/test_portfolio_evidence_contract.py tests/test_portfolio_evidence_review.py --tb=short",
+      "elapsed_seconds": 9.97,
+      "evidence_kind": "Observed tool output summary; full integrated suite remains coordinator responsibility",
+      "exit_code": 0,
+      "passed": 76
+    },
+    {
+      "command": "<locked-venv>/bin/ruff check <four source modules> <two tests>",
+      "exit_code": 0
+    },
+    {
+      "command": "<locked-venv>/bin/python scripts/complexity_ratchet.py",
+      "exit_code": 0,
+      "functions_above_20": 0,
+      "problems": 0
+    }
+  ],
+  "example_receipt_sha256": "1359245552a7517ccc5495bf0c31065dcc0712872233d466113979ebad56335e",
+  "financial_authority": false,
+  "original_qualification_flags_changed": false,
+  "schema": "portfolio-evidence-review-validation/1",
+  "source_commit": "514bbd9114f98c91e1bfac90529cb75abb430c94",
+  "source_file_sha256": {
+    "gym-core/src/gym/domain/portfolio_evidence_review.py": "a088248ba3a251729fe6f112aeaeeb3649dfa6ec13dd5e1d2889375fb2742d37",
+    "gym-core/src/gym/domain/portfolio_review_routing.py": "479ebc7e0bc863bab838dd1f16978dc9c747337c34e21731e95db2d765df6e72",
+    "gym-core/src/gym/services/portfolio_evidence_review.py": "5398f195e518bdbae4c57dc00fcd1d2920b74f1daae3bc7d5d7571b73007e53f",
+    "gym-core/src/gym/services/portfolio_evidence_sources.py": "7539798ef42c040f13492d7742344e1b601fb9c594f522dcfc622a93c8e61b02",
+    "gym-core/tests/test_portfolio_evidence_contract.py": "f8d6af6fee26a135aadf70ca984d0fdc51db9edc7ebd64e6fff5157479682780",
+    "gym-core/tests/test_portfolio_evidence_review.py": "b7e0ddcfc3cb9c2fa48db43a8d1fea0fc3c7888fbf72c1de6f10952a2cd61cfc"
+  },
+  "source_tree": "02ff5243135f81f6adc718c34dd688c7e2409bce"
+}

@@ -1,0 +1,54 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_first_open_retries_transient_wal_lock[holdout] ______________
+
+tmp_path = PosixPath('/workspace/scratch/3774ab1f4c05/persistence-holdout-before/test_first_open_retries_transi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd30cba2b90>
+kind = 'holdout'
+
+    @pytest.mark.parametrize("kind", _KINDS)
+    def test_first_open_retries_transient_wal_lock(tmp_path, monkeypatch, kind):
+        connect = sqlite3.connect
+        failures = []
+    
+        class BusyConnection(sqlite3.Connection):
+            def execute(self, sql, *args):
+                if sql.strip().upper() == "PRAGMA JOURNAL_MODE=WAL" and not failures:
+                    failures.append(True)
+                    error = sqlite3.OperationalError("database is locked")
+                    error.sqlite_errorcode = sqlite3.SQLITE_BUSY
+                    raise error
+                return super().execute(sql, *args)
+    
+        monkeypatch.setattr(sqlite3, "connect", lambda *a, **kw: connect(*a, **kw, factory=BusyConnection))
+        path = tmp_path / "store.db"
+>       store = _open_store(kind, tmp_path, path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gym-core/tests/test_sqlite_initialization.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+gym-core/tests/test_sqlite_initialization.py:31: in _open_store
+    return factories[kind]()
+           ^^^^^^^^^^^^^^^^^
+gym-core/tests/test_sqlite_initialization.py:30: in <lambda>
+    "trial": lambda: TrialLedger(root), "holdout": lambda: HoldoutLedger(path)}
+                                                           ^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/holdout_ledger.py:69: in __init__
+    self.conn.execute("PRAGMA journal_mode=WAL")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.test_sqlite_initialization.test_first_open_retries_transient_wal_lock.<locals>.BusyConnection object at 0x7fd30cb7ce50>
+sql = 'PRAGMA journal_mode=WAL', args = ()
+
+    def execute(self, sql, *args):
+        if sql.strip().upper() == "PRAGMA JOURNAL_MODE=WAL" and not failures:
+            failures.append(True)
+            error = sqlite3.OperationalError("database is locked")
+            error.sqlite_errorcode = sqlite3.SQLITE_BUSY
+>           raise error
+E           sqlite3.OperationalError: database is locked
+
+gym-core/tests/test_sqlite_initialization.py:94: OperationalError
+=========================== short test summary info ============================
+FAILED gym-core/tests/test_sqlite_initialization.py::test_first_open_retries_transient_wal_lock[holdout]
+1 failed, 1 passed, 26 deselected in 0.25s

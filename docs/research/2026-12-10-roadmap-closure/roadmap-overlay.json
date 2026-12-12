@@ -1,0 +1,98 @@
+{
+  "schema": "tradinggym-roadmap-continuation-overlay/1",
+  "date": "2026-12-10",
+  "starting_commit": "bb0e2ef3e954f9b33281470c007af1a97225322d",
+  "published_base": "af879c4f3f88366adea83266bebe7d7d2f617839",
+  "all_original_acceptance_flags_unchanged": true,
+  "recommendations": 133,
+  "capabilities": 28,
+  "focused_passed": 97,
+  "full_locked_suite": "BLOCKED_MISSING_PYTHON_3_11_AND_LOCKED_DEPENDENCIES",
+  "remote_publication": "PENDING_TRANSPORT",
+  "workstreams": [
+    {
+      "id": "W01",
+      "status": "LOCAL_CONTINUATION_TESTED_SCOPED",
+      "implementation_scope": "Recovered source, structure consolidation; evidence store staged and restored locally",
+      "next_gate": "Full locked default/native/coverage, independent integration, exact-head CI and authenticated publication; external consumer verification and approved custody before pruning",
+      "full_acceptance": false
+    },
+    {
+      "id": "W02",
+      "status": "BOUNDED_CANONICAL_PAPER_IMPLEMENTED",
+      "implementation_scope": "Persistent account, paged history, broader declared spot terms, paired transfers and shared module owners in recovered source",
+      "next_gate": "Broader native instruments, specialized derivatives/DeFi/tax lifecycles and cross-venue accounting; verify remaining compatibility consumers",
+      "full_acceptance": false
+    },
+    {
+      "id": "W03",
+      "status": "SCOPED_XBRL_FOOTNOTE_EXTENSION_TESTED",
+      "implementation_scope": "Explicit bounded fact-footnote links, rights-gated source-bound draft evidence",
+      "next_gate": "Full document taxonomy/semantics, negation, accounting adjudication, broader sector valuation, authenticity and actual use rights",
+      "full_acceptance": false
+    },
+    {
+      "id": "W04",
+      "status": "SELECTED_WORKFLOW_IMPLEMENTED_QUALIFICATION_OPEN",
+      "implementation_scope": "Autonomous trading plus multi-asset portfolio/treasury; pinned data adaptation and synthetic mechanism tests",
+      "next_gate": "Accessible real licensed source, authentic account/liability/cost/capacity inputs, task budget and empirical baseline",
+      "full_acceptance": false
+    },
+    {
+      "id": "W05",
+      "status": "BOUNDED_RECURRING_CONTROLLER_IMPLEMENTED",
+      "implementation_scope": "Recovered recurring control, fresh-input producer, horizon receipts and notifications",
+      "next_gate": "Real input/rights and operator qualification; full integration and recurring effect evidence",
+      "full_acceptance": false
+    },
+    {
+      "id": "W06",
+      "status": "BOUNDED_NATIVE_ORDER_CONTINUITY_IMPLEMENTED",
+      "implementation_scope": "Recovered strategy/order continuity and native canonical paper bridge",
+      "next_gate": "Independent post-correction integration; external order saga, specialized product lifecycle and aggregate limits across scopes",
+      "full_acceptance": false
+    },
+    {
+      "id": "W07",
+      "status": "SCOPED_FX_SCENARIOS_TESTED",
+      "implementation_scope": "Recovered treasury actions and paired transfers; explicit finite read-only FX liquidity scenarios",
+      "next_gate": "Canonical multi-currency settlement, cross-venue netting, authentic liabilities/access, real fee and capacity facts",
+      "full_acceptance": false
+    },
+    {
+      "id": "W08",
+      "status": "LOCAL_RETENTION_RESTORATION_VERIFIED",
+      "implementation_scope": "Durable history plus 876-file local recovery verified",
+      "next_gate": "Independent custody, externally anchored publication, missing older export and protected prospective checkpoint",
+      "full_acceptance": false
+    },
+    {
+      "id": "W09",
+      "status": "FROZEN_STUDY_COMPLETE_NO_ADOPTION",
+      "implementation_scope": "Preserved RL0/RL1 negative/mixed decision",
+      "next_gate": "No escalation without real action support and freshly justified frozen protocol",
+      "full_acceptance": false
+    },
+    {
+      "id": "W10",
+      "status": "REVIEW_COMPLETE_NO_RUNTIME_REPLACEMENT",
+      "implementation_scope": "Preserved 15/17 external conformance result",
+      "next_gate": "No replacement; task selection, permissions and fresh conformance before any adapter promotion",
+      "full_acceptance": false
+    },
+    {
+      "id": "W11",
+      "status": "BLOCKED_EXTERNAL_HOST",
+      "implementation_scope": "Existing native qualification dossier retained",
+      "next_gate": "Actual Windows installation, SCM/access/recovery drill, operator and artifact qualification",
+      "full_acceptance": false
+    },
+    {
+      "id": "W12",
+      "status": "DEFERRED_SEPARATE_AUTHORITY",
+      "implementation_scope": "Authority gates and zero funded-loss budget preserved",
+      "next_gate": "Separate owner/account/instrument/venue/artifact/budget/expiry authorization after prerequisites",
+      "full_acceptance": false
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+FF...FF                                                                  [100%]
+=================================== FAILURES ===================================
+________ test_workspace_does_not_label_expired_declared_access_current _________
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-126/test_workspace_does_not_label_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7feddf60e090>
+
+    def test_workspace_does_not_label_expired_declared_access_current(tmp_path, monkeypatch):
+        root, _, request, run = treasury_setup(tmp_path, monkeypatch)
+        request["facts"]["access_expires_at"] = iso(START + timedelta(seconds=70))
+        run()
+        monkeypatch.setattr(desk, "now_utc", lambda: START + timedelta(seconds=71))
+        report = desk.paper_workspace(root, workspace_request())["accounts"][0]["latest_treasury_assessment"]
+>       assert not report["within_declared_time_window"]
+E       assert not True
+
+docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py:24: AssertionError
+______ test_workspace_does_not_label_not_yet_published_assessment_current ______
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-126/test_workspace_does_not_label_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7feddf77a410>
+
+    def test_workspace_does_not_label_not_yet_published_assessment_current(tmp_path, monkeypatch):
+        root, _, _, run = treasury_setup(tmp_path, monkeypatch)
+        monkeypatch.setattr(experiment_registry, "now_utc", lambda: START + timedelta(seconds=65))
+        run()
+        monkeypatch.setattr(desk, "now_utc", lambda: START + timedelta(seconds=62))
+        report = desk.paper_workspace(root, workspace_request())["accounts"][0]["latest_treasury_assessment"]
+>       assert not report["within_declared_time_window"]
+E       assert not True
+
+docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py:33: AssertionError
+________ test_workspace_does_not_label_overage_assessment_facts_current ________
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-126/test_workspace_does_not_label_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7feddf5ad090>
+
+    def test_workspace_does_not_label_overage_assessment_facts_current(tmp_path, monkeypatch):
+        root, _, _, run = treasury_setup(tmp_path, monkeypatch)
+        run()
+        # Facts were observed at +30s and their declared maximum age is 60s;
+        # the assessment's broader request expiry at +360s cannot refresh them.
+        monkeypatch.setattr(desk, "now_utc", lambda: START + timedelta(seconds=91))
+        report = desk.paper_workspace(root, workspace_request())["accounts"][0]["latest_treasury_assessment"]
+>       assert not report["within_declared_time_window"]
+E       assert not True
+
+docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py:93: AssertionError
+__ test_unfinished_treasury_instruction_is_visible_before_any_posted_movement __
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-126/test_unfinished_treasury_instr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7feddf700550>
+
+    def test_unfinished_treasury_instruction_is_visible_before_any_posted_movement(tmp_path, monkeypatch):
+        import pytest
+    
+        from gym.services import paper_treasury_actions as actions
+        from tests.test_paper_treasury_actions import operation, setup
+        from tests.test_paper_treasury_actions_contract import initiation
+    
+        root, clock, initial = setup(tmp_path, monkeypatch)
+        request = operation(clock, 1, initiation())
+        monkeypatch.setattr(actions, "_simulate", lambda *_args: (_ for _ in ()).throw(KeyboardInterrupt("retained registration")))
+        with pytest.raises(KeyboardInterrupt):
+            actions.apply_paper_treasury_action(root, request)
+        monkeypatch.setattr(desk, "now_utc", lambda: clock[0])
+        account = desk.paper_workspace(root, workspace_request())["accounts"][0]
+        assert account["state_id"] == initial["state_id"] and account["pending_treasury_movements"] == []
+>       assert account.get("pending_operation_ids"), "an unfinished native instruction must be visible"
+E       AssertionError: an unfinished native instruction must be visible
+E       assert None
+E        +  where None = <built-in method get of dict object at 0x7feddf681340>('pending_operation_ids')
+E        +    where <built-in method get of dict object at 0x7feddf681340> = {'account_id': 'case-1', 'state_id': '3a0c7e5a631e1fe16c94e3b2873655cd2794a3f543612ddbd2b94b4382096821', 'revision': 1, 'report_sha256': 'ed4055c2dc4b4eaf10f41f9bb1de9e250e1b1e00bc3a04b0c20a4558f6a5a1c9', ...}.get
+
+docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py:111: AssertionError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py::test_workspace_does_not_label_expired_declared_access_current
+FAILED docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py::test_workspace_does_not_label_not_yet_published_assessment_current
+FAILED docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py::test_workspace_does_not_label_overage_assessment_facts_current
+FAILED docs/research/2026-12-10-continuation-next/workers/controller-review/test_independent_workspace_evidence.py::test_unfinished_treasury_instruction_is_visible_before_any_posted_movement
+4 failed, 3 passed in 3.74s

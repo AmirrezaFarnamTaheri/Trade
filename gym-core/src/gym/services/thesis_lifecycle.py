@@ -17,6 +17,7 @@ from ..domain.strategy import digest
 from .claims.sources import EvidenceJournalReader
 from .experiment_registry import ExperimentRegistry
 from .investment_thesis import _text, evaluate_thesis
+from .readonly_experiment_registry import ReadOnlyExperimentRegistry
 from .research_observations import identifier
 from .thesis_lifecycle_state import (
     FAMILY,
@@ -225,16 +226,9 @@ def _queue(root, request, store):
         integer(through, 0, 2**63 - 1, "snapshot boundary")
     if at > now_utc():
         raise ValueError("queue inspection time cannot be in the future")
-    conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
-    try:
-        conn.execute("PRAGMA query_only=ON")
+    with ReadOnlyExperimentRegistry(root, store=store) as registry:
+        conn = registry.conn
         conn.execute("BEGIN")
-        if conn.execute("PRAGMA user_version").fetchone() != (1,) or conn.execute("PRAGMA quick_check").fetchone() != ("ok",):
-            raise ValueError("unsupported or damaged experiment journal")
-        tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        triggers = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-        if tables != {"events"} or triggers != {"frozen_event", "retain_event"}:
-            raise ValueError("unsupported experiment schema or retention triggers")
         maximum = conn.execute("SELECT COALESCE(MAX(seq),0) FROM events").fetchone()[0]
         through = maximum if through is None else through
         if through > maximum:
@@ -252,8 +246,6 @@ def _queue(root, request, store):
                 "denied_registration_ids": [r["id"] for r in state.records if r["record_type"] == "VERSION" and not r["admitted"]],
                 "observation_scope": "SAVED_JOURNAL_ONLY; every proposed reference use requires a fresh evaluate action",
                 "process_liveness": "UNKNOWN", "eligible_for_research_reference": False}
-    finally:
-        conn.close()
 
 
 def thesis_lifecycle_action(root, request, *, evidence_root=None, store="demo"):

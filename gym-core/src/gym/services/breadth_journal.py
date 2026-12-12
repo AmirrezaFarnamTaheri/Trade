@@ -10,6 +10,7 @@ import json
 from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal
 
+from ..adapters.snapshot_io import read_legacy_jsonl
 from ..domain.bars import qualified
 from ..domain.breadth import breadth_targets
 from ..domain.model import UTC, iso
@@ -21,11 +22,7 @@ DAY, UNITS, HISTORY_DAYS, BAND = timedelta(days=1), Decimal("0.00000001"), 120, 
 
 
 def journal(root):
-    path = root / JOURNAL
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8") as lines:
-        return [json.loads(line) for line in lines if line.strip()]
+    return read_legacy_jsonl(root / JOURNAL)
 
 
 def _daily_bars(portal, db, now):

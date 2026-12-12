@@ -10,7 +10,34 @@ from .probe_budget import ProbeBudgetBook
 from .reports import economic_report
 from .venue_facts import VenueFactsJournal, validate_venue_fact
 
-OPERATOR_ACTIONS = ("otc-quote-preview", "otc-route-replay", "conversion-report", "probe-stage", "external-import", "venue-fact-import", "evidence-report", "evidence-decision", "order-page-import")
+OPERATOR_ACTIONS = (
+    "otc-quote-preview", "otc-route-replay", "conversion-report", "probe-stage",
+    "external-import", "venue-fact-import", "evidence-report", "evidence-decision",
+    "order-page-import", "external-order-balance-check",
+)
+
+
+def _record_external(root, observed):
+    root.mkdir(parents=True, exist_ok=True)
+    with ExternalJournal(root / "external_journal.db") as journal:
+        count = journal.record(observed)
+    return {"recorded_observations": count, "origin_authenticated": False, "funded_authority": False}
+
+
+def _external_balance_check(root, value):
+    series = type(value) is dict and "checkpoints" in value
+    batch = type(value) is dict and "orders" in value
+    common = "account_id balance_basis" + (" checkpoints" if series else " before_at after_at")
+    movements = " declared_movements" if series and "declared_movements" in value else ""
+    fields(value, common + (" orders" if batch or series else " client_id base_asset quote_asset") + movements)
+    if movements and type(value["declared_movements"]) is not list:
+        raise ValueError("explicit declared movement set required")
+    if (batch or series) and type(value["orders"]) is not list:
+        raise ValueError("explicit order set required")
+    with ExternalJournal(root / "external_journal.db", readonly=True) as journal:
+        if series:
+            return journal.compare_fill_intervals(**value)
+        return journal.compare_reported_fills(**value)
 
 
 def operator_action(root, action, value, *, store="live"):
@@ -36,9 +63,13 @@ def operator_action(root, action, value, *, store="live"):
         from ..adapters.wallex_order_evidence import parse_order_page
         fields(value, "account_id observed_at kind page per_page payload")
         page = parse_order_page(value["payload"], kind=value["kind"], page=value["page"], per_page=value["per_page"])
-        recorded = operator_action(root, "external-import", {"account_id": value["account_id"], "observed_at": value["observed_at"],
-            "orders": [{"client_id": row["client_id"], "status": row["raw_status"], "symbol": row["symbol"], "filled": row["executed_qty"]} for row in page["orders"]]}, store=store)
-        return {**page, **recorded, "origin_authenticated": False}
+        observed = project_account(value["account_id"], value["observed_at"], orders=[
+            {"client_id": row["client_id"], "status": row["raw_status"], "symbol": row["symbol"],
+             "filled": row["executed_qty"]} for row in page["orders"]])
+        observed["order_pages"] = [page]
+        return {**page, **_record_external(root, observed)}
+    if action == "external-order-balance-check":
+        return _external_balance_check(root, value)
     if action == "conversion-report":
         fields(value, "instruction fills mark_price observed_at")
         fields(value["instruction"], "instruction_id account symbol side requested_base arrival_price fee_rate started_at deadline max_spread_bps quote_budget")
@@ -66,10 +97,7 @@ def operator_action(root, action, value, *, store="live"):
             raise ValueError("manual account observation must be an object")
         fields(value, "account_id observed_at " + " ".join(k for k in ("balances", "orders", "exposure") if k in value))
         observed = project_account(value["account_id"], value["observed_at"], **{k: value.get(k) for k in ("balances", "orders", "exposure")})
-        root.mkdir(parents=True, exist_ok=True)
-        with ExternalJournal(root / "external_journal.db") as journal:
-            count = journal.record(observed)
-        return {"recorded_observations": count, "origin_authenticated": False, "funded_authority": False}
+        return _record_external(root, observed)
     if action in ("evidence-report", "evidence-decision"):
         fields(value, "run_id" if action == "evidence-report" else "run_id claim cap currency note")
         out = load_verified_run(root / "runs", value["run_id"], store=store)

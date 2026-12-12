@@ -1,0 +1,10 @@
+✔ paper workspace displays exact units, escaped facts and historical assessment state (2.75037ms)
+✔ selection changes and failed refreshes cannot present a stale response as current (1.335992ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.296333

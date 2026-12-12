@@ -1,0 +1,36 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/refresh_hourly_candles.py:7:1
+   |
+ 5 |   Strictly public market-data reads only; DISARMED / zero order authority.
+ 6 |   """
+ 7 | / from __future__ import annotations
+ 8 | |
+ 9 | | import argparse
+10 | | import asyncio
+11 | | import json
+12 | | import sys
+13 | | import time
+14 | | from datetime import UTC, datetime, timedelta
+15 | | from pathlib import Path
+16 | |
+17 | | from gym.adapters import wallex
+18 | | from gym.adapters.store import MarketDB, SegmentWriter
+19 | | from gym.domain.model import iso, now_utc, parse_ts
+20 | | from gym.domain.strategies.forward_signals import BASE_13_SYMBOLS
+21 | | from gym.services.collector import Collector
+22 | | from gym.domain.strategies.rare_conviction_alts import IGNITION_18_CRYPTO
+   | |_________________________________________________________________________^
+23 |
+24 |   DEFAULT_HOURLY_SYMBOLS: tuple[str, ...] = tuple(
+   |
+help: Organize imports
+   |
+20 | from gym.domain.strategies.forward_signals import BASE_13_SYMBOLS
+21 + from gym.domain.strategies.rare_conviction_alts import IGNITION_18_CRYPTO
+22 | from gym.services.collector import Collector
+   - from gym.domain.strategies.rare_conviction_alts import IGNITION_18_CRYPTO
+23 |
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

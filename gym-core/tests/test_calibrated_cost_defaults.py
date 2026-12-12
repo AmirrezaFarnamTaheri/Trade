@@ -121,3 +121,17 @@ def test_replay_freezes_only_start_known_zero_fee_and_reports_effective_account_
         assert zero["run_id"] != before["run_id"]
     finally:
         db.c.close()
+
+
+def test_fee_readback_does_not_migrate_legacy_external_journal(tmp_path):
+    import sqlite3
+
+    from gym.services.external_journal import SCHEMA
+
+    path = tmp_path / "external_journal.db"
+    with sqlite3.connect(path) as db:
+        db.executescript(SCHEMA)
+    original = path.read_bytes()
+    cost = calibrated_cost(tmp_path, "BTCUSDT", now=START)
+    assert cost.fee_rate == Decimal("0.001")
+    assert path.read_bytes() == original

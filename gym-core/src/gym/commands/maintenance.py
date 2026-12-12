@@ -7,6 +7,7 @@ import sys
 from datetime import UTC
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
 from ..domain.model import iso, now_utc, parse_ts
 from . import account_maintenance
 from .account_maintenance import (  # noqa: E402, F401
@@ -432,7 +433,7 @@ def _print_league(conn, top: int = 12) -> None:
 
 
 def _sweep_report(out: Path) -> int:
-    conn = sqlite3.connect(f"file:{out.as_posix()}?mode=ro", uri=True)
+    conn = open_readonly_sqlite(out)
     try:
         total, ok = conn.execute("SELECT count(*), sum(status='OK') FROM runs").fetchone()
         print(f"\n{out}: {total} runs, {ok} completed")
