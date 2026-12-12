@@ -416,8 +416,10 @@ def _assessment_inputs(registries, refs, members, request, at, order, risk, scen
     return inputs, projections, _verified_peer_pairs(registries, histories), proposal_scope
 
 
-def assess_order_guard(registries, refs, request, contract, artifact):
+def assess_order_guard(registries, refs, request, contract, artifact, *, consumed_at):
     """Assess the exact unpublished native order while every selected journal is write-locked."""
+    from .paper_portfolio_enrollment import validate_enrolled_portfolio
+
     guard, at = request["portfolio_guard"], instant(request["as_of"])
     if guard["journal_refs"] != refs:
         raise ValueError("portfolio guard journal path binding differs")
@@ -438,6 +440,7 @@ def assess_order_guard(registries, refs, request, contract, artifact):
         inputs[account_scope(member["account_id"])] = (native.balances, native.orders)
     for ref, history in histories:
         require_recorded_portfolio_members(registries[ref], history, member_states)
+    enrollment = validate_enrolled_portfolio(registries, request, member_states, risk, consumed_at)
     pairs = _verified_peer_pairs(registries, histories)
     with TemporaryDirectory(prefix="tradinggym-order-guard-") as temporary:
         planned = restore_journal(artifact, request["account_id"], Path(temporary) / "financial.sqlite3")
@@ -452,7 +455,8 @@ def assess_order_guard(registries, refs, request, contract, artifact):
             "order_id": order_id, "financial_head": artifact["head"], "allowed": report.allowed,
             "reason": report.reason, "bounds": risk_bounds(report), "cross_journal_pairs_verified": pairs,
             "atomic_local_publication": True, "funded_authority": False,
-            "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
+            "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False,
+            **({"enrollment_sha256": enrollment} if enrollment is not None else {})}
 
 
 def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):

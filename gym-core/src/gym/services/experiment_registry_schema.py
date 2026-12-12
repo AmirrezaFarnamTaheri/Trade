@@ -1,5 +1,7 @@
 """One schema contract for mutable and read-only experiment-journal owners."""
 
+JOURNAL_SCHEMAS = ("main", "peer", "peer2", "peer3", "peer4", "peer5", "peer6", "peer7")
+
 SCHEMA = """
 CREATE TABLE events(seq INTEGER PRIMARY KEY,id TEXT UNIQUE NOT NULL,kind TEXT NOT NULL,parent TEXT,body TEXT NOT NULL);
 CREATE TRIGGER frozen_event BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'immutable event'); END;
@@ -10,7 +12,7 @@ PRAGMA user_version=1;
 
 def schema_version(conn, *, allow_empty=False, schema_error="invalid experiment schema or retention triggers", schema="main"):
     """Inspect supported structure; an empty file is eligible for initialization."""
-    if schema not in ("main", "peer"):
+    if schema not in JOURNAL_SCHEMAS:
         raise ValueError("invalid experiment schema name")
     version = conn.execute(f"PRAGMA {schema}.user_version").fetchone()[0]
     tables = {row[0] for row in conn.execute(f"SELECT name FROM {schema}.sqlite_master WHERE type='table'")}

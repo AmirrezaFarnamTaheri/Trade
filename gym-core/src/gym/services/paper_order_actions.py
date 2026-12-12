@@ -174,7 +174,7 @@ def _register(registry, request, evidence_root, consumed_at, *, portfolio=None):
     if portfolio is not None:
         from .paper_workspace import assess_order_guard
 
-        pinned["portfolio_guard"] = assess_order_guard(*portfolio, request, contract, artifact)
+        pinned["portfolio_guard"] = assess_order_guard(*portfolio, request, contract, artifact, consumed_at=consumed_at)
         body["inputs_sha256"] = digest(pinned)
     _closure_headroom(previous, request, planned, limit=account_revision_limit(registry, previous["account_id"]))
     body.update(order_contract=contract, planned_transition_sha256=digest(planned))

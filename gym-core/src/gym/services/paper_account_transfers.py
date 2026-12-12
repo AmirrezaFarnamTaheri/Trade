@@ -3,7 +3,7 @@
 import json
 import sqlite3
 import stat
-from contextlib import ExitStack, closing
+from contextlib import ExitStack, closing, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -38,7 +38,7 @@ from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry, RegistryEventView
-from .experiment_registry_schema import verify_schema
+from .experiment_registry_schema import JOURNAL_SCHEMAS, verify_schema
 from .paper_account_history import (
     append_account_state,
     pending_account_operations,
@@ -316,10 +316,8 @@ def _journal_paths(root, destination_root):
 
 def _restore_journal_modes(conn, original_modes):
     failures = []
-    for schema in reversed(("main", "peer")):
-        original = original_modes.get(schema)
-        if original is None:
-            continue
+    for schema in reversed(original_modes):
+        original = original_modes[schema]
         try:
             current = conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0]
             if current != original:
@@ -332,39 +330,42 @@ def _restore_journal_modes(conn, original_modes):
         raise RuntimeError("could not restore original SQLite journal modes: " + "; ".join(failures))
 
 
-def _cross_journal_transfer(root, destination_root, request, *, store):
-    """Use attached rollback journals atomically, then restore each database's mode."""
-    if store not in ("demo", "live"):
-        raise ValueError("invalid experiment store")
-    paths = _journal_paths(root, destination_root)
+@contextmanager
+def atomic_paper_journals(paths, *, store):
+    """Prevalidated local paths on one filesystem, one durable attached transaction."""
+    if store not in ("demo", "live") or not 1 <= len(paths) <= len(JOURNAL_SCHEMAS):
+        raise ValueError("atomic PAPER operation requires one to eight local journals")
+    if len({path.stat().st_dev for path in paths.values()}) != 1:
+        raise ValueError("atomic PAPER operation requires one local filesystem")
+    schemas = dict(zip(paths, JOURNAL_SCHEMAS[:len(paths)], strict=True))
     with research_decimal_context(160), ExitStack() as stack:
         for path in sorted(paths.values()):
             stack.enter_context(journal_lock(path.parent / "persistent-paper"))
-        conn = stack.enter_context(closing(sqlite3.connect(paths["source"].as_uri() + "?mode=rw", uri=True, timeout=5, isolation_level=None)))
-        conn.execute("ATTACH DATABASE ? AS peer", (paths["destination"].as_uri() + "?mode=rw",))
-        for schema in ("main", "peer"):
+        primary = next(iter(paths.values()))
+        conn = stack.enter_context(closing(sqlite3.connect(primary.as_uri() + "?mode=rw", uri=True,
+                                                           timeout=5, isolation_level=None)))
+        for key in list(paths)[1:]:
+            conn.execute(f"ATTACH DATABASE ? AS {schemas[key]}", (paths[key].as_uri() + "?mode=rw",))
+        for schema in schemas.values():
             verify_schema(conn, schema=schema)
         original_modes = {}
         try:
-            for schema in ("main", "peer"):
+            for schema in schemas.values():
                 original_modes[schema] = conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0]
-            for schema in ("main", "peer"):
+            for schema in schemas.values():
                 # SQLite's super-journal protocol is not atomic across WAL databases.
                 if conn.execute(f"PRAGMA {schema}.journal_mode=DELETE").fetchone()[0] != "delete":
-                    raise ValueError("cross-journal settlement requires exclusive rollback-journal access")
+                    raise ValueError("cross-journal operation requires exclusive rollback-journal access")
                 conn.execute(f"PRAGMA {schema}.synchronous=EXTRA")
             conn.execute("BEGIN EXCLUSIVE")
             try:
-                for schema in ("main", "peer"):
+                for schema in schemas.values():
                     if (conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0] != "delete"
                             or conn.execute(f"PRAGMA {schema}.synchronous").fetchone()[0] != 3):
-                        raise ValueError("cross-journal settlement requires durable rollback journals")
+                        raise ValueError("cross-journal operation requires durable rollback journals")
                     verify_schema(conn, schema=schema)
-                registries = {side: RegistryEventView(conn, paths[side].parent, store=store, schema=schema)
-                              for side, schema in zip(SIDES, ("main", "peer"))}
-                # Root binding is path-specific, not an authenticated custody identity.
-                refs = {side: digest(str(paths[side])) for side in SIDES}
-                result = _settle_cross_journals(registries, refs, request, now_utc(), store)
+                yield {key: RegistryEventView(conn, paths[key].parent, store=store, schema=schema)
+                       for key, schema in schemas.items()}
                 conn.commit()
             except BaseException:
                 conn.rollback()
@@ -376,7 +377,15 @@ def _cross_journal_transfer(root, destination_root, request, *, store):
                 error.add_note(f"SQLite journal-mode restoration also failed: {restore_error!r}")
             raise
         _restore_journal_modes(conn, original_modes)
-        return result
+
+
+def _cross_journal_transfer(root, destination_root, request, *, store):
+    paths = _journal_paths(root, destination_root)
+    with atomic_paper_journals(paths, store=store) as registries:
+        refs = {side: digest(str(paths[side])) for side in SIDES}
+        return _settle_cross_journals(registries, refs, request, now_utc(), store)
+
+
 def _settle_cross_journals(registries, refs, request, consumed, store):
     identity = digest({"request": request, "store": store})
     existing = {side: find_batches(registry, "request_id", request["request_id"])

@@ -15,7 +15,7 @@ from ..domain.registry import create_strategy
 from ..domain.sim import CostModel
 from ..domain.strategy import digest
 from .data_portal import DataPortal
-from .experiment_registry_schema import SCHEMA, schema_version, verify_schema
+from .experiment_registry_schema import JOURNAL_SCHEMAS, SCHEMA, schema_version, verify_schema
 from .paper import PaperDataUnavailable, paper
 from .process_owner import process_status
 from .research_protocol import ResearchProtocol, _engine_digest
@@ -27,7 +27,7 @@ class RegistryEventView:
     _events_table = "main.events"
 
     def __init__(self, conn, root, *, store, schema):
-        if store not in ("demo", "live") or schema not in ("main", "peer"):
+        if store not in ("demo", "live") or schema not in JOURNAL_SCHEMAS:
             raise ValueError("invalid scoped experiment journal")
         if not conn.in_transaction:
             raise ValueError("scoped journal requires an existing transaction")

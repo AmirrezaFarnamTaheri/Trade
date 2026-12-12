@@ -281,3 +281,43 @@ independent actions. A transfer across distinct mandates does not merge them.
 Independent journals not yet linked or recorded, cross-host consensus,
 coordinated controller execution, and authenticated external rights remain
 outside this contract.
+
+### Reciprocal portfolio enrollment
+
+Use `gymctl workbench paper-portfolio-enroll ROOT INPUT --peer-root PEER`
+(repeat `--peer-root` in journal-index order, or omit it for one journal).
+The request schema `tradinggym-paper-portfolio-enrollment/1` has exactly
+`schema`, `owner_id`, `mandate_id`, `journal_refs`, `members`, and `terms`.
+The journal references and member rows use the existing order guard's
+path digests, journal indices, account IDs and exact expected state IDs.
+The terms are a canonical `portfolio-risk-mandate/1` body covering every
+declared PAPER account scope; the policy identifier is distinct from the
+opening account mandate identifier.
+
+The operation atomically appends matching, immutable enrollment records
+to one to eight selected local journals on one filesystem. Two to eight
+distinct initialized accounts are required, with every same-owner,
+same-mandate account in those journals included. It verifies canonical
+states, settled accounts, known prior journal dependencies and cash
+denominations. Enrollment changes neither account balances nor revisions.
+The shared attached-transaction mechanism also serves paired transfers;
+it requires durable rollback journals during publication and restores the
+original journal modes afterward.
+
+Once enrolled, isolated native order admissions, new sends and persistent
+decisions are refused. A guarded order must supply all registered members,
+matching reciprocal current records, state ancestry, and the exact registered
+risk policy within its declared validity window at both decision and
+consumption clocks. The guard receipt records the enrollment digest.
+Renewal retains membership, advances the policy identifier and validity
+start, names the exact predecessor, and requires settled accounts.
+Exact historical enrollment retries do not renew or append records.
+Ordinary closure and completed execution retries remain available.
+
+Enrollment is explicit, not a discovery mechanism or authenticated custody
+registry. A journal restored to before its first registration cannot prove
+its own missing enrollment in isolation; a surviving participant detects
+the missing counterpart in group execution. Undeclared independent
+journals, a global mandatory enrollment default, membership changes,
+portfolio-wide treasury/FX controls and coordinated controller execution
+remain outside this increment. No funded authority is conferred.

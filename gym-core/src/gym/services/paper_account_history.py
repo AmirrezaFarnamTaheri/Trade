@@ -90,7 +90,11 @@ def require_recorded_portfolio_members(registry, history, member_states):
 
 
 def require_single_account_portfolio(registry, history):
+    from .paper_portfolio_enrollment import current_enrollment
+
     opening = history[-1]["opening_declaration"]
+    if current_enrollment(registry, opening["owner_id"], opening["mandate_id"]) is not None:
+        raise ValueError("enrolled portfolio requires guarded group execution")
     account_id = opening["account_id"]
     require_journal_portfolio_members(registry, opening["owner_id"], opening["mandate_id"], (account_id,))
     ref = digest(str((registry.root / "experiments.sqlite3").resolve()))
