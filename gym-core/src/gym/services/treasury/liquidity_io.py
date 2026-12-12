@@ -19,13 +19,15 @@ from .liquidity_contracts import (
     DatedReceivable,
     DatedTransfer,
     LiquidityAccount,
+    MultilateralClearing,
     identity,
 )
-from .liquidity_ladder import evaluate_liquidity_ladder
+from .liquidity_ladder import evaluate_liquidity_ladder, evaluate_multilateral_liquidity
 from .treasury_service import VenueOperationalStatus
 
 LIQUIDITY_SCHEMA = "tradinggym-liquidity-ladder/1"
 LIQUIDITY_FX_SCHEMA = "tradinggym-liquidity-ladder/2"
+LIQUIDITY_CLEARING_SCHEMA = "tradinggym-liquidity-ladder/3"
 
 
 def _keys(body, required, optional=()):
@@ -97,15 +99,41 @@ def _conversion(value):
     return DatedFXConversion(**row)
 
 
+def _clearing_sets(raw, transfers):
+    if type(raw) is not list or not 1 <= len(raw) <= 64:
+        raise ValueError("one through 64 explicit multilateral clearing sets required")
+    moves = {row.transfer_id: row for row in transfers}
+    groups = []
+    for item in raw:
+        _keys(item, ("netting_id", "clearing_venue_id", "participant_nodes", "transfer_ids", "agreement_evidence_ref",
+                     "agreement_observed_at", "agreement_known_at", "agreement_expires_at"))
+        refs = item["transfer_ids"]
+        if (type(refs) is not list or not 3 <= len(refs) <= 32
+                or any(type(ref) is not str or ref not in moves for ref in refs)):
+            raise ValueError("clearing requires three to 32 known transfers")
+        if type(item["participant_nodes"]) is not list:
+            raise ValueError("clearing requires explicit participants")
+        group = {key: value for key, value in item.items() if key != "transfer_ids"}
+        group["participant_nodes"] = tuple(group["participant_nodes"])
+        group["transfers"] = tuple(moves[ref] for ref in refs)
+        for key in ("agreement_observed_at", "agreement_known_at", "agreement_expires_at"):
+            group[key] = _time(group[key])
+        groups.append(MultilateralClearing(**group))
+    return tuple(groups)
+
+
 def evaluate_liquidity_body(body):
     """Return a JSON-serializable exact-quanta report; never execute a plan."""
     schema = body.get("schema") if type(body) is dict else None
-    if schema not in (LIQUIDITY_SCHEMA, LIQUIDITY_FX_SCHEMA):
+    if schema not in (LIQUIDITY_SCHEMA, LIQUIDITY_FX_SCHEMA, LIQUIDITY_CLEARING_SCHEMA):
         raise ValueError("unsupported liquidity schema")
     optional = ("receivables", "transfers", "evidence_kind")
-    if schema == LIQUIDITY_FX_SCHEMA:
+    required = ("schema", "as_of", "accounts", "liabilities")
+    if schema != LIQUIDITY_SCHEMA:
         optional += ("conversions", "netting_sets")
-    _keys(body, ("schema", "as_of", "accounts", "liabilities"), optional)
+    if schema == LIQUIDITY_CLEARING_SCHEMA:
+        required += ("clearing_sets",)
+    _keys(body, required, optional)
     rows = {}
     for field, parser in (("accounts", _account), ("liabilities", _liability),
                            ("receivables", _receivable), ("transfers", _transfer), ("conversions", _conversion)):
@@ -123,6 +151,12 @@ def evaluate_liquidity_body(body):
             report[scenario].pop("conversions")
     if "netting_sets" in body:
         report["netting_comparison"] = _netting_comparison(body["netting_sets"], rows["transfers"], rows["accounts"])
+    if schema == LIQUIDITY_CLEARING_SCHEMA:
+        groups = _clearing_sets(body["clearing_sets"], rows["transfers"])
+        scenarios = evaluate_multilateral_liquidity(as_of=_time(body["as_of"]), **rows, clearings=groups)
+        report["multilateral_clearing"] = {**json.loads(json.dumps({key: asdict(value) for key, value in scenarios.items()},
+            default=lambda value: value.isoformat(), allow_nan=False)), "agreement_verified": False,
+            "settlement_executed": False, "funded_authority": False}
     return {"schema": schema, "input_sha256": sha256(canonical.encode("ascii")).hexdigest(), **report}
 
 

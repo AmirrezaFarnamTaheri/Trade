@@ -377,6 +377,51 @@ exact gross principal, each-direction offset, net direction and unchanged gross
 fees. It does not modify baseline or conditional cash feasibility, establish
 legal offset rights, post a net transfer or infer cross-journal finality.
 
+
+### Multilateral clearing scenarios
+
+The same `gymctl workbench liquidity` command accepts schema
+`tradinggym-liquidity-ladder/3`, with the /2 fields and a required
+`clearing_sets` array of one to 64 declared sets. Each set contains
+`netting_id`, `clearing_venue_id`, `participant_nodes`, `transfer_ids`,
+`agreement_evidence_ref`, `agreement_observed_at`, `agreement_known_at`
+and `agreement_expires_at`. Each includes three to eight explicit
+participants and three to 32 distinct existing transfer obligations. The
+participants must match all obligation endpoints exactly. Transfers cannot
+belong to two multilateral sets, and a set identity cannot duplicate a
+movement identity. All transfers share the same declared owner, cash
+denomination, departure and arrival instants; the agreement must be known
+at the snapshot cutoff and the declared rights cover the entire window.
+
+The existing gross baseline and earliest/latest scenarios are unchanged.
+The new `multilateral_clearing` object independently compares conditional
+earliest and latest settlement of the declared sets, other transfers, FX,
+receivables and liabilities on the same event clock. Participant positions
+are calculated in exact denomination quanta. Net principal is prefunded
+alongside every participant's original gross outgoing fees. Reserved cash,
+protected buffers and future clearing credits are not available to fund
+departure. Active access must cover the entire settlement window. A
+shortfall or unavailable participant rejects the whole set, with no
+partial debit, fee or credit and no inferred gross fallback. Credits are
+released only at the declared arrival time. Due liabilities retain
+priority, and competing same-time outgoing movements are ordered by
+stable identity. No gross obligation is executed twice within a scenario.
+
+The report includes the gross and net principal, original fee obligations,
+per-participant net debit/credit and exact shortfalls. Constituent
+transfers are explicitly labeled `NETTED_IN_SCENARIO` or
+`CLEARING_REJECTED`, rather than falsely reporting each gross transfer as
+settled. `all_clearing_sets_settled` reports simulated group completion
+separately from liability deadline feasibility. If the optional /2
+bilateral comparison is also supplied, it remains a separate diagnostic.
+
+These scenarios model same-owner multilateral cash netting; they do not
+establish legal novation, authenticated clearing rights, counterparty
+performance, external venue reconciliation or settlement finality. They
+are read-only and do not post any financial ledger events or confer
+funded authority. The earliest/latest cases are conditional rather than
+guaranteed settlement bounds.
+
 ## Recorded backup/restore status
 
 Protected-console backup/restore commands append sanitized local receipts for the

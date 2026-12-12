@@ -136,6 +136,101 @@ class DatedTransfer:
 
 
 @dataclass(frozen=True, slots=True)
+class ClearingPosition:
+    node_id: str
+    gross_outgoing_quanta: int
+    gross_incoming_quanta: int
+    fee_quanta: int
+    net_payable_quanta: int
+    net_receivable_quanta: int
+
+    @property
+    def prefund_quanta(self):
+        return self.net_payable_quanta + self.fee_quanta
+
+
+@dataclass(frozen=True, slots=True)
+class MultilateralClearing:
+    """Explicit, unverified agreement for one dated same-owner cash netting set."""
+
+    netting_id: str
+    clearing_venue_id: str
+    participant_nodes: tuple[str, ...]
+    transfers: tuple[DatedTransfer, ...]
+    agreement_evidence_ref: str
+    agreement_observed_at: datetime
+    agreement_known_at: datetime
+    agreement_expires_at: datetime
+
+    def __post_init__(self):
+        for name in ("netting_id", "clearing_venue_id", "agreement_evidence_ref"):
+            identity(getattr(self, name), name)
+        if (type(self.transfers) is not tuple or not 3 <= len(self.transfers) <= 32
+                or any(type(row) is not DatedTransfer for row in self.transfers)
+                or len({row.transfer_id for row in self.transfers}) != len(self.transfers)):
+            raise ValueError("multilateral clearing requires three to 32 distinct transfers")
+        participants = self.participant_nodes
+        if type(participants) is not tuple or not 3 <= len(participants) <= 8:
+            raise ValueError("multilateral clearing requires three to eight explicit participants")
+        for key in participants:
+            identity(key, "clearing participant")
+        endpoints = {node for row in self.transfers for node in (row.source_node, row.destination_node)}
+        if len(set(participants)) != len(participants) or set(participants) != endpoints:
+            raise ValueError("clearing participants must exactly match all transfer endpoints")
+        first = self.transfers[0]
+        if any((row.owner_id, row.scale, row.send_at, row.arrive_at) !=
+               (first.owner_id, first.scale, first.send_at, first.arrive_at) for row in self.transfers):
+            raise ValueError("clearing requires common owner, denomination and settlement window")
+        for name in ("agreement_observed_at", "agreement_known_at", "agreement_expires_at"):
+            object.__setattr__(self, name, instant(getattr(self, name)))
+        if not self.agreement_observed_at <= self.agreement_known_at < self.agreement_expires_at:
+            raise ValueError("clearing agreement chronology is inconsistent")
+        if min(self.agreement_expires_at, *(row.rights_expires_at for row in self.transfers)) <= first.arrive_at:
+            raise ValueError("clearing agreement and rights must cover the entire settlement window")
+        object.__setattr__(self, "participant_nodes", tuple(sorted(participants)))
+        object.__setattr__(self, "transfers", tuple(sorted(self.transfers, key=lambda row: row.transfer_id)))
+
+    @property
+    def send_at(self):
+        return self.transfers[0].send_at
+
+    @property
+    def arrive_at(self):
+        return self.transfers[0].arrive_at
+
+    def positions(self):
+        amounts = {key: [0, 0, 0] for key in self.participant_nodes}
+        for row in self.transfers:
+            amounts[row.source_node][0] += row.amount_quanta
+            amounts[row.source_node][2] += row.fee_quanta
+            amounts[row.destination_node][1] += row.amount_quanta
+        return tuple(ClearingPosition(key, outgoing, incoming, fee, max(outgoing - incoming, 0),
+                                      max(incoming - outgoing, 0))
+                     for key, (outgoing, incoming, fee) in amounts.items())
+
+
+def validate_clearing_inputs(as_of, transfers, conversions, clearings):
+    if (type(clearings) is not tuple or not 1 <= len(clearings) <= 64
+            or any(type(group) is not MultilateralClearing for group in clearings)):
+        raise ValueError("one through 64 explicit multilateral clearing sets required")
+    known = {row.transfer_id: row for row in transfers}
+    identities = set(known) | {row.conversion_id for row in conversions}
+    used = set()
+    for group in clearings:
+        if group.netting_id in identities:
+            raise ValueError("duplicate clearing or movement identity")
+        identities.add(group.netting_id)
+        if group.agreement_known_at > as_of:
+            raise ValueError("clearing agreement must be known at the snapshot cutoff")
+        for row in group.transfers:
+            if known.get(row.transfer_id) != row:
+                raise ValueError("clearing requires exact known transfers")
+            if row.transfer_id in used:
+                raise ValueError("clearing requires transfers unused by another set")
+            used.add(row.transfer_id)
+
+
+@dataclass(frozen=True, slots=True)
 class DatedFXConversion:
     """One declared, finite quote: destination units per source unit, never a mark."""
 
