@@ -321,3 +321,31 @@ the missing counterpart in group execution. Undeclared independent
 journals, a global mandatory enrollment default, membership changes,
 portfolio-wide treasury/FX controls and coordinated controller execution
 remain outside this increment. No funded authority is conferred.
+
+### Enrolled portfolio FX execution and treasury barriers
+
+For a registered group, a new `CASH_FX_EXECUTE` financial action requires
+the existing `portfolio_guard` packet (same schema, journal references,
+member state IDs and exact registered risk policy as native order admission).
+Use `gymctl workbench paper-financial-action ROOT INPUT --peer-root PEER`
+with repeated peers in journal-index order. Only the converting account is
+changed; all selected enrolled journals remain locked until publication.
+The canonical native conversion is assessed before publication, including
+fees, exact integer proceeds, all seven declared stress scenarios and
+aggregate gross exposure. Unsettled destination cash and unrelated holds
+count toward marked equity but are not spendable. A new FX action requires
+all members settled and rejects a quote evidence reference already used
+in any selected journal. The historical local enrollment and guarded
+financial head are bound into the action's immutable proof. Repeating an
+already committed request returns its historical result; `CASH_FX_SETTLE`
+does not require a live risk policy or another guard.
+
+New uncoordinated treasury reserve changes, payment/transfer initiations,
+and new paired/reciprocal net settlements affecting an enrolled group are
+refused. Prior completed retries, acknowledgement and pending-leg closure
+are not disabled. This is intentionally conservative pending coordinated
+treasury publication. Standalone legacy accounts without explicit
+enrollment keep their existing action contracts. Registration still
+cannot discover an undeclared independent journal or authenticate its
+owner. This is not a multi-leg cross-currency rebalance, automatic cash
+allocation, external FX execution, or funded authority.

@@ -242,6 +242,47 @@ class SpotGrossRiskPolicy:
         return verify_risk_envelope(total, pending, (_scoped_effect(proposed, keys[proposal_scope]),),
                                     tuple(limits), stresses, disposition=terms.side)
 
+    def assess_cash_transition(self, scopes, target_scope, post_balances, post_working):
+        """Assess a settled portfolio and one exact cash-only native transition.
+
+        Cash in clearing or unrelated holds contributes to marked equity but not
+        available custody. Require both the original and proposed stressed states
+        to satisfy the declared limits; this is not an order or a fill forecast.
+        """
+        if (type(scopes) is not dict or not 1 <= len(scopes) <= 64
+                or target_scope not in scopes or any(type(scope) is not LedgerScope for scope in scopes)
+                or len({scope.environment for scope in scopes}) != 1):
+            raise ValueError("explicit scopes in one simulation environment required")
+        keys = {scope: f"scope:{index}" for index, scope in enumerate(scopes)}
+        total, delta, scales = defaultdict(Fraction), {}, {}
+        for scope, (balances, working) in scopes.items():
+            state = self._cash_transition_state(scales, balances, working)
+            prefix = keys[scope]
+            for key, value in _scoped_effect(state, prefix).items():
+                total[key] += value
+            if scope == target_scope:
+                final = self._cash_transition_state(scales, post_balances, post_working)
+                effect = {key: final.get(key, 0) - state.get(key, 0) for key in state.keys() | final.keys()}
+                if any(value and not _cash_coordinate(key) for key, value in effect.items()):
+                    raise ValueError("cash transition cannot change holdings")
+                delta = _scoped_effect(effect, prefix)
+        risky = {self.asset_key(asset): 1 for asset in self.marks}
+        equity = dict(risky)
+        limits = []
+        for prefix in keys.values():
+            equity.update(self.cash_equity_terms(prefix))
+            limits.extend(self.cash_limits(prefix))
+        limits.insert(0, RiskLimit("portfolio_gross_spot_weight", LinearForm(risky), self.max_gross_weight,
+                                   LinearForm(equity)))
+        stresses = tuple(_scoped_stress(stress, keys.values()) for stress in self.stresses)
+        return verify_risk_envelope(total, (), (delta,), tuple(limits), stresses, disposition="BUY")
+
+    def _cash_transition_state(self, scales, balances, working):
+        if any(order.lifecycle != OrderLifecycle.CLOSED for order in working):
+            raise ValueError("cash transition requires settled portfolio orders")
+        _validate_scoped_scales(scales, balances, working)
+        return self._scoped_state(balances, working)[0]
+
     def _scoped_state(self, balances, working):
         state, holds = self._state(balances)
         fills = self._working_buys(working, holds)

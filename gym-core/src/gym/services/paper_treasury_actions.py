@@ -27,6 +27,7 @@ from .paper_account_history import (
 )
 from .paper_account_verification import verify_account_state
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
+from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
 from .persistent_paper_decisions import _failure, _saved
 from .persistent_paper_snapshots import (
     account_projection,
@@ -87,6 +88,8 @@ def _register(registry, request, consumed_at):
 
     require_unpaired_treasury_action(registry, request)
     previous = _current(registry, request, consumed_at)
+    if not request["operation"]["type"].endswith("ACKNOWLEDGE"):
+        require_unenrolled_cash_instruction(registry, request["owner_id"], request["mandate_id"])
     planned, _ = plan_treasury_transition(previous, request, initiated_at=iso(consumed_at), capture_access=True)
     return registry.append("EXPERIMENT", previous["id"], {"family": FAMILY, "record_type": "TREASURY_ACTION",
         "account_id": request["account_id"], "request_id": request["request_id"], "request": request,
@@ -148,6 +151,8 @@ def _publish(registry, registration):
     verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"] for row in history[:-1]])
     if _engine_identity() != registration["source_identity"]:
         raise ValueError("unfinished treasury replay requires its registered source and runtime")
+    if not request["operation"]["type"].endswith("ACKNOWLEDGE"):
+        require_unenrolled_cash_instruction(registry, request["owner_id"], request["mandate_id"])
     current, artifact, account, receipts = _simulate(registration, previous)
     report = {"status": "TREASURY_ACTION_APPLIED", "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
         "operation": request["operation"], "facts": request["facts"], "facts_basis": "CALLER_SUPPLIED_UNVERIFIED_WITH_DECLARED_CLOCKS",

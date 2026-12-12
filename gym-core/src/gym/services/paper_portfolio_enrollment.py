@@ -79,6 +79,12 @@ def current_enrollment(registry, owner_id, mandate_id):
     return _record(registry, owner_id, mandate_id)
 
 
+def require_unenrolled_cash_instruction(registry, owner_id, mandate_id):
+    """New cash instructions for an enrolled group require coordinated assessment."""
+    if current_enrollment(registry, owner_id, mandate_id) is not None:
+        raise ValueError("enrolled portfolio requires guarded group cash execution")
+
+
 def _matching_body(records):
     if not any(record is not None for record in records):
         return None
@@ -106,8 +112,15 @@ def _append_enrollment(registry, body):
 
 
 def _verify_registration(registries, refs, request, body, terms, risk):
-    from .paper_account_history import require_journal_portfolio_members, require_recorded_portfolio_members
-    from .paper_workspace import _assessment_cash_policy, _assessment_state, _verified_peer_pairs
+    from .paper_account_history import (
+        require_journal_portfolio_members,
+        require_recorded_portfolio_members,
+    )
+    from .paper_workspace import (
+        _assessment_cash_policy,
+        _assessment_state,
+        _verified_peer_pairs,
+    )
 
     histories, states = [], {}
     for index, ref in enumerate(refs):

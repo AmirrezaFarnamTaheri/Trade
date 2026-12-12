@@ -26,6 +26,7 @@ from ..domain.persistent_paper_treasury import (
     require_trading_access,
     treasury_state,
 )
+from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
 from .paper_account_history import (
@@ -41,6 +42,7 @@ from .paper_financial_records import (
     verify_financial_lineage,
 )
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
+from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
 from .paper_snapshot_pages import bind_state
 from .persistent_paper_decisions import _saved
 from .persistent_paper_snapshots import (
@@ -85,6 +87,8 @@ def _predecessor(registry, request, terms, consumed):
     settle = operation == CashFXPhase.SETTLE.value
     execute = operation == CashFXPhase.EXECUTE.value
     if execute:
+        if "portfolio_guard" not in request:
+            require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"])
         if pending_cash_fx(account["balances"]):
             raise ValueError("settle the existing FX conversion before starting another")
         if any(row["state"] != "CLOSED" for row in account["orders"]) or pending_movements(treasury_state(previous)):
@@ -143,40 +147,71 @@ def _saved_response(registry, registration):
     return verify_account_state(result)
 
 
-def apply_paper_financial_action(root, request, *, store="demo"):
+def _apply_registered(registry, request, terms, *, portfolio=None):
+    if ("portfolio_guard" in request) != (portfolio is not None):
+        raise ValueError("FX portfolio guard requires its locked journal context")
+    identity = instruction_identity(request, registry.store)
+    registration = _existing(registry, request)
+    if registration is not None:
+        if registration["request"] != request or registration["request_sha256"] != identity:
+            raise ValueError("financial action identity is bound to different immutable inputs")
+        return _saved_response(registry, registration)
+    consumed = now_utc()
+    previous = _predecessor(registry, request, terms, consumed)
+    artifact, account, receipt = _apply_native(previous, request, terms, identity)
+    guard_fields = {}
+    if portfolio is not None:
+        from .paper_workspace import assess_cash_fx_guard
+
+        proof = assess_cash_fx_guard(*portfolio, request, artifact, consumed_at=consumed)
+        if not proof["allowed"]:
+            raise ValueError(proof["reason"])
+        guard_fields["portfolio_guard"] = proof
+    registration = registry.append("EXPERIMENT", previous["id"], {"family": FAMILY,
+        "record_type": RECORD_TYPE, "account_id": request["account_id"], "request_id": request["request_id"],
+        "request": request, "request_sha256": identity, "consumed_at": iso(consumed),
+        "previous_state_id": previous["id"], "previous_revision": previous["revision"],
+        "previous_financial_head": previous["financial_journal_snapshot"]["head"], "funded_authority": False,
+        **guard_fields})
+    report = {"status": "FINANCIAL_ACTION_APPLIED", "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
+        "financial_action_schema": SCHEMA, "operation": request["operation"], "account": account,
+        "financial_head": artifact["head"], "native_receipt": receipt, "financial_account_updated": True,
+        "financial_journal": {key: value for key, value in artifact.items() if key != "base64"},
+        "request_sha256": identity, "as_of": request["as_of"], "consumed_at": iso(consumed),
+        "facts_authenticity_verified": False, "funded_authority": False, "order_submitted": False,
+        "treasury_payments_executed": False, **guard_fields}
+    append_account_state(registry, registration["id"], previous["opening_declaration"], previous,
+                         report, artifact, request["request_id"], decision_as_of=request["as_of"])
+    return _saved_response(registry, registration)
+
+
+def _guarded_fx(root, request, terms, peer_roots, store):
+    from .paper_account_transfers import atomic_paper_journals
+    from .paper_workspace import _assessment_paths
+
+    paths = _assessment_paths(root, peer_roots)
+    refs = [digest(str(path)) for path in paths]
+    if request["portfolio_guard"]["journal_refs"] != refs:
+        raise ValueError("portfolio guard journal path binding differs")
+    with atomic_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
+        return _apply_registered(registries[refs[0]], request, terms, portfolio=(registries, refs))
+
+
+def apply_paper_financial_action(root, request, *, store="demo", peer_roots=()):
     """Execute a declared native action once, without an external payment or order."""
     request = json.loads(json.dumps(request, allow_nan=False))
     terms = validate_request(request)
+    if "portfolio_guard" in request:
+        return _guarded_fx(root, request, terms, peer_roots, store)
+    if peer_roots:
+        raise ValueError("peer journals require an explicit FX portfolio guard")
     journal = Path(root) / "experiments.sqlite3"
     if not journal.is_file() or journal.is_symlink():
         raise ValueError("an existing regular paper account journal is required")
-    identity = instruction_identity(request, store)
     with journal_lock(Path(root) / "persistent-paper"), ExperimentRegistry(root, store=store) as registry:
         registry.conn.execute("BEGIN IMMEDIATE")
         try:
-            registration = _existing(registry, request)
-            if registration is not None:
-                if registration["request"] != request or registration["request_sha256"] != identity:
-                    raise ValueError("financial action identity is bound to different immutable inputs")
-            else:
-                consumed = now_utc()
-                previous = _predecessor(registry, request, terms, consumed)
-                artifact, account, receipt = _apply_native(previous, request, terms, identity)
-                registration = registry.append("EXPERIMENT", previous["id"], {"family": FAMILY,
-                    "record_type": RECORD_TYPE, "account_id": request["account_id"], "request_id": request["request_id"],
-                    "request": request, "request_sha256": identity, "consumed_at": iso(consumed),
-                    "previous_state_id": previous["id"], "previous_revision": previous["revision"],
-                    "previous_financial_head": previous["financial_journal_snapshot"]["head"], "funded_authority": False})
-                report = {"status": "FINANCIAL_ACTION_APPLIED", "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
-                    "financial_action_schema": SCHEMA, "operation": request["operation"], "account": account,
-                    "financial_head": artifact["head"], "native_receipt": receipt, "financial_account_updated": True,
-                    "financial_journal": {key: value for key, value in artifact.items() if key != "base64"},
-                    "request_sha256": identity, "as_of": request["as_of"], "consumed_at": iso(consumed),
-                    "facts_authenticity_verified": False, "funded_authority": False, "order_submitted": False,
-                    "treasury_payments_executed": False}
-                append_account_state(registry, registration["id"], previous["opening_declaration"], previous,
-                                     report, artifact, request["request_id"], decision_as_of=request["as_of"])
-            response = _saved_response(registry, registration)
+            response = _apply_registered(registry, request, terms)
             registry.conn.commit()
             return response
         except BaseException:

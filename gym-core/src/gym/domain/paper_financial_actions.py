@@ -14,6 +14,7 @@ from .paper_instruments import (
     account_instruments,
     declared_quote,
 )
+from .paper_order_actions import validate_portfolio_guard
 from .persistent_paper import MAX_REVISIONS
 from .portfolio_risk_mandate import PortfolioRiskMandate
 
@@ -27,7 +28,9 @@ def pending_cash_fx(balances):
 
 
 def validate_request(request):
-    fields(request, "schema request_id owner_id mandate_id account_id expected_account_revision as_of expires_at operation")
+    guarded = type(request) is dict and "portfolio_guard" in request
+    fields(request, "schema request_id owner_id mandate_id account_id expected_account_revision as_of expires_at operation"
+           + (" portfolio_guard" if guarded else ""))
     if request["schema"] != SCHEMA:
         raise ValueError("explicit paper financial action schema required")
     for key in ("request_id", "owner_id", "mandate_id", "account_id"):
@@ -40,6 +43,10 @@ def validate_request(request):
         raise ValueError("financial instruction exceeds 64 KiB")
     operation = request["operation"]
     fields(operation, "type terms")
+    if guarded:
+        if operation["type"] != CashFXPhase.EXECUTE.value:
+            raise ValueError("portfolio guard is only valid for new FX execution")
+        validate_portfolio_guard(request["portfolio_guard"], request["account_id"])
     if operation["type"] == REGISTER_RISK:
         mandate = PortfolioRiskMandate.from_body(operation["terms"])
         if (mandate.body()["scopes"] != [["paper", "paper", request["account_id"]]]

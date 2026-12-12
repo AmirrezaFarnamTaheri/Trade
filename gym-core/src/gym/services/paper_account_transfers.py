@@ -60,6 +60,7 @@ from .paper_account_transfer_records import (
 )
 from .paper_account_verification import verify_account_state
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
+from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
 from .paper_treasury_actions import _commit_steps
 from .persistent_paper_snapshots import (
     account_projection,
@@ -96,6 +97,7 @@ def _predecessor(registry, request, consumed, initial, side):
     additional = 2 if request["operation"]["type"] == "INITIATE" else 1
     require_revision_capacity(registry, previous, additional=additional)
     if request["operation"]["type"] in ("INITIATE", NET_SETTLE):
+        require_unenrolled_cash_instruction(registry, request["owner_id"], request[side]["mandate_id"])
         require_snapshot_headroom(registry, previous)
         require_settled_account(previous)
     return previous
@@ -225,6 +227,9 @@ def _publish(registry, batch):
         if (previous["id"] != leg["previous_state_id"] or previous["revision"] != leg["previous_revision"]):
             raise ValueError("paired transfer predecessor is no longer authoritative")
         verify_account_state(previous)
+        request = batch["request"]
+        if request["operation"]["type"] in ("INITIATE", NET_SETTLE):
+            require_unenrolled_cash_instruction(registry, request["owner_id"], request[leg["side"]]["mandate_id"])
         states[leg["side"]] = _publish_side(registry, batch, leg, previous)
     registry.append("RESULT", batch["id"], {"family": FAMILY, "record_type": RESULT,
         "request_sha256": batch["request_sha256"], "state_ids": {side: state["id"] for side, state in states.items()},

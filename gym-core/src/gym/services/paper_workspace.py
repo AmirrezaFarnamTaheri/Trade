@@ -416,8 +416,7 @@ def _assessment_inputs(registries, refs, members, request, at, order, risk, scen
     return inputs, projections, _verified_peer_pairs(registries, histories), proposal_scope
 
 
-def assess_order_guard(registries, refs, request, contract, artifact, *, consumed_at):
-    """Assess the exact unpublished native order while every selected journal is write-locked."""
+def _guard_inputs(registries, refs, request, *, consumed_at):
     from .paper_portfolio_enrollment import validate_enrolled_portfolio
 
     guard, at = request["portfolio_guard"], instant(request["as_of"])
@@ -429,7 +428,6 @@ def assess_order_guard(registries, refs, request, contract, artifact, *, consume
     risk = parse_portfolio_policy(guard["risk"])
     if not set(risk.policy.cash_assets) <= CASH_SCALES.keys():
         raise ValueError("portfolio guard requires supported cash denominations")
-    proposal = account_scope(request["account_id"])
     histories, inputs, member_states = [], {}, {}
     for member in guard["members"]:
         ref = refs[member["journal_index"]]
@@ -441,7 +439,13 @@ def assess_order_guard(registries, refs, request, contract, artifact, *, consume
     for ref, history in histories:
         require_recorded_portfolio_members(registries[ref], history, member_states)
     enrollment = validate_enrolled_portfolio(registries, request, member_states, risk, consumed_at)
-    pairs = _verified_peer_pairs(registries, histories)
+    return risk, histories, inputs, enrollment, _verified_peer_pairs(registries, histories)
+
+
+def assess_order_guard(registries, refs, request, contract, artifact, *, consumed_at):
+    """Assess the exact unpublished native order while every selected journal is write-locked."""
+    risk, _, inputs, enrollment, pairs = _guard_inputs(registries, refs, request, consumed_at=consumed_at)
+    guard, proposal = request["portfolio_guard"], account_scope(request["account_id"])
     with TemporaryDirectory(prefix="tradinggym-order-guard-") as temporary:
         planned = restore_journal(artifact, request["account_id"], Path(temporary) / "financial.sqlite3")
     if planned.reconciliation_breaks:
@@ -457,6 +461,35 @@ def assess_order_guard(registries, refs, request, contract, artifact, *, consume
             "atomic_local_publication": True, "funded_authority": False,
             "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False,
             **({"enrollment_sha256": enrollment} if enrollment is not None else {})}
+
+
+def assess_cash_fx_guard(registries, refs, request, artifact, *, consumed_at):
+    """Assess the exact unpublished FX effect with the enrolled group locked."""
+    from ..domain.paper_account_transfers import require_settled_account
+    from .paper_financial_records import require_unused_quote
+
+    risk, histories, inputs, enrollment, pairs = _guard_inputs(registries, refs, request, consumed_at=consumed_at)
+    if enrollment is None:
+        raise ValueError("guarded FX requires a registered enrolled portfolio")
+    for _, history in histories:
+        require_settled_account(history[-1])
+    for registry in registries.values():
+        require_unused_quote(registry, request)
+    target = next(history[-1] for ref, history in histories
+                  if ref == refs[0] and history[-1]["account_id"] == request["account_id"])
+    with TemporaryDirectory(prefix="tradinggym-fx-guard-") as temporary:
+        planned = restore_journal(artifact, request["account_id"], Path(temporary) / "financial.sqlite3")
+    if planned.reconciliation_breaks:
+        raise ValueError("portfolio guard cannot authorize unreconciled FX")
+    _assessment_cash_policy(target["opening_declaration"], planned, risk.policy)
+    report = risk.policy.assess_cash_transition(inputs, account_scope(request["account_id"]),
+                                                planned.balances, planned.orders)
+    guard = request["portfolio_guard"]
+    return {"guard_sha256": digest(guard), "journal_refs": refs, "members": guard["members"],
+            "enrollment_sha256": enrollment, "financial_head": artifact["head"], "allowed": report.allowed,
+            "reason": report.reason, "bounds": risk_bounds(report), "cross_journal_pairs_verified": pairs,
+            "atomic_local_publication": True, "funded_authority": False,
+            "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
 
 
 def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):

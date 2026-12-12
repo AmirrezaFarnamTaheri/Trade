@@ -45,10 +45,10 @@ def validate_request(value):
     if "portfolio_guard" in value:
         if not admission_instruction(value):
             raise ValueError("portfolio guard is only valid for admission or new transmission")
-        _validate_guard(value["portfolio_guard"], value["account_id"])
+        validate_portfolio_guard(value["portfolio_guard"], value["account_id"])
 
 
-def _validate_guard(guard, account_id):
+def validate_portfolio_guard(guard, account_id):
     fields(guard, "schema journal_refs members risk")
     if guard["schema"] != GUARD_SCHEMA:
         raise ValueError("unsupported order portfolio guard")

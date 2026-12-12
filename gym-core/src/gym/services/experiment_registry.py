@@ -15,7 +15,12 @@ from ..domain.registry import create_strategy
 from ..domain.sim import CostModel
 from ..domain.strategy import digest
 from .data_portal import DataPortal
-from .experiment_registry_schema import JOURNAL_SCHEMAS, SCHEMA, schema_version, verify_schema
+from .experiment_registry_schema import (
+    JOURNAL_SCHEMAS,
+    SCHEMA,
+    schema_version,
+    verify_schema,
+)
 from .paper import PaperDataUnavailable, paper
 from .process_owner import process_status
 from .research_protocol import ResearchProtocol, _engine_digest
