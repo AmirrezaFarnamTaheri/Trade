@@ -287,6 +287,12 @@ class SpotGrossRiskPolicy:
         _validate_scoped_scales(scales, balances, working)
         return self._scoped_state(balances, working)[0]
 
+    def cash_marked_values(self, balances):
+        """Marked owned cash, including encumbered cash that is not spendable."""
+        state, _ = self._state(balances)
+        return {asset: state[self.cash_key(asset)] + state[self.cash_key(asset, excluded=True)]
+                for asset in self.cash_assets}
+
     def _scoped_state(self, balances, working):
         state, holds = self._state(balances)
         fills = self._working_buys(working, holds)

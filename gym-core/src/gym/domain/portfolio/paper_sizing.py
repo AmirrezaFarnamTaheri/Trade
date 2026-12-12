@@ -1,7 +1,10 @@
 """Joint paper-entry sizing from an explicitly ordered candidate list."""
 import re
 from decimal import ROUND_FLOOR, Decimal, localcontext
+from fractions import Fraction
+from itertools import combinations
 
+from ..accounting.double_entry_ledger import FinancialEnvironment, LedgerScope
 from ..market_models import (
     currency,
     decimal,
@@ -183,3 +186,69 @@ def cashflow_returns(quote_currency, started_at, ended_at, initial_equity, final
             "assumptions": "single quote currency; pre/post-flow equity marks at each external contribution or withdrawal; "
                            "fees and unrealized holdings belong in supplied equity, not external flows; "
                            "Dietz assumes linear time weights and is an approximation. No prices or missing equity marks are synthesized."}
+
+
+def _cash_fraction(value):
+    if type(value) is not str or re.fullmatch(r"[0-9]{1,30}(?:\.[0-9]{1,30}|/[1-9][0-9]{0,29})?", value) is None:
+        raise ValueError("cash allocation requires bounded nonnegative exact rational strings")
+    return Fraction(value)
+
+
+def _cash_targets(assets, before, weights):
+    if type(weights) is not dict or weights.keys() != set(assets):
+        raise ValueError("cash allocation targets must cover every registered cash denomination")
+    fractions = {asset: _cash_fraction(weights[asset]) for asset in assets}
+    total = sum(before.values())
+    if sum(fractions.values()) != 1 or total <= 0:
+        raise ValueError("cash allocation requires positive marked cash and weights summing exactly to one")
+    return {asset: total * fractions[asset] for asset in assets}
+
+
+def _allocation_deviation(values, targets):
+    return sum(abs(values[asset] - targets[asset]) for asset in targets)
+
+
+def choose_cash_allocation(policy, scopes, candidates, weights, max_marked_loss):
+    """Optimize the supplied native cash effects, not quantities or quotes.
+
+    Exact target values are fixed to preconversion cash wealth. Search every
+    subset of one candidate per account. Minimize absolute marked target gaps,
+    then gross positive marked losses, then leg count and account identity.
+    No trade wins unless a feasible subset strictly improves target deviation.
+    """
+    if (type(scopes) is not dict or not 1 <= len(scopes) <= 8
+            or type(candidates) is not dict or not 1 <= len(candidates) <= 8
+            or not candidates.keys() <= scopes.keys()
+            or any(type(scope) is not LedgerScope or scope.environment != FinancialEnvironment.PAPER for scope in scopes)
+            or len({scope.account_id for scope in scopes}) != len(scopes)):
+        raise ValueError("cash allocation requires one to eight distinct PAPER accounts and native candidate effects")
+    budget = _cash_fraction(max_marked_loss)
+    assets = policy.cash_assets
+    opening = {scope: policy.cash_marked_values(balances) for scope, (balances, _) in scopes.items()}
+    before = {asset: sum(values[asset] for values in opening.values()) for asset in assets}
+    targets = _cash_targets(assets, before, weights)
+    initial_gap = _allocation_deviation(before, targets)
+    deltas, losses = {}, {}
+    for scope, (balances, _) in candidates.items():
+        final = policy.cash_marked_values(balances)
+        deltas[scope] = {asset: final[asset] - opening[scope][asset] for asset in assets}
+        losses[scope] = max(Fraction(0), -sum(deltas[scope].values()))
+    ordered = sorted(candidates, key=lambda scope: scope.account_id)
+    best = (initial_gap, Fraction(0), 0, ())
+    selection, projected, report = (), before, None
+    for count in range(1, len(ordered) + 1):
+        for subset in combinations(ordered, count):
+            loss = sum(losses[scope] for scope in subset)
+            if loss > budget:
+                continue
+            values = {asset: before[asset] + sum(deltas[scope][asset] for scope in subset) for asset in assets}
+            score = (_allocation_deviation(values, targets), loss, count, tuple(scope.account_id for scope in subset))
+            if score >= best:
+                continue
+            checked = policy.assess_cash_batch(scopes, {scope: candidates[scope] for scope in subset})
+            if checked.allowed:
+                best, selection, projected, report = score, subset, values, checked
+    return {"selected": selection, "before_values": before, "target_values": targets, "projected_values": projected,
+            "deviation_before": initial_gap, "deviation_after": best[0], "marked_loss_budget_used": best[1],
+            "net_marked_loss": sum(before.values()) - sum(projected.values()), "subsets_considered": 2**len(ordered),
+            "risk_report": report}

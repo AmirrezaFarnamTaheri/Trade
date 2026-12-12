@@ -112,9 +112,13 @@ def _preflight(registry, request, consumed_at):
                 row["instrument_id"] == instrument for row in current["order_continuity"]["orders"]
                 if row["order_id"] in current["pending_order_ids"]):
             raise ValueError("existing native orders on this instrument require explicit settlement before new admission or replacement")
+    origin = None
+    if request["operation"]["type"] != "ADMIT":
+        origin = order_origin(registry, request["account_id"], request["operation"]["order_id"])
+        require_guard_continuity(origin["request"], request)
     if admission_instruction(request) and "portfolio_guard" not in request:
         require_single_account_portfolio(registry, history)
-    return previous
+    return previous, origin
 
 
 def _existing(registry, request):
@@ -145,7 +149,7 @@ def _register(registry, request, evidence_root, consumed_at, *, portfolio=None):
         if registered["request"] != request or registered["request_sha256"] != action_identity(request, source, registry.store):
             raise ValueError("order action identity is bound to different immutable inputs")
         return registered
-    previous = _preflight(registry, request, consumed_at)
+    previous, origin = _preflight(registry, request, consumed_at)
     _unique_observation(registry, request)
     source, contract, origin_id = supplied if admission else None, None, None
     if admission:
@@ -153,8 +157,6 @@ def _register(registry, request, evidence_root, consumed_at, *, portfolio=None):
             raise ValueError("new order admission requires its native evidence root")
         pinned = _sources(request["operation"]["decision"], source, registry.store, consumed_at)
     else:
-        origin = order_origin(registry, request["account_id"], request["operation"]["order_id"])
-        require_guard_continuity(origin["request"], request)
         contract, origin_id = origin["order_contract"], origin["id"]
         pinned = {"kind": "DECLARED_PAPER_SCENARIO", "consumed_at": iso(consumed_at),
                   "evidence": request["evidence"], "origin_registration_id": origin_id}

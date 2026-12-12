@@ -267,3 +267,99 @@ def test_combined_fx_losses_are_assessed_together(batch):
     with pytest.raises(ValueError, match="RISK_LIMIT_BREACH"):
         apply(batch)
     assert_unchanged(batch)
+
+
+def plan_packet(packet, *, weights=None, budget="1"):
+    return {**packet, "schema": "tradinggym-paper-fx-plan/1", "max_marked_loss_quote": budget,
+            "target_cash_weights": weights if weights is not None else {
+                "USDT": str(Fraction(1008, 1010)), "USD": str(Fraction(1, 1010)), "TMN": str(Fraction(1, 1010))}}
+
+
+def journal_metadata(roots):
+    metadata = []
+    for root in roots:
+        with closing(sqlite3.connect((root / "experiments.sqlite3").as_uri() + "?mode=ro", uri=True)) as conn:
+            metadata.append((conn.execute("SELECT COUNT(*) FROM events").fetchone()[0],
+                             conn.execute("PRAGMA journal_mode").fetchone()[0]))
+    return metadata
+
+
+def test_fx_plan_is_read_only_and_produces_an_executable_atomic_batch(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, accounts, packet = batch
+    before = journal_metadata(roots)
+    result = plan_paper_fx_batch(roots[0], plan_packet(packet), peer_roots=roots[1:])
+    assert result["status"] == "PROPOSED"
+    assert result["selected_account_ids"] == sorted(row["account_id"] for row in accounts)
+    assert result["read_only"] and not result["atomic_admission"] and not result["funded_authority"]
+    assert Fraction(result["deviation_after"]) < Fraction(result["deviation_before"])
+    assert result["before_values"] == {"USDT": "1010", "TMN": "0", "USD": "0"}
+    assert result["execution"]["request"] == packet and result["execution"]["command"] == "paper-fx-batch"
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+    assert apply((*batch[:3], result["execution"]["request"]))["states"]["destination"]["revision"] == 2
+
+
+def test_fx_plan_can_select_no_trade(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, _, packet = batch
+    before = journal_metadata(roots)
+    result = plan_paper_fx_batch(roots[0], plan_packet(packet, weights={"USDT": "1", "USD": "0", "TMN": "0"}),
+                                peer_roots=roots[1:])
+    assert result["status"] == "NO_IMPROVING_FEASIBLE_ALLOCATION"
+    assert result["selected_account_ids"] == [] and result["execution"] is None
+    assert result["deviation_before"] == result["deviation_after"] == "0"
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+
+
+@pytest.mark.parametrize("batch", [True], indirect=True)
+def test_fx_plan_single_peer_conversion_reorders_the_guard_and_reuses_native_execution(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, accounts, packet = batch
+    result = plan_paper_fx_batch(roots[0], plan_packet(packet, weights={
+        "USDT": str(Fraction(1009, 1010)), "USD": str(Fraction(1, 1010)), "TMN": "0"}), peer_roots=roots[1:])
+    assert result["selected_account_ids"] == [accounts[1]["account_id"]]
+    execution = result["execution"]
+    assert execution["command"] == "paper-financial-action"
+    assert execution["journal_refs"] == list(reversed(packet["portfolio_guard"]["journal_refs"]))
+    final = paper_financial_actions.apply_paper_financial_action(roots[1], execution["request"], peer_roots=[roots[0]])
+    assert balances(final)["USD", "CLEARING_UNSETTLED", "cash-fx:exchange-2"] == 99
+    assert persistent_paper.read_paper_account(roots[0], accounts[0]["account_id"]) == accounts[0]
+
+
+@pytest.mark.parametrize("batch", [True], indirect=True)
+def test_fx_plan_is_not_authority_to_execute_after_a_member_changes(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, clock, accounts, packet = batch
+    planned = plan_paper_fx_batch(roots[0], plan_packet(packet), peer_roots=roots[1:])
+    policy = SpotAdmissionRisk.from_body(packet["portfolio_guard"]["risk"]).policy
+    mandate = PortfolioRiskMandate("local-peer-policy", (account_scope(accounts[1]["account_id"]),),
+                                  policy, clock[0], clock[0] + timedelta(minutes=3), "declared-marks", "declared-rights")
+    update = instruction(clock[0], 1, "REGISTER_PORTFOLIO_RISK", mandate.body(), "advance-peer", accounts[1]["account_id"])
+    update.update(owner_id=accounts[1]["owner_id"], mandate_id=accounts[1]["mandate_id"])
+    advanced = paper_financial_actions.apply_paper_financial_action(roots[1], update)
+    with pytest.raises(ValueError, match="state changed"):
+        apply((*batch[:3], planned["execution"]["request"]))
+    assert persistent_paper.read_paper_account(roots[1], accounts[1]["account_id"]) == advanced
+    assert persistent_paper.read_paper_account(roots[0], accounts[0]["account_id"]) == accounts[0]
+
+
+@pytest.mark.parametrize("batch", [True], indirect=True)
+def test_fx_plan_cli_is_read_only(batch, tmp_path, capsys):
+    import json
+
+    from gym.cli import main
+
+    roots, _, _, packet = batch
+    before = journal_metadata(roots)
+    path = tmp_path / "fx-plan.json"
+    path.write_text(json.dumps(plan_packet(packet)), encoding="utf-8")
+    assert main(["workbench", "paper-fx-plan", str(roots[0]), str(path), "--peer-root", str(roots[1])]) == 0
+    assert json.loads(capsys.readouterr().out)["read_only"] is True
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)

@@ -445,3 +445,45 @@ not an optimizer that chooses targets or automatically executes a mixed
 transfer/FX/order rebalance. It is local PAPER accounting on the existing
 bounded journal group, not authenticated venue quotes, distributed
 settlement, real-market profitability evidence or funded authority.
+
+### Read-only cash allocation selection
+
+Use `gymctl workbench paper-fx-plan ROOT INPUT --peer-root PEER` with
+the same enrolled group as FX execution. Schema
+`tradinggym-paper-fx-plan/1` has the batch fields `schema`,
+`request_id`, `portfolio_guard`, and `actions`, plus
+`target_cash_weights` and `max_marked_loss_quote`. One to eight distinct
+account conversions may be supplied. The first candidate belongs to the
+primary journal; all registered members, including verification-only
+accounts, must still be selected. Targets cover exactly the registered
+cash denominations and sum to one. Weights and the loss cap are bounded
+nonnegative decimal or rational strings, not floats.
+
+The planner derives marked cash values from verified native ledger balances.
+Owned cash in reserves or unsettled clearing contributes to wealth, not
+spendable custody. Candidate native FX effects are prepared without writing
+to the account journals. Every supplied instruction must satisfy native
+revision, clock, quote, rights, denomination and cash requirements; invalid
+candidate instructions fail closed instead of being silently dropped.
+The exhaustive bounded search considers up to 256 subsets, including no
+trade, with exact rational arithmetic. It minimizes the sum of absolute
+marked denomination gaps to target values fixed at preconversion cash
+wealth, then the sum of positive per-leg marked losses, leg count and
+account identity. The loss cap is expressed in the registered quote asset;
+apparent marked gains cannot offset positive losses for this budget.
+Each potentially better subset is evaluated as one indivisible native
+cash effect under the existing aggregate stressed risk policy. A subset
+must strictly improve the target deviation to be proposed.
+
+The result includes exact marked values, deviations, loss, selected
+accounts and a proposed existing financial-action or FX-batch request.
+Journal references are reordered if the chosen primary account differs
+from the planning primary. No operation is emitted if no feasible subset
+improves the target. Planning holds the existing cooperative journal locks
+and uses read-only snapshots, without changing journal mode or appending
+events. Execution is separate and revalidates every revision, reciprocal
+enrollment, quote, risk and settlement condition. The result is not
+authority, a reservation or authenticated external execution. This
+optimizes selection among supplied discrete, individually funded FX
+candidates, not continuous sizing, mixed transfer/FX/order allocation,
+or investment target discovery.

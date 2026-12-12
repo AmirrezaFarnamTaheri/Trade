@@ -7,7 +7,7 @@ from pathlib import Path
 from .common import _strict_offline_json
 
 WRITES = ("paper-account-transfer", "paper-history-migrate", "portfolio-horizon-review", "paper-portfolio-enroll", "paper-fx-batch")
-READS = ("paper-history-storage", "portfolio-horizon-read", "paper-portfolio-assess")
+READS = ("paper-history-storage", "portfolio-horizon-read", "paper-portfolio-assess", "paper-fx-plan")
 COMPLETION_ACTIONS = WRITES + READS
 NOTIFICATION_ACTIONS = ("portfolio-notification-queue", "portfolio-notification-read", "portfolio-notification-dispatch",
                         "portfolio-notification-reconcile", "portfolio-notification-acknowledge")
@@ -162,24 +162,25 @@ def _add_completion_arguments(actions):
     for action in COMPLETION_ACTIONS:
         parser = actions.add_parser(action, help="operate or inspect explicit canonical PAPER research")
         parser.add_argument("root", type=Path)
-        if action in WRITES or action == "paper-portfolio-assess":
+        if action in WRITES or action in ("paper-portfolio-assess", "paper-fx-plan"):
             parser.add_argument("input", type=Path, help="strict declared operation JSON")
         else:
             parser.add_argument("account_id" if action == "paper-history-storage" else "record_id")
         parser.add_argument("--store", choices=("demo", "live"), default="demo")
         if action == "paper-account-transfer":
             parser.add_argument("--destination-root", type=Path, help="second local journal for cross-journal settlement")
-        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch"):
+        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch", "paper-fx-plan"):
             parser.add_argument("--peer-root", action="append", type=Path, default=[],
                                 help="explicit additional local journal; repeat in membership index order")
 
 
 def _completion_command(args):
     action = args.workbench_action
-    if action == "paper-fx-batch":
-        from ..services.paper_fx_batch import apply_paper_fx_batch
+    if action in ("paper-fx-batch", "paper-fx-plan"):
+        from ..services.paper_fx_batch import apply_paper_fx_batch, plan_paper_fx_batch
 
-        return apply_paper_fx_batch(args.root, _input(args), peer_roots=args.peer_root, store=args.store)
+        handler = apply_paper_fx_batch if action == "paper-fx-batch" else plan_paper_fx_batch
+        return handler(args.root, _input(args), peer_roots=args.peer_root, store=args.store)
     if action == "paper-portfolio-enroll":
         from ..services.paper_portfolio_enrollment import enroll_paper_portfolio
 

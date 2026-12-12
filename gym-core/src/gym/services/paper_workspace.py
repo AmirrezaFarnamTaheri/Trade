@@ -1,7 +1,7 @@
 """A bounded, coherent view of verified PAPER accounts and dated assessments."""
 
 from collections import defaultdict
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from datetime import timedelta
 from fractions import Fraction
 from pathlib import Path
@@ -556,6 +556,21 @@ def assess_treasury_guard(request, assessment, artifact, current):
     return proof
 
 
+@contextmanager
+def read_paper_journals(paths, *, store):
+    """Coherent read transactions under the existing cooperative journal locks."""
+    with ExitStack() as stack:
+        # Same lock order as the attached-journal settlement publisher. This
+        # serializes cooperating account writers, not external DB manipulation.
+        for path in sorted(paths.values()):
+            stack.enter_context(journal_lock(path.parent / "persistent-paper"))
+        registries = {ref: stack.enter_context(ReadOnlyExperimentRegistry(path.parent, store=store))
+                      for ref, path in paths.items()}
+        for registry in registries.values():
+            registry.conn.execute("BEGIN")
+        yield registries
+
+
 def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):
     """Selected local journals, exact current states, one scenario; never an admission or a reservation."""
     if type(request) is not dict:
@@ -570,15 +585,7 @@ def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):
     if scenario is not None and scenario.at != at:
         raise ValueError("portfolio valuation and risk require the same assessment clock")
     refs = [digest(str(path)) for path in paths]
-    with ExitStack() as stack:
-        # Same lock order as the attached-journal settlement publisher. This
-        # serializes cooperating account writers, not external DB manipulation.
-        for path in sorted(paths):
-            stack.enter_context(journal_lock(path.parent / "persistent-paper"))
-        registries = {ref: stack.enter_context(ReadOnlyExperimentRegistry(path.parent, store=store))
-                      for ref, path in zip(refs, paths, strict=True)}
-        for registry in registries.values():
-            registry.conn.execute("BEGIN")
+    with read_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
         observed = now_utc()
         if at > observed:
             raise ValueError("portfolio assessment clock is future at observation")
