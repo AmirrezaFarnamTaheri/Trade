@@ -1,14 +1,20 @@
 """Declared same-owner PAPER transfers with paired account publication."""
 
 import json
+from dataclasses import dataclass, replace
 from datetime import timedelta
 
-from .decision_contracts import identifier
+from .accounting.double_entry_ledger import AccountingTransaction, DoubleEntryLedger
+from .decision_contracts import aware, digest_ref, identifier
 from .decision_workflow import QUOTE, integer
 from .instruments.quanta import AssetScaleSpec
 from .market_models import fields, instant
 from .paper_financial_actions import pending_cash_fx
-from .paper_instruments import CASH_SCALES
+from .paper_instruments import (
+    CASH_SCALES,
+    account_instruments,
+    cash_scale,
+)
 from .paper_order_actions import validate_portfolio_guard
 from .paper_treasury_actions import SCHEMA as TREASURY_SCHEMA
 from .paper_treasury_actions import quanta, validate_facts
@@ -16,7 +22,7 @@ from .paper_treasury_transition import (
     plan_pending_reciprocal_cash,
     plan_reciprocal_cash,
 )
-from .persistent_paper import MAX_REVISIONS
+from .persistent_paper import MAX_REVISIONS, account_predecessor_cutoff
 from .persistent_paper_treasury import movement_scale, pending_movements, treasury_state
 
 SCHEMA = "tradinggym-paper-account-transfer/1"
@@ -25,6 +31,7 @@ NETTING_SCHEMA = "tradinggym-paper-account-transfer/3"
 CROSS_JOURNAL_SCHEMA = "tradinggym-paper-account-transfer/4"
 PENDING_NET_SCHEMA = "tradinggym-paper-account-transfer/5"
 BATCH_NET_SCHEMA = "tradinggym-paper-account-transfer/6"
+CLEARING_PLAN_SCHEMA = "tradinggym-paper-clearing-plan/1"
 PENDING_SCHEMAS = (PENDING_NET_SCHEMA, BATCH_NET_SCHEMA)
 NET_SCHEMAS = (NETTING_SCHEMA, CROSS_JOURNAL_SCHEMA, *PENDING_SCHEMAS)
 NET_SETTLE = "NET_SETTLE"
@@ -256,3 +263,160 @@ def transfer_binding(request):
     return {"transfer_id": request["transfer_id"], "owner_id": request["owner_id"], "asset": request["asset"],
             **{side: {key: value for key, value in request[side].items() if key != "expected_account_revision"}
                for side in SIDES}}
+
+
+@dataclass(frozen=True, slots=True)
+class ClearingPosition:
+    node_id: str
+    gross_outgoing_quanta: int
+    gross_incoming_quanta: int
+    fee_quanta: int
+    net_payable_quanta: int
+    net_receivable_quanta: int
+
+    @property
+    def prefund_quanta(self):
+        return self.net_payable_quanta + self.fee_quanta
+
+
+def clearing_positions(participants, obligations):
+    """Compute exact net principal and non-netted fees from normalized obligations."""
+    if (type(participants) is not tuple or not 3 <= len(participants) <= 8
+            or any(type(key) is not str or not key for key in participants)
+            or len(set(participants)) != len(participants)):
+        raise ValueError("clearing requires three to eight distinct participants")
+    if type(obligations) is not tuple or not 3 <= len(obligations) <= 32:
+        raise ValueError("clearing requires three to 32 obligations")
+    amounts = {key: [0, 0, 0] for key in sorted(participants)}
+    endpoints = set()
+    for source, destination, amount, fee in obligations:
+        if source not in amounts or destination not in amounts or source == destination:
+            raise ValueError("clearing obligation endpoints must be distinct declared participants")
+        if type(amount) is not int or amount <= 0 or type(fee) is not int or fee < 0:
+            raise ValueError("clearing requires positive principal and nonnegative integer fees")
+        endpoints.update((source, destination))
+        amounts[source][0] += amount
+        amounts[source][2] += fee
+        amounts[destination][1] += amount
+    if endpoints != amounts.keys():
+        raise ValueError("clearing participants must exactly match all transfer endpoints")
+    return tuple(ClearingPosition(key, outgoing, incoming, fee, max(outgoing - incoming, 0),
+                                  max(incoming - outgoing, 0))
+                 for key, (outgoing, incoming, fee) in amounts.items())
+
+
+def _clearing_participants(request, at, consumed):
+    members = request["participants"]
+    if type(members) is not list or not 3 <= len(members) <= 8:
+        raise ValueError("clearing requires three to eight distinct participants")
+    result = {}
+    for member in members:
+        fields(member, "account_id expected_account_revision expected_state_id facts")
+        key = identifier(member["account_id"], "clearing participant")
+        if key in result:
+            raise ValueError("clearing requires distinct participants")
+        integer(member["expected_account_revision"], "account revision", 1, MAX_REVISIONS - 1)
+        digest_ref(member["expected_state_id"], "clearing predecessor")
+        facts = member["facts"]
+        validate_facts(facts, at, request["max_fact_age_seconds"])
+        if consumed - instant(facts["observed_at"]) > timedelta(seconds=request["max_fact_age_seconds"]):
+            raise ValueError("clearing access facts are stale at native consumption")
+        _active(facts, consumed)
+        result[key] = member
+    return result
+
+
+def _clearing_obligations(request, scale):
+    rows = request["obligations"]
+    if type(rows) is not list or not 3 <= len(rows) <= 32:
+        raise ValueError("clearing requires three to 32 obligations")
+    seen, normalized = {request["clearing_id"]}, []
+    for row in rows:
+        fields(row, "transfer_id source_account_id destination_account_id amount fee")
+        key = identifier(row["transfer_id"], "clearing obligation identity")
+        if key in seen:
+            raise ValueError("duplicate clearing obligation identity")
+        seen.add(key)
+        source = identifier(row["source_account_id"], "clearing source")
+        destination = identifier(row["destination_account_id"], "clearing destination")
+        normalized.append((source, destination, quanta(row["amount"], "principal", positive=True, scale=scale),
+                           quanta(row["fee"], "fee", scale=scale)))
+    return tuple(normalized)
+
+
+def _clearing_predecessor(previous, request, member, scale, at):
+    opening = previous["opening_declaration"]
+    if (opening["venue_id"] != "paper" or opening["account_id"] != member["account_id"]
+            or previous["account_id"] != member["account_id"]
+            or any(opening[key] != request[key] for key in ("owner_id", "mandate_id"))):
+        raise ValueError("clearing cannot cross the declared PAPER owner, account or mandate")
+    if (previous["id"] != member["expected_state_id"]
+            or previous["revision"] != member["expected_account_revision"]):
+        raise ValueError("clearing predecessor state or revision changed")
+    if at < account_predecessor_cutoff(previous):
+        raise ValueError("clearing clock precedes authoritative account availability")
+    account = previous["report"]["account"]
+    if account["reconciliation_breaks"]:
+        raise ValueError("clearing requires reconciled native accounts")
+    if ("instruments" in opening and any(bundle.base.asset == scale.asset for bundle in
+            account_instruments(opening).values())):
+        raise ValueError("clearing denomination cannot be a declared spot base asset")
+    if any(row["asset"] == scale.asset and row["atomic_exponent"] != scale.atomic_exponent
+           for row in account["balances"]):
+        raise ValueError("clearing denomination conflicts with native account scale")
+    require_settled_account(previous)
+
+
+def validate_clearing_plan(request, *, consumed_at):
+    """Validate declared obligations, evidence and clocks without reading account state."""
+    fields(request, "schema request_id clearing_id clearing_venue_id owner_id mandate_id asset as_of expires_at "
+           "max_fact_age_seconds participants obligations agreement")
+    if request["schema"] != CLEARING_PLAN_SCHEMA or len(json.dumps(request, allow_nan=False).encode()) > 128 * 1024:
+        raise ValueError("a bounded multilateral PAPER clearing plan is required")
+    for key in ("request_id", "clearing_id", "clearing_venue_id", "owner_id", "mandate_id"):
+        identifier(request[key], key)
+    scale = cash_scale(request["asset"])
+    integer(request["max_fact_age_seconds"], "fact age", 1, 86400)
+    at, expires, consumed = instant(request["as_of"]), instant(request["expires_at"]), aware(consumed_at)
+    if not timedelta(0) < expires - at <= timedelta(days=1) or not at <= consumed < expires:
+        raise ValueError("clearing instruction clock is future, expired or unbounded")
+    agreement = request["agreement"]
+    fields(agreement, "evidence_ref observed_at known_at expires_at")
+    identifier(agreement["evidence_ref"], "clearing agreement evidence")
+    if not (instant(agreement["observed_at"]) <= instant(agreement["known_at"]) <= at
+            <= consumed < instant(agreement["expires_at"])):
+        raise ValueError("clearing agreement must be known and unexpired at native consumption")
+    members = _clearing_participants(request, at, consumed)
+    positions = clearing_positions(tuple(members), _clearing_obligations(request, scale))
+    return members, positions, scale, at
+
+
+def plan_multilateral_net_settlement(previous_states, request, *, consumed_at):
+    """Prepare all native legs for a new immediate local PAPER clearing instruction.
+
+    This is a pure plan for verified predecessor records. It does not publish
+    anything, authorize the group, or establish external settlement. A writer
+    must still verify reciprocal enrollment, risk, and durable atomic completion.
+    """
+    members, positions, scale, at = validate_clearing_plan(request, consumed_at=consumed_at)
+    if type(previous_states) is not dict or previous_states.keys() != members.keys():
+        raise ValueError("clearing requires the exact declared participant predecessor states")
+    plans = {}
+    for position in positions:
+        key = position.node_id
+        previous, member = previous_states[key], members[key]
+        _clearing_predecessor(previous, request, member, scale, at)
+        local = {**request, "facts": member["facts"], "operation": {"type": NET_SETTLE}}
+        principal = position.net_payable_quanta - position.net_receivable_quanta
+        current, steps = plan_reciprocal_cash(previous, local, scale, principal, position.fee_quanta)
+        plans[key] = current, [replace(step, kind="MULTILATERAL_PAPER_NET_SETTLEMENT") for step in steps]
+    return positions, plans
+
+
+def project_clearing_cash(scope, balances, steps):
+    """Use canonical double-entry validation to preview a native leg without posting it."""
+    projected = dict(balances)
+    for ordinal, step in enumerate(steps):
+        transaction = AccountingTransaction(scope, f"clearing-preview:{ordinal}", step.kind, step.postings)
+        projected.update(DoubleEntryLedger.apply(transaction, projected))
+    return tuple((account, amount) for account, amount in projected.items() if amount)

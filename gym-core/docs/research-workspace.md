@@ -422,6 +422,41 @@ are read-only and do not post any financial ledger events or confer
 funded authority. The earliest/latest cases are conditional rather than
 guaranteed settlement bounds.
 
+
+### Native enrolled multilateral clearing preview
+
+The read-only `gymctl workbench paper-clearing-plan ROOT INPUT --peer-root PEER`
+command accepts `tradinggym-paper-clearing-plan/1` with `schema`,
+`request_id`, `clearing_id`, `clearing_venue_id`, `owner_id`,
+`mandate_id`, `asset`, `as_of`, `expires_at`,
+`max_fact_age_seconds`, `participants`, `obligations`, `agreement`
+and the existing `portfolio_guard`. Participant rows bind the
+`account_id`, `expected_account_revision`, `expected_state_id` and
+the usual declared treasury access `facts`. The first participant is in
+the primary journal. Obligation rows bind a distinct `transfer_id`,
+`source_account_id`, `destination_account_id`, exact decimal
+`amount` and `fee`. The agreement uses `evidence_ref`, `observed_at`,
+`known_at`, and `expires_at`. Only a supported cash denomination may
+be selected. Three to eight participants and three to 32 obligations
+are supported; the guard covers every enrolled member, including
+verification-only peers.
+
+The preview loads the complete reciprocal enrolled group under the
+existing read-only journal locks. It verifies exact predecessor states,
+fresh active access and agreement clocks, settled native orders/FX/
+treasury movements, supported cash scales and account history capacity.
+The common clearing position calculation is shared with the dated
+liquidity scenarios. Native net principal and gross fees are projected
+through the existing double-entry posting machinery, preserving reserve
+contracts and independent prefunding. All projected cash effects are
+assessed together using the registered stressed portfolio policy.
+
+No receipt is registered and no ledger posting occurs. The returned
+risk result is a preview, not execution authority, a reservation or
+proof of external settlement. A persistent writer still needs durable
+obligation-identity consumption, atomic N-party publication, reciprocal
+completion and recovery verification.
+
 ## Recorded backup/restore status
 
 Protected-console backup/restore commands append sanitized local receipts for the

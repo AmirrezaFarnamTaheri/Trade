@@ -1,7 +1,9 @@
 """A bounded, coherent view of verified PAPER accounts and dated assessments."""
 
+import json
 from collections import defaultdict
 from contextlib import ExitStack, contextmanager
+from dataclasses import asdict
 from datetime import timedelta
 from fractions import Fraction
 from pathlib import Path
@@ -14,6 +16,11 @@ from ..domain.decision_contracts import digest_ref, identifier
 from ..domain.instruments.lot_math import ceil_fraction
 from ..domain.market_models import fields, instant
 from ..domain.model import iso, now_utc
+from ..domain.paper_account_transfers import (
+    plan_multilateral_net_settlement,
+    project_clearing_cash,
+    validate_clearing_plan,
+)
 from ..domain.paper_financial_actions import (
     pending_cash_fx,
     require_spot_financial_controls,
@@ -26,6 +33,7 @@ from ..domain.paper_instruments import (
     declared_quote,
     require_available,
 )
+from ..domain.paper_order_actions import validate_portfolio_guard
 from ..domain.persistent_paper import SYMBOLS, account_predecessor_cutoff
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
@@ -37,7 +45,12 @@ from .paper_account_history import (
 )
 from .paper_account_transfer_records import pending_transfers
 from .paper_account_verification import verified_account_snapshot, verify_account_state
-from .paper_history_policy import account_revision_limit, storage_migration
+from .paper_history_policy import (
+    account_revision_limit,
+    require_revision_capacity,
+    require_snapshot_headroom,
+    storage_migration,
+)
 from .paper_treasury_reassessment import _assessments, _pending, _response
 from .paper_workspace_activity import controller_activity, portfolio_review_activity
 from .persistent_paper_snapshots import account_scope, restore_journal
@@ -605,3 +618,50 @@ def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):
         if scenario is not None:
             result["valuation"] = scenario.project((row for balances, _ in inputs.values() for row in balances), gross=True)
         return _browser_numbers(result)
+
+
+def _preview_clearing_effects(registries, refs, request, guard, consumed):
+    members, _, scale, _ = validate_clearing_plan(request, consumed_at=consumed)
+    validate_portfolio_guard(guard, next(iter(members)))
+    guard_members = {row["account_id"]: row["expected_state_id"] for row in guard["members"]}
+    if any(guard_members.get(key) != row["expected_state_id"] for key, row in members.items()):
+        raise ValueError("clearing participants require matching enrolled guard states")
+    risk, histories, inputs, enrollment, pairs = prepare_enrolled_cash_guard(
+        registries, refs, {**request, "portfolio_guard": guard}, consumed_at=consumed)
+    if scale.asset not in risk.policy.cash_assets:
+        raise ValueError("clearing requires an explicit registered cash mark")
+    previous = {}
+    for ref, history in histories:
+        state = history[-1]
+        if state["account_id"] in members:
+            require_revision_capacity(registries[ref], state)
+            require_snapshot_headroom(registries[ref], state)
+            previous[state["account_id"]] = state
+    positions, plans = plan_multilateral_net_settlement(previous, request, consumed_at=consumed)
+    projected = {}
+    for key, (_, steps) in plans.items():
+        scope = account_scope(key)
+        balances, orders = inputs[scope]
+        projected[scope] = (project_clearing_cash(scope, balances, steps), orders)
+    report = risk.policy.assess_cash_batch(inputs, projected)
+    return {"positions": [asdict(position) for position in positions], "allowed": report.allowed,
+            "reason": report.reason, "risk_bounds": risk_bounds(report), "enrollment_sha256": enrollment,
+            "cross_journal_pairs_verified": pairs}
+
+
+def preview_paper_clearing(root, packet, *, peer_roots=(), store="demo"):
+    """Read-only native multilateral clearing preview of an exact enrolled group."""
+    packet = json.loads(json.dumps(packet, allow_nan=False))
+    if type(packet) is not dict or "portfolio_guard" not in packet:
+        raise ValueError("clearing preview requires its enrolled portfolio guard")
+    request = dict(packet)
+    guard = request.pop("portfolio_guard")
+    paths = _assessment_paths(root, peer_roots)
+    refs = [digest(str(path)) for path in paths]
+    with read_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
+        consumed = now_utc()
+        result = _preview_clearing_effects(registries, refs, request, guard, consumed)
+    return {"schema": request["schema"], "request_sha256": digest({"request": packet, "store": store}),
+            "clearing_id": request["clearing_id"], "asset": request["asset"], "as_of": request["as_of"],
+            "observed_at": iso(consumed), **result, "read_only": True, "atomic_admission": False,
+            "financial_account_updated": False, "external_settlement_verified": False, "funded_authority": False}

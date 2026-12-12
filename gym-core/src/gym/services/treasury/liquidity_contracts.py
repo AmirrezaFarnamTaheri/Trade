@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 from ...domain.accounting.cash_fx import CashFXTerms, gross_destination_quanta
 from ...domain.accounting.double_entry_ledger import LedgerScope
 from ...domain.instruments.quanta import AssetScaleSpec
+from ...domain.paper_account_transfers import ClearingPosition, clearing_positions
 from .treasury_service import VenueOperationalStatus
 
 
@@ -136,20 +137,6 @@ class DatedTransfer:
 
 
 @dataclass(frozen=True, slots=True)
-class ClearingPosition:
-    node_id: str
-    gross_outgoing_quanta: int
-    gross_incoming_quanta: int
-    fee_quanta: int
-    net_payable_quanta: int
-    net_receivable_quanta: int
-
-    @property
-    def prefund_quanta(self):
-        return self.net_payable_quanta + self.fee_quanta
-
-
-@dataclass(frozen=True, slots=True)
 class MultilateralClearing:
     """Explicit, unverified agreement for one dated same-owner cash netting set."""
 
@@ -198,15 +185,10 @@ class MultilateralClearing:
     def arrive_at(self):
         return self.transfers[0].arrive_at
 
-    def positions(self):
-        amounts = {key: [0, 0, 0] for key in self.participant_nodes}
-        for row in self.transfers:
-            amounts[row.source_node][0] += row.amount_quanta
-            amounts[row.source_node][2] += row.fee_quanta
-            amounts[row.destination_node][1] += row.amount_quanta
-        return tuple(ClearingPosition(key, outgoing, incoming, fee, max(outgoing - incoming, 0),
-                                      max(incoming - outgoing, 0))
-                     for key, (outgoing, incoming, fee) in amounts.items())
+    def positions(self) -> tuple[ClearingPosition, ...]:
+        obligations = tuple((row.source_node, row.destination_node, row.amount_quanta, row.fee_quanta)
+                            for row in self.transfers)
+        return clearing_positions(self.participant_nodes, obligations)
 
 
 def validate_clearing_inputs(as_of, transfers, conversions, clearings):
