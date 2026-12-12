@@ -53,7 +53,7 @@ def _terms(body):
     return terms, risk
 
 
-def _record(registry, owner_id, mandate_id, policy_id=None):
+def _record(registry, owner_id, mandate_id, policy_id=None, *, before_seq=None):
     sql = ("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
            "AND json_extract(body,'$.record_type')=? AND json_extract(body,'$.store')=? "
            "AND json_extract(body,'$.enrollment.owner_id')=? AND json_extract(body,'$.enrollment.mandate_id')=?")
@@ -61,6 +61,9 @@ def _record(registry, owner_id, mandate_id, policy_id=None):
     if policy_id is not None:
         sql += " AND json_extract(body,'$.enrollment.terms.mandate_id')=?"
         params += (policy_id,)
+    if before_seq is not None:
+        sql += " AND seq<?"
+        params += (before_seq,)
     rows = registry.event_query(sql + " ORDER BY seq DESC LIMIT 2", params).fetchall()
     if not rows:
         return None
@@ -203,3 +206,19 @@ def validate_enrolled_portfolio(registries, request, states, risk, consumed_at):
         raise ValueError("enrolled portfolio policy is expired, future or not yet recorded")
     _require_anchors(body, states)
     return digest(body)
+
+
+def verify_historical_enrollment(registry, request, proof, consumed_at, *, before_seq):
+    """Bind a committed guarded effect to the preceding local enrolled policy."""
+    record = _record(registry, request["owner_id"], request["mandate_id"], before_seq=before_seq)
+    if record is None:
+        raise ValueError("portfolio guard lacks its preceding local enrollment")
+    body, at = record["enrollment"], instant(request["as_of"])
+    terms, risk = _terms(body)
+    guard = request["portfolio_guard"]
+    members = {(guard["journal_refs"][member["journal_index"]], member["account_id"]) for member in guard["members"]}
+    if (proof.get("enrollment_sha256") != digest(body) or members != _membership(body)
+            or parse_portfolio_policy(guard["risk"]).body() != risk.body()
+            or instant(record["recorded_at"]) > at
+            or not terms.valid_from <= at <= consumed_at < terms.expires_at):
+        raise ValueError("portfolio guard differs from its historical enrolled policy")

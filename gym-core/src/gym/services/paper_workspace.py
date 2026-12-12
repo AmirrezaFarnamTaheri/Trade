@@ -463,16 +463,48 @@ def assess_order_guard(registries, refs, request, contract, artifact, *, consume
             **({"enrollment_sha256": enrollment} if enrollment is not None else {})}
 
 
-def assess_cash_fx_guard(registries, refs, request, artifact, *, consumed_at):
-    """Assess the exact unpublished FX effect with the enrolled group locked."""
+def prepare_enrolled_cash_guard(registries, refs, request, *, consumed_at):
+    """Verify all enrolled members before any new native cash instruction is recorded."""
     from ..domain.paper_account_transfers import require_settled_account
-    from .paper_financial_records import require_unused_quote
 
-    risk, histories, inputs, enrollment, pairs = _guard_inputs(registries, refs, request, consumed_at=consumed_at)
+    assessment = _guard_inputs(registries, refs, request, consumed_at=consumed_at)
+    _, histories, _, enrollment, _ = assessment
     if enrollment is None:
-        raise ValueError("guarded FX requires a registered enrolled portfolio")
+        raise ValueError("guarded cash execution requires a registered enrolled portfolio")
     for _, history in histories:
         require_settled_account(history[-1])
+    return assessment
+
+
+def assess_paired_cash_guard(request, assessment, states):
+    """Check both unpublished canonical states as one indivisible cash effect."""
+    risk, _, inputs, enrollment, pairs = assessment
+    if request["asset"] not in risk.policy.cash_assets:
+        raise ValueError("paired transfer requires a registered cash mark")
+    planned = {}
+    for state in states.values():
+        _, native = verified_account_snapshot(state)
+        if native.reconciliation_breaks:
+            raise ValueError("portfolio guard cannot authorize unreconciled cash transfer")
+        _assessment_cash_policy(state["opening_declaration"], native, risk.policy)
+        planned[account_scope(state["account_id"])] = (native.balances, native.orders)
+    report = risk.policy.assess_cash_batch(inputs, planned)
+    if not report.allowed:
+        raise ValueError(report.reason)
+    guard = request["portfolio_guard"]
+    return {"guard_sha256": digest(guard), "journal_refs": guard["journal_refs"], "members": guard["members"],
+            "enrollment_sha256": enrollment, "financial_heads": {side: state["financial_journal_snapshot"]["head"]
+                                                                  for side, state in states.items()},
+            "allowed": report.allowed, "reason": report.reason, "bounds": risk_bounds(report),
+            "cross_journal_pairs_verified": pairs, "atomic_local_publication": True, "funded_authority": False,
+            "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
+
+
+def assess_cash_fx_guard(registries, refs, request, artifact, *, consumed_at):
+    """Assess the exact unpublished FX effect with the enrolled group locked."""
+    from .paper_financial_records import require_unused_quote
+
+    risk, histories, inputs, enrollment, pairs = prepare_enrolled_cash_guard(registries, refs, request, consumed_at=consumed_at)
     for registry in registries.values():
         require_unused_quote(registry, request)
     target = next(history[-1] for ref, history in histories

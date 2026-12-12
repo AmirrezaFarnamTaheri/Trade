@@ -17,7 +17,6 @@ from ..domain.paper_financial_actions import (
 )
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import treasury_state
-from ..domain.spot_risk import SpotAdmissionRisk
 from ..domain.strategy import digest
 from .persistent_paper_snapshots import require_history_prefix, restore_journal
 
@@ -57,24 +56,10 @@ def _verify_cash_guard(registry, registration, previous, report, before_seq):
             or not any(row["journal_index"] == 0 and row["account_id"] == previous["account_id"]
                        and row["expected_state_id"] == previous["id"] for row in guard["members"])):
         raise ValueError("FX portfolio guard proof differs from its registered action")
-    opening = previous["opening_declaration"]
-    row = registry.event_query("SELECT id,body FROM {events} WHERE seq<? AND json_extract(body,'$.family')=? "
-        "AND json_extract(body,'$.record_type')='PORTFOLIO_ENROLLMENT' AND json_extract(body,'$.store')=? "
-        "AND json_extract(body,'$.enrollment.owner_id')=? AND json_extract(body,'$.enrollment.mandate_id')=? "
-        "ORDER BY seq DESC LIMIT 1", (before_seq, FAMILY, registry.store, opening["owner_id"], opening["mandate_id"])).fetchone()
-    if row is None:
-        raise ValueError("FX portfolio guard lacks its preceding local enrollment")
-    enrolled = registry.read_record(*row)
-    body, at = enrolled["enrollment"], instant(registration["request"]["as_of"])
-    terms = body["terms"]
-    members = {(guard["journal_refs"][member["journal_index"]], member["account_id"]) for member in guard["members"]}
-    if (enrolled.get("enrollment_sha256") != digest(body) or proof.get("enrollment_sha256") != digest(body)
-            or enrolled.get("funded_authority") is not False
-            or members != {(member["journal_ref"], member["account_id"]) for member in body["members"]}
-            or SpotAdmissionRisk.from_body(guard["risk"]).body() != {**terms["policy"], "minimum_quote_proceeds": "0"}
-            or instant(enrolled["recorded_at"]) > at
-            or not instant(terms["valid_from"]) <= at <= instant(registration["consumed_at"]) < instant(terms["expires_at"])):
-        raise ValueError("FX portfolio guard differs from its historical enrolled policy")
+    from .paper_portfolio_enrollment import verify_historical_enrollment
+
+    verify_historical_enrollment(registry, registration["request"], proof,
+                                 instant(registration["consumed_at"]), before_seq=before_seq)
 
 
 def verify_financial_lineage(registry, record, previous):

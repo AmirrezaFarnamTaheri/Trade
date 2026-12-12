@@ -243,14 +243,18 @@ class SpotGrossRiskPolicy:
                                     tuple(limits), stresses, disposition=terms.side)
 
     def assess_cash_transition(self, scopes, target_scope, post_balances, post_working):
-        """Assess a settled portfolio and one exact cash-only native transition.
+        """Assess one exact cash-only native transition."""
+        return self.assess_cash_batch(scopes, {target_scope: (post_balances, post_working)})
 
-        Cash in clearing or unrelated holds contributes to marked equity but not
-        available custody. Require both the original and proposed stressed states
-        to satisfy the declared limits; this is not an order or a fill forecast.
+    def assess_cash_batch(self, scopes, post_states):
+        """Assess all cash-only effects as one indivisible native transition.
+
+        Include both endpoints of an internal transfer in one risk scenario,
+        rather than assuming independent debit and credit execution.
         """
         if (type(scopes) is not dict or not 1 <= len(scopes) <= 64
-                or target_scope not in scopes or any(type(scope) is not LedgerScope for scope in scopes)
+                or type(post_states) is not dict or not post_states or not post_states.keys() <= scopes.keys()
+                or any(type(scope) is not LedgerScope for scope in scopes)
                 or len({scope.environment for scope in scopes}) != 1):
             raise ValueError("explicit scopes in one simulation environment required")
         keys = {scope: f"scope:{index}" for index, scope in enumerate(scopes)}
@@ -260,12 +264,12 @@ class SpotGrossRiskPolicy:
             prefix = keys[scope]
             for key, value in _scoped_effect(state, prefix).items():
                 total[key] += value
-            if scope == target_scope:
-                final = self._cash_transition_state(scales, post_balances, post_working)
+            if scope in post_states:
+                final = self._cash_transition_state(scales, *post_states[scope])
                 effect = {key: final.get(key, 0) - state.get(key, 0) for key in state.keys() | final.keys()}
                 if any(value and not _cash_coordinate(key) for key, value in effect.items()):
                     raise ValueError("cash transition cannot change holdings")
-                delta = _scoped_effect(effect, prefix)
+                delta.update(_scoped_effect(effect, prefix))
         risky = {self.asset_key(asset): 1 for asset in self.marks}
         equity = dict(risky)
         limits = []

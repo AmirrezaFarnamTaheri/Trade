@@ -169,7 +169,7 @@ def _add_completion_arguments(actions):
         parser.add_argument("--store", choices=("demo", "live"), default="demo")
         if action == "paper-account-transfer":
             parser.add_argument("--destination-root", type=Path, help="second local journal for cross-journal settlement")
-        if action in ("paper-portfolio-assess", "paper-portfolio-enroll"):
+        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer"):
             parser.add_argument("--peer-root", action="append", type=Path, default=[],
                                 help="explicit additional local journal; repeat in membership index order")
 
@@ -196,7 +196,8 @@ def _completion_command(args):
     if action == "paper-account-transfer":
         from ..services.paper_account_transfers import apply_paper_account_transfer
 
-        return apply_paper_account_transfer(args.root, _input(args), store=args.store, destination_root=args.destination_root)
+        return apply_paper_account_transfer(args.root, _input(args), store=args.store,
+                                           destination_root=args.destination_root, peer_roots=args.peer_root)
     from ..services.portfolio_horizon_review import (
         assess_portfolio_horizons,
         read_portfolio_horizon_review,

@@ -70,3 +70,17 @@ def test_cash_transition_rejects_missing_marks_and_incompatible_scales():
         risk.assess_cash_transition(scopes, ONE, (cash(AssetScaleSpec("IRR", 0), 1000),), ())
     with pytest.raises(ValueError, match="asset scales disagree"):
         risk.assess_cash_transition(scopes, ONE, (cash(AssetScaleSpec("USDT", 2), 1000),), ())
+
+
+def test_atomic_cash_batch_counts_internal_principal_only_once():
+    risk = policy(Fraction(9, 20))
+    scopes = {ONE: ((cash(USDT, 100_000_000), cash(BTC, 100_000_000)), ()),
+              TWO: ((cash(USDT, 100_000_000),), ())}
+    source = (cash(USDT, 1_000_000), cash(BTC, 100_000_000))
+    destination = (cash(USDT, 199_000_000),)
+    assert not risk.assess_cash_transition(scopes, ONE, source, ()).allowed
+    result = risk.assess_cash_batch(scopes, {ONE: (source, ()), TWO: (destination, ())})
+    assert result.allowed
+    assert all(row.previous == row.completed for row in result.bounds if not row.custody)
+    expensive = (cash(USDT, 100_000_000),)
+    assert not risk.assess_cash_batch(scopes, {ONE: (source, ()), TWO: (expensive, ())}).allowed

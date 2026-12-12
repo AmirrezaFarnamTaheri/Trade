@@ -260,6 +260,8 @@ def transfer_receipt(batch, side):
             result["pending_movement_ids"] = ids
         else:
             result["pending_movement_id"] = ids[0]
+    if "portfolio_guard" in request:
+        result["guard_sha256"] = digest(request["portfolio_guard"])
     if is_cross_journal(request):
         result.update(cross_journal_receipt(batch))
     return result
@@ -276,6 +278,31 @@ def cross_journal_receipt(batch):
             raise ValueError("cross-journal settlement requires distinct participants")
     return {"coordination_sha256": digest(coordination), "journal_refs": coordination["journal_refs"],
             "counterpart_verification": "REQUIRES_BOTH_JOURNALS"}
+
+
+def _verify_transfer_guard(registry, batch, record, result, side):
+    guard = batch["request"].get("portfolio_guard")
+    proof = result.get("portfolio_guard")
+    if guard is None:
+        if proof is not None:
+            raise ValueError("unguarded transfer cannot invent portfolio authorization")
+        return
+    request = batch["request"]
+    ref = digest(str((registry.root / "experiments.sqlite3").resolve()))
+    if (type(proof) is not dict or proof.get("guard_sha256") != digest(guard)
+            or proof.get("allowed") is not True or proof.get("atomic_local_publication") is not True
+            or proof.get("funded_authority") is not False or proof.get("journal_refs") != guard["journal_refs"]
+            or proof.get("members") != guard["members"]
+            or proof.get("financial_heads", {}).get(side) != record["financial_journal_snapshot"]["head"]
+            or not any(guard["journal_refs"][row["journal_index"]] == ref
+                       and row["account_id"] == record["account_id"]
+                       and row["expected_state_id"] == record["previous_state_id"] for row in guard["members"])):
+        raise ValueError("transfer portfolio guard proof differs from its registered action")
+    from .paper_portfolio_enrollment import verify_historical_enrollment
+
+    seq = registry.event_query("SELECT seq FROM {events} WHERE id=?", (batch["id"],)).fetchone()[0]
+    verify_historical_enrollment(registry, {**request, "mandate_id": request[side]["mandate_id"]}, proof,
+                                 instant(batch["consumed_at"]), before_seq=seq)
 
 
 def _verify_cross_journal_local(registry, batch, record, previous, leg, *, through_seq=None):
@@ -304,6 +331,7 @@ def _verify_cross_journal_local(registry, batch, record, previous, leg, *, throu
             or result.get("funded_authority") is not False
             or record["report"].get("settlement_scope") != f"ATOMIC_LOCAL_CROSS_JOURNAL_{batch['request']['asset']}_PAPER_ACCOUNTS"):
         raise ValueError("cross-journal settlement receipt differs from its local financial effect")
+    _verify_transfer_guard(registry, batch, record, result, side)
     verify_account_state(record, ancestor_heads=[previous["financial_journal_snapshot"]["head"]], registry=registry)
 
 
@@ -324,6 +352,7 @@ def _verify_complete_pair(registry, batch, record, side, *, through_seq=None):
                 or states[0]["revision"] != expected["expected_account_revision"] + 1
                 or states[0]["report"].get("paired_transfer") != transfer_receipt(batch, item["side"])):
             raise ValueError("paired transfer result contains a foreign account or amount")
+        _verify_transfer_guard(registry, batch, states[0], result, item["side"])
         if batch["request"]["operation"]["type"] in NET_OPERATIONS:
             # A local terminal marker and two matching report headers do not
             # prove that both native ledger effects actually exist.

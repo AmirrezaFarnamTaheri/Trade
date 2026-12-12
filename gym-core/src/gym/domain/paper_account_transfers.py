@@ -9,6 +9,7 @@ from .instruments.quanta import AssetScaleSpec
 from .market_models import fields, instant
 from .paper_financial_actions import pending_cash_fx
 from .paper_instruments import CASH_SCALES
+from .paper_order_actions import validate_portfolio_guard
 from .paper_treasury_actions import SCHEMA as TREASURY_SCHEMA
 from .paper_treasury_actions import quanta, validate_facts
 from .paper_treasury_transition import (
@@ -50,8 +51,10 @@ def is_cross_journal(request):
 
 def validate_request(value):
     pending = type(value) is dict and value.get("schema") in PENDING_SCHEMAS
+    guarded = type(value) is dict and "portfolio_guard" in value
     fields(value, "schema request_id transfer_id owner_id asset source destination as_of expires_at "
-           "max_fact_age_seconds source_facts destination_facts operation" + (" journal_scope" if pending else ""))
+           "max_fact_age_seconds source_facts destination_facts operation" + (" journal_scope" if pending else "")
+           + (" portfolio_guard" if guarded else ""))
     if pending and value["journal_scope"] not in ("SAME_JOURNAL", "CROSS_JOURNAL"):
         raise ValueError("pending reciprocal settlement requires an explicit journal scope")
     if len(json.dumps(value, allow_nan=False).encode()) > 65536:
@@ -74,11 +77,25 @@ def validate_request(value):
     for side in SIDES:
         validate_facts(value[side + "_facts"], at, value["max_fact_age_seconds"])
     operation = value["operation"]
+    if guarded:
+        _validate_transfer_guard(value)
     if value["schema"] in NET_SCHEMAS:
         _validate_netting(operation, at, scale, one_way=value["schema"] == CROSS_JOURNAL_SCHEMA, pending=pending,
                           batch=value["schema"] == BATCH_NET_SCHEMA)
     else:
         _validate_operation(operation, at, scale)
+
+
+def _validate_transfer_guard(value):
+    if (value["schema"] not in (NETTING_SCHEMA, CROSS_JOURNAL_SCHEMA)
+            or value["source"]["mandate_id"] != value["destination"]["mandate_id"]):
+        raise ValueError("guarded transfers require immediate net settlement within one declared mandate")
+    guard = value["portfolio_guard"]
+    validate_portfolio_guard(guard, value["source"]["account_id"])
+    destination_index = 1 if is_cross_journal(value) else 0
+    if not any(row["account_id"] == value["destination"]["account_id"]
+               and row["journal_index"] == destination_index for row in guard["members"]):
+        raise ValueError("portfolio guard requires its exact destination journal and account")
 
 
 def _validate_netting(operation, at, scale, *, one_way=False, pending=False, batch=False):

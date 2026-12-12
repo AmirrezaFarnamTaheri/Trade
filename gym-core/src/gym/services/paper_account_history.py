@@ -65,14 +65,23 @@ def require_recorded_portfolio_members(registry, history, member_states):
     rows = registry.event_query("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
         "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? "
         "AND json_extract(body,'$.account_id')=? AND (json_type(body,'$.report.portfolio_guard')='object' "
-        "OR json_type(body,'$.report.paired_transfer.journal_refs')='object')",
+        "OR json_type(body,'$.report.paired_transfer.journal_refs')='object' "
+        "OR json_type(body,'$.report.paired_transfer.guard_sha256')='text')",
         (FAMILY, registry.store, opening["account_id"]))
     verified = set(history.identities)
     for key, body in rows:
         if key not in verified:
             raise ValueError("recorded portfolio member evidence is outside canonical history")
         report = registry.read_record(key, body)["report"]
+        receipt = report.get("paired_transfer", {})
         proof = report.get("portfolio_guard")
+        if "guard_sha256" in receipt:
+            from .paper_account_transfer_records import RESULT, children
+
+            results = children(registry, receipt["batch_id"], RESULT)
+            if len(results) != 1 or results[0].get("portfolio_guard", {}).get("guard_sha256") != receipt["guard_sha256"]:
+                raise ValueError("recorded paired portfolio guard is missing or inconsistent")
+            proof = results[0]["portfolio_guard"]
         if proof is not None:
             for member in proof["members"]:
                 identity = (proof["journal_refs"][member["journal_index"]], member["account_id"])
@@ -80,7 +89,6 @@ def require_recorded_portfolio_members(registry, history, member_states):
                     raise ValueError("recorded portfolio member requires its original journal and account")
                 if member["expected_state_id"] not in member_states[identity]:
                     raise ValueError("recorded portfolio member history omits a previously observed state")
-        receipt = report.get("paired_transfer", {})
         if "journal_refs" in receipt and all(receipt[side]["mandate_id"] == opening["mandate_id"]
                                              for side in ("source", "destination")):
             required = {(receipt["journal_refs"][side], receipt[side]["account_id"])

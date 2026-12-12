@@ -78,7 +78,7 @@ def _engine_identity():
                                             lockfile=package.parents[1] / "uv.lock")
 
 
-def _predecessor(registry, request, consumed, initial, side):
+def _predecessor(registry, request, consumed, initial, side, *, coordinated=False):
     account_id = request[side]["account_id"]
     history = read_account_history(registry, account_id)
     if not history:
@@ -97,13 +97,14 @@ def _predecessor(registry, request, consumed, initial, side):
     additional = 2 if request["operation"]["type"] == "INITIATE" else 1
     require_revision_capacity(registry, previous, additional=additional)
     if request["operation"]["type"] in ("INITIATE", NET_SETTLE):
-        require_unenrolled_cash_instruction(registry, request["owner_id"], request[side]["mandate_id"])
+        if not coordinated:
+            require_unenrolled_cash_instruction(registry, request["owner_id"], request[side]["mandate_id"])
         require_snapshot_headroom(registry, previous)
         require_settled_account(previous)
     return previous
 
 
-def _register(registry, request, consumed):
+def _register(registry, request, consumed, *, coordinated=False):
     identity = digest({"request": request, "store": registry.store})
     existing = find_batches(registry, "request_id", request["request_id"])
     if existing:
@@ -112,7 +113,7 @@ def _register(registry, request, consumed):
         return existing[0]
     validate_consumption(request, consumed)
     initial = initial_transfer(registry, request)
-    previous = {side: _predecessor(registry, request, consumed, initial, side) for side in SIDES}
+    previous = {side: _predecessor(registry, request, consumed, initial, side, coordinated=coordinated) for side in SIDES}
     batch = registry.append("EXPERIMENT", None, _batch_values(request, consumed, identity, previous, initial))
     for side in SIDES:
         _register_leg(registry, batch, side, previous[side])
@@ -215,7 +216,7 @@ def _publish_side(registry, batch, leg, previous):
                           request["request_id"], decision_as_of=request["as_of"], current_treasury=current)
 
 
-def _publish(registry, batch):
+def _publish(registry, batch, *, assessment=None):
     if _engine_identity() != batch["source_identity"]:
         raise ValueError("unfinished paired transfer requires its registered source and runtime")
     legs = children(registry, batch["id"], LEG)
@@ -228,12 +229,12 @@ def _publish(registry, batch):
             raise ValueError("paired transfer predecessor is no longer authoritative")
         verify_account_state(previous)
         request = batch["request"]
-        if request["operation"]["type"] in ("INITIATE", NET_SETTLE):
+        if assessment is None and request["operation"]["type"] in ("INITIATE", NET_SETTLE):
             require_unenrolled_cash_instruction(registry, request["owner_id"], request[leg["side"]]["mandate_id"])
         states[leg["side"]] = _publish_side(registry, batch, leg, previous)
     registry.append("RESULT", batch["id"], {"family": FAMILY, "record_type": RESULT,
         "request_sha256": batch["request_sha256"], "state_ids": {side: state["id"] for side, state in states.items()},
-        "funded_authority": False})
+        "funded_authority": False, **_guard_receipt(batch["request"], assessment, states)})
     return states
 
 
@@ -262,20 +263,77 @@ def _response(registry, batch, states):
     return {"schema": "tradinggym-paper-account-transfer-result/1", "transfer_id": batch["request"]["transfer_id"],
             "request_id": batch["request"]["request_id"], "batch_id": batch["id"],
             "request_sha256": batch["request_sha256"], "source": verify_account_state(states["source"]),
-            "destination": verify_account_state(states["destination"]), "funded_authority": False}
+            "destination": verify_account_state(states["destination"]), "funded_authority": False,
+            **_saved_guard(children(registry, batch["id"], RESULT)[0])}
 
 
-def apply_paper_account_transfer(root, request, *, store="demo", destination_root=None):
+def _saved_guard(receipt):
+    return {"portfolio_guard": receipt["portfolio_guard"]} if "portfolio_guard" in receipt else {}
+
+
+def _guard_receipt(request, assessment, states):
+    if assessment is None:
+        return {}
+    from .paper_workspace import assess_paired_cash_guard
+
+    return {"portfolio_guard": assess_paired_cash_guard(request, assessment, states)}
+
+
+def _prepare_guard(portfolio, request, consumed):
+    from .paper_workspace import prepare_enrolled_cash_guard
+
+    return prepare_enrolled_cash_guard(*portfolio, {**request, "mandate_id": request["source"]["mandate_id"]},
+                                       consumed_at=consumed)
+
+
+def _guarded_same_journal(registry, portfolio, request, consumed):
+    existing = find_batches(registry, "request_id", request["request_id"])
+    if existing:
+        batch = _register(registry, request, consumed)
+        states = _saved(registry, batch)
+        if states is None:
+            raise ValueError("guarded paired settlement lacks its atomic result")
+    else:
+        assessment = _prepare_guard(portfolio, request, consumed)
+        batch = _register(registry, request, consumed, coordinated=True)
+        states = _publish(registry, batch, assessment=assessment)
+    return _response(registry, batch, states)
+
+
+def _guarded_net_transfer(root, destination_root, peer_roots, request, *, store):
+    from .paper_workspace import _assessment_paths
+
+    peers = (destination_root, *peer_roots) if destination_root is not None else peer_roots
+    paths = _assessment_paths(root, peers)
+    refs = [digest(str(path)) for path in paths]
+    if request["portfolio_guard"]["journal_refs"] != refs:
+        raise ValueError("portfolio guard journal path binding differs")
+    with atomic_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
+        portfolio = registries, refs
+        consumed = now_utc()
+        if destination_root is None:
+            return _guarded_same_journal(registries[refs[0]], portfolio, request, consumed)
+        side_refs = dict(zip(SIDES, refs[:2], strict=True))
+        selected = {side: registries[ref] for side, ref in side_refs.items()}
+        return _settle_cross_journals(selected, side_refs, request, consumed, store, portfolio=portfolio)
+
+
+def apply_paper_account_transfer(root, request, *, store="demo", destination_root=None, peer_roots=()):
     """Transfer or net declared cash with exactly-once paired PAPER effects."""
     request = json.loads(json.dumps(request, allow_nan=False))
     with research_decimal_context(160):
         validate_request(request)
-    if is_cross_journal(request):
-        if destination_root is None:
-            raise ValueError("cross-journal settlement requires an explicit destination root")
-        return _cross_journal_transfer(root, destination_root, request, store=store)
-    if destination_root is not None:
+    cross = is_cross_journal(request)
+    if cross and destination_root is None:
+        raise ValueError("cross-journal settlement requires an explicit destination root")
+    if not cross and destination_root is not None:
         raise ValueError("destination root requires the cross-journal settlement schema")
+    if "portfolio_guard" in request:
+        return _guarded_net_transfer(root, destination_root, peer_roots, request, store=store)
+    if peer_roots:
+        raise ValueError("additional peers require an explicit transfer portfolio guard")
+    if cross:
+        return _cross_journal_transfer(root, destination_root, request, store=store)
     journal = Path(root) / "experiments.sqlite3"
     if not journal.is_file() or journal.is_symlink():
         raise ValueError("an existing regular paired paper account journal is required")
@@ -391,7 +449,7 @@ def _cross_journal_transfer(root, destination_root, request, *, store):
         return _settle_cross_journals(registries, refs, request, now_utc(), store)
 
 
-def _settle_cross_journals(registries, refs, request, consumed, store):
+def _settle_cross_journals(registries, refs, request, consumed, store, *, portfolio=None):
     identity = digest({"request": request, "store": store})
     existing = {side: find_batches(registry, "request_id", request["request_id"])
                 for side, registry in registries.items()}
@@ -403,7 +461,9 @@ def _settle_cross_journals(registries, refs, request, consumed, store):
     validate_consumption(request, consumed)
     for registry in registries.values():
         initial_transfer(registry, request)
-    previous = {side: _predecessor(registries[side], request, consumed, None, side) for side in SIDES}
+    assessment = _prepare_guard(portfolio, request, consumed) if portfolio is not None else None
+    previous = {side: _predecessor(registries[side], request, consumed, None, side, coordinated=assessment is not None)
+                for side in SIDES}
     values = _batch_values(request, consumed, identity, previous, None)
     coordination = {"journal_refs": refs, "predecessor_ids": {side: prior["id"] for side, prior in previous.items()}}
     batches, states = {}, {}
@@ -416,7 +476,8 @@ def _settle_cross_journals(registries, refs, request, consumed, store):
     receipt = {"family": FAMILY, "record_type": RESULT, "request_sha256": identity,
                "batch_ids": {side: batches[side]["id"] for side in SIDES},
                "state_ids": {side: states[side]["id"] for side in SIDES},
-               "coordination_sha256": digest(coordination), "funded_authority": False}
+               "coordination_sha256": digest(coordination), "funded_authority": False,
+               **_guard_receipt(request, assessment, states)}
     for side in SIDES:
         registries[side].append("RESULT", batches[side]["id"], receipt)
     return verify_cross_journal_pair(registries, refs, request, identity, batches)
@@ -454,4 +515,4 @@ def verify_cross_journal_pair(registries, refs, request, identity, batches):
             "request_id": request["request_id"], "request_sha256": identity, "batch_ids": receipt["batch_ids"],
             "coordination_sha256": binding["coordination_sha256"], "source": states["source"],
             "destination": states["destination"], "counterpart_native_histories_verified": True,
-            "funded_authority": False, "external_settlement_verified": False}
+            "funded_authority": False, "external_settlement_verified": False, **_saved_guard(receipt)}

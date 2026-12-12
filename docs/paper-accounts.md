@@ -349,3 +349,35 @@ enrollment keep their existing action contracts. Registration still
 cannot discover an undeclared independent journal or authenticate its
 owner. This is not a multi-leg cross-currency rebalance, automatic cash
 allocation, external FX execution, or funded authority.
+
+### Enrolled paired cash settlement
+
+An immediate `NET_SETTLE` request in the existing /3 (same journal) or
+/4 (cross-journal) transfer schema may include the shared
+`portfolio_guard` packet. Both transfer endpoints must share the declared
+enrolled owner and mandate. Use
+`gymctl workbench paper-account-transfer ROOT INPUT` with
+`--destination-root DESTINATION` for cross-journal settlement and repeated
+`--peer-root PEER` for additional enrolled journals in membership-index
+order. Journal index zero is the source; the destination is index one for
+cross-journal and index zero for same-journal settlement.
+
+All enrolled members are verified and locked before recording any new
+effect. Both native states and their terminal receipt are published in one
+attached-journal transaction. The exact combined balance transition is
+tested as a single indivisible effect under all declared stress scenarios:
+internal principal does not reduce aggregate equity, but fees do; each
+participant must independently fund its net payable amount and fee without
+consuming unrelated reservations. The terminal receipt binds the preceding
+enrollment, guard, member state IDs and both actual native financial heads.
+Subsequent guarded execution retains those observed state dependencies,
+including verification-only peers. A failed second leg or risk limit
+rolls back both effects. Completed exact retries remain historical,
+including after policy expiration.
+
+New unguarded paired settlements affecting enrolled members are still
+refused. Existing unguarded historical closure and standalone contracts
+remain available. This is immediate local PAPER paired netting, not
+general N-party multilateral clearing, external payment finality or
+simultaneous multi-currency optimization. Coordinated reserve changes and
+new non-paired outflows remain blocked for enrolled groups.
