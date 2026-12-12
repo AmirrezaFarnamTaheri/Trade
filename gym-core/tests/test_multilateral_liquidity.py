@@ -9,8 +9,15 @@ import pytest
 
 from gym.domain.accounting.double_entry_ledger import FinancialEnvironment, LedgerScope
 from gym.domain.instruments.quanta import AssetScaleSpec
-from gym.services.treasury.liquidity_contracts import DatedLiability, DatedTransfer, LiquidityAccount
-from gym.services.treasury.liquidity_io import LIQUIDITY_CLEARING_SCHEMA, evaluate_liquidity_body
+from gym.services.treasury.liquidity_contracts import (
+    DatedLiability,
+    DatedTransfer,
+    LiquidityAccount,
+)
+from gym.services.treasury.liquidity_io import (
+    LIQUIDITY_CLEARING_SCHEMA,
+    evaluate_liquidity_body,
+)
 
 AT = datetime(2026, 12, 13, tzinfo=UTC)
 USD = AssetScaleSpec("USD", 2)
