@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from .accounting.double_entry_ledger import AccountClass as C
-from .accounting.double_entry_ledger import JournalPosting, transfer
+from .accounting.double_entry_ledger import JournalPosting, LedgerAccount, transfer
 from .decision_workflow import QUOTE
 from .market_models import instant
 from .model import iso
@@ -154,6 +154,26 @@ def plan_treasury_transition(previous, request, *, initiated_at=None, capture_ac
         _capture_access(current, request)
     validate_state(current)
     return current, steps
+
+
+def outflow_risk_scenarios(balances, current, operation):
+    """Project terminal custody without inventing evidence or posting a settlement."""
+    if not operation["type"].endswith("_INITIATE"):
+        return {}
+    movements = pending_movements(current)
+    if len(movements) != 1 or movements[0]["movement_id"] != operation["movement_id"]:
+        raise ValueError("guarded outflow requires exactly its newly initiated movement")
+    movement = movements[0]
+    scale, principal = movement_scale(movement), movement["amount_quanta"]
+    transit = LedgerAccount(scale, C.ASSET_IN_TRANSIT, MOVEMENT_PREFIX + movement["movement_id"])
+    settled = dict(balances)
+    if settled.pop(transit, None) != principal:
+        raise ValueError("guarded outflow differs from its native transit balance")
+    returned = dict(settled)
+    target = (LedgerAccount(scale, C.RESERVATION_HOLD, TREASURY_HOLD) if movement["kind"] == "PAYMENT"
+              else LedgerAccount(scale, C.ASSET_AVAILABLE))
+    returned[target] = returned.get(target, 0) + principal
+    return {"SETTLED": tuple(settled.items()), "RETURNED": tuple(returned.items())}
 
 
 def _available_cash(previous, scale):

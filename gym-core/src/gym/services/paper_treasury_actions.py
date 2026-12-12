@@ -50,7 +50,8 @@ def _current(registry, request, consumed_at):
     if not history:
         raise ValueError("paper account is not initialized")
     previous = history[-1]
-    require_revision_capacity(registry, previous)
+    guarded_outflow = "portfolio_guard" in request and request["operation"]["type"].endswith("_INITIATE")
+    require_revision_capacity(registry, previous, additional=2 if guarded_outflow else 1)
     if not request["operation"]["type"].endswith("ACKNOWLEDGE"):
         require_snapshot_headroom(registry, previous)
     if previous["revision"] != request["expected_account_revision"]:
@@ -71,16 +72,22 @@ def _current(registry, request, consumed_at):
     return previous
 
 
-def _register(registry, request, consumed_at):
-    identity = digest({"request": request, "store": registry.store})
-    rows = registry.conn.execute("SELECT id,body FROM events WHERE json_extract(body,'$.family')=? "
+def _existing(registry, request):
+    rows = registry.event_query("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
         "AND json_extract(body,'$.record_type')='TREASURY_ACTION' AND json_extract(body,'$.store')=? "
         "AND json_extract(body,'$.account_id')=? AND json_extract(body,'$.request_id')=? LIMIT 2",
         (FAMILY, registry.store, request["account_id"], request["request_id"])).fetchall()
     if len(rows) > 1:
         raise ValueError("duplicate treasury action registration")
-    if rows:
-        registration = registry.read_record(*rows[0])
+    return registry.read_record(*rows[0]) if rows else None
+
+
+def _register(registry, request, consumed_at, *, coordinated=False):
+    if coordinated != ("portfolio_guard" in request):
+        raise ValueError("treasury portfolio guard requires its locked journal context")
+    identity = digest({"request": request, "store": registry.store})
+    registration = _existing(registry, request)
+    if registration is not None:
         if registration["request_sha256"] != identity or registration["request"] != request:
             raise ValueError("treasury action request identity is bound to different inputs")
         return registration
@@ -88,7 +95,7 @@ def _register(registry, request, consumed_at):
 
     require_unpaired_treasury_action(registry, request)
     previous = _current(registry, request, consumed_at)
-    if not request["operation"]["type"].endswith("ACKNOWLEDGE"):
+    if not coordinated and not request["operation"]["type"].endswith("ACKNOWLEDGE"):
         require_unenrolled_cash_instruction(registry, request["owner_id"], request["mandate_id"])
     planned, _ = plan_treasury_transition(previous, request, initiated_at=iso(consumed_at), capture_access=True)
     return registry.append("EXPERIMENT", previous["id"], {"family": FAMILY, "record_type": "TREASURY_ACTION",
@@ -139,7 +146,7 @@ def _simulate(registration, previous):
         return current, snapshot, account_projection(path, registration["account_id"]), receipts
 
 
-def _publish(registry, registration):
+def _publish(registry, registration, *, assessment=None):
     history = read_account_history(registry, registration["account_id"])
     previous = history[-1]
     if (previous["id"] != registration["previous_state_id"]
@@ -151,9 +158,16 @@ def _publish(registry, registration):
     verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"] for row in history[:-1]])
     if _engine_identity() != registration["source_identity"]:
         raise ValueError("unfinished treasury replay requires its registered source and runtime")
-    if not request["operation"]["type"].endswith("ACKNOWLEDGE"):
+    if (assessment is not None) != ("portfolio_guard" in request):
+        raise ValueError("treasury portfolio guard requires its locked journal context")
+    if assessment is None and not request["operation"]["type"].endswith("ACKNOWLEDGE"):
         require_unenrolled_cash_instruction(registry, request["owner_id"], request["mandate_id"])
     current, artifact, account, receipts = _simulate(registration, previous)
+    guard_fields = {}
+    if assessment is not None:
+        from .paper_workspace import assess_treasury_guard
+
+        guard_fields["portfolio_guard"] = assess_treasury_guard(request, assessment, artifact, current)
     report = {"status": "TREASURY_ACTION_APPLIED", "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
         "operation": request["operation"], "facts": request["facts"], "facts_basis": "CALLER_SUPPLIED_UNVERIFIED_WITH_DECLARED_CLOCKS",
         "account": account, "financial_head": artifact["head"], "financial_journal": {
@@ -170,7 +184,7 @@ def _publish(registry, registration):
         "freshness_scope": "AT_REGISTRATION_ONLY_EXACT_RETRIES_ARE_HISTORICAL",
         "access_scope": "EXPLICIT_ACTION_FACTS_CONSTRAIN_FUTURE_TRADING_UNTIL_FRESH_DECLARATION",
         "owner_authenticated": False, "facts_authenticity_verified": False,
-        "funded_authority": False, "order_submitted": False, "treasury_payments_executed": False}
+        "funded_authority": False, "order_submitted": False, "treasury_payments_executed": False, **guard_fields}
     return append_account_state(registry, registration["id"], previous["opening_declaration"], previous, report,
         artifact, registration["request_id"], decision_as_of=request["as_of"], current_treasury=current)
 
@@ -185,11 +199,45 @@ def _response(record, registration):
     return verify_account_state(record)
 
 
-def apply_paper_treasury_action(root, request, *, store="demo"):
+def _guarded_treasury(root, request, peer_roots, store):
+    from .paper_account_history import verify_treasury_lineage
+    from .paper_account_transfers import atomic_paper_journals
+    from .paper_snapshot_pages import bind_state
+    from .paper_workspace import _assessment_paths, prepare_enrolled_cash_guard
+
+    paths = _assessment_paths(root, peer_roots)
+    refs = [digest(str(path)) for path in paths]
+    if request["portfolio_guard"]["journal_refs"] != refs:
+        raise ValueError("portfolio guard journal path binding differs")
+    with atomic_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
+        registry = registries[refs[0]]
+        consumed = now_utc()
+        existing = _existing(registry, request)
+        if existing is None:
+            assessment = prepare_enrolled_cash_guard(registries, refs, request, consumed_at=consumed)
+            registration = _register(registry, request, consumed, coordinated=True)
+            record = _publish(registry, registration, assessment=assessment)
+        else:
+            registration = _register(registry, request, consumed, coordinated=True)
+            record = _saved(registry, registration)
+            if record is None:
+                raise ValueError("guarded treasury instruction lacks its atomic result")
+        prior = registry.event_query("SELECT id,body FROM {events} WHERE id=?", (registration["previous_state_id"],)).fetchone()
+        if prior is None:
+            raise ValueError("treasury action predecessor is missing")
+        verify_treasury_lineage(registry, record, bind_state(registry, registry.read_record(*prior)))
+        return _response(record, registration)
+
+
+def apply_paper_treasury_action(root, request, *, store="demo", peer_roots=()):
     """Apply explicit PAPER treasury changes once; retries return their original historical receipt."""
     request = json.loads(json.dumps(request, allow_nan=False))
     with research_decimal_context(160):
         validate_request(request)
+    if "portfolio_guard" in request:
+        return _guarded_treasury(root, request, peer_roots, store)
+    if peer_roots:
+        raise ValueError("peer journals require an explicit treasury portfolio guard")
     journal = Path(root) / "experiments.sqlite3"
     if not journal.is_file() or journal.is_symlink():
         raise ValueError("an existing regular paper account journal is required")

@@ -7,6 +7,7 @@ from .decision_contracts import identifier
 from .decision_workflow import QUOTE, amount, integer
 from .market_models import fields, instant
 from .paper_instruments import cash_scale
+from .paper_order_actions import validate_portfolio_guard
 from .persistent_paper import MAX_REVISIONS, treasury_reserve
 
 SCHEMA = "tradinggym-paper-treasury-action/1"
@@ -68,8 +69,10 @@ def _validate_operation(operation, at, scale):
 
 def validate_request(value):
     versioned = type(value) is dict and value.get("schema") == DENOMINATED_SCHEMA
+    guarded = type(value) is dict and "portfolio_guard" in value
     fields(value, "schema request_id owner_id mandate_id account_id expected_account_revision as_of expires_at "
-           "max_fact_age_seconds facts operation" + (" quote_asset" if versioned else ""))
+           "max_fact_age_seconds facts operation" + (" quote_asset" if versioned else "")
+           + (" portfolio_guard" if guarded else ""))
     scale = cash_scale(value.get("quote_asset", "USDT"))
     if versioned and scale == QUOTE:
         raise ValueError("versioned treasury action requires a non-USDT quote denomination")
@@ -84,6 +87,10 @@ def validate_request(value):
         raise ValueError("treasury action expiry must follow its cutoff within one day")
     validate_facts(value["facts"], at, value["max_fact_age_seconds"])
     _validate_operation(value["operation"], at, scale)
+    if guarded:
+        if value["operation"]["type"].endswith("ACKNOWLEDGE"):
+            raise ValueError("portfolio guard is only valid for a new treasury instruction")
+        validate_portfolio_guard(value["portfolio_guard"], value["account_id"])
 
 
 def validate_consumption(value, consumed_at):

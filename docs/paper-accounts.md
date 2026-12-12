@@ -381,3 +381,32 @@ remain available. This is immediate local PAPER paired netting, not
 general N-party multilateral clearing, external payment finality or
 simultaneous multi-currency optimization. Coordinated reserve changes and
 new non-paired outflows remain blocked for enrolled groups.
+
+### Enrolled treasury reserve and outflow instructions
+
+A new `SET_RESERVE`, `PAYMENT_INITIATE`, or `TRANSFER_INITIATE` treasury
+action in the existing /1 or denominated /2 request schema may now carry
+the shared `portfolio_guard` packet. Use
+`gymctl workbench paper-treasury-action ROOT INPUT --peer-root PEER`
+with peers in journal-index order. Every enrolled member must be present
+with its exact verified state, matching current reciprocal enrollment,
+and registered risk policy. The target's exact native reserve or cash
+movement is assessed under aggregate hard limits and all seven stress
+scenarios before committing the instruction and its account state together.
+A guarded outflow reserves enough account revisions for acknowledgement.
+
+A new outflow is assessed not only in transit but also under both possible
+terminal outcomes: settled principal leaves marked wealth; returned
+principal becomes available cash or reinstates its payment reserve, with
+the original fee retained. These projections are risk scenarios, not
+fabricated settlement acknowledgements or financial postings. The guarded
+receipt binds its historical enrollment, financial head, membership and
+terminal outcome risk bounds. While any enrolled member has a pending
+treasury movement, new guarded admissions and cash execution are refused;
+existing acknowledgement/closure and exact committed retries remain
+available even after policy expiry or frozen access. New unguarded treasury
+instructions still fail closed for enrolled groups.
+
+This is single-target treasury execution with coordinated group checks,
+not a simultaneous multi-leg reserve/FX allocation, external settlement
+verification or funded trading authority.

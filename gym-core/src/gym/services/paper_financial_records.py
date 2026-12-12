@@ -42,24 +42,12 @@ def require_unused_quote(registry, request, *, before_seq=2**63 - 1):
 
 
 def _verify_cash_guard(registry, registration, previous, report, before_seq):
-    guard = registration["request"].get("portfolio_guard")
-    proof = registration.get("portfolio_guard")
-    if guard is None:
-        if proof is not None or "portfolio_guard" in report:
-            raise ValueError("unguarded FX cannot invent portfolio authorization")
-        return
-    if (type(proof) is not dict or report.get("portfolio_guard") != proof
-            or proof.get("guard_sha256") != digest(guard) or proof.get("allowed") is not True
-            or proof.get("atomic_local_publication") is not True or proof.get("funded_authority") is not False
-            or proof.get("journal_refs") != guard["journal_refs"] or proof.get("members") != guard["members"]
-            or proof.get("financial_head") != report["financial_head"]
-            or not any(row["journal_index"] == 0 and row["account_id"] == previous["account_id"]
-                       and row["expected_state_id"] == previous["id"] for row in guard["members"])):
-        raise ValueError("FX portfolio guard proof differs from its registered action")
-    from .paper_portfolio_enrollment import verify_historical_enrollment
+    from .paper_portfolio_enrollment import verify_single_cash_guard
 
-    verify_historical_enrollment(registry, registration["request"], proof,
-                                 instant(registration["consumed_at"]), before_seq=before_seq)
+    if registration.get("portfolio_guard") != report.get("portfolio_guard"):
+        raise ValueError("FX portfolio guard proof differs from its registered action")
+    verify_single_cash_guard(registry, registration["request"], previous, report,
+                             instant(registration["consumed_at"]), before_seq=before_seq)
 
 
 def verify_financial_lineage(registry, record, previous):

@@ -164,6 +164,16 @@ def verify_treasury_lineage(registry, record, previous):
             or registration.get("request_sha256") != digest({"request": registration["request"], "store": registry.store})):
         raise ValueError("treasury contract changed without its registered canonical action")
     validate_treasury_registration(record, previous, registration)
+    if "portfolio_guard" in registration["request"] or "portfolio_guard" in record["report"]:
+        from .paper_portfolio_enrollment import verify_single_cash_guard
+
+        seq = registry.event_query("SELECT seq FROM {events} WHERE id=?", (registration["id"],)).fetchone()[0]
+        proof = verify_single_cash_guard(registry, registration["request"], previous, record["report"],
+                                         instant(registration["consumed_at"]), before_seq=seq)
+        expected = {"SETTLED", "RETURNED"} if registration["request"]["operation"]["type"].endswith("_INITIATE") else set()
+        if proof is not None and (type(proof.get("outcome_bounds")) is not dict
+                                  or proof["outcome_bounds"].keys() != expected):
+            raise ValueError("treasury portfolio guard lacks its terminal outcome checks")
     require_unpaired_treasury_action(registry, registration["request"])
     version = registration.get("transition_version", 1)
     if version not in (1, 2):

@@ -51,7 +51,7 @@ def _add_persistent_paper_arguments(actions):
             parser.add_argument("--evidence-root", type=Path, required=True)
         if action == "paper-order-action":
             parser.add_argument("--evidence-root", type=Path, help="required for a new native order admission")
-        if action in ("paper-order-action", "paper-financial-action"):
+        if action in ("paper-order-action", "paper-financial-action", "paper-treasury-action"):
             parser.add_argument("--peer-root", action="append", type=Path, default=[],
                                 help="additional journal for an explicit portfolio guard; repeat in membership index order")
         if action == "paper-account-bridge":
@@ -76,7 +76,7 @@ def _persistent_paper_command(args):
     if args.workbench_action == "paper-treasury-action":
         from ..services.paper_treasury_actions import apply_paper_treasury_action
 
-        return apply_paper_treasury_action(args.root, _input(args), store=args.store)
+        return apply_paper_treasury_action(args.root, _input(args), store=args.store, peer_roots=args.peer_root)
     if args.workbench_action == "portfolio-evidence-review":
         from ..services.portfolio_evidence_review import assess_portfolio_evidence
 

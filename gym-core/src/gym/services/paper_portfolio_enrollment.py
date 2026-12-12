@@ -222,3 +222,21 @@ def verify_historical_enrollment(registry, request, proof, consumed_at, *, befor
             or instant(record["recorded_at"]) > at
             or not terms.valid_from <= at <= consumed_at < terms.expires_at):
         raise ValueError("portfolio guard differs from its historical enrolled policy")
+
+
+def verify_single_cash_guard(registry, request, previous, report, consumed_at, *, before_seq):
+    """Verify a local guarded cash proof against its immutable preceding state and policy."""
+    guard, proof = request.get("portfolio_guard"), report.get("portfolio_guard")
+    if guard is None:
+        if "portfolio_guard" in report:
+            raise ValueError("unguarded cash instruction cannot invent portfolio authorization")
+        return None
+    if (type(proof) is not dict or proof.get("guard_sha256") != digest(guard)
+            or proof.get("allowed") is not True or proof.get("atomic_local_publication") is not True
+            or proof.get("funded_authority") is not False or proof.get("journal_refs") != guard["journal_refs"]
+            or proof.get("members") != guard["members"] or proof.get("financial_head") != report["financial_head"]
+            or not any(row["journal_index"] == 0 and row["account_id"] == previous["account_id"]
+                       and row["expected_state_id"] == previous["id"] for row in guard["members"])):
+        raise ValueError("cash portfolio guard proof differs from its registered action")
+    verify_historical_enrollment(registry, request, proof, consumed_at, before_seq=before_seq)
+    return proof

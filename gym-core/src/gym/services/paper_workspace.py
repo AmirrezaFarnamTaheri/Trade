@@ -439,6 +439,11 @@ def _guard_inputs(registries, refs, request, *, consumed_at):
     for ref, history in histories:
         require_recorded_portfolio_members(registries[ref], history, member_states)
     enrollment = validate_enrolled_portfolio(registries, request, member_states, risk, consumed_at)
+    if enrollment is not None:
+        from ..domain.persistent_paper_treasury import pending_movements, treasury_state
+
+        if any(pending_movements(treasury_state(history[-1])) for _, history in histories):
+            raise ValueError("enrolled portfolio has pending treasury movements; settle before new execution")
     return risk, histories, inputs, enrollment, _verified_peer_pairs(registries, histories)
 
 
@@ -500,28 +505,53 @@ def assess_paired_cash_guard(request, assessment, states):
             "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
 
 
-def assess_cash_fx_guard(registries, refs, request, artifact, *, consumed_at):
-    """Assess the exact unpublished FX effect with the enrolled group locked."""
-    from .paper_financial_records import require_unused_quote
-
-    risk, histories, inputs, enrollment, pairs = prepare_enrolled_cash_guard(registries, refs, request, consumed_at=consumed_at)
-    for registry in registries.values():
-        require_unused_quote(registry, request)
-    target = next(history[-1] for ref, history in histories
-                  if ref == refs[0] and history[-1]["account_id"] == request["account_id"])
-    with TemporaryDirectory(prefix="tradinggym-fx-guard-") as temporary:
+def _assess_single_cash_guard(request, assessment, artifact):
+    risk, histories, inputs, enrollment, pairs = assessment
+    target = next(history[-1] for _, history in histories
+                  if history[-1]["account_id"] == request["account_id"])
+    with TemporaryDirectory(prefix="tradinggym-cash-guard-") as temporary:
         planned = restore_journal(artifact, request["account_id"], Path(temporary) / "financial.sqlite3")
     if planned.reconciliation_breaks:
-        raise ValueError("portfolio guard cannot authorize unreconciled FX")
+        raise ValueError("portfolio guard cannot authorize unreconciled cash effect")
     _assessment_cash_policy(target["opening_declaration"], planned, risk.policy)
     report = risk.policy.assess_cash_transition(inputs, account_scope(request["account_id"]),
                                                 planned.balances, planned.orders)
     guard = request["portfolio_guard"]
-    return {"guard_sha256": digest(guard), "journal_refs": refs, "members": guard["members"],
+    proof = {"guard_sha256": digest(guard), "journal_refs": guard["journal_refs"], "members": guard["members"],
             "enrollment_sha256": enrollment, "financial_head": artifact["head"], "allowed": report.allowed,
             "reason": report.reason, "bounds": risk_bounds(report), "cross_journal_pairs_verified": pairs,
             "atomic_local_publication": True, "funded_authority": False,
             "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
+    return proof, planned
+
+
+def assess_cash_fx_guard(registries, refs, request, artifact, *, consumed_at):
+    """Assess the exact unpublished FX effect with the enrolled group locked."""
+    from .paper_financial_records import require_unused_quote
+
+    assessment = prepare_enrolled_cash_guard(registries, refs, request, consumed_at=consumed_at)
+    for registry in registries.values():
+        require_unused_quote(registry, request)
+    return _assess_single_cash_guard(request, assessment, artifact)[0]
+
+
+def assess_treasury_guard(request, assessment, artifact, current):
+    """Assess immediate reserve/outflow effects and both possible terminal cash outcomes."""
+    from ..domain.paper_treasury_transition import outflow_risk_scenarios
+
+    proof, native = _assess_single_cash_guard(request, assessment, artifact)
+    if not proof["allowed"]:
+        raise ValueError(proof["reason"])
+    risk, _, inputs, _, _ = assessment
+    scenarios = outflow_risk_scenarios(native.balances, current, request["operation"])
+    outcomes = {}
+    for outcome, balances in scenarios.items():
+        result = risk.policy.assess_cash_transition(inputs, account_scope(request["account_id"]), balances, native.orders)
+        if not result.allowed:
+            raise ValueError(f"{outcome} treasury outcome: {result.reason}")
+        outcomes[outcome] = risk_bounds(result)
+    proof["outcome_bounds"] = outcomes
+    return proof
 
 
 def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):
