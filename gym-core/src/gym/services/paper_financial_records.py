@@ -90,6 +90,10 @@ def verify_financial_lineage(registry, record, previous):
         raise ValueError("financial action scope, chronology or native event binding differs")
     _verify_cash_guard(registry, registration, previous, report, row[0])
     require_unused_quote(registry, request, before_seq=row[0])
+    if report.get("portfolio_guard", {}).get("fx_batch_sha256") is not None:
+        from .paper_fx_batch import verify_batch_leg
+
+        verify_batch_leg(registry, registration, record)
     with TemporaryDirectory(prefix="tradinggym-financial-action-verify-") as temporary:
         path = Path(temporary) / "financial.sqlite3"
         native = restore_journal(record["financial_journal_snapshot"], record["account_id"], path)

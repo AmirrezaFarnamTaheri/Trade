@@ -410,3 +410,38 @@ instructions still fail closed for enrolled groups.
 This is single-target treasury execution with coordinated group checks,
 not a simultaneous multi-leg reserve/FX allocation, external settlement
 verification or funded trading authority.
+
+### Atomic multi-account FX allocation
+
+Use `gymctl workbench paper-fx-batch ROOT INPUT --peer-root PEER` with
+additional peers in the shared portfolio guard's journal-index order.
+The new request schema `tradinggym-paper-fx-batch/1` has exactly
+`schema`, `request_id`, `portfolio_guard`, and `actions`. Supply two to
+eight native `CASH_FX_EXECUTE` financial-action requests, one per distinct
+account, without individual guard fields. All actions must share the same
+declared owner, mandate, and execution cutoff; the first action is in
+the primary journal. The shared guard covers every enrolled member,
+including verification-only peers. Each individual action keeps its
+existing exact revision, validity, quote, rights, denomination, capacity,
+fee and custody checks. Quote evidence references must be distinct across
+the batch and unused in the selected journals.
+
+All native conversions are prepared and assessed together as one
+indivisible cash effect under the registered aggregate risk policy.
+The existing atomic attached-journal transaction publishes every native
+account state and reciprocal batch completion receipt, or none.
+Independent cash ownership is preserved. Destination proceeds remain
+unsettled until the separately declared `CASH_FX_SETTLE` action for each
+account; no conversion may fund another using those proceeds. Historical
+retries return the original batch results without executing again.
+Each local leg is bound to the batch receipt; new guarded execution and
+enrollment registration check reciprocal latest-batch receipts and their
+state anchors. A surviving member detects a missing independently
+restored counterpart. Completed settlement obligations remain closable
+after policy expiry.
+
+This is atomic execution of a caller-declared multi-account FX allocation,
+not an optimizer that chooses targets or automatically executes a mixed
+transfer/FX/order rebalance. It is local PAPER accounting on the existing
+bounded journal group, not authenticated venue quotes, distributed
+settlement, real-market profitability evidence or funded authority.

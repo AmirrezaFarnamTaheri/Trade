@@ -54,7 +54,7 @@ from .persistent_paper_snapshots import (
 
 
 def _existing(registry, request):
-    rows = registry.conn.execute("SELECT id,body FROM events WHERE json_extract(body,'$.family')=? "
+    rows = registry.event_query("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
         "AND json_extract(body,'$.record_type')=? AND json_extract(body,'$.store')=? "
         "AND json_extract(body,'$.account_id')=? AND json_extract(body,'$.request_id')=? LIMIT 2",
         (FAMILY, RECORD_TYPE, registry.store, request["account_id"], request["request_id"])).fetchall()
@@ -139,7 +139,7 @@ def _saved_response(registry, registration):
     result = _saved(registry, registration)
     if result is None:
         raise ValueError("atomic financial registration lacks its committed account state")
-    row = registry.conn.execute("SELECT id,body FROM events WHERE id=?", (registration["previous_state_id"],)).fetchone()
+    row = registry.event_query("SELECT id,body FROM {events} WHERE id=?", (registration["previous_state_id"],)).fetchone()
     if row is None:
         raise ValueError("financial action predecessor is missing")
     previous = bind_state(registry, registry.read_record(*row))
@@ -167,6 +167,14 @@ def _apply_registered(registry, request, terms, *, portfolio=None):
         if not proof["allowed"]:
             raise ValueError(proof["reason"])
         guard_fields["portfolio_guard"] = proof
+    registration, _ = publish_financial_effect(registry, request, identity, consumed, previous,
+                                        (artifact, account, receipt), guard_fields)
+    return _saved_response(registry, registration)
+
+
+def publish_financial_effect(registry, request, identity, consumed, previous, native_effect, guard_fields):
+    """Record an already assessed native effect in the caller's locked transaction."""
+    artifact, account, receipt = native_effect
     registration = registry.append("EXPERIMENT", previous["id"], {"family": FAMILY,
         "record_type": RECORD_TYPE, "account_id": request["account_id"], "request_id": request["request_id"],
         "request": request, "request_sha256": identity, "consumed_at": iso(consumed),
@@ -180,9 +188,9 @@ def _apply_registered(registry, request, terms, *, portfolio=None):
         "request_sha256": identity, "as_of": request["as_of"], "consumed_at": iso(consumed),
         "facts_authenticity_verified": False, "funded_authority": False, "order_submitted": False,
         "treasury_payments_executed": False, **guard_fields}
-    append_account_state(registry, registration["id"], previous["opening_declaration"], previous,
-                         report, artifact, request["request_id"], decision_as_of=request["as_of"])
-    return _saved_response(registry, registration)
+    state = append_account_state(registry, registration["id"], previous["opening_declaration"], previous,
+                                 report, artifact, request["request_id"], decision_as_of=request["as_of"])
+    return registration, state
 
 
 def _guarded_fx(root, request, terms, peer_roots, store):

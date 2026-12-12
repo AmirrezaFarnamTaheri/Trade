@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .common import _strict_offline_json
 
-WRITES = ("paper-account-transfer", "paper-history-migrate", "portfolio-horizon-review", "paper-portfolio-enroll")
+WRITES = ("paper-account-transfer", "paper-history-migrate", "portfolio-horizon-review", "paper-portfolio-enroll", "paper-fx-batch")
 READS = ("paper-history-storage", "portfolio-horizon-read", "paper-portfolio-assess")
 COMPLETION_ACTIONS = WRITES + READS
 NOTIFICATION_ACTIONS = ("portfolio-notification-queue", "portfolio-notification-read", "portfolio-notification-dispatch",
@@ -169,13 +169,17 @@ def _add_completion_arguments(actions):
         parser.add_argument("--store", choices=("demo", "live"), default="demo")
         if action == "paper-account-transfer":
             parser.add_argument("--destination-root", type=Path, help="second local journal for cross-journal settlement")
-        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer"):
+        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch"):
             parser.add_argument("--peer-root", action="append", type=Path, default=[],
                                 help="explicit additional local journal; repeat in membership index order")
 
 
 def _completion_command(args):
     action = args.workbench_action
+    if action == "paper-fx-batch":
+        from ..services.paper_fx_batch import apply_paper_fx_batch
+
+        return apply_paper_fx_batch(args.root, _input(args), peer_roots=args.peer_root, store=args.store)
     if action == "paper-portfolio-enroll":
         from ..services.paper_portfolio_enrollment import enroll_paper_portfolio
 

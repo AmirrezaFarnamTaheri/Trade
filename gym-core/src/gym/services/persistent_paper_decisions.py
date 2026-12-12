@@ -56,7 +56,7 @@ def _engine_identity():
 
 
 def _saved(registry, registration):
-    rows = registry.conn.execute("SELECT id,body FROM events WHERE parent=? AND json_extract(body,'$.family')=? "
+    rows = registry.event_query("SELECT id,body FROM {events} WHERE parent=? AND json_extract(body,'$.family')=? "
         "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? LIMIT 2",
         (registration["id"], FAMILY, registry.store)).fetchall()
     if len(rows) > 1:

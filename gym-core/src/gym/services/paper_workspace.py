@@ -417,6 +417,7 @@ def _assessment_inputs(registries, refs, members, request, at, order, risk, scen
 
 
 def _guard_inputs(registries, refs, request, *, consumed_at):
+    from .paper_fx_batch import validate_batch_anchors
     from .paper_portfolio_enrollment import validate_enrolled_portfolio
 
     guard, at = request["portfolio_guard"], instant(request["as_of"])
@@ -442,6 +443,7 @@ def _guard_inputs(registries, refs, request, *, consumed_at):
     if enrollment is not None:
         from ..domain.persistent_paper_treasury import pending_movements, treasury_state
 
+        validate_batch_anchors(registries, request, member_states)
         if any(pending_movements(treasury_state(history[-1])) for _, history in histories):
             raise ValueError("enrolled portfolio has pending treasury movements; settle before new execution")
     return risk, histories, inputs, enrollment, _verified_peer_pairs(registries, histories)
