@@ -210,41 +210,77 @@ def purged_cpcv_splits(
     return splits
 
 
-def pbo_rank_logit(candidate_returns: dict[str, list[float]], *, n_groups: int = 6, n_test_groups: int = 2, embargo: int = 1) -> dict:
-    """Probability of Backtest Overfitting (Bailey et al.) via purged CPCV winner OOS rank logits (S015)."""
+def _pbo_sharpe(values, indices):
+    sample = [values[i] for i in indices]
+    if min(sample) == max(sample):
+        return None
+    scale = max(map(abs, sample))
+    scaled = [value / scale for value in sample]
+    mean = fmean(scaled)
+    variance = math.fsum((value - mean) ** 2 for value in scaled) / (len(scaled) - 1)
+    return mean / math.sqrt(variance) if variance > 0 else None
+
+
+def _pbo_fold_rank(returns, split):
+    training = {name: _pbo_sharpe(values, split["train_idx"]) for name, values in returns.items()}
+    testing = {name: _pbo_sharpe(values, split["test_idx"]) for name, values in returns.items()}
+    if None in training.values() or None in testing.values():
+        return None
+    best = max(training.values())
+    winners = [name for name, score in training.items() if score == best]
+    if len(winners) != 1:
+        return None
+    score = testing[winners[0]]
+    # Average the occupied ranks of tied held-out scores, never rank by name.
+    lower = sum(value < score for value in testing.values())
+    tied = sum(value == score for value in testing.values())
+    return (lower + (tied + 1) / 2) / (len(returns) + 1)
+
+
+def pbo_rank_logit(
+    candidate_returns: dict[str, list[float]],
+    *,
+    n_groups: int = 6,
+    n_test_groups: int = 2,
+    embargo: int = 1,
+    label_intervals: list[tuple[int, int]] | None = None,
+) -> dict:
+    """Purged CPCV winner rank diagnostic with explicit optional forward-label horizons."""
     names = sorted(candidate_returns)
     if len(names) < 2:
         raise ValueError("PBO requires at least 2 candidates")
     n = len(candidate_returns[names[0]])
+    if label_intervals is not None and (type(label_intervals) not in (list, tuple) or len(label_intervals) != n):
+        raise ValueError("PBO requires one label interval per return")
+    if any(not math.isfinite(value) for row in candidate_returns.values() for value in row):
+        raise ValueError("PBO requires finite returns")
     if any(len(candidate_returns[k]) != n for k in names) or n < n_groups * 2:
         return {"status": "INSUFFICIENT_DATA", "periods": n}
-    intervals = [(i, i) for i in range(n)]
+    intervals = [(i, i) for i in range(n)] if label_intervals is None else label_intervals
     splits = purged_cpcv_splits(intervals, n_groups=n_groups, n_test_groups=n_test_groups, embargo=embargo)
-    logits, below_median = [], 0
+    logits, below_median, ambiguous = [], 0, 0
     for split in splits:
         if len(split["train_idx"]) < 2 or len(split["test_idx"]) < 2:
             continue
-        def _score(name, idxs):
-            vals = [candidate_returns[name][i] for i in idxs]
-            m = fmean(vals)
-            v = math.fsum((x - m) ** 2 for x in vals) / (len(vals) - 1)
-            return m / math.sqrt(v) if v > 0 else float("-inf")
-        winner = max(names, key=lambda k: _score(k, split["train_idx"]))
-        oos_scores = sorted((_score(k, split["test_idx"]), k) for k in names)
-        rank = next(idx for idx, (_, k) in enumerate(oos_scores, 1) if k == winner)
-        w = rank / (len(names) + 1)
+        w = _pbo_fold_rank(candidate_returns, split)
+        if w is None:
+            ambiguous += 1
+            continue
         if w <= 0.5:
             below_median += 1
         logits.append(math.log(w / (1.0 - w)))
+    evidence = {"schema": "cpcv-pbo/1", "splits_evaluated": len(logits), "independent_final_evidence": False,
+                "label_basis": "POINT_OBSERVATIONS_ASSUMED" if label_intervals is None else "EXPLICIT_CLOSED_INTERVALS"}
+    if ambiguous:
+        # Omitting undefined or tied training folds could bias the reported probability.
+        return {**evidence, "status": "UNAVAILABLE_AMBIGUOUS_FOLDS", "ambiguous_splits": ambiguous, "periods": n}
     if not logits:
         return {"status": "INSUFFICIENT_DATA", "periods": n}
     return {
-        "schema": "cpcv-pbo/1",
+        **evidence,
         "status": "SELECTION_INSTABILITY_DIAGNOSTIC",
-        "splits_evaluated": len(logits),
         "pbo": below_median / len(logits),
         "median_logit": sorted(logits)[len(logits) // 2],
-        "independent_final_evidence": False,
         "limitation": "Diagnostic for selection instability only; split dependence means PBO is never an independent final test.",
     }
 
