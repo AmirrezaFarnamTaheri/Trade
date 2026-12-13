@@ -4,6 +4,8 @@ import json
 from datetime import timedelta
 
 from .accounting.cash_fx import CASH_FX_PREFIX, CashFXPhase, CashFXTerms
+from .accounting.investment_income import PREFIX as INCOME_PREFIX
+from .accounting.investment_income import IncomeEvent, IncomePhase
 from .decision_contracts import identifier
 from .decision_workflow import integer
 from .market_models import fields, instant
@@ -25,6 +27,25 @@ REGISTER_RISK = "REGISTER_PORTFOLIO_RISK"
 def pending_cash_fx(balances):
     return [row for row in balances if row["class"] == "CLEARING_UNSETTLED"
             and row["sub_key"].startswith(CASH_FX_PREFIX) and int(row["quanta"])]
+
+
+def pending_income_claims(balances):
+    return [row["sub_key"] for row in balances if row["class"] == "CLEARING_UNSETTLED"
+            and row["sub_key"].startswith(INCOME_PREFIX) and int(row["quanta"])]
+
+
+def validate_income_account(previous, event):
+    """Only the account's existing primary cash sleeve and settled custody are supported."""
+    from .paper_account_transfers import require_settled_account
+
+    account = previous["report"]["account"]
+    if event.terms.cash != declared_quote(previous["opening_declaration"]) or event.terms.security.asset in CASH_SCALES:
+        raise ValueError("persistent income requires a noncash holding and the primary cash denomination")
+    require_settled_account(previous)
+    claims = pending_income_claims(account["balances"])
+    expected = [] if event.phase == IncomePhase.ACCRUE else [event.clearing_key]
+    if claims != expected:
+        raise ValueError("persistent income requires exactly its original outstanding claim or no prior claim")
 
 
 def validate_request(request):
@@ -53,6 +74,14 @@ def validate_request(request):
                 or mandate.policy.quote_asset not in CASH_SCALES or mandate.valid_from != at):
             raise ValueError("persistent risk registration requires its own PAPER scope and supported cash policy")
         return mandate
+    if operation["type"] in tuple(IncomePhase):
+        event = IncomeEvent.from_body(operation["terms"])
+        if operation["type"] != event.phase.value or event.known_at > at:
+            raise ValueError("income event phase or evidence clock differs from its instruction")
+        if (event.phase == IncomePhase.ACCRUE and at != event.terms.record_at
+                or event.phase != IncomePhase.ACCRUE and at < event.terms.due_at):
+            raise ValueError("income instruction must follow the record or due date")
+        return event
     phase = CashFXPhase(operation["type"])
     terms = CashFXTerms.from_body(operation["terms"])
     if any(CASH_SCALES.get(scale.asset) != scale.atomic_exponent for scale in (terms.source_scale, terms.destination_scale)):
@@ -95,6 +124,8 @@ def require_spot_financial_controls(account, opening, *clocks, markets=()):
     balances = account["balances"]
     if pending_cash_fx(balances):
         raise ValueError("unsettled FX requires settlement before spot trading")
+    if pending_income_claims(balances):
+        raise ValueError("outstanding income requires closure before spot trading")
     body = account.get("portfolio_risk_mandate")
     mandate = PortfolioRiskMandate.from_body(body) if body is not None else None
     multi = bool(opening and opening.get("schema") == MULTI_QUOTE_ACCOUNT_SCHEMA)

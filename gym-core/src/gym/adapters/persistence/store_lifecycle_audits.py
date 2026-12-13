@@ -22,6 +22,7 @@ from ...domain.accounting.double_entry_ledger import (
     LedgerAccount,
     LedgerScope,
 )
+from ...domain.accounting.investment_income import IncomeEvent
 from ...domain.accounting.lot_projection import LotEvent
 from ...domain.accounting.order_attempt import (
     MAKER_REFRESH_TRIGGERED,
@@ -62,6 +63,7 @@ from .capital_leases import (
     read_lease_event,
 )
 from .cash_fx import validate_fx_command, validate_fx_history
+from .investment_income import validate_income_command, validate_income_history
 from .portfolio_mandates import (
     MandateRegistration,
     validate_mandated_admission,
@@ -472,9 +474,12 @@ def _audit_transaction(db, row, expected_seq, previous_hash):
         tuple(ParentSettlement(**receipt) for receipt in body.get("parent_settlements", ())),
         stop, trigger, contingent_buy,
         CashFXEvent.from_body(body["fx_event"]) if "fx_event" in body else None,
+        IncomeEvent.from_body(body["income_event"]) if "income_event" in body else None,
     )
     validate_fx_command(tx, command, observation)
     validate_fx_history(db, tx, committed_at, seq)
+    validate_income_command(tx, command, observation)
+    validate_income_history(db, tx, committed_at, seq)
     revisions = _audit_portfolio_revisions(body, tx, risk, command, observation)
     registration = MandateRegistration.from_body(body["portfolio_mandate"]) if "portfolio_mandate" in body else None
     validate_registration_command(tx, registration, command, observation)
@@ -499,6 +504,7 @@ def _audit_transaction(db, row, expected_seq, previous_hash):
         **trigger_payload(tx),
         **contingent_payload(tx),
         **({"fx_event": tx.fx_event.body()} if tx.fx_event is not None else {}),
+        **({"income_event": tx.income_event.body()} if tx.income_event is not None else {}),
         **({"portfolio_mandate": registration.body()} if registration is not None else {}),
         **resolution,
         **({"spot_risk": risk.body()} if risk is not None else {}),

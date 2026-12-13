@@ -1,4 +1,7 @@
 """Exact research reconciliations and non-destructive declared adjustments."""
+
+from fractions import Fraction
+
 from .financial_statements import (
     CASH_FX_TOTAL,
     GAAP,
@@ -201,3 +204,94 @@ def apply_adjustments(requests, selected, facts):
         audit.append({**row, "scenario_before": before, "scenario_after": target["value"],
                       "applied_to_scenario": row["decision"] == "DECLARED_ACCEPTED"})
     return normalized, audit
+
+
+_RATIO_CONCEPTS = {
+    "LIABILITIES_TO_ASSETS": (("Liabilities",), ("Assets",)),
+    "CASH_TO_ASSETS": (("CashAndCashEquivalentsAtCarryingValue",), ("Assets",)),
+    "CASH_TO_LIABILITIES": (("CashAndCashEquivalentsAtCarryingValue",), ("Liabilities",)),
+    "LIABILITIES_TO_EQUITY": (("Liabilities",), (TOTAL_EQUITY,)),
+    "GROSS_MARGIN": (("GrossProfit",), ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+    "NET_MARGIN": (("NetIncomeLoss",), ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+    "OPERATING_CASH_FLOW_MARGIN": (("NetCashProvidedByUsedInOperatingActivities",),
+                                   ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+    "OPERATING_CASH_FLOW_TO_NET_INCOME": (("NetCashProvidedByUsedInOperatingActivities",), ("NetIncomeLoss",)),
+    "OPERATING_CASH_FLOW_TO_CAPEX": (("NetCashProvidedByUsedInOperatingActivities",),
+                                     ("PaymentsToAcquirePropertyPlantAndEquipment",)),
+    "CAPEX_TO_REVENUE": (("PaymentsToAcquirePropertyPlantAndEquipment",),
+                         ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+}
+
+
+def _ratio_interval(row):
+    value = Fraction(computed_number(row["value"]))
+    error = Fraction(0) if row["decimals"] == "INF" else Fraction(10) ** -int(row["decimals"]) / 2
+    return value, value - error, value + error
+
+
+def _capex_interval(row):
+    value, low, high = _ratio_interval(row)
+    if value < 0:
+        raise ValueError("capital expenditure must be a nonnegative payment magnitude")
+    return value, max(Fraction(0), low), high
+
+
+def _ratio_value(numerator_interval, denominator_interval):
+    value, low, high = numerator_interval
+    divisor, bottom, top = denominator_interval
+    if bottom <= 0:
+        return {"status": "UNDEFINED_NONPOSITIVE_DENOMINATOR", "value": None,
+                "rounding_lower": None, "rounding_upper": None}
+    corners = (low / bottom, low / top, high / bottom, high / top)
+    return {"status": "COMPUTED_REVIEW_REQUIRED", "value": str(value / divisor),
+            "rounding_lower": str(min(corners)), "rounding_upper": str(max(corners))}
+
+
+def _ratio_inputs(kind, bindings, selected):
+    if kind == "FREE_CASH_FLOW_MARGIN":
+        fields(bindings, "operating_cash_flow capex revenue")
+        rows = _rows(bindings, selected)
+        if set(rows) != {"operating_cash_flow", "capex", "revenue"}:
+            raise ValueError("free cash flow requires all three explicitly selected facts")
+        _concept(rows["operating_cash_flow"], _RATIO_CONCEPTS["OPERATING_CASH_FLOW_MARGIN"][0])
+        _concept(rows["capex"], _RATIO_CONCEPTS["CAPEX_TO_REVENUE"][0])
+        _concept(rows["revenue"], _RATIO_CONCEPTS["CAPEX_TO_REVENUE"][1])
+        _common(rows.values(), same_period=True)
+        if any(row["context"]["basis"] != "DURATION" for row in rows.values()):
+            raise ValueError("free cash flow requires duration facts")
+        ocf, low, high = _ratio_interval(rows["operating_cash_flow"])
+        capex, capex_low, capex_high = _capex_interval(rows["capex"])
+        return rows, (ocf - capex, low - capex_high, high - capex_low), _ratio_interval(rows["revenue"])
+    fields(bindings, "numerator denominator")
+    rows = _rows(bindings, selected)
+    if set(rows) != {"numerator", "denominator"}:
+        raise ValueError("statement ratio requires both explicitly selected facts")
+    numerator, denominator = rows["numerator"], rows["denominator"]
+    for row, concepts in zip((numerator, denominator), _RATIO_CONCEPTS[kind], strict=True):
+        _concept(row, concepts)
+    _common(rows.values(), same_period=True)
+    numerator_interval = _capex_interval(numerator) if kind == "CAPEX_TO_REVENUE" else _ratio_interval(numerator)
+    denominator_interval = (_capex_interval(denominator) if kind == "OPERATING_CASH_FLOW_TO_CAPEX"
+                            else _ratio_interval(denominator))
+    return rows, numerator_interval, denominator_interval
+
+
+def statement_ratios(requests, selected):
+    """Compute bounded same-entity, same-period, same-unit ratios without imputing facts."""
+    if type(requests) is not list or len(requests) > 16:
+        raise ValueError("at most 16 named statement ratios")
+    results, seen = [], set()
+    for request in requests:
+        fields(request, "id kind bindings")
+        key = token(request["id"], "ratio identity")
+        kind = request["kind"]
+        if key in seen or type(kind) is not str or kind not in {*_RATIO_CONCEPTS, "FREE_CASH_FLOW_MARGIN"}:
+            raise ValueError("duplicate or unsupported statement ratio")
+        seen.add(key)
+        rows, numerator, denominator = _ratio_inputs(kind, request["bindings"], selected)
+        results.append({**request, **_ratio_value(numerator, denominator),
+                        "fact_ids": [fact for row in rows.values() for fact in row["fact_ids"]],
+                        "locators": [locator for row in rows.values() for locator in row["locators"]],
+                        "rounding_assumption": "NEAREST_REPORTED_UNIT_NOT_ACCOUNTING_CERTAINTY",
+                        "accounting_semantics_verified": False})
+    return results

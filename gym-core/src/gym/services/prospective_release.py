@@ -7,12 +7,12 @@ from ..domain.model import now_utc
 from ..domain.strategy import digest
 from .prospective_comparisons import (
     comparison_attempt_id,
+    comparison_inference,
     comparison_returns,
     comparison_trial_scope,
     verified_comparison_runs,
 )
 from .prospective_holdout import verify_holdout
-from .prospective_inference import governed_inference
 from .trial_governance import build_release_bundle, verify_release_attestation
 from .trial_ledger import TrialLedger
 
@@ -57,7 +57,7 @@ def _trial_evidence(registry, record, report, assessment_id):
                 or digest(tuple(returns[key] for key in attempts)) != assessment["returns_sha256"]):
             raise ValueError("multiplicity assessment disagrees with the saved comparison returns")
         if "inference_plan" in config:
-            inference = governed_inference(config, times, returns, assessment)
+            inference = comparison_inference(record, times, returns, assessment)
     return question, registration, list(attempts), assessment, inference
 
 

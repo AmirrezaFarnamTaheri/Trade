@@ -276,3 +276,115 @@ def test_pending_clearing_blocks_new_enrolled_plan_and_key_substitution(group):
     with pytest.raises(ValueError, match="32 raw bytes"):
         paper_clearing.apply_paper_clearing(roots[0], initial, peer_roots=roots[1:], trusted_venue_public_key="invalid")
     assert read(group) == pending
+
+
+def test_clearing_supervision_uses_inclusive_receipt_cutoff_and_observer_membership(group):
+    from gym.services.portfolio_horizon_review import _pending_at
+
+    _, locations, _, _, _, _ = group
+    root = locations["observer"]
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        before = registry.conn.execute("SELECT max(seq) FROM events").fetchone()[0]
+    pending = apply(group)
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        at = registry.conn.execute("SELECT max(seq) FROM events").fetchone()[0]
+        assert pending["receipt_sha256"] in _pending_at(registry, "observer", at)
+        assert not _pending_at(registry, "observer", before)
+        assert paper_clearing.clearing_checkpoint(registry, "observer", through_seq=at) == pending["receipt_sha256"]
+    final = apply(group, closure(group, pending, "SETTLED"))
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        after = registry.conn.execute("SELECT max(seq) FROM events").fetchone()[0]
+        assert not _pending_at(registry, "observer", after)
+        assert pending["receipt_sha256"] in _pending_at(registry, "observer", at)
+        assert paper_clearing.clearing_checkpoint(registry, "observer") == final["receipt_sha256"]
+
+
+def test_fixed_enrollment_refuses_silent_account_opening_but_preserves_original_retry(group):
+    from gym.services.paper_account_history import read_account_history
+
+    _, locations, accounts, _, _, _ = group
+    root = locations["a"]
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        original = read_account_history(registry, "a")[0]["opening_declaration"]
+    assert persistent_paper.initialize_paper_account(root, original) == accounts["a"]
+    added = {**original, "account_id": "unregistered", "initialization_id": "unregistered-open"}
+    with pytest.raises(ValueError, match="fixed portfolio enrollment"):
+        persistent_paper.initialize_paper_account(root, added)
+    independent = {**added, "mandate_id": "independent"}
+    assert persistent_paper.initialize_paper_account(root, independent)["account_id"] == "unregistered"
+
+
+def test_enrolled_account_cannot_accrue_unguarded_product_income(group, monkeypatch):
+    from gym.domain.accounting.investment_income import (
+        IncomeEvent,
+        IncomePhase,
+        IncomeTerms,
+    )
+    from gym.domain.instruments.quanta import AssetScaleSpec
+    from gym.services import paper_financial_actions
+    from tests.test_persistent_financial_actions import instruction
+
+    _, locations, accounts, clock, _, _ = group
+    terms = IncomeTerms("declared-income", "DEFI_REWARD", AssetScaleSpec("BTC", 8), AssetScaleSpec("USDT", 6),
+                        100_000_000, 1, 1, 0, clock[0], clock[0], clock[0] + timedelta(days=1),
+                        "declared-terms", "declared-rights")
+    event = IncomeEvent(IncomePhase.ACCRUE, terms, "declared-accrual", clock[0])
+    packet = instruction(clock[0], accounts["a"]["revision"], event.phase.value, event.body(),
+                         request_id="income-accrual", account_id="a")
+    # Use the same deterministic consumption clock as the enrolled journals.
+    # Exercise expiry separately so the enrollment assertion cannot pass for the wrong reason.
+    monkeypatch.setattr(paper_financial_actions, "now_utc", lambda: clock[0])
+    clock[0] += timedelta(minutes=5)
+    with pytest.raises(ValueError, match="financial instruction is future or expired"):
+        paper_financial_actions.apply_paper_financial_action(locations["a"], packet)
+    clock[0] = terms.record_at
+    with pytest.raises(ValueError, match="guarded group cash execution"):
+        paper_financial_actions.apply_paper_financial_action(locations["a"], packet)
+    assert persistent_paper.read_paper_account(locations["a"], "a") == accounts["a"]
+
+
+def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group, tmp_path, capsys):
+    from gym.cli import main
+    from gym.services.paper_portfolio_enrollment import inspect_enrolled_portfolio
+    from tests.test_paper_fx_batch import journal_metadata
+
+    roots, _, accounts, _, _, _ = group
+    packet = {"schema": "tradinggym-paper-portfolio-status/1", "owner_id": "owner", "mandate_id": "mandate"}
+
+    def inspect(value=packet):
+        before = journal_metadata(roots)
+        result = inspect_enrolled_portfolio(roots[0], value, peer_roots=roots[1:])
+        assert journal_metadata(roots) == before
+        return result
+
+    initial = inspect()
+    assert initial["status"] == "READY_FOR_ASSESSMENT"
+    assert initial["read_only"] and not initial["funded_authority"]
+    assert inspect({**packet, "expected_checkpoint_sha256": initial["checkpoint_sha256"]}) == initial
+    assert {row["account_id"] for row in initial["members"]} == set(accounts)
+    pending = apply(group)
+    blocked = inspect()
+    assert blocked["status"] == "RECOVERY_REQUIRED"
+    assert blocked["clearing"]["receipt_sha256"] == pending["receipt_sha256"]
+    assert blocked["clearing"]["status"] == "PENDING"
+    observer = next(row for row in blocked["members"] if row["account_id"] == "observer")
+    assert observer["state_id"] == accounts["observer"]["state_id"]
+    assert pending["receipt_sha256"] in observer["pending_operation_ids"]
+    assert blocked["checkpoint_sha256"] != initial["checkpoint_sha256"]
+    with pytest.raises(ValueError, match="checkpoint"):
+        inspect({**packet, "expected_checkpoint_sha256": initial["checkpoint_sha256"]})
+    if len(roots) > 1:
+        with pytest.raises(ValueError, match="journal|membership|counterpart"):
+            inspect_enrolled_portfolio(roots[0], packet)
+    final = apply(group, closure(group, pending, "SETTLED"))
+    closed = inspect()
+    assert closed["status"] == "POLICY_EXPIRED"
+    assert closed["clearing"]["receipt_sha256"] == final["receipt_sha256"]
+    assert all(not row["pending_operation_ids"] for row in closed["members"])
+    path = tmp_path / "portfolio-status.json"
+    path.write_text(json.dumps({**packet, "expected_checkpoint_sha256": closed["checkpoint_sha256"]}), encoding="utf-8")
+    arguments = ["workbench", "paper-portfolio-status", str(roots[0]), str(path)]
+    for root in roots[1:]:
+        arguments.extend(("--peer-root", str(root)))
+    assert main(arguments) == 0
+    assert json.loads(capsys.readouterr().out) == closed

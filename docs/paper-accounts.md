@@ -493,3 +493,82 @@ authority, a reservation or authenticated external execution. This
 optimizes selection among supplied discrete, individually funded FX
 candidates, not continuous sizing, mixed transfer/FX/order allocation,
 or investment target discovery.
+
+### Exact candidate quantity sizing and fixed enrollment
+
+The read-only FX planner optionally accepts `destination_credit_targets`,
+a mapping from existing candidate request IDs to positive canonical integer
+strings in destination quanta. For those candidates the native finite quote
+is inverted exactly to find the smallest source quantity that meets the
+target after the declared fees and integer rounding. The planner uses
+verified available cash, refuses insufficient custody or capacity, retains
+the original rate/rights/evidence, and applies the same combined stressed
+risk selection to the resized instructions. Its sizing audit is not a
+reservation or a new venue quote. The emitted request requires normal
+execution revalidation. This does not discover optimal continuous targets.
+
+A new account cannot be opened into an existing fixed enrollment in one
+of its enrolled journals. Exact original initialization retries and other
+mandates remain available. Membership expansion or discovery of accounts in
+unknown journals requires an explicit separately qualified migration or
+trusted global membership registry.
+
+The horizon review uses inclusive journal cutoffs for outstanding clearing
+receipts, including verification-only members. Historical reviews retain
+their original evaluation contract; a new review records its clearing-aware
+cutoff semantics. Current review freshness is invalidated when an unresolved
+clearing or changed clearing checkpoint makes a previously observed account
+revision insufficient for a current allocation decision.
+
+### Persistent investment-income instructions
+
+The existing `paper-financial-action` route now accepts operation types
+`INVESTMENT_INCOME_ACCRUE`, `INVESTMENT_INCOME_PAY` and
+`INVESTMENT_INCOME_WRITE_OFF`. The operation's `terms` is the canonical
+`investment-income/1` event body (including the original entitlement
+terms, evidence reference and availability clock). The instruction phase
+and record or due date must match. The existing account, owner, mandate,
+revision, as-of, expiry and immutable retry checks apply.
+
+This bounded adapter supports a single outstanding claim for a settled,
+unenrolled PAPER account, denominated in its primary cash asset, against
+an existing noncash holding. Enrollment is not bypassed by income
+accrual. The native store verifies record-date holdings, locks the net
+receivable, retains gross yield and fees, and allows one matching payment
+or write-off. A closure revision is reserved on accrual. New account
+operations and group enrollment are blocked while a claim is outstanding;
+the matching closure can proceed without a new risk or access grant.
+Pending-claim lookup uses the canonical account state at the inclusive
+journal cutoff, including in clearing-aware horizon reviews. Historical
+replay checks the original income event, posting, mandate and enrollment
+status before the registration. External entitlement, authentic evidence,
+product-specific terms and enrolled portfolio income risk scenarios still
+require separate qualification. No external payment or order is submitted.
+
+### Coherent enrolled portfolio supervision
+
+Use `gymctl workbench paper-portfolio-status ROOT INPUT --peer-root PEER`
+with all original enrolled journals. The input is an object containing
+`schema: tradinggym-paper-portfolio-status/1`, `owner_id`, `mandate_id`
+and optionally `expected_checkpoint_sha256`.
+
+The read-only route checks reciprocal enrollment, every known member,
+native historical state anchors, paired transfer counterparts, latest FX
+batch and clearing receipts under coherent journal locks. It reports
+outstanding native operations, orders, treasury movements, cash FX,
+income and clearing custody, declared access and policy expiry. Expired
+policies and unresolved obligations remain inspectable: recovery states
+are reported instead of being mistaken for permission to trade.
+`READY_FOR_ASSESSMENT` means only that these local prerequisites are
+not blocked, not risk admission or a financial grant.
+
+Retain the returned `checkpoint_sha256` independently of the journal
+group and pass it for an exact comparison on restart. It binds the
+enrollment, current member states, pending operation identities and
+reciprocal receipt heads. A legitimate intervening change also invalidates
+an old exact checkpoint; the caller must inspect and reconcile it before
+advancing the trusted checkpoint. No external venue evidence is invented,
+no account or registry row is changed, and unknown journals outside the
+declared group are not discoverable by this route.
+
+The FX planner can derive executable candidate quantities from declared portfolio cash targets using `derive_cash_targets: true`, instead of explicit destination quantities. It uses registered marks, available source custody, quote capacity, fees and both denomination precisions; it rejects aggregate target-gap overshoot. Derived quantities remain proposals, and all existing admission, settlement and custody checks still apply. It cannot discover independent accounts or market quotes.

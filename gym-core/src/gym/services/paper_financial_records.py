@@ -7,12 +7,14 @@ from tempfile import TemporaryDirectory
 
 from ..adapters.sqlite_access import open_readonly_sqlite
 from ..domain.accounting.cash_fx import CashFXEvent, CashFXPhase
+from ..domain.accounting.investment_income import IncomeEvent, IncomePhase
 from ..domain.market_models import instant
 from ..domain.paper_financial_actions import (
     REGISTER_RISK,
     SCHEMA,
     require_account_risk_policy,
     validate_consumption,
+    validate_income_account,
     validate_request,
 )
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
@@ -110,6 +112,15 @@ def verify_financial_lineage(registry, record, previous):
             expected = {"terms": terms.body(), "scope_revisions": [["paper", "paper", record["account_id"], prior_head["seq"]]]}
             if body.get("portfolio_mandate") != expected or body.get("event_kind") != "PORTFOLIO_RISK_MANDATE":
                 raise ValueError("financial action does not bind its native risk mandate")
+        elif isinstance(terms, IncomeEvent):
+            from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
+
+            validate_income_account(previous, terms)
+            if terms.phase == IncomePhase.ACCRUE:
+                require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"], before_seq=row[0])
+            if (body.get("income_event") != terms.body() or body.get("idempotency_key") != terms.key
+                    or body.get("origin_frame_id") is not None or body.get("event_kind") != operation):
+                raise ValueError("financial action does not bind its native income terms")
         else:
             event = CashFXEvent(CashFXPhase(operation), terms)
             expected_origin = identity if event.phase == CashFXPhase.EXECUTE else None

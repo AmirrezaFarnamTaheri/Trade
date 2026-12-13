@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import inspect
-from decimal import localcontext
 
 from .forecast_evaluation import forecast_calibration
 from .market_models import (
@@ -15,6 +14,7 @@ from .market_models import (
     trade_economics,
 )
 from .portfolio import cashflow_returns, portfolio_sizing
+from .research_arithmetic import research_decimal_context
 
 
 def evaluate_artifact(artifact):
@@ -35,8 +35,7 @@ def evaluate_artifact(artifact):
         raise ValueError("unknown paper market model")
     function = models[name]
     fields(artifact["parameters"], " ".join(inspect.signature(function).parameters))
-    with localcontext() as context:
-        context.prec = 160
+    with research_decimal_context(160):
         result = function(**artifact["parameters"])
     return {
         "mode": "PAPER_ONLY",

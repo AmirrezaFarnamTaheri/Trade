@@ -10,6 +10,8 @@ from ..instruments.quanta import AssetScaleSpec
 from .arbitrage_exposure import ARBITRAGE_HEDGE_BREACH
 from .capital import STRATEGY_STOP, LeaseEvent, StrategyStop, validate_lease_id
 from .cash_fx import CASH_FX_PREFIX, CashFXEvent, CashFXPhase
+from .investment_income import PREFIX as INCOME_PREFIX
+from .investment_income import IncomeEvent, IncomePhase
 from .lot_projection import LotEvent, ThesisLotProjection
 from .order_attempt import (
     MAKER_REFRESH_TRIGGERED,
@@ -20,6 +22,7 @@ from .order_attempt import (
 from .settlement_buy import CONTINGENT_BUY_PLAN, PLAN_PREFIX, ContingentBuyPlan
 
 PORTFOLIO_RISK_MANDATE = "PORTFOLIO_RISK_MANDATE"
+_INCOME_EVENT_KINDS = frozenset(phase.value for phase in IncomePhase)
 
 class AccountClass(StrEnum):
     ASSET_AVAILABLE = "ASSET_AVAILABLE"
@@ -121,6 +124,7 @@ class AccountingTransaction:
     barrier_trigger: BarrierTrigger | None = None
     contingent_buy: ContingentBuyPlan | None = None
     fx_event: CashFXEvent | None = None
+    income_event: IncomeEvent | None = None
 
     def __post_init__(self):
         if type(self.scope) is not LedgerScope or not all(
@@ -152,6 +156,7 @@ class AccountingTransaction:
             raise ValueError("protective barrier trigger requires a typed event")
         self._validate_contingent_plan()
         self._validate_cash_fx()
+        self._validate_income()
         if self.capital_lease_id is not None:
             validate_lease_id(self.capital_lease_id)
             if self.order_event is None or self.order_event.kind != OrderEventKind.ADMIT:
@@ -185,6 +190,21 @@ class AccountingTransaction:
             raise ValueError("cash FX is restricted to paper/backtest simulation")
         if self.postings != cash_fx_postings(event):
             raise ValueError("cash FX postings disagree with exact settlement terms")
+
+    def _validate_income(self):
+        event = self.income_event
+        if event is None:
+            if (self.idempotency_key.startswith(INCOME_PREFIX) or self.event_kind in _INCOME_EVENT_KINDS
+                    or any(p.account.sub_key.startswith(INCOME_PREFIX) for p in self.postings)):
+                raise ValueError("investment income namespace requires typed events")
+            return
+        if (type(event) is not IncomeEvent or self.event_kind != event.phase.value
+                or self.idempotency_key != event.key or self.lot_events or self.parent_settlements
+                or any(value is not None for value in (self.order_event, self.lease_event, self.capital_lease_id,
+                    self.strategy_stop, self.barrier_trigger, self.contingent_buy, self.fx_event))
+                or self.scope.environment not in (FinancialEnvironment.PAPER, FinancialEnvironment.BACKTEST)
+                or self.postings != investment_income_postings(event)):
+            raise ValueError("investment income requires dedicated exact PAPER or BACKTEST postings")
 
     def _validate_contingent_plan(self):
         if self.contingent_buy is None:
@@ -267,3 +287,18 @@ def cash_fx_transaction(scope: LedgerScope, event: CashFXEvent, origin_frame_id:
     """Build the only admissible posting pattern for a typed FX phase."""
     return AccountingTransaction(scope, event.key, event.phase.value, cash_fx_postings(event),
                                  origin_frame_id=origin_frame_id, fx_event=event)
+
+
+def investment_income_postings(event: IncomeEvent) -> tuple[JournalPosting, ...]:
+    terms, key, cls = event.terms, event.clearing_key, AccountClass
+    if event.phase == IncomePhase.ACCRUE:
+        rows = transfer(terms.cash, terms.gross_quanta, cls.INCOME_YIELD, cls.CLEARING_UNSETTLED, destination_key=key)
+        if terms.fee_quanta:
+            rows += transfer(terms.cash, terms.fee_quanta, cls.CLEARING_UNSETTLED, cls.EXPENSE_FEE, source_key=key)
+        return rows
+    target = cls.ASSET_AVAILABLE if event.phase == IncomePhase.PAY else cls.EXPENSE_WRITEOFF
+    return transfer(terms.cash, terms.net_quanta, cls.CLEARING_UNSETTLED, target, source_key=key)
+
+
+def investment_income_transaction(scope: LedgerScope, event: IncomeEvent):
+    return AccountingTransaction(scope, event.key, event.phase.value, investment_income_postings(event), income_event=event)

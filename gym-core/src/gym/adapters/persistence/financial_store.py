@@ -59,6 +59,7 @@ from .capital_leases import (
     load_lease,
 )
 from .cash_fx import validate_fx_state
+from .investment_income import validate_income_state
 from .portfolio_mandates import (
     MandateRegistration,
     mandated_send_policy,
@@ -576,6 +577,7 @@ class FinancialStore(_FinancialWorkflowsMixin, _FinancialReplayMixin):
                                  tuple(order_state.get(_scope(member), {}).values())) for member in mandate.scopes
                     }, row[0])
                 validate_fx_state(tx, state.items())
+                validate_income_state(tx, state.items())
                 _validate_order_postings(tx, state, orders, prior_order)
                 _audit_maker_lifecycle(db, scope, tx, row[9], row[0], prior_order)
                 _audit_arbitrage_launch(tx, row[9], prior_order)

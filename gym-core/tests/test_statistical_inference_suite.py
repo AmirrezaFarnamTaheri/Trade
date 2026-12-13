@@ -163,3 +163,75 @@ def test_causal_ewmac_vol_targeting_edge_of_band_and_factor_ic_prototypes():
         r_by_d[day] = {f"A{i}": 0.005 * i + rng.gauss(0.0, 0.002) for i in range(10)}
     ic = factor_ic_analysis(f_by_d, r_by_d, purge_step=2, seed=1)
     assert ic["mean_rank_ic"] > 0.7 and abs(ic["placebo_mean_rank_ic"]) < 0.3 and ic["registered_trial"] is False
+
+
+def test_purged_cpcv_refuses_nonchronological_labels_before_partitioning():
+    # The second test group previously used 4 as its lower bound, missing its
+    # second label at 2 and leaking the first training label at 2.
+    intervals = [(2, 2), (10, 10), (4, 4), (2, 2), (30, 30), (40, 40)]
+    with pytest.raises(ValueError, match="chronological"):
+        purged_cpcv_splits(intervals, n_groups=3, n_test_groups=1, embargo=0)
+
+
+@pytest.mark.parametrize("invalid", [(2, 1), (True, 2), (1, 2.5), (1,), "12"])
+def test_purged_cpcv_rejects_invalid_closed_label_intervals(invalid):
+    intervals = [(0, 0), invalid, (4, 4)]
+    with pytest.raises(ValueError, match="label interval"):
+        purged_cpcv_splits(intervals, n_groups=3, n_test_groups=1, embargo=0)
+
+
+@pytest.mark.parametrize("kwargs", [{"n_groups": 3.0}, {"n_test_groups": True}, {"embargo": 0.5}])
+def test_purged_cpcv_rejects_noninteger_partition_parameters(kwargs):
+    params = {"n_groups": 3, "n_test_groups": 1, "embargo": 0, **kwargs}
+    with pytest.raises(ValueError, match="split parameters"):
+        purged_cpcv_splits([(0, 0), (1, 1), (2, 2)], **params)
+
+
+def test_purged_cpcv_preserves_duplicate_start_times_and_variable_label_lengths():
+    intervals = [(0, 1), (1, 7), (1, 1), (3, 4), (5, 8), (9, 10)]
+    splits = purged_cpcv_splits(intervals, n_groups=3, n_test_groups=1, embargo=1)
+    assert len(splits) == 3
+    for split in splits:
+        end = max(intervals[i][1] for i in split["test_idx"])
+        for index in split["train_idx"]:
+            start, finish = intervals[index]
+            assert not any(start <= intervals[i][1] and intervals[i][0] <= finish for i in split["test_idx"])
+            assert not end < start <= end + 1
+
+
+def test_pbo_uses_actual_forward_label_horizons():
+    returns = {"a": [0.01, -0.02, 0.03, 0.01, -0.01, 0.02],
+               "b": [-0.01, 0.02, -0.03, 0.01, 0.02, -0.01]}
+    # All labels share the same final observation. No disjoint training set exists.
+    intervals = [(i, 6) for i in range(6)]
+    result = pbo_rank_logit(returns, n_groups=3, n_test_groups=1, embargo=0, label_intervals=intervals)
+    assert result["status"] == "INSUFFICIENT_DATA" and "pbo" not in result
+    with pytest.raises(ValueError, match="one label interval per return"):
+        pbo_rank_logit(returns, n_groups=3, n_test_groups=1, label_intervals=intervals[:-1])
+
+
+@pytest.mark.parametrize("second", [[0.01, -0.02, 0.03, 0.01, -0.01, 0.02], [0.1] * 6])
+def test_pbo_refuses_ambiguous_selection_or_undefined_sharpe(second):
+    first = [0.01, -0.02, 0.03, 0.01, -0.01, 0.02]
+    result = pbo_rank_logit({"a": first, "b": second}, n_groups=3, n_test_groups=1, embargo=0)
+    assert result["status"] == "UNAVAILABLE_AMBIGUOUS_FOLDS"
+    assert result["ambiguous_splits"] > 0 and "pbo" not in result
+    assert result["independent_final_evidence"] is False
+
+
+def test_pbo_held_out_ties_are_ranked_independently_of_candidate_names():
+    a = [0.01, -0.02, 0.03, 0.02, 0.04, -0.01]
+    b = [0.01, -0.02, -0.02, 0.01, -0.01, -0.03]
+    first = pbo_rank_logit({"a": a, "z": b}, n_groups=3, n_test_groups=1, embargo=0)
+    renamed = pbo_rank_logit({"z": a, "a": b}, n_groups=3, n_test_groups=1, embargo=0)
+    assert first == renamed
+    assert first["status"] == "SELECTION_INSTABILITY_DIAGNOSTIC"
+    assert first["pbo"] == pytest.approx(1 / 3)
+
+
+@pytest.mark.parametrize("invalid", [math.nan, math.inf, -math.inf])
+def test_pbo_refuses_nonfinite_returns(invalid):
+    first = [0.01, -0.02, 0.03, 0.01, -0.01, 0.02]
+    second = [*first[:-1], invalid]
+    with pytest.raises(ValueError, match="finite returns"):
+        pbo_rank_logit({"a": first, "b": second}, n_groups=3, n_test_groups=1, embargo=0)

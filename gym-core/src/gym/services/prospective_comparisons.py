@@ -94,6 +94,8 @@ def _register_comparison_locked(registry, request, now):
     if type(request["symbol"]) is not str or not re.fullmatch(r"[A-Z0-9]{2,24}", request["symbol"]):
         raise ValueError("invalid comparison symbol")
     frozen = _freeze_candidates(request["candidates"])
+    if inference_plan is not None and inference_plan.get("benchmark_candidate_index", 0) >= len(frozen):
+        raise ValueError("benchmark index outside the frozen comparison candidates")
     if has_trial_budget and (type(maximum_trials) is not int or not len(frozen) <= maximum_trials <= 64):
         raise ValueError("trial budget must cover all candidates and allow at most 64 attempts")
     selected, start, end = (parse_ts(request[k]) for k in ("selection_end", "test_from", "test_to"))
@@ -310,6 +312,13 @@ def comparison_returns(registry, record, report):
     return times, returns
 
 
+def comparison_inference(record, times, returns, assessment):
+    """Use the frozen configuration order, never the input mapping order."""
+    config = record["configuration"]
+    ids = tuple(comparison_attempt_id(record, index) for index in range(len(config["candidates"])))
+    return governed_inference(config, times, returns, assessment, candidate_attempt_ids=ids)
+
+
 def assess_comparison_multiplicity(registry, key):
     record = registry.read(key)
     if record["kind"] != "PROSPECTIVE_COMPARE" or "trial_budget" not in record["configuration"]:
@@ -326,5 +335,5 @@ def assess_comparison_multiplicity(registry, key):
     result = {"schema": "prospective-multiplicity/1", "comparison_id": key, "report_id": report["report_id"],
               "assessment": receipt, "funded_authority": False}
     if "inference_plan" in record["configuration"]:
-        result["inference"] = governed_inference(record["configuration"], times, returns, receipt)
+        result["inference"] = comparison_inference(record, times, returns, receipt)
     return result

@@ -96,8 +96,9 @@ def _local_receipt(registry, *, owner=None, mandate=None, clearing_id=None, requ
             sql += " AND json_extract(body,?)=?"
             params += ("$.clearing." + key, value)
     if account_id is not None:
-        sql += " AND EXISTS(SELECT 1 FROM json_each(body,'$.clearing.members') m WHERE json_extract(m.value,'$.account_id')=?)"
-        params += (account_id,)
+        sql += (" AND EXISTS(SELECT 1 FROM json_each(body,'$.clearing.members') m "
+                "WHERE json_extract(m.value,'$.account_id')=? AND json_extract(m.value,'$.journal_ref')=?)")
+        params += (account_id, _ref(registry))
     if before_seq is not None:
         sql += " AND seq<?"
         params += (before_seq,)
@@ -120,8 +121,19 @@ def _reciprocal(registries, request, **lookup):
     return rows[0][1]
 
 
-def pending_clearings(registry, account_id):
-    row = _local_receipt(registry, account_id=account_id)
+def _account_clearing_at(registry, account_id, through_seq):
+    return _local_receipt(registry, account_id=account_id,
+                          before_seq=None if through_seq is None else through_seq + 1)
+
+
+def clearing_checkpoint(registry, account_id, *, through_seq=None):
+    """Return the most recent local clearing receipt binding at an inclusive cutoff."""
+    row = _account_clearing_at(registry, account_id, through_seq)
+    return digest(row[1]) if row is not None else None
+
+
+def pending_clearings(registry, account_id, *, through_seq=None):
+    row = _account_clearing_at(registry, account_id, through_seq)
     return [digest(row[1])] if row is not None and row[1]["status"] in PENDING else []
 
 
@@ -183,12 +195,18 @@ def _require_anchors(registries, body, member_states):
             raise ValueError("clearing receipt counterpart lacks its native leg")
 
 
-def validate_clearing_anchors(registries, request, member_states):
+def verified_clearing_anchors(registries, request, member_states):
+    """Check reciprocal lineage without requiring the obligation to be closed."""
     body = _reciprocal(registries, request)
     if body is not None:
         _require_anchors(registries, body, member_states)
-        if body["status"] in PENDING:
-            raise ValueError("enrolled portfolio has an unresolved multilateral clearing")
+    return body
+
+
+def validate_clearing_anchors(registries, request, member_states):
+    body = verified_clearing_anchors(registries, request, member_states)
+    if body is not None and body["status"] in PENDING:
+        raise ValueError("enrolled portfolio has an unresolved multilateral clearing")
 
 
 def _histories(registries, body):

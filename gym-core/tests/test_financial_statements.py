@@ -466,3 +466,85 @@ def test_explicit_income_bridges_bind_exact_concepts_periods_and_signs(kind, def
     body["checks"][-1]["bindings"][definitions[-1][0]] = None
     with pytest.raises(ValueError, match="all explicitly selected totals"):
         review_financial_statements(body, now=NOW)
+
+
+def test_statement_review_exposes_exact_ratios_without_promoting_evidence():
+    body = request()
+    body["ratios"] = [{"id": "leverage", "kind": "LIABILITIES_TO_ASSETS", "bindings": {
+        "numerator": "liabilities", "denominator": "assets"}}]
+    result = review_financial_statements(body, now=NOW)
+    ratio, = result["reported_ratios"]
+    assert ratio["value"] == "3/5"
+    assert ratio["fact_ids"] == ["liabilities", "assets"]
+    assert result["reported_ratios"] == result["normalized_ratios"]
+    assert not ratio["accounting_semantics_verified"] and not result["funded_authority"]
+
+
+def cash_coverage_request(*, capex="20", decimals="INF"):
+    body = request()
+    definitions = [
+        ("operating", "NetCashProvidedByUsedInOperatingActivities", "35", "year", "INF"),
+        ("capex", "PaymentsToAcquirePropertyPlantAndEquipment", capex, "year", decimals),
+        ("revenue", "Revenues", "100", "year", "INF"),
+        ("cash", "CashAndCashEquivalentsAtCarryingValue", "14", "close", "INF"),
+        ("total_equity", TOTAL_EQUITY, "40", "close", "INF"),
+    ]
+    for label, concept, value, ctx, accuracy in definitions:
+        replace_xml(body, "</x:xbrl>", fact(concept, value, ctx=ctx, identifier=label, decimals=accuracy) + "</x:xbrl>")
+        body["selections"].append(selection(label, concept, **(
+            {"start": "2025-01-01", "basis": "DURATION"} if ctx == "year" else {})))
+    return body
+
+
+def test_capex_ratio_rejects_negative_payment_magnitude():
+    body = cash_coverage_request(capex="-20")
+    body["ratios"] = [{"id": "capital_intensity", "kind": "CAPEX_TO_REVENUE",
+                       "bindings": {"numerator": "capex", "denominator": "revenue"}}]
+    with pytest.raises(ValueError, match="capital expenditure"):
+        review_financial_statements(body, now=NOW)
+
+
+def test_capex_rounding_interval_does_not_imply_negative_payment():
+    body = cash_coverage_request(capex="0", decimals="0")
+    body["ratios"] = [{"id": "capital_intensity", "kind": "CAPEX_TO_REVENUE",
+                       "bindings": {"numerator": "capex", "denominator": "revenue"}}]
+    result = review_financial_statements(body, now=NOW)["reported_ratios"][0]
+    assert result["value"] == result["rounding_lower"] == "0"
+    assert result["rounding_upper"] == "1/200"
+
+
+@pytest.mark.parametrize("kind, numerator, denominator, expected", [
+    ("CASH_TO_LIABILITIES", "cash", "liabilities", "7/30"),
+    ("LIABILITIES_TO_EQUITY", "liabilities", "total_equity", "3/2"),
+    ("OPERATING_CASH_FLOW_TO_CAPEX", "operating", "capex", "7/4"),
+])
+def test_statement_coverage_ratios_bind_explicit_facts(kind, numerator, denominator, expected):
+    body = cash_coverage_request()
+    body["ratios"] = [{"id": "coverage", "kind": kind,
+                       "bindings": {"numerator": numerator, "denominator": denominator}}]
+    report = review_financial_statements(body, now=NOW)
+    result, = report["reported_ratios"]
+    assert result["value"] == result["rounding_lower"] == result["rounding_upper"] == expected
+    assert result["fact_ids"] == [numerator, denominator]
+    assert len(result["locators"]) == 2
+    assert report["reported_ratios"] == report["normalized_ratios"]
+    assert not result["accounting_semantics_verified"] and not report["funded_authority"]
+
+
+def test_operating_cash_coverage_refuses_ambiguous_or_negative_capex():
+    body = cash_coverage_request(capex="0", decimals="0")
+    body["ratios"] = [{"id": "capex_coverage", "kind": "OPERATING_CASH_FLOW_TO_CAPEX",
+                       "bindings": {"numerator": "operating", "denominator": "capex"}}]
+    result = review_financial_statements(body, now=NOW)["reported_ratios"][0]
+    assert result["status"] == "UNDEFINED_NONPOSITIVE_DENOMINATOR" and result["value"] is None
+    replace_xml(body, 'id="capex" decimals="0" >0', 'id="capex" decimals="0" >-1')
+    with pytest.raises(ValueError, match="capital expenditure"):
+        review_financial_statements(body, now=NOW)
+
+
+def test_liabilities_to_equity_does_not_substitute_parent_only_equity():
+    body = cash_coverage_request()
+    body["ratios"] = [{"id": "leverage", "kind": "LIABILITIES_TO_EQUITY",
+                       "bindings": {"numerator": "liabilities", "denominator": "equity"}}]
+    with pytest.raises(ValueError, match="wrong accounting concept"):
+        review_financial_statements(body, now=NOW)

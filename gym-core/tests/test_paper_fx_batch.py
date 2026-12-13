@@ -428,3 +428,48 @@ def test_fx_plan_rejects_excessive_alternatives_before_native_preparation(batch)
     with pytest.raises(ValueError, match="four alternatives"):
         plan_paper_fx_batch(roots[0], plan_packet(packet), peer_roots=roots[1:])
     assert_unchanged(batch)
+
+
+def test_fx_plan_sizes_native_candidate_from_destination_quanta(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, _, packet = batch
+    before = journal_metadata(roots)
+    value = plan_packet(packet)
+    candidate = packet["actions"][0]["request_id"]
+    value["destination_credit_targets"] = {candidate: "59900"}
+    result = plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    assert result["sizing"][candidate]["source_quanta"] == "499996"
+    assert result["sizing"][candidate]["source_debit_quanta"] == "509996"
+    assert result["sizing"][candidate]["destination_credit_quanta"] == "59900"
+    assert result["status"] == "PROPOSED"
+    assert result["execution"]["request"]["actions"][0]["operation"]["terms"]["source_quanta"] == "499996"
+    assert packet["actions"][0]["operation"]["terms"]["source_quanta"] == "1000001"
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+    value["destination_credit_targets"][candidate] = "999999999"
+    with pytest.raises(ValueError, match="capacity|cash"):
+        plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    assert journal_metadata(roots) == before
+
+
+def test_fx_plan_derives_candidate_sizes_without_aggregate_gap_overshoot(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, _, packet = batch
+    before = journal_metadata(roots)
+    value = plan_packet(packet)
+    value["derive_cash_targets"] = True
+    result = plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    assert result["status"] == "PROPOSED"
+    assert result["sizing"] and all(row["status"] == "SIZED" for row in result["sizing"].values())
+    for asset, target in result["target_values"].items():
+        initial, projected = Fraction(result["before_values"][asset]), Fraction(result["projected_values"][asset])
+        assert min(initial, Fraction(target)) <= projected <= max(initial, Fraction(target))
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+    value["target_cash_weights"] = {"USDT": "1", "USD": "0", "TMN": "0"}
+    no_trade = plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    assert no_trade["status"] == "NO_IMPROVING_FEASIBLE_ALLOCATION" and no_trade["execution"] is None
+    assert all(row["status"] == "NO_FEASIBLE_GAP" for row in no_trade["sizing"].values())
+    assert journal_metadata(roots) == before
