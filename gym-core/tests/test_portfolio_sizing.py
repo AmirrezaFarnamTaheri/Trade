@@ -1,11 +1,16 @@
 """Ranked paper entries share one cash reserve and one modeled loss budget."""
 import json
-from decimal import Decimal
+from decimal import ROUND_UP, Decimal, Inexact, Rounded, localcontext
 
 import pytest
 
 from gym.cli import main
 from gym.domain.artifact_evaluation import evaluate_artifact
+from gym.domain.portfolio.paper_sizing import (
+    cashflow_returns,
+    portfolio_sizing,
+    rebalance_preview,
+)
 
 
 def request():
@@ -79,3 +84,40 @@ def test_portfolio_cli_has_no_store_or_order_effect(tmp_path, capsys):
     report = json.loads(capsys.readouterr().out)
     assert report["funded_authority"] is False and report["order_submitted"] is False
     assert not data.exists()
+
+
+def direct_rebalance_request():
+    return {"quote_currency": "USDT", "cash": "1000", "reserved_cash": "5", "fee_rate": "0.01", "positions": [
+        {"symbol": "BTCUSDT", "held": "10", "reserved": "8", "target_weight": "0", "bid": "10",
+         "ask": "11", "quantity_step": "1", "minimum_quote": "1"},
+        {"symbol": "ETHUSDT", "held": "0", "reserved": "0", "target_weight": "0.9", "bid": "10",
+         "ask": "11", "quantity_step": "1", "minimum_quote": "1"}]}
+
+
+@pytest.mark.parametrize("model", ["portfolio", "rebalance", "cashflow"])
+@pytest.mark.parametrize("hostile_context", ["precision", "exponents", "traps"])
+def test_direct_financial_calculations_are_context_independent(model, hostile_context):
+    if model == "portfolio":
+        parameters = request()["parameters"]
+        parameters.update(fee_rate="0.001", slippage_rate="0.005")
+        calculate = lambda: portfolio_sizing(**parameters)
+    elif model == "rebalance":
+        calculate = lambda: rebalance_preview(direct_rebalance_request())
+    else:
+        calculate = lambda: cashflow_returns("USDT", "2025-01-01T00:00:00Z", "2025-01-03T00:00:00Z",
+            "100", "230", [{"at": "2025-01-02T00:00:00Z", "equity_before_flow": "110",
+                            "flow_quote": "100", "equity_after_flow": "210"}])
+    with localcontext() as context:
+        context.prec = 160
+        expected = calculate()
+    with localcontext() as context:
+        if hostile_context == "precision":
+            context.prec, context.rounding = 4, ROUND_UP
+        elif hostile_context == "exponents":
+            context.Emax, context.Emin = 2, -2
+        else:
+            context.traps[Inexact] = context.traps[Rounded] = True
+        before = context.copy()
+        assert calculate() == expected
+        assert (context.prec, context.rounding, context.Emax, context.Emin, dict(context.traps), dict(context.flags)) == (
+            before.prec, before.rounding, before.Emax, before.Emin, dict(before.traps), dict(before.flags))
