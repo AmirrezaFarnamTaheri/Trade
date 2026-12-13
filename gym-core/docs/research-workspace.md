@@ -527,9 +527,10 @@ identity and chronological evidence must match the pinned original.
 Statement IDs are consumed per declared venue and cannot be reused.
 
 - `PENDING`: prefunded custody, no creditor principal released.
-- `SUSPENSE`: a signed mismatch/unmatched statement or local overdue
-  quarantine; no partial credit; outstanding debtor principal is moved
-  to non-spendable suspense. Local overdue is not evidence of default.
+- `SUSPENSE`: a signed mismatch, matched partial distribution, or local
+  overdue quarantine; outstanding debtor principal is non-spendable
+  suspense and any recognized partial credits remain locked. Local overdue
+  is not evidence of default.
 - `DEFAULTED`: signed default observation after the settlement deadline,
   with outstanding suspense and discrepancies retained.
 - `SETTLED`: matched signed settlement; exact net payer/receiver flows,
@@ -547,14 +548,71 @@ expires, but must keep every original counterpart and current custody
 state. It cannot create new obligations, change the pinned key or reopen
 a terminal result. A surviving counterpart detects independently restored
 or inconsistent peers; recovery refuses the operation rather than
-manufacturing missing history. A simultaneous rollback of all copies
-requires an independent trusted anchor, not provided by local receipts.
+manufacturing missing history. ### Cumulative distributions
 
-This is a bounded local PAPER lifecycle and offline reconciliation against
-an independently supplied signing key. It neither contacts an external
-venue nor establishes the real-world identity of the key owner, confirms
-actual external settlement finality, models partial external distributions,
-or grants funded authority. Signed mismatches retain differences and
-quarantine the whole set rather than imputing a distribution. Production
-venue adapters, credentialed evidence retrieval and independently trusted
-external finality remain separate qualification requirements.
+The additional statement schema `tradinggym-paper-clearing-statement/2`
+has the same signed envelope and positions with two extra integer fields:
+`returned_quanta` and `written_off_quanta`. Its statement statuses are
+`PARTIAL`, `DEFAULTED` and `RESOLVED`. Every position and original fee must
+match the original group, all cumulative values must be nondecreasing
+and bounded by the initial net principal, and total paid principal must
+equal total received principal. Partial settlement and returns are
+recorded in native unsettled clearing custody, with only residual debtor
+principal in suspense; nothing becomes spendable before terminal
+resolution. A matched `RESOLVED` statement must dispose of all payer
+principal through the exact mixture of paid, returned and written-off
+amounts. Write-offs still require a preceding recorded default. A
+nonmatching signed observation preserves the last accepted cumulative
+distribution and records discrepancies, rather than fabricating a
+distribution or resetting existing balances. Once a cumulative
+distribution is accepted, a version 1 statement cannot overwrite it.
+Version 1 historical receipts and their original full-settlement semantics
+remain supported. Existing reciprocal publication, recovery revision
+capacity, frozen admission scenarios and historical native posting
+verification apply to cumulative transitions. All intermediate credit
+is locked and terminal outcomes have at least the cash wealth of the
+already assessed full write-off.
+
+### Independently retained receipt anchor
+
+Retain the latest group's returned `receipt_sha256` independently of
+all selected journals, in a trusted separately protected store. Supply
+`--expected-clearing-head DIGEST` (API `expected_group_head`) on subsequent
+reads or writes. It is compared with the current reciprocal group receipt
+under the journal locks before any operation, including historical retries.
+A mismatch refuses the entire operation. This detects a simultaneous
+rollback past the retained checkpoint and acts as a compare-and-swap
+guard against intervening reconciliation. The operator must independently
+retain and advance the checkpoint after a successful operation; local
+receipts cannot detect rollback of the checkpoint itself, and an omitted
+anchor does not prove that simultaneous rollback never occurred.
+
+### Signed statement retrieval
+
+For a read-only `READ` packet, add
+`--statement-endpoint https://YOUR-CONFIGURED-HOST/statements`. The endpoint
+is independently configured, not selected by the financial instruction
+or response. The generic adapter sends only an HTTPS GET with
+`clearing_sha256` as a query parameter and expects exactly
+`{"statement": ..., "signature": ...}`. It verifies TLS, disallows
+redirects, embedded credentials and ambient proxies, limits responses
+to 128 KiB and uses a 12-second timeout. The API accepts a separately
+preconfigured authenticated aiohttp session restricted to read-only access;
+the CLI uses an unauthenticated session. No venue write is implemented.
+
+The service verifies the signed evidence against the previously pinned
+origin, rechecks the reciprocal receipt after network I/O and emits the
+candidate `RECONCILE` packet, predicted reconciliation and
+`expected_group_head`. It performs no ledger publication. Submit the
+candidate explicitly with the returned head as the compare-and-swap
+guard before its expiry. Transport errors and invalid signatures do not
+establish settlement, absence or default.
+
+This is bounded local PAPER accounting and offline or read-only
+network reconciliation against an independently supplied signing key.
+It does not establish the real-world identity of that key owner,
+independently confirm actual external settlement finality, guarantee
+distributed atomicity, or confer funded authority. The generic feed
+contract requires a configured compatible authoritative venue or gateway,
+independent key provenance and real-source operational qualification.
+No live venue credentials or authoritative external evidence are assumed.

@@ -171,6 +171,8 @@ def _add_completion_arguments(actions):
             parser.add_argument("--destination-root", type=Path, help="second local journal for cross-journal settlement")
         if action == "paper-clearing":
             parser.add_argument("--trusted-venue-key", type=Path, help="32 raw Ed25519 public key bytes, pinned on initiation")
+            parser.add_argument("--expected-clearing-head", help="independently retained latest group receipt SHA-256")
+            parser.add_argument("--statement-endpoint", help="configured HTTPS signed statement feed; READ only")
         if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch", "paper-fx-plan", "paper-clearing-plan", "paper-clearing"):
             parser.add_argument("--peer-root", action="append", type=Path, default=[],
                                 help="explicit additional local journal; repeat in membership index order")
@@ -181,11 +183,29 @@ def _completion_command(args):
     if action == "paper-clearing":
         from ..services.paper_clearing import apply_paper_clearing
 
+        request = _input(args)
+        if args.statement_endpoint is not None:
+            if args.trusted_venue_key is not None:
+                raise ValueError("statement retrieval uses the previously pinned venue key")
+            import asyncio
+
+            import aiohttp
+
+            from ..services.paper_clearing import read_reconciliation_candidate
+
+            async def fetch():
+                async with aiohttp.ClientSession(trust_env=False) as session:
+                    return await read_reconciliation_candidate(args.root, request, session=session,
+                        endpoint=args.statement_endpoint, peer_roots=args.peer_root, store=args.store,
+                        expected_group_head=args.expected_clearing_head)
+
+            return asyncio.run(fetch())
         key = None
         if args.trusted_venue_key is not None:
             with args.trusted_venue_key.open("rb") as source:
                 key = source.read(33)
-        return apply_paper_clearing(args.root, _input(args), peer_roots=args.peer_root, store=args.store, trusted_venue_public_key=key)
+        return apply_paper_clearing(args.root, request, peer_roots=args.peer_root, store=args.store,
+                                    trusted_venue_public_key=key, expected_group_head=args.expected_clearing_head)
     if action == "paper-clearing-plan":
         from ..services.paper_workspace import preview_paper_clearing
 

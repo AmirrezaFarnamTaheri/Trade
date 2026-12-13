@@ -269,7 +269,8 @@ def _phase(origin, prior, packet, consumed):
                 "reason": "DEADLINE_EXPIRED_NO_STATEMENT", "venue_signature_verified": False,
                 "external_settlement_verified": False}
     return match_statement(origin, prior["status"], prior["packet"].get("statement"), packet["statement"],
-                           packet["signature"], at, consumed)
+                           packet["signature"], at, consumed,
+                           prior_distribution=(prior["reconciliation"] or {}).get("distribution"))
 
 
 def _body(packet, request, origin, previous, consumed, *, store, reconciliation, enrollment, bounds):
@@ -378,20 +379,24 @@ def _recover(registries, packet, latest, consumed, store):
         if key in positions:
             require_revision_capacity(registry, state, additional={"SUSPENSE": 3, "DEFAULTED": 2}.get(result["status"], 1))
             _, native = verified_account_snapshot(state, registry=registry)
-            steps = clearing_step(scale, positions[key], latest["origin_sha256"], latest["status"], result["status"], native.balances)
+            steps = clearing_step(scale, positions[key], latest["origin_sha256"], latest["status"], result["status"], native.balances,
+                                  prior_distribution=(latest["reconciliation"] or {}).get("distribution"),
+                                  distribution=result.get("distribution"))
             plans[key] = treasury_state(state), steps
     body = _body(packet, packet, origin, latest, consumed, store=store, reconciliation=result,
                  enrollment=latest["enrollment_sha256"], bounds={})
     return _publish(registries, body, previous, plans)
 
 
-def apply_paper_clearing(root, packet, *, peer_roots=(), store="demo", trusted_venue_public_key=None):
+def apply_paper_clearing(root, packet, *, peer_roots=(), store="demo", trusted_venue_public_key=None, expected_group_head=None):
     """Publish every local leg and reciprocal receipt together, or publish none."""
     from .paper_account_transfers import atomic_paper_journals
     from .paper_workspace import _assessment_paths, read_paper_journals
 
     packet = json.loads(json.dumps(packet, allow_nan=False))
     request = _scope(packet)
+    if expected_group_head is not None:
+        digest_ref(expected_group_head, "external clearing group head")
     if trusted_venue_public_key is not None and (type(trusted_venue_public_key) is not bytes or len(trusted_venue_public_key) != 32):
         raise ValueError("trusted venue public key must be exactly 32 raw bytes")
     if len(json.dumps(packet, allow_nan=False).encode()) > 512 * 1024:
@@ -402,6 +407,8 @@ def apply_paper_clearing(root, packet, *, peer_roots=(), store="demo", trusted_v
     transaction = read_paper_journals if reader else atomic_paper_journals
     with transaction(dict(zip(refs, paths, strict=True)), store=store) as registries:
         latest = _reciprocal(registries, request)
+        if expected_group_head is not None and (latest is None or digest(latest) != expected_group_head):
+            raise ValueError("external clearing group head differs from current reciprocal receipt")
         if reader:
             saved = _reciprocal(registries, request, clearing_id=request["clearing_id"])
         else:
@@ -480,7 +487,9 @@ def _historical_leg_plan(registry, body, prior, previous, registration_seq, nati
         if _member_map(prior).get((_ref(registry), key)) != previous["id"]:
             raise ValueError("clearing recovery leg lost its preceding custody state")
         current, before = treasury_state(previous), prior["status"]
-    return current, clearing_step(scale, position, body["origin_sha256"], before, body["status"], native.balances)
+    return current, clearing_step(scale, position, body["origin_sha256"], before, body["status"], native.balances,
+                                  prior_distribution=(prior["reconciliation"] or {}).get("distribution") if prior else None,
+                                  distribution=(body["reconciliation"] or {}).get("distribution"))
 
 
 def _verify_native_posting(record, body, step):
@@ -559,3 +568,34 @@ def verify_clearing_lineage(registry, record, previous, registration):
         raise ValueError("clearing leg differs from its canonical cash and custody transition")
     if report.get("cash_legs") != [_verify_native_posting(record, body, step) for step in steps]:
         raise ValueError("clearing native receipt differs from its posting")
+
+
+def _candidate_packet(request, envelope, consumed):
+    identity = digest({"evidence": envelope, "at": iso(consumed)})
+    return {**request, **envelope, "operation": "RECONCILE", "request_id": "venue-read:" + identity,
+            "as_of": iso(consumed), "expires_at": iso(consumed + timedelta(minutes=5))}
+
+
+async def read_reconciliation_candidate(root, request, *, session, endpoint, peer_roots=(), store="demo",
+                                        expected_group_head=None):
+    """Verify a read-only feed against the pinned origin; return an explicit candidate, not an admission."""
+    from ..adapters.clearing_statements import fetch_clearing_statement
+
+    request = json.loads(json.dumps(request, allow_nan=False))
+    _scope(request)
+    if request["operation"] != "READ":
+        raise ValueError("statement retrieval requires a read-only clearing request")
+    saved = apply_paper_clearing(root, request, peer_roots=peer_roots, store=store,
+                                 expected_group_head=expected_group_head)
+    prior = saved["receipt"]
+    if prior["status"] not in PENDING:
+        raise ValueError("clearing is already closed")
+    envelope = await fetch_clearing_statement(session, endpoint, saved["clearing_sha256"])
+    consumed = now_utc()
+    packet = _candidate_packet(request, envelope, consumed)
+    reconciliation = _phase(prior["origin"], prior, packet, consumed)
+    # No journal lock is held during network I/O; recheck the complete group before returning.
+    apply_paper_clearing(root, request, peer_roots=peer_roots, store=store,
+                         expected_group_head=saved["receipt_sha256"])
+    return {"packet": packet, "expected_group_head": saved["receipt_sha256"], "reconciliation": reconciliation,
+            "read_only": True, "funded_authority": False, "external_settlement_verified": False}
