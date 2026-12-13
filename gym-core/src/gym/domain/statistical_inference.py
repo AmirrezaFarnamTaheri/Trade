@@ -98,6 +98,12 @@ def paired_baseline_uplift(
     }
 
 
+def spa_undefined_candidates(candidate_names, arrays, long_run_deviations):
+    """A familywise diagnostic must account for every supplied candidate."""
+    return sorted(name for name, values, deviation in zip(candidate_names, arrays, long_run_deviations, strict=True)
+                  if min(values) == max(values) or not math.isfinite(deviation) or deviation <= 0)
+
+
 def hansen_spa(
     excess: dict[str, list[float]],
     *,
@@ -124,9 +130,11 @@ def hansen_spa(
     for k in range(len(arrays)):
         avg = fmean(row[k] for row in boot_means)
         omega.append(math.sqrt(n * math.fsum((row[k] - avg) ** 2 for row in boot_means) / (simulations - 1)))
-    valid = [k for k, w in enumerate(omega) if w > 0]
-    if not valid:
-        return {"status": "INSUFFICIENT_VARIATION", "periods": n}
+    undefined = spa_undefined_candidates(excess, arrays, omega)
+    if undefined:
+        return {"status": "INSUFFICIENT_VARIATION", "periods": n, "candidates": len(arrays),
+                "undefined_candidates": undefined, "independent_final_evidence": False}
+    valid = range(len(arrays))
     t_obs = max(0.0, *(math.sqrt(n) * means[k] / omega[k] for k in valid))
     # Hansen consistent recentering threshold: sqrt(2 * ln(ln(n))).
     thresh = -math.sqrt(2.0 * math.log(max(math.log(n), 1.0001)))

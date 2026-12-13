@@ -4,6 +4,7 @@ from random import Random
 
 import pytest
 
+from gym.domain.statistical_inference import hansen_spa
 from gym.services import spa
 from gym.services.spa import stationary_spa
 
@@ -74,3 +75,17 @@ def test_vector_gather_keeps_validation_and_overflow_observable():
     assert stationary_spa({"A": [float("nan")] * 20, "B": [0.0] * 20})["status"] == "INSUFFICIENT_DATA"
     with pytest.raises(OverflowError):
         stationary_spa({"A": [1e308] * 20, "B": [1e308] * 20}, simulations=100)
+
+
+@pytest.mark.parametrize("evaluate", [stationary_spa, hansen_spa])
+@pytest.mark.parametrize("undefined", [[0.0] * 40, [0.125] * 40, [-0.125] * 40,
+                                      [1e-200, -1e-200] * 20])
+def test_spa_never_silently_excludes_unstudentizable_candidates(evaluate, undefined):
+    family = {"varying": [0.01, 0.02] * 20, "undefined": undefined}
+    result = evaluate(family, simulations=199, seed=7)
+    assert result["status"] == "INSUFFICIENT_VARIATION"
+    assert result["candidates"] == 2
+    assert result["undefined_candidates"] == ["undefined"]
+    assert not result["independent_final_evidence"]
+    assert not any(key.startswith("p_") or key == "raw_bootstrap_p" for key in result)
+    assert evaluate(dict(reversed(list(family.items()))), simulations=199, seed=7) == result
