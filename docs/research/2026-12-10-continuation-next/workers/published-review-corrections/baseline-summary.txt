@@ -1,0 +1,14 @@
+Command: TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp .venv/bin/python -m pytest -q tests/test_paper_review_corrections.py tests/test_workbench_native_controller.py
+Source baseline: dd64901 plus the new CLI wiring and witness tests; no R2 correction applied.
+
+FAILED test_failed_workspace_inspection_preserves_existing_journal_bytes_and_schema[empty]
+Assertion: journal.read_bytes() == before
+Observed: initialized SQLite bytes != original empty bytes.
+
+FAILED test_workspace_preserves_valid_delete_mode_journal_and_sees_live_wal
+Assertion: journal.read_bytes() == before
+Observed: header byte 18 changed from 0x01 to 0x02.
+
+2 failed, 5 passed in 5.98s
+
+This is a retained factual summary of the captured pytest output, not the complete raw log.

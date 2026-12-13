@@ -1,42 +1,31 @@
 # TradingGYM
 
-A multi-venue quantitative research and paper-trading observatory for **Wallex** and **Nobitex** (TMN and USDT spot & isolated-margin markets).
+Multi-venue market observation, quantitative research and canonical PAPER-account workflows for Wallex, Nobitex and declared research instruments. The long-term goal is an autonomous trading agent with multi-asset portfolio and treasury management.
 
-## Current state (2026-12-08)
+**Operating boundary:** observation and paper research only. Funded authority is disarmed and the funded-loss budget is zero. Source implementation, a successful test, an installed service and an independently qualified financial workflow are distinct claims. See [product scope](PRODUCT.md), [capabilities](gym-core/docs/capabilities.md) and [authority policy](docs/arming-policy.md).
 
-- **Observation and paper research only.** Funded execution is **DISARMED** and the funded-loss budget is zero.
-  A one-shot LIMIT order path exists in source behind an owner arm step; it is not installed, not qualified and
-  not armed. There is no cancellation or protective-exit transport. Stages are defined in
-  [capabilities](gym-core/docs/capabilities.md#stages).
-- **Registered paper lineages; no funded edge established.** The retained registrations identify historical
-  research and prospective tracking definitions. Their existence does not establish current host uptime,
-  untouched evidence, successful qualification, or economic value:
-  - **v1 Champion:** `70% BASE_13_S1_S5 (1d ADMM) + 30% 2h Frozen GRU-Ignition` ([v1 registration](evidence/forward/champion-v1-registration.json))
-  - **v2 Champion (Parallel):** `70% 1d ACCEL_BLEND_20 + 11A Metals Reserve + Joint ADMM + 30% Twin-Phase 2h GRU11 Path-PnL (Conformal/DD)` ([v2 registration](evidence/forward/champion-v2-registration.json))
-  - Standalone `BASE_13_S1_S5` ([leader registration](evidence/forward/s1-s5-leader-registration.json)), `btc-daily-trend`, `breadth-trend-forward`, and `mix-journal-v2`.
-  - **v3 Adaptive Research Lineage (Offline Replay Only):** True lot-scoped `MultiHorizonBook`, Nonlinear Bellman Optimal Stopping (`E3_V2`), and Calm Daily `S1 + Accel` Bear-Majors Shorting (`evidence/studies/v3-adaptive-engine/`).
-  Paper results cannot authorize capital; see the [trial log](gym-core/docs/trial-log.md), [studies summary](evidence/studies/SUMMARY.md), and [evidence index](evidence/README.md).
-- **Source implementation and installed operation are distinct.** The November 25 status described Windows
-  schedules for a 40-market Wallex collector, 20 Nobitex pairs, hourly candles and forward journals. Those dated
-  statements are not a December 8 service or freshness receipt. The later [v5.1 implementation record](docs/architecture/tradinggym-v5.1-implementation.md)
-  describes additional local implementation with open acceptance work. Current audit follow-through is local
-  corrective research, verification and documentation; installed-host and funded acceptance remain separate.
-- **Offline research cockpit and health tools.** Interactive zero-CDN HTML5 dashboard at
-  [research-dashboard.html](evidence/research-dashboard.html) and read-only operational watchdog at
-  `gym-core/scripts/check_operational_health.py`. A rendered report or a snapshot diagnostic does not establish
-  sustained service reliability; see the [checkpoint diagnostic contract](docs/checkpoint-diagnostic-contract.md).
-- **Dated documentation and rights inventory.** Start with [current ownership](docs/current-ownership.md) for
-  document authority, source owners and unresolved acceptance boundaries. The [data and dependency register](docs/data-dependency-rights-2026-12-08.md)
-  separates software licenses from dataset permissions and records missing acquisition evidence explicitly.
+## Start here
 
-The product goal is an autonomous trading agent. The finite paper capabilities delivered so far are described below;
-[PRODUCT.md](PRODUCT.md) retains the operating and custody constraints.
+| Task | Guide |
+| --- | --- |
+| Run the observatory and operator workspace | [Application guide](gym-core/README.md) |
+| Initialize and manage a PAPER account | [Account operations](docs/paper-accounts.md) |
+| Find the authoritative source module | [Current ownership](docs/current-ownership.md) |
+| Review engineering progress and acceptance gates | [Current ownership and remaining gates](docs/current-ownership.md) |
+| Maintain, migrate or retire a component | [Maintenance and retention](docs/maintenance-and-retention.md) |
+| Find experiments, reports and historical receipts | [Research index](docs/research/README.md) |
 
-## Persistent portfolio and treasury workflow — 10 December 2026
+## Current implementation
 
-The [current continuation](docs/research/2026-12-10-continuation/README.md) adds persistent canonical PAPER accounts, declared opening holdings, shared modeled market capacity, a recoverable bounded research runner, protected treasury reserves, a verified allocation bridge and read-only treasury reassessment. The [workbench guide](docs/research/2026-12-09-roadmap-implementation/workbench.md) lists exact public commands and field contracts. Native historical replay and canonical financial accounting keep their separate semantics.
+- Market collection, immutable observations, paper simulation, reproducible research and an English/Persian workspace.
+- Persistent PAPER accounts, strategy and order continuity, bounded recurring control, declared instrument terms and protected treasury operations.
+- Paged financial history, paired same-owner cash transfers, local cross-journal settlement and explicit reciprocal net settlement of new obligations or up to 32 existing in-transit movements per participant in USDT, USD, IRR and TMN, canonical simulated cash FX settlement, coherent multi-currency valuation, read-only exact-state portfolio preflight across local journals, and atomic native spot risk admission under declared policies. Versioned single-quote PAPER accounts can trade, settle, reserve and run recurring controllers in USDT, USD, IRR or TMN. A trading sleeve can retain explicitly marked settled cash of other denominations without spending it.
+- Holdings evidence review, horizon arbitration and recoverable notification delivery.
+- Source-bound multi-order and checkpoint-series balance comparison, signed financial-statement bridges, explicit bank residual-income scenarios and non-executing reciprocal transfer comparisons. See [research workspace](gym-core/docs/research-workspace.md).
 
-The implementation and reviewed evidence are published incrementally on [PR #123](https://github.com/AmirrezaFarnamTaheri/Trade/pull/123), stacked on [PR #114](https://github.com/AmirrezaFarnamTaheri/Trade/pull/114). Its validation section identifies the final public source and hosted checks. Broader recurring control, financial-product lifecycles and prospective/installed-host qualification remain explicit. The dated December 8 observations above remain historical; these additions do not assert current host uptime or grant funded authority.
+The persistent workflow is still bounded: cross-host and external-venue settlement, multilateral clearing, simultaneous multi-quote trading inside one account, atomic cross-journal risk enforcement, broader products, external execution orchestration and authenticated reconciliation, and empirical qualification remain open. Local source increments may be ahead of [PR #123](https://github.com/AmirrezaFarnamTaheri/Trade/pull/123), stacked on [PR #114](https://github.com/AmirrezaFarnamTaheri/Trade/pull/114). Check the exact revision in each validation receipt before relying on its results.
+
+Historical champions and adaptive research remain in the [forward registrations](evidence/forward/), [study index](evidence/studies/SUMMARY.md) and [trial log](gym-core/docs/trial-log.md). They are not current performance or deployment claims. Data acquisition and usage-rights limitations remain in the [rights register](docs/data-dependency-rights-2026-12-08.md).
 
 ## Layout
 

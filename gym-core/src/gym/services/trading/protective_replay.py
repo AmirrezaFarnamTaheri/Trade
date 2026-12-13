@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ...adapters.persistence.financial_store import FinancialStore
+from ...adapters.sqlite_access import open_readonly_sqlite
 from ...domain.market_models import decimal, fields, instant
 from ...domain.model import BookTop
 from ...domain.strategy import digest
@@ -49,7 +50,7 @@ def replay_protection(journal, scope, request):
         raise ValueError("protective replay requires an existing simulated journal")
     with TemporaryDirectory(prefix="tradinggym-protection-") as tmp:
         copy = Path(tmp) / "financial.sqlite3"
-        with closing(sqlite3.connect(journal.resolve().as_uri() + "?mode=ro", uri=True)) as source, \
+        with closing(open_readonly_sqlite(journal)) as source, \
                 closing(sqlite3.connect(copy)) as target:
             source.backup(target)
         initial = FinancialStore.scope_snapshot(copy, scope)

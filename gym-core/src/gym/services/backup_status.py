@@ -4,6 +4,7 @@ import re
 import sqlite3
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
 from ..adapters.wallex_account_read import parse_account_json
 from ..domain.market_models import fields, instant
 from ..domain.model import iso, now_utc, parse_ts
@@ -36,7 +37,7 @@ def _schema(conn):
 def status(root):
     rows, path = {"BACKUP": None, "RESTORE": None}, _path(root)
     if path.exists():
-        conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)
+        conn = open_readonly_sqlite(path, timeout=5)
         try:
             conn.execute("BEGIN")
             _schema(conn)

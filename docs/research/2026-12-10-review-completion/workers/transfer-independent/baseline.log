@@ -1,0 +1,58 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_unlinked_terminal_marker_cannot_clear_destination_barrier[UNRELATED_RESEARCH] _
+
+tmp_path = PosixPath('/workspace/scratch/3774ab1f4c05/transfer-independent-witness/test_unlinked_terminal_marker_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1159c4ab50>
+marker_family = 'UNRELATED_RESEARCH'
+
+    @pytest.mark.parametrize("marker_family", ["UNRELATED_RESEARCH", FAMILY])
+    def test_unlinked_terminal_marker_cannot_clear_destination_barrier(tmp_path, monkeypatch, marker_family):
+        root, clock, _, _ = setup_accounts(tmp_path, monkeypatch)
+        initial = paper_account_transfers.apply_paper_account_transfer(root, transfer_request(clock))
+        ack = acknowledgement(clock)
+        with ExperimentRegistry(root, store="demo") as registry:
+            stray = registry.append("RESEARCH_NOTES", None, {"family": FAMILY, "record_type": "ACCOUNT_TRANSFER",
+                "initial_batch_id": initial["batch_id"], "request": ack})
+            registry.append("RESEARCH_NOTES", stray["id"], {"family": marker_family,
+                "record_type": "ACCOUNT_TRANSFER_RESULT", "state_ids": {}})
+        source_fixture(tmp_path / "evidence")
+        clock[0] += timedelta(seconds=1)
+        value = decision()
+        value.update(request_id="destination-while-pair-pending", expected_account_revision=2,
+                     as_of=clock[0].isoformat())
+        value["mandate"]["account_id"] = "destination"
+>       with pytest.raises(ValueError, match="unfinished|paired|registration"):
+E       Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-review-completion/workers/transfer-independent/test_transfer_barrier.py:32: Failed
+_ test_unlinked_terminal_marker_cannot_clear_destination_barrier[PERSISTENT_CANONICAL_PAPER_V1] _
+
+tmp_path = PosixPath('/workspace/scratch/3774ab1f4c05/transfer-independent-witness/test_unlinked_terminal_marker_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1157c5c110>
+marker_family = 'PERSISTENT_CANONICAL_PAPER_V1'
+
+    @pytest.mark.parametrize("marker_family", ["UNRELATED_RESEARCH", FAMILY])
+    def test_unlinked_terminal_marker_cannot_clear_destination_barrier(tmp_path, monkeypatch, marker_family):
+        root, clock, _, _ = setup_accounts(tmp_path, monkeypatch)
+        initial = paper_account_transfers.apply_paper_account_transfer(root, transfer_request(clock))
+        ack = acknowledgement(clock)
+        with ExperimentRegistry(root, store="demo") as registry:
+            stray = registry.append("RESEARCH_NOTES", None, {"family": FAMILY, "record_type": "ACCOUNT_TRANSFER",
+                "initial_batch_id": initial["batch_id"], "request": ack})
+            registry.append("RESEARCH_NOTES", stray["id"], {"family": marker_family,
+                "record_type": "ACCOUNT_TRANSFER_RESULT", "state_ids": {}})
+        source_fixture(tmp_path / "evidence")
+        clock[0] += timedelta(seconds=1)
+        value = decision()
+        value.update(request_id="destination-while-pair-pending", expected_account_revision=2,
+                     as_of=clock[0].isoformat())
+        value["mandate"]["account_id"] = "destination"
+>       with pytest.raises(ValueError, match="unfinished|paired|registration"):
+E       Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-review-completion/workers/transfer-independent/test_transfer_barrier.py:32: Failed
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-review-completion/workers/transfer-independent/test_transfer_barrier.py::test_unlinked_terminal_marker_cannot_clear_destination_barrier[UNRELATED_RESEARCH]
+FAILED docs/research/2026-12-10-review-completion/workers/transfer-independent/test_transfer_barrier.py::test_unlinked_terminal_marker_cannot_clear_destination_barrier[PERSISTENT_CANONICAL_PAPER_V1]
+2 failed in 4.33s

@@ -1,0 +1,24 @@
+.......FFF...F                                                           [100%]
+=================================== FAILURES ===================================
+_ test_verified_lineage_rejects_treasury_registration_from_foreign_scope[owner_id] _
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:197: in test_verified_lineage_rejects_treasury_registration_from_foreign_scope
+    with pytest.raises(ValueError, match="scope|mandate|account|treasury"):
+E   Failed: DID NOT RAISE ValueError
+_ test_verified_lineage_rejects_treasury_registration_from_foreign_scope[mandate_id] _
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:197: in test_verified_lineage_rejects_treasury_registration_from_foreign_scope
+    with pytest.raises(ValueError, match="scope|mandate|account|treasury"):
+E   Failed: DID NOT RAISE ValueError
+_ test_verified_lineage_rejects_treasury_registration_from_foreign_scope[account_id] _
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:197: in test_verified_lineage_rejects_treasury_registration_from_foreign_scope
+    with pytest.raises(ValueError, match="scope|mandate|account|treasury"):
+E   Failed: DID NOT RAISE ValueError
+________ test_older_active_facts_cannot_supersede_a_newer_known_freeze _________
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:244: in test_older_active_facts_cannot_supersede_a_newer_known_freeze
+    with pytest.raises(ValueError, match="access|facts|chronology|rewind|older"):
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_verified_lineage_rejects_treasury_registration_from_foreign_scope[owner_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_verified_lineage_rejects_treasury_registration_from_foreign_scope[mandate_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_verified_lineage_rejects_treasury_registration_from_foreign_scope[account_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_older_active_facts_cannot_supersede_a_newer_known_freeze
+4 failed, 10 passed in 15.34s

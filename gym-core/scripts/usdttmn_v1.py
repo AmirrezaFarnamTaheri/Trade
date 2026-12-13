@@ -17,13 +17,13 @@ Run from gym-core: `uv run --no-sync python scripts/usdttmn_v1.py [--db PATH] [-
 from __future__ import annotations
 
 import argparse
-import sqlite3
 import sys
 from datetime import datetime, time, timedelta
 from decimal import Decimal
 from pathlib import Path
 from statistics import fmean, pvariance
 
+from gym.adapters.sqlite_access import open_readonly_sqlite
 from gym.domain.intraday import DIRECTIONS, Params, run_session
 from gym.domain.model import TEHRAN, BookTop
 from gym.domain.performance import _moments, deflated_sharpe
@@ -44,7 +44,7 @@ UNLIMITED = Decimal(10) ** 9  # bar mode has no touch size
 
 def sessions(db: Path, complete_only: bool) -> dict[str, list[BookTop]]:
     """In-session USDTTMN quotes by Tehran date, keeping the collector's flags so unusable quotes are skipped."""
-    connection = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(db)
     try:
         rows = connection.execute("SELECT ts_avail, bid, ask, bid_qty, ask_qty, flags FROM book_top "
                                   "WHERE instrument_id='wallex:USDTTMN' ORDER BY ts_avail, rowid").fetchall()
@@ -72,7 +72,7 @@ def sessions(db: Path, complete_only: bool) -> dict[str, list[BookTop]]:
 
 def bar_sessions(db: Path, spread_bps: Decimal) -> dict[str, list[BookTop]]:
     """One assumed quote per traded 1-minute candle, at the minute's end, inside the session window."""
-    connection = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(db)
     try:
         rows = connection.execute("SELECT t, c FROM venue_candles WHERE instrument_id='wallex:USDTTMN' "
                                   "AND resolution='1min' AND CAST(v AS REAL) > 0 ORDER BY t").fetchall()

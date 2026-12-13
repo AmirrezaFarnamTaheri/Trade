@@ -20,6 +20,7 @@ from tests.test_persistent_paper import decision, opening
 
 def setup(tmp_path, monkeypatch, *, uses=("RESEARCH_READ", "DERIVE", "STORE", "DISPLAY")):
     monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: workflow.now_utc())
     source_fixture(tmp_path / "evidence", uses=uses)
     root = tmp_path / "account"
     initial = workflow.initialize_paper_account(root, opening())

@@ -1,0 +1,278 @@
+"""Atomic clearing lifecycle across real enrolled persistent PAPER journals."""
+
+import copy
+import json
+import sqlite3
+from contextlib import closing
+from datetime import timedelta
+from fractions import Fraction
+
+import pytest
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from gym.domain.paper_clearing_lifecycle import (
+    SCHEMA,
+    STATEMENT_SCHEMA,
+    statement_bytes,
+)
+from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+from gym.domain.spot_risk import (
+    SpotAdmissionRisk,
+    SpotGrossRiskPolicy,
+    illustrative_spot_stresses,
+)
+from gym.domain.strategy import digest
+from gym.services import (
+    experiment_registry,
+    paper_clearing,
+    paper_workspace,
+    persistent_paper,
+)
+from gym.services.persistent_paper_snapshots import account_scope
+from tests.test_paper_clearing_lifecycle import AT
+from tests.test_persistent_paper import opening
+
+
+@pytest.fixture(params=[False, True], ids=["same-journal", "cross-journal"])
+def group(tmp_path, monkeypatch, request):
+    from gym.services import paper_portfolio_enrollment
+
+    clock = [AT]
+    for module in (experiment_registry, paper_portfolio_enrollment, paper_clearing, paper_workspace, persistent_paper):
+        monkeypatch.setattr(module, "now_utc", lambda: clock[0])
+    keys = ("a", "b", "c", "observer")
+    roots = tuple(tmp_path / key for key in keys) if request.param else (tmp_path / "accounts",)
+    locations = {key: roots[index if request.param else 0] for index, key in enumerate(keys)}
+    accounts = {key: persistent_paper.initialize_paper_account(locations[key], {
+        **opening(), "initialization_id": "opening-" + key, "account_id": key, "owner_id": "owner",
+        "mandate_id": "mandate", "opened_at": AT.isoformat(), "opening_cash": cash})
+        for key, cash in zip(keys, ("0.000132", "0.000103", "0.000104", "0.000100"), strict=True)}
+    marks = {"BTC": Fraction(100), "ETH": Fraction(10)}
+    policy = SpotGrossRiskPolicy("USDT", marks, Fraction(1, 2), illustrative_spot_stresses(marks, "USDT"))
+    terms = PortfolioRiskMandate("clearing-policy", tuple(account_scope(key) for key in keys), policy,
+                                 AT, AT + timedelta(minutes=5), "declared-marks", "declared-rights")
+    enrollment = {"schema": "tradinggym-paper-portfolio-enrollment/1", "owner_id": "owner", "mandate_id": "mandate",
+                  "journal_refs": [digest(str((root / "experiments.sqlite3").resolve())) for root in roots],
+                  "members": [{"journal_index": roots.index(locations[key]), "account_id": key,
+                               "expected_state_id": accounts[key]["state_id"]} for key in keys], "terms": terms.body()}
+    paper_portfolio_enrollment.enroll_paper_portfolio(roots[0], enrollment, peer_roots=roots[1:])
+    at, expires = AT.isoformat(), (AT + timedelta(minutes=5)).isoformat()
+    facts = {"status": "ACTIVE", "access_expires_at": None, "observed_at": at, "known_at": at, "evidence_ref": "access"}
+    plan = {"schema": "tradinggym-paper-clearing-plan/1", "request_id": "start", "clearing_id": "cycle",
+            "clearing_venue_id": "venue", "owner_id": "owner", "mandate_id": "mandate", "asset": "USDT",
+            "as_of": at, "expires_at": expires, "max_fact_age_seconds": 60,
+            "participants": [{"account_id": key, "expected_account_revision": accounts[key]["revision"],
+                              "expected_state_id": accounts[key]["state_id"], "facts": dict(facts)} for key in keys[:3]],
+            "obligations": [{"transfer_id": key, "source_account_id": source, "destination_account_id": target,
+                             "amount": amount, "fee": fee} for key, source, target, amount, fee in (
+                ("ab", "a", "b", "0.0001", "0.000002"), ("bc", "b", "c", "0.00008", "0.000003"),
+                ("ca", "c", "a", "0.00007", "0.000004"))],
+            "agreement": {"evidence_ref": "agreement", "observed_at": at, "known_at": at, "expires_at": expires},
+            "portfolio_guard": {"schema": "tradinggym-paper-order-portfolio-guard/1", "journal_refs": enrollment["journal_refs"],
+                                "members": enrollment["members"], "risk": SpotAdmissionRisk(policy, 0).body()}}
+    packet = {"schema": SCHEMA, "operation": "INITIATE", "plan": plan, "settlement_due_at": (AT + timedelta(minutes=1)).isoformat()}
+    return roots, locations, accounts, clock, Ed25519PrivateKey.generate(), packet
+
+
+def apply(group, packet=None, *, key=False):
+    roots, _, _, _, signer, initial = group
+    return paper_clearing.apply_paper_clearing(roots[0], initial if packet is None else packet, peer_roots=roots[1:],
+        trusted_venue_public_key=signer.public_key().public_bytes_raw() if packet is None or key else None)
+
+
+def cash(result, key, kind="ASSET_AVAILABLE"):
+    return sum(int(row["quanta"]) for row in result["states"][key]["report"]["account"]["balances"] if row["class"] == kind)
+
+
+def closure(group, initiated, status, *, missing=False, seconds=601):
+    _, _, _, clock, signer, _ = group
+    clock[0] = AT + timedelta(seconds=seconds)
+    at = clock[0].isoformat()
+    body = {"schema": STATEMENT_SCHEMA, "statement_id": f"statement-{seconds}", "clearing_sha256": initiated["clearing_sha256"],
+            "venue_id": "venue", "asset": "USDT", "observed_at": at, "known_at": at, "status": status,
+            "positions": [{"account_id": row["node_id"], "paid_quanta": row["net_payable_quanta"] if status != "RETURNED" else 0,
+                           "received_quanta": row["net_receivable_quanta"] if status == "SETTLED" else 0, "fee_quanta": row["fee_quanta"]}
+                          for row in initiated["receipt"]["origin"]["positions"]]}
+    if missing:
+        body["positions"].pop()
+    return {"schema": SCHEMA, "operation": "RECONCILE", "request_id": f"close-{seconds}", "owner_id": "owner",
+            "mandate_id": "mandate", "clearing_id": "cycle", "as_of": at,
+            "expires_at": (clock[0] + timedelta(minutes=1)).isoformat(), "statement": body,
+            "signature": signer.sign(statement_bytes(body)).hex()}
+
+
+def read(group):
+    return apply(group, {"schema": SCHEMA, "operation": "READ", "owner_id": "owner", "mandate_id": "mandate", "clearing_id": "cycle"})
+
+
+def assert_unchanged(group):
+    _, locations, accounts, _, _, _ = group
+    assert all(persistent_paper.read_paper_account(locations[key], key) == state for key, state in accounts.items())
+
+
+def test_persistent_clearing_withholds_credit_and_closes_after_policy_expiry(group):
+    _, locations, accounts, _, _, _ = group
+    pending = apply(group)
+    assert pending["status"] == "PENDING" and not pending["funded_authority"]
+    assert cash(pending, "a", "ASSET_IN_TRANSIT") == 30
+    assert [cash(pending, key) for key in ("a", "b", "c")] == [100, 100, 100]
+    for key in locations:
+        with experiment_registry.ExperimentRegistry(locations[key], store="demo") as registry:
+            assert paper_clearing.pending_clearings(registry, key)
+    assert persistent_paper.read_paper_account(locations["observer"], "observer") == accounts["observer"]
+    close = closure(group, pending, "SETTLED")
+    final = apply(group, close)
+    assert final["status"] == "SETTLED" and final["receipt"]["reconciliation"]["statement_matches"]
+    assert [cash(final, key) for key in ("a", "b", "c")] == [100, 120, 110]
+    assert [cash(final, key, "EXPENSE_TRANSFER") for key in ("a", "b", "c")] == [2, 3, 4]
+    assert read(group) == final and apply(group, close) == final and apply(group) == pending
+    for key in locations:
+        with experiment_registry.ExperimentRegistry(locations[key], store="demo") as registry:
+            assert not paper_clearing.pending_clearings(registry, key)
+    with pytest.raises(ValueError, match="closed"):
+        apply(group, closure(group, pending, "SETTLED", seconds=602))
+
+
+def test_persistent_clearing_quarantines_mismatch_then_defaults_and_writes_off(group):
+    pending = apply(group)
+    mismatch = apply(group, closure(group, pending, "SETTLED", missing=True))
+    assert mismatch["status"] == "SUSPENSE"
+    assert cash(mismatch, "a", "SUSPENSE_UNRECONCILED") == 30
+    assert [cash(mismatch, key) for key in ("a", "b", "c")] == [100, 100, 100]
+    default = apply(group, closure(group, pending, "DEFAULTED", seconds=602))
+    assert default["status"] == "DEFAULTED" and cash(default, "a", "SUSPENSE_UNRECONCILED") == 30
+    final = apply(group, closure(group, pending, "WRITTEN_OFF", seconds=603))
+    assert final["status"] == "WRITTEN_OFF" and cash(final, "a", "EXPENSE_WRITEOFF") == 30
+    assert cash(final, "a", "SUSPENSE_UNRECONCILED") == 0
+    assert read(group) == final
+
+
+def test_persistent_clearing_can_return_after_local_deadline_quarantine(group):
+    pending = apply(group)
+    _, _, _, clock, _, _ = group
+    clock[0] = AT + timedelta(seconds=61)
+    overdue = {"schema": SCHEMA, "operation": "MARK_OVERDUE", "request_id": "overdue", "owner_id": "owner",
+               "mandate_id": "mandate", "clearing_id": "cycle", "as_of": clock[0].isoformat(),
+               "expires_at": (clock[0] + timedelta(minutes=1)).isoformat()}
+    suspense = apply(group, overdue)
+    assert suspense["status"] == "SUSPENSE" and not suspense["receipt"]["reconciliation"]["venue_signature_verified"]
+    final = apply(group, closure(group, pending, "RETURNED"))
+    assert final["status"] == "RETURNED" and cash(final, "a") == 130
+    assert cash(final, "a", "EXPENSE_TRANSFER") == 2
+
+
+def test_clearing_rolls_back_second_publication_and_reciprocal_receipt_failure(group, monkeypatch):
+    original = paper_clearing.append_account_state
+
+    def interrupted(*args, **kwargs):
+        state = original(*args, **kwargs)
+        if state["account_id"] == "b":
+            raise RuntimeError("second publication failed")
+        return state
+
+    with monkeypatch.context() as fault:
+        fault.setattr(paper_clearing, "append_account_state", interrupted)
+        with pytest.raises(RuntimeError, match="second publication"):
+            apply(group)
+    assert_unchanged(group)
+    append = experiment_registry.RegistryEventView.append
+
+    def interrupted_receipt(registry, kind, parent, value):
+        result = append(registry, kind, parent, value)
+        if value.get("record_type") == paper_clearing.RECORD:
+            raise RuntimeError("receipt publication failed")
+        return result
+
+    with monkeypatch.context() as fault:
+        fault.setattr(experiment_registry.RegistryEventView, "append", interrupted_receipt)
+        with pytest.raises(RuntimeError, match="receipt publication"):
+            apply(group)
+    assert_unchanged(group)
+    assert apply(group)["status"] == "PENDING"
+
+
+def test_clearing_consumes_obligation_ids_and_rejects_changed_exact_retry(group):
+    pending = apply(group)
+    changed = copy.deepcopy(group[-1])
+    changed["plan"]["obligations"][0]["fee"] = "0.000003"
+    with pytest.raises(ValueError, match="identity"):
+        apply(group, changed, key=True)
+    apply(group, closure(group, pending, "RETURNED"))
+    roots = group[0]
+    for root in roots:
+        with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+            with pytest.raises(ValueError, match="consumed"):
+                paper_clearing.require_unused_clearing_ids(registry, ("ab",))
+            paper_clearing.require_unused_clearing_ids(registry, ("fresh-id",))
+
+
+@pytest.mark.parametrize("group", [True], indirect=True)
+def test_clearing_surviving_journals_detect_restored_verification_only_peer(group, tmp_path):
+    roots = group[0]
+    peer = roots[-1] / "experiments.sqlite3"
+    backup = tmp_path / "peer-before-clearing.sqlite"
+    with closing(sqlite3.connect(peer)) as source, closing(sqlite3.connect(backup)) as target:
+        source.backup(target)
+    pending = apply(group)
+    with closing(sqlite3.connect(peer)) as target, closing(sqlite3.connect(backup)) as source:
+        source.backup(target)
+    with pytest.raises(ValueError, match="counterpart"):
+        read(group)
+    with pytest.raises(ValueError, match="counterpart"):
+        apply(group, closure(group, pending, "SETTLED"))
+
+
+def test_clearing_cli_reads_pinned_key_and_does_not_mutate_on_read(group, tmp_path, capsys):
+    from gym.cli import main
+
+    roots, _, _, _, signer, packet = group
+    path, key = tmp_path / "clearing.json", tmp_path / "venue-key.raw"
+    path.write_text(json.dumps(packet), encoding="utf-8")
+    key.write_bytes(signer.public_key().public_bytes_raw())
+    args = ["workbench", "paper-clearing", str(roots[0]), str(path)]
+    for root in roots[1:]:
+        args.extend(("--peer-root", str(root)))
+    assert main([*args, "--trusted-venue-key", str(key)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == "PENDING" and not result["external_settlement_verified"]
+    path.write_text(json.dumps({"schema": SCHEMA, "operation": "READ", "owner_id": "owner", "mandate_id": "mandate", "clearing_id": "cycle"}), encoding="utf-8")
+    assert main(args) == 0 and json.loads(capsys.readouterr().out) == result
+
+
+
+def test_failed_reconciliation_rolls_back_to_pending_and_preserves_retry(group, monkeypatch):
+    pending = apply(group)
+    close = closure(group, pending, "SETTLED")
+    original = paper_clearing.append_account_state
+
+    def interrupted(*args, **kwargs):
+        state = original(*args, **kwargs)
+        if state["account_id"] == "c":
+            raise RuntimeError("reconciliation publication failed")
+        return state
+
+    with monkeypatch.context() as fault:
+        fault.setattr(paper_clearing, "append_account_state", interrupted)
+        with pytest.raises(RuntimeError, match="reconciliation publication"):
+            apply(group, close)
+    assert read(group) == pending
+    final = apply(group, close)
+    assert final["status"] == "SETTLED"
+    assert [cash(final, key) for key in ("a", "b", "c")] == [100, 120, 110]
+    assert apply(group, close) == final
+
+
+def test_pending_clearing_blocks_new_enrolled_plan_and_key_substitution(group):
+    pending = apply(group)
+    roots, _, _, _, _, initial = group
+    request = copy.deepcopy(initial)
+    request["plan"]["request_id"] = "next-start"
+    request["plan"]["clearing_id"] = "next-cycle"
+    with pytest.raises(ValueError, match="unresolved clearing"):
+        apply(group, request, key=True)
+    with pytest.raises(ValueError, match="pinned venue key"):
+        paper_clearing.apply_paper_clearing(roots[0], initial, peer_roots=roots[1:],
+            trusted_venue_public_key=Ed25519PrivateKey.generate().public_key().public_bytes_raw())
+    with pytest.raises(ValueError, match="32 raw bytes"):
+        paper_clearing.apply_paper_clearing(roots[0], initial, peer_roots=roots[1:], trusted_venue_public_key="invalid")
+    assert read(group) == pending

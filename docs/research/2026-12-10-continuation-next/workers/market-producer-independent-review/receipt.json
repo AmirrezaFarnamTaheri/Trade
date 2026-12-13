@@ -1,0 +1,71 @@
+{
+  "author_producer_fixes": [
+    "b016736",
+    "ef813e7ef53a57c336ea0c35eae90ea78191992d",
+    "0a31caaa48e1f2f4a240757c81005e8dc53fa4b4"
+  ],
+  "confirmed_findings_corrected": [
+    "Stored native instrument kind",
+    "Producer result and source context bindings",
+    "Original directory independence for historical delivery",
+    "Fresh source path admission",
+    "Canonical publication lock order"
+  ],
+  "evidence_files": {
+    "corrected-witnesses.log": "4c22fc6541fc4105035fb54845f4e21236761c560637ae3aa345bd21659c76b7",
+    "corrective-boundary-baseline.log": "51a3effc1f2e94e7777dd0a73af7ce857891fbd5a5513406bb69e6252be7c370",
+    "corrective_boundary_witnesses.py": "dabdac1bda3f5501ac2d830b25d625f713d3db0bf6a5285af43283b7b377d1af",
+    "directory-recovery-baseline.log": "8098c464eef49d0955e90facb357bf0db1cc313652b013dfd8db06205c1e3e24",
+    "directory_recovery_witnesses.py": "ba86060d16ffb377390ec0dcb1d1edba59c078c33c3324889a4fbb23dd2c5d3b",
+    "final-witnesses.log": "613d24df1a205c722aba2f79de4ce9c68f36366a078d489d37e3c4a031025075",
+    "integration-baseline.log": "407e2fbd5b07cf43fa3dc35e1b9e76da5d7e26c7afc4c488dd85806f8f3fa037",
+    "integration-initial-fixture-log.txt": "017a31966052a71da10173b4d223f52362f6e4c1646dcf2b9392f76b9b0fc30b",
+    "integration_witnesses.py": "45fef15d886e6ed16acf38b12640a5e901a0bd9701dba83f92bd3e4346ccc804",
+    "report.md": "bb5cf9dc0896b63a8335d4fbafab327532686d88007888f621e592b32a28302e",
+    "runtime-manifest.json": "86135bc5db1e496bd3b6bb20d6d6416a35120f6c817e47993443c381647f22af",
+    "source-baseline.log": "ae51c133f21aac96177323fb00d2cfbdb5970830c9d6d82257448697384a6532",
+    "source-corrected.log": "ede79f995e2f310beccdc9410e7733dc39b02dbefaa16a04f56b0c5951bb8a9f",
+    "source_witnesses.py": "652f97fa8e9458499aeb2a99ec817cdc88fe750e18f177c65e71b2b2b21a31b1",
+    "witness-comparison.json": "389da8c8f9f3c4eaa49592412f2567375ca88b25cfc154723e6cf9e4629c442d"
+  },
+  "external_network_or_connected_account_operations": false,
+  "full_suite_or_host_qualification": false,
+  "funded_authority": false,
+  "independent_custodian": false,
+  "order_lifecycle_qualification": false,
+  "reviewed_at": "2026-12-10T10:05:57.031701+00:00",
+  "reviewer_implementation_edits": false,
+  "schema": "independent-native-market-producer-review/1",
+  "shared_source_dependencies": [
+    "a708fa2",
+    "dccc830",
+    "cd0670f",
+    "7d8e666"
+  ],
+  "source_commit": "f4c28eb80fac932c1304e92e6ebe896b8d14de93",
+  "source_files": {
+    "gym-core/src/gym/domain/paper_controller.py": "a5224abf6065027b97f9884e1b272f5ca2f84210856972e84a8084ae93ae2351",
+    "gym-core/src/gym/domain/paper_market_producer.py": "26e284089baf53ef0ecceffeada8e5364f53344a0af5e0c3bde928b366377244",
+    "gym-core/src/gym/services/paper_controller_cycle.py": "bd92b86db8021c865cf6c4f67f1b2cb4c344e30c1d19f06bcae42d1766231edb",
+    "gym-core/src/gym/services/paper_controller_policy.py": "cc7f7fbcd386687f8bfe4d1394a76f599e17215a1c3736f90eb833207083a82e",
+    "gym-core/src/gym/services/paper_controller_records.py": "ad476e180810e7fe3a468d09d7a8c4474d6b8da1227652b081fae287a9b52076",
+    "gym-core/src/gym/services/paper_market_producer.py": "1b9200a08485dac774e020bb3fe6b5e039c204b5e8499254563078b01f70ded3",
+    "gym-core/src/gym/services/paper_market_producer_source.py": "ebd785b0e62eab3782b77fc696595958c901dec1f6cc383d4b06a0de59b1f26b",
+    "gym-core/src/gym/services/paper_order_projection.py": "f24672b2897c3c65d2d0a260c1544dbbc48e9d5c30ea09070e05b12f6b3d9989",
+    "gym-core/src/gym/services/persistent_paper.py": "a5e9667fbab9732c1153e1e0023aaa5cdbd7c27352c9894c4b4a683e896cab0f"
+  },
+  "source_manifest_sha256": "bc3665e0ce21edcffb89f0f150a804186376fd05b7ebff41dd6ccd0c3d458e51",
+  "source_tree": "d2920bb1b8583f6092364c255166dbcf2caedb05",
+  "test_result": {
+    "command": "PYTHONPATH=<review-worktree>/gym-core/src TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp <locked-python> -m pytest -q docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/source_witnesses.py docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/integration_witnesses.py docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/directory_recovery_witnesses.py docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/corrective_boundary_witnesses.py --tb=short",
+    "correction_boundary_cases": 2,
+    "directory_recovery_cases": 2,
+    "elapsed_seconds": 13.68,
+    "failed": 0,
+    "integration_cases": 9,
+    "passed": 19,
+    "source_cases": 6
+  },
+  "trading_performance_qualification": false,
+  "witness_files_byte_identical_to_baselines": true
+}

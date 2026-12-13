@@ -8,13 +8,9 @@ from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 from fractions import Fraction
-from typing import TYPE_CHECKING
 
 from ..instruments.quanta import AssetScaleSpec
 from ..periods import instant
-
-if TYPE_CHECKING:
-    from ..forecasts.proposals import CapitalBudgetRequest
 
 _IDENTITY = re.compile(r"[A-Za-z0-9._-]{1,96}\Z")
 LEASE_PREFIX = "capital:"
@@ -164,6 +160,19 @@ def apply_lease_event(prior, event, at, *, unsettled_orders=False):
             raise ValueError("lease cannot release while linked orders remain unsettled")
         return CapitalLease(prior.lease_id, prior.grant, LeaseState.EXPIRED_RELEASED, at)
     raise ValueError("invalid capital lease transition")
+
+
+@dataclass(frozen=True, slots=True)
+class CapitalBudgetRequest:
+    engine_id: str
+    pool_id: str
+    venue_id: str
+    account_id: str
+    asset: str
+    requested_quanta: int
+    expected_lock_seconds: int
+    expected_net_wealth_quote: Decimal
+    lease_ttl_seconds: int
 
 
 @dataclass(frozen=True, slots=True)

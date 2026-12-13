@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingGYM — repository consolidation</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f3ed;--panel:#fffefa;--text:#172522;--muted:#52635e;--line:#cbd4cc;--accent:#176655;--soft:#e4eee7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:44px 24px 60px}h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;letter-spacing:-.04em;max-width:850px;margin:16px 0 24px}h2{font-size:1.55rem;margin:36px 0 12px}p{max-width:82ch}.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}.lede{font-size:1.2rem;color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}.summary article{border-top:3px solid var(--accent);padding:18px;background:var(--panel)}.summary strong{display:block;font-size:1.8rem;line-height:1.2}.summary span{display:block;color:var(--muted);margin-top:8px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);font:inherit;padding:7px 14px;cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}a{color:var(--accent);text-underline-offset:3px}button:focus-visible,a:focus-visible{outline:3px solid #d88a18;outline-offset:4px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px;background:var(--panel)}th,td{text-align:left;vertical-align:top;padding:15px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-size:.9rem}td:first-child{width:22%;font-weight:650}td:nth-child(2){width:32%}code{font-size:.86em;overflow-wrap:anywhere}.note{border-left:4px solid var(--accent);padding:12px 18px;background:var(--soft);margin:24px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.columns article{background:var(--panel);padding:20px;border:1px solid var(--line)}.columns h3{margin-top:0}li{margin:8px 0}.quiet{color:var(--muted);font-size:.93rem}.hidden{display:none}footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:680px){main{padding:24px 16px}.summary,.columns{grid-template-columns:1fr}.summary article{padding:14px}.summary strong{font-size:1.5rem}}@media(prefers-color-scheme:dark){:root{--bg:#14201c;--panel:#1c2b25;--text:#e6eee7;--muted:#b3c4b9;--line:#3b5548;--accent:#85d2b3;--soft:#233e31}button[aria-pressed=true]{color:#102419}}@media print{.filters{display:none}body{background:white;color:black}.hidden{display:table-row}main{padding:0}.table-wrap{overflow:visible}table{min-width:0}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<div class="kicker">TradingGYM · 10 December 2026 · source consolidation</div>
+<h1>Clear owners for shared behavior</h1>
+<p class="lede">A repository-wide inventory followed by concrete consolidation, independent regression review and documentation repair. Existing economic contracts and historical evidence keep their identities.</p>
+<div class="summary" aria-label="Structural observations">
+<article><strong>10 → 5</strong><span>Deferred dependency groups after five ownership repairs. The retained groups have explicit reasons.</span></article>
+<article><strong>One shared owner</strong><span>For receipt reconstruction, replay reports, trial parsing, PAPER commands and common persistence mechanics.</span></article>
+<article><strong>143 source pins</strong><span>Historical traceability files verified against their recorded bytes. Acceptance criteria remain unchanged.</span></article>
+</div>
+<h2>Before and after</h2>
+<p>Filter by area. The changes remove duplicated mechanisms or reverse dependencies while keeping public behavior and financial authority boundaries explicit.</p>
+<div class="filters" aria-label="Filter consolidation areas">
+<button type="button" data-filter="all" aria-pressed="true">All areas</button>
+<button type="button" data-filter="runtime" aria-pressed="false">Runtime owners</button>
+<button type="button" data-filter="storage" aria-pressed="false">Storage and recovery</button>
+<button type="button" data-filter="docs" aria-pressed="false">Documentation</button>
+</div>
+<p id="filter-status" class="quiet" aria-live="polite">Showing all 11 changes.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Area</th><th scope="col">Previous structure or defect</th><th scope="col">Current owner and behavior</th></tr></thead><tbody>
+<tr data-area="runtime"><td>PAPER commands</td><td>Account/controller dispatch and newer operations were spread across the workbench.</td><td><code>commands/paper_accounts.py</code> owns parser and dispatch. Existing command names and explicit write operations remain.</td></tr>
+<tr data-area="runtime"><td>Producer and handler dependencies</td><td>Source validation imported its consumer; an execution handler imported its dispatcher for a clock.</td><td>Producer-owned source rights and an injected clock remove two reverse dependency groups while preserving compatibility wrappers.</td></tr>
+<tr data-area="runtime"><td>Receipt FIFO</td><td>Performance, opening-lot calculations and diagnostics imported shared arithmetic through each other.</td><td><code>domain/trade_ledger.py</code> owns reconstruction. Historical Decimal and exact rational modes keep their calculations and output.</td></tr>
+<tr data-area="runtime"><td>Autonomous replay results</td><td>Shared-capacity replay imported conservation and reports back from its dispatcher.</td><td><code>services/autonomous_paper_results.py</code> owns those results. Independent and shared-capacity execution remain separate contracts.</td></tr>
+<tr data-area="runtime"><td>Trial catalogue</td><td>Registration governance imported the presentation service just to read the trial log.</td><td><code>services/trial_catalog.py</code> provides the existing parser and path to both consumers.</td></tr>
+<tr data-area="runtime"><td>Windows control clients</td><td>Arm/review copied authenticated fixed-size pipe exchange already used by submit.</td><td><code>windows_control::exchange_control</code> is shared. Caller codecs, authentication and deadlines remain; STOP and custody paths retain distinct owners.</td></tr>
+<tr data-area="storage"><td>SQLite initialization</td><td>Several journals duplicated WAL/DDL mechanics and could fail on concurrent first open; a probe limit could be missing after a partial setup.</td><td>Existing locked migration primitives are shared. Version recheck and initial limit/schema commit occur atomically.</td></tr>
+<tr data-area="storage"><td>Inspection</td><td>Duplicate experiment schema readers and a fair-price read path could initialize stores or change journal mode.</td><td>Shared experiment schema/read-only owner; fair-price inspection requires an existing supported journal and uses SQLite read-only mode.</td></tr>
+<tr data-area="storage"><td>Account history and transfer cutoffs</td><td>Inline capacity blocked continuation; saved readers omitted page binding or consulted later transfer markers.</td><td>Explicit paged migration, verified manifests and bounded lazy history; saved transfer lineage respects the requested cutoff.</td></tr>
+<tr data-area="docs"><td>Current instructions</td><td>Several dated continuation reports read like current operating guidance.</td><td><a href="../../paper-accounts.md">PAPER accounts</a>, <a href="../../current-ownership.md">current ownership</a> and the research index separate current instructions from dated results.</td></tr>
+<tr data-area="docs"><td>Historical navigation</td><td>Copied package paths and moved source-line anchors left broken navigation; one contract file was missing.</td><td>Thirteen verified resolution mappings and exact recovery of the original contract bytes repair navigation without rewriting reports.</td></tr>
+</tbody></table></div>
+<h2>What stays separate</h2>
+<div class="columns"><article><h3>Intentional runtime boundaries</h3><ul>
+<li>Canonical financial effects, historical receipt reconstruction and protected native execution.</li>
+<li>Market, financial, research, job and custody schemas.</li>
+<li>Parent controller and isolated child-worker composition.</li>
+<li>Typing-only accounting references, bounded blend factories and diagnostic preflight composition.</li>
+</ul></article><article><h3>Evidence and acceptance boundaries</h3><ul>
+<li>Historical reports, original failures, frozen protocols and experiment source pins.</li>
+<li>Declared PAPER facts versus authentic account/venue evidence.</li>
+<li>Local or disposable-runner tests versus intended-host qualification.</li>
+<li>Finite tested capabilities versus the broader multi-market product and research roadmap.</li>
+</ul></article></div>
+<div class="note"><strong>How to assess the result.</strong> Independent checks compare moved computation with its exact parent source and replay complete outputs and errors. Source-specific validation receipts record tests, coverage, skips and failures. No file-count reduction or passing test total is presented as proof that every unobserved consumer is retired.</div>
+<h2>Review the evidence</h2>
+<p><a href="README.md">Completion record and remaining scope</a> · <a href="workers/notification-outbox/remaining-structure-dispositions.md">All dependency-group dispositions</a> · <a href="workers/structure-independent/report.md">Independent extraction review</a> · <a href="workers/persistence-independent/report.md">Independent migration review</a> · <a href="workers/documentation-hygiene/report.md">Documentation retention and repair</a></p>
+<footer class="quiet">This report describes source changes. Exact test/source and publication outcomes are recorded in the completion packet. The protected financial and research acceptance criteria retain their own authority.</footer>
+</main><script>
+const buttons=[...document.querySelectorAll('[data-filter]')],rows=[...document.querySelectorAll('tbody tr')];
+for(const button of buttons)button.addEventListener('click',()=>{const filter=button.dataset.filter;for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));let count=0;for(const row of rows){const show=filter==='all'||row.dataset.area===filter;row.classList.toggle('hidden',!show);if(show)count++;}document.getElementById('filter-status').textContent=`Showing ${count} of ${rows.length} changes.`;});
+</script></body></html>

@@ -1,0 +1,75 @@
+........F                                                                [100%]
+=================================== FAILURES ===================================
+_ test_bridge_and_manual_decisions_share_controller_principal_and_count_budget _
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-149/test_bridge_and_manual_decisio0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f43fb61df10>
+
+    def test_bridge_and_manual_decisions_share_controller_principal_and_count_budget(tmp_path, monkeypatch):
+        from gym.domain.model import iso
+        from gym.services import experiment_registry
+        from gym.services import paper_controller as controller
+        from tests.test_autonomous_paper_bridge import bridge_fixture
+        from tests.test_paper_controller_contracts import plan as make_plan
+    
+        value, _, _, bridge_run = bridge_fixture(tmp_path, monkeypatch)
+        clock = [START + timedelta(minutes=32)]
+        for module in (persistent_paper, experiment_registry, records, cycles):
+            monkeypatch.setattr(module, "now_utc", lambda: clock[0])
+        first = bridge_run()
+        principal = sum(fill["fill"]["quote_quanta"] for order in first["report"]["orders"] for fill in order["fills"])
+        root = tmp_path / "account"
+        clock[0] += timedelta(seconds=1)
+        manual = decision()
+        manual.update(request_id="independent-manual", expected_account_revision=2, as_of=iso(clock[0]), expires_at=iso(clock[0] + timedelta(minutes=5)), proposals=[])
+        manual["markets"] = copy.deepcopy(value["markets"])
+        for market in manual["markets"]:
+            market.update(observed_at=iso(clock[0]), available_at=iso(clock[0]))
+>       second = persistent_paper.persistent_paper_decision(root, manual, evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/persistent_paper.py:230: in persistent_paper_decision
+    return continue_paper_account(root, request, evidence_root=evidence_root, store=store, consumed_at=now_utc())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/persistent_paper_decisions.py:214: in continue_paper_account
+    registration = _register(registry, request, evidence_root, consumed_at, source_context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/persistent_paper_decisions.py:99: in _register
+    previous = _account_preflight(registry, request, consumed_at)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+registry = <gym.services.experiment_registry.ExperimentRegistry object at 0x7f43fb5a9f90>
+request = {'schema': 'tradinggym-persistent-paper-decision/1', 'request_id': 'independent-manual', 'environment': 'paper', 'simulation': 'FULL_FILL_AT_SUPPLIED_BOOK', ...}
+consumed_at = datetime.datetime(2026, 10, 29, 9, 32, 1, tzinfo=datetime.timezone.utc)
+
+    def _account_preflight(registry, request, consumed_at):
+        account_id = request["mandate"]["account_id"]
+        history = _history(registry, account_id)
+        if not history:
+            raise ValueError("paper account is not initialized")
+        previous = history[-1]
+        if request["expected_account_revision"] != previous["revision"]:
+            raise ValueError("stale expected account revision")
+        opening = previous["opening_declaration"]
+        if any(request["mandate"][key] != opening[key]
+               for key in ("owner_id", "mandate_id", "account_id", "venue_id", "quote_asset")):
+            raise ValueError("decision mandate cannot cross its initialized paper account scope")
+        account = _verified_response(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"]
+                                    for row in history[:-1]])["report"]["account"]
+        if pending_movements(treasury_state(previous)):
+            raise ValueError("unsettled treasury movements require explicit acknowledgement before trading")
+        require_trading_access(treasury_state(previous), consumed_at)
+        through = max(instant(account["journal_through"]), instant(previous["decision_as_of"]),
+                      instant(previous["recorded_at"]),
+                      instant(previous["report"].get("consumed_at", previous["decision_as_of"])))
+        if instant(request["as_of"]) < through:
+>           raise ValueError("decision clock precedes authoritative account history")
+E           ValueError: decision clock precedes authoritative account history
+
+src/gym/services/persistent_paper_decisions.py:73: ValueError
+=========================== short test summary info ============================
+FAILED ../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py::test_bridge_and_manual_decisions_share_controller_principal_and_count_budget
+1 failed, 8 passed in 18.14s

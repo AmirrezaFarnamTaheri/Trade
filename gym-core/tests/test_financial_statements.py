@@ -387,3 +387,82 @@ def test_unexpanded_concept_cannot_implicitly_use_a_taxonomy():
     body = request()
     body["selections"][0]["concept"] = "Assets"
     assert review_financial_statements(body, now=NOW)["reason"] == "UNREVIEWED_CONCEPT"
+
+
+def cash_components_request():
+    body = request()
+    components = (
+        ("operating", "NetCashProvidedByUsedInOperatingActivities", "10"),
+        ("investing", "NetCashProvidedByUsedInInvestingActivities", "-3"),
+        ("financing", "NetCashProvidedByUsedInFinancingActivities", "-2"),
+        ("fx", "EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations", "-1"),
+    )
+    for label, concept, value in components:
+        replace_xml(body, "</x:xbrl>", fact(concept, value, ctx="year", identifier=label) + "</x:xbrl>")
+        body["selections"].append(selection(label, concept, start="2025-01-01", basis="DURATION"))
+    body["checks"].append({"id": "components", "kind": "CASH_FLOW_COMPONENTS",
+                           "bindings": {"change": "change", **{label: label for label, _, _ in components}}})
+    return body
+
+
+def test_cash_flow_component_bridge_requires_explicit_signed_flows_and_exchange_effect():
+    body = cash_components_request()
+    result = review_financial_statements(body, now=NOW)
+    assert result["status"] == "RECONCILED_REVIEW_REQUIRED"
+    check = result["reported_checks"][-1]
+    assert check["exact"] and check["residual"] == "0"
+    assert set(check["fact_ids"]) == {"change", "operating", "investing", "financing", "fx"}
+    assert not check["accounting_semantics_verified"] and not result["funded_authority"]
+
+
+def test_cash_flow_bridge_detects_omitted_or_inconsistent_exchange_effect():
+    body = cash_components_request()
+    replace_xml(body, 'id="fx" decimals="INF" >-1', 'id="fx" decimals="INF" >0')
+    result = review_financial_statements(body, now=NOW)
+    assert result["status"] == "UNRECONCILED"
+    assert result["reported_checks"][-1]["residual"] == "-1"
+    body["checks"][-1]["bindings"]["fx"] = None
+    with pytest.raises(ValueError, match="all five"):
+        review_financial_statements(body, now=NOW)
+
+
+def test_cash_flow_bridge_does_not_mix_periods_or_concepts():
+    body = cash_components_request()
+    body["checks"][-1]["bindings"]["fx"] = "earnings"
+    with pytest.raises(ValueError, match="wrong accounting concept"):
+        review_financial_statements(body, now=NOW)
+    body = cash_components_request()
+    replace_xml(body, "</x:xbrl>", context("quarter", start="2025-10-01") + "</x:xbrl>")
+    replace_xml(body, 'contextRef="year" unitRef="usd" id="fx"', 'contextRef="quarter" unitRef="usd" id="fx"')
+    body["selections"][-1]["context"]["start"] = "2025-10-01"
+    with pytest.raises(ValueError, match="reporting periods"):
+        review_financial_statements(body, now=NOW)
+
+
+@pytest.mark.parametrize("kind, definitions", [
+    ("GROSS_PROFIT_BRIDGE", [("revenue", "Revenues", "100"), ("gross_profit", "GrossProfit", "-20"),
+                             ("cost_of_revenue", "CostOfRevenue", "120")]),
+    ("PROFIT_ATTRIBUTION", [("profit_loss", "ProfitLoss", "9"), ("owner_income", "NetIncomeLoss", "12"),
+                            ("noncontrolling_income", "NetIncomeLossAttributableToNoncontrollingInterest", "-3")]),
+])
+def test_explicit_income_bridges_bind_exact_concepts_periods_and_signs(kind, definitions):
+    body = request()
+    for label, concept, value in definitions:
+        if concept == "NetIncomeLoss":
+            # Reuse existing selection; duplicate semantic roles are forbidden.
+            continue
+        replace_xml(body, "</x:xbrl>", fact(concept, value, ctx="year", identifier=label) + "</x:xbrl>")
+        body["selections"].append(selection(label, concept, start="2025-01-01", basis="DURATION"))
+    bindings = {label: "earnings" if concept == "NetIncomeLoss" else label for label, concept, _ in definitions}
+    body["checks"].append({"id": "income", "kind": kind, "bindings": bindings})
+    report = review_financial_statements(body, now=NOW)
+    assert report["reported_checks"][-1]["exact"]
+    assert not report["reported_checks"][-1]["accounting_semantics_verified"]
+    total, _, value = definitions[0]
+    replace_xml(body, f'id="{total}" decimals="INF" >{value}', f'id="{total}" decimals="INF" >0')
+    report = review_financial_statements(body, now=NOW)
+    assert report["status"] == "UNRECONCILED"
+    assert not report["reported_checks"][-1]["exact"]
+    body["checks"][-1]["bindings"][definitions[-1][0]] = None
+    with pytest.raises(ValueError, match="all explicitly selected totals"):
+        review_financial_statements(body, now=NOW)

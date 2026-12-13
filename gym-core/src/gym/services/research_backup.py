@@ -29,11 +29,11 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-import zstandard as zstd
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from ..adapters.atomic_text import write_text
+from ..adapters.sqlite_access import open_readonly_sqlite
 from .encrypted_backup import (
     _SCRYPT_N,
     _SCRYPT_P,
@@ -60,6 +60,8 @@ _KDF_PARAMETERS = {"n": _SCRYPT_N, "r": _SCRYPT_R, "p": _SCRYPT_P}
 
 def _encrypt(source: Path, output: Path, passphrase: str, header: dict, compress: bool) -> dict:
     """Stream one file into an authenticated container; returns the header written."""
+    import zstandard as zstd
+
     salt, nonce = secrets.token_bytes(16), secrets.token_bytes(12)
     digest, size = hashlib.sha256(), 0
     # The plaintext hash goes in the authenticated header, so hash first (one extra read, no extra memory).
@@ -134,6 +136,8 @@ def read_header(container: Path) -> tuple[dict, bytes]:
 
 def decrypt(container: Path, output: Path, passphrase: str, *, expected_header: dict | None = None) -> dict:
     """Authenticate and decrypt one container to `output` (must not exist); verifies the plaintext hash."""
+    import zstandard as zstd
+
     header, aad = read_header(container)
     if expected_header and any(header.get(field) != value for field, value in expected_header.items()):
         raise BackupAuthenticationError(f"{container.name}: does not match the snapshot manifest")
@@ -182,7 +186,7 @@ def decrypt(container: Path, output: Path, passphrase: str, *, expected_header: 
 
 
 def _snapshot_sqlite(source: Path, target: Path) -> None:
-    src = sqlite3.connect(source.resolve().as_uri() + "?mode=ro", uri=True, timeout=30)
+    src = open_readonly_sqlite(source, timeout=30)
     dst = sqlite3.connect(target)
     try:
         # One step: a single read transaction, consistent under WAL and not restarted by concurrent writers.
@@ -273,7 +277,7 @@ def backup_research(root: Path, destination: Path, *, passphrase: str, keep: int
 
 
 def _segment_inventory(market_db: Path) -> tuple[dict[str, str], list[str]]:
-    db = sqlite3.connect(market_db.resolve().as_uri() + "?mode=ro", uri=True, timeout=30)
+    db = open_readonly_sqlite(market_db, timeout=30)
     try:
         version = db.execute("PRAGMA user_version").fetchone()[0]
         path = "COALESCE(sealed_relpath,seg_id)" if version >= 8 else "seg_id"
@@ -412,7 +416,7 @@ def restore_research(destination: Path, target: Path, *, passphrase: str, segmen
         if entry["kind"] == "sqlite":
             out = target / entry["name"]
             decrypt(container, out, passphrase, expected_header=expected)
-            conn = sqlite3.connect(out.resolve().as_uri() + "?mode=ro", uri=True)
+            conn = open_readonly_sqlite(out)
             try:
                 check = conn.execute("PRAGMA integrity_check").fetchone()[0]
             finally:

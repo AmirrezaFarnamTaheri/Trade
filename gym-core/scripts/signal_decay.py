@@ -7,7 +7,6 @@ spread a taker would pay. A signal that is gone before a realistic fill is an ob
     uv run --no-sync python scripts/signal_decay.py --db ../data/live/market.db --markets BTCTMN USDTTMN --to 2026-11-18T00:00:00Z
 """
 import argparse
-import sqlite3
 import sys
 from bisect import bisect_left
 from pathlib import Path
@@ -15,6 +14,8 @@ from statistics import fmean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from book_imbalance import quotes  # noqa: E402
+
+from gym.adapters.sqlite_access import open_readonly_sqlite  # noqa: E402
 
 DELAYS = (0, 1, 5, 20)  # quote updates between the signal and entry
 
@@ -53,7 +54,7 @@ def main(argv) -> int:
     parser.add_argument("--to", dest="end", required=True)
     parser.add_argument("--horizon", type=int, default=300, help="seconds after entry")
     args = parser.parse_args(argv)
-    connection = sqlite3.connect(f"file:{args.db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(args.db)
     print(f"Order-book imbalance, {args.horizon} s after entry; move in bps in the signal's direction, by entry delay in quote updates")
     for market in args.markets:
         by_delay, spread = decay(quotes(connection, market, args.start, args.end), horizon=args.horizon)

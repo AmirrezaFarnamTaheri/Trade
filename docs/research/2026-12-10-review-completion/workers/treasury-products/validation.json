@@ -1,0 +1,36 @@
+{
+  "schema": "tradinggym-scoped-validation/1",
+  "date": "2026-12-10",
+  "source_commit": "16067b2",
+  "baseline_commit": "d6148a96f7b22cd7c5d7832b47784dae272a1373",
+  "python": "CPython 3.11.18 existing locked development runtime",
+  "pythonpath": "gym-core/src:gym-core",
+  "focused_pair_and_recovery": {"passed": 10, "seconds": 16.85},
+  "expanded_cohort": {
+    "passed": 83,
+    "failed": 0,
+    "seconds": 129.95,
+    "test_files": [
+      "gym-core/tests/test_paper_account_transfer_contract.py",
+      "gym-core/tests/test_paper_account_transfers.py",
+      "gym-core/tests/test_paper_account_transfer_recovery.py",
+      "gym-core/tests/test_paper_treasury_actions.py",
+      "gym-core/tests/test_paper_treasury_actions_recovery.py",
+      "gym-core/tests/test_paper_order_actions.py",
+      "gym-core/tests/test_paper_order_recovery.py"
+    ]
+  },
+  "changed_file_ruff": "PASS",
+  "complexity_ratchet": {"functions_above_20": 0, "problems": 0},
+  "diff_check": "PASS",
+  "cohorts_overlap": true,
+  "independent_review": "PENDING_COORDINATOR",
+  "combined_head_validation": "PENDING_COORDINATOR",
+  "funded_authority": false,
+  "qualification_limits": [
+    "Synthetic declared inputs and access/settlement facts",
+    "Same-journal same-owner USDT6 PAPER scope",
+    "No external custody transport, FX or multi-currency settlement",
+    "No actual installed-host or prospective-usefulness qualification"
+  ]
+}

@@ -2,12 +2,13 @@
 import argparse
 import hashlib
 import json
-import sqlite3
 from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
 
 import zstandard
+
+from gym.adapters.sqlite_access import open_readonly_sqlite
 
 
 def scan(path, wanted):
@@ -33,7 +34,7 @@ def scan(path, wanted):
 
 def audit(database, raw_root, inputs, segments):
     raw_root = raw_root.resolve()
-    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+    with closing(open_readonly_sqlite(database)) as db:
         db.execute("CREATE TEMP TABLE audit_symbols (id TEXT PRIMARY KEY)")
         db.executemany("INSERT INTO audit_symbols VALUES (?)",
                        [(f"wallex:{symbol}",) for symbol in inputs["symbols"]])

@@ -180,3 +180,74 @@ def test_real_label_does_not_convert_declared_facts_into_verified_claims(tmp_pat
         report = evaluate_thesis(ledger, request)
         assert not report["rights_verified"] and not report["source_authenticity_verified"]
         assert report["prospective_evidence"] == "NOT_ESTABLISHED"
+
+
+def bank_example():
+    rows, request = example()
+    book = rows[0]
+    book["series"] = "book-equity"
+    book["evidence"]["reporting_context"].update(concept="CommonEquityBookValue", basis="INSTANT",
+                                               period_start=START.isoformat())
+    for row in rows:
+        row["evidence"]["reporting_context"]["dimensions"]["sector"] = "banking"
+    del request["cashflow_reference"]
+    request.update(valuation_model="BANK_RESIDUAL_INCOME", book_equity_reference=reference(book), invalidation_rules=[])
+    scenario = request["scenarios"][0]
+    del scenario["growth_rates"]
+    scenario.update(return_on_equity=["0.2", "0.15"], payout_ratios=["0.5", "0.4"], terminal_multiple="2")
+    return rows, request
+
+
+def test_bank_residual_income_matches_independent_rational_clean_surplus_oracle(tmp_path):
+    rows, request = bank_example()
+    with ResearchProtocol(tmp_path, store="demo", clock=lambda: START) as ledger:
+        source_ids = ingest(ledger, rows)
+        changes = ledger.conn.total_changes
+        report = evaluate_thesis(ledger, request)
+        assert report["model"] == "finite-bank-common-equity-residual-income/1"
+        assert report["status"] == "HYPOTHETICAL_REVIEW"
+        scenario = report["scenarios"][0]
+        # Book 100 -> 110 -> 119.9; residuals 10 and 5.5; terminal residual multiple 2.
+        expected = (Fraction(100) + Fraction(10, 1) / Fraction(11, 10)
+                    + (Fraction(11, 2) + 11) / Fraction(121, 100)) / 10
+        with localcontext() as context:
+            context.prec = 160
+            assert abs(Decimal(scenario["intrinsic_scenario_per_share"]) - Decimal(expected.numerator) / Decimal(expected.denominator)) < Decimal("1e-150")
+        assert Decimal(scenario["annual_projection"][-1]["closing_book_equity"]) == Decimal("119.9")
+        assert all(row["basis_observation_ids"] == source_ids for row in scenario["annual_projection"])
+        assert scenario["clean_surplus_assumed"] and not scenario["capital_adequacy_verified"]
+        assert not report["funded_authority"] and not report["rights_verified"]
+        assert ledger.conn.total_changes == changes and not ledger.conn.in_transaction
+        assert evaluate_thesis(ledger, request) == report
+
+
+@pytest.mark.parametrize("mutation, message", [
+    ("wrong-concept", "common-equity book value"), ("wrong-sector", "banking sector"),
+    ("different-period", "same reporting instant"), ("negative-roe-payout", "negative bank earnings"),
+    ("zero-cost", "positive cost of equity"), ("mismatched-payout", "matched annual"),
+    ("insolvency", "positive common equity"),
+])
+def test_bank_model_rejects_ambiguous_claims_and_unsupported_scenarios(tmp_path, mutation, message):
+    rows, request = bank_example()
+    scenario = request["scenarios"][0]
+    if mutation == "wrong-concept":
+        rows[0]["evidence"]["reporting_context"]["concept"] = "TotalAssets"
+    elif mutation == "wrong-sector":
+        rows[1]["evidence"]["reporting_context"]["dimensions"]["sector"] = "insurance"
+    elif mutation == "different-period":
+        at = (START - timedelta(days=1)).isoformat()
+        rows[1]["evidence"]["reporting_context"].update(period_start=at, period_end=at)
+        rows[1]["measured_at"] = at
+    elif mutation == "negative-roe-payout":
+        scenario["return_on_equity"] = ["-0.1", "0.15"]
+    elif mutation == "zero-cost":
+        scenario["discount_rate"] = "0"
+    elif mutation == "mismatched-payout":
+        scenario["payout_ratios"] = ["0.5"]
+    elif mutation == "insolvency":
+        scenario.update(return_on_equity=["-1"], payout_ratios=["0"])
+    with ResearchProtocol(tmp_path, store="demo", clock=lambda: START) as ledger:
+        ingest(ledger, rows)
+        with pytest.raises(ValueError, match=message):
+            evaluate_thesis(ledger, request)
+        assert not ledger.conn.in_transaction

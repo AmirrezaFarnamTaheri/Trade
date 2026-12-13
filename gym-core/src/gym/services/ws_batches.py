@@ -2,9 +2,22 @@
 
 import asyncio
 
+import aiohttp
+
 from ..domain.model import now_utc
 
 MAX_FRAME_BATCH = 64
+
+
+async def receive_text_messages(socket, *, timeout):
+    """Yield public text frames, propagating timeout and stopping on terminal frames."""
+    while True:
+        async with asyncio.timeout(timeout):
+            message = await socket.receive()
+        if message.type in (aiohttp.WSMsgType.CLOSE, aiohttp.WSMsgType.CLOSED, aiohttp.WSMsgType.ERROR):
+            return
+        if message.type == aiohttp.WSMsgType.TEXT:
+            yield message
 
 
 async def receive_batches(messages, *, limit=MAX_FRAME_BATCH, linger=0.004, max_bytes=4_194_304):

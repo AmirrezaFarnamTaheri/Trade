@@ -1,0 +1,69 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_bridge_and_manual_decisions_share_controller_principal_and_count_budget _
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-147/test_bridge_and_manual_decisio0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f66d678b090>
+
+    def test_bridge_and_manual_decisions_share_controller_principal_and_count_budget(tmp_path, monkeypatch):
+        from gym.domain.model import iso
+        from gym.services import experiment_registry
+        from gym.services import paper_controller as controller
+        from tests.test_autonomous_paper_bridge import bridge_fixture
+        from tests.test_paper_controller_contracts import plan as make_plan
+    
+        value, _, _, bridge_run = bridge_fixture(tmp_path, monkeypatch)
+        clock = [START + timedelta(minutes=32)]
+        for module in (persistent_paper, experiment_registry, records, cycles):
+            monkeypatch.setattr(module, "now_utc", lambda: clock[0])
+        first = bridge_run()
+        principal = sum(fill["fill"]["quote_quanta"] for order in first["report"]["orders"] for fill in order["fills"])
+        root = tmp_path / "account"
+        clock[0] += timedelta(seconds=1)
+        manual = decision()
+        manual.update(expected_account_revision=2, as_of=iso(clock[0]), expires_at=iso(clock[0] + timedelta(minutes=5)), proposals=[])
+        manual["markets"] = copy.deepcopy(value["markets"])
+        for market in manual["markets"]:
+            market.update(observed_at=iso(clock[0]), available_at=iso(clock[0]))
+>       second = persistent_paper.persistent_paper_decision(root, manual, evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/persistent_paper.py:230: in persistent_paper_decision
+    return continue_paper_account(root, request, evidence_root=evidence_root, store=store, consumed_at=now_utc())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/persistent_paper_decisions.py:214: in continue_paper_account
+    registration = _register(registry, request, evidence_root, consumed_at, source_context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+registry = <gym.services.experiment_registry.ExperimentRegistry object at 0x7f66d4b21e50>
+request = {'schema': 'tradinggym-persistent-paper-decision/1', 'request_id': 'paper-case-1', 'environment': 'paper', 'simulation': 'FULL_FILL_AT_SUPPLIED_BOOK', ...}
+evidence_root = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-147/test_bridge_and_manual_decisio0/evidence')
+consumed_at = datetime.datetime(2026, 10, 29, 9, 32, 1, tzinfo=datetime.timezone.utc)
+source_context = None
+
+    def _register(registry, request, evidence_root, consumed_at, source_context):
+        source_path = str(Path(evidence_root).resolve())
+        binding = {"request": request, "evidence_root": source_path, "store": registry.store}
+        if source_context is not None:
+            binding["automation_source"] = source_context
+        identity = digest(binding)
+        account_id = request["mandate"]["account_id"]
+        rows = registry.conn.execute("SELECT id,body FROM events WHERE json_extract(body,'$.family')=? "
+            "AND json_extract(body,'$.record_type')='DECISION' AND json_extract(body,'$.store')=? "
+            "AND json_extract(body,'$.account_id')=? AND json_extract(body,'$.request_id')=? LIMIT 2",
+            (FAMILY, registry.store, account_id, request["request_id"])).fetchall()
+        if len(rows) > 1:
+            raise ValueError("duplicate persistent paper registration")
+        if rows:
+            registration = registry.read_record(*rows[0])
+            if registration["request_sha256"] != identity:
+>               raise ValueError("persistent request identity is bound to different inputs")
+E               ValueError: persistent request identity is bound to different inputs
+
+src/gym/services/persistent_paper_decisions.py:97: ValueError
+=========================== short test summary info ============================
+FAILED ../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py::test_bridge_and_manual_decisions_share_controller_principal_and_count_budget
+1 failed in 2.21s

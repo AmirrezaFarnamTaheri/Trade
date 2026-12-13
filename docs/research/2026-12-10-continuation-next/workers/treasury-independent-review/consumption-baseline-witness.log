@@ -1,0 +1,9 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_new_decision_cannot_predate_noop_treasury_consumption __________
+docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py:262: in test_new_decision_cannot_predate_noop_treasury_consumption
+    with pytest.raises(ValueError, match="precedes|cutoff|history"):
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/treasury-independent-review/witnesses.py::test_new_decision_cannot_predate_noop_treasury_consumption
+1 failed, 14 deselected in 2.24s

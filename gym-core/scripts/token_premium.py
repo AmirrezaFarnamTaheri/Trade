@@ -7,13 +7,14 @@ so measured gaps are wider than gaps at the same moment.
 """
 import argparse
 import math
-import sqlite3
 import statistics
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from passive_mix import fetch  # noqa: E402
+
+from gym.adapters.sqlite_access import open_readonly_sqlite  # noqa: E402
 
 TRACKS = {"XAUTUSDT": "GC=F", "SLVONUSDT": "SLV", "USOONUSDT": "USO", "COPXONUSDT": "COPX", "AAPLXUSDT": "AAPL"}
 
@@ -33,7 +34,7 @@ def main(argv) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split(chr(10))[0])
     parser.add_argument("--db", type=Path, required=True)
     args = parser.parse_args(argv)
-    connection = sqlite3.connect(f"file:{args.db.as_posix()}?mode=ro", uri=True)
+    connection = open_readonly_sqlite(args.db)
     for token, ticker in TRACKS.items():
         reference = fetch(ticker)
         premiums = [float(close) / reference[t[:10]] - 1 for t, close in connection.execute(

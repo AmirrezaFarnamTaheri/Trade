@@ -46,6 +46,7 @@ def test_exact_treasury_contract_cannot_overdraw_opening_cash_or_drop_liabilitie
 @pytest.mark.parametrize("simulation", ["FULL_FILL_AT_SUPPLIED_BOOK", "UNKNOWN_DELIVERY_LATE_FILL"])
 def test_treasury_hold_survives_buy_sell_retry_and_is_included_in_nav(tmp_path, monkeypatch, simulation):
     monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: workflow.now_utc())
     source_fixture(tmp_path / "evidence")
     root = tmp_path / "account"
     initial = workflow.initialize_paper_account(root, {**opening(), "treasury": treasury()})

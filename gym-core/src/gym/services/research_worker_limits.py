@@ -7,6 +7,7 @@ from contextlib import contextmanager
 MEMORY_BYTES = 1 << 30
 CPU_RATE = 2500  # Windows CPU rate in 1/10,000ths of host capacity.
 CPU_SECONDS = 300  # POSIX process CPU time in addition to the supervisor wall deadline.
+MULTICURRENCY_WORKER_SECONDS = 1800  # Shared scheduler and worker wall-time bound.
 
 
 def limit_posix_worker():

@@ -1,0 +1,18 @@
+......FF....                                                             [100%]
+=================================== FAILURES ===================================
+______ test_receipt_identity_cannot_cross_its_cycle_scope[controller_id] _______
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:189: in test_receipt_identity_cannot_cross_its_cycle_scope
+    controllers.append(registry, registered, "RESULT", {field: "foreign-identity",
+gym-core/src/gym/services/paper_controller_records.py:57: in append
+    raise ValueError("controller records cannot override their immutable scope")
+E   ValueError: controller records cannot override their immutable scope
+________ test_receipt_identity_cannot_cross_its_cycle_scope[account_id] ________
+docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py:189: in test_receipt_identity_cannot_cross_its_cycle_scope
+    controllers.append(registry, registered, "RESULT", {field: "foreign-identity",
+gym-core/src/gym/services/paper_controller_records.py:57: in append
+    raise ValueError("controller records cannot override their immutable scope")
+E   ValueError: controller records cannot override their immutable scope
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_receipt_identity_cannot_cross_its_cycle_scope[controller_id]
+FAILED docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py::test_receipt_identity_cannot_cross_its_cycle_scope[account_id]
+2 failed, 10 passed in 9.48s

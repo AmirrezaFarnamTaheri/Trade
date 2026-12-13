@@ -7,6 +7,7 @@ from .market_models import fields
 from .research_arithmetic import research_decimal_context
 
 PROFILE = "XBRL_NUMERIC_SUBSET_V1"
+FOOTNOTE_PROFILE = "XBRL_NUMERIC_AND_FOOTNOTE_LINKS_V1"
 XBRLI = "http://www.xbrl.org/2003/instance"
 XBRLDI = "http://xbrl.org/2006/xbrldi"
 LINK = "http://www.xbrl.org/2003/linkbase"
@@ -15,6 +16,8 @@ XSI = "http://www.w3.org/2001/XMLSchema-instance"
 ISO4217 = "http://www.xbrl.org/2003/iso4217"
 GAAP = "http://fasb.org/us-gaap/2025"
 MONEY_UNITS = frozenset({"USD", "EUR"})
+CASH_FX_TOTAL = ("EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+                 "IncludingDisposalGroupAndDiscontinuedOperations")
 
 # A deliberately small, named profile. Namespace equality matters: a custom tag
 # called Assets is not this concept. No taxonomy download or inference occurs.
@@ -28,10 +31,15 @@ CONCEPTS = {
     "CashAndCashEquivalentsAtCarryingValue": ("INSTANT", "MONEY"),
     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": ("INSTANT", "MONEY"),
     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect": ("DURATION", "MONEY"),
+    CASH_FX_TOTAL: ("DURATION", "MONEY"),
     "NetCashProvidedByUsedInOperatingActivities": ("DURATION", "MONEY"),
     "NetCashProvidedByUsedInInvestingActivities": ("DURATION", "MONEY"),
     "NetCashProvidedByUsedInFinancingActivities": ("DURATION", "MONEY"),
     "NetIncomeLoss": ("DURATION", "MONEY"),
+    "ProfitLoss": ("DURATION", "MONEY"),
+    "NetIncomeLossAttributableToNoncontrollingInterest": ("DURATION", "MONEY"),
+    "GrossProfit": ("DURATION", "MONEY"),
+    "CostOfRevenue": ("DURATION", "MONEY"),
     "Revenues": ("DURATION", "MONEY"),
     "RevenueFromContractWithCustomerExcludingAssessedTax": ("DURATION", "MONEY"),
     "ShareBasedCompensation": ("DURATION", "MONEY"),

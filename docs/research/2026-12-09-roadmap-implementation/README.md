@@ -8,6 +8,8 @@ The implementation baseline is `8f66cfeb0b6f6840718a6f274c2640f9177a9714`, with 
 
 ## Current implementation checkpoint — 10 December 2026
 
+For the latest local increment and remaining acceptance gates, read the [roadmap continuation overlay](../2026-12-10-roadmap-closure/README.md). Historical receipts below retain their original scope.
+
 The [persistent portfolio/treasury continuation](../2026-12-10-continuation/README.md) implements explicit canonical working accounts, nonempty research portfolios, shared modeled receipt capacity, a bounded prepared-request runner, protected canonical treasury cash, a provenance-checked policy-allocation bridge and immutable changed-facts treasury reassessment. The public CLI and [workbench guide](workbench.md) expose the supported contracts. The original source-bound paper decisions, continuous thesis watcher, pinned data adaptation and recovery verifier remain integrated.
 
 The owner-approved 43-file evidence package is published at `e561097c81826bcf780c8f7f6849464e76d5350e` and [passed all ten applicable hosted jobs](../2026-12-10-continuation/evidence-publication-ci.json). The next published source checkpoint is `267870508def71846c0d01bbdcaed65c1d2d32e7`. The latest combined local runtime is `21b64c7d9c103107937532878344675d3a3f78ce`; its [full local receipt](../2026-12-10-continuation/validation/local-default.json) and independent worker reviews identify exact source and test scope. The [PR validation section](https://github.com/AmirrezaFarnamTaheri/Trade/pull/123) records the final public commit/tree and its own hosted result after publication.

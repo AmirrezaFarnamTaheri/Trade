@@ -1,0 +1,33 @@
+{
+  "schema": "independent-durable-history-review/1",
+  "implementation_origin": "0dedf6b03a414bd0c1c2b4c899971ad3b4fb3d25",
+  "integration_baseline": "a17d7d0",
+  "corrected_source_head": "225bc51b82083f23c2f700250a27b9aa5ea96a22",
+  "test_command": "PYTHONPATH=gym-core/src:gym-core /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest gym-core/tests/test_paper_history_review.py gym-core/tests/test_paper_history_integration.py gym-core/tests/test_paper_durable_history.py -q -k 'not continues_past_128'",
+  "result": {
+    "passed": 19,
+    "deselected": 1,
+    "seconds": 9.03
+  },
+  "baseline_failures": 2,
+  "corrected_integration_passed": 2,
+  "ruff": "All checks passed",
+  "new_test_and_report_uncommitted_at_run": true,
+  "python": "Python 3.11.18",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sha256": {
+    "gym-core/src/gym/services/paper_snapshot_pages.py": "bff83f760eca92bbb16cdc47ab17872efbefac3701a05469ba2c4bb2eef2b840",
+    "gym-core/src/gym/services/paper_account_history.py": "65642e6b3feea25751ef617766aba33770037c866898d4e6806e9721bfe6a896",
+    "gym-core/src/gym/services/paper_history_storage.py": "6a56297e92cb29c33aaddf9ebc4150a92552faa69451a64dc447ff4498c5a9ea",
+    "gym-core/src/gym/services/persistent_paper.py": "1485a5afbbf3c1325718f5a0e99352c66ab0b063a7a145be5a4d57e89284ef15",
+    "gym-core/src/gym/services/persistent_paper_snapshots.py": "7562c7bc3a39fdbaf4eee9b417bad0fb450fbc0bf67058f0ca63a407e71e56f3",
+    "gym-core/src/gym/services/paper_account_transfer_records.py": "53e51b93b00cb1d4db89d0dcc55357c73dbe0c35bc790819a0f33fe4c7f450ee",
+    "gym-core/src/gym/services/portfolio_horizon_review.py": "c99d13b05e0c98f1af86d2e5202555091f5b340332003bb2b79298fed3527112",
+    "gym-core/tests/test_paper_history_review.py": "7ec7a0a329fd8d0f0adad32db9ef4b1ab8b8654de84080bfb7d495c3e2bf609b",
+    "gym-core/tests/test_paper_history_integration.py": "8dc2d26598955df112831cc13e3e0778867cfe45db81424236a66aa3248127fb",
+    "gym-core/tests/test_paper_durable_history.py": "0e4eefb8fbd4a7102fae20f47f205e484990ff462b64c323f1e81395404effd9",
+    "gym-core/uv.lock": "cda8fb101819c3a73b78b2964ea15e28c6bbeb250a395537ed8a9a70126f73bb"
+  },
+  "qualification_granted": false,
+  "funded_authority": false
+}

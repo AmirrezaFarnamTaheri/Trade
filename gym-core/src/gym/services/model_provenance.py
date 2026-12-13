@@ -5,8 +5,6 @@ reads protected evaluations, selects a winning trial, or authenticates a provide
 """
 
 import json
-import sqlite3
-from pathlib import Path
 
 from ..domain.market_models import fields
 from ..domain.model import now_utc
@@ -25,6 +23,7 @@ from ..domain.model_provenance import (
 )
 from ..domain.strategy import digest
 from .experiment_registry import ExperimentRegistry
+from .readonly_experiment_registry import ReadOnlyExperimentRegistry
 
 SCHEMA = "tradinggym-model-provenance/1"
 _FAMILY = "MODEL_KNOWLEDGE_EVALUATION_V1"
@@ -41,32 +40,7 @@ _FIELDS = {
 }
 
 
-class _ReadOnlyModelRegistry(ExperimentRegistry):
-    """Use existing census/read methods without initialization or journal changes.
-
-    Ordinary read-only SQLite preserves live WAL visibility. Immutable mode is
-    unsuitable here because a live writer may still have committed WAL frames.
-    """
-    def __init__(self, root, *, store):
-        self.root, self.store = Path(root), store
-        if store not in ("demo", "live"):
-            raise ValueError("invalid experiment store")
-        path = self.root / "experiments.sqlite3"
-        if path.is_symlink() or not path.is_file():
-            raise ValueError("census requires an existing non-link model evidence journal")
-        self.conn = sqlite3.connect(path.absolute().as_uri() + "?mode=ro", uri=True, timeout=5, isolation_level=None)
-        try:
-            self.conn.execute("PRAGMA query_only=ON")
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
-            tables = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            triggers = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-            if version != 1 or tables != {"events"} or triggers != {"frozen_event", "retain_event"}:
-                raise ValueError("census requires an initialized current-schema experiment journal")
-            if self.conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
-                raise ValueError("experiment integrity check failed")
-        except BaseException:
-            self.conn.close()
-            raise
+_ReadOnlyModelRegistry = ReadOnlyExperimentRegistry
 
 
 class _ModelEvidence:

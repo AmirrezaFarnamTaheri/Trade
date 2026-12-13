@@ -115,7 +115,8 @@ class WorkflowOMS:
             maker_midpoint(max(price for price, _ in book.bids), min(price for price, _ in book.asks)),
         )
 
-    def admit_maker_ladder(self, ladder_id, preview: MakerLadderPreview, *, at, risk_policy=None, replaces=None, skip_if_replaced=False):
+    def admit_maker_ladder(self, ladder_id, preview: MakerLadderPreview, *, at, risk_policy=None,
+                           replaces=None, skip_if_replaced=False, portfolio_scope_revisions=()):
         workflow = preview.workflow
         if workflow.scope != self.scope or at < preview.planned_at:
             raise ValueError("maker admission must match the preview account and time")
@@ -125,6 +126,12 @@ class WorkflowOMS:
                                 workflow.stp_mode, replaces_ladder_id=replaces,
                                 instrument_id=workflow.instrument_id, reference_mid=preview.reference_mid)
         order_ids = maker_order_ids(ladder_id)[:len(workflow.orders)]
+        if not portfolio_scope_revisions:
+            mandated = self.store.portfolio_admission_context(self.scope, preview.scope_sequence, order_id=order_ids[0])
+            if mandated is not None:
+                policy, portfolio_scope_revisions = mandated
+                if risk_policy is None:
+                    risk_policy = policy
         decision = digest((ladder_id, workflow.frame_id, workflow.instrument_id, workflow.lease_id,
                            asdict(maker), tuple(asdict(order) for order in workflow.orders),
                            preview.scenario_sources))
@@ -137,6 +144,7 @@ class WorkflowOMS:
             commands.append(self._admission_command(
                 order_id, workflow.frame_id, preview.scope_sequence, terms, order, scales,
                 capital_lease_id=workflow.lease_id, risk_policy=risk_policy, decision_id=decision,
+                portfolio_scope_revisions=portfolio_scope_revisions,
             ))
         return self.store.commit_maker_ladder(tuple(commands), committed_at=at, skip_if_replaced=skip_if_replaced)
 
@@ -170,14 +178,15 @@ class WorkflowOMS:
         return self.store.commit_barrier_trigger(self.scope, trigger, state.scope_seq, committed_at=at)
 
     def admit_barrier_exit(self, order_id, lot_id, frame_id, terms, envelope, scales, *,
-                           capital_lease_id, at, risk_policy=None):
+                           capital_lease_id, at, risk_policy=None, portfolio_scope_revisions=()):
         state = self.store.barrier_state(self.scope, lot_id)
         trigger = state.trigger
         if trigger is None:
             raise ValueError("protective exit requires a recorded barrier trigger")
         return self.admit(order_id, frame_id, state.scope_seq, terms, envelope, scales, at=at,
                           capital_lease_id=capital_lease_id, protective_lot_id=lot_id,
-                          barrier_trigger_sha256=digest(trigger.body()), risk_policy=risk_policy)
+                          barrier_trigger_sha256=digest(trigger.body()), risk_policy=risk_policy,
+                          portfolio_scope_revisions=portfolio_scope_revisions)
 
     def assess_risk(self, expected_seq, terms, envelope, policy: SpotGrossRiskPolicy):
         risk = self._risk_parameters(terms, envelope, policy)
@@ -191,18 +200,19 @@ class WorkflowOMS:
     def admit(self, order_id, frame_id, expected_seq, terms: SpotOrderTerms, envelope: OrderFeasibilityEnvelope,
               scales: Mapping[str, AssetScaleSpec], *, at: datetime, capital_lease_id=None, parent_settlements=(),
               risk_policy: SpotGrossRiskPolicy | None = None, protective_lot_id=None, barrier_trigger_sha256=None,
-              contingent_buy_sha256=None, quote_available_at_ns=None):
+              contingent_buy_sha256=None, quote_available_at_ns=None, portfolio_scope_revisions=()):
         command = self._admission_command(
             order_id, frame_id, expected_seq, terms, envelope, scales, capital_lease_id=capital_lease_id,
             parent_settlements=parent_settlements, risk_policy=risk_policy, protective_lot_id=protective_lot_id,
             barrier_trigger_sha256=barrier_trigger_sha256, contingent_buy_sha256=contingent_buy_sha256,
-            quote_available_at_ns=quote_available_at_ns,
+            quote_available_at_ns=quote_available_at_ns, portfolio_scope_revisions=portfolio_scope_revisions,
         )
         return self.store.commit_transaction(command, committed_at=at)
 
     def _admission_command(self, order_id, frame_id, expected_seq, terms, envelope, scales, *, capital_lease_id=None,
                            parent_settlements=(), risk_policy=None, protective_lot_id=None, barrier_trigger_sha256=None,
-                           contingent_buy_sha256=None, quote_available_at_ns=None, decision_id=None):
+                           contingent_buy_sha256=None, quote_available_at_ns=None, decision_id=None,
+                           portfolio_scope_revisions=()):
         if not envelope.feasible or terms.side != envelope.side:
             raise ValueError("feasible spot envelope with the admitted side required")
         if terms.base.quanta(envelope.executable_qty) != envelope.qty_quanta:
@@ -230,8 +240,14 @@ class WorkflowOMS:
                                             decision_id=decision_id, origin_frame_id=frame_id, order_event=event,
                                             capital_lease_id=capital_lease_id,
                                             parent_settlements=parent_settlements)
+        if not portfolio_scope_revisions:
+            mandated = self.store.portfolio_admission_context(self.scope, expected_seq, order_id=order_id)
+            if mandated is not None:
+                policy, portfolio_scope_revisions = mandated
+                if risk_policy is None:
+                    risk_policy = policy
         risk = self._risk_parameters(terms, envelope, risk_policy) if risk_policy is not None else None
-        return ProposalAdmissionCommand(transaction, expected_seq, risk)
+        return ProposalAdmissionCommand(transaction, expected_seq, risk, portfolio_scope_revisions)
 
     def observe(self, evidence_id: str, event: OrderEvent, *, at: datetime):
         if event.kind in (OrderEventKind.ADMIT, OrderEventKind.FILL, OrderEventKind.SETTLED, OrderEventKind.VOID_UNSENT):

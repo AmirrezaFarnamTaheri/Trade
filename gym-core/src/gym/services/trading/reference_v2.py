@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from ...adapters.instrument_timeline import InstrumentRealityTimeline
 from ...adapters.persistence.financial_store import FinancialStore
-from ...domain.accounting.capital import RankedCapitalRequest
+from ...domain.accounting.capital import CapitalBudgetRequest, RankedCapitalRequest
 from ...domain.accounting.double_entry_ledger import AccountClass as C
 from ...domain.accounting.double_entry_ledger import (
     AccountingTransaction,
@@ -39,7 +39,6 @@ from ...domain.execution.feasibility import (
     VenueInstrumentRules,
     evaluate_order_feasibility,
 )
-from ...domain.forecasts.proposals import CapitalBudgetRequest
 from ...domain.instruments.lot_math import ceil_fraction, floor_fraction
 from ...domain.instruments.quanta import AssetScaleSpec
 from ...domain.model import iso, parse_ts

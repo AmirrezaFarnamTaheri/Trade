@@ -1,0 +1,284 @@
+.FFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_______ test_pending_partial_cancel_ack_settlement_and_safe_replacement ________
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-173/test_pending_partial_cancel_ac0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7018f24890>
+
+    def test_pending_partial_cancel_ack_settlement_and_safe_replacement(tmp_path, monkeypatch):
+        initial = opening()
+        initial["treasury"] = {"minimum_buffer": "100", "liabilities": []}
+        root, clock, _ = setup(tmp_path, monkeypatch, initial)
+>       opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_paper_order_actions.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/paper_order_actions.py:205: in apply_paper_order_action
+    registration = _register(registry, request, evidence_root, consumed_at)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_actions.py:144: in _register
+    contract, planned, _ = replay_order_action(body, previous)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_replay.py:183: in replay_order_action
+    contract, report = _admit(path, registration, previous)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/tradinggym-order-action-1a6lwd5q/financial.sqlite3')
+registration = {'family': 'PERSISTENT_CANONICAL_PAPER_V1', 'record_type': 'ORDER_ACTION', 'account_id': 'case-1', 'request_id': 'order-step-1', ...}
+previous = {'id': '3f74f89e502d587a9bb28249d6b7a64e5fa1e3e05b578ba3932c1e64cd795f06', 'kind': 'PORTFOLIO_CHECKPOINT', 'parent': None, 'store': 'demo', ...}
+
+    def _admit(path, registration, previous):
+        operation = registration["request"]["operation"]
+        simulation = PaperDecisionSimulation(path, operation["decision"], registration["pinned_sources"],
+            existing_account=True, protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            execution_at=instant(registration["consumed_at"]), lease_seconds=operation["lease_seconds"],
+            max_fill_events=operation["max_fill_events"])
+        plan = simulation.plan()
+        if len(plan.intents) != 1:
+            raise ValueError("explicit order admission requires exactly one feasible native target intent")
+        replacement = operation["replaces_order_id"]
+        if replacement is not None:
+            _replacement(simulation, replacement, plan.intents[0])
+        simulation.admit(plan.intents[0], 0)
+        if len(simulation.pending) != 1:
+>           raise ValueError("explicit order admission was refused by native feasibility or risk")
+E           ValueError: explicit order admission was refused by native feasibility or risk
+
+src/gym/services/paper_order_replay.py:53: ValueError
+___________ test_sell_partial_fifo_clearing_and_settlement_are_exact ___________
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-173/test_sell_partial_fifo_clearin0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f701ac29990>
+
+    def test_sell_partial_fifo_clearing_and_settlement_are_exact(tmp_path, monkeypatch):
+        initial = opening()
+        initial["opening_positions"] = [{"symbol": "BTCUSDT", "quantity": "2", "cost_basis_quote": "150"}]
+        root, clock, _ = setup(tmp_path, monkeypatch, initial)
+>       opened = paper_order_actions.apply_paper_order_action(root, admission(target="0"), evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_paper_order_actions.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/paper_order_actions.py:205: in apply_paper_order_action
+    registration = _register(registry, request, evidence_root, consumed_at)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_actions.py:144: in _register
+    contract, planned, _ = replay_order_action(body, previous)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_replay.py:183: in replay_order_action
+    contract, report = _admit(path, registration, previous)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/tradinggym-order-action-qghvgzcv/financial.sqlite3')
+registration = {'family': 'PERSISTENT_CANONICAL_PAPER_V1', 'record_type': 'ORDER_ACTION', 'account_id': 'case-1', 'request_id': 'order-step-1', ...}
+previous = {'id': '5be22be6db3713ddfef3255a9ab4e381a4df6f72309d266f9e545e2b5549c8b2', 'kind': 'PORTFOLIO_CHECKPOINT', 'parent': None, 'store': 'demo', ...}
+
+    def _admit(path, registration, previous):
+        operation = registration["request"]["operation"]
+        simulation = PaperDecisionSimulation(path, operation["decision"], registration["pinned_sources"],
+            existing_account=True, protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            execution_at=instant(registration["consumed_at"]), lease_seconds=operation["lease_seconds"],
+            max_fill_events=operation["max_fill_events"])
+        plan = simulation.plan()
+        if len(plan.intents) != 1:
+            raise ValueError("explicit order admission requires exactly one feasible native target intent")
+        replacement = operation["replaces_order_id"]
+        if replacement is not None:
+            _replacement(simulation, replacement, plan.intents[0])
+        simulation.admit(plan.intents[0], 0)
+        if len(simulation.pending) != 1:
+>           raise ValueError("explicit order admission was refused by native feasibility or risk")
+E           ValueError: explicit order admission was refused by native feasibility or risk
+
+src/gym/services/paper_order_replay.py:53: ValueError
+______ test_unknown_delivery_and_cancel_keep_holds_for_terminal_late_fill ______
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-173/test_unknown_delivery_and_canc0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f701adbe3d0>
+
+    def test_unknown_delivery_and_cancel_keep_holds_for_terminal_late_fill(tmp_path, monkeypatch):
+        root, clock, _ = setup(tmp_path, monkeypatch)
+>       opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_paper_order_actions.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/paper_order_actions.py:205: in apply_paper_order_action
+    registration = _register(registry, request, evidence_root, consumed_at)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_actions.py:144: in _register
+    contract, planned, _ = replay_order_action(body, previous)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_replay.py:183: in replay_order_action
+    contract, report = _admit(path, registration, previous)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/tradinggym-order-action-i8poqom9/financial.sqlite3')
+registration = {'family': 'PERSISTENT_CANONICAL_PAPER_V1', 'record_type': 'ORDER_ACTION', 'account_id': 'case-1', 'request_id': 'order-step-1', ...}
+previous = {'id': '75fe9cfd090a6181727b21b0f495a05f9edcd2a377b362c6ff4e5741d292eb39', 'kind': 'PORTFOLIO_CHECKPOINT', 'parent': None, 'store': 'demo', ...}
+
+    def _admit(path, registration, previous):
+        operation = registration["request"]["operation"]
+        simulation = PaperDecisionSimulation(path, operation["decision"], registration["pinned_sources"],
+            existing_account=True, protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            execution_at=instant(registration["consumed_at"]), lease_seconds=operation["lease_seconds"],
+            max_fill_events=operation["max_fill_events"])
+        plan = simulation.plan()
+        if len(plan.intents) != 1:
+            raise ValueError("explicit order admission requires exactly one feasible native target intent")
+        replacement = operation["replaces_order_id"]
+        if replacement is not None:
+            _replacement(simulation, replacement, plan.intents[0])
+        simulation.admit(plan.intents[0], 0)
+        if len(simulation.pending) != 1:
+>           raise ValueError("explicit order admission was refused by native feasibility or risk")
+E           ValueError: explicit order admission was refused by native feasibility or risk
+
+src/gym/services/paper_order_replay.py:53: ValueError
+____ test_normal_decision_refuses_pending_order_before_durable_registration ____
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-173/test_normal_decision_refuses_p0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f701ac3c690>
+
+    def test_normal_decision_refuses_pending_order_before_durable_registration(tmp_path, monkeypatch):
+        root, clock, _ = setup(tmp_path, monkeypatch)
+>       opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_paper_order_actions.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/paper_order_actions.py:205: in apply_paper_order_action
+    registration = _register(registry, request, evidence_root, consumed_at)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_actions.py:144: in _register
+    contract, planned, _ = replay_order_action(body, previous)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_replay.py:183: in replay_order_action
+    contract, report = _admit(path, registration, previous)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/tradinggym-order-action-53ohlly3/financial.sqlite3')
+registration = {'family': 'PERSISTENT_CANONICAL_PAPER_V1', 'record_type': 'ORDER_ACTION', 'account_id': 'case-1', 'request_id': 'order-step-1', ...}
+previous = {'id': '75fe9cfd090a6181727b21b0f495a05f9edcd2a377b362c6ff4e5741d292eb39', 'kind': 'PORTFOLIO_CHECKPOINT', 'parent': None, 'store': 'demo', ...}
+
+    def _admit(path, registration, previous):
+        operation = registration["request"]["operation"]
+        simulation = PaperDecisionSimulation(path, operation["decision"], registration["pinned_sources"],
+            existing_account=True, protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            execution_at=instant(registration["consumed_at"]), lease_seconds=operation["lease_seconds"],
+            max_fill_events=operation["max_fill_events"])
+        plan = simulation.plan()
+        if len(plan.intents) != 1:
+            raise ValueError("explicit order admission requires exactly one feasible native target intent")
+        replacement = operation["replaces_order_id"]
+        if replacement is not None:
+            _replacement(simulation, replacement, plan.intents[0])
+        simulation.admit(plan.intents[0], 0)
+        if len(simulation.pending) != 1:
+>           raise ValueError("explicit order admission was refused by native feasibility or risk")
+E           ValueError: explicit order admission was refused by native feasibility or risk
+
+src/gym/services/paper_order_replay.py:53: ValueError
+_______ test_invalid_observed_fill_is_retained_and_freezes_new_admission _______
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-173/test_invalid_observed_fill_is_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7018cd3a10>
+
+    def test_invalid_observed_fill_is_retained_and_freezes_new_admission(tmp_path, monkeypatch):
+        root, clock, _ = setup(tmp_path, monkeypatch)
+>       opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_paper_order_actions.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/paper_order_actions.py:205: in apply_paper_order_action
+    registration = _register(registry, request, evidence_root, consumed_at)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_actions.py:144: in _register
+    contract, planned, _ = replay_order_action(body, previous)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_replay.py:183: in replay_order_action
+    contract, report = _admit(path, registration, previous)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/tradinggym-order-action-cs_f1byx/financial.sqlite3')
+registration = {'family': 'PERSISTENT_CANONICAL_PAPER_V1', 'record_type': 'ORDER_ACTION', 'account_id': 'case-1', 'request_id': 'order-step-1', ...}
+previous = {'id': '75fe9cfd090a6181727b21b0f495a05f9edcd2a377b362c6ff4e5741d292eb39', 'kind': 'PORTFOLIO_CHECKPOINT', 'parent': None, 'store': 'demo', ...}
+
+    def _admit(path, registration, previous):
+        operation = registration["request"]["operation"]
+        simulation = PaperDecisionSimulation(path, operation["decision"], registration["pinned_sources"],
+            existing_account=True, protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            execution_at=instant(registration["consumed_at"]), lease_seconds=operation["lease_seconds"],
+            max_fill_events=operation["max_fill_events"])
+        plan = simulation.plan()
+        if len(plan.intents) != 1:
+            raise ValueError("explicit order admission requires exactly one feasible native target intent")
+        replacement = operation["replaces_order_id"]
+        if replacement is not None:
+            _replacement(simulation, replacement, plan.intents[0])
+        simulation.admit(plan.intents[0], 0)
+        if len(simulation.pending) != 1:
+>           raise ValueError("explicit order admission was refused by native feasibility or risk")
+E           ValueError: explicit order admission was refused by native feasibility or risk
+
+src/gym/services/paper_order_replay.py:53: ValueError
+_ test_rolling_budget_counts_admission_once_and_only_new_partial_fill_principal _
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-173/test_rolling_budget_counts_adm0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f701ac6da10>
+
+    def test_rolling_budget_counts_admission_once_and_only_new_partial_fill_principal(tmp_path, monkeypatch):
+        root, clock, _ = setup(tmp_path, monkeypatch)
+>       opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_paper_order_actions.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/gym/services/paper_order_actions.py:205: in apply_paper_order_action
+    registration = _register(registry, request, evidence_root, consumed_at)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_actions.py:144: in _register
+    contract, planned, _ = replay_order_action(body, previous)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/gym/services/paper_order_replay.py:183: in replay_order_action
+    contract, report = _admit(path, registration, previous)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/tradinggym-order-action-xxz17aqj/financial.sqlite3')
+registration = {'family': 'PERSISTENT_CANONICAL_PAPER_V1', 'record_type': 'ORDER_ACTION', 'account_id': 'case-1', 'request_id': 'order-step-1', ...}
+previous = {'id': '75fe9cfd090a6181727b21b0f495a05f9edcd2a377b362c6ff4e5741d292eb39', 'kind': 'PORTFOLIO_CHECKPOINT', 'parent': None, 'store': 'demo', ...}
+
+    def _admit(path, registration, previous):
+        operation = registration["request"]["operation"]
+        simulation = PaperDecisionSimulation(path, operation["decision"], registration["pinned_sources"],
+            existing_account=True, protected_quote_quanta=reserved_quanta(treasury_state(previous)),
+            execution_at=instant(registration["consumed_at"]), lease_seconds=operation["lease_seconds"],
+            max_fill_events=operation["max_fill_events"])
+        plan = simulation.plan()
+        if len(plan.intents) != 1:
+            raise ValueError("explicit order admission requires exactly one feasible native target intent")
+        replacement = operation["replaces_order_id"]
+        if replacement is not None:
+            _replacement(simulation, replacement, plan.intents[0])
+        simulation.admit(plan.intents[0], 0)
+        if len(simulation.pending) != 1:
+>           raise ValueError("explicit order admission was refused by native feasibility or risk")
+E           ValueError: explicit order admission was refused by native feasibility or risk
+
+src/gym/services/paper_order_replay.py:53: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_paper_order_actions.py::test_pending_partial_cancel_ack_settlement_and_safe_replacement
+FAILED tests/test_paper_order_actions.py::test_sell_partial_fifo_clearing_and_settlement_are_exact
+FAILED tests/test_paper_order_actions.py::test_unknown_delivery_and_cancel_keep_holds_for_terminal_late_fill
+FAILED tests/test_paper_order_actions.py::test_normal_decision_refuses_pending_order_before_durable_registration
+FAILED tests/test_paper_order_actions.py::test_invalid_observed_fill_is_retained_and_freezes_new_admission
+FAILED tests/test_paper_order_actions.py::test_rolling_budget_counts_admission_once_and_only_new_partial_fill_principal
+6 failed, 1 passed in 3.38s

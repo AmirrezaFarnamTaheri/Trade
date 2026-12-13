@@ -1,0 +1,66 @@
+FF.F                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_public_inspection_refuses_uninitialized_or_unsupported_without_writing[missing] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-62/test_public_inspection_refuses0')
+kind = 'missing'
+
+    @pytest.mark.parametrize("kind", ["missing", "empty", "unsupported"])
+    def test_public_inspection_refuses_uninitialized_or_unsupported_without_writing(tmp_path, kind):
+        path = tmp_path / "fair_price.sqlite3"
+        if kind == "empty":
+            path.touch()
+        elif kind == "unsupported":
+            with sqlite3.connect(path) as conn:
+                conn.execute("CREATE TABLE foreign_data(value TEXT)")
+                conn.execute("PRAGMA user_version=1")
+        before = {item.name: hashlib.sha256(item.read_bytes()).hexdigest() for item in tmp_path.iterdir()}
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_fair_price_readonly.py:29: Failed
+_ test_public_inspection_refuses_uninitialized_or_unsupported_without_writing[empty] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-62/test_public_inspection_refuses1')
+kind = 'empty'
+
+    @pytest.mark.parametrize("kind", ["missing", "empty", "unsupported"])
+    def test_public_inspection_refuses_uninitialized_or_unsupported_without_writing(tmp_path, kind):
+        path = tmp_path / "fair_price.sqlite3"
+        if kind == "empty":
+            path.touch()
+        elif kind == "unsupported":
+            with sqlite3.connect(path) as conn:
+                conn.execute("CREATE TABLE foreign_data(value TEXT)")
+                conn.execute("PRAGMA user_version=1")
+        before = {item.name: hashlib.sha256(item.read_bytes()).hexdigest() for item in tmp_path.iterdir()}
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_fair_price_readonly.py:29: Failed
+_ test_public_inspection_preserves_valid_delete_mode_and_read_connection_blocks_writes _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-62/test_public_inspection_preserv0')
+
+    def test_public_inspection_preserves_valid_delete_mode_and_read_connection_blocks_writes(tmp_path):
+        path = tmp_path / "fair_price.sqlite3"
+        with FairPriceJournal(path) as journal:
+            journal.record({"ts": iso(START), "prices": {"BTCUSDT": "123.456"}}, received_at=START)
+        with sqlite3.connect(path) as conn:
+            assert conn.execute("PRAGMA journal_mode=DELETE").fetchone() == ("delete",)
+        before = path.read_bytes()
+        value = inspect(tmp_path)
+        assert value["status"] == "FRESH_NON_EXECUTABLE" and value["observed_rate"] == "123.456"
+        with sqlite3.connect(path) as conn:
+>           assert conn.execute("PRAGMA journal_mode").fetchone() == ("delete",)
+E           AssertionError: assert ('wal',) == ('delete',)
+E             
+E             At index 0 diff: 'wal' != 'delete'
+E             Use -v to get more diff
+
+tests/test_fair_price_readonly.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fair_price_readonly.py::test_public_inspection_refuses_uninitialized_or_unsupported_without_writing[missing]
+FAILED tests/test_fair_price_readonly.py::test_public_inspection_refuses_uninitialized_or_unsupported_without_writing[empty]
+FAILED tests/test_fair_price_readonly.py::test_public_inspection_preserves_valid_delete_mode_and_read_connection_blocks_writes
+3 failed, 1 passed in 0.16s

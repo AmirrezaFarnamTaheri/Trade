@@ -12,12 +12,13 @@ def test_persistent_account_cli_initializes_continues_and_reads_one_canonical_hi
     example = create_persistent_paper_example(tmp_path / "evidence")
     root = str(tmp_path / "account")
     initial_path = write(tmp_path / "initial.json", example["initialization"])
-    decision_path = write(tmp_path / "decision.json", example["decision"])
     assert main(["workbench", "paper-account-init", root, initial_path]) == 0
     initial = json.loads(capsys.readouterr().out)
     assert initial["revision"] == 1
+    fresh = create_persistent_paper_example(tmp_path / "fresh-evidence")
+    decision_path = write(tmp_path / "decision.json", fresh["decision"])
     decision_args = ["workbench", "paper-account-decision", root, decision_path,
-                     "--evidence-root", str(tmp_path / "evidence")]
+                     "--evidence-root", str(tmp_path / "fresh-evidence")]
     assert main(decision_args) == 0
     result = json.loads(capsys.readouterr().out)
     assert result["revision"] == 2 and result["previous_state_id"] == initial["state_id"]

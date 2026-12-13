@@ -14,10 +14,26 @@ installed-host qualification, real venue semantics or prospective benefit.
 
 | Track | Owner | Current work |
 | --- | --- | --- |
-| Treasury operations | treasury_operations | Versioned current reserve and explicit pending/acknowledged payments |
-| Recurring accounts | recurring_controller | Fresh producer inbox, once-only recovery and account-wide rolling limits |
-| Evidence routing | intelligence_routing | Held-asset materiality, time-valid evidence and bounded horizon routing |
-| Workspace/integration | coordinator | Verified account view, CLI/API integration, focused consumer inventory and combined review |
+| Treasury operations | treasury_operations | Reserve/payment/access lifecycle reviewed; native pending-order continuation implemented and under independent review |
+| Recurring accounts | recurring_controller | Native producer and controller recovery reviewed; one-command automatic native-source loop in progress |
+| Evidence routing | intelligence_routing | Holdings materiality and horizon queues implemented; independent source, receipt, timing and order reviews retained |
+| Workspace/integration | coordinator | CLI/API views expose accounts, treasury, pending orders, controller receipts and review queues; final combined validation/publication pending |
 
-This checkpoint is in progress. No new hosted validation or publication is
-claimed until its exact source has passed the recorded checks.
+The first five increments are published at `af879c4f3f88366adea83266bebe7d7d2f617839`.
+[Validate 48515856253](https://github.com/AmirrezaFarnamTaheri/Trade/actions/runs/48515856253)
+passed ten applicable jobs, with two event-conditioned skips. Extended mutation
+runs on schedule; Windows SCM/access-control integration runs on push or schedule
+and skips pull-request events. Its merge checkout
+has exactly the same tree as that head. This is an intermediate source receipt:
+4,390 default and 4,408 native-kernel tests plus 35 subtests in each profile.
+Later source changes are not covered by those counts.
+
+Subsequent implementation and independent corrections are committed locally.
+Focused coordinator runs include 140 combined source cases, 46 receipt/CLI
+cases, and 23 order/workspace cases; these groups overlap and are not additive.
+The final combined source and hosted head have not yet been validated.
+
+The later uploaded progress review is identified in
+[review-acceptance.json](review-acceptance.json). Its wider product stages and
+original qualification requirements remain explicit. A source component or
+synthetic scenario does not close an entire product stage.

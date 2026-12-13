@@ -1,0 +1,277 @@
+{
+  "schema": "tradinggym-remaining-structure-validation/1",
+  "baseline_commit": "c07e28203f785cfad37cd11f42e3f8246b0eb590",
+  "python": "3.11.18",
+  "baseline": {
+    "tracked_files": 3453,
+    "python_modules": 485,
+    "active_source_manifest_sha256": "7076c9db45b0f31231f1419ec9aaeb8d390c6885373a5c60cc594fa5a5acd9ac",
+    "deferred_inclusive_import_clusters": [
+      [
+        "gym.services.paper_account_transfer_records",
+        "gym.services.paper_history_storage",
+        "gym.services.paper_order_records",
+        "gym.services.persistent_paper",
+        "gym.services.persistent_paper_decisions"
+      ],
+      [
+        "gym.domain.accounting.capital",
+        "gym.domain.accounting.double_entry_ledger",
+        "gym.domain.accounting.order_attempt",
+        "gym.domain.forecasts.proposals"
+      ],
+      [
+        "gym.services.paper_controller",
+        "gym.services.paper_controller_cycle",
+        "gym.services.paper_native_controller",
+        "gym.services.research_process"
+      ],
+      [
+        "gym.domain.opening_trade_ledger",
+        "gym.domain.performance",
+        "gym.domain.portfolio_diagnostics"
+      ],
+      [
+        "gym.services.arm_preflight",
+        "gym.services.doctor",
+        "gym.services.trading.shadow_portfolio_journal"
+      ],
+      [
+        "gym.domain.blend_strategies",
+        "gym.domain.registry"
+      ],
+      [
+        "gym.services.autonomous_paper_replay",
+        "gym.services.autonomous_paper_shared"
+      ],
+      [
+        "gym.services.evidence",
+        "gym.services.trial_governance"
+      ]
+    ],
+    "eager_import_clusters": [],
+    "errors": []
+  },
+  "tested": {
+    "tracked_files": 3458,
+    "python_modules": 488,
+    "active_source_manifest_sha256": "956d81ecd41a2808d3fd3723e7062dc4f8c2dcadc9bf075e79bebfe57180b6b9",
+    "deferred_inclusive_import_clusters": [
+      [
+        "gym.services.paper_account_transfer_records",
+        "gym.services.paper_history_storage",
+        "gym.services.paper_order_records",
+        "gym.services.persistent_paper",
+        "gym.services.persistent_paper_decisions"
+      ],
+      [
+        "gym.domain.accounting.capital",
+        "gym.domain.accounting.double_entry_ledger",
+        "gym.domain.accounting.order_attempt",
+        "gym.domain.forecasts.proposals"
+      ],
+      [
+        "gym.services.paper_controller",
+        "gym.services.paper_controller_cycle",
+        "gym.services.paper_native_controller",
+        "gym.services.research_process"
+      ],
+      [
+        "gym.services.arm_preflight",
+        "gym.services.doctor",
+        "gym.services.trading.shadow_portfolio_journal"
+      ],
+      [
+        "gym.domain.blend_strategies",
+        "gym.domain.registry"
+      ]
+    ],
+    "eager_import_clusters": [],
+    "errors": []
+  },
+  "baseline_tests": {
+    "passed": 156,
+    "seconds": 19.97
+  },
+  "final_tests": {
+    "passed": 215,
+    "seconds": 22.46
+  },
+  "receipt_fixtures": {
+    "count": 16,
+    "ambient_decimal_precisions": [
+      6,
+      160
+    ],
+    "baseline_commit": "c07e28203f785cfad37cd11f42e3f8246b0eb590"
+  },
+  "ruff": "PASS",
+  "diff_check": "PASS",
+  "moved_definitions": [
+    {
+      "name": "trade_ledger",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "ef6d2ad1073b822e23cdd9d1e0019e9913792c6078f43aa58a05d4b7f284f1c8"
+    },
+    {
+      "name": "booked_notionals",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "9679bf57ab4068cc9be018c2cf22c5d935b9b273cbdd38719519fa28cbb3892c"
+    },
+    {
+      "name": "_base_fee",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "eac3d38785c91796ef741b90d76f0dcd2c0d8daddf232cd0c6542e838d08cc66"
+    },
+    {
+      "name": "result_trade_ledger",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "0eb611d65a7e920dc2651de6cbd42d932c4f98fbdba2b655601ed9695dfeb044"
+    },
+    {
+      "name": "_ledger",
+      "from": "domain/performance.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "f7ac85897340d67c846ef840320d2e9b679ebe26f801e685b2ffa4af3f98a973"
+    },
+    {
+      "name": "_text",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "e7b5875e0fc64ac360d65debf5a92a3decb8d3ffa9980d97b3a64b9b3e1a9b9f"
+    },
+    {
+      "name": "_consume",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "1420de4f67a88247544a7e06a74ff28a3154990b5352ed3a786accf459f75b39"
+    },
+    {
+      "name": "_sell",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "f64a82d1b6b3c48be86eecc252675a6ff76abc7854c6df49edc738ae1a2919c3"
+    },
+    {
+      "name": "opening_trade_ledger",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "e204e23b592463dae4057a8dfb5bff7f0a478c2f7be229a6350996541814b284"
+    },
+    {
+      "name": "_initial_lots",
+      "from": "domain/opening_trade_ledger.py",
+      "to": "domain/trade_ledger.py",
+      "normalized_ast_sha256": "4b5c526742144b306334c6dfb97f22df2a2c7589b0fb86302f51b2a40099ad1d"
+    },
+    {
+      "name": "_conservation",
+      "from": "services/autonomous_paper_replay.py",
+      "to": "services/autonomous_paper_results.py",
+      "normalized_ast_sha256": "b9f9d87430312d870e47339134d4d21c0b7f78a7d4690d920f4fc982330be4cc"
+    },
+    {
+      "name": "native_result",
+      "from": "services/autonomous_paper_replay.py",
+      "to": "services/autonomous_paper_results.py",
+      "normalized_ast_sha256": "ca05e42bab623e25e98ce39bd586a44ce0d8e603c8b1e58bf3b9648e91615394"
+    },
+    {
+      "name": "report_result",
+      "from": "services/autonomous_paper_replay.py",
+      "to": "services/autonomous_paper_results.py",
+      "normalized_ast_sha256": "d113b22023b6b46241b4e7d7005b424d2deda6a076d8be61946ef58b90e48c87"
+    },
+    {
+      "name": "_verdict",
+      "from": "services/evidence.py",
+      "to": "services/trial_catalog.py",
+      "normalized_ast_sha256": "8ab0f38d1bedce47fa633f73ca732e48bdc65c7e7be52141b751ed6c7cc0606a"
+    },
+    {
+      "name": "trials",
+      "from": "services/evidence.py",
+      "to": "services/trial_catalog.py",
+      "normalized_ast_sha256": "7f15a5fd34977020f4833e9d39b12fa33bfaa42b41d439a7b1672af3b91f5240"
+    },
+    {
+      "name": "_final_probability",
+      "from": "services/evidence.py",
+      "to": "services/trial_catalog.py",
+      "normalized_ast_sha256": "5a4f6a7bb1b84b970826c9a907fcda047eafe4840de4a9a2628426d45a75e6e4"
+    }
+  ],
+  "tested_artifacts": [
+    {
+      "path": "gym-core/src/gym/domain/opening_trade_ledger.py",
+      "sha256": "7637ea3738b30dd05e036dcea6205dcbc5fd2d434dbd7c803894c2a40d231d85"
+    },
+    {
+      "path": "gym-core/src/gym/domain/performance.py",
+      "sha256": "62c75eb7f71af4f68aa16b19c34fc12947d73db0b824439893db67906b30ebe0"
+    },
+    {
+      "path": "gym-core/src/gym/domain/portfolio_diagnostics.py",
+      "sha256": "608cbb0339408a91766e89315b908b796e8b5f0265202815c4783d7a9f7c9541"
+    },
+    {
+      "path": "gym-core/src/gym/domain/trade_ledger.py",
+      "sha256": "7935eff556cc45a2133636c35c2ca6615e92747c9514424bcb3aad42c7e25911"
+    },
+    {
+      "path": "gym-core/src/gym/services/autonomous_paper_replay.py",
+      "sha256": "fb8c0500f3cd12d6c1f0bb6a6e91234b0438ef2fe481eb8d141cfc7553776535"
+    },
+    {
+      "path": "gym-core/src/gym/services/autonomous_paper_results.py",
+      "sha256": "2d5162906ee41cb12cf615679c0baa1b790e4bda5f569006038654770be03f05"
+    },
+    {
+      "path": "gym-core/src/gym/services/autonomous_paper_shared.py",
+      "sha256": "54aee9d57fd6b8a83a1986a421507addbf759b91c1145eb00ce9dc857dfc7bec"
+    },
+    {
+      "path": "gym-core/src/gym/services/evidence.py",
+      "sha256": "b2367010f2c8ac212e7f7f2f12cc8744d7ffe372a63f18fef0e6d39f3b5f8743"
+    },
+    {
+      "path": "gym-core/src/gym/services/trial_catalog.py",
+      "sha256": "39175d01bdcf9d2ab25f6a6ad86bc1b34f35a39ae8edace32bb8ee67af2ec5bc"
+    },
+    {
+      "path": "gym-core/src/gym/services/trial_governance.py",
+      "sha256": "c6ff15e9a6bdef29f49d989cfdfbb3ce4a087912c99bdcfb38d63e002d06040f"
+    },
+    {
+      "path": "gym-core/tests/fixtures/receipt_ledger_owner_parity.json",
+      "sha256": "cd76636eebd3351e3490ecb6a3be60fab0f6eb42efdf43d16abc481a19fafdd9"
+    },
+    {
+      "path": "gym-core/tests/test_structure_owner_parity.py",
+      "sha256": "024d10ca09c1624205241b7954872ddcb7142958d4685371da582f1fd556ebc4"
+    }
+  ],
+  "preserved_sources": [
+    {
+      "path": "gym-core/src/gym/domain/paper_ledger.py",
+      "sha256": "484dfb116d626f50101f1705d559ba1352c180ab953ec1737b3e6173156682c3",
+      "baseline_bytes_unchanged": true
+    },
+    {
+      "path": "docs/2027-02-08-checkpoint-protocol.md",
+      "sha256": "f89d69ab0fb49b0adabd3ead6b7847047d868d071f6bbbab61c5a251d7e6b8f6",
+      "baseline_bytes_unchanged": true
+    }
+  ],
+  "evidence_limits": [
+    "LOCAL_PYTHON_SOURCE_VALIDATION",
+    "PARENT_COMBINED_TREE_REQUIRES_INTEGRATION_VALIDATION",
+    "NO_WINDOWS_OR_INSTALLED_RUNTIME_CLAIM",
+    "NO_REAL_MESSAGES_OR_FINANCIAL_ACTIONS",
+    "UNKNOWN_EXTERNAL_PRIVATE_GLOBAL_MONKEYPATCHES"
+  ]
+}

@@ -7,6 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from ..adapters.run_store import load_verified_run, save_run
+from ..adapters.sqlite_migrations import enable_wal, execute_schema, preflight_schema
 from ..domain.bars import BarSpec
 from ..domain.market_models import decimal, fields, instant, rate
 from ..domain.model import iso, now_utc
@@ -14,12 +15,64 @@ from ..domain.registry import create_strategy
 from ..domain.sim import CostModel
 from ..domain.strategy import digest
 from .data_portal import DataPortal
+from .experiment_registry_schema import (
+    JOURNAL_SCHEMAS,
+    SCHEMA,
+    schema_version,
+    verify_schema,
+)
 from .paper import PaperDataUnavailable, paper
 from .process_owner import process_status
 from .research_protocol import ResearchProtocol, _engine_digest
 
 
-class ExperimentRegistry:
+class RegistryEventView:
+    """Event operations on one explicitly scoped journal in a caller-owned transaction."""
+
+    _events_table = "main.events"
+
+    def __init__(self, conn, root, *, store, schema):
+        if store not in ("demo", "live") or schema not in JOURNAL_SCHEMAS:
+            raise ValueError("invalid scoped experiment journal")
+        if not conn.in_transaction:
+            raise ValueError("scoped journal requires an existing transaction")
+        self.conn, self.root, self.store = conn, Path(root), store
+        self._events_table = schema + ".events"
+
+    def event_query(self, sql, parameters=()):
+        """Resolve only the explicit, internal table placeholder; values stay bound."""
+        if "{events}" not in sql:
+            raise ValueError("scoped event query requires the journal table placeholder")
+        return self.conn.execute(sql.replace("{events}", self._events_table), parameters)
+
+    def append(self, kind, parent, value):
+        if type(value) is not dict or set(value) & {"id", "kind", "parent", "store", "recorded_at", "seq", "events"}:
+            raise ValueError("registry values cannot override reserved identity fields")
+        body = {"kind": kind, "parent": parent, "store": self.store, "recorded_at": iso(now_utc()), **value}
+        key = digest(body)
+        self.event_query("INSERT INTO {events}(id,kind,parent,body) VALUES(?,?,?,?)", (key, kind, parent, json.dumps(body, default=str, allow_nan=False)))
+        return {"id": key, **body}
+
+    def read(self, key):
+        if type(key) is not str or not re.fullmatch(r"[0-9a-f]{64}", key):
+            raise ValueError("invalid registry ID")
+        row = self.event_query("SELECT body FROM {events} WHERE id=?", (key,)).fetchone()
+        if not row:
+            raise ValueError("unknown registry ID")
+        body = json.loads(row[0])
+        if digest(body) != key or body["store"] != self.store:
+            raise ValueError("registry digest/store mismatch")
+        children = [self.read_record(r[0], r[1]) for r in self.event_query("SELECT id,body FROM {events} WHERE parent=? ORDER BY seq LIMIT 500", (key,))]
+        return {"id": key, **body, "events": children}
+
+    def read_record(self, key, encoded):
+        body = json.loads(encoded)
+        if digest(body) != key or body["store"] != self.store:
+            raise ValueError("registry digest/store mismatch")
+        return {"id": key, **body}
+
+
+class ExperimentRegistry(RegistryEventView):
     def __init__(self, root, *, store):
         self.root, self.store = Path(root), store
         if store not in ("live", "demo"):
@@ -30,25 +83,19 @@ class ExperimentRegistry:
             raise ValueError("experiment store must not be a link")
         self.conn = sqlite3.connect(path, timeout=5, isolation_level=None)
         try:
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
-            tables = {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if version not in (0, 1) or (version == 0 and tables):
-                raise ValueError("unsupported experiment store")
-            self.conn.execute("PRAGMA journal_mode=WAL")
+            # Preflight avoids changing an unsupported file's journal mode.
+            # Only the second inspection, under the write lock, decides DDL.
+            preflight_schema(self.conn, lambda conn: schema_version(conn, allow_empty=True))
+            enable_wal(self.conn)
             self.conn.execute("PRAGMA synchronous=FULL")
+            self.conn.execute("BEGIN IMMEDIATE")
+            version = schema_version(self.conn, allow_empty=True)
             if not version:
-                self.conn.executescript("""BEGIN IMMEDIATE;
-                    CREATE TABLE events(seq INTEGER PRIMARY KEY,id TEXT UNIQUE NOT NULL,kind TEXT NOT NULL,parent TEXT,body TEXT NOT NULL);
-                    CREATE TRIGGER frozen_event BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'immutable event'); END;
-                    CREATE TRIGGER retain_event BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT,'retain event'); END;
-                    PRAGMA user_version=1; COMMIT;""")
-            if {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")} != {"events"}:
-                raise ValueError("invalid experiment schema")
-            if {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'")} != {"frozen_event", "retain_event"}:
-                raise ValueError("invalid experiment retention triggers")
-            if self.conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
-                raise ValueError("experiment integrity check failed")
+                execute_schema(self.conn, SCHEMA)
+            verify_schema(self.conn)
+            self.conn.commit()
         except BaseException:
+            self.conn.rollback()
             self.conn.close()
             raise
 
@@ -57,32 +104,6 @@ class ExperimentRegistry:
 
     def __exit__(self, *_):
         self.conn.close()
-
-    def append(self, kind, parent, value):
-        if type(value) is not dict or set(value) & {"id", "kind", "parent", "store", "recorded_at", "seq", "events"}:
-            raise ValueError("registry values cannot override reserved identity fields")
-        body = {"kind": kind, "parent": parent, "store": self.store, "recorded_at": iso(now_utc()), **value}
-        key = digest(body)
-        self.conn.execute("INSERT INTO events(id,kind,parent,body) VALUES(?,?,?,?)", (key, kind, parent, json.dumps(body, default=str, allow_nan=False)))
-        return {"id": key, **body}
-
-    def read(self, key):
-        if type(key) is not str or not re.fullmatch(r"[0-9a-f]{64}", key):
-            raise ValueError("invalid registry ID")
-        row = self.conn.execute("SELECT body FROM events WHERE id=?", (key,)).fetchone()
-        if not row:
-            raise ValueError("unknown registry ID")
-        body = json.loads(row[0])
-        if digest(body) != key or body["store"] != self.store:
-            raise ValueError("registry digest/store mismatch")
-        children = [self.read_record(r[0], r[1]) for r in self.conn.execute("SELECT id,body FROM events WHERE parent=? ORDER BY seq LIMIT 500", (key,))]
-        return {"id": key, **body, "events": children}
-
-    def read_record(self, key, encoded):
-        body = json.loads(encoded)
-        if digest(body) != key or body["store"] != self.store:
-            raise ValueError("registry digest/store mismatch")
-        return {"id": key, **body}
 
     def listing(self):
         return {"schema": "experiment-registry/1", "records": [self.read(r[0]) for r in self.conn.execute(

@@ -37,6 +37,7 @@ from ...domain.model import (
     iso,
     parse_ts,
 )
+from ...domain.spot_risk import SpotRiskDenied
 from .barrier_triggers import (
     load_trigger,
     trigger_payload,
@@ -53,6 +54,17 @@ from .capital_leases import (
     linked_orders,
     load_lease,
     return_order_residual,
+)
+from .cash_fx import validate_fx_command, validate_fx_history, validate_fx_state
+from .portfolio_mandates import (
+    admitted_portfolio_risk,
+    assess_reserved_order,
+    mandated_send_policy,
+    revalidate_reserved_order,
+    scope_prefix,
+    validate_mandated_admission,
+    validate_registration_command,
+    validate_registration_history,
 )
 from .protective_exits import (
     other_lot_reductions,
@@ -82,6 +94,7 @@ from .store_contracts import (
     _digest,
     _encode,
     _known_ns,
+    _portfolio_revision_body,
     _scales_and_balances,
     _scope,
     _scope_seq,
@@ -99,6 +112,7 @@ from .store_lifecycle_audits import (
 )
 from .store_order_audits import (
     _apply_lots,
+    _enforce_portfolio_risk,
     _enforce_spot_risk,
     _lot_body,
     _lot_from_body,
@@ -108,6 +122,7 @@ from .store_order_audits import (
     _record_break,
     _record_observation,
     _require_arbitrage_recovery,
+    _scope_balances,
     _scope_lots,
     _scope_risk_inputs,
     _verify_lot_commit,
@@ -126,6 +141,55 @@ from .strategy_stops import (
 )
 
 
+def _portfolio_commit_inputs(db, revisions, timestamp):
+    inputs = {}
+    for selected, revision in revisions:
+        key = _scope(selected)
+        actual, known = scope_prefix(db, selected, 2**63 - 1)
+        if actual != revision:
+            raise StaleAdmissionError("portfolio scope changed since decision")
+        if known is not None and parse_ts(timestamp) < parse_ts(known):
+            raise StaleAdmissionError("portfolio risk decision precedes a member clock")
+        if has_open_break(db, key):
+            raise AdmissionsFrozenError("portfolio scope frozen pending reconciliation")
+        inputs[selected] = _scope_risk_inputs(db, key)
+    return inputs
+
+
+def _check_proposal_risk(db, command, tx, scope, timestamp):
+    validate_mandated_admission(db, tx, command.spot_risk, command.portfolio_scope_revisions,
+                                 timestamp, 2**63 - 1)
+    if command.spot_risk is not None:
+        command.spot_risk.policy.validate_stress_coordinates()
+        _enforce_spot_risk(command.spot_risk, tx, *_scope_risk_inputs(db, scope))
+    if command.portfolio_scope_revisions:
+        _enforce_portfolio_risk(command.spot_risk, tx, _portfolio_commit_inputs(db, command.portfolio_scope_revisions, timestamp))
+
+
+
+def _check_new_send_risk(db, tx, timestamp, seq):
+    if tx.order_event is None or tx.order_event.kind != OrderEventKind.BEGIN_SEND:
+        return
+    mandate = mandated_send_policy(db, tx, timestamp, seq)
+    admission = admitted_portfolio_risk(db, tx, seq)
+    if mandate is None and admission is None:
+        return
+    if mandate is not None:
+        if admission is not None and not set(admission[1]) <= set(mandate.scopes):
+            raise SpotRiskDenied("current portfolio mandate cannot narrow admitted membership")
+        mandate.policy.validate_stress_coordinates()
+        members = mandate.scopes
+    else:
+        risk, members = admission
+        risk.policy.validate_stress_coordinates()
+    revisions = tuple((member, scope_prefix(db, member, seq)[0]) for member in members)
+    inputs = _portfolio_commit_inputs(db, revisions, timestamp)
+    if mandate is not None:
+        revalidate_reserved_order(db, tx, mandate, inputs, seq)
+    else:
+        assess_reserved_order(tx, risk, inputs)
+
+
 class _FinancialReplayMixin:
     """Command admission, strategy stop, barrier, and replay validation mixin."""
 
@@ -134,7 +198,8 @@ class _FinancialReplayMixin:
         """Explicit persistence hook; the leaf owner writes canonical lot rows."""
         return _write_lots(db, scope, seq, events, changed)
 
-    def _commit_command(self, db, command, timestamp, *, allow_administrative=False, reconciliation=None):
+    def _commit_command(self, db, command, timestamp, *, allow_administrative=False, reconciliation=None,
+                        mandate_registration=None):
         if type(command) not in (AccountingTransaction, ProposalAdmissionCommand, ObservedFactCommand):
             raise ValueError("unsupported financial command")
         transaction = command if type(command) is AccountingTransaction else command.transaction
@@ -164,6 +229,8 @@ class _FinancialReplayMixin:
             raise ValueError("new reservations require a scoped admission command")
         classification = (RECONCILIATION_RESOLUTION if reconciliation is not None else
                           "PROPOSAL_ADMISSION" if is_proposal else "OBSERVED_FACT")
+        validate_fx_command(transaction, classification, observation)
+        validate_registration_command(transaction, mandate_registration, classification, observation)
         scope = _scope(transaction.scope)
         transaction = self._resolve_protective_fill(db, scope, transaction)
         transaction = _release_settled_sale(db, scope, transaction)
@@ -180,13 +247,18 @@ class _FinancialReplayMixin:
             **strategy_stop_payload(transaction),
             **trigger_payload(transaction),
             **contingent_payload(transaction),
+            **({"fx_event": transaction.fx_event.body()} if transaction.fx_event is not None else {}),
+            **({"portfolio_mandate": mandate_registration.body()} if mandate_registration is not None else {}),
             **({"reconciliation_resolution": reconciliation} if reconciliation is not None else {}),
             **({"spot_risk": command.spot_risk.body()} if is_proposal and command.spot_risk is not None else {}),
+            **({"portfolio_scope_revisions": _portfolio_revision_body(command.portfolio_scope_revisions)}
+               if is_proposal and command.portfolio_scope_revisions else {}),
             "observation": None if observation is None else [
                 observation.obs_event_id, sha256(observation.payload).hexdigest(),
             ],
         })
-        return self._commit(db, transaction, scope, classification, timestamp, payload, command, observation)
+        return self._commit(db, transaction, scope, classification, timestamp, payload, command, observation,
+                            mandate_registration)
 
     def commit_strategy_stop(self, scope, stop, expected_seq, *, committed_at):
         if type(stop) is not StrategyStop or type(expected_seq) is not int or expected_seq < 0:
@@ -365,7 +437,7 @@ class _FinancialReplayMixin:
                 if lease in retired and retired_entry_action(order_state[scope][order_id]) is not None:
                     raise AccountingInvariantError("strategy stop leaves an uncancelled entry order")
 
-    def _commit(self, db, tx, scope, classification, timestamp, payload, command, observation):
+    def _commit(self, db, tx, scope, classification, timestamp, payload, command, observation, mandate_registration):
         digest = _digest(payload)
         event_id = None if observation is None else observation.obs_event_id
         if observation is not None and not _record_observation(db, scope, observation):
@@ -376,7 +448,7 @@ class _FinancialReplayMixin:
             "(environment,venue_id,account_id,idempotency_key)=(?,?,?,?)", (*scope, tx.idempotency_key),
         ).fetchone()
         if existing is not None:
-            if existing[2] == digest or self._same_contingent_admission(db, existing[0], tx):
+            if existing[2] == digest or self._same_contingent_admission(db, existing[0], tx, command):
                 return LedgerReceipt(existing[0], existing[1])
             _record_break(db, scope, timestamp, "IDEMPOTENCY_CONFLICT", event_id, payload.encode("ascii"))
             return IdempotencyConflictError("economic event key already bound to different payload")
@@ -391,8 +463,7 @@ class _FinancialReplayMixin:
                 raise AdmissionsFrozenError("financial admissions frozen pending reconciliation")
             if _scope_seq(db, scope) != command.expected_ledger_seq:
                 raise StaleAdmissionError("scoped ledger changed since decision")
-            if command.spot_risk is not None:
-                _enforce_spot_risk(command.spot_risk, tx, *_scope_risk_inputs(db, scope))
+            _check_proposal_risk(db, command, tx, scope, timestamp)
         if tx.order_event is not None and tx.order_event.kind == OrderEventKind.BEGIN_SEND:
             attempt = _previous_attempt(db, scope, tx.order_event.order_id)
             _audit_arbitrage_launch(tx, timestamp, attempt)
@@ -400,6 +471,11 @@ class _FinancialReplayMixin:
                 raise AdmissionsFrozenError("unreconciled account cannot transmit a buy")
         head = db.execute("SELECT seq,tx_sha256 FROM ledger_transactions ORDER BY seq DESC LIMIT 1").fetchone()
         seq, previous_hash = (1, _GENESIS) if head is None else (head[0] + 1, head[1])
+        validate_fx_history(db, tx, timestamp, seq)
+        validate_registration_history(db, mandate_registration, timestamp, seq, new_policy=True)
+        _check_new_send_risk(db, tx, timestamp, seq)
+        if tx.fx_event is not None:
+            validate_fx_state(tx, _scope_balances(db, scope))
         try:
             previous = _scales_and_balances(db, scope, {p.account for p in tx.postings})
             validate_reconciliation_postings(tx, previous, event_id)
@@ -437,13 +513,16 @@ class _FinancialReplayMixin:
         return LedgerReceipt(seq, tx_hash)
 
     @staticmethod
-    def _same_contingent_admission(db, seq, tx):
+    def _same_contingent_admission(db, seq, tx, command):
         event = tx.order_event
         if event is None or event.contingent_buy_sha256 is None:
             return False
-        row = db.execute("SELECT json_extract(payload_json,'$.order_event.contingent_buy_sha256') "
+        if type(command) is ProposalAdmissionCommand and command.portfolio_scope_revisions:
+            return False
+        row = db.execute("SELECT json_extract(payload_json,'$.order_event.contingent_buy_sha256'), "
+                         "json_extract(payload_json,'$.portfolio_scope_revisions') "
                          "FROM ledger_transactions WHERE seq=?", (seq,)).fetchone()
-        return row == (event.contingent_buy_sha256,)
+        return row == (event.contingent_buy_sha256, None)
 
     @staticmethod
     def _check_contingent_buy(db, scope, tx, timestamp, seq):

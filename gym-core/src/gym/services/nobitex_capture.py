@@ -22,7 +22,7 @@ from ..domain.model import (
     now_utc,
     parse_ts,
 )
-from .ws_batches import receive_batches
+from .ws_batches import receive_batches, receive_text_messages
 
 PUBLIC_SYMBOLS = ("BTCIRT", "ETHIRT", "USDTIRT", "BTCUSDT", "ETHUSDT")
 RECEIVE_TIMEOUT_S = 45
@@ -129,14 +129,8 @@ class NobitexCapture:
                 wire.observed[channel] = (instrument, received)
 
 
-async def _messages(socket):
-    while True:
-        async with asyncio.timeout(RECEIVE_TIMEOUT_S):
-            message = await socket.receive()
-        if message.type in (aiohttp.WSMsgType.CLOSE, aiohttp.WSMsgType.CLOSED, aiohttp.WSMsgType.ERROR):
-            return
-        if message.type == aiohttp.WSMsgType.TEXT:
-            yield message
+def _messages(socket):
+    return receive_text_messages(socket, timeout=RECEIVE_TIMEOUT_S)
 
 
 class _NobitexConnection:

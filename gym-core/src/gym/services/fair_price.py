@@ -3,6 +3,13 @@ import re
 import sqlite3
 from pathlib import Path
 
+from ..adapters.sqlite_access import open_readonly_sqlite
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    execute_schema,
+    inspect_versioned_schema,
+    preflight_schema,
+)
 from ..domain.market_models import decimal
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest
@@ -39,40 +46,66 @@ def parse_fair_price(payload, *, received_at):
             "basis": "Public fair midpoint only; not a bid, ask, executable depth, or authenticated private fill"}
 
 
+_SCHEMA = """
+CREATE TABLE observations(
+    id TEXT NOT NULL, symbol TEXT NOT NULL,
+    event_at TEXT NOT NULL, available_at TEXT NOT NULL,
+    price TEXT NOT NULL, PRIMARY KEY(id,symbol));
+CREATE INDEX observations_available ON observations(symbol,available_at);
+CREATE TRIGGER fairprice_immutable BEFORE UPDATE ON observations
+  BEGIN SELECT RAISE(ABORT,'immutable fair price'); END;
+CREATE TRIGGER fairprice_retained BEFORE DELETE ON observations
+  BEGIN SELECT RAISE(ABORT,'retain fair price'); END;
+PRAGMA user_version=1;
+"""
+
+
+def _schema_version(conn):
+    return inspect_versioned_schema(conn, {0: (), 1: (_SCHEMA,)},
+                                    ValueError("unsupported fair-price journal schema"))
+
+
 class FairPriceJournal:
     """Append-only research-only mark store; never an entry or venue price source."""
 
-    def __init__(self, path):
-        """Open an append-only journal even when its size disallows new writes."""
+    def __init__(self, path, *, readonly=False):
+        """Open a journal; inspection never creates it or changes journal mode."""
         path = Path(path)
         if path.is_symlink() or (path.exists() and not path.is_file()):
             raise ValueError("invalid fair-price journal path")
+        if readonly and not path.is_file():
+            raise ValueError("inspection requires an initialized fair-price journal")
         self.path = path
-        self.conn = sqlite3.connect(path, timeout=5, isolation_level=None)
+        self.conn = (open_readonly_sqlite(path, timeout=5, isolation_level=None) if readonly
+                     else sqlite3.connect(path, timeout=5, isolation_level=None))
         try:
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
-            tables = {row[0] for row in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if version not in (0, 1) or (version == 0 and tables):
-                raise ValueError("unsupported fair-price journal schema")
-            self.conn.execute("PRAGMA journal_mode=WAL")
+            if readonly:
+                self._inspect()
+                return
+            preflight_schema(self.conn, _schema_version)
+            enable_wal(self.conn)
             self.conn.execute("PRAGMA synchronous=FULL")
+            self.conn.execute("BEGIN IMMEDIATE")
+            version = _schema_version(self.conn)
             if version == 0:
-                self.conn.executescript("""BEGIN IMMEDIATE;
-                    CREATE TABLE observations(
-                        id TEXT NOT NULL, symbol TEXT NOT NULL,
-                        event_at TEXT NOT NULL, available_at TEXT NOT NULL,
-                        price TEXT NOT NULL, PRIMARY KEY(id,symbol));
-                    CREATE INDEX observations_available ON observations(symbol,available_at);
-                    CREATE TRIGGER fairprice_immutable BEFORE UPDATE ON observations
-                      BEGIN SELECT RAISE(ABORT,'immutable fair price'); END;
-                    CREATE TRIGGER fairprice_retained BEFORE DELETE ON observations
-                      BEGIN SELECT RAISE(ABORT,'retain fair price'); END;
-                    PRAGMA user_version=1; COMMIT;""")
+                execute_schema(self.conn, _SCHEMA)
             if self.conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise ValueError("fair-price journal integrity failed")
+            self.conn.commit()
         except BaseException:
+            self.conn.rollback()
             self.conn.close()
             raise
+
+    def _inspect(self):
+        """Reuse the same schema contract through a stable read-only snapshot."""
+        self.conn.execute("PRAGMA query_only=ON")
+        self.conn.execute("BEGIN")
+        if _schema_version(self.conn) != 1:
+            raise ValueError("inspection requires an initialized fair-price journal")
+        if self.conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+            raise ValueError("fair-price journal integrity failed")
+        self.conn.rollback()
 
     def __enter__(self):
         """Open a scoped immutable public-price observation session."""
@@ -90,6 +123,8 @@ class FairPriceJournal:
         key = digest((row["event_at"], row["available_at"], row["prices"]))[:32]
         self.conn.execute("BEGIN IMMEDIATE")
         try:
+            if _schema_version(self.conn) != 1:
+                raise ValueError("fair-price journal schema changed")
             for symbol, price in row["prices"].items():
                 self.conn.execute(
                     "INSERT OR IGNORE INTO observations VALUES(?,?,?,?,?)",
@@ -142,7 +177,7 @@ def fairprice_action(root, action, value, *, received_at):
             raise ValueError("fairprice-read requires symbol and as_of")
     else:
         raise ValueError("unsupported fair-price action")
-    with FairPriceJournal(Path(root) / "fair_price.sqlite3") as journal:
+    with FairPriceJournal(Path(root) / "fair_price.sqlite3", readonly=action == "fairprice-read") as journal:
         if action == "fairprice-observe":
             return journal.record(value["payload"], received_at=received_at)
         at = parse_ts(value["as_of"])

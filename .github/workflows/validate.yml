@@ -314,7 +314,8 @@ jobs:
   rust-kernel:
     # ADR 0005 stage 3: the simulator on the exec-core Rust kernel must pass the whole suite and match the Python path.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Full-suite runtime grows with persistent-account and recovery integration coverage.
+    timeout-minutes: 90
     permissions:
       contents: read
     defaults:
@@ -339,7 +340,7 @@ jobs:
       - run: uvx --from "maturin>=1.7,<2" maturin build --locked --release -m ../executor/exec-kernel-py/Cargo.toml -o dist
       - run: uv pip install --no-deps dist/*.whl
       - name: Whole suite on the Rust kernel
-        run: GYM_RUST_KERNEL=1 uv run --no-sync pytest -q
+        run: GYM_RUST_KERNEL=1 uv run --no-sync pytest -q --durations=25
 
   windows-vm-smoke:
     name: Disposable Windows SCM + access-control integration

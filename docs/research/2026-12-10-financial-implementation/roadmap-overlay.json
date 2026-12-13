@@ -1,0 +1,104 @@
+{
+  "schema": "tradinggym-roadmap-continuation-overlay/1",
+  "date": "2026-12-10",
+  "starting_commit": "ffb8fc3fa795660d2b39e9d2de56b769adda0164",
+  "published_base": "af879c4f3f88366adea83266bebe7d7d2f617839",
+  "all_original_acceptance_flags_unchanged": true,
+  "recommendations": 133,
+  "capabilities": 28,
+  "focused_passed": 271,
+  "full_locked_suite": "BLOCKED_MISSING_PYTHON_3_11_AND_LOCKED_DEPENDENCIES",
+  "remote_publication": "PENDING_TRANSPORT",
+  "workstreams": [
+    {
+      "id": "W01",
+      "status": "ARCHITECTURE_DIRECTION_AND_COMPATIBILITY_PARITY_TESTED",
+      "implementation_scope": "Four deferred-inclusive import clusters eliminated; single capital, strategy, account history, chronology and controller owners; active documentation reorganized; observed interface parity",
+      "next_gate": "Full locked-runtime/native qualification, dynamic and external consumer review, independent evidence custody, semantic review beyond scoped findings, publication",
+      "full_acceptance": false
+    },
+    {
+      "id": "W02",
+      "status": "CANONICAL_SINGLE_SCOPE_CASH_FX_TESTED",
+      "implementation_scope": "Verified native scope snapshots, exact double-entry FX execution and modeled arrival settlement, finite directed quote and fees",
+      "next_gate": "Persistent PAPER and controller enrollment, cross-journal/cross-venue settlement, multi-quote valuation and specialized product lifecycles",
+      "full_acceptance": false
+    },
+    {
+      "id": "W03",
+      "status": "SCOPED_XBRL_FOOTNOTE_EXTENSION_TESTED",
+      "implementation_scope": "Explicit bounded fact-footnote links, rights-gated source-bound draft evidence",
+      "next_gate": "Full document taxonomy/semantics, negation, accounting adjudication, broader sector valuation, authenticity and actual use rights",
+      "full_acceptance": false
+    },
+    {
+      "id": "W04",
+      "status": "SELECTED_WORKFLOW_IMPLEMENTED_QUALIFICATION_OPEN",
+      "implementation_scope": "Autonomous trading plus multi-asset portfolio/treasury; pinned data adaptation and synthetic mechanism tests",
+      "next_gate": "Accessible real licensed source, authentic account/liability/cost/capacity inputs, task budget and empirical baseline",
+      "full_acceptance": false
+    },
+    {
+      "id": "W05",
+      "status": "BOUNDED_RECURRING_CONTROLLER_IMPLEMENTED",
+      "implementation_scope": "Recovered recurring control, fresh-input producer, horizon receipts and notifications",
+      "next_gate": "Real input/rights and operator qualification; full integration and recurring effect evidence",
+      "full_acceptance": false
+    },
+    {
+      "id": "W06",
+      "status": "REGISTERED_SPOT_RISK_MANDATE_TESTED",
+      "implementation_scope": "Atomic actual-funding risk admission, grouped workflow integration, fixed-membership journal mandate and transmission revalidation; shared external observation consistency check",
+      "next_gate": "Default controller enrollment and renewal, group retry qualification, mixed-quote and derivatives/DeFi risk, external order saga and economic reconciliation, locked/native integration",
+      "full_acceptance": false
+    },
+    {
+      "id": "W07",
+      "status": "NATIVE_CASH_FX_SETTLEMENT_TESTED",
+      "implementation_scope": "Same-scope modeled FX settlement with immutable terms and declared capacity and rights, existing separate-custody observations and paired transfers",
+      "next_gate": "Persistent-account UI and lifecycle integration, cross-venue settlement/netting, authentic liability/fee/capacity/rights evidence",
+      "full_acceptance": false
+    },
+    {
+      "id": "W08",
+      "status": "LOCAL_RETENTION_RESTORATION_VERIFIED",
+      "implementation_scope": "Durable history plus 876-file local recovery verified",
+      "next_gate": "Independent custody, externally anchored publication, missing older export and protected prospective checkpoint",
+      "full_acceptance": false
+    },
+    {
+      "id": "W09",
+      "status": "FROZEN_STUDY_COMPLETE_NO_ADOPTION",
+      "implementation_scope": "Preserved RL0/RL1 negative/mixed decision",
+      "next_gate": "No escalation without real action support and freshly justified frozen protocol",
+      "full_acceptance": false
+    },
+    {
+      "id": "W10",
+      "status": "REVIEW_COMPLETE_NO_RUNTIME_REPLACEMENT",
+      "implementation_scope": "Preserved 15/17 external conformance result",
+      "next_gate": "No replacement; task selection, permissions and fresh conformance before any adapter promotion",
+      "full_acceptance": false
+    },
+    {
+      "id": "W11",
+      "status": "BLOCKED_EXTERNAL_HOST",
+      "implementation_scope": "Existing native qualification dossier retained",
+      "next_gate": "Actual Windows installation, SCM/access/recovery drill, operator and artifact qualification",
+      "full_acceptance": false
+    },
+    {
+      "id": "W12",
+      "status": "DEFERRED_SEPARATE_AUTHORITY",
+      "implementation_scope": "Authority gates and zero funded-loss budget preserved",
+      "next_gate": "Separate owner/account/instrument/venue/artifact/budget/expiry authorization after prerequisites",
+      "full_acceptance": false
+    }
+  ],
+  "oms_witness": "PASSED_FOCUSED_SIMULATION",
+  "lint_complexity": "BLOCKED_MISSING_RUFF",
+  "native_suite": "UNVERIFIED",
+  "focused_scope": "271 final combined focused cases; Python 3.13; prior overlapping cohorts are not additive.",
+  "deferred_inclusive_import_clusters": 0,
+  "new_cases": 29
+}

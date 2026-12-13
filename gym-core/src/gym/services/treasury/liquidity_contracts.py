@@ -7,8 +7,10 @@ financial journal. Reserved collateral is never treated as spendable cash.
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
+from ...domain.accounting.cash_fx import CashFXTerms, gross_destination_quanta
 from ...domain.accounting.double_entry_ledger import LedgerScope
 from ...domain.instruments.quanta import AssetScaleSpec
+from ...domain.paper_account_transfers import ClearingPosition, clearing_positions
 from .treasury_service import VenueOperationalStatus
 
 
@@ -134,10 +136,141 @@ class DatedTransfer:
             raise ValueError("transfer settlement must follow departure")
 
 
-def validate_inputs(as_of, accounts, liabilities, receivables, transfers):
+@dataclass(frozen=True, slots=True)
+class MultilateralClearing:
+    """Explicit, unverified agreement for one dated same-owner cash netting set."""
+
+    netting_id: str
+    clearing_venue_id: str
+    participant_nodes: tuple[str, ...]
+    transfers: tuple[DatedTransfer, ...]
+    agreement_evidence_ref: str
+    agreement_observed_at: datetime
+    agreement_known_at: datetime
+    agreement_expires_at: datetime
+
+    def __post_init__(self):
+        for name in ("netting_id", "clearing_venue_id", "agreement_evidence_ref"):
+            identity(getattr(self, name), name)
+        if (type(self.transfers) is not tuple or not 3 <= len(self.transfers) <= 32
+                or any(type(row) is not DatedTransfer for row in self.transfers)
+                or len({row.transfer_id for row in self.transfers}) != len(self.transfers)):
+            raise ValueError("multilateral clearing requires three to 32 distinct transfers")
+        participants = self.participant_nodes
+        if type(participants) is not tuple or not 3 <= len(participants) <= 8:
+            raise ValueError("multilateral clearing requires three to eight explicit participants")
+        for key in participants:
+            identity(key, "clearing participant")
+        endpoints = {node for row in self.transfers for node in (row.source_node, row.destination_node)}
+        if len(set(participants)) != len(participants) or set(participants) != endpoints:
+            raise ValueError("clearing participants must exactly match all transfer endpoints")
+        first = self.transfers[0]
+        if any((row.owner_id, row.scale, row.send_at, row.arrive_at) !=
+               (first.owner_id, first.scale, first.send_at, first.arrive_at) for row in self.transfers):
+            raise ValueError("clearing requires common owner, denomination and settlement window")
+        for name in ("agreement_observed_at", "agreement_known_at", "agreement_expires_at"):
+            object.__setattr__(self, name, instant(getattr(self, name)))
+        if not self.agreement_observed_at <= self.agreement_known_at < self.agreement_expires_at:
+            raise ValueError("clearing agreement chronology is inconsistent")
+        if min(self.agreement_expires_at, *(row.rights_expires_at for row in self.transfers)) <= first.arrive_at:
+            raise ValueError("clearing agreement and rights must cover the entire settlement window")
+        object.__setattr__(self, "participant_nodes", tuple(sorted(participants)))
+        object.__setattr__(self, "transfers", tuple(sorted(self.transfers, key=lambda row: row.transfer_id)))
+
+    @property
+    def send_at(self):
+        return self.transfers[0].send_at
+
+    @property
+    def arrive_at(self):
+        return self.transfers[0].arrive_at
+
+    def positions(self) -> tuple[ClearingPosition, ...]:
+        obligations = tuple((row.source_node, row.destination_node, row.amount_quanta, row.fee_quanta)
+                            for row in self.transfers)
+        return clearing_positions(self.participant_nodes, obligations)
+
+
+def validate_clearing_inputs(as_of, transfers, conversions, clearings):
+    if (type(clearings) is not tuple or not 1 <= len(clearings) <= 64
+            or any(type(group) is not MultilateralClearing for group in clearings)):
+        raise ValueError("one through 64 explicit multilateral clearing sets required")
+    known = {row.transfer_id: row for row in transfers}
+    identities = set(known) | {row.conversion_id for row in conversions}
+    used = set()
+    for group in clearings:
+        if group.netting_id in identities:
+            raise ValueError("duplicate clearing or movement identity")
+        identities.add(group.netting_id)
+        if group.agreement_known_at > as_of:
+            raise ValueError("clearing agreement must be known at the snapshot cutoff")
+        for row in group.transfers:
+            if known.get(row.transfer_id) != row:
+                raise ValueError("clearing requires exact known transfers")
+            if row.transfer_id in used:
+                raise ValueError("clearing requires transfers unused by another set")
+            used.add(row.transfer_id)
+
+
+@dataclass(frozen=True, slots=True)
+class DatedFXConversion:
+    """One declared, finite quote: destination units per source unit, never a mark."""
+
+    conversion_id: str
+    source_node: str
+    destination_node: str
+    owner_id: str
+    source_scale: AssetScaleSpec
+    destination_scale: AssetScaleSpec
+    source_quanta: int
+    source_fee_quanta: int
+    rate_numerator: int
+    rate_denominator: int
+    destination_fee_quanta: int
+    max_source_quanta: int
+    quote_observed_at: datetime
+    quote_known_at: datetime
+    quote_expires_at: datetime
+    send_at: datetime
+    arrive_at: datetime
+    rights_expires_at: datetime
+    quote_evidence_ref: str
+    rights_evidence_ref: str
+
+    def __post_init__(self):
+        for name in ("source_node", "destination_node", "owner_id"):
+            identity(getattr(self, name), name)
+        if self.source_node == self.destination_node:
+            raise ValueError("FX requires distinct source and destination balances")
+        # Scenario and journal paths share the finite-quote contract and rounding.
+        quote = self.quote_terms()
+        for name in ("quote_observed_at", "quote_known_at", "quote_expires_at", "send_at",
+                     "arrive_at", "rights_expires_at"):
+            object.__setattr__(self, name, getattr(quote, name))
+
+    def quote_terms(self) -> CashFXTerms:
+        """Return the quote contract, not authority to execute the scenario."""
+        return CashFXTerms(self.conversion_id, self.source_scale, self.destination_scale,
+                           self.source_quanta, self.source_fee_quanta, self.rate_numerator,
+                           self.rate_denominator, self.destination_fee_quanta, self.max_source_quanta,
+                           self.quote_observed_at, self.quote_known_at, self.quote_expires_at,
+                           self.send_at, self.arrive_at, self.rights_expires_at,
+                           self.quote_evidence_ref, self.rights_evidence_ref)
+
+    @property
+    def destination_credit_quanta(self):
+        return gross_destination_quanta(self) - self.destination_fee_quanta
+
+    @property
+    def source_debit_quanta(self):
+        return self.source_quanta + self.source_fee_quanta
+
+
+def validate_inputs(as_of, accounts, liabilities, receivables, transfers, conversions=()):
     as_of = instant(as_of)
     groups = ((accounts, LiquidityAccount, "node_id"), (liabilities, DatedLiability, "liability_id"),
-              (receivables, DatedReceivable, "receipt_id"), (transfers, DatedTransfer, "transfer_id"))
+              (receivables, DatedReceivable, "receipt_id"), (transfers, DatedTransfer, "transfer_id"),
+              (conversions, DatedFXConversion, "conversion_id"))
     for rows, cls, key in groups:
         if type(rows) is not tuple or any(type(row) is not cls for row in rows):
             raise ValueError("typed immutable liquidity input tuples required")
@@ -162,6 +295,7 @@ def validate_inputs(as_of, accounts, liabilities, receivables, transfers):
     _validate_obligations(nodes, liabilities)
     _validate_receivables(as_of, nodes, receivables)
     _validate_transfers(as_of, nodes, transfers)
+    _validate_conversions(as_of, nodes, transfers, conversions)
     return nodes
 
 
@@ -193,3 +327,22 @@ def _validate_transfers(as_of, nodes, transfers):
             raise ValueError("transfer cannot cross owners or denominations")
         if row.send_at < as_of:
             raise ValueError("planned transfer cannot precede the snapshot")
+
+
+def _validate_conversions(as_of, nodes, transfers, conversions):
+    if {row.transfer_id for row in transfers} & {row.conversion_id for row in conversions}:
+        raise ValueError("duplicate movement identity across transfer and FX conversion")
+    # A quote evidence reference identifies one finite capacity envelope. Do not
+    # allow several distinct conversions to independently spend its capacity.
+    if len({row.quote_evidence_ref for row in conversions}) != len(conversions):
+        raise ValueError("duplicate FX quote evidence; declare one conversion per quote")
+    for row in conversions:
+        source, target = nodes.get(row.source_node), nodes.get(row.destination_node)
+        if source is None or target is None:
+            raise ValueError("FX requires two known currency balances")
+        if row.owner_id != source.owner_id or row.owner_id != target.owner_id or source.scope != target.scope:
+            raise ValueError("FX cannot cross owners or account scope; use an explicit transfer separately")
+        if row.source_scale != source.scale or row.destination_scale != target.scale:
+            raise ValueError("FX denomination must match the declared account balances")
+        if row.send_at < as_of or row.quote_known_at > as_of:
+            raise ValueError("FX quote and planned departure must respect the snapshot cutoff")

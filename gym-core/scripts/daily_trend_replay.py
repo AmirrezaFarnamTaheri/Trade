@@ -5,14 +5,15 @@ This checks exact accounting, not a new holdout score. The scoring window is fro
 """
 import argparse
 import json
-import sqlite3
 from collections import deque
+from contextlib import closing
 from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 
 from gym.adapters.run_store import save_run
+from gym.adapters.sqlite_access import open_readonly_sqlite
 from gym.domain.model import BookTop, iso, parse_ts
 from gym.domain.periods import Fixed
 from gym.domain.sim import CostModel
@@ -75,7 +76,7 @@ def main():
     parser.add_argument("--db", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
-    with sqlite3.connect(f"file:{args.db.as_posix()}?mode=ro", uri=True) as connection:
+    with closing(open_readonly_sqlite(args.db)) as connection:
         rows = [(parse_ts(t), Decimal(c)) for t, c in connection.execute(
             "SELECT t,c FROM venue_candles WHERE instrument_id='wallex:BTCUSDT' AND resolution='1d' "
             "AND t<? AND CAST(v AS REAL)>0 ORDER BY t", (iso(END),))]

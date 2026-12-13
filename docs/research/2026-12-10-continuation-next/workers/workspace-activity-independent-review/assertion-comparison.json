@@ -1,0 +1,8 @@
+{
+  "assertion_context_count": 24,
+  "baseline_commit": "9c1ca2c",
+  "fixture_change": "Two foreign-result records now use ExperimentRegistry.append because controllers.append correctly refuses them before storage.",
+  "normalized_assertions_sha256": "387d36357242f7820158f841edad59633072aaca8d8261f368aac4f3ee561e18",
+  "original_assertions_unchanged": true,
+  "test_functions": 7
+}

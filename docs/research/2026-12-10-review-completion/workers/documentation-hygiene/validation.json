@@ -1,0 +1,55 @@
+{
+  "schema": "tradinggym-documentation-hygiene-validation/1",
+  "source_commit": "f9942a2c043be4b29be779fcd842c8606460b5ab",
+  "dependency_index_commit": "21abc29",
+  "dependency_storage_link_correction": "aca855a914789f27b1a768265517a56aeba8de19",
+  "command": "python scripts/audit_documentation.py --output docs/research/2026-12-10-review-completion/workers/documentation-hygiene/audit.json --verify-pins --strict",
+  "python": "Python 3.12.16",
+  "status": "PASS",
+  "ruff": "All checks passed",
+  "historical_report_bytes_changed": false,
+  "archive_members_restored": 1,
+  "new_reference_resolutions": 13,
+  "all_143_frozen_traceability_pins_preserved": true,
+  "scope": "DOCUMENTATION_AND_EVIDENCE_NAVIGATION_ONLY",
+  "network_during_audit": false,
+  "source_sha256": {
+    "scripts/audit_documentation.py": "4781cdbdf069867452bd93a6314fa67638cd14265f5612478213ce0c559e62a0",
+    "docs/research/reference-resolutions.json": "b93518d6b6737223d73958c82d422dd41f4469be6e328e66bb477c911d669df8",
+    "docs/research/README.md": "da1a1b25adf6ee8c01b0d78091eee7761f0e6f59cbe720636777ef31650542d5",
+    "docs/maintenance-and-retention.md": "6e007f1da9307a038d3cec756b0708a243ef741b2efbed39a60fb498b1d1f750",
+    "docs/research/reference-resolutions.md": "212b51b134fd15dae6467f753653c66e991dee04128cf671f47d31f33bcad7af",
+    "gym-core/docs/roadmap.md": "f5eaf003fa4592130489f07270d2ae8c9b7d43f91a5fdf9ee14085bb5e00e63f",
+    "docs/research/2026-12-08-complete-investigation/autonomous-finance/agents/02-portfolio/contracts.ts": "95f637b9ae17b823bfda9d04e17027fed163786f6e15923b98e14211419e5340"
+  },
+  "strict_exit_code": 0,
+  "counts": {
+    "files": 2230,
+    "markdown_files": 609,
+    "references": 4364,
+    "current_link_errors": 0,
+    "mapping_errors": 0,
+    "reference_statuses": {
+      "DECLARED_RUNTIME_ARTIFACT_ABSENCE": 1,
+      "EXTERNAL_NOT_FETCHED": 1714,
+      "HEADING_ANCHOR_EXISTS": 8,
+      "HISTORICAL_PIN_UNAVAILABLE_OFFLINE": 59,
+      "LOCAL_TARGET_EXISTS": 2112,
+      "MISSING_LOCAL_TARGET": 278,
+      "RETAINED_HISTORICAL_MAPPING": 13,
+      "RUNTIME_OR_TEMPLATE_PATH": 125,
+      "SOURCE_LINE_ANCHOR_EXISTS": 54
+    },
+    "file_categories": {
+      "CURRENT_NAVIGATION": 13,
+      "CURRENT_REFERENCE": 69,
+      "DATED_EVIDENCE": 2116,
+      "DATED_PLAN": 2,
+      "RETAINED_CONTRACT_OR_DECISION": 30
+    },
+    "pin_statuses": {
+      "PINNED_BYTES_MATCH": 143
+    }
+  },
+  "byte_identical_repeat": true
+}

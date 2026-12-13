@@ -1,0 +1,14 @@
+{
+  "archive_member_references_verified": 859,
+  "complete_archives_verified": 4,
+  "independent_custody": false,
+  "manifest_bytes": 342343,
+  "manifest_sha256": "e5705d7a8fd88660a6e9ff76971eca0fcb8541560da8e07ff57f784a9e836e90",
+  "nested_archive_contents_independently_reviewed": false,
+  "records_verified": 875,
+  "schema": "tradinggym-historical-evidence-local-store/1",
+  "source_payload_bytes": 155660726,
+  "source_pruning_authorized": false,
+  "unique_payload_bytes": 151350351,
+  "unique_payload_objects": 806
+}

@@ -15,8 +15,6 @@ from pathlib import Path
 from typing import Protocol
 from uuid import uuid4
 
-import zstandard as zstd
-
 from ..domain.model import (
     UTC,
     iso,
@@ -106,6 +104,8 @@ class SegmentWriter:
         self._register_open()
 
     def _open_file(self, hour):
+        import zstandard as zstd
+
         d = self.root / hour[:8]
         d.mkdir(parents=True, exist_ok=True)
         free = shutil.disk_usage(d).free
@@ -193,6 +193,8 @@ class SegmentWriter:
         return f"{self.path.relative_to(self.root).as_posix()}#{self.seq}"
 
     def _sync_block(self):
+        import zstandard as zstd
+
         self.w.flush(zstd.FLUSH_BLOCK)
         self.f.flush()
         os.fsync(self.f.fileno())
@@ -204,6 +206,8 @@ class SegmentWriter:
 
     def _close_file(self):
         if self.w is not None:
+            import zstandard as zstd
+
             self.w.flush(zstd.FLUSH_FRAME)
             self.w.close()
             self.f.flush()
@@ -339,6 +343,8 @@ def iter_segment(path: Path):
 
 
 def iter_segment_frames(source):
+    import zstandard as zstd
+
     with io.TextIOWrapper(zstd.ZstdDecompressor().stream_reader(source, read_across_frames=True, closefd=False),
                           "utf-8") as stream:
         for line in stream:
@@ -370,6 +376,8 @@ def readable_prefix(path: Path) -> tuple[int, int | None, int | None, bool]:
 
 
 def _scan_prefix(path, emit=None):
+    import zstandard as zstd
+
     count, first, last = 0, None, None
     first_clock = last_clock = None
     inflate = zstd.ZstdDecompressor().decompressobj()
@@ -401,6 +409,8 @@ def _scan_prefix(path, emit=None):
 
 
 def _seal_prefix(source, destination, expected):
+    import zstandard as zstd
+
     stage = destination.with_name(f".{destination.name}.{uuid4().hex}.tmp")
     try:
         with stage.open("xb") as output:

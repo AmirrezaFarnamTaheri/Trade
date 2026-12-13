@@ -1,0 +1,54 @@
+{
+  "source_commit": "4fa101fe9b8ed8ad03f7980492eea56bc7a037e8",
+  "checks": [
+    {
+      "name": "focused-tests",
+      "exit_code": 0,
+      "command": [
+        "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_persistent_paper.py",
+        "tests/test_persistent_paper_recovery.py",
+        "tests/test_persistent_paper_treasury.py",
+        "tests/test_persistent_paper_treasury_state.py",
+        "tests/test_paper_treasury_reassessment.py",
+        "tests/test_autonomous_paper_bridge.py",
+        "tests/test_paper_treasury_actions_contract.py",
+        "tests/test_paper_treasury_actions.py",
+        "tests/test_paper_treasury_actions_recovery.py",
+        "tests/test_paper_treasury_access.py",
+        "tests/test_workbench_persistent_paper.py",
+        "tests/test_workbench_paper_treasury.py"
+      ],
+      "log": "pre-review-focused-tests.log",
+      "log_sha256": "7d4bb3f9c8227ef1f635c9fee43082cb8d860a14ccc5bf791a352b0ef5870aa8"
+    },
+    {
+      "name": "ruff",
+      "exit_code": 0,
+      "command": [
+        "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/ruff",
+        "check",
+        "src",
+        "tests"
+      ],
+      "log": "pre-review-ruff.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "name": "complexity",
+      "exit_code": 0,
+      "command": [
+        "/workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python",
+        "scripts/complexity_ratchet.py"
+      ],
+      "log": "pre-review-complexity.log",
+      "log_sha256": "2320f43b083454f0ddb89cc245a9764ee99f7457681d2309b9c469852ae87bd2"
+    }
+  ],
+  "phase": "author baseline before independent findings",
+  "tests_passed": 114,
+  "duration_seconds": 89.96
+}

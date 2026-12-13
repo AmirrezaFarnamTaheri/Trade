@@ -1,0 +1,180 @@
+{
+  "schema": "tradinggym-retained-reference-resolutions/1",
+  "reviewed_date": "2026-12-10",
+  "historical_documents_modified": false,
+  "rows": [
+    {
+      "original_document": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-audit/DELIVERABLES.md",
+      "original_target": "TradingGYM-Audit.md",
+      "normalized_source_path": "docs/research/2026-12-08-complete-investigation/audit/TradingGYM-Audit.md",
+      "reviewed_commit": null,
+      "verified_url": "../../audit/TradingGYM-Audit.md",
+      "source_sha256": "3946b99f300bfd187d0f16a7dad67fcb765d1410a86ee9114a39dec945fd3468",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip",
+      "archive_member": "TradingGYM-Audit.md",
+      "status": "RETAINED_IDENTICAL_ARCHIVE_MEMBER",
+      "note": "Existing canonical audit file matches the retained audit archive; original copied index remains unchanged."
+    },
+    {
+      "original_document": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-audit/DELIVERABLES.md",
+      "original_target": "findings.csv",
+      "normalized_source_path": "docs/research/2026-12-08-complete-investigation/audit/findings.csv",
+      "reviewed_commit": null,
+      "verified_url": "../../audit/findings.csv",
+      "source_sha256": "3e24d3bd481e05df942d3740502e36a170c320bce0152847c3100d000621cd8c",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip",
+      "archive_member": "findings.csv",
+      "status": "RETAINED_IDENTICAL_ARCHIVE_MEMBER",
+      "note": "Existing canonical audit file matches the retained audit archive; original copied index remains unchanged."
+    },
+    {
+      "original_document": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-audit/DELIVERABLES.md",
+      "original_target": "08-executive-questions.md",
+      "normalized_source_path": "docs/research/2026-12-08-complete-investigation/audit/08-executive-questions.md",
+      "reviewed_commit": null,
+      "verified_url": "../../audit/08-executive-questions.md",
+      "source_sha256": "6ce8206c1eff03ab472cf2cfd73eb6c3c2dd98acbe84d2f46d4a16069658ac23",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip",
+      "archive_member": "08-executive-questions.md",
+      "status": "RETAINED_IDENTICAL_ARCHIVE_MEMBER",
+      "note": "Existing canonical audit file matches the retained audit archive; original copied index remains unchanged."
+    },
+    {
+      "original_document": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-audit/DELIVERABLES.md",
+      "original_target": "02-architecture-file-disposition.csv",
+      "normalized_source_path": "docs/research/2026-12-08-complete-investigation/audit/02-architecture-file-disposition.csv",
+      "reviewed_commit": null,
+      "verified_url": "../../audit/02-architecture-file-disposition.csv",
+      "source_sha256": "dbf3de62af47f64c384b6cc8434e7d469fdb33f585155da9238062bc5702a7e0",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip",
+      "archive_member": "02-architecture-file-disposition.csv",
+      "status": "RETAINED_IDENTICAL_ARCHIVE_MEMBER",
+      "note": "Existing canonical audit file matches the retained audit archive; original copied index remains unchanged."
+    },
+    {
+      "original_document": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-audit/DELIVERABLES.md",
+      "original_target": "PROGRESS.md",
+      "normalized_source_path": "docs/research/2026-12-08-complete-investigation/audit/PROGRESS.md",
+      "reviewed_commit": null,
+      "verified_url": "../../audit/PROGRESS.md",
+      "source_sha256": "e9583f79a69d048825a4917f1c65ccc3468f89b414eb984a8442fb8f6013f9f5",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip",
+      "archive_member": "PROGRESS.md",
+      "status": "RETAINED_IDENTICAL_ARCHIVE_MEMBER",
+      "note": "Existing canonical audit file matches the retained audit archive; original copied index remains unchanged."
+    },
+    {
+      "original_document": "docs/research/2026-12-08-complete-investigation/follow-through/tradinggym-audit/DELIVERABLES.md",
+      "original_target": "07-roadmap.md",
+      "normalized_source_path": "docs/research/2026-12-08-complete-investigation/audit/07-roadmap.md",
+      "reviewed_commit": null,
+      "verified_url": "../../audit/07-roadmap.md",
+      "source_sha256": "806989758c800ffcb1380ee0641c15a82f013e54d22ea24f34c8ec022408e3a5",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Audit-Package.zip",
+      "archive_member": "07-roadmap.md",
+      "status": "RETAINED_IDENTICAL_ARCHIVE_MEMBER",
+      "note": "Existing canonical audit file matches the retained audit archive; original copied index remains unchanged."
+    },
+    {
+      "original_document": "docs/research/2026-12-08-complete-investigation/autonomous-finance/agents/12-strategy/review-snapshots/N-practical-experiments-and-reproducibility.md",
+      "original_target": "N-experiment-register.json",
+      "normalized_source_path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/N-experiment-register.json",
+      "reviewed_commit": null,
+      "verified_url": "../../../N-experiment-register.json",
+      "source_sha256": "afb2b9deabda4e4f84d7462ed40e1a6c1fddf6cb4b0e96354cd50c064e2d1f0c",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "archive_member": "N-experiment-register.json",
+      "status": "RETAINED_IDENTICAL_ARCHIVE_MEMBER",
+      "note": "Snapshot retained under reviewer directory; canonical experiment register remains at original package root."
+    },
+    {
+      "original_document": "docs/architecture/codebase-structure-review.md",
+      "original_target": "../../gym-core/src/gym/services/research_actions.py#L769",
+      "normalized_source_path": "gym-core/src/gym/services/research_actions.py",
+      "reviewed_commit": "6f2abe50d28773cd92a3d542c33056d0ceaf35dc",
+      "verified_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/6f2abe50d28773cd92a3d542c33056d0ceaf35dc/gym-core/src/gym/services/research_actions.py#L769",
+      "source_sha256": "bec7332f706b0943b0ba61ccd0ab7ef3f2c0ba0eeac9be747c2f868771edc2bc",
+      "blob_sha1": "01909ad0eaf375af2bbc7870c3d63801d421676e",
+      "source_line_count": 976,
+      "anchor_verified": true,
+      "status": "VERIFIED_SOURCE_AT_REVIEWED_COMMIT",
+      "note": "Original review describes a working tree including this commit; uncommitted review-time differences are not reconstructed."
+    },
+    {
+      "original_document": "docs/architecture/codebase-structure-review.md",
+      "original_target": "../../gym-core/src/gym/services/portfolio.py#L151",
+      "normalized_source_path": "gym-core/src/gym/services/portfolio.py",
+      "reviewed_commit": "6f2abe50d28773cd92a3d542c33056d0ceaf35dc",
+      "verified_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/6f2abe50d28773cd92a3d542c33056d0ceaf35dc/gym-core/src/gym/services/portfolio.py#L151",
+      "source_sha256": "cab6782929da2fa188043da06d42e64de980e50af2362edc28e6e4144cdcba1b",
+      "blob_sha1": "08c0e8c35af77bbb935dfad0bc9e7e29d2aa3973",
+      "source_line_count": 1208,
+      "anchor_verified": true,
+      "status": "VERIFIED_SOURCE_AT_REVIEWED_COMMIT",
+      "note": "Original review describes a working tree including this commit; uncommitted review-time differences are not reconstructed."
+    },
+    {
+      "original_document": "docs/architecture/codebase-structure-review.md",
+      "original_target": "../../gym-core/src/gym/domain/market_models.py#L370",
+      "normalized_source_path": "gym-core/src/gym/domain/market_models.py",
+      "reviewed_commit": "6f2abe50d28773cd92a3d542c33056d0ceaf35dc",
+      "verified_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/6f2abe50d28773cd92a3d542c33056d0ceaf35dc/gym-core/src/gym/domain/market_models.py#L370",
+      "source_sha256": "1428f589a227b513753a0521fd35704cd8d77115e0415be82675b4bfe351de02",
+      "blob_sha1": "5e77338c778b55e10f2f4a2ac855864b826295d2",
+      "source_line_count": 389,
+      "anchor_verified": true,
+      "status": "VERIFIED_SOURCE_AT_REVIEWED_COMMIT",
+      "note": "Original review describes a working tree including this commit; uncommitted review-time differences are not reconstructed."
+    },
+    {
+      "original_document": "docs/architecture/codebase-structure-review.md",
+      "original_target": "../../gym-core/src/gym/services/portfolio.py#L516",
+      "normalized_source_path": "gym-core/src/gym/services/portfolio.py",
+      "reviewed_commit": "6f2abe50d28773cd92a3d542c33056d0ceaf35dc",
+      "verified_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/6f2abe50d28773cd92a3d542c33056d0ceaf35dc/gym-core/src/gym/services/portfolio.py#L516",
+      "source_sha256": "cab6782929da2fa188043da06d42e64de980e50af2362edc28e6e4144cdcba1b",
+      "blob_sha1": "08c0e8c35af77bbb935dfad0bc9e7e29d2aa3973",
+      "source_line_count": 1208,
+      "anchor_verified": true,
+      "status": "VERIFIED_SOURCE_AT_REVIEWED_COMMIT",
+      "note": "Original review describes a working tree including this commit; uncommitted review-time differences are not reconstructed."
+    },
+    {
+      "original_document": "docs/architecture/codebase-structure-review.md",
+      "original_target": "../../gym-core/src/gym/services/portfolio.py#L820",
+      "normalized_source_path": "gym-core/src/gym/services/portfolio.py",
+      "reviewed_commit": "6f2abe50d28773cd92a3d542c33056d0ceaf35dc",
+      "verified_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/6f2abe50d28773cd92a3d542c33056d0ceaf35dc/gym-core/src/gym/services/portfolio.py#L820",
+      "source_sha256": "cab6782929da2fa188043da06d42e64de980e50af2362edc28e6e4144cdcba1b",
+      "blob_sha1": "08c0e8c35af77bbb935dfad0bc9e7e29d2aa3973",
+      "source_line_count": 1208,
+      "anchor_verified": true,
+      "status": "VERIFIED_SOURCE_AT_REVIEWED_COMMIT",
+      "note": "Original review describes a working tree including this commit; uncommitted review-time differences are not reconstructed."
+    },
+    {
+      "original_document": "docs/architecture/codebase-structure-review.md",
+      "original_target": "../../gym-core/src/gym/services/portfolio.py#L965",
+      "normalized_source_path": "gym-core/src/gym/services/portfolio.py",
+      "reviewed_commit": "6f2abe50d28773cd92a3d542c33056d0ceaf35dc",
+      "verified_url": "https://github.com/AmirrezaFarnamTaheri/Trade/blob/6f2abe50d28773cd92a3d542c33056d0ceaf35dc/gym-core/src/gym/services/portfolio.py#L965",
+      "source_sha256": "cab6782929da2fa188043da06d42e64de980e50af2362edc28e6e4144cdcba1b",
+      "blob_sha1": "08c0e8c35af77bbb935dfad0bc9e7e29d2aa3973",
+      "source_line_count": 1208,
+      "anchor_verified": true,
+      "status": "VERIFIED_SOURCE_AT_REVIEWED_COMMIT",
+      "note": "Original review describes a working tree including this commit; uncommitted review-time differences are not reconstructed."
+    }
+  ],
+  "restored_files": [
+    {
+      "path": "docs/research/2026-12-08-complete-investigation/autonomous-finance/agents/02-portfolio/contracts.ts",
+      "sha256": "95f637b9ae17b823bfda9d04e17027fed163786f6e15923b98e14211419e5340",
+      "archive_path": "docs/research/2026-12-08-complete-investigation/archives/TradingGYM-Complete-Research-and-Reproducibility.zip",
+      "archive_sha256": "511b26c862c7332659e62e9d37aec5ef4de2c4ed395c4ab0dd8af63a2494c0bc",
+      "archive_member": "agents/02-portfolio/contracts.ts",
+      "verification": "EXACT_ARCHIVE_BYTES_MATCH_ORIGINAL_HANDOFF_SHA256",
+      "bytes": 6961
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Roadmap continuation: explicit FX, documentary links and evidence custody staging
+
+This is an additive local checkpoint, not a closure of the complete roadmap. The starting source is the reconstructed fast-forward continuation `bb0e2ef3e954f9b33281470c007af1a97225322d` on published PR #123 head `af879c4f3f88366adea83266bebe7d7d2f617839`. The original [roadmap](../2026-12-09-roadmap-implementation/roadmap-source.md), [traceability register](../2026-12-09-roadmap-implementation/workers/qualification-traceability/recommendation-traceability.md), and [review completion](../2026-12-10-review-completion/README.md) remain intact. This overlay supersedes stale descriptions of remaining finite software only within its explicit scope.
+
+## New implemented increments
+
+- **W07:** [dated liquidity FX contract](fx-contract.md). Finite, causal, exact-quanta explicitly quoted currency conversions in the existing read-only ladder; no canonical FX execution or implicit netting.
+- **W03:** [documentary footnote contract](footnote-contract.md). Opt-in source-bound XBRL fact-footnote inventory and explicit draft evidence export. Unsupported links are visible and withhold exports; no automatic ingestion, accounting treatment or signal inference.
+- **W01/W08:** [historical evidence staging tool](../../../scripts/stage_historical_evidence.py). Verified local content-addressed staging and restoration, anchored to the frozen manifest SHA-256 `e5705d7a8fd88660a6e9ff76971eca0fcb8541560da8e07ff57f784a9e836e90`. The actual collection restored all 876 files, including its manifest, byte for byte. 875 payload records map to 806 unique objects; four complete archive digests and 859 indexed member references verified. Independent external custody, retention authorization and safe pruning remain separate; no originals deleted. See the [verification](retention-verify.json) and [independent readback](retention-independent-readback.json).
+
+## Validation and release boundary
+
+The combined changed-contract and existing parser/clock regression cohort passed **97 tests** (`final-focused.log`). Earlier red/green logs are retained and overlapping cohorts are not additive. The locked install failed because Python 3.11 is unavailable offline (`locked-preflight.log`); native dependency collection, full locked suites, coverage and hosted checks on this new source remain unqualified. No dependency, coverage gate, native authority or protected protocol was weakened. Local staged evidence is not an independent external backup. Remote publication requires the current authenticated transport and exact expected-head ancestry; no merge or financial operation follows automatically.
+
+## Remaining acceptance by workstream
+
+The machine-readable [overlay](roadmap-overlay.json) identifies the next actual gates. In particular, broader product lifecycle/settlement, canonical multi-currency accounting, general financial-document semantics, end-to-end integration, compatibility consumers, external custody and actual owner/market/host inputs remain open. The selected task is autonomous trading plus multi-asset portfolio and treasury management. All 133 original recommendation and 28 capability full-acceptance flags remain unchanged. Preserve RL0/RL1 NO_ADOPTION, external NO_RUNTIME_REPLACEMENT, the zero funded-loss budget, the missing old export limitation, and the 8 February 2027 prospective checkpoint. Do not equate any finite mechanism with general trading readiness.

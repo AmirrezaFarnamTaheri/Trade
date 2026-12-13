@@ -8,11 +8,15 @@ from datetime import UTC
 
 from ..adapters.financial_statement_xbrl import parse_instance
 from ..domain.financial_statement_review import apply_adjustments, reconcile
-from ..domain.financial_statements import PROFILE
+from ..domain.financial_statements import FOOTNOTE_PROFILE, PROFILE
 from ..domain.market_models import fields, instant
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest
-from .financial_statement_evidence import evidence_candidates
+from .financial_statement_evidence import (
+    evidence_candidates,
+    footnote_candidates,
+    footnote_review,
+)
 from .financial_statement_selection import (
     StatementUnavailable,
     consumption_time,
@@ -46,7 +50,8 @@ def _review(request, now, result):
     cutoff = instant(request["as_of"])
     document = document_request(request["document"], cutoff, now)
     entity = entity_request(request["entity"])
-    parsed = parse_instance(request["xml"])
+    include_footnotes = request["profile"] == FOOTNOTE_PROFILE
+    parsed = parse_instance(request["xml"], include_footnotes=include_footnotes)
     if parsed["document_sha256"] != document["sha256"]:
         raise StatementUnavailable("DOCUMENT_DIGEST_MISMATCH")
     selected = select_facts(request["selections"], parsed, entity)
@@ -77,6 +82,9 @@ def _review(request, now, result):
                               "schema_refs_not_loaded": parsed["schema_refs_not_loaded"],
                               "network_accessed": False, "dts_validated": False})
     result["evidence_export"] = evidence_candidates(request["evidence_export"], selected, document)
+    if include_footnotes:
+        result["footnote_review"] = footnote_review(parsed, selected, document)
+        result["footnote_evidence_export"] = footnote_candidates(request["footnote_export"], parsed, selected, document)
 
 
 def review_financial_statements(request, *, now=None):
@@ -87,10 +95,15 @@ def review_financial_statements(request, *, now=None):
     The optional clock is for deterministic application/test injection, not a
     request-controlled way to assert historical installation knowledge.
     """
-    fields(request, "profile xml document entity as_of selections checks adjustments evidence_export")
-    if request["profile"] != PROFILE:
+    profile = request.get("profile") if type(request) is dict else None
+    if profile not in (PROFILE, FOOTNOTE_PROFILE):
         raise ValueError("unsupported financial-statement profile")
+    names = "profile xml document entity as_of selections checks adjustments evidence_export"
+    fields(request, names + (" footnote_export" if profile == FOOTNOTE_PROFILE else ""))
     result = _result()
+    if profile == FOOTNOTE_PROFILE:
+        result["profile"] = profile
+        result["limitations"].append("Plain-text standard fact-footnote links only; links do not establish semantic scope, accounting treatment or completeness.")
     try:
         _review(request, consumption_time(now), result)
     except StatementUnavailable as error:

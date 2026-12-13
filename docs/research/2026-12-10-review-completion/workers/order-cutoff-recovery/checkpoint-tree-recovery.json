@@ -1,0 +1,12 @@
+{
+  "schema": "tradinggym-independent-checkpoint-recovery/1",
+  "source_files": 3513,
+  "all_manifest_files_verified": 3682,
+  "source_bytes": 221898433,
+  "original_commit": "5874ab31c61e3ba95eeef2e2fec6ef6c0c7ba477",
+  "original_tree": "b0cd78faa11c8edeb2edcd2e0486b8004bc026d0",
+  "reconstructed_tree": "b0cd78faa11c8edeb2edcd2e0486b8004bc026d0",
+  "tree_identity_verified": true,
+  "original_git_commit_metadata_recovered": false,
+  "original_commit_not_claimed": true
+}

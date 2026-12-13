@@ -8,7 +8,7 @@ from random import Random
 from statistics import fmean
 
 from .opening_inventory import opening_lot
-from .performance import trade_ledger
+from .trade_ledger import trade_ledger
 
 
 def aggregate_portfolio_trade_stats(portfolio_out: dict) -> dict:

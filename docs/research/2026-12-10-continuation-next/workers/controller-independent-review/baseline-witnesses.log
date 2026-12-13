@@ -1,0 +1,88 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_prepared_without_native_registration_revalidates_source_permission_at_execution[SOURCE_AGE] _
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-128/test_prepared_without_native_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa5c862f0d0>
+expiry = 'SOURCE_AGE'
+
+    @pytest.mark.parametrize("expiry", ["SOURCE_AGE", "PERMISSION"])
+    def test_prepared_without_native_registration_revalidates_source_permission_at_execution(tmp_path, monkeypatch, expiry):
+        root, initial, plan, clock, _ = setup(tmp_path, monkeypatch)
+        plan["max_cycles"] = 1
+        if expiry == "SOURCE_AGE":
+            plan["source_max_age_seconds"] = 1
+        else:
+            for path in (tmp_path / "inbox").iterdir():
+                path.unlink()
+            source = envelope()
+            source["decision"]["proposals"] = [proposal()]
+            source["rights"]["expires_at"] = (START + timedelta(seconds=1)).isoformat()
+            publish_controller_input(tmp_path / "inbox", source)
+        native = cycles.persistent_paper_decision
+        monkeypatch.setattr(cycles, "persistent_paper_decision", lambda *a, **k: (_ for _ in ()).throw(OSError("before native registration")))
+        paused = run(root, plan, tmp_path)
+        assert paused["state"] == "RUN_FAILED"
+        assert persistent_paper.read_paper_account(root, "case-1") == initial
+        monkeypatch.setattr(cycles, "persistent_paper_decision", native)
+        clock[0] += timedelta(seconds=2)
+        resumed = run(root, plan, tmp_path)
+>       assert persistent_paper.read_paper_account(root, "case-1") == initial, (
+            "A prepared but never registered native operation must not bypass expired source permission/freshness")
+E       AssertionError: A prepared but never registered native operation must not bypass expired source permission/freshness
+E       assert {'schema': 't...d-owner', ...} == {'schema': 't...d-owner', ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'report': {'targets': {'BTCUSDT': '0.4'}, 'arbitration': [{'proposal_id': 'target-1', 'instrument_id': 'paper:BTCUSDT...ision-context/1', 'owner_id': 'declared-owner', 'mandate_id': 'research-mandate', 'purpose': 'STRATEGIC', ...}}}, ...}} != {'report': {'status': 'INITIALIZED', 'effect_scope': 'PERSISTENT_CANONICAL_PAPER_ACCOUNT', 'financial_account_updated': True, 'funded_authority': False, ...}}
+E         {'request_id': 'controller-5e679824dff00fd1fffe82c31010e7fe0bc800d1119b9778'} != {'request_id': 'starting-account'}
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py:37: AssertionError
+_ test_prepared_without_native_registration_revalidates_source_permission_at_execution[PERMISSION] _
+
+tmp_path = PosixPath('/workspace/scratch/ccc213fb78bf/test-tmp/pytest-of-agent/pytest-128/test_prepared_without_native_r1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa5c85706d0>
+expiry = 'PERMISSION'
+
+    @pytest.mark.parametrize("expiry", ["SOURCE_AGE", "PERMISSION"])
+    def test_prepared_without_native_registration_revalidates_source_permission_at_execution(tmp_path, monkeypatch, expiry):
+        root, initial, plan, clock, _ = setup(tmp_path, monkeypatch)
+        plan["max_cycles"] = 1
+        if expiry == "SOURCE_AGE":
+            plan["source_max_age_seconds"] = 1
+        else:
+            for path in (tmp_path / "inbox").iterdir():
+                path.unlink()
+            source = envelope()
+            source["decision"]["proposals"] = [proposal()]
+            source["rights"]["expires_at"] = (START + timedelta(seconds=1)).isoformat()
+            publish_controller_input(tmp_path / "inbox", source)
+        native = cycles.persistent_paper_decision
+        monkeypatch.setattr(cycles, "persistent_paper_decision", lambda *a, **k: (_ for _ in ()).throw(OSError("before native registration")))
+        paused = run(root, plan, tmp_path)
+        assert paused["state"] == "RUN_FAILED"
+        assert persistent_paper.read_paper_account(root, "case-1") == initial
+        monkeypatch.setattr(cycles, "persistent_paper_decision", native)
+        clock[0] += timedelta(seconds=2)
+        resumed = run(root, plan, tmp_path)
+>       assert persistent_paper.read_paper_account(root, "case-1") == initial, (
+            "A prepared but never registered native operation must not bypass expired source permission/freshness")
+E       AssertionError: A prepared but never registered native operation must not bypass expired source permission/freshness
+E       assert {'schema': 't...d-owner', ...} == {'schema': 't...d-owner', ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'report': {'targets': {'BTCUSDT': '0.4'}, 'arbitration': [{'proposal_id': 'target-1', 'instrument_id': 'paper:BTCUSDT...ision-context/1', 'owner_id': 'declared-owner', 'mandate_id': 'research-mandate', 'purpose': 'STRATEGIC', ...}}}, ...}} != {'report': {'status': 'INITIALIZED', 'effect_scope': 'PERSISTENT_CANONICAL_PAPER_ACCOUNT', 'financial_account_updated': True, 'funded_authority': False, ...}}
+E         {'request_id': 'controller-fd4be0ec8006ea7682982dc65d272823b540ce82ce44ef0e'} != {'request_id': 'starting-account'}
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED ../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py::test_prepared_without_native_registration_revalidates_source_permission_at_execution[SOURCE_AGE]
+FAILED ../docs/research/2026-12-10-continuation-next/workers/controller-independent-review/witnesses.py::test_prepared_without_native_registration_revalidates_source_permission_at_execution[PERMISSION]
+2 failed in 5.33s

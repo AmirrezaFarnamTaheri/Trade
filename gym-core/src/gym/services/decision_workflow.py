@@ -12,7 +12,7 @@ import json
 from datetime import timedelta
 from pathlib import Path
 
-from ..domain.decision_workflow import SCHEMA, validate_request
+from ..domain.decision_workflow import validate_request, validate_simulation_instruments
 from ..domain.market_models import instant
 from ..domain.model import now_utc
 from ..domain.strategy import digest
@@ -61,6 +61,7 @@ def _register_new(registry, request, source_path, request_hash):
     if any(now - instant(row["observed_at"]) > timedelta(seconds=request["mandate"]["max_quote_age_seconds"])
            for row in request["markets"]):
         raise ValueError("declared quotes are stale at native consumption time")
+    validate_simulation_instruments(request)
     pinned = capture_sources(request, source_path, registry.store, now)
     if len(json.dumps(pinned, allow_nan=False).encode()) > 512 * 1024:
         raise ValueError("resolved paper evidence exceeds the 512-KiB snapshot bound")
@@ -106,7 +107,7 @@ def _compute(registration):
                             "source_failures": unavailable, "financial_journal": None}, None
     else:
         report, artifact = simulate_paper_decision(registration["request"], registration["pinned_sources"])
-    report.update(schema=SCHEMA, effect_scope="ISOLATED_PAPER_REPLAY", financial_account_updated=False,
+    report.update(schema=registration["request"]["schema"], effect_scope="ISOLATED_PAPER_REPLAY", financial_account_updated=False,
                   funded_authority=False, order_submitted=False, promotion_authority=False,
                   owner_authenticated=False, rights_verified=False, source_authenticity_verified=False,
                   prospective_efficacy="NOT_ESTABLISHED", proposal_basis="DECLARED_TARGETS_NO_RETURN_INFERENCE",
@@ -140,7 +141,7 @@ def _response(record, registration):
         if (len(raw) != artifact["bytes"] or hashlib.sha256(raw).hexdigest() != artifact["sha256"]
                 or metadata != record["report"]["financial_journal"] or artifact["head"] != record["report"]["financial_head"]):
             raise ValueError("saved paper financial artifact identity mismatch")
-    return {"schema": SCHEMA, "record_id": record["id"], "registration_id": registration["id"],
+    return {"schema": registration["request"]["schema"], "record_id": record["id"], "registration_id": registration["id"],
             "request_id": registration["request_id"], "request_sha256": registration["request_sha256"],
             "recorded_at": record["recorded_at"], "report_sha256": record["report_sha256"], "report": record["report"]}
 

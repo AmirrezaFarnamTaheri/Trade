@@ -9,8 +9,6 @@ from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-import zstandard as zstd
-
 from ..adapters.store import MIN_FREE_BYTES, MarketDB, iter_segment
 from ..adapters.wallex import parse_channel
 from ..domain.model import TradeTick, iso, loads, parse_ts
@@ -93,6 +91,8 @@ def _raw_trade_keys(frame):
 
 
 def _verified_frames(raw_roots, seg_rows, sequences, broken, unclosed):
+    import zstandard as zstd
+
     for seg_id, wanted in sequences.items():
         meta = seg_rows.get(seg_id)
         if not meta:

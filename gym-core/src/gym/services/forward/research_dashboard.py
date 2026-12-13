@@ -92,10 +92,6 @@ def _compute_live_histograms(db_path: Path) -> dict:
     }
 
 
-def _load_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-
-
 def _load_evidence(evidence_dir: Path, *rel_paths: str) -> dict:
     for rel in rel_paths:
         p = evidence_dir / rel

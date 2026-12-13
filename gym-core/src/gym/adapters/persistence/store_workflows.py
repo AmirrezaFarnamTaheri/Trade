@@ -1,7 +1,6 @@
 """Arbitrage and maker workflow mixin for FinancialStore."""
 
 import json
-import sqlite3
 from contextlib import closing
 from dataclasses import replace
 from datetime import datetime, timedelta
@@ -24,6 +23,7 @@ from ...domain.model import (
     iso,
     parse_ts,
 )
+from ..sqlite_access import open_readonly_sqlite
 from .capital_leases import (
     funding_lease,
     load_lease,
@@ -121,6 +121,29 @@ def _maker_cancellation_actions(db, scope_key, ladder_id, timestamp):
     return actions, tuple(pending)
 
 
+def _group_portfolio_revisions(commands):
+    """All admissions in an atomic group must use one explicit portfolio policy and revision vector."""
+    orders = [command for command in commands if command.transaction.order_event is not None]
+    vectors = [command.portfolio_scope_revisions for command in orders]
+    if not any(vectors):
+        return {}
+    initial = vectors[0]
+    if not initial or any(vector != initial for vector in vectors):
+        raise ValueError("atomic group requires one portfolio revision vector")
+    policy = orders[0].spot_risk.policy.body()
+    if any(command.spot_risk.policy.body() != policy for command in orders):
+        raise ValueError("atomic group requires one portfolio risk policy")
+    revisions = dict(initial)
+    if any(revisions.get(command.transaction.scope) != command.expected_ledger_seq for command in commands):
+        raise ValueError("atomic group portfolio vector must include every touched scope")
+    return revisions
+
+
+def _rebase_group_command(command, sequence, revisions):
+    vector = tuple((scope, revisions[scope]) for scope, _ in command.portfolio_scope_revisions)
+    return replace(command, expected_ledger_seq=sequence, portfolio_scope_revisions=vector)
+
+
 class _FinancialWorkflowsMixin:
     """Arbitrage route lifecycle and maker-ladder workflows."""
 
@@ -145,14 +168,16 @@ class _FinancialWorkflowsMixin:
         if existing is not None and existing[0] != tx.decision_id:
             raise IdempotencyConflictError("arbitrage attempt ID already identifies a different route")
         receipts = []
+        revisions = _group_portfolio_revisions(commands)
         db.execute("SAVEPOINT arbitrage_admission")
         for command in commands:
             scope = _scope(command.transaction.scope)
-            result = self._commit_command(db, replace(command, expected_ledger_seq=expected[scope]), timestamp)
+            adjusted = _rebase_group_command(command, expected[scope], revisions)
+            result = self._commit_command(db, adjusted, timestamp)
             if isinstance(result, ValueError):
                 db.execute("ROLLBACK TO arbitrage_admission")
                 db.execute("RELEASE arbitrage_admission")
-                return self._commit_command(db, command, timestamp)
+                return self._commit_command(db, adjusted, timestamp)
             inserted = result.seq > before
             if receipts and inserted != (receipts[0].seq > before):
                 raise StaleAdmissionError("arbitrage route cannot mix existing and new reservations")
@@ -160,6 +185,8 @@ class _FinancialWorkflowsMixin:
                 raise StaleAdmissionError("arbitrage observations expired before route admission")
             receipts.append(result)
             expected[scope] = result.seq
+            if revisions:
+                revisions[command.transaction.scope] = result.seq
         db.execute("RELEASE arbitrage_admission")
         return tuple(receipts)
 
@@ -207,7 +234,7 @@ class _FinancialWorkflowsMixin:
             return tuple(row[0] for row in rows)
 
     def arbitrage_recovery_snapshot(self, environment, attempt_id, *, at):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             group = self._arbitrage_launch_group(db, FinancialEnvironment(environment), _arbitrage_keys(attempt_id))
             return self._arbitrage_recovery_snapshot(db, group, at)
@@ -255,6 +282,7 @@ class _FinancialWorkflowsMixin:
     def _commit_arbitrage_unwind(self, db, commands, snapshot, timestamp):
         slots = {slot.next_order_id: slot for slot in snapshot.slots if slot.next_order_id}
         expected = {}
+        revisions = _group_portfolio_revisions(commands)
         receipts = []
         seen = set()
         for command in commands:
@@ -266,7 +294,7 @@ class _FinancialWorkflowsMixin:
             _validate_unwind_command(command, snapshot, slot)
             scope_key = _scope(slot.scope)
             sequence = expected.get(scope_key, slot.scope_seq)
-            receipt = self._commit_command(db, replace(command, expected_ledger_seq=sequence), timestamp)
+            receipt = self._commit_command(db, _rebase_group_command(command, sequence, revisions), timestamp)
             if isinstance(receipt, ValueError):
                 raise receipt
             launch = OrderEvent(event.order_id, OrderEventKind.BEGIN_SEND)
@@ -277,6 +305,8 @@ class _FinancialWorkflowsMixin:
                 raise sent
             receipts.extend((receipt, sent))
             expected[scope_key] = sent.seq
+            if revisions:
+                revisions[slot.scope] = sent.seq
             seen.add(event.order_id)
         return tuple(receipts)
 
@@ -437,7 +467,7 @@ class _FinancialWorkflowsMixin:
             raise ValueError("maker refresh requires a positive available midpoint")
         scope_key, timestamp = _scope(scope), iso(at)
         key = "maker-refresh:" + ladder_id
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             ready = _existing_maker_trigger(db, scope_key, ladder_id, instrument_id, key, timestamp)
             if ready is not None:
@@ -478,7 +508,7 @@ class _FinancialWorkflowsMixin:
         if not isinstance(at, datetime) or at.utcoffset() is None:
             raise ValueError("aware maker cancellation time required")
         timestamp = iso(at)
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(open_readonly_sqlite(self.path)) as db:
             db.execute("BEGIN")
             actions, pending = _maker_cancellation_actions(db, scope_key, ladder_id, timestamp)
         if not actions:
@@ -516,14 +546,16 @@ class _FinancialWorkflowsMixin:
         before = _scope_seq(db, scope)
         expected = commands[0].expected_ledger_seq
         receipts = []
+        revisions = _group_portfolio_revisions(commands)
         db.execute("SAVEPOINT maker_ladder")
         for command in commands:
-            result = self._commit_command(db, replace(command, expected_ledger_seq=expected), timestamp)
+            adjusted = _rebase_group_command(command, expected, revisions)
+            result = self._commit_command(db, adjusted, timestamp)
             if isinstance(result, ValueError):
                 db.execute("ROLLBACK TO maker_ladder")
                 db.execute("RELEASE maker_ladder")
                 # Preserve the journal's idempotency conflict evidence without admitting any rung.
-                return self._commit_command(db, command, timestamp)
+                return self._commit_command(db, adjusted, timestamp)
             inserted = result.seq > before
             if receipts and inserted != (receipts[0].seq > before):
                 raise StaleAdmissionError("maker ladder cannot mix existing and new orders")
@@ -536,5 +568,7 @@ class _FinancialWorkflowsMixin:
                     _check_maker_replacement(db, scope, command.transaction, timestamp, result.seq)
             receipts.append(result)
             expected = result.seq
+            if revisions:
+                revisions[command.transaction.scope] = result.seq
         db.execute("RELEASE maker_ladder")
         return tuple(receipts)

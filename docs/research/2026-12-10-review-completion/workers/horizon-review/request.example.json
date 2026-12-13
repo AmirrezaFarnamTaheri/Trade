@@ -1,0 +1,81 @@
+{
+  "schema": "tradinggym-portfolio-horizon-review/1",
+  "request_id": "horizon-1",
+  "owner_id": "declared-owner",
+  "mandate_id": "research-mandate",
+  "account_id": "case-1",
+  "expected_account_revision": 1,
+  "as_of": "2026-10-29T09:00:01.000000Z",
+  "expires_at": "2026-10-29T09:10:00.000000Z",
+  "max_mark_age_seconds": 60,
+  "max_proposal_age_seconds": 60,
+  "minimum_cash_quanta": 0,
+  "max_entry_quote_quanta": 1000000000,
+  "max_gross_exposure_quote_quanta": 1000000000,
+  "marks": [
+    {
+      "asset": "BTC",
+      "bid_quote": "100",
+      "ask_quote": "100",
+      "observed_at": "2026-10-29T09:00:00.000000Z",
+      "available_at": "2026-10-29T09:00:00.000000Z",
+      "source_ref": "declared:book"
+    },
+    {
+      "asset": "ETH",
+      "bid_quote": "100",
+      "ask_quote": "100",
+      "observed_at": "2026-10-29T09:00:00.000000Z",
+      "available_at": "2026-10-29T09:00:00.000000Z",
+      "source_ref": "declared:book"
+    }
+  ],
+  "objectives": [
+    {
+      "objective_id": "long-term",
+      "purpose": "STRATEGIC",
+      "min_horizon_seconds": 60,
+      "max_horizon_seconds": 31622400,
+      "priority_rank": 3,
+      "max_entry_quote_quanta": 1000000000
+    },
+    {
+      "objective_id": "tactical",
+      "purpose": "TACTICAL",
+      "min_horizon_seconds": 60,
+      "max_horizon_seconds": 31622400,
+      "priority_rank": 5,
+      "max_entry_quote_quanta": 1000000000
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "long-entry",
+      "strategy_id": "declared-strategy",
+      "objective_id": "long-term",
+      "asset": "ETH",
+      "signal": "ENTRY",
+      "quantity_quanta": 600000000,
+      "fee_quote_quanta": 0,
+      "horizon_seconds": 86400,
+      "expected_net_wealth_quote": "20",
+      "observed_at": "2026-10-29T09:00:00.000000Z",
+      "available_at": "2026-10-29T09:00:00.000000Z",
+      "basis": "declared:unqualified-scenario"
+    },
+    {
+      "proposal_id": "fast-entry",
+      "strategy_id": "declared-strategy",
+      "objective_id": "tactical",
+      "asset": "BTC",
+      "signal": "ENTRY",
+      "quantity_quanta": 200000000,
+      "fee_quote_quanta": 0,
+      "horizon_seconds": 60,
+      "expected_net_wealth_quote": "20",
+      "observed_at": "2026-10-29T09:00:00.000000Z",
+      "available_at": "2026-10-29T09:00:00.000000Z",
+      "basis": "declared:unqualified-scenario"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "independent-notification-review/1",
+  "source_commit": "3082963",
+  "external_messages_sent": 0,
+  "application_source_changed": false,
+  "source_sha256": {
+    "gym-core/src/gym/domain/portfolio_notifications.py": "a5bb8c4b45e822c1be1a5ff2d4aa8955ce4e8464bfbb9c414dd21149e9b35ff1",
+    "gym-core/src/gym/services/portfolio_notifications.py": "cebbd46033c0e8b01a64152de9825e99991636ad409d880555102c73b2009b3b",
+    "gym-core/src/gym/services/portfolio_notification_records.py": "d3d9c71dd71ca63dfa9a2e0383756ca8afb377875cfa40daef08ebae3e45f1d8",
+    "gym-core/src/gym/adapters/notification_webhook.py": "ee1977f9cf8fe0dffe8a2ab8a03a331e4f1e06f9913dc3160d7d0c3a2fcbf4f3",
+    "gym-core/src/gym/commands/paper_accounts.py": "f2dadab432662344ebcc58c22351c8202c918335d1304e2ec8cfc1871bcb660b",
+    "gym-core/src/gym/services/portfolio_evidence_review.py": "725b003397221fa96f8dc2c71d532884ad380da2ac81688797fd0134d6b6933b",
+    "gym-core/src/gym/services/paper_snapshot_pages.py": "bff83f760eca92bbb16cdc47ab17872efbefac3701a05469ba2c4bb2eef2b840",
+    "gym-core/src/gym/services/_journal_lock.py": "8327cfcf9686d00e2461617c767305f9544159a0e7bb01a60061e66cd2612afd"
+  }
+}

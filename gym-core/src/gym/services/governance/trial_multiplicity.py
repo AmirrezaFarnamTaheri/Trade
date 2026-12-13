@@ -13,7 +13,7 @@ from .records import (
     PreregistrationRecord,
 )
 
-_SCHEMA = """
+GOVERNANCE_SCHEMA = """
 CREATE TABLE trial_registrations (
     question_id TEXT PRIMARY KEY, contract_json TEXT NOT NULL, registered_at TEXT NOT NULL
 );
@@ -45,7 +45,7 @@ GOVERNANCE_TRIGGERS = {
 
 
 def migrate_governance(conn):
-    execute_schema(conn, _SCHEMA)
+    execute_schema(conn, GOVERNANCE_SCHEMA)
 
 
 def _encode(value):

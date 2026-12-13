@@ -1,0 +1,376 @@
+{
+  "account_id": "review-example",
+  "record_id": "b15d0b594b433d7addbea3ed84257a5513a1d63961aba58c427ef3bd797f03b4",
+  "report": {
+    "arithmetic": "EXACT_RATIONAL",
+    "as_of": "2026-12-10T09:34:25.011518Z",
+    "consumed_at": "2026-12-10T09:34:25.014057Z",
+    "expires_at": "2026-12-10T09:44:25.011518Z",
+    "exposure_association": "DECLARED_LINK_NOT_CAUSAL_ATTRIBUTION_EVENT_EXPOSURES_OVERLAP",
+    "facts_authenticity_verified": false,
+    "financial_account_updated": false,
+    "funded_authority": false,
+    "gross_holding_value_quote": "1650",
+    "items": [
+      {
+        "affected_assets": [
+          "BTC"
+        ],
+        "affected_gross_quote": "50",
+        "association": {
+          "basis": "Explicit synthetic review association, with no causal or predictive claim",
+          "kind": "DIRECT_SUBJECT"
+        },
+        "category": "FOOTNOTE",
+        "event_id": "custody-note",
+        "gross_exposure_share": "1/33",
+        "held_assets": [
+          "BTC"
+        ],
+        "horizon_seconds": 3600,
+        "review_due_at": "2026-12-10T10:34:25.011518Z",
+        "rule": {
+          "operator": "CONTAINS_LITERAL",
+          "threshold": "restricted"
+        },
+        "severity": "URGENT",
+        "source": {
+          "observation": {
+            "context_id": "c67e441f6bb26ce54cee60d804db1cd674e9643926413d125f894b65054034c8",
+            "evidence": {
+              "document": {
+                "authority": "UNKNOWN",
+                "locator": "synthetic:value",
+                "sha256": "09a270d6275d619ba7e6359c9152d3ac1e0e3c6a3af9e074f26a6523d6ccf4f9",
+                "uri": "urn:tradinggym:synthetic:synthetic-note"
+              },
+              "expires_at": "2026-12-10T10:34:24.947522Z",
+              "measure": {
+                "currency": null,
+                "kind": "TEXT",
+                "scale": 0
+              },
+              "reporting_context": {
+                "basis": "INSTANT",
+                "concept": "CustodyRestriction",
+                "dimensions": {},
+                "period_end": "2026-12-10T09:34:24.947522Z",
+                "period_start": "2026-12-10T09:34:24.947522Z",
+                "taxonomy": "synthetic-example"
+              },
+              "revision": 0,
+              "rights": {
+                "basis": "New synthetic demonstration authored for this run, not a real market or issuer statement",
+                "expires_at": null,
+                "status": "DECLARED_ALLOWED",
+                "uses": [
+                  "DERIVE",
+                  "DISPLAY",
+                  "RESEARCH_READ",
+                  "STORE"
+                ]
+              },
+              "status": "ACTIVE",
+              "supersedes": []
+            },
+            "kind": "NEWS",
+            "known_at": "2026-12-10T09:34:25.009309Z",
+            "observation_id": "7d27ba2ca1be82a4bc12638f719e726884e4d26fd2170aee6db089b3db83335b",
+            "origin": "USER_SUPPLIED_OBSERVATION",
+            "published_at": "2026-12-10T09:34:24.947522Z",
+            "received_at": "2026-12-10T09:34:25.009309Z",
+            "revision_at": null,
+            "rights_verified": false,
+            "series": "synthetic-example",
+            "source_authenticity_verified": false,
+            "source_id": "synthetic-note",
+            "store": "demo",
+            "subject": "paper:BTCUSDT",
+            "unit": "text",
+            "value": "Synthetic custody access is restricted."
+          },
+          "reason": null,
+          "reference": {
+            "context_id": "c67e441f6bb26ce54cee60d804db1cd674e9643926413d125f894b65054034c8",
+            "kind": "NEWS",
+            "series": "synthetic-example",
+            "source_id": "synthetic-note",
+            "subject": "paper:BTCUSDT",
+            "unit": "text"
+          },
+          "related_ids": [],
+          "status": "AVAILABLE_DECLARED"
+        },
+        "status": "REVIEW_TRIGGERED",
+        "triggered": true
+      },
+      {
+        "affected_assets": [
+          "BTC",
+          "ETH",
+          "USDT"
+        ],
+        "affected_gross_quote": "1650",
+        "association": {
+          "basis": "Explicit synthetic review association, with no causal or predictive claim",
+          "kind": "DECLARED_EXPOSURE_LINK"
+        },
+        "category": "MACRO",
+        "event_id": "macro-review",
+        "gross_exposure_share": "1",
+        "held_assets": [
+          "BTC",
+          "ETH",
+          "USDT"
+        ],
+        "horizon_seconds": 7776000,
+        "review_due_at": "2026-12-10T10:34:25.011518Z",
+        "rule": {
+          "operator": "GT",
+          "threshold": "0.05"
+        },
+        "severity": "REVIEW",
+        "source": {
+          "observation": {
+            "context_id": "354cc006e142c245a8b20d44be976da56b2101faa499ef68bc15a3cceb4471f4",
+            "evidence": {
+              "document": {
+                "authority": "UNKNOWN",
+                "locator": "synthetic:value",
+                "sha256": "91539d7445b231b3612c4f68bd077160bb791bd7b826df57ce0ee7f2807986cb",
+                "uri": "urn:tradinggym:synthetic:synthetic-macro"
+              },
+              "expires_at": "2026-12-10T10:34:24.947522Z",
+              "measure": {
+                "currency": null,
+                "kind": "RATIO",
+                "scale": 0
+              },
+              "reporting_context": {
+                "basis": "INSTANT",
+                "concept": "InflationScenario",
+                "dimensions": {},
+                "period_end": "2026-12-10T09:34:24.947522Z",
+                "period_start": "2026-12-10T09:34:24.947522Z",
+                "taxonomy": "synthetic-example"
+              },
+              "revision": 0,
+              "rights": {
+                "basis": "New synthetic demonstration authored for this run, not a real market or issuer statement",
+                "expires_at": null,
+                "status": "DECLARED_ALLOWED",
+                "uses": [
+                  "DERIVE",
+                  "DISPLAY",
+                  "RESEARCH_READ",
+                  "STORE"
+                ]
+              },
+              "status": "ACTIVE",
+              "supersedes": []
+            },
+            "kind": "MACRO",
+            "known_at": "2026-12-10T09:34:25.009309Z",
+            "observation_id": "a89e7f903d5178b2124f4785439aa64a33045a59f8a8a31cefc87cf0351d71cb",
+            "origin": "USER_SUPPLIED_OBSERVATION",
+            "published_at": "2026-12-10T09:34:24.947522Z",
+            "received_at": "2026-12-10T09:34:25.009309Z",
+            "revision_at": null,
+            "rights_verified": false,
+            "series": "synthetic-example",
+            "source_authenticity_verified": false,
+            "source_id": "synthetic-macro",
+            "store": "demo",
+            "subject": "scenario-inflation",
+            "unit": "dimensionless",
+            "value": "0.07"
+          },
+          "reason": null,
+          "reference": {
+            "context_id": "354cc006e142c245a8b20d44be976da56b2101faa499ef68bc15a3cceb4471f4",
+            "kind": "MACRO",
+            "series": "synthetic-example",
+            "source_id": "synthetic-macro",
+            "subject": "scenario-inflation",
+            "unit": "dimensionless"
+          },
+          "related_ids": [],
+          "status": "AVAILABLE_DECLARED"
+        },
+        "status": "REVIEW_TRIGGERED",
+        "triggered": true
+      },
+      {
+        "affected_assets": [
+          "ETH"
+        ],
+        "affected_gross_quote": "100",
+        "association": {
+          "basis": "Explicit synthetic review association, with no causal or predictive claim",
+          "kind": "DIRECT_SUBJECT"
+        },
+        "category": "EVENT",
+        "event_id": "missing-eth-event",
+        "gross_exposure_share": "2/33",
+        "held_assets": [
+          "ETH"
+        ],
+        "horizon_seconds": 3600,
+        "review_due_at": "2026-12-10T10:34:25.011518Z",
+        "rule": {
+          "operator": "OBSERVED",
+          "threshold": null
+        },
+        "severity": "URGENT",
+        "source": {
+          "observation": null,
+          "reason": "MISSING_EVIDENCE",
+          "reference": {
+            "context_id": "c67e441f6bb26ce54cee60d804db1cd674e9643926413d125f894b65054034c8",
+            "kind": "NEWS",
+            "series": "unavailable-example",
+            "source_id": "synthetic-note",
+            "subject": "paper:ETHUSDT",
+            "unit": "text"
+          },
+          "related_ids": [],
+          "status": "UNAVAILABLE"
+        },
+        "status": "REVIEW_EVIDENCE_GAP",
+        "triggered": null
+      }
+    ],
+    "marks": [
+      {
+        "asset": "BTC",
+        "available_at": "2026-12-10T09:34:25.011518Z",
+        "bid_quote": "100",
+        "observed_at": "2026-12-10T09:34:25.011518Z",
+        "source_ref": "synthetic:declared-bid"
+      },
+      {
+        "asset": "ETH",
+        "available_at": "2026-12-10T09:34:25.011518Z",
+        "bid_quote": "50",
+        "observed_at": "2026-12-10T09:34:25.011518Z",
+        "source_ref": "synthetic:declared-bid"
+      }
+    ],
+    "materiality_calibration": "NOT_ESTABLISHED",
+    "minimum_exposure_share": "0.01",
+    "missing_mark_assets": [],
+    "order_submitted": false,
+    "owner_authenticated": false,
+    "promotion_authority": false,
+    "quote_asset": "USDT",
+    "review_performed": false,
+    "rights_verified": false,
+    "routing": {
+      "capacity_basis": "CALLER_DECLARED_PER_ASSESSMENT_NOT_PERFORMED_REVIEWS",
+      "financial_arbitration": "NOT_PERFORMED_STRAT_04_REQUIRES_INDEPENDENTLY_VALIDATED_STREAMS",
+      "ranking_policy": "DECLARED_SEVERITY_UNKNOWN_EXPOSURE_FIRST_SHARE_DESC_DEADLINE_EVENT_ID_V1",
+      "routes": [
+        {
+          "capacity": 1,
+          "max_horizon_seconds": 86400,
+          "min_horizon_seconds": 60,
+          "pending_count": 2,
+          "route_id": "intraday-review",
+          "selected_event_ids": [
+            "missing-eth-event"
+          ],
+          "waiting_event_ids": [
+            "custody-note"
+          ]
+        },
+        {
+          "capacity": 1,
+          "max_horizon_seconds": 31622400,
+          "min_horizon_seconds": 86401,
+          "pending_count": 1,
+          "route_id": "strategic-review",
+          "selected_event_ids": [
+            "macro-review"
+          ],
+          "waiting_event_ids": []
+        }
+      ],
+      "unrouted_event_ids": []
+    },
+    "rules_basis": "EXPLICIT_THRESHOLDS_OR_EXACT_CASE_SENSITIVE_LITERAL_MATCHING",
+    "source_account": {
+      "account_id": "review-example",
+      "balances": [
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "50000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "EQUITY_OPENING",
+          "quanta": "-50000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "ETH",
+          "atomic_exponent": 8,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "200000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "ETH",
+          "atomic_exponent": 8,
+          "class": "EQUITY_OPENING",
+          "quanta": "-200000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "1200000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "EQUITY_OPENING",
+          "quanta": "-1500000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "RESERVATION_HOLD",
+          "quanta": "300000000",
+          "sub_key": "paper-treasury-reserve"
+        }
+      ],
+      "decision_as_of": "2026-12-10T09:34:24.947522Z",
+      "financial_head": {
+        "seq": 2,
+        "tx_sha256": "a5ae5bf519e924e47af13dc04ac33275492bddf9cfd8151b4f3f553659e36839"
+      },
+      "financial_journal_sha256": "24660313ea9e5bfab21cfa526c6925162910c1560f91ebeb6aa7efe249d29d86",
+      "mandate_id": "synthetic-mandate",
+      "owner_id": "synthetic-owner",
+      "recorded_at": "2026-12-10T09:34:24.993365Z",
+      "report_sha256": "e8d90604556ad12b8f42a9a186171ed929cb5402ac0bf17a886aad4f7cb32565",
+      "revision": 1,
+      "state_id": "ea83e656a4b7faabc08521a78257499d5522b95fa173a3ffcaa89ecd01c17fb1"
+    },
+    "source_manifest_sha256": "565949684b7a4560545da95cccd1e73e2f6f127a419f8719495f1df158628edb",
+    "status": "REVIEW_REQUIRED",
+    "strategy_qualification_granted": false,
+    "valuation_basis": "SUPPLIED_BID_MARKS_GROSS_HOLDINGS_NOT_NET_NAV_OR_EXECUTABLE_CASH"
+  },
+  "report_sha256": "9e8b1b512330d0454787585a4723fe50be0a7d2ef933f73ab31dc2a4a159c7b9",
+  "request_id": "materiality-example-review",
+  "request_sha256": "4b8287c316124f83f86268e814dda09b2c8bc79e07005543d6e3ea06781d1b13",
+  "schema": "tradinggym-portfolio-evidence-review/1"
+}

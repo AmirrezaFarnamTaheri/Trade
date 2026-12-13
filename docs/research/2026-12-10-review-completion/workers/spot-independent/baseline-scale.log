@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_instrument_scale_matches_the_canonical_planner_bound_before_opening ___
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32/test_instrument_scale_matches_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f4744bdafd0>
+
+    def test_instrument_scale_matches_the_canonical_planner_bound_before_opening(tmp_path, monkeypatch):
+        monkeypatch.setattr(account, "now_utc", lambda: START)
+        monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: START)
+        opening = versioned_opening()
+        opening["instruments"][0]["rules"]["base_exponent"] = 19
+>       with pytest.raises(ValueError, match="precision|exponent|scale"):
+E       Failed: DID NOT RAISE ValueError
+
+docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py:47: Failed
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-review-completion/workers/spot-independent/witnesses.py::test_instrument_scale_matches_the_canonical_planner_bound_before_opening
+1 failed, 2 deselected in 0.29s

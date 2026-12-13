@@ -1,0 +1,20 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_supported_version_number_cannot_turn_a_foreign_file_into_a_journal[fair-price] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-57/test_supported_version_number_1')
+kind = 'fair-price'
+
+    @pytest.mark.parametrize("kind", ["experiment", "fair-price"])
+    def test_supported_version_number_cannot_turn_a_foreign_file_into_a_journal(tmp_path, kind):
+        path = tmp_path / ("experiments.sqlite3" if kind == "experiment" else "fair.db")
+        with sqlite3.connect(path) as conn:
+            conn.executescript("CREATE TABLE unrelated(value TEXT); PRAGMA user_version=1;")
+        before = path.read_bytes()
+>       with pytest.raises(ValueError, match="schema|retention"):
+E       Failed: DID NOT RAISE ValueError
+
+gym-core/tests/test_persistence_independent.py:67: Failed
+=========================== short test summary info ============================
+FAILED gym-core/tests/test_persistence_independent.py::test_supported_version_number_cannot_turn_a_foreign_file_into_a_journal[fair-price]
+1 failed, 4 passed in 0.23s

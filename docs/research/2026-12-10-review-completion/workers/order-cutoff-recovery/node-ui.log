@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: language switches retain exact drafts, results and the original in-flight action
+ok 1 - language switches retain exact drafts, results and the original in-flight action
+  ---
+  duration_ms: 15.359302
+  type: 'test'
+  ...
+# Subtest: language changes translate interface labels without touching editable values or raw receipts
+ok 2 - language changes translate interface labels without touching editable values or raw receipts
+  ---
+  duration_ms: 9.008609
+  type: 'test'
+  ...
+# Subtest: replay cursor and uncertain annotation identity survive language changes without another read
+ok 3 - replay cursor and uncertain annotation identity survive language changes without another read
+  ---
+  duration_ms: 16.670397
+  type: 'test'
+  ...
+# Subtest: opening and DEMO never perform network reads; forms wait for real receipts
+ok 4 - opening and DEMO never perform network reads; forms wait for real receipts
+  ---
+  duration_ms: 26.889155
+  type: 'test'
+  ...
+# Subtest: venue grids, exact request strings, preview identity and replay connect through one API
+ok 5 - venue grids, exact request strings, preview identity and replay connect through one API
+  ---
+  duration_ms: 9.190387
+  type: 'test'
+  ...
+# Subtest: duplicate pending requests are fenced and failed reads never enable preview
+ok 6 - duplicate pending requests are fenced and failed reads never enable preview
+  ---
+  duration_ms: 2.641523
+  type: 'test'
+  ...
+# Subtest: a malformed receipt cannot enable the paper workflow
+ok 7 - a malformed receipt cannot enable the paper workflow
+  ---
+  duration_ms: 2.638287
+  type: 'test'
+  ...
+# Subtest: collateral rejection displays actual limits and keeps replay unavailable
+ok 8 - collateral rejection displays actual limits and keeps replay unavailable
+  ---
+  duration_ms: 2.55799
+  type: 'test'
+  ...
+# Subtest: zone and language refresh receipts and replay events while preserving drafts and one pending replay
+ok 9 - zone and language refresh receipts and replay events while preserving drafts and one pending replay
+  ---
+  duration_ms: 3.910504
+  type: 'test'
+  ...
+# Subtest: market selection shares the mobile 44px control floor
+ok 10 - market selection shares the mobile 44px control floor
+  ---
+  duration_ms: 1.694894
+  type: 'test'
+  ...
+# Subtest: opening the workflow never calls the service and DEMO cannot start a helper
+ok 11 - opening the workflow never calls the service and DEMO cannot start a helper
+  ---
+  duration_ms: 36.550731
+  type: 'test'
+  ...
+# Subtest: explicit actions prevent duplicate pending calls and replace old receipts on failure
+ok 12 - explicit actions prevent duplicate pending calls and replace old receipts on failure
+  ---
+  duration_ms: 2.730229
+  type: 'test'
+  ...
+# Subtest: paper workspace displays exact units, escaped facts and historical assessment state
+ok 13 - paper workspace displays exact units, escaped facts and historical assessment state
+  ---
+  duration_ms: 6.723082
+  type: 'test'
+  ...
+# Subtest: selection changes and failed refreshes cannot present a stale response as current
+ok 14 - selection changes and failed refreshes cannot present a stale response as current
+  ---
+  duration_ms: 2.506354
+  type: 'test'
+  ...
+# Subtest: portfolio inputs preserve decimal cash, complete market choices and language state
+ok 15 - portfolio inputs preserve decimal cash, complete market choices and language state
+  ---
+  duration_ms: 35.233203
+  type: 'test'
+  ...
+# Subtest: whole Wallex request uses long worker window, exact balances and optional rank gate
+ok 16 - whole Wallex request uses long worker window, exact balances and optional rank gate
+  ---
+  duration_ms: 4.630828
+  type: 'test'
+  ...
+# Subtest: duplicate requests are fenced and failures leave an actionable saved-state warning
+ok 17 - duplicate requests are fenced and failures leave an actionable saved-state warning
+  ---
+  duration_ms: 2.585032
+  type: 'test'
+  ...
+# Subtest: saved whole-market results show recorded spot membership intervals in English and Persian
+ok 18 - saved whole-market results show recorded spot membership intervals in English and Persian
+  ---
+  duration_ms: 3.636662
+  type: 'test'
+  ...
+# Subtest: portfolio belongs to the workbench panel and follows existing asset hashing
+ok 19 - portfolio belongs to the workbench panel and follows existing asset hashing
+  ---
+  duration_ms: 0.671945
+  type: 'test'
+  ...
+# Subtest: invalid setup cannot enable replay inputs
+ok 20 - invalid setup cannot enable replay inputs
+  ---
+  duration_ms: 2.274572
+  type: 'test'
+  ...
+# Subtest: schema strategy controls submit typed parameters through the native replay action
+ok 21 - schema strategy controls submit typed parameters through the native replay action
+  ---
+  duration_ms: 3.001976
+  type: 'test'
+  ...
+# Subtest: older running backend leaves portfolio disabled with explicit activation message
+ok 22 - older running backend leaves portfolio disabled with explicit activation message
+  ---
+  duration_ms: 2.286087
+  type: 'test'
+  ...
+# Subtest: recovery checkpoint is tied to the displayed portfolio and reset by a new replay
+ok 23 - recovery checkpoint is tied to the displayed portfolio and reset by a new replay
+  ---
+  duration_ms: 3.947558
+  type: 'test'
+  ...
+# Subtest: missing FX stays unavailable and stale FX is visible beside valuation
+ok 24 - missing FX stays unavailable and stale FX is visible beside valuation
+  ---
+  duration_ms: 3.038004
+  type: 'test'
+  ...
+# Subtest: zone refreshes recorded timestamps and saved runs without inputs or replay requests changing, even while busy
+ok 25 - zone refreshes recorded timestamps and saved runs without inputs or replay requests changing, even while busy
+  ---
+  duration_ms: 4.270068
+  type: 'test'
+  ...
+# Subtest: chart preserves gaps, flat prices, escaped labels and excludes future decisions
+ok 26 - chart preserves gaps, flat prices, escaped labels and excludes future decisions
+  ---
+  duration_ms: 41.70163
+  type: 'test'
+  ...
+# Subtest: empty and non-finite prices do not manufacture chart values
+ok 27 - empty and non-finite prices do not manufacture chart values
+  ---
+  duration_ms: 1.120347
+  type: 'test'
+  ...
+# Subtest: linked panes retain negative indicators and unknown equity, without future points
+ok 28 - linked panes retain negative indicators and unknown equity, without future points
+  ---
+  duration_ms: 1.747359
+  type: 'test'
+  ...
+# Subtest: first visit follows the system colour scheme
+ok 29 - first visit follows the system colour scheme
+  ---
+  duration_ms: 2.840594
+  type: 'test'
+  ...
+# Subtest: a remembered choice wins over the system
+ok 30 - a remembered choice wins over the system
+  ---
+  duration_ms: 3.047392
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 408.207778

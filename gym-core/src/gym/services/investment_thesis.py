@@ -1,4 +1,4 @@
-"""Read-only, source-linked common-equity thesis monitor with finite DCF scenarios.
+"""Read-only common-equity thesis monitor with finite cash-flow and residual-income scenarios.
 
 This composes ResearchProtocol evidence. It owns no positions, orders or capital,
 and neither a typed source declaration nor a scenario establishes fair value.
@@ -18,6 +18,8 @@ from .research_observations import (
     scaled_value,
 )
 
+BANK_RESIDUAL_INCOME = "BANK_RESIDUAL_INCOME"
+
 
 def _text(value, label):
     if type(value) is not str or not value.strip() or len(value) > 512 or any(ord(c) < 32 for c in value):
@@ -25,21 +27,37 @@ def _text(value, label):
     return value
 
 
-def _scenario(item, currency):
-    fields(item, "name currency growth_rates discount_rate terminal_multiple assumption_basis calibration_id")
+def _scenario(item, currency, *, bank=False):
+    common = "name currency discount_rate terminal_multiple assumption_basis calibration_id"
+    fields(item, common + (" return_on_equity payout_ratios" if bank else " growth_rates"))
     identifier(item["name"], "scenario name")
     _text(item["assumption_basis"], "scenario assumption basis")
     if item["currency"] != currency:
-        raise ValueError("scenario currency must match holder cash flow; implicit FX is forbidden")
+        basis = "book equity" if bank else "holder cash flow"
+        raise ValueError(f"scenario currency must match {basis}; implicit FX is forbidden")
     if item["calibration_id"] is not None:
         raise ValueError("no empirical calibration registry is supported by this scenario model")
-    growth = item["growth_rates"]
-    if type(growth) is not list or not 1 <= len(growth) <= 30:
-        raise ValueError("scenario requires one through thirty annual growth assumptions")
-    for value in growth:
-        if not Decimal("-1") <= _number(value) <= Decimal("2"):
-            raise ValueError("annual growth assumptions must lie between -1 and 2")
-    rate(item["discount_rate"], "discount rate")
+    if bank:
+        returns, payouts = item["return_on_equity"], item["payout_ratios"]
+        if (type(returns) is not list or type(payouts) is not list
+                or not 1 <= len(returns) == len(payouts) <= 30):
+            raise ValueError("bank scenario requires one through thirty matched annual ROE and payout assumptions")
+        for roe, payout in zip(returns, payouts):
+            earnings_rate, payout_rate = _number(roe), _number(payout)
+            if not Decimal("-1") <= earnings_rate <= Decimal("2") or not 0 <= payout_rate <= 1:
+                raise ValueError("bank ROE and payout assumptions exceed the bounded scenario")
+            if earnings_rate < 0 and payout_rate != 0:
+                raise ValueError("negative bank earnings cannot fund a proportional dividend in this model")
+        if not rate(item["discount_rate"], "cost of equity"):
+            raise ValueError("bank residual income requires a positive cost of equity")
+    else:
+        growth = item["growth_rates"]
+        if type(growth) is not list or not 1 <= len(growth) <= 30:
+            raise ValueError("scenario requires one through thirty annual growth assumptions")
+        for value in growth:
+            if not Decimal("-1") <= _number(value) <= Decimal("2"):
+                raise ValueError("annual growth assumptions must lie between -1 and 2")
+        rate(item["discount_rate"], "discount rate")
     if decimal(item["terminal_multiple"], "terminal multiple") > 100:
         raise ValueError("terminal multiple exceeds bounded model support")
     return dict(item)
@@ -75,7 +93,12 @@ def _invalidation_rules(rows):
 
 
 def _input_contract(request, now):
-    fields(request, "thesis_id subject claim_id as_of expires_at synthetic claim_kind cashflow_reference shares_reference holder_rights_reference scenarios invalidation_rules max_age_seconds workflow_costs")
+    bank = type(request) is dict and "valuation_model" in request
+    common = ("thesis_id subject claim_id as_of expires_at synthetic claim_kind shares_reference "
+              "holder_rights_reference scenarios invalidation_rules max_age_seconds workflow_costs")
+    fields(request, common + (" valuation_model book_equity_reference" if bank else " cashflow_reference"))
+    if bank and request["valuation_model"] != BANK_RESIDUAL_INCOME:
+        raise ValueError("unsupported explicit sector valuation model")
     identifier(request["thesis_id"], "thesis ID")
     identifier(request["subject"], "subject")
     identifier(request["claim_id"], "claim ID")
@@ -109,32 +132,43 @@ def _resolve(protocol, reference, cutoff, now, freshness, usage):
     return row
 
 
-def _claims(rows, subject, claim_id):
-    cash, shares, rights = rows
+def _claims(rows, subject, claim_id, *, bank=False):
+    opening, shares, rights = rows
     if any(row["subject"] != subject for row in rows):
         raise ValueError("all valuation facts must refer to the same explicit subject")
     ce, se, re = (row["evidence"] for row in rows)
     if any(item["reporting_context"]["dimensions"].get("claim_id") != claim_id for item in (ce, se, re)):
-        raise ValueError("cash flow, share base and holder rights must name the same explicit claim ID")
+        raise ValueError("opening value, share base and holder rights must name the same explicit claim ID" if bank else
+                         "cash flow, share base and holder rights must name the same explicit claim ID")
     context = ce["reporting_context"]
-    if ce["measure"]["kind"] != "MONEY" or context["concept"] != "HolderDistributableCashFlow":
-        raise ValueError("issuer revenue or another measure is not holder-distributable cash flow")
-    if context["basis"] != "DURATION" or context["dimensions"].get("scope") != "equity-holders":
-        raise ValueError("cash-flow reporting context must describe the common-equity holders")
-    days = (parse_ts(context["period_end"]) - parse_ts(context["period_start"])).total_seconds() / 86400
-    if not 364 <= days <= 367:
-        raise ValueError("this model requires an explicit annual cash-flow period; no inferred annualization")
+    if bank:
+        if (ce["measure"]["kind"] != "MONEY" or context["concept"] != "CommonEquityBookValue"
+                or context["basis"] != "INSTANT" or context["dimensions"].get("scope") != "equity-holders"):
+            raise ValueError("bank model needs explicitly declared common-equity book value, not total assets or equity")
+        if any(item["reporting_context"]["dimensions"].get("sector") != "banking" for item in (ce, se, re)):
+            raise ValueError("bank model requires a consistent declared banking sector on all source facts")
+        if parse_ts(context["period_end"]) != parse_ts(se["reporting_context"]["period_end"]):
+            raise ValueError("bank book value and share count require the same reporting instant")
+    else:
+        if ce["measure"]["kind"] != "MONEY" or context["concept"] != "HolderDistributableCashFlow":
+            raise ValueError("issuer revenue or another measure is not holder-distributable cash flow")
+        if context["basis"] != "DURATION" or context["dimensions"].get("scope") != "equity-holders":
+            raise ValueError("cash-flow reporting context must describe the common-equity holders")
+        days = (parse_ts(context["period_end"]) - parse_ts(context["period_start"])).total_seconds() / 86400
+        if not 364 <= days <= 367:
+            raise ValueError("this model requires an explicit annual cash-flow period; no inferred annualization")
     if se["measure"]["kind"] != "SHARES" or se["reporting_context"]["concept"] != "SharesOutstanding":
         raise ValueError("share base needs a typed SharesOutstanding fact")
     if se["reporting_context"]["basis"] != "INSTANT":
         raise ValueError("share base must be an instantaneous count")
     if re["measure"]["kind"] != "TEXT" or re["reporting_context"]["concept"] != "CommonEquityResidualClaim":
         raise ValueError("holder rights need an explicit source-linked common-equity residual-claim declaration")
-    base, count = scaled_value(cash), scaled_value(shares)
+    base, count = scaled_value(opening), scaled_value(shares)
     if count <= 0:
         raise ValueError("share base must be strictly positive")
     if base <= 0:
-        raise EvidenceUnavailable("NONPOSITIVE_HOLDER_CASH_FLOW", [cash["observation_id"]])
+        raise EvidenceUnavailable("NONPOSITIVE_COMMON_EQUITY_BOOK_VALUE" if bank else "NONPOSITIVE_HOLDER_CASH_FLOW",
+                                  [opening["observation_id"]])
     return base, count, ce["measure"]["currency"]
 
 
@@ -171,6 +205,43 @@ def _dcf(base, shares, scenario, source_ids):
                 "probability": None, "calibration_status": "UNESTABLISHED", "decimal_precision": 160}
 
 
+def _bank_residual_income(base, shares, scenario, source_ids):
+    """Clean-surplus scenario: opening book plus discounted excess earnings.
+
+    ROE applies to beginning common equity. Payouts are proportional to
+    positive earnings. No capital adequacy, issuance, buybacks, OCI or legal
+    distributability are inferred, and the terminal is residual income only.
+    """
+    with research_decimal_context(160):
+        cost = Decimal(scenario["discount_rate"])
+        book, present, projection = base, base, []
+        for year, (roe, payout) in enumerate(zip(scenario["return_on_equity"], scenario["payout_ratios"]), 1):
+            earnings = book * Decimal(roe)
+            dividends = earnings * Decimal(payout)
+            residual = earnings - book * cost
+            discounted = residual / ((1 + cost) ** year)
+            closing = book + earnings - dividends
+            if closing <= 0:
+                raise ValueError("bank clean-surplus projection requires positive common equity in every year")
+            projection.append({"year": year, "opening_book_equity": str(book), "earnings": str(earnings),
+                               "dividends": str(dividends), "closing_book_equity": str(closing),
+                               "residual_income": str(residual), "present_value": str(discounted),
+                               "currency": scenario["currency"], "basis_observation_ids": source_ids,
+                               "status": "HYPOTHETICAL_NOT_OBSERVED"})
+            present += discounted
+            book = closing
+        terminal = residual * Decimal(scenario["terminal_multiple"])
+        terminal_present = terminal / ((1 + cost) ** len(projection))
+        present += terminal_present
+        return {"name": scenario["name"], "currency": scenario["currency"], "annual_projection": projection,
+                "opening_book_equity": str(base), "terminal_value": str(terminal),
+                "terminal_present_value": str(terminal_present), "holder_claim_present_value": str(present),
+                "intrinsic_scenario_per_share": str(present / shares), "per_share_unit": scenario["currency"] + "/share",
+                "assumptions": scenario, "probability": None, "calibration_status": "UNESTABLISHED",
+                "decimal_precision": 160, "clean_surplus_assumed": True, "capital_adequacy_verified": False,
+                "sector_classification_verified": False, "terminal_basis": "FINAL_YEAR_RESIDUAL_INCOME_MULTIPLE"}
+
+
 def evaluate_thesis(protocol, request):
     """Produce a deterministic review/abstention report; no financial or promotion calls."""
     now = instant(protocol.clock())
@@ -186,6 +257,11 @@ def evaluate_thesis(protocol, request):
               "model": "finite-annual-holder-cashflow-scenarios/1", "model_training_used": False,
               "limitation": "Declared documentary inputs and hypothetical growth, discount and terminal assumptions. "
                             "No primary-source authenticity, entitlement, calibrated probability, price target or task utility is inferred."}
+    if request.get("valuation_model") == BANK_RESIDUAL_INCOME:
+        result.update(model="finite-bank-common-equity-residual-income/1",
+                      limitation="Declared common-equity book value, banking sector, ROE, payout and cost of equity. "
+                                 "Clean surplus and fixed shares are assumptions; no capital adequacy, legal dividends, "
+                                 "source authenticity, calibrated price target or task utility is verified.")
     if now >= expiry:
         result["reason"] = "THESIS_EXPIRED"
         result["report_id"] = digest(result)
@@ -204,12 +280,14 @@ def evaluate_thesis(protocol, request):
 
 
 def _evaluate_snapshot(protocol, request, result, cutoff, now):
+    bank = request.get("valuation_model") == BANK_RESIDUAL_INCOME
+    base_reference = "book_equity_reference" if bank else "cashflow_reference"
     rows = [_resolve(protocol, request[name], cutoff, now, request["max_age_seconds"], usage)
-            for name, usage in (("cashflow_reference", "DERIVE"), ("shares_reference", "DERIVE"),
+            for name, usage in ((base_reference, "DERIVE"), ("shares_reference", "DERIVE"),
                                 ("holder_rights_reference", "RESEARCH_READ"))]
-    base, shares, currency = _claims(rows, request["subject"], request["claim_id"])
+    base, shares, currency = _claims(rows, request["subject"], request["claim_id"], bank=bank)
     result["facts"] = rows
-    scenarios = [_scenario(item, currency) for item in request["scenarios"]]
+    scenarios = [_scenario(item, currency, bank=bank) for item in request["scenarios"]]
     if len({item["name"] for item in scenarios}) != len(scenarios):
         raise ValueError("scenario names must be distinct")
     result["workflow_costs"] = _costs(request["workflow_costs"], currency)
@@ -223,5 +301,6 @@ def _evaluate_snapshot(protocol, request, result, cutoff, now):
         result["reason"] = "WORKFLOW_COST_UNKNOWN"
         return
     source_ids = [row["observation_id"] for row in rows]
-    result["scenarios"] = [_dcf(base, shares, item, source_ids) for item in scenarios]
+    evaluate = _bank_residual_income if bank else _dcf
+    result["scenarios"] = [evaluate(base, shares, item, source_ids) for item in scenarios]
     result.update(status="HYPOTHETICAL_REVIEW", reason="SOURCE_AND_RIGHTS_DECLARATIONS_REQUIRE_INDEPENDENT_REVIEW")

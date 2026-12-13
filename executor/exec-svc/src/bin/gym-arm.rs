@@ -89,7 +89,6 @@ mod windows {
         Ok((policy_sha256, evidence_sha256))
     }
 
-    #[cfg(windows)]
     pub(super) fn main() {
         let result = command(&std::env::args().skip(1).collect::<Vec<_>>())
             .map_err(io::Error::other)
@@ -100,7 +99,6 @@ mod windows {
         }
     }
 
-    #[cfg(windows)]
     fn run(command: Command) -> io::Result<()> {
         use std::io::{BufRead, IsTerminal, Read};
         let command = match command {
@@ -181,7 +179,6 @@ mod windows {
         Ok(())
     }
 
-    #[cfg(windows)]
     fn bounded_exchange(command: ArmCommand) -> io::Result<ArmReply> {
         let (tx, rx) = std::sync::mpsc::sync_channel(1);
         std::thread::spawn(move || {
@@ -191,70 +188,17 @@ mod windows {
             .map_err(|_| io::Error::other("privileged arm control timed out"))?
     }
 
-    #[cfg(windows)]
     fn exchange(command: ArmCommand) -> io::Result<ArmReply> {
-        use exec_svc::windows_control;
-        use std::{
-            fs::File,
-            io::{Read, Write},
-            os::windows::io::{AsHandle, FromRawHandle},
-            ptr,
+        use exec_svc::windows_control::{exchange_control, random_correlation};
+        let request = ArmRequest {
+            command,
+            correlation: random_correlation()?,
         };
-        use windows_sys::Win32::{
-            Foundation::INVALID_HANDLE_VALUE, Security::Cryptography::*, Storage::FileSystem::*,
-        };
-        let pinned = windows_control::pin_readonly().map_err(io::Error::other)?;
-        let name: Vec<u16> = exec_ipc::provision::PIPE
-            .encode_utf16()
-            .chain(Some(0))
-            .collect();
-        // SAFETY: fixed NUL-terminated pipe name, no inherited handles; successful handle is owned below.
-        let raw = unsafe {
-            CreateFileW(
-                name.as_ptr(),
-                0x00100003,
-                0,
-                ptr::null(),
-                OPEN_EXISTING,
-                SECURITY_SQOS_PRESENT | SECURITY_IDENTIFICATION,
-                ptr::null_mut(),
-            )
-        };
-        if raw == INVALID_HANDLE_VALUE {
-            return Err(io::Error::last_os_error());
-        }
-        // SAFETY: CreateFileW returned a new valid owned handle.
-        let mut pipe = unsafe { File::from_raw_handle(raw) };
-        pinned.verify().map_err(io::Error::other)?;
-        windows_control::authenticate_pipe(pipe.as_handle(), pinned.pid)
-            .map_err(io::Error::other)?;
-        let mut correlation = [0; 16];
-        // SAFETY: the RNG receives a valid 16-byte writable buffer and the system-provider flag.
-        if unsafe {
-            BCryptGenRandom(
-                ptr::null_mut(),
-                correlation.as_mut_ptr(),
-                16,
-                BCRYPT_USE_SYSTEM_PREFERRED_RNG,
-            )
-        } != 0
-        {
-            return Err(io::Error::other("system RNG failed"));
-        }
-        pipe.write_all(
-            &ArmRequest {
-                command,
-                correlation,
-            }
-            .encode()
-            .map_err(io::Error::other)?,
+        let raw = exchange_control::<{ exec_ipc::arm::REPLY_SIZE }>(
+            exec_ipc::provision::PIPE,
+            &request.encode().map_err(io::Error::other)?,
         )?;
-        let mut raw = [0; exec_ipc::arm::REPLY_SIZE];
-        pipe.read_exact(&mut raw)?;
-        pinned.verify().map_err(io::Error::other)?;
-        windows_control::authenticate_pipe(pipe.as_handle(), pinned.pid)
-            .map_err(io::Error::other)?;
-        ArmReply::decode(&raw, correlation).map_err(io::Error::other)
+        ArmReply::decode(&raw, request.correlation).map_err(io::Error::other)
     }
 
     #[cfg(test)]

@@ -1,0 +1,26 @@
+{
+  "schema": "independent-persistence-consolidation-review/1",
+  "reviewed_source": "c3bb1538c7c10b981f97043f728a8aec72a83552",
+  "author_correction": "0d7ca8905e118bc546152a38bd147b71200b4085",
+  "local_corrected_head": "128a1786d5a720bd9ee9dcec56f9448f6f054ca9",
+  "baseline": {
+    "passed": 4,
+    "failed": 1
+  },
+  "corrected": {
+    "passed": 5,
+    "failed": 0
+  },
+  "command": "PYTHONPATH=gym-core/src:gym-core /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest gym-core/tests/test_persistence_independent.py -q",
+  "python": "Python 3.11.18",
+  "sha256": {
+    "gym-core/src/gym/services/fair_price.py": "02a2b680edb304408f865bbf494477e344d0f420d94f1a03e6253f26af6de3a7",
+    "gym-core/src/gym/services/experiment_registry.py": "5ba1f5c60953a51705b2271935fe8af4c0dcb94ae40b5cea20c2d9a55f5cf66e",
+    "gym-core/src/gym/services/experiment_registry_schema.py": "74a6c49cbc4b9b0b2dd8935d342752ebed056053a17e29ef83df6e8a42c5ffb9",
+    "gym-core/src/gym/services/readonly_experiment_registry.py": "226ef5c4980f88d8c48a5217c6ca9b9d3e2a06406662d75d461c048d420b81ba",
+    "gym-core/src/gym/services/probe_budget.py": "61d22d33d241a805f64b5ad95018bd3694e1e4ee281cb9d95bd57c381f1d9b11",
+    "gym-core/src/gym/adapters/sqlite_migrations.py": "61d85b394d6f7dbb2f02b0f98a149a3334716a291d8dd509a820b5ccdc37c918",
+    "gym-core/tests/test_persistence_independent.py": "a05fd368cf7823de4f896e79abbb47a86edbd3db44f3a94f5349e70df95f6158"
+  },
+  "qualification_granted": false
+}

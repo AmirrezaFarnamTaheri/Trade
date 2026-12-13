@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import json
 import re
-import sqlite3
 from contextlib import closing
 from pathlib import Path
-from urllib.parse import quote
+
+from ..adapters.sqlite_access import open_readonly_sqlite
 
 ANCHORS = "ledger-anchors.jsonl"
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
@@ -39,8 +39,7 @@ def read_anchors(folder: Path) -> list[dict]:
 
 
 def _hashes(ledger: Path, sequences: set[int]) -> dict[int, str]:
-    uri = "file:" + quote(str(ledger.resolve()), safe="/:") + "?mode=ro&immutable=1"
-    with closing(sqlite3.connect(uri, uri=True, timeout=1)) as db:
+    with closing(open_readonly_sqlite(ledger, timeout=1, immutable=True)) as db:
         top = db.execute("SELECT coalesce(max(sequence), 0) FROM ledger_events").fetchone()[0]
         found = {seq: bytes(h).hex() for seq, h in db.execute(
             f"SELECT sequence, event_hash FROM ledger_events WHERE sequence IN ({','.join('?' * len(sequences))})",

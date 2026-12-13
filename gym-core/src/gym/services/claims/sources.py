@@ -1,12 +1,12 @@
 """Read existing evidence and balances; do not create another persistence layer."""
 
 import json
-import sqlite3
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from pathlib import Path
 
 from ...adapters.persistence.financial_store import FinancialStore
+from ...adapters.sqlite_access import open_readonly_sqlite
 from ...domain.accounting.double_entry_ledger import AccountClass, LedgerScope
 from ...domain.instruments.quanta import AssetScaleSpec
 from ...domain.model import now_utc
@@ -29,7 +29,7 @@ class EvidenceJournalReader:
         if path.is_symlink() or not path.is_file() or store not in ("live", "demo"):
             raise ValueError("existing regular evidence journal and explicit store required")
         self.root, self.store, self.clock = path.parent, store, clock
-        self.conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+        self.conn = open_readonly_sqlite(path)
         try:
             self.conn.execute("PRAGMA query_only=ON")
             self.conn.execute("BEGIN")

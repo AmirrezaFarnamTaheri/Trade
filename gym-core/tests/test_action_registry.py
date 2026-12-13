@@ -51,7 +51,7 @@ def test_catalog_and_the_cli_parser_agree(capsys):
     with pytest.raises(SystemExit):
         main(["research", "no-such-action"])
     offered = re.search(r"choose from (.*)\)", capsys.readouterr().err, re.DOTALL).group(1)
-    assert set(re.findall(r"'([^']+)'", offered)) == set(ra.CLI_ACTIONS)
+    assert set(choice.strip().strip("'") for choice in offered.split(",")) == set(ra.CLI_ACTIONS)
 
 
 def test_each_registered_action_has_exactly_one_handler():

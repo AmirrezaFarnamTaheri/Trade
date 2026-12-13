@@ -1,0 +1,18 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_fresh_source_cannot_acquire_a_linked_market_directory __________
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/corrective_boundary_witnesses.py:17: in test_fresh_source_cannot_acquire_a_linked_market_directory
+    with pytest.raises(ValueError, match="link"):
+E   Failed: DID NOT RAISE ValueError
+__ test_producer_publication_does_not_invert_the_canonical_writer_lock_order ___
+docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/corrective_boundary_witnesses.py:75: in test_producer_publication_does_not_invert_the_canonical_writer_lock_order
+    assert writer_result == ["ACQUIRED"], writer_result
+E   AssertionError: ['OperationalError: database is locked']
+E   assert ['Operational...se is locked'] == ['ACQUIRED']
+E     
+E     At index 0 diff: 'OperationalError: database is locked' != 'ACQUIRED'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/corrective_boundary_witnesses.py::test_fresh_source_cannot_acquire_a_linked_market_directory
+FAILED docs/research/2026-12-10-continuation-next/workers/market-producer-independent-review/corrective_boundary_witnesses.py::test_producer_publication_does_not_invert_the_canonical_writer_lock_order
+2 failed in 2.85s

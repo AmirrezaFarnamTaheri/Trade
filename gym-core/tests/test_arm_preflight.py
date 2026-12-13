@@ -56,3 +56,22 @@ def test_arm_record_digest_matches_the_rust_fixture():
     assert record == {"canonical": fx["canonical"], "digest": fx["digest"], "expires_at_ms": fx["expires_at_ms"]}
     raised = policy.replace(b'"loss_cap_quote": "10"', b'"loss_cap_quote": "11"')
     assert arm_record(raised, "owner", 3, fx["armed_at_ms"], 7)["digest"] != fx["digest"]
+
+
+def test_account_readiness_is_causal_and_does_not_migrate_legacy_receipts(tmp_path):
+    import sqlite3
+
+    from gym.domain.account_observations import project_account
+    from gym.services.arm_preflight import _account
+    from gym.services.external_journal import SCHEMA, ExternalJournal
+
+    path = tmp_path / "external_journal.db"
+    with sqlite3.connect(path) as db:
+        db.executescript(SCHEMA)
+    old = path.read_bytes()
+    assert _account(tmp_path, START)["ok"] is False
+    assert path.read_bytes() == old
+    with ExternalJournal(path) as journal:
+        journal.record(project_account("main", (START + timedelta(seconds=1)).isoformat()))
+    assert _account(tmp_path, START)["ok"] is False
+    assert _account(tmp_path, START + timedelta(seconds=2))["ok"] is True

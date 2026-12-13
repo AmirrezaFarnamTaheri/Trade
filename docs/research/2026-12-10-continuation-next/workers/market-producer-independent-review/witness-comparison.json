@@ -1,0 +1,22 @@
+{
+  "corrective_boundary_witnesses.py": {
+    "baseline_commit": "9e1fcaf",
+    "byte_identical": true,
+    "sha256": "dabdac1bda3f5501ac2d830b25d625f713d3db0bf6a5285af43283b7b377d1af"
+  },
+  "directory_recovery_witnesses.py": {
+    "baseline_commit": "7ba70e9",
+    "byte_identical": true,
+    "sha256": "ba86060d16ffb377390ec0dcb1d1edba59c078c33c3324889a4fbb23dd2c5d3b"
+  },
+  "integration_witnesses.py": {
+    "baseline_commit": "d1eb105",
+    "byte_identical": true,
+    "sha256": "45fef15d886e6ed16acf38b12640a5e901a0bd9701dba83f92bd3e4346ccc804"
+  },
+  "source_witnesses.py": {
+    "baseline_commit": "2004622",
+    "byte_identical": true,
+    "sha256": "652f97fa8e9458499aeb2a99ec817cdc88fe750e18f177c65e71b2b2b21a31b1"
+  }
+}

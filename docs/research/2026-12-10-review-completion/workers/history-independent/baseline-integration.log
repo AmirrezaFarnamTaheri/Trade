@@ -1,0 +1,74 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_paged_horizon_review_publishes_reads_retries_and_inspects_without_account_mutation _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-53/test_paged_horizon_review_publ0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f658b9bd0d0>
+
+    def test_paged_horizon_review_publishes_reads_retries_and_inspects_without_account_mutation(tmp_path, monkeypatch):
+        root, _, request, clock = setup(tmp_path, monkeypatch)
+        migrate(root, "case-1")
+        latest = advance(root, clock)
+        request["expected_account_revision"] = 2
+        request["as_of"] = clock["at"].isoformat()
+>       saved = horizons.assess_portfolio_horizons(root, request)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gym-core/tests/test_paper_history_integration.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+gym-core/src/gym/services/portfolio_horizon_review.py:179: in assess_portfolio_horizons
+    return _append(registry, request, account, previous)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/portfolio_horizon_review.py:151: in _append
+    result = _response(registry, record)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/portfolio_horizon_review.py:102: in _response
+    account = _canonical_parent(registry, record)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/portfolio_horizon_review.py:81: in _canonical_parent
+    return _verified_response(parent)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/persistent_paper.py:186: in _verified_response
+    native = restore_journal(artifact, record["account_id"], path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+gym-core/src/gym/services/persistent_paper_snapshots.py:92: in restore_journal
+    raw = snapshot_bytes(artifact) if paged else base64.b64decode(artifact["base64"], validate=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+artifact = {'sha256': 'f81eb6f4e182467ee766d1c63e5b420cf70b1b67784034d15408dfda466a2936', 'bytes': 94208, 'scope': {'environment'...': 'case-1'}, 'head': {'seq': 2, 'tx_sha256': '8f8a613001802cc772769307d57900d6508265d0e7e6a96f147f0e78271990c6'}, ...}
+
+    def snapshot_bytes(artifact):
+        if not isinstance(artifact, BoundSnapshot):
+>           raise ValueError("paged paper snapshot requires its explicit source registry")
+E           ValueError: paged paper snapshot requires its explicit source registry
+
+gym-core/src/gym/services/paper_snapshot_pages.py:106: ValueError
+_ test_paged_paired_transfer_terminal_states_clear_both_native_pending_barriers _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-53/test_paged_paired_transfer_ter0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f658d6b19d0>
+
+    def test_paged_paired_transfer_terminal_states_clear_both_native_pending_barriers(tmp_path, monkeypatch):
+        root, clock, _, _ = setup_accounts(tmp_path, monkeypatch)
+        migrate(root, "case-1")
+        migrate(root, "destination")
+        initiation = transfer_request(clock)
+        pending = paper_account_transfers.apply_paper_account_transfer(root, initiation)
+        with ReadOnlyExperimentRegistry(root, store="demo") as registry:
+            assert persistent_paper.pending_account_operations(registry, "destination") == [pending["batch_id"]]
+        completion = acknowledgement(clock)
+        settled = paper_account_transfers.apply_paper_account_transfer(root, completion)
+        with ReadOnlyExperimentRegistry(root, store="demo") as registry:
+            for account_id in ("case-1", "destination"):
+>               assert persistent_paper.pending_account_operations(registry, account_id) == []
+E               AssertionError: assert ['dfd47ef9ede...b4eab4768fd6'] == []
+E                 
+E                 Left contains one more item: 'dfd47ef9edec8d662e55631b750b155c2fe02258857288f80b3ab4eab4768fd6'
+E                 Use -v to get more diff
+
+gym-core/tests/test_paper_history_integration.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED gym-core/tests/test_paper_history_integration.py::test_paged_horizon_review_publishes_reads_retries_and_inspects_without_account_mutation
+FAILED gym-core/tests/test_paper_history_integration.py::test_paged_paired_transfer_terminal_states_clear_both_native_pending_barriers
+2 failed in 3.81s

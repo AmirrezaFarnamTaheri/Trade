@@ -7,7 +7,7 @@ from .market_models import instant
 from .portfolio_evidence_review import ASSET_CLASSES, SEVERITY, signed_number
 
 
-def holding_exposure(account, marks):
+def holding_exposure(account, marks, *, quote_asset="USDT"):
     quantities = {}
     for row in account["balances"]:
         if row["class"] not in ASSET_CLASSES:
@@ -17,7 +17,7 @@ def holding_exposure(account, marks):
             raise ValueError("negative gross holding projection")
         quantities[row["asset"]] = quantities.get(row["asset"], Fraction(0)) + units
     prices = {row["asset"]: Fraction(Decimal(row["bid_quote"])) for row in marks}
-    prices["USDT"] = Fraction(1)
+    prices[quote_asset] = Fraction(1)
     values = {asset: quantity * prices[asset] if asset in prices else None
               for asset, quantity in quantities.items() if quantity}
     missing = sorted(asset for asset, value in values.items() if value is None)

@@ -12,6 +12,7 @@ from pathlib import Path
 
 from ..adapters.candle_reader import reference_candle_vintages
 from ..adapters.nobitex import RIALS_PER_TOMAN
+from ..adapters.sqlite_access import open_readonly_sqlite
 from ..domain.market_models import fields
 from ..domain.model import iso, parse_ts
 from ..domain.strategy import digest
@@ -179,7 +180,7 @@ def _native_rows(item, raw, start, end, through):
     with tempfile.TemporaryDirectory(prefix="local-data-snapshot-") as temporary:
         snapshot = Path(temporary) / "source.sqlite3"
         snapshot.write_bytes(raw)
-        conn = sqlite3.connect(snapshot.as_uri() + "?mode=ro&immutable=1", uri=True)
+        conn = open_readonly_sqlite(snapshot, immutable=True)
         with closing(conn):
             return _query_native_rows(conn, item, start, end, through)
 

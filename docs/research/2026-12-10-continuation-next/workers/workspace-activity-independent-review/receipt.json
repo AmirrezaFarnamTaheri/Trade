@@ -1,0 +1,49 @@
+{
+  "all_confirmed_findings_corrected": true,
+  "author_fixes": [
+    "85db74ba8bb3472ea06c79c9d6cabfccec2b2c8c",
+    "dccc830ba1b94bb3b482c29e9d794148dc32a190"
+  ],
+  "evidence_files": {
+    "assertion-comparison.json": "fa19a03c3e7ba06407a3f2cd5712f33cb78227c791139a97b2817b4a736b56ee",
+    "baseline-witnesses.log": "9755068f57e2663ac6ae73fb8a4b1927db681ef14ac7b7e87b95215eb3c2fa63",
+    "corrected-witnesses.log": "e8b5f0519ccbc297569e5cc46d6accedf1885ebfbf7fe8371a32e69d0792e82e",
+    "corrective_witnesses.py": "986ec08956490d86d2695fa3a837632af5de12061aa0823791a49ff9ff9165ab",
+    "early-admission-correction.log": "edb9e19259b8659e5a472872da1bf64859857db462076a7413623c62dbe3a330",
+    "portfolio-corrected.log": "6f1b752c4dfb6b88fc01ef333a5c8b3bdc6725146597604b94a1304e38603645",
+    "report.md": "1356e42867a83909bd0528e7d1c07554dd51bb8451f8ba20d30ec9ca5a4f2b5e",
+    "runtime-manifest.json": "b40d035218ddc3c02258ff15e6ab6de09de23b3fe4d571571fd04fd48da0ea77",
+    "witnesses.py": "5e284331ba22e2235043df987334cb291fc31e8cfe3b530c3cfadfae22c02f38"
+  },
+  "external_network_or_connected_account_operations": false,
+  "fixture_append_boundary_change_disclosed": true,
+  "full_suite_or_host_qualification": false,
+  "funded_authority": false,
+  "independent_custodian": false,
+  "original_witness_assertions_changed_for_pass": false,
+  "reviewed_at": "2026-12-10T10:00:15.474993+00:00",
+  "reviewer_implementation_edits": false,
+  "schema": "independent-workspace-activity-review/1",
+  "source_commit": "1ccb9cdd60a6e07fb843632917336337f7dac1a8",
+  "source_files": {
+    "gym-core/src/gym/domain/paper_controller.py": "e618960fc88aaf0b31c7b5dfa5b54e3c4d2d1580092899dc6af41571ac6236be",
+    "gym-core/src/gym/services/paper_controller_cycle.py": "f93819eee19cafb991541f470222e7d4f401838f08ace51910bf4ac9e1ef983a",
+    "gym-core/src/gym/services/paper_controller_records.py": "ad476e180810e7fe3a468d09d7a8c4474d6b8da1227652b081fae287a9b52076",
+    "gym-core/src/gym/services/paper_workspace.py": "5f8ae461d1db88cf3a5b75180554bae5e4480fa6dd023fa4c6f7fd322180d9b2",
+    "gym-core/src/gym/services/paper_workspace_activity.py": "df5a04ccf2964fefed36b7e8978cfb4acb50ad5f88c2677d8f24890f366f3304",
+    "gym-core/src/gym/services/persistent_paper.py": "05b79171729f9f57d5a5723b8eb6841688adb9e00a73c655c7dc76fbf4ae4c13",
+    "gym-core/src/gym/services/portfolio_evidence_review.py": "95112e4e9da125ae417816e94323ca771c1dca4c8d77d832d26de85b357c3183",
+    "gym-core/src/gym/ui/paper-account-workspace.js": "d67877016fc7751a4dd9563449442d9533839701a760f5f7707855852a3ae036",
+    "gym-core/src/gym/ui/workspace-config.js": "2d54313b01117f60b59f5822edf0b02983d39eaaf70ff256717d256efdd89aa2"
+  },
+  "source_manifest_sha256": "f028bf3459ba2b66ad8b20e683459779b5c4588286e27839f3d5f4ba99d9fa2c",
+  "source_tree": "3b78a104422cfa7784fe7f3838ca0406025a680e",
+  "test_result": {
+    "command": "PYTHONPATH=<review-worktree>/gym-core/src TMPDIR=/workspace/scratch/ccc213fb78bf/test-tmp <locked-python> -m pytest -q docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/witnesses.py docs/research/2026-12-10-continuation-next/workers/workspace-activity-independent-review/corrective_witnesses.py --tb=short",
+    "elapsed_seconds": 10.86,
+    "failed": 0,
+    "normal_completion_control": 1,
+    "original_cases": 12,
+    "passed": 13
+  }
+}

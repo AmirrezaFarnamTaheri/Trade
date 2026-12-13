@@ -1,0 +1,116 @@
+{
+  "schema": "tradinggym-roadmap-continuation-overlay/1",
+  "date": "2026-12-10",
+  "starting_commit": "5f3704e421eb5c9fc0f48a9310f9166077d7abad",
+  "published_base": "af879c4f3f88366adea83266bebe7d7d2f617839",
+  "all_original_acceptance_flags_unchanged": true,
+  "recommendations": 133,
+  "capabilities": 28,
+  "focused_passed": 205,
+  "full_locked_suite": "BLOCKED_MISSING_PYTHON_3_11_AND_LOCKED_DEPENDENCIES",
+  "remote_publication": "PENDING_TRANSPORT",
+  "workstreams": [
+    {
+      "id": "W01",
+      "status": "STORAGE_OWNERSHIP_AND_DIAGNOSTIC_CONSOLIDATION_TESTED",
+      "implementation_scope": "Market, research protocol, ledger and worker queue schema owners; shared SQLite layout, script readers, isolated archive I/O, deadline and diagnostic feasibility; one deferred cluster removed",
+      "next_gate": "Locked Python/raw archive/native checks, full migration recovery and external consumer review, four deferred clusters, semantic overlap, independent custody and exact-head publication",
+      "full_acceptance": false
+    },
+    {
+      "id": "W02",
+      "status": "SCOPED_PORTFOLIO_SNAPSHOT_TESTED",
+      "implementation_scope": "Verified multi-scope native snapshot, unchanged single-scope contract, existing persistent paper accounts and paged history",
+      "next_gate": "Broader native instruments, specialized derivatives/DeFi/tax lifecycles, canonical multi-currency accounting and cross-journal settlement; compatibility consumers",
+      "full_acceptance": false
+    },
+    {
+      "id": "W03",
+      "status": "SCOPED_XBRL_FOOTNOTE_EXTENSION_TESTED",
+      "implementation_scope": "Explicit bounded fact-footnote links, rights-gated source-bound draft evidence",
+      "next_gate": "Full document taxonomy/semantics, negation, accounting adjudication, broader sector valuation, authenticity and actual use rights",
+      "full_acceptance": false
+    },
+    {
+      "id": "W04",
+      "status": "SELECTED_WORKFLOW_IMPLEMENTED_QUALIFICATION_OPEN",
+      "implementation_scope": "Autonomous trading plus multi-asset portfolio/treasury; pinned data adaptation and synthetic mechanism tests",
+      "next_gate": "Accessible real licensed source, authentic account/liability/cost/capacity inputs, task budget and empirical baseline",
+      "full_acceptance": false
+    },
+    {
+      "id": "W05",
+      "status": "BOUNDED_RECURRING_CONTROLLER_IMPLEMENTED",
+      "implementation_scope": "Recovered recurring control, fresh-input producer, horizon receipts and notifications",
+      "next_gate": "Real input/rights and operator qualification; full integration and recurring effect evidence",
+      "full_acceptance": false
+    },
+    {
+      "id": "W06",
+      "status": "OPTIONAL_ATOMIC_SPOT_PORTFOLIO_GATE_TESTED",
+      "implementation_scope": "Shared exact aggregate risk across selected scopes; local direct-cash atomic admission and semantic replay; OMS option wired but locked-runtime witness blocked",
+      "next_gate": "Locked OMS/controller integration, mandatory policy and complete scope membership, capital-lease/contingent/protective/maker/arbitrage aggregate gates, external order saga and specialized products",
+      "full_acceptance": false
+    },
+    {
+      "id": "W07",
+      "status": "SCOPED_MULTI_ACCOUNT_TREASURY_PROJECTION_TESTED",
+      "implementation_scope": "Coherent scope projections keep separate cash/debt and freeze suspense; existing treasury actions, paired transfers and explicit read-only FX scenarios",
+      "next_gate": "Canonical multi-currency settlement and cross-venue transfer/netting lifecycle; authentic liabilities, rights, marks, fees and capacity",
+      "full_acceptance": false
+    },
+    {
+      "id": "W08",
+      "status": "LOCAL_RETENTION_RESTORATION_VERIFIED",
+      "implementation_scope": "Durable history plus 876-file local recovery verified",
+      "next_gate": "Independent custody, externally anchored publication, missing older export and protected prospective checkpoint",
+      "full_acceptance": false
+    },
+    {
+      "id": "W09",
+      "status": "FROZEN_STUDY_COMPLETE_NO_ADOPTION",
+      "implementation_scope": "Preserved RL0/RL1 negative/mixed decision",
+      "next_gate": "No escalation without real action support and freshly justified frozen protocol",
+      "full_acceptance": false
+    },
+    {
+      "id": "W10",
+      "status": "REVIEW_COMPLETE_NO_RUNTIME_REPLACEMENT",
+      "implementation_scope": "Preserved 15/17 external conformance result",
+      "next_gate": "No replacement; task selection, permissions and fresh conformance before any adapter promotion",
+      "full_acceptance": false
+    },
+    {
+      "id": "W11",
+      "status": "BLOCKED_EXTERNAL_HOST",
+      "implementation_scope": "Existing native qualification dossier retained",
+      "next_gate": "Actual Windows installation, SCM/access/recovery drill, operator and artifact qualification",
+      "full_acceptance": false
+    },
+    {
+      "id": "W12",
+      "status": "DEFERRED_SEPARATE_AUTHORITY",
+      "implementation_scope": "Authority gates and zero funded-loss budget preserved",
+      "next_gate": "Separate owner/account/instrument/venue/artifact/budget/expiry authorization after prerequisites",
+      "full_acceptance": false
+    }
+  ],
+  "oms_witness": "BLOCKED_MISSING_ZSTANDARD",
+  "lint_complexity": "BLOCKED_MISSING_RUFF",
+  "native_suite": "UNVERIFIED",
+  "ui_passed": 30,
+  "maintenance": {
+    "active_code_files": 734,
+    "application_python_modules": 496,
+    "eager_import_clusters": 0,
+    "exact_active_file_duplicate_groups": 0,
+    "long_exact_body_candidates": 0,
+    "short_exact_body_candidates": 0,
+    "deferred_clusters": 4,
+    "historical_duplicate_groups_retained": 41,
+    "schema_version_changed": false,
+    "historical_pruning": false
+  },
+  "blocked_cases": 8,
+  "platform_skipped": 1
+}

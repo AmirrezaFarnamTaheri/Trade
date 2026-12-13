@@ -319,7 +319,8 @@ class MultiLegArbWorkflow:
         )
 
     def admit(
-        self, attempt_id, preview, *, at, lease_ttl_seconds, rank=5, risk_policies=None
+        self, attempt_id, preview, *, at, lease_ttl_seconds, rank=5, risk_policies=None,
+        portfolio_scope_revisions=()
     ):
         validate_lease_id(attempt_id)
         if not preview.plan.admissible:
@@ -338,7 +339,7 @@ class MultiLegArbWorkflow:
         ):
             raise ValueError("arbitrage lease TTL must cover the unhedged deadline")
         commands = self._commands(
-            attempt_id, preview, lease_ttl_seconds, rank, risk_policies or {}
+            attempt_id, preview, lease_ttl_seconds, rank, risk_policies or {}, portfolio_scope_revisions
         )
         return self.store.commit_arbitrage_admission(commands, committed_at=at)
 
@@ -348,7 +349,8 @@ class MultiLegArbWorkflow:
     def monitor(self, attempt_id, *, at):
         return self.store.advance_arbitrage(self.environment, attempt_id, at=at)
 
-    def unwind(self, attempt_id, markets, *, at, max_book_age_ms, risk_policies=None):
+    def unwind(self, attempt_id, markets, *, at, max_book_age_ms, risk_policies=None,
+               portfolio_scope_revisions=()):
         if type(max_book_age_ms) is not int or max_book_age_ms < 0:
             raise ValueError("arbitrage unwind requires a nonnegative book age limit")
         snapshot = self.store.arbitrage_recovery_snapshot(
@@ -357,7 +359,7 @@ class MultiLegArbWorkflow:
         if snapshot.status != "OPEN_EXPOSURE":
             return ArbitrageUnwindProgress(snapshot.status, (), (), ())
         commands, validity, deferred = self._unwind_commands(
-            snapshot, markets, at, max_book_age_ms, risk_policies or {}
+            snapshot, markets, at, max_book_age_ms, risk_policies or {}, portfolio_scope_revisions
         )
         if not commands:
             escalated = self.store.escalate_arbitrage_unwind(
@@ -384,7 +386,7 @@ class MultiLegArbWorkflow:
             deferred,
         )
 
-    def _unwind_commands(self, snapshot, markets, at, max_book_age_ms, risk_policies):
+    def _unwind_commands(self, snapshot, markets, at, max_book_age_ms, risk_policies, portfolio_scope_revisions=()):
         commands, cutoff, deferred = [], [], []
         remaining, depth = {}, {}
         for slot in snapshot.slots:
@@ -436,6 +438,7 @@ class MultiLegArbWorkflow:
                     capital_lease_id=arb.recovery_lease_id,
                     decision_id=snapshot.decision_id,
                     risk_policy=risk_policies.get(slot.scope),
+                    portfolio_scope_revisions=portfolio_scope_revisions,
                 )
             )
             _consume_depth(tracker, edge, envelope)
@@ -444,7 +447,7 @@ class MultiLegArbWorkflow:
                 available[scales[reserve.asset]] -= reserve.total_quanta
         return tuple(commands), min(cutoff, default=at), tuple(deferred)
 
-    def _commands(self, attempt_id, preview, ttl, rank, risk_policies):
+    def _commands(self, attempt_id, preview, ttl, rank, risk_policies, portfolio_scope_revisions=()):
         plan = preview.plan
         sequences = dict(preview.scopes)
         primary = _group_allocations(plan.reservations, self.environment)
@@ -511,6 +514,7 @@ class MultiLegArbWorkflow:
                     capital_lease_id=primary_id,
                     decision_id=decision,
                     risk_policy=risk_policies.get(scope),
+                    portfolio_scope_revisions=portfolio_scope_revisions,
                 )
             )
         return tuple(commands)

@@ -49,6 +49,14 @@ def read_jsonl_records(journal_path: Path) -> tuple[list[dict], int]:
     return rows, corrupt
 
 
+def read_legacy_jsonl(path: Path) -> list:
+    """Preserve legacy forward-journal parsing: malformed records fail the read."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as lines:
+        return [json.loads(line) for line in lines if line.strip()]
+
+
 @contextmanager
 def readonly_snapshot(con):
     """Hold one read transaction across the complete decision."""

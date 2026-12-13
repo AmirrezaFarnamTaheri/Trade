@@ -2,14 +2,18 @@
 import json
 import re
 import sqlite3
-from contextlib import contextmanager
 from datetime import timedelta
 from decimal import Decimal, localcontext
 from pathlib import Path
 from uuid import uuid4
 
 from ..adapters.run_store import save_run
-from ..adapters.sqlite_migrations import enable_wal, execute_schema
+from ..adapters.sqlite_access import open_readonly_sqlite
+from ..adapters.sqlite_migrations import (
+    enable_wal,
+    immediate_transaction,
+    preflight_schema,
+)
 from ..domain.bars import BarSpec
 from ..domain.market_models import decimal, fields, quote, rate
 from ..domain.model import iso, parse_ts
@@ -17,22 +21,18 @@ from ..domain.registry import create_strategy
 from ..domain.sim import CostModel
 from ..domain.strategy import digest
 from .paper import paper
+from .research_ledger_schema import (
+    migrate_research_ledger,
+    research_ledger_schema_version,
+    verify_research_ledger,
+)
+from .research_worker_limits import MULTICURRENCY_WORKER_SECONDS
 from .session import ENGINE_VERSION
 
 # A claim older than the longest worker deadline belongs to a worker that was stopped; its claim ID no longer
 # matches once reclaimed, so it can never publish.
 ABANDONED_AFTER, MAX_ABANDONED = timedelta(minutes=15), 3
-MULTICURRENCY_WORKER_SECONDS = 1800
 MULTICURRENCY_ABANDONED_AFTER = timedelta(seconds=MULTICURRENCY_WORKER_SECONDS) + timedelta(minutes=5)
-
-_SCHEMA = """
-CREATE TABLE hypotheses(id TEXT PRIMARY KEY, body TEXT NOT NULL);
-CREATE TABLE shadows(id TEXT PRIMARY KEY, opened TEXT NOT NULL, closed TEXT);
-CREATE TABLE jobs(id TEXT PRIMARY KEY, body TEXT NOT NULL, next_at TEXT NOT NULL, enabled INTEGER NOT NULL CHECK(enabled IN (0,1)));
-CREATE TABLE reports(job_id TEXT NOT NULL REFERENCES jobs(id), due_at TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY(job_id,due_at));
-CREATE TABLE alerts(id TEXT PRIMARY KEY, body TEXT NOT NULL);
-PRAGMA user_version=1;
-"""
 
 
 def _json(value):
@@ -130,34 +130,18 @@ class ResearchLedger:
         self.path = path
         if path.is_symlink() or (path.exists() and not path.is_file()):
             raise ValueError("research ledger must be a regular file")
-        self.conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5, isolation_level=None) if readonly else sqlite3.connect(path, timeout=5, isolation_level=None)
+        self.conn = open_readonly_sqlite(path, timeout=5, isolation_level=None) if readonly else sqlite3.connect(path, timeout=5, isolation_level=None)
         try:
             self.conn.execute("PRAGMA foreign_keys=ON")
             if readonly:
                 self.conn.execute("PRAGMA query_only=ON")
+                preflight_schema(self.conn, verify_research_ledger)
             else:
+                preflight_schema(self.conn, research_ledger_schema_version)
                 enable_wal(self.conn)
                 self.conn.execute("PRAGMA synchronous=FULL")
-                self.conn.execute("BEGIN IMMEDIATE")
-            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
-            if version == 0 and self.conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' LIMIT 1").fetchone():
-                raise ValueError("refusing an unversioned existing database")
-            if readonly and version != 1:
-                raise ValueError("research ledger is not initialized")
-            if version not in (0, 1):
-                raise ValueError("unsupported research ledger version")
-            if version == 0:
-                execute_schema(self.conn, _SCHEMA)
-            elif version != 1:
-                raise ValueError("unsupported research ledger version")
-            if self.conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
-                raise ValueError("research ledger integrity check failed")
-            required = {"hypotheses", "shadows", "jobs", "reports", "alerts"}
-            tables = {r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if tables != required:
-                raise ValueError("unexpected research ledger schema")
-            if not readonly:
-                self.conn.commit()
+                with immediate_transaction(self.conn):
+                    migrate_research_ledger(self.conn)
         except BaseException:
             self.conn.rollback()
             self.conn.close()
@@ -169,15 +153,8 @@ class ResearchLedger:
     def __exit__(self, *_):
         self.conn.close()
 
-    @contextmanager
     def _write(self):
-        self.conn.execute("BEGIN IMMEDIATE")
-        try:
-            yield
-            self.conn.commit()
-        except BaseException:
-            self.conn.rollback()
-            raise
+        return immediate_transaction(self.conn)
 
     def register(self, request):
         fields(request, "symbol strategy params")

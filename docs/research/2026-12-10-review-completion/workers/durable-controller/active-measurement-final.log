@@ -1,0 +1,140 @@
+{
+  "schema": "tradinggym-durable-history-measurement/1",
+  "basis": "SYNTHETIC_DECLARED_FIXTURE_WITH_PATCHED_CLOCK",
+  "initial_revision": 131,
+  "final_revision": 135,
+  "initial_read_seconds": 0.06703678200028662,
+  "final_read_seconds": 0.06736208599977545,
+  "baseline": {
+    "schema": "tradinggym-paper-history-storage/1",
+    "account_id": "case-1",
+    "revisions": 131,
+    "legacy_inline_revisions": 1,
+    "paged_revisions": 130,
+    "unique_manifests": 1,
+    "unique_page_count": 16,
+    "unique_page_bytes": 65536,
+    "logical_snapshot_bytes": 12341248,
+    "stored_event_bytes": 4115364,
+    "stored_event_bytes_scope": "ACCOUNT_EVENTS_PLUS_ALL_SHARED_SNAPSHOT_EVENTS_IN_STORE",
+    "verification": "COMPLETE_LINEAGE_AND_REFERENCED_PAGE_HASHES",
+    "verification_cost": "FULL_LINEAGE_WITH_HISTORY_DEPENDENT_COST",
+    "history_record_cache_limit": 4,
+    "read_only": true
+  },
+  "actions": [
+    {
+      "operation": "BUY",
+      "revision": 132,
+      "action_seconds": 0.9389874529997542,
+      "financial_head": {
+        "seq": 9,
+        "tx_sha256": "1dd65b210c41fa03295e3f3ae97bcaa62aec20fbefb7b9f1ab2f556989cb62cd"
+      },
+      "storage": {
+        "schema": "tradinggym-paper-history-storage/1",
+        "account_id": "case-1",
+        "revisions": 132,
+        "legacy_inline_revisions": 1,
+        "paged_revisions": 131,
+        "unique_manifests": 2,
+        "unique_page_count": 38,
+        "unique_page_bytes": 155648,
+        "logical_snapshot_bytes": 12447744,
+        "stored_event_bytes": 4289209,
+        "stored_event_bytes_scope": "ACCOUNT_EVENTS_PLUS_ALL_SHARED_SNAPSHOT_EVENTS_IN_STORE",
+        "verification": "COMPLETE_LINEAGE_AND_REFERENCED_PAGE_HASHES",
+        "verification_cost": "FULL_LINEAGE_WITH_HISTORY_DEPENDENT_COST",
+        "history_record_cache_limit": 4,
+        "read_only": true
+      }
+    },
+    {
+      "operation": "SELL",
+      "revision": 133,
+      "action_seconds": 0.9575476959998923,
+      "financial_head": {
+        "seq": 17,
+        "tx_sha256": "0cfb68410644c58f967fddffadf9600832933f0a2550ff749581083d29ff580f"
+      },
+      "storage": {
+        "schema": "tradinggym-paper-history-storage/1",
+        "account_id": "case-1",
+        "revisions": 133,
+        "legacy_inline_revisions": 1,
+        "paged_revisions": 132,
+        "unique_manifests": 3,
+        "unique_page_count": 59,
+        "unique_page_bytes": 241664,
+        "logical_snapshot_bytes": 12574720,
+        "stored_event_bytes": 4458811,
+        "stored_event_bytes_scope": "ACCOUNT_EVENTS_PLUS_ALL_SHARED_SNAPSHOT_EVENTS_IN_STORE",
+        "verification": "COMPLETE_LINEAGE_AND_REFERENCED_PAGE_HASHES",
+        "verification_cost": "FULL_LINEAGE_WITH_HISTORY_DEPENDENT_COST",
+        "history_record_cache_limit": 4,
+        "read_only": true
+      }
+    },
+    {
+      "operation": "RESERVE",
+      "revision": 134,
+      "action_seconds": 1.0428562600000078,
+      "financial_head": {
+        "seq": 18,
+        "tx_sha256": "a1ac614047f2f4acb4b7359395a04ea2a35b6edbb5e0e0037d8746c4e30a894a"
+      },
+      "storage": {
+        "schema": "tradinggym-paper-history-storage/1",
+        "account_id": "case-1",
+        "revisions": 134,
+        "legacy_inline_revisions": 1,
+        "paged_revisions": 133,
+        "unique_manifests": 4,
+        "unique_page_count": 68,
+        "unique_page_bytes": 278528,
+        "logical_snapshot_bytes": 12701696,
+        "stored_event_bytes": 4547585,
+        "stored_event_bytes_scope": "ACCOUNT_EVENTS_PLUS_ALL_SHARED_SNAPSHOT_EVENTS_IN_STORE",
+        "verification": "COMPLETE_LINEAGE_AND_REFERENCED_PAGE_HASHES",
+        "verification_cost": "FULL_LINEAGE_WITH_HISTORY_DEPENDENT_COST",
+        "history_record_cache_limit": 4,
+        "read_only": true
+      }
+    },
+    {
+      "operation": "RELEASE",
+      "revision": 135,
+      "action_seconds": 0.9939746580002975,
+      "financial_head": {
+        "seq": 19,
+        "tx_sha256": "ec5b4df836c15fa63211c470a061e6697428c414b7195f26ada84810e8a89ef9"
+      },
+      "storage": {
+        "schema": "tradinggym-paper-history-storage/1",
+        "account_id": "case-1",
+        "revisions": 135,
+        "legacy_inline_revisions": 1,
+        "paged_revisions": 134,
+        "unique_manifests": 5,
+        "unique_page_count": 76,
+        "unique_page_bytes": 311296,
+        "logical_snapshot_bytes": 12828672,
+        "stored_event_bytes": 4630457,
+        "stored_event_bytes_scope": "ACCOUNT_EVENTS_PLUS_ALL_SHARED_SNAPSHOT_EVENTS_IN_STORE",
+        "verification": "COMPLETE_LINEAGE_AND_REFERENCED_PAGE_HASHES",
+        "verification_cost": "FULL_LINEAGE_WITH_HISTORY_DEPENDENT_COST",
+        "history_record_cache_limit": 4,
+        "read_only": true
+      }
+    }
+  ],
+  "new_unique_page_bytes": 245760,
+  "new_logical_snapshot_bytes": 487424,
+  "source_database_sha256": {
+    "account": "327213658db5c423b74031cc9a95f6f99a6422c91050e0c58229829f9c9f0130",
+    "evidence": "2de79267a5e9b29548624572ffb4163efeff254a83f3b7e4b4293d6b5f6ff541"
+  },
+  "claim": "FOUR_CHANGING_FINANCIAL_REVISIONS_ABOVE_128_NOT_MONTH_QUALIFICATION",
+  "source_databases_unchanged": true,
+  "funded_authority": false
+}

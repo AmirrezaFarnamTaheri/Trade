@@ -1,11 +1,14 @@
 """Tests for Phase B read-only quote recorder and candidate evaluation helpers."""
 from __future__ import annotations
 
+import os
 import sqlite3
 import sys
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
+
+import pytest
 
 from gym.domain.venue_contracts import QuoteSnapshot
 
@@ -22,7 +25,8 @@ from record_multi_venue_quotes import (  # noqa: E402
 T0 = datetime(2026, 11, 24, 12, 0, tzinfo=UTC)
 
 
-def test_multi_venue_db_persistence_and_wallex_nobitex_arb_comparison(tmp_path):
+@pytest.mark.parametrize("name", ["market.db", "market#archive%20.db"] + (["market?archive.db"] if os.name != "nt" else []))
+def test_multi_venue_db_persistence_and_wallex_nobitex_arb_comparison(tmp_path, name):
     db_path = tmp_path / "multi_venue.sqlite3"
     con = init_quote_db(db_path)
     qs = QuoteSnapshot(
@@ -44,7 +48,7 @@ def test_multi_venue_db_persistence_and_wallex_nobitex_arb_comparison(tmp_path):
     assert count == 1
 
     # Mock Wallex market.db with BTCUSDT bid at 100500 (50 bps above Nobitex ask)
-    wlx_db = tmp_path / "market.db"
+    wlx_db = tmp_path / name
     wcon = sqlite3.connect(wlx_db)
     wcon.execute("CREATE TABLE instruments (instrument_id INTEGER PRIMARY KEY, symbol TEXT)")
     wcon.execute("CREATE TABLE book_top (instrument_id INTEGER, ts_avail TEXT, bid TEXT, ask TEXT)")

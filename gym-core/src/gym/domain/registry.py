@@ -2,8 +2,6 @@
 import re
 
 from .bars import FIXED_RESOLUTIONS
-from .blend_strategies import FORMS as BLEND_FORMS
-from .blend_strategies import blend_from_names
 from .channel_strategies import CompressionBreakout, DonchianBreakout
 from .compound_strategies import PARAMETERS as COMPOUND_PARAMETERS
 from .compound_strategies import AdaptiveChannel, TrendPullback
@@ -11,6 +9,8 @@ from .cross_market_strategies import LeadLag, TomanPremium
 from .exit_policy import EXIT_PARAMETERS, EXIT_VOLATILITY_MODEL, ExitPolicy
 from .promoted_strategies import SlowS1Trend
 from .regime import REGIME_GATE, REGIME_VOLATILITY_MODEL, RegimeGate
+from .signal_blend import FORMS as BLEND_FORMS
+from .signal_blend import MEMBERS, SIGNAL_MEMBERS, SignalBlend, SignalMember
 from .strategy import (
     BollingerReversion,
     ConfirmedTrend,
@@ -84,6 +84,24 @@ STRATEGIES = {
     }),
 }
 
+
+def blend_from_names(members="ema-trend,macd-cross,keltner-breakout,rsi-rebound", *, obv_volume_policy="legacy", **options):
+    """Registry constructor: members by name, each at its registered default parameters."""
+    names = [n.strip() for n in members.split(",") if n.strip()]
+    if not names or len(set(names)) != len(names) or any(n not in MEMBERS for n in names):
+        raise ValueError(f"invalid strategy parameter: members must be distinct names from {', '.join(MEMBERS)}")
+    require_volume = obv_volume_policy == "require-positive"
+    if require_volume and "obv" not in names:
+        raise ValueError("obv_volume_policy requires an obv member")
+    strategies = [SignalMember(name, require_volume=require_volume) if name in SIGNAL_MEMBERS
+                  else create_strategy(name) for name in names]
+    params = {"members": ",".join(names), **options}
+    if require_volume:
+        params["obv_volume_policy"] = obv_volume_policy
+    return SignalBlend(strategies, params=params, **options)
+
+
+blend_from_names.version = SignalBlend.version
 
 STRATEGIES["signal-blend"] = (blend_from_names, "Blend of single-market rules (vote, confirm, calm-vote)", {
     "members": {"type": "string", "default": "ema-trend,macd-cross,keltner-breakout,rsi-rebound",

@@ -6,6 +6,7 @@ import pytest
 
 from gym.domain.persistent_paper import (
     ACCOUNT_SCHEMA,
+    MAX_REVISIONS,
     SCHEMA,
     validate_decision,
     validate_opening,
@@ -54,7 +55,7 @@ def test_continuation_rejects_cash_reset_and_requires_predecessor():
     value = decision()
     validate_decision(value)
     for change in ({"expected_account_revision": True}, {"expected_account_revision": 0},
-                   {"expected_account_revision": 128}, {"schema": ACCOUNT_SCHEMA}):
+                   {"expected_account_revision": MAX_REVISIONS}, {"schema": ACCOUNT_SCHEMA}):
         with pytest.raises(ValueError):
             validate_decision({**value, **change})
     value["mandate"]["opening_cash"] = "2000"
@@ -88,6 +89,7 @@ def test_initialization_is_once_and_readback_verifies_the_canonical_state(tmp_pa
     from gym.services import persistent_paper as workflow
 
     monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: workflow.now_utc())
     value = opening()
     initial = workflow.initialize_paper_account(tmp_path, value)
     assert initial == workflow.initialize_paper_account(tmp_path, value)
@@ -167,6 +169,7 @@ def test_persistent_buy_then_sell_appends_history_without_resetting_cash(tmp_pat
     source_fixture(tmp_path / "evidence")
     root = tmp_path / "account"
     monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: workflow.now_utc())
     initial = workflow.initialize_paper_account(root, opening())
     request = decision()
     request["proposals"] = [proposal()]
@@ -219,6 +222,7 @@ def test_two_stage_partial_sales_preserve_remaining_basis_and_base_holds(tmp_pat
     source_fixture(tmp_path / "evidence")
     root = tmp_path / "account"
     monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: workflow.now_utc())
     value = opening()
     value.update(opening_cash="0", opening_positions=[{"symbol": "BTCUSDT", "quantity": "1.00000001", "cost_basis_quote": "75.000001"}])
     workflow.initialize_paper_account(root, value)
@@ -256,6 +260,7 @@ def test_declared_initialization_cannot_borrow_ambient_decimal_context(tmp_path,
     from tests.test_decision_workflow import proposal, source_fixture
 
     monkeypatch.setattr(workflow, "now_utc", lambda: START)
+    monkeypatch.setattr("gym.services.experiment_registry.now_utc", lambda: workflow.now_utc())
     source_fixture(tmp_path / "evidence")
     value = opening()
     value["opening_positions"] = [{"symbol": "BTCUSDT", "quantity": "0.12345678", "cost_basis_quote": "17.123456"}]
@@ -309,10 +314,12 @@ def test_runnable_example_uses_actual_receipts_and_explicit_starting_holdings(tm
     example = create_persistent_paper_example(tmp_path / "evidence")
     root = tmp_path / "account"
     initial = initialize_paper_account(root, example["initialization"])
-    result = persistent_paper_decision(root, example["decision"], evidence_root=tmp_path / "evidence")
+    # Capture a genuinely new synthetic source after the account exists.
+    example = create_persistent_paper_example(tmp_path / "fresh-evidence")
+    result = persistent_paper_decision(root, example["decision"], evidence_root=tmp_path / "fresh-evidence")
     assert initial["report"]["account"]["lots"][0]["open_quanta"] == 50000000
     assert result["report"]["status"] == "SIMULATED"
     assert read_paper_account(root, "paper-example") == result
-    assert persistent_paper_decision(root, example["decision"], evidence_root=tmp_path / "evidence") == result
+    assert persistent_paper_decision(root, example["decision"], evidence_root=tmp_path / "fresh-evidence") == result
     assert example["initialization"]["owner_id"] == "synthetic-owner"
     assert result["report"]["funded_authority"] is False

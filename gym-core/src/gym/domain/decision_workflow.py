@@ -7,12 +7,29 @@ from decimal import Decimal
 from .decision_contracts import identifier
 from .instruments.quanta import AssetScaleSpec
 from .market_models import decimal, fields, instant
+from .paper_instruments import BASE_EXPONENT as BASE_EXPONENT
+from .paper_instruments import QUOTE as QUOTE
+from .paper_instruments import declared_quote, execution_rules, instrument_set
 
 SCHEMA = "tradinggym-paper-decision-workflow/1"
+INSTRUMENT_SCHEMA = "tradinggym-paper-decision-workflow/2"
 SYMBOLS = frozenset({"BTCUSDT", "ETHUSDT"})
-QUOTE = AssetScaleSpec("USDT", 6)
-BASE_EXPONENT = 8
 SIMULATIONS = {"FULL_FILL_AT_SUPPLIED_BOOK": (1, 2), "UNKNOWN_DELIVERY_LATE_FILL": (2, 5)}
+
+
+def validate_simulation_instruments(request):
+    """Reject impossible immediate simulations before registering durable work.
+
+    Explicit native order actions retain their admission terms across later
+    observations and therefore do not use this synthetic settlement deadline.
+    """
+    if "instruments" not in request:
+        return
+    at = instant(request["as_of"])
+    fills, seconds = SIMULATIONS[request["simulation"]]
+    instrument_set(request["instruments"], at + timedelta(seconds=seconds), quote_scale=declared_quote(request))
+    for row in request["markets"]:
+        execution_rules(request, row["symbol"], at, Decimal(row["fee_rate"]), fills)
 
 
 def integer(value, name, low, high):
@@ -30,19 +47,20 @@ def amount(value, name, *, positive=False, ceiling="1000000000000"):
     return result
 
 
-def validate_mandate(value):
+def validate_mandate(value, *, versioned=False):
     fields(value, "owner_id mandate_id account_id venue_id quote_asset opening_cash max_gross_weight "
            "max_order_quote max_total_notional max_evidence_age_seconds max_quote_age_seconds "
            "allowed_purposes min_horizon_seconds max_horizon_seconds")
     for key in ("owner_id", "mandate_id", "account_id"):
         identifier(value[key], key)
-    if value["venue_id"] != "paper" or value["quote_asset"] != "USDT":
-        raise ValueError("only declared paper-venue USDT spot scenarios are supported")
+    if value["venue_id"] != "paper" or (not versioned and value["quote_asset"] != "USDT"):
+        raise ValueError("legacy mandates require declared paper-venue USDT spot scenarios")
+    quote = declared_quote(value)
     cash = amount(value["opening_cash"], "opening cash", positive=True)
-    QUOTE.quanta(cash)
+    quote.quanta(cash)
     amount(value["max_gross_weight"], "gross weight", ceiling="1")
     for key in ("max_order_quote", "max_total_notional"):
-        QUOTE.quanta(amount(value[key], key, positive=True))
+        quote.quanta(amount(value[key], key, positive=True))
     integer(value["max_evidence_age_seconds"], "evidence age", 1, 366 * 86400)
     integer(value["max_quote_age_seconds"], "quote age", 1, 3600)
     purposes = value["allowed_purposes"]
@@ -54,24 +72,29 @@ def validate_mandate(value):
     integer(value["max_horizon_seconds"], "mandate maximum horizon", minimum, 30 * 86400)
 
 
-def validate_markets(rows, at, mandate):
-    if type(rows) is not list or not 1 <= len(rows) <= len(SYMBOLS):
-        raise ValueError("one or two supported spot markets required")
+def validate_markets(rows, at, mandate, contracts=None):
+    supported = contracts if contracts is not None else SYMBOLS
+    quote = declared_quote(mandate)
+    if type(rows) is not list or not 1 <= len(rows) <= len(supported):
+        raise ValueError("bounded supported spot markets required")
     seen = set()
     for row in rows:
         fields(row, "symbol bid ask bid_size ask_size observed_at available_at fee_rate")
         symbol = row["symbol"]
-        if type(symbol) is not str or symbol not in SYMBOLS or symbol in seen:
+        if type(symbol) is not str or symbol not in supported or symbol in seen:
             raise ValueError("unsupported or duplicate paper spot symbol")
         seen.add(symbol)
         bid, ask = (amount(row[k], k, positive=True, ceiling="1000000000") for k in ("bid", "ask"))
         if bid > ask:
             raise ValueError("crossed paper quote")
-        QUOTE.quanta(bid)
-        QUOTE.quanta(ask)
+        quote.quanta(bid)
+        quote.quanta(ask)
         for key in ("bid_size", "ask_size"):
-            AssetScaleSpec(symbol[:-4], BASE_EXPONENT).quanta(amount(row[key], key, ceiling="1000000000"))
-        amount(row["fee_rate"], "fee rate", ceiling="0.1")
+            base = contracts[symbol].base if contracts is not None else AssetScaleSpec(symbol[:-4], BASE_EXPONENT)
+            base.quanta(amount(row[key], key, ceiling="1000000000"))
+        fee = amount(row["fee_rate"], "fee rate", ceiling="0.1")
+        if contracts is not None and fee != contracts[symbol].execution_rules.taker_fee_rate:
+            raise ValueError("declared fee differs from the pinned instrument contract")
         observed, available = instant(row["observed_at"]), instant(row["available_at"])
         if not observed <= available <= at or at - observed > timedelta(seconds=mandate["max_quote_age_seconds"]):
             raise ValueError("quote is future, inverted or stale at the decision")
@@ -79,18 +102,21 @@ def validate_markets(rows, at, mandate):
 
 
 def validate_request(value):
-    fields(value, "schema request_id environment simulation as_of expires_at mandate markets proposals")
+    versioned = type(value) is dict and value.get("schema") == INSTRUMENT_SCHEMA
+    fields(value, "schema request_id environment simulation as_of expires_at mandate markets proposals"
+           + (" instruments" if versioned else ""))
     if len(json.dumps(value, allow_nan=False, sort_keys=True).encode()) > 256 * 1024:
         raise ValueError("paper workflow request exceeds 256 KiB")
-    if (value["schema"] != SCHEMA or value["environment"] != "paper"
+    if (value["schema"] not in (SCHEMA, INSTRUMENT_SCHEMA) or value["environment"] != "paper"
             or type(value["simulation"]) is not str or value["simulation"] not in SIMULATIONS):
         raise ValueError("explicit supported paper simulation required")
     identifier(value["request_id"], "request ID")
     at, expires = instant(value["as_of"]), instant(value["expires_at"])
     if not timedelta(seconds=SIMULATIONS[value["simulation"]][1]) < expires - at <= timedelta(days=1):
         raise ValueError("paper expiry must follow its final simulated settlement and be within one day")
-    validate_mandate(value["mandate"])
-    symbols = validate_markets(value["markets"], at, value["mandate"])
+    validate_mandate(value["mandate"], versioned=versioned)
+    contracts = instrument_set(value["instruments"], at, quote_scale=declared_quote(value)) if versioned else None
+    symbols = validate_markets(value["markets"], at, value["mandate"], contracts)
     validate_proposals(value["proposals"], at, value["mandate"], symbols)
     return at, expires, symbols
 

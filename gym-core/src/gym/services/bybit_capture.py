@@ -20,7 +20,7 @@ from ..domain.model import (
     book_top,
     now_utc,
 )
-from .ws_batches import receive_batches
+from .ws_batches import receive_batches, receive_text_messages
 
 STREAM_ROOT = "wss://stream.bybit.com/v5/public"
 RECEIVE_TIMEOUT_S = 45
@@ -40,14 +40,8 @@ async def _heartbeat(socket):
         await socket.send_json({"op": "ping"})
 
 
-async def _messages(socket):
-    while True:
-        async with asyncio.timeout(RECEIVE_TIMEOUT_S):
-            message = await socket.receive()
-        if message.type in (aiohttp.WSMsgType.CLOSE, aiohttp.WSMsgType.CLOSED, aiohttp.WSMsgType.ERROR):
-            return
-        if message.type == aiohttp.WSMsgType.TEXT:
-            yield message
+def _messages(socket):
+    return receive_text_messages(socket, timeout=RECEIVE_TIMEOUT_S)
 
 
 class BybitDepthCapture:

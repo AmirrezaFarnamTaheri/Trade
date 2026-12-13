@@ -99,7 +99,7 @@ def test_runner_never_creates_missing_market_data(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
-def test_unexpected_failure_surfaces_without_advancing_job(tmp_path, monkeypatch):
+def test_invalid_market_schema_stops_before_claiming_or_advancing_job(tmp_path, monkeypatch):
     prepared_job(tmp_path)
     monkeypatch.setattr(research_runner, "now_utc", lambda: START + timedelta(hours=1))
 
@@ -109,8 +109,41 @@ def test_unexpected_failure_surfaces_without_advancing_job(tmp_path, monkeypatch
     assert result["state"] == "STOPPED" and result["process_terminated"]
     assert result["operation_may_have_committed"] and not result["automatic_retry_allowed"]
     with ResearchLedger(tmp_path / "research.sqlite3") as ledger:
-        assert ledger.overview()["jobs"][0]["next_at"] == iso(START + timedelta(hours=1))
-        assert ledger.overview()["jobs"][0]["last_report"]["status"] == "RUNNING"
+        overview = ledger.overview()
+        assert overview["jobs"][0]["next_at"] == iso(START + timedelta(hours=1))
+        assert overview["jobs"][0]["last_report"] is None
+        assert overview["alerts"] == []
+
+
+def test_unexpected_replay_failure_retains_claim_and_recovers_after_expiry(tmp_path, monkeypatch):
+    from gym.adapters.store import MarketDB
+    from gym.services import research_ledger
+
+    job = prepared_job(tmp_path)
+    due = START + timedelta(hours=1)
+    db = MarketDB(tmp_path / "market.db", readonly=True)
+    try:
+        def interrupted(*args, **kwargs):
+            raise RuntimeError("replay interrupted after claim")
+
+        with monkeypatch.context() as fault, ResearchLedger(tmp_path / "research.sqlite3") as ledger:
+            fault.setattr(research_ledger, "_scheduled_replay", interrupted)
+            with pytest.raises(RuntimeError, match="after claim"):
+                ledger.run_due(db, iso(due))
+        with ResearchLedger(tmp_path / "research.sqlite3") as ledger:
+            overview = ledger.overview()
+            row = overview["jobs"][0]
+            assert row["id"] == job and row["next_at"] == iso(due)
+            assert row["last_report"]["status"] == "RUNNING"
+            assert [alert["kind"] for alert in overview["alerts"]] == ["RESEARCH_STARTED"]
+            expiry = due + research_ledger.ABANDONED_AFTER
+            assert not ledger.run_due(db, iso(expiry - timedelta(seconds=1)))["completed"]
+            result = ledger.run_due(db, iso(expiry))
+            assert len(result["completed"]) == 1
+            assert ledger.overview()["jobs"][0]["next_at"] == iso(due + timedelta(hours=1))
+            assert not ledger.run_due(db, iso(expiry))["completed"]
+    finally:
+        db.c.close()
 
 
 @pytest.mark.parametrize("poll", [0, -1, True, float("nan"), float("inf"), 61, "5"])

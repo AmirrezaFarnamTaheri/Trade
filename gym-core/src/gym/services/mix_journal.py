@@ -9,6 +9,7 @@ import json
 from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal
 
+from ..adapters.snapshot_io import read_legacy_jsonl
 from ..domain.bars import qualified
 from ..domain.mix import LOOKBACK, inverse_vol_targets, needs_rebalance
 from ..domain.model import UTC, iso
@@ -21,11 +22,7 @@ DAY, UNITS = timedelta(days=1), Decimal("0.00000001")
 
 
 def journal(root):
-    path = root / JOURNAL
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8") as lines:
-        return [json.loads(line) for line in lines if line.strip()]
+    return read_legacy_jsonl(root / JOURNAL)
 
 
 def daily_returns(closes_by_token, last_day):

@@ -1,0 +1,35 @@
+{
+  "account_id": "review-example",
+  "initialization_id": "materiality-example-opening",
+  "mandate_id": "synthetic-mandate",
+  "opened_at": "2026-12-10T09:34:24.947522Z",
+  "opening_cash": "1500",
+  "opening_positions": [
+    {
+      "cost_basis_quote": "40",
+      "quantity": "0.5",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "cost_basis_quote": "80",
+      "quantity": "2",
+      "symbol": "ETHUSDT"
+    }
+  ],
+  "owner_id": "synthetic-owner",
+  "quote_asset": "USDT",
+  "schema": "tradinggym-persistent-paper-account/1",
+  "treasury": {
+    "liabilities": [
+      {
+        "amount": "200",
+        "due_at": "2026-12-12T09:34:24.947522Z",
+        "evidence_ref": "synthetic:obligation",
+        "liability_id": "synthetic-due",
+        "priority": 0
+      }
+    ],
+    "minimum_buffer": "100"
+  },
+  "venue_id": "paper"
+}

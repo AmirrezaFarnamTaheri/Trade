@@ -5,7 +5,6 @@ Money stays exact (Decimal). Distribution statistics (volatility, Sharpe, skew) 
 from __future__ import annotations
 
 import math
-from collections import deque
 from datetime import datetime
 from decimal import Decimal, localcontext
 from itertools import islice, pairwise
@@ -14,6 +13,11 @@ from random import Random
 from statistics import NormalDist, fmean, median
 
 from .model import iso, parse_ts
+from .trade_ledger import _base_fee as _base_fee
+from .trade_ledger import _ledger as _ledger
+from .trade_ledger import booked_notionals as booked_notionals
+from .trade_ledger import result_trade_ledger as result_trade_ledger
+from .trade_ledger import trade_ledger as trade_ledger
 
 YEAR_SECONDS = 365 * 86400  # crypto venues trade every day
 EULER = 0.5772156649015329
@@ -51,119 +55,6 @@ def sampled_drawdown(out):
             "peak_at": iso(peak_time), "trough_at": iso(trough_time),
             "peak_to_trough_seconds": (trough_time - peak_time).total_seconds(),
             "continuous_path_verified": False}
-
-
-def trade_ledger(orders: list[dict], base: str, *, quote: str | None = None, postings=None, opening_lot=None, exact=False) -> dict:
-    """Match filled sells to earlier buys first-in-first-out.
-
-    Prefer the booked gross quote amount to reconstructing it from a rounded execution price.
-    Fees and rebates affect either base inventory or quote cash according to their currency.
-    Positions represented only by order receipts use the receipt quantity and price.
-    """
-    if opening_lot is not None or exact:
-        from .opening_trade_ledger import opening_trade_ledger
-
-        return opening_trade_ledger(orders, base, quote, booked_notionals(orders, quote, postings), opening_lot)
-    with localcontext() as context:
-        context.prec = 28  # preserve the simulator's historical cash-only posting precision
-        return _ledger(orders, base, quote, booked_notionals(orders, quote, postings))
-
-
-def booked_notionals(orders, quote, postings):
-    """Resolve gross amounts, requiring a unique, correctly signed posting for each modern fill."""
-    fills = [order for order in orders if order.get("status") == "FILLED"]
-    if postings is None:
-        return {}
-    booked = {}
-    for row in postings:
-        kind = row.get("kind")
-        if not quote or row.get("ccy") != quote or kind not in ("buy", "sell"):
-            continue
-        ref, amount = row["ref"], Decimal(row["amount"])
-        if ref in booked or not amount.is_finite() or (amount >= 0 if kind == "buy" else amount <= 0):
-            raise ValueError("invalid or duplicate gross quote posting")
-        booked[ref] = kind, amount.copy_abs()
-    if any(booked.get(order.get("ref"), (None,))[0] != order["side"].lower() for order in fills):
-        raise ValueError("filled order is missing its gross quote posting")
-    return {ref: amount for ref, (_, amount) in booked.items()}
-
-
-def _base_fee(order, base, quote, fee):
-    currency = order.get("fee_ccy")
-    if currency is None:
-        return order["side"] == "BUY"  # older modeled receipts used fee-in-received-asset
-    if currency == base:
-        return True
-    if quote and currency != quote and fee:
-        raise ValueError("trade fee currency is outside the instrument pair")
-    return False
-
-
-def result_trade_ledger(result: dict) -> dict:
-    return trade_ledger(result.get("orders", []), result.get("base") or "", quote=result.get("quote"),
-                        postings=result.get("postings"))
-
-
-def _ledger(orders, base, quote, booked):
-    lots: deque[list] = deque()  # [base quantity left, quote cost left, opened at]
-    trades = []
-    held, held_cost = Decimal(0), Decimal(0)
-    for order in orders:
-        if order.get("status") != "FILLED":
-            continue
-        qty, price, fee = Decimal(order["qty"]), Decimal(order["price"]), Decimal(order["fee"])
-        fee_in_base = _base_fee(order, base, quote, fee)
-        gross = booked.get(order.get("ref"), qty * price)
-        at = parse_ts(order["fill_time"])
-        if order["side"] == "BUY":
-            # Match the cash book's separate gross-credit and fee-debit postings.
-            balance = held + qty
-            if fee_in_base:
-                balance -= fee
-            cost = gross if fee_in_base else gross + fee
-            received = balance - held
-            if received > 0:
-                lots.append([received, cost, at])
-                held, held_cost = balance, held_cost + cost
-            elif lots:
-                lots[-1][1] += cost
-                held_cost += cost
-            continue
-        consumed = qty + fee if fee_in_base else qty
-        if qty > held or consumed > held or consumed <= 0:
-            raise ValueError(f"sell {order.get('ref')} exceeds the quantity bought earlier")
-        proceeds, left, cost, opened = gross if fee_in_base else gross - fee, consumed, Decimal(0), None
-        if consumed == held:
-            cost = sum((lot[1] for lot in lots), Decimal(0))
-            opened = lots[0][2] if lots else None
-            lots.clear()
-            left = Decimal(0)
-        while left > 0 and lots:
-            lot = lots[0]
-            take = min(lot[0], left)
-            # A whole lot moves its exact remaining cost; only a split lot is divided.
-            share = lot[1] if take == lot[0] else lot[1] * take / lot[0]
-            cost += share
-            lot[0] -= take
-            lot[1] -= share
-            left -= take
-            opened = opened or lot[2]
-            if lot[0] == 0:
-                lots.popleft()
-        if left > 0:
-            raise ValueError(f"sell {order.get('ref')} exceeds the quantity bought earlier")
-        average = held_cost if consumed == held else held_cost * consumed / held
-        held, held_cost = held - consumed, held_cost - average
-        trades.append({"ref": order.get("ref"), "opened_at": iso(opened), "closed_at": iso(at),
-                       "holding_seconds": (at - opened).total_seconds(), "quantity": str(qty),
-                       "cost": str(cost), "proceeds": str(proceeds), "pnl": str(proceeds - cost),
-                       "return": str((proceeds - cost) / cost) if cost else None,
-                       "average_cost_pnl": str(proceeds - average),
-                       **({"base_debit": str(consumed)} if fee_in_base else {})})
-    open_qty = sum((lot[0] for lot in lots), Decimal(0))
-    open_cost = sum((lot[1] for lot in lots), Decimal(0))
-    return {"trades": trades, "open": {"quantity": str(open_qty), "cost": str(open_cost),
-                                       "opened_at": iso(lots[0][2]) if lots else None}}
 
 
 def return_moments(returns: list[float]) -> tuple[float, float, float, float]:

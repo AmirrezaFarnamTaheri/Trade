@@ -1,0 +1,164 @@
+{
+  "account_id": "review-example",
+  "decision_as_of": "2026-12-10T09:34:24.947522Z",
+  "mandate_id": "synthetic-mandate",
+  "owner_id": "synthetic-owner",
+  "pending_treasury_movements": [],
+  "previous_state_id": null,
+  "recorded_at": "2026-12-10T09:34:24.993365Z",
+  "report": {
+    "account": {
+      "balances": [
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "50000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "BTC",
+          "atomic_exponent": 8,
+          "class": "EQUITY_OPENING",
+          "quanta": "-50000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "ETH",
+          "atomic_exponent": 8,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "200000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "ETH",
+          "atomic_exponent": 8,
+          "class": "EQUITY_OPENING",
+          "quanta": "-200000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "ASSET_AVAILABLE",
+          "quanta": "1200000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "EQUITY_OPENING",
+          "quanta": "-1500000000",
+          "sub_key": ""
+        },
+        {
+          "asset": "USDT",
+          "atomic_exponent": 6,
+          "class": "RESERVATION_HOLD",
+          "quanta": "300000000",
+          "sub_key": "paper-treasury-reserve"
+        }
+      ],
+      "funded_authority": false,
+      "head": {
+        "seq": 2,
+        "tx_sha256": "a5ae5bf519e924e47af13dc04ac33275492bddf9cfd8151b4f3f553659e36839"
+      },
+      "journal_through": "2026-12-10T09:34:24.947522Z",
+      "leases": [],
+      "lots": [
+        {
+          "cost_basis_quanta": 40000000,
+          "identity": {
+            "cost_basis_asset": "USDT",
+            "engine_id": "persistent-paper",
+            "holding_asset": "BTC",
+            "lot_id": "opening:BTCUSDT",
+            "origin_instrument_id": "paper:BTCUSDT",
+            "position_side": "LONG",
+            "strategy_id": "declared-opening",
+            "thesis_id": "materiality-example-opening"
+          },
+          "last_tx_seq": 1,
+          "open_quanta": 50000000,
+          "opened_tx_seq": 1,
+          "realized_pnl_quanta": 0
+        },
+        {
+          "cost_basis_quanta": 80000000,
+          "identity": {
+            "cost_basis_asset": "USDT",
+            "engine_id": "persistent-paper",
+            "holding_asset": "ETH",
+            "lot_id": "opening:ETHUSDT",
+            "origin_instrument_id": "paper:ETHUSDT",
+            "position_side": "LONG",
+            "strategy_id": "declared-opening",
+            "thesis_id": "materiality-example-opening"
+          },
+          "last_tx_seq": 1,
+          "open_quanta": 200000000,
+          "opened_tx_seq": 1,
+          "realized_pnl_quanta": 0
+        }
+      ],
+      "orders": [],
+      "reconciliation_breaks": 0,
+      "schema": "account-digital-twin/1",
+      "scope": {
+        "account_id": "review-example",
+        "environment": "paper",
+        "venue_id": "paper"
+      },
+      "scope_seq": 2,
+      "status": "VERIFIED"
+    },
+    "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
+    "financial_account_updated": true,
+    "financial_head": {
+      "seq": 2,
+      "tx_sha256": "a5ae5bf519e924e47af13dc04ac33275492bddf9cfd8151b4f3f553659e36839"
+    },
+    "financial_journal": {
+      "bytes": 94208,
+      "format": "SQLITE3",
+      "head": {
+        "seq": 2,
+        "tx_sha256": "a5ae5bf519e924e47af13dc04ac33275492bddf9cfd8151b4f3f553659e36839"
+      },
+      "scope": {
+        "account_id": "review-example",
+        "environment": "paper",
+        "venue_id": "paper"
+      },
+      "sha256": "24660313ea9e5bfab21cfa526c6925162910c1560f91ebeb6aa7efe249d29d86"
+    },
+    "funded_authority": false,
+    "opening_balance_basis": "EXPLICIT_UNVERIFIED_DECLARATION",
+    "order_submitted": false,
+    "status": "INITIALIZED",
+    "treasury_payments_executed": false,
+    "treasury_reserve_quanta": 300000000
+  },
+  "report_sha256": "e8d90604556ad12b8f42a9a186171ed929cb5402ac0bf17a886aad4f7cb32565",
+  "request_id": "materiality-example-opening",
+  "revision": 1,
+  "schema": "tradinggym-persistent-paper-account/1",
+  "state_id": "ea83e656a4b7faabc08521a78257499d5522b95fa173a3ffcaa89ecd01c17fb1",
+  "treasury": {
+    "contract": {
+      "liabilities": [
+        {
+          "amount": "200",
+          "due_at": "2026-12-12T09:34:24.947522Z",
+          "evidence_ref": "synthetic:obligation",
+          "liability_id": "synthetic-due",
+          "priority": 0
+        }
+      ],
+      "minimum_buffer": "100"
+    },
+    "movements": [],
+    "schema": "tradinggym-paper-treasury-state/1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "historical-transfer-cutoff-review/1",
+  "base_source": "f7815242c9421dea1000e5251f6e511112dab983",
+  "changes_uncommitted_at_validation": true,
+  "baseline_failures": 1,
+  "corrected_cohort": {
+    "passed": 50,
+    "seconds": 34.83
+  },
+  "formatted_witness_recheck_passed": 1,
+  "ruff": "All checks passed",
+  "source_sha256": {
+    "gym-core/src/gym/services/paper_account_transfer_records.py": "0e165efe55110c15bfc919fea3f8bc2b268dd347556fec73deeb6646598f209d",
+    "gym-core/tests/test_paper_transfer_history_cutoff.py": "89e151a309a95c6b9bb72f0e6d3b1f9a2511f3b5ff05ef87982e8c9c1a117998"
+  },
+  "command": "PYTHONPATH=gym-core/src:gym-core /workspace/scratch/ccc213fb78bf/Trade/gym-core/.venv/bin/python -m pytest gym-core/tests/test_paper_transfer_history_cutoff.py gym-core/tests/test_paper_history_integration.py gym-core/tests/test_paper_account_transfer_barrier.py gym-core/tests/test_paper_account_transfers.py gym-core/tests/test_portfolio_horizon_review.py -q",
+  "qualified_strategy": false,
+  "funded_authority": false
+}
