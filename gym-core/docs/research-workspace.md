@@ -722,3 +722,23 @@ including closed receipts; their historical records are never rewritten or
 fabricated. A later, separately qualified receipt-migration protocol is
 required for such groups. Expansion does not authenticate owners, marks or
 external custody and does not authorize funded execution.
+
+
+### Deadline-aware portfolio recovery review
+
+`paper-portfolio-status` returns a read-only `recovery_schedule` with
+`next_review_at` and deterministic, account-scoped review entries. Pending
+FX and income claims are resolved against their verified originating native
+financial actions, preserving the original state and request identities and
+declared arrival or due time. At the inclusive due boundary a review changes
+from `WAIT_UNTIL_DUE` to `REVIEW_DUE`; settled claims disappear. Group
+clearing is represented once by its verified reciprocal receipt; suspense or
+default requires immediate reconciliation review. Unclassified registered
+work, pending orders, treasury movements and reconciliation breaks are never
+deferred merely because another obligation has a future due time.
+
+The clock-dependent review queue does not change the durable state checkpoint
+when no journal state has changed. A caller may use the earliest review time
+as a scheduling hint, but must refresh and revalidate the checkpoint before
+acting. No statement, payment observation, settlement result, execution
+permission, authenticated source or automated closure is synthesized.

@@ -106,7 +106,18 @@ def test_atomic_fx_batch_and_delayed_closure(batch):
     assert result["funded_authority"] is False
     assert first["report"]["portfolio_guard"]["fx_batch_sha256"] == result["batch_sha256"]
     assert first["report"]["portfolio_guard"]["bounds"] == second["report"]["portfolio_guard"]["bounds"]
+    status_request = {"schema": paper_portfolio_enrollment.STATUS_SCHEMA, "owner_id": accounts[0]["owner_id"],
+                      "mandate_id": accounts[0]["mandate_id"]}
+    status = paper_portfolio_enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    reviews = status["recovery_schedule"]["reviews"]
+    assert len(reviews) == 2 and all(row["kind"] == "FX_SETTLEMENT_REVIEW" for row in reviews)
+    assert {row["origin_state_id"] for row in reviews} == {first["state_id"], second["state_id"]}
+    assert all(row["status"] == "WAIT_UNTIL_DUE" for row in reviews)
+    assert status["recovery_schedule"]["next_review_at"] == packet["actions"][0]["operation"]["terms"]["arrive_at"]
     clock[0] += timedelta(minutes=10)
+    due = paper_portfolio_enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    assert due["checkpoint_sha256"] == status["checkpoint_sha256"]
+    assert all(row["status"] == "REVIEW_DUE" for row in due["recovery_schedule"]["reviews"])
     for index, account in enumerate(accounts):
         quote = CashFXTerms.from_body(packet["actions"][index]["operation"]["terms"])
         settle = instruction(clock[0], 2, CashFXPhase.SETTLE.value, quote.body(), f"settle-{index}", account["account_id"])
@@ -115,6 +126,8 @@ def test_atomic_fx_batch_and_delayed_closure(batch):
         final = paper_financial_actions.apply_paper_financial_action(root, settle)
         assert final["revision"] == 3
         assert balances(final)[quote.destination_scale.asset, "ASSET_AVAILABLE", ""] == quote.destination_credit_quanta
+    closed = paper_portfolio_enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    assert not closed["recovery_schedule"]["reviews"]
     assert apply(batch) == result
     changed = copy.deepcopy(packet)
     changed["actions"][1]["request_id"] = "different-leg"
