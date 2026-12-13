@@ -19,7 +19,11 @@ DISCOVERY_SCHEMA = "tradinggym-paper-portfolio-discovery/1"
 
 
 def _canonical_request(request, refs):
-    fields(request, "schema owner_id mandate_id journal_refs members terms")
+    expansion = "previous_enrollment_sha256" in request
+    fields(request, "schema owner_id mandate_id journal_refs members terms"
+           + (" previous_enrollment_sha256" if expansion else ""))
+    if expansion:
+        digest_ref(request["previous_enrollment_sha256"], "previous enrollment")
     if (request["schema"] != SCHEMA or len(json.dumps(request, allow_nan=False).encode()) > 256 * 1024
             or request["journal_refs"] != refs or not 1 <= len(refs) <= 8):
         raise ValueError("enrollment requires one to eight explicitly bound journals")
@@ -43,6 +47,8 @@ def _canonical_request(request, refs):
         raise ValueError("enrollment requires unique accounts in every declared journal")
     body = {key: request[key] for key in ("schema", "owner_id", "mandate_id", "terms")}
     body["members"] = sorted(normalized, key=lambda row: (row["journal_ref"], row["account_id"]))
+    if expansion:
+        body["previous_enrollment_sha256"] = request["previous_enrollment_sha256"]
     _terms(body)
     return body
 
@@ -105,6 +111,39 @@ def _membership(body):
     return {(row["journal_ref"], row["account_id"]) for row in body["members"]}
 
 
+def _expansion_predecessor(records, body, terms):
+    present = {ref: record for ref, record in records.items() if record is not None}
+    previous = _matching_body(list(present.values()))
+    if previous is None or body["previous_enrollment_sha256"] != digest(previous):
+        raise ValueError("portfolio expansion requires the exact predecessor digest")
+    old_members = _membership(previous)
+    old_refs = {ref for ref, _ in old_members}
+    if set(present) != old_refs:
+        raise ValueError("portfolio expansion requires every original counterpart and unenrolled new journals")
+    new_members = _membership(body)
+    if not old_members < new_members:
+        raise ValueError("portfolio expansion must preserve every original member and add members")
+    if any(ref in old_refs for ref, _ in new_members - old_members):
+        raise ValueError("portfolio expansion may add accounts only from new journals")
+    if any(instant(record["recorded_at"]) > terms.valid_from for record in present.values()):
+        raise ValueError("portfolio expansion cannot precede the original policy publication")
+    return previous
+
+
+def _registration_predecessor(records, body, terms):
+    expansion = "previous_enrollment_sha256" in body
+    previous = (_expansion_predecessor(records, body, terms) if expansion
+                else _matching_body(list(records.values())))
+    if previous is None:
+        if terms.supersedes is not None:
+            raise ValueError("portfolio enrollment renewal requires its prior registration")
+    elif ((not expansion and _membership(previous) != _membership(body))
+          or terms.supersedes != previous["terms"]["mandate_id"]
+          or terms.valid_from <= instant(previous["terms"]["valid_from"])):
+        raise ValueError("portfolio enrollment renewal must preserve membership and advance its policy predecessor")
+    return previous
+
+
 def _receipt(body):
     return {"schema": SCHEMA, "registered": True, "enrollment_sha256": digest(body),
             "journal_refs": sorted({row["journal_ref"] for row in body["members"]}),
@@ -157,13 +196,8 @@ def _register(registries, refs, request, body, consumed_at):
         if existing != body:
             raise ValueError("portfolio enrollment identity is bound to different inputs")
         return _receipt(body)
-    previous = _matching_body([current_enrollment(registry, owner, mandate) for registry in registries.values()])
-    if previous is None:
-        if terms.supersedes is not None:
-            raise ValueError("portfolio enrollment renewal requires its prior registration")
-    elif (_membership(previous) != _membership(body) or terms.supersedes != previous["terms"]["mandate_id"]
-          or terms.valid_from <= instant(previous["terms"]["valid_from"])):
-        raise ValueError("portfolio enrollment renewal must preserve membership and advance its policy predecessor")
+    records = {ref: current_enrollment(registry, owner, mandate) for ref, registry in registries.items()}
+    previous = _registration_predecessor(records, body, terms)
     if not terms.valid_from <= consumed_at < terms.expires_at:
         raise ValueError("portfolio enrollment policy is expired or not yet valid")
     states = _verify_registration(registries, refs, request, body, terms, risk)
@@ -175,7 +209,7 @@ def _register(registries, refs, request, body, consumed_at):
 
 
 def enroll_paper_portfolio(root, request, *, peer_roots=(), store="demo"):
-    """Atomically register a fixed local group and its expiring risk policy."""
+    """Atomically register, renew or explicitly expand a local PAPER group."""
     from .paper_account_transfers import atomic_paper_journals
     from .paper_workspace import _assessment_paths
 

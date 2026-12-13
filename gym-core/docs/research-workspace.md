@@ -689,3 +689,28 @@ The result proves membership only within the supplied local journals and
 their verified recorded relationships. It cannot discover unknown journal
 paths, authenticate owners or verify complete external custody. Enrollment
 still independently validates its state anchors, policy and settled accounts.
+
+
+### Explicit, bounded enrollment expansion
+
+The existing `paper-portfolio-enroll` command supports an explicitly
+authorized PAPER membership expansion when its request additionally includes
+`previous_enrollment_sha256`: the current reciprocal enrollment digest from
+`paper-portfolio-status`. Provide every original journal and member with its
+current state anchor, plus pre-existing matching accounts in one or more
+previously unenrolled journals. The successor policy must cover exactly the
+expanded membership, name the previous policy in `terms.supersedes`, and
+advance its validity clock without preceding the original publication.
+A successful expansion is one atomic reciprocal enrollment publication;
+ordinary renewals retain fixed membership and the old enrollment remains
+available for verification of historical guarded instructions.
+
+The eight-account/eight-journal limit and all original state, custody, policy,
+recorded-member and counterpart checks still apply. No account can be removed
+or moved, and no new account is created in an already enrolled journal.
+Groups with existing multilateral clearing or FX batch receipts whose
+membership cannot be verified in the expanded journal set are refused,
+including closed receipts; their historical records are never rewritten or
+fabricated. A later, separately qualified receipt-migration protocol is
+required for such groups. Expansion does not authenticate owners, marks or
+external custody and does not authorize funded execution.
