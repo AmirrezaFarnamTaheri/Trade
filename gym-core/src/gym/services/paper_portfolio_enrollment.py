@@ -250,7 +250,10 @@ def verify_single_cash_guard(registry, request, previous, report, consumed_at, *
 def _supervision_member(registry, request, member, at):
     from ..domain.paper_financial_actions import pending_cash_fx, pending_income_claims
     from ..domain.persistent_paper import account_predecessor_cutoff
-    from ..domain.persistent_paper_treasury import require_trading_access, treasury_state
+    from ..domain.persistent_paper_treasury import (
+        require_trading_access,
+        treasury_state,
+    )
     from .paper_account_history import pending_account_operations, read_account_history
     from .paper_account_verification import verify_account_state
 
