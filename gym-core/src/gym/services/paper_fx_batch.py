@@ -1,7 +1,7 @@
 """Atomic FX allocation across a fixed, enrolled group of PAPER accounts."""
 
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -302,9 +302,65 @@ def _gap_limit(value, policy, scale):
     return min(10**31, max(0, value * 10**scale.atomic_exponent // policy.mark(scale.asset)))
 
 
+def _gap_audit(terms, quote, debit, credit):
+    row = {"source_asset": terms.source_scale.asset, "destination_asset": terms.destination_scale.asset,
+           "source_debit_limit_quanta": str(debit), "destination_credit_limit_quanta": str(credit),
+           "status": "NO_FEASIBLE_GAP" if quote is None else "SIZED"}
+    if quote is not None:
+        row.update(source_quanta=str(quote.source_quanta), source_debit_quanta=str(quote.source_debit_quanta),
+                   destination_credit_quanta=str(quote.destination_credit_quanta))
+    return row
+
+
+def _shared_gap_candidates(batch, feasible, audit):
+    """Offer smaller alternatives for competing accounts without replacing full-gap quotes."""
+    sources, destinations = defaultdict(set), defaultdict(set)
+    originals = {request["request_id"]: request for request in batch["actions"]}
+    for request, quote, _ in feasible:
+        sources[quote.source_scale.asset].add(request["account_id"])
+        destinations[quote.destination_scale.asset].add(request["account_id"])
+    proposals = []
+    for request, quote, available in feasible:
+        parent = request["request_id"]
+        debit = int(audit[parent]["source_debit_limit_quanta"]) // len(sources[quote.source_scale.asset])
+        credit = int(audit[parent]["destination_credit_limit_quanta"]) // len(destinations[quote.destination_scale.asset])
+        # The maximally sized quote already fits these smaller bounds, or a
+        # shared slice cannot cover its fixed fees and minimum native quanta.
+        if quote.source_debit_quanta <= debit and quote.destination_credit_quanta <= credit:
+            continue
+        shared = quote.size_within_cash_gaps(debit, credit, available_source_quanta=available, at=quote.send_at)
+        if shared is None:
+            continue
+        body = shared.body()
+        key = digest({"schema": "fx-shared-gap/1", "parent_request_id": parent, "terms": body})
+        if key in originals:
+            raise ValueError("generated FX shared-gap candidate identity collides with a supplied request")
+        original = originals[parent]
+        alternative = {**original, "request_id": key, "operation": {**original["operation"], "terms": body}}
+        proposals.append((parent, alternative, {**_gap_audit(quote, shared, debit, credit), "derived_from_request_id": parent}))
+    if not proposals:
+        return []
+    counts = Counter(request["account_id"] for request, _, _ in feasible)
+    counts.update(alternative["account_id"] for _, alternative, _ in proposals)
+    try:
+        cash_choice_count(counts.values())
+    except ValueError:
+        # Do not silently evict explicit alternatives or exceed the native
+        # preparation/selection budget when the generated set cannot fit.
+        for parent, _, _ in proposals:
+            audit[parent]["shared_gap_status"] = "CANDIDATE_BOUND"
+        return []
+    for parent, alternative, row in proposals:
+        key = alternative["request_id"]
+        audit[parent]["shared_gap_candidate_id"] = key
+        audit[parent]["shared_gap_status"] = "GENERATED"
+        audit[key] = row
+    return [alternative for _, alternative, _ in proposals]
+
+
 def _derive_gap_candidates(batch, actions, policy, inputs, weights):
     _, before, targets = cash_allocation_targets(policy, inputs, weights)
-    sized, audit = {}, {}
+    sized, audit, feasible = {}, {}, []
     for _, request, terms in actions:
         key = request["request_id"]
         source, destination = terms.source_scale, terms.destination_scale
@@ -313,18 +369,15 @@ def _derive_gap_candidates(batch, actions, policy, inputs, weights):
         debit = _gap_limit(before[source.asset] - targets[source.asset], policy, source)
         credit = _gap_limit(targets[destination.asset] - before[destination.asset], policy, destination)
         balances, _ = inputs[account_scope(request["account_id"])]
-        available = dict(balances).get(LedgerAccount(source, AccountClass.ASSET_AVAILABLE), 0)
-        quote = terms.size_within_cash_gaps(debit, credit, available_source_quanta=min(10**31, available), at=terms.send_at)
-        audit[key] = {"source_asset": source.asset, "destination_asset": destination.asset,
-                      "source_debit_limit_quanta": str(debit), "destination_credit_limit_quanta": str(credit),
-                      "status": "NO_FEASIBLE_GAP" if quote is None else "SIZED"}
+        available = min(10**31, dict(balances).get(LedgerAccount(source, AccountClass.ASSET_AVAILABLE), 0))
+        quote = terms.size_within_cash_gaps(debit, credit, available_source_quanta=available, at=terms.send_at)
+        audit[key] = _gap_audit(terms, quote, debit, credit)
         if quote is not None:
             sized[key] = quote.body()
-            audit[key].update(source_quanta=str(quote.source_quanta), source_debit_quanta=str(quote.source_debit_quanta),
-                              destination_credit_quanta=str(quote.destination_credit_quanta))
-    return {**batch, "actions": [{**request, "operation": {**request["operation"], "terms": sized[request["request_id"]]}}
-                                for request in batch["actions"] if request["request_id"] in sized]}, audit
-
+            feasible.append((request, quote, available))
+    full = [{**request, "operation": {**request["operation"], "terms": sized[request["request_id"]]}}
+            for request in batch["actions"] if request["request_id"] in sized]
+    return {**batch, "actions": full + _shared_gap_candidates(batch, feasible, audit)}, audit
 
 def plan_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
     """Read-only exact candidate selection; every later execution revalidates the group."""

@@ -756,3 +756,18 @@ Numeric agreement uses a deterministic decimal representation after existing
 unit-scale normalization. These checks do not authenticate the document
 bytes, prove independence or grant execution authority; source and rights
 verification remain separate outstanding requirements.
+
+### Coordinated automatic FX gap sizing
+
+Automatic `paper-fx-plan` gap sizing preserves each original full-gap
+candidate and, when feasible accounts compete for a source or destination
+gap, offers smaller exact native alternatives bounded by their shares of
+both aggregate gaps. Shares count distinct competing accounts, not quote
+alternatives. Generated request identities bind their original request and
+sized quote, and the sizing audit identifies their origin. All candidates
+still undergo the existing custody, finite quote, native posting, marked-loss
+and portfolio-risk checks. Selection remains exact over the bounded offered
+set, not a continuous global optimum. If expansion would exceed the existing
+candidate or combination budget, original candidates remain available and
+the sizing audit reports `CANDIDATE_BOUND`. Planning remains read-only;
+execution still requires current group state anchors and atomic admission.
