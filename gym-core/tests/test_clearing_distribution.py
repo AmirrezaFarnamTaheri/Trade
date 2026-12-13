@@ -7,7 +7,11 @@ import pytest
 
 from gym.domain.paper_clearing_lifecycle import STATEMENT_SCHEMA, statement_bytes
 from gym.services import paper_clearing
-from tests.test_persistent_paper_clearing import apply, cash, closure, group, read  # noqa: F401
+from tests.test_persistent_paper_clearing import apply, cash, closure, read
+from tests.test_persistent_paper_clearing import group as _clearing_group
+
+# Register the shared parametrized fixture without shadowing an imported name.
+group = _clearing_group
 
 
 def distribution(group, pending, status, *, seconds, paid, received, returned=0, written_off=0):

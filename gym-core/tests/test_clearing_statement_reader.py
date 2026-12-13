@@ -9,8 +9,12 @@ import pytest
 from gym.adapters.clearing_statements import fetch_clearing_statement
 from gym.adapters.wallex_account_read import ReadUncertain
 from gym.services.paper_clearing import read_reconciliation_candidate
-from tests.test_persistent_paper_clearing import apply, closure, group, read  # noqa: F401
+from tests.test_persistent_paper_clearing import apply, closure, read
+from tests.test_persistent_paper_clearing import group as _clearing_group
 from tests.test_wallex_account_read import Response
+
+# Register the shared parametrized fixture without shadowing an imported name.
+group = _clearing_group
 
 ENDPOINT = "https://clearing.example/statements"
 
