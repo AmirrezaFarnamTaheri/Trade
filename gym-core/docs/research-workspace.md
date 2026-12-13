@@ -742,3 +742,17 @@ when no journal state has changed. A caller may use the earliest review time
 as a scheduling hint, but must refresh and revalidate the checkpoint before
 acting. No statement, payment observation, settlement result, execution
 permission, authenticated source or automated closure is synthesized.
+
+
+### Documentary evidence reconciliation
+
+The evidence service compares explicitly supplied, distinct declared source
+IDs within one database snapshot and one frozen consumption clock. Rights
+expiry and supersession are assessed at that common instant. A single
+available source is labeled `SINGLE_DECLARED_SOURCE`, not cross-source
+agreement. The result discloses the declared source count, selected document
+hash count and whether a selected document is shared by multiple sources.
+Numeric agreement uses a deterministic decimal representation after existing
+unit-scale normalization. These checks do not authenticate the document
+bytes, prove independence or grant execution authority; source and rights
+verification remain separate outstanding requirements.

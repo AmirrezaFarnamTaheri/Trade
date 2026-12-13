@@ -221,20 +221,32 @@ def reconcile_evidence(protocol, references, as_of, *, consumed_at=None, usage="
     """Compare named source chains without inventing a trust rank or combining unlike contexts."""
     if type(references) is not list or not 1 <= len(references) <= 16:
         raise ValueError("reconciliation requires 1..16 exact source references")
+    if any(type(ref) is not dict for ref in references):
+        raise ValueError("reconciliation requires exact source references")
+    source_ids = [identifier(ref.get("source_id"), "source id") for ref in references]
+    if len(set(source_ids)) != len(source_ids):
+        raise ValueError("reconciliation requires distinct declared sources")
     if protocol.conn.in_transaction:
         raise ValueError("evidence reconciliation requires its own read snapshot")
     protocol.conn.execute("BEGIN")
     try:
-        resolved = [protocol.resolve_observation(ref, as_of, consumed_at=consumed_at, usage=usage) for ref in references]
+        # Freeze the decision clock as well as the database snapshot. Rights
+        # expiry or supersession must not depend on source iteration order.
+        consumed = protocol.clock() if consumed_at is None else consumed_at
+        resolved = [protocol.resolve_observation(ref, as_of, consumed_at=consumed, usage=usage) for ref in references]
     finally:
         protocol.conn.rollback()
     result = {"status": "UNAVAILABLE", "reason": None, "sources": resolved, "value": None,
-              "source_authenticity_verified": False, "rights_verified": False,
-              "funded_authority": False, "order_submitted": False}
+              "consumed_at": resolved[0]["consumed_at"], "source_count": len(source_ids),
+              "document_count": None, "shared_document_detected": None,
+              "source_authenticity_verified": False, "source_independence_verified": False,
+              "rights_verified": False, "funded_authority": False, "order_submitted": False}
     if any(row["status"] != "AVAILABLE_DECLARED" for row in resolved):
         result["reason"] = "UNAVAILABLE_SOURCE_EVIDENCE"
         return result
     rows = [row["observation"] for row in resolved]
+    documents = {row["evidence"]["document"]["sha256"] for row in rows}
+    result.update(document_count=len(documents), shared_document_detected=len(documents) < len(rows))
     contexts = {digest({"subject": row["subject"], "series": row["series"], "kind": row["kind"],
                         "reporting_context": row["evidence"]["reporting_context"],
                         "measure_kind": row["evidence"]["measure"]["kind"],
@@ -246,6 +258,11 @@ def reconcile_evidence(protocol, references, as_of, *, consumed_at=None, usage="
     if len(values) != 1:
         result["reason"] = "CROSS_SOURCE_CONFLICT"
         return result
-    result.update(status="AVAILABLE_DECLARED", value=str(next(iter(values))),
-                  unit=rows[0]["unit"], agreement="DECLARED_SOURCES_AGREE_AUTHENTICITY_UNVERIFIED")
+    value = next(iter(values))
+    if rows[0]["kind"] != "NEWS":
+        with research_decimal_context(160):
+            value = format(value.normalize(), "f") if value else "0"
+    agreement = ("SINGLE_DECLARED_SOURCE" if len(rows) == 1 else
+                 "DECLARED_SOURCES_AGREE_AUTHENTICITY_UNVERIFIED")
+    result.update(status="AVAILABLE_DECLARED", value=value, unit=rows[0]["unit"], agreement=agreement)
     return result
