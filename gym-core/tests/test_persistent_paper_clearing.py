@@ -388,3 +388,74 @@ def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group
         arguments.extend(("--peer-root", str(root)))
     assert main(arguments) == 0
     assert json.loads(capsys.readouterr().out) == closed
+
+
+@pytest.mark.parametrize("cross_journal", [False, True], ids=["same-journal", "cross-journal"])
+def test_portfolio_discovery_feeds_explicit_enrollment_without_writes(tmp_path, monkeypatch, capsys, cross_journal):
+    from gym.cli import main
+    from gym.services import paper_portfolio_enrollment as enrollment
+    from tests.test_paper_fx_batch import journal_metadata
+
+    for module in (experiment_registry, persistent_paper, enrollment):
+        monkeypatch.setattr(module, "now_utc", lambda: AT)
+    roots = (tmp_path / "first", tmp_path / "second") if cross_journal else (tmp_path / "first",)
+    first = persistent_paper.initialize_paper_account(roots[0], {
+        **opening(), "account_id": "alpha", "initialization_id": "alpha",
+        "owner_id": "owner", "mandate_id": "mandate", "opened_at": AT.isoformat()})
+    second = persistent_paper.initialize_paper_account(roots[-1], {
+        **opening(), "account_id": "beta", "initialization_id": "beta",
+        "owner_id": "owner", "mandate_id": "mandate", "opened_at": AT.isoformat()})
+    persistent_paper.initialize_paper_account(roots[0], {
+        **opening(), "account_id": "unrelated", "initialization_id": "unrelated",
+        "owner_id": "owner", "mandate_id": "other", "opened_at": AT.isoformat()})
+    request = {"schema": enrollment.DISCOVERY_SCHEMA, "owner_id": "owner", "mandate_id": "mandate"}
+    before = journal_metadata(roots)
+    result = enrollment.discover_paper_portfolio(roots[0], request, peer_roots=roots[1:])
+    assert result["status"] == "CANDIDATES_DISCOVERED"
+    assert result["members"] == [
+        {"journal_index": 0, "account_id": "alpha", "expected_state_id": first["state_id"]},
+        {"journal_index": len(roots) - 1, "account_id": "beta", "expected_state_id": second["state_id"]}]
+    assert result["supplied_journal_membership_verified"] and result["read_only"]
+    assert not result["complete_portfolio_membership_verified"] and not result["owner_authenticated"]
+    assert not result["enrollment_registered"] and not result["funded_authority"]
+    assert all(not row["pending_operation_ids"] for row in result["account_status"])
+    packet = tmp_path / "discovery.json"
+    packet.write_text(json.dumps(request), encoding="utf-8")
+    argv = ["workbench", "paper-portfolio-discover", str(roots[0]), str(packet)]
+    for root in roots[1:]:
+        argv.extend(("--peer-root", str(root)))
+    assert main(argv) == 0
+    assert json.loads(capsys.readouterr().out) == result
+    assert journal_metadata(roots) == before
+    marks = {"BTC": Fraction(100), "ETH": Fraction(10)}
+    policy = SpotGrossRiskPolicy("USDT", marks, Fraction(1, 2), illustrative_spot_stresses(marks, "USDT"))
+    terms = PortfolioRiskMandate("discovered-policy", tuple(account_scope(key) for key in ("alpha", "beta")),
+                                policy, AT, AT + timedelta(minutes=5), "marks", "rights")
+    register = {"schema": enrollment.SCHEMA, **{key: result[key] for key in (
+        "owner_id", "mandate_id", "journal_refs", "members")}, "terms": terms.body()}
+    assert enrollment.enroll_paper_portfolio(roots[0], register, peer_roots=roots[1:])["registered"]
+    with pytest.raises(ValueError, match="already enrolled"):
+        enrollment.discover_paper_portfolio(roots[0], request, peer_roots=roots[1:])
+
+
+def test_discovery_refuses_empty_missing_or_duplicate_journal_members(tmp_path, monkeypatch):
+    from gym.services import paper_portfolio_enrollment as enrollment
+
+    for module in (experiment_registry, persistent_paper, enrollment):
+        monkeypatch.setattr(module, "now_utc", lambda: AT)
+    first, unrelated, duplicate = (tmp_path / name for name in ("first", "unrelated", "duplicate"))
+    base = {**opening(), "account_id": "one", "initialization_id": "one",
+            "owner_id": "owner", "mandate_id": "mandate", "opened_at": AT.isoformat()}
+    persistent_paper.initialize_paper_account(first, base)
+    persistent_paper.initialize_paper_account(unrelated, {**base, "mandate_id": "other"})
+    persistent_paper.initialize_paper_account(duplicate, base)
+    request = {"schema": enrollment.DISCOVERY_SCHEMA, "owner_id": "owner", "mandate_id": "mandate"}
+    assert enrollment.discover_paper_portfolio(first, request)["status"] == "INSUFFICIENT_MEMBERS"
+    with pytest.raises(ValueError, match="matching initialized account"):
+        enrollment.discover_paper_portfolio(first, request, peer_roots=(unrelated,))
+    with pytest.raises(ValueError, match="distinct account identities"):
+        enrollment.discover_paper_portfolio(first, request, peer_roots=(duplicate,))
+    missing = tmp_path / "absent"
+    with pytest.raises(ValueError, match="existing regular journal"):
+        enrollment.discover_paper_portfolio(first, request, peer_roots=(missing,))
+    assert not missing.exists()

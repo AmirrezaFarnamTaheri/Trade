@@ -323,3 +323,63 @@ def test_runnable_example_uses_actual_receipts_and_explicit_starting_holdings(tm
     assert persistent_paper_decision(root, example["decision"], evidence_root=tmp_path / "fresh-evidence") == result
     assert example["initialization"]["owner_id"] == "synthetic-owner"
     assert result["report"]["funded_authority"] is False
+
+
+def test_journal_portfolio_census_filters_owner_mandate_and_store(tmp_path):
+    from gym.services.experiment_registry import ExperimentRegistry
+    from gym.services.paper_account_history import (
+        journal_portfolio_member_ids,
+        require_journal_portfolio_members,
+    )
+    from gym.services.persistent_paper import initialize_paper_account
+    from gym.services.readonly_experiment_registry import ReadOnlyExperimentRegistry
+
+    base = opening()
+    for key, changes in (("zeta", {}), ("alpha", {}), ("different-owner", {"owner_id": "other"}),
+                         ("different-mandate", {"mandate_id": "other"})):
+        initialize_paper_account(tmp_path, {**base, **changes, "account_id": key, "initialization_id": key})
+    initialize_paper_account(tmp_path, {**base, "account_id": "live-only", "initialization_id": "live-only"}, store="live")
+    with ExperimentRegistry(tmp_path, store="demo") as registry:
+        before = registry.event_query("SELECT COUNT(*) FROM {events}").fetchone()[0]
+    with ReadOnlyExperimentRegistry(tmp_path, store="demo") as registry:
+        owner, mandate = base["owner_id"], base["mandate_id"]
+        assert journal_portfolio_member_ids(registry, owner, mandate) == ("alpha", "zeta")
+        require_journal_portfolio_members(registry, owner, mandate, iter(("zeta", "alpha")))
+        with pytest.raises(ValueError, match="every initialized account"):
+            require_journal_portfolio_members(registry, owner, mandate, ("alpha",))
+        assert journal_portfolio_member_ids(registry, owner, "absent") == ()
+        assert registry.event_query("SELECT COUNT(*) FROM {events}").fetchone()[0] == before
+
+
+def test_journal_portfolio_census_refuses_duplicate_openings(tmp_path):
+    from gym.domain.persistent_paper import FAMILY
+    from gym.domain.strategy import digest
+    from gym.services.experiment_registry import ExperimentRegistry
+    from gym.services.paper_account_history import journal_portfolio_member_ids
+
+    base = opening()
+    with ExperimentRegistry(tmp_path, store="demo") as registry:
+        for request_id in ("first", "second"):
+            registry.append("PORTFOLIO_CHECKPOINT", None, {
+                "family": FAMILY, "record_type": "ACCOUNT_STATE", "revision": 1,
+                "account_id": base["account_id"], "opening_declaration": base,
+                "opening_sha256": digest(base), "request_id": request_id})
+        with pytest.raises(ValueError, match="inconsistent portfolio opening membership"):
+            journal_portfolio_member_ids(registry, base["owner_id"], base["mandate_id"])
+
+
+def test_journal_portfolio_census_refuses_more_than_eight_accounts(tmp_path):
+    from gym.domain.persistent_paper import FAMILY
+    from gym.domain.strategy import digest
+    from gym.services.experiment_registry import ExperimentRegistry
+    from gym.services.paper_account_history import journal_portfolio_member_ids
+
+    with ExperimentRegistry(tmp_path, store="demo") as registry:
+        for index in range(9):
+            base = {**opening(), "account_id": f"account-{index}"}
+            registry.append("PORTFOLIO_CHECKPOINT", None, {
+                "family": FAMILY, "record_type": "ACCOUNT_STATE", "revision": 1,
+                "account_id": base["account_id"], "opening_declaration": base,
+                "opening_sha256": digest(base)})
+        with pytest.raises(ValueError, match="at most eight"):
+            journal_portfolio_member_ids(registry, base["owner_id"], base["mandate_id"])

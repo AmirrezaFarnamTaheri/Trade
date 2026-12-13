@@ -30,11 +30,8 @@ from .persistent_paper_snapshots import LEGACY_MAX_SNAPSHOT_BYTES
 AccountHistory = JournalRecordSequence
 
 
-def require_journal_portfolio_members(registry, owner_id, mandate_id, account_ids):
-    """Require the entire declared owner/mandate group in this locked journal.
-
-    This cannot discover independent journal files or authenticate ownership.
-    """
+def journal_portfolio_member_ids(registry, owner_id, mandate_id):
+    """Derive the declared owner/mandate census in this journal and store."""
     rows = registry.event_query("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
         "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? "
         "AND json_extract(body,'$.revision')=1 AND json_extract(body,'$.opening_declaration.owner_id')=? "
@@ -51,7 +48,15 @@ def require_journal_portfolio_members(registry, owner_id, mandate_id, account_id
                 or record["opening_sha256"] != digest(opening)):
             raise ValueError("inconsistent portfolio opening membership")
         known.add(account_id)
-    if known != set(account_ids):
+    return tuple(sorted(known))
+
+
+def require_journal_portfolio_members(registry, owner_id, mandate_id, account_ids):
+    """Require the entire declared owner/mandate group in this locked journal.
+
+    This cannot discover independent journal files or authenticate ownership.
+    """
+    if set(journal_portfolio_member_ids(registry, owner_id, mandate_id)) != set(account_ids):
         raise ValueError("portfolio guard must include every initialized account with this owner and mandate in the journal")
 
 
