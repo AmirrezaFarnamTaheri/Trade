@@ -82,9 +82,9 @@ def current_enrollment(registry, owner_id, mandate_id):
     return _record(registry, owner_id, mandate_id)
 
 
-def require_unenrolled_cash_instruction(registry, owner_id, mandate_id):
+def require_unenrolled_cash_instruction(registry, owner_id, mandate_id, *, before_seq=None):
     """New cash instructions for an enrolled group require coordinated assessment."""
-    if current_enrollment(registry, owner_id, mandate_id) is not None:
+    if _record(registry, owner_id, mandate_id, before_seq=before_seq) is not None:
         raise ValueError("enrolled portfolio requires guarded group cash execution")
 
 

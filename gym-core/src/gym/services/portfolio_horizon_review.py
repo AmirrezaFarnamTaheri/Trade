@@ -21,6 +21,7 @@ from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
+from .paper_account_history import outstanding_income_claims
 from .paper_account_transfer_records import pending_transfers
 from .paper_account_verification import verify_account_state
 from .paper_clearing import clearing_checkpoint, pending_clearings
@@ -60,7 +61,8 @@ def _pending_at(registry, account_id, through_seq, *, multi=False, include_clear
         "AND json_extract(r.body,'$.family')=? AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE') ORDER BY a.seq",
         (through_seq, ACCOUNT_FAMILY, account_id, registry.store, through_seq, ACCOUNT_FAMILY))
     clearing = pending_clearings(registry, account_id, through_seq=through_seq) if include_clearing else []
-    return sorted({row[0] for row in rows} | set(pending_transfers(registry, account_id, through_seq)) | set(clearing))
+    income = outstanding_income_claims(registry, account_id, through_seq=through_seq) if include_clearing else []
+    return sorted({row[0] for row in rows} | set(pending_transfers(registry, account_id, through_seq)) | set(clearing) | set(income))
 
 
 def _account_guard(request, account, previous, consumed_at):

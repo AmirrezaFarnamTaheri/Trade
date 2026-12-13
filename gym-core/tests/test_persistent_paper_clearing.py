@@ -312,3 +312,25 @@ def test_fixed_enrollment_refuses_silent_account_opening_but_preserves_original_
         persistent_paper.initialize_paper_account(root, added)
     independent = {**added, "mandate_id": "independent"}
     assert persistent_paper.initialize_paper_account(root, independent)["account_id"] == "unregistered"
+
+
+def test_enrolled_account_cannot_accrue_unguarded_product_income(group):
+    from gym.domain.accounting.investment_income import (
+        IncomeEvent,
+        IncomePhase,
+        IncomeTerms,
+    )
+    from gym.domain.instruments.quanta import AssetScaleSpec
+    from gym.services import paper_financial_actions
+    from tests.test_persistent_financial_actions import instruction
+
+    _, locations, accounts, clock, _, _ = group
+    terms = IncomeTerms("declared-income", "DEFI_REWARD", AssetScaleSpec("BTC", 8), AssetScaleSpec("USDT", 6),
+                        100_000_000, 1, 1, 0, clock[0], clock[0], clock[0] + timedelta(days=1),
+                        "declared-terms", "declared-rights")
+    event = IncomeEvent(IncomePhase.ACCRUE, terms, "declared-accrual", clock[0])
+    packet = instruction(clock[0], accounts["a"]["revision"], event.phase.value, event.body(),
+                         request_id="income-accrual", account_id="a")
+    with pytest.raises(ValueError, match="guarded group cash execution"):
+        paper_financial_actions.apply_paper_financial_action(locations["a"], packet)
+    assert persistent_paper.read_paper_account(locations["a"], "a") == accounts["a"]

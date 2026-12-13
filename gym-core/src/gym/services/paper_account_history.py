@@ -238,6 +238,24 @@ def append_account_state(registry, parent, opening, previous, report, artifact, 
     return bind_state(registry, result)
 
 
+def outstanding_income_claims(registry, account_id, *, through_seq=None):
+    from ..domain.paper_financial_actions import pending_income_claims
+
+    sql = ("SELECT id,body FROM {events} WHERE json_extract(body,'$.family')=? "
+           "AND json_extract(body,'$.record_type')='ACCOUNT_STATE' AND json_extract(body,'$.store')=? "
+           "AND json_extract(body,'$.account_id')=?")
+    params = (FAMILY, registry.store, account_id)
+    if through_seq is not None:
+        sql += " AND seq<=?"
+        params += (through_seq,)
+    sql = ("SELECT id,body FROM (" + sql + " ORDER BY seq DESC LIMIT 1) "
+           "WHERE EXISTS (SELECT 1 FROM json_each(body,'$.report.account.balances') b "
+           "WHERE json_extract(b.value,'$.class')='CLEARING_UNSETTLED' "
+           "AND json_extract(b.value,'$.sub_key') LIKE 'investment-income:%')")
+    row = registry.event_query(sql, params).fetchone()
+    return pending_income_claims(registry.read_record(*row)["report"]["account"]["balances"]) if row else []
+
+
 def pending_account_operations(registry, account_id):
     rows = registry.event_query("SELECT a.id FROM {events} a WHERE json_extract(a.body,'$.family')=? "
         "AND json_extract(a.body,'$.record_type') IN ('DECISION','TREASURY_ACTION','ORDER_ACTION','ACCOUNT_TRANSFER_LEG','FINANCIAL_ACTION','PAPER_CLEARING_LEG') "
@@ -247,4 +265,5 @@ def pending_account_operations(registry, account_id):
         (FAMILY, registry.store, account_id, FAMILY)).fetchall()
     from .paper_clearing import pending_clearings
 
-    return [row[0] for row in rows] + pending_transfers(registry, account_id) + pending_clearings(registry, account_id)
+    return ([row[0] for row in rows] + pending_transfers(registry, account_id)
+            + pending_clearings(registry, account_id) + outstanding_income_claims(registry, account_id))

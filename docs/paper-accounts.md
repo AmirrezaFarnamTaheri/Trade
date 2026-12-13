@@ -519,3 +519,28 @@ their original evaluation contract; a new review records its clearing-aware
 cutoff semantics. Current review freshness is invalidated when an unresolved
 clearing or changed clearing checkpoint makes a previously observed account
 revision insufficient for a current allocation decision.
+
+### Persistent investment-income instructions
+
+The existing `paper-financial-action` route now accepts operation types
+`INVESTMENT_INCOME_ACCRUE`, `INVESTMENT_INCOME_PAY` and
+`INVESTMENT_INCOME_WRITE_OFF`. The operation's `terms` is the canonical
+`investment-income/1` event body (including the original entitlement
+terms, evidence reference and availability clock). The instruction phase
+and record or due date must match. The existing account, owner, mandate,
+revision, as-of, expiry and immutable retry checks apply.
+
+This bounded adapter supports a single outstanding claim for a settled,
+unenrolled PAPER account, denominated in its primary cash asset, against
+an existing noncash holding. Enrollment is not bypassed by income
+accrual. The native store verifies record-date holdings, locks the net
+receivable, retains gross yield and fees, and allows one matching payment
+or write-off. A closure revision is reserved on accrual. New account
+operations and group enrollment are blocked while a claim is outstanding;
+the matching closure can proceed without a new risk or access grant.
+Pending-claim lookup uses the canonical account state at the inclusive
+journal cutoff, including in clearing-aware horizon reviews. Historical
+replay checks the original income event, posting, mandate and enrollment
+status before the registration. External entitlement, authentic evidence,
+product-specific terms and enrolled portfolio income risk scenarios still
+require separate qualification. No external payment or order is submitted.

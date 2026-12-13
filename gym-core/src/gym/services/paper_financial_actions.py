@@ -7,6 +7,8 @@ from tempfile import TemporaryDirectory
 
 from ..adapters.persistence.financial_store import FinancialStore
 from ..domain.accounting.cash_fx import CashFXPhase
+from ..domain.accounting.double_entry_ledger import investment_income_transaction
+from ..domain.accounting.investment_income import IncomeEvent, IncomePhase
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
 from ..domain.paper_financial_actions import (
@@ -14,6 +16,7 @@ from ..domain.paper_financial_actions import (
     pending_cash_fx,
     require_account_risk_policy,
     validate_consumption,
+    validate_income_account,
     validate_request,
 )
 from ..domain.paper_financial_actions import (
@@ -76,8 +79,17 @@ def _predecessor(registry, request, terms, consumed):
     validate_consumption(request, terms, consumed)
     if instant(request["as_of"]) < account_predecessor_cutoff(previous):
         raise ValueError("financial action precedes authoritative account history")
-    if pending_account_operations(registry, request["account_id"]):
+    pending = set(pending_account_operations(registry, request["account_id"]))
+    income = isinstance(terms, IncomeEvent)
+    closing_income = income and terms.phase != IncomePhase.ACCRUE
+    if closing_income:
+        pending.discard(terms.clearing_key)
+    if pending:
         raise ValueError("paper account has an unfinished registered operation")
+    if income:
+        validate_income_account(previous, terms)
+        if not closing_income:
+            require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"])
     verified = verify_account_state(previous, ancestor_heads=[r["financial_journal_snapshot"]["head"]
                                                             for r in history[:-1]])
     account = verified["report"]["account"]
@@ -105,9 +117,9 @@ def _predecessor(registry, request, terms, consumed):
         if order["lifecycle"] != "CLOSED":
             terminal = order["terminal_reported_quanta"]
             closure_steps += 3 if terminal is None else 1 + int(order["filled_quanta"] < terminal)
-    require_revision_capacity(registry, previous, additional=(2 if execute else 1) + closure_steps,
+    require_revision_capacity(registry, previous, additional=(2 if execute or income and not closing_income else 1) + closure_steps,
                               closing_fx=settle)
-    if not settle:
+    if not settle and not closing_income:
         require_snapshot_headroom(registry, previous)
         if account["reconciliation_breaks"]:
             raise ValueError("financial admission requires a reconciled account")
@@ -126,6 +138,8 @@ def _apply_native(previous, request, terms, identity):
             receipt = store.register_portfolio_risk(terms, ((scope, prior.scope_seq),), committed_at=at)
         elif operation == CashFXPhase.EXECUTE.value:
             receipt = store.execute_cash_fx(scope, terms, prior.scope_seq, origin_frame_id=identity, committed_at=at)
+        elif isinstance(terms, IncomeEvent):
+            receipt = store.commit_transaction(investment_income_transaction(scope, terms), committed_at=at)
         else:
             receipt = store.settle_cash_fx(scope, terms, committed_at=at)
         if receipt.seq != prior.head.seq + 1:
