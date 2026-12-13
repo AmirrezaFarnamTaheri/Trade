@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
+from math import fsum, hypot, isfinite, sqrt
 
 from ..forecasts.proposals import SignalProvenance, TargetExposure
 from ..model import BookTop
@@ -14,7 +15,7 @@ from ..tmn_carry import TmnBorrowTerms, TmnCarryResult, simulate_tmn_borrow_carr
 
 @dataclass(frozen=True, slots=True)
 class FactorRiskSpec:
-    """Effective-dated 4-factor exposures + estimation-error variance."""
+    """Research factor exposures, residual variance and legacy uncertainty proxy."""
 
     instrument_id: str
     beta_market: float
@@ -44,6 +45,36 @@ class OfflineMarginResearchResult:
             raise ValueError("Offline margin research cannot grant funded authority")
 
 
+def _center_returns(values):
+    # Center around an observed value first: a constant series must remain
+    # exactly zero rather than acquire variance from rounding its mean.
+    origin = float(values[0])
+    shifted = [float(value) - origin for value in values]
+    mean = fsum(shifted) / len(shifted)
+    return [value - mean for value in shifted]
+
+
+def _joint_factor_coefficients(columns, target):
+    """Solve the standardized ridge normal equations (at most four factors)."""
+    n, size = len(target), len(columns)
+    # A small fixed penalty on standardized loadings keeps collinear systems
+    # invertible without favoring a factor merely because of its return scale.
+    matrix = [[fsum(a * b for a, b in zip(left, right)) / n + (1e-6 if i == j else 0.0)
+               for j, right in enumerate(columns)]
+              + [fsum(a * b for a, b in zip(left, target)) / n]
+              for i, left in enumerate(columns)]
+    for i in range(size):
+        for j in range(i + 1, size):
+            multiplier = matrix[j][i] / matrix[i][i]
+            for k in range(i, size + 1):
+                matrix[j][k] -= multiplier * matrix[i][k]
+    result = [0.0] * size
+    for i in reversed(range(size)):
+        result[i] = (matrix[i][-1] - fsum(matrix[i][j] * result[j]
+                                         for j in range(i + 1, size))) / matrix[i][i]
+    return result
+
+
 def estimate_four_factor_loadings(
     asset_rets: list[float],
     market_rets: list[float],
@@ -53,31 +84,46 @@ def estimate_four_factor_loadings(
     *,
     instrument_id: str,
 ) -> FactorRiskSpec:
-    """Closed-form single-factor-at-a-time shrunk projection (pure Python, zero numpy)."""
-    n = min(len(asset_rets), len(market_rets), len(fx_rets), len(liq_rets), len(metals_rets))
+    """Joint centered ridge fit on an explicitly aligned, finite return panel.
+
+    This is a research estimate, not authenticated or independently qualified
+    factor evidence. The caller must establish the common observation clock.
+    The legacy beta_se field remains a sample-size proxy, not a fitted error bar.
+    """
+    n = len(asset_rets)
+    panels = (asset_rets, market_rets, fx_rets, liq_rets, metals_rets)
+    if any(len(panel) != n for panel in panels):
+        raise ValueError("factor estimation requires aligned return panels of equal length")
+    try:
+        if any(not isfinite(value) for panel in panels for value in panel):
+            raise ValueError("factor estimation requires finite returns")
+    except (TypeError, OverflowError) as error:
+        raise ValueError("factor estimation requires finite numeric returns") from error
     if n < 10:
         return FactorRiskSpec(instrument_id, 1.0, 0.0, 0.0, 0.0, 0.04, 0.50)
 
-    def _beta(f: list[float]) -> float:
-        mf = sum(f[:n]) / n
-        ma = sum(asset_rets[:n]) / n
-        var = sum((f[i] - mf) ** 2 for i in range(n))
-        if var <= 1e-12:
-            return 0.0
-        cov = sum((f[i] - mf) * (asset_rets[i] - ma) for i in range(n))
-        return max(-3.0, min(3.0, cov / var))
-
-    bm = _beta(market_rets)
-    bfx = _beta(fx_rets)
-    bl = _beta(liq_rets)
-    bg = _beta(metals_rets)
-    resids = [
-        asset_rets[i] - (bm * market_rets[i] + bfx * fx_rets[i] + bl * liq_rets[i] + bg * metals_rets[i])
-        for i in range(n)
-    ]
-    mres = sum(resids) / n
-    idio_var = max(1e-6, sum((r - mres) ** 2 for r in resids) / max(1, n - 1))
-    return FactorRiskSpec(instrument_id, bm, bfx, bl, bg, idio_var, beta_se=1.0 / max(1.0, n**0.5))
+    try:
+        target = _center_returns(asset_rets)
+        factors = [_center_returns(panel) for panel in panels[1:]]
+        scales = [hypot(*factor) / sqrt(n) for factor in factors]
+        if not all(isfinite(scale) for scale in scales):
+            raise ValueError("factor return scale is not finite")
+        columns = [[value / scale for value in factor] if scale else [0.0] * n
+                   for factor, scale in zip(factors, scales)]
+        coefficients = _joint_factor_coefficients(columns, target)
+        if not all(isfinite(value) for value in coefficients):
+            raise ValueError("factor estimate is not finite")
+        betas = [max(-3.0, min(3.0, value / scale)) if scale else 0.0
+                 for value, scale in zip(coefficients, scales)]
+        residuals = [value - fsum(beta * factor for beta, factor in zip(betas, row))
+                     for value, row in zip(target, zip(*factors))]
+        residuals = _center_returns(residuals)
+        idio_var = fsum(value * value for value in residuals) / (n - 1)
+    except (OverflowError, ZeroDivisionError) as error:
+        raise ValueError("factor estimate exceeds the finite numeric range") from error
+    if not isfinite(idio_var):
+        raise ValueError("factor residual variance is not finite")
+    return FactorRiskSpec(instrument_id, *betas, max(1e-6, idio_var), beta_se=1.0 / sqrt(n))
 
 
 class DefensiveMacroController:

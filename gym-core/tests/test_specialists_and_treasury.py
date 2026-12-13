@@ -630,3 +630,65 @@ def test_allocator_rejects_unknown_stream_and_can_leave_all_capital_unallocated(
                            qualified_engines={"two"}, available_engines={"two"})
     empty = allocator.allocate(streams=(), qualified_engines={"one"}, available_engines={"one"})
     assert empty.cash_abstention == 1 and empty.shrunk_covariance == ()
+
+
+def test_macro_joint_factor_fit_recovers_correlated_exposures():
+    signals = [[0.02 if i & (1 << bit) else -0.02 for i in range(32)] for bit in range(4)]
+    market = signals[0]
+    fx = [0.8 * a + 0.6 * b for a, b in zip(market, signals[1])]
+    liquidity = [0.3 * a + 0.7 * c for a, c in zip(market, signals[2])]
+    metals = [0.5 * b + 0.5 * d for b, d in zip(signals[1], signals[3])]
+    betas = (0.7, -0.4, 1.2, 0.3)
+    asset = [0.001 + sum(beta * value for beta, value in zip(betas, row))
+             for row in zip(market, fx, liquidity, metals)]
+    result = estimate_four_factor_loadings(asset, market, fx, liquidity, metals, instrument_id="test:asset")
+    assert (result.beta_market, result.beta_fx_tmn, result.beta_liquidity, result.beta_metals) == pytest.approx(
+        betas, abs=1e-4)
+    assert result.idio_var == 1e-6
+
+
+def test_macro_collinear_factors_do_not_double_count_one_return_exposure():
+    market = [0.05, -0.05] * 16
+    constant = [0.01] * len(market)
+    result = estimate_four_factor_loadings([0.8 * value for value in market], market, market,
+                                           constant, constant, instrument_id="test:asset")
+    assert (result.beta_market, result.beta_fx_tmn) == pytest.approx((0.4, 0.4), abs=1e-5)
+    assert result.beta_liquidity == result.beta_metals == 0.0
+    assert result.idio_var == 1e-6
+
+
+@pytest.mark.parametrize("length", [5, 16])
+def test_macro_factor_fit_refuses_unmatched_return_panel(length):
+    panel = [0.01, -0.01] * length
+    with pytest.raises(ValueError, match="aligned"):
+        estimate_four_factor_loadings(panel, panel, panel[:-1], panel, panel, instrument_id="test:asset")
+
+
+@pytest.mark.parametrize("invalid", [float("nan"), float("inf"), -float("inf")])
+@pytest.mark.parametrize("length", [4, 16])
+def test_macro_factor_fit_refuses_nonfinite_returns_even_for_prior(invalid, length):
+    panel = [0.01] * length
+    with pytest.raises(ValueError, match="finite"):
+        estimate_four_factor_loadings(panel, [*panel[:-1], invalid], panel, panel, panel,
+                                     instrument_id="test:asset")
+
+
+def test_macro_factor_fit_retains_bounded_exposures_and_short_sample_prior():
+    short = [0.01] * 5
+    prior = estimate_four_factor_loadings(short, short, short, short, short, instrument_id="test:asset")
+    assert (prior.beta_market, prior.beta_fx_tmn, prior.beta_liquidity, prior.beta_metals,
+            prior.idio_var, prior.beta_se) == (1.0, 0.0, 0.0, 0.0, 0.04, 0.50)
+    market = [0.05, -0.05] * 16
+    constant = [0.0] * len(market)
+    bounded = estimate_four_factor_loadings([5 * value for value in market], market, constant,
+                                            constant, constant, instrument_id="test:asset")
+    assert bounded.beta_market == 3.0
+    assert bounded.idio_var == pytest.approx(0.01 * len(market) / (len(market) - 1))
+
+
+def test_macro_factor_fit_does_not_invent_exposures_from_constant_roundoff():
+    constant = [0.03] * 11
+    zero = [0.0] * len(constant)
+    result = estimate_four_factor_loadings(constant, constant, zero, zero, zero, instrument_id="test:asset")
+    assert (result.beta_market, result.beta_fx_tmn, result.beta_liquidity, result.beta_metals) == (0.0, 0.0, 0.0, 0.0)
+    assert result.idio_var == 1e-6
