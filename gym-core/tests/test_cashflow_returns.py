@@ -1,5 +1,5 @@
 from datetime import timedelta
-from decimal import Decimal
+from decimal import ROUND_UP, Decimal, Inexact, Rounded, localcontext
 
 import pytest
 
@@ -50,3 +50,23 @@ def test_unreconciled_or_ambiguous_input_rejects(change):
         params["quote_currency"] = "IRT"
     with pytest.raises(ValueError):
         evaluate_artifact(item)
+
+
+@pytest.mark.parametrize("kind", ["exponents", "rounding", "traps"])
+def test_artifact_cashflow_returns_are_independent_of_caller_context(kind):
+    item = artifact()
+    item["parameters"]["final_equity"] = "230"
+    expected = evaluate_artifact(item)
+    assert expected["result"]["net_profit_quote"] == 30
+    assert expected["result"]["modified_dietz_return_percent"] == 20
+    with localcontext() as context:
+        context.prec = 4
+        if kind == "exponents":
+            context.Emax, context.Emin = 2, -2
+        elif kind == "rounding":
+            context.rounding = ROUND_UP
+        else:
+            context.traps[Inexact] = context.traps[Rounded] = True
+        before = (context.prec, context.Emax, context.Emin, context.rounding, dict(context.traps), dict(context.flags))
+        assert evaluate_artifact(item) == expected
+        assert before == (context.prec, context.Emax, context.Emin, context.rounding, dict(context.traps), dict(context.flags))
