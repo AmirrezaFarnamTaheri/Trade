@@ -665,3 +665,27 @@ census, finite feasible returns and complete matched decision intervals.
 Single-challenger SPA is explicitly not applicable. These are prospective
 evaluation diagnostics, not independent final evidence, ML/RL promotion or
 funded authority.
+
+
+### Read-only portfolio membership discovery
+
+Before initial enrollment, run
+`gymctl workbench paper-portfolio-discover ROOT REQUEST.json --peer-root PEER`
+(repeat peer roots in the desired journal index order). The request contains
+exactly `schema: tradinggym-paper-portfolio-discovery/1`, `owner_id` and
+`mandate_id`. The command derives the complete declared owner/mandate
+census within each supplied existing journal and selected store, verifies
+canonical state history, previously recorded peers and reciprocal settlement
+receipts, and returns the exact `journal_refs` and `members` state anchors
+for an explicit subsequent enrollment request. It refuses empty supplied
+journals, duplicate account identities, missing known peers and groups
+exceeding eight accounts. Account status surfaces recovery and reconciliation
+requirements; candidate discovery is not policy approval. A single member is
+reported as insufficient for multi-account enrollment. No journal or account
+is created and no registration or financial instruction is submitted.
+Existing enrolled groups use `paper-portfolio-status` instead.
+
+The result proves membership only within the supplied local journals and
+their verified recorded relationships. It cannot discover unknown journal
+paths, authenticate owners or verify complete external custody. Enrollment
+still independently validates its state anchors, policy and settled accounts.

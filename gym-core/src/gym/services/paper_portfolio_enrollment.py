@@ -15,6 +15,7 @@ from .trading.account_twin import parse_portfolio_policy
 SCHEMA = "tradinggym-paper-portfolio-enrollment/1"
 RECORD = "PORTFOLIO_ENROLLMENT"
 STATUS_SCHEMA = "tradinggym-paper-portfolio-status/1"
+DISCOVERY_SCHEMA = "tradinggym-paper-portfolio-discovery/1"
 
 
 def _canonical_request(request, refs):
@@ -281,12 +282,19 @@ def _supervision_member(registry, request, member, at):
         "reconciliation_breaks": account["reconciliation_breaks"], "declared_trading_access_available": access}
 
 
-def _supervision_status(members, terms, at):
+def _member_recovery_status(members):
     if any(row["reconciliation_breaks"] for row in members):
         return "RECONCILIATION_REQUIRED"
     if any(row[name] for row in members for name in ("pending_operation_ids", "pending_order_ids",
             "pending_treasury_movements", "pending_cash_fx", "pending_income_claims")):
         return "RECOVERY_REQUIRED"
+    return None
+
+
+def _supervision_status(members, terms, at):
+    recovery = _member_recovery_status(members)
+    if recovery is not None:
+        return recovery
     if at < terms.valid_from:
         return "POLICY_NOT_YET_VALID"
     if at >= terms.expires_at:
@@ -362,3 +370,68 @@ def inspect_enrolled_portfolio(root, request, *, peer_roots=(), store="demo"):
     refs = [digest(str(path)) for path in paths]
     with read_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
         return _inspect_group(registries, request, now_utc())
+
+
+def _discovered_members(registries, request):
+    from .paper_account_history import journal_portfolio_member_ids
+
+    members = []
+    for ref, registry in registries.items():
+        owner, mandate = request["owner_id"], request["mandate_id"]
+        if current_enrollment(registry, owner, mandate) is not None:
+            raise ValueError("portfolio already enrolled; use paper-portfolio-status with all counterpart journals")
+        ids = journal_portfolio_member_ids(registry, owner, mandate)
+        if not ids:
+            raise ValueError("each supplied journal must contain a matching initialized account")
+        members.extend({"journal_ref": ref, "account_id": key} for key in ids)
+    if len(members) > 8 or len({row["account_id"] for row in members}) != len(members):
+        raise ValueError("portfolio discovery requires at most eight distinct account identities across journals")
+    return members
+
+
+def _discover_group(registries, request, at):
+    from .paper_account_history import require_recorded_portfolio_members
+    from .paper_clearing import verified_clearing_anchors
+    from .paper_fx_batch import validate_batch_anchors
+    from .paper_workspace import _verified_peer_pairs
+
+    refs = list(registries)
+    histories, states, projections, candidates = [], {}, [], []
+    for member in _discovered_members(registries, request):
+        ref, key = member["journal_ref"], member["account_id"]
+        history, projection = _supervision_member(registries[ref], request, member, at)
+        histories.append((ref, history))
+        states[ref, key] = set(history.identities)
+        projections.append(projection)
+        candidates.append({"journal_index": refs.index(ref), "account_id": key,
+                           "expected_state_id": projection["state_id"]})
+    for ref, history in histories:
+        require_recorded_portfolio_members(registries[ref], history, states)
+    pairs = _verified_peer_pairs(registries, histories)
+    if validate_batch_anchors(registries, request, states) is not None or verified_clearing_anchors(registries, request, states) is not None:
+        raise ValueError("previously enrolled portfolio receipts require the original enrollment")
+    membership = {"owner_id": request["owner_id"], "mandate_id": request["mandate_id"],
+                  "journal_refs": refs, "members": candidates}
+    return {"schema": DISCOVERY_SCHEMA, **membership, "membership_sha256": digest(membership),
+            "status": _member_recovery_status(projections) or (
+                "CANDIDATES_DISCOVERED" if len(candidates) >= 2 else "INSUFFICIENT_MEMBERS"),
+            "observed_at": iso(at), "account_status": projections, "cross_journal_pairs_verified": pairs,
+            "read_only": True, "supplied_journal_membership_verified": True,
+            "complete_portfolio_membership_verified": False, "owner_authenticated": False,
+            "enrollment_registered": False, "atomic_admission": False, "funded_authority": False}
+
+
+def discover_paper_portfolio(root, request, *, peer_roots=(), store="demo"):
+    """Read canonical unenrolled membership within explicitly supplied existing journals."""
+    from .paper_workspace import _assessment_paths, read_paper_journals
+
+    request = json.loads(json.dumps(request, allow_nan=False))
+    fields(request, "schema owner_id mandate_id")
+    if request["schema"] != DISCOVERY_SCHEMA:
+        raise ValueError("explicit portfolio discovery schema required")
+    for key in ("owner_id", "mandate_id"):
+        identifier(request[key], key)
+    paths = _assessment_paths(root, peer_roots)
+    refs = [digest(str(path)) for path in paths]
+    with read_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
+        return _discover_group(registries, request, now_utc())
