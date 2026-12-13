@@ -162,6 +162,20 @@ def hansen_spa(
     }
 
 
+def _validate_cpcv_labels(label_intervals, n_groups, n_test_groups, embargo):
+    if (type(label_intervals) not in (list, tuple)
+            or any(type(value) is not int for value in (n_groups, n_test_groups, embargo))
+            or n_groups < 3 or not 1 <= n_test_groups < n_groups
+            or len(label_intervals) < n_groups or embargo < 0):
+        raise ValueError("invalid CPCV split parameters")
+    for interval in label_intervals:
+        if (type(interval) not in (tuple, list) or len(interval) != 2
+                or any(type(value) is not int for value in interval) or interval[0] > interval[1]):
+            raise ValueError("CPCV requires closed integer label intervals")
+    if any(left[0] > right[0] for left, right in itertools.pairwise(label_intervals)):
+        raise ValueError("CPCV label intervals must be in chronological start order")
+
+
 def purged_cpcv_splits(
     label_intervals: list[tuple[int, int]],
     *,
@@ -170,9 +184,8 @@ def purged_cpcv_splits(
     embargo: int = 1,
 ) -> list[dict]:
     """Generate combinatorial purged & embargoed CV folds preventing label overlap leakage (S014)."""
+    _validate_cpcv_labels(label_intervals, n_groups, n_test_groups, embargo)
     n = len(label_intervals)
-    if n_groups < 3 or not 1 <= n_test_groups < n_groups or n < n_groups or embargo < 0:
-        raise ValueError("invalid CPCV split parameters")
     # Partition indices into n_groups contiguous blocks.
     edges = [round(i * n / n_groups) for i in range(n_groups + 1)]
     blocks = [list(range(edges[i], edges[i + 1])) for i in range(n_groups)]

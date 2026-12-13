@@ -163,3 +163,37 @@ def test_causal_ewmac_vol_targeting_edge_of_band_and_factor_ic_prototypes():
         r_by_d[day] = {f"A{i}": 0.005 * i + rng.gauss(0.0, 0.002) for i in range(10)}
     ic = factor_ic_analysis(f_by_d, r_by_d, purge_step=2, seed=1)
     assert ic["mean_rank_ic"] > 0.7 and abs(ic["placebo_mean_rank_ic"]) < 0.3 and ic["registered_trial"] is False
+
+
+def test_purged_cpcv_refuses_nonchronological_labels_before_partitioning():
+    # The second test group previously used 4 as its lower bound, missing its
+    # second label at 2 and leaking the first training label at 2.
+    intervals = [(2, 2), (10, 10), (4, 4), (2, 2), (30, 30), (40, 40)]
+    with pytest.raises(ValueError, match="chronological"):
+        purged_cpcv_splits(intervals, n_groups=3, n_test_groups=1, embargo=0)
+
+
+@pytest.mark.parametrize("invalid", [(2, 1), (True, 2), (1, 2.5), (1,), "12"])
+def test_purged_cpcv_rejects_invalid_closed_label_intervals(invalid):
+    intervals = [(0, 0), invalid, (4, 4)]
+    with pytest.raises(ValueError, match="label interval"):
+        purged_cpcv_splits(intervals, n_groups=3, n_test_groups=1, embargo=0)
+
+
+@pytest.mark.parametrize("kwargs", [{"n_groups": 3.0}, {"n_test_groups": True}, {"embargo": 0.5}])
+def test_purged_cpcv_rejects_noninteger_partition_parameters(kwargs):
+    params = {"n_groups": 3, "n_test_groups": 1, "embargo": 0, **kwargs}
+    with pytest.raises(ValueError, match="split parameters"):
+        purged_cpcv_splits([(0, 0), (1, 1), (2, 2)], **params)
+
+
+def test_purged_cpcv_preserves_duplicate_start_times_and_variable_label_lengths():
+    intervals = [(0, 1), (1, 7), (1, 1), (3, 4), (5, 8), (9, 10)]
+    splits = purged_cpcv_splits(intervals, n_groups=3, n_test_groups=1, embargo=1)
+    assert len(splits) == 3
+    for split in splits:
+        end = max(intervals[i][1] for i in split["test_idx"])
+        for index in split["train_idx"]:
+            start, finish = intervals[index]
+            assert not any(start <= intervals[i][1] and intervals[i][0] <= finish for i in split["test_idx"])
+            assert not end < start <= end + 1
