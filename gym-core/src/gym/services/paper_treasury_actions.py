@@ -92,7 +92,10 @@ def _register(registry, request, consumed_at, *, coordinated=False):
             raise ValueError("treasury action request identity is bound to different inputs")
         return registration
     from .paper_account_transfer_records import require_unpaired_treasury_action
+    from .paper_clearing import require_unused_clearing_ids
 
+    if request["operation"]["type"].endswith("_INITIATE"):
+        require_unused_clearing_ids(registry, (request["operation"]["movement_id"],))
     require_unpaired_treasury_action(registry, request)
     previous = _current(registry, request, consumed_at)
     if not coordinated and not request["operation"]["type"].endswith("ACKNOWLEDGE"):
@@ -132,6 +135,11 @@ def _simulate(registration, previous):
                                              capture_access=version == 2)
     if digest(current) != registration["planned_treasury_sha256"]:
         raise ValueError("frozen treasury transition differs from its registered plan")
+    return simulate_treasury_steps(previous, current, steps, registration)
+
+
+def simulate_treasury_steps(previous, current, steps, registration):
+    """Prepare private native cash effects before atomic account publication."""
     artifact = previous["financial_journal_snapshot"]
     if not steps:
         return current, artifact, previous["report"]["account"], []

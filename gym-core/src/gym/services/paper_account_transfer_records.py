@@ -136,6 +136,9 @@ def initial_transfer(registry, request):
     if request["operation"]["type"] in ("INITIATE", *NET_OPERATIONS):
         if rows:
             raise ValueError("paired transfer identity cannot be reused")
+        from .paper_clearing import require_unused_clearing_ids
+
+        require_unused_clearing_ids(registry, (request["transfer_id"],))
         return None
     if len(initial) != 1 or len(rows) != 1:
         raise ValueError("paired acknowledgement requires one unacknowledged registered initiation")

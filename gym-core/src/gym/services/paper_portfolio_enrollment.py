@@ -119,6 +119,7 @@ def _verify_registration(registries, refs, request, body, terms, risk):
         require_journal_portfolio_members,
         require_recorded_portfolio_members,
     )
+    from .paper_clearing import validate_clearing_anchors
     from .paper_fx_batch import validate_batch_anchors
     from .paper_workspace import (
         _assessment_cash_policy,
@@ -141,6 +142,7 @@ def _verify_registration(registries, refs, request, body, terms, risk):
         require_recorded_portfolio_members(registries[ref], history, states)
     _verified_peer_pairs(registries, histories)
     validate_batch_anchors(registries, request, states)
+    validate_clearing_anchors(registries, request, states)
     return states
 
 

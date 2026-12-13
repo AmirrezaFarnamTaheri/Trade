@@ -476,3 +476,85 @@ The three equally weighted 16/64, 32/128 and 64/256 forecasts use a fixed scalar
 Run `gymctl --data DATA research raw-replay-audit packet.json` with fields `symbol`, `from` and `to` (zoned ISO timestamps). The read-only verifier examines every stored trade and book top received in the half-open interval. It refuses windows over 10,000 rows per source. Split larger intervals at receipt timestamps. It reads closed segments from the store's raw directory and checks the archive digest, frame sequence and raw payload hash before comparing the normalized trade or each side of the published book. Separate bid and ask frames are supported. The process returns nonzero for unsupported legacy references, modified rows, empty windows or missing archives.
 
 Schema 7 records both side references on newly published book tops. Schema 6 remains readable and its historical rows retain unknown side references. A successful result establishes correspondence for stored rows in the named window. Feed completeness, market rules, fee vintages, forward outcomes and venue execution require their own evidence.
+
+### Persistent multilateral clearing and statement reconciliation
+
+Use `gymctl workbench paper-clearing ROOT INPUT --peer-root PEER` with
+the complete enrolled group, including verification-only journals.
+The request schema is `tradinggym-paper-clearing/1`. Its operations are:
+
+| Operation | Exact additional fields |
+|---|---|
+| `INITIATE` | `plan` (the complete existing clearing-plan request, including portfolio guard), `settlement_due_at` |
+| `RECONCILE` | `owner_id`, `mandate_id`, `clearing_id`, `request_id`, `as_of`, `expires_at`, `statement`, `signature` |
+| `MARK_OVERDUE` | `owner_id`, `mandate_id`, `clearing_id`, `request_id`, `as_of`, `expires_at` |
+| `READ` | `owner_id`, `mandate_id`, `clearing_id` |
+
+For a new initiation supply `--trusted-venue-key FILE` containing exactly
+32 raw bytes of an Ed25519 public key obtained independently from the
+intended evidence source. The key is pinned into the original clearing
+identity, not supplied by a reconciliation statement. It cannot be
+substituted during recovery. The initiation consumes the clearing ID and
+all constituent obligation IDs in each selected journal. Reuse by another
+clearing, new paired transfer or new ordinary treasury movement is refused.
+A group has at most one unresolved clearing. The complete declared enrolled
+membership, cash marks, access and agreement clocks are checked before
+publication; the bounded future settlement deadline must be covered by
+the declared agreement and participant access. Native risk assessment
+includes pending custody, successful settlement, return and full write-off.
+
+All debtor net principal is moved from available cash to clearing-specific
+in-transit custody; gross fees are charged individually and never refunded
+by a return. Creditors receive no spendable principal before matching
+settlement evidence. Each local participant revision and reciprocal receipt
+is published within the existing durable attached-journal transaction. All
+original journals participate, including those without a monetary effect.
+The receipts chain exact obligation, request and predecessor identities,
+pinned key, actual native financial effects and resulting member anchors.
+New account operations and policy registration refuse unresolved clearing
+or inconsistent surviving counterparts.
+
+A reconciliation statement uses `tradinggym-paper-clearing-statement/1`
+and contains exactly `schema`, `statement_id`, `clearing_sha256` (the
+original identity returned by initiation), `venue_id`, `asset`,
+`observed_at`, `known_at`, `status`, and `positions`. Every position
+contains `account_id`, `paid_quanta`, `received_quanta` and
+`fee_quanta`, all amounts exact nonnegative denomination integers. The
+64-byte signature is lowercase hexadecimal of Ed25519 over ASCII JSON,
+sorted keys, compact separators, no NaN. A matching terminal statement
+requires every participant and exact amounts. Its venue, denomination,
+identity and chronological evidence must match the pinned original.
+Statement IDs are consumed per declared venue and cannot be reused.
+
+- `PENDING`: prefunded custody, no creditor principal released.
+- `SUSPENSE`: a signed mismatch/unmatched statement or local overdue
+  quarantine; no partial credit; outstanding debtor principal is moved
+  to non-spendable suspense. Local overdue is not evidence of default.
+- `DEFAULTED`: signed default observation after the settlement deadline,
+  with outstanding suspense and discrepancies retained.
+- `SETTLED`: matched signed settlement; exact net payer/receiver flows,
+  original fees retained.
+- `RETURNED`: matched signed return of all outstanding principal, no
+  creditor credit, fees retained.
+- `WRITTEN_OFF`: matched signed write-off only after recorded default;
+  outstanding payer principal becomes write-off expense, no creditor credit.
+
+Exact retries return the original historical receipt and state, without
+reapplying money; `READ` verifies the latest receipt for the selected
+clearing under coherent read-only journal locks. Recovery can resolve an
+outstanding obligation after the admission agreement or risk mandate
+expires, but must keep every original counterpart and current custody
+state. It cannot create new obligations, change the pinned key or reopen
+a terminal result. A surviving counterpart detects independently restored
+or inconsistent peers; recovery refuses the operation rather than
+manufacturing missing history. A simultaneous rollback of all copies
+requires an independent trusted anchor, not provided by local receipts.
+
+This is a bounded local PAPER lifecycle and offline reconciliation against
+an independently supplied signing key. It neither contacts an external
+venue nor establishes the real-world identity of the key owner, confirms
+actual external settlement finality, models partial external distributions,
+or grants funded authority. Signed mismatches retain differences and
+quarantine the whole set rather than imputing a distribution. Production
+venue adapters, credentialed evidence retrieval and independently trusted
+external finality remain separate qualification requirements.

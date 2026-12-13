@@ -147,13 +147,18 @@ def verify_treasury_lineage(registry, record, previous):
     current = treasury_state(record)
     expected = treasury_state(previous if previous else {"opening_declaration": record["opening_declaration"]})
     if previous is None:
-        if current != expected:
+        if current != expected or record["report"].get("clearing") is not None:
             raise ValueError("initial treasury state differs from its immutable opening declaration")
         return
     row = registry.event_query("SELECT id,body FROM {events} WHERE id=?", (record["parent"],)).fetchone()
     registration = registry.read_record(*row) if row else None
     if registration is not None and registration.get("record_type") == "ACCOUNT_TRANSFER_LEG":
         verify_account_transfer_lineage(registry, record, previous, registration)
+        return
+    if record["report"].get("clearing") is not None or (registration is not None and registration.get("record_type") == "PAPER_CLEARING_LEG"):
+        from .paper_clearing import verify_clearing_lineage
+
+        verify_clearing_lineage(registry, record, previous, registration)
         return
     if current == expected and (registration is None or registration.get("record_type") != "TREASURY_ACTION"):
         return
@@ -235,9 +240,11 @@ def append_account_state(registry, parent, opening, previous, report, artifact, 
 
 def pending_account_operations(registry, account_id):
     rows = registry.event_query("SELECT a.id FROM {events} a WHERE json_extract(a.body,'$.family')=? "
-        "AND json_extract(a.body,'$.record_type') IN ('DECISION','TREASURY_ACTION','ORDER_ACTION','ACCOUNT_TRANSFER_LEG','FINANCIAL_ACTION') "
+        "AND json_extract(a.body,'$.record_type') IN ('DECISION','TREASURY_ACTION','ORDER_ACTION','ACCOUNT_TRANSFER_LEG','FINANCIAL_ACTION','PAPER_CLEARING_LEG') "
         "AND json_extract(a.body,'$.store')=? AND json_extract(a.body,'$.account_id')=? "
         "AND NOT EXISTS (SELECT 1 FROM {events} r WHERE r.parent=a.id AND json_extract(r.body,'$.family')=? "
         "AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE')",
         (FAMILY, registry.store, account_id, FAMILY)).fetchall()
-    return [row[0] for row in rows] + pending_transfers(registry, account_id)
+    from .paper_clearing import pending_clearings
+
+    return [row[0] for row in rows] + pending_transfers(registry, account_id) + pending_clearings(registry, account_id)

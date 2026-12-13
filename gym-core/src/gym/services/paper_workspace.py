@@ -430,6 +430,7 @@ def _assessment_inputs(registries, refs, members, request, at, order, risk, scen
 
 
 def _guard_inputs(registries, refs, request, *, consumed_at):
+    from .paper_clearing import validate_clearing_anchors
     from .paper_fx_batch import validate_batch_anchors
     from .paper_portfolio_enrollment import validate_enrolled_portfolio
 
@@ -457,6 +458,7 @@ def _guard_inputs(registries, refs, request, *, consumed_at):
         from ..domain.persistent_paper_treasury import pending_movements, treasury_state
 
         validate_batch_anchors(registries, request, member_states)
+        validate_clearing_anchors(registries, request, member_states)
         if any(pending_movements(treasury_state(history[-1])) for _, history in histories):
             raise ValueError("enrolled portfolio has pending treasury movements; settle before new execution")
     return risk, histories, inputs, enrollment, _verified_peer_pairs(registries, histories)
@@ -620,24 +622,34 @@ def assess_paper_portfolio(root, request, *, peer_roots=(), store="demo"):
         return _browser_numbers(result)
 
 
-def _preview_clearing_effects(registries, refs, request, guard, consumed):
+def prepare_clearing_plan(registries, refs, request, guard, consumed, *, additional=1):
+    """Prepare exact enrolled predecessors and native legs without publication."""
+    if type(guard) is not dict:
+        raise ValueError("clearing requires an enrolled portfolio guard")
     members, _, scale, _ = validate_clearing_plan(request, consumed_at=consumed)
     validate_portfolio_guard(guard, next(iter(members)))
     guard_members = {row["account_id"]: row["expected_state_id"] for row in guard["members"]}
     if any(guard_members.get(key) != row["expected_state_id"] for key, row in members.items()):
         raise ValueError("clearing participants require matching enrolled guard states")
-    risk, histories, inputs, enrollment, pairs = prepare_enrolled_cash_guard(
+    assessment = prepare_enrolled_cash_guard(
         registries, refs, {**request, "portfolio_guard": guard}, consumed_at=consumed)
+    risk, histories, _, _, _ = assessment
     if scale.asset not in risk.policy.cash_assets:
         raise ValueError("clearing requires an explicit registered cash mark")
     previous = {}
     for ref, history in histories:
         state = history[-1]
         if state["account_id"] in members:
-            require_revision_capacity(registries[ref], state)
+            require_revision_capacity(registries[ref], state, additional=additional)
             require_snapshot_headroom(registries[ref], state)
             previous[state["account_id"]] = state
     positions, plans = plan_multilateral_net_settlement(previous, request, consumed_at=consumed)
+    return assessment, positions, plans
+
+
+def _preview_clearing_effects(registries, refs, request, guard, consumed):
+    assessment, positions, plans = prepare_clearing_plan(registries, refs, request, guard, consumed)
+    risk, _, inputs, enrollment, pairs = assessment
     projected = {}
     for key, (_, steps) in plans.items():
         scope = account_scope(key)

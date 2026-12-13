@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .common import _strict_offline_json
 
-WRITES = ("paper-account-transfer", "paper-history-migrate", "portfolio-horizon-review", "paper-portfolio-enroll", "paper-fx-batch")
+WRITES = ("paper-account-transfer", "paper-history-migrate", "portfolio-horizon-review", "paper-portfolio-enroll", "paper-fx-batch", "paper-clearing")
 READS = ("paper-history-storage", "portfolio-horizon-read", "paper-portfolio-assess", "paper-fx-plan", "paper-clearing-plan")
 COMPLETION_ACTIONS = WRITES + READS
 NOTIFICATION_ACTIONS = ("portfolio-notification-queue", "portfolio-notification-read", "portfolio-notification-dispatch",
@@ -169,13 +169,23 @@ def _add_completion_arguments(actions):
         parser.add_argument("--store", choices=("demo", "live"), default="demo")
         if action == "paper-account-transfer":
             parser.add_argument("--destination-root", type=Path, help="second local journal for cross-journal settlement")
-        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch", "paper-fx-plan", "paper-clearing-plan"):
+        if action == "paper-clearing":
+            parser.add_argument("--trusted-venue-key", type=Path, help="32 raw Ed25519 public key bytes, pinned on initiation")
+        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch", "paper-fx-plan", "paper-clearing-plan", "paper-clearing"):
             parser.add_argument("--peer-root", action="append", type=Path, default=[],
                                 help="explicit additional local journal; repeat in membership index order")
 
 
 def _completion_command(args):
     action = args.workbench_action
+    if action == "paper-clearing":
+        from ..services.paper_clearing import apply_paper_clearing
+
+        key = None
+        if args.trusted_venue_key is not None:
+            with args.trusted_venue_key.open("rb") as source:
+                key = source.read(33)
+        return apply_paper_clearing(args.root, _input(args), peer_roots=args.peer_root, store=args.store, trusted_venue_public_key=key)
     if action == "paper-clearing-plan":
         from ..services.paper_workspace import preview_paper_clearing
 
