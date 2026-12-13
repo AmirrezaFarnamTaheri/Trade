@@ -22,6 +22,7 @@ from .order_attempt import (
 from .settlement_buy import CONTINGENT_BUY_PLAN, PLAN_PREFIX, ContingentBuyPlan
 
 PORTFOLIO_RISK_MANDATE = "PORTFOLIO_RISK_MANDATE"
+_INCOME_EVENT_KINDS = frozenset(phase.value for phase in IncomePhase)
 
 class AccountClass(StrEnum):
     ASSET_AVAILABLE = "ASSET_AVAILABLE"
@@ -193,7 +194,7 @@ class AccountingTransaction:
     def _validate_income(self):
         event = self.income_event
         if event is None:
-            if (self.idempotency_key.startswith(INCOME_PREFIX) or self.event_kind in IncomePhase
+            if (self.idempotency_key.startswith(INCOME_PREFIX) or self.event_kind in _INCOME_EVENT_KINDS
                     or any(p.account.sub_key.startswith(INCOME_PREFIX) for p in self.postings)):
                 raise ValueError("investment income namespace requires typed events")
             return
