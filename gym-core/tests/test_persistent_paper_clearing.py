@@ -10,6 +10,7 @@ from fractions import Fraction
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
+from gym.domain.model import iso, parse_ts
 from gym.domain.paper_clearing_lifecycle import (
     SCHEMA,
     STATEMENT_SCHEMA,
@@ -372,8 +373,11 @@ def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group
     assert scheduled["kind"] == "CLEARING_RECONCILIATION_REVIEW"
     assert scheduled["operation_id"] == pending["receipt_sha256"]
     assert scheduled["status"] == "WAIT_UNTIL_DUE"
-    assert blocked["recovery_schedule"]["next_review_at"] == blocked["clearing"]["settlement_due_at"]
-    clock[0] = AT + timedelta(minutes=1)
+    deadline = AT + timedelta(minutes=1)
+    assert parse_ts(blocked["clearing"]["settlement_due_at"]) == deadline
+    assert scheduled["due_at"] == iso(deadline)
+    assert blocked["recovery_schedule"]["next_review_at"] == iso(deadline)
+    clock[0] = deadline
     due = inspect({**packet, "expected_checkpoint_sha256": blocked["checkpoint_sha256"]})
     assert due["recovery_schedule"]["reviews"][0]["status"] == "REVIEW_DUE"
     assert due["checkpoint_sha256"] == blocked["checkpoint_sha256"]
