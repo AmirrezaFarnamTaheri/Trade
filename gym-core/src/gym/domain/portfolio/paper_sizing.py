@@ -246,7 +246,24 @@ def choose_cash_allocation(policy, scopes, candidates, weights, max_marked_loss)
     return result
 
 
-def choose_cash_alternatives(policy, scopes, candidates, weights, max_marked_loss):
+def cash_allocation_targets(policy, scopes, weights):
+    assets = policy.cash_assets
+    opening = {scope: policy.cash_marked_values(balances) for scope, (balances, _) in scopes.items()}
+    before = {asset: sum(values[asset] for values in opening.values()) for asset in assets}
+    return opening, before, _cash_targets(assets, before, weights)
+
+
+def cash_allocation_no_trade(policy, scopes, weights, max_marked_loss):
+    _cash_fraction(max_marked_loss)
+    _, before, targets = cash_allocation_targets(policy, scopes, weights)
+    gap = _allocation_deviation(before, targets)
+    return {"selected": (), "selected_candidates": (), "before_values": before, "target_values": targets,
+            "projected_values": before, "deviation_before": gap, "deviation_after": gap,
+            "marked_loss_budget_used": Fraction(0), "net_marked_loss": Fraction(0),
+            "subsets_considered": 1, "risk_report": None}
+
+
+def choose_cash_alternatives(policy, scopes, candidates, weights, max_marked_loss, *, respect_target_gaps=False):
     """Find the exact best combination of zero or one native candidate per account.
 
     Fixed preconversion targets and the sum of positive marked losses prevent
@@ -257,9 +274,7 @@ def choose_cash_alternatives(policy, scopes, candidates, weights, max_marked_los
     count, choices = _cash_choices(scopes, candidates)
     budget = _cash_fraction(max_marked_loss)
     assets = policy.cash_assets
-    opening = {scope: policy.cash_marked_values(balances) for scope, (balances, _) in scopes.items()}
-    before = {asset: sum(values[asset] for values in opening.values()) for asset in assets}
-    targets = _cash_targets(assets, before, weights)
+    opening, before, targets = cash_allocation_targets(policy, scopes, weights)
     initial_gap = _allocation_deviation(before, targets)
     deltas, losses = {}, {}
     for scope, options in candidates.items():
@@ -276,6 +291,9 @@ def choose_cash_alternatives(policy, scopes, candidates, weights, max_marked_los
         if not subset or loss > budget:
             continue
         values = {asset: before[asset] + sum(deltas[candidate][asset] for candidate in subset) for asset in assets}
+        if respect_target_gaps and any(not min(before[asset], targets[asset]) <= values[asset] <= max(before[asset], targets[asset])
+                                       for asset in assets):
+            continue
         score = (_allocation_deviation(values, targets), loss, len(subset),
                  tuple((scope.account_id, key) for scope, key in subset))
         if score >= best:

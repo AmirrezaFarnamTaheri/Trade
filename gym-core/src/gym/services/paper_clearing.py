@@ -195,12 +195,18 @@ def _require_anchors(registries, body, member_states):
             raise ValueError("clearing receipt counterpart lacks its native leg")
 
 
-def validate_clearing_anchors(registries, request, member_states):
+def verified_clearing_anchors(registries, request, member_states):
+    """Check reciprocal lineage without requiring the obligation to be closed."""
     body = _reciprocal(registries, request)
     if body is not None:
         _require_anchors(registries, body, member_states)
-        if body["status"] in PENDING:
-            raise ValueError("enrolled portfolio has an unresolved multilateral clearing")
+    return body
+
+
+def validate_clearing_anchors(registries, request, member_states):
+    body = verified_clearing_anchors(registries, request, member_states)
+    if body is not None and body["status"] in PENDING:
+        raise ValueError("enrolled portfolio has an unresolved multilateral clearing")
 
 
 def _histories(registries, body):

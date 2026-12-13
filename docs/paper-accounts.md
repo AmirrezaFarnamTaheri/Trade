@@ -544,3 +544,29 @@ replay checks the original income event, posting, mandate and enrollment
 status before the registration. External entitlement, authentic evidence,
 product-specific terms and enrolled portfolio income risk scenarios still
 require separate qualification. No external payment or order is submitted.
+
+### Coherent enrolled portfolio supervision
+
+Use `gymctl workbench paper-portfolio-status ROOT INPUT --peer-root PEER`
+with all original enrolled journals. The input is an object containing
+`schema: tradinggym-paper-portfolio-status/1`, `owner_id`, `mandate_id`
+and optionally `expected_checkpoint_sha256`.
+
+The read-only route checks reciprocal enrollment, every known member,
+native historical state anchors, paired transfer counterparts, latest FX
+batch and clearing receipts under coherent journal locks. It reports
+outstanding native operations, orders, treasury movements, cash FX,
+income and clearing custody, declared access and policy expiry. Expired
+policies and unresolved obligations remain inspectable: recovery states
+are reported instead of being mistaken for permission to trade.
+`READY_FOR_ASSESSMENT` means only that these local prerequisites are
+not blocked, not risk admission or a financial grant.
+
+Retain the returned `checkpoint_sha256` independently of the journal
+group and pass it for an exact comparison on restart. It binds the
+enrollment, current member states, pending operation identities and
+reciprocal receipt heads. A legitimate intervening change also invalidates
+an old exact checkpoint; the caller must inspect and reconcile it before
+advancing the trusted checkpoint. No external venue evidence is invented,
+no account or registry row is changed, and unknown journals outside the
+declared group are not discoverable by this route.

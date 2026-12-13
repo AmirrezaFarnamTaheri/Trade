@@ -451,3 +451,25 @@ def test_fx_plan_sizes_native_candidate_from_destination_quanta(batch):
     with pytest.raises(ValueError, match="capacity|cash"):
         plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
     assert journal_metadata(roots) == before
+
+
+def test_fx_plan_derives_candidate_sizes_without_aggregate_gap_overshoot(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, _, packet = batch
+    before = journal_metadata(roots)
+    value = plan_packet(packet)
+    value["derive_cash_targets"] = True
+    result = plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    assert result["status"] == "PROPOSED"
+    assert result["sizing"] and all(row["status"] == "SIZED" for row in result["sizing"].values())
+    for asset, target in result["target_values"].items():
+        initial, projected = Fraction(result["before_values"][asset]), Fraction(result["projected_values"][asset])
+        assert min(initial, Fraction(target)) <= projected <= max(initial, Fraction(target))
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+    value["target_cash_weights"] = {"USDT": "1", "USD": "0", "TMN": "0"}
+    no_trade = plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    assert no_trade["status"] == "NO_IMPROVING_FEASIBLE_ALLOCATION" and no_trade["execution"] is None
+    assert all(row["status"] == "NO_FEASIBLE_GAP" for row in no_trade["sizing"].values())
+    assert journal_metadata(roots) == before

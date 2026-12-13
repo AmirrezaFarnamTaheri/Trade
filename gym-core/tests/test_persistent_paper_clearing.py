@@ -334,3 +334,50 @@ def test_enrolled_account_cannot_accrue_unguarded_product_income(group):
     with pytest.raises(ValueError, match="guarded group cash execution"):
         paper_financial_actions.apply_paper_financial_action(locations["a"], packet)
     assert persistent_paper.read_paper_account(locations["a"], "a") == accounts["a"]
+
+
+def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group, tmp_path, capsys):
+    from gym.cli import main
+    from gym.services.paper_portfolio_enrollment import inspect_enrolled_portfolio
+    from tests.test_paper_fx_batch import journal_metadata
+
+    roots, _, accounts, _, _, _ = group
+    packet = {"schema": "tradinggym-paper-portfolio-status/1", "owner_id": "owner", "mandate_id": "mandate"}
+
+    def inspect(value=packet):
+        before = journal_metadata(roots)
+        result = inspect_enrolled_portfolio(roots[0], value, peer_roots=roots[1:])
+        assert journal_metadata(roots) == before
+        return result
+
+    initial = inspect()
+    assert initial["status"] == "READY_FOR_ASSESSMENT"
+    assert initial["read_only"] and not initial["funded_authority"]
+    assert inspect({**packet, "expected_checkpoint_sha256": initial["checkpoint_sha256"]}) == initial
+    assert {row["account_id"] for row in initial["members"]} == set(accounts)
+    pending = apply(group)
+    blocked = inspect()
+    assert blocked["status"] == "RECOVERY_REQUIRED"
+    assert blocked["clearing"]["receipt_sha256"] == pending["receipt_sha256"]
+    assert blocked["clearing"]["status"] == "PENDING"
+    observer = next(row for row in blocked["members"] if row["account_id"] == "observer")
+    assert observer["state_id"] == accounts["observer"]["state_id"]
+    assert pending["receipt_sha256"] in observer["pending_operation_ids"]
+    assert blocked["checkpoint_sha256"] != initial["checkpoint_sha256"]
+    with pytest.raises(ValueError, match="checkpoint"):
+        inspect({**packet, "expected_checkpoint_sha256": initial["checkpoint_sha256"]})
+    if len(roots) > 1:
+        with pytest.raises(ValueError, match="journal|membership|counterpart"):
+            inspect_enrolled_portfolio(roots[0], packet)
+    final = apply(group, closure(group, pending, "SETTLED"))
+    closed = inspect()
+    assert closed["status"] == "POLICY_EXPIRED"
+    assert closed["clearing"]["receipt_sha256"] == final["receipt_sha256"]
+    assert all(not row["pending_operation_ids"] for row in closed["members"])
+    path = tmp_path / "portfolio-status.json"
+    path.write_text(json.dumps({**packet, "expected_checkpoint_sha256": closed["checkpoint_sha256"]}), encoding="utf-8")
+    arguments = ["workbench", "paper-portfolio-status", str(roots[0]), str(path)]
+    for root in roots[1:]:
+        arguments.extend(("--peer-root", str(root)))
+    assert main(arguments) == 0
+    assert json.loads(capsys.readouterr().out) == closed

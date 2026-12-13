@@ -7,7 +7,7 @@ from pathlib import Path
 from .common import _strict_offline_json
 
 WRITES = ("paper-account-transfer", "paper-history-migrate", "portfolio-horizon-review", "paper-portfolio-enroll", "paper-fx-batch", "paper-clearing")
-READS = ("paper-history-storage", "portfolio-horizon-read", "paper-portfolio-assess", "paper-fx-plan", "paper-clearing-plan")
+READS = ("paper-history-storage", "portfolio-horizon-read", "paper-portfolio-assess", "paper-fx-plan", "paper-clearing-plan", "paper-portfolio-status")
 COMPLETION_ACTIONS = WRITES + READS
 NOTIFICATION_ACTIONS = ("portfolio-notification-queue", "portfolio-notification-read", "portfolio-notification-dispatch",
                         "portfolio-notification-reconcile", "portfolio-notification-acknowledge")
@@ -162,7 +162,7 @@ def _add_completion_arguments(actions):
     for action in COMPLETION_ACTIONS:
         parser = actions.add_parser(action, help="operate or inspect explicit canonical PAPER research")
         parser.add_argument("root", type=Path)
-        if action in WRITES or action in ("paper-portfolio-assess", "paper-fx-plan", "paper-clearing-plan"):
+        if action in WRITES or action in ("paper-portfolio-assess", "paper-fx-plan", "paper-clearing-plan", "paper-portfolio-status"):
             parser.add_argument("input", type=Path, help="strict declared operation JSON")
         else:
             parser.add_argument("account_id" if action == "paper-history-storage" else "record_id")
@@ -173,13 +173,17 @@ def _add_completion_arguments(actions):
             parser.add_argument("--trusted-venue-key", type=Path, help="32 raw Ed25519 public key bytes, pinned on initiation")
             parser.add_argument("--expected-clearing-head", help="independently retained latest group receipt SHA-256")
             parser.add_argument("--statement-endpoint", help="configured HTTPS signed statement feed; READ only")
-        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch", "paper-fx-plan", "paper-clearing-plan", "paper-clearing"):
+        if action in ("paper-portfolio-assess", "paper-portfolio-enroll", "paper-account-transfer", "paper-fx-batch", "paper-fx-plan", "paper-clearing-plan", "paper-clearing", "paper-portfolio-status"):
             parser.add_argument("--peer-root", action="append", type=Path, default=[],
                                 help="explicit additional local journal; repeat in membership index order")
 
 
 def _completion_command(args):
     action = args.workbench_action
+    if action == "paper-portfolio-status":
+        from ..services.paper_portfolio_enrollment import inspect_enrolled_portfolio
+
+        return inspect_enrolled_portfolio(args.root, _input(args), peer_roots=args.peer_root, store=args.store)
     if action == "paper-clearing":
         from ..services.paper_clearing import apply_paper_clearing
 

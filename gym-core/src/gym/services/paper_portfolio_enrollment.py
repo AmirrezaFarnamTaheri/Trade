@@ -4,7 +4,7 @@ import json
 
 from ..domain.decision_contracts import digest_ref, identifier
 from ..domain.market_models import fields, instant
-from ..domain.model import now_utc
+from ..domain.model import iso, now_utc
 from ..domain.paper_account_transfers import require_settled_account
 from ..domain.persistent_paper import FAMILY
 from ..domain.portfolio_risk_mandate import PortfolioRiskMandate
@@ -14,6 +14,7 @@ from .trading.account_twin import parse_portfolio_policy
 
 SCHEMA = "tradinggym-paper-portfolio-enrollment/1"
 RECORD = "PORTFOLIO_ENROLLMENT"
+STATUS_SCHEMA = "tradinggym-paper-portfolio-status/1"
 
 
 def _canonical_request(request, refs):
@@ -244,3 +245,117 @@ def verify_single_cash_guard(registry, request, previous, report, consumed_at, *
         raise ValueError("cash portfolio guard proof differs from its registered action")
     verify_historical_enrollment(registry, request, proof, consumed_at, before_seq=before_seq)
     return proof
+
+
+def _supervision_member(registry, request, member, at):
+    from ..domain.paper_financial_actions import pending_cash_fx, pending_income_claims
+    from ..domain.persistent_paper import account_predecessor_cutoff
+    from ..domain.persistent_paper_treasury import require_trading_access, treasury_state
+    from .paper_account_history import pending_account_operations, read_account_history
+    from .paper_account_verification import verify_account_state
+
+    key = member["account_id"]
+    history = read_account_history(registry, key)
+    if not history:
+        raise ValueError("enrolled supervision member is not initialized")
+    latest = history[-1]
+    if (any(latest["opening_declaration"][name] != request[name] for name in ("owner_id", "mandate_id"))
+            or account_predecessor_cutoff(latest) > at):
+        raise ValueError("enrolled supervision member scope or clock differs")
+    state = verify_account_state(latest, ancestor_heads=[
+        row["financial_journal_snapshot"]["head"] for row in history[:-1]], registry=registry)
+    account = state["report"]["account"]
+    access = True
+    try:
+        require_trading_access(treasury_state(latest), at)
+    except ValueError:
+        access = False
+    return history, {"journal_ref": member["journal_ref"], "account_id": key,
+        "state_id": state["state_id"], "revision": state["revision"], "financial_head": state["report"]["financial_head"],
+        "pending_operation_ids": sorted(pending_account_operations(registry, key)),
+        "pending_order_ids": state["pending_order_ids"], "pending_treasury_movements": state["pending_treasury_movements"],
+        "pending_cash_fx": pending_cash_fx(account["balances"]), "pending_income_claims": pending_income_claims(account["balances"]),
+        "reconciliation_breaks": account["reconciliation_breaks"], "declared_trading_access_available": access}
+
+
+def _supervision_status(members, terms, at):
+    if any(row["reconciliation_breaks"] for row in members):
+        return "RECONCILIATION_REQUIRED"
+    if any(row[name] for row in members for name in ("pending_operation_ids", "pending_order_ids",
+            "pending_treasury_movements", "pending_cash_fx", "pending_income_claims")):
+        return "RECOVERY_REQUIRED"
+    if at < terms.valid_from:
+        return "POLICY_NOT_YET_VALID"
+    if at >= terms.expires_at:
+        return "POLICY_EXPIRED"
+    if any(not row["declared_trading_access_available"] for row in members):
+        return "WAIT_DECLARED_ACCESS"
+    return "READY_FOR_ASSESSMENT"
+
+
+def _inspect_group(registries, request, at):
+    from .paper_account_history import (
+        require_journal_portfolio_members,
+        require_recorded_portfolio_members,
+    )
+    from .paper_clearing import verified_clearing_anchors
+    from .paper_fx_batch import validate_batch_anchors
+    from .paper_workspace import _verified_peer_pairs
+
+    records = [current_enrollment(registry, request["owner_id"], request["mandate_id"]) for registry in registries.values()]
+    body = _matching_body(records)
+    if body is None or {row["journal_ref"] for row in body["members"]} != set(registries):
+        raise ValueError("enrolled supervision requires all original counterpart journals")
+    if any(instant(record["recorded_at"]) > at for record in records):
+        raise ValueError("enrolled supervision clock precedes policy publication")
+    terms, _ = _terms(body)
+    for ref, registry in registries.items():
+        require_journal_portfolio_members(registry, request["owner_id"], request["mandate_id"],
+            (row["account_id"] for row in body["members"] if row["journal_ref"] == ref))
+    histories, states, members = [], {}, []
+    for member in body["members"]:
+        ref = member["journal_ref"]
+        history, projection = _supervision_member(registries[ref], request, member, at)
+        histories.append((ref, history))
+        states[ref, member["account_id"]] = set(history.identities)
+        members.append(projection)
+    _require_anchors(body, states)
+    for ref, history in histories:
+        require_recorded_portfolio_members(registries[ref], history, states)
+    pairs = _verified_peer_pairs(registries, histories)
+    fx_batch = validate_batch_anchors(registries, request, states)
+    clearing = verified_clearing_anchors(registries, request, states)
+    checkpoint = {"enrollment_sha256": digest(body), "members": [
+        {key: row[key] for key in ("journal_ref", "account_id", "state_id", "pending_operation_ids")} for row in members],
+        "cross_journal_pairs_verified": pairs, "fx_batch_receipt_sha256": fx_batch,
+        "clearing_receipt_sha256": digest(clearing) if clearing is not None else None}
+    identity = digest(checkpoint)
+    if "expected_checkpoint_sha256" in request and request["expected_checkpoint_sha256"] != identity:
+        raise ValueError("external portfolio checkpoint differs from current reciprocal member state")
+    return {"schema": STATUS_SCHEMA, "status": _supervision_status(members, terms, at),
+        "observed_at": iso(at), "owner_id": request["owner_id"], "mandate_id": request["mandate_id"],
+        "enrollment_sha256": checkpoint["enrollment_sha256"], "policy_id": terms.mandate_id,
+        "policy_valid_from": iso(terms.valid_from), "policy_expires_at": iso(terms.expires_at),
+        "checkpoint_sha256": identity, "checkpoint": checkpoint, "members": members,
+        "clearing": None if clearing is None else {"clearing_id": clearing["clearing_id"], "status": clearing["status"],
+            "receipt_sha256": digest(clearing), "settlement_due_at": clearing["origin"]["settlement_due_at"]},
+        "read_only": True, "atomic_admission": False, "funded_authority": False,
+        "complete_portfolio_membership_verified": False, "marks_authenticity_verified": False}
+
+
+def inspect_enrolled_portfolio(root, request, *, peer_roots=(), store="demo"):
+    """Read the coherent enrolled group, including blocked or expired recovery states."""
+    from .paper_workspace import _assessment_paths, read_paper_journals
+
+    request = json.loads(json.dumps(request, allow_nan=False))
+    fields(request, "schema owner_id mandate_id" + (" expected_checkpoint_sha256" if "expected_checkpoint_sha256" in request else ""))
+    if request["schema"] != STATUS_SCHEMA:
+        raise ValueError("explicit enrolled supervision schema required")
+    for key in ("owner_id", "mandate_id"):
+        identifier(request[key], key)
+    if "expected_checkpoint_sha256" in request:
+        digest_ref(request["expected_checkpoint_sha256"], "external portfolio checkpoint")
+    paths = _assessment_paths(root, peer_roots)
+    refs = [digest(str(path)) for path in paths]
+    with read_paper_journals(dict(zip(refs, paths, strict=True)), store=store) as registries:
+        return _inspect_group(registries, request, now_utc())

@@ -104,6 +104,26 @@ class CashFXTerms:
         sized.validate_execution(at)
         return sized
 
+    def size_within_cash_gaps(self, max_source_debit_quanta, max_destination_credit_quanta, *, available_source_quanta, at):
+        """Maximize covered destination quanta without overshooting either cash gap."""
+        if any(type(value) is not int or not 0 <= value <= 10**31 for value in (
+                max_source_debit_quanta, max_destination_credit_quanta, available_source_quanta)):
+            raise ValueError("FX cash gaps require bounded exact nonnegative quanta")
+        self.validate_execution(at)
+        debit = min(max_source_debit_quanta, available_source_quanta)
+        target = min(max_destination_credit_quanta, 10**30)
+        numerator = self.rate_numerator * 10**self.destination_scale.atomic_exponent
+        denominator = self.rate_denominator * 10**self.source_scale.atomic_exponent
+        # floor(q * numerator / denominator) must not exceed the gross ceiling.
+        ceiling = ((target + self.destination_fee_quanta + 1) * denominator - 1) // numerator
+        capacity = min(self.max_source_quanta, debit - self.source_fee_quanta, ceiling)
+        if capacity <= 0 or target == 0:
+            return None
+        credit = capacity * numerator // denominator - self.destination_fee_quanta
+        if credit <= 0:
+            return None
+        return self.size_for_credit(credit, available_source_quanta=debit, at=at)
+
     def validate_execution(self, at):
         if at != self.send_at:
             raise ValueError("FX execution must match its declared departure time")

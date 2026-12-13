@@ -5,7 +5,11 @@ from datetime import timedelta
 
 import pytest
 
-from gym.domain.accounting.investment_income import IncomeEvent, IncomePhase, IncomeTerms
+from gym.domain.accounting.investment_income import (
+    IncomeEvent,
+    IncomePhase,
+    IncomeTerms,
+)
 from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.domain.model import iso
 from gym.services import paper_financial_actions, persistent_paper
