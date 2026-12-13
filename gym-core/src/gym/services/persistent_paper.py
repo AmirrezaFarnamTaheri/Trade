@@ -62,6 +62,10 @@ def _initialize_account_state(registry, request):
         if history[0]["opening_sha256"] != digest(request):
             raise ValueError("paper account already initialized with different declared inputs")
         return history[0]
+    from .paper_portfolio_enrollment import current_enrollment
+
+    if current_enrollment(registry, request["owner_id"], request["mandate_id"]) is not None:
+        raise ValueError("new account cannot silently expand a fixed portfolio enrollment")
     if instant(request["opened_at"]) > now_utc():
         raise ValueError("paper account opening cannot be in the future")
     with TemporaryDirectory(prefix="tradinggym-account-open-") as temporary:

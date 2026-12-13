@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import UTC
 
 from ..adapters.financial_statement_xbrl import parse_instance
-from ..domain.financial_statement_review import apply_adjustments, reconcile
+from ..domain.financial_statement_review import apply_adjustments, reconcile, statement_ratios
 from ..domain.financial_statements import FOOTNOTE_PROFILE, PROFILE
 from ..domain.market_models import fields, instant
 from ..domain.model import iso, parse_ts
@@ -81,6 +81,9 @@ def _review(request, now, result):
                               "unreviewed_links": parsed["unreviewed_links"],
                               "schema_refs_not_loaded": parsed["schema_refs_not_loaded"],
                               "network_accessed": False, "dts_validated": False})
+    if "ratios" in request:
+        result["reported_ratios"] = statement_ratios(request["ratios"], selected)
+        result["normalized_ratios"] = statement_ratios(request["ratios"], normalized)
     result["evidence_export"] = evidence_candidates(request["evidence_export"], selected, document)
     if include_footnotes:
         result["footnote_review"] = footnote_review(parsed, selected, document)
@@ -99,7 +102,8 @@ def review_financial_statements(request, *, now=None):
     if profile not in (PROFILE, FOOTNOTE_PROFILE):
         raise ValueError("unsupported financial-statement profile")
     names = "profile xml document entity as_of selections checks adjustments evidence_export"
-    fields(request, names + (" footnote_export" if profile == FOOTNOTE_PROFILE else ""))
+    fields(request, names + (" footnote_export" if profile == FOOTNOTE_PROFILE else "")
+           + (" ratios" if "ratios" in request else ""))
     result = _result()
     if profile == FOOTNOTE_PROFILE:
         result["profile"] = profile

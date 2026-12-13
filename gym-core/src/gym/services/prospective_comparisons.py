@@ -94,6 +94,8 @@ def _register_comparison_locked(registry, request, now):
     if type(request["symbol"]) is not str or not re.fullmatch(r"[A-Z0-9]{2,24}", request["symbol"]):
         raise ValueError("invalid comparison symbol")
     frozen = _freeze_candidates(request["candidates"])
+    if inference_plan is not None and inference_plan.get("benchmark_candidate_index", 0) >= len(frozen):
+        raise ValueError("benchmark index outside the frozen comparison candidates")
     if has_trial_budget and (type(maximum_trials) is not int or not len(frozen) <= maximum_trials <= 64):
         raise ValueError("trial budget must cover all candidates and allow at most 64 attempts")
     selected, start, end = (parse_ts(request[k]) for k in ("selection_end", "test_from", "test_to"))

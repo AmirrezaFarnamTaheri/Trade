@@ -56,6 +56,7 @@ from .capital_leases import (
     return_order_residual,
 )
 from .cash_fx import validate_fx_command, validate_fx_history, validate_fx_state
+from .investment_income import validate_income_command, validate_income_history, validate_income_state
 from .portfolio_mandates import (
     admitted_portfolio_risk,
     assess_reserved_order,
@@ -230,6 +231,7 @@ class _FinancialReplayMixin:
         classification = (RECONCILIATION_RESOLUTION if reconciliation is not None else
                           "PROPOSAL_ADMISSION" if is_proposal else "OBSERVED_FACT")
         validate_fx_command(transaction, classification, observation)
+        validate_income_command(transaction, classification, observation)
         validate_registration_command(transaction, mandate_registration, classification, observation)
         scope = _scope(transaction.scope)
         transaction = self._resolve_protective_fill(db, scope, transaction)
@@ -248,6 +250,7 @@ class _FinancialReplayMixin:
             **trigger_payload(transaction),
             **contingent_payload(transaction),
             **({"fx_event": transaction.fx_event.body()} if transaction.fx_event is not None else {}),
+            **({"income_event": transaction.income_event.body()} if transaction.income_event is not None else {}),
             **({"portfolio_mandate": mandate_registration.body()} if mandate_registration is not None else {}),
             **({"reconciliation_resolution": reconciliation} if reconciliation is not None else {}),
             **({"spot_risk": command.spot_risk.body()} if is_proposal and command.spot_risk is not None else {}),
@@ -472,10 +475,13 @@ class _FinancialReplayMixin:
         head = db.execute("SELECT seq,tx_sha256 FROM ledger_transactions ORDER BY seq DESC LIMIT 1").fetchone()
         seq, previous_hash = (1, _GENESIS) if head is None else (head[0] + 1, head[1])
         validate_fx_history(db, tx, timestamp, seq)
+        validate_income_history(db, tx, timestamp, seq)
         validate_registration_history(db, mandate_registration, timestamp, seq, new_policy=True)
         _check_new_send_risk(db, tx, timestamp, seq)
         if tx.fx_event is not None:
             validate_fx_state(tx, _scope_balances(db, scope))
+        if tx.income_event is not None:
+            validate_income_state(tx, _scope_balances(db, scope))
         try:
             previous = _scales_and_balances(db, scope, {p.account for p in tx.postings})
             validate_reconciliation_postings(tx, previous, event_id)

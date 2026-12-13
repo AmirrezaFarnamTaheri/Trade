@@ -23,6 +23,7 @@ from ._journal_lock import journal_lock
 from .experiment_registry import ExperimentRegistry
 from .paper_account_transfer_records import pending_transfers
 from .paper_account_verification import verify_account_state
+from .paper_clearing import clearing_checkpoint, pending_clearings
 from .persistent_paper import read_paper_account
 from .readonly_experiment_registry import ReadOnlyExperimentRegistry
 from .trading.reproducibility import compute_reproducibility_manifest
@@ -47,9 +48,10 @@ def _records(registry, account_id, request_id):
     return count, previous, found
 
 
-def _pending_at(registry, account_id, through_seq, *, multi=False):
+def _pending_at(registry, account_id, through_seq, *, multi=False, include_clearing=True):
     kinds = ("'DECISION','TREASURY_ACTION','ORDER_ACTION','ACCOUNT_TRANSFER_LEG'"
-             + (",'FINANCIAL_ACTION'" if multi else ""))
+             + (",'FINANCIAL_ACTION'" if multi else "")
+             + (",'PAPER_CLEARING_LEG'" if include_clearing else ""))
     rows = registry.conn.execute("SELECT a.id FROM events a WHERE a.seq<=? "
         "AND json_extract(a.body,'$.family')=? AND json_extract(a.body,'$.account_id')=? "
         "AND json_extract(a.body,'$.store')=? "
@@ -57,7 +59,8 @@ def _pending_at(registry, account_id, through_seq, *, multi=False):
         "AND NOT EXISTS (SELECT 1 FROM events r WHERE r.seq<=? AND r.parent=a.id "
         "AND json_extract(r.body,'$.family')=? AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE') ORDER BY a.seq",
         (through_seq, ACCOUNT_FAMILY, account_id, registry.store, through_seq, ACCOUNT_FAMILY))
-    return sorted({row[0] for row in rows} | set(pending_transfers(registry, account_id, through_seq)))
+    clearing = pending_clearings(registry, account_id, through_seq=through_seq) if include_clearing else []
+    return sorted({row[0] for row in rows} | set(pending_transfers(registry, account_id, through_seq)) | set(clearing))
 
 
 def _account_guard(request, account, previous, consumed_at):
@@ -118,7 +121,8 @@ def _response(registry, record):
         (through, ACCOUNT_FAMILY, request["account_id"], registry.store)).fetchone()
     if source != (record["parent"],):
         raise ValueError("horizon review registry snapshot does not select its canonical parent")
-    pending = _pending_at(registry, request["account_id"], through, multi=request["schema"] == MULTI_QUOTE_SCHEMA)
+    pending = _pending_at(registry, request["account_id"], through, multi=request["schema"] == MULTI_QUOTE_SCHEMA,
+                          include_clearing=record.get("pending_clearing_aware") is True)
     expected = arbitrate_horizons(request, account, consumed, pending)
     expected["source_manifest_sha256"] = record["source_identity"]["manifest_sha256"]
     if report != expected:
@@ -152,7 +156,8 @@ def _append(registry, request, account, previous):
             "account_id": request["account_id"], "request_id": request["request_id"], "request": request,
             "request_sha256": digest({"request": request, "store": registry.store}),
             "previous_review_id": previous["id"] if previous else None,
-            "observed_registry_seq": through, "source_identity": manifest, "report": report, "report_sha256": digest(report)})
+            "observed_registry_seq": through, "pending_clearing_aware": True,
+            "source_identity": manifest, "report": report, "report_sha256": digest(report)})
         result = _response(registry, record)
         registry.conn.commit()
         return result
@@ -210,6 +215,12 @@ def horizon_activity(registry, history, at):
     matches = source["id"] == history[-1]["id"]
     at = instant(at) if isinstance(at, str) else aware(at)
     freshness = _freshness(request, latest, at, matches)
+    if freshness == "WITHIN_DECLARED_VALIDITY":
+        key = request["account_id"]
+        if pending_clearings(registry, key):
+            freshness = "BLOCKED_PENDING_CLEARING"
+        elif clearing_checkpoint(registry, key) != clearing_checkpoint(registry, key, through_seq=latest["observed_registry_seq"]):
+            freshness = "STALE_CLEARING_CONTEXT"
     return {"record_id": result["record_id"], "report_sha256": result["report_sha256"],
             "request_id": result["request_id"], "account_revision": source["revision"],
             "matches_current_revision": matches, "freshness": freshness,

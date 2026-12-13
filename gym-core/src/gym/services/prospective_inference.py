@@ -2,7 +2,7 @@
 
 from fractions import Fraction
 from itertools import pairwise
-from math import ceil
+from math import ceil, isfinite
 from statistics import variance
 
 from ..domain.bars import BarSpec
@@ -13,7 +13,8 @@ from ..domain.strategy import digest
 
 
 def freeze_inference_plan(plan):
-    fields(plan, "hac_lags mean_block_length simulations seed")
+    reference = type(plan) is dict and "benchmark_candidate_index" in plan
+    fields(plan, "hac_lags mean_block_length simulations seed" + (" benchmark_candidate_index" if reference else ""))
     bounds = {
         "hac_lags": (1, 64), "mean_block_length": (2, 64),
         "simulations": (99, 4999), "seed": (0, 2**32 - 1),
@@ -21,7 +22,36 @@ def freeze_inference_plan(plan):
     for key, (lo, hi) in bounds.items():
         if type(plan[key]) is not int or not lo <= plan[key] <= hi:
             raise ValueError(f"{key} must be an integer from {lo} to {hi}")
-    return {**plan, "benchmark": "HOLD_QUOTE_CASH", "clock": "REGULAR_OBSERVED_DECISION_INTERVALS"}
+    if reference and (type(plan["benchmark_candidate_index"]) is not int or not 0 <= plan["benchmark_candidate_index"] <= 3):
+        raise ValueError("benchmark candidate index must identify one frozen comparison candidate")
+    return {**plan, "benchmark": "FROZEN_COMPARISON_CANDIDATE" if reference else "HOLD_QUOTE_CASH",
+            "clock": "REGULAR_OBSERVED_DECISION_INTERVALS"}
+
+
+def _matched_return_panel(plan, size, returns, assessment):
+    ids = assessment["attempt_ids"]
+    if (type(returns) is not dict or type(ids) is not list or len(ids) != len(set(ids))
+            or set(ids) != returns.keys() or not ids):
+        raise ValueError("return panel must cover exactly the registered distinct attempts")
+    if any(len(returns[key]) != size for key in ids):
+        raise ValueError("return panel must match every declared observation interval")
+    try:
+        # Subtract exact values before conversion; preserve small matched differences.
+        exact = {key: tuple(Fraction(value) for value in returns[key]) for key in ids}
+        if any(value <= -1 or not isfinite(float(value)) for row in exact.values() for value in row):
+            raise ValueError("return panel contains impossible or nonfinite equity returns")
+    except (TypeError, ValueError, OverflowError, ZeroDivisionError) as error:
+        raise ValueError("return panel contains invalid equity returns") from error
+    benchmark = None
+    if "benchmark_candidate_index" in plan:
+        index = plan["benchmark_candidate_index"]
+        if not 0 <= index < len(returns) or len(returns) < 2:
+            raise ValueError("benchmark index outside the frozen return panel")
+        benchmark = tuple(returns)[index]
+        baseline = exact[benchmark]
+        exact = {key: tuple(left - right for left, right in zip(row, baseline, strict=True))
+                 for key, row in exact.items() if key != benchmark}
+    return {key: [float(value) for value in row] for key, row in exact.items()}, benchmark
 
 
 def governed_inference(config, equity_times, returns, assessment):
@@ -38,8 +68,7 @@ def governed_inference(config, equity_times, returns, assessment):
     timestamps = tuple(instant(stamp) for stamp in equity_times)
     if any(right - left != step for left, right in pairwise(timestamps)):
         return {**result, "status": "NONCONTIGUOUS_DECISION_CLOCK"}
-    # Cash has zero return in the frozen quote numeraire.
-    arrays = {key: [float(value) for value in returns[key]] for key in assessment["attempt_ids"]}
+    arrays, benchmark = _matched_return_panel(plan, size, returns, assessment)
     moments = {key: _scale_free_moments(values) for key, values in arrays.items()}
     sharpes = [mean / std for mean, std, _, _ in moments.values() if std > 0]
     sharpe_variance = variance(sharpes) if len(sharpes) >= 2 else 0.0
@@ -55,10 +84,12 @@ def governed_inference(config, equity_times, returns, assessment):
                      "hac_mean_excess_return": bartlett_hac_mean(arrays[key], plan["hac_lags"])}
     return {
         **result, "status": "DIAGNOSTIC_ONLY", "benchmark": plan["benchmark"],
+        **({"benchmark_attempt_id": benchmark, "return_basis": "MATCHED_CANDIDATE_MINUS_CONTROL"} if benchmark else {}),
         "effective_trials_exact": str(exact_trials), "dsr_rounded_up_trials": deflation_trials,
         "trial_sharpe_variance": sharpe_variance, "candidates": rows,
-        "spa": hansen_spa(arrays, simulations=plan["simulations"], seed=plan["seed"],
-                          block_length=plan["mean_block_length"]),
+        "spa": (hansen_spa(arrays, simulations=plan["simulations"], seed=plan["seed"],
+                           block_length=plan["mean_block_length"]) if len(arrays) >= 2 else
+                {"status": "NOT_APPLICABLE_SINGLE_CHALLENGER", "candidates": 1}),
     }
 
 

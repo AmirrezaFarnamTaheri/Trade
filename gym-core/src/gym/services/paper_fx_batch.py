@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..domain.accounting.cash_fx import CashFXPhase
+from ..domain.accounting.double_entry_ledger import AccountClass, LedgerAccount
 from ..domain.decision_contracts import identifier
 from ..domain.market_models import fields
 from ..domain.model import iso
@@ -265,10 +266,35 @@ def _execution_packet(packet, selected):
             "request": {"schema": SCHEMA, "request_id": packet["request_id"], "portfolio_guard": local, "actions": chosen}}
 
 
+def _size_plan_candidates(batch, actions, targets, inputs):
+    if type(targets) is not dict or not targets.keys() <= {row[1]["request_id"] for row in actions}:
+        raise ValueError("FX sizing targets must bind known candidate request identities")
+    sized, audit = {}, {}
+    for _, request, terms in actions:
+        key = request["request_id"]
+        if key not in targets:
+            continue
+        target = targets[key]
+        if (type(target) is not str or not 1 <= len(target) <= 31 or not target.isascii()
+                or not target.isdecimal() or str(int(target)) != target or int(target) <= 0):
+            raise ValueError("destination credit targets require canonical positive integer quanta strings")
+        balances, _ = inputs[account_scope(request["account_id"])]
+        available = dict(balances).get(LedgerAccount(terms.source_scale, AccountClass.ASSET_AVAILABLE), 0)
+        quote = terms.size_for_credit(int(target), available_source_quanta=available, at=terms.send_at)
+        sized[key] = quote.body()
+        audit[key] = {"destination_asset": quote.destination_scale.asset, "target_credit_quanta": target,
+                      "destination_credit_quanta": str(quote.destination_credit_quanta),
+                      "source_asset": quote.source_scale.asset, "source_quanta": str(quote.source_quanta),
+                      "source_debit_quanta": str(quote.source_debit_quanta)}
+    return {**batch, "actions": [{**request, "operation": {**request["operation"], "terms": sized[request["request_id"]]}}
+                                if request["request_id"] in sized else request for request in batch["actions"]]}, audit
+
+
 def plan_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
     """Read-only exact candidate selection; every later execution revalidates the group."""
     packet = json.loads(json.dumps(packet, allow_nan=False))
-    fields(packet, "schema request_id portfolio_guard actions target_cash_weights max_marked_loss_quote")
+    fields(packet, "schema request_id portfolio_guard actions target_cash_weights max_marked_loss_quote"
+           + (" destination_credit_targets" if "destination_credit_targets" in packet else ""))
     if packet["schema"] != PLAN_SCHEMA or len(json.dumps(packet, allow_nan=False).encode()) > 512 * 1024:
         raise ValueError("a bounded PAPER FX allocation plan is required")
     paths = _assessment_paths(root, peer_roots)
@@ -281,8 +307,12 @@ def plan_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
             raise ValueError("FX allocation plan requires an unused batch request identity")
         consumed = financial.now_utc()
         assessment = prepare_enrolled_cash_guard(registries, refs, first, consumed_at=consumed)
-        _, post_states = _prepare_candidates(registries, actions, assessment, consumed, planning=True)
         risk, _, inputs, enrollment, _ = assessment
+        sizing = {}
+        if "destination_credit_targets" in packet:
+            batch, sizing = _size_plan_candidates(batch, actions, packet["destination_credit_targets"], inputs)
+            actions = _actions(batch, refs, planning=True)
+        _, post_states = _prepare_candidates(registries, actions, assessment, consumed, planning=True)
         choice = choose_cash_alternatives(risk.policy, inputs, post_states, packet["target_cash_weights"],
                                          packet["max_marked_loss_quote"])
     selected = [scope.account_id for scope in choice["selected"]]
@@ -298,5 +328,6 @@ def plan_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
             **{key: str(choice[key]) for key in ("deviation_before", "deviation_after",
                                                 "marked_loss_budget_used", "net_marked_loss")},
             "risk_bounds": risk_bounds(report) if report is not None else [],
+            **({"sizing": sizing} if "destination_credit_targets" in packet else {}),
             "execution": _execution_packet(batch, request_ids), "read_only": True, "atomic_admission": False,
             "financial_account_updated": False, "funded_authority": False, "marks_authenticity_verified": False}

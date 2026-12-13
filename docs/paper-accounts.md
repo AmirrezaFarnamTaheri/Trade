@@ -493,3 +493,29 @@ authority, a reservation or authenticated external execution. This
 optimizes selection among supplied discrete, individually funded FX
 candidates, not continuous sizing, mixed transfer/FX/order allocation,
 or investment target discovery.
+
+### Exact candidate quantity sizing and fixed enrollment
+
+The read-only FX planner optionally accepts `destination_credit_targets`,
+a mapping from existing candidate request IDs to positive canonical integer
+strings in destination quanta. For those candidates the native finite quote
+is inverted exactly to find the smallest source quantity that meets the
+target after the declared fees and integer rounding. The planner uses
+verified available cash, refuses insufficient custody or capacity, retains
+the original rate/rights/evidence, and applies the same combined stressed
+risk selection to the resized instructions. Its sizing audit is not a
+reservation or a new venue quote. The emitted request requires normal
+execution revalidation. This does not discover optimal continuous targets.
+
+A new account cannot be opened into an existing fixed enrollment in one
+of its enrolled journals. Exact original initialization retries and other
+mandates remain available. Membership expansion or discovery of accounts in
+unknown journals requires an explicit separately qualified migration or
+trusted global membership registry.
+
+The horizon review uses inclusive journal cutoffs for outstanding clearing
+receipts, including verification-only members. Historical reviews retain
+their original evaluation contract; a new review records its clearing-aware
+cutoff semantics. Current review freshness is invalidated when an unresolved
+clearing or changed clearing checkpoint makes a previously observed account
+revision insufficient for a current allocation decision.

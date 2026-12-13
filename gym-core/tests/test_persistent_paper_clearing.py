@@ -276,3 +276,39 @@ def test_pending_clearing_blocks_new_enrolled_plan_and_key_substitution(group):
     with pytest.raises(ValueError, match="32 raw bytes"):
         paper_clearing.apply_paper_clearing(roots[0], initial, peer_roots=roots[1:], trusted_venue_public_key="invalid")
     assert read(group) == pending
+
+
+def test_clearing_supervision_uses_inclusive_receipt_cutoff_and_observer_membership(group):
+    from gym.services.portfolio_horizon_review import _pending_at
+
+    _, locations, _, _, _, _ = group
+    root = locations["observer"]
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        before = registry.conn.execute("SELECT max(seq) FROM events").fetchone()[0]
+    pending = apply(group)
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        at = registry.conn.execute("SELECT max(seq) FROM events").fetchone()[0]
+        assert pending["receipt_sha256"] in _pending_at(registry, "observer", at)
+        assert not _pending_at(registry, "observer", before)
+        assert paper_clearing.clearing_checkpoint(registry, "observer", through_seq=at) == pending["receipt_sha256"]
+    final = apply(group, closure(group, pending, "SETTLED"))
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        after = registry.conn.execute("SELECT max(seq) FROM events").fetchone()[0]
+        assert not _pending_at(registry, "observer", after)
+        assert pending["receipt_sha256"] in _pending_at(registry, "observer", at)
+        assert paper_clearing.clearing_checkpoint(registry, "observer") == final["receipt_sha256"]
+
+
+def test_fixed_enrollment_refuses_silent_account_opening_but_preserves_original_retry(group):
+    from gym.services.paper_account_history import read_account_history
+
+    _, locations, accounts, _, _, _ = group
+    root = locations["a"]
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        original = read_account_history(registry, "a")[0]["opening_declaration"]
+    assert persistent_paper.initialize_paper_account(root, original) == accounts["a"]
+    added = {**original, "account_id": "unregistered", "initialization_id": "unregistered-open"}
+    with pytest.raises(ValueError, match="fixed portfolio enrollment"):
+        persistent_paper.initialize_paper_account(root, added)
+    independent = {**added, "mandate_id": "independent"}
+    assert persistent_paper.initialize_paper_account(root, independent)["account_id"] == "unregistered"

@@ -1,4 +1,7 @@
 """Exact research reconciliations and non-destructive declared adjustments."""
+
+from fractions import Fraction
+
 from .financial_statements import (
     CASH_FX_TOTAL,
     GAAP,
@@ -201,3 +204,61 @@ def apply_adjustments(requests, selected, facts):
         audit.append({**row, "scenario_before": before, "scenario_after": target["value"],
                       "applied_to_scenario": row["decision"] == "DECLARED_ACCEPTED"})
     return normalized, audit
+
+
+_RATIO_CONCEPTS = {
+    "LIABILITIES_TO_ASSETS": (("Liabilities",), ("Assets",)),
+    "CASH_TO_ASSETS": (("CashAndCashEquivalentsAtCarryingValue",), ("Assets",)),
+    "GROSS_MARGIN": (("GrossProfit",), ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+    "NET_MARGIN": (("NetIncomeLoss",), ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+    "OPERATING_CASH_FLOW_MARGIN": (("NetCashProvidedByUsedInOperatingActivities",),
+                                   ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+    "OPERATING_CASH_FLOW_TO_NET_INCOME": (("NetCashProvidedByUsedInOperatingActivities",), ("NetIncomeLoss",)),
+    "CAPEX_TO_REVENUE": (("PaymentsToAcquirePropertyPlantAndEquipment",),
+                         ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
+}
+
+
+def _ratio_interval(row):
+    value = Fraction(computed_number(row["value"]))
+    error = Fraction(0) if row["decimals"] == "INF" else Fraction(10) ** -int(row["decimals"]) / 2
+    return value, value - error, value + error
+
+
+def _ratio_value(numerator, denominator):
+    value, low, high = _ratio_interval(numerator)
+    divisor, bottom, top = _ratio_interval(denominator)
+    if bottom <= 0:
+        return {"status": "UNDEFINED_NONPOSITIVE_DENOMINATOR", "value": None,
+                "rounding_lower": None, "rounding_upper": None}
+    corners = (low / bottom, low / top, high / bottom, high / top)
+    return {"status": "COMPUTED_REVIEW_REQUIRED", "value": str(value / divisor),
+            "rounding_lower": str(min(corners)), "rounding_upper": str(max(corners))}
+
+
+def statement_ratios(requests, selected):
+    """Compute bounded same-entity, same-period, same-unit ratios without imputing facts."""
+    if type(requests) is not list or len(requests) > 16:
+        raise ValueError("at most 16 named statement ratios")
+    results, seen = [], set()
+    for request in requests:
+        fields(request, "id kind bindings")
+        key = token(request["id"], "ratio identity")
+        kind = request["kind"]
+        if key in seen or type(kind) is not str or kind not in _RATIO_CONCEPTS:
+            raise ValueError("duplicate or unsupported statement ratio")
+        seen.add(key)
+        fields(request["bindings"], "numerator denominator")
+        rows = _rows(request["bindings"], selected)
+        if set(rows) != {"numerator", "denominator"}:
+            raise ValueError("statement ratio requires both explicitly selected facts")
+        numerator, denominator = rows["numerator"], rows["denominator"]
+        for row, concepts in zip((numerator, denominator), _RATIO_CONCEPTS[kind], strict=True):
+            _concept(row, concepts)
+        _common(rows.values(), same_period=True)
+        results.append({**request, **_ratio_value(numerator, denominator),
+                        "fact_ids": [fact for row in rows.values() for fact in row["fact_ids"]],
+                        "locators": [locator for row in rows.values() for locator in row["locators"]],
+                        "rounding_assumption": "NEAREST_REPORTED_UNIT_NOT_ACCOUNTING_CERTAINTY",
+                        "accounting_semantics_verified": False})
+    return results

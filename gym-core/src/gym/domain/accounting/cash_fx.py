@@ -1,6 +1,6 @@
 """Finite cash FX quotes and modeled settlement phases, independent of persistence."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from enum import StrEnum
 
@@ -85,6 +85,24 @@ class CashFXTerms:
     @property
     def source_debit_quanta(self):
         return self.source_quanta + self.source_fee_quanta
+
+    def size_for_credit(self, target_credit_quanta, *, available_source_quanta, at):
+        """Find the minimum source integer quantity for an exact finite quote target.
+
+        Fixed fees and destination rounding are part of the native contract.
+        This does not discover quotes or authorize their later execution.
+        """
+        if (type(target_credit_quanta) is not int or not 1 <= target_credit_quanta <= 10**30
+                or type(available_source_quanta) is not int or not 0 <= available_source_quanta <= 10**31):
+            raise ValueError("FX sizing requires bounded exact integer target and available source quanta")
+        numerator = (target_credit_quanta + self.destination_fee_quanta) * self.rate_denominator * 10**self.source_scale.atomic_exponent
+        denominator = self.rate_numerator * 10**self.destination_scale.atomic_exponent
+        minimum = -(-numerator // denominator)
+        if minimum > min(self.max_source_quanta, available_source_quanta - self.source_fee_quanta):
+            raise ValueError("FX sizing exceeds finite quote capacity or available cash including fees")
+        sized = replace(self, source_quanta=minimum)
+        sized.validate_execution(at)
+        return sized
 
     def validate_execution(self, at):
         if at != self.send_at:

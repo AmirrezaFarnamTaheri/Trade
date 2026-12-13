@@ -616,3 +616,46 @@ distributed atomicity, or confer funded authority. The generic feed
 contract requires a configured compatible authoritative venue or gateway,
 independent key provenance and real-source operational qualification.
 No live venue credentials or authoritative external evidence are assumed.
+
+### Native investment income and financial-intelligence extensions
+
+The existing financial store accepts typed `investment-income/1` events
+for explicitly declared equity dividends, ETF distributions, bond coupons,
+DeFi rewards and tokenized distributions in PAPER/BACKTEST scopes. The
+`IncomeTerms` contract specifies exact settled security quanta, security and
+cash scales, a rational distribution rate per security unit, a processing
+fee in cash quanta, record/known/due times and declared terms/rights references.
+An `IncomeEvent` adds a phase, evidence reference and availability clock.
+Use `investment_income_transaction(scope, event)` with the native store's
+atomic commit. Accrual at the record date checks the journal's settled
+holding, books gross yield and processing fees and locks the net claim.
+Payment or write-off at/after the due date must match the earlier terms
+and exact outstanding claim. Both terminal phases share one closure key.
+The native ledger reserves the typed event namespace, rejects reused
+entitlement evidence and verifies these rules during semantic replay.
+Declared events do not prove external entitlement, tax treatment or venue
+payment. This is native income accounting, not complete instrument
+admission, derivative, maturity/redemption, staking/unbonding or persistent
+portfolio product execution support.
+
+Financial-statement review optionally accepts up to 16 ratio specifications
+with exact selected numerator/denominator bindings: LIABILITIES_TO_ASSETS,
+CASH_TO_ASSETS, GROSS_MARGIN, NET_MARGIN, OPERATING_CASH_FLOW_MARGIN,
+OPERATING_CASH_FLOW_TO_NET_INCOME, CAPEX_TO_REVENUE. Reported and normalized
+values remain separate; exact rational results include original fact
+locators and a rounding interval under the nearest-reported-unit assumption.
+Different periods, currencies and concepts are rejected. A denominator
+interval touching or below zero yields an explicit undefined result.
+Ratios do not establish completeness, external source authenticity or
+accounting approval.
+
+Prospective comparison inference may preregister a
+`benchmark_candidate_index` referencing one of its frozen candidates,
+rather than using zero-return quote cash. Exact matched per-period returns
+are differenced against that control before floating statistical evaluation.
+The control is excluded from challenger diagnostics but the registered trial
+budget remains retained. Return panels require the exact distinct attempt
+census, finite feasible returns and complete matched decision intervals.
+Single-challenger SPA is explicitly not applicable. These are prospective
+evaluation diagnostics, not independent final evidence, ML/RL promotion or
+funded authority.

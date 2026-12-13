@@ -466,3 +466,15 @@ def test_explicit_income_bridges_bind_exact_concepts_periods_and_signs(kind, def
     body["checks"][-1]["bindings"][definitions[-1][0]] = None
     with pytest.raises(ValueError, match="all explicitly selected totals"):
         review_financial_statements(body, now=NOW)
+
+
+def test_statement_review_exposes_exact_ratios_without_promoting_evidence():
+    body = request()
+    body["ratios"] = [{"id": "leverage", "kind": "LIABILITIES_TO_ASSETS", "bindings": {
+        "numerator": "liabilities", "denominator": "assets"}}]
+    result = review_financial_statements(body, now=NOW)
+    ratio, = result["reported_ratios"]
+    assert ratio["value"] == "3/5"
+    assert ratio["fact_ids"] == ["liabilities", "assets"]
+    assert result["reported_ratios"] == result["normalized_ratios"]
+    assert not ratio["accounting_semantics_verified"] and not result["funded_authority"]
