@@ -314,7 +314,7 @@ def test_fixed_enrollment_refuses_silent_account_opening_but_preserves_original_
     assert persistent_paper.initialize_paper_account(root, independent)["account_id"] == "unregistered"
 
 
-def test_enrolled_account_cannot_accrue_unguarded_product_income(group):
+def test_enrolled_account_cannot_accrue_unguarded_product_income(group, monkeypatch):
     from gym.domain.accounting.investment_income import (
         IncomeEvent,
         IncomePhase,
@@ -331,6 +331,13 @@ def test_enrolled_account_cannot_accrue_unguarded_product_income(group):
     event = IncomeEvent(IncomePhase.ACCRUE, terms, "declared-accrual", clock[0])
     packet = instruction(clock[0], accounts["a"]["revision"], event.phase.value, event.body(),
                          request_id="income-accrual", account_id="a")
+    # Use the same deterministic consumption clock as the enrolled journals.
+    # Exercise expiry separately so the enrollment assertion cannot pass for the wrong reason.
+    monkeypatch.setattr(paper_financial_actions, "now_utc", lambda: clock[0])
+    clock[0] += timedelta(minutes=5)
+    with pytest.raises(ValueError, match="financial instruction is future or expired"):
+        paper_financial_actions.apply_paper_financial_action(locations["a"], packet)
+    clock[0] = terms.record_at
     with pytest.raises(ValueError, match="guarded group cash execution"):
         paper_financial_actions.apply_paper_financial_action(locations["a"], packet)
     assert persistent_paper.read_paper_account(locations["a"], "a") == accounts["a"]
