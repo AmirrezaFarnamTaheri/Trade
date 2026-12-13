@@ -418,7 +418,10 @@ def enrollment_transition_fixture():
 
 
 def test_enrollment_expansion_requires_exact_reciprocal_predecessor():
-    from gym.services.paper_portfolio_enrollment import _canonical_request, _registration_predecessor
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
 
     refs, records, previous, request, terms = enrollment_transition_fixture()
     body = _canonical_request(request, refs)
@@ -433,7 +436,10 @@ def test_enrollment_expansion_requires_exact_reciprocal_predecessor():
 
 
 def test_enrollment_expansion_never_drops_or_moves_original_members():
-    from gym.services.paper_portfolio_enrollment import _canonical_request, _registration_predecessor
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
 
     refs, records, _, request, terms = enrollment_transition_fixture()
     body = _canonical_request(request, refs)
@@ -450,7 +456,10 @@ def test_enrollment_expansion_cannot_backdate_or_replace_policy_predecessor():
     from datetime import timedelta
 
     from gym.domain.model import iso
-    from gym.services.paper_portfolio_enrollment import _canonical_request, _registration_predecessor
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
 
     refs, records, _, request, terms = enrollment_transition_fixture()
     body = _canonical_request(request, refs)
@@ -467,7 +476,10 @@ def test_enrollment_expansion_cannot_backdate_or_replace_policy_predecessor():
 def test_enrollment_initial_and_fixed_membership_renewal_remain_compatible():
     from dataclasses import replace
 
-    from gym.services.paper_portfolio_enrollment import _canonical_request, _registration_predecessor
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
 
     refs, records, previous, request, terms = enrollment_transition_fixture()
     same_terms = replace(terms, scopes=terms.scopes[:2])
