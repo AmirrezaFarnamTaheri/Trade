@@ -1,7 +1,9 @@
 """Persistent product income uses one native account history and closure identity."""
 
+import copy
 from dataclasses import replace
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
+from fractions import Fraction
 
 import pytest
 
@@ -12,6 +14,7 @@ from gym.domain.accounting.investment_income import (
 )
 from gym.domain.instruments.quanta import AssetScaleSpec
 from gym.domain.model import iso
+from gym.domain.paper_financial_actions import validate_request
 from gym.services import paper_financial_actions, persistent_paper
 from gym.services.experiment_registry import ExperimentRegistry
 from gym.services.paper_account_history import pending_account_operations
@@ -106,3 +109,108 @@ def test_income_claim_is_visible_at_inclusive_historical_cutoff(income_account):
     with ExperimentRegistry(root, store="demo") as registry:
         assert not outstanding_income_claims(registry, "one")
         assert outstanding_income_claims(registry, "one", through_seq=at) == ["investment-income:yield-1"]
+
+
+def guarded_income_packet(phase=IncomePhase.ACCRUE):
+    at = datetime(2025, 1, 1, tzinfo=UTC)
+    contract = IncomeTerms("yield", "DEFI_REWARD", AssetScaleSpec("BTC", 8), AssetScaleSpec("USDT", 6),
+                           100_000_000, 2, 1, 10, at, at, at + timedelta(days=1), "terms", "rights")
+    if phase != IncomePhase.ACCRUE:
+        at = contract.due_at
+    event = IncomeEvent(phase, contract, "declared", at)
+    packet = {"schema": "tradinggym-paper-financial-action/1", "request_id": "income", "owner_id": "owner",
+              "mandate_id": "mandate", "account_id": "one", "expected_account_revision": 1,
+              "as_of": iso(at), "expires_at": iso(at + timedelta(minutes=1)),
+              "operation": {"type": phase.value, "terms": event.body()},
+              "portfolio_guard": {"schema": "tradinggym-paper-order-portfolio-guard/1",
+                                  "journal_refs": ["a" * 64, "b" * 64], "risk": {"minimum_quote_proceeds": "0"},
+                                  "members": [{"journal_index": i, "account_id": key, "expected_state_id": str(i + 1) * 64}
+                                              for i, key in enumerate(("one", "two"))]}}
+    return packet, event
+
+
+def test_guarded_income_accrual_validates_and_retains_guard_scope():
+    packet, event = guarded_income_packet()
+    assert validate_request(packet) == event
+    packet["portfolio_guard"]["members"][0]["journal_index"] = 1
+    with pytest.raises(ValueError, match="local proposal member"):
+        validate_request(packet)
+
+
+@pytest.mark.parametrize("phase", [IncomePhase.PAY, IncomePhase.WRITE_OFF])
+def test_income_closure_never_requires_new_admission(phase):
+    packet, event = guarded_income_packet(phase)
+    with pytest.raises(ValueError, match="portfolio guard is only valid"):
+        validate_request(packet)
+    del packet["portfolio_guard"]
+    assert validate_request(packet) == event
+
+
+@pytest.mark.parametrize("cross_journal", [False, True], ids=["same-journal", "cross-journal"])
+@pytest.mark.parametrize("terminal", [IncomePhase.PAY, IncomePhase.WRITE_OFF])
+def test_enrolled_income_uses_atomic_portfolio_guard_and_closes_after_policy_expiry(
+        income_account, terminal, cross_journal, monkeypatch):
+    from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+    from gym.domain.spot_risk import (
+        SpotAdmissionRisk,
+        SpotGrossRiskPolicy,
+        illustrative_spot_stresses,
+    )
+    from gym.domain.strategy import digest
+    from gym.services import paper_portfolio_enrollment as enrollment
+    from gym.services.persistent_paper_snapshots import account_scope
+    from tests.test_paper_fx_batch import journal_metadata
+
+    root, clock, initial, contract = income_account
+    monkeypatch.setattr(enrollment, "now_utc", lambda: clock[0])
+    peer_root = root / "peer" if cross_journal else root
+    roots = (root, peer_root) if cross_journal else (root,)
+    peer = persistent_paper.initialize_paper_account(peer_root, {
+        **opening(), "owner_id": "owner", "mandate_id": "mandate", "account_id": "two",
+        "initialization_id": "peer", "opened_at": iso(clock[0]), "opening_cash": "1000"})
+    refs = [digest(str((path / "experiments.sqlite3").resolve())) for path in roots]
+    members = [{"journal_index": 0, "account_id": "one", "expected_state_id": initial["state_id"]},
+               {"journal_index": len(roots) - 1, "account_id": "two", "expected_state_id": peer["state_id"]}]
+    marks = {"BTC": Fraction(100), "ETH": Fraction(10)}
+    policy = SpotGrossRiskPolicy("USDT", marks, Fraction(1, 2), illustrative_spot_stresses(marks, "USDT"))
+    terms = PortfolioRiskMandate("income-policy", tuple(account_scope(key) for key in ("one", "two")),
+                                policy, AT, AT + timedelta(minutes=5), "declared-marks", "declared-rights")
+    registered = enrollment.enroll_paper_portfolio(root, {
+        "schema": enrollment.SCHEMA, "owner_id": "owner", "mandate_id": "mandate",
+        "journal_refs": refs, "members": members, "terms": terms.body()}, peer_roots=roots[1:])
+    start = request(contract, IncomePhase.ACCRUE, 1, AT, "guarded-income")
+    before = journal_metadata(roots)
+    with pytest.raises(ValueError, match="guarded group cash execution"):
+        apply(root, start)
+    start["portfolio_guard"] = {"schema": "tradinggym-paper-order-portfolio-guard/1",
+                                "journal_refs": refs, "members": members,
+                                "risk": SpotAdmissionRisk(policy, 0).body()}
+    stale = copy.deepcopy(start)
+    stale["portfolio_guard"]["members"][1]["expected_state_id"] = "0" * 64
+    with pytest.raises(ValueError, match="state changed"):
+        paper_financial_actions.apply_paper_financial_action(root, stale, peer_roots=roots[1:])
+    if cross_journal:
+        with pytest.raises(ValueError, match="journal path binding"):
+            apply(root, start)
+    assert journal_metadata(roots) == before
+    accrued = paper_financial_actions.apply_paper_financial_action(root, start, peer_roots=roots[1:])
+    proof = accrued["report"]["portfolio_guard"]
+    assert proof["allowed"] and proof["atomic_local_publication"] and not proof["funded_authority"]
+    assert proof["enrollment_sha256"] == registered["enrollment_sha256"]
+    claim = ("USDT", "CLEARING_UNSETTLED", "investment-income:yield-1")
+    assert balances(accrued)[claim] == 2_400_000
+    assert balances(accrued)[("USDT", "ASSET_AVAILABLE", "")] == 10_000_000
+    status_request = {"schema": enrollment.STATUS_SCHEMA, "owner_id": "owner", "mandate_id": "mandate"}
+    status = enrollment.inspect_enrolled_portfolio(root, status_request, peer_roots=roots[1:])
+    assert status["status"] == "RECOVERY_REQUIRED"
+    clock[0] = contract.due_at
+    close = request(contract, terminal, 2, clock[0], "guarded-income-close")
+    closed = apply(root, close)
+    assert closed["revision"] == 3 and balances(closed).get(claim, 0) == 0
+    assert balances(closed)[("USDT", "ASSET_AVAILABLE", "")] == (
+        12_400_000 if terminal == IncomePhase.PAY else 10_000_000)
+    assert enrollment.inspect_enrolled_portfolio(root, status_request, peer_roots=roots[1:])["status"] == "POLICY_EXPIRED"
+    assert paper_financial_actions.apply_paper_financial_action(root, start, peer_roots=roots[1:]) == accrued
+    assert apply(root, close) == closed
+    assert persistent_paper.read_paper_account(root, "one") == closed
+    assert persistent_paper.read_paper_account(peer_root, "two") == peer

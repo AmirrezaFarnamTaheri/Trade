@@ -634,9 +634,17 @@ and exact outstanding claim. Both terminal phases share one closure key.
 The native ledger reserves the typed event namespace, rejects reused
 entitlement evidence and verifies these rules during semantic replay.
 Declared events do not prove external entitlement, tax treatment or venue
-payment. This is native income accounting, not complete instrument
-admission, derivative, maturity/redemption, staking/unbonding or persistent
-portfolio product execution support.
+payment. Persistent enrolled accounts may accrue only through the existing
+revision-bound `paper-financial-action` with an explicit `portfolio_guard`
+and every enrolled journal supplied. The same locked membership, policy,
+current-state, settled-account and exact native cash-effect checks used for
+FX admission apply; unsettled income is not spendable. New guarded
+admissions remain blocked while an income claim is outstanding. Payment or
+write-off closes the original claim without a new admission guard, even
+after the risk policy expires. The historical accrual retains its original
+guard and enrollment proof. This is native income accounting, not complete
+instrument admission, derivative, maturity/redemption, staking/unbonding
+or persistent portfolio product execution support.
 
 Financial-statement review optionally accepts up to 16 ratio specifications
 with exact selected numerator/denominator bindings: LIABILITIES_TO_ASSETS,

@@ -543,7 +543,7 @@ def _assess_single_cash_guard(request, assessment, artifact):
 
 
 def assess_cash_fx_guard(registries, refs, request, artifact, *, consumed_at):
-    """Assess the exact unpublished FX effect with the enrolled group locked."""
+    """Assess the exact unpublished FX or income accrual effect with the enrolled group locked."""
     from .paper_financial_records import require_unused_quote
 
     assessment = prepare_enrolled_cash_guard(registries, refs, request, consumed_at=consumed_at)

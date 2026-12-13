@@ -116,7 +116,7 @@ def verify_financial_lineage(registry, record, previous):
             from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
 
             validate_income_account(previous, terms)
-            if terms.phase == IncomePhase.ACCRUE:
+            if terms.phase == IncomePhase.ACCRUE and "portfolio_guard" not in request:
                 require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"], before_seq=row[0])
             if (body.get("income_event") != terms.body() or body.get("idempotency_key") != terms.key
                     or body.get("origin_frame_id") is not None or body.get("event_kind") != operation):
