@@ -96,7 +96,8 @@ def test_preregistered_matched_strategy_control_uses_paired_excess_returns():
     times, returns, assessment = inference_inputs()
     plan = freeze_inference_plan({"hac_lags": 2, "mean_block_length": 4, "simulations": 99, "seed": 47,
                                   "benchmark_candidate_index": 0})
-    result = governed_inference({"resolution": "1min", "inference_plan": plan}, times, returns, assessment)
+    result = governed_inference({"resolution": "1min", "inference_plan": plan}, times, returns, assessment,
+                                candidate_attempt_ids=("control", "challenger"))
     assert result["benchmark_attempt_id"] == "control"
     assert result["benchmark"] == "FROZEN_COMPARISON_CANDIDATE"
     assert set(result["candidates"]) == {"challenger"}

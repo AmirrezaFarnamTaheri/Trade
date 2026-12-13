@@ -570,3 +570,5 @@ an old exact checkpoint; the caller must inspect and reconcile it before
 advancing the trusted checkpoint. No external venue evidence is invented,
 no account or registry row is changed, and unknown journals outside the
 declared group are not discoverable by this route.
+
+The FX planner can derive executable candidate quantities from declared portfolio cash targets using `derive_cash_targets: true`, instead of explicit destination quantities. It uses registered marks, available source custody, quote capacity, fees and both denomination precisions; it rejects aggregate target-gap overshoot. Derived quantities remain proposals, and all existing admission, settlement and custody checks still apply. It cannot discover independent accounts or market quotes.

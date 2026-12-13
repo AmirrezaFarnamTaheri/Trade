@@ -28,7 +28,7 @@ def freeze_inference_plan(plan):
             "clock": "REGULAR_OBSERVED_DECISION_INTERVALS"}
 
 
-def _matched_return_panel(plan, size, returns, assessment):
+def _matched_return_panel(plan, size, returns, assessment, candidate_attempt_ids):
     ids = assessment["attempt_ids"]
     if (type(returns) is not dict or type(ids) is not list or len(ids) != len(set(ids))
             or set(ids) != returns.keys() or not ids):
@@ -47,14 +47,19 @@ def _matched_return_panel(plan, size, returns, assessment):
         index = plan["benchmark_candidate_index"]
         if not 0 <= index < len(returns) or len(returns) < 2:
             raise ValueError("benchmark index outside the frozen return panel")
-        benchmark = tuple(returns)[index]
+        if (type(candidate_attempt_ids) not in (tuple, list)
+                or len(candidate_attempt_ids) != len(returns)
+                or any(type(key) is not str for key in candidate_attempt_ids)
+                or set(candidate_attempt_ids) != returns.keys()):
+            raise ValueError("benchmark requires the explicit frozen candidate identity order")
+        benchmark = candidate_attempt_ids[index]
         baseline = exact[benchmark]
         exact = {key: tuple(left - right for left, right in zip(row, baseline, strict=True))
                  for key, row in exact.items() if key != benchmark}
     return {key: [float(value) for value in row] for key, row in exact.items()}, benchmark
 
 
-def governed_inference(config, equity_times, returns, assessment):
+def governed_inference(config, equity_times, returns, assessment, *, candidate_attempt_ids=None):
     plan = config["inference_plan"]
     size = len(equity_times) - 1
     result = {
@@ -68,7 +73,7 @@ def governed_inference(config, equity_times, returns, assessment):
     timestamps = tuple(instant(stamp) for stamp in equity_times)
     if any(right - left != step for left, right in pairwise(timestamps)):
         return {**result, "status": "NONCONTIGUOUS_DECISION_CLOCK"}
-    arrays, benchmark = _matched_return_panel(plan, size, returns, assessment)
+    arrays, benchmark = _matched_return_panel(plan, size, returns, assessment, candidate_attempt_ids)
     moments = {key: _scale_free_moments(values) for key, values in arrays.items()}
     sharpes = [mean / std for mean, std, _, _ in moments.values() if std > 0]
     sharpe_variance = variance(sharpes) if len(sharpes) >= 2 else 0.0

@@ -312,6 +312,13 @@ def comparison_returns(registry, record, report):
     return times, returns
 
 
+def comparison_inference(record, times, returns, assessment):
+    """Use the frozen configuration order, never the input mapping order."""
+    config = record["configuration"]
+    ids = tuple(comparison_attempt_id(record, index) for index in range(len(config["candidates"])))
+    return governed_inference(config, times, returns, assessment, candidate_attempt_ids=ids)
+
+
 def assess_comparison_multiplicity(registry, key):
     record = registry.read(key)
     if record["kind"] != "PROSPECTIVE_COMPARE" or "trial_budget" not in record["configuration"]:
@@ -328,5 +335,5 @@ def assess_comparison_multiplicity(registry, key):
     result = {"schema": "prospective-multiplicity/1", "comparison_id": key, "report_id": report["report_id"],
               "assessment": receipt, "funded_authority": False}
     if "inference_plan" in record["configuration"]:
-        result["inference"] = governed_inference(record["configuration"], times, returns, receipt)
+        result["inference"] = comparison_inference(record, times, returns, receipt)
     return result

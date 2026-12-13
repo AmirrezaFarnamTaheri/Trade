@@ -225,15 +225,43 @@ def _ratio_interval(row):
     return value, value - error, value + error
 
 
-def _ratio_value(numerator, denominator):
-    value, low, high = _ratio_interval(numerator)
-    divisor, bottom, top = _ratio_interval(denominator)
+def _ratio_value(numerator_interval, denominator_interval):
+    value, low, high = numerator_interval
+    divisor, bottom, top = denominator_interval
     if bottom <= 0:
         return {"status": "UNDEFINED_NONPOSITIVE_DENOMINATOR", "value": None,
                 "rounding_lower": None, "rounding_upper": None}
     corners = (low / bottom, low / top, high / bottom, high / top)
     return {"status": "COMPUTED_REVIEW_REQUIRED", "value": str(value / divisor),
             "rounding_lower": str(min(corners)), "rounding_upper": str(max(corners))}
+
+
+def _ratio_inputs(kind, bindings, selected):
+    if kind == "FREE_CASH_FLOW_MARGIN":
+        fields(bindings, "operating_cash_flow capex revenue")
+        rows = _rows(bindings, selected)
+        if set(rows) != {"operating_cash_flow", "capex", "revenue"}:
+            raise ValueError("free cash flow requires all three explicitly selected facts")
+        _concept(rows["operating_cash_flow"], _RATIO_CONCEPTS["OPERATING_CASH_FLOW_MARGIN"][0])
+        _concept(rows["capex"], _RATIO_CONCEPTS["CAPEX_TO_REVENUE"][0])
+        _concept(rows["revenue"], _RATIO_CONCEPTS["CAPEX_TO_REVENUE"][1])
+        _common(rows.values(), same_period=True)
+        if any(row["context"]["basis"] != "DURATION" for row in rows.values()):
+            raise ValueError("free cash flow requires duration facts")
+        ocf, low, high = _ratio_interval(rows["operating_cash_flow"])
+        capex, capex_low, capex_high = _ratio_interval(rows["capex"])
+        if capex < 0:
+            raise ValueError("capital expenditure must be a nonnegative payment magnitude")
+        return rows, (ocf - capex, low - capex_high, high - max(Fraction(0), capex_low)), _ratio_interval(rows["revenue"])
+    fields(bindings, "numerator denominator")
+    rows = _rows(bindings, selected)
+    if set(rows) != {"numerator", "denominator"}:
+        raise ValueError("statement ratio requires both explicitly selected facts")
+    numerator, denominator = rows["numerator"], rows["denominator"]
+    for row, concepts in zip((numerator, denominator), _RATIO_CONCEPTS[kind], strict=True):
+        _concept(row, concepts)
+    _common(rows.values(), same_period=True)
+    return rows, _ratio_interval(numerator), _ratio_interval(denominator)
 
 
 def statement_ratios(requests, selected):
@@ -245,17 +273,10 @@ def statement_ratios(requests, selected):
         fields(request, "id kind bindings")
         key = token(request["id"], "ratio identity")
         kind = request["kind"]
-        if key in seen or type(kind) is not str or kind not in _RATIO_CONCEPTS:
+        if key in seen or type(kind) is not str or kind not in {*_RATIO_CONCEPTS, "FREE_CASH_FLOW_MARGIN"}:
             raise ValueError("duplicate or unsupported statement ratio")
         seen.add(key)
-        fields(request["bindings"], "numerator denominator")
-        rows = _rows(request["bindings"], selected)
-        if set(rows) != {"numerator", "denominator"}:
-            raise ValueError("statement ratio requires both explicitly selected facts")
-        numerator, denominator = rows["numerator"], rows["denominator"]
-        for row, concepts in zip((numerator, denominator), _RATIO_CONCEPTS[kind], strict=True):
-            _concept(row, concepts)
-        _common(rows.values(), same_period=True)
+        rows, numerator, denominator = _ratio_inputs(kind, request["bindings"], selected)
         results.append({**request, **_ratio_value(numerator, denominator),
                         "fact_ids": [fact for row in rows.values() for fact in row["fact_ids"]],
                         "locators": [locator for row in rows.values() for locator in row["locators"]],
