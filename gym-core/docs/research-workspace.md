@@ -640,8 +640,14 @@ portfolio product execution support.
 
 Financial-statement review optionally accepts up to 16 ratio specifications
 with exact selected numerator/denominator bindings: LIABILITIES_TO_ASSETS,
-CASH_TO_ASSETS, GROSS_MARGIN, NET_MARGIN, OPERATING_CASH_FLOW_MARGIN,
-OPERATING_CASH_FLOW_TO_NET_INCOME, CAPEX_TO_REVENUE. Reported and normalized
+CASH_TO_ASSETS, CASH_TO_LIABILITIES, LIABILITIES_TO_EQUITY, GROSS_MARGIN,
+NET_MARGIN, OPERATING_CASH_FLOW_MARGIN, OPERATING_CASH_FLOW_TO_NET_INCOME,
+OPERATING_CASH_FLOW_TO_CAPEX, CAPEX_TO_REVENUE. Liabilities-to-equity requires
+consolidated total equity, including noncontrolling interests; cash-to-liabilities
+is not a current ratio. FREE_CASH_FLOW_MARGIN uses three explicit bindings
+(operating_cash_flow, capex, revenue). CAPEX is a nonnegative payment magnitude
+in all three CAPEX diagnostics, with rounding intervals bounded below by zero.
+Reported and normalized
 values remain separate; exact rational results include original fact
 locators and a rounding interval under the nearest-reported-unit assumption.
 Different periods, currencies and concepts are rejected. A denominator

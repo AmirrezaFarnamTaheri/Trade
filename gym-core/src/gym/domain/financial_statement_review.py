@@ -209,11 +209,15 @@ def apply_adjustments(requests, selected, facts):
 _RATIO_CONCEPTS = {
     "LIABILITIES_TO_ASSETS": (("Liabilities",), ("Assets",)),
     "CASH_TO_ASSETS": (("CashAndCashEquivalentsAtCarryingValue",), ("Assets",)),
+    "CASH_TO_LIABILITIES": (("CashAndCashEquivalentsAtCarryingValue",), ("Liabilities",)),
+    "LIABILITIES_TO_EQUITY": (("Liabilities",), (TOTAL_EQUITY,)),
     "GROSS_MARGIN": (("GrossProfit",), ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
     "NET_MARGIN": (("NetIncomeLoss",), ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
     "OPERATING_CASH_FLOW_MARGIN": (("NetCashProvidedByUsedInOperatingActivities",),
                                    ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
     "OPERATING_CASH_FLOW_TO_NET_INCOME": (("NetCashProvidedByUsedInOperatingActivities",), ("NetIncomeLoss",)),
+    "OPERATING_CASH_FLOW_TO_CAPEX": (("NetCashProvidedByUsedInOperatingActivities",),
+                                     ("PaymentsToAcquirePropertyPlantAndEquipment",)),
     "CAPEX_TO_REVENUE": (("PaymentsToAcquirePropertyPlantAndEquipment",),
                          ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax")),
 }
@@ -223,6 +227,13 @@ def _ratio_interval(row):
     value = Fraction(computed_number(row["value"]))
     error = Fraction(0) if row["decimals"] == "INF" else Fraction(10) ** -int(row["decimals"]) / 2
     return value, value - error, value + error
+
+
+def _capex_interval(row):
+    value, low, high = _ratio_interval(row)
+    if value < 0:
+        raise ValueError("capital expenditure must be a nonnegative payment magnitude")
+    return value, max(Fraction(0), low), high
 
 
 def _ratio_value(numerator_interval, denominator_interval):
@@ -249,10 +260,8 @@ def _ratio_inputs(kind, bindings, selected):
         if any(row["context"]["basis"] != "DURATION" for row in rows.values()):
             raise ValueError("free cash flow requires duration facts")
         ocf, low, high = _ratio_interval(rows["operating_cash_flow"])
-        capex, capex_low, capex_high = _ratio_interval(rows["capex"])
-        if capex < 0:
-            raise ValueError("capital expenditure must be a nonnegative payment magnitude")
-        return rows, (ocf - capex, low - capex_high, high - max(Fraction(0), capex_low)), _ratio_interval(rows["revenue"])
+        capex, capex_low, capex_high = _capex_interval(rows["capex"])
+        return rows, (ocf - capex, low - capex_high, high - capex_low), _ratio_interval(rows["revenue"])
     fields(bindings, "numerator denominator")
     rows = _rows(bindings, selected)
     if set(rows) != {"numerator", "denominator"}:
@@ -261,7 +270,10 @@ def _ratio_inputs(kind, bindings, selected):
     for row, concepts in zip((numerator, denominator), _RATIO_CONCEPTS[kind], strict=True):
         _concept(row, concepts)
     _common(rows.values(), same_period=True)
-    return rows, _ratio_interval(numerator), _ratio_interval(denominator)
+    numerator_interval = _capex_interval(numerator) if kind == "CAPEX_TO_REVENUE" else _ratio_interval(numerator)
+    denominator_interval = (_capex_interval(denominator) if kind == "OPERATING_CASH_FLOW_TO_CAPEX"
+                            else _ratio_interval(denominator))
+    return rows, numerator_interval, denominator_interval
 
 
 def statement_ratios(requests, selected):
