@@ -7,7 +7,11 @@ from collections import Counter
 from datetime import UTC
 
 from ..adapters.financial_statement_xbrl import parse_instance
-from ..domain.financial_statement_review import apply_adjustments, reconcile, statement_ratios
+from ..domain.financial_statement_review import (
+    apply_adjustments,
+    reconcile,
+    statement_ratios,
+)
 from ..domain.financial_statements import FOOTNOTE_PROFILE, PROFILE
 from ..domain.market_models import fields, instant
 from ..domain.model import iso, parse_ts

@@ -56,7 +56,11 @@ from .capital_leases import (
     return_order_residual,
 )
 from .cash_fx import validate_fx_command, validate_fx_history, validate_fx_state
-from .investment_income import validate_income_command, validate_income_history, validate_income_state
+from .investment_income import (
+    validate_income_command,
+    validate_income_history,
+    validate_income_state,
+)
 from .portfolio_mandates import (
     admitted_portfolio_risk,
     assess_reserved_order,

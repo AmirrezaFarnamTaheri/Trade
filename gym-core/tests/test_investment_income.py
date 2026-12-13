@@ -15,7 +15,11 @@ from gym.domain.accounting.double_entry_ledger import (
     investment_income_transaction,
     transfer,
 )
-from gym.domain.accounting.investment_income import IncomeEvent, IncomePhase, IncomeTerms
+from gym.domain.accounting.investment_income import (
+    IncomeEvent,
+    IncomePhase,
+    IncomeTerms,
+)
 from gym.domain.instruments.quanta import AssetScaleSpec
 from tests.test_cash_fx_settlement import ACCOUNT, AT, USD
 
