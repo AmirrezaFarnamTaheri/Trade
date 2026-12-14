@@ -110,6 +110,15 @@ def test_enrolled_policy_requires_reciprocal_current_terms_and_exact_anchors(tmp
         registries = {ref: stack.enter_context(ExperimentRegistry(root, store="demo"))
                       for ref, root in zip(request["journal_refs"], roots, strict=True)}
         assert enrollment.validate_enrolled_portfolio(registries, cutoff, states, risk, clock[0]) == result["enrollment_sha256"]
+        first, second = request["journal_refs"]
+        with pytest.raises(ValueError, match="portfolio membership"):
+            enrollment.validate_enrolled_portfolio({first: registries[first]}, cutoff, states, risk, clock[0])
+        with pytest.raises(ValueError, match="portfolio membership"):
+            enrollment.validate_enrolled_portfolio({first: registries[first], second: registries[first]},
+                                                   cutoff, states, risk, clock[0])
+        future = {**cutoff, "as_of": (clock[0] + timedelta(microseconds=1)).isoformat()}
+        with pytest.raises(ValueError, match="future"):
+            enrollment.validate_enrolled_portfolio(registries, future, states, risk, clock[0])
         changed = copy.deepcopy(risk.body())
         changed["max_gross_weight"] = "1"
         with pytest.raises(ValueError, match="exact registered risk"):
@@ -256,3 +265,73 @@ def test_guarded_native_execution_uses_registered_policy(tmp_path, monkeypatch):
                                                          peer_roots=[roots[1]])
     assert result["report"]["portfolio_guard"]["enrollment_sha256"] == registered["enrollment_sha256"]
     assert result["pending_order_ids"] and not result["report"]["funded_authority"]
+
+
+def _guard_boundary_fixture(tmp_path, monkeypatch, *, single_journal=False, enrolled=True):
+    from datetime import UTC, datetime
+    from types import SimpleNamespace
+
+    from gym.services import paper_portfolio_enrollment as enrollment
+
+    at = datetime(2026, 12, 14, tzinfo=UTC)
+    roots = (tmp_path / "first", tmp_path / "second")
+    refs = tuple(digest(str((root / "experiments.sqlite3").resolve())) for root in roots)
+    member_refs = (refs[0], refs[0] if single_journal else refs[1])
+    members = [{"journal_ref": ref, "account_id": key, "expected_state_id": key * 64}
+               for ref, key in zip(member_refs, ("a", "b"), strict=True)]
+    body = {"members": members}
+    record = {"enrollment": body, "recorded_at": at.isoformat()} if enrolled else None
+    registries = {ref: SimpleNamespace(root=root, record=record)
+                  for ref, root in zip(refs, roots, strict=True) if ref in member_refs}
+    states = {(row["journal_ref"], row["account_id"]): {row["expected_state_id"]} for row in members}
+    terms = SimpleNamespace(valid_from=at, expires_at=at + timedelta(minutes=5))
+    risk = SimpleNamespace(body=lambda: {"max_gross_weight": "1/2"})
+    monkeypatch.setattr(enrollment, "current_enrollment", lambda registry, *_args: registry.record)
+    monkeypatch.setattr(enrollment, "_terms", lambda _body: (terms, risk))
+    request = {"owner_id": "owner", "mandate_id": "mandate", "as_of": at.isoformat()}
+    return enrollment, registries, request, states, risk, at, digest(body)
+
+
+@pytest.mark.parametrize("case", ["missing", "misbound", "empty", "unenrolled_missing"])
+def test_enrollment_guard_rejects_missing_or_misbound_state_journals(tmp_path, monkeypatch, case):
+    enrollment, registries, request, states, risk, at, _ = _guard_boundary_fixture(
+        tmp_path, monkeypatch, enrolled=case != "unenrolled_missing")
+    first, second = registries
+    if case == "misbound":
+        registries[second] = registries[first]
+    elif case == "empty":
+        registries.clear()
+        states.clear()
+    else:
+        del registries[second]
+    with pytest.raises(ValueError, match="portfolio membership"):
+        enrollment.validate_enrolled_portfolio(registries, request, states, risk, at)
+
+
+@pytest.mark.parametrize("single_journal, enrolled", [(False, True), (True, True), (False, False)])
+def test_enrollment_guard_accepts_complete_bound_state_journals(tmp_path, monkeypatch, single_journal, enrolled):
+    enrollment, registries, request, states, risk, at, identity = _guard_boundary_fixture(
+        tmp_path, monkeypatch, single_journal=single_journal, enrolled=enrolled)
+    assert enrollment.validate_enrolled_portfolio(registries, request, states, risk, at) == (
+        identity if enrolled else None)
+
+
+def test_enrollment_guard_rejects_decision_after_consumption(tmp_path, monkeypatch):
+    enrollment, registries, request, states, risk, at, _ = _guard_boundary_fixture(tmp_path, monkeypatch)
+    request["as_of"] = (at + timedelta(microseconds=1)).isoformat()
+    with pytest.raises(ValueError, match="future"):
+        enrollment.validate_enrolled_portfolio(registries, request, states, risk, at)
+
+
+def test_enrollment_guard_rejects_missing_record_even_with_bound_journals(tmp_path, monkeypatch):
+    enrollment, registries, request, states, risk, at, _ = _guard_boundary_fixture(tmp_path, monkeypatch)
+    registries[next(iter(registries))].record = None
+    with pytest.raises(ValueError, match="counterpart is missing"):
+        enrollment.validate_enrolled_portfolio(registries, request, states, risk, at)
+
+
+def test_enrollment_guard_rejects_missing_registered_state_anchor(tmp_path, monkeypatch):
+    enrollment, registries, request, states, risk, at, _ = _guard_boundary_fixture(tmp_path, monkeypatch)
+    states[next(iter(states))].clear()
+    with pytest.raises(ValueError, match="registered state"):
+        enrollment.validate_enrolled_portfolio(registries, request, states, risk, at)

@@ -230,6 +230,10 @@ def _require_anchors(body, states):
 
 def validate_enrolled_portfolio(registries, request, states, risk, consumed_at):
     """If any participant is enrolled, require every reciprocal policy and state anchor."""
+    if (not registries or {ref for ref, _ in states} != registries.keys()
+            or any(ref != digest(str((registry.root / "experiments.sqlite3").resolve()))
+                   for ref, registry in registries.items())):
+        raise ValueError("portfolio membership requires every state journal and its original path")
     records = [current_enrollment(registry, request["owner_id"], request["mandate_id"])
                for registry in registries.values()]
     body = _matching_body(records)
@@ -241,7 +245,7 @@ def validate_enrolled_portfolio(registries, request, states, risk, consumed_at):
     if risk.body() != registered_risk.body():
         raise ValueError("enrolled portfolio requires its exact registered risk policy")
     at = instant(request["as_of"])
-    if (not all(terms.valid_from <= clock < terms.expires_at for clock in (at, consumed_at))
+    if (not terms.valid_from <= at <= consumed_at < terms.expires_at
             or any(instant(record["recorded_at"]) > at for record in records)):
         raise ValueError("enrolled portfolio policy is expired, future or not yet recorded")
     _require_anchors(body, states)
