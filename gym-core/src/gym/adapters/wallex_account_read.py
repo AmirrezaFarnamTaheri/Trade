@@ -139,7 +139,10 @@ class WallexAccountReader:
 
     async def manual_order(self, client_id: str) -> dict[str, str | None]:
         """Compatibility summary using the same evidence checks as order detail."""
-        from .wallex_order_evidence import InvalidOrderEvidence, parse_manual_order_summary
+        from .wallex_order_evidence import (
+            InvalidOrderEvidence,
+            parse_manual_order_summary,
+        )
 
         if not isinstance(client_id, str) or not _ID.fullmatch(client_id):
             raise ValueError("unsafe manual order ID")
