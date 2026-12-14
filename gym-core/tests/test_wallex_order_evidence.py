@@ -164,3 +164,10 @@ def test_fill_sum_keeps_valid_high_precision_split_quantities():
 def test_single_letter_venue_asset_is_valid_fill_fee_evidence():
     result, _ = fetch(order(fills=[fill(asset="A")]))
     assert result["fills"][0]["fee_asset"] == "A"
+
+
+def test_detailed_order_evidence_rejects_whitespace_only_status():
+    payload = order(fills=[fill()])
+    payload["result"]["status"] = "   "
+    with pytest.raises(ReadUncertain, match="status"):
+        fetch(payload)

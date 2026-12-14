@@ -53,7 +53,7 @@ def test_read_only_fetches_balances_and_fails_on_unknown_shape():
 
 def test_read_only_manual_order_preserves_status_and_unverified_settlement():
     session = Session(data={"success": True, "result": {
-        "status": "UNRECOGNIZED-WALLEX-STATUS", "executedQty": "0.001",
+        "clientOrderId": "outside-001", "status": "UNRECOGNIZED-WALLEX-STATUS", "executedQty": "0.001",
         "symbol": "BTCUSDT", "api_key": "SECRET-MUST-NOT-ECHO"}})
     result = run(WallexAccountReader(session).manual_order("outside-001"))
     assert result == {"client_id": "outside-001", "status": "UNRECOGNIZED-WALLEX-STATUS",
@@ -63,7 +63,7 @@ def test_read_only_manual_order_preserves_status_and_unverified_settlement():
 
 
 def test_manual_order_reads_official_executed_qty_not_guessed_keys():
-    session = Session(data={"success": True, "result": {"status": "NEW", "filled": "9"}})
+    session = Session(data={"success": True, "result": {"clientOrderId": "m-1", "status": "NEW", "filled": "9"}})
     assert run(WallexAccountReader(session).manual_order("m-1"))["filled"] is None
 
 
@@ -151,3 +151,43 @@ def test_read_only_fee_probe_preserves_unknown_contract_and_redacts_private_fiel
     for status in (301, 401, 404, 429, 500):
         with pytest.raises(ReadUncertain):
             run(WallexAccountReader(Session(status=status)).fee_observation())
+
+
+@pytest.mark.parametrize("echo", [None, "other-order", "MANUAL-1"])
+def test_manual_order_summary_requires_exact_venue_order_identity(echo):
+    row = {"status": "NEW", "symbol": "BTCUSDT", "executedQty": "0"}
+    if echo is not None:
+        row["clientOrderId"] = echo
+    session = Session(data={"success": True, "result": row})
+    with pytest.raises(ReadUncertain, match="identity"):
+        run(WallexAccountReader(session).manual_order("manual-1"))
+    assert len(session.paths) == 1
+
+
+@pytest.mark.parametrize("amount", ["1e2000", "1e-2000", "0e-2000", "1" * 81])
+def test_manual_order_summary_bounds_exact_decimal_before_formatting(amount):
+    session = Session(data={"success": True, "result": {
+        "clientOrderId": "manual-1", "status": "NEW", "executedQty": amount}})
+    with pytest.raises(ReadUncertain, match="quantity|precision|decimal"):
+        run(WallexAccountReader(session).manual_order("manual-1"))
+
+
+def test_manual_order_summary_rejects_reported_quantity_above_order_size():
+    session = Session(data={"success": True, "result": {
+        "clientOrderId": "manual-1", "status": "NEW", "executedQty": "2", "origQty": "1"}})
+    with pytest.raises(ReadUncertain, match="quantity exceeds"):
+        run(WallexAccountReader(session).manual_order("manual-1"))
+
+
+@pytest.mark.parametrize("status", [" ", "<script>", "x" * 129])
+def test_manual_order_summary_rejects_invalid_raw_status(status):
+    session = Session(data={"success": True, "result": {"clientOrderId": "manual-1", "status": status}})
+    with pytest.raises(ReadUncertain, match="status|state"):
+        run(WallexAccountReader(session).manual_order("manual-1"))
+
+
+def test_manual_order_summary_retains_optional_fields_and_exact_display():
+    session = Session(data={"success": True, "result": {
+        "clientOrderId": "manual-1", "status": "NEW", "executedQty": "0.0000001200"}})
+    assert run(WallexAccountReader(session).manual_order("manual-1")) == {
+        "client_id": "manual-1", "status": "NEW", "filled": "0.0000001200", "symbol": None}

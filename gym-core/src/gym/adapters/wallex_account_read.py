@@ -138,35 +138,16 @@ class WallexAccountReader:
         }
 
     async def manual_order(self, client_id: str) -> dict[str, str | None]:
+        """Compatibility summary using the same evidence checks as order detail."""
+        from .wallex_order_evidence import InvalidOrderEvidence, parse_manual_order_summary
+
         if not isinstance(client_id, str) or not _ID.fullmatch(client_id):
             raise ValueError("unsafe manual order ID")
         payload = await self._get("/v1/account/orders/" + client_id)
-        if not isinstance(payload, dict) or payload.get("success") is not True:
-            raise ReadUncertain("unconfirmed order response")
-        order = payload.get("result")
-        if not isinstance(order, dict):
-            raise ReadUncertain("unrecognized order response")
-        status = order.get("status")
-        if not isinstance(status, str) or not status.strip() or len(status) > 128:
-            raise ReadUncertain("unrecognized raw order state")
-        symbol = order.get("symbol")
-        if symbol is not None and (not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol)):
-            raise ReadUncertain("invalid order symbol")
-        # Official order-detail field (docs: executedQty, decimal string); "filled" is ours.
-        filled = order.get("executedQty")
-        if filled is not None:
-            if isinstance(filled, (bool, float)) or not isinstance(filled, (int, str, Decimal)):
-                raise ReadUncertain("invalid filled quantity")
-            try:
-                amount = Decimal(str(filled))
-            except InvalidOperation:
-                raise ReadUncertain("invalid filled quantity") from None
-            if not amount.is_finite() or amount < 0:
-                raise ReadUncertain("invalid filled quantity")
-            filled = format(amount, "f")
-        # Never return unknown fields or secrets, even on a nominal success.
-        return {"client_id": client_id, "status": status, "filled": filled,
-                "symbol": symbol.upper() if symbol is not None else None}
+        try:
+            return parse_manual_order_summary(payload, client_id)
+        except InvalidOrderEvidence as error:
+            raise ReadUncertain(str(error)) from None
 
     async def manual_order_evidence(self, client_id: str) -> dict:
         """Fetch one explicit, ID-echoed order and its documented fill fees.
