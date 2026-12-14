@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -211,24 +212,30 @@ def simulate_passive_orders(
     """Simulate passive child orders with arrival classification, cancel-in-flight race, shared print capacity & O(1) print modes."""
     if duplicate_print_mode not in DUPLICATE_MODES:
         raise ValueError(f"duplicate_print_mode must be one of {DUPLICATE_MODES}")
-    sorted_books = sorted(books, key=lambda b: b.ts_avail)
-    sorted_trades = sorted(trades, key=lambda t: t.ts_avail)
-    book_ts = [b.ts_avail for b in sorted_books]
-    trade_ts = [t.ts_avail for t in sorted_trades]
-    remaining_print_qty = [t.qty for t in sorted_trades]
-    seen_keys: set[tuple] = set()
-    is_dup = [_is_ambiguous_duplicate(t, seen_keys) for t in sorted_trades]
+    books_by_symbol, trades_by_symbol = defaultdict(list), defaultdict(list)
+    for book in books:
+        books_by_symbol[book.symbol].append(book)
+    for trade in trades:
+        trades_by_symbol[trade.symbol].append(trade)
 
+    # Each instrument has its own arrival/repeg state, duplicate identity and
+    # mutable print budget. Keep input order for allocation within each stream.
+    streams = {}
     results: list[PassiveOrderResult] = []
     for spec in orders:
+        if spec.symbol not in streams:
+            sorted_books = sorted(books_by_symbol[spec.symbol], key=lambda b: b.ts_avail)
+            sorted_trades = sorted(trades_by_symbol[spec.symbol], key=lambda t: t.ts_avail)
+            seen_keys: set[tuple] = set()
+            streams[spec.symbol] = (
+                sorted_books, sorted_trades,
+                [b.ts_avail for b in sorted_books], [t.ts_avail for t in sorted_trades],
+                [t.qty for t in sorted_trades],
+                [_is_ambiguous_duplicate(t, seen_keys) for t in sorted_trades],
+            )
         res = _simulate_single_order(
             spec,
-            sorted_books,
-            sorted_trades,
-            book_ts,
-            trade_ts,
-            remaining_print_qty,
-            is_dup,
+            *streams[spec.symbol],
             fee_schedule,
             duplicate_print_mode,
             feed_gap_windows,
@@ -257,7 +264,7 @@ def _simulate_single_order(
 ) -> PassiveOrderResult:
     t_arr = spec.sent_at + timedelta(milliseconds=spec.send_latency_ms)
     deadline = t_arr + timedelta(seconds=spec.max_wait_s)
-    maker_rate, taker_rate = fee_schedule.effective_rates(t_arr, rolling_30d_volume)
+    _, taker_rate = fee_schedule.effective_rates(t_arr, rolling_30d_volume)
     top_arr = _latest_top_at_or_before(books, t_arr, book_ts)
 
     if top_arr is None:
@@ -351,6 +358,7 @@ def _simulate_single_order(
         take = min(remaining, usable)
         remaining -= take
         remaining_print_qty[idx] = avail_qty - take
+        maker_rate, _ = fee_schedule.effective_rates(tick.ts_avail, rolling_30d_volume)
         fills.append(
             _collect_fill(spec, tick.ts_avail, active_limit, take, "MAKER", maker_rate, fee_schedule.fee_in_received_asset, dup)
         )
