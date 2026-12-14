@@ -116,8 +116,14 @@ def test_trading_credit_subaccount_is_separate_from_position_margin():
     q1 = BookTop("BTCUSDT", START + timedelta(days=1), Decimal("60"), Decimal("61"), Decimal("0.1"), Decimal("10"), frozenset())
     rep = replay_credit(terms, "BTC", [(q0, False), (q1, False)], START, START + timedelta(days=2),
                         exposure=Decimal("1"), fee_rate=Decimal("0.001"))
-    # Bid depth (0.1 BTC) is insufficient to close ~3 BTC -> LIQUIDATION_UNSETTLED, never silent fill!
-    assert rep["fee_days"] == 1 and rep["state"] == "LIQUIDATION_UNSETTLED"
+    # The bid cannot close the holding. Fees continue through the cutoff, not just the last quote.
+    assert rep["fee_days"] == 2 and rep["state"] == "LIQUIDATION_UNSETTLED"
+    assert Decimal(rep["fees"]["package"]) == Decimal("1")
+    assert Decimal(rep["base_quantity"]) == Decimal("2.997")
+    assert Decimal(rep["account_value"]) == Decimal("178.82")
+    assert Decimal(rep["trader_equity"]) == Decimal("-21.18")
+    assert Decimal(rep["fees"]["trade_quote"]) == 0
+    assert [event["action"] for event in rep["events"]] == ["PAPER_OPEN", "CLOSE_DEPTH_UNAVAILABLE"]
 
 
 def test_fx_conversion_direction_spread_fees_and_round_trip_no_free_lunch():

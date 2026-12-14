@@ -17,7 +17,8 @@ LIMITATIONS = [
     "Paper simulation only; no package is activated and no order, transfer or wallet change is submitted.",
     "ASSUMED, not confirmed by the venue: the warning and liquidation limits apply to the whole sub-account value marked at the bid.",
     "ASSUMED: the daily fee is charged per completed day; the venue's final fee equals the daily fee times the lifetime.",
-    "One asset is bought once at the first usable ask and held; a liquidation or expiry sells all of it at the bid.",
+    "One asset is bought once at the first usable ask before expiry. A triggered liquidation or expiry stays pending until the entire position can be sold at a usable bid.",
+    "Completed-day fees accrue through the replay cutoff, closure or expiry, even without new quotes. Unsettled holdings retain the last qualified bid mark; that mark is not evidence of settlement.",
     "Account eligibility, renewal, connect-to-wallet top-ups and the venue's own liquidation execution are not modeled.",
     "Unobserved price moves between recorded quotes are unknown.",
 ]
