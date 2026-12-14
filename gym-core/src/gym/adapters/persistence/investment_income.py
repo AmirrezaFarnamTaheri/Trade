@@ -3,7 +3,11 @@
 import json
 
 from ...domain.accounting.double_entry_ledger import AccountClass, LedgerAccount
-from ...domain.accounting.investment_income import IncomePhase
+from ...domain.accounting.investment_income import (
+    LEGACY_SCHEMA,
+    OWNERSHIP_SCHEMA,
+    IncomePhase,
+)
 from ...domain.model import parse_ts
 from .store_contracts import _scope
 
@@ -40,16 +44,19 @@ def validate_income_history(db, tx, timestamp, before_seq):
         raise ValueError("income closure requires matching earlier accrual")
 
 
-def validate_income_state(tx, balances):
+def validate_income_state(tx, balances, *, historical=False):
     event = tx.income_event
     if event is None:
         return
     terms, state = event.terms, dict(balances)
     claim = state.get(LedgerAccount(terms.cash, AccountClass.CLEARING_UNSETTLED, event.clearing_key), 0)
     if event.phase == IncomePhase.ACCRUE:
+        if event.schema == LEGACY_SCHEMA and not historical:
+            raise ValueError("new income accrual requires version 2 ownership terms")
         # Borrowed units enter gross custody. Without a rights attribution model,
         # same-security debt makes beneficial ownership ambiguous, even if units are reserved.
-        if any(quantity and account.scale.asset == terms.security.asset and account.account_class in (
+        if event.schema == OWNERSHIP_SCHEMA and any(
+                quantity and account.scale.asset == terms.security.asset and account.account_class in (
                 AccountClass.LIABILITY_PRINCIPAL, AccountClass.LIABILITY_INTEREST, AccountClass.LIABILITY_DEFICIT)
                 for account, quantity in state.items()):
             raise ValueError("income entitlement cannot be inferred with outstanding security liabilities")

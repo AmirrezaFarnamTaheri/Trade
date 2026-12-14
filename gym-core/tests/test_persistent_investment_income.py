@@ -234,3 +234,33 @@ def test_income_accrual_rejects_submicrosecond_record_date_alias(income_account)
         apply(root, bad)
     assert persistent_paper.read_paper_account(root, "one") == initial
     assert apply(root, good)["revision"] == 2
+
+
+def test_persistent_new_legacy_accrual_rejects_without_consuming_revision(income_account):
+    root, _, initial, contract = income_account
+    current = request(contract, IncomePhase.ACCRUE, 1, AT, "accrue")
+    legacy = copy.deepcopy(current)
+    legacy["operation"]["terms"]["schema"] = "investment-income/1"
+    with pytest.raises(ValueError, match="version 2"):
+        apply(root, legacy)
+    assert persistent_paper.read_paper_account(root, "one") == initial
+    assert apply(root, current)["revision"] == 2
+
+
+def test_persistent_legacy_receipt_replays_and_can_close_with_current_contract(income_account, monkeypatch):
+    from gym.adapters.persistence import store_replay
+
+    root, clock, _, contract = income_account
+    legacy = request(contract, IncomePhase.ACCRUE, 1, AT, "accrue")
+    legacy["operation"]["terms"]["schema"] = "investment-income/1"
+    validate = store_replay.validate_income_state
+    with monkeypatch.context() as old:
+        old.setattr(store_replay, "validate_income_state", lambda tx, balances: validate(tx, balances, historical=True))
+        accrued = apply(root, legacy)
+    assert persistent_paper.read_paper_account(root, "one") == accrued
+    assert apply(root, legacy) == accrued
+    clock[0] = contract.due_at
+    close = request(contract, IncomePhase.PAY, 2, clock[0], "close")
+    closed = apply(root, close)
+    assert closed["revision"] == 3 and persistent_paper.read_paper_account(root, "one") == closed
+    assert apply(root, legacy) == accrued

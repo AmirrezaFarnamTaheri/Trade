@@ -137,3 +137,42 @@ def test_native_income_closure_survives_later_borrowing(tmp_path, terminal):
     assert store.balance(ACCOUNT, LedgerAccount(USD, target)) == terms.net_quanta
     assert store.balance(ACCOUNT, LedgerAccount(SECURITY, C.LIABILITY_PRINCIPAL, "loan")) == -250
     assert store.verify() == closed
+
+
+def test_native_rejects_new_legacy_income_without_consuming_identity(tmp_path):
+    store = opened(tmp_path)
+    terms = entitlement()
+    current = IncomeEvent(IncomePhase.ACCRUE, terms, "declared-accrual", AT)
+    legacy = IncomeEvent.from_body(current.body() | {"schema": "investment-income/1"})
+    before = store.verify()
+    with pytest.raises(ValueError, match="version 2"):
+        store.commit_transaction(investment_income_transaction(ACCOUNT, legacy), committed_at=AT)
+    assert store.verify() == before
+    accrued = store.commit_transaction(investment_income_transaction(ACCOUNT, current), committed_at=AT)
+    assert store.verify() == accrued
+
+
+@pytest.mark.parametrize("terminal", [IncomePhase.PAY, IncomePhase.WRITE_OFF])
+def test_native_legacy_income_replays_and_exact_retry_preserves_receipt(tmp_path, monkeypatch, terminal):
+    from gym.adapters.persistence import store_replay
+
+    store = opened(tmp_path)
+    store.commit_transaction(AccountingTransaction(
+        ACCOUNT, "borrow", "MARGIN_BORROW_DRAW", transfer(
+            SECURITY, 250, C.LIABILITY_PRINCIPAL, C.ASSET_AVAILABLE, source_key="loan")),
+        committed_at=AT - timedelta(seconds=1))
+    terms = replace(entitlement(), units_quanta=500)
+    current = IncomeEvent(IncomePhase.ACCRUE, terms, "declared-accrual", AT)
+    legacy = IncomeEvent.from_body(current.body() | {"schema": "investment-income/1"})
+    transaction = investment_income_transaction(ACCOUNT, legacy)
+    validate = store_replay.validate_income_state
+    # Construct an immutable v1 record using the historical admission semantics.
+    with monkeypatch.context() as old:
+        old.setattr(store_replay, "validate_income_state", lambda tx, balances: validate(tx, balances, historical=True))
+        accrued = store.commit_transaction(transaction, committed_at=AT)
+    assert store.verify() == accrued
+    assert store.commit_transaction(transaction, committed_at=AT) == accrued
+    assert store.balance(ACCOUNT, LedgerAccount(USD, C.CLEARING_UNSETTLED, legacy.clearing_key)) == terms.net_quanta
+    closed = record(store, terms, terminal, terms.due_at)
+    assert store.verify() == closed
+    assert store.commit_transaction(transaction, committed_at=AT) == accrued
