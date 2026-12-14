@@ -118,3 +118,89 @@ def test_positive_worker_budget_never_exceeds_actual_remaining_time(monkeypatch,
     assert timeouts == [pytest.approx(expected)]
     assert result["jobs_executed"] == 1 and result["state"] == "COMPLETED"
     assert result["jobs"][0]["state"] == "COMPLETED" and not result["worker_may_have_committed"]
+
+
+def recovery_fixture():
+    request = plan()
+    request["jobs"].extend({**request["jobs"][0], "job_id": key, "registration_id": key * 64}
+                           for key in ("b", "c"))
+    states = {"one": {"result_id": "record-one", "current_engine_matches": True},
+              "b": {"result_id": "record-b", "current_engine_matches": True},
+              "c": {"result_id": None, "current_engine_matches": True}}
+    result = runner._result(request, "demo")
+    result["plan_id"] = "plan"
+    return request, states, result
+
+
+@pytest.mark.parametrize("fail_at", ["one", "b"])
+def test_recovery_preserves_all_verified_commit_states_when_delivery_fails(monkeypatch, fail_at):
+    request, states, result = recovery_fixture()
+    receipts = {job["registration_id"]: {"record_id": states[job["job_id"]]["result_id"],
+                "registration_id": job["registration_id"], "report_sha256": "report"}
+                for job in request["jobs"][:2]}
+    published = []
+
+    def publish(_root, body):
+        if body["job_id"] == fail_at:
+            raise OSError("delivery unavailable")
+        published.append(body["job_id"])
+        return "file", "pin"
+
+    monkeypatch.setattr(runner, "saved_autonomous_paper_result", lambda _root, key, **_: receipts[key])
+    monkeypatch.setattr(runner, "publish_bundle", publish)
+    with pytest.raises(OSError, match="delivery unavailable"):
+        runner._recover_deliveries(None, request, states, None, "demo", result)
+    assert result["phase"] == "DELIVERY"
+    assert result["jobs_executed"] == 0 and not result["worker_may_have_committed"]
+    assert result["reports_recovered"] == len(published) == int(fail_at == "b")
+    assert [row["state"] for row in result["jobs"]] == [
+        "COMPLETED" if fail_at == "b" else "COMMITTED", "COMMITTED", "PENDING"]
+    assert [row.get("record_id") for row in result["jobs"]] == ["record-one", "record-b", None]
+
+
+@pytest.mark.parametrize("saved", [None, {"record_id": "different", "registration_id": "a" * 64,
+                                         "report_sha256": "report"},
+                                   {"record_id": "record-one", "registration_id": "b" * 64,
+                                    "report_sha256": "report"}])
+def test_recovery_never_delivers_an_unpinned_result(monkeypatch, saved):
+    request, states, result = recovery_fixture()
+    monkeypatch.setattr(runner, "saved_autonomous_paper_result", lambda *_args, **_kwargs: saved)
+
+    def forbidden(*_args):
+        pytest.fail("a missing or different committed record cannot be delivered")
+
+    monkeypatch.setattr(runner, "publish_bundle", forbidden)
+    with pytest.raises(ValueError, match="committed autonomous result"):
+        runner._recover_deliveries(None, request, states, None, "demo", result)
+    assert result["reports_recovered"] == 0
+    assert result["jobs"][0]["state"] == "COMMITTED"
+    assert result["jobs"][0]["record_id"] == "record-one"
+
+
+def test_worker_delivery_rechecks_verified_receipt_before_publication(monkeypatch):
+    request = plan()
+    result = runner._result(request, "demo")
+    owner = SimpleNamespace(error=None)
+    receipt = {"record_id": "record", "registration_id": "a" * 64,
+               "request_id": "request", "report_sha256": "report"}
+    saved_results = iter((receipt, {**receipt, "record_id": "different"}))
+
+    async def ready(*_args):
+        return True
+
+    async def worker(*_args):
+        return receipt
+
+    def forbidden(*_args):
+        pytest.fail("delivery must retain the verified worker receipt identity")
+
+    monkeypatch.setattr(runner, "_wait_until", ready)
+    monkeypatch.setattr(runner, "_worker", worker)
+    monkeypatch.setattr(runner, "time", SimpleNamespace(monotonic=lambda: 1))
+    monkeypatch.setattr(runner, "saved_autonomous_paper_result", lambda *_args, **_kwargs: next(saved_results))
+    monkeypatch.setattr(runner, "publish_bundle", forbidden)
+    with pytest.raises(ValueError, match="committed autonomous result"):
+        asyncio.run(runner._execute(None, request, None, "demo", result, owner, 10))
+    assert result["jobs_executed"] == 1 and not result["worker_may_have_committed"]
+    assert result["jobs"][0]["state"] == "COMMITTED"
+    assert result["jobs"][0]["record_id"] == "record"
