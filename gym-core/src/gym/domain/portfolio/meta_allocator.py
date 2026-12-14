@@ -46,16 +46,26 @@ def _ledoit_wolf_style_covariance(series_list: list[tuple[float, ...]], shrinkag
     k = len(series_list)
     if k == 0:
         return []
-    n = min(len(s) for s in series_list)
+    # Callers must supply the same ordered observation window for every active stream.
+    n = len(series_list[0])
+    if not n or any(len(s) != n for s in series_list):
+        raise ValueError("active OOS streams require aligned nonempty observation windows")
     if n < 2:
         return [[0.0001 if i == j else 0.0 for j in range(k)] for i in range(k)]
-    means = [sum(s[:n]) / n for s in series_list]
+    means = [sum(s) / n for s in series_list]
+    if any(not math.isfinite(mean) for mean in means):
+        raise ValueError("nonfinite specialist return mean")
     sample = [[0.0] * k for _ in range(k)]
     for i in range(k):
         for j in range(i, k):
             cov = sum((series_list[i][t] - means[i]) * (series_list[j][t] - means[j]) for t in range(n)) / (n - 1)
+            if not math.isfinite(cov):
+                raise ValueError("nonfinite specialist covariance")
             sample[i][j] = sample[j][i] = cov
-    avg_var = max(1e-8, sum(sample[i][i] for i in range(k)) / k)
+    avg_var = sum(sample[i][i] for i in range(k)) / k
+    if not math.isfinite(avg_var):
+        raise ValueError("nonfinite specialist average variance")
+    avg_var = max(1e-8, avg_var)
     return [
         [
             max(1e-8, (1.0 - shrinkage) * sample[i][j] + shrinkage * avg_var)
@@ -78,10 +88,14 @@ def _erc_weights(cov: list[list[float]], *, iters: int = 80) -> list[float]:
     w = [x / s for x in w]
     for _ in range(iters):
         sigma_w = [sum(cov[i][j] * w[j] for j in range(k)) for i in range(k)]
-        port_var = max(1e-12, sum(w[i] * sigma_w[i] for i in range(k)))
-        target_rc = port_var / k
+        port_var = sum(w[i] * sigma_w[i] for i in range(k))
+        if not math.isfinite(port_var) or any(not math.isfinite(value) for value in sigma_w):
+            raise ValueError("nonfinite specialist risk contribution")
+        target_rc = max(1e-12, port_var) / k
         next_w = [max(1e-6, w[i] * math.sqrt(target_rc / max(1e-12, w[i] * sigma_w[i]))) for i in range(k)]
         tot = sum(next_w)
+        if not math.isfinite(tot):
+            raise ValueError("nonfinite specialist risk allocation")
         w = [x / tot for x in next_w]
     return w
 
@@ -118,10 +132,17 @@ class MetaAllocator:
         available_engines: Set[str],
         paradigm: AllocationParadigm = AllocationParadigm.EQUAL_RISK_CONTRIBUTION,
     ) -> MetaAllocationResult:
+        try:
+            paradigm = AllocationParadigm(paradigm)
+        except ValueError as error:
+            raise ValueError("unknown specialist allocation paradigm") from error
         by_id = {s.engine_id: s for s in streams}
-        if by_id.keys() - set(self._engines):
-            raise ValueError("unknown specialist engine in streams")
-        active = tuple(sorted(set(qualified_engines) & set(available_engines) & set(by_id)))
+        if len(by_id) != len(streams):
+            raise ValueError("specialist streams require distinct engine identities")
+        qualified, available = set(qualified_engines), set(available_engines)
+        if (by_id.keys() | qualified | available) - set(self._engines):
+            raise ValueError("unknown specialist engine in streams or admission scope")
+        active = tuple(sorted(qualified & available & set(by_id)))
         if not active:
             zeros = dict.fromkeys(self._engines, Fraction(0))
             return MetaAllocationResult(paradigm, zeros, Fraction(1), (), 0.0, ())
@@ -133,6 +154,8 @@ class MetaAllocator:
         abstention = Fraction(1) - sum(out.values())
         w_vec = [float(out[eid]) for eid in active]
         port_var = sum(w_vec[i] * cov[i][j] * w_vec[j] for i in range(len(active)) for j in range(len(active)))
+        if not math.isfinite(port_var):
+            raise ValueError("nonfinite specialist portfolio variance")
         return MetaAllocationResult(
             paradigm=paradigm,
             weights=out,
@@ -161,9 +184,13 @@ class MetaAllocator:
                 s = by_id[eid]
                 mean_ret = sum(s.oos_returns) / max(1, len(s.oos_returns))
                 var = max(1e-6, cov[i][i])
-                tilted = max(0.0, erc[i] + s.view_confidence * (mean_ret / var) * 0.05)
-                scores.append(tilted)
+                tilted = erc[i] + s.view_confidence * (mean_ret / var) * 0.05
+                if not math.isfinite(tilted):
+                    raise ValueError("nonfinite specialist view score")
+                scores.append(max(0.0, tilted))
             tot = sum(scores) or 1.0
+            if not math.isfinite(tot):
+                raise ValueError("nonfinite specialist view normalization")
             return {eid: scores[i] / tot for i, eid in enumerate(active)}
         # OPPORTUNITY_CONDITIONED
         decayed, _ = self._combiner.weights(qualified=set(active), available=set(active))
