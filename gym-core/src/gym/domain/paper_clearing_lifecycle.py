@@ -10,6 +10,7 @@ from .accounting.double_entry_ledger import AccountClass as C
 from .accounting.double_entry_ledger import LedgerAccount, transfer
 from .decision_contracts import digest_ref, identifier
 from .market_models import fields, instant
+from .model import parse_observation_time
 from .paper_treasury_transition import TreasuryPostingStep
 from .strategy import digest
 
@@ -44,7 +45,7 @@ def _position_rows(rows, *, distribution=False):
     return result
 
 
-def _verify_statement(origin, body, signature, at, consumed):
+def _verify_statement(origin, body, signature, at, consumed, *, clock):
     fields(body, "schema statement_id clearing_sha256 venue_id asset observed_at known_at status positions")
     distribution = body["schema"] == DISTRIBUTION_SCHEMA
     statuses = DISTRIBUTION_STATUSES if distribution else STATUSES
@@ -53,7 +54,7 @@ def _verify_statement(origin, body, signature, at, consumed):
             or type(body["status"]) is not str or body["status"] not in statuses):
         raise ValueError("statement clearing identity, venue, denomination or status differs")
     identifier(body["statement_id"], "venue statement identity")
-    observed, known = instant(body["observed_at"]), instant(body["known_at"])
+    observed, known = clock(body["observed_at"]), clock(body["known_at"])
     if not instant(origin["initiated_at"]) <= observed <= known <= at <= consumed:
         raise ValueError("statement chronology differs from clearing initiation or observation cutoff")
     if (type(signature) is not str or re.fullmatch(r"[0-9a-f]{128}", signature) is None
@@ -67,11 +68,12 @@ def _verify_statement(origin, body, signature, at, consumed):
     return _position_rows(body["positions"], distribution=distribution)
 
 
-def match_statement(origin, before, prior, body, signature, at, consumed, *, prior_distribution=None):
+def match_statement(origin, before, prior, body, signature, at, consumed, *, prior_distribution=None, historical=False):
     """Never release cash from a partial, mismatched or untrusted venue claim."""
     if before not in PENDING:
         raise ValueError("clearing is already closed")
-    actual = _verify_statement(origin, body, signature, at, consumed)
+    clock = instant if historical else parse_observation_time
+    actual = _verify_statement(origin, body, signature, at, consumed, clock=clock)
     if prior is not None and (instant(body["observed_at"]) < instant(prior["observed_at"])
                               or instant(body["known_at"]) <= instant(prior["known_at"])):
         raise ValueError("venue statement must advance the previous observation")

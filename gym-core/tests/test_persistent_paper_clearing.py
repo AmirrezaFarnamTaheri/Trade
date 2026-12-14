@@ -564,3 +564,40 @@ def test_expansion_refuses_existing_clearing_receipts_instead_of_rewriting_membe
     assert journal_metadata(roots) == before
     assert enrollment.inspect_enrolled_portfolio(roots[0], status_request,
                                                   peer_roots=roots[1:-1])["enrollment_sha256"] == previous["enrollment_sha256"]
+
+
+def test_aliased_initiation_deadline_does_not_consume_group(group):
+    packet = copy.deepcopy(group[-1])
+    packet["settlement_due_at"] = packet["settlement_due_at"].replace("+00:00", ".0000001+00:00")
+    with pytest.raises(ValueError, match="observation time"):
+        apply(group, packet, key=True)
+    assert_unchanged(group)
+    assert apply(group)["status"] == "PENDING"
+
+
+def test_aliased_signed_reconciliation_is_atomic_and_retryable(group):
+    pending = apply(group)
+    close = closure(group, pending, "SETTLED")
+    original = copy.deepcopy(close)
+    close["statement"]["known_at"] = close["statement"]["known_at"].replace("+00:00", ".0000001+00:00")
+    close["signature"] = group[-2].sign(statement_bytes(close["statement"])).hex()
+    with pytest.raises(ValueError, match="observation time"):
+        apply(group, close)
+    assert read(group) == pending
+    final = apply(group, original)
+    assert final["status"] == "SETTLED"
+    assert apply(group, original) == final
+
+
+def test_legacy_signed_clock_retry_after_strict_admission(group, monkeypatch):
+    pending = apply(group)
+    close = closure(group, pending, "SETTLED")
+    close["statement"]["known_at"] = close["statement"]["known_at"].replace("+00:00", ".0000001+00:00")
+    close["signature"] = group[-2].sign(statement_bytes(close["statement"])).hex()
+    phase = paper_clearing._phase
+    with monkeypatch.context() as legacy:
+        legacy.setattr(paper_clearing, "_phase",
+                       lambda origin, prior, packet, consumed, **_: phase(origin, prior, packet, consumed, historical=True))
+        saved = apply(group, close)
+    assert saved["status"] == "SETTLED"
+    assert read(group) == saved and apply(group, close) == saved

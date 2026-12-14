@@ -9,6 +9,7 @@ from .decision_contracts import aware, digest_ref, identifier
 from .decision_workflow import QUOTE, integer
 from .instruments.quanta import AssetScaleSpec
 from .market_models import fields, instant
+from .model import parse_observation_time
 from .paper_financial_actions import pending_cash_fx
 from .paper_instruments import (
     CASH_SCALES,
@@ -305,7 +306,7 @@ def clearing_positions(participants, obligations):
                  for key, (outgoing, incoming, fee) in amounts.items())
 
 
-def _clearing_participants(request, at, consumed):
+def _clearing_participants(request, at, consumed, *, clock):
     members = request["participants"]
     if type(members) is not list or not 3 <= len(members) <= 8:
         raise ValueError("clearing requires three to eight distinct participants")
@@ -318,8 +319,8 @@ def _clearing_participants(request, at, consumed):
         integer(member["expected_account_revision"], "account revision", 1, MAX_REVISIONS - 1)
         digest_ref(member["expected_state_id"], "clearing predecessor")
         facts = member["facts"]
-        validate_facts(facts, at, request["max_fact_age_seconds"])
-        if consumed - instant(facts["observed_at"]) > timedelta(seconds=request["max_fact_age_seconds"]):
+        validate_facts(facts, at, request["max_fact_age_seconds"], parse_time=clock)
+        if consumed - clock(facts["observed_at"]) > timedelta(seconds=request["max_fact_age_seconds"]):
             raise ValueError("clearing access facts are stale at native consumption")
         _active(facts, consumed)
         result[key] = member
@@ -367,7 +368,7 @@ def _clearing_predecessor(previous, request, member, scale, at):
     require_settled_account(previous)
 
 
-def validate_clearing_plan(request, *, consumed_at):
+def validate_clearing_plan(request, *, consumed_at, historical=False):
     """Validate declared obligations, evidence and clocks without reading account state."""
     fields(request, "schema request_id clearing_id clearing_venue_id owner_id mandate_id asset as_of expires_at "
            "max_fact_age_seconds participants obligations agreement")
@@ -377,16 +378,17 @@ def validate_clearing_plan(request, *, consumed_at):
         identifier(request[key], key)
     scale = cash_scale(request["asset"])
     integer(request["max_fact_age_seconds"], "fact age", 1, 86400)
-    at, expires, consumed = instant(request["as_of"]), instant(request["expires_at"]), aware(consumed_at)
+    clock = instant if historical else parse_observation_time
+    at, expires, consumed = clock(request["as_of"]), clock(request["expires_at"]), aware(consumed_at)
     if not timedelta(0) < expires - at <= timedelta(days=1) or not at <= consumed < expires:
         raise ValueError("clearing instruction clock is future, expired or unbounded")
     agreement = request["agreement"]
     fields(agreement, "evidence_ref observed_at known_at expires_at")
     identifier(agreement["evidence_ref"], "clearing agreement evidence")
-    if not (instant(agreement["observed_at"]) <= instant(agreement["known_at"]) <= at
-            <= consumed < instant(agreement["expires_at"])):
+    if not (clock(agreement["observed_at"]) <= clock(agreement["known_at"]) <= at
+            <= consumed < clock(agreement["expires_at"])):
         raise ValueError("clearing agreement must be known and unexpired at native consumption")
-    members = _clearing_participants(request, at, consumed)
+    members = _clearing_participants(request, at, consumed, clock=clock)
     positions = clearing_positions(tuple(members), _clearing_obligations(request, scale))
     return members, positions, scale, at
 

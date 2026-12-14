@@ -6,7 +6,7 @@ from datetime import timedelta
 
 from ..domain.decision_contracts import digest_ref, identifier
 from ..domain.market_models import fields, instant
-from ..domain.model import iso, now_utc
+from ..domain.model import iso, now_utc, parse_observation_time
 from ..domain.paper_clearing_lifecycle import (
     PENDING,
     SCHEMA,
@@ -232,8 +232,9 @@ def _response(registries, body, latest):
             "counterpart_native_histories_verified": True, "external_settlement_verified": False, "funded_authority": False}
 
 
-def _validate_deadline(origin, consumed):
-    due = instant(origin["settlement_due_at"])
+def _validate_deadline(origin, consumed, *, historical=False):
+    clock = instant if historical else parse_observation_time
+    due = clock(origin["settlement_due_at"])
     plan = origin["plan"]
     if not consumed < due <= consumed + timedelta(days=30) or due >= instant(plan["agreement"]["expires_at"]):
         raise ValueError("settlement deadline must be future, bounded and covered by the agreement")
@@ -274,10 +275,13 @@ def _risk_scenarios(assessment, origin):
     return initial_steps, bounds
 
 
-def _phase(origin, prior, packet, consumed):
-    at, expires = instant(packet["as_of"]), instant(packet["expires_at"])
+def _phase(origin, prior, packet, consumed, *, historical=False):
+    clock = instant if historical else parse_observation_time
+    at, expires = clock(packet["as_of"]), clock(packet["expires_at"])
     if not at <= consumed < expires or not timedelta(0) < expires - at <= timedelta(days=1):
         raise ValueError("clearing recovery instruction is future, expired or unbounded")
+    if not historical and at < instant(prior["consumed_at"]):
+        raise ValueError("clearing recovery cutoff precedes its preceding clearing receipt")
     if prior["status"] not in PENDING:
         raise ValueError("clearing is already closed")
     if packet["operation"] == "MARK_OVERDUE":
@@ -288,7 +292,7 @@ def _phase(origin, prior, packet, consumed):
                 "external_settlement_verified": False}
     return match_statement(origin, prior["status"], prior["packet"].get("statement"), packet["statement"],
                            packet["signature"], at, consumed,
-                           prior_distribution=(prior["reconciliation"] or {}).get("distribution"))
+                           prior_distribution=(prior["reconciliation"] or {}).get("distribution"), historical=historical)
 
 
 def _body(packet, request, origin, previous, consumed, *, store, reconciliation, enrollment, bounds):
@@ -455,9 +459,10 @@ def _historical_phase(registry, body, receipt_seq):
     request = dict(origin["plan"])
     guard = request.pop("portfolio_guard")
     initiated = instant(origin["initiated_at"])
-    members, positions, _, _ = validate_clearing_plan(request, consumed_at=initiated)
+    # Verify existing receipts under the clock semantics used when they were written.
+    members, positions, _, _ = validate_clearing_plan(request, consumed_at=initiated, historical=True)
     validate_portfolio_guard(guard, next(iter(members)))
-    _validate_deadline(origin, initiated)
+    _validate_deadline(origin, initiated, historical=True)
     if origin["positions"] != [asdict(row) for row in positions]:
         raise ValueError("clearing receipt net positions differ from original obligations")
     prior_row = _local_receipt(registry, owner=body["owner_id"], mandate=body["mandate_id"], before_seq=receipt_seq)
@@ -475,7 +480,7 @@ def _historical_phase(registry, body, receipt_seq):
     if (prior is None or prior["origin"] != origin or prior["enrollment_sha256"] != body["enrollment_sha256"]
             or body["risk_bounds"] or instant(prior["consumed_at"]) > instant(packet["as_of"])):
         raise ValueError("clearing recovery receipt differs from its original outstanding obligation")
-    result = _phase(origin, prior, packet, consumed)
+    result = _phase(origin, prior, packet, consumed, historical=True)
     if body["reconciliation"] != result or body["status"] != result["status"]:
         raise ValueError("clearing receipt differs from its verified venue evidence")
     return prior

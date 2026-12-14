@@ -23,14 +23,14 @@ def quanta(value, name, *, positive=False, scale=QUOTE):
     return result
 
 
-def validate_facts(facts, at, max_age):
+def validate_facts(facts, at, max_age, *, parse_time=instant):
     fields(facts, "status access_expires_at observed_at known_at evidence_ref")
     identifier(facts["evidence_ref"], "facts evidence reference")
     if facts["status"] not in STATUSES:
         raise ValueError("explicit supported account access status required")
     if facts["access_expires_at"] is not None:
-        instant(facts["access_expires_at"])
-    observed, known = instant(facts["observed_at"]), instant(facts["known_at"])
+        parse_time(facts["access_expires_at"])
+    observed, known = parse_time(facts["observed_at"]), parse_time(facts["known_at"])
     if not observed <= known <= at or at - observed > timedelta(seconds=max_age):
         raise ValueError("treasury operation facts are future, inverted or stale")
 
