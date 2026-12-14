@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import sqlite3
+from dataclasses import replace
 from datetime import timedelta
-from decimal import Decimal
+from decimal import ROUND_UP, Decimal, localcontext
 from random import Random
 
 import pytest
@@ -107,7 +108,7 @@ def test_margin_1x_vs_spot_reconciliation_and_token_tradability_no_backfill():
     fresh_tok = evaluate_token_tradability(
         "XAUTUSDT",
         latest_candle_day=START - timedelta(days=1),
-        latest_quote=quote(START - timedelta(seconds=30), "3820", "3840"),
+        latest_quote=replace(quote(START - timedelta(seconds=30), "3820", "3840"), symbol="XAUTUSDT"),
         exit_qty=Decimal("0.1"),
         fee_rate=Decimal("0.001"),
         reference_proxy_price=Decimal("3800"),
@@ -159,3 +160,78 @@ def test_active_wal_writer_preserves_append_only_triggers_and_interrupted_restor
     recovered = restore_research(dest, tmp_path / "recovered-snap1", passphrase=PHRASE,
                                  snapshot_id=snap1_id, expected_manifest_sha256=first["manifest_sha256"])
     assert recovered["manifest_status"] == "PINNED"
+
+
+def token_inputs(**overrides):
+    return {"symbol": "XAUTUSDT", "latest_candle_day": START - timedelta(days=1),
+            "latest_quote": replace(quote(START, "100", "101"), symbol="XAUTUSDT"),
+            "exit_qty": Decimal("1"), "fee_rate": Decimal("0.001"),
+            "reference_proxy_price": Decimal("98"), "spec": {"minNotional": "5"}, "now": START} | overrides
+
+
+@pytest.mark.parametrize("changes, reason", [
+    ({"symbol": "BTCUSDT"}, "QUOTE_INSTRUMENT_MISMATCH"),
+    ({"ts_avail": START + timedelta(microseconds=1)}, "FUTURE_VENUE_QUOTE"),
+    ({"ts_avail": START - timedelta(seconds=301)}, "STALE_OR_UNQUALIFIED_QUOTE"),
+    ({"flags": frozenset({"CLOSED"})}, "MARKET_CLOSED"),
+    ({"bid": None}, "STALE_OR_UNQUALIFIED_QUOTE"),
+])
+def test_token_audit_withholds_valuation_from_invalid_quote_evidence(changes, reason):
+    args = token_inputs()
+    args["latest_quote"] = replace(args["latest_quote"], **changes)
+    report = evaluate_token_tradability(**args)
+    assert not report["tradable"] and reason in report["issues"]
+    assert report["wallex_premium_vs_proxy_bps"] is None
+    assert report["liquidation_estimate"] is None
+
+
+def test_token_audit_rejects_future_candle_evidence():
+    report = evaluate_token_tradability(**token_inputs(latest_candle_day=START + timedelta(days=1)))
+    assert not report["tradable"] and "FUTURE_VENUE_CANDLE" in report["issues"]
+    assert not report["backfilled_from_proxy"]
+
+
+@pytest.mark.parametrize("changes, reason", [
+    ({"bid_qty": None}, "INSUFFICIENT_EXIT_DEPTH"),
+    ({"depth": (((Decimal("99"), Decimal("1")),), ((Decimal("101"), Decimal("1")),))}, "INVALID_EXIT_DEPTH"),
+    ({"depth": (((Decimal("100"), Decimal("1")), (Decimal("101"), Decimal("1"))),
+                 ((Decimal("101"), Decimal("1")),))}, "INVALID_EXIT_DEPTH"),
+    ({"depth": (((Decimal("100"), Decimal("1")), (Decimal("99"), Decimal("NaN"))),
+                 ((Decimal("101"), Decimal("1")),))}, "INVALID_EXIT_DEPTH"),
+    ({"depth": (tuple((Decimal(100 - i), Decimal(1)) for i in range(51)),
+                 ((Decimal("101"), Decimal("1")),))}, "INVALID_EXIT_DEPTH"),
+])
+def test_token_audit_refuses_missing_or_inconsistent_exit_depth(changes, reason):
+    args = token_inputs()
+    args["latest_quote"] = replace(args["latest_quote"], **changes)
+    report = evaluate_token_tradability(**args)
+    assert not report["tradable"] and reason in report["issues"]
+    assert report["liquidation_estimate"] is None
+
+
+def test_token_minimum_notional_uses_executable_depth_not_best_bid():
+    args = token_inputs(exit_qty=Decimal("2"), spec={"minNotional": "190"})
+    args["latest_quote"] = replace(args["latest_quote"], depth=(
+        ((Decimal("100"), Decimal("1")), (Decimal("80"), Decimal("1"))),
+        ((Decimal("101"), Decimal("1")),)))
+    result = evaluate_token_tradability(**args)
+    assert not result["tradable"] and "BELOW_MIN_NOTIONAL" in result["issues"]
+    assert Decimal(result["liquidation_estimate"]["gross_quote"]) == Decimal("180")
+
+
+@pytest.mark.parametrize("quantity", [Decimal(0), Decimal("-1"), Decimal("NaN")])
+def test_token_audit_requires_positive_finite_exit_quantity(quantity):
+    with pytest.raises(ValueError, match="exit quantity"):
+        evaluate_token_tradability(**token_inputs(exit_qty=quantity))
+
+
+def test_token_audit_preserves_inclusive_freshness_boundary_and_stable_arithmetic():
+    args = token_inputs(latest_quote=replace(quote(START - timedelta(seconds=300), "100", "101"),
+                                             symbol="XAUTUSDT"), exit_qty=Decimal("0.123456789"))
+    expected = evaluate_token_tradability(**args)
+    assert expected["tradable"]
+    with localcontext() as context:
+        context.prec = 3
+        context.rounding = ROUND_UP
+        context.Emax = 2
+        assert evaluate_token_tradability(**(args | {"latest_quote": replace(args["latest_quote"])})) == expected

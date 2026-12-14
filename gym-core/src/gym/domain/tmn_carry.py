@@ -10,8 +10,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from .execution_qualification import depth_walk_liquidation
-from .model import BookTop, dec
+from .execution_qualification import depth_walk_liquidation, observed_bid_levels
+from .model import BookTop
 
 DEFAULT_EXTEND_FEE_RATE = Decimal("0.00015")  # 0.015% every 4 hours
 DEFAULT_EXTEND_SECONDS = 4 * 3600
@@ -86,40 +86,9 @@ def _positive(value) -> bool:
     return type(value) is Decimal and value.is_finite() and value > 0
 
 
-def _bid_levels(top: BookTop):
-    """Return validated visible levels, or no executable evidence.
-
-    L1 is usable only with an explicit size. Invalid supplied depth cannot fall
-    back to a more favorable unbounded quote or to an inconsistent L1 snapshot.
-    """
-    if not _positive(top.bid) or (_positive(top.ask) and top.bid > top.ask):
-        return None
-    if top.depth is None:
-        return ((top.bid, top.bid_qty),) if _positive(top.bid_qty) else None
-    if not isinstance(top.depth, (tuple, list)) or len(top.depth) != 2:
-        return None
-    raw = top.depth[0]
-    if not isinstance(raw, (tuple, list)) or not 1 <= len(raw) <= 50:
-        return None
-    levels = []
-    try:
-        for pair in raw:
-            if not isinstance(pair, (tuple, list)) or len(pair) != 2:
-                return None
-            price, size = dec(pair[0]), dec(pair[1])
-            if not _positive(price) or not _positive(size) or (levels and price >= levels[-1][0]):
-                return None
-            levels.append((price, size))
-    except (TypeError, ValueError, ArithmeticError):
-        return None
-    if levels[0][0] != top.bid or (top.bid_qty is not None and levels[0][1] != top.bid_qty):
-        return None
-    return tuple(levels)
-
-
 def _walk_bid_exit(top: BookTop, qty: Decimal, *, fee_rate: Decimal = Decimal(0)) -> dict:
     """Use the shared finite-depth result contract, retaining partial/unavailable quantities."""
-    return depth_walk_liquidation("SELL", qty, _bid_levels(top), fee_rate=fee_rate, quote_at=top.ts_avail)
+    return depth_walk_liquidation("SELL", qty, observed_bid_levels(top), fee_rate=fee_rate, quote_at=top.ts_avail)
 
 
 def simulate_tmn_borrow_carry(
