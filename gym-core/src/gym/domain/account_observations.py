@@ -6,7 +6,7 @@ Unknown status, missing order and positive filled quantity never prove settlemen
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}\Z")
@@ -35,18 +35,18 @@ def _amount(v: object, label: str) -> str:
     return format(value, "f")
 
 
-def _time(value: str) -> str:
+def parse_observation_time(value: str) -> datetime:
+    """Require an exact, representable UTC instant for journal comparisons."""
     if not isinstance(value, str) or not re.fullmatch(
-        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})", value
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})", value
     ):
-        raise ValueError("observation time must be zoned ISO")
+        raise ValueError("observation time must be zoned ISO with at most six fractional digits")
+    if not value.endswith("Z") and (int(value[-5:-3]) > 23 or int(value[-2:]) > 59):
+        raise ValueError("observation time has an invalid UTC offset")
     try:
-        stamp = datetime.fromisoformat(value)
-    except ValueError as exc:
-        raise ValueError("invalid observation timestamp") from exc
-    if stamp.utcoffset() is None:
-        raise ValueError("observation time requires a zone")
-    return value
+        return datetime.fromisoformat(value).astimezone(UTC)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("observation time is invalid or outside the UTC range") from exc
 
 
 def parse_wallex_balances(payload: object) -> dict[str, dict[str, str]]:
@@ -81,7 +81,7 @@ def project_account(account_id: str, observed_at: str, *,
     account_id = _name(account_id, "account")
     if account_id != "main" and not account_id.startswith("subaccount:"):
         raise ValueError("unsupported account scope")
-    _time(observed_at)
+    parse_observation_time(observed_at)
     balances = {} if balances is None else balances
     orders = [] if orders is None else orders
     exposure = [] if exposure is None else exposure

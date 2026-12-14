@@ -11,7 +11,7 @@ import json
 import re
 import sqlite3
 from collections import defaultdict
-from datetime import UTC, datetime
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -35,7 +35,7 @@ from ..adapters.wallex_order_evidence import (
     validate_order_pages,
 )
 from ..contracts.account_receipt import service_receipts
-from ..domain.account_observations import project_account
+from ..domain.account_observations import parse_observation_time, project_account
 from ..domain.market_models import decimal, fields
 from ..domain.research_arithmetic import research_decimal_context
 
@@ -188,16 +188,7 @@ def _decode_snapshot(account_id, row):
 
 
 def _utc(text: str) -> str:
-    try:
-        stamp = datetime.fromisoformat(text)
-    except (ValueError, TypeError, AttributeError):
-        raise ValueError("invalid external observation time") from None
-    if stamp.utcoffset() is None:
-        raise ValueError("external observation time needs timezone")
-    try:
-        return stamp.astimezone(UTC).isoformat(timespec="microseconds")
-    except OverflowError:
-        raise ValueError("external observation time is out of range") from None
+    return parse_observation_time(text).isoformat(timespec="microseconds")
 
 
 def _schema_version(conn):
