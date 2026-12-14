@@ -79,6 +79,20 @@ def parse_ts(s: str) -> datetime:
     return t.astimezone(UTC)
 
 
+def parse_observation_time(value: str) -> datetime:
+    """Require an exact, representable UTC instant for availability and journal comparisons."""
+    if not isinstance(value, str) or not re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})", value
+    ):
+        raise ValueError("observation time must be zoned ISO with at most six fractional digits")
+    if not value.endswith("Z") and (int(value[-5:-3]) > 23 or int(value[-2:]) > 59):
+        raise ValueError("observation time has an invalid UTC offset")
+    try:
+        return datetime.fromisoformat(value).astimezone(UTC)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("observation time is invalid or outside the UTC range") from exc
+
+
 def iso(t: datetime | None) -> str | None:
     # Fixed width so stored timestamps sort correctly as text.
     return None if t is None else t.astimezone(UTC).isoformat(timespec="microseconds").replace("+00:00", "Z")

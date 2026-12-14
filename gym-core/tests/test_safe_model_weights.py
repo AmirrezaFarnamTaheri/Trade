@@ -95,3 +95,40 @@ def test_manifest_rejects_non_data_and_non_exact_inputs(change):
         source = source.replace('"intercept":', '"intercept": 3, "intercept":')
     with pytest.raises(ValueError):
         SafeModel.load(source)
+
+
+@pytest.mark.parametrize("clock", ["model_fit", "preprocessor_fit"])
+def test_model_fit_clocks_cannot_silently_truncate_fractional_seconds(clock):
+    body = manifest()
+    target = body if clock == "model_fit" else body["preprocessor"]
+    target["fit_cutoff_ts"] = "2026-10-29T09:00:00.0000001Z"
+    with pytest.raises(ValueError, match="observation time"):
+        SafeModel.load(json.dumps(body))
+
+
+@pytest.mark.parametrize("clock, stamp", [
+    ("as_of", "2026-10-29T09:00:01.0000001Z"),
+    ("available_at", "2026-10-29T09:00:01.0000001Z"),
+    ("event_at", "2026-10-29T10:00:01+00:60"),
+    ("as_of", "9999-12-31T23:59:59-00:01"),
+])
+def test_model_inference_refuses_unrepresentable_availability_clocks(clock, stamp):
+    model = SafeModel.load(json.dumps(manifest()))
+    row = observation()
+    cutoff = stamp if clock == "as_of" else row["available_at"]
+    if clock != "as_of":
+        row[clock] = stamp
+    with pytest.raises(ValueError, match="observation time"):
+        model.evaluate(cutoff, [row])
+
+
+def test_model_accepts_equivalent_exact_offset_and_rejects_later_microsecond():
+    model = SafeModel.load(json.dumps(manifest()))
+    row = observation()
+    cutoff = row["available_at"]
+    expected = model.evaluate(cutoff, [row])
+    row["available_at"] = "2026-10-29T12:30:01.000000+03:30"
+    assert model.evaluate(cutoff, [row]) == expected
+    row["available_at"] = "2026-10-29T12:30:01.000001+03:30"
+    with pytest.raises(ValueError, match="available by the decision"):
+        model.evaluate(cutoff, [row])

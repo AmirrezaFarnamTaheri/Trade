@@ -7,8 +7,8 @@ from datetime import datetime
 from decimal import Context, Decimal, localcontext
 from hashlib import sha256
 
-from ..market_models import fields, instant
-from ..model import iso
+from ..market_models import fields
+from ..model import iso, parse_observation_time
 from .decision_frame import _check_sha256
 
 _MAX_BYTES = 60 * 1024
@@ -71,7 +71,7 @@ class FittedPreprocessorArtifact:
         scales = _vector(body["scales"], size)
         if any(value < Decimal("0.00000001") for value in scales):
             raise ValueError("model normalization scales must be positive and at least 1e-8")
-        return cls(instant(body["fit_cutoff_ts"]), body["fit_input_sha256"], _vector(body["means"], size), scales)
+        return cls(parse_observation_time(body["fit_cutoff_ts"]), body["fit_input_sha256"], _vector(body["means"], size), scales)
 
     def transform(self, values):
         return tuple((value - center) / scale
@@ -172,7 +172,7 @@ class SafeModel:
             raise ValueError("model features must be ordered, unique names")
         size = len(features)
         prep = FittedPreprocessorArtifact.parse(body["preprocessor"], size)
-        cutoff = instant(body["fit_cutoff_ts"])
+        cutoff = parse_observation_time(body["fit_cutoff_ts"])
         if prep.fit_cutoff_ts > cutoff:
             raise ValueError("preprocessor fit cutoff follows the model fit cutoff")
         _check_sha256(body["fit_input_sha256"])
@@ -181,7 +181,7 @@ class SafeModel:
                    sha256(source.encode("utf-8")).hexdigest(), weights)
 
     def evaluate(self, as_of, observations):
-        cutoff = instant(as_of)
+        cutoff = parse_observation_time(as_of)
         if self.fit_cutoff_ts >= cutoff:
             raise ValueError("model was not fitted before the decision")
         steps = self.weights[1] if self.family == "GRU" else 1
@@ -201,7 +201,7 @@ def _inputs(model, observations, cutoff):
     values, previous = [], None
     for row in observations:
         fields(row, "event_at available_at values")
-        at, known = instant(row["event_at"]), instant(row["available_at"])
+        at, known = parse_observation_time(row["event_at"]), parse_observation_time(row["available_at"])
         if at > known or known > cutoff or (previous is not None and at <= previous):
             raise ValueError("model observations must be chronological and available by the decision")
         if type(row["values"]) is not dict or row["values"].keys() != set(model.features):

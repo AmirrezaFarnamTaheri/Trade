@@ -1,11 +1,12 @@
 """Availability-cut forecast scoring; scores supplied observations, never generates forecasts."""
 from decimal import Decimal
 
-from .market_models import decimal, fields, instant
+from .market_models import decimal, fields
+from .model import parse_observation_time
 
 
 def forecast_calibration(as_of, observations):
-    cutoff = instant(as_of)
+    cutoff = parse_observation_time(as_of)
     if type(observations) is not list or not 1 <= len(observations) <= 1000:
         raise ValueError("need 1..1000 forecast observations")
     errors, coverage, briers, seen, pending = [], [], [], set(), 0
@@ -15,7 +16,7 @@ def forecast_calibration(as_of, observations):
         if type(key) is not str or not 1 <= len(key) <= 96 or key in seen:
             raise ValueError("forecasts require distinct bounded IDs")
         seen.add(key)
-        issued, target = instant(row["issued_at"]), instant(row["target_at"])
+        issued, target = parse_observation_time(row["issued_at"]), parse_observation_time(row["target_at"])
         if not issued < target:
             raise ValueError("forecast must be issued before its target")
         prediction = decimal(row["prediction"], "prediction", positive=True)
@@ -32,13 +33,12 @@ def forecast_calibration(as_of, observations):
             raise ValueError("probability must be between zero and one")
         if (row["actual"] is None) != (row["resolved_at"] is None):
             raise ValueError("actual values require a resolution timestamp")
-        if issued > cutoff or row["resolved_at"] is None:
-            pending += 1
-            continue
-        resolved = instant(row["resolved_at"])
-        if resolved < target:
+        resolved = None if row["resolved_at"] is None else parse_observation_time(row["resolved_at"])
+        if resolved is not None and resolved < target:
             raise ValueError("outcome cannot resolve before target time")
-        if resolved > cutoff:
+        if issued > cutoff:
+            continue
+        if resolved is None or resolved > cutoff:
             pending += 1
             continue
         actual = decimal(row["actual"], "actual", positive=True)
@@ -56,6 +56,7 @@ def forecast_calibration(as_of, observations):
             "probability_samples": len(briers), "brier_score": sum(briers) / len(briers) if briers else None,
             "event_definition": "actual > reference", "inputs_verified": False,
             "independent_evaluation_verified": False,
-            "limitation": "Supplied timestamped forecasts/outcomes only; future and unresolved outcomes are excluded. "
+            "limitation": "Supplied timestamped forecasts/outcomes only; future-issued forecasts are excluded entirely. "
+                          "Pending counts include only issued forecasts without an available outcome. "
                           "Interval coverage is empirical, without an assumed nominal level; this is not proof of calibration, "
                           "independent selection, feed authenticity, forecast profitability or a trading recommendation."}

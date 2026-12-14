@@ -6,8 +6,9 @@ Unknown status, missing order and positive filled quantity never prove settlemen
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
+
+from .model import parse_observation_time as parse_observation_time
 
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}\Z")
 _ASSET = re.compile(r"[A-Z0-9]{1,20}\Z")  # live Wallex lists 1-letter assets (A, G, S, T, W, X)
@@ -33,20 +34,6 @@ def _amount(v: object, label: str) -> str:
     if value.adjusted() > 255 or value.as_tuple().exponent < -255:
         raise ValueError(f"unbounded {label}")
     return format(value, "f")
-
-
-def parse_observation_time(value: str) -> datetime:
-    """Require an exact, representable UTC instant for journal comparisons."""
-    if not isinstance(value, str) or not re.fullmatch(
-        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})", value
-    ):
-        raise ValueError("observation time must be zoned ISO with at most six fractional digits")
-    if not value.endswith("Z") and (int(value[-5:-3]) > 23 or int(value[-2:]) > 59):
-        raise ValueError("observation time has an invalid UTC offset")
-    try:
-        return datetime.fromisoformat(value).astimezone(UTC)
-    except (ValueError, OverflowError) as exc:
-        raise ValueError("observation time is invalid or outside the UTC range") from exc
 
 
 def parse_wallex_balances(payload: object) -> dict[str, dict[str, str]]:
