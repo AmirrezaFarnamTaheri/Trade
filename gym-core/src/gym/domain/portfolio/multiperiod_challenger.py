@@ -27,10 +27,34 @@ class MultiPeriodTrajectoryResult:
     method: str = "BOUNDED_HEURISTIC_COMPARISON"
     optimality_certified: bool = False
     funded_authority: bool = False
+    risk_model: str = "DIAGONAL_COVARIANCE"
 
     def __post_init__(self) -> None:
         if self.optimality_certified is not False or self.funded_authority is not False:
             raise ValueError("deferred trajectory heuristics cannot certify optimality or funded authority")
+
+
+def _validated_covariance_root(root, diagonal):
+    """Use the target planner's R.T @ R convention and one consistent diagonal."""
+    if root is None:
+        return None
+    if not isinstance(root, (tuple, list)) or not root or any(
+            not isinstance(row, (tuple, list)) or len(row) != len(diagonal)
+            or any(type(value) not in (int, float) or not math.isfinite(value) for value in row)
+            for row in root):
+        raise ValueError("covariance root requires finite rows matching the asset universe")
+    normalized = tuple(tuple(row) for row in root)
+    if any(not math.isclose(math.hypot(*column), math.sqrt(variance), rel_tol=1e-10, abs_tol=0.0)
+           for column, variance in zip(zip(*normalized, strict=True), diagonal, strict=True)):
+        raise ValueError("covariance root does not match the supplied marginal variances")
+    return normalized
+
+
+def _portfolio_variance(weights, diagonal, root):
+    if root is None:
+        return math.fsum(value * weight ** 2 for value, weight in zip(diagonal, weights, strict=True))
+    return math.fsum(math.fsum(value * weight for value, weight in zip(row, weights, strict=True)) ** 2
+                     for row in root)
 
 
 def evaluate_multiperiod_challenger(
@@ -46,6 +70,7 @@ def evaluate_multiperiod_challenger(
     horizon: int = 3,
     gamma_var: float = 1.0,
     max_step_turnover: float = 0.25,
+    covariance_root: tuple[tuple[float, ...], ...] | None = None,
 ) -> MultiPeriodTrajectoryResult:
     """Evaluate glide, cash-glide and hold-current candidates on one net objective.
 
@@ -53,6 +78,9 @@ def evaluate_multiperiod_challenger(
     these explicitly bounded candidates; no global or local optimality is
     claimed. Cash is the residual of the long-only simplex, turnover is the
     aggregate L1 change per step, and there is no invented terminal liquidation.
+    An optional covariance root scores all candidates using R.T @ R; the
+    forecast glide still uses the marginal variances to generate its target.
+    Without a root, the original diagonal risk approximation is preserved.
     """
     if type(horizon) is not int or horizon < 1 or not math.isfinite(nav_quote) or nav_quote <= 0:
         raise ValueError("positive horizon and NAV required")
@@ -69,6 +97,7 @@ def evaluate_multiperiod_challenger(
             or not math.isfinite(gamma_var) or gamma_var < 0
             or not math.isfinite(max_step_turnover) or not 0 <= max_step_turnover <= 2):
         raise ValueError("invalid decay, risk, cost, volume or turnover assumptions")
+    root = _validated_covariance_root(covariance_root, covariance_diag)
 
     def candidate(kind: str) -> tuple[MultiPeriodStep, ...]:
         prev = current_weights
@@ -103,7 +132,7 @@ def evaluate_multiperiod_challenger(
                 for i in range(n)
             )
             expected = math.fsum(cur_mu[i] * weights[i] for i in range(n))
-            variance = gamma_var * math.fsum(covariance_diag[i] * weights[i] ** 2 for i in range(n))
+            variance = gamma_var * _portfolio_variance(weights, covariance_diag, root)
             utility = expected - variance - cost
             if not all(math.isfinite(v) for v in (cost, expected, variance, utility)):
                 raise ValueError("trajectory arithmetic overflowed its finite numerical contract")
@@ -124,4 +153,5 @@ def evaluate_multiperiod_challenger(
         first_step_weights=steps[0].weights,
         selected_candidate=selected,
         candidate_utilities=tuple(utilities.items()),
+        risk_model="FULL_COVARIANCE_ROOT" if root is not None else "DIAGONAL_COVARIANCE",
     )
