@@ -459,3 +459,93 @@ def test_discovery_refuses_empty_missing_or_duplicate_journal_members(tmp_path, 
     with pytest.raises(ValueError, match="existing regular journal"):
         enrollment.discover_paper_portfolio(first, request, peer_roots=(missing,))
     assert not missing.exists()
+
+
+def expansion_request(group, extra_root):
+    from gym.services import paper_portfolio_enrollment as enrollment
+
+    roots, _, _, clock, _, packet = group
+    status_request = {"schema": enrollment.STATUS_SCHEMA, "owner_id": "owner", "mandate_id": "mandate"}
+    previous = enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    clock[0] += timedelta(seconds=1)
+    extra = persistent_paper.initialize_paper_account(extra_root, {
+        **opening(), "initialization_id": "extra", "account_id": "extra",
+        "owner_id": "owner", "mandate_id": "mandate", "opened_at": clock[0].isoformat()})
+    guard = packet["plan"]["portfolio_guard"]
+    refs = [*guard["journal_refs"], digest(str((extra_root / "experiments.sqlite3").resolve()))]
+    members = [{"journal_index": refs.index(row["journal_ref"]), "account_id": row["account_id"],
+                "expected_state_id": row["state_id"]} for row in previous["members"]]
+    members.append({"journal_index": len(refs) - 1, "account_id": "extra", "expected_state_id": extra["state_id"]})
+    policy = SpotAdmissionRisk.from_body(guard["risk"]).policy
+    scopes = tuple(account_scope(key) for key in sorted(row["account_id"] for row in members))
+    terms = PortfolioRiskMandate("expanded-policy", scopes, policy, clock[0], clock[0] + timedelta(minutes=5),
+                                "marks", "rights", previous["policy_id"])
+    request = {"schema": enrollment.SCHEMA, "owner_id": "owner", "mandate_id": "mandate",
+               "journal_refs": refs, "members": members, "terms": terms.body(),
+               "previous_enrollment_sha256": previous["enrollment_sha256"]}
+    return (*roots, extra_root), status_request, request, previous
+
+
+def test_explicit_enrollment_expansion_is_atomic_and_requires_all_original_members(group, tmp_path, monkeypatch):
+    from gym.services import paper_portfolio_enrollment as enrollment
+    from tests.test_paper_fx_batch import journal_metadata
+
+    extra_root = tmp_path / "extra"
+    roots, status_request, request, previous = expansion_request(group, extra_root)
+    before = journal_metadata(roots)
+    with pytest.raises(ValueError, match="predecessor digest"):
+        enrollment.enroll_paper_portfolio(roots[0], {**request, "previous_enrollment_sha256": "0" * 64},
+                                         peer_roots=roots[1:])
+    implicit = {key: value for key, value in request.items() if key != "previous_enrollment_sha256"}
+    with pytest.raises(ValueError, match="counterpart"):
+        enrollment.enroll_paper_portfolio(roots[0], implicit, peer_roots=roots[1:])
+    assert journal_metadata(roots) == before
+
+    append = enrollment._append_enrollment
+
+    def fail_on_last(registry, body):
+        receipt = append(registry, body)
+        if registry.root.resolve() == extra_root.resolve():
+            raise RuntimeError("injected expansion publication failure")
+        return receipt
+
+    with monkeypatch.context() as fault:
+        fault.setattr(enrollment, "_append_enrollment", fail_on_last)
+        with pytest.raises(RuntimeError, match="expansion publication failure"):
+            enrollment.enroll_paper_portfolio(roots[0], request, peer_roots=roots[1:])
+    assert journal_metadata(roots) == before
+    old = enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:-1])
+    assert old["enrollment_sha256"] == previous["enrollment_sha256"]
+
+    receipt = enrollment.enroll_paper_portfolio(roots[0], request, peer_roots=roots[1:])
+    assert receipt["registered"] and not receipt["funded_authority"]
+    assert receipt["enrollment_sha256"] != previous["enrollment_sha256"]
+    status = enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    assert status["enrollment_sha256"] == receipt["enrollment_sha256"]
+    assert {row["account_id"]: row["state_id"] for row in status["members"]} == {
+        row["account_id"]: row["expected_state_id"] for row in request["members"]}
+    assert status["policy_id"] == "expanded-policy"
+    with pytest.raises(ValueError, match="counterpart journals"):
+        enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:-1])
+    after = journal_metadata(roots)
+    assert enrollment.enroll_paper_portfolio(roots[0], request, peer_roots=roots[1:]) == receipt
+    assert journal_metadata(roots) == after
+    for root in roots:
+        with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+            with pytest.raises(ValueError, match="guarded group cash execution"):
+                enrollment.require_unenrolled_cash_instruction(registry, "owner", "mandate")
+
+
+def test_expansion_refuses_existing_clearing_receipts_instead_of_rewriting_membership(group, tmp_path):
+    from gym.services import paper_portfolio_enrollment as enrollment
+    from tests.test_paper_fx_batch import journal_metadata
+
+    pending = apply(group)
+    assert apply(group, closure(group, pending, "SETTLED"))["status"] == "SETTLED"
+    roots, status_request, request, previous = expansion_request(group, tmp_path / "extra")
+    before = journal_metadata(roots)
+    with pytest.raises(ValueError, match="clearing receipt counterpart"):
+        enrollment.enroll_paper_portfolio(roots[0], request, peer_roots=roots[1:])
+    assert journal_metadata(roots) == before
+    assert enrollment.inspect_enrolled_portfolio(roots[0], status_request,
+                                                  peer_roots=roots[1:-1])["enrollment_sha256"] == previous["enrollment_sha256"]

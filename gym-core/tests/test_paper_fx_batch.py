@@ -473,3 +473,64 @@ def test_fx_plan_derives_candidate_sizes_without_aggregate_gap_overshoot(batch):
     assert no_trade["status"] == "NO_IMPROVING_FEASIBLE_ALLOCATION" and no_trade["execution"] is None
     assert all(row["status"] == "NO_FEASIBLE_GAP" for row in no_trade["sizing"].values())
     assert journal_metadata(roots) == before
+
+
+def test_fx_filtered_peer_candidates_keep_original_planning_guard_anchor():
+    from gym.services.paper_fx_batch import _actions
+
+    refs = ["a" * 64, "b" * 64]
+    quote = terms()
+    peer_quote = replace(quote, conversion_id="peer-quote", quote_evidence_ref="peer-evidence",
+                         destination_scale=AssetScaleSpec("USD", 2), rate_numerator=1, destination_fee_quanta=1)
+    local = instruction(quote.send_at, 1, CashFXPhase.EXECUTE.value, quote.body(), "local", "local")
+    peer = instruction(peer_quote.send_at, 1, CashFXPhase.EXECUTE.value, peer_quote.body(), "peer", "peer")
+    guard = {"schema": "tradinggym-paper-order-portfolio-guard/1", "journal_refs": refs,
+             "members": [{"journal_index": i, "account_id": key, "expected_state_id": str(i + 1) * 64}
+                         for i, key in enumerate(("local", "peer"))], "risk": {"minimum_quote_proceeds": "0"}}
+    packet = {"schema": "tradinggym-paper-fx-batch/1", "request_id": "batch", "portfolio_guard": guard,
+              "actions": [local, peer]}
+    assert len(_actions(packet, refs, planning=True)) == 2
+    filtered = {**packet, "actions": [peer]}
+    with pytest.raises(ValueError, match="local proposal member"):
+        _actions(filtered, refs, planning=True)
+    result = _actions(filtered, refs, planning=True, planning_anchor="local")
+    assert len(result) == 1
+    ref, request, resolved_quote = result[0]
+    assert ref == refs[1] and resolved_quote == peer_quote
+    assert request["portfolio_guard"]["journal_refs"] == refs[::-1]
+    assert request["portfolio_guard"]["members"] == [
+        {**row, "journal_index": 1 - row["journal_index"]} for row in guard["members"]]
+    with pytest.raises(ValueError, match="local proposal member"):
+        _actions(filtered, refs, planning=True, planning_anchor="peer")
+    with pytest.raises(ValueError, match="local account"):
+        _actions(filtered, refs, planning=True, planning_anchor="unknown")
+    with pytest.raises(ValueError, match="planning"):
+        _actions(packet, refs, planning_anchor="local")
+
+
+@pytest.mark.parametrize("batch", [True], indirect=True)
+def test_automatic_fx_gap_plan_retains_feasible_peer_after_removing_primary(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, accounts, packet = batch
+    before = journal_metadata(roots)
+    value = plan_packet(packet, weights={
+        "USDT": str(Fraction(1009, 1010)), "USD": str(Fraction(1, 1010)), "TMN": "0"})
+    value["derive_cash_targets"] = True
+    result = plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    primary, peer = (row["request_id"] for row in packet["actions"])
+    assert result["status"] == "PROPOSED"
+    assert result["sizing"][primary]["status"] == "NO_FEASIBLE_GAP"
+    assert result["sizing"][peer]["status"] == "SIZED"
+    assert result["selected_request_ids"] == [peer]
+    assert result["selected_account_ids"] == [accounts[1]["account_id"]]
+    assert result["execution"]["command"] == "paper-financial-action"
+    execution = result["execution"]
+    assert execution["journal_refs"] == packet["portfolio_guard"]["journal_refs"][::-1]
+    assert 0 < int(result["sizing"][peer]["destination_credit_quanta"]) <= 100
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+    final = paper_financial_actions.apply_paper_financial_action(roots[1], execution["request"], peer_roots=[roots[0]])
+    assert balances(final)["USD", "CLEARING_UNSETTLED", "cash-fx:exchange-2"] == int(
+        result["sizing"][peer]["destination_credit_quanta"])
+    assert persistent_paper.read_paper_account(roots[0], accounts[0]["account_id"]) == accounts[0]

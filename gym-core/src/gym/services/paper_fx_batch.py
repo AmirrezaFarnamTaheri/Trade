@@ -66,7 +66,9 @@ def _validate_action_choices(actions, *, planning):
         quotes[ref] = binding
 
 
-def _actions(packet, refs, *, planning=False):
+def _actions(packet, refs, *, planning=False, planning_anchor=None):
+    if planning_anchor is not None and not planning:
+        raise ValueError("a preserved guard anchor is only valid during planning")
     fields(packet, "schema request_id portfolio_guard actions")
     if packet["schema"] != SCHEMA or len(json.dumps(packet, allow_nan=False).encode()) > 512 * 1024:
         raise ValueError("a bounded PAPER FX batch is required")
@@ -80,7 +82,7 @@ def _actions(packet, refs, *, planning=False):
         if request["operation"]["type"] != CashFXPhase.EXECUTE.value or "portfolio_guard" in request:
             raise ValueError("FX batch accepts only new native FX execution instructions without individual guards")
     first = actions[0]
-    validate_portfolio_guard(guard, first["account_id"])
+    validate_portfolio_guard(guard, first["account_id"] if planning_anchor is None else planning_anchor)
     if guard["journal_refs"] != refs:
         raise ValueError("portfolio guard journal path binding differs")
     if any(any(request[key] != first[key] for key in ("owner_id", "mandate_id", "as_of")) for request in actions):
@@ -352,7 +354,11 @@ def plan_paper_fx_batch(root, packet, *, peer_roots=(), store="demo"):
             actions = _actions(batch, refs, planning=True)
         if derive:
             batch, sizing = _derive_gap_candidates(batch, actions, risk.policy, inputs, packet["target_cash_weights"])
-            actions = _actions(batch, refs, planning=True) if batch["actions"] else []
+            # Sizing can remove the primary candidate while retaining peer candidates.
+            # Keep the original local validation anchor; each surviving leg is
+            # still independently localized and validated by _actions.
+            actions = (_actions(batch, refs, planning=True, planning_anchor=first["account_id"])
+                       if batch["actions"] else [])
         if actions:
             _, post_states = _prepare_candidates(registries, actions, assessment, consumed, planning=True)
             choice = choose_cash_alternatives(risk.policy, inputs, post_states, packet["target_cash_weights"],

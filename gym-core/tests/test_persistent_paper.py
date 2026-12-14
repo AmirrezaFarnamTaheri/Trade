@@ -383,3 +383,113 @@ def test_journal_portfolio_census_refuses_more_than_eight_accounts(tmp_path):
                 "opening_sha256": digest(base)})
         with pytest.raises(ValueError, match="at most eight"):
             journal_portfolio_member_ids(registry, base["owner_id"], base["mandate_id"])
+
+
+def enrollment_transition_fixture():
+    from datetime import timedelta
+    from fractions import Fraction
+
+    from gym.domain.model import iso
+    from gym.domain.portfolio_risk_mandate import PortfolioRiskMandate
+    from gym.domain.spot_risk import SpotGrossRiskPolicy, illustrative_spot_stresses
+    from gym.domain.strategy import digest
+    from gym.services.paper_portfolio_enrollment import SCHEMA, _canonical_request
+    from gym.services.persistent_paper_snapshots import account_scope
+    from tests.support import START
+
+    refs = ["a" * 64, "b" * 64, "c" * 64]
+    marks = {"BTC": Fraction(100)}
+    policy = SpotGrossRiskPolicy("USDT", marks, Fraction(1, 2), illustrative_spot_stresses(marks, "USDT"))
+    old = PortfolioRiskMandate("old-policy", tuple(account_scope(key) for key in ("a", "b")),
+                              policy, START, START + timedelta(minutes=5), "marks", "rights")
+    initial = {"schema": SCHEMA, "owner_id": "owner", "mandate_id": "mandate", "journal_refs": refs[:2],
+               "members": [{"journal_index": i, "account_id": key, "expected_state_id": str(i + 1) * 64}
+                           for i, key in enumerate(("a", "b"))], "terms": old.body()}
+    previous = _canonical_request(initial, refs[:2])
+    records = {ref: {"enrollment": previous, "recorded_at": iso(START)} for ref in refs[:2]}
+    records[refs[2]] = None
+    new_at = START + timedelta(minutes=1)
+    successor = PortfolioRiskMandate("new-policy", tuple(account_scope(key) for key in ("a", "b", "c")),
+                                    policy, new_at, new_at + timedelta(minutes=5), "marks", "rights", old.mandate_id)
+    request = {**initial, "journal_refs": refs, "members": [*initial["members"],
+               {"journal_index": 2, "account_id": "c", "expected_state_id": "3" * 64}],
+               "terms": successor.body(), "previous_enrollment_sha256": digest(previous)}
+    return refs, records, previous, request, successor
+
+
+def test_enrollment_expansion_requires_exact_reciprocal_predecessor():
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
+
+    refs, records, previous, request, terms = enrollment_transition_fixture()
+    body = _canonical_request(request, refs)
+    assert body["previous_enrollment_sha256"] == request["previous_enrollment_sha256"]
+    assert _registration_predecessor(records, body, terms) == previous
+    with pytest.raises(ValueError, match="predecessor digest"):
+        _registration_predecessor(records, {**body, "previous_enrollment_sha256": "0" * 64}, terms)
+    with pytest.raises(ValueError, match="original counterpart"):
+        _registration_predecessor({**records, refs[1]: None}, body, terms)
+    with pytest.raises(ValueError, match="counterpart"):
+        _registration_predecessor({**records, refs[2]: records[refs[0]]}, body, terms)
+
+
+def test_enrollment_expansion_never_drops_or_moves_original_members():
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
+
+    refs, records, _, request, terms = enrollment_transition_fixture()
+    body = _canonical_request(request, refs)
+    members = body["members"]
+    with pytest.raises(ValueError, match="preserve every original member"):
+        _registration_predecessor(records, {**body, "members": members[1:]}, terms)
+    with pytest.raises(ValueError, match="new journals"):
+        _registration_predecessor(records, {**body, "members": [*members,
+            {"journal_ref": refs[0], "account_id": "d", "expected_state_id": "4" * 64}]}, terms)
+
+
+def test_enrollment_expansion_cannot_backdate_or_replace_policy_predecessor():
+    from dataclasses import replace
+    from datetime import timedelta
+
+    from gym.domain.model import iso
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
+
+    refs, records, _, request, terms = enrollment_transition_fixture()
+    body = _canonical_request(request, refs)
+    with pytest.raises(ValueError, match="advance its policy predecessor"):
+        _registration_predecessor(records, body, replace(terms, supersedes="unrelated"))
+    with pytest.raises(ValueError, match="publication"):
+        _registration_predecessor({**records, refs[1]: {**records[refs[1]],
+            "recorded_at": iso(terms.valid_from + timedelta(seconds=1))}}, body, terms)
+    with pytest.raises(ValueError, match="counterpart"):
+        _registration_predecessor(records, {key: value for key, value in body.items()
+                                           if key != "previous_enrollment_sha256"}, terms)
+
+
+def test_enrollment_initial_and_fixed_membership_renewal_remain_compatible():
+    from dataclasses import replace
+
+    from gym.services.paper_portfolio_enrollment import (
+        _canonical_request,
+        _registration_predecessor,
+    )
+
+    refs, records, previous, request, terms = enrollment_transition_fixture()
+    same_terms = replace(terms, scopes=terms.scopes[:2])
+    renewal = {key: value for key, value in request.items() if key != "previous_enrollment_sha256"}
+    renewal.update(journal_refs=refs[:2], members=request["members"][:2], terms=same_terms.body())
+    body = _canonical_request(renewal, refs[:2])
+    assert _registration_predecessor({ref: records[ref] for ref in refs[:2]}, body, same_terms) == previous
+    initial_terms = replace(same_terms, supersedes=None)
+    assert _registration_predecessor(dict.fromkeys(refs[:2]), body, initial_terms) is None
+    with pytest.raises(ValueError, match="prior registration"):
+        _registration_predecessor(dict.fromkeys(refs[:2]), body, same_terms)
+    with pytest.raises(ValueError):
+        _canonical_request({**request, "previous_enrollment_sha256": "not-a-digest"}, refs)

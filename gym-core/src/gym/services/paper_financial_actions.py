@@ -88,7 +88,7 @@ def _predecessor(registry, request, terms, consumed):
         raise ValueError("paper account has an unfinished registered operation")
     if income:
         validate_income_account(previous, terms)
-        if not closing_income:
+        if not closing_income and "portfolio_guard" not in request:
             require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"])
     verified = verify_account_state(previous, ancestor_heads=[r["financial_journal_snapshot"]["head"]
                                                             for r in history[:-1]])
@@ -207,7 +207,7 @@ def publish_financial_effect(registry, request, identity, consumed, previous, na
     return registration, state
 
 
-def _guarded_fx(root, request, terms, peer_roots, store):
+def _guarded_cash_action(root, request, terms, peer_roots, store):
     from .paper_account_transfers import atomic_paper_journals
     from .paper_workspace import _assessment_paths
 
@@ -224,7 +224,7 @@ def apply_paper_financial_action(root, request, *, store="demo", peer_roots=()):
     request = json.loads(json.dumps(request, allow_nan=False))
     terms = validate_request(request)
     if "portfolio_guard" in request:
-        return _guarded_fx(root, request, terms, peer_roots, store)
+        return _guarded_cash_action(root, request, terms, peer_roots, store)
     if peer_roots:
         raise ValueError("peer journals require an explicit FX portfolio guard")
     journal = Path(root) / "experiments.sqlite3"

@@ -634,9 +634,17 @@ and exact outstanding claim. Both terminal phases share one closure key.
 The native ledger reserves the typed event namespace, rejects reused
 entitlement evidence and verifies these rules during semantic replay.
 Declared events do not prove external entitlement, tax treatment or venue
-payment. This is native income accounting, not complete instrument
-admission, derivative, maturity/redemption, staking/unbonding or persistent
-portfolio product execution support.
+payment. Persistent enrolled accounts may accrue only through the existing
+revision-bound `paper-financial-action` with an explicit `portfolio_guard`
+and every enrolled journal supplied. The same locked membership, policy,
+current-state, settled-account and exact native cash-effect checks used for
+FX admission apply; unsettled income is not spendable. New guarded
+admissions remain blocked while an income claim is outstanding. Payment or
+write-off closes the original claim without a new admission guard, even
+after the risk policy expires. The historical accrual retains its original
+guard and enrollment proof. This is native income accounting, not complete
+instrument admission, derivative, maturity/redemption, staking/unbonding
+or persistent portfolio product execution support.
 
 Financial-statement review optionally accepts up to 16 ratio specifications
 with exact selected numerator/denominator bindings: LIABILITIES_TO_ASSETS,
@@ -689,3 +697,28 @@ The result proves membership only within the supplied local journals and
 their verified recorded relationships. It cannot discover unknown journal
 paths, authenticate owners or verify complete external custody. Enrollment
 still independently validates its state anchors, policy and settled accounts.
+
+
+### Explicit, bounded enrollment expansion
+
+The existing `paper-portfolio-enroll` command supports an explicitly
+authorized PAPER membership expansion when its request additionally includes
+`previous_enrollment_sha256`: the current reciprocal enrollment digest from
+`paper-portfolio-status`. Provide every original journal and member with its
+current state anchor, plus pre-existing matching accounts in one or more
+previously unenrolled journals. The successor policy must cover exactly the
+expanded membership, name the previous policy in `terms.supersedes`, and
+advance its validity clock without preceding the original publication.
+A successful expansion is one atomic reciprocal enrollment publication;
+ordinary renewals retain fixed membership and the old enrollment remains
+available for verification of historical guarded instructions.
+
+The eight-account/eight-journal limit and all original state, custody, policy,
+recorded-member and counterpart checks still apply. No account can be removed
+or moved, and no new account is created in an already enrolled journal.
+Groups with existing multilateral clearing or FX batch receipts whose
+membership cannot be verified in the expanded journal set are refused,
+including closed receipts; their historical records are never rewritten or
+fabricated. A later, separately qualified receipt-migration protocol is
+required for such groups. Expansion does not authenticate owners, marks or
+external custody and does not authorize funded execution.

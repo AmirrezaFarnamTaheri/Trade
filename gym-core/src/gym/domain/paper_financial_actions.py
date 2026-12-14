@@ -65,8 +65,8 @@ def validate_request(request):
     operation = request["operation"]
     fields(operation, "type terms")
     if guarded:
-        if operation["type"] != CashFXPhase.EXECUTE.value:
-            raise ValueError("portfolio guard is only valid for new FX execution")
+        if operation["type"] not in (CashFXPhase.EXECUTE.value, IncomePhase.ACCRUE.value):
+            raise ValueError("portfolio guard is only valid for new FX execution or income accrual")
         validate_portfolio_guard(request["portfolio_guard"], request["account_id"])
     if operation["type"] == REGISTER_RISK:
         mandate = PortfolioRiskMandate.from_body(operation["terms"])
