@@ -2,7 +2,9 @@
 
 Initial acquisition at the first ask and debt renewal remain supplied modeling
 assumptions, not qualified venue execution. Both alternatives are evaluated at
-the same stopping time. Displayed exit volume is never extrapolated.
+the same stopping time. Displayed exit volume is never extrapolated. A missing
+observation at contract expiry stops the scenario with residual holdings and
+debt, rather than borrowing a later quote or assuming post-expiry terms.
 """
 from __future__ import annotations
 
@@ -117,9 +119,10 @@ def _bid_levels(top: BookTop):
     return tuple(levels)
 
 
-def _walk_bid_exit(top: BookTop, qty: Decimal, *, fee_rate: Decimal = Decimal(0)) -> dict:
+def _walk_bid_exit(top: BookTop | None, qty: Decimal, *, fee_rate: Decimal = Decimal(0)) -> dict:
     """Use the shared finite-depth result contract, retaining partial/unavailable quantities."""
-    return depth_walk_liquidation("SELL", qty, _bid_levels(top), fee_rate=fee_rate, quote_at=top.ts_avail)
+    return depth_walk_liquidation("SELL", qty, _bid_levels(top) if top is not None else None,
+                                  fee_rate=fee_rate, quote_at=top.ts_avail if top is not None else None)
 
 
 def simulate_tmn_borrow_carry(
@@ -149,10 +152,6 @@ def simulate_tmn_borrow_carry(
     # Unlevered 1x benchmark on identical collateral and start time
     unlev_qty = (terms.collateral_tmn * (Decimal(1) - spot_fee_rate)) / first.ask
 
-    # Liquidation and warning prices
-    liq_px = (loan_tmn / base_qty) / (Decimal(1) - terms.liquidation_margin_ratio)
-    warn_px = (loan_tmn / base_qty) / (Decimal(1) - terms.warning_margin_ratio)
-
     next_extend = first.ts_avail + timedelta(seconds=terms.extend_interval_s)
     next_roll = first.ts_avail + timedelta(days=terms.max_age_days)
     total_ext_fee = Decimal(0)
@@ -160,7 +159,7 @@ def simulate_tmn_borrow_carry(
     roll_count = 0
     warning_events = 0
 
-    def finish(reason: str, top: BookTop) -> TmnCarryResult:
+    def finish(reason: str, top: BookTop | None, at: datetime) -> TmnCarryResult:
         leveraged = _walk_bid_exit(top, base_qty, fee_rate=terms.close_fee_rate)
         unlevered = _walk_bid_exit(top, unlev_qty, fee_rate=spot_fee_rate)
         net = Decimal(leveraged["net_quote"] or "0")
@@ -184,7 +183,7 @@ def simulate_tmn_borrow_carry(
             roll_count=roll_count, warning_events=warning_events,
             liquidation_price_tmn=(loan_tmn / base_qty) / (Decimal(1) - terms.liquidation_margin_ratio),
             liquidation_fill_price_tmn=Decimal(leveraged["vwap"]) if leveraged["vwap"] is not None else None,
-            exit_reason=reason, comparison_at=top.ts_avail, liquidation_status=leveraged["status"],
+            exit_reason=reason, comparison_at=at, liquidation_status=leveraged["status"],
             filled_base_qty=Decimal(leveraged["filled_qty"]), residual_base_qty=residual,
             exit_proceeds_tmn=Decimal(leveraged["gross_quote"] or "0"),
             exit_fee_tmn=Decimal(leveraged["modeled_fee_quote"] or "0"),
@@ -193,34 +192,48 @@ def simulate_tmn_borrow_carry(
             unlevered_residual_base_qty=unlev_residual, unlevered_cash_tmn=unlev_cash,
         )
 
-    for top in ordered[1:]:
-        # Accrue 4-hour extension fees and handle simultaneous 21-day expiry rolls cleanly
-        while top.ts_avail >= next_extend:
+    def margin_price(ratio: Decimal) -> Decimal:
+        return (loan_tmn / base_qty) / (Decimal(1) - ratio)
+
+    for top in ordered:
+        # Charge extensions only through the current contract's expiry.
+        # At coincident clocks, extensions accrue before any renewal.
+        cutoff = min(top.ts_avail, next_roll)
+        while cutoff >= next_extend:
             ext_fee = loan_tmn * terms.extend_fee_rate
             total_ext_fee += ext_fee
             loan_tmn += ext_fee
             next_extend += timedelta(seconds=terms.extend_interval_s)
-        while top.ts_avail >= next_roll:
+        if top.ts_avail > next_roll:
+            return finish("EXPIRY_OBSERVATION_UNAVAILABLE", None, next_roll)
+
+        valid_bid = _positive(top.bid) and not (_positive(top.ask) and top.bid > top.ask)
+        # The opening spread or pre-renewal debt can already breach the
+        # margin threshold. Never renew a position that must liquidate first.
+        if valid_bid and top.bid <= margin_price(terms.liquidation_margin_ratio):
+            warning_events += 1
+            return finish("LIQUIDATED", top, top.ts_avail)
+        if top.ts_avail == next_roll:
             if not terms.allow_renewal_at_expiry:
-                return finish("RENEWAL_REJECTED_DAY21", top)
-            if not _positive(top.bid):
-                return finish("RENEWAL_VALUATION_UNAVAILABLE", top)
+                if valid_bid and top.bid <= margin_price(terms.warning_margin_ratio):
+                    warning_events += 1
+                return finish("RENEWAL_REJECTED_DAY21", top, top.ts_avail)
+            if not valid_bid:
+                return finish("RENEWAL_VALUATION_UNAVAILABLE", None, top.ts_avail)
             roll_fee = (base_qty * top.bid) * (terms.close_fee_rate + terms.open_fee_rate)
             total_roll_fee += roll_fee
             loan_tmn += roll_fee
             roll_count += 1
             next_roll += timedelta(days=terms.max_age_days)
 
-        liq_px = (loan_tmn / base_qty) / (Decimal(1) - terms.liquidation_margin_ratio)
-        warn_px = (loan_tmn / base_qty) / (Decimal(1) - terms.warning_margin_ratio)
-        if not _positive(top.bid):
+        if not valid_bid:
             continue
-        if top.bid <= warn_px:
+        if top.bid <= margin_price(terms.warning_margin_ratio):
             warning_events += 1
-        if top.bid <= liq_px:
-            return finish("LIQUIDATED", top)
+        if top.bid <= margin_price(terms.liquidation_margin_ratio):
+            return finish("LIQUIDATED", top, top.ts_avail)
 
-    return finish("CLOSED_AT_HORIZON", ordered[-1])
+    return finish("CLOSED_AT_HORIZON", ordered[-1], ordered[-1].ts_avail)
 
 
 def compare_fx_appreciation_scenarios(

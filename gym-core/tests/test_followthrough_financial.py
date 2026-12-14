@@ -366,3 +366,62 @@ def test_selected_trajectory_cost_and_aggregate_turnover_match_independent_accou
         prior = step.weights
     assert result.total_utility == pytest.approx(objective)
     assert result.total_utility >= dict(result.candidate_utilities)["HOLD_CURRENT"]
+
+
+def test_carry_opening_spread_can_force_immediate_liquidation():
+    first, later = _carry_books(bid=D(100), visible=D(100))
+    first = replace(first, bid=D(40))
+    result = simulate_tmn_borrow_carry(_carry_terms(), [first, later], spot_fee_rate=D(0))
+    assert result.comparison_at == first.ts_avail
+    assert result.status == "LIQUIDATED_WITH_DEBT" and result.warning_events == 1
+    assert result.remaining_debt_tmn == 200 and result.final_levered_equity_tmn == -200
+    assert result.final_unlevered_1x_equity_tmn == 400
+
+
+def test_carry_opening_warning_is_not_erased_by_later_recovery():
+    first, later = _carry_books(bid=D(100), visible=D(100))
+    first = replace(first, bid=D(65))
+    result = simulate_tmn_borrow_carry(_carry_terms(), [first, later], spot_fee_rate=D(0))
+    assert result.status == "CLOSED_AT_HORIZON" and result.warning_events == 1
+
+
+@pytest.mark.parametrize("renew", [False, True])
+def test_carry_cannot_value_or_close_expiry_with_later_observation(renew):
+    first, later = _carry_books(bid=D(100), visible=D(100))
+    terms = replace(_carry_terms(), extend_fee_rate=D("0.01"), extend_interval_s=12 * 3600,
+                    max_age_days=1, allow_renewal_at_expiry=renew)
+    later = replace(later, ts_avail=AT + timedelta(days=3))
+    result = simulate_tmn_borrow_carry(terms, [first, later], spot_fee_rate=D(0))
+    assert result.exit_reason == "EXPIRY_OBSERVATION_UNAVAILABLE"
+    assert result.comparison_at == AT + timedelta(days=1)
+    assert result.total_extend_fees_tmn == D("20.10")
+    assert result.total_roll_fees_tmn == 0 and result.roll_count == 0
+    assert result.liquidation_status == result.unlevered_liquidation_status == "UNAVAILABLE"
+    assert result.filled_base_qty == 0 and result.residual_base_qty == 20
+    assert result.remaining_debt_tmn == D("1020.10")
+    assert result.final_levered_equity_tmn is result.final_unlevered_1x_equity_tmn is None
+    assert result.excess_over_1x_tmn is None
+    assert not evaluate_tmn_borrow_stress(terms=terms, books=[first, later]).passes_2x_maintenance_survival
+
+
+def test_carry_renews_at_observed_expiry_after_extension_and_never_uses_future_quote():
+    first, expiry = _carry_books(bid=D(100), visible=D(100))
+    terms = replace(_carry_terms(), close_fee_rate=D("0.01"), extend_fee_rate=D("0.01"),
+                    extend_interval_s=12 * 3600, max_age_days=1)
+    expiry = replace(expiry, ts_avail=AT + timedelta(days=1))
+    later = replace(expiry, ts_avail=AT + timedelta(days=1, hours=12))
+    result = simulate_tmn_borrow_carry(terms, [later, first, expiry], spot_fee_rate=D(0))
+    assert result.roll_count == 1 and result.total_roll_fees_tmn == D(20)
+    assert result.total_extend_fees_tmn == D("30.5010")
+    assert result.exit_reason == "CLOSED_AT_HORIZON" and result.comparison_at == later.ts_avail
+    assert result.final_levered_equity_tmn == D("929.4990")
+
+
+def test_carry_does_not_charge_renewal_on_already_liquidated_debt():
+    first, expiry = _carry_books(bid=D(40), visible=D(100))
+    terms = replace(_carry_terms(), close_fee_rate=D("0.01"), max_age_days=1)
+    expiry = replace(expiry, ts_avail=AT + timedelta(days=1))
+    result = simulate_tmn_borrow_carry(terms, [first, expiry], spot_fee_rate=D(0))
+    assert result.status == "LIQUIDATED_WITH_DEBT"
+    assert result.total_roll_fees_tmn == 0 and result.roll_count == 0
+    assert result.remaining_debt_tmn == 208
