@@ -47,6 +47,12 @@ def validate_income_state(tx, balances):
     terms, state = event.terms, dict(balances)
     claim = state.get(LedgerAccount(terms.cash, AccountClass.CLEARING_UNSETTLED, event.clearing_key), 0)
     if event.phase == IncomePhase.ACCRUE:
+        # Borrowed units enter gross custody. Without a rights attribution model,
+        # same-security debt makes beneficial ownership ambiguous, even if units are reserved.
+        if any(quantity and account.scale.asset == terms.security.asset and account.account_class in (
+                AccountClass.LIABILITY_PRINCIPAL, AccountClass.LIABILITY_INTEREST, AccountClass.LIABILITY_DEFICIT)
+                for account, quantity in state.items()):
+            raise ValueError("income entitlement cannot be inferred with outstanding security liabilities")
         # Only settled owned units qualify; unsettled receipts do not.
         owned = sum(quantity for account, quantity in state.items() if account.scale == terms.security
                     and account.account_class in (AccountClass.ASSET_AVAILABLE, AccountClass.RESERVATION_HOLD))
