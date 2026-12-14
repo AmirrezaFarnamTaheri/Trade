@@ -9,6 +9,7 @@ from enum import StrEnum
 from fractions import Fraction
 
 from ..meta_combiner import DecayedShrinkageCombiner, bounded_proportional_allocation
+from ..model import iso, parse_observation_time
 
 
 class AllocationParadigm(StrEnum):
@@ -18,18 +19,42 @@ class AllocationParadigm(StrEnum):
     OPPORTUNITY_CONDITIONED = "OPPORTUNITY_CONDITIONED"
 
 
+def _normalize_windows(windows, count):
+    """Normalize declared (start, end, known-at) return windows to exact UTC."""
+    if type(windows) is not tuple or len(windows) != count:
+        raise ValueError("OOS streams require one window per return")
+    normalized = []
+    previous_end = horizon = None
+    for row in windows:
+        if type(row) is not tuple or len(row) != 3:
+            raise ValueError("OOS windows require three timestamps")
+        start, end, known = map(parse_observation_time, row)
+        if not start < end <= known or (previous_end is not None and start < previous_end):
+            raise ValueError("OOS windows require ordered nonoverlapping periods and known outcomes")
+        if horizon is not None and end - start != horizon:
+            raise ValueError("OOS windows require a common return horizon")
+        horizon, previous_end = end - start, end
+        normalized.append((iso(start), iso(end), iso(known)))
+    return tuple(normalized)
+
+
 @dataclass(frozen=True, slots=True)
 class SpecialistStreamRecord:
     engine_id: str
     oos_returns: tuple[float, ...]
     opportunity_score: float = 1.0
     view_confidence: float = 0.5
+    oos_windows: tuple[tuple[str, str, str], ...] | None = None
 
     def __post_init__(self) -> None:
         if not self.engine_id or any(not math.isfinite(r) for r in self.oos_returns):
             raise ValueError("specialist stream requires finite OOS returns")
         if not (0.0 <= self.opportunity_score <= 10.0) or not (0.0 <= self.view_confidence <= 1.0):
             raise ValueError("invalid specialist opportunity or confidence score")
+        if self.oos_windows is not None:
+            if type(self.oos_returns) is not tuple:
+                raise ValueError("timestamped OOS streams require an immutable return tuple")
+            object.__setattr__(self, "oos_windows", _normalize_windows(self.oos_windows, len(self.oos_returns)))
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,6 +65,29 @@ class MetaAllocationResult:
     shrunk_covariance: tuple[tuple[float, ...], ...]
     portfolio_vol_estimate: float
     active_engines: tuple[str, ...]
+    # Declared observation clocks checked, not authenticated source evidence.
+    oos_as_of: str | None = None
+    oos_periods_checked: int = 0
+
+
+def _oos_cutoff(streams, as_of):
+    if as_of is None:
+        if any(stream.oos_windows is not None for stream in streams):
+            raise ValueError("timestamped streams require an explicit OOS cutoff")
+        return None, 0
+    cutoff = iso(parse_observation_time(as_of))
+    periods = None
+    for stream in streams:
+        windows = stream.oos_windows
+        if not windows:
+            raise ValueError("timestamped allocation requires windows for every active stream")
+        if any(known > cutoff for _, _, known in windows):
+            raise ValueError("OOS outcomes must be available by the cutoff")
+        current = tuple((start, end) for start, end, _ in windows)
+        if periods is not None and current != periods:
+            raise ValueError("active OOS streams require identical return periods")
+        periods = current
+    return cutoff, len(periods or ())
 
 
 def _ledoit_wolf_style_covariance(series_list: list[tuple[float, ...]], shrinkage: float = 0.20) -> list[list[float]]:
@@ -120,9 +168,29 @@ class MetaAllocator:
         )
         self._min_w = min_weight
         self._max_w = max_weight
+        self._combiner_updated = False
+        self._combiner_known_at: str | None = None
 
-    def step_combiner(self, sequence: int, realized_oos_returns: Mapping[str, float]) -> None:
+    def step_combiner(self, sequence: int, realized_oos_returns: Mapping[str, float], *, known_at: str | None = None) -> None:
+        known = None if known_at is None else iso(parse_observation_time(known_at))
+        if self._combiner_updated:
+            previous = self._combiner_known_at
+            if (known is None) != (previous is None):
+                raise ValueError("cannot mix timed and untimed combiner observations")
+            if known is not None and known < previous:
+                raise ValueError("combiner availability must be nondecreasing")
         self._combiner.update(sequence, realized_oos_returns)
+        self._combiner_updated, self._combiner_known_at = True, known
+
+    def _check_combiner_cutoff(self, cutoff):
+        if not self._combiner_updated:
+            return
+        known = self._combiner_known_at
+        if cutoff is None:
+            if known is not None:
+                raise ValueError("timed combiner observations require an explicit OOS cutoff")
+        elif known is None or known > cutoff:
+            raise ValueError("combiner observations must have declared availability by the cutoff")
 
     def allocate(
         self,
@@ -131,6 +199,7 @@ class MetaAllocator:
         qualified_engines: Set[str],
         available_engines: Set[str],
         paradigm: AllocationParadigm = AllocationParadigm.EQUAL_RISK_CONTRIBUTION,
+        as_of: str | None = None,
     ) -> MetaAllocationResult:
         try:
             paradigm = AllocationParadigm(paradigm)
@@ -143,9 +212,12 @@ class MetaAllocator:
         if (by_id.keys() | qualified | available) - set(self._engines):
             raise ValueError("unknown specialist engine in streams or admission scope")
         active = tuple(sorted(qualified & available & set(by_id)))
+        cutoff, checked = _oos_cutoff([by_id[eid] for eid in active], as_of)
         if not active:
             zeros = dict.fromkeys(self._engines, Fraction(0))
-            return MetaAllocationResult(paradigm, zeros, Fraction(1), (), 0.0, ())
+            return MetaAllocationResult(paradigm, zeros, Fraction(1), (), 0.0, (), cutoff, checked)
+        if paradigm == AllocationParadigm.OPPORTUNITY_CONDITIONED:
+            self._check_combiner_cutoff(cutoff)
 
         cov = _ledoit_wolf_style_covariance([by_id[eid].oos_returns for eid in active])
         raw_map = self._raw_weights_for_paradigm(active, by_id, cov, paradigm)
@@ -163,6 +235,8 @@ class MetaAllocator:
             shrunk_covariance=tuple(tuple(row) for row in cov),
             portfolio_vol_estimate=math.sqrt(max(0.0, port_var)),
             active_engines=active,
+            oos_as_of=cutoff,
+            oos_periods_checked=checked,
         )
 
     def _raw_weights_for_paradigm(
