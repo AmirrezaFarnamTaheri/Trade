@@ -138,12 +138,7 @@ def _parse_order_fills(
     return fills, "UNVERIFIED"
 
 
-def parse_manual_order_evidence(payload: object, requested_id: str) -> dict:
-    """Return sanitized, identity-bound order/fill evidence only.
-
-    Repeated, absent or inconsistent fill detail stays UNKNOWN or fails closed;
-    a quantity match is *not* proof of the venue's cash/fee settlement.
-    """
+def _order_header(payload, requested_id, *, require_symbol):
     if not isinstance(requested_id, str) or not _ID.fullmatch(requested_id):
         raise InvalidOrderEvidence("invalid requested identity")
     if not isinstance(payload, dict) or payload.get("success") is not True:
@@ -152,18 +147,43 @@ def parse_manual_order_evidence(payload: object, requested_id: str) -> dict:
     if not isinstance(order, dict) or order.get("clientOrderId") != requested_id:
         raise InvalidOrderEvidence("unverified order identity")
     status = order.get("status")
-    if not isinstance(status, str) or not _STATUS.fullmatch(status):
+    if not isinstance(status, str) or not status.strip() or not _STATUS.fullmatch(status):
         raise InvalidOrderEvidence("invalid raw order status")
     symbol = order.get("symbol")
-    if not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol):
+    if (require_symbol or symbol is not None) and (not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol)):
         raise InvalidOrderEvidence("invalid order symbol")
+    return order, status, symbol
+
+
+def _order_quantities(order, *, require_quantities):
+    requested = (_decimal(order.get("origQty"), label="requested quantity", zero=False)
+                 if require_quantities or "origQty" in order else None)
+    executed = (_decimal(order.get("executedQty"), label="executed quantity")
+                if require_quantities or order.get("executedQty") is not None else None)
+    if requested is not None and executed is not None and executed > requested:
+        raise InvalidOrderEvidence("executed quantity exceeds request")
+    return requested, executed
+
+
+def parse_manual_order_summary(payload: object, requested_id: str) -> dict:
+    """Identity-bound compatibility summary; absent optional fields stay unknown."""
+    order, status, symbol = _order_header(payload, requested_id, require_symbol=False)
+    _, executed = _order_quantities(order, require_quantities=False)
+    return {"client_id": requested_id, "status": status, "symbol": symbol,
+            "filled": None if executed is None else format(executed, "f")}
+
+
+def parse_manual_order_evidence(payload: object, requested_id: str) -> dict:
+    """Return sanitized, identity-bound order/fill evidence only.
+
+    Repeated, absent or inconsistent fill detail stays UNKNOWN or fails closed;
+    a quantity match is *not* proof of the venue's cash/fee settlement.
+    """
+    order, status, symbol = _order_header(payload, requested_id, require_symbol=True)
     side = order.get("side")
     if side not in ("BUY", "SELL"):
         raise InvalidOrderEvidence("invalid order side")
-    requested_qty = _decimal(order.get("origQty"), label="requested quantity", zero=False)
-    executed_qty = _decimal(order.get("executedQty"), label="executed quantity")
-    if executed_qty > requested_qty:
-        raise InvalidOrderEvidence("executed quantity exceeds request")
+    requested_qty, executed_qty = _order_quantities(order, require_quantities=True)
     fills, fill_coverage = _parse_order_fills(order.get("fills"), requested_qty, executed_qty)
     return {
         "client_id": requested_id, "raw_status": status, "symbol": symbol,

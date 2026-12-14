@@ -75,3 +75,20 @@ def test_only_documented_wallex_balance_fields_survive():
         "BTC": {"value": "1.3", "locked": "0.1"}}
     with pytest.raises(ValueError):
         parse_wallex_balances({"success": False, "result": {}})
+
+
+@pytest.mark.parametrize("stamp", [
+    "2026-10-31T15:00:00.0000001Z",
+    "2026-10-31T15:00:00+00:60",
+    "2026-10-31T15:00:00-03:99",
+    "0001-01-01T00:00:00+00:01",
+    "9999-12-31T23:59:59-00:01",
+])
+def test_observation_rejects_timestamps_without_exact_supported_utc_instant(stamp):
+    with pytest.raises(ValueError, match="observation time"):
+        project_account("main", stamp)
+
+
+def test_observation_preserves_original_exact_microsecond_timestamp():
+    stamp = "2026-10-31T18:30:00.123456+03:30"
+    assert project_account("main", stamp)["observed_at"] == stamp

@@ -632,3 +632,46 @@ def test_cash_movement_scenario_cli_is_exact_under_ambient_decimal_context(tmp_p
         assert main(["--data", str(tmp_path), "research", "external-order-balance-check", str(path)]) == 0
     report = json.loads(capsys.readouterr().out)
     assert report["movement_scenario"]["status"] == "MATCHES_DECLARED_ORDER_AND_MOVEMENT_DELTAS"
+
+
+@pytest.mark.parametrize("stamp", ["2026-10-31T15:00:00.0000001Z", "2026-10-31T16:00:00+00:60"])
+def test_external_journal_refuses_unrepresentable_observation_before_publication(tmp_path, stamp):
+    with ExternalJournal(tmp_path / "external.db") as journal:
+        first = observation("2026-10-31T15:00:00Z")
+        journal.record(first)
+        forged = {**observation("2026-10-31T16:00:00Z", "partial", "0.25"), "observed_at": stamp}
+        with pytest.raises(ValueError, match="observation time"):
+            journal.record(forged)
+        assert len(journal.events()) == 1
+        assert journal.latest_snapshot()["observed_at"] == first["observed_at"]
+        assert journal.conn.execute("SELECT count(*) FROM external_account_snapshots").fetchone() == (1,)
+
+
+@pytest.mark.parametrize("cutoff", ["2026-10-31T15:00:00.0000001Z", "2026-10-31T16:00:00+00:60",
+                                    "2026-10-31 15:00:00Z"])
+def test_external_reconciliation_refuses_invalid_exact_cutoff(tmp_path, cutoff):
+    path = tmp_path / "external.db"
+    with ExternalJournal(path) as journal:
+        journal.record(observation("2026-10-31T15:00:00Z"))
+        journal.record(observation("2026-10-31T15:01:00Z"))
+    with ExternalJournal(path, readonly=True) as journal:
+        with pytest.raises(ValueError, match="observation time"):
+            journal.compare_reported_fills(account_id="main", before_at=cutoff,
+                after_at="2026-10-31T15:01:00Z", balance_basis="VALUE_IS_TOTAL",
+                client_id="manual-1", base_asset="BTC", quote_asset="USDT")
+
+
+def test_external_reconciliation_preserves_exact_offset_equivalence(tmp_path):
+    path = tmp_path / "external.db"
+    before, after = "2026-10-31T18:30:00.123456+03:30", "2026-10-31T15:01:00.123456Z"
+    with ExternalJournal(path) as journal:
+        journal.record(observation(before))
+        journal.record(observation(after))
+    with ExternalJournal(path, readonly=True) as journal:
+        report = journal.compare_reported_fills(account_id="main", before_at="2026-10-31T15:00:00.123456Z",
+            after_at="2026-10-31T18:31:00.123456+03:30", balance_basis="VALUE_IS_TOTAL",
+            client_id="manual-1", base_asset="BTC", quote_asset="USDT")
+        assert report["before_at"] == "2026-10-31T15:00:00.123456+00:00"
+        assert report["after_at"] == "2026-10-31T15:01:00.123456+00:00"
+        assert report["status"] == "INSUFFICIENT_ORDER_EVIDENCE"
+        assert report["settlement"] == "UNKNOWN" and not report["funded_authority"]
