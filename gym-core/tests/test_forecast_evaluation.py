@@ -4,6 +4,7 @@ from decimal import Decimal
 import pytest
 
 from gym.domain.artifact_evaluation import evaluate_artifact
+from gym.domain.forecast_evaluation import forecast_calibration
 from tests.support import START
 
 
@@ -41,3 +42,46 @@ def test_absent_interval_probability_and_outcome_stay_unavailable():
 def test_malformed_forecasts_do_not_receive_scores(change):
     with pytest.raises(ValueError):
         evaluate([{**row(), **change}])
+
+
+def test_forecasts_not_yet_issued_do_not_change_historical_calibration():
+    cutoff = (START + timedelta(hours=3)).isoformat()
+    future = row("future") | {"issued_at": (START + timedelta(hours=4)).isoformat(),
+                              "target_at": (START + timedelta(hours=5)).isoformat(),
+                              "resolved_at": (START + timedelta(hours=6)).isoformat()}
+    assert forecast_calibration(cutoff, [row(), future]) == forecast_calibration(cutoff, [row()])
+    unseen = forecast_calibration(cutoff, [future])
+    assert unseen["status"] == "UNAVAILABLE"
+    assert unseen["pending_forecasts"] == unseen["resolved_forecasts"] == 0
+
+
+@pytest.mark.parametrize("clock, stamp", [
+    ("as_of", "2026-10-29T11:00:00.0000001Z"),
+    ("issued_at", "2026-10-29T09:00:00.0000001Z"),
+    ("target_at", "2026-10-29T11:00:00+00:60"),
+    ("resolved_at", "2026-10-29T11:00:00.0000001Z"),
+    ("resolved_at", "2026-10-29T12:00:00+00:60"),
+    ("as_of", "9999-12-31T23:59:59-00:01"),
+])
+def test_forecast_clock_must_be_exactly_representable_in_utc(clock, stamp):
+    cutoff = stamp if clock == "as_of" else (START + timedelta(hours=2)).isoformat()
+    item = row() if clock == "as_of" else row() | {clock: stamp}
+    with pytest.raises(ValueError, match="observation time"):
+        forecast_calibration(cutoff, [item])
+
+
+def test_forecast_outcome_on_exact_offset_boundary_is_eligible():
+    cutoff = "2026-10-29T11:00:00.123456Z"
+    item = row() | {"resolved_at": "2026-10-29T14:30:00.123456+03:30"}
+    assert forecast_calibration(cutoff, [item])["resolved_forecasts"] == 1
+    item["resolved_at"] = "2026-10-29T14:30:00.123457+03:30"
+    report = forecast_calibration(cutoff, [item])
+    assert report["resolved_forecasts"] == 0 and report["pending_forecasts"] == 1
+    assert report["mean_absolute_error"] is None
+
+
+def test_forecast_future_issued_row_still_requires_a_valid_resolution_clock():
+    item = row() | {"issued_at": "2026-10-29T13:00:00Z", "target_at": "2026-10-29T14:00:00Z",
+                    "resolved_at": "2026-10-29T15:00:00.0000001Z"}
+    with pytest.raises(ValueError, match="observation time"):
+        forecast_calibration("2026-10-29T12:00:00Z", [item])
