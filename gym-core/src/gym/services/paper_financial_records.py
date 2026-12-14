@@ -63,7 +63,7 @@ def verify_financial_lineage(registry, record, previous):
         raise ValueError("financial action lacks its canonical registration")
     request = registration["request"]
     terms = validate_request(request)
-    validate_consumption(request, terms, instant(registration["consumed_at"]))
+    validate_consumption(request, terms, instant(registration["consumed_at"]), historical=True)
     opening = previous["opening_declaration"]
     identity = instruction_identity(request, registry.store)
     prior_head = previous["financial_journal_snapshot"]["head"]
