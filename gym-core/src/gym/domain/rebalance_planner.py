@@ -5,12 +5,14 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
-from decimal import Decimal, localcontext
+from decimal import Decimal
 from enum import StrEnum
+from fractions import Fraction
 from types import MappingProxyType
 
 from .execution.feasibility import estimate_quote_limited_lots
 from .instruments.lot_math import quote_spend_multiplier
+from .research_arithmetic import research_decimal_context
 
 ZERO = Decimal(0)
 ONE = Decimal(1)
@@ -236,7 +238,7 @@ def _reject(symbol, snap):
     return snap.quotes[symbol].reason(constraints.max_age_ms)
 
 
-def _intent(symbol, delta, snap, cash_available, budget):
+def _intent(symbol, delta, snap, cash_available, budget, *, quantity_cap=None):
     buy = delta > 0
     c = snap.constraints
     book = snap.quotes[symbol]
@@ -252,6 +254,8 @@ def _intent(symbol, delta, snap, cash_available, budget):
         return SkippedIntent(symbol, SkippedIntentReason.CASH_OR_RESERVE)
     # Targets denote net held units. Route ceiling & lot flooring through canonical feasibility.
     desired = abs(delta) / (ONE - c.fee_rate if base_fee else ONE)
+    if quantity_cap is not None:
+        desired = min(Fraction(desired), quantity_cap)
     qty, unrounded_frac = estimate_quote_limited_lots(
         desired, px, depth, rule.qty_decimals, buy=buy, fee_rate=c.fee_rate, fee_mode=c.fee_mode,
         order_cap=c.max_order_quote, cash=cash_available if buy and cash_available.is_finite() else None, turnover=budget,
@@ -287,8 +291,7 @@ def _intent(symbol, delta, snap, cash_available, budget):
 class RebalancePlanner:
     @staticmethod
     def plan(snapshot: DecisionSnapshot) -> RebalancePlan:
-        with localcontext() as ctx:
-            ctx.prec = 128
+        with research_decimal_context(160):
             return _plan(snapshot)
 
 
@@ -336,15 +339,15 @@ def _side_intents(snap, candidates, skipped):
     return intents
 
 
-def _fund_side(snap, candidates, skipped, cash, budget, count):
+def _fund_side(snap, candidates, skipped, cash, budget, count, *, gross_room=None):
     feasible = _side_intents(snap, candidates, skipped)
     if count is not None and count < len(feasible):
         feasible.sort(key=lambda pair: (-pair[0].notional_quote, pair[0].symbol))
         skipped.extend(SkippedIntent(intent.symbol, SkippedIntentReason.DAILY_ORDER_LIMIT)
                        for intent, _ in feasible[count:])
         feasible = feasible[:count]
-    gross = sum(intent.notional_quote for intent, _ in feasible)
-    required_cash = sum(-intent.cash_delta for intent, _ in feasible if intent.side == "BUY")
+    gross = sum(Fraction(intent.notional_quote) for intent, _ in feasible)
+    required_cash = sum(-Fraction(intent.cash_delta) for intent, _ in feasible if intent.side == "BUY")
     if budget == ZERO:
         skipped.extend(SkippedIntent(intent.symbol, SkippedIntentReason.DAILY_LIMIT)
                        for intent, _ in feasible)
@@ -353,9 +356,16 @@ def _fund_side(snap, candidates, skipped, cash, budget, count):
         skipped.extend(SkippedIntent(intent.symbol, SkippedIntentReason.CASH_OR_RESERVE)
                        for intent, _ in feasible)
         return []
-    scale = min(ONE, budget / gross) if gross and budget is not None else ONE
+    scale = min(Fraction(1), Fraction(budget) / gross) if gross and budget is not None else Fraction(1)
     if required_cash:
-        scale = min(scale, cash / required_cash)
+        scale = min(scale, Fraction(cash) / required_cash)
+        if gross_room is not None:
+            if gross_room <= 0:
+                skipped.extend(SkippedIntent(intent.symbol, SkippedIntentReason.CASH_OR_RESERVE)
+                               for intent, _ in feasible)
+                return []
+            risk_cost = sum(_gross_cost(snap, intent) for intent, _ in feasible)
+            scale = min(scale, gross_room / risk_cost)
     return _round_allocations(snap, feasible, skipped, scale)
 
 
@@ -363,13 +373,29 @@ def _round_allocations(snap, feasible, skipped, scale):
     intents = []
     for intent, delta in feasible:
         result = intent if scale == ONE else _intent(
-            intent.symbol, delta, snap, Decimal("Infinity"), scale * intent.notional_quote
+            intent.symbol, delta, snap, Decimal("Infinity"), None,
+            quantity_cap=scale * Fraction(intent.quantity),
         )
         if isinstance(result, SkippedIntent):
             skipped.append(result)
         else:
             intents.append(result)
     return intents
+
+
+def _gross_cost(snap, intent):
+    cap = Fraction(snap.constraints.max_gross_weight)
+    marked_delta = Fraction(intent.net_units_delta) * Fraction(snap.quotes[intent.symbol].mark)
+    # G <= cap * (G + C) is equivalent to (1-cap)*G - cap*C <= 0.
+    return (1 - cap) * marked_delta - cap * Fraction(intent.cash_delta)
+
+
+def _gross_room_after_sales(snap, sells):
+    cap = Fraction(snap.constraints.max_gross_weight)
+    marked = sum(Fraction(q) * Fraction(snap.quotes[symbol].mark)
+                 for symbol, q in snap.holdings.units.items() if q)
+    return cap * Fraction(snap.holdings.cash) - (1 - cap) * marked - sum(
+        _gross_cost(snap, intent) for intent in sells)
 
 
 def _fund(snap, candidates, skipped, reserve):
@@ -382,5 +408,6 @@ def _fund(snap, candidates, skipped, reserve):
         count -= len(sells)
     proceeds = sum(intent.cash_delta for intent in sells) if snap.constraints.reuse_sale_proceeds else ZERO
     cash = snap.holdings.cash + proceeds - reserve
-    buys = _fund_side(snap, [item for item in candidates if item[0]], skipped, cash, budget, count)
+    buys = _fund_side(snap, [item for item in candidates if item[0]], skipped, cash, budget, count,
+                      gross_room=_gross_room_after_sales(snap, sells))
     return RebalancePlan(snap, tuple(sells + buys), tuple(skipped))

@@ -471,3 +471,34 @@ def test_non_usdt_risk_enrollment_rejects_mismatched_policy_and_checks_trade(tmp
     assert final["report"]["account"]["portfolio_risk_mandate"] == request["operation"]["terms"]
     assert actions.apply_paper_financial_action(root, request) == enrolled
     assert read_paper_account(root, "case-1") == final
+
+
+@pytest.mark.parametrize("field, stamp", [
+    ("as_of", "2026-12-10T00:00:00.0000001Z"),
+    ("expires_at", "2026-12-10T01:05:00+00:60"),
+    ("expires_at", "9999-12-31T23:59:59-00:01"),
+])
+def test_new_fx_instruction_rejects_ambiguous_clocks_before_publication(account, field, stamp):
+    root, _, initial, _ = account
+    good = instruction(AT, 1, CashFXPhase.EXECUTE.value, terms().body())
+    bad = {**good, field: stamp}
+    with pytest.raises(ValueError):
+        actions.apply_paper_financial_action(root, bad)
+    assert read_paper_account(root, "one") == initial
+    assert actions.apply_paper_financial_action(root, good)["revision"] == 2
+
+
+def test_previously_accepted_fx_clock_replays_without_rewriting_receipt(account, monkeypatch):
+    from gym.domain.paper_financial_actions import validate_consumption
+
+    root, _, _, _ = account
+    request = instruction(AT, 1, CashFXPhase.EXECUTE.value, terms().body())
+    request["as_of"] = "2026-12-10T00:00:00.0000001Z"
+    # Model a v1 registration accepted before the new admission check.
+    with monkeypatch.context() as legacy:
+        legacy.setattr(actions, "validate_consumption",
+                       lambda request, terms, consumed: validate_consumption(request, terms, consumed, historical=True))
+        saved = actions.apply_paper_financial_action(root, request)
+    assert saved["report"]["as_of"] == request["as_of"]
+    assert read_paper_account(root, "one") == saved
+    assert actions.apply_paper_financial_action(root, request) == saved

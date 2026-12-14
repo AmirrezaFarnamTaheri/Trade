@@ -1,10 +1,12 @@
 """Convex single-period trade optimizer with exact ADMM + Dykstra projection (spec §4.3 & v2 §1)."""
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from fractions import Fraction
-from math import isfinite
+from math import fsum, isfinite, sqrt
+from numbers import Real
 
 from .execution.feasibility import estimate_quote_limited_lots
 from .instruments.lot_math import quote_spend_multiplier
@@ -17,8 +19,14 @@ def forecast_to_expected_return_bps(
     horizon_vol_bps: float,
 ) -> float:
     """Map continuous forecast in [-20, +20] to expected horizon gross return in bps."""
-    clamped = max(-20.0, min(20.0, float(forecast)))
-    return (clamped / 10.0) * float(ic_prior) * float(horizon_vol_bps)
+    forecast, ic_prior, horizon_vol_bps = map(float, (forecast, ic_prior, horizon_vol_bps))
+    if not all(map(isfinite, (forecast, ic_prior, horizon_vol_bps))) or horizon_vol_bps < 0:
+        raise ValueError("forecast inputs must be finite with nonnegative horizon volatility")
+    clamped = max(-20.0, min(20.0, forecast))
+    expected = (clamped / 10.0) * ic_prior * horizon_vol_bps
+    if not isfinite(expected):
+        raise ValueError("expected return exceeds the finite numerical contract")
+    return expected
 
 
 @dataclass(frozen=True)
@@ -234,6 +242,73 @@ def _project_feasible(vec: list[float], problem: OptimizationProblem) -> list[fl
     return _enforce_group_caps(project_box(x), caps, box)
 
 
+def _finite_real(value):
+    try:
+        return isinstance(value, Real) and not isinstance(value, bool) and isfinite(value)
+    except OverflowError:
+        return False
+
+
+def _validate_covariance(matrix, size):
+    if (len(matrix) != size or any(len(row) != size for row in matrix)
+            or any(not _finite_real(value) for row in matrix for value in row)):
+        raise ValueError("covariance must be finite and aligned with the asset universe")
+    if any(matrix[i][i] < 0 for i in range(size)):
+        raise ValueError("covariance variances must be nonnegative")
+    scale = max((abs(value) for row in matrix for value in row), default=0.0)
+    if not scale:
+        return
+    # Scale before checking symmetry and testing a Cholesky factorization of
+    # the tolerance-shifted covariance. The shift is a numerical validation
+    # tolerance only; it is not applied to the optimization objective.
+    tolerance = 1e-12
+    normalized = [[value / scale for value in row] for row in matrix]
+    if any(abs(normalized[i][j] - normalized[j][i]) > tolerance
+           for i in range(size) for j in range(i)):
+        raise ValueError("covariance must be symmetric")
+    factor = [[0.0] * size for _ in range(size)]
+    for i in range(size):
+        for j in range(i + 1):
+            value = (normalized[i][j] + normalized[j][i]) / 2 - fsum(
+                factor[i][k] * factor[j][k] for k in range(j))
+            if i == j:
+                pivot = value + tolerance
+                if not isfinite(pivot) or pivot <= 0:
+                    raise ValueError("covariance must be positive semidefinite within numerical tolerance")
+                factor[i][j] = sqrt(pivot)
+            else:
+                factor[i][j] = value / factor[j][j]
+
+
+def _validate_problem(problem, max_iter, tol):
+    size = len(problem.symbols)
+    if (any(type(symbol) is not str or not symbol for symbol in problem.symbols)
+            or len(set(problem.symbols)) != size):
+        raise ValueError("optimizer symbols must be unique nonempty identifiers")
+    if type(max_iter) is not int or max_iter < 0 or not _finite_real(tol) or tol <= 0:
+        raise ValueError("invalid optimizer iteration budget or tolerance")
+    vectors = (problem.expected_returns, problem.current_weights, problem.l1_fee_costs, problem.l2_impact_costs)
+    if problem.trade_weight_limits is not None:
+        vectors += (problem.trade_weight_limits,)
+    if any(len(vector) != size or any(not _finite_real(value) for value in vector) for vector in vectors):
+        raise ValueError("optimizer vectors must be finite and aligned with the asset universe")
+    bounds = (problem.risk_aversion, problem.max_weight, problem.cash_buffer, problem.reserved_open_weight,
+              problem.max_underlying_weight, problem.max_issuer_weight)
+    if (any(not _finite_real(value) or value < 0 for value in bounds)
+            or any(value < 0 for vector in vectors[1:] for value in vector)):
+        raise ValueError("spot weights, costs, risk aversion and bounds must be nonnegative")
+    for groups in (problem.underlying_groups, problem.issuer_groups):
+        if groups is None:
+            continue
+        if not isinstance(groups, Mapping) or any(
+            not isinstance(indices, Sequence)
+            or any(type(i) is not int or not 0 <= i < size for i in indices)
+            or len(set(indices)) != len(indices) for indices in groups.values()
+        ):
+            raise ValueError("concentration groups require distinct in-range asset indices")
+    _validate_covariance(problem.covariance, size)
+
+
 def solve_convex_portfolio(
     problem: OptimizationProblem,
     *,
@@ -241,11 +316,14 @@ def solve_convex_portfolio(
     tol: float = 1e-7,
 ) -> OptimizationResult:
     """Solve convex L1/L2 trade optimization via ADMM splitting L1/quadratic from feasibility projection."""
+    _validate_problem(problem, max_iter, tol)
     n = len(problem.symbols)
     if n == 0:
         return OptimizationResult((), 0, 0.0, True)
 
     diag_scale = sum(problem.risk_aversion * problem.covariance[i][i] + problem.l2_impact_costs[i] for i in range(n)) / n
+    if not isfinite(diag_scale):
+        raise ValueError("optimizer curvature exceeds the finite numerical contract")
     rho = max(0.05, diag_scale)
 
     z = _project_feasible(list(problem.current_weights), problem)
@@ -266,17 +344,26 @@ def solve_convex_portfolio(
                     - problem.expected_returns[i]
                     + rho * (w0 - z[i] + u[i])
                 )
+                if not isfinite(denom) or not isfinite(g0):
+                    raise ValueError("optimizer arithmetic exceeds the finite numerical contract")
                 step = _soft_threshold(-g0, problem.l1_fee_costs[i]) / denom
                 w[i] = w0 + step
+                if not isfinite(w[i]):
+                    raise ValueError("optimizer weight exceeds the finite numerical contract")
 
         z_prev = z
-        z = _project_feasible([w[i] + u[i] for i in range(n)], problem)
+        candidate = [w[i] + u[i] for i in range(n)]
+        if not all(map(isfinite, candidate)):
+            raise ValueError("optimizer projection input exceeds the finite numerical contract")
+        z = _project_feasible(candidate, problem)
 
         for i in range(n):
             u[i] += w[i] - z[i]
         r_primal = max(abs(w[i] - z[i]) for i in range(n))
         r_dual = rho * max(abs(z[i] - z_prev[i]) for i in range(n))
         residual = max(r_primal, r_dual)
+        if not all(map(isfinite, (*z, *u, r_primal, r_dual))):
+            raise ValueError("optimizer residual exceeds the finite numerical contract")
         if residual < tol:
             return OptimizationResult(tuple(z), iters, residual, True)
 

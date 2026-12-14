@@ -224,3 +224,13 @@ def test_enrolled_income_uses_atomic_portfolio_guard_and_closes_after_policy_exp
     assert apply(root, close) == closed
     assert persistent_paper.read_paper_account(root, "one") == closed
     assert persistent_paper.read_paper_account(peer_root, "two") == peer
+
+
+def test_income_accrual_rejects_submicrosecond_record_date_alias(income_account):
+    root, _, initial, contract = income_account
+    good = request(contract, IncomePhase.ACCRUE, 1, AT, "accrue")
+    bad = {**good, "as_of": "2026-12-10T00:00:00.0000001Z"}
+    with pytest.raises(ValueError, match="observation time"):
+        apply(root, bad)
+    assert persistent_paper.read_paper_account(root, "one") == initial
+    assert apply(root, good)["revision"] == 2

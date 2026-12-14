@@ -9,6 +9,7 @@ from .accounting.investment_income import IncomeEvent, IncomePhase
 from .decision_contracts import identifier
 from .decision_workflow import integer
 from .market_models import fields, instant
+from .model import parse_observation_time
 from .paper_instruments import (
     CASH_SCALES,
     MULTI_QUOTE_ACCOUNT_SCHEMA,
@@ -57,7 +58,10 @@ def validate_request(request):
     for key in ("request_id", "owner_id", "mandate_id", "account_id"):
         identifier(request[key], key)
     integer(request["expected_account_revision"], "account revision", 1, MAX_REVISIONS - 1)
-    at, expires = instant(request["as_of"]), instant(request["expires_at"])
+    try:
+        at, expires = instant(request["as_of"]), instant(request["expires_at"])
+    except OverflowError as error:
+        raise ValueError("financial instruction time is outside the UTC range") from error
     if not timedelta(0) < expires - at <= timedelta(hours=1):
         raise ValueError("financial instruction validity must be positive and no longer than one hour")
     if len(json.dumps(request, allow_nan=False).encode()) > 65536:
@@ -93,8 +97,10 @@ def validate_request(request):
     return terms
 
 
-def validate_consumption(request, terms, consumed):
-    at, expires = instant(request["as_of"]), instant(request["expires_at"])
+def validate_consumption(request, terms, consumed, *, historical=False):
+    # Committed v1 instructions retain their original timestamp contract on replay.
+    parse = instant if historical else parse_observation_time
+    at, expires = parse(request["as_of"]), parse(request["expires_at"])
     if not at <= consumed < expires:
         raise ValueError("financial instruction is future or expired")
     if request["operation"]["type"] == CashFXPhase.EXECUTE.value and consumed >= min(

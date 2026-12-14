@@ -10,6 +10,21 @@ from gym.domain.sim import CashBook, CostModel, Spec, market_order
 from tests.support import START, quote
 
 
+def test_cashbook_absent_currency_has_zero_custody_and_value():
+    inst = InstrumentId("wallex", "BTCUSDT", "BTC", "USDT")
+    book = CashBook({"USDT": Decimal("12.5")})
+    assert book.get("BTC") == Decimal(0)
+    assert book.get("TMN") == Decimal(0)
+    assert book.equity(inst, Decimal(100)) == Decimal("12.5")
+    assert book.balances == {"USDT": Decimal("12.5")}
+    assert not book.postings
+    base_only = CashBook({"BTC": Decimal("0.25")})
+    assert base_only.get("USDT") == Decimal(0)
+    assert base_only.equity(inst, Decimal(100)) == Decimal(25)
+    assert base_only.balances == {"BTC": Decimal("0.25")}
+    assert not base_only.postings
+
+
 def test_orders_fill_after_latency_on_the_correct_side():
     inst = InstrumentId.wallex("BTCUSDT")
     q = [quote(START, "100", "101"), quote(START + timedelta(milliseconds=300), "100", "102"),
