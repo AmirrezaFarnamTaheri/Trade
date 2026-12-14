@@ -18,7 +18,7 @@ from ...domain.accounting.reconciliation import (
 )
 from ...domain.instruments.quanta import AssetScaleSpec
 from ...domain.market_models import instant
-from ...domain.model import parse_ts
+from ...domain.model import parse_observation_time, parse_ts
 
 _SOURCE_JOINS = """
     JOIN observed_venue_events o ON (o.environment,o.venue_id,o.account_id,o.obs_event_id,o.payload_sha256)=
@@ -75,9 +75,12 @@ def resolution_key(observation_id):
 
 
 def resolution_transaction(db, scope, scope_key, envelope, timestamp, *, before_seq=None, trusted_key=None):
-    resolution = verify_reconciliation_envelope(scope, envelope, trusted_key)
+    try:
+        resolution = verify_reconciliation_envelope(scope, envelope, trusted_key)
+    except OverflowError as error:
+        raise ValueError("signed reconciliation decision time is outside the UTC range") from error
     source = db.execute(
-        "SELECT s.seq,s.tx_sha256,b.detected_at FROM reconciliation_breaks b " + _SOURCE_JOINS +
+        "SELECT s.seq,s.tx_sha256,b.detected_at,s.ts_committed,o.ts_recv FROM reconciliation_breaks b " + _SOURCE_JOINS +
         "WHERE (b.environment,b.venue_id,b.account_id,b.obs_event_id,b.payload_sha256,b.reason_code)=(?,?,?,?,?,?) "
         "AND s.idempotency_key=?",
         (*scope_key, resolution.observation_id, resolution.evidence_sha256, EXTERNAL_ACCOUNT_CHANGE,
@@ -86,21 +89,32 @@ def resolution_transaction(db, scope, scope_key, envelope, timestamp, *, before_
     if source is None or source[1] != resolution.source_tx_sha256 or (before_seq is not None and source[0] >= before_seq):
         raise ValueError("reconciliation must bind an earlier posted break and its exact evidence")
     key = resolution_key(resolution.observation_id)
-    _check_resolution_clocks(db, scope_key, key, resolution, source[2], timestamp, before_seq)
+    _check_resolution_clocks(db, scope_key, key, resolution, source[2], timestamp, before_seq,
+                             source_at=source[3], received_at=source[4])
     scale, delta, reserve = _source_amounts(db, source[0])
     postings = reconciliation_resolution_postings(resolution, scale, delta, reserve)
     return AccountingTransaction(scope, key, RECONCILIATION_RESOLUTION, postings)
 
 
-def _check_resolution_clocks(db, scope, key, resolution, detected_at, timestamp, before_seq):
-    if not parse_ts(detected_at) <= instant(resolution.decided_at) <= parse_ts(timestamp):
-        raise ValueError("signed reconciliation decision falls outside the break and commit clocks")
+def _check_resolution_clocks(db, scope, key, resolution, detected_at, timestamp, before_seq, *, source_at, received_at):
+    new_resolution = False
     if before_seq is None:
         installed = db.execute(
             "SELECT seq FROM ledger_transactions WHERE (environment,venue_id,account_id,idempotency_key)=(?,?,?,?)",
             (*scope, key),
         ).fetchone()
+        new_resolution = installed is None
         before_seq = installed[0] if installed else 2**63 - 1
+    # Do not reinterpret already committed v1 evidence on replay or retry.
+    # New dispositions may only use evidence available when they were decided.
+    lower = parse_ts(detected_at)
+    if new_resolution:
+        lower = max(lower, parse_ts(source_at), parse_ts(received_at))
+        decided_at = parse_observation_time(resolution.decided_at)
+    else:
+        decided_at = instant(resolution.decided_at)
+    if not lower <= decided_at <= parse_ts(timestamp):
+        raise ValueError("signed reconciliation decision falls outside the break and commit clocks or precedes source evidence")
     through, = db.execute(
         "SELECT max(ts_committed) FROM ledger_transactions WHERE (environment,venue_id,account_id)=(?,?,?) AND seq<?",
         (*scope, before_seq),
