@@ -203,13 +203,23 @@ def test_enrolled_income_uses_atomic_portfolio_guard_and_closes_after_policy_exp
     status_request = {"schema": enrollment.STATUS_SCHEMA, "owner_id": "owner", "mandate_id": "mandate"}
     status = enrollment.inspect_enrolled_portfolio(root, status_request, peer_roots=roots[1:])
     assert status["status"] == "RECOVERY_REQUIRED"
+    review, = status["recovery_schedule"]["reviews"]
+    assert review["kind"] == "INCOME_CLOSURE_REVIEW"
+    assert review["origin_state_id"] == accrued["state_id"]
+    assert review["operation_id"] == claim[2]
+    assert review["status"] == "WAIT_UNTIL_DUE"
+    assert status["recovery_schedule"]["next_review_at"] == iso(contract.due_at)
     clock[0] = contract.due_at
+    due = enrollment.inspect_enrolled_portfolio(root, status_request, peer_roots=roots[1:])
+    assert due["checkpoint_sha256"] == status["checkpoint_sha256"]
+    assert due["recovery_schedule"]["reviews"][0]["status"] == "REVIEW_DUE"
     close = request(contract, terminal, 2, clock[0], "guarded-income-close")
     closed = apply(root, close)
     assert closed["revision"] == 3 and balances(closed).get(claim, 0) == 0
     assert balances(closed)[("USDT", "ASSET_AVAILABLE", "")] == (
         12_400_000 if terminal == IncomePhase.PAY else 10_000_000)
-    assert enrollment.inspect_enrolled_portfolio(root, status_request, peer_roots=roots[1:])["status"] == "POLICY_EXPIRED"
+    status = enrollment.inspect_enrolled_portfolio(root, status_request, peer_roots=roots[1:])
+    assert status["status"] == "POLICY_EXPIRED" and not status["recovery_schedule"]["reviews"]
     assert paper_financial_actions.apply_paper_financial_action(root, start, peer_roots=roots[1:]) == accrued
     assert apply(root, close) == closed
     assert persistent_paper.read_paper_account(root, "one") == closed

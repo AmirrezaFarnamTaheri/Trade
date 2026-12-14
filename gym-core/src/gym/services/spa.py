@@ -6,6 +6,7 @@ from random import Random
 from statistics import fmean
 
 from ..domain.model import parse_ts
+from ..domain.statistical_inference import spa_undefined_candidates
 
 
 def stationary_spa(excess: dict[str, list[float]], *, simulations: int | None = None, seed: int = 0) -> dict:
@@ -37,9 +38,11 @@ def stationary_spa(excess: dict[str, list[float]], *, simulations: int | None = 
     for col in range(len(arrays)):
         avg = fmean(row[col] for row in bootstrap)
         omega.append(math.sqrt(n * math.fsum((row[col] - avg) ** 2 for row in bootstrap) / (simulations - 1)))
-    valid = [i for i, value in enumerate(omega) if value > 0]
-    if not valid:
-        return {"status": "INSUFFICIENT_VARIATION", "periods": n}
+    undefined = spa_undefined_candidates(excess, arrays, omega)
+    if undefined:
+        return {"status": "INSUFFICIENT_VARIATION", "periods": n, "candidates": len(arrays),
+                "undefined_candidates": undefined, "independent_final_evidence": False}
+    valid = range(len(arrays))
     statistic = max(0.0, *(math.sqrt(n) * means[i] / omega[i] for i in valid))
     hits = sum(max(0.0, *(math.sqrt(n) * row[i] / omega[i] for i in valid)) >= statistic
                for row in bootstrap)

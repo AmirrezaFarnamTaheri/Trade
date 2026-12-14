@@ -722,3 +722,52 @@ including closed receipts; their historical records are never rewritten or
 fabricated. A later, separately qualified receipt-migration protocol is
 required for such groups. Expansion does not authenticate owners, marks or
 external custody and does not authorize funded execution.
+
+
+### Deadline-aware portfolio recovery review
+
+`paper-portfolio-status` returns a read-only `recovery_schedule` with
+`next_review_at` and deterministic, account-scoped review entries. Pending
+FX and income claims are resolved against their verified originating native
+financial actions, preserving the original state and request identities and
+declared arrival or due time. At the inclusive due boundary a review changes
+from `WAIT_UNTIL_DUE` to `REVIEW_DUE`; settled claims disappear. Group
+clearing is represented once by its verified reciprocal receipt; suspense or
+default requires immediate reconciliation review. Unclassified registered
+work, pending orders, treasury movements and reconciliation breaks are never
+deferred merely because another obligation has a future due time.
+
+The clock-dependent review queue does not change the durable state checkpoint
+when no journal state has changed. A caller may use the earliest review time
+as a scheduling hint, but must refresh and revalidate the checkpoint before
+acting. No statement, payment observation, settlement result, execution
+permission, authenticated source or automated closure is synthesized.
+
+
+### Documentary evidence reconciliation
+
+The evidence service compares explicitly supplied, distinct declared source
+IDs within one database snapshot and one frozen consumption clock. Rights
+expiry and supersession are assessed at that common instant. A single
+available source is labeled `SINGLE_DECLARED_SOURCE`, not cross-source
+agreement. The result discloses the declared source count, selected document
+hash count and whether a selected document is shared by multiple sources.
+Numeric agreement uses a deterministic decimal representation after existing
+unit-scale normalization. These checks do not authenticate the document
+bytes, prove independence or grant execution authority; source and rights
+verification remain separate outstanding requirements.
+
+### Coordinated automatic FX gap sizing
+
+Automatic `paper-fx-plan` gap sizing preserves each original full-gap
+candidate and, when feasible accounts compete for a source or destination
+gap, offers smaller exact native alternatives bounded by their shares of
+both aggregate gaps. Shares count distinct competing accounts, not quote
+alternatives. Generated request identities bind their original request and
+sized quote, and the sizing audit identifies their origin. All candidates
+still undergo the existing custody, finite quote, native posting, marked-loss
+and portfolio-risk checks. Selection remains exact over the bounded offered
+set, not a continuous global optimum. If expansion would exceed the existing
+candidate or combination budget, original candidates remain available and
+the sizing audit reports `CANDIDATE_BOUND`. Planning remains read-only;
+execution still requires current group state anchors and atomic admission.

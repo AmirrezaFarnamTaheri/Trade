@@ -6,6 +6,7 @@ from datetime import timedelta
 
 import pytest
 
+from gym.domain.model import iso
 from gym.services.research_observations import EvidenceUnavailable, reconcile_evidence
 from gym.services.research_protocol import ResearchProtocol
 from tests.support import START
@@ -265,3 +266,67 @@ def test_schema_v1_upgrade_preserves_body_identity_and_marks_old_receipts_unknow
         result = ledger.observation(reference(row), START)
         assert result["observation_id"] == key and result["received_at"] is None
         assert json.loads(before[0])["value"] == "100"
+
+
+def test_reconciliation_freezes_one_consumption_time_for_all_sources(tmp_path):
+    clock = [START]
+    with ResearchProtocol(tmp_path, clock=lambda: clock[0]) as ledger:
+        left, right = fact(source="issuer"), fact(source="regulator")
+        expiry = START + timedelta(seconds=4)
+        for row in (left, right):
+            row["evidence"]["rights"]["expires_at"] = expiry.isoformat()
+            add(ledger, row)
+        clock[0] = START + timedelta(seconds=1)
+
+        def ticking_clock():
+            observed = clock[0]
+            clock[0] += timedelta(seconds=1)
+            return observed
+
+        ledger.clock = ticking_clock
+        result = reconcile_evidence(ledger, [reference(left), reference(right)], START)
+        assert result["status"] == "AVAILABLE_DECLARED"
+        assert {row["consumed_at"] for row in result["sources"]} == {
+            iso(START + timedelta(seconds=1))}
+        assert result["consumed_at"] == iso(START + timedelta(seconds=1))
+        assert not ledger.conn.in_transaction
+        expired = reconcile_evidence(ledger, [reference(left), reference(right)], START, consumed_at=expiry)
+        assert expired["reason"] == "UNAVAILABLE_SOURCE_EVIDENCE"
+        assert {row["reason"] for row in expired["sources"]} == {"EXPIRED_USAGE_RIGHTS"}
+
+
+def test_reconciliation_refuses_repeated_declared_sources(tmp_path):
+    with ResearchProtocol(tmp_path, clock=lambda: START) as ledger:
+        row = fact()
+        add(ledger, row)
+        ref = reference(row)
+        with pytest.raises(ValueError, match="distinct declared sources"):
+            reconcile_evidence(ledger, [ref, dict(ref)], START)
+        assert not ledger.conn.in_transaction
+
+
+def test_reconciliation_reports_single_source_without_claiming_agreement(tmp_path):
+    with ResearchProtocol(tmp_path, clock=lambda: START) as ledger:
+        row = fact("100.00")
+        add(ledger, row)
+        result = reconcile_evidence(ledger, [reference(row)], START)
+        assert result["status"] == "AVAILABLE_DECLARED"
+        assert result["agreement"] == "SINGLE_DECLARED_SOURCE"
+        assert result["source_count"] == result["document_count"] == 1
+        assert not result["source_independence_verified"]
+        assert result["value"] == "100"
+
+
+def test_reconciliation_discloses_shared_documents_and_canonical_numeric_value(tmp_path):
+    with ResearchProtocol(tmp_path, clock=lambda: START) as ledger:
+        left, right = fact("100.00"), fact("1", source="regulator")
+        right["evidence"]["measure"]["scale"] = 2
+        for row in (left, right):
+            add(ledger, row)
+        for refs in ([reference(left), reference(right)], [reference(right), reference(left)]):
+            result = reconcile_evidence(ledger, refs, START)
+            assert result["value"] == "100"
+            assert result["source_count"] == 2 and result["document_count"] == 1
+            assert result["shared_document_detected"]
+            assert not result["source_independence_verified"]
+            assert not result["source_authenticity_verified"]

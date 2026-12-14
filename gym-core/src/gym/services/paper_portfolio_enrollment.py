@@ -282,6 +282,76 @@ def verify_single_cash_guard(registry, request, previous, report, consumed_at, *
     return proof
 
 
+def _review_clock(due, at, *, immediate=False):
+    ready = immediate or at >= due
+    return {"due_at": iso(due), "status": "REVIEW_DUE" if ready else "WAIT_UNTIL_DUE",
+            "next_review_at": iso(at if ready else due)}
+
+
+def _financial_recovery_reviews(history, pending_fx, pending_income, at):
+    """Resolve outstanding claims against already verified native action history."""
+    from ..domain.accounting.cash_fx import CASH_FX_PREFIX, CashFXPhase, CashFXTerms
+    from ..domain.accounting.investment_income import IncomeEvent, IncomePhase
+    from ..domain.paper_financial_actions import SCHEMA as FINANCIAL_SCHEMA
+
+    remaining = {row["sub_key"] for row in pending_fx} | set(pending_income)
+    reviews = []
+    if not remaining:
+        return reviews
+    for row in reversed(history):
+        report = row["report"]
+        if report.get("financial_action_schema") != FINANCIAL_SCHEMA:
+            continue
+        operation = report["operation"]
+        if operation["type"] == CashFXPhase.EXECUTE.value:
+            terms = CashFXTerms.from_body(operation["terms"])
+            key, due, kind = CASH_FX_PREFIX + terms.conversion_id, terms.arrive_at, "FX_SETTLEMENT_REVIEW"
+        elif operation["type"] == IncomePhase.ACCRUE.value:
+            event = IncomeEvent.from_body(operation["terms"])
+            key, due, kind = event.clearing_key, event.terms.due_at, "INCOME_CLOSURE_REVIEW"
+        else:
+            continue
+        if key in remaining:
+            reviews.append({"kind": kind, "operation_id": key, "origin_state_id": row["id"],
+                            "origin_request_id": row["request_id"], **_review_clock(due, at)})
+            remaining.remove(key)
+            if not remaining:
+                break
+    if remaining:
+        raise ValueError("outstanding claim lacks its verified financial origin")
+    return sorted(reviews, key=lambda item: (instant(item["due_at"]), item["operation_id"]))
+
+
+def _recovery_schedule(members, clearing, at):
+    """A deterministic review queue, never a settlement or admission instruction."""
+    from ..domain.paper_clearing_lifecycle import PENDING
+
+    reviews, clearing_id = [], None
+    if clearing is not None and clearing["status"] in PENDING:
+        clearing_id = digest(clearing)
+        reviews.append({"kind": "CLEARING_RECONCILIATION_REVIEW", "operation_id": clearing_id,
+                        "clearing_id": clearing["clearing_id"], "clearing_status": clearing["status"],
+                        **_review_clock(instant(clearing["origin"]["settlement_due_at"]), at,
+                                        immediate=clearing["status"] != "PENDING")})
+    for member in members:
+        scope = {key: member[key] for key in ("journal_ref", "account_id", "state_id")}
+        financial = member["financial_recovery_reviews"]
+        reviews.extend({**scope, **review} for review in financial)
+        known = {review["operation_id"] for review in financial}
+        if clearing_id is not None:
+            known.add(clearing_id)
+        unresolved = sorted(set(member["pending_operation_ids"]) - known)
+        other = {key: member[key] for key in ("pending_order_ids", "pending_treasury_movements", "reconciliation_breaks")}
+        if unresolved or any(other.values()):
+            reviews.append({**scope, **other, "kind": "MEMBER_RECOVERY_REVIEW", "operation_id": member["state_id"],
+                            "unclassified_operation_ids": unresolved, "due_at": None,
+                            "status": "REVIEW_DUE", "next_review_at": iso(at)})
+    reviews.sort(key=lambda item: (instant(item["next_review_at"]), item["kind"],
+                                   item.get("journal_ref", ""), item.get("account_id", ""), item["operation_id"]))
+    return {"next_review_at": reviews[0]["next_review_at"] if reviews else None,
+            "reviews": reviews, "execution_authorized": False}
+
+
 def _supervision_member(registry, request, member, at):
     from ..domain.paper_financial_actions import pending_cash_fx, pending_income_claims
     from ..domain.persistent_paper import account_predecessor_cutoff
@@ -308,11 +378,13 @@ def _supervision_member(registry, request, member, at):
         require_trading_access(treasury_state(latest), at)
     except ValueError:
         access = False
+    fx, income = pending_cash_fx(account["balances"]), pending_income_claims(account["balances"])
     return history, {"journal_ref": member["journal_ref"], "account_id": key,
         "state_id": state["state_id"], "revision": state["revision"], "financial_head": state["report"]["financial_head"],
         "pending_operation_ids": sorted(pending_account_operations(registry, key)),
         "pending_order_ids": state["pending_order_ids"], "pending_treasury_movements": state["pending_treasury_movements"],
-        "pending_cash_fx": pending_cash_fx(account["balances"]), "pending_income_claims": pending_income_claims(account["balances"]),
+        "pending_cash_fx": fx, "pending_income_claims": income,
+        "financial_recovery_reviews": _financial_recovery_reviews(history, fx, income, at),
         "reconciliation_breaks": account["reconciliation_breaks"], "declared_trading_access_available": access}
 
 
@@ -382,6 +454,7 @@ def _inspect_group(registries, request, at):
         "enrollment_sha256": checkpoint["enrollment_sha256"], "policy_id": terms.mandate_id,
         "policy_valid_from": iso(terms.valid_from), "policy_expires_at": iso(terms.expires_at),
         "checkpoint_sha256": identity, "checkpoint": checkpoint, "members": members,
+        "recovery_schedule": _recovery_schedule(members, clearing, at),
         "clearing": None if clearing is None else {"clearing_id": clearing["clearing_id"], "status": clearing["status"],
             "receipt_sha256": digest(clearing), "settlement_due_at": clearing["origin"]["settlement_due_at"]},
         "read_only": True, "atomic_admission": False, "funded_authority": False,

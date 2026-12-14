@@ -106,7 +106,18 @@ def test_atomic_fx_batch_and_delayed_closure(batch):
     assert result["funded_authority"] is False
     assert first["report"]["portfolio_guard"]["fx_batch_sha256"] == result["batch_sha256"]
     assert first["report"]["portfolio_guard"]["bounds"] == second["report"]["portfolio_guard"]["bounds"]
+    status_request = {"schema": paper_portfolio_enrollment.STATUS_SCHEMA, "owner_id": accounts[0]["owner_id"],
+                      "mandate_id": accounts[0]["mandate_id"]}
+    status = paper_portfolio_enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    reviews = status["recovery_schedule"]["reviews"]
+    assert len(reviews) == 2 and all(row["kind"] == "FX_SETTLEMENT_REVIEW" for row in reviews)
+    assert {row["origin_state_id"] for row in reviews} == {first["state_id"], second["state_id"]}
+    assert all(row["status"] == "WAIT_UNTIL_DUE" for row in reviews)
+    assert status["recovery_schedule"]["next_review_at"] == packet["actions"][0]["operation"]["terms"]["arrive_at"]
     clock[0] += timedelta(minutes=10)
+    due = paper_portfolio_enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    assert due["checkpoint_sha256"] == status["checkpoint_sha256"]
+    assert all(row["status"] == "REVIEW_DUE" for row in due["recovery_schedule"]["reviews"])
     for index, account in enumerate(accounts):
         quote = CashFXTerms.from_body(packet["actions"][index]["operation"]["terms"])
         settle = instruction(clock[0], 2, CashFXPhase.SETTLE.value, quote.body(), f"settle-{index}", account["account_id"])
@@ -115,6 +126,8 @@ def test_atomic_fx_batch_and_delayed_closure(batch):
         final = paper_financial_actions.apply_paper_financial_action(root, settle)
         assert final["revision"] == 3
         assert balances(final)[quote.destination_scale.asset, "ASSET_AVAILABLE", ""] == quote.destination_credit_quanta
+    closed = paper_portfolio_enrollment.inspect_enrolled_portfolio(roots[0], status_request, peer_roots=roots[1:])
+    assert not closed["recovery_schedule"]["reviews"]
     assert apply(batch) == result
     changed = copy.deepcopy(packet)
     changed["actions"][1]["request_id"] = "different-leg"
@@ -534,3 +547,161 @@ def test_automatic_fx_gap_plan_retains_feasible_peer_after_removing_primary(batc
     assert balances(final)["USD", "CLEARING_UNSETTLED", "cash-fx:exchange-2"] == int(
         result["sizing"][peer]["destination_credit_quanta"])
     assert persistent_paper.read_paper_account(roots[0], accounts[0]["account_id"]) == accounts[0]
+
+
+def shared_gap_fixture(*, alternatives=1):
+    from gym.domain.accounting.double_entry_ledger import AccountClass, LedgerAccount
+
+    quote = terms(max_source_quanta=3_000_000)
+    peer = replace(quote, conversion_id="peer-quote", quote_evidence_ref="peer-evidence",
+                   destination_scale=AssetScaleSpec("USD", 2), rate_numerator=1, destination_fee_quanta=1)
+    marks, cash_marks = {"BTC": Fraction(100)}, {"TMN": Fraction(1, 120001), "USD": Fraction(1)}
+    policy = SpotGrossRiskPolicy("USDT", marks, Fraction(1, 2), illustrative_spot_stresses(marks, "USDT", cash_marks), cash_marks)
+    inputs, actions = {}, []
+    for key, native in (("first", quote), ("second", peer)):
+        scope = account_scope(key)
+        inputs[scope] = (((LedgerAccount(native.source_scale, AccountClass.ASSET_AVAILABLE), 5_000_000),), ())
+        for index in range(alternatives):
+            candidate = replace(native, conversion_id=f"{key}-conversion-{index}",
+                                quote_evidence_ref=f"{key}-evidence-{index}")
+            request = {"request_id": f"{key}-{index}", "account_id": key,
+                       "operation": {"type": CashFXPhase.EXECUTE.value, "terms": candidate.body()}}
+            actions.append((key, request, candidate))
+    batch = {"actions": [request for _, request, _ in actions]}
+    return batch, actions, policy, inputs, {"USDT": "0.7", "TMN": "0.15", "USD": "0.15"}
+
+
+def test_automatic_gap_sizing_can_coordinate_two_destinations_sharing_source_cash():
+    from gym.domain.accounting.cash_fx import CashFXEvent
+    from gym.domain.accounting.double_entry_ledger import cash_fx_transaction
+    from gym.domain.portfolio.paper_sizing import choose_cash_alternatives
+    from gym.services.paper_fx_batch import _derive_gap_candidates
+
+    batch, actions, policy, inputs, weights = shared_gap_fixture()
+    generated, audit = _derive_gap_candidates(batch, actions, policy, inputs, weights)
+    assert len(generated["actions"]) == 4
+    assert len(batch["actions"]) == 2
+    shared = {audit[key]["shared_gap_candidate_id"] for key in ("first-0", "second-0")}
+    assert len(shared) == 2
+    states = {}
+    for request in generated["actions"]:
+        key = request["request_id"]
+        scope = account_scope(request["account_id"])
+        quote = CashFXTerms.from_body(request["operation"]["terms"])
+        balances = dict(inputs[scope][0])
+        for posting in cash_fx_transaction(scope, CashFXEvent(CashFXPhase.EXECUTE, quote)).postings:
+            balances[posting.account] = balances.get(posting.account, 0) + posting.delta_quanta
+        states.setdefault(scope, {})[key] = (tuple(balances.items()), ())
+        if key in shared:
+            assert quote.source_debit_quanta <= 1_500_000
+            assert audit[key]["derived_from_request_id"] in ("first-0", "second-0")
+    baseline = choose_cash_alternatives(policy, inputs, {
+        scope: {key: value for key, value in choices.items() if key not in shared}
+        for scope, choices in states.items()}, weights, "1", respect_target_gaps=True)
+    selected = choose_cash_alternatives(policy, inputs, states, weights, "1", respect_target_gaps=True)
+    assert len(baseline["selected"]) == 1
+    assert {key for _, key in selected["selected_candidates"]} == shared
+    assert selected["risk_report"].allowed and selected["subsets_considered"] == 9
+    assert selected["deviation_after"] < baseline["deviation_after"]
+    assert all(min(selected["before_values"][key], target) <= selected["projected_values"][key] <=
+               max(selected["before_values"][key], target) for key, target in selected["target_values"].items())
+    reordered, reversed_audit = _derive_gap_candidates({"actions": batch["actions"][::-1]}, actions[::-1], policy, inputs, weights)
+    assert reversed_audit == audit
+    assert {row["request_id"]: row for row in reordered["actions"]} == {
+        row["request_id"]: row for row in generated["actions"]}
+
+
+@pytest.mark.parametrize("alternatives", [2, 4])
+def test_automatic_gap_alternatives_count_accounts_not_quotes_and_preserve_search_bound(alternatives):
+    from gym.services.paper_fx_batch import _derive_gap_candidates
+
+    batch, actions, policy, inputs, weights = shared_gap_fixture(alternatives=alternatives)
+    result, audit = _derive_gap_candidates(batch, actions, policy, inputs, weights)
+    if alternatives == 2:
+        assert len(result["actions"]) == 8
+        for row in batch["actions"]:
+            extra = audit[audit[row["request_id"]]["shared_gap_candidate_id"]]
+            assert extra["source_debit_limit_quanta"] == "1500000"
+    else:
+        assert len(result["actions"]) == len(batch["actions"]) == 8
+        assert all(row["shared_gap_status"] == "CANDIDATE_BOUND" for row in audit.values())
+
+
+def test_automatic_gap_sizing_shares_destination_capacity_across_distinct_sources():
+    from gym.domain.accounting.double_entry_ledger import AccountClass, LedgerAccount
+    from gym.services.paper_fx_batch import _derive_gap_candidates
+
+    batch, actions, _, inputs, _ = shared_gap_fixture()
+    second_ref, second_request, second_quote = actions[1]
+    second_quote = replace(second_quote, source_scale=AssetScaleSpec("USD", 2),
+                           destination_scale=AssetScaleSpec("TMN", 0), source_quanta=100,
+                           max_source_quanta=300, source_fee_quanta=1, rate_numerator=120001,
+                           destination_fee_quanta=100)
+    second_request = {**second_request, "operation": {**second_request["operation"], "terms": second_quote.body()}}
+    actions[1] = (second_ref, second_request, second_quote)
+    batch["actions"][1] = second_request
+    inputs[account_scope("second")] = (((LedgerAccount(second_quote.source_scale, AccountClass.ASSET_AVAILABLE), 500),), ())
+    marks = {"BTC": Fraction(100)}
+    cash_marks = {"USD": Fraction(1), "TMN": Fraction(1, 120001), "IRR": Fraction(1, 1200010)}
+    policy = SpotGrossRiskPolicy("USDT", marks, Fraction(1, 2), illustrative_spot_stresses(marks, "USDT", cash_marks), cash_marks)
+    result, audit = _derive_gap_candidates(batch, actions, policy, inputs,
+        {"USDT": "0.3", "USD": "0.3", "TMN": "0.3", "IRR": "0.1"})
+    assert len(result["actions"]) == 4
+    for request in batch["actions"]:
+        shared = audit[audit[request["request_id"]]["shared_gap_candidate_id"]]
+        assert shared["destination_credit_limit_quanta"] == "180001"
+        assert int(shared["destination_credit_quanta"]) <= 180001
+
+
+def test_automatic_gap_sizing_does_not_expand_past_combination_budget():
+    from gym.domain.accounting.double_entry_ledger import AccountClass, LedgerAccount
+    from gym.services.paper_fx_batch import _derive_gap_candidates
+
+    _, _, policy, _, _ = shared_gap_fixture()
+    quote = terms(max_source_quanta=3_000_000)
+    actions, inputs = [], {}
+    for index in range(8):
+        key = f"member-{index}"
+        native = replace(quote, conversion_id=key, quote_evidence_ref=key)
+        request = {"request_id": key, "account_id": key,
+                   "operation": {"type": CashFXPhase.EXECUTE.value, "terms": native.body()}}
+        actions.append((key, request, native))
+        inputs[account_scope(key)] = (((LedgerAccount(native.source_scale, AccountClass.ASSET_AVAILABLE), 5_000_000),), ())
+    batch = {"actions": [request for _, request, _ in actions]}
+    result, audit = _derive_gap_candidates(batch, actions, policy, inputs, {"USDT": "0.8", "TMN": "0.2", "USD": "0"})
+    assert len(result["actions"]) == 8
+    assert all(row["shared_gap_status"] == "CANDIDATE_BOUND" for row in audit.values())
+
+
+def test_automatic_fx_plan_coordinates_shared_source_cash_and_executes_atomically(batch):
+    from gym.services.paper_fx_batch import plan_paper_fx_batch
+
+    roots, _, accounts, packet = batch
+    for action in packet["actions"]:
+        quote = CashFXTerms.from_body(action["operation"]["terms"])
+        action["operation"]["terms"] = replace(quote, max_source_quanta=3_000_000).body()
+    value = plan_packet(packet, weights={
+        "USDT": str(Fraction(1007, 1010)), "USD": str(Fraction(3, 2020)), "TMN": str(Fraction(3, 2020))})
+    value["derive_cash_targets"] = True
+    before = journal_metadata(roots)
+    result = plan_paper_fx_batch(roots[0], value, peer_roots=roots[1:])
+    shared = {result["sizing"][action["request_id"]]["shared_gap_candidate_id"] for action in packet["actions"]}
+    assert result["status"] == "PROPOSED" and set(result["selected_request_ids"]) == shared
+    assert result["subsets_considered"] == 9
+    assert result["execution"]["command"] == "paper-fx-batch"
+    chosen = result["execution"]["request"]["actions"]
+    assert len(chosen) == 2 and sum(CashFXTerms.from_body(action["operation"]["terms"]).source_debit_quanta
+                                   for action in chosen) <= 3_000_000
+    assert journal_metadata(roots) == before
+    assert_unchanged(batch)
+    execution = result["execution"]["request"]
+    final = apply((*batch[:3], execution))
+    for action in chosen:
+        quote = CashFXTerms.from_body(action["operation"]["terms"])
+        account = next(row for row in accounts if row["account_id"] == action["account_id"])
+        state = final["states"][action["account_id"]]
+        assert balances(state)[quote.source_scale.asset, "ASSET_AVAILABLE", ""] == (
+            balances(account)[quote.source_scale.asset, "ASSET_AVAILABLE", ""] - quote.source_debit_quanta)
+        assert balances(state)[quote.destination_scale.asset, "CLEARING_UNSETTLED", f"cash-fx:{quote.conversion_id}"] == (
+            quote.destination_credit_quanta)
+    assert apply((*batch[:3], execution)) == final

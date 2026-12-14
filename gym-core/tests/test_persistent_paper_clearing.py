@@ -10,6 +10,7 @@ from fractions import Fraction
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
+from gym.domain.model import iso, parse_ts
 from gym.domain.paper_clearing_lifecycle import (
     SCHEMA,
     STATEMENT_SCHEMA,
@@ -348,7 +349,7 @@ def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group
     from gym.services.paper_portfolio_enrollment import inspect_enrolled_portfolio
     from tests.test_paper_fx_batch import journal_metadata
 
-    roots, _, accounts, _, _, _ = group
+    roots, _, accounts, clock, _, _ = group
     packet = {"schema": "tradinggym-paper-portfolio-status/1", "owner_id": "owner", "mandate_id": "mandate"}
 
     def inspect(value=packet):
@@ -359,6 +360,7 @@ def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group
 
     initial = inspect()
     assert initial["status"] == "READY_FOR_ASSESSMENT"
+    assert initial["recovery_schedule"] == {"next_review_at": None, "reviews": [], "execution_authorized": False}
     assert initial["read_only"] and not initial["funded_authority"]
     assert inspect({**packet, "expected_checkpoint_sha256": initial["checkpoint_sha256"]}) == initial
     assert {row["account_id"] for row in initial["members"]} == set(accounts)
@@ -367,6 +369,18 @@ def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group
     assert blocked["status"] == "RECOVERY_REQUIRED"
     assert blocked["clearing"]["receipt_sha256"] == pending["receipt_sha256"]
     assert blocked["clearing"]["status"] == "PENDING"
+    scheduled, = blocked["recovery_schedule"]["reviews"]
+    assert scheduled["kind"] == "CLEARING_RECONCILIATION_REVIEW"
+    assert scheduled["operation_id"] == pending["receipt_sha256"]
+    assert scheduled["status"] == "WAIT_UNTIL_DUE"
+    deadline = AT + timedelta(minutes=1)
+    assert parse_ts(blocked["clearing"]["settlement_due_at"]) == deadline
+    assert scheduled["due_at"] == iso(deadline)
+    assert blocked["recovery_schedule"]["next_review_at"] == iso(deadline)
+    clock[0] = deadline
+    due = inspect({**packet, "expected_checkpoint_sha256": blocked["checkpoint_sha256"]})
+    assert due["recovery_schedule"]["reviews"][0]["status"] == "REVIEW_DUE"
+    assert due["checkpoint_sha256"] == blocked["checkpoint_sha256"]
     observer = next(row for row in blocked["members"] if row["account_id"] == "observer")
     assert observer["state_id"] == accounts["observer"]["state_id"]
     assert pending["receipt_sha256"] in observer["pending_operation_ids"]
@@ -380,6 +394,7 @@ def test_enrolled_supervision_keeps_coherent_read_only_recovery_checkpoint(group
     closed = inspect()
     assert closed["status"] == "POLICY_EXPIRED"
     assert closed["clearing"]["receipt_sha256"] == final["receipt_sha256"]
+    assert closed["recovery_schedule"]["reviews"] == []
     assert all(not row["pending_operation_ids"] for row in closed["members"])
     path = tmp_path / "portfolio-status.json"
     path.write_text(json.dumps({**packet, "expected_checkpoint_sha256": closed["checkpoint_sha256"]}), encoding="utf-8")
