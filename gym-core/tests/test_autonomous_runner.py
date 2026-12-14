@@ -89,6 +89,9 @@ def test_damaged_delivery_is_not_overwritten_or_ignored(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "calculate", no_worker)
     outcome = run(root, value, delivery)
     assert outcome["state"] == "DELIVERY_FAILED" and path.read_bytes() == b"damaged"
+    assert [row["state"] for row in outcome["jobs"]] == ["COMMITTED", "PENDING"]
+    saved = coordinator.saved_autonomous_paper_result(root, value["jobs"][0]["registration_id"])
+    assert outcome["jobs"][0]["record_id"] == saved["record_id"]
     assert coordinator.saved_autonomous_paper_result(root, value["jobs"][1]["registration_id"]) is None
 
 
@@ -154,3 +157,22 @@ def test_future_job_stops_at_time_budget_without_claiming_execution(tmp_path, mo
     outcome = run(root, value, tmp_path / "delivery")
     assert outcome["state"] == "PAUSED_TIME_BUDGET" and outcome["exit_code"] == 4
     assert outcome["jobs_executed"] == 0 and outcome["jobs"][0]["state"] == "PENDING"
+
+
+def test_recovery_failure_preserves_every_preflight_commit_and_retries_delivery(tmp_path, monkeypatch):
+    root, value = prepared_plan(tmp_path, jobs=2)
+    delivery = tmp_path / "delivery"
+    receipts = [coordinator.resume_autonomous_paper_research(root, job["registration_id"])
+                for job in value["jobs"]]
+    monkeypatch.setattr(runner, "calculate", no_worker)
+    with monkeypatch.context() as broken:
+        broken.setattr(runner, "publish_bundle", lambda *_: (_ for _ in ()).throw(OSError("delivery unavailable")))
+        failed = run(root, value, delivery)
+    assert failed["state"] == "DELIVERY_FAILED" and failed["jobs_executed"] == 0
+    assert failed["reports_recovered"] == 0 and not failed["worker_may_have_committed"]
+    assert [row["state"] for row in failed["jobs"]] == ["COMMITTED", "COMMITTED"]
+    assert [row["record_id"] for row in failed["jobs"]] == [receipt["record_id"] for receipt in receipts]
+    recovered = run(root, value, delivery)
+    assert recovered["state"] == "COMPLETED" and recovered["reports_recovered"] == 2
+    assert recovered["jobs_executed"] == 0
+    assert [row["record_id"] for row in recovered["jobs"]] == [receipt["record_id"] for receipt in receipts]

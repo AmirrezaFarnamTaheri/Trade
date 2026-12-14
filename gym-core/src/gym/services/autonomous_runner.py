@@ -44,6 +44,8 @@ def _deliver(root, job, row, plan_id, store, delivery_root):
     saved = saved_autonomous_paper_result(root, job["registration_id"], store=store)
     if saved is None:
         raise ValueError("a committed autonomous result is required for delivery")
+    if saved["record_id"] != row["record_id"] or saved["registration_id"] != job["registration_id"]:
+        raise ValueError("delivery does not match the verified committed autonomous result")
     body = {"schema": "tradinggym-autonomous-runner-delivery/1", "plan_id": plan_id,
             "job_id": job["job_id"], "store": store, "result": saved,
             "funded_authority": False, "order_submitted": False}
@@ -85,8 +87,13 @@ async def _worker(root, job, store, timeout, owner):
 
 def _recover_deliveries(root, request, states, delivery_root, store, result):
     result["phase"] = "DELIVERY"
+    # Preserve every verified commit before attempting any fallible publication.
+    for row in result["jobs"]:
+        record_id = states[row["job_id"]]["result_id"]
+        if record_id is not None:
+            row.update(state="COMMITTED", record_id=record_id)
     for job, row in zip(request["jobs"], result["jobs"], strict=True):
-        if states[job["job_id"]]["result_id"] is not None:
+        if row["state"] == "COMMITTED":
             _deliver(root, job, row, result["plan_id"], store, delivery_root)
             result["reports_recovered"] += 1
     result["phase"] = "PREFLIGHT"
