@@ -6,7 +6,11 @@ from fractions import Fraction
 import pytest
 
 from gym.domain.meta_combiner import DecayedShrinkageCombiner
-from gym.domain.portfolio.meta_allocator import AllocationParadigm, MetaAllocator, SpecialistStreamRecord
+from gym.domain.portfolio.meta_allocator import (
+    AllocationParadigm,
+    MetaAllocator,
+    SpecialistStreamRecord,
+)
 
 
 def allocate(streams, *, paradigm=AllocationParadigm.STATIC_EQUAL, qualified=None, available=None):
