@@ -80,15 +80,19 @@ class DecayedShrinkageCombiner:
         ):
             raise ValueError("invalid realized sleeve return")
         decay = 0.5 ** ((sequence - previous) / self._half_life) if previous is not None else 0.0
-        for name, moment in self._moments.items():
-            moment.mass *= decay
-            moment.first *= decay
-            moment.second *= decay
+        # Stage the entire observation before publishing any moments or the clock.
+        updated = {}
+        for name, prior in self._moments.items():
+            moment = _Moments(prior.mass * decay, prior.first * decay, prior.second * decay)
             if name in realized_returns:
                 value = realized_returns[name]
                 moment.mass += 1
                 moment.first += value
                 moment.second += value * value
+            if not all(isfinite(value) for value in (moment.mass, moment.first, moment.second)):
+                raise ValueError("nonfinite accumulated sleeve moments")
+            updated[name] = moment
+        self._moments = updated
         self._sequence = sequence
 
     def weights(self, *, qualified: Set[str], available: Set[str]) -> tuple[dict[str, Fraction], Fraction]:
