@@ -1,7 +1,7 @@
 """A trading-credit package is replayed with its own fee and its own warning and liquidation levels."""
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal
+from decimal import ROUND_UP, Decimal, Inexact, Rounded, localcontext
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -202,3 +202,28 @@ def test_credit_fee_day_is_elapsed_time_across_timezone_offset_changes():
                            exposure=Decimal(1), fee_rate=Decimal("0.001"))
     assert report["fee_days"] == 1
     assert Decimal(report["fees"]["package"]) == Decimal("0.5")
+
+
+def test_credit_package_threshold_compares_exact_opening_value():
+    terms = package_terms(ROW | {"assurance": "0.0000000000000000000000000000000000000001",
+                                 "warning_limit": "1000", "liquidity_limit": "999"})
+    assert terms["warning_limit"] == "1000"
+
+
+@pytest.mark.parametrize("kind", ["rounding", "exponents", "traps"])
+def test_credit_replay_ignores_ambient_decimal_context(kind):
+    def run():
+        return replay([point(0, "99.9", "101"), point(49, "100", "100.1")], end_hours=50)
+
+    expected = run()
+    with localcontext() as context:
+        context.prec = 4
+        if kind == "rounding":
+            context.rounding = ROUND_UP
+        elif kind == "exponents":
+            context.Emax, context.Emin = 2, -2
+        else:
+            context.traps[Inexact] = context.traps[Rounded] = True
+        before = (context.prec, context.rounding, context.Emax, context.Emin, dict(context.traps))
+        assert run() == expected
+        assert before == (context.prec, context.rounding, context.Emax, context.Emin, dict(context.traps))

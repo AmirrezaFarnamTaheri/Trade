@@ -6,11 +6,12 @@ pending until the whole position can be sold at the bid.
 """
 import re
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal, localcontext
+from decimal import Decimal
 
 from .bars import qualified
 from .market_models import decimal, rate
 from .model import iso
+from .research_arithmetic import research_decimal_context
 
 MONEY = {"assurance": "assurance", "loan": "loan", "warning_limit": "warning_limit", "liquidity_limit": "liquidity_limit",
          "daily_fee": "daily_fee_after_discount", "final_fee": "final_fee_after_discount"}
@@ -29,8 +30,10 @@ def package_terms(row):
         if type(row.get(key)) is not str:
             raise ValueError(f"trading-credit {name} must be a decimal string")
         terms[name] = format(decimal(row[key], name, positive=name not in ("daily_fee", "final_fee")), "f")
-    if not decimal(terms["liquidity_limit"]) < decimal(terms["warning_limit"]) < decimal(terms["assurance"]) + decimal(terms["loan"]):
-        raise ValueError("trading-credit limits are not below the opening account value in order")
+    with research_decimal_context(160):
+        opening_value = decimal(terms["assurance"]) + decimal(terms["loan"])
+        if not decimal(terms["liquidity_limit"]) < decimal(terms["warning_limit"]) < opening_value:
+            raise ValueError("trading-credit limits are not below the opening account value in order")
     return {key: terms[key] for key in ("id", "currency", "assurance", "loan", "warning_limit", "liquidity_limit",
                                         "status", "expire_days", "daily_fee", "final_fee")}
 
@@ -58,8 +61,7 @@ def replay_credit(terms, base, points, start, end, *, exposure, fee_rate):
         if top.symbol != symbol:
             raise ValueError("credit quote instrument differs from the package market")
         previous = at
-    with localcontext() as context:
-        context.prec = 60
+    with research_decimal_context(160):
         return _replay(terms, base, points, start, end, exposure, fee_rate)
 
 
