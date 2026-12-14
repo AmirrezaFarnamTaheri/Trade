@@ -329,3 +329,52 @@ def test_shared_closure_budget_counts_pending_orders_and_movements(terminal, fil
     verified = {"pending_treasury_movements": [{"movement_id": "one"}, {"movement_id": "two"}],
                 "order_continuity": {"orders": [{"lifecycle": "CLOSED"}, order]}}
     assert treasury_order_closure_revisions(verified) == 2 + needed
+
+
+@pytest.mark.parametrize("kind", ["SET_RESERVE", "PAYMENT_INITIATE"])
+def test_new_treasury_reserve_or_payment_requires_complete_known_portfolio(tmp_path, monkeypatch, kind):
+    root, clock, initial = setup(tmp_path, monkeypatch)
+    peer = persistent_paper.initialize_paper_account(root, {
+        **opening(), "account_id": "peer", "initialization_id": "peer-opening", "opening_positions": []})
+    before = records(root)
+    op = ({"type": "SET_RESERVE", "treasury": treasury(), "reason_ref": "review"}
+          if kind == "SET_RESERVE" else initiation())
+    value = operation(clock, 1, op)
+    with pytest.raises(ValueError, match="every initialized account"):
+        paper_treasury_actions.apply_paper_treasury_action(root, value)
+    assert records(root) == before
+    assert persistent_paper.read_paper_account(root, "case-1") == initial
+    assert persistent_paper.read_paper_account(root, "peer") == peer
+
+
+@pytest.mark.parametrize("outcome", ["SETTLED", "RETURNED"])
+def test_existing_payment_acknowledgement_and_retry_survive_scope_expansion(tmp_path, monkeypatch, outcome):
+    root, clock, _ = setup(tmp_path, monkeypatch)
+    start = operation(clock, 1, initiation())
+    pending = paper_treasury_actions.apply_paper_treasury_action(root, start)
+    peer = persistent_paper.initialize_paper_account(root, {
+        **opening(), "account_id": "peer", "initialization_id": "peer-opening", "opening_positions": []})
+    assert paper_treasury_actions.apply_paper_treasury_action(root, start) == pending
+    close = operation(clock, 2, acknowledge(outcome=outcome))
+    final = paper_treasury_actions.apply_paper_treasury_action(root, close)
+    assert final["revision"] == 3 and not final["pending_treasury_movements"]
+    assert paper_treasury_actions.apply_paper_treasury_action(root, close) == final
+    assert paper_treasury_actions.apply_paper_treasury_action(root, start) == pending
+    assert persistent_paper.read_paper_account(root, "peer") == peer
+
+
+def test_new_reserve_cannot_omit_recorded_cross_journal_peer(tmp_path, monkeypatch):
+    from gym.services import paper_account_transfers
+    from tests.test_paper_account_transfers import cross_request, separate_accounts
+
+    roots, clock, _, _ = separate_accounts(tmp_path, monkeypatch)
+    monkeypatch.setattr(paper_treasury_actions, "now_utc", lambda: clock[0])
+    first = paper_account_transfers.apply_paper_account_transfer(
+        roots[0], cross_request(clock), destination_root=roots[1])
+    start = operation(clock, 2, {"type": "SET_RESERVE", "treasury": treasury(), "reason_ref": "review"})
+    before = records(roots[0])
+    with pytest.raises(ValueError, match="original journal and account"):
+        paper_treasury_actions.apply_paper_treasury_action(roots[0], start)
+    assert records(roots[0]) == before
+    assert persistent_paper.read_paper_account(roots[0], "case-1") == first["source"]
+    assert persistent_paper.read_paper_account(roots[1], "destination") == first["destination"]
