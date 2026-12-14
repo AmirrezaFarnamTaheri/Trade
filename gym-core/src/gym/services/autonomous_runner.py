@@ -4,7 +4,7 @@ import asyncio
 import sqlite3
 import time
 
-from ..domain.model import iso, now_utc, parse_ts
+from ..domain.model import iso, now_utc, parse_observation_time
 from .autonomous_paper import saved_autonomous_paper_result
 from .autonomous_runner_plan import (
     SCHEMA,
@@ -56,9 +56,10 @@ def _deliver(root, job, row, plan_id, store, delivery_root):
 
 
 async def _wait_until(job, owner, deadline):
+    not_before = parse_observation_time(job["not_before"])
     while True:
         _owner_ok(owner)
-        delay = (parse_ts(job["not_before"]) - now_utc()).total_seconds()
+        delay = (not_before - now_utc()).total_seconds()
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return False
@@ -104,11 +105,16 @@ async def _execute(root, request, delivery_root, store, result, owner, deadline)
         if not await _wait_until(job, owner, deadline):
             result.update(state="PAUSED_TIME_BUDGET", exit_code=4)
             return
+        # Waiting does not reserve a worker budget or prove continued ownership.
+        _owner_ok(owner)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            result.update(state="PAUSED_TIME_BUDGET", exit_code=4)
+            return
         result["phase"] = "WORKER"
         row["state"] = "RUNNING"
         result["worker_may_have_committed"] = True
-        receipt = await _worker(root, job, store, min(request["worker_seconds"],
-                                max(0.001, deadline - time.monotonic())), owner)
+        receipt = await _worker(root, job, store, min(request["worker_seconds"], remaining), owner)
         result["jobs_executed"] += 1
         result["phase"] = "RESULT_VERIFICATION"
         saved = saved_autonomous_paper_result(root, job["registration_id"], store=store)

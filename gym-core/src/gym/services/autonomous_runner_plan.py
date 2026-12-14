@@ -4,7 +4,8 @@ import json
 
 from ..domain.decision_contracts import digest_ref, identifier
 from ..domain.decision_workflow import integer
-from ..domain.market_models import fields, instant
+from ..domain.market_models import fields
+from ..domain.model import parse_observation_time
 from ..domain.strategy import digest
 from .autonomous_paper import inspect_autonomous_paper_preparation
 from .experiment_registry import ExperimentRegistry
@@ -32,7 +33,7 @@ def validate_plan(request, store):
         identifier(row["job_id"], "job ID")
         for key in ("registration_id", "request_sha256", "source_sha256"):
             digest_ref(row[key], key)
-        instant(row["not_before"])
+        parse_observation_time(row["not_before"])
         if row["job_id"] in jobs or row["registration_id"] in registrations:
             raise ValueError("runner jobs and frozen registrations must be distinct")
         jobs.add(row["job_id"])
