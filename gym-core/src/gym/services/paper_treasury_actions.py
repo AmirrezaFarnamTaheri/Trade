@@ -26,7 +26,11 @@ from .paper_account_history import (
     read_account_history,
 )
 from .paper_account_verification import verify_account_state
-from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
+from .paper_history_policy import (
+    require_revision_capacity,
+    require_snapshot_headroom,
+    treasury_order_closure_revisions,
+)
 from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
 from .persistent_paper_decisions import _failure, _saved
 from .persistent_paper_snapshots import (
@@ -50,9 +54,9 @@ def _current(registry, request, consumed_at):
     if not history:
         raise ValueError("paper account is not initialized")
     previous = history[-1]
-    guarded_outflow = "portfolio_guard" in request and request["operation"]["type"].endswith("_INITIATE")
-    require_revision_capacity(registry, previous, additional=2 if guarded_outflow else 1)
-    if not request["operation"]["type"].endswith("ACKNOWLEDGE"):
+    kind = request["operation"]["type"]
+    closing = kind.endswith("ACKNOWLEDGE")
+    if not closing:
         require_snapshot_headroom(registry, previous)
     if previous["revision"] != request["expected_account_revision"]:
         raise ValueError("stale expected account revision")
@@ -60,7 +64,11 @@ def _current(registry, request, consumed_at):
         raise ValueError("treasury action cannot cross the initialized account mandate")
     if previous["opening_declaration"]["quote_asset"] != request.get("quote_asset", "USDT"):
         raise ValueError("treasury action quote denomination differs from the initialized account")
-    verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"] for row in history[:-1]])
+    verified = verify_account_state(previous, ancestor_heads=[row["financial_journal_snapshot"]["head"] for row in history[:-1]])
+    additional = 1
+    if not closing:
+        additional += int(kind.endswith("_INITIATE")) + treasury_order_closure_revisions(verified)
+    require_revision_capacity(registry, previous, additional=additional)
     if previous["report"]["account"]["reconciliation_breaks"]:
         raise ValueError("quarantined native account requires protected reconciliation before treasury instructions")
     cutoff = account_publication_cutoff(previous)

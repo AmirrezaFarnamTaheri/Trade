@@ -249,3 +249,83 @@ def test_denomination_bound_reserve_payment_and_reassessment(tmp_path, monkeypat
     assert result["required_reserve_quanta"] == result["protected_treasury_quote_quanta"] == reserve
     assert result["physical_cash_backing_quanta"] == 698*units + reserve
     assert persistent_paper.read_paper_account(root, "case-1") == final
+
+
+@pytest.mark.parametrize("kind", ["PAYMENT", "TRANSFER"])
+@pytest.mark.parametrize("outcome", ["SETTLED", "RETURNED"])
+def test_treasury_admission_preserves_exact_closure_headroom(tmp_path, monkeypatch, kind, outcome):
+    from gym.services import paper_history_policy
+
+    root, clock, initial = setup(tmp_path, monkeypatch)
+    before = records(root)
+    start = operation(clock, 1, initiation(kind + "_INITIATE"))
+    monkeypatch.setattr(paper_history_policy, "account_revision_limit", lambda *_: 2)
+    with pytest.raises(ValueError, match="revision budget"):
+        paper_treasury_actions.apply_paper_treasury_action(root, start)
+    assert persistent_paper.read_paper_account(root, "case-1") == initial
+    assert records(root) == before
+
+    monkeypatch.setattr(paper_history_policy, "account_revision_limit", lambda *_: 3)
+    pending = paper_treasury_actions.apply_paper_treasury_action(root, start)
+    before = records(root)
+    reserve = operation(clock, 2, {"type": "SET_RESERVE", "treasury": treasury(), "reason_ref": "review"})
+    with pytest.raises(ValueError, match="revision budget"):
+        paper_treasury_actions.apply_paper_treasury_action(root, reserve)
+    assert records(root) == before
+    assert persistent_paper.read_paper_account(root, "case-1") == pending
+
+    close = operation(clock, 3, acknowledge(kind + "_ACKNOWLEDGE", outcome), revision=2)
+    final = paper_treasury_actions.apply_paper_treasury_action(root, close)
+    assert final["revision"] == 3 and not final["pending_treasury_movements"]
+    assert paper_treasury_actions.apply_paper_treasury_action(root, start) == pending
+    assert paper_treasury_actions.apply_paper_treasury_action(root, close) == final
+    assert persistent_paper.read_paper_account(root, "case-1") == final
+
+
+def test_new_transfer_cannot_overbook_existing_movement_closure(tmp_path, monkeypatch):
+    from gym.services import paper_history_policy
+
+    root, clock, _ = setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(paper_history_policy, "account_revision_limit", lambda *_: 4)
+    start = operation(clock, 1, initiation("TRANSFER_INITIATE"))
+    pending = paper_treasury_actions.apply_paper_treasury_action(root, start)
+    before = records(root)
+    next_move = {**initiation("TRANSFER_INITIATE"), "movement_id": "cash-leg-2"}
+    second = operation(clock, 2, next_move)
+    with pytest.raises(ValueError, match="revision budget"):
+        paper_treasury_actions.apply_paper_treasury_action(root, second)
+    assert records(root) == before
+    assert persistent_paper.read_paper_account(root, "case-1") == pending
+    final = paper_treasury_actions.apply_paper_treasury_action(
+        root, operation(clock, 3, acknowledge("TRANSFER_ACKNOWLEDGE"), revision=2))
+    assert final["revision"] == 3 and not final["pending_treasury_movements"]
+
+
+def test_treasury_reserve_cannot_consume_native_order_closure_headroom(tmp_path, monkeypatch):
+    from gym.services import paper_history_policy, paper_order_actions
+    from tests.test_paper_order_actions import admission
+
+    root, clock, _ = setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(paper_order_actions, "now_utc", lambda: clock[0])
+    source_fixture(tmp_path / "evidence")
+    opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+    assert opened["pending_order_ids"]
+    before = records(root)
+    monkeypatch.setattr(paper_history_policy, "account_revision_limit", lambda *_: opened["revision"] + 3)
+    reserve = operation(clock, 1, {"type": "SET_RESERVE", "treasury": treasury(), "reason_ref": "review"},
+                        revision=opened["revision"])
+    with pytest.raises(ValueError, match="revision budget"):
+        paper_treasury_actions.apply_paper_treasury_action(root, reserve)
+    assert records(root) == before
+    assert persistent_paper.read_paper_account(root, "case-1") == opened
+
+
+@pytest.mark.parametrize(("terminal", "filled", "needed"), [(None, 0, 3), (10, 0, 2), (10, 10, 1)])
+def test_shared_closure_budget_counts_pending_orders_and_movements(terminal, filled, needed):
+    from gym.services.paper_history_policy import treasury_order_closure_revisions
+
+    order = {"lifecycle": "SUBMITTING" if terminal is None else "TERMINAL",
+             "terminal_reported_quanta": terminal, "filled_quanta": filled}
+    verified = {"pending_treasury_movements": [{"movement_id": "one"}, {"movement_id": "two"}],
+                "order_continuity": {"orders": [{"lifecycle": "CLOSED"}, order]}}
+    assert treasury_order_closure_revisions(verified) == 2 + needed
