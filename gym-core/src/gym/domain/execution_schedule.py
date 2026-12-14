@@ -168,14 +168,19 @@ def compare_execution_timing_arms(
     enforce_displayed_size: bool = False,
 ) -> ExecutionOverlayComparison:
     """Compare IMMEDIATE, FIXED_PASSIVE, and OPPORTUNISTIC_RECOVERY with causal spread gating."""
-    sorted_books = sorted(books, key=lambda b: b.ts_avail)
+    sorted_books = sorted((b for b in books if b.symbol == symbol), key=lambda b: b.ts_avail)
     deadline = decided_at + timedelta(seconds=max_wait_s)
+    # Child waits are measured from arrival, whereas the parent clock starts
+    # at decision. Exclude prints after the parent deadline, including during
+    # send latency. Later books remain available for the offline markout bound.
+    trades = [t for t in trades if t.symbol == symbol and t.ts_avail <= deadline]
     t0_top = next((b for b in reversed(sorted_books) if b.ts_avail <= decided_at and b.bid and b.ask), None)
     if t0_top is None:
         raise ValueError("no qualified quote at or before decided_at")
     end_top = next((b for b in reversed(sorted_books) if b.ts_avail <= deadline and b.bid and b.ask), t0_top)
     decision_mid = _mid(t0_top)
     _, taker_rate = fee_schedule.effective_rates(decided_at)
+    _, deadline_taker_rate = fee_schedule.effective_rates(deadline)
     p35 = causal_spread_quantile_bps(sorted_books, decided_at) if p35_spread_bps is None else p35_spread_bps
 
     # Arm 1: IMMEDIATE
@@ -193,7 +198,7 @@ def compare_execution_timing_arms(
     fp_rem = parent_qty - res_fp.filled_qty
     if fp_rem > 0:
         fp_forced_px, fp_forced_fee, fp_forced_qty = _complete_at_touch(
-            side, fp_rem, end_top, taker_rate, enforce_displayed_size=enforce_displayed_size
+            side, fp_rem, end_top, deadline_taker_rate, enforce_displayed_size=enforce_displayed_size
         )
     else:
         fp_forced_px, fp_forced_fee, fp_forced_qty = None, Decimal(0), Decimal(0)
@@ -204,15 +209,16 @@ def compare_execution_timing_arms(
     trig_top = _find_opportunistic_trigger(sorted_books, side, decision_mid, decided_at, deadline, p35, adverse_drift_limit_bps)
     if trig_top is None:
         opp_px, opp_fee, opp_qty = _complete_at_touch(
-            side, parent_qty, end_top, taker_rate, enforce_displayed_size=enforce_displayed_size
+            side, parent_qty, end_top, deadline_taker_rate, enforce_displayed_size=enforce_displayed_size
         )
         opp = _arm_summary("OPPORTUNISTIC_RECOVERY", side, parent_qty, decision_mid, Decimal(0), None, Decimal(0), opp_qty, opp_px, opp_fee, max_wait_s)
     else:
         rem_wait = max(0.0, (deadline - trig_top.ts_avail).total_seconds())
         drift = _signed_shortfall_bps(side, decision_mid, _mid(trig_top))
         if drift >= adverse_drift_limit_bps or rem_wait <= 0:
+            _, trigger_taker_rate = fee_schedule.effective_rates(trig_top.ts_avail)
             opp_px, opp_fee, opp_qty = _complete_at_touch(
-                side, parent_qty, trig_top, taker_rate, enforce_displayed_size=enforce_displayed_size
+                side, parent_qty, trig_top, trigger_taker_rate, enforce_displayed_size=enforce_displayed_size
             )
             opp = _arm_summary("OPPORTUNISTIC_RECOVERY", side, parent_qty, decision_mid, Decimal(0), None, Decimal(0), opp_qty, opp_px, opp_fee, (trig_top.ts_avail - decided_at).total_seconds())
         else:
@@ -224,7 +230,7 @@ def compare_execution_timing_arms(
             opp_rem = parent_qty - res_opp.filled_qty
             if opp_rem > 0:
                 opp_fpx, opp_ffee, opp_fqty = _complete_at_touch(
-                    side, opp_rem, end_top, taker_rate, enforce_displayed_size=enforce_displayed_size
+                    side, opp_rem, end_top, deadline_taker_rate, enforce_displayed_size=enforce_displayed_size
                 )
             else:
                 opp_fpx, opp_ffee, opp_fqty = None, Decimal(0), Decimal(0)
