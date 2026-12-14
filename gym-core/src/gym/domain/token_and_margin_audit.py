@@ -1,12 +1,14 @@
 """1x margin vs spot reconciliation and Wallex token tradability/proxy diagnostics."""
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from decimal import Decimal
 
 from .bars import qualified
-from .execution_qualification import depth_walk_liquidation
+from .execution_qualification import depth_walk_liquidation, observed_bid_levels
+from .market_models import decimal
 from .model import BookTop, iso
+from .research_arithmetic import research_decimal_context
 
 
 def reconcile_1x_margin_vs_spot(
@@ -29,6 +31,23 @@ def reconcile_1x_margin_vs_spot(
     }
 
 
+def _quote_issue(symbol, top, at, max_age):
+    if top is None:
+        return "MISSING_VENUE_QUOTE"
+    if top.symbol != symbol:
+        return "QUOTE_INSTRUMENT_MISMATCH"
+    if top.ts_avail.utcoffset() is None:
+        return "STALE_OR_UNQUALIFIED_QUOTE"
+    age = (at - top.ts_avail).total_seconds()
+    if age < 0:
+        return "FUTURE_VENUE_QUOTE"
+    if "CLOSED" in top.flags:
+        return "MARKET_CLOSED"
+    if age > max_age or not qualified(top):
+        return "STALE_OR_UNQUALIFIED_QUOTE"
+    return None
+
+
 def evaluate_token_tradability(
     symbol: str,
     *,
@@ -42,35 +61,49 @@ def evaluate_token_tradability(
     max_candle_stale_days: int = 3,
     max_quote_age_seconds: int = 300,
 ) -> dict:
-    """Evaluate authentic Wallex token tradability, premium vs proxy, and liquidation depth without backfilling."""
-    at = (now or datetime.now(UTC)).astimezone(UTC)
+    """Evaluate declared, as-of venue token evidence without proxy backfilling."""
+    at = now if now is not None else datetime.now(UTC)
+    if not isinstance(at, datetime) or at.utcoffset() is None:
+        raise ValueError("token evaluation time must be timezone aware")
+    at = at.astimezone(UTC)
+    if not isinstance(exit_qty, Decimal) or not exit_qty.is_finite() or exit_qty <= 0:
+        raise ValueError("exit quantity must be a positive finite Decimal")
+    if not isinstance(fee_rate, Decimal) or not fee_rate.is_finite() or not 0 <= fee_rate < 1:
+        raise ValueError("fee_rate must be in [0, 1)")
+    if any(type(value) is not int or value < 0 for value in (max_candle_stale_days, max_quote_age_seconds)):
+        raise ValueError("token freshness bounds must be nonnegative integer durations")
     issues = []
     if latest_candle_day is None:
         issues.append("NO_VENUE_CANDLES")
-    elif at - latest_candle_day > timedelta(days=max_candle_stale_days):
+    elif not isinstance(latest_candle_day, datetime) or latest_candle_day.utcoffset() is None:
+        issues.append("INVALID_VENUE_CANDLE_TIME")
+    elif latest_candle_day > at:
+        issues.append("FUTURE_VENUE_CANDLE")
+    elif (at - latest_candle_day).total_seconds() > max_candle_stale_days * 86400:
         issues.append("STALE_VENUE_CANDLES")
 
-    if latest_quote is None:
-        issues.append("MISSING_VENUE_QUOTE")
-    elif not qualified(latest_quote) or (at - latest_quote.ts_avail).total_seconds() > max_quote_age_seconds:
-        issues.append("STALE_OR_UNQUALIFIED_QUOTE")
-
-    premium_bps = None
-    if latest_quote is not None and reference_proxy_price is not None and reference_proxy_price > 0:
-        mid = (latest_quote.bid + latest_quote.ask) / 2
-        premium_bps = str(((mid / reference_proxy_price - 1) * 10000).quantize(Decimal("0.01")))
-
-    liquidation = None
-    if latest_quote is not None and exit_qty > 0:
-        levels = latest_quote.depth[0] if latest_quote.depth else ((latest_quote.bid, latest_quote.bid_qty),)
-        liquidation = depth_walk_liquidation("SELL", exit_qty, levels, fee_rate=fee_rate, quote_at=latest_quote.ts_avail)
-        if liquidation["status"] != "FULL":
-            issues.append("INSUFFICIENT_EXIT_DEPTH")
-
-    if spec is not None and latest_quote is not None and exit_qty > 0:
-        min_notional = Decimal(str(spec.get("minNotional", "0")))
-        if exit_qty * latest_quote.bid < min_notional:
-            issues.append("BELOW_MIN_NOTIONAL")
+    premium_bps, liquidation = None, None
+    with research_decimal_context(160):
+        issue = _quote_issue(symbol, latest_quote, at, max_quote_age_seconds)
+        if issue is not None:
+            issues.append(issue)
+        else:
+            if (isinstance(reference_proxy_price, Decimal) and reference_proxy_price.is_finite()
+                    and reference_proxy_price > 0):
+                mid = (latest_quote.bid + latest_quote.ask) / 2
+                premium_bps = str(((mid / reference_proxy_price - 1) * 10000).quantize(Decimal("0.01")))
+            levels = observed_bid_levels(latest_quote)
+            if levels is None:
+                issues.append("INSUFFICIENT_EXIT_DEPTH" if latest_quote.depth is None else "INVALID_EXIT_DEPTH")
+            else:
+                liquidation = depth_walk_liquidation("SELL", exit_qty, levels, fee_rate=fee_rate,
+                                                    quote_at=latest_quote.ts_avail)
+                if liquidation["status"] != "FULL":
+                    issues.append("INSUFFICIENT_EXIT_DEPTH")
+                elif spec is not None:
+                    min_notional = decimal(str(spec.get("minNotional", "0")), "minNotional")
+                    if Decimal(liquidation["gross_quote"]) < min_notional:
+                        issues.append("BELOW_MIN_NOTIONAL")
 
     return {
         "symbol": symbol,

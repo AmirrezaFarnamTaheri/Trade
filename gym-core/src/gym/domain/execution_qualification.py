@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from decimal import ROUND_DOWN, Decimal, localcontext
 
 from .bars import qualified
-from .model import BookTop, TradeTick, iso
+from .model import BookTop, TradeTick, dec, iso
 
 EVIDENCE_LADDER = (
     "DEMO_SYNTHETIC",
@@ -88,6 +88,40 @@ def qualify_executable_net(
         status = "UNKNOWN" if any(r.startswith("UNKNOWN_") or r == "MISSING_QUOTE" for r in reasons) else "REFUSED"
         return {"status": status, "qualified": False, "reasons": reasons, "evidence_tier": "UNQUALIFIED"}
     return {"status": "QUALIFIED", "qualified": True, "reasons": [], "evidence_tier": "HISTORICALLY_CONSTRAINED_PAPER"}
+
+
+def observed_bid_levels(top: BookTop):
+    """Return validated visible levels, or no executable evidence.
+
+    L1 is usable only with an explicit size. Invalid supplied depth cannot fall
+    back to a more favorable unbounded quote or to an inconsistent L1 snapshot.
+    """
+    def _positive(value):
+        return type(value) is Decimal and value.is_finite() and value > 0
+
+    if not _positive(top.bid) or (_positive(top.ask) and top.bid > top.ask):
+        return None
+    if top.depth is None:
+        return ((top.bid, top.bid_qty),) if _positive(top.bid_qty) else None
+    if not isinstance(top.depth, (tuple, list)) or len(top.depth) != 2:
+        return None
+    raw = top.depth[0]
+    if not isinstance(raw, (tuple, list)) or not 1 <= len(raw) <= 50:
+        return None
+    levels = []
+    try:
+        for pair in raw:
+            if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+                return None
+            price, size = dec(pair[0]), dec(pair[1])
+            if not _positive(price) or not _positive(size) or (levels and price >= levels[-1][0]):
+                return None
+            levels.append((price, size))
+    except (TypeError, ValueError, ArithmeticError):
+        return None
+    if levels[0][0] != top.bid or (top.bid_qty is not None and levels[0][1] != top.bid_qty):
+        return None
+    return tuple(levels)
 
 
 def depth_walk_liquidation(
