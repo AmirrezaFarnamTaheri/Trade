@@ -8,7 +8,10 @@ from pathlib import Path
 
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
-from ..domain.paper_financial_actions import pending_cash_fx, require_spot_financial_controls
+from ..domain.paper_financial_actions import (
+    pending_cash_fx,
+    require_spot_financial_controls,
+)
 from ..domain.paper_instruments import (
     MULTI_QUOTE_ACCOUNT_SCHEMA,
     require_decision_instruments,

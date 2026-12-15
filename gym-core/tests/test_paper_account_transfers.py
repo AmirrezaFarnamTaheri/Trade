@@ -10,15 +10,19 @@ from tests.test_paper_treasury_actions import balances
 from tests.test_persistent_paper import opening
 
 
-def setup_accounts(tmp_path, monkeypatch):
+def initialize_destination(root, clock):
+    return persistent_paper.initialize_paper_account(root, {
+        **opening(), "account_id": "destination", "initialization_id": "destination-opening",
+        "opened_at": clock[0].isoformat(), "opening_cash": "10", "opening_positions": []})
+
+
+def setup_accounts(tmp_path, monkeypatch, *, paired=True):
     clock = [START]
     for module in (persistent_paper, paper_account_transfers, experiment_registry):
         monkeypatch.setattr(module, "now_utc", lambda: clock[0])
     root = tmp_path / "accounts"
     source = persistent_paper.initialize_paper_account(root, opening())
-    destination = persistent_paper.initialize_paper_account(root, {
-        **opening(), "account_id": "destination", "initialization_id": "destination-opening",
-        "opening_cash": "10", "opening_positions": []})
+    destination = initialize_destination(root, clock) if paired else None
     return root, clock, source, destination
 
 
@@ -81,7 +85,9 @@ def foreign_cash_accounts(tmp_path, monkeypatch, asset, exponent, *, settle=True
     from tests.test_cash_fx_settlement import terms
     from tests.test_persistent_financial_actions import instruction
 
-    root, clock, _, destination = setup_accounts(tmp_path, monkeypatch)
+    # Admit FX before expanding the portfolio to two accounts. Standalone FX
+    # with an existing peer requires portfolio-wide admission.
+    root, clock, _, _ = setup_accounts(tmp_path, monkeypatch, paired=False)
     monkeypatch.setattr(paper_financial_actions, "now_utc", lambda: clock[0])
     clock[0] = START + timedelta(seconds=1)
     quote = terms(destination_scale=AssetScaleSpec(asset, exponent),
@@ -98,6 +104,7 @@ def foreign_cash_accounts(tmp_path, monkeypatch, asset, exponent, *, settle=True
     clock[0] = quote.arrive_at
     if settle:
         source = fx(CashFXPhase.SETTLE.value, 2, "foreign-settle")
+    destination = initialize_destination(root, clock)
     return root, clock, source, destination, quote.destination_credit_quanta
 
 
