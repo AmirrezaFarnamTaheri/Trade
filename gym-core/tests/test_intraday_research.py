@@ -199,3 +199,36 @@ def test_score_frozen_cli_refuses_conflicting_options(tmp_path, options):
         fitter.main([str(tmp_path / "input.json"), str(tmp_path / "out.json"),
                      "--score-frozen", str(tmp_path / "frozen.json"), *options])
     assert exc.value.code == 2
+
+
+def test_walk_forward_refits_only_prefix_and_embargoes_each_fold(monkeypatch):
+    data = history(count=9501, split=5006)
+    sizes = []
+
+    def fit(source, bars, train_end, *, require_prefix, research):
+        assert require_prefix and research and train_end == bars[-1]["end_at"]
+        assert source["sample_sha256"] == digest(bars)
+        sizes.append(len(bars))
+        return zero_model(source, bars, train_end), {}
+
+    monkeypatch.setattr(fitter, "fit_network_artifact", fit)
+    result = fitter.walk_forward(data, horizon_steps=1, folds=2)
+    assert sizes == [5006, 7253]
+    assert result["funded_authority"] is False
+    for fold, start, end in zip(result["folds"], sizes, [7253, 9501], strict=True):
+        assert fold["base_prefix_sha256"] == digest(data["bars"][:start])
+        rows = fold["evaluation"]["evaluation_rows"]
+        assert len(rows) == end - start - 1
+        assert datetime.fromisoformat(rows[0]["target_at"]) == START + timedelta(hours=start + 2)
+        assert datetime.fromisoformat(rows[-1]["target_at"]) == START + timedelta(hours=end)
+
+
+@pytest.mark.parametrize("folds", [True, 1, 2, 100000])
+def test_walk_forward_rejects_short_or_invalid_folds(folds):
+    with pytest.raises(ValueError, match="fold"):
+        fitter.walk_forward(history(count=9327, split=5006), horizon_steps=1, folds=folds)
+
+
+def test_walk_forward_requires_offline_research(tmp_path):
+    with pytest.raises(SystemExit):
+        fitter.main(["missing.json", str(tmp_path / "out.json"), "--walk-forward", "2"])

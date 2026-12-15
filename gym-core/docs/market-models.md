@@ -202,6 +202,14 @@ uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-1h
 uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --intraday-research --fit-only
 uv run --no-sync python scripts/fit_direction_networks.py intraday.json scored.json --intraday-research --score-frozen frozen.json
 ```
+For expanding-window evaluation, use `--intraday-research --walk-forward 2`
+with an input whose first cutoff leaves at least two 90-day test windows plus
+one embargo period per window. For 2024 minute bars, use a July 1 UTC cutoff
+and `--horizon-steps 15`. Each fold fits only the prefix through its cutoff,
+then skips the first target. Later fits include earlier test history. Each
+fold must retain at least 2,000 scored targets. Scores share market history
+and are retrospective. They do not measure execution costs or net returns.
+
 
 The examples above assume 15m input. The existing Binance archive script
 can prepare the exact source/bars/train_end JSON and its source manifest

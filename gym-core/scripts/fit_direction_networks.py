@@ -154,11 +154,45 @@ def score_frozen_intraday_study(parameters, frozen):
             "frozen_artifact_sha256": digest(frozen), "evaluation": evaluation}
 
 
+def walk_forward(parameters, *, horizon_steps, folds):
+    """Expand the training prefix and embargo one target at each refit."""
+    if type(folds) is not int or folds < 2:
+        raise ValueError("walk-forward requires at least two folds")
+    projected = prepare_intraday_study(parameters, horizon_steps=horizon_steps)
+    bars = projected["bars"]
+    step = timedelta(seconds=projected["source"]["interval_seconds"])
+    split = (parse_observation_time(parameters["train_end"]) - parse_observation_time(bars[0]["start_at"])) // step
+    remaining = len(bars) - split
+    shortest = remaining // folds - 1
+    if shortest < 2000 or shortest * step < timedelta(days=90):
+        raise ValueError("each fold requires 2000 outcomes and 90 days after embargo")
+
+    def window(stop, boundary):
+        prefix = bars[:stop]
+        source = {**projected["source"], "sample_sha256": digest(prefix)}
+        return {"source": source, "bars": prefix, "train_end": boundary}
+
+    results = []
+    for index in range(folds):
+        start = split + remaining * index // folds
+        end = split + remaining * (index + 1) // folds
+        boundary = bars[start - 1]["end_at"]
+        model, fit = fit_network_artifact(**window(start, boundary), require_prefix=True, research=True)
+        evaluation = historical_network_research(**window(end, boundary), model=model)
+        results.append({"train_end": boundary, "test_end": bars[end - 1]["end_at"],
+                        "base_prefix_sha256": digest(parameters["bars"][:start * horizon_steps]),
+                        "model": model, "fit": fit, "evaluation": evaluation})
+    return {"mode": "PAPER_ONLY", "research_only": True, "funded_authority": False,
+            "order_submitted": False, "independent_freeze_verified": False,
+            "original_source": parameters["source"], "horizon_steps": horizon_steps, "folds": results}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--walk-forward", type=int, metavar="FOLDS", help="Expanding training with disjoint test folds")
     mode.add_argument("--fit-only", action="store_true", help="Freeze weights without requiring future outcomes")
     mode.add_argument("--score-frozen", type=Path, help="Score a saved intraday freeze without refitting")
     parser.add_argument("--intraday-research", action="store_true", help="Use the larger offline-only intraday study")
@@ -168,6 +202,8 @@ def main(argv=None):
         parser.error("--horizon-steps requires --intraday-research")
     if args.score_frozen is not None and (not args.intraday_research or args.horizon_steps is not None):
         parser.error("--score-frozen requires --intraday-research and uses the frozen horizon")
+    if args.walk_forward is not None and not args.intraday_research:
+        parser.error("--walk-forward requires --intraday-research")
     if args.output.exists():
         parser.error("study output already exists; preserve historical evidence")
     parameters = json.loads(args.input.read_text(encoding="utf-8"))
@@ -176,7 +212,10 @@ def main(argv=None):
         result = score_frozen_intraday_study(parameters, frozen)
     elif args.intraday_research:
         horizon = 1 if args.horizon_steps is None else args.horizon_steps
-        result = run_intraday_study(parameters, horizon_steps=horizon, fit_only=args.fit_only)
+        if args.walk_forward is not None:
+            result = walk_forward(parameters, horizon_steps=horizon, folds=args.walk_forward)
+        else:
+            result = run_intraday_study(parameters, horizon_steps=horizon, fit_only=args.fit_only)
     elif args.fit_only:
         fields(parameters, "source bars train_end")
         model, fit = fit_network_artifact(**parameters, require_prefix=True)
