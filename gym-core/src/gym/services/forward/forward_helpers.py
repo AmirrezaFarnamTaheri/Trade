@@ -4,10 +4,13 @@ from __future__ import annotations
 import math
 from datetime import UTC, datetime
 from decimal import Decimal
+from pathlib import Path
 from statistics import median
 
 import numpy as np
 
+from ...adapters.candle_reader import load_keyed_candles, open_readonly_market_db
+from ...adapters.snapshot_io import readonly_snapshot
 from ...domain.async_covariance import coarse_bar_shrunk_covariance_aligned
 from ...domain.convex_optimizer import (
     OptimizationProblem,
@@ -27,7 +30,7 @@ from ...domain.strategies.forward_signals import (
     simulate_episode_path_pnl,
 )
 from ...domain.strategy_sleeves import SleeveSignal
-from ...domain.timeframe_panel import BarPoint
+from ...domain.timeframe_panel import BarPoint, resample_hourly_to_bucket
 
 COHORT_SYMBOLS = (
     "BTCUSDT",
@@ -396,3 +399,23 @@ def _extract_11feat_coiled_spring_dataset(
         np.asarray(y_bin, dtype=np.float64),
         np.asarray(y_path, dtype=np.float64),
     )
+
+
+def load_gru_training_panels(db_path: Path, slow_symbols, ignition_symbols, cutoff: datetime):
+    """Use closed bars and their latest archived versions known at one training cutoff."""
+    if cutoff.tzinfo is None or cutoff.utcoffset() is None:
+        raise ValueError("GRU training cutoff must be zoned")
+    cutoff = cutoff.astimezone(UTC)
+    con = open_readonly_market_db(db_path)
+    try:
+        with readonly_snapshot(con):
+            daily = {s: load_keyed_candles(con, s, "1d", limit=2500, as_of=cutoff, knowledge_as_of=cutoff)
+                     for s in slow_symbols}
+            hourly = {}
+            for symbol in ignition_symbols:
+                bars = load_keyed_candles(con, symbol, "1h", limit=26000, as_of=cutoff, knowledge_as_of=cutoff)
+                hourly[symbol] = [bar for bar in resample_hourly_to_bucket(bars, 2, offset_hours=0)
+                                  if bar.clock_complete and bar.ts_avail <= cutoff]
+        return daily, hourly
+    finally:
+        con.close()

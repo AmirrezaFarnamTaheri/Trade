@@ -40,12 +40,12 @@ def _hash(value):
     return value
 
 
-def _time(value, name, *, nullable=False):
+def _time(value, name, *, nullable=False, parse_time=None):
     if value is None and nullable:
         return None
     if type(value) is not str:
         raise ValueError(f"{name} requires a zoned timestamp")
-    return parse_ts(value)
+    return (parse_ts if parse_time is None else parse_time)(value)
 
 
 def validate_context(context, published):
@@ -83,7 +83,7 @@ def validate_measure(measure, row):
     return dict(measure)
 
 
-def validate_rights(rights):
+def validate_rights(rights, *, parse_time=None):
     fields(rights, "status uses basis expires_at")
     if rights["status"] not in ("DECLARED_ALLOWED", "UNKNOWN", "DENIED"):
         raise ValueError("rights are declared allowed, unknown or denied; never implicitly verified")
@@ -91,7 +91,7 @@ def validate_rights(rights):
     if type(uses) is not list or any(type(x) is not str or x not in USES for x in uses) or len(uses) != len(set(uses)):
         raise ValueError("rights uses must be distinct supported purposes")
     _text(rights["basis"], "rights basis")
-    expiry = _time(rights["expires_at"], "rights expiry", nullable=True)
+    expiry = _time(rights["expires_at"], "rights expiry", nullable=True, parse_time=parse_time)
     return {**rights, "uses": sorted(uses), "expires_at": iso(expiry)}
 
 

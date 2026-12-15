@@ -107,6 +107,175 @@ the required outcome is `NOT_PROMOTED` /
 `REMOVE_EXPERIMENTAL_GATE`. No favorable true OOS evidence was available
 in this implementation; the production fixed ADX gate is retained.
 
+## Historical direction and logged-policy diagnostics
+
+The existing `evaluate_artifact` interface accepts two additional opt-in
+research models. Neither model is a strategy registration or execution adapter.
+
+- `historical-direction-calibration`: parameters are `source`, `bars`, and
+  `train_end`. Source metadata includes provider, instrument, interval_seconds,
+  retrieved_at, evidence_ref, and sample_sha256 (the canonical strategy.digest
+  of the supplied rows). Each row contains start_at, end_at, and close as a
+  positive decimal string. Complete contiguous fixed periods and an exact split
+  boundary are mandatory. The one-lag empirical direction classifier and its
+  base-rate benchmark fit only the training prefix with Laplace smoothing.
+  Exact paired Brier losses, skill relative to the benchmark, and test-record
+  identities are returned. This is retrospective, not point-in-time receipt
+  verification, an independent prospective holdout, or a profitability test.
+- `logged-policy-diagnostics`: parameters are `plan`, `episodes`, and
+  `as_of`. The plan binds declared source kind/reference, reward unit,
+  target and behavior policy hashes, training/freeze/test/retrieval clocks,
+  fixed horizon, minimum effective episodes, and canonical episode digest.
+  Each complete nonoverlapping episode carries exact decision/state/reward
+  clocks, state/action/reward evidence hashes, a feasible action mask,
+  full behavior and target probabilities on that mask, the logged action,
+  and a signed net reward in the common declared unit. Unknown or invalid
+  propensities, reused evidence, and inconsistent clocks are rejected.
+  Missing observed-state action support or insufficient effective episodes
+  withholds both ordinary and self-normalized trajectory importance estimates.
+  Price candles are not action logs. Modeled logs remain explicitly modeled.
+  All log identities, probability declarations and rewards still require
+  independent authentication; no offline-policy skill or promotion is established.
+
+Both paths reuse the existing exact timestamp, bounded decimal and artifact
+contracts. The forecast-calibration entry point also isolates arithmetic
+from ambient caller contexts; its existing dispatched results are preserved.
+The synthetic RL inventory study remains separate from logged-policy evidence.
+
+## Frozen deep-learning and linear direction comparison
+
+`historical-network-calibration` accepts `source`, `bars`, `train_end`, and
+`model`. It reuses the same historical close and exact split contracts.
+Five preceding simple returns, scaled by ten and clipped to [-1, 1], are
+computed from the six completed closes strictly before the outcome close.
+At least 64 training pairs and (for scoring only) 16 test closes are required.
+The artifact schema `historical-direction-networks/1` binds the provider,
+instrument, interval, exact training boundary, training sample digest and
+feature specification. The linear network has shape 5-1; the deep network
+has shape 5-8-4-1, two ReLU hidden layers and a sigmoid output (logits clipped
+at +/-40). Coefficients are bounded signed decimal strings. The application
+validates shapes and evaluates fixed weights using its existing Decimal
+policy. The training-only Laplace-smoothed base rate, linear benchmark and
+deep candidate share every scored outcome. Training identity does not
+independently authenticate the fitting procedure or original feed receipt.
+
+Fit using the existing optional research group, not application dependencies:
+
+```sh
+uv sync --group research
+uv run --no-sync python scripts/fit_direction_networks.py input.json output.json
+uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --fit-only
+```
+
+The input contains source, bars and train_end. The first command fits and
+scores a retrospective sample; the second requires the supplied closes to
+end at the training cutoff and can freeze weights before any future outcome
+is present. Output is create-only. For later evaluation, combine the frozen
+model with the matching training prefix and newly available closes via the
+existing artifact evaluator. The script fixes the logistic and MLP
+architectures, L-BFGS configuration and seed, rejects one-class training
+and convergence failures, and records library versions. No test tuning or
+independent custody is claimed. Use the existing prospective trial and
+custody contracts for any eventual promotion; this scorer alone is not a
+promotion gate.
+
+Logged-policy diagnostics now use bounded exact rational trajectory weights,
+reward arithmetic and effective-episode comparisons. The common denominator
+is limited to 32,768 bits to bound arithmetic work; exceeding it fails closed.
+The displayed effective sample size is Decimal-rounded, while the
+effective_episodes_gate_passed field reflects the exact comparison. Neither
+rounding a just-insufficient sample up nor rounding equal weights down can
+change the support decision.
+
+## Larger intraday research studies
+
+Use the existing research fitter with complete contiguous 1m, 3m, 5m,
+15m, 30m or 1h close history. The optional offline-only study accepts up
+to 600,000 base closes per input; the application artifact limit stays
+at 1,000. The cap bounds input size, not guaranteed runtime or memory
+usage at the maximum. Use multiple predetermined windows for longer
+histories. Keep the original input and evidence alongside the output.
+
+```sh
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-15m.json --intraday-research
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-1h.json --intraday-research --horizon-steps 4
+uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --intraday-research --fit-only
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json scored.json --intraday-research --score-frozen frozen.json
+```
+With one-minute input, add `--intraday-research --walk-forward 2 --horizon-steps 15 --cost-bps 1`
+to simulate 15-minute trades at a hypothetical cost of one basis point per side.
+The direction rule goes long above 50% predicted probability. The selective rule
+also requires positive expected net return. It weights the training mean exit/entry
+price ratios for up and non-up targets by the forecast probabilities. Both rules
+enter by default one base close after the decision and exit at the target close. Net return
+is the price ratio times (10000 - cost) / (10000 + cost), minus one. Abstentions
+contribute zero per opportunity. A fold with no trades has no per-trade mean.
+This assumes stable conditional payoffs and does not model depth or actual fills.
+
+Use `--entry-delay 2 --spread-bps 2 --slippage-bps 1` with `--cost-bps 1`
+to wait two base periods and stress the close as a midpoint proxy. Entry must
+precede exit. In this scenario the cost flag covers fees only. Avoid including
+spread or slippage twice. Half the full spread plus per-side slippage gives
+the adverse movement A in basis points. Multiply the gross price ratio by
+(10000 - A) / (10000 + A) before applying fees. Both training payoffs and
+test returns use the same delay. Defaults are one period and zero extra costs.
+
+For expanding-window evaluation, use `--intraday-research --walk-forward 2`
+with an input whose first cutoff leaves at least two 90-day test windows plus
+one embargo period per window. For 2024 minute bars, use a July 1 UTC cutoff
+and `--horizon-steps 15`. Each fold fits only the prefix through its cutoff,
+then skips the first target. Later fits include earlier test history. Each
+fold must retain at least 2,000 scored targets. Walk-forward fits allow up to
+5,000 solver iterations. Single fits retain the 1,000 iteration limit. Both
+reject convergence warnings and record the limit and actual iteration counts.
+Scores share market history
+and are retrospective. Brier scores alone do not measure execution costs or net returns.
+
+
+The examples above assume 15m input. The existing Binance archive script
+can prepare the exact source/bars/train_end JSON and its source manifest
+from a bounded calendar window. For example, prepare one year of one-minute
+BTCUSDT candles (2024 has 527,040 minutes) and score a 15m horizon:
+
+```sh
+uv run --no-sync python scripts/binance_archive.py prepare-intraday BTCUSDT 1m --start 2024-01-01T00:00:00Z --train-end 2024-08-28T00:00:00Z --end 2025-01-01T00:00:00Z --output study-btc-1m --fetch-missing
+uv run --no-sync python scripts/fit_direction_networks.py study-btc-1m/input.json study-btc-15m.json --intraday-research --horizon-steps 15
+```
+
+The cache uses the existing data/binance-public/<interval> directory
+layout (override with --cache). Place named monthly ZIP and .CHECKSUM
+files together there; omit --fetch-missing for strictly offline preparation.
+Missing files may be fetched from the public archive without credentials.
+The loader checks file hashes, exact decimal closes, monthly membership,
+source inclusive closing clocks and every selected period; it never
+fills holes or silently overwrites cached revisions. Milliseconds before
+2025 and microseconds from 2025 onward are normalized to exclusive UTC
+period ends. Keep the original ZIPs, checksums and manifest.json with
+input.json. The manifest binds the assembled sample and file identities;
+assembly time is not an original receipt or independent source attestation.
+Monthly archives must be published before they can be used. Select markets,
+dates and horizons before seeing test scores. For a fit-only freeze set
+--end equal to --train-end, use --fit-only in the fitter, and retain the
+frozen input and its manifest separately.
+
+Each larger study requires at least 5,000 training pairs over 180 calendar
+days, and at least 2,000 test outcomes over 90 calendar days after a
+one-target-period embargo. These are screening floors, not a significance
+or promotion claim. Explicit horizons aggregate consecutive complete
+base periods (maximum 12h) and reject any partial cutoff or tail.
+Train only on the prefix; a fit-only input must stop at that cutoff.
+The same fixed five-return, linear and two-hidden-layer network contracts
+are reused; no automatic test selection. For a previously frozen model,
+the score-only command uses the saved horizon
+and weights, never refits, and requires exact base and projected training
+prefix identities. It records the frozen artifact digest and both frozen
+source identities. Preserve the original frozen file; self-reported hashes
+do not establish independently protected prospective evidence. The offline
+result records both projected and original source identities. Nonoverlapping targets do not imply independent
+observations. Establish actual skill using protected future cohorts,
+dependence-aware inference, realistic execution, and the existing
+independent custody protocol.
+
 ## Safety boundaries and verification
 
 - All models are off by default, paper-only, and recorded in input identity.
@@ -118,6 +287,6 @@ in this implementation; the production fixed ADX gate is retained.
 - No model is authorized for funded trading or claimed to outperform the
   baseline without independent prospective evidence.
 
-Run `cd gym-core && uvx ruff==0.17.4 check src tests`, then
+Run `cd gym-core && uv run --no-sync ruff check src tests` after syncing the locked development dependencies, then
 `uv run --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q`;
 also use the repository's Linux, Windows, security and browser CI suites.
