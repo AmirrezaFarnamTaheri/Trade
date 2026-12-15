@@ -102,12 +102,13 @@ def require_recorded_portfolio_members(registry, history, member_states):
                 raise ValueError("recorded portfolio member requires its original journal and account")
 
 
-def require_single_account_portfolio(registry, history):
+def require_single_account_portfolio(registry, history, *, cash=False):
     from .paper_portfolio_enrollment import current_enrollment
 
     opening = history[-1]["opening_declaration"]
     if current_enrollment(registry, opening["owner_id"], opening["mandate_id"]) is not None:
-        raise ValueError("enrolled portfolio requires guarded group execution")
+        action = "cash execution" if cash else "execution"
+        raise ValueError(f"enrolled portfolio requires guarded group {action}")
     account_id = opening["account_id"]
     require_journal_portfolio_members(registry, opening["owner_id"], opening["mandate_id"], (account_id,))
     ref = digest(str((registry.root / "experiments.sqlite3").resolve()))

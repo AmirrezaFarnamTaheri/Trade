@@ -643,12 +643,12 @@ def test_multi_quote_pending_exposure_counts_against_new_sleeve(tmp_path, monkey
 
 def test_multi_quote_closure_budget_reserves_steps_for_every_pending_order():
     pending = {"lifecycle": "SUBMITTING", "filled_quanta": 0, "terminal_reported_quanta": None}
-    planned = {"order_continuity": {"orders": [pending.copy(), pending.copy()]}}
-    previous = {"revision": 10}
-    request = {"operation": {"type": "ADMIT"}}
+    planned = {"order_continuity": {"orders": [pending.copy(), pending.copy()]},
+               "account": {"balances": []}}
+    previous = {"revision": 10, "opening_declaration": opening()}
     with pytest.raises(ValueError, match="closure"):
-        paper_order_actions._closure_headroom(previous, request, planned, limit=15)
-    paper_order_actions._closure_headroom(previous, request, planned, limit=16)
+        paper_order_actions._closure_headroom(previous, planned, limit=16)
+    paper_order_actions._closure_headroom(previous, planned, limit=17)
 
 
 
@@ -1062,3 +1062,52 @@ def test_guarded_history_refuses_omitted_members_and_restored_peer_state(tmp_pat
     assert result["report"]["portfolio_guard"]["allowed"] and not result["report"]["funded_authority"]
     assert paper_order_actions.apply_paper_order_action(root, request, peer_roots=[peer]) == opened
 
+
+
+@pytest.mark.parametrize(("terminal", "filled", "needed"), [(None, 0, 3), (10, 0, 2), (10, 10, 1)])
+@pytest.mark.parametrize("fx", [0, 1])
+def test_order_closure_budget_includes_pending_fx(terminal, filled, needed, fx):
+    previous = {"revision": 10, "opening_declaration": opening()}
+    planned = {"order_continuity": {"orders": [{"lifecycle": "SUBMITTING" if terminal is None else "TERMINAL",
+               "terminal_reported_quanta": terminal, "filled_quanta": filled}]},
+               "account": {"balances": [{"class": "CLEARING_UNSETTLED", "sub_key": "cash-fx:pending",
+                                        "quanta": fx}]}}
+    limit = 11 + needed + fx
+    with pytest.raises(ValueError, match="closure"):
+        paper_order_actions._closure_headroom(previous, planned, limit=limit - 1)
+    paper_order_actions._closure_headroom(previous, planned, limit=limit)
+
+
+def test_order_activity_cannot_consume_existing_treasury_acknowledgement_budget(tmp_path, monkeypatch):
+    from gym.services import paper_history_policy, paper_treasury_actions
+    from tests.test_paper_treasury_actions import operation, records
+    from tests.test_paper_treasury_actions_contract import acknowledge, initiation
+
+    root, clock, _ = setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(paper_treasury_actions, "now_utc", lambda: clock[0])
+    opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
+    order_id = opened["pending_order_ids"][0]
+    partial, _ = submit(tmp_path, clock, opened, {"type": "FILL", "order_id": order_id, "quantity_quanta": 100000000})
+    monkeypatch.setattr(paper_history_policy, "account_revision_limit", lambda *_: 8)
+    monkeypatch.setattr(paper_order_actions, "account_revision_limit", lambda *_: 8)
+    transfer = operation(clock, 2, initiation("TRANSFER_INITIATE"), revision=partial["revision"])
+    pending = paper_treasury_actions.apply_paper_treasury_action(root, transfer)
+    assert pending["revision"] == 4 and len(pending["pending_treasury_movements"]) == 1
+    before = records(root)
+    with pytest.raises(ValueError, match="closure"):
+        submit(tmp_path, clock, pending, {"type": "FILL", "order_id": order_id, "quantity_quanta": 50000000})
+    assert records(root) == before
+    assert persistent_paper.read_paper_account(root, "case-1") == pending
+
+    terminal = observe(tmp_path, clock, pending, "TERMINAL", 200000000)
+    filled, _ = submit(tmp_path, clock, terminal, {"type": "FILL", "order_id": order_id, "quantity_quanta": 100000000})
+    closed = settle(tmp_path, clock, filled)
+    assert closed["revision"] == 7 and not closed["pending_order_ids"]
+    assert len(closed["pending_treasury_movements"]) == 1
+    close = operation(clock, 7, acknowledge("TRANSFER_ACKNOWLEDGE"), revision=closed["revision"])
+    final = paper_treasury_actions.apply_paper_treasury_action(root, close)
+    assert final["revision"] == 8 and not final["pending_treasury_movements"]
+    assert not final["pending_order_ids"]
+    assert paper_treasury_actions.apply_paper_treasury_action(root, transfer) == pending
+    assert paper_treasury_actions.apply_paper_treasury_action(root, close) == final
+    assert persistent_paper.read_paper_account(root, "case-1") == final
