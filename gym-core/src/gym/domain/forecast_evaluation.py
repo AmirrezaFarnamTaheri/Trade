@@ -1,11 +1,22 @@
-"""Availability-cut forecast scoring; scores supplied observations, never generates forecasts."""
+"""Availability-cut scoring and explicitly retrospective market direction diagnostics."""
+from datetime import timedelta
 from decimal import Decimal
+from fractions import Fraction
 
 from .market_models import decimal, fields
-from .model import parse_observation_time
+from .model import iso, parse_observation_time
+from .model_provenance import sha, text
+from .research_arithmetic import research_decimal_context
+from .strategy import digest
 
 
 def forecast_calibration(as_of, observations):
+    """Use the same bounded arithmetic policy for direct and dispatched evaluation."""
+    with research_decimal_context(160):
+        return _forecast_calibration(as_of, observations)
+
+
+def _forecast_calibration(as_of, observations):
     cutoff = parse_observation_time(as_of)
     if type(observations) is not list or not 1 <= len(observations) <= 1000:
         raise ValueError("need 1..1000 forecast observations")
@@ -60,3 +71,80 @@ def forecast_calibration(as_of, observations):
                           "Pending counts include only issued forecasts without an available outcome. "
                           "Interval coverage is empirical, without an assumed nominal level; this is not proof of calibration, "
                           "independent selection, feed authenticity, forecast profitability or a trading recommendation."}
+
+
+def _close_history(source, bars):
+    fields(source, "provider instrument interval_seconds retrieved_at evidence_ref sample_sha256")
+    for key in ("provider", "instrument", "evidence_ref"):
+        text(source[key], key)
+    sha(source["sample_sha256"])
+    retrieved = parse_observation_time(source["retrieved_at"])
+    seconds = source["interval_seconds"]
+    if type(seconds) is not int or not 1 <= seconds <= 604800:
+        raise ValueError("a bounded fixed interval in seconds is required")
+    if type(bars) is not list or not 6 <= len(bars) <= 1000:
+        raise ValueError("require 6..1000 complete historical closes")
+    closes, ends = [], []
+    for row in bars:
+        fields(row, "start_at end_at close")
+        start, end = map(parse_observation_time, (row["start_at"], row["end_at"]))
+        if end - start != timedelta(seconds=seconds) or end > retrieved or (ends and start != ends[-1]):
+            raise ValueError("historical closes must be contiguous, complete fixed periods before retrieval")
+        if type(row["close"]) is not str:
+            raise ValueError("historical close must be a decimal string")
+        closes.append(decimal(row["close"], "close", positive=True))
+        ends.append(end)
+    if digest(bars) != source["sample_sha256"]:
+        raise ValueError("historical close sample digest mismatch")
+    return closes, ends
+
+
+def _fit_direction(directions, split):
+    pairs = list(zip(directions[:split - 2], directions[1:split - 1], strict=True))
+    counts = {feature: [0, 0] for feature in (False, True)}
+    for feature, outcome in pairs:
+        counts[feature][0] += 1
+        counts[feature][1] += int(outcome)
+    baseline = Fraction(sum(target for _, target in pairs) + 1, len(pairs) + 2)
+    conditional = {feature: Fraction(up + 1, count + 2) for feature, (count, up) in counts.items()}
+    return baseline, conditional
+
+
+def historical_direction_diagnostics(source, bars, train_end):
+    """Fixed one-lag empirical classifier versus a training-only base rate.
+
+    Closed historical prices do not establish original receipt availability.
+    No execution, model selection, independent holdout or prospective claim.
+    """
+    closes, ends = _close_history(source, bars)
+    boundary = parse_observation_time(train_end)
+    if boundary not in ends:
+        raise ValueError("training end must match an exact close boundary")
+    split = ends.index(boundary) + 1
+    if split < 4 or len(closes) - split < 2:
+        raise ValueError("require four training closes and at least two subsequent test closes")
+    directions = [right > left for left, right in zip(closes[:-1], closes[1:], strict=True)]
+    baseline, conditional = _fit_direction(directions, split)
+    scores, records = [], []
+    for index in range(split, len(closes)):
+        feature, target = directions[index - 2:index]
+        probability = conditional[feature]
+        scores.append(((baseline - target) ** 2, (probability - target) ** 2))
+        records.append({"nominal_decision_at": iso(ends[index - 1]), "target_at": iso(ends[index]),
+                        "previous_up": feature, "actual_up": target, "baseline_probability": str(baseline),
+                        "candidate_probability": str(probability)})
+    base_loss = sum(row[0] for row in scores) / len(scores)
+    candidate_loss = sum(row[1] for row in scores) / len(scores)
+    return {"status": "RETROSPECTIVE_DIAGNOSTIC_ONLY", "source": dict(source), "train_end": iso(boundary),
+            "training_sample_sha256": digest(bars[:split]), "training_samples": split - 2,
+            "test_samples": len(scores), "model": {"method": "LAPLACE_SMOOTHED_LAG_ONE_DIRECTION",
+                "baseline_up_probability": str(baseline), "conditional_up_probability": {
+                    "UP": str(conditional[True]), "NOT_UP": str(conditional[False])}},
+            "baseline_brier": str(base_loss), "candidate_brier": str(candidate_loss),
+            "brier_skill_score": str(1 - candidate_loss / base_loss), "evaluation_sha256": digest(records),
+            "evaluation_rows": records, "source_authenticity_verified": False,
+            "point_in_time_availability_verified": False, "prospective_performance_established": False,
+            "independent_evaluation_verified": False, "execution_modeled": False, "funded_authority": False,
+            "limitation": "Retrieved close history only; nominal close availability is not an observed receipt. "
+                          "A retrospective chronological split is not an independently protected future holdout. "
+                          "Direction scores are not net returns, fills, liquidity or executable trading evidence."}

@@ -107,6 +107,41 @@ the required outcome is `NOT_PROMOTED` /
 `REMOVE_EXPERIMENTAL_GATE`. No favorable true OOS evidence was available
 in this implementation; the production fixed ADX gate is retained.
 
+## Historical direction and logged-policy diagnostics
+
+The existing `evaluate_artifact` interface accepts two additional opt-in
+research models. Neither model is a strategy registration or execution adapter.
+
+- `historical-direction-calibration`: parameters are `source`, `bars`, and
+  `train_end`. Source metadata includes provider, instrument, interval_seconds,
+  retrieved_at, evidence_ref, and sample_sha256 (the canonical strategy.digest
+  of the supplied rows). Each row contains start_at, end_at, and close as a
+  positive decimal string. Complete contiguous fixed periods and an exact split
+  boundary are mandatory. The one-lag empirical direction classifier and its
+  base-rate benchmark fit only the training prefix with Laplace smoothing.
+  Exact paired Brier losses, skill relative to the benchmark, and test-record
+  identities are returned. This is retrospective, not point-in-time receipt
+  verification, an independent prospective holdout, or a profitability test.
+- `logged-policy-diagnostics`: parameters are `plan`, `episodes`, and
+  `as_of`. The plan binds declared source kind/reference, reward unit,
+  target and behavior policy hashes, training/freeze/test/retrieval clocks,
+  fixed horizon, minimum effective episodes, and canonical episode digest.
+  Each complete nonoverlapping episode carries exact decision/state/reward
+  clocks, state/action/reward evidence hashes, a feasible action mask,
+  full behavior and target probabilities on that mask, the logged action,
+  and a signed net reward in the common declared unit. Unknown or invalid
+  propensities, reused evidence, and inconsistent clocks are rejected.
+  Missing observed-state action support or insufficient effective episodes
+  withholds both ordinary and self-normalized trajectory importance estimates.
+  Price candles are not action logs. Modeled logs remain explicitly modeled.
+  All log identities, probability declarations and rewards still require
+  independent authentication; no offline-policy skill or promotion is established.
+
+Both paths reuse the existing exact timestamp, bounded decimal and artifact
+contracts. The forecast-calibration entry point also isolates arithmetic
+from ambient caller contexts; its existing dispatched results are preserved.
+The synthetic RL inventory study remains separate from logged-policy evidence.
+
 ## Safety boundaries and verification
 
 - All models are off by default, paper-only, and recorded in input identity.
