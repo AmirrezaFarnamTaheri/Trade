@@ -36,7 +36,7 @@ from .evidence_contract import (
     freeze_registration,
     resolve_registered_fee,
 )
-from .forward_helpers import _extract_2h_breakout_sequences
+from .forward_helpers import _extract_2h_breakout_sequences, load_gru_training_panels
 from .gru_engine import EnsembleGRU
 from .io_utils import (
     append_jsonl_locked,
@@ -178,16 +178,11 @@ def train_and_freeze_gru_ignition(
     gold_symbol: str = "XAUTUSDT",
 ) -> dict:
     """Train 3-seed EnsembleGRU on strictly pre-registration 2h breakouts and save frozen JSON weights."""
-    cutoff = as_of or datetime.now(UTC)
+    cutoff = as_of if as_of is not None else datetime.now(UTC)
     purge_cutoff = cutoff - timedelta(hours=48)
     slow_syms = tuple(gold_symbol if s == "XAUTUSDT" else s for s in BASE_13_SYMBOLS)
 
-    con = open_readonly_market_db(db_path)
-    try:
-        panel_1d = {s: load_keyed_candles(con, s, "1d", limit=2500) for s in slow_syms}
-        panel_1h = {s: load_keyed_candles(con, s, "1h", limit=26000) for s in IGNITION_18_CRYPTO}
-    finally:
-        con.close()
+    panel_1d, panel_2h = load_gru_training_panels(db_path, slow_syms, IGNITION_18_CRYPTO, cutoff)
 
     sigs_1d = compute_slow_sleeves(panel_1d, slow_syms, gold_symbol=gold_symbol)
     daily_breadth: dict[str, float] = {}
@@ -196,7 +191,6 @@ def train_and_freeze_gru_ignition(
         if first and first.crypto_breadth is not None:
             daily_breadth[ts.date().isoformat()] = first.crypto_breadth
 
-    panel_2h = {s: resample_hourly_to_bucket(panel_1h[s], 2, offset_hours=0) for s in IGNITION_18_CRYPTO}
     dts, _, xs, ys = _extract_2h_breakout_sequences(panel_2h, IGNITION_18_CRYPTO, daily_breadth)
     keep = [k for k, dt in enumerate(dts) if dt < purge_cutoff]
     if len(keep) < 80:
@@ -211,6 +205,7 @@ def train_and_freeze_gru_ignition(
         "model_id": "GRU_IGNITION_18_2H_V1",
         "trained_at": cutoff.isoformat(),
         "purge_cutoff_utc": purge_cutoff.isoformat(),
+        "training_data_scope": "ARCHIVED_VINTAGES_AT_FREEZE_NOT_EVENT_TIME_ATTESTATION",
         "episodes": len(keep),
         "base_win_rate": round(base_rate, 4),
         "seq_len": 36,

@@ -187,6 +187,95 @@ effective_episodes_gate_passed field reflects the exact comparison. Neither
 rounding a just-insufficient sample up nor rounding equal weights down can
 change the support decision.
 
+## Larger intraday research studies
+
+Use the existing research fitter with complete contiguous 1m, 3m, 5m,
+15m, 30m or 1h close history. The optional offline-only study accepts up
+to 600,000 base closes per input; the application artifact limit stays
+at 1,000. The cap bounds input size, not guaranteed runtime or memory
+usage at the maximum. Use multiple predetermined windows for longer
+histories. Keep the original input and evidence alongside the output.
+
+```sh
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-15m.json --intraday-research
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-1h.json --intraday-research --horizon-steps 4
+uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --intraday-research --fit-only
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json scored.json --intraday-research --score-frozen frozen.json
+```
+With one-minute input, add `--intraday-research --walk-forward 2 --horizon-steps 15 --cost-bps 1`
+to simulate 15-minute trades at a hypothetical cost of one basis point per side.
+The direction rule goes long above 50% predicted probability. The selective rule
+also requires positive expected net return. It weights the training mean exit/entry
+price ratios for up and non-up targets by the forecast probabilities. Both rules
+enter by default one base close after the decision and exit at the target close. Net return
+is the price ratio times (10000 - cost) / (10000 + cost), minus one. Abstentions
+contribute zero per opportunity. A fold with no trades has no per-trade mean.
+This assumes stable conditional payoffs and does not model depth or actual fills.
+
+Use `--entry-delay 2 --spread-bps 2 --slippage-bps 1` with `--cost-bps 1`
+to wait two base periods and stress the close as a midpoint proxy. Entry must
+precede exit. In this scenario the cost flag covers fees only. Avoid including
+spread or slippage twice. Half the full spread plus per-side slippage gives
+the adverse movement A in basis points. Multiply the gross price ratio by
+(10000 - A) / (10000 + A) before applying fees. Both training payoffs and
+test returns use the same delay. Defaults are one period and zero extra costs.
+
+For expanding-window evaluation, use `--intraday-research --walk-forward 2`
+with an input whose first cutoff leaves at least two 90-day test windows plus
+one embargo period per window. For 2024 minute bars, use a July 1 UTC cutoff
+and `--horizon-steps 15`. Each fold fits only the prefix through its cutoff,
+then skips the first target. Later fits include earlier test history. Each
+fold must retain at least 2,000 scored targets. Walk-forward fits allow up to
+5,000 solver iterations. Single fits retain the 1,000 iteration limit. Both
+reject convergence warnings and record the limit and actual iteration counts.
+Scores share market history
+and are retrospective. Brier scores alone do not measure execution costs or net returns.
+
+
+The examples above assume 15m input. The existing Binance archive script
+can prepare the exact source/bars/train_end JSON and its source manifest
+from a bounded calendar window. For example, prepare one year of one-minute
+BTCUSDT candles (2024 has 527,040 minutes) and score a 15m horizon:
+
+```sh
+uv run --no-sync python scripts/binance_archive.py prepare-intraday BTCUSDT 1m --start 2024-01-01T00:00:00Z --train-end 2024-08-28T00:00:00Z --end 2025-01-01T00:00:00Z --output study-btc-1m --fetch-missing
+uv run --no-sync python scripts/fit_direction_networks.py study-btc-1m/input.json study-btc-15m.json --intraday-research --horizon-steps 15
+```
+
+The cache uses the existing data/binance-public/<interval> directory
+layout (override with --cache). Place named monthly ZIP and .CHECKSUM
+files together there; omit --fetch-missing for strictly offline preparation.
+Missing files may be fetched from the public archive without credentials.
+The loader checks file hashes, exact decimal closes, monthly membership,
+source inclusive closing clocks and every selected period; it never
+fills holes or silently overwrites cached revisions. Milliseconds before
+2025 and microseconds from 2025 onward are normalized to exclusive UTC
+period ends. Keep the original ZIPs, checksums and manifest.json with
+input.json. The manifest binds the assembled sample and file identities;
+assembly time is not an original receipt or independent source attestation.
+Monthly archives must be published before they can be used. Select markets,
+dates and horizons before seeing test scores. For a fit-only freeze set
+--end equal to --train-end, use --fit-only in the fitter, and retain the
+frozen input and its manifest separately.
+
+Each larger study requires at least 5,000 training pairs over 180 calendar
+days, and at least 2,000 test outcomes over 90 calendar days after a
+one-target-period embargo. These are screening floors, not a significance
+or promotion claim. Explicit horizons aggregate consecutive complete
+base periods (maximum 12h) and reject any partial cutoff or tail.
+Train only on the prefix; a fit-only input must stop at that cutoff.
+The same fixed five-return, linear and two-hidden-layer network contracts
+are reused; no automatic test selection. For a previously frozen model,
+the score-only command uses the saved horizon
+and weights, never refits, and requires exact base and projected training
+prefix identities. It records the frozen artifact digest and both frozen
+source identities. Preserve the original frozen file; self-reported hashes
+do not establish independently protected prospective evidence. The offline
+result records both projected and original source identities. Nonoverlapping targets do not imply independent
+observations. Establish actual skill using protected future cohorts,
+dependence-aware inference, realistic execution, and the existing
+independent custody protocol.
+
 ## Safety boundaries and verification
 
 - All models are off by default, paper-only, and recorded in input identity.
