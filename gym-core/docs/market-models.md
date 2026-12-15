@@ -187,6 +187,45 @@ effective_episodes_gate_passed field reflects the exact comparison. Neither
 rounding a just-insufficient sample up nor rounding equal weights down can
 change the support decision.
 
+## Larger intraday research studies
+
+Use the existing research fitter with complete contiguous 1m, 3m, 5m,
+15m, 30m or 1h close history. The optional offline-only study accepts up
+to 600,000 base closes per input; the application artifact limit stays
+at 1,000. The cap bounds input size, not guaranteed runtime or memory
+usage at the maximum. Use multiple predetermined windows for longer
+histories. Keep the original input and evidence alongside the output.
+
+```sh
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-15m.json --intraday-research
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-1h.json --intraday-research --horizon-steps 4
+uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --intraday-research --fit-only
+```
+
+The example assumes 15m input. Use the existing source/bars/train_end JSON
+contract, including the canonical full-sample digest. When importing
+Binance public monthly spot archives, retain the original checksums, source
+paths and retrieval times; normalize milliseconds before 2025 and
+microseconds from 2025 onward, and use exclusive period ends. Archive
+retrieval is not an event-time receipt. Select markets, dates and horizons
+before seeing test scores.
+
+Each larger study requires at least 5,000 training pairs over 180 calendar
+days, and at least 2,000 test outcomes over 90 calendar days after a
+one-target-period embargo. These are screening floors, not a significance
+or promotion claim. Explicit horizons aggregate consecutive complete
+base periods (maximum 12h) and reject any partial cutoff or tail.
+Train only on the prefix; a fit-only input must stop at that cutoff.
+The same fixed five-return, linear and two-hidden-layer network contracts
+are reused; no automatic test selection. For a previously frozen model,
+reconstruct the matching projection via project_intraday_closes and use
+historical_network_research with the saved model, retaining the original
+source digest. The offline result records both projected and original
+source identities. Nonoverlapping targets do not imply independent
+observations. Establish actual skill using protected future cohorts,
+dependence-aware inference, realistic execution, and the existing
+independent custody protocol.
+
 ## Safety boundaries and verification
 
 - All models are off by default, paper-only, and recorded in input identity.

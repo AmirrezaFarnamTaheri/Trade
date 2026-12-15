@@ -73,7 +73,10 @@ def _forecast_calibration(as_of, observations):
                           "independent selection, feed authenticity, forecast profitability or a trading recommendation."}
 
 
-def _close_history(source, bars):
+MAX_RESEARCH_CLOSES = 600_000
+
+
+def _close_history(source, bars, *, max_rows=1000):
     fields(source, "provider instrument interval_seconds retrieved_at evidence_ref sample_sha256")
     for key in ("provider", "instrument", "evidence_ref"):
         text(source[key], key)
@@ -82,8 +85,8 @@ def _close_history(source, bars):
     seconds = source["interval_seconds"]
     if type(seconds) is not int or not 1 <= seconds <= 604800:
         raise ValueError("a bounded fixed interval in seconds is required")
-    if type(bars) is not list or not 6 <= len(bars) <= 1000:
-        raise ValueError("require 6..1000 complete historical closes")
+    if type(bars) is not list or not 6 <= len(bars) <= max_rows:
+        raise ValueError(f"require 6..{max_rows} complete historical closes")
     closes, ends = [], []
     for row in bars:
         fields(row, "start_at end_at close")
@@ -165,8 +168,8 @@ def _network_features(closes, index):
                  for left, right in zip(window[:-1], window[1:], strict=True))
 
 
-def _network_history(source, bars, train_end):
-    closes, ends = _close_history(source, bars)
+def _network_history(source, bars, train_end, *, max_rows=1000):
+    closes, ends = _close_history(source, bars, max_rows=max_rows)
     boundary, split = _split_boundary(ends, train_end)
     if split - 6 < 64:
         raise ValueError("require at least 64 training pairs")
@@ -181,9 +184,10 @@ def _network_training_rows(closes, split):
                  for index in range(6, split))
 
 
-def network_direction_training_data(source, bars, train_end):
+def network_direction_training_data(source, bars, train_end, *, research=False):
     """Shared training-prefix interface for the optional external research fitter."""
-    closes, _, split, metadata = _network_history(source, bars, train_end)
+    closes, _, split, metadata = _network_history(
+        source, bars, train_end, max_rows=MAX_RESEARCH_CLOSES if research else 1000)
     return metadata, _network_training_rows(closes, split)
 
 
@@ -247,18 +251,27 @@ def historical_network_diagnostics(source, bars, train_end, model):
     Decimal inference with ReLU and sigmoid logits clipped at +/-40. No
     optional ML dependency, fitting, selection or execution in the application.
     """
-    closes, ends, split, metadata = _network_history(source, bars, train_end)
-    if len(closes) - split < 16:
+    return _historical_network_diagnostics(source, bars, train_end, model, max_rows=1000, embargo=0)
+
+
+def historical_network_research(source, bars, train_end, model):
+    """Offline-only scoring with a full target-period embargo after training."""
+    result = _historical_network_diagnostics(source, bars, train_end, model, max_rows=MAX_RESEARCH_CLOSES, embargo=1)
+    return {**result, "embargo_target_periods": 1}
+
+
+def _historical_network_diagnostics(source, bars, train_end, model, *, max_rows, embargo):
+    closes, ends, split, metadata = _network_history(source, bars, train_end, max_rows=max_rows)
+    if len(closes) - split - embargo < 16:
         raise ValueError("require at least 16 subsequent test closes")
     fields(model, "schema training linear deep")
     if model["schema"] != "historical-direction-networks/1" or digest(model["training"]) != digest(metadata):
         raise ValueError("network artifact must bind the exact market, feature and training prefix identity")
-    training = _network_training_rows(closes, split)
-    base_rate = Fraction(sum(target for _, target in training) + 1, len(training) + 2)
+    base_rate = Fraction(sum(closes[i] > closes[i - 1] for i in range(6, split)) + 1, split - 6 + 2)
     with research_decimal_context(160):
         networks = {key: _network_layers(model[key], shape) for key, shape in _NETWORK_SHAPES.items()}
         baseline = Decimal(base_rate.numerator) / Decimal(base_rate.denominator)
-        rows, losses, skills = _score_networks(closes, ends, split, baseline, networks)
+        rows, losses, skills = _score_networks(closes, ends, split + embargo, baseline, networks)
     return {"status": "RETROSPECTIVE_DIAGNOSTIC_ONLY", "source": dict(source), **metadata,
             "model_sha256": digest(model), "training_baseline_probability": str(base_rate),
             "test_samples": len(rows), "brier_losses": losses, "brier_skill_scores": skills,
@@ -268,3 +281,20 @@ def historical_network_diagnostics(source, bars, train_end, model):
             "execution_modeled": False, "funded_authority": False,
             "limitation": "Frozen declared weights and retrieved closes; the training-prefix hash does not prove how weights were fitted. "
                           "No original receipt evidence, independent holdout, realized costs or trading-performance claim."}
+
+
+
+def project_intraday_closes(source, bars, train_end, *, horizon_steps):
+    """Project a verified base series into disjoint complete prediction periods."""
+    _, ends = _close_history(source, bars, max_rows=MAX_RESEARCH_CLOSES)
+    seconds = source["interval_seconds"]
+    if seconds not in (60, 180, 300, 900, 1800, 3600):
+        raise ValueError("intraday research requires a 1m..1h base clock")
+    if type(horizon_steps) is not int or not 1 <= horizon_steps <= 43200 // seconds:
+        raise ValueError("prediction horizon must be a positive whole number of base periods, at most 12h")
+    _, split = _split_boundary(ends, train_end)
+    if split % horizon_steps or len(bars) % horizon_steps:
+        raise ValueError("training and series end must align with complete prediction periods")
+    projected = [{"start_at": bars[i]["start_at"], "end_at": bars[i + horizon_steps - 1]["end_at"],
+                  "close": bars[i + horizon_steps - 1]["close"]} for i in range(0, len(bars), horizon_steps)]
+    return {**source, "interval_seconds": seconds * horizon_steps, "sample_sha256": digest(projected)}, projected

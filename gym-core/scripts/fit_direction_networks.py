@@ -13,12 +13,18 @@ from __future__ import annotations
 import argparse
 import json
 import warnings
+from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
 
 from gym.domain.artifact_evaluation import evaluate_artifact
-from gym.domain.forecast_evaluation import network_direction_training_data
+from gym.domain.forecast_evaluation import (
+    historical_network_research,
+    network_direction_training_data,
+    project_intraday_closes,
+)
 from gym.domain.market_models import fields
+from gym.domain.model import parse_observation_time
 from gym.domain.strategy import digest
 
 SEED = 17
@@ -34,7 +40,7 @@ def _layer(weights, bias):
             "bias": [_coefficient(value) for value in bias]}
 
 
-def fit_network_artifact(source, bars, train_end, *, require_prefix=False):
+def fit_network_artifact(source, bars, train_end, *, require_prefix=False, research=False):
     # Optional fitting dependencies belong to this research script only.
     import numpy
     import scipy
@@ -44,11 +50,12 @@ def fit_network_artifact(source, bars, train_end, *, require_prefix=False):
     from sklearn.neural_network import MLPClassifier
     from threadpoolctl import threadpool_limits
 
-    metadata, rows = network_direction_training_data(source, bars, train_end)
+    metadata, rows = network_direction_training_data(source, bars, train_end, research=research)
     if require_prefix and metadata["training_samples"] + 6 != len(bars):
         raise ValueError("fit-only input must end exactly at the training cutoff")
     features = [[float(value) for value in row] for row, _ in rows]
     targets = [target for _, target in rows]
+    del rows
     if len(set(targets)) != 2:
         raise ValueError("both direction classes must occur in the training prefix")
     linear = LogisticRegression(C=1.0, solver="lbfgs", max_iter=MAX_ITER, random_state=SEED)
@@ -76,16 +83,57 @@ def run_study(parameters):
     return {"artifact": artifact, "evaluation": evaluate_artifact(artifact), "fit": fit}
 
 
+def prepare_intraday_study(parameters, *, horizon_steps, fit_only=False):
+    """Apply explicit research screening floors, not statistical qualification."""
+    fields(parameters, "source bars train_end")
+    source, bars = project_intraday_closes(**parameters, horizon_steps=horizon_steps)
+    boundary = parse_observation_time(parameters["train_end"])
+    start = parse_observation_time(bars[0]["start_at"])
+    end = parse_observation_time(bars[-1]["end_at"])
+    step = timedelta(seconds=source["interval_seconds"])
+    split = (boundary - start) // step
+    if split - 6 < 5000:
+        raise ValueError("intraday research requires at least 5000 training pairs per horizon")
+    if boundary - start < timedelta(days=180):
+        raise ValueError("intraday research requires at least 180 days of training calendar coverage")
+    if fit_only and boundary != end:
+        raise ValueError("fit-only input must end exactly at the training cutoff")
+    if not fit_only:
+        if len(bars) - split - 1 < 2000:
+            raise ValueError("intraday research requires at least 2000 test pairs after embargo per horizon")
+        if end - boundary - step < timedelta(days=90):
+            raise ValueError("intraday research requires at least 90 days of test calendar coverage after embargo")
+    return {"source": source, "bars": bars, "train_end": parameters["train_end"]}
+
+
+def run_intraday_study(parameters, *, horizon_steps, fit_only=False):
+    projected = prepare_intraday_study(parameters, horizon_steps=horizon_steps, fit_only=fit_only)
+    model, fit = fit_network_artifact(**projected, require_prefix=fit_only, research=True)
+    result = {"mode": "PAPER_ONLY", "funded_authority": False, "order_submitted": False,
+              "research_only": True, "original_source": parameters["source"], "source": projected["source"],
+              "horizon_steps": horizon_steps, "train_end": projected["train_end"], "model": model,
+              "model_sha256": digest(model), "fit": fit, "independent_freeze_verified": False}
+    if not fit_only:
+        result["evaluation"] = historical_network_research(**projected, model=model)
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--fit-only", action="store_true", help="Freeze weights without requiring future outcomes")
+    parser.add_argument("--intraday-research", action="store_true", help="Use the larger offline-only intraday study")
+    parser.add_argument("--horizon-steps", type=int, default=1, help="Nonoverlapping prediction periods in base clocks")
     args = parser.parse_args(argv)
+    if args.horizon_steps != 1 and not args.intraday_research:
+        parser.error("--horizon-steps requires --intraday-research")
     if args.output.exists():
         parser.error("study output already exists; preserve historical evidence")
     parameters = json.loads(args.input.read_text(encoding="utf-8"))
-    if args.fit_only:
+    if args.intraday_research:
+        result = run_intraday_study(parameters, horizon_steps=args.horizon_steps, fit_only=args.fit_only)
+    elif args.fit_only:
         fields(parameters, "source bars train_end")
         model, fit = fit_network_artifact(**parameters, require_prefix=True)
         result = {"model": model, "model_sha256": digest(model), "source": parameters["source"], "fit": fit,
