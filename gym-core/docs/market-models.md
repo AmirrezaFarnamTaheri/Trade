@@ -207,7 +207,10 @@ with an input whose first cutoff leaves at least two 90-day test windows plus
 one embargo period per window. For 2024 minute bars, use a July 1 UTC cutoff
 and `--horizon-steps 15`. Each fold fits only the prefix through its cutoff,
 then skips the first target. Later fits include earlier test history. Each
-fold must retain at least 2,000 scored targets. Scores share market history
+fold must retain at least 2,000 scored targets. Walk-forward fits allow up to
+5,000 solver iterations. Single fits retain the 1,000 iteration limit. Both
+reject convergence warnings and record the limit and actual iteration counts.
+Scores share market history
 and are retrospective. They do not measure execution costs or net returns.
 
 

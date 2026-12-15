@@ -30,6 +30,7 @@ from gym.domain.strategy import digest
 
 SEED = 17
 MAX_ITER = 1000
+WALK_FORWARD_MAX_ITER = 5000
 
 
 def _coefficient(value):
@@ -41,7 +42,7 @@ def _layer(weights, bias):
             "bias": [_coefficient(value) for value in bias]}
 
 
-def fit_network_artifact(source, bars, train_end, *, require_prefix=False, research=False):
+def fit_network_artifact(source, bars, train_end, *, require_prefix=False, research=False, max_iter=MAX_ITER):
     # Optional fitting dependencies belong to this research script only.
     import numpy
     import scipy
@@ -59,9 +60,9 @@ def fit_network_artifact(source, bars, train_end, *, require_prefix=False, resea
     del rows
     if len(set(targets)) != 2:
         raise ValueError("both direction classes must occur in the training prefix")
-    linear = LogisticRegression(C=1.0, solver="lbfgs", max_iter=MAX_ITER, random_state=SEED)
+    linear = LogisticRegression(C=1.0, solver="lbfgs", max_iter=max_iter, random_state=SEED)
     deep = MLPClassifier(hidden_layer_sizes=(8, 4), activation="relu", solver="lbfgs", alpha=0.1,
-                         max_iter=MAX_ITER, random_state=SEED, early_stopping=False)
+                         max_iter=max_iter, random_state=SEED, early_stopping=False)
     with threadpool_limits(limits=1), warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
         linear.fit(features, targets)
@@ -70,7 +71,7 @@ def fit_network_artifact(source, bars, train_end, *, require_prefix=False, resea
              "linear": [_layer(linear.coef_, linear.intercept_)],
              "deep": [_layer(weights.T, bias) for weights, bias in zip(deep.coefs_, deep.intercepts_, strict=True)]}
     fit = {"implementation": "scikit-learn", "sklearn_version": sklearn.__version__, "numpy_version": numpy.__version__,
-           "scipy_version": scipy.__version__, "seed": SEED, "max_iter": MAX_ITER, "linear_c": 1.0,
+           "scipy_version": scipy.__version__, "seed": SEED, "max_iter": max_iter, "linear_c": 1.0,
            "deep_alpha": 0.1, "solver": "lbfgs", "hidden_layers": [8, 4], "activation": "relu",
            "linear_iterations": int(linear.n_iter_[0]), "deep_iterations": int(deep.n_iter_),
            "test_selection_performed": False, "independent_training_attested": False}
@@ -177,7 +178,8 @@ def walk_forward(parameters, *, horizon_steps, folds):
         start = split + remaining * index // folds
         end = split + remaining * (index + 1) // folds
         boundary = bars[start - 1]["end_at"]
-        model, fit = fit_network_artifact(**window(start, boundary), require_prefix=True, research=True)
+        model, fit = fit_network_artifact(
+            **window(start, boundary), require_prefix=True, research=True, max_iter=WALK_FORWARD_MAX_ITER)
         evaluation = historical_network_research(**window(end, boundary), model=model)
         results.append({"train_end": boundary, "test_end": bars[end - 1]["end_at"],
                         "base_prefix_sha256": digest(parameters["bars"][:start * horizon_steps]),

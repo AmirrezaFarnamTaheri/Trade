@@ -205,7 +205,8 @@ def test_walk_forward_refits_only_prefix_and_embargoes_each_fold(monkeypatch):
     data = history(count=9501, split=5006)
     sizes = []
 
-    def fit(source, bars, train_end, *, require_prefix, research):
+    def fit(source, bars, train_end, *, require_prefix, research, max_iter):
+        assert max_iter == 5000
         assert require_prefix and research and train_end == bars[-1]["end_at"]
         assert source["sample_sha256"] == digest(bars)
         sizes.append(len(bars))
