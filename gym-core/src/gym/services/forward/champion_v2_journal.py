@@ -50,7 +50,10 @@ from .evidence_contract import (
     freeze_registration,
     resolve_registered_fee,
 )
-from .forward_helpers import _extract_11feat_coiled_spring_dataset
+from .forward_helpers import (
+    _extract_11feat_coiled_spring_dataset,
+    load_gru_training_panels,
+)
 from .gru_engine import EnsembleGRU
 from .io_utils import (
     append_jsonl_locked,
@@ -78,18 +81,12 @@ def _resample_2h_phase_closed(
 
 def train_and_freeze_v2_gru(db_path: Path, model_path: Path, *, as_of: datetime | None = None) -> dict:
     """Train & freeze 11-feature Coiled-Spring 3-seed EnsembleGRU on exact path-dependent net trade P&L."""
-    cutoff = as_of or datetime.now(UTC)
+    cutoff = as_of if as_of is not None else datetime.now(UTC)
     purge_cutoff = cutoff - timedelta(hours=48)
-    con = open_readonly_market_db(db_path)
-    try:
-        panel_13 = {s: load_keyed_candles(con, s, "1d", limit=2500) for s in BASE_13_SYMBOLS}
-        panel_1h = {s: load_keyed_candles(con, s, "1h", limit=26000) for s in IGNITION_18_CRYPTO}
-    finally:
-        con.close()
+    panel_13, p2h_0 = load_gru_training_panels(db_path, BASE_13_SYMBOLS, IGNITION_18_CRYPTO, cutoff)
 
     sigs_13 = compute_slow_sleeves(panel_13, BASE_13_SYMBOLS)
     daily_breadth = extract_daily_breadth(sigs_13)
-    p2h_0 = {s: resample_hourly_to_bucket(panel_1h[s], 2, offset_hours=0) for s in IGNITION_18_CRYPTO}
     dts, _, xs11, _, y_path = _extract_11feat_coiled_spring_dataset(p2h_0, IGNITION_18_CRYPTO, daily_breadth)
     keep = [k for k, dt in enumerate(dts) if dt < purge_cutoff]
     if len(keep) < 80:
@@ -104,6 +101,7 @@ def train_and_freeze_v2_gru(db_path: Path, model_path: Path, *, as_of: datetime 
         "model_id": "GRU_IGNITION_11FEAT_PATHPNL_V2",
         "trained_at": cutoff.isoformat(),
         "purge_cutoff_utc": purge_cutoff.isoformat(),
+        "training_data_scope": "ARCHIVED_VINTAGES_AT_FREEZE_NOT_EVENT_TIME_ATTESTATION",
         "episodes": len(keep),
         "task": "regression_exact_path_pnl",
         "seq_len": 36,
