@@ -249,7 +249,7 @@ def test_artifact_dispatch_preserves_research_only_authority(model):
     if model == "historical-direction-calibration":
         source, bars, split = direction_case()
         params = {"source": source, "bars": bars, "train_end": split}
-        expected = direction(**{"source": source, "bars": bars, "train_end": split})
+        expected = direction(source=source, bars=bars, train_end=split)
     else:
         plan, episodes, cutoff = logged_case()
         params = {"plan": plan, "episodes": episodes, "as_of": cutoff}
@@ -259,3 +259,44 @@ def test_artifact_dispatch_preserves_research_only_authority(model):
     assert result["mode"] == "PAPER_ONLY" and not result["funded_authority"] and not result["order_submitted"]
     with pytest.raises(ValueError):
         evaluate_artifact({"model": model, "parameters": {**params, "funded_authority": True}})
+
+
+def test_equal_nonterminating_importance_weights_meet_exact_sample_threshold():
+    plan, episodes, cutoff = logged_case()
+    plan["min_effective_episodes"] = 4
+    for episode in episodes:
+        step = episode["steps"][0]
+        step.update(action="A", behavior_probabilities={"A": "0.3", "B": "0.7"},
+                    target_probabilities={"A": "0.1", "B": "0.9"})
+    plan["episodes_sha256"] = digest(episodes)
+    result = logged(plan, episodes, cutoff)
+    assert result["status"] == "DIAGNOSTIC_ONLY"
+    assert Decimal(result["effective_episodes"]) == 4
+    assert Decimal(result["estimates"]["ordinary_is_mean_reward"]) == 1
+    assert Decimal(result["estimates"]["self_normalized_is_mean_reward"]) == 3
+
+
+def test_near_equal_trajectory_weights_cannot_round_up_to_sample_threshold():
+    plan, episodes, cutoff = logged_case()
+    plan.update(horizon=2, min_effective_episodes=4)
+    with localcontext() as context:
+        context.prec = 100
+        hi, lo = (format(Decimal("0.5") + sign * Decimal("1e-60"), "f") for sign in (1, -1))
+    for i, episode in enumerate(episodes):
+        first = episode["steps"][0]
+        first.update(action="A", target_probabilities={"A": "0.5", "B": "0.5"})
+        second = deepcopy(first)
+        second.update(decision_at=first["reward_known_at"], state_available_at=first["reward_known_at"],
+                      action_evidence_sha256=f"{i + 30:064x}", reward_evidence_sha256=f"{i + 40:064x}")
+        if i == 0:
+            first["target_probabilities"] = {"A": hi, "B": lo}
+            second["target_probabilities"] = {"A": lo, "B": hi}
+        episode["steps"].append(second)
+    plan["episodes_sha256"] = digest(episodes)
+    result = logged(plan, episodes, cutoff)
+    assert result["status"] == "INSUFFICIENT_EFFECTIVE_EPISODES" and result["estimates"] is None
+
+
+def test_exact_weight_arithmetic_has_a_bounded_common_denominator():
+    with pytest.raises(ValueError, match="arithmetic budget"):
+        offline_policy_evaluation._integer_weights([(Fraction(1, (1 << 32768) + 1), Fraction(0))])

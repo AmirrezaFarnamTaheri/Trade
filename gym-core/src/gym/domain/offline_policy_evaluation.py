@@ -1,6 +1,8 @@
 """Bounded logged-policy diagnostics, separate from the synthetic inventory MDP."""
 
 from decimal import Decimal
+from fractions import Fraction
+from math import lcm
 
 from .market_models import decimal, fields
 from .model import iso, parse_observation_time
@@ -75,7 +77,7 @@ def _step(step, start, end, previous, evidence, *, same_policy):
     if behavior[action] <= 0:
         raise ValueError("observed action requires positive behavior probability")
     unsupported = sum(target[key] > 0 and behavior[key] == 0 for key in allowed)
-    return (decision, known), target[action] / behavior[action], _reward(step["net_reward"]), unsupported
+    return (decision, known), Fraction(target[action]) / Fraction(behavior[action]), Fraction(_reward(step["net_reward"])), unsupported
 
 
 def _episodes(plan, episodes, start, end):
@@ -94,7 +96,7 @@ def _episodes(plan, episodes, start, end):
         first = parse_observation_time(steps[0]["decision_at"]) if type(steps[0]) is dict and "decision_at" in steps[0] else None
         if first is None or (previous_episode is not None and not (previous_episode[0] < first and previous_episode[1] <= first)):
             raise ValueError("logged episodes must be ordered and nonoverlapping")
-        previous, weight, reward = None, Decimal(1), Decimal(0)
+        previous, weight, reward = None, Fraction(1), Fraction(0)
         for step in steps:
             previous, ratio, net, missing = _step(step, start, end, previous, evidence,
                 same_policy=plan["policy_sha256"] == plan["behavior_policy_sha256"])
@@ -108,22 +110,40 @@ def _episodes(plan, episodes, start, end):
     return values, unsupported
 
 
+def _integer_weights(values):
+    """Use exact common integer weights; bound denominator growth before summing."""
+    scale = 1
+    for weight, _ in values:
+        scale = lcm(scale, weight.denominator)
+        if scale.bit_length() > 32768:
+            raise ValueError("logged weight arithmetic budget exceeded")
+    return [weight.numerator * (scale // weight.denominator) for weight, _ in values], scale
+
+
+def _decimal_text(value):
+    value = Fraction(value)
+    return str(Decimal(value.numerator) / Decimal(value.denominator))
+
+
 def _estimates(values, unsupported, minimum):
-    total = sum(weight for weight, _ in values)
-    squares = sum(weight * weight for weight, _ in values)
-    effective = total * total / squares if squares else Decimal(0)
-    result = {"status": "DIAGNOSTIC_ONLY", "effective_episodes": str(effective),
-              "nonzero_weight_episodes": sum(weight > 0 for weight, _ in values),
-              "max_normalized_weight": str(max(weight for weight, _ in values) / total) if total else None,
-              "behavior_mean_reward": str(sum(reward for _, reward in values) / len(values)), "estimates": None}
+    weights, scale = _integer_weights(values)
+    total = sum(weights)
+    squares = sum(weight * weight for weight in weights)
+    effective = Fraction(total * total, squares) if squares else Fraction(0)
+    sufficient = effective >= minimum
+    result = {"status": "DIAGNOSTIC_ONLY", "effective_episodes": _decimal_text(effective),
+              "effective_episodes_gate_passed": sufficient, "weight_arithmetic": "EXACT_BOUNDED_RATIONAL",
+              "nonzero_weight_episodes": sum(weight > 0 for weight in weights),
+              "max_normalized_weight": _decimal_text(Fraction(max(weights), total)) if total else None,
+              "behavior_mean_reward": _decimal_text(sum(reward for _, reward in values) / len(values)), "estimates": None}
     if unsupported:
         result.update(status="INSUFFICIENT_ACTION_SUPPORT")
-    elif effective < minimum:
+    elif not sufficient:
         result.update(status="INSUFFICIENT_EFFECTIVE_EPISODES")
     else:
-        weighted = sum(weight * reward for weight, reward in values)
-        result["estimates"] = {"ordinary_is_mean_reward": str(weighted / len(values)),
-                               "self_normalized_is_mean_reward": str(weighted / total)}
+        weighted = sum(weight * reward for weight, (_, reward) in zip(weights, values, strict=True))
+        result["estimates"] = {"ordinary_is_mean_reward": _decimal_text(weighted / (scale * len(values))),
+                               "self_normalized_is_mean_reward": _decimal_text(weighted / total)}
     return result
 
 
@@ -146,5 +166,6 @@ def logged_policy_diagnostics(plan, episodes, as_of):
             "independent_custody": False, "offline_policy_skill_established": False, "funded_authority": False,
             "limitation": "Declared complete finite-horizon logs and undiscounted net rewards only. "
                           "Action support is checked on observed states, not all counterfactual trajectories. "
+                          "Effective-episode decisions use exact rational weights; displayed values are rounded. "
                           "Importance estimates require correct behavior propensities, frozen target probabilities, "
                           "comparable rewards and valid trajectory sampling. No independent qualification or trade authority."}

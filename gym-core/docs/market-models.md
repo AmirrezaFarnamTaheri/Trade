@@ -142,6 +142,51 @@ contracts. The forecast-calibration entry point also isolates arithmetic
 from ambient caller contexts; its existing dispatched results are preserved.
 The synthetic RL inventory study remains separate from logged-policy evidence.
 
+## Frozen deep-learning and linear direction comparison
+
+`historical-network-calibration` accepts `source`, `bars`, `train_end`, and
+`model`. It reuses the same historical close and exact split contracts.
+Five preceding simple returns, scaled by ten and clipped to [-1, 1], are
+computed from the six completed closes strictly before the outcome close.
+At least 64 training pairs and (for scoring only) 16 test closes are required.
+The artifact schema `historical-direction-networks/1` binds the provider,
+instrument, interval, exact training boundary, training sample digest and
+feature specification. The linear network has shape 5-1; the deep network
+has shape 5-8-4-1, two ReLU hidden layers and a sigmoid output (logits clipped
+at +/-40). Coefficients are bounded signed decimal strings. The application
+validates shapes and evaluates fixed weights using its existing Decimal
+policy. The training-only Laplace-smoothed base rate, linear benchmark and
+deep candidate share every scored outcome. Training identity does not
+independently authenticate the fitting procedure or original feed receipt.
+
+Fit using the existing optional research group, not application dependencies:
+
+```sh
+uv sync --group research
+uv run --no-sync python scripts/fit_direction_networks.py input.json output.json
+uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --fit-only
+```
+
+The input contains source, bars and train_end. The first command fits and
+scores a retrospective sample; the second requires the supplied closes to
+end at the training cutoff and can freeze weights before any future outcome
+is present. Output is create-only. For later evaluation, combine the frozen
+model with the matching training prefix and newly available closes via the
+existing artifact evaluator. The script fixes the logistic and MLP
+architectures, L-BFGS configuration and seed, rejects one-class training
+and convergence failures, and records library versions. No test tuning or
+independent custody is claimed. Use the existing prospective trial and
+custody contracts for any eventual promotion; this scorer alone is not a
+promotion gate.
+
+Logged-policy diagnostics now use bounded exact rational trajectory weights,
+reward arithmetic and effective-episode comparisons. The common denominator
+is limited to 32,768 bits to bound arithmetic work; exceeding it fails closed.
+The displayed effective sample size is Decimal-rounded, while the
+effective_episodes_gate_passed field reflects the exact comparison. Neither
+rounding a just-insufficient sample up nor rounding equal weights down can
+change the support decision.
+
 ## Safety boundaries and verification
 
 - All models are off by default, paper-only, and recorded in input identity.
@@ -153,6 +198,6 @@ The synthetic RL inventory study remains separate from logged-policy evidence.
 - No model is authorized for funded trading or claimed to outperform the
   baseline without independent prospective evidence.
 
-Run `cd gym-core && uvx ruff==0.17.4 check src tests`, then
+Run `cd gym-core && uv run --no-sync ruff check src tests` after syncing the locked development dependencies, then
 `uv run --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q`;
 also use the repository's Linux, Windows, security and browser CI suites.

@@ -99,6 +99,13 @@ def _close_history(source, bars):
     return closes, ends
 
 
+def _split_boundary(ends, train_end):
+    boundary = parse_observation_time(train_end)
+    if boundary not in ends:
+        raise ValueError("training end must match an exact close boundary")
+    return boundary, ends.index(boundary) + 1
+
+
 def _fit_direction(directions, split):
     pairs = list(zip(directions[:split - 2], directions[1:split - 1], strict=True))
     counts = {feature: [0, 0] for feature in (False, True)}
@@ -117,10 +124,7 @@ def historical_direction_diagnostics(source, bars, train_end):
     No execution, model selection, independent holdout or prospective claim.
     """
     closes, ends = _close_history(source, bars)
-    boundary = parse_observation_time(train_end)
-    if boundary not in ends:
-        raise ValueError("training end must match an exact close boundary")
-    split = ends.index(boundary) + 1
+    boundary, split = _split_boundary(ends, train_end)
     if split < 4 or len(closes) - split < 2:
         raise ValueError("require four training closes and at least two subsequent test closes")
     directions = [right > left for left, right in zip(closes[:-1], closes[1:], strict=True)]
@@ -148,3 +152,119 @@ def historical_direction_diagnostics(source, bars, train_end):
             "limitation": "Retrieved close history only; nominal close availability is not an observed receipt. "
                           "A retrospective chronological split is not an independently protected future holdout. "
                           "Direction scores are not net returns, fills, liquidity or executable trading evidence."}
+
+
+_NETWORK_SHAPES = {"linear": (5, 1), "deep": (5, 8, 4, 1)}
+_FEATURE_SPEC = "FIVE_PRIOR_RETURNS_CLIPPED_10PCT_V1"
+
+
+def _network_features(closes, index):
+    """Five exact causal returns, scaled by ten and clipped to [-1, 1]."""
+    window = closes[index - 6:index]
+    return tuple(max(Fraction(-1), min(Fraction(1), 10 * (Fraction(right) / Fraction(left) - 1)))
+                 for left, right in zip(window[:-1], window[1:], strict=True))
+
+
+def _network_history(source, bars, train_end):
+    closes, ends = _close_history(source, bars)
+    boundary, split = _split_boundary(ends, train_end)
+    if split - 6 < 64:
+        raise ValueError("require at least 64 training pairs")
+    metadata = {key: source[key] for key in ("provider", "instrument", "interval_seconds")}
+    metadata.update(train_end=iso(boundary), training_sample_sha256=digest(bars[:split]),
+                    training_samples=split - 6, feature_spec=_FEATURE_SPEC)
+    return closes, ends, split, metadata
+
+
+def _network_training_rows(closes, split):
+    return tuple((_network_features(closes, index), int(closes[index] > closes[index - 1]))
+                 for index in range(6, split))
+
+
+def network_direction_training_data(source, bars, train_end):
+    """Shared training-prefix interface for the optional external research fitter."""
+    closes, _, split, metadata = _network_history(source, bars, train_end)
+    return metadata, _network_training_rows(closes, split)
+
+
+def _network_coefficient(value):
+    if type(value) is not str or len(value) > 64:
+        raise ValueError("network coefficients must be bounded signed decimal strings")
+    result = -decimal(value[1:], "network coefficient") if value.startswith("-") else decimal(value, "network coefficient")
+    if abs(result) > 64:
+        raise ValueError("network coefficient magnitude exceeds 64")
+    return result
+
+
+def _network_layers(layers, shape):
+    if type(layers) is not list or len(layers) != len(shape) - 1:
+        raise ValueError("network layers do not match the fixed architecture")
+    result = []
+    for layer, left, right in zip(layers, shape[:-1], shape[1:], strict=True):
+        fields(layer, "weights bias")
+        weights, bias = layer["weights"], layer["bias"]
+        if (type(weights) is not list or len(weights) != right or type(bias) is not list or len(bias) != right
+                or any(type(row) is not list or len(row) != left for row in weights)):
+            raise ValueError("network dimensions do not match the fixed architecture")
+        result.append((tuple(tuple(_network_coefficient(value) for value in row) for row in weights),
+                       tuple(_network_coefficient(value) for value in bias)))
+    return result
+
+
+def _network_probability(layers, features):
+    values = tuple(Decimal(value.numerator) / Decimal(value.denominator) for value in features)
+    for index, (weights, bias) in enumerate(layers):
+        values = tuple(sum(w * x for w, x in zip(row, values, strict=True)) + b
+                       for row, b in zip(weights, bias, strict=True))
+        if index + 1 < len(layers):
+            values = tuple(max(Decimal(0), value) for value in values)
+    logit = max(Decimal(-40), min(Decimal(40), values[0]))
+    return Decimal(1) / (Decimal(1) + (-logit).exp())
+
+
+def _score_networks(closes, ends, split, baseline, networks):
+    losses = dict.fromkeys(("baseline", "linear", "deep"), Decimal(0))
+    rows = []
+    for index in range(split, len(closes)):
+        features = _network_features(closes, index)
+        target = closes[index] > closes[index - 1]
+        probabilities = {"baseline": baseline, **{key: _network_probability(layers, features)
+                                                  for key, layers in networks.items()}}
+        for key, probability in probabilities.items():
+            losses[key] += (probability - int(target)) ** 2
+        rows.append({"nominal_decision_at": iso(ends[index - 1]), "target_at": iso(ends[index]),
+                     "features_sha256": digest([str(value) for value in features]), "actual_up": target,
+                     **{key + "_probability": str(value) for key, value in probabilities.items()}})
+    means = {key: value / len(rows) for key, value in losses.items()}
+    skill = {key: str(1 - means[key] / means["baseline"]) for key in networks}
+    return rows, {key: str(value) for key, value in means.items()}, skill
+
+
+def historical_network_diagnostics(source, bars, train_end, model):
+    """Compare frozen linear and two-hidden-layer networks, not authenticated training.
+
+    Shared exact close validation and causal features; fixed architecture and
+    Decimal inference with ReLU and sigmoid logits clipped at +/-40. No
+    optional ML dependency, fitting, selection or execution in the application.
+    """
+    closes, ends, split, metadata = _network_history(source, bars, train_end)
+    if len(closes) - split < 16:
+        raise ValueError("require at least 16 subsequent test closes")
+    fields(model, "schema training linear deep")
+    if model["schema"] != "historical-direction-networks/1" or digest(model["training"]) != digest(metadata):
+        raise ValueError("network artifact must bind the exact market, feature and training prefix identity")
+    training = _network_training_rows(closes, split)
+    base_rate = Fraction(sum(target for _, target in training) + 1, len(training) + 2)
+    with research_decimal_context(160):
+        networks = {key: _network_layers(model[key], shape) for key, shape in _NETWORK_SHAPES.items()}
+        baseline = Decimal(base_rate.numerator) / Decimal(base_rate.denominator)
+        rows, losses, skills = _score_networks(closes, ends, split, baseline, networks)
+    return {"status": "RETROSPECTIVE_DIAGNOSTIC_ONLY", "source": dict(source), **metadata,
+            "model_sha256": digest(model), "training_baseline_probability": str(base_rate),
+            "test_samples": len(rows), "brier_losses": losses, "brier_skill_scores": skills,
+            "evaluation_sha256": digest(rows), "evaluation_rows": rows, "training_verified": False,
+            "source_authenticity_verified": False, "point_in_time_availability_verified": False,
+            "prospective_performance_established": False, "independent_evaluation_verified": False,
+            "execution_modeled": False, "funded_authority": False,
+            "limitation": "Frozen declared weights and retrieved closes; the training-prefix hash does not prove how weights were fitted. "
+                          "No original receipt evidence, independent holdout, realized costs or trading-performance claim."}
