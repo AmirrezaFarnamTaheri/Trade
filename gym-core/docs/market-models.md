@@ -202,6 +202,16 @@ uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-1h
 uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --intraday-research --fit-only
 uv run --no-sync python scripts/fit_direction_networks.py intraday.json scored.json --intraday-research --score-frozen frozen.json
 ```
+With one-minute input, add `--intraday-research --walk-forward 2 --horizon-steps 15 --cost-bps 1`
+to simulate 15-minute trades at a hypothetical cost of one basis point per side.
+The direction rule goes long above 50% predicted probability. The selective rule
+also requires positive expected net return. It weights the training mean exit/entry
+price ratios for up and non-up targets by the forecast probabilities. Both rules
+enter one base close after the decision and exit at the target close. Net return
+is the price ratio times (10000 - cost) / (10000 + cost), minus one. Abstentions
+contribute zero per opportunity. A fold with no trades has no per-trade mean.
+This assumes stable conditional payoffs and does not model depth or actual fills.
+
 For expanding-window evaluation, use `--intraday-research --walk-forward 2`
 with an input whose first cutoff leaves at least two 90-day test windows plus
 one embargo period per window. For 2024 minute bars, use a July 1 UTC cutoff
@@ -211,7 +221,7 @@ fold must retain at least 2,000 scored targets. Walk-forward fits allow up to
 5,000 solver iterations. Single fits retain the 1,000 iteration limit. Both
 reject convergence warnings and record the limit and actual iteration counts.
 Scores share market history
-and are retrospective. They do not measure execution costs or net returns.
+and are retrospective. Brier scores alone do not measure execution costs or net returns.
 
 
 The examples above assume 15m input. The existing Binance archive script

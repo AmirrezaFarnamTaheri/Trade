@@ -26,6 +26,7 @@ from gym.domain.forecast_evaluation import (
 from gym.domain.market_models import fields
 from gym.domain.model import parse_observation_time
 from gym.domain.model_provenance import text
+from gym.domain.research_arithmetic import research_decimal_context
 from gym.domain.strategy import digest
 
 SEED = 17
@@ -155,11 +156,62 @@ def score_frozen_intraday_study(parameters, frozen):
             "frozen_artifact_sha256": digest(frozen), "evaluation": evaluation}
 
 
-def walk_forward(parameters, *, horizon_steps, folds):
+def _cost_study(base, horizon, start, rows, bps):
+    """Estimate conditional payoffs on training targets and trade at the next base close."""
+    def close(index):
+        return Decimal(base[index]["close"])
+
+    def gross(index):
+        return close((index + 1) * horizon - 1) / close(index * horizon)
+
+    with research_decimal_context(80):
+        factor = Decimal(10000 - bps) / (10000 + bps)
+        totals = [Decimal(0), Decimal(0)]
+        counts = [0, 0]
+        for index in range(6, start):
+            up = close((index + 1) * horizon - 1) > close(index * horizon - 1)
+            totals[up] += gross(index)
+            counts[up] += 1
+        if not all(counts):
+            raise ValueError("both training directions required for payoff estimation")
+        down_mean, up_mean = (total / count for total, count in zip(totals, counts, strict=True))
+        results = {}
+        for model in ("linear", "deep"):
+            trades = {"direction": 0, "selective": 0}
+            gains = dict.fromkeys(trades, Decimal(0))
+            for index, row in enumerate(rows, start + 1):
+                probability = Decimal(row[model + "_probability"])
+                if probability <= Decimal("0.5"):
+                    continue
+                expected = probability * up_mean + (1 - probability) * down_mean
+                take = factor * expected > 1
+                net = (gross(index) * factor - 1) * 10000
+                trades["direction"] += 1
+                gains["direction"] += net
+                if take:
+                    trades["selective"] += 1
+                    gains["selective"] += net
+            results[model] = {
+                rule: {"trades": n, "abstentions": len(rows) - n,
+                       "mean_net_bps_per_trade": str(gains[rule] / n) if n else None,
+                       "mean_net_bps_per_opportunity": str(gains[rule] / len(rows))}
+                for rule, n in trades.items()}
+        return {"cost_bps_per_side": bps, "entry_delay_base_steps": 1,
+                "training_gross_up": str(up_mean), "training_gross_non_up": str(down_mean),
+                "training_up": counts[1], "training_non_up": counts[0],
+                "observed_fills": False, "models": results}
+
+
+def walk_forward(parameters, *, horizon_steps, folds, cost_bps=None):
     """Expand the training prefix and embargo one target at each refit."""
     if type(folds) is not int or folds < 2:
         raise ValueError("walk-forward requires at least two folds")
     projected = prepare_intraday_study(parameters, horizon_steps=horizon_steps)
+    if cost_bps is not None:
+        if type(cost_bps) is not int or not 0 <= cost_bps < 10000:
+            raise ValueError("cost per side must be an integer in 0..9999 basis points")
+        if horizon_steps < 2:
+            raise ValueError("delayed entry requires at least two base steps")
     bars = projected["bars"]
     step = timedelta(seconds=projected["source"]["interval_seconds"])
     split = (parse_observation_time(parameters["train_end"]) - parse_observation_time(bars[0]["start_at"])) // step
@@ -184,6 +236,9 @@ def walk_forward(parameters, *, horizon_steps, folds):
         results.append({"train_end": boundary, "test_end": bars[end - 1]["end_at"],
                         "base_prefix_sha256": digest(parameters["bars"][:start * horizon_steps]),
                         "model": model, "fit": fit, "evaluation": evaluation})
+        if cost_bps is not None:
+            results[-1]["cost_study"] = _cost_study(
+                parameters["bars"], horizon_steps, start, evaluation["evaluation_rows"], cost_bps)
     return {"mode": "PAPER_ONLY", "research_only": True, "funded_authority": False,
             "order_submitted": False, "independent_freeze_verified": False,
             "original_source": parameters["source"], "horizon_steps": horizon_steps, "folds": results}
@@ -199,7 +254,10 @@ def main(argv=None):
     mode.add_argument("--score-frozen", type=Path, help="Score a saved intraday freeze without refitting")
     parser.add_argument("--intraday-research", action="store_true", help="Use the larger offline-only intraday study")
     parser.add_argument("--horizon-steps", type=int, help="Nonoverlapping prediction periods in base clocks (default 1)")
+    parser.add_argument("--cost-bps", type=int, help="Walk-forward hypothetical cost per side in whole basis points")
     args = parser.parse_args(argv)
+    if args.cost_bps is not None and args.walk_forward is None:
+        parser.error("--cost-bps requires --walk-forward")
     if args.horizon_steps not in (None, 1) and not args.intraday_research:
         parser.error("--horizon-steps requires --intraday-research")
     if args.score_frozen is not None and (not args.intraday_research or args.horizon_steps is not None):
@@ -215,7 +273,7 @@ def main(argv=None):
     elif args.intraday_research:
         horizon = 1 if args.horizon_steps is None else args.horizon_steps
         if args.walk_forward is not None:
-            result = walk_forward(parameters, horizon_steps=horizon, folds=args.walk_forward)
+            result = walk_forward(parameters, horizon_steps=horizon, folds=args.walk_forward, cost_bps=args.cost_bps)
         else:
             result = run_intraday_study(parameters, horizon_steps=horizon, fit_only=args.fit_only)
     elif args.fit_only:

@@ -233,3 +233,40 @@ def test_walk_forward_rejects_short_or_invalid_folds(folds):
 def test_walk_forward_requires_offline_research(tmp_path):
     with pytest.raises(SystemExit):
         fitter.main(["missing.json", str(tmp_path / "out.json"), "--walk-forward", "2"])
+
+
+def test_cost_study_uses_training_payoffs_delayed_entry_and_both_costs():
+    # Two fitted directions, an embargo, then a loss despite a positive signal.
+    base = [{"close": str(x)} for x in [100] * 12 + [100, 110, 100, 90, 1, 200, 150, 120]]
+    rows = [{"linear_probability": "0.51", "deep_probability": "0.9"}]
+    result = fitter._cost_study(base, 2, 8, rows, 100)
+    assert Decimal(result["training_gross_up"]) == Decimal("1.1")
+    assert Decimal(result["training_gross_non_up"]) == Decimal("0.9")
+    linear = result["models"]["linear"]
+    assert linear["selective"] == {"trades": 0, "abstentions": 1, "mean_net_bps_per_trade": None,
+                                   "mean_net_bps_per_opportunity": "0"}
+    deep = result["models"]["deep"]
+    assert deep["selective"] == linear["direction"] == deep["direction"]
+    observed = float(deep["selective"]["mean_net_bps_per_trade"])
+    assert observed == pytest.approx((120 / 150 * 99 / 101 - 1) * 10000)
+    base[-1]["close"] = "900"
+    changed = fitter._cost_study(base, 2, 8, rows, 100)
+    assert changed["models"]["linear"]["selective"] == linear["selective"]
+    assert changed["models"]["deep"]["selective"]["trades"] == 1
+    assert fitter._cost_study(base, 2, 8, rows, 0)["models"]["linear"]["selective"]["trades"] == 1
+
+
+@pytest.mark.parametrize("cost", [-1, 10000, True, 0.5])
+def test_walk_forward_rejects_bad_cost(cost):
+    with pytest.raises(ValueError, match="cost per side"):
+        fitter.walk_forward(history(), horizon_steps=1, folds=2, cost_bps=cost)
+
+
+def test_delayed_entry_requires_time_before_exit():
+    with pytest.raises(ValueError, match="two base steps"):
+        fitter.walk_forward(history(), horizon_steps=1, folds=2, cost_bps=0)
+
+
+def test_cost_option_requires_walk_forward():
+    with pytest.raises(SystemExit):
+        fitter.main(["missing", "out", "--cost-bps", "1"])
