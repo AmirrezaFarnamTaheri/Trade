@@ -548,3 +548,33 @@ def test_liabilities_to_equity_does_not_substitute_parent_only_equity():
                        "bindings": {"numerator": "liabilities", "denominator": "equity"}}]
     with pytest.raises(ValueError, match="wrong accounting concept"):
         review_financial_statements(body, now=NOW)
+
+
+@pytest.mark.parametrize(("field", "day"), [("as_of", "2026-03-01"), ("published_at", "2026-02-01"),
+                                            ("expires_at", "2026-12-10")])
+@pytest.mark.parametrize("suffix", ["T00:00:00.0000001Z", "T01:00:00+00:60", "T00:00Z"])
+def test_new_document_review_requires_exact_availability_clocks(field, day, suffix):
+    body = request()
+    target = body if field == "as_of" else body["document"] if field == "published_at" else body["document"]["rights"]
+    target[field] = day + suffix
+    with pytest.raises(ValueError, match="observation time"):
+        review_financial_statements(body, now=NOW)
+
+
+def test_equivalent_document_clock_offsets_preserve_review_identity():
+    body = request()
+    body["document"]["rights"]["expires_at"] = "2026-12-10T00:00:00Z"
+    expected = review_financial_statements(body, now=NOW)
+    body["as_of"] = "2026-03-01T03:30:00+03:30"
+    body["document"]["published_at"] = "2026-02-01T15:30:00+03:30"
+    body["document"]["rights"]["expires_at"] = "2026-12-10T03:30:00+03:30"
+    assert review_financial_statements(body, now=NOW) == expected
+    assert expected["status"] == "RECONCILED_REVIEW_REQUIRED"
+
+
+def test_existing_observation_rights_keep_legacy_normalization():
+    from gym.services.research_observations import validate_rights
+
+    rights = request()["document"]["rights"]
+    rights["expires_at"] = "2026-12-10T00:00:00.0000001Z"
+    assert validate_rights(rights)["expires_at"] == "2026-12-10T00:00:00.000000Z"

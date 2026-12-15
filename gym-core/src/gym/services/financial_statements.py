@@ -4,7 +4,6 @@ No source fetching, ledger writes, automatic evidence ingestion or trading
 authority. Exact arithmetic does not authenticate a filing or an accountant.
 """
 from collections import Counter
-from datetime import UTC
 
 from ..adapters.financial_statement_xbrl import parse_instance
 from ..domain.financial_statement_review import (
@@ -13,8 +12,8 @@ from ..domain.financial_statement_review import (
     statement_ratios,
 )
 from ..domain.financial_statements import FOOTNOTE_PROFILE, PROFILE
-from ..domain.market_models import fields, instant
-from ..domain.model import iso, parse_ts
+from ..domain.market_models import fields
+from ..domain.model import iso, parse_observation_time
 from ..domain.strategy import digest
 from .financial_statement_evidence import (
     evidence_candidates,
@@ -51,7 +50,7 @@ def _result():
 
 
 def _review(request, now, result):
-    cutoff = instant(request["as_of"])
+    cutoff = parse_observation_time(request["as_of"])
     document = document_request(request["document"], cutoff, now)
     entity = entity_request(request["entity"])
     include_footnotes = request["profile"] == FOOTNOTE_PROFILE
@@ -59,7 +58,7 @@ def _review(request, now, result):
     if parsed["document_sha256"] != document["sha256"]:
         raise StatementUnavailable("DOCUMENT_DIGEST_MISMATCH")
     selected = select_facts(request["selections"], parsed, entity)
-    publication_date = parse_ts(document["published_at"]).astimezone(UTC).date().isoformat()
+    publication_date = parse_observation_time(document["published_at"]).date().isoformat()
     if any(row["context"]["end"] > publication_date for row in selected.values()):
         raise StatementUnavailable("REPORTING_PERIOD_AFTER_PUBLICATION")
     facts = {fact["id"]: fact for fact in parsed["facts"]}
