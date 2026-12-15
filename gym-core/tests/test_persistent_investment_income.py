@@ -234,3 +234,64 @@ def test_income_accrual_rejects_submicrosecond_record_date_alias(income_account)
         apply(root, bad)
     assert persistent_paper.read_paper_account(root, "one") == initial
     assert apply(root, good)["revision"] == 2
+
+
+def test_persistent_new_legacy_accrual_rejects_without_consuming_revision(income_account):
+    root, _, initial, contract = income_account
+    current = request(contract, IncomePhase.ACCRUE, 1, AT, "accrue")
+    legacy = copy.deepcopy(current)
+    legacy["operation"]["terms"]["schema"] = "investment-income/1"
+    with pytest.raises(ValueError, match="version 2"):
+        apply(root, legacy)
+    assert persistent_paper.read_paper_account(root, "one") == initial
+    assert apply(root, current)["revision"] == 2
+
+
+def test_persistent_legacy_receipt_replays_and_can_close_with_current_contract(income_account, monkeypatch):
+    from gym.adapters.persistence import store_replay
+
+    root, clock, _, contract = income_account
+    legacy = request(contract, IncomePhase.ACCRUE, 1, AT, "accrue")
+    legacy["operation"]["terms"]["schema"] = "investment-income/1"
+    validate = store_replay.validate_income_state
+    with monkeypatch.context() as old:
+        old.setattr(store_replay, "validate_income_state", lambda tx, balances: validate(tx, balances, historical=True))
+        accrued = apply(root, legacy)
+    assert persistent_paper.read_paper_account(root, "one") == accrued
+    assert apply(root, legacy) == accrued
+    clock[0] = contract.due_at
+    close = request(contract, IncomePhase.PAY, 2, clock[0], "close")
+    closed = apply(root, close)
+    assert closed["revision"] == 3 and persistent_paper.read_paper_account(root, "one") == closed
+    assert apply(root, legacy) == accrued
+
+
+def test_new_standalone_income_requires_complete_known_portfolio(income_account):
+    root, clock, initial, contract = income_account
+    peer = persistent_paper.initialize_paper_account(root, {
+        **opening(), "owner_id": "owner", "mandate_id": "mandate", "account_id": "two",
+        "initialization_id": "peer", "opened_at": iso(clock[0]), "opening_cash": "1000"})
+    start = request(contract, IncomePhase.ACCRUE, 1, AT, "accrue")
+    with pytest.raises(ValueError, match="every initialized account"):
+        apply(root, start)
+    assert persistent_paper.read_paper_account(root, "one") == initial
+    assert persistent_paper.read_paper_account(root, "two") == peer
+
+
+@pytest.mark.parametrize("terminal", [IncomePhase.PAY, IncomePhase.WRITE_OFF])
+def test_existing_income_closure_and_retry_survive_later_peer(income_account, terminal):
+    root, clock, _, contract = income_account
+    start = request(contract, IncomePhase.ACCRUE, 1, AT, "accrue")
+    accrued = apply(root, start)
+    clock[0] += timedelta(seconds=1)
+    peer = persistent_paper.initialize_paper_account(root, {
+        **opening(), "owner_id": "owner", "mandate_id": "mandate", "account_id": "two",
+        "initialization_id": "peer", "opened_at": iso(clock[0]), "opening_cash": "1000"})
+    assert apply(root, start) == accrued
+    clock[0] = contract.due_at
+    close = request(contract, terminal, 2, clock[0], "close")
+    closed = apply(root, close)
+    assert closed["revision"] == 3
+    assert balances(closed).get(("USDT", "CLEARING_UNSETTLED", "investment-income:yield-1"), 0) == 0
+    assert apply(root, close) == closed and apply(root, start) == accrued
+    assert persistent_paper.read_paper_account(root, "two") == peer

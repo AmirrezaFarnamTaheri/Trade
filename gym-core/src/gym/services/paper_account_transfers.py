@@ -43,6 +43,8 @@ from .paper_account_history import (
     append_account_state,
     pending_account_operations,
     read_account_history,
+    require_journal_portfolio_members,
+    require_recorded_portfolio_members,
 )
 from .paper_account_transfer_records import (
     BATCH,
@@ -101,7 +103,29 @@ def _predecessor(registry, request, consumed, initial, side, *, coordinated=Fals
             require_unenrolled_cash_instruction(registry, request["owner_id"], request[side]["mandate_id"])
         require_snapshot_headroom(registry, previous)
         require_settled_account(previous)
-    return previous
+    return history
+
+
+def _require_pair_membership(registries, histories, request, *, coordinated):
+    """New unguarded pairs must cover their known owner/mandate membership."""
+    if coordinated or request["operation"]["type"] not in ("INITIATE", NET_SETTLE):
+        return
+    refs = {side: digest(str((registry.root / "experiments.sqlite3").resolve()))
+            for side, registry in registries.items()}
+    journals = {refs[side]: registry for side, registry in registries.items()}
+    groups = {}
+    for side in SIDES:
+        history = histories[side]
+        opening = history[-1]["opening_declaration"]
+        members = groups.setdefault(opening["mandate_id"], {})
+        members[refs[side], opening["account_id"]] = set(history.identities)
+    for mandate, members in groups.items():
+        for ref, registry in journals.items():
+            require_journal_portfolio_members(registry, request["owner_id"], mandate,
+                (account_id for journal_ref, account_id in members if journal_ref == ref))
+    for side in SIDES:
+        mandate = histories[side][-1]["opening_declaration"]["mandate_id"]
+        require_recorded_portfolio_members(registries[side], histories[side], groups[mandate])
 
 
 def _register(registry, request, consumed, *, coordinated=False):
@@ -113,7 +137,9 @@ def _register(registry, request, consumed, *, coordinated=False):
         return existing[0]
     validate_consumption(request, consumed)
     initial = initial_transfer(registry, request)
-    previous = {side: _predecessor(registry, request, consumed, initial, side, coordinated=coordinated) for side in SIDES}
+    histories = {side: _predecessor(registry, request, consumed, initial, side, coordinated=coordinated) for side in SIDES}
+    _require_pair_membership(dict.fromkeys(SIDES, registry), histories, request, coordinated=coordinated)
+    previous = {side: history[-1] for side, history in histories.items()}
     batch = registry.append("EXPERIMENT", None, _batch_values(request, consumed, identity, previous, initial))
     for side in SIDES:
         _register_leg(registry, batch, side, previous[side])
@@ -222,16 +248,19 @@ def _publish(registry, batch, *, assessment=None):
     legs = children(registry, batch["id"], LEG)
     if len(legs) != 2 or {leg["side"] for leg in legs} != set(SIDES):
         raise ValueError("paired transfer registration is incomplete")
-    states = {}
+    request = batch["request"]
+    histories = {}
     for leg in legs:
-        previous = read_account_history(registry, leg["account_id"])[-1]
+        history = read_account_history(registry, leg["account_id"])
+        previous = history[-1]
         if (previous["id"] != leg["previous_state_id"] or previous["revision"] != leg["previous_revision"]):
             raise ValueError("paired transfer predecessor is no longer authoritative")
         verify_account_state(previous)
-        request = batch["request"]
         if assessment is None and request["operation"]["type"] in ("INITIATE", NET_SETTLE):
             require_unenrolled_cash_instruction(registry, request["owner_id"], request[leg["side"]]["mandate_id"])
-        states[leg["side"]] = _publish_side(registry, batch, leg, previous)
+        histories[leg["side"]] = history
+    _require_pair_membership(dict.fromkeys(SIDES, registry), histories, request, coordinated=assessment is not None)
+    states = {leg["side"]: _publish_side(registry, batch, leg, histories[leg["side"]][-1]) for leg in legs}
     registry.append("RESULT", batch["id"], {"family": FAMILY, "record_type": RESULT,
         "request_sha256": batch["request_sha256"], "state_ids": {side: state["id"] for side, state in states.items()},
         "funded_authority": False, **_guard_receipt(batch["request"], assessment, states)})
@@ -462,8 +491,10 @@ def _settle_cross_journals(registries, refs, request, consumed, store, *, portfo
     for registry in registries.values():
         initial_transfer(registry, request)
     assessment = _prepare_guard(portfolio, request, consumed) if portfolio is not None else None
-    previous = {side: _predecessor(registries[side], request, consumed, None, side, coordinated=assessment is not None)
-                for side in SIDES}
+    histories = {side: _predecessor(registries[side], request, consumed, None, side, coordinated=assessment is not None)
+                 for side in SIDES}
+    _require_pair_membership(registries, histories, request, coordinated=assessment is not None)
+    previous = {side: history[-1] for side, history in histories.items()}
     values = _batch_values(request, consumed, identity, previous, None)
     coordination = {"journal_refs": refs, "predecessor_ids": {side: prior["id"] for side, prior in previous.items()}}
     batches, states = {}, {}

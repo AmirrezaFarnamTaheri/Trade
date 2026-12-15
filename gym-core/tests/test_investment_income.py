@@ -97,3 +97,82 @@ def test_income_economic_entitlement_cannot_be_renamed_and_reaccrued(tmp_path):
     with pytest.raises(ValueError, match="entitlement.*consumed"):
         record(store, replace(terms, distribution_id="renamed"), IncomePhase.ACCRUE, AT)
     assert store.verify() == first
+
+
+def test_native_income_rejects_borrowed_units_without_consuming_entitlement(tmp_path):
+    store = opened(tmp_path)
+    terms = entitlement()
+    drawn = store.commit_transaction(AccountingTransaction(
+        ACCOUNT, "borrow", "MARGIN_BORROW_DRAW", transfer(
+            SECURITY, 250, C.LIABILITY_PRINCIPAL, C.ASSET_AVAILABLE, source_key="loan")),
+        committed_at=AT - timedelta(seconds=2))
+    claim = LedgerAccount(USD, C.CLEARING_UNSETTLED, "investment-income:distribution-1")
+    assert store.balance(ACCOUNT, LedgerAccount(SECURITY, C.ASSET_AVAILABLE)) == 500
+    with pytest.raises(ValueError, match="security liabilities"):
+        record(store, replace(terms, units_quanta=500), IncomePhase.ACCRUE, AT)
+    assert store.verify() == drawn
+    assert store.balance(ACCOUNT, claim) == 0
+
+    store.commit_transaction(AccountingTransaction(
+        ACCOUNT, "repay", "MARGIN_REPAY", transfer(
+            SECURITY, 250, C.ASSET_AVAILABLE, C.LIABILITY_PRINCIPAL, destination_key="loan")),
+        committed_at=AT - timedelta(seconds=1))
+    accrued = record(store, terms, IncomePhase.ACCRUE, AT)
+    assert store.balance(ACCOUNT, claim) == terms.net_quanta
+    assert store.verify() == accrued
+
+
+@pytest.mark.parametrize("terminal", [IncomePhase.PAY, IncomePhase.WRITE_OFF])
+def test_native_income_closure_survives_later_borrowing(tmp_path, terminal):
+    store, terms = opened(tmp_path), entitlement()
+    record(store, terms, IncomePhase.ACCRUE, AT)
+    store.commit_transaction(AccountingTransaction(
+        ACCOUNT, "later-borrow", "MARGIN_BORROW_DRAW", transfer(
+            SECURITY, 250, C.LIABILITY_PRINCIPAL, C.ASSET_AVAILABLE, source_key="loan")),
+        committed_at=AT + timedelta(seconds=1))
+    closed = record(store, terms, terminal, terms.due_at)
+    claim = LedgerAccount(USD, C.CLEARING_UNSETTLED, "investment-income:distribution-1")
+    target = C.ASSET_AVAILABLE if terminal == IncomePhase.PAY else C.EXPENSE_WRITEOFF
+    assert store.balance(ACCOUNT, claim) == 0
+    assert store.balance(ACCOUNT, LedgerAccount(USD, target)) == terms.net_quanta
+    assert store.balance(ACCOUNT, LedgerAccount(SECURITY, C.LIABILITY_PRINCIPAL, "loan")) == -250
+    assert store.verify() == closed
+
+
+def test_native_rejects_new_legacy_income_without_consuming_identity(tmp_path):
+    store = opened(tmp_path)
+    terms = entitlement()
+    current = IncomeEvent(IncomePhase.ACCRUE, terms, "declared-accrual", AT)
+    legacy = IncomeEvent.from_body(current.body() | {"schema": "investment-income/1"})
+    before = store.verify()
+    with pytest.raises(ValueError, match="version 2"):
+        store.commit_transaction(investment_income_transaction(ACCOUNT, legacy), committed_at=AT)
+    assert store.verify() == before
+    accrued = store.commit_transaction(investment_income_transaction(ACCOUNT, current), committed_at=AT)
+    assert store.verify() == accrued
+
+
+@pytest.mark.parametrize("terminal", [IncomePhase.PAY, IncomePhase.WRITE_OFF])
+def test_native_legacy_income_replays_and_exact_retry_preserves_receipt(tmp_path, monkeypatch, terminal):
+    from gym.adapters.persistence import store_replay
+
+    store = opened(tmp_path)
+    store.commit_transaction(AccountingTransaction(
+        ACCOUNT, "borrow", "MARGIN_BORROW_DRAW", transfer(
+            SECURITY, 250, C.LIABILITY_PRINCIPAL, C.ASSET_AVAILABLE, source_key="loan")),
+        committed_at=AT - timedelta(seconds=1))
+    terms = replace(entitlement(), units_quanta=500)
+    current = IncomeEvent(IncomePhase.ACCRUE, terms, "declared-accrual", AT)
+    legacy = IncomeEvent.from_body(current.body() | {"schema": "investment-income/1"})
+    transaction = investment_income_transaction(ACCOUNT, legacy)
+    validate = store_replay.validate_income_state
+    # Construct an immutable v1 record using the historical admission semantics.
+    with monkeypatch.context() as old:
+        old.setattr(store_replay, "validate_income_state", lambda tx, balances: validate(tx, balances, historical=True))
+        accrued = store.commit_transaction(transaction, committed_at=AT)
+    assert store.verify() == accrued
+    assert store.commit_transaction(transaction, committed_at=AT) == accrued
+    assert store.balance(ACCOUNT, LedgerAccount(USD, C.CLEARING_UNSETTLED, legacy.clearing_key)) == terms.net_quanta
+    closed = record(store, terms, terminal, terms.due_at)
+    assert store.verify() == closed
+    assert store.commit_transaction(transaction, committed_at=AT) == accrued
