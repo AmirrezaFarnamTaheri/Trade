@@ -24,6 +24,7 @@ from .paper_account_history import (
     append_account_state,
     pending_account_operations,
     read_account_history,
+    require_single_account_portfolio,
 )
 from .paper_account_verification import verify_account_state
 from .paper_history_policy import (
@@ -47,6 +48,17 @@ def _engine_identity():
     package = Path(__file__).resolve().parents[1]
     return compute_reproducibility_manifest(package, ("gym.services.paper_treasury_actions",),
                                             lockfile=package.parents[1] / "uv.lock")
+
+
+def _require_unguarded_scope(registry, history, request):
+    kind = request["operation"]["type"]
+    if kind.endswith("ACKNOWLEDGE"):
+        return
+    if kind == "TRANSFER_INITIATE":
+        # Preserve preparation of reciprocal movements until coordinated preparation exists.
+        require_unenrolled_cash_instruction(registry, request["owner_id"], request["mandate_id"])
+    else:
+        require_single_account_portfolio(registry, history, cash=True)
 
 
 def _current(registry, request, consumed_at):
@@ -77,6 +89,8 @@ def _current(registry, request, consumed_at):
     validate_consumption(request, consumed_at)
     if pending_account_operations(registry, request["account_id"]):
         raise ValueError("paper account has an unfinished registered operation; retry that exact request")
+    if "portfolio_guard" not in request:
+        _require_unguarded_scope(registry, history, request)
     return previous
 
 
@@ -106,8 +120,6 @@ def _register(registry, request, consumed_at, *, coordinated=False):
         require_unused_clearing_ids(registry, (request["operation"]["movement_id"],))
     require_unpaired_treasury_action(registry, request)
     previous = _current(registry, request, consumed_at)
-    if not coordinated and not request["operation"]["type"].endswith("ACKNOWLEDGE"):
-        require_unenrolled_cash_instruction(registry, request["owner_id"], request["mandate_id"])
     planned, _ = plan_treasury_transition(previous, request, initiated_at=iso(consumed_at), capture_access=True)
     return registry.append("EXPERIMENT", previous["id"], {"family": FAMILY, "record_type": "TREASURY_ACTION",
         "account_id": request["account_id"], "request_id": request["request_id"], "request": request,
@@ -176,8 +188,8 @@ def _publish(registry, registration, *, assessment=None):
         raise ValueError("unfinished treasury replay requires its registered source and runtime")
     if (assessment is not None) != ("portfolio_guard" in request):
         raise ValueError("treasury portfolio guard requires its locked journal context")
-    if assessment is None and not request["operation"]["type"].endswith("ACKNOWLEDGE"):
-        require_unenrolled_cash_instruction(registry, request["owner_id"], request["mandate_id"])
+    if assessment is None:
+        _require_unguarded_scope(registry, history, request)
     current, artifact, account, receipts = _simulate(registration, previous)
     guard_fields = {}
     if assessment is not None:

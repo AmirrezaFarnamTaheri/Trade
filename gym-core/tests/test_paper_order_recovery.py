@@ -177,8 +177,14 @@ def test_revision_budget_preserves_room_for_explicit_native_closure(tmp_path, mo
     root, clock, _ = setup(tmp_path, monkeypatch)
     monkeypatch.setattr(paper_order_actions, "MAX_REVISIONS", 5)
     opened = paper_order_actions.apply_paper_order_action(root, admission(), evidence_root=tmp_path / "evidence")
-    partial, _ = submit(tmp_path, clock, opened, {"type": "FILL", "order_id": opened["pending_order_ids"][0],
-        "quantity_quanta": 100000000})
+    fill = {"type": "FILL", "order_id": opened["pending_order_ids"][0], "quantity_quanta": 100000000}
+    # A partial fill with an unknown terminal quantity must reserve terminal,
+    # possible late fill and settlement, not just the two-step happy path.
+    with pytest.raises(ValueError, match="retain room"):
+        submit(tmp_path, clock, opened, fill)
+    assert persistent_paper.read_paper_account(root, "case-1") == opened
+    monkeypatch.setattr(paper_order_actions, "MAX_REVISIONS", 6)
+    partial, _ = submit(tmp_path, clock, opened, fill)
     with pytest.raises(ValueError, match="retain room"):
         observe(tmp_path, clock, partial, "WORKING")
     assert persistent_paper.read_paper_account(root, "case-1") == partial
