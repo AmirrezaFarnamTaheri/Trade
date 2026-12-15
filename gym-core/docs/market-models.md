@@ -203,13 +203,31 @@ uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.jso
 uv run --no-sync python scripts/fit_direction_networks.py intraday.json scored.json --intraday-research --score-frozen frozen.json
 ```
 
-The example assumes 15m input. Use the existing source/bars/train_end JSON
-contract, including the canonical full-sample digest. When importing
-Binance public monthly spot archives, retain the original checksums, source
-paths and retrieval times; normalize milliseconds before 2025 and
-microseconds from 2025 onward, and use exclusive period ends. Archive
-retrieval is not an event-time receipt. Select markets, dates and horizons
-before seeing test scores.
+The examples above assume 15m input. The existing Binance archive script
+can prepare the exact source/bars/train_end JSON and its source manifest
+from a bounded calendar window. For example, prepare one year of one-minute
+BTCUSDT candles (2024 has 527,040 minutes) and score a 15m horizon:
+
+```sh
+uv run --no-sync python scripts/binance_archive.py prepare-intraday BTCUSDT 1m --start 2024-01-01T00:00:00Z --train-end 2024-08-28T00:00:00Z --end 2025-01-01T00:00:00Z --output study-btc-1m --fetch-missing
+uv run --no-sync python scripts/fit_direction_networks.py study-btc-1m/input.json study-btc-15m.json --intraday-research --horizon-steps 15
+```
+
+The cache uses the existing data/binance-public/<interval> directory
+layout (override with --cache). Place named monthly ZIP and .CHECKSUM
+files together there; omit --fetch-missing for strictly offline preparation.
+Missing files may be fetched from the public archive without credentials.
+The loader checks file hashes, exact decimal closes, monthly membership,
+source inclusive closing clocks and every selected period; it never
+fills holes or silently overwrites cached revisions. Milliseconds before
+2025 and microseconds from 2025 onward are normalized to exclusive UTC
+period ends. Keep the original ZIPs, checksums and manifest.json with
+input.json. The manifest binds the assembled sample and file identities;
+assembly time is not an original receipt or independent source attestation.
+Monthly archives must be published before they can be used. Select markets,
+dates and horizons before seeing test scores. For a fit-only freeze set
+--end equal to --train-end, use --fit-only in the fitter, and retain the
+frozen input and its manifest separately.
 
 Each larger study requires at least 5,000 training pairs over 180 calendar
 days, and at least 2,000 test outcomes over 90 calendar days after a
@@ -218,12 +236,13 @@ or promotion claim. Explicit horizons aggregate consecutive complete
 base periods (maximum 12h) and reject any partial cutoff or tail.
 Train only on the prefix; a fit-only input must stop at that cutoff.
 The same fixed five-return, linear and two-hidden-layer network contracts
-are reused; no automatic test selection. For a previously frozen model, the score-only command uses the saved horizon
+are reused; no automatic test selection. For a previously frozen model,
+the score-only command uses the saved horizon
 and weights, never refits, and requires exact base and projected training
 prefix identities. It records the frozen artifact digest and both frozen
 source identities. Preserve the original frozen file; self-reported hashes
-do not establish independently protected prospective evidence. The offline result records both projected and original
-source identities. Nonoverlapping targets do not imply independent
+do not establish independently protected prospective evidence. The offline
+result records both projected and original source identities. Nonoverlapping targets do not imply independent
 observations. Establish actual skill using protected future cohorts,
 dependence-aware inference, realistic execution, and the existing
 independent custody protocol.

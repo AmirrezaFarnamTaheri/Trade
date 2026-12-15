@@ -6,7 +6,11 @@ import numpy as np
 import pytest
 
 from gym.domain.model import iso
-from gym.services.forward import champion_forward_journal, champion_v2_journal, forward_helpers
+from gym.services.forward import (
+    champion_forward_journal,
+    champion_v2_journal,
+    forward_helpers,
+)
 
 CUTOFF = datetime(2025, 1, 10, 5, tzinfo=UTC)
 SYMBOL = "BTCUSDT"
