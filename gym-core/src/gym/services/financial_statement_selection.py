@@ -9,8 +9,8 @@ from ..domain.financial_statements import (
     text,
     token,
 )
-from ..domain.market_models import fields, instant
-from ..domain.model import iso, parse_ts
+from ..domain.market_models import fields
+from ..domain.model import iso, parse_observation_time
 from .research_observations import validate_rights
 
 
@@ -39,7 +39,7 @@ def document_request(value, as_of, now):
     hash_value(value["sha256"])
     if value["authority"] not in ("ISSUER", "REGULATOR", "VENUE", "THIRD_PARTY", "UNKNOWN"):
         raise ValueError("unknown declared document authority")
-    published = instant(value["published_at"])
+    published = parse_observation_time(value["published_at"])
     if published > as_of or as_of > now:
         raise StatementUnavailable("DOCUMENT_NOT_AVAILABLE_AT_DECLARED_CUTOFF")
     revision, predecessors = value["revision"], value["supersedes_sha256"]
@@ -51,10 +51,10 @@ def document_request(value, as_of, now):
         hash_value(predecessor)
     if len(set(predecessors)) != len(predecessors) or bool(revision) != bool(predecessors) or value["sha256"] in predecessors:
         raise ValueError("later revisions need distinct explicit predecessor documents; no self-supersession")
-    rights = validate_rights(value["rights"])
+    rights = validate_rights(value["rights"], parse_time=parse_observation_time)
     if rights["status"] != "DECLARED_ALLOWED" or not {"RESEARCH_READ", "DERIVE"} <= set(rights["uses"]):
         raise StatementUnavailable("USAGE_RIGHTS_UNAVAILABLE")
-    if rights["expires_at"] is not None and now >= parse_ts(rights["expires_at"]):
+    if rights["expires_at"] is not None and now >= parse_observation_time(rights["expires_at"]):
         raise StatementUnavailable("EXPIRED_USAGE_RIGHTS")
     return {**value, "published_at": iso(published), "rights": rights,
             "supersedes_sha256": sorted(predecessors)}
