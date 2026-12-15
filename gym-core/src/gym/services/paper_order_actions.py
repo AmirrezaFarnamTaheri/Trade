@@ -8,7 +8,10 @@ from pathlib import Path
 
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
-from ..domain.paper_financial_actions import require_spot_financial_controls
+from ..domain.paper_financial_actions import (
+    pending_cash_fx,
+    require_spot_financial_controls,
+)
 from ..domain.paper_instruments import (
     MULTI_QUOTE_ACCOUNT_SCHEMA,
     require_decision_instruments,
@@ -44,6 +47,7 @@ from .paper_history_policy import (
     account_revision_limit,
     require_revision_capacity,
     require_snapshot_headroom,
+    treasury_order_closure_revisions,
 )
 from .paper_order_records import (
     action_identity,
@@ -178,22 +182,17 @@ def _register(registry, request, evidence_root, consumed_at, *, portfolio=None):
 
         pinned["portfolio_guard"] = assess_order_guard(*portfolio, request, contract, artifact, consumed_at=consumed_at)
         body["inputs_sha256"] = digest(pinned)
-    _closure_headroom(previous, request, planned, limit=account_revision_limit(registry, previous["account_id"]))
+    _closure_headroom(previous, planned, limit=account_revision_limit(registry, previous["account_id"]))
     body.update(order_contract=contract, planned_transition_sha256=digest(planned))
     return registry.append("EXPERIMENT", previous["id"], body)
 
 
-def _closure_headroom(previous, request, planned, *, limit=MAX_REVISIONS):
+def _closure_headroom(previous, planned, *, limit=MAX_REVISIONS):
     remaining = min(MAX_REVISIONS, limit) - previous["revision"] - 1
-    needed = 0
-    for order in planned["order_continuity"]["orders"]:
-        if order["lifecycle"] == "CLOSED":
-            continue
-        terminal = order["terminal_reported_quanta"]
-        steps = (1 + int(order["filled_quanta"] < terminal)) if terminal is not None else 2
-        needed += steps
-    if request["operation"]["type"] == "ADMIT":
-        needed += 1
+    needed = treasury_order_closure_revisions({
+        "pending_treasury_movements": pending_movements(treasury_state(previous)),
+        "order_continuity": planned["order_continuity"],
+    }) + len(pending_cash_fx(planned["account"]["balances"]))
     if remaining < needed:
         raise ValueError("account revision budget must retain room for native fill, terminal and settlement closure")
 

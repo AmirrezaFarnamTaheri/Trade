@@ -36,6 +36,7 @@ from .paper_account_history import (
     append_account_state,
     pending_account_operations,
     read_account_history,
+    require_single_account_portfolio,
 )
 from .paper_account_verification import verify_account_state
 from .paper_financial_records import (
@@ -44,8 +45,11 @@ from .paper_financial_records import (
     require_unused_quote,
     verify_financial_lineage,
 )
-from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
-from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
+from .paper_history_policy import (
+    require_revision_capacity,
+    require_snapshot_headroom,
+    treasury_order_closure_revisions,
+)
 from .paper_snapshot_pages import bind_state
 from .persistent_paper_decisions import _saved
 from .persistent_paper_snapshots import (
@@ -89,7 +93,7 @@ def _predecessor(registry, request, terms, consumed):
     if income:
         validate_income_account(previous, terms)
         if not closing_income and "portfolio_guard" not in request:
-            require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"])
+            require_single_account_portfolio(registry, history, cash=True)
     verified = verify_account_state(previous, ancestor_heads=[r["financial_journal_snapshot"]["head"]
                                                             for r in history[:-1]])
     account = verified["report"]["account"]
@@ -100,7 +104,7 @@ def _predecessor(registry, request, terms, consumed):
     execute = operation == CashFXPhase.EXECUTE.value
     if execute:
         if "portfolio_guard" not in request:
-            require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"])
+            require_single_account_portfolio(registry, history, cash=True)
         if pending_cash_fx(account["balances"]):
             raise ValueError("settle the existing FX conversion before starting another")
         if any(row["state"] != "CLOSED" for row in account["orders"]) or pending_movements(treasury_state(previous)):
@@ -112,11 +116,7 @@ def _predecessor(registry, request, terms, consumed):
                 raise ValueError("FX cash cannot overlap the account's declared spot instruments")
         require_unused_quote(registry, request)
     # Financial controls must not consume revisions needed to finish an existing obligation.
-    closure_steps = len(verified["pending_treasury_movements"])
-    for order in verified["order_continuity"]["orders"]:
-        if order["lifecycle"] != "CLOSED":
-            terminal = order["terminal_reported_quanta"]
-            closure_steps += 3 if terminal is None else 1 + int(order["filled_quanta"] < terminal)
+    closure_steps = treasury_order_closure_revisions(verified)
     require_revision_capacity(registry, previous, additional=(2 if execute or income and not closing_income else 1) + closure_steps,
                               closing_fx=settle)
     if not settle and not closing_income:
