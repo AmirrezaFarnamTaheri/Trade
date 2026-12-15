@@ -654,8 +654,18 @@ def test_pending_cross_journal_netting_preserves_quote_reserve_and_later_history
     later = operation(clock, 4, {"type": "SET_RESERVE", "treasury": {"minimum_buffer": "899", "liabilities": []},
                                  "reason_ref": "later-reserve-review"}, revision=3)
     later.update(schema="tradinggym-paper-treasury-action/2", quote_asset=asset)
-    state = paper_treasury_actions.apply_paper_treasury_action(roots[0], later)
+    with pytest.raises(ValueError, match="original journal and account"):
+        paper_treasury_actions.apply_paper_treasury_action(roots[0], later)
+    assert persistent_paper.read_paper_account(roots[0], "case-1") == result["source"]
+    assert persistent_paper.read_paper_account(roots[1], "destination") == result["destination"]
+    # Reciprocal movement preparation remains supported until a coordinated
+    # replacement exists. Use this valid subsequent revision to exercise retry.
+    prepare = operation(clock, 5, {"type": "TRANSFER_INITIATE", "movement_id": "later-movement",
+        "amount": "1", "fee": scale.encode(1), "destination_ref": "destination"}, revision=3)
+    prepare.update(schema="tradinggym-paper-treasury-action/2", quote_asset=asset)
+    state = paper_treasury_actions.apply_paper_treasury_action(roots[0], prepare)
     assert state["revision"] == 4
+    assert balances(state)[asset, "RESERVATION_HOLD", "paper-treasury-reserve"] == scale.decode("900")
     assert paper_account_transfers.apply_paper_account_transfer(roots[0], request, destination_root=roots[1]) == result
     assert persistent_paper.read_paper_account(roots[0], "case-1") == state
 
