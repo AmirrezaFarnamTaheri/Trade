@@ -1,4 +1,5 @@
 """Large offline research stays causal and separate from the bounded app scorer."""
+import json
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -125,3 +126,76 @@ def test_freeze_is_prefix_only_and_research_counts_are_preserved():
     changed["source"]["sample_sha256"] = digest(changed["bars"])
     third, _ = forecasts.network_direction_training_data(**fitter.prepare_intraday_study(changed, horizon_steps=1), research=True)
     assert first == third
+
+
+@pytest.fixture(scope="module")
+def frozen_study():
+    data = history(16000, 3600, 11000)
+    prefix = {**data, "bars": data["bars"][:11000], "source": dict(data["source"])}
+    prefix["source"].update(sample_sha256=digest(prefix["bars"]), retrieved_at=prefix["train_end"])
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(fitter, "fit_network_artifact", lambda **kwargs: (
+            zero_model(kwargs["source"], kwargs["bars"], kwargs["train_end"]), {"fixture": True}))
+        frozen = fitter.run_intraday_study(prefix, horizon_steps=2, fit_only=True)
+    return data, frozen
+
+
+def test_score_frozen_cli_uses_saved_weights_and_provenance(frozen_study, monkeypatch, tmp_path):
+    data, frozen = frozen_study
+    monkeypatch.setattr(fitter, "fit_network_artifact", lambda **kwargs: pytest.fail("must not refit"))
+    source, saved, output = (tmp_path / name for name in ("full.json", "frozen.json", "scored.json"))
+    source.write_text(json.dumps(data), encoding="utf-8")
+    saved.write_text(json.dumps(frozen), encoding="utf-8")
+    assert fitter.main([str(source), str(output), "--intraday-research", "--score-frozen", str(saved)]) == 0
+    result = json.loads(output.read_text(encoding="utf-8"))
+    assert result["model_sha256"] == frozen["model_sha256"] == result["evaluation"]["model_sha256"]
+    assert result["frozen_artifact_sha256"] == digest(frozen)
+    assert result["frozen_original_source"] == frozen["original_source"]
+    assert result["original_source"] == data["source"]
+    assert result["evaluation"]["test_samples"] == 2499
+    assert not result["independent_freeze_verified"] and not result["funded_authority"]
+    assert json.loads(saved.read_text(encoding="utf-8")) == frozen
+
+
+def test_frozen_scoring_rejects_revised_discarded_base_candle(frozen_study):
+    data, frozen = deepcopy(frozen_study)
+    data["bars"][0]["close"] = "999"  # Not an endpoint of a two-hour projected close.
+    data["source"]["sample_sha256"] = digest(data["bars"])
+    _, projected = forecasts.project_intraday_closes(**data, horizon_steps=2)
+    assert digest(projected[:5500]) == frozen["source"]["sample_sha256"]
+    with pytest.raises(ValueError, match="base training prefix"):
+        fitter.score_frozen_intraday_study(data, frozen)
+
+
+@pytest.mark.parametrize(("kind", "message"), [
+    ("cutoff", "training cutoff"), ("model", "model digest"), ("market", "base source"),
+    ("projection", "projected training source"), ("completed", "expected exactly"),
+    ("authority", "research-only"), ("retrieval", "retrieval"),
+])
+def test_frozen_scoring_rejects_inconsistent_artifact(frozen_study, kind, message):
+    data, frozen = deepcopy(frozen_study)
+    if kind == "cutoff":
+        frozen["train_end"] = data["bars"][10997]["end_at"]
+    elif kind == "model":
+        frozen["model"]["linear"][0]["bias"] = ["1"]
+    elif kind == "market":
+        frozen["original_source"]["instrument"] = "ETHUSDT"
+    elif kind == "projection":
+        frozen["source"]["sample_sha256"] = "0" * 64
+    elif kind == "completed":
+        frozen["evaluation"] = {}
+    elif kind == "authority":
+        frozen["funded_authority"] = True
+    else:
+        frozen["original_source"]["retrieved_at"] = data["bars"][0]["end_at"]
+    with pytest.raises(ValueError, match=message):
+        fitter.score_frozen_intraday_study(data, frozen)
+
+
+@pytest.mark.parametrize("options", [["--fit-only", "--intraday-research"], [],
+                                     ["--intraday-research", "--horizon-steps", "2"]])
+def test_score_frozen_cli_refuses_conflicting_options(tmp_path, options):
+    with pytest.raises(SystemExit) as exc:
+        fitter.main([str(tmp_path / "input.json"), str(tmp_path / "out.json"),
+                     "--score-frozen", str(tmp_path / "frozen.json"), *options])
+    assert exc.value.code == 2

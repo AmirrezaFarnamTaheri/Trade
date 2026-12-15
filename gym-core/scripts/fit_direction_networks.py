@@ -25,6 +25,7 @@ from gym.domain.forecast_evaluation import (
 )
 from gym.domain.market_models import fields
 from gym.domain.model import parse_observation_time
+from gym.domain.model_provenance import text
 from gym.domain.strategy import digest
 
 SEED = 17
@@ -118,21 +119,64 @@ def run_intraday_study(parameters, *, horizon_steps, fit_only=False):
     return result
 
 
+def score_frozen_intraday_study(parameters, frozen):
+    """Score the saved weights against an extension of the exact frozen base history."""
+    fields(parameters, "source bars train_end")
+    fields(frozen, "mode funded_authority order_submitted research_only original_source source "
+           "horizon_steps train_end model model_sha256 fit independent_freeze_verified")
+    if (frozen["mode"] != "PAPER_ONLY" or frozen["research_only"] is not True
+            or any(frozen[key] is not False for key in ("funded_authority", "order_submitted", "independent_freeze_verified"))):
+        raise ValueError("a research-only frozen artifact is required")
+    boundary = parse_observation_time(parameters["train_end"])
+    if parse_observation_time(frozen["train_end"]) != boundary:
+        raise ValueError("frozen training cutoff must match the study")
+    if digest(frozen["model"]) != frozen["model_sha256"]:
+        raise ValueError("frozen model digest mismatch")
+    projected = prepare_intraday_study(parameters, horizon_steps=frozen["horizon_steps"])
+    original = frozen["original_source"]
+    fields(original, "provider instrument interval_seconds retrieved_at evidence_ref sample_sha256")
+    if any(original[key] != parameters["source"][key] for key in ("provider", "instrument", "interval_seconds")):
+        raise ValueError("frozen base source must match the study market and clock")
+    text(original["evidence_ref"], "evidence_ref")
+    if parse_observation_time(original["retrieved_at"]) < boundary:
+        raise ValueError("frozen retrieval must include the complete training prefix")
+    start = parse_observation_time(projected["bars"][0]["start_at"])
+    split = (boundary - start) // timedelta(seconds=projected["source"]["interval_seconds"])
+    if digest(parameters["bars"][:split * frozen["horizon_steps"]]) != original["sample_sha256"]:
+        raise ValueError("frozen base training prefix digest mismatch")
+    expected = {**original, "interval_seconds": projected["source"]["interval_seconds"],
+                "sample_sha256": digest(projected["bars"][:split])}
+    if frozen["source"] != expected:
+        raise ValueError("frozen projected training source mismatch")
+    evaluation = historical_network_research(**projected, model=frozen["model"])
+    return {**frozen, "original_source": parameters["source"], "source": projected["source"],
+            "frozen_original_source": original, "frozen_source": frozen["source"],
+            "frozen_artifact_sha256": digest(frozen), "evaluation": evaluation}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--fit-only", action="store_true", help="Freeze weights without requiring future outcomes")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--fit-only", action="store_true", help="Freeze weights without requiring future outcomes")
+    mode.add_argument("--score-frozen", type=Path, help="Score a saved intraday freeze without refitting")
     parser.add_argument("--intraday-research", action="store_true", help="Use the larger offline-only intraday study")
-    parser.add_argument("--horizon-steps", type=int, default=1, help="Nonoverlapping prediction periods in base clocks")
+    parser.add_argument("--horizon-steps", type=int, help="Nonoverlapping prediction periods in base clocks (default 1)")
     args = parser.parse_args(argv)
-    if args.horizon_steps != 1 and not args.intraday_research:
+    if args.horizon_steps not in (None, 1) and not args.intraday_research:
         parser.error("--horizon-steps requires --intraday-research")
+    if args.score_frozen is not None and (not args.intraday_research or args.horizon_steps is not None):
+        parser.error("--score-frozen requires --intraday-research and uses the frozen horizon")
     if args.output.exists():
         parser.error("study output already exists; preserve historical evidence")
     parameters = json.loads(args.input.read_text(encoding="utf-8"))
-    if args.intraday_research:
-        result = run_intraday_study(parameters, horizon_steps=args.horizon_steps, fit_only=args.fit_only)
+    if args.score_frozen is not None:
+        frozen = json.loads(args.score_frozen.read_text(encoding="utf-8"))
+        result = score_frozen_intraday_study(parameters, frozen)
+    elif args.intraday_research:
+        horizon = 1 if args.horizon_steps is None else args.horizon_steps
+        result = run_intraday_study(parameters, horizon_steps=horizon, fit_only=args.fit_only)
     elif args.fit_only:
         fields(parameters, "source bars train_end")
         model, fit = fit_network_artifact(**parameters, require_prefix=True)

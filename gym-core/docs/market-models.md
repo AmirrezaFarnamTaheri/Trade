@@ -200,6 +200,7 @@ histories. Keep the original input and evidence alongside the output.
 uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-15m.json --intraday-research
 uv run --no-sync python scripts/fit_direction_networks.py intraday.json study-1h.json --intraday-research --horizon-steps 4
 uv run --no-sync python scripts/fit_direction_networks.py prefix.json frozen.json --intraday-research --fit-only
+uv run --no-sync python scripts/fit_direction_networks.py intraday.json scored.json --intraday-research --score-frozen frozen.json
 ```
 
 The example assumes 15m input. Use the existing source/bars/train_end JSON
@@ -217,10 +218,11 @@ or promotion claim. Explicit horizons aggregate consecutive complete
 base periods (maximum 12h) and reject any partial cutoff or tail.
 Train only on the prefix; a fit-only input must stop at that cutoff.
 The same fixed five-return, linear and two-hidden-layer network contracts
-are reused; no automatic test selection. For a previously frozen model,
-reconstruct the matching projection via project_intraday_closes and use
-historical_network_research with the saved model, retaining the original
-source digest. The offline result records both projected and original
+are reused; no automatic test selection. For a previously frozen model, the score-only command uses the saved horizon
+and weights, never refits, and requires exact base and projected training
+prefix identities. It records the frozen artifact digest and both frozen
+source identities. Preserve the original frozen file; self-reported hashes
+do not establish independently protected prospective evidence. The offline result records both projected and original
 source identities. Nonoverlapping targets do not imply independent
 observations. Establish actual skill using protected future cohorts,
 dependence-aware inference, realistic execution, and the existing
