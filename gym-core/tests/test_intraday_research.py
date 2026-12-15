@@ -270,3 +270,31 @@ def test_delayed_entry_requires_time_before_exit():
 def test_cost_option_requires_walk_forward():
     with pytest.raises(SystemExit):
         fitter.main(["missing", "out", "--cost-bps", "1"])
+
+
+def test_delayed_payoffs_and_fractional_half_spread():
+    prices = [100] * 18 + [1, 100, 110, 1, 100, 90, 1, 1, 1, 1, 150, 120]
+    rows = [{"linear_probability": "0.99", "deep_probability": "0.4"}]
+    study = fitter._cost_study([{"close": str(x)} for x in prices], 3, 8, rows, 10,
+                               delay=2, spread=3, slippage=2)
+    assert study["entry_delay_base_steps"] == 2
+    assert study["full_spread_bps"] == 3 and study["slippage_bps_per_side"] == 2
+    assert Decimal(study["training_gross_up"]) == Decimal("1.1")
+    assert Decimal(study["training_gross_non_up"]) == Decimal("0.9")
+    expected = 120 / 150 * 9990 / 10010 * 9996.5 / 10003.5
+    net = study["models"]["linear"]["selective"]["mean_net_bps_per_trade"]
+    assert float(net) == pytest.approx((expected - 1) * 10000)
+
+
+@pytest.mark.parametrize("options", [{"delay": True}, {"delay": 0}, {"delay": 2}, {"slippage": -1},
+                                     {"spread": 1.5}, {"spread": 19998, "slippage": 1}])
+def test_invalid_execution_assumptions(options):
+    with pytest.raises(ValueError, match="delay|spread"):
+        fitter.walk_forward(history(count=20000, interval=1800, split=11000),
+                            horizon_steps=2, folds=2, cost_bps=0, **options)
+
+
+def test_execution_options_cannot_be_silently_ignored():
+    with pytest.raises(SystemExit) as exc:
+        fitter.main(["missing", "out", "--spread-bps", "3"])
+    assert exc.value.code == 2

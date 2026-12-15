@@ -156,16 +156,19 @@ def score_frozen_intraday_study(parameters, frozen):
             "frozen_artifact_sha256": digest(frozen), "evaluation": evaluation}
 
 
-def _cost_study(base, horizon, start, rows, bps):
-    """Estimate conditional payoffs on training targets and trade at the next base close."""
+def _cost_study(base, horizon, start, rows, bps, *, delay=1, spread=0, slippage=0):
+    """Estimate conditional payoffs on training targets and trade after a fixed delay."""
     def close(index):
         return Decimal(base[index]["close"])
 
     def gross(index):
-        return close((index + 1) * horizon - 1) / close(index * horizon)
+        return close((index + 1) * horizon - 1) / close(index * horizon + delay - 1)
 
     with research_decimal_context(80):
         factor = Decimal(10000 - bps) / (10000 + bps)
+        impact = Decimal(spread) / 2 + slippage
+        if impact:
+            factor *= (10000 - impact) / (10000 + impact)
         totals = [Decimal(0), Decimal(0)]
         counts = [0, 0]
         for index in range(6, start):
@@ -196,22 +199,31 @@ def _cost_study(base, horizon, start, rows, bps):
                        "mean_net_bps_per_trade": str(gains[rule] / n) if n else None,
                        "mean_net_bps_per_opportunity": str(gains[rule] / len(rows))}
                 for rule, n in trades.items()}
-        return {"cost_bps_per_side": bps, "entry_delay_base_steps": 1,
+        return {"cost_bps_per_side": bps, "entry_delay_base_steps": delay,
+                "full_spread_bps": spread, "slippage_bps_per_side": slippage,
                 "training_gross_up": str(up_mean), "training_gross_non_up": str(down_mean),
                 "training_up": counts[1], "training_non_up": counts[0],
                 "observed_fills": False, "models": results}
 
 
-def walk_forward(parameters, *, horizon_steps, folds, cost_bps=None):
+def walk_forward(parameters, *, horizon_steps, folds, cost_bps=None, delay=1, spread=0, slippage=0):
     """Expand the training prefix and embargo one target at each refit."""
     if type(folds) is not int or folds < 2:
         raise ValueError("walk-forward requires at least two folds")
     projected = prepare_intraday_study(parameters, horizon_steps=horizon_steps)
+    if any(type(x) is not int or x < 0 for x in (delay, spread, slippage)) or delay == 0:
+        raise ValueError("require positive integer delay and nonnegative integer spread and slippage")
+    if spread + 2 * slippage >= 20000:
+        raise ValueError("half spread plus slippage must be below 10000 bps")
+    if cost_bps is None and (delay, spread, slippage) != (1, 0, 0):
+        raise ValueError("execution assumptions require explicit cost per side")
     if cost_bps is not None:
         if type(cost_bps) is not int or not 0 <= cost_bps < 10000:
             raise ValueError("cost per side must be an integer in 0..9999 basis points")
         if horizon_steps < 2:
             raise ValueError("delayed entry requires at least two base steps")
+        if delay >= horizon_steps:
+            raise ValueError("entry delay must end before the target close")
     bars = projected["bars"]
     step = timedelta(seconds=projected["source"]["interval_seconds"])
     split = (parse_observation_time(parameters["train_end"]) - parse_observation_time(bars[0]["start_at"])) // step
@@ -238,7 +250,8 @@ def walk_forward(parameters, *, horizon_steps, folds, cost_bps=None):
                         "model": model, "fit": fit, "evaluation": evaluation})
         if cost_bps is not None:
             results[-1]["cost_study"] = _cost_study(
-                parameters["bars"], horizon_steps, start, evaluation["evaluation_rows"], cost_bps)
+                parameters["bars"], horizon_steps, start, evaluation["evaluation_rows"], cost_bps,
+                delay=delay, spread=spread, slippage=slippage)
     return {"mode": "PAPER_ONLY", "research_only": True, "funded_authority": False,
             "order_submitted": False, "independent_freeze_verified": False,
             "original_source": parameters["source"], "horizon_steps": horizon_steps, "folds": results}
@@ -255,7 +268,12 @@ def main(argv=None):
     parser.add_argument("--intraday-research", action="store_true", help="Use the larger offline-only intraday study")
     parser.add_argument("--horizon-steps", type=int, help="Nonoverlapping prediction periods in base clocks (default 1)")
     parser.add_argument("--cost-bps", type=int, help="Walk-forward hypothetical cost per side in whole basis points")
+    parser.add_argument("--entry-delay", type=int, default=1, help="Base closes to wait before entry (default 1)")
+    parser.add_argument("--spread-bps", type=int, default=0, help="Full hypothetical bid-ask spread")
+    parser.add_argument("--slippage-bps", type=int, default=0, help="Additional adverse price movement per side")
     args = parser.parse_args(argv)
+    if args.cost_bps is None and (args.entry_delay, args.spread_bps, args.slippage_bps) != (1, 0, 0):
+        parser.error("execution assumptions require --cost-bps")
     if args.cost_bps is not None and args.walk_forward is None:
         parser.error("--cost-bps requires --walk-forward")
     if args.horizon_steps not in (None, 1) and not args.intraday_research:
@@ -273,7 +291,8 @@ def main(argv=None):
     elif args.intraday_research:
         horizon = 1 if args.horizon_steps is None else args.horizon_steps
         if args.walk_forward is not None:
-            result = walk_forward(parameters, horizon_steps=horizon, folds=args.walk_forward, cost_bps=args.cost_bps)
+            result = walk_forward(parameters, horizon_steps=horizon, folds=args.walk_forward, cost_bps=args.cost_bps,
+                                  delay=args.entry_delay, spread=args.spread_bps, slippage=args.slippage_bps)
         else:
             result = run_intraday_study(parameters, horizon_steps=horizon, fit_only=args.fit_only)
     elif args.fit_only:

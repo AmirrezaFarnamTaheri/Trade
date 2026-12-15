@@ -207,10 +207,18 @@ to simulate 15-minute trades at a hypothetical cost of one basis point per side.
 The direction rule goes long above 50% predicted probability. The selective rule
 also requires positive expected net return. It weights the training mean exit/entry
 price ratios for up and non-up targets by the forecast probabilities. Both rules
-enter one base close after the decision and exit at the target close. Net return
+enter by default one base close after the decision and exit at the target close. Net return
 is the price ratio times (10000 - cost) / (10000 + cost), minus one. Abstentions
 contribute zero per opportunity. A fold with no trades has no per-trade mean.
 This assumes stable conditional payoffs and does not model depth or actual fills.
+
+Use `--entry-delay 2 --spread-bps 2 --slippage-bps 1` with `--cost-bps 1`
+to wait two base periods and stress the close as a midpoint proxy. Entry must
+precede exit. In this scenario the cost flag covers fees only. Avoid including
+spread or slippage twice. Half the full spread plus per-side slippage gives
+the adverse movement A in basis points. Multiply the gross price ratio by
+(10000 - A) / (10000 + A) before applying fees. Both training payoffs and
+test returns use the same delay. Defaults are one period and zero extra costs.
 
 For expanding-window evaluation, use `--intraday-research --walk-forward 2`
 with an input whose first cutoff leaves at least two 90-day test windows plus
