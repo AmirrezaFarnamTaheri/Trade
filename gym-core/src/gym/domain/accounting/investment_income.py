@@ -8,6 +8,8 @@ from ..instruments.quanta import AssetScaleSpec
 from ..model import iso, parse_ts
 
 PREFIX = "investment-income:"
+LEGACY_SCHEMA = "investment-income/1"
+OWNERSHIP_SCHEMA = "investment-income/2"
 KINDS = frozenset({"EQUITY_DIVIDEND", "ETF_DISTRIBUTION", "BOND_COUPON", "DEFI_REWARD", "TOKENIZED_DISTRIBUTION"})
 _IDS = ("distribution_id", "kind", "terms_ref", "rights_ref")
 _SCALES = ("security", "cash")
@@ -98,8 +100,11 @@ class IncomeEvent:
     terms: IncomeTerms
     evidence_ref: str
     known_at: datetime
+    schema: str = OWNERSHIP_SCHEMA
 
     def __post_init__(self):
+        if type(self.schema) is not str or self.schema not in (LEGACY_SCHEMA, OWNERSHIP_SCHEMA):
+            raise ValueError("unsupported investment income event schema")
         if type(self.phase) is not IncomePhase or type(self.terms) is not IncomeTerms:
             raise ValueError("typed income phase and terms required")
         _identity(self.evidence_ref)
@@ -117,14 +122,16 @@ class IncomeEvent:
         return self.clearing_key + (":accrue" if self.phase == IncomePhase.ACCRUE else ":close")
 
     def body(self):
-        return {"schema": "investment-income/1", "phase": self.phase.value, "terms": self.terms.body(),
+        return {"schema": self.schema, "phase": self.phase.value, "terms": self.terms.body(),
                 "evidence_ref": self.evidence_ref, "known_at": iso(self.known_at)}
 
     @classmethod
     def from_body(cls, body):
-        if type(body) is not dict or set(body) != {"schema", "phase", "terms", "evidence_ref", "known_at"} or body["schema"] != "investment-income/1":
+        if (type(body) is not dict or set(body) != {"schema", "phase", "terms", "evidence_ref", "known_at"}
+                or body["schema"] not in (LEGACY_SCHEMA, OWNERSHIP_SCHEMA)):
             raise ValueError("invalid investment income event")
-        result = cls(IncomePhase(body["phase"]), IncomeTerms.from_body(body["terms"]), body["evidence_ref"], parse_ts(body["known_at"]))
+        result = cls(IncomePhase(body["phase"]), IncomeTerms.from_body(body["terms"]), body["evidence_ref"],
+                     parse_ts(body["known_at"]), schema=body["schema"])
         if result.body() != body:
             raise ValueError("noncanonical investment income event")
         return result

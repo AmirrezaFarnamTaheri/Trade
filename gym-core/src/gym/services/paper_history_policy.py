@@ -22,6 +22,16 @@ def require_revision_capacity(registry, previous, *, additional=1, closing_fx=Fa
         raise ValueError("account revision budget exhausted; legacy accounts require explicit durable history migration")
 
 
+def treasury_order_closure_revisions(verified):
+    """Reserve conservative revision headroom for existing native obligations."""
+    needed = len(verified["pending_treasury_movements"])
+    for order in verified["order_continuity"]["orders"]:
+        if order["lifecycle"] != "CLOSED":
+            terminal = order["terminal_reported_quanta"]
+            needed += 3 if terminal is None else 1 + int(order["filled_quanta"] < terminal)
+    return needed
+
+
 def require_snapshot_headroom(registry, previous):
     """Keep four MiB of raw snapshot space for an already admitted lifecycle.
 

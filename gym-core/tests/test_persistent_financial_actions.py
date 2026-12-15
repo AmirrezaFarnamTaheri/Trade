@@ -84,11 +84,12 @@ def test_scope_revision_cash_and_expiry_failures_leave_no_registration(account):
 
 def test_quote_cannot_be_reused_across_persistent_accounts(account):
     root, clock, _, opening = account
-    initialize_paper_account(root, {**opening, "account_id": "two"})
+    initialize_paper_account(root, {**opening, "account_id": "two", "mandate_id": "other-mandate"})
     request = instruction(AT, 1, CashFXPhase.EXECUTE.value, terms().body())
     actions.apply_paper_financial_action(root, request)
     other = instruction(AT, 1, CashFXPhase.EXECUTE.value,
                         replace(terms(), conversion_id="other").body(), account_id="two")
+    other["mandate_id"] = "other-mandate"
     with pytest.raises(ValueError, match="quote already"):
         actions.apply_paper_financial_action(root, other)
     assert read_paper_account(root, "two")["revision"] == 1
@@ -502,3 +503,54 @@ def test_previously_accepted_fx_clock_replays_without_rewriting_receipt(account,
     assert saved["report"]["as_of"] == request["as_of"]
     assert read_paper_account(root, "one") == saved
     assert actions.apply_paper_financial_action(root, request) == saved
+
+
+def test_new_standalone_fx_requires_complete_known_portfolio(account):
+    root, _, initial, opening = account
+    peer = initialize_paper_account(root, {**opening, "account_id": "two", "initialization_id": "peer"})
+    execute = instruction(AT, 1, CashFXPhase.EXECUTE.value, terms().body())
+    with pytest.raises(ValueError, match="every initialized account"):
+        actions.apply_paper_financial_action(root, execute)
+    assert read_paper_account(root, "one") == initial
+    assert read_paper_account(root, "two") == peer
+
+
+def test_existing_fx_settlement_and_retry_survive_later_peer(account):
+    root, clock, _, opening = account
+    quote = terms()
+    execute = instruction(AT, 1, CashFXPhase.EXECUTE.value, quote.body())
+    applied = actions.apply_paper_financial_action(root, execute)
+    clock[0] += timedelta(seconds=1)
+    peer = initialize_paper_account(root, {**opening, "account_id": "two", "initialization_id": "peer",
+                                          "opened_at": iso(clock[0])})
+    assert actions.apply_paper_financial_action(root, execute) == applied
+    clock[0] = quote.arrive_at
+    settle = instruction(clock[0], 2, CashFXPhase.SETTLE.value, quote.body(), "settle")
+    settled = actions.apply_paper_financial_action(root, settle)
+    assert settled["revision"] == 3
+    assert balances(settled)["TMN", "ASSET_AVAILABLE", ""] == quote.destination_credit_quanta
+    assert read_paper_account(root, "two") == peer
+    assert actions.apply_paper_financial_action(root, execute) == applied
+    assert actions.apply_paper_financial_action(root, settle) == settled
+
+
+def test_fx_admission_cannot_omit_a_previously_recorded_cross_journal_peer(tmp_path, monkeypatch):
+    from gym.services import paper_account_transfers
+    from tests.test_paper_account_transfers import cross_request, separate_accounts
+
+    roots, clock, _, _ = separate_accounts(tmp_path, monkeypatch)
+    monkeypatch.setattr(actions, "now_utc", lambda: clock[0])
+    transferred = paper_account_transfers.apply_paper_account_transfer(
+        roots[0], cross_request(clock), destination_root=roots[1])
+    clock[0] += timedelta(seconds=1)
+    at = clock[0]
+    quote = replace(terms(), quote_observed_at=at, quote_known_at=at, quote_expires_at=at + timedelta(minutes=5),
+                    rights_expires_at=at + timedelta(minutes=5), send_at=at, arrive_at=at + timedelta(minutes=10))
+    for root, side in zip(roots, ("source", "destination"), strict=True):
+        state = transferred[side]
+        execute = instruction(at, state["revision"], CashFXPhase.EXECUTE.value, quote.body(),
+                              account_id=state["account_id"])
+        execute.update(owner_id=state["owner_id"], mandate_id=state["mandate_id"])
+        with pytest.raises(ValueError, match="original journal and account"):
+            actions.apply_paper_financial_action(root, execute)
+        assert read_paper_account(root, state["account_id"]) == state
