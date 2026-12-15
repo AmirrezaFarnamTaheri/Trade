@@ -313,3 +313,53 @@ def journal_continuity_report(root: Path, *, now: datetime | None = None) -> dic
         "passive_mix": _summarize_journal("allocation/mix-journal.jsonl", mix_journal(root), today),
         "breadth_trend": _summarize_journal("allocation/breadth-journal.jsonl", breadth_journal(root), today),
     }
+
+
+def evaluate_attested_policy(plan, episodes, receipts, as_of, *, signature, trusted_public_key, expected_plan_sha256):
+    """Verify externally pinned execution evidence before returning any policy estimates."""
+    from fractions import Fraction
+    from hashlib import sha256
+
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+    from ..domain.market_models import decimal, fields
+    from ..domain.model_provenance import sha
+    from ..domain.offline_policy_evaluation import logged_policy_diagnostics
+
+    sha(expected_plan_sha256)
+    if type(plan) is not dict or plan.get("source_kind") != "OBSERVED_EXECUTION_LOG" or digest(plan) != expected_plan_sha256:
+        raise ValueError("expected a pinned observed execution plan")
+    if type(signature) is not bytes or len(signature) != 64 or type(trusted_public_key) is not bytes or len(trusted_public_key) != 32:
+        raise ValueError("invalid policy signature or key encoding")
+    message = b"TradingGYM observed-policy/1\x00" + bytes.fromhex(expected_plan_sha256)
+    try:
+        Ed25519PublicKey.from_public_bytes(trusted_public_key).verify(signature, message)
+    except (InvalidSignature, ValueError) as exc:
+        raise ValueError("invalid policy signature") from exc
+
+    report = logged_policy_diagnostics(plan, episodes, as_of)
+    if type(receipts) is not list or len(receipts) != report["episodes"] * report["horizon"]:
+        raise ValueError("one reward receipt per action required")
+    steps = (step for episode in episodes for step in episode["steps"])
+    seen = set()
+    for step, receipt in zip(steps, receipts, strict=True):
+        fields(receipt, "action_evidence_sha256 settlement_sha256 reward_unit reward_known_at proceeds basis fees")
+        settlement = receipt["settlement_sha256"]
+        sha(settlement)
+        if settlement in seen:
+            raise ValueError("settlement evidence reused")
+        seen.add(settlement)
+        if (receipt["reward_unit"] != plan["reward_unit"] or digest(receipt) != step["reward_evidence_sha256"]
+                or any(receipt[key] != step[key] for key in ("action_evidence_sha256", "reward_known_at"))):
+            raise ValueError("reward receipt does not match the signed action")
+
+        def amount(value):
+            if type(value) is not str:
+                raise ValueError("receipt amounts must be decimal strings")
+            return Fraction(decimal(value, "receipt amount"))
+
+        if amount(receipt["proceeds"]) - amount(receipt["basis"]) - amount(receipt["fees"]) != Fraction(step["net_reward"]):
+            raise ValueError("net reward does not reconcile")
+    return {**report, "plan_signature_verified": True, "signer_key_sha256": sha256(trusted_public_key).hexdigest(),
+            "receipt_arithmetic_verified": True, "settlement_authenticity_verified": False}

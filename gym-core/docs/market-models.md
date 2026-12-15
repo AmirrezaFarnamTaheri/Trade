@@ -290,3 +290,27 @@ independent custody protocol.
 Run `cd gym-core && uv run --no-sync ruff check src tests` after syncing the locked development dependencies, then
 `uv run --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q`;
 also use the repository's Linux, Windows, security and browser CI suites.
+
+### Signed observed policy logs
+
+For independently pinned inputs, call
+`gym.services.trial_governance.evaluate_attested_policy(plan, episodes, receipts, as_of, signature=..., trusted_public_key=..., expected_plan_sha256=...)`.
+Supply a trusted raw Ed25519 public key and plan digest through a separate
+channel. Keep private keys outside TradingGYM. The detached signature covers
+`b"TradingGYM observed-policy/1\\x00" + bytes.fromhex(expected_plan_sha256)`
+with one NUL separator. The plan uses the existing strategy digest and binds
+the ordered episodes. This digest covers completed observations, so it cannot
+establish a prospective freeze.
+
+Supply one receipt per step in episode order. Each step's
+`reward_evidence_sha256` is the strategy digest of its receipt. Include
+`action_evidence_sha256`, a unique `settlement_sha256`, `reward_unit`,
+`reward_known_at`, and nonnegative decimal strings for `proceeds`, `basis`
+and `fees`. All three amounts use the same reward unit. For a closed position,
+the signed reward must equal proceeds less basis and fees. Multi-leg or
+shared settlements require prior independent reconciliation.
+
+Verification establishes signer possession and arithmetic consistency only.
+Source authenticity, actual fills, cost basis, policy probabilities, independent
+custody and strategy skill still require separate evidence. The result cannot
+authorize an order. Untrusted artifact parameters cannot provide a trust root.

@@ -300,3 +300,65 @@ def test_near_equal_trajectory_weights_cannot_round_up_to_sample_threshold():
 def test_exact_weight_arithmetic_has_a_bounded_common_denominator():
     with pytest.raises(ValueError, match="arithmetic budget"):
         offline_policy_evaluation._integer_weights([(Fraction(1, (1 << 32768) + 1), Fraction(0))])
+
+
+@pytest.mark.parametrize("fault", ["none", "key", "digest", "modeled", "reward", "reused", "action", "unit",
+                                   "missing", "edited", "signature", "episodes", "clock", "fee"])
+def test_attested_policy_receipts(fault):
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    from gym.services.trial_governance import evaluate_attested_policy
+
+    plan, episodes, as_of = logged_case()
+    receipts = []
+    for i, episode in enumerate(episodes):
+        step = episode["steps"][0]
+        receipt = dict(action_evidence_sha256=step["action_evidence_sha256"], reward_known_at=step["reward_known_at"],
+                       reward_unit="USDT", settlement_sha256=f"{100+i:064x}", proceeds="111" if i % 2 == 0 else "97",
+                       basis="100", fees="1")
+        receipts.append(receipt)
+    if fault == "modeled":
+        plan["source_kind"] = "MODELED_EXECUTION_LOG"
+    if fault == "reused":
+        receipts[1]["settlement_sha256"] = receipts[0]["settlement_sha256"]
+    if fault == "action":
+        receipts[0]["action_evidence_sha256"] = "a" * 64
+    if fault == "clock":
+        receipts[0]["reward_known_at"] = stamp(8)
+    if fault == "unit":
+        receipts[0]["reward_unit"] = "USD"
+    if fault == "reward":
+        receipts[0]["fees"] = "1.00000000000000000000000000000001"
+    if fault == "fee":
+        receipts[0]["fees"] = 1
+    for episode, receipt in zip(episodes, receipts, strict=True):
+        episode["steps"][0]["reward_evidence_sha256"] = digest(receipt)
+    plan["episodes_sha256"] = digest(episodes)
+    pin = digest(plan)
+    key = Ed25519PrivateKey.generate()
+    sig = key.sign(b"TradingGYM observed-policy/1\x00" + bytes.fromhex(pin))
+    if fault == "key":
+        key = Ed25519PrivateKey.generate()
+    if fault == "digest":
+        pin = "f" * 64
+    if fault == "signature":
+        sig = sig[:-1]
+    if fault == "missing":
+        receipts.pop()
+    if fault == "edited":
+        receipts[0].update(fees="2", proceeds="112")
+    if fault == "episodes":
+        episodes[0]["steps"][0]["net_reward"] = "0"
+
+    def score():
+        return evaluate_attested_policy(plan, episodes, receipts, as_of, signature=sig,
+            trusted_public_key=key.public_key().public_bytes_raw(), expected_plan_sha256=pin)
+
+    if fault != "none":
+        with pytest.raises(ValueError):
+            score()
+        return
+    result = score()
+    assert result["plan_signature_verified"] and result["receipt_arithmetic_verified"]
+    assert result["estimates"] == logged(plan, episodes, as_of)["estimates"]
+    assert not any(result[k] for k in ("settlement_authenticity_verified", "funded_authority", "offline_policy_skill_established"))
