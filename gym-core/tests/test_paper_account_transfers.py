@@ -654,8 +654,18 @@ def test_pending_cross_journal_netting_preserves_quote_reserve_and_later_history
     later = operation(clock, 4, {"type": "SET_RESERVE", "treasury": {"minimum_buffer": "899", "liabilities": []},
                                  "reason_ref": "later-reserve-review"}, revision=3)
     later.update(schema="tradinggym-paper-treasury-action/2", quote_asset=asset)
-    state = paper_treasury_actions.apply_paper_treasury_action(roots[0], later)
+    with pytest.raises(ValueError, match="original journal and account"):
+        paper_treasury_actions.apply_paper_treasury_action(roots[0], later)
+    assert persistent_paper.read_paper_account(roots[0], "case-1") == result["source"]
+    assert persistent_paper.read_paper_account(roots[1], "destination") == result["destination"]
+    # Reciprocal movement preparation remains supported until a coordinated
+    # replacement exists. Use this valid subsequent revision to exercise retry.
+    prepare = operation(clock, 5, {"type": "TRANSFER_INITIATE", "movement_id": "later-movement",
+        "amount": "1", "fee": scale.encode(1), "destination_ref": "destination"}, revision=3)
+    prepare.update(schema="tradinggym-paper-treasury-action/2", quote_asset=asset)
+    state = paper_treasury_actions.apply_paper_treasury_action(roots[0], prepare)
     assert state["revision"] == 4
+    assert balances(state)[asset, "RESERVATION_HOLD", "paper-treasury-reserve"] == scale.decode("900")
     assert paper_account_transfers.apply_paper_account_transfer(roots[0], request, destination_root=roots[1]) == result
     assert persistent_paper.read_paper_account(roots[0], "case-1") == state
 
@@ -837,3 +847,66 @@ def test_cross_journal_success_restores_each_original_journal_mode(tmp_path, mon
     )
 
     assert [_journal_mode(root) for root in roots] == ["wal", "delete"]
+
+
+@pytest.mark.parametrize("kind", ["INITIATE", "NET_SETTLE"])
+def test_new_pair_cannot_omit_third_same_journal_member(tmp_path, monkeypatch, kind):
+    root, clock, source, destination = setup_accounts(tmp_path, monkeypatch)
+    third = persistent_paper.initialize_paper_account(root, {
+        **opening(), "account_id": "third", "initialization_id": "third-opening", "opening_positions": []})
+    request = transfer_request(clock) if kind == "INITIATE" else net_request(clock)
+    with pytest.raises(ValueError, match="every initialized account"):
+        paper_account_transfers.apply_paper_account_transfer(root, request)
+    for state in (source, destination, third):
+        assert persistent_paper.read_paper_account(root, state["account_id"]) == state
+    with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+        assert not paper_account_transfers.find_batches(registry, "request_id", request["request_id"])
+
+
+@pytest.mark.parametrize("journal_index", [0, 1])
+def test_new_cross_journal_pair_cannot_omit_local_member(tmp_path, monkeypatch, journal_index):
+    roots, clock, source, destination = separate_accounts(tmp_path, monkeypatch)
+    third = persistent_paper.initialize_paper_account(roots[journal_index], {
+        **opening(), "account_id": "third", "initialization_id": "third-opening", "opening_positions": []})
+    request = cross_request(clock)
+    with pytest.raises(ValueError, match="every initialized account"):
+        paper_account_transfers.apply_paper_account_transfer(roots[0], request, destination_root=roots[1])
+    for root, state in zip(roots, (source, destination), strict=True):
+        assert persistent_paper.read_paper_account(root, state["account_id"]) == state
+        with experiment_registry.ExperimentRegistry(root, store="demo") as registry:
+            assert not paper_account_transfers.find_batches(registry, "request_id", request["request_id"])
+    assert persistent_paper.read_paper_account(roots[journal_index], "third") == third
+
+
+def test_new_cross_journal_pair_cannot_substitute_previously_recorded_peer(tmp_path, monkeypatch):
+    roots, clock, _, _ = separate_accounts(tmp_path, monkeypatch)
+    original = cross_request(clock)
+    first = paper_account_transfers.apply_paper_account_transfer(roots[0], original, destination_root=roots[1])
+    third_root = tmp_path / "third"
+    third = persistent_paper.initialize_paper_account(third_root, {
+        **opening(), "account_id": "third", "initialization_id": "third-opening", "opening_positions": []})
+    request = cross_request(clock, ordinal=2, source_revision=2, destination_revision=1, amount="2", reverse="0")
+    request["transfer_id"] = "new-transfer"
+    request["destination"]["account_id"] = "third"
+    with pytest.raises(ValueError, match="original journal and account"):
+        paper_account_transfers.apply_paper_account_transfer(roots[0], request, destination_root=third_root)
+    assert persistent_paper.read_paper_account(roots[0], "case-1") == first["source"]
+    assert persistent_paper.read_paper_account(roots[1], "destination") == first["destination"]
+    assert persistent_paper.read_paper_account(third_root, "third") == third
+    assert paper_account_transfers.apply_paper_account_transfer(roots[0], original, destination_root=roots[1]) == first
+
+
+@pytest.mark.parametrize("outcome", ["SETTLED", "RETURNED"])
+def test_existing_paired_acknowledgement_and_retry_survive_scope_expansion(tmp_path, monkeypatch, outcome):
+    root, clock, _, _ = setup_accounts(tmp_path, monkeypatch)
+    start = transfer_request(clock)
+    pending = paper_account_transfers.apply_paper_account_transfer(root, start)
+    third = persistent_paper.initialize_paper_account(root, {
+        **opening(), "account_id": "third", "initialization_id": "third-opening", "opening_positions": []})
+    assert paper_account_transfers.apply_paper_account_transfer(root, start) == pending
+    close = acknowledgement(clock, outcome=outcome)
+    final = paper_account_transfers.apply_paper_account_transfer(root, close)
+    assert final["source"]["revision"] == final["destination"]["revision"] == 3
+    assert not final["source"]["pending_treasury_movements"]
+    assert paper_account_transfers.apply_paper_account_transfer(root, close) == final
+    assert persistent_paper.read_paper_account(root, "third") == third
