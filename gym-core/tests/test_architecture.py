@@ -34,7 +34,6 @@ def test_runtime_distribution_has_four_direct_dependencies():
 
 
 _SQL_WRITERS = {
-    "trial_attempts": {"services/trial_ledger.py", "services/paper_sweep.py"},
     "ledger_transactions": {
         "adapters/persistence/store_lifecycle_audits.py",
         "adapters/persistence/store_replay.py",
@@ -157,35 +156,19 @@ def test_gym_modules_have_no_import_cycles():
 
 
 _ALLOWED_TOP_SCRIPTS = frozenset({
-    "audit_shared_portfolio.py",
-    "benchmark_market_storage.py",
-    "benchmark_reports.py",
-    "binance_archive.py",
     "check.py",
-    "check_operational_health.py",
     "complexity_ratchet.py",
     "curate_storage.py",
     "cutover_market_parquet.py",
-    "evidence_index.py",
-    "external_conformance.py",
-    "horizon_study.py",
     "instant_gate_check.py",
-    "long_history_study.py",
-    "market_campaign.py",
     "mutation_gate.py",
     "ordered_market_cutover.py",
     "record_multi_venue_quotes.py",
-    "refresh_hourly_candles.py",
     "restore_portability_probe.py",
     "run_h2a_shadow.py",
     "run_lean_collector.py",
-    "stage_compact_market.py",
-    "ui_copy_extract.py",
-    "verify_legacy_book_chain.py",
     "verify_market_parquet.py",
     "verify_runtime_wheel.py",
-    "whole_market_panel.py",
-    "whole_market_rank_study.py",
 })
 
 

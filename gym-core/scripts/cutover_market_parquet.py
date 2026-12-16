@@ -180,10 +180,7 @@ def _replace(connection, key, scope, receipt, verified_layouts):
 
 
 def _verify_live_reader(db_path, scope, receipt):
-    from gym.services.paper import paper
-
     instrument, start, end = scope
-    venue, symbol = instrument.split(":", 1)
     market = MarketDB(db_path, readonly=True)
     with closing(market.c):
         for table, stamp in COLD_TABLES.items():
@@ -192,14 +189,9 @@ def _verify_live_reader(db_path, scope, receipt):
             restored, = market.c.execute(f"SELECT count(*) FROM cold_{table} WHERE {bounds}", scope).fetchone()
             if original or restored != receipt["tables"][table]["rows"]:
                 raise ValueError(f"cutover observations differ for {table}")
-        if receipt.get("verification") == "exact-rows":
-            return None
-        if venue != "wallex":
-            raise ValueError("the pilot cold cutover receipt expects Wallex paper replay")
-        run = paper(market, symbol, parse_ts(start), parse_ts(end), fast=2, slow=5)
-        if (run["run_id"], run["outputs_digest"]) != (receipt["paper"]["run_id"], receipt["paper"]["outputs_digest"]):
-            raise ValueError("paper replay differs after installing the partition")
-        return run["outputs_digest"]
+        if receipt.get("verification") != "exact-rows":
+            raise ValueError("cutover verification requires an exact-rows receipt")
+        return None
 
 
 def restore(db_path, key):

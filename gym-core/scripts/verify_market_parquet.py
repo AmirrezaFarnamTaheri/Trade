@@ -22,7 +22,6 @@ from gym.adapters.market_history import (
 from gym.adapters.store import MarketDB
 from gym.domain.model import iso
 from gym.services.data_portal import DataPortal
-from gym.services.paper import paper
 
 TABLES = {
     "book_top": (unpack_sql("ts_avail"), "rowid"),
@@ -145,14 +144,9 @@ def _test_rows(source, restored, symbol, start, end):
                 reconstructed.venue_candles(symbol, resolution, start, end, as_of=cutoff)
             ):
                 raise ValueError(f"candle revision replay differs: {resolution} as of {cutoff}")
-    expected = paper(source, symbol, start, end, fast=2, slow=5)
-    actual = paper(restored, symbol, start, end, fast=2, slow=5)
-    if actual != expected:
-        raise ValueError("paper replay differs")
     return {
-        "run_id": actual["run_id"], "outputs_digest": actual["outputs_digest"],
-        "decisions": len(actual["result"]["decisions"]), "fills": actual["result"]["fills"],
-        "end": actual["result"]["end"], "venue_stop_trade_gate": original_trades if isinstance(original_trades, str) else "passed",
+        "verification": "exact-rows",
+        "venue_stop_trade_gate": original_trades if isinstance(original_trades, str) else "passed",
     }
 
 
