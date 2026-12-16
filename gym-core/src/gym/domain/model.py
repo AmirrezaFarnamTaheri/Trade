@@ -19,6 +19,26 @@ def now_utc() -> datetime:
     return datetime.now(UTC)
 
 
+def decimal_text(value) -> str | None:
+    return None if value is None else str(value)
+
+
+def canonical_json(value) -> str:
+    return json.dumps(value, ensure_ascii=True, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
+def nonnegative_decimal(value, label: str, *, positive: bool = False) -> Decimal:
+    if type(value) not in (str, int, Decimal):
+        raise ValueError("invalid " + label)
+    try:
+        number = Decimal(value)
+    except (ValueError, ArithmeticError):
+        raise ValueError("invalid " + label) from None
+    if not number.is_finite() or number < 0 or (positive and number == 0):
+        raise ValueError("invalid " + label)
+    return number
+
+
 def loads(text: str):
     """JSON with every number parsed exactly from its raw text, never through float."""
     return json.loads(text, parse_float=Decimal, parse_int=Decimal)

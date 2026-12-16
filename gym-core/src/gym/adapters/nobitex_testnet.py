@@ -178,31 +178,6 @@ def build_limit_order_payload(
     }
 
 
-def build_stop_market_order_payload(
-    *,
-    side: str,
-    src_currency: str,
-    dst_currency: str,
-    amount: Decimal | str | float,
-    stop_price: Decimal | str | float,
-    client_order_id: str,
-) -> dict[str, Any]:
-    """Build a Spot Stop-Market order payload for POST /market/orders/add."""
-    side_l, src_l, dst_l = _validate_side_and_pair(side, src_currency, dst_currency)
-    _, amt_s = _dec_str(amount, "amount")
-    _, stop_s = _dec_str(stop_price, "stop_price")
-    return {
-        "type": side_l,
-        "execution": "stop_market",
-        "mode": "default",
-        "srcCurrency": src_l,
-        "dstCurrency": dst_l,
-        "amount": amt_s,
-        "stopPrice": stop_s,
-        "clientOrderId": client_order_id,
-    }
-
-
 def build_stop_limit_order_payload(
     *,
     side: str,

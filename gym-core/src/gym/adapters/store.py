@@ -17,6 +17,9 @@ from ..domain.model import (
     iso,
     parse_ts,
 )
+from ..domain.model import (
+    decimal_text as _decimal_text,
+)
 from .market_schema import MIGRATIONS as MIGRATIONS
 from .market_schema import market_schema_version, migrate_market_schema
 from .segments import (  # noqa: F401
@@ -57,10 +60,6 @@ class SegmentWriter(_SegmentWriter):
 
 def storage_forecast(db: MarketDB, raw: Path, now: datetime) -> dict:
     return _storage_forecast(db, raw, now, floor_bytes=MIN_FREE_BYTES)
-
-
-def _decimal_text(value) -> str | None:
-    return None if value is None else str(value)
 
 
 def _clock_values(row) -> tuple:
@@ -118,15 +117,16 @@ class MarketDB:
 
     def upsert_instrument(self, inst, names: dict, spec: dict, source: str, now: datetime):
         iid = f"{inst.venue}:{inst.symbol}"
-        self.c.execute("insert or replace into instruments(instrument_id,venue,symbol,base,quote,kind,names) values(?,?,?,?,?,?,?)",
-                       (iid, inst.venue, inst.symbol, inst.base, inst.quote, inst.kind, json.dumps(names, ensure_ascii=False)))
         body = json.dumps(spec, sort_keys=True, default=str)
-        last = self.c.execute("select spec from instrument_specs where instrument_id=? and valid_to is null", (iid,)).fetchone()
-        if last and last[0] == body:
-            return
-        # Close and successor in one savepoint: a crash between them must not leave the instrument with no open spec.
+        # Keep instrument metadata and spec history atomic under one savepoint.
         self.c.execute("SAVEPOINT instrument_spec")
         try:
+            self.c.execute("insert or replace into instruments(instrument_id,venue,symbol,base,quote,kind,names) values(?,?,?,?,?,?,?)",
+                           (iid, inst.venue, inst.symbol, inst.base, inst.quote, inst.kind, json.dumps(names, ensure_ascii=False)))
+            last = self.c.execute("select spec from instrument_specs where instrument_id=? and valid_to is null", (iid,)).fetchone()
+            if last and last[0] == body:
+                self.c.execute("RELEASE instrument_spec")
+                return
             self.c.execute("update instrument_specs set valid_to=? where instrument_id=? and valid_to is null", (iso(now), iid))
             self.c.execute("insert into instrument_specs(instrument_id,valid_from,valid_to,spec,source) values(?,?,?,?,?)",
                            (iid, iso(now), None, body, source))

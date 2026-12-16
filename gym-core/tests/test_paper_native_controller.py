@@ -11,8 +11,8 @@ from gym.domain.model import BookTop, iso
 from gym.domain.paper_controller import NATIVE_SCHEMA
 from gym.services import paper_controller as controller
 from gym.services import paper_controller_cycle as cycles
+from gym.services import paper_controller_source as source
 from gym.services import paper_market_producer as producer
-from gym.services import paper_native_controller as native
 from gym.services import persistent_paper
 from gym.services.research_process import CONTROLLER_CYCLE, NATIVE_PRODUCER
 from gym.services.research_protocol import ResearchProtocol
@@ -23,7 +23,7 @@ from tests.test_persistent_paper import decision
 
 
 def run(root, controls, value, tmp_path, *, attempts=4):
-    return asyncio.run(native.run_native_paper_controller(root, controls, value,
+    return asyncio.run(controller.run_native_paper_controller(root, controls, value,
         market_root=tmp_path / "market", evidence_root=tmp_path / "evidence", inbox_root=tmp_path / "inbox",
         delivery_root=tmp_path / "delivery", max_source_attempts=attempts))
 
@@ -42,7 +42,7 @@ def new_falling_cut(tmp_path, clock):
 def inline(monkeypatch, *, after_cycle=None):
     async def execute(root, action, request, **_kwargs):
         if action == NATIVE_PRODUCER:
-            return native.execute_native_producer_step(root, request["plan_id"], request["sequence"])
+            return source.execute_native_producer_step(root, request["plan_id"], request["sequence"])
         assert action == CONTROLLER_CYCLE
         result = cycles.execute_controller_cycle(root, request["cycle_id"])
         if after_cycle:
@@ -156,7 +156,7 @@ def test_cancellation_waits_for_producer_exit_and_retains_source_uncertainty(tmp
     monkeypatch.setattr(controller, "calculate", pending)
 
     async def cancel():
-        task = asyncio.create_task(native.run_native_paper_controller(root, controls, value,
+        task = asyncio.create_task(controller.run_native_paper_controller(root, controls, value,
             market_root=tmp_path / "market", evidence_root=tmp_path / "evidence", inbox_root=tmp_path / "inbox",
             delivery_root=tmp_path / "delivery"))
         await started.wait()

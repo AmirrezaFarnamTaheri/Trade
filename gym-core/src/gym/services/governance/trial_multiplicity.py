@@ -5,6 +5,7 @@ from dataclasses import asdict
 from fractions import Fraction
 
 from ...adapters.sqlite_migrations import execute_schema
+from ...domain.model import canonical_json as _encode
 from ...domain.model import iso, now_utc, parse_ts
 from ...domain.strategy import digest
 from .records import (
@@ -38,18 +39,10 @@ CREATE TRIGGER trial_registration_budget BEFORE INSERT ON trial_attempts
     BEGIN SELECT RAISE(ABORT, 'preregistered trial budget is exhausted'); END;
 PRAGMA user_version=2;
 """
-GOVERNANCE_TRIGGERS = {
-    "trial_registration_update", "trial_registration_delete", "trial_assessment_update",
-    "trial_assessment_delete", "trial_registration_budget",
-}
 
 
 def migrate_governance(conn):
     execute_schema(conn, GOVERNANCE_SCHEMA)
-
-
-def _encode(value):
-    return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def preregister(conn, question_id, hypothesis, missing_rules_hash, regime_rules_hash, max_trials):

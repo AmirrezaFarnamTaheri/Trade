@@ -33,3 +33,16 @@ def test_workspace_preview_does_not_start_a_process_or_create_a_link(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "--watch " in result.stdout and "Start paper scheduler" in result.stdout
     assert not data.exists()
+
+
+def test_write_link_file_writes_expected_text_and_mode(tmp_path):
+    import os
+    import stat
+
+    from gym.commands.daemon import _write_link_file
+
+    link = tmp_path / "nested" / "link.txt"
+    _write_link_file(link, "http://127.0.0.1:8765/#t=tok\n")
+    assert link.read_text("utf-8") == "http://127.0.0.1:8765/#t=tok\n"
+    if os.name != "nt":
+        assert stat.S_IMODE(link.stat().st_mode) == 0o600

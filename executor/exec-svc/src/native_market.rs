@@ -26,9 +26,7 @@ fn amount(raw: &RawValue) -> Result<Exact, &'static str> {
     } else {
         raw.to_owned()
     };
-    let (decimal, exponent) = text
-        .split_once(['e', 'E'])
-        .map_or((text.as_str(), "0"), |parts| parts);
+    let (decimal, exponent) = text.split_once(['e', 'E']).unwrap_or((text.as_str(), "0"));
     let mut value = Exact::parse(decimal)
         .filter(|value| !value.is_zero())
         .ok_or("invalid book amount")?;

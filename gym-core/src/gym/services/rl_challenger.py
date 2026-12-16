@@ -1,6 +1,5 @@
 """Frozen synthetic RL0/RL1 inventory challenger; never an execution adapter."""
 
-import json
 import math
 import random
 from collections import Counter, defaultdict
@@ -11,6 +10,7 @@ from pathlib import Path
 from statistics import fmean, stdev
 from time import perf_counter
 
+from ..domain.model import canonical_json
 from ..domain.rl_inventory import (
     CAPACITY,
     CASES,
@@ -38,8 +38,7 @@ DEFAULT_REQUEST = {"schema": SCHEMA, "training_seeds": [11, 29, 47], "training_e
 
 
 def _digest(value):
-    raw = json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    return sha256(raw.encode("ascii")).hexdigest()
+    return sha256(canonical_json(value).encode("ascii")).hexdigest()
 
 
 def _rng(label, seed, index=0):

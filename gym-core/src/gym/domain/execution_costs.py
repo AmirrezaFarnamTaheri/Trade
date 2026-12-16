@@ -9,21 +9,9 @@ from decimal import Decimal, localcontext
 from statistics import median
 
 from .model import TEHRAN, parse_ts
+from .model import nonnegative_decimal as _number
 
 _SOURCE = "PUBLIC_TRADE_VS_PRIOR_MID_PROXY"
-
-
-def _number(value, label, *, positive=False):
-    """Parse a finite, nonnegative Decimal, with optional strict positivity."""
-    if type(value) not in (str, Decimal, int):
-        raise ValueError("invalid " + label)
-    try:
-        number = Decimal(value)
-    except (ValueError, ArithmeticError):
-        raise ValueError("invalid " + label) from None
-    if not number.is_finite() or number < 0 or (positive and number == 0):
-        raise ValueError("invalid " + label)
-    return number
 
 
 def _regression(rows):

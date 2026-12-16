@@ -4,8 +4,6 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from ..accounting.capital import CapitalBudgetRequest as CapitalBudgetRequest
-from ..accounting.double_entry_ledger import JournalPosting
-from ..accounting.lot_projection import LotEvent
 from ..decision_contracts import DecisionContext
 from ..execution.feasibility import AssetReservation, OrderSide
 from ..execution.workflows import BarrierSpec as BarrierSpec
@@ -142,47 +140,3 @@ class TargetExposure:
             if type(self.context) is not DecisionContext:
                 raise ValueError("typed decision context required")
             self.context.validate_scope(self.provenance.frame_id, self.instrument_id, self.venue_id, self.account_id)
-
-
-@dataclass(frozen=True, slots=True)
-class ProtectiveExitRequest:
-    provenance: SignalProvenance
-    venue_id: str
-    account_id: str
-    instrument_id: str
-    lot_booking_policy: str
-    target_lot_id: str | None
-    reduce_quanta: int
-    reason_code: str
-    breach_reduction_only: bool
-
-
-@dataclass(frozen=True, slots=True)
-class ReservationReceipt:
-    tx_seq: int
-    tx_sha256: str
-    intent_id: str
-    reservations: tuple[AssetReservation, ...]
-    lease_id: str
-    expires_at_ns: int
-
-    def __post_init__(self):
-        _check_sha256(self.tx_sha256)
-        _tuple_of(self.reservations, AssetReservation)
-
-
-@dataclass(frozen=True, slots=True)
-class SettlementReceipt:
-    tx_seq: int
-    tx_sha256: str
-    obs_event_id: str
-    intent_id: str
-    fill_id: str | None
-    settled_postings: tuple[JournalPosting, ...]
-    lot_events: tuple[LotEvent, ...]
-    order_settlement_state: str
-
-    def __post_init__(self):
-        _check_sha256(self.tx_sha256)
-        _tuple_of(self.settled_postings, JournalPosting)
-        _tuple_of(self.lot_events, LotEvent)

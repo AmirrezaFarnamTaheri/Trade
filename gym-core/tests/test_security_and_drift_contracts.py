@@ -91,6 +91,9 @@ def test_loopback_api_security_bounds_and_no_secret_echo(tmp_path):
             assert cross.headers.get("X-Content-Type-Options") == "nosniff"
             assert cross.headers.get("Cache-Control") == "no-store"
 
+            cross_port = await client.get("/api/health", headers={"Origin": "http://127.0.0.1:9999"})
+            assert cross_port.status == 403
+
             # Malformed decimal/timestamp on authorized request returns 400 without echoing secrets (O018).
             bad = await client.post(
                 "/api/compare",

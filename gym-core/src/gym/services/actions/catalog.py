@@ -5,8 +5,6 @@ or optional research fitting libraries.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 from ..operator_actions import OPERATOR_ACTIONS
 
 PROTOCOL_ACTIONS = frozenset((
@@ -114,29 +112,6 @@ HEAVY_ACTIONS = frozenset((
     "strategy-retirement-screen", "portfolio-replay", "reference-decision-audit",
     "execution-model-calibrate",
 ))
-
-
-@dataclass(frozen=True)
-class ActionPolicy:
-    action: str
-    cli: bool
-    browser: bool
-    browser_note: str | None
-    object_input: bool
-    heavy_worker: bool
-
-
-def action_policy(action: str) -> ActionPolicy:
-    if action not in CLI_ACTIONS:
-        raise ValueError(f"unknown research action: {action!r}")
-    return ActionPolicy(
-        action=action,
-        cli=True,
-        browser=action not in CLI_ONLY_ACTIONS,
-        browser_note=CLI_ONLY_ACTIONS.get(action),
-        object_input=action in OBJECT_ACTIONS,
-        heavy_worker=action in HEAVY_ACTIONS,
-    )
 
 
 def action_catalog() -> list[dict]:

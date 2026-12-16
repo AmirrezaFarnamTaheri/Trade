@@ -7,21 +7,12 @@ shared-cash fills or prove predictive forecast calibration.
 from decimal import Decimal, localcontext
 from itertools import pairwise
 
-from ..domain.model import parse_ts
+from ..domain.model import nonnegative_decimal, parse_ts
 from ..domain.strategy import digest
 
 
 def _number(value, label, *, positive=False):
-    """Accept finite exact decimals only; never silent floats or NaNs."""
-    if type(value) not in (str, int, Decimal):
-        raise ValueError("invalid OOS " + label)
-    try:
-        out = Decimal(value)
-    except (ValueError, ArithmeticError):
-        raise ValueError("invalid OOS " + label) from None
-    if not out.is_finite() or out < 0 or positive and out == 0:
-        raise ValueError("invalid OOS " + label)
-    return out
+    return nonnegative_decimal(value, "OOS " + label, positive=positive)
 
 
 def combine_oos_curves(components, *, lookback=6, rebalance_cost_bps=None):

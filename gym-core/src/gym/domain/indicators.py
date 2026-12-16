@@ -4,7 +4,7 @@ from decimal import Decimal, localcontext
 
 from .market_models import decimal
 from .strategy import EMA
-from .streaming_features import StreamingFeatureProtocol, StreamingTechnicalFeatures
+from .streaming_features import StreamingTechnicalFeatures
 
 
 def indicator_values(closes):
@@ -53,7 +53,7 @@ def bar_indicator_values(bars):
     if type(bars) is not list or len(bars) > 10000:
         raise ValueError("indicators require at most 10000 closed bars")
     if bars:
-        stream: StreamingFeatureProtocol = StreamingTechnicalFeatures()
+        stream = StreamingTechnicalFeatures()
         for bar in bars:
             latest = stream.update(bar, as_of=bar.avail)
         return latest

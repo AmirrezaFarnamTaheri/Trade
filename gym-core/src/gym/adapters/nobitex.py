@@ -248,69 +248,6 @@ def parse_nobitex_centrifugo_push(
     return "OTHER", None
 
 
-async def stream_nobitex_centrifugo(
-    symbols: tuple[str, ...],
-    *,
-    on_orderbook=None,
-    on_trade=None,
-    include_trades: bool = True,
-    max_seconds: float | None = None,
-    ws_url: str = NOBITEX_WS_URL,
-) -> dict[str, int]:
-    """Read-only public Centrifugo v2 WebSocket stream for Nobitex L2 orderbooks & signed trades."""
-    import asyncio
-
-    import aiohttp
-
-    counts = {"orderbooks": 0, "trades": 0, "pings": 0}
-    headers = {"User-Agent": NOBITEX_BOT_USER_AGENT}
-    loop = asyncio.get_running_loop()
-    deadline = (loop.time() + max_seconds) if max_seconds is not None else None
-
-    async with aiohttp.ClientSession(headers=headers, trust_env=False) as session:
-        async with session.ws_connect(ws_url, heartbeat=None) as ws:
-            await ws.send_json({"connect": {}, "id": 1})
-            msg_id = 2
-            for sym in symbols:
-                await ws.send_json({"id": msg_id, "subscribe": {"channel": f"public:orderbook-{sym.upper()}"}})
-                msg_id += 1
-                if include_trades:
-                    await ws.send_json({"id": msg_id, "subscribe": {"channel": f"public:trades-{sym.upper()}"}})
-                    msg_id += 1
-
-            while True:
-                timeout = max(0.2, deadline - loop.time()) if deadline is not None else 25.0
-                if deadline is not None and loop.time() >= deadline:
-                    break
-                try:
-                    frame = await asyncio.wait_for(ws.receive(), timeout=timeout)
-                except TimeoutError:
-                    if deadline is not None:
-                        break
-                    continue
-                if frame.type in (aiohttp.WSMsgType.CLOSE, aiohttp.WSMsgType.CLOSED, aiohttp.WSMsgType.ERROR):
-                    break
-                if frame.type != aiohttp.WSMsgType.TEXT:
-                    continue
-                now = datetime.now(UTC)
-                for line in frame.data.splitlines():
-                    if not line.strip():
-                        continue
-                    kind, obj = parse_nobitex_centrifugo_push(line, now)
-                    if kind == "PING":
-                        await ws.send_str("{}")
-                        counts["pings"] += 1
-                    elif kind == "ORDERBOOK" and obj is not None:
-                        counts["orderbooks"] += 1
-                        if on_orderbook is not None:
-                            on_orderbook(obj)
-                    elif kind == "TRADE" and obj is not None:
-                        counts["trades"] += 1
-                        if on_trade is not None:
-                            on_trade(obj)
-    return counts
-
-
 @dataclass(frozen=True)
 class PreFundedArbCapitalDayReport:
     gross_edge_usdt: Decimal

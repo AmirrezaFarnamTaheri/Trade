@@ -38,10 +38,12 @@ The existing 8 February 2027 checkpoint and protected historical evidence are un
 
 | Pass | Archive | SHA256 |
 |---|---|---|
-| audit | [TradingGYM-Audit-Package.zip](archives/TradingGYM-Audit-Package.zip) | `d42e0a317c4c426163bdc7520d1aa1e29f9801c524e90f4cf70f12937046634b` |
-| external-rl | [TradingGYM-Complete-Research-Package.zip](archives/TradingGYM-Complete-Research-Package.zip) | `64cb7cf13dac37b11b5a4229476aabcb630ec68c1053439633242a99e86ff9ef` |
-| follow-through | [TradingGYM-Follow-Through-Evidence.zip](archives/TradingGYM-Follow-Through-Evidence.zip) | `47d427543d2dfcddf8e9c64f35b0c6b2046c524069bfcc6e23a79549ce8f0844` |
-| autonomy | [TradingGYM-Complete-Research-and-Reproducibility.zip](archives/TradingGYM-Complete-Research-and-Reproducibility.zip) | `511b26c862c7332659e62e9d37aec5ef4de2c4ed395c4ab0dd8af63a2494c0bc` |
+| audit | `TradingGYM-Audit-Package.zip` | `d42e0a317c4c426163bdc7520d1aa1e29f9801c524e90f4cf70f12937046634b` |
+| external-rl | `TradingGYM-Complete-Research-Package.zip` | `64cb7cf13dac37b11b5a4229476aabcb630ec68c1053439633242a99e86ff9ef` |
+| follow-through | `TradingGYM-Follow-Through-Evidence.zip` | `47d427543d2dfcddf8e9c64f35b0c6b2046c524069bfcc6e23a79549ce8f0844` |
+| autonomy | `TradingGYM-Complete-Research-and-Reproducibility.zip` | `511b26c862c7332659e62e9d37aec5ef4de2c4ed395c4ab0dd8af63a2494c0bc` |
+
+Note: The four duplicate `.zip` bundles above and raw `17-accepted-coverage.json` were pruned from `HEAD` to keep the working tree lean (they remain in prior Git history, and all extracted summaries and receipts stay on disk).
 
 Use the selected study protocol and independent-review amendments before reproducing results. Extract an archive into a disposable directory and preserve the original. Some studies use fixed output paths or require the original repository commits. Temporary environments, duplicate checkpoint ZIPs and publisher-reading extracts are not added as separate publication artifacts.
 

@@ -18,6 +18,7 @@ from ...domain.accounting.order_attempt import (
     OrderEvent,
     OrderEventKind,
     OrderLifecycle,
+    apply_order_event,
 )
 from ...domain.model import (
     iso,
@@ -66,6 +67,7 @@ from .store_order_audits import (
     _maker_has_successor,
     _order_time,
     _previous_attempt,
+    _read_order,
     _unwind_ids,
 )
 from .strategy_stops import (
@@ -93,21 +95,32 @@ def _existing_maker_trigger(db, scope_key, ladder_id, instrument_id, key, timest
     return True
 
 
+def _batch_maker_history(db, scope_key, order_ids):
+    placeholders = ",".join("?" * len(order_ids))
+    rows = db.execute(
+        f"SELECT json_extract(payload_json,'$.order_event.order_id'), ts_committed, json_extract(payload_json,'$.order_event') "
+        f"FROM ledger_transactions WHERE (environment,venue_id,account_id)=(?,?,?) "
+        f"AND json_extract(payload_json,'$.order_event.order_id') IN ({placeholders}) ORDER BY seq",
+        (*scope_key, *order_ids),
+    )
+    latest_ts, attempts = {}, {}
+    for oid, ts_committed, raw_event in rows:
+        latest_ts[oid] = ts_committed
+        attempts[oid] = apply_order_event(attempts.get(oid), _read_order(json.loads(raw_event)))
+    return latest_ts, attempts
+
+
 def _maker_cancellation_actions(db, scope_key, ladder_id, timestamp):
     actions, pending = [], []
     before_seq = _scope_seq(db, scope_key) + 1
     group = _maker_group(db, scope_key, ladder_id, before_seq)
     if not group:
         raise ValueError("maker ladder does not exist in this account")
+    latest_ts, attempts = _batch_maker_history(db, scope_key, [order.order_id for order, _ in group])
     for order, lease_id in group:
-        through, = db.execute(
-            "SELECT MAX(ts_committed) FROM ledger_transactions WHERE (environment,venue_id,account_id)=(?,?,?) "
-            "AND json_extract(payload_json,'$.order_event.order_id')=?",
-            (*scope_key, order.order_id),
-        ).fetchone()
-        if through > timestamp:
+        if latest_ts[order.order_id] > timestamp:
             raise StaleAdmissionError("maker cancellation precedes recorded order history")
-        attempt = _previous_attempt(db, scope_key, order.order_id)
+        attempt = attempts[order.order_id]
         if attempt.lifecycle == OrderLifecycle.CLOSED:
             continue
         action = retired_entry_action(attempt)
