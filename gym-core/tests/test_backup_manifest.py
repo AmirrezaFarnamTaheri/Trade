@@ -19,10 +19,8 @@ from gym.services.encrypted_backup import create_backup, restore_backup
 def example(tmp_path_factory):
     root = tmp_path_factory.mktemp("b3-signed-backup")
     ledger = root / "ledger.db"
-    schema = (root.parents[2] / "executor/exec-store/schema.sql")
-    # The file may be generated outside repo in CI; use current checkout root.
     from pathlib import Path
-    schema = Path(__file__).resolve().parents[2] / "executor" / "exec-store" / "schema.sql"
+    schema = Path(__file__).resolve().parents[1] / "src" / "gym" / "execution" / "ledger_schema.sql"
     with sqlite3.connect(ledger) as conn:
         conn.executescript(schema.read_text())
         raw = b"offline-b3-evidence-only"

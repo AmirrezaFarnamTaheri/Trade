@@ -109,7 +109,7 @@ def test_single_engine_parity(mode):
 def test_shared_rust_ticket_fixture():
     root = Path(__file__).resolve().parents[2]
     ticket = json.loads(
-        (root / "executor/exec-ipc/tests/fixtures/portfolio_ticket.json").read_text()
+        (Path(__file__).resolve().parent / "fixtures/portfolio_ticket.json").read_text()
     )
     quote = MarketQuoteSnapshot(D(100), D(99), D(100), D(1), D(1), 0)
     policy = json.loads((root / "contracts/arm-policy/cost-probe.json").read_text())

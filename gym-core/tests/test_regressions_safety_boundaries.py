@@ -279,15 +279,3 @@ def test_collector_and_backup_tasks_survive_sleep_sign_out_and_the_restart_cap()
     for name in ("Install-BackupSchedule.ps1", "Install-ResearchBackupSchedule.ps1"):
         text = (scripts / name).read_text(encoding="utf-8")
         assert "-WakeToRun -StartWhenAvailable" in text, name
-
-
-def test_release_versions_agree_across_manifests():
-    """Every manifest carries the same release version."""
-    import tomllib
-    from pathlib import Path
-    root = Path(__file__).resolve().parents[2]
-    toml = lambda rel: tomllib.loads((root / rel).read_text(encoding="utf-8"))
-    versions = {"gym-core": toml("gym-core/pyproject.toml")["project"]["version"]}
-    for crate in ("exec-core", "exec-ipc", "exec-store", "exec-svc", "exec-kernel-py"):
-        versions[crate] = toml(f"executor/{crate}/Cargo.toml")["package"]["version"]
-    assert len(set(versions.values())) == 1, versions

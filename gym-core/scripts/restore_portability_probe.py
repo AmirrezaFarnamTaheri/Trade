@@ -12,7 +12,7 @@ from gym.services.restore_gate import inspect_ledger
 # Synthetic data ONLY. Do not reuse this public phrase on any real account.
 TEST_PHRASE = "PUBLIC-CI-TEST-ONLY-PORTABLE-LEDGER-2026"
 EVENTS = (b'{"ci":"event1"}', b'{"ci":"event2"}')
-SCHEMA = Path(__file__).resolve().parents[2] / "executor/exec-store/schema.sql"
+SCHEMA = Path(__file__).resolve().parents[1] / "src/gym/execution/ledger_schema.sql"
 
 
 def fixture(path: Path):

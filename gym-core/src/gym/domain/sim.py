@@ -225,10 +225,6 @@ MARKET_PRICE_GUARD = Decimal("0.02")
 
 def _walk(levels, qty: Decimal) -> Decimal:
     """Quote notional of taking `qty` best-first from observed levels; qty never exceeds their total."""
-    if _KERNEL is not None:
-        notional = _exact(_KERNEL.walk, [(_plain(p), _plain(z)) for p, z in levels], _plain(qty))
-        if notional is not None:
-            return Decimal(notional)
     notional, left = Decimal(0), qty
     for price, size in levels:
         take = min(size, left)
@@ -251,36 +247,8 @@ def _budget_qty(levels, budget: Decimal) -> Decimal:
     return qty
 
 
-# ADR 0005 stage 3: the package root injects the exec-core Rust kernel (exec_kernel) when GYM_RUST_KERNEL=1; the
-# domain itself reads no environment. Off by default.
-_KERNEL = None
-
-
-def use_kernel(module) -> None:
-    """Route exact money rules through the optional Rust kernel (None restores Python)."""
-    global _KERNEL
-    _KERNEL = module
-
-
-def _exact(call, *args):
-    """The kernel refuses to round; past its 38-digit exact range (unknown venue precision) use the Python path."""
-    try:
-        return call(*args)
-    except ValueError:
-        return None
-
-
-def _plain(value: Decimal | None) -> str | None:
-    return None if value is None else format(value, "f")
-
-
 def sellable_quantity(quantity: Decimal, bid: Decimal, spec: Spec) -> Decimal:
     """Executable lot under known venue precision/minimums; never discards the actual balance."""
-    if _KERNEL is not None:
-        lot = _exact(_KERNEL.sellable, _plain(quantity), spec.qty_decimals, _plain(spec.min_qty),
-                     _plain(spec.min_notional), _plain(bid))
-        if lot is not None:
-            return Decimal(lot)
     quantity = _floor(quantity,spec.qty_decimals)
     return quantity if quantity>0 and (spec.min_qty is None or quantity>=spec.min_qty) and (spec.min_notional is None or quantity*bid>=spec.min_notional) else Decimal(0)
 
@@ -421,10 +389,6 @@ class SharedMarketReceipt:
 def _trips_price_guard(levels, qty: Decimal) -> bool:
     """Wallex cancels a market order that would move the price 2% (developers.wallex.ir spot-types, 2026-11-08);
     the best observed level stands in for the venue's last-trade reference."""
-    if _KERNEL is not None:
-        trips = _exact(_KERNEL.trips_price_guard, [(_plain(p), _plain(z)) for p, z in levels], _plain(qty))
-        if trips is not None:
-            return trips
     taken, worst = Decimal(0), levels[0][0]
     for level_price, size in levels:
         if taken >= qty:
@@ -513,10 +477,8 @@ def _settle(book: CashBook, inst: InstrumentId, side: str, out: dict, t: datetim
             price: Decimal, notional: Decimal, fee_rate: Decimal, *, mid: Decimal, best: Decimal,
             decision_quote: Decimal, rules: list[Rule], quota_used: dict, day) -> dict:
     """Post one fill to the cash book (fee in the received asset) and describe its costs."""
-    native = None if _KERNEL is None else _exact(_KERNEL.settle, side == "BUY", _plain(qty),
-                                                _plain(notional), _plain(fee_rate))
     # Posting order and the active Decimal context are part of historical run identities.
-    fee = +Decimal(native[0]) if native is not None else (qty if side == "BUY" else notional) * fee_rate
+    fee = (qty if side == "BUY" else notional) * fee_rate
     if side == "BUY":
         if (book.get(inst.base) + qty) - fee <= book.get(inst.base):
             return {**out, "fill_time": iso(t), "reason": "NET_BASE_ROUNDS_TO_ZERO"}

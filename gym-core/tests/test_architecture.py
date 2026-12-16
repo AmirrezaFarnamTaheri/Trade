@@ -27,7 +27,7 @@ def test_runtime_distribution_has_four_direct_dependencies():
     project = tomllib.loads((SOURCE.parents[1] / "pyproject.toml").read_text("utf-8"))
     expected = {"aiohttp", "cryptography", "zstandard", "tzdata"}
     assert {re.match(r"^[\w-]+", dep)[0] for dep in project["project"]["dependencies"]} == expected
-    assert set(project["project"]["optional-dependencies"]) == {"kernel", "market-history"}
+    assert set(project["project"]["optional-dependencies"]) == {"market-history"}
     assert {re.match(r"^[\w-]+", dep)[0] for dep in project["dependency-groups"]["verification"]} == {
         "cvxpy", "hypothesis", "skfolio",
     }

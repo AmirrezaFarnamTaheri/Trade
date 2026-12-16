@@ -11,7 +11,7 @@ from gym.services.encrypted_backup import BackupAuthenticationError, BackupUnsaf
 
 
 def ledger(path: Path):
-    schema = (Path(__file__).resolve().parents[2] / "executor/exec-store/schema.sql").read_text()
+    schema = (Path(__file__).resolve().parents[1] / "src" / "gym" / "execution" / "ledger_schema.sql").read_text()
     with sqlite3.connect(path) as db:
         db.executescript(schema)
         raw = b"synthetic-ledger-record"
@@ -107,7 +107,7 @@ def test_restore_drill_verifies_the_newest_bundle_and_leaves_no_copy(tmp_path, m
 def chain(path: Path, records):
     """A valid hash-chained ledger holding exactly `records`."""
     path.unlink(missing_ok=True)
-    schema = (Path(__file__).resolve().parents[2] / "executor/exec-store/schema.sql").read_text()
+    schema = (Path(__file__).resolve().parents[1] / "src" / "gym" / "execution" / "ledger_schema.sql").read_text()
     from contextlib import closing
     with closing(sqlite3.connect(path)) as db:
         db.executescript(schema)

@@ -605,11 +605,6 @@ wheels = [
 ]
 
 [[package]]
-name = "exec-kernel"
-version = "0.2.0"
-source = { directory = "../executor/exec-kernel-py" }
-
-[[package]]
 name = "frozenlist"
 version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -726,9 +721,6 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-kernel = [
-    { name = "exec-kernel" },
-]
 market-history = [
     { name = "apsw" },
     { name = "pyarrow" },
@@ -755,12 +747,11 @@ requires-dist = [
     { name = "aiohttp", specifier = ">=3.9" },
     { name = "apsw", marker = "extra == 'market-history'", specifier = ">=3.50" },
     { name = "cryptography", specifier = ">=44" },
-    { name = "exec-kernel", marker = "extra == 'kernel'", directory = "../executor/exec-kernel-py" },
     { name = "pyarrow", marker = "extra == 'market-history'", specifier = ">=20" },
     { name = "tzdata" },
     { name = "zstandard", specifier = ">=0.22" },
 ]
-provides-extras = ["kernel", "market-history"]
+provides-extras = ["market-history"]
 
 [package.metadata.requires-dev]
 dev = [

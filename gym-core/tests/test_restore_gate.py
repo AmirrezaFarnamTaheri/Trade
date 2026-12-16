@@ -20,7 +20,7 @@ def _symlink_or_skip(link, target):
 
 
 def make_candidate(path: Path, values=(b"first",)):
-    schema = (Path(__file__).resolve().parents[2] / "executor/exec-store/schema.sql").read_text()
+    schema = (Path(__file__).resolve().parents[1] / "src/gym/execution/ledger_schema.sql").read_text()
     db = sqlite3.connect(path)
     db.executescript(schema)
     previous = bytes(32)
