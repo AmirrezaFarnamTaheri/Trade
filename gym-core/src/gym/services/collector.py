@@ -75,10 +75,6 @@ from .event_log import event
 from .ws_batches import receive_batches
 
 
-def _normalize_bybit_reference(raw, category, received):
-    return global_feed.normalize_bybit_tickers(json.loads(raw), category, received)
-
-
 class RestRate(_RestRate):
     """Compatibility facade that passes its historical clock/sleep seams explicitly."""
 
