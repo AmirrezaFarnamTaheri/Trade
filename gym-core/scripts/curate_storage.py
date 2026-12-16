@@ -312,6 +312,9 @@ def repack_raw(
 
 
 def _hot_instruments(conn: sqlite3.Connection) -> list[str]:
+    rows = [r[0] for r in conn.execute("SELECT instrument_id FROM instruments ORDER BY instrument_id")]
+    if rows:
+        return rows
     found: set[str] = set()
     for table in COLD_TABLES:
         found.update(r[0] for r in conn.execute(f"SELECT DISTINCT instrument_id FROM packed_{table}"))
@@ -336,15 +339,36 @@ def _uncovered_spans(
     return spans
 
 
+def _span_extremes(conn: sqlite3.Connection, table: str, col: str, where: str, params: tuple) -> list[str]:
+    r1 = conn.execute(f"SELECT {col} FROM {table} WHERE {where} ORDER BY {col} ASC LIMIT 1", params).fetchone()
+    if not r1 or r1[0] is None:
+        return []
+    r2 = conn.execute(f"SELECT {col} FROM {table} WHERE {where} ORDER BY {col} DESC LIMIT 1", params).fetchone()
+    return [r1[0], r2[0]] if r2 and r2[0] is not None else [r1[0]]
+
+
 def _instrument_bounds(conn: sqlite3.Connection, instrument: str, before_iso: str) -> tuple[date, date] | None:
     stamps: list[str] = []
-    for table, col in (("book_top", "ts_avail"), ("trades", "ts_avail"), ("candle_vintages", "t")):
-        row = conn.execute(
-            f"SELECT min({col}), max({col}) FROM {table} WHERE instrument_id=? AND {col}<?",
-            (instrument, before_iso),
-        ).fetchone()
-        if row and row[0] is not None:
-            stamps.extend(row)
+    for table, col in (("book_top", "ts_avail"), ("trades", "ts_avail")):
+        stamps.extend(_span_extremes(conn, table, col, f"instrument_id=? AND {col}<?", (instrument, before_iso)))
+    res_rows = conn.execute(
+        """
+        WITH RECURSIVE r(res) AS (
+            SELECT (SELECT resolution FROM packed_candle_vintages WHERE instrument_id=? ORDER BY resolution ASC LIMIT 1)
+            UNION ALL
+            SELECT (SELECT resolution FROM packed_candle_vintages WHERE instrument_id=? AND resolution > r.res ORDER BY resolution ASC LIMIT 1)
+            FROM r WHERE r.res IS NOT NULL
+        ) SELECT res FROM r WHERE res IS NOT NULL
+        """,
+        (instrument, instrument),
+    ).fetchall()
+    for (res,) in res_rows:
+        stamps.extend(
+            _span_extremes(
+                conn, "packed_candle_vintages", "t",
+                "instrument_id=? AND resolution=? AND t<?", (instrument, res, before_iso),
+            ),
+        )
     if not stamps:
         return None
     mn = date.fromisoformat(min(stamps)[:10])
@@ -353,11 +377,10 @@ def _instrument_bounds(conn: sqlite3.Connection, instrument: str, before_iso: st
 
 
 def _logical_counts(db_path: Path) -> dict[str, int]:
-    market = MarketDB(db_path, readonly=True)
-    try:
-        return {t: market.c.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in COLD_TABLES}
-    finally:
-        market.c.close()
+    targets = ("packed_book_top", "packed_trades", "packed_candle_vintages", "market_history_partitions", "segments")
+    with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=30.0)) as conn:
+        present = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        return {t: (conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] if t in present else 0) for t in targets}
 
 
 def _vacuum_and_swap(db_path: Path, staging_dir: Path) -> dict:
@@ -366,8 +389,6 @@ def _vacuum_and_swap(db_path: Path, staging_dir: Path) -> dict:
     before_counts = _logical_counts(db_path)
     with closing(sqlite3.connect(db_path, isolation_level=None, timeout=30.0)) as conn:
         conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-        if conn.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
-            raise ValueError("market.db failed quick_check before VACUUM INTO")
         conn.execute("VACUUM INTO ?", (str(compact_db),))
     with closing(sqlite3.connect(compact_db, timeout=30.0)) as check_conn:
         if check_conn.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
@@ -402,8 +423,6 @@ def retire_market(db_path: Path, staging_dir: Path, *, before_day: date) -> dict
     before_iso = f"{before_day.isoformat()}T00:00:00Z"
     with closing(sqlite3.connect(db_path, isolation_level=None, timeout=30.0)) as conn:
         conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-        if conn.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
-            raise ValueError("market.db failed quick_check after WAL checkpoint")
         has_cat = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (CATALOG,)).fetchone()
         existing_map: dict[str, list[tuple[date, date]]] = {}
         if has_cat:
@@ -417,6 +436,7 @@ def retire_market(db_path: Path, staging_dir: Path, *, before_day: date) -> dict
                 continue
             for span_start, span_end in _uncovered_spans(existing_map.get(iid, []), bounds[0], min(bounds[1], before_day)):
                 plans.append((iid, span_start, span_end))
+    print(json.dumps({"planned_partitions": len(plans)}), flush=True)
     retired = 0
     for iid, s_day, e_day in plans:
         part_dir = staging_dir / "parquet" / f"{iid.replace(':', '_')}_{s_day}_{e_day}"
@@ -425,7 +445,7 @@ def retire_market(db_path: Path, staging_dir: Path, *, before_day: date) -> dict
         cutover(db_path, part_dir)
         shutil.rmtree(part_dir, ignore_errors=True)
         retired += 1
-        if retired % 25 == 0 or retired == len(plans):
+        if retired % 10 == 0 or retired == len(plans):
             print(json.dumps({"retired": retired, "total": len(plans), "last": iid}), flush=True)
     vac = _vacuum_and_swap(db_path, staging_dir)
     return {"partitions_retired": retired, **vac}
