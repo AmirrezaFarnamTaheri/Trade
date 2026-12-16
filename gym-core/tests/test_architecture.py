@@ -98,3 +98,59 @@ def test_imports_follow_dependency_direction(layer, forbidden):
                 if any(imported == banned or imported.startswith(banned + ".") for banned in forbidden):
                     violations.append(f"{path.relative_to(SOURCE)} imports {imported}")
     assert not violations, "Forbidden layer imports found:\n" + "\n".join(violations)
+
+
+def test_gym_modules_have_no_import_cycles():
+    """All gym.* modules form a DAG, including deferred function-local imports."""
+    modules = {}
+    for path in sorted(SOURCE.rglob("*.py")):
+        parts = list(path.relative_to(SOURCE.parent).with_suffix("").parts)
+        is_pkg = parts[-1] == "__init__"
+        if is_pkg:
+            parts = parts[:-1]
+        name = ".".join(parts)
+        modules[name] = (path, name if is_pkg else ".".join(parts[:-1]))
+
+    adjacency = {name: set() for name in modules}
+    for name, (path, package) in modules.items():
+        for node in ast.walk(ast.parse(path.read_text("utf-8"))):
+            candidates = []
+            if isinstance(node, ast.Import):
+                candidates = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                base = resolve_name("." * node.level + (node.module or ""), package) if node.level else (node.module or "")
+                candidates = [base, *(f"{base}.{alias.name}" for alias in node.names)]
+            for candidate in candidates:
+                target = candidate
+                while target and target not in modules:
+                    target = target.rsplit(".", 1)[0] if "." in target else ""
+                if target and target != name:
+                    adjacency[name].add(target)
+
+    index, low, stack, on_stack, sccs = {}, {}, [], set(), []
+
+    def strongconnect(node):
+        index[node] = low[node] = len(index)
+        stack.append(node)
+        on_stack.add(node)
+        for nxt in sorted(adjacency[node]):
+            if nxt not in index:
+                strongconnect(nxt)
+                low[node] = min(low[node], low[nxt])
+            elif nxt in on_stack:
+                low[node] = min(low[node], index[nxt])
+        if low[node] == index[node]:
+            comp = []
+            while True:
+                w = stack.pop()
+                on_stack.remove(w)
+                comp.append(w)
+                if w == node:
+                    break
+            if len(comp) > 1:
+                sccs.append(sorted(comp))
+
+    for name in sorted(modules):
+        if name not in index:
+            strongconnect(name)
+    assert not sccs, "Import cycles found:\n" + "\n".join(" -> ".join(c) for c in sccs)

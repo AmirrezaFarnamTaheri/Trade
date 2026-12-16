@@ -3,6 +3,7 @@
 from dataclasses import replace
 from decimal import Decimal
 
+from .accounting.cash_fx import CASH_FX_PREFIX
 from .decision_contracts import identifier
 from .execution.feasibility import (
     FeasibilityBook,
@@ -37,6 +38,11 @@ def declared_quote(value):
     """Primary treasury/account denomination or selected decision denomination."""
     scope = value.get("mandate", value) if type(value) is dict else None
     return cash_scale(scope.get("quote_asset") if type(scope) is dict else None)
+
+
+def pending_cash_fx(balances):
+    return [row for row in balances if row["class"] == "CLEARING_UNSETTLED"
+            and row["sub_key"].startswith(CASH_FX_PREFIX) and int(row["quanta"])]
 
 
 def decode_instrument(value, *, quote_scale=QUOTE):

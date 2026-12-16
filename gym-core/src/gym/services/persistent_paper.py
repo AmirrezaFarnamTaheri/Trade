@@ -41,6 +41,7 @@ from .paper_account_history import (
     pending_account_operations as pending_account_operations,
 )
 from .paper_account_verification import verify_account_state
+from .paper_enrollment_records import current_enrollment
 from .persistent_paper_snapshots import (
     account_projection,
     capture_journal,
@@ -62,8 +63,6 @@ def _initialize_account_state(registry, request):
         if history[0]["opening_sha256"] != digest(request):
             raise ValueError("paper account already initialized with different declared inputs")
         return history[0]
-    from .paper_portfolio_enrollment import current_enrollment
-
     if current_enrollment(registry, request["owner_id"], request["mandate_id"]) is not None:
         raise ValueError("new account cannot silently expand a fixed portfolio enrollment")
     if instant(request["opened_at"]) > now_utc():

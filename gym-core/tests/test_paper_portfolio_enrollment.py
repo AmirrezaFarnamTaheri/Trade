@@ -271,6 +271,7 @@ def _guard_boundary_fixture(tmp_path, monkeypatch, *, single_journal=False, enro
     from datetime import UTC, datetime
     from types import SimpleNamespace
 
+    from gym.services import paper_enrollment_records
     from gym.services import paper_portfolio_enrollment as enrollment
 
     at = datetime(2026, 12, 14, tzinfo=UTC)
@@ -286,8 +287,9 @@ def _guard_boundary_fixture(tmp_path, monkeypatch, *, single_journal=False, enro
     states = {(row["journal_ref"], row["account_id"]): {row["expected_state_id"]} for row in members}
     terms = SimpleNamespace(valid_from=at, expires_at=at + timedelta(minutes=5))
     risk = SimpleNamespace(body=lambda: {"max_gross_weight": "1/2"})
-    monkeypatch.setattr(enrollment, "current_enrollment", lambda registry, *_args: registry.record)
-    monkeypatch.setattr(enrollment, "_terms", lambda _body: (terms, risk))
+    for target in (enrollment, paper_enrollment_records):
+        monkeypatch.setattr(target, "current_enrollment", lambda registry, *_args: registry.record)
+        monkeypatch.setattr(target, "_terms", lambda _body: (terms, risk))
     request = {"owner_id": "owner", "mandate_id": "mandate", "as_of": at.isoformat()}
     return enrollment, registries, request, states, risk, at, digest(body)
 

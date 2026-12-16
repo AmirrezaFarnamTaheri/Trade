@@ -26,6 +26,8 @@ from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import treasury_state
 from ..domain.strategy import digest
 from .paper_account_verification import verify_account_state
+from .paper_clearing_records import require_unused_clearing_ids
+from .paper_enrollment_records import verify_historical_enrollment
 
 BATCH = "ACCOUNT_TRANSFER"
 LEG = "ACCOUNT_TRANSFER_LEG"
@@ -136,8 +138,6 @@ def initial_transfer(registry, request):
     if request["operation"]["type"] in ("INITIATE", *NET_OPERATIONS):
         if rows:
             raise ValueError("paired transfer identity cannot be reused")
-        from .paper_clearing import require_unused_clearing_ids
-
         require_unused_clearing_ids(registry, (request["transfer_id"],))
         return None
     if len(initial) != 1 or len(rows) != 1:
@@ -301,8 +301,6 @@ def _verify_transfer_guard(registry, batch, record, result, side):
                        and row["account_id"] == record["account_id"]
                        and row["expected_state_id"] == record["previous_state_id"] for row in guard["members"])):
         raise ValueError("transfer portfolio guard proof differs from its registered action")
-    from .paper_portfolio_enrollment import verify_historical_enrollment
-
     seq = registry.event_query("SELECT seq FROM {events} WHERE id=?", (batch["id"],)).fetchone()[0]
     verify_historical_enrollment(registry, {**request, "mandate_id": request[side]["mandate_id"]}, proof,
                                  instant(batch["consumed_at"]), before_seq=seq)

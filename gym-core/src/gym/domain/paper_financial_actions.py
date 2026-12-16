@@ -3,19 +3,23 @@
 import json
 from datetime import timedelta
 
-from .accounting.cash_fx import CASH_FX_PREFIX, CashFXPhase, CashFXTerms
+from .accounting.cash_fx import CashFXPhase, CashFXTerms
 from .accounting.investment_income import PREFIX as INCOME_PREFIX
 from .accounting.investment_income import IncomeEvent, IncomePhase
 from .decision_contracts import identifier
 from .decision_workflow import integer
 from .market_models import fields, instant
 from .model import parse_observation_time
+from .paper_account_transfers import require_settled_account
 from .paper_instruments import (
     CASH_SCALES,
     MULTI_QUOTE_ACCOUNT_SCHEMA,
     QUOTE,
     account_instruments,
     declared_quote,
+)
+from .paper_instruments import (
+    pending_cash_fx as pending_cash_fx,
 )
 from .paper_order_actions import validate_portfolio_guard
 from .persistent_paper import MAX_REVISIONS
@@ -25,11 +29,6 @@ SCHEMA = "tradinggym-paper-financial-action/1"
 REGISTER_RISK = "REGISTER_PORTFOLIO_RISK"
 
 
-def pending_cash_fx(balances):
-    return [row for row in balances if row["class"] == "CLEARING_UNSETTLED"
-            and row["sub_key"].startswith(CASH_FX_PREFIX) and int(row["quanta"])]
-
-
 def pending_income_claims(balances):
     return [row["sub_key"] for row in balances if row["class"] == "CLEARING_UNSETTLED"
             and row["sub_key"].startswith(INCOME_PREFIX) and int(row["quanta"])]
@@ -37,8 +36,6 @@ def pending_income_claims(balances):
 
 def validate_income_account(previous, event):
     """Only the account's existing primary cash sleeve and settled custody are supported."""
-    from .paper_account_transfers import require_settled_account
-
     account = previous["report"]["account"]
     if event.terms.cash != declared_quote(previous["opening_declaration"]) or event.terms.security.asset in CASH_SCALES:
         raise ValueError("persistent income requires a noncash holding and the primary cash denomination")

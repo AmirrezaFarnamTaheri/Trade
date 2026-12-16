@@ -2,14 +2,7 @@
 
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
-from ..adapters.persistence.financial_store import (
-    FinancialStore,
-    ObservedFactCommand,
-    ProposalAdmissionCommand,
-)
-from ..domain.accounting.double_entry_ledger import AccountingTransaction
 from ..domain.market_models import instant
 from ..domain.model import iso, now_utc
 from ..domain.paper_treasury_actions import validate_consumption, validate_request
@@ -25,22 +18,23 @@ from .paper_account_history import (
     pending_account_operations,
     read_account_history,
     require_single_account_portfolio,
+    verify_treasury_lineage,
 )
+from .paper_account_transfer_records import require_unpaired_treasury_action
 from .paper_account_verification import verify_account_state
+from .paper_clearing_records import require_unused_clearing_ids
+from .paper_enrollment_records import require_unenrolled_cash_instruction
+from .paper_guards import assess_treasury_guard, prepare_enrolled_cash_guard
 from .paper_history_policy import (
     require_revision_capacity,
     require_snapshot_headroom,
     treasury_order_closure_revisions,
 )
-from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
+from .paper_journals import _assessment_paths, atomic_paper_journals
+from .paper_journals import _commit_steps as _commit_steps
+from .paper_journals import simulate_treasury_steps as simulate_treasury_steps
+from .paper_snapshot_pages import bind_state
 from .persistent_paper_decisions import _failure, _saved
-from .persistent_paper_snapshots import (
-    account_projection,
-    account_scope,
-    capture_journal,
-    require_history_prefix,
-    restore_journal,
-)
 from .trading.reproducibility import compute_reproducibility_manifest
 
 
@@ -113,9 +107,6 @@ def _register(registry, request, consumed_at, *, coordinated=False):
         if registration["request_sha256"] != identity or registration["request"] != request:
             raise ValueError("treasury action request identity is bound to different inputs")
         return registration
-    from .paper_account_transfer_records import require_unpaired_treasury_action
-    from .paper_clearing import require_unused_clearing_ids
-
     if request["operation"]["type"].endswith("_INITIATE"):
         require_unused_clearing_ids(registry, (request["operation"]["movement_id"],))
     require_unpaired_treasury_action(registry, request)
@@ -129,24 +120,6 @@ def _register(registry, request, consumed_at, *, coordinated=False):
         "planned_treasury_sha256": digest(planned), "source_identity": _engine_identity(), "funded_authority": False})
 
 
-def _commit_steps(store, scope, registration, steps):
-    receipts = []
-    request, at = registration["request"], instant(registration["consumed_at"])
-    for ordinal, step in enumerate(steps):
-        key = "treasury:" + registration["request_sha256"] + ":" + str(ordinal)
-        transaction = AccountingTransaction(scope, key, step.kind, step.postings,
-            decision_id=registration["request_id"], origin_frame_id=registration["request_sha256"])
-        if step.acknowledged:
-            raw = json.dumps(request["operation"], sort_keys=True, separators=(",", ":")).encode()
-            command = ObservedFactCommand(transaction, key, raw, at)
-        else:
-            command = ProposalAdmissionCommand(transaction, store.scope_sequence(scope))
-        receipt = store.commit_transaction(command, committed_at=at)
-        receipts.append({"kind": step.kind, "seq": receipt.seq, "tx_sha256": receipt.tx_sha256,
-                         "evidence_class": "DECLARED_ACKNOWLEDGEMENT" if step.acknowledged else "EXPLICIT_INSTRUCTION"})
-    return receipts
-
-
 def _simulate(registration, previous):
     version = registration.get("transition_version", 1)
     if version not in (1, 2):
@@ -156,22 +129,6 @@ def _simulate(registration, previous):
     if digest(current) != registration["planned_treasury_sha256"]:
         raise ValueError("frozen treasury transition differs from its registered plan")
     return simulate_treasury_steps(previous, current, steps, registration)
-
-
-def simulate_treasury_steps(previous, current, steps, registration):
-    """Prepare private native cash effects before atomic account publication."""
-    artifact = previous["financial_journal_snapshot"]
-    if not steps:
-        return current, artifact, previous["report"]["account"], []
-    with TemporaryDirectory(prefix="tradinggym-treasury-action-") as temporary:
-        directory = Path(temporary)
-        path = directory / "financial.sqlite3"
-        restore_journal(artifact, registration["account_id"], path)
-        financial, scope = FinancialStore(path), account_scope(registration["account_id"])
-        receipts = _commit_steps(financial, scope, registration, steps)
-        require_history_prefix(path, [artifact["head"]])
-        snapshot = capture_journal(financial, scope, directory / "snapshot.sqlite3")
-        return current, snapshot, account_projection(path, registration["account_id"]), receipts
 
 
 def _publish(registry, registration, *, assessment=None):
@@ -193,8 +150,6 @@ def _publish(registry, registration, *, assessment=None):
     current, artifact, account, receipts = _simulate(registration, previous)
     guard_fields = {}
     if assessment is not None:
-        from .paper_workspace import assess_treasury_guard
-
         guard_fields["portfolio_guard"] = assess_treasury_guard(request, assessment, artifact, current)
     report = {"status": "TREASURY_ACTION_APPLIED", "effect_scope": "PERSISTENT_CANONICAL_PAPER_ACCOUNT",
         "operation": request["operation"], "facts": request["facts"], "facts_basis": "CALLER_SUPPLIED_UNVERIFIED_WITH_DECLARED_CLOCKS",
@@ -228,11 +183,6 @@ def _response(record, registration):
 
 
 def _guarded_treasury(root, request, peer_roots, store):
-    from .paper_account_history import verify_treasury_lineage
-    from .paper_account_transfers import atomic_paper_journals
-    from .paper_snapshot_pages import bind_state
-    from .paper_workspace import _assessment_paths, prepare_enrolled_cash_guard
-
     paths = _assessment_paths(root, peer_roots)
     refs = [digest(str(path)) for path in paths]
     if request["portfolio_guard"]["journal_refs"] != refs:

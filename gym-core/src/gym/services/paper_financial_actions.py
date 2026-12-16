@@ -45,11 +45,13 @@ from .paper_financial_records import (
     require_unused_quote,
     verify_financial_lineage,
 )
+from .paper_guards import assess_cash_fx_guard
 from .paper_history_policy import (
     require_revision_capacity,
     require_snapshot_headroom,
     treasury_order_closure_revisions,
 )
+from .paper_journals import _assessment_paths, atomic_paper_journals
 from .paper_snapshot_pages import bind_state
 from .persistent_paper_decisions import _saved
 from .persistent_paper_snapshots import (
@@ -175,8 +177,6 @@ def _apply_registered(registry, request, terms, *, portfolio=None):
     artifact, account, receipt = _apply_native(previous, request, terms, identity)
     guard_fields = {}
     if portfolio is not None:
-        from .paper_workspace import assess_cash_fx_guard
-
         proof = assess_cash_fx_guard(*portfolio, request, artifact, consumed_at=consumed)
         if not proof["allowed"]:
             raise ValueError(proof["reason"])
@@ -208,9 +208,6 @@ def publish_financial_effect(registry, request, identity, consumed, previous, na
 
 
 def _guarded_cash_action(root, request, terms, peer_roots, store):
-    from .paper_account_transfers import atomic_paper_journals
-    from .paper_workspace import _assessment_paths
-
     paths = _assessment_paths(root, peer_roots)
     refs = [digest(str(path)) for path in paths]
     if request["portfolio_guard"]["journal_refs"] != refs:

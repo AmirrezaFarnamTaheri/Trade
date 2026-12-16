@@ -10,11 +10,11 @@ from .decision_workflow import QUOTE, integer
 from .instruments.quanta import AssetScaleSpec
 from .market_models import fields, instant
 from .model import parse_observation_time
-from .paper_financial_actions import pending_cash_fx
 from .paper_instruments import (
     CASH_SCALES,
     account_instruments,
     cash_scale,
+    pending_cash_fx,
 )
 from .paper_order_actions import validate_portfolio_guard
 from .paper_treasury_actions import SCHEMA as TREASURY_SCHEMA

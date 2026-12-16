@@ -15,10 +15,14 @@ from ..domain.persistent_paper import (
 from ..domain.persistent_paper_treasury import treasury_state, validate_state
 from ..domain.strategy import digest
 from .paper_account_transfer_records import (
+    RESULT,
+    children,
     pending_transfers,
     require_unpaired_treasury_action,
     verify_account_transfer_lineage,
 )
+from .paper_clearing_records import pending_clearings, verify_clearing_lineage
+from .paper_enrollment_records import current_enrollment, verify_single_cash_guard
 from .paper_financial_records import verify_financial_lineage
 from .paper_history_policy import storage_migration
 from .paper_order_records import verify_order_lineage
@@ -81,8 +85,6 @@ def require_recorded_portfolio_members(registry, history, member_states):
         receipt = report.get("paired_transfer", {})
         proof = report.get("portfolio_guard")
         if "guard_sha256" in receipt:
-            from .paper_account_transfer_records import RESULT, children
-
             results = children(registry, receipt["batch_id"], RESULT)
             if len(results) != 1 or results[0].get("portfolio_guard", {}).get("guard_sha256") != receipt["guard_sha256"]:
                 raise ValueError("recorded paired portfolio guard is missing or inconsistent")
@@ -103,8 +105,6 @@ def require_recorded_portfolio_members(registry, history, member_states):
 
 
 def require_single_account_portfolio(registry, history, *, cash=False):
-    from .paper_portfolio_enrollment import current_enrollment
-
     opening = history[-1]["opening_declaration"]
     if current_enrollment(registry, opening["owner_id"], opening["mandate_id"]) is not None:
         action = "cash execution" if cash else "execution"
@@ -162,8 +162,6 @@ def verify_treasury_lineage(registry, record, previous):
         verify_account_transfer_lineage(registry, record, previous, registration)
         return
     if record["report"].get("clearing") is not None or (registration is not None and registration.get("record_type") == "PAPER_CLEARING_LEG"):
-        from .paper_clearing import verify_clearing_lineage
-
         verify_clearing_lineage(registry, record, previous, registration)
         return
     if current == expected and (registration is None or registration.get("record_type") != "TREASURY_ACTION"):
@@ -176,8 +174,6 @@ def verify_treasury_lineage(registry, record, previous):
         raise ValueError("treasury contract changed without its registered canonical action")
     validate_treasury_registration(record, previous, registration)
     if "portfolio_guard" in registration["request"] or "portfolio_guard" in record["report"]:
-        from .paper_portfolio_enrollment import verify_single_cash_guard
-
         seq = registry.event_query("SELECT seq FROM {events} WHERE id=?", (registration["id"],)).fetchone()[0]
         proof = verify_single_cash_guard(registry, registration["request"], previous, record["report"],
                                          instant(registration["consumed_at"]), before_seq=seq)
@@ -269,7 +265,5 @@ def pending_account_operations(registry, account_id):
         "AND NOT EXISTS (SELECT 1 FROM {events} r WHERE r.parent=a.id AND json_extract(r.body,'$.family')=? "
         "AND json_extract(r.body,'$.record_type')='ACCOUNT_STATE')",
         (FAMILY, registry.store, account_id, FAMILY)).fetchall()
-    from .paper_clearing import pending_clearings
-
     return ([row[0] for row in rows] + pending_transfers(registry, account_id)
             + pending_clearings(registry, account_id) + outstanding_income_claims(registry, account_id))

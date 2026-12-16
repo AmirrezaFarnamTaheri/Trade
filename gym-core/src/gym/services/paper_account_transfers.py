@@ -1,9 +1,6 @@
 """Atomically publish both canonical accounts of a declared PAPER transfer."""
 
 import json
-import sqlite3
-import stat
-from contextlib import ExitStack, closing, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -37,8 +34,7 @@ from ..domain.persistent_paper_treasury import (
 from ..domain.research_arithmetic import research_decimal_context
 from ..domain.strategy import digest
 from ._journal_lock import journal_lock
-from .experiment_registry import ExperimentRegistry, RegistryEventView
-from .experiment_registry_schema import JOURNAL_SCHEMAS, verify_schema
+from .experiment_registry import ExperimentRegistry
 from .paper_account_history import (
     append_account_state,
     pending_account_operations,
@@ -52,7 +48,6 @@ from .paper_account_transfer_records import (
     LEG,
     RESULT,
     children,
-    cross_journal_receipt,
     find_batches,
     initial_transfer,
     require_unpaired_pending,
@@ -61,9 +56,24 @@ from .paper_account_transfer_records import (
     verify_account_transfer_lineage,
 )
 from .paper_account_verification import verify_account_state
+from .paper_enrollment_records import require_unenrolled_cash_instruction
+from .paper_guards import (
+    _saved_guard,
+    assess_paired_cash_guard,
+    prepare_enrolled_cash_guard,
+)
+from .paper_guards import (
+    verify_cross_journal_pair as verify_cross_journal_pair,
+)
 from .paper_history_policy import require_revision_capacity, require_snapshot_headroom
-from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
-from .paper_treasury_actions import _commit_steps
+from .paper_journals import (
+    _assessment_paths,
+    _commit_steps,
+    _journal_paths,
+)
+from .paper_journals import (
+    atomic_paper_journals as atomic_paper_journals,
+)
 from .persistent_paper_snapshots import (
     account_projection,
     account_scope,
@@ -296,21 +306,13 @@ def _response(registry, batch, states):
             **_saved_guard(children(registry, batch["id"], RESULT)[0])}
 
 
-def _saved_guard(receipt):
-    return {"portfolio_guard": receipt["portfolio_guard"]} if "portfolio_guard" in receipt else {}
-
-
 def _guard_receipt(request, assessment, states):
     if assessment is None:
         return {}
-    from .paper_workspace import assess_paired_cash_guard
-
     return {"portfolio_guard": assess_paired_cash_guard(request, assessment, states)}
 
 
 def _prepare_guard(portfolio, request, consumed):
-    from .paper_workspace import prepare_enrolled_cash_guard
-
     return prepare_enrolled_cash_guard(*portfolio, {**request, "mandate_id": request["source"]["mandate_id"]},
                                        consumed_at=consumed)
 
@@ -330,8 +332,6 @@ def _guarded_same_journal(registry, portfolio, request, consumed):
 
 
 def _guarded_net_transfer(root, destination_root, peer_roots, request, *, store):
-    from .paper_workspace import _assessment_paths
-
     peers = (destination_root, *peer_roots) if destination_root is not None else peer_roots
     paths = _assessment_paths(root, peers)
     refs = [digest(str(path)) for path in paths]
@@ -391,86 +391,6 @@ def apply_paper_account_transfer(root, request, *, store="demo", destination_roo
             raise
 
 
-def _journal_paths(root, destination_root):
-    paths = {side: Path(value) / "experiments.sqlite3" for side, value in zip(SIDES, (root, destination_root))}
-    for path in paths.values():
-        if not path.is_file() or path.is_symlink():
-            raise ValueError("cross-journal settlement requires existing regular journal files")
-    paths = {side: path.resolve(strict=True) for side, path in paths.items()}
-    source, destination = (paths[side].stat() for side in SIDES)
-    if paths["source"] == paths["destination"] or (source.st_dev, source.st_ino) == (destination.st_dev, destination.st_ino):
-        raise ValueError("cross-journal settlement requires distinct journals")
-    if (source.st_dev != destination.st_dev or any(not stat.S_ISREG(row.st_mode) or row.st_nlink != 1
-                                                   for row in (source, destination))):
-        raise ValueError("cross-journal settlement requires distinct regular non-linked files on one local filesystem")
-    return paths
-
-
-def _restore_journal_modes(conn, original_modes):
-    failures = []
-    for schema in reversed(original_modes):
-        original = original_modes[schema]
-        try:
-            current = conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0]
-            if current != original:
-                current = conn.execute(f"PRAGMA {schema}.journal_mode={original}").fetchone()[0]
-            if current != original:
-                failures.append(f"{schema}: expected {original}, got {current}")
-        except sqlite3.Error as error:
-            failures.append(f"{schema}: {error}")
-    if failures:
-        raise RuntimeError("could not restore original SQLite journal modes: " + "; ".join(failures))
-
-
-@contextmanager
-def atomic_paper_journals(paths, *, store):
-    """Prevalidated local paths on one filesystem, one durable attached transaction."""
-    if store not in ("demo", "live") or not 1 <= len(paths) <= len(JOURNAL_SCHEMAS):
-        raise ValueError("atomic PAPER operation requires one to eight local journals")
-    if len({path.stat().st_dev for path in paths.values()}) != 1:
-        raise ValueError("atomic PAPER operation requires one local filesystem")
-    schemas = dict(zip(paths, JOURNAL_SCHEMAS[:len(paths)], strict=True))
-    with research_decimal_context(160), ExitStack() as stack:
-        for path in sorted(paths.values()):
-            stack.enter_context(journal_lock(path.parent / "persistent-paper"))
-        primary = next(iter(paths.values()))
-        conn = stack.enter_context(closing(sqlite3.connect(primary.as_uri() + "?mode=rw", uri=True,
-                                                           timeout=5, isolation_level=None)))
-        for key in list(paths)[1:]:
-            conn.execute(f"ATTACH DATABASE ? AS {schemas[key]}", (paths[key].as_uri() + "?mode=rw",))
-        for schema in schemas.values():
-            verify_schema(conn, schema=schema)
-        original_modes = {}
-        try:
-            for schema in schemas.values():
-                original_modes[schema] = conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0]
-            for schema in schemas.values():
-                # SQLite's super-journal protocol is not atomic across WAL databases.
-                if conn.execute(f"PRAGMA {schema}.journal_mode=DELETE").fetchone()[0] != "delete":
-                    raise ValueError("cross-journal operation requires exclusive rollback-journal access")
-                conn.execute(f"PRAGMA {schema}.synchronous=EXTRA")
-            conn.execute("BEGIN EXCLUSIVE")
-            try:
-                for schema in schemas.values():
-                    if (conn.execute(f"PRAGMA {schema}.journal_mode").fetchone()[0] != "delete"
-                            or conn.execute(f"PRAGMA {schema}.synchronous").fetchone()[0] != 3):
-                        raise ValueError("cross-journal operation requires durable rollback journals")
-                    verify_schema(conn, schema=schema)
-                yield {key: RegistryEventView(conn, paths[key].parent, store=store, schema=schema)
-                       for key, schema in schemas.items()}
-                conn.commit()
-            except BaseException:
-                conn.rollback()
-                raise
-        except BaseException as error:
-            try:
-                _restore_journal_modes(conn, original_modes)
-            except BaseException as restore_error:
-                error.add_note(f"SQLite journal-mode restoration also failed: {restore_error!r}")
-            raise
-        _restore_journal_modes(conn, original_modes)
-
-
 def _cross_journal_transfer(root, destination_root, request, *, store):
     paths = _journal_paths(root, destination_root)
     with atomic_paper_journals(paths, store=store) as registries:
@@ -512,38 +432,3 @@ def _settle_cross_journals(registries, refs, request, consumed, store, *, portfo
     for side in SIDES:
         registries[side].append("RESULT", batches[side]["id"], receipt)
     return verify_cross_journal_pair(registries, refs, request, identity, batches)
-
-
-def verify_cross_journal_pair(registries, refs, request, identity, batches):
-    """Read both actual native histories, including historical retries."""
-    local_fields = {"id", "recorded_at", "local_side"}
-    shared = {key: value for key, value in batches["source"].items() if key not in local_fields}
-    if (shared != {key: value for key, value in batches["destination"].items() if key not in local_fields}
-            or shared.get("request") != request or shared.get("request_sha256") != identity
-            or shared.get("coordination", {}).get("journal_refs") != refs):
-        raise ValueError("cross-journal settlement counterpart or request binding differs")
-    receipts, states = {}, {}
-    for side in SIDES:
-        registry, batch = registries[side], batches[side]
-        binding = cross_journal_receipt(batch)
-        results = children(registry, batch["id"], RESULT)
-        if len(results) != 1 or batch.get("local_side") != side:
-            raise ValueError("cross-journal settlement counterpart has no terminal receipt")
-        receipt = results[0]
-        receipts[side] = {key: value for key, value in receipt.items() if key not in {"id", "parent", "recorded_at"}}
-        account = request[side]
-        history = read_account_history(registry, account["account_id"])
-        revision = account["expected_account_revision"]
-        if len(history) <= revision or history[revision]["id"] != receipt["state_ids"].get(side):
-            raise ValueError("cross-journal settlement counterpart is absent from canonical history")
-        states[side] = verify_account_state(history[revision], ancestor_heads=[row["financial_journal_snapshot"]["head"]
-                                                                               for row in history[:revision]])
-    receipt = receipts["source"]
-    if (receipt != receipts["destination"] or receipt["batch_ids"] != {side: batches[side]["id"] for side in SIDES}
-            or receipt["state_ids"] != {side: states[side]["state_id"] for side in SIDES}):
-        raise ValueError("cross-journal settlement counterpart receipts disagree")
-    return {"schema": "tradinggym-paper-account-transfer-result/2", "transfer_id": request["transfer_id"],
-            "request_id": request["request_id"], "request_sha256": identity, "batch_ids": receipt["batch_ids"],
-            "coordination_sha256": binding["coordination_sha256"], "source": states["source"],
-            "destination": states["destination"], "counterpart_native_histories_verified": True,
-            "funded_authority": False, "external_settlement_verified": False, **_saved_guard(receipt)}

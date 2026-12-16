@@ -20,6 +20,11 @@ from ..domain.paper_financial_actions import (
 from ..domain.persistent_paper import FAMILY, account_predecessor_cutoff
 from ..domain.persistent_paper_treasury import treasury_state
 from ..domain.strategy import digest
+from .paper_enrollment_records import (
+    require_unenrolled_cash_instruction,
+    verify_single_cash_guard,
+)
+from .paper_fx_batch_records import verify_batch_leg
 from .persistent_paper_snapshots import require_history_prefix, restore_journal
 
 RECORD_TYPE = "FINANCIAL_ACTION"
@@ -44,8 +49,6 @@ def require_unused_quote(registry, request, *, before_seq=2**63 - 1):
 
 
 def _verify_cash_guard(registry, registration, previous, report, before_seq):
-    from .paper_portfolio_enrollment import verify_single_cash_guard
-
     if registration.get("portfolio_guard") != report.get("portfolio_guard"):
         raise ValueError("FX portfolio guard proof differs from its registered action")
     verify_single_cash_guard(registry, registration["request"], previous, report,
@@ -93,8 +96,6 @@ def verify_financial_lineage(registry, record, previous):
     _verify_cash_guard(registry, registration, previous, report, row[0])
     require_unused_quote(registry, request, before_seq=row[0])
     if report.get("portfolio_guard", {}).get("fx_batch_sha256") is not None:
-        from .paper_fx_batch import verify_batch_leg
-
         verify_batch_leg(registry, registration, record)
     with TemporaryDirectory(prefix="tradinggym-financial-action-verify-") as temporary:
         path = Path(temporary) / "financial.sqlite3"
@@ -113,8 +114,6 @@ def verify_financial_lineage(registry, record, previous):
             if body.get("portfolio_mandate") != expected or body.get("event_kind") != "PORTFOLIO_RISK_MANDATE":
                 raise ValueError("financial action does not bind its native risk mandate")
         elif isinstance(terms, IncomeEvent):
-            from .paper_portfolio_enrollment import require_unenrolled_cash_instruction
-
             validate_income_account(previous, terms)
             if terms.phase == IncomePhase.ACCRUE and "portfolio_guard" not in request:
                 require_unenrolled_cash_instruction(registry, opening["owner_id"], opening["mandate_id"], before_seq=row[0])

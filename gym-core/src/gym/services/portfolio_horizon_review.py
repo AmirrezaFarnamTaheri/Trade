@@ -24,7 +24,7 @@ from .experiment_registry import ExperimentRegistry
 from .paper_account_history import outstanding_income_claims
 from .paper_account_transfer_records import pending_transfers
 from .paper_account_verification import verify_account_state
-from .paper_clearing import clearing_checkpoint, pending_clearings
+from .paper_clearing_records import clearing_checkpoint, pending_clearings
 from .persistent_paper import read_paper_account
 from .readonly_experiment_registry import ReadOnlyExperimentRegistry
 from .trading.reproducibility import compute_reproducibility_manifest
