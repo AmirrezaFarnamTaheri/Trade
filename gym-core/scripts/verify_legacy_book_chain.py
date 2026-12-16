@@ -57,7 +57,9 @@ def verify(db, roots, symbol, receipt, side, first, segments):
                     expected = sequence
                 elif expected is None:
                     continue
-            if sequence != expected or hashlib.sha256(frame["raw"].encode()).hexdigest() != frame["sha256"]:
+            if sequence != expected or (
+                "sha256" in frame and hashlib.sha256(frame["raw"].encode()).hexdigest() != frame["sha256"]
+            ):
                 raise ValueError(f"raw chain gap or bad frame at sequence {expected}")
             if sequence == first_candidate:
                 candidate_matches = _matches_side(decoded, side, stamp, (at, price, qty, depth))

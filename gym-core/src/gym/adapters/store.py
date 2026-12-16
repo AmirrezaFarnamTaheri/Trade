@@ -18,6 +18,7 @@ from ..domain.model import (
     parse_ts,
 )
 from .compact_market import pack, pack_candle
+from .market_history import CATALOG, open_market_readonly
 from .market_schema import MIGRATIONS as MIGRATIONS
 from .market_schema import market_schema_version, migrate_market_schema
 from .segments import (  # noqa: F401
@@ -84,8 +85,11 @@ def _clock_values(row) -> tuple:
 
 
 class MarketDB:
-    def __init__(self, path: Path, *, readonly=False, publication_writer=False):
-        if readonly or publication_writer:
+    def __init__(self, path: Path, *, readonly=False, publication_writer=False, history=True):
+        self.path = path
+        if readonly and history and not publication_writer:
+            self.c = open_market_readonly(path, timeout=30.0, isolation_level=None)
+        elif readonly or publication_writer:
             if readonly:
                 self.c = open_readonly_sqlite(path, isolation_level=None, timeout=0 if publication_writer else 30.0)
             else:
@@ -102,6 +106,9 @@ class MarketDB:
             ).fetchone() is not None
             self._has_trade_keys = self.c.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_trade_keys'"
+            ).fetchone() is not None
+            self._has_market_history = not readonly and self.c.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (CATALOG,),
             ).fetchone() is not None
             if publication_writer:
                 self.schema_version = preflight_schema(
@@ -216,16 +223,31 @@ class MarketDB:
             ("packed_candle_vintages", "packed_venue_candles") if self.compact_candles
             else ("candle_vintages", "venue_candles")
         )
+        history = None
         try:
+            instrument = f"wallex:{symbol}"
+            fetched = iso(fetched_at)
+            if self._has_market_history and self.c.execute(
+                f"SELECT 1 FROM {CATALOG} WHERE table_name='candle_vintages' AND instrument_id=? AND last_fetch>=? LIMIT 1",
+                (instrument, fetched),
+            ).fetchone():
+                history = open_market_readonly(self.path)
             for k in candles:
-                row = (f"wallex:{symbol}", resolution, iso(k["t"]), *(str(k[name]) for name in "ohlcv"), iso(fetched_at))
+                row = (instrument, resolution, iso(k["t"]), *(str(k[name]) for name in "ohlcv"), fetched)
                 prior = self.c.execute("SELECT o,h,l,c,v FROM candle_vintages WHERE instrument_id=? AND resolution=? AND t=? AND fetched_at=?",
-                                      (*row[:3], row[-1])).fetchone()
+                                      (*row[:3], fetched)).fetchone()
+                if prior is None and history is not None:
+                    prior = history.execute(
+                        "SELECT o,h,l,c,v FROM cold_candle_vintages "
+                        "WHERE instrument_id=? AND resolution=? AND t=? AND fetched_at=?",
+                        (*row[:3], fetched),
+                    ).fetchone()
                 if prior is not None and prior != row[3:8]:
                     raise ValueError("conflicting candle values at the same fetch identity")
                 stored = pack_candle(row) if self.compact_candles else row
-                self.c.execute(f"INSERT OR IGNORE INTO {vintages}(instrument_id,resolution,t,o,h,l,c,v,fetched_at)"
-                               " VALUES(?,?,?,?,?,?,?,?,?)", stored)
+                if prior is None:
+                    self.c.execute(f"INSERT OR IGNORE INTO {vintages}(instrument_id,resolution,t,o,h,l,c,v,fetched_at)"
+                                   " VALUES(?,?,?,?,?,?,?,?,?)", stored)
                 self.c.execute(f"""INSERT INTO {latest}(instrument_id,resolution,t,o,h,l,c,v,fetched_at) VALUES(?,?,?,?,?,?,?,?,?)
                     ON CONFLICT(instrument_id,resolution,t) DO UPDATE SET o=excluded.o,h=excluded.h,l=excluded.l,
                     c=excluded.c,v=excluded.v,fetched_at=excluded.fetched_at WHERE excluded.fetched_at>{latest}.fetched_at""", stored)
@@ -238,6 +260,9 @@ class MarketDB:
             if own:
                 self.c.execute("ROLLBACK")
             raise
+        finally:
+            if history is not None:
+                history.close()
 
     def add_quality(self, now: datetime, symbol: str | None, flag: str, detail: str = "", *,
                     window_start=None, window_end=None, venue="wallex"):

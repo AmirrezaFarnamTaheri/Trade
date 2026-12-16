@@ -116,7 +116,9 @@ def _verified_frames(raw_roots, seg_rows, sequences, broken, unclosed):
                 sequence = frame["seq"]
                 if sequence not in wanted:
                     continue
-                if sequence in seen or hashlib.sha256(frame["raw"].encode()).hexdigest() != frame["sha256"]:
+                if sequence in seen or (
+                    "sha256" in frame and hashlib.sha256(frame["raw"].encode()).hexdigest() != frame["sha256"]
+                ):
                     broken.append({"seg_id": seg_id, "sequence": sequence, "reason": "INVALID_RAW_FRAME"})
                 else:
                     yield seg_id, sequence, frame

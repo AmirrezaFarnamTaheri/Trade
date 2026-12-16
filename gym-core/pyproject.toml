@@ -7,6 +7,7 @@ dependencies = ["aiohttp>=3.9", "cryptography>=44", "zstandard>=0.22", "tzdata"]
 
 [project.optional-dependencies]
 kernel = ["exec-kernel==0.2.0"]
+market-history = ["apsw>=3.50", "pyarrow>=20"]
 
 [tool.uv.sources]
 exec-kernel = { path = "../executor/exec-kernel-py" }

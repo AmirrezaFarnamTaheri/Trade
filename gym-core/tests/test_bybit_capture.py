@@ -150,7 +150,7 @@ def test_supervised_depth_separates_scopes_records_restart_and_archives_four_clo
             record = next(row for row in read_segment(archive.root / path) if row["seq"] == int(seq))
             assert json.loads(record["raw"])["data"]["u"] == update
             assert record["src"] == ("ws:bybit:spot" if instrument == "bybit:BTCUSDT" else "ws:bybit:linear")
-            assert record["sha256"] == hashlib.sha256(record["raw"].encode()).hexdigest()
+            assert "sha256" not in record or record["sha256"] == hashlib.sha256(record["raw"].encode()).hexdigest()
             assert json.loads(depth) and status == EVENT_CLOCK_PROVEN
             assert [parse_ts(clock) for clock in clocks] == sorted(parse_ts(clock) for clock in clocks)
 

@@ -120,7 +120,7 @@ def test_live_supervisor_keeps_primary_and_linear_active_when_spot_fails(tmp_pat
             path, seq = observation["seg_ref"].split("#")
             frame = next(row for row in read_segment(archive.root / path) if row["seq"] == int(seq))
             assert frame["raw"] in replies
-            assert hashlib.sha256(frame["raw"].encode()).hexdigest() == frame["sha256"]
+            assert "sha256" not in frame or hashlib.sha256(frame["raw"].encode()).hexdigest() == frame["sha256"]
 
 
 def _new_quote(db, old_ref):

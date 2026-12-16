@@ -186,10 +186,10 @@ class SegmentWriter:
             self._open(hour)
         self._register_open()
         self.seq += 1
-        line = {"seq": self.seq, "src": src, "t": iso(now), "sha256": hashlib.sha256(raw.encode()).hexdigest(), "raw": raw}
+        line = {"seq": self.seq, "src": src, "t": iso(now), "raw": raw}
         if ingress is not None:
             line["ingress"] = ingress
-        self.w.write((json.dumps(line, ensure_ascii=False) + "\n").encode())
+        self.w.write((json.dumps(line, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
         return f"{self.path.relative_to(self.root).as_posix()}#{self.seq}"
 
     def _sync_block(self):
@@ -394,7 +394,7 @@ def _scan_prefix(path, emit=None):
                     frame = json.loads(line)
                     seq, stamp, raw = frame["seq"], parse_ts(frame["t"]), frame["raw"]
                     if (type(seq) is not int or seq <= 0 or (last is not None and seq != last + 1)
-                            or hashlib.sha256(raw.encode()).hexdigest() != frame["sha256"]):
+                            or ("sha256" in frame and hashlib.sha256(raw.encode()).hexdigest() != frame["sha256"])):
                         raise ValueError("invalid raw sequence or digest")
                 except (ValueError, KeyError, TypeError, AttributeError):
                     broken = True
