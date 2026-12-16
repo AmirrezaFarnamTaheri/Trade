@@ -1,9 +1,28 @@
 """Bounded streaming indicators; all values use the native first-close EMA seed."""
 from collections import deque
 from decimal import Decimal, localcontext
+from itertools import islice
 
 from .market_models import decimal
 from .strategy import EMA
+
+
+def _window_smas(closes, count):
+    length = len(closes)
+    if count < 20:
+        return ((20, None), (50, None), (200, None))
+    s20 = sum(islice(closes, length - 20, length))
+    s50 = sum(islice(closes, length - 50, length - 20)) + s20 if count >= 50 else None
+    s200 = sum(islice(closes, 0, length - 50)) + s50 if count >= 200 else None
+    return ((20, s20 / 20), (50, s50 / 50 if s50 is not None else None), (200, s200 / 200 if s200 is not None else None))
+
+
+def _awesome_value(medians):
+    if len(medians) != 34:
+        return None
+    m_head = sum(islice(medians, 0, 29))
+    m_tail = sum(islice(medians, 29, 34))
+    return str(m_tail / 5 - (m_head + m_tail) / 34)
 
 
 class TechnicalFeatures:
@@ -64,18 +83,17 @@ class TechnicalFeatures:
                     "status": "AVAILABLE" if ema.ready else "WARMUP", "required_bars": n,
                     "slope_5_bars": str(history[-1] - history[0]) if len(history) == 6 else None,
                     "ema_seed": "FIRST_CLOSE"}
-        for n in (20, 50, 200):
-            ready = self.count >= n
-            average = sum(list(self.closes)[-n:]) / n if ready else None
+        for n, average in _window_smas(self.closes, self.count):
+            ready = average is not None
             result[f"sma_{n}"] = {"status": "AVAILABLE" if ready else "WARMUP", "required_bars": n,
                                     "value": str(average) if ready else None}
             result[f"sma_distance_{n}_percent"] = {"status": "AVAILABLE" if ready else "WARMUP", "required_bars": n,
                 "value": str(100 * (close / average - 1)) if ready else None, "unit": "percent", "basis": "CLOSE_OVER_SMA_MINUS_ONE"}
         if high is not None:
             self.medians.append((high + low) / 2)
-        ready = len(self.medians) == 34
-        result["awesome_5_34"] = {"status": "AVAILABLE" if ready else "WARMUP", "required_bars": 34,
-            "value": str(sum(list(self.medians)[-5:]) / 5 - sum(self.medians) / 34) if ready else None,
+        awesome = _awesome_value(self.medians)
+        result["awesome_5_34"] = {"status": "AVAILABLE" if awesome is not None else "WARMUP", "required_bars": 34,
+            "value": awesome,
             "basis": "SMA5_MINUS_SMA34_OF_HIGH_LOW_MIDPOINT"}
         if self.previous is not None:
             move = close - self.previous

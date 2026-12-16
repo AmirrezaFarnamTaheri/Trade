@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import json
 from datetime import UTC, datetime
 from decimal import Decimal
-from urllib.request import urlopen
 
 from ..domain.model import iso
 
@@ -101,15 +99,3 @@ async def bybit_ticker_text(session, category):
             if len(raw) > MAX_TICKER_BYTES:
                 raise ValueError("ticker payload exceeds byte budget")
     return raw.decode("utf-8")
-
-
-def collect_bybit_tickers(category):
-    """Fetch one public snapshot. Nothing here creates orders or changes a market account."""
-    if category not in BYBIT_MARKETS:
-        raise ValueError("unsupported reference market")
-    with urlopen(f"{BYBIT_TICKERS}?category={category}", timeout=8) as response:
-        raw = response.read(MAX_TICKER_BYTES + 1)
-    received = datetime.now(UTC)
-    if len(raw) > MAX_TICKER_BYTES:
-        raise ValueError("ticker payload exceeds byte budget")
-    return normalize_bybit_tickers(json.loads(raw), category, received)

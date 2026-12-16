@@ -1,6 +1,5 @@
 """Schema definitions, ledger command/snapshot types, and contract builders."""
 
-import json
 from dataclasses import dataclass
 from datetime import datetime
 from hashlib import sha256
@@ -31,7 +30,7 @@ from ...domain.execution.workflows import (
     epoch_ns,
 )
 from ...domain.instruments.quanta import AssetScaleSpec
-from ...domain.model import parse_ts
+from ...domain.model import canonical_json, parse_ts
 from ...domain.portfolio_risk_mandate import PortfolioRiskMandate
 from ...domain.risk_envelope import RiskReport
 from ...domain.spot_risk import SpotAdmissionRisk
@@ -329,8 +328,7 @@ class ContingentBuyState:
     admitted: LedgerReceipt | None
 
 
-def _encode(value) -> str:
-    return json.dumps(value, ensure_ascii=True, sort_keys=True, allow_nan=False, separators=(",", ":"))
+_encode = canonical_json
 
 
 def _digest(value: str) -> str:

@@ -1,7 +1,6 @@
 """Bounded two-phase simplex for the target planner's linear relaxations."""
 
-from itertools import repeat
-from operator import itemgetter, mul, sub
+from operator import itemgetter
 
 _PIVOT_TOLERANCE = 1e-12
 
@@ -32,6 +31,7 @@ class _Tableau:
                 artificial += 1
             self.rows.append(row)
             self.basis.append(basic)
+        self._basic_set = set(self.basis)
         self.cost = []
 
     def objective(self, coefficients):
@@ -48,16 +48,27 @@ class _Tableau:
         leading = self.rows[row_idx][column]
         pivot_row = [value / leading for value in self.rows[row_idx]]
         pivot_row[column] = 1.0
+        nonzero = [(j, value) for j, value in enumerate(pivot_row) if value]
         for i, row in enumerate(self.rows):
-            if i != row_idx and row[column]:
-                self.rows[i] = _eliminate(row, pivot_row, column)
-        self.cost = _eliminate(self.cost, pivot_row, column)
+            if i != row_idx:
+                coef = row[column]
+                if coef:
+                    for j, value in nonzero:
+                        row[j] -= coef * value
+                    row[column] = 0.0
+        coef = self.cost[column]
+        if coef:
+            for j, value in nonzero:
+                self.cost[j] -= coef * value
+            self.cost[column] = 0.0
         self.rows[row_idx] = pivot_row
+        self._basic_set.discard(self.basis[row_idx])
         self.basis[row_idx] = column
+        self._basic_set.add(column)
 
     def optimize(self, enter_width):
+        basic = self._basic_set
         while True:
-            basic = set(self.basis)
             # Bland's rule makes the pivot sequence deterministic at degenerate vertices.
             entering = next((j for j in range(enter_width) if j not in basic and self.cost[j] < -_PIVOT_TOLERANCE), None)
             if entering is None:
@@ -69,11 +80,11 @@ class _Tableau:
             self.pivot(min(eligible)[2], entering)
 
     def remove_artificial_basics(self):
+        basic = self._basic_set
         for i, current in enumerate(self.basis):
             if current < self.structural_width:
                 continue
             row = self.rows[i]
-            basic = set(self.basis)
             column = next((j for j in range(self.structural_width)
                            if j not in basic and abs(row[j]) > _PIVOT_TOLERANCE), None)
             # A row with no structural pivot is redundant. Its zero artificial
@@ -93,17 +104,18 @@ class _Tableau:
                 row = _eliminate(row, previous, basic)
         self.rows.append(row)
         self.basis.append(column)
+        self._basic_set.add(column)
         return column
 
     def restore_feasibility(self, structural_columns):
+        basic = self._basic_set
         while True:
-            violated = [(basic, i) for i, (basic, row) in enumerate(zip(self.basis, self.rows, strict=True))
+            violated = [(b, i) for i, (b, row) in enumerate(zip(self.basis, self.rows, strict=True))
                         if row[-1] < -_PIVOT_TOLERANCE]
             if not violated:
                 return
             leaving = min(violated)[1]
             row = self.rows[leaving]
-            basic = set(self.basis)
             eligible = [(max(0.0, self.cost[j]) / -row[j], j) for j in structural_columns
                         if j not in basic and row[j] < -_PIVOT_TOLERANCE]
             if not eligible:
@@ -113,9 +125,11 @@ class _Tableau:
 
 def _eliminate(row, pivot, column):
     coefficient = row[column]
-    result = list(map(sub, row, map(mul, repeat(coefficient), pivot)))
-    result[column] = 0.0
-    return result
+    for j, value in enumerate(pivot):
+        if value:
+            row[j] -= coefficient * value
+    row[column] = 0.0
+    return row
 
 
 class TargetRelaxationLP:
@@ -155,6 +169,7 @@ class TargetRelaxationLP:
         gather = itemgetter(*kept_columns, -1)
         tableau.rows = [list(gather(row)) for _, row in kept_rows]
         tableau.basis = [new_index[basic] for basic, _ in kept_rows]
+        tableau._basic_set = set(tableau.basis)
         tableau.cost = list(gather(tableau.cost))
         tableau.width = len(kept_columns)
         self.slacks = [new_index[column] for column in self.slacks if column not in removed]

@@ -7,7 +7,6 @@ from collections import deque
 from math import sqrt
 
 TREND = ("ema-cross", "tsmom", "donchian", "efficiency", "obv")
-REVERSION = ("rsi-reversion", "bollinger-reversion")
 
 
 def ema_cross(bars, fast=8, slow=21):

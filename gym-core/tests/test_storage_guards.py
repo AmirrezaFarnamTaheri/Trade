@@ -187,3 +187,18 @@ def test_segment_close_can_retry_manifest_without_reclosing_stream(tmp_path, mon
     writer.close()
     assert attempts == 2
     assert db.c.execute("select count(*) from segments where sha256 is not null").fetchone()[0] == 1
+
+
+def test_upsert_instrument_rolls_back_metadata_when_spec_insert_fails(tmp_path):
+    import sqlite3
+
+    from gym.domain.model import InstrumentId
+
+    db = MarketDB(tmp_path / "market.db")
+    try:
+        db.c.execute("CREATE TRIGGER abort_spec BEFORE INSERT ON instrument_specs BEGIN SELECT RAISE(ABORT, 'spec failed'); END")
+        with pytest.raises(sqlite3.IntegrityError, match="spec failed"):
+            db.upsert_instrument(InstrumentId.wallex("BTCUSDT"), {"en": "BTC"}, {"tick": "0.01"}, "test", START)
+        assert db.c.execute("SELECT COUNT(*) FROM instruments WHERE instrument_id='wallex:BTCUSDT'").fetchone()[0] == 0
+    finally:
+        db.c.close()

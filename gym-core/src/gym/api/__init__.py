@@ -42,9 +42,9 @@ def _deepest_package_module(error: BaseException) -> str:
     return found
 
 
-def _origin_allowed(origin: str) -> bool:
+def _origin_allowed(origin: str, host: str | None = None) -> bool:
     parsed = urlparse(origin)
-    return parsed.scheme in ("http", "https") and (parsed.hostname or "") in LOOPBACK
+    return parsed.scheme in ("http", "https") and (parsed.hostname or "") in LOOPBACK and (host is None or parsed.netloc.lower() == host.lower())
 
 
 def guard(token: str):
@@ -56,7 +56,7 @@ def guard(token: str):
         if (req.host or "").rsplit(":", 1)[0] not in LOOPBACK:
             return web.json_response({"error": "loopback only"}, status=403)
         origin = req.headers.get("Origin")
-        if origin and not _origin_allowed(origin):
+        if origin and not _origin_allowed(origin, req.host or ""):
             return web.json_response({"error": "cross-origin request refused"}, status=403)
         fetch_site = (req.headers.get("Sec-Fetch-Site") or "").lower()
         if fetch_site and fetch_site not in ("same-origin", "none"):

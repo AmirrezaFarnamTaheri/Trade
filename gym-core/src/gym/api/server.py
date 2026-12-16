@@ -27,6 +27,9 @@ from ..domain.model import (
     parse_ts,
     strict_loads,
 )
+from ..domain.model import (
+    decimal_text as _decimal_text,
+)
 from ..domain.registry import catalog
 from ..domain.rules import is_closed
 from ..domain.sim import CostModel
@@ -56,10 +59,6 @@ from .research import install as install_research
 UI = Path(__file__).resolve().parent.parent / "ui" / "index.html"
 
 
-def _decimal_text(value):
-    return None if value is None else str(value)
-
-
 # Served next to index.html, each with a content-hash query so a browser never runs a stale copy.
 UI_ASSETS = ("app.js", "markets.js", "research-controls.js", "operations.js", "charts.js", "runs.js", "replay-chart.js", "research.js", "margin.js", "portfolio.js", "native-review.js", "desk-workspace.js",
              "paper-account-workspace.js",
@@ -87,6 +86,7 @@ class _WorkspaceApi:
         self.comparison_lock = asyncio.Lock()
         self.market_path = Path(self.col.db.c.execute("PRAGMA database_list").fetchone()[2])
         self.research_tick_lock = asyncio.Lock()
+        self._asset_versions: dict[str, tuple[int, int, str]] = {}
 
     async def index(self, _):
         """Render content-hashed asset references without disclosing the session token."""
@@ -98,7 +98,14 @@ class _WorkspaceApi:
             placeholder = f'"/{asset}"'
             if placeholder not in html:
                 continue  # An allowlisted asset unused by this page needs no content hash.
-            version = sha256(UI.with_name(asset).read_bytes()).hexdigest()[:16]
+            asset_path = UI.with_name(asset)
+            st = asset_path.stat()
+            cached = self._asset_versions.get(asset)
+            if cached is not None and cached[0] == st.st_mtime_ns and cached[1] == st.st_size:
+                version = cached[2]
+            else:
+                version = sha256(asset_path.read_bytes()).hexdigest()[:16]
+                self._asset_versions[asset] = (st.st_mtime_ns, st.st_size, version)
             html = html.replace(placeholder, f'"/{asset}?v={version}"')
         return web.Response(text=html, content_type="text/html")
 
@@ -224,6 +231,7 @@ class _WorkspaceApi:
     async def account_observations(self, req):
         if self.account_observation is None:
             try:
+                # shortcut: loop-thread SQLite handle for small local journals, switch to path-opened worker when >10k rows
                 safe = self.external_journal.latest_snapshot() if self.external_journal else None
             except (ValueError, TypeError):
                 return web.json_response(
@@ -425,12 +433,14 @@ class _WorkspaceApi:
             value = {"state": "NOT_CONFIGURED", "jobs": [], "alerts": [], "hypotheses": [], "shadows": [],
                      "authority": "PAPER_ONLY"}
         else:
-            try:
+            def read_overview():
                 with ResearchLedger(path, readonly=True) as ledger:
-                    value = {"state": "CONFIGURED", **ledger.overview()}
+                    return {"state": "CONFIGURED", **ledger.overview()}
+
+            try:
+                value = await asyncio.to_thread(read_overview)
             except (ValueError, OSError, sqlite3.Error):
-                return web.json_response({"error": "research ledger unavailable"}, status=503,
-                                         )
+                return web.json_response({"error": "research ledger unavailable"}, status=503)
         return web.json_response(value)
 
     async def research_control(self, req):
@@ -439,9 +449,13 @@ class _WorkspaceApi:
         path = self.research_path()
         if path is None:
             raise ValueError("research schedules are not configured")
-        try:
+
+        def run_control():
             with ResearchLedger(path) as ledger:
-                value = getattr(ledger, req.match_info["action"])(req.match_info["id"])
+                return getattr(ledger, req.match_info["action"])(req.match_info["id"])
+
+        try:
+            value = await asyncio.to_thread(run_control)
         except (OSError, sqlite3.Error):
             return web.json_response({"error": "research ledger unavailable"}, status=503)
         return web.json_response(value)
@@ -530,7 +544,7 @@ class _WorkspaceApi:
         if self.runs is None:
             return web.json_response({"state": "NOT_CONFIGURED"})
         try:
-            value = backup_status(self.runs.parent)
+            value = await asyncio.to_thread(backup_status, self.runs.parent)
         except (ValueError, OSError, RuntimeError, sqlite3.Error):
             return web.json_response({"state": "UNREADABLE"}, status=503)
         return web.json_response(value)

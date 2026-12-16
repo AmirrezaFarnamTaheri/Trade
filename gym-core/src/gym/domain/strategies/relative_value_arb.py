@@ -134,18 +134,3 @@ class RelativeValueArbController:
         needed_quote = quote_scale.quanta(base.amount(qty_quanta) * unwind_px)
         fee_q = int(needed_quote * max(Decimal(0), primary.rules.taker_fee_rate)) + 1
         return AssetReservation(primary.venue_id, primary.account_id, primary.rules.quote_asset, needed_quote, fee_q)
-
-    def kalman_update(
-        self,
-        *,
-        as_of: datetime,
-        coin_tmn_mid: Decimal,
-        coin_usdt_mid: Decimal,
-        peer_fx_center: Decimal,
-    ):
-        return self._kalman.update(
-            as_of=as_of,
-            coin_tmn_mid=coin_tmn_mid,
-            coin_usdt_mid=coin_usdt_mid,
-            peer_fx_center=peer_fx_center,
-        )

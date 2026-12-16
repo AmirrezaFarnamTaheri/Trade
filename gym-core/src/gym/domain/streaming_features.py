@@ -1,16 +1,9 @@
 """Availability-checked, streaming technical features for finalized bars."""
 
 from datetime import datetime
-from typing import Protocol
 
 from .bars import Bar
 from .technical_features import TechnicalFeatures
-
-
-class StreamingFeatureProtocol(Protocol):
-    def update(self, bar: Bar, *, as_of: datetime) -> dict:
-        """Advance only on information visible by the supplied decision clock."""
-        ...
 
 
 class StreamingTechnicalFeatures:

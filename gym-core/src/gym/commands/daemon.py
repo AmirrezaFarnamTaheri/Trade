@@ -1,6 +1,7 @@
 """Daemon command implementations; invocation stays in gym.cli."""
 from __future__ import annotations
 
+import os
 import secrets
 import sys
 from pathlib import Path
@@ -42,6 +43,14 @@ def demo_seed(args) -> int:
     return 0
 
 
+def _write_link_file(link: Path, text: str) -> None:
+    """Create the session-link file owner-only from the first byte on POSIX."""
+    link.parent.mkdir(parents=True, exist_ok=True)
+    with os.fdopen(os.open(link, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as handle:
+        handle.write(text)
+    link.chmod(0o600)
+
+
 async def serve(args):
     from aiohttp import web
 
@@ -78,11 +87,7 @@ async def serve(args):
     url = f"http://127.0.0.1:{args.port}/#t={token}"
     print(f"TradingGYM {'DEMO ' if args.demo else ''}Observatory: {url}  (private link; Ctrl+C to stop)", flush=True)
     if args.link_file:
-        # For background starts with no console. Owner-only on POSIX; on Windows the profile folder's ACL applies.
-        link = Path(args.link_file)
-        link.parent.mkdir(parents=True, exist_ok=True)
-        link.write_text(url + "\n", "utf-8")
-        link.chmod(0o600)
+        _write_link_file(Path(args.link_file), url + "\n")
     if not args.no_browser:
         import webbrowser
         webbrowser.open(url)

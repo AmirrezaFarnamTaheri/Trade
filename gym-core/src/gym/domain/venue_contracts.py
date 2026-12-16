@@ -72,14 +72,6 @@ class InstrumentMaster:
     post_only_supported: bool
     custody_eligible: bool                # False excludes asset from funded proposals while keeping research visibility
 
-    def round_qty(self, qty: Decimal) -> Decimal:
-        step = Decimal(10) ** (-self.qty_decimals)
-        return (qty // step) * step
-
-    def round_price(self, price: Decimal) -> Decimal:
-        step = Decimal(10) ** (-self.price_decimals)
-        return (price // step) * step
-
 
 @dataclass(frozen=True)
 class QuoteSnapshot:
@@ -177,40 +169,4 @@ def wallex_l1_fee_schedule(quote_asset: str, *, observed_at: datetime | None = N
         fee_in_received_asset=True,
         observed_at=observed_at or datetime.now(UTC),
         source="PUBLISHED_STRUCTURED_FEE_L1",
-    )
-
-
-def wallex_fee_schedule_from_structured(
-    structured_payload: dict,
-    quote_asset: str,
-    *,
-    observed_at: datetime | None = None,
-) -> FeeSchedule:
-    """Build a FeeSchedule from Wallex /v2/structured-fee snapshot, keeping unverified thresholds None."""
-    quote = quote_asset.upper()
-    rows = (structured_payload.get("groups") or {}).get(quote) or []
-    if not rows:
-        return wallex_l1_fee_schedule(quote, observed_at=observed_at)
-    tiers: list[FeeTier] = []
-    for idx, row in enumerate(rows):
-        raw_thresh = row.get("min_30d_quote_volume")
-        threshold = dec(raw_thresh) if raw_thresh is not None else None
-        tiers.append(
-            FeeTier(
-                level=str(row.get("level") or f"L{idx + 1}"),
-                min_30d_quote_volume=threshold,
-                maker_rate=dec(row["maker"]),
-                taker_rate=dec(row["taker"]),
-            )
-        )
-    return FeeSchedule(
-        venue="wallex",
-        venue_kind="SPOT_BOOK",
-        quote_asset=quote,
-        tiers=tuple(tiers),
-        permanent_discount=Decimal(0),
-        discount_expires_at=None,
-        fee_in_received_asset=True,
-        observed_at=observed_at or datetime.now(UTC),
-        source="PUBLIC_STRUCTURED_FEE_VINTAGE",
     )

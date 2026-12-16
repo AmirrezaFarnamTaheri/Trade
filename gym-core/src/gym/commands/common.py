@@ -53,10 +53,3 @@ def _strict_offline_json(path: str, *, max_bytes: int) -> dict:
     if type(result) is not dict:
         raise ValueError("offline input must be a JSON object")
     return result
-
-
-def timedelta_ms(ms: int):
-    """Convert a validated millisecond argument into a duration."""
-    from datetime import timedelta
-
-    return timedelta(milliseconds=ms)

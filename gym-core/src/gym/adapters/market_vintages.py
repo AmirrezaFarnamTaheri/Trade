@@ -7,6 +7,7 @@ from hashlib import sha256
 from ..domain.execution.venue_rules_codec import venue_rules_body
 from ..domain.instruments.reality import InstrumentRealityBundle
 from ..domain.model import EVENT_CLOCK_UNPROVEN, iso, parse_ts
+from ..domain.model import canonical_json as _encode
 from .instrument_timeline import decode_instrument_reality
 
 _FIELDS = {
@@ -15,10 +16,6 @@ _FIELDS = {
     "FUNDING": ("funding",),
     "OPEN_INTEREST": ("open_interest",),
 }
-
-
-def _encode(value):
-    return json.dumps(value, allow_nan=False, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
 
 
 def _stamp(value):

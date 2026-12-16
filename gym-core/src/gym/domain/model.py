@@ -19,6 +19,14 @@ def now_utc() -> datetime:
     return datetime.now(UTC)
 
 
+def decimal_text(value) -> str | None:
+    return None if value is None else str(value)
+
+
+def canonical_json(value) -> str:
+    return json.dumps(value, ensure_ascii=True, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
 def loads(text: str):
     """JSON with every number parsed exactly from its raw text, never through float."""
     return json.loads(text, parse_float=Decimal, parse_int=Decimal)
