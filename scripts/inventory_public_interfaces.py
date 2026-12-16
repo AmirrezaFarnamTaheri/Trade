@@ -20,9 +20,7 @@ REPO = Path(__file__).resolve().parents[1]
 PACKAGE = REPO / "gym-core/src/gym"
 COMPATIBILITY = (
     "gym.domain.paper_ledger",
-    "gym.domain.blend_strategies",
     "gym.domain.forecasts.proposals",
-    "gym.services.paper_native_controller",
     "gym.services.persistent_paper",
     "gym.services.paper_history_storage",
     "gym.services.paper_order_records",

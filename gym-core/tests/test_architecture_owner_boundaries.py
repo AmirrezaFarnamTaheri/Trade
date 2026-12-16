@@ -30,21 +30,18 @@ def test_strategy_catalog_and_default_configuration_hashes_are_preserved():
 
 
 def test_blend_historical_exports_are_the_exact_new_owners():
-    from gym.domain import blend_strategies, registry, signal_blend
+    from gym.domain import registry, signal_blend
 
-    assert blend_strategies.SignalBlend is signal_blend.SignalBlend
-    assert blend_strategies.SignalMember is signal_blend.SignalMember
-    assert blend_strategies.blend_from_names is registry.blend_from_names
     assert registry.STRATEGIES["signal-blend"][0] is registry.blend_from_names
-    assert type(blend_strategies.blend_from_names()) is signal_blend.SignalBlend
+    assert type(registry.blend_from_names()) is signal_blend.SignalBlend
 
 
 @pytest.mark.parametrize(("owner", "facades"), [
     ("gym.domain.accounting.capital", ["gym.domain.forecasts.proposals"]),
-    ("gym.domain.signal_blend", ["gym.domain.registry", "gym.domain.blend_strategies"]),
+    ("gym.domain.signal_blend", ["gym.domain.registry"]),
     ("gym.services.paper_account_verification", ["gym.services.persistent_paper", "gym.services.paper_history_storage"]),
     ("gym.services.paper_history_policy", ["gym.services.persistent_paper", "gym.services.paper_history_storage"]),
-    ("gym.services.paper_controller_source", ["gym.services.paper_controller", "gym.services.paper_native_controller", "gym.services.research_process"]),
+    ("gym.services.paper_controller_source", ["gym.services.paper_controller", "gym.services.research_process"]),
 ])
 def test_implementation_owner_does_not_import_its_facades(owner, facades):
     command = ("import importlib,json,sys; sys.path=json.loads(sys.argv[1]); "
@@ -70,19 +67,6 @@ def test_history_compatibility_exports_resolve_to_one_owner():
     assert persistent_paper.pending_account_operations is paper_account_history.pending_account_operations
     assert paper_history_storage.storage_migration is paper_history_policy.storage_migration
     assert paper_history_storage.require_snapshot_headroom is paper_history_policy.require_snapshot_headroom
-
-
-def test_native_controller_compatibility_exports_have_one_owner():
-    from gym.services import (
-        paper_controller,
-        paper_controller_source,
-        paper_native_controller,
-    )
-
-    assert paper_native_controller.execute_native_producer_step is paper_controller_source.execute_native_producer_step
-    assert paper_native_controller._matches_plan is paper_controller_source.verify_source_binding
-    assert paper_native_controller.produce_next_owned is paper_controller.produce_next_owned
-    assert paper_native_controller.run_native_paper_controller is paper_controller.run_native_paper_controller
 
 
 def test_account_clocks_preserve_distinct_publication_and_consumption_bounds():

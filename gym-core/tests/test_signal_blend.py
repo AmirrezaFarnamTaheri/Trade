@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from gym.domain.blend_strategies import SignalBlend
 from gym.domain.registry import create_strategy
+from gym.domain.signal_blend import SignalBlend
 
 
 class Scripted:
@@ -87,7 +87,7 @@ def test_registry_builds_named_members_and_hashes_the_blend():
 
 
 def test_donchian_remembers_a_breakout_during_a_long_plateau():
-    from gym.domain.blend_strategies import SignalMember
+    from gym.domain.signal_blend import SignalMember
 
     member = SignalMember("donchian")
     for close in [100] * 20 + [101] * 510:
@@ -100,7 +100,7 @@ def test_signal_members_match_batch_signals():
     import random
     from datetime import UTC, datetime, timedelta
 
-    from gym.domain.blend_strategies import SIGNAL_MEMBERS, SignalMember
+    from gym.domain.signal_blend import SIGNAL_MEMBERS, SignalMember
     from gym.domain.signals import SIGNALS
 
     rng = random.Random(7)
