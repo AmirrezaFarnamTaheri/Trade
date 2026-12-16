@@ -154,3 +154,52 @@ def test_gym_modules_have_no_import_cycles():
         if name not in index:
             strongconnect(name)
     assert not sccs, "Import cycles found:\n" + "\n".join(" -> ".join(c) for c in sccs)
+
+
+_ALLOWED_TOP_SCRIPTS = frozenset({
+    "audit_shared_portfolio.py",
+    "benchmark_market_storage.py",
+    "benchmark_reports.py",
+    "binance_archive.py",
+    "check.py",
+    "check_operational_health.py",
+    "complexity_ratchet.py",
+    "curate_storage.py",
+    "cutover_market_parquet.py",
+    "evidence_index.py",
+    "external_conformance.py",
+    "horizon_study.py",
+    "instant_gate_check.py",
+    "long_history_study.py",
+    "market_campaign.py",
+    "mutation_gate.py",
+    "ordered_market_cutover.py",
+    "record_multi_venue_quotes.py",
+    "refresh_hourly_candles.py",
+    "restore_portability_probe.py",
+    "run_h2a_shadow.py",
+    "stage_compact_market.py",
+    "ui_copy_extract.py",
+    "verify_legacy_book_chain.py",
+    "verify_market_parquet.py",
+    "verify_runtime_wheel.py",
+    "whole_market_panel.py",
+    "whole_market_rank_study.py",
+})
+
+
+def test_scripts_manifest_prevents_one_off_script_sprawl():
+    scripts_dir = SOURCE.parents[1] / "scripts"
+    actual = {p.name for p in scripts_dir.glob("*.py")}
+    unexpected = sorted(actual - _ALLOWED_TOP_SCRIPTS)
+    assert not unexpected, f"Undocumented top-level scripts (move studies to scripts/studies/): {unexpected}"
+
+
+def test_desk_packages_stay_below_file_sprawl_ceiling():
+    for desk in ("data", "research", "portfolio", "execution", "risk", "ops"):
+        desk_dir = SOURCE / desk
+        if not desk_dir.exists():
+            continue
+        for sub in [desk_dir, *(p for p in desk_dir.rglob("*") if p.is_dir())]:
+            py_files = list(sub.glob("*.py"))
+            assert len(py_files) <= 15, f"{sub.relative_to(SOURCE)} has {len(py_files)} .py files (max 15)"
