@@ -10,6 +10,7 @@ import re
 import shutil
 import sqlite3
 import sys
+import time
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
 from datetime import UTC, date, datetime, timedelta
@@ -179,33 +180,45 @@ def _repack_worker(args: tuple[str, str, bool, int, str, str]) -> dict:
     return repack_segment_file(Path(src), Path(dst), level=level, crash_dir=Path(crash_dir), day=day)
 
 
+def _quarantine_rows(
+    db: MarketDB, table: str, cols: list[str], ref_idx: list[int],
+    inst_id: str, lo: str, hi: str, seg_id: str, first: int | None, last: int | None, now: datetime,
+) -> None:
+    prefix = seg_id + "#"
+    for row in db.c.execute(
+        f"SELECT rowid, * FROM {table} WHERE instrument_id=? AND ts_avail>=? AND ts_avail<=?",
+        (inst_id, lo, hi),
+    ):
+        rid, vals = row[0], row[1:]
+        if not any(vals[i] and vals[i].startswith(prefix) for i in ref_idx):
+            continue
+        bad = any(
+            vals[i] and vals[i].startswith(prefix)
+            and (first is None or not re.fullmatch(r"[1-9][0-9]{0,17}", vals[i][len(prefix):])
+                 or not first <= int(vals[i][len(prefix):]) <= last)
+            for i in ref_idx
+        )
+        if bad:
+            payload = json.dumps(dict(zip(cols, vals, strict=True)), sort_keys=True)
+            db.c.execute(
+                "INSERT INTO segment_quarantine(table_name,old_rowid,segment_id,recorded_at,payload_json) VALUES(?,?,?,?,?)",
+                (table, rid, seg_id, iso(now), payload),
+            )
+            db.c.execute(f"DELETE FROM {table} WHERE rowid=?", (rid,))
+
+
 def _quarantine_crash_tail(db: MarketDB, seg_id: str, res: dict, now: datetime) -> None:
     if res["complete"] or not res["earliest"] or not res["latest"]:
         return
     lo = res["earliest"]
     hi = iso(parse_ts(res["latest"]) + timedelta(hours=1))
     first, last = res["seq_from"], res["seq_to"]
-    prefix = seg_id + "#"
+    instruments = [r[0] for r in db.c.execute("SELECT instrument_id FROM instruments")]
     for table, refs in (("book_top", ("depth_ref", "bid_ref", "ask_ref")), ("trades", ("seg_ref",))):
         cols = [r[1] for r in db.c.execute(f"PRAGMA table_info({table})")]
         ref_idx = [cols.index(r) for r in refs]
-        for row in db.c.execute(f"SELECT rowid, * FROM {table} WHERE ts_avail>=? AND ts_avail<=?", (lo, hi)):
-            rid, vals = row[0], row[1:]
-            if not any(vals[i] and vals[i].startswith(prefix) for i in ref_idx):
-                continue
-            bad = any(
-                vals[i] and vals[i].startswith(prefix)
-                and (first is None or not re.fullmatch(r"[1-9][0-9]{0,17}", vals[i][len(prefix):])
-                     or not first <= int(vals[i][len(prefix):]) <= last)
-                for i in ref_idx
-            )
-            if bad:
-                payload = json.dumps(dict(zip(cols, vals, strict=True)), sort_keys=True)
-                db.c.execute(
-                    "INSERT INTO segment_quarantine(table_name,old_rowid,segment_id,recorded_at,payload_json) VALUES(?,?,?,?,?)",
-                    (table, rid, seg_id, iso(now), payload),
-                )
-                db.c.execute(f"DELETE FROM {table} WHERE rowid=?", (rid,))
+        for inst_id in instruments:
+            _quarantine_rows(db, table, cols, ref_idx, inst_id, lo, hi, seg_id, first, last, now)
 
 
 def _repack_day(
@@ -360,7 +373,14 @@ def _vacuum_and_swap(db_path: Path, staging_dir: Path) -> dict:
         if check_conn.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
             raise ValueError("Compacted market.db failed integrity_check")
     backup = db_path.with_name(f"{db_path.name}.pre-curate.bak")
-    shutil.move(db_path, backup)
+    for attempt in range(10):
+        try:
+            shutil.move(db_path, backup)
+            break
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(0.5)
     try:
         for suffix in ("-wal", "-shm"):
             Path(f"{db_path}{suffix}").unlink(missing_ok=True)
