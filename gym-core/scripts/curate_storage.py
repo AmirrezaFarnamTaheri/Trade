@@ -11,7 +11,7 @@ import shutil
 import sqlite3
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import closing
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -382,9 +382,15 @@ def _instrument_bounds(conn: sqlite3.Connection, instrument: str, before_iso: st
     return mn, mx
 
 
-def _split_span(s_day: date, e_day: date, max_days: int = 2) -> list[tuple[date, date]]:
+def _split_span(
+    s_day: date, e_day: date, max_days: int = 4, tick_start: date = date(2026, 10, 30),
+) -> list[tuple[date, date]]:
     chunks: list[tuple[date, date]] = []
     cur = s_day
+    if cur < tick_start:
+        nxt = min(e_day, tick_start)
+        chunks.append((cur, nxt))
+        cur = nxt
     while cur < e_day:
         nxt = min(cur + timedelta(days=max_days), e_day)
         chunks.append((cur, nxt))
@@ -604,7 +610,9 @@ def retire_market(db_path: Path, staging_dir: Path, *, before_day: date, workers
     partitions: list[dict] = []
     total_rows = 0
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for idx, res in enumerate(pool.map(_export_partition_worker, chunks), start=1):
+        futures = [pool.submit(_export_partition_worker, c) for c in chunks]
+        for idx, fut in enumerate(as_completed(futures), start=1):
+            res = fut.result()
             if res is not None:
                 partitions.append(res)
                 total_rows += sum(m["rows"] for m in res["tables"].values())
