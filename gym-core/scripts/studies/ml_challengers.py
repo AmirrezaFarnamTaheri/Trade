@@ -28,7 +28,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 SRC_DIR = SCRIPTS_DIR.parents[1] / "src"
 sys.path.insert(0, str(SRC_DIR))
 
-from gym.services.research_studies import (  # noqa: E402
+from gym.research.studies import (  # noqa: E402
     load_binance_funding,
     load_binance_ohlcv,
     load_wallex_ohlcv,

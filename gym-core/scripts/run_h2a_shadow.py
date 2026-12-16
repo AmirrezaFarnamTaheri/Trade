@@ -9,7 +9,7 @@ from pathlib import Path
 SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC_DIR))
 
-from gym.services.h2a_shadow import run_shadow_tick  # noqa: E402
+from gym.execution.h2a_shadow import run_shadow_tick  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB = REPO_ROOT / "data" / "live" / "h2a_shadow.sqlite3"

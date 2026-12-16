@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pytest
 
-from gym.services.research_studies import (
+from gym.research.studies import (
     ma_gate,
     parse_depth_levels,
     rolling_cc_vol_corr,

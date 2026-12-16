@@ -2,13 +2,21 @@
 from __future__ import annotations
 
 import math
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from random import Random
 from statistics import fmean
 
-from .opening_inventory import opening_lot
 from .trade_ledger import trade_ledger
+
+
+def opening_lot(row):
+    if row is None:
+        return None
+    with localcontext() as context:
+        context.prec = 80
+        cost = Decimal(row["quantity"]) * Decimal(row["entry_price"])
+    return {"quantity": row["quantity"], "cost": format(cost, "f"), "opened_at": row["acquired_at"]}
 
 
 def aggregate_portfolio_trade_stats(portfolio_out: dict) -> dict:

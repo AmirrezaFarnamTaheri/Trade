@@ -27,7 +27,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 
 import signal_audit as p2a  # noqa: E402
 
-from gym.services.research_studies import (  # noqa: E402
+from gym.research.studies import (  # noqa: E402
     load_binance_funding,
     load_binance_ohlcv,
     load_wallex_ohlcv,

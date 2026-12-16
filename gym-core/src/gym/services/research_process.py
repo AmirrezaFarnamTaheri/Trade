@@ -16,13 +16,28 @@ from ..adapters.sqlite_access import open_readonly_sqlite
 from ..adapters.wallex_account_read import ReadUncertain, parse_account_json
 from ..domain.market_models import fields
 from ..domain.model import iso, now_utc, parse_ts
-from .actions.catalog import HEAVY_ACTIONS
 from .research_worker_limits import (
     MULTICURRENCY_WORKER_SECONDS,
     join_windows_job,
     limit_posix_worker,
     windows_job,
 )
+
+HEAVY_ACTIONS = frozenset((
+    "paper-workspace", "l2-replay-inputs", "l2-depth-replay", "l2-queue-replay",
+    "premium-research", "lead-lag-research", "twap-preview", "stop-preview",
+    "credit-packages", "credit-replay", "execution-choice-preview",
+    "adaptive-twap-preview", "postfill-check", "shadow-drift-screen",
+    "prospective-evaluate", "prospective-assess-multiplicity", "experiment-scorecard", "fractional-sizing",
+    "prospective-release-draft", "verify-prospective-release",
+    "campaign-status", "tick", "job-catch-up", "experiment-run",
+    "walk-forward", "execution-calibration", "robustness", "strategy-audit",
+    "return-bootstrap", "replay-checkpoint", "replay-resume", "final-run",
+    "comparison", "validation", "margin-markets", "margin-preview",
+    "margin-replay", "margin-pairs-replay", "combine-oos",
+    "strategy-retirement-screen", "portfolio-replay", "reference-decision-audit",
+    "execution-model-calibrate",
+))
 
 DEADLINE_SECONDS = 120
 MAX_DEADLINE_SECONDS = 600

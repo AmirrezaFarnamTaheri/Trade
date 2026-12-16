@@ -19,7 +19,7 @@ from gym.domain.h2a_policy import (
     select_dual_venue_route,
     walk_book_vwap,
 )
-from gym.services.h2a_shadow import (
+from gym.execution.h2a_shadow import (
     ShadowFeedBundle,
     _http_get_json,
     filter_completed_utc_bars,
