@@ -1,7 +1,10 @@
 # Roadmap
 
-One question governs the work: is there a net edge on Wallex after costs, against holding USDT?
-The [trial log](trial-log.md) holds the answer so far. This page lists open work only; finished work is in Git.
+## Current implementation plan · 16 December 2026
+
+Follow the [prioritized Wallex and Nobitex roadmap](../../docs/2026-12-16-dual-venue-roadmap.md) for spot and تعهدی research up to 2×. Assess net portfolio value against idle USDT and executable investment benchmarks at 10,000 USDT total. The [margin comparison](../../docs/research/2026-12-16-margin-comparison.csv) records the dated public listings. The [trial log](trial-log.md) and frozen checkpoint retain their terms.
+
+Start with storage recovery, the clock regression and market-data correctness. Treat the older Wallex-first sequencing and clock exclusions below as historical context. The current plan prioritizes 4h and slower directional studies while preserving faster execution diagnostics. Funded authority stays at zero.
 
 The baseline below records the **25 November 2026** plan and reported host state. It does not establish current process liveness or installation. Use [current ownership](../../docs/current-ownership.md), the [PAPER account guide](../../docs/paper-accounts.md), and the [research index](../../docs/research/README.md) for subsequent implementation and evidence. The dated research decisions and checkpoint conditions below remain unchanged.
 
@@ -19,6 +22,7 @@ To keep engineering focused on untouched forward evidence and execution efficien
 - **Future research candidates (strictly parked while v1 & v2 accumulate untouched forward days):**
   1. **Non-price modalities:** global perpetual funding/OI feeds and local-vs-global venue basis.
   2. **Standalone macro commodities sleeve (`PAXG/SLVON/USOON/COPXON/UNGON`):** positive & orthogonal (`+24.4%`, corr `+0.082`), waiting for `2+` years of tokenized ETF history.
+- **Signal-clock feasibility trim (`2026-12-16`):** Active sweep/campaign search space trimmed to `>= 4h` (`FEASIBLE_SIGNAL_RESOLUTIONS`: `4h`, `6h`, `12h`, `1day`), retiring `< 4h` (`1min..2h`) per [2026-12-16-clock-feasibility-bound.md](../../evidence/2026-12-16-clock-feasibility-bound.md). Raw `1m`/quote data and [trial-log.md](trial-log.md) remain preserved.
 - **Frozen until Gate G2 passes:** 373-market whole-catalogue sweeps, new EN/FA UI views, and Rust executor changes (`DISARMED`). Full architecture spec: [profitable-system-plan.md](../../docs/profitable-system-plan.md).
 
 ## Evidence

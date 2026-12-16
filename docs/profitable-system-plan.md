@@ -1,5 +1,7 @@
 # Profitable System Master Specification — Wallex Core Engine First, Multi-Venue Plug-In Later
 
+**Implementation update, 16 December 2026.** The [dual-venue roadmap](2026-12-16-dual-venue-roadmap.md) supersedes this document’s Wallex-first ordering and sets the spot and تعهدی research scope for both Wallex and Nobitex, capped at 2×. Retain the historical specification and frozen governance decisions below.
+
 **Date:** 2026-11-24 (Status updated 2026-11-25) · **Scope:** Canonical architecture, financial-engine, trading-framework, and quantitative-modeling specification for reaching an independently verified net-profitable trading system.
 
 > [!NOTE]

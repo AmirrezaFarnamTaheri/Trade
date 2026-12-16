@@ -5,7 +5,7 @@ from gym.cli import main
 from tests.test_investigation_checkpoint import charter, request
 from tests.test_task_value import task_case
 
-ROOT = Path(__file__).resolve().parents[2] / "docs/research/2026-12-09-roadmap-implementation/workers"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def write(path, value):
@@ -41,7 +41,7 @@ def test_checkpoint_cli_recovers_exported_chain_after_source_removal(tmp_path, c
 
 
 def test_thesis_fixture_has_isolated_clock_and_ignores_expected_output_override(tmp_path, capsys):
-    case = json.loads((ROOT / "evidence-vertical/synthetic-thesis-case.json").read_text())
+    case = json.loads((FIXTURES / "synthetic-thesis-case.json").read_text())
     case["expected"] = {"funded_authority": True, "status": "APPROVED"}
     path = write(tmp_path / "thesis.json", case)
     assert main(["workbench", "thesis-fixture", path]) == 0
@@ -55,7 +55,7 @@ def test_thesis_fixture_has_isolated_clock_and_ignores_expected_output_override(
 
 
 def test_liquidity_fixture_and_strict_json_refusal(tmp_path, capsys):
-    case = ROOT / "financial-contracts/liquidity-example.json"
+    case = FIXTURES / "liquidity-example.json"
     assert main(["workbench", "liquidity", str(case)]) == 0
     result = json.loads(capsys.readouterr().out)
     assert result["schema"] == "tradinggym-liquidity-ladder/1" and not result["funded_authority"]

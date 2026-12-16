@@ -6,7 +6,7 @@ from pathlib import Path
 from gym.services.claims.io import load_claim_request
 
 AT = datetime(2026, 12, 9, tzinfo=UTC)
-FIXTURE = Path(__file__).resolve().parents[2] / "docs/research/2026-12-09-roadmap-implementation/workers/claim-dependencies/fixture.json"
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "claim_dependencies_fixture.json"
 
 
 def request():

@@ -15,7 +15,7 @@ from gym.services.local_data_files import canonical
 
 REPO = Path(__file__).resolve().parents[2]
 AGGREGATE = REPO / "evidence/studies/execution-and-venues/venue-execution-cost.json"
-ROUTING = REPO / "docs/architecture/astra-review/market-extension/venue_routing_books.csv"
+ROUTING = Path(__file__).resolve().parent / "fixtures" / "venue_routing_books.csv"
 
 
 def pin(path):

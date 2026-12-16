@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 CORE = Path(__file__).resolve().parents[1]
-ARTIFACTS = CORE.parent / "docs/research/2026-12-09-roadmap-implementation/workers/external-innovation"
+ARTIFACTS = Path(__file__).resolve().parent / "fixtures" / "external-innovation"
 PROTOCOL = ARTIFACTS / "conformance-protocol.json"
 SPEC = importlib.util.spec_from_file_location("external_conformance", CORE / "scripts/external_conformance.py")
 conformance = importlib.util.module_from_spec(SPEC)
