@@ -178,6 +178,7 @@ _ALLOWED_TOP_SCRIPTS = frozenset({
     "refresh_hourly_candles.py",
     "restore_portability_probe.py",
     "run_h2a_shadow.py",
+    "run_lean_collector.py",
     "stage_compact_market.py",
     "ui_copy_extract.py",
     "verify_legacy_book_chain.py",

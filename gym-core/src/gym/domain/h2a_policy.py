@@ -21,6 +21,7 @@ class H2AConfig:
     initial_capital_usdt: float = 10000.0
     nobitex_taker_bps: float = 13.0
     wallex_taker_bps: float = 13.0
+    vol_mode: str = "h2a_60d"
     authority: str = AUTHORITY_SHADOW_ONLY
 
 
@@ -35,6 +36,7 @@ FROZEN_ARMS: tuple[H2AArmSpec, ...] = (
     H2AArmSpec("H2A_15", H2AConfig(vol_target=0.15), static_only=False),
     H2AArmSpec("H2A_20", H2AConfig(vol_target=0.20), static_only=False),
     H2AArmSpec("STATIC_15", H2AConfig(vol_target=0.15), static_only=True),
+    H2AArmSpec("H2A_MM_CAP1_15", H2AConfig(vol_target=0.15, vol_mode="moreira_muir_cap1"), static_only=False),
 )
 
 
@@ -182,7 +184,16 @@ def compute_h2a_signal(
     raw_wg = 1.0 - raw_wb
     pv_sq = max(raw_wb**2 * vb**2 + raw_wg**2 * vg**2 + 2.0 * raw_wb * raw_wg * corr_bg * vb * vg, cfg.vol_floor**2)
     pv = math.sqrt(pv_sq)
-    gross = min(1.0, cfg.vol_target / pv)
+    if cfg.vol_mode == "moreira_muir_cap1":
+        # Fast 20d realized variance inverse scaling capped <= 1.0 (Moreira & Muir 2017, Cederburg-safe)
+        rb20 = rb[-20:] if len(rb) >= 20 else rb
+        rg20 = rg[-20:] if len(rg) >= 20 else rg
+        vb20 = max(_pop_std(rb20) * scale_ann, cfg.vol_floor)
+        vg20 = max(_pop_std(rg20) * scale_ann, cfg.vol_floor)
+        pv20 = math.sqrt(max(raw_wb**2 * vb20**2 + raw_wg**2 * vg20**2 + 2.0 * raw_wb * raw_wg * corr_bg * vb20 * vg20, cfg.vol_floor**2))
+        gross = min(1.0, (cfg.vol_target ** 2) / (pv20 ** 2))
+    else:
+        gross = min(1.0, cfg.vol_target / pv)
     return H2ASignal(
         btc_close=float(btc_closes[-1]),
         gld_close=float(gld_closes[-1]),

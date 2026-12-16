@@ -175,7 +175,7 @@ def test_run_shadow_tick_end_to_end_idempotent_and_immutable(tmp_path: Path):
     res1 = run_shadow_tick(db_path, report_path, feed_bundle=bundle)
     assert res1.already_recorded is False
     assert res1.bar_date_utc == dates[-1]
-    assert set(res1.arm_navs) == {"H2A_15", "H2A_20", "STATIC_15"}
+    assert set(res1.arm_navs) == {"H2A_15", "H2A_20", "STATIC_15", "H2A_MM_CAP1_15"}
     assert report_path.exists()
 
     # Repeat same day -> idempotent
@@ -218,7 +218,7 @@ def test_multi_day_scorecard_and_month_boundary(tmp_path: Path):
         obs_cnt = con.execute("SELECT COUNT(*) FROM shadow_observations").fetchone()[0]
         dec_cnt = con.execute("SELECT COUNT(*) FROM shadow_decisions").fetchone()[0]
         assert obs_cnt == 3
-        assert dec_cnt == 9
+        assert dec_cnt == 12
     finally:
         con.close()
 
