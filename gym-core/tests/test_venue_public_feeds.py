@@ -118,3 +118,27 @@ def test_parse_wallex_margin_ratio_and_fair_prices_and_sqlite_persistence(tmp_pa
         assert con.execute("SELECT COUNT(*) FROM venue_fair_prices").fetchone()[0] == 1
     finally:
         con.close()
+
+
+def test_parse_nobitex_centrifugo_depth_channel_normalizes_rls_and_rejects_malformed() -> None:
+    payload = json.dumps({"bids": [["128750000210", "0.1"]], "asks": [["128750000220", "0.2"]]})
+    for ch in ("public:orderbook-BTCIRT", "public:orderbook-BTCIRT-5", "public:orderbook-BTCIRT-5-1000ms"):
+        kind, qs = parse_nobitex_centrifugo_push({"push": {"channel": ch, "pub": {"data": payload}}}, NOW)
+        assert kind == "ORDERBOOK" and qs is not None
+        assert qs.symbol == "BTCTMN"
+        assert qs.bid == Decimal("12875000021") and qs.ask == Decimal("12875000022")
+
+    usdt_payload = json.dumps({"bids": [["2650.5", "1"]], "asks": [["2652.0", "1"]]})
+    ukind, uqs = parse_nobitex_centrifugo_push(
+        {"push": {"channel": "public:orderbook-XAUTUSDT-5-1000ms", "pub": {"data": usdt_payload}}},
+        NOW,
+    )
+    assert ukind == "ORDERBOOK" and uqs is not None
+    assert uqs.symbol == "XAUTUSDT" and uqs.bid == Decimal("2650.5") and uqs.ask == Decimal("2652.0")
+
+    for bad_ch in (
+        "public:orderbook-BTCIRT-bad",
+        "public:orderbook-BTCIRT-5-bad",
+        "public:orderbook-BTCIRT-5-1000ms-extra",
+    ):
+        assert parse_nobitex_centrifugo_push({"push": {"channel": bad_ch, "pub": {"data": payload}}}, NOW) == ("OTHER", None)

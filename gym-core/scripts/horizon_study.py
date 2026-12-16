@@ -43,8 +43,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import long_history_study as daily  # sibling script
 
-FRAMES = (1, 3, 5, 15, 30, 60, 240)  # minutes per bar
+FRAMES = (1, 3, 5, 15, 30, 60, 240)  # full diagnostic set (1m..2h retired as default signal clocks)
 BANDS = {"high": (1, 3, 5, 15), "mid": (30, 60, 240)}
+FEASIBLE_FRAMES = (240,)  # >= 4h feasible signal floor per 2026-12-16-clock-feasibility-bound.md
+FEASIBLE_BANDS = {"mid": (240,)}
 FEE = 0.001  # Wallex account fee per side, maker and taker (observed 2026-11-01)
 SPLITS = ("2025-11-01", "2026-05-01", "2026-08-01", "2026-11-01")  # train, validation, test boundaries
 FAMILIES = (
@@ -246,7 +248,7 @@ def label(config):
     return f"{frame}m {family}{n or ''}{f'/{k:g}' if k else ''} {side} {execution}"
 
 
-def simulate(minutes_by_symbol, half_spreads, margin, fee, terms, bounds):
+def simulate(minutes_by_symbol, half_spreads, margin, fee, terms, bounds, *, frames=None):
     """Each configuration reduced at once to its equal-weight daily returns and mean gross exposure per split.
 
     Configurations are kept as {day epoch: return} (a few hundred numbers) instead of bar series, so a
@@ -265,7 +267,7 @@ def simulate(minutes_by_symbol, half_spreads, margin, fee, terms, bounds):
                 gross[split][0] += sum(abs(x) for x in part) / len(part)
                 gross[split][1] += 1
 
-    for frame in FRAMES:
+    for frame in (FRAMES if frames is None else frames):
         year = 365 * 1440 // frame
         carry, roll = terms["borrow_rate"] / year, terms["roll_days"] * 1440 // frame
         for symbol, minutes in minutes_by_symbol.items():
@@ -310,13 +312,15 @@ def combine(sleeves, bounds):
 
 
 def report(minutes_by_symbol, half_spreads, margin=frozenset(), fee=FEE, splits=SPLITS, terms=daily.MARGIN,
-           daily_sleeve=None):
+           daily_sleeve=None, *, frames=None, bands=None):
     """Gross edges, then train-only selection across all frames, a validation gate, one test score, and the
     multi-horizon portfolio. daily_sleeve is an optional {day epoch: return} series from the daily study."""
+    active_frames = FRAMES if frames is None else frames
+    active_bands = BANDS if bands is None else bands
     bounds = [epoch(d) for d in splits]
     names = ("train", "validation", "test")
-    results, edges = simulate(minutes_by_symbol, half_spreads, frozenset(margin), fee, terms, bounds)
-    print(f"{len(minutes_by_symbol)} assets, frames {', '.join(f'{f}m' for f in FRAMES)}, fee {fee:.2%} per side, half spread "
+    results, edges = simulate(minutes_by_symbol, half_spreads, frozenset(margin), fee, terms, bounds, frames=active_frames)
+    print(f"{len(minutes_by_symbol)} assets, frames {', '.join(f'{f}m' for f in active_frames)}, fee {fee:.2%} per side, half spread "
           + ", ".join(f"{s} {h:.3%}" for s, h in half_spreads.items()))
     print("  " + "  ".join(f"{names[i]} {splits[i]}..{splits[i + 1]}" for i in range(3)))
     print("\nGross edge before costs on train (mean over assets): bps per round trip | round trips per day | minutes held")
@@ -352,7 +356,7 @@ def report(minutes_by_symbol, half_spreads, margin=frozenset(), fee=FEE, splits=
         print(f"  {label(config):<36} train Sharpe {rank(config):6.2f} | {va['sharpe'] if va else float('nan'):6.2f}")
 
     chosen = {"all": ranked[0]} | {band: max((c for c in candidates if c[0] in frames), key=rank)
-                                     for band, frames in BANDS.items()}
+                                     for band, frames in active_bands.items()}
     train = split_days(chosen["all"], 0)
     _, _, skew, kurt = daily._moments(train)
     per_period = [rank(c) / math.sqrt(365) for c in candidates]
@@ -372,7 +376,7 @@ def report(minutes_by_symbol, half_spreads, margin=frozenset(), fee=FEE, splits=
         outcome[band] = {"chosen": label(config), "validated": valid}
 
     # Multi-horizon portfolio: high and mid band winners plus the daily study's choice, as daily returns.
-    sleeves = {band: results[chosen[band]][0] for band in BANDS}
+    sleeves = {band: results[chosen[band]][0] for band in active_bands}
     if daily_sleeve:
         sleeves["low"] = daily_sleeve
     days, returns, weights = combine(sleeves, bounds)
@@ -403,6 +407,8 @@ def main(argv=None):
     parser.add_argument("--cache", type=Path, default=daily.CACHE)
     parser.add_argument("--daily", default="sma,50,0.4,0.2,long,1",
                         help="daily study configuration for the low-frequency sleeve: rule,param,vt,band,side,cap")
+    parser.add_argument("--feasible-only", action="store_true",
+                        help="restrict intraday search to >= 4h feasible signal clocks (FEASIBLE_FRAMES)")
     args = parser.parse_args(argv)
     symbols = [s.upper() for s in args.symbols]
     spreads = dict.fromkeys(symbols, 0.0005) | {
@@ -411,7 +417,14 @@ def main(argv=None):
     rule, param, vt, band, side, cap = args.daily.split(",")
     config = (rule, int(param), float(vt) if vt != "none" else None, float(band), side, float(cap))
     low = daily_sleeve(symbols, config, {s: FEE + spreads[s] for s in symbols}, margin, args.cache)
-    report({s: load_minutes(s, args.cache) for s in symbols}, spreads, margin, daily_sleeve=low)
+    report(
+        {s: load_minutes(s, args.cache) for s in symbols},
+        spreads,
+        margin,
+        daily_sleeve=low,
+        frames=FEASIBLE_FRAMES if args.feasible_only else None,
+        bands=FEASIBLE_BANDS if args.feasible_only else None,
+    )
 
 
 if __name__ == "__main__":

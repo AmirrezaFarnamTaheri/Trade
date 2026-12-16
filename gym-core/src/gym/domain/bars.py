@@ -14,6 +14,8 @@ RESOLUTIONS = {"1min": 60, "3min": 180, "5min": 300, "15min": 900, "30min": 1800
                "1h": 3600, "2h": 7200, "4h": 14400, "6h": 21600, "12h": 43200,
                "1day": 86400, "session": 86400}
 FIXED_RESOLUTIONS = tuple(name for name in RESOLUTIONS if name != "session")
+RETIRED_SIGNAL_RESOLUTIONS = ("1min", "3min", "5min", "15min", "30min", "1h", "2h")
+FEASIBLE_SIGNAL_RESOLUTIONS = ("4h", "6h", "12h", "1day")
 PRICE_TYPES = ("BID", "ASK", "MID", "LAST")
 EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
 # A quote that fails these checks never becomes a bar or a fill.

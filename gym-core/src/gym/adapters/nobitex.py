@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -197,6 +198,29 @@ def parse_nobitex_liquidity_pools(
     return out
 
 
+_ORDERBOOK_DEPTH_RE = re.compile(r"^[1-9]\d*$")
+_ORDERBOOK_INTERVAL_RE = re.compile(r"^[1-9]\d*(?:ms|s)$", re.IGNORECASE)
+_ORDERBOOK_SYMBOL_RE = re.compile(r"^[A-Z0-9_]{3,24}$")
+
+
+def _parse_orderbook_channel_symbol(channel: str) -> str | None:
+    """Extract normalized symbol from `public:orderbook-{SYMBOL}[-{DEPTH}[-{INTERVAL}]]`."""
+    if not channel.startswith("public:orderbook-"):
+        return None
+    raw = channel.removeprefix("public:orderbook-").strip()
+    parts = raw.split("-")
+    if not 1 <= len(parts) <= 3:
+        return None
+    sym = parts[0].strip().upper()
+    if not _ORDERBOOK_SYMBOL_RE.fullmatch(sym) or not sym.endswith(("IRT", "USDT")):
+        return None
+    if len(parts) >= 2 and not _ORDERBOOK_DEPTH_RE.fullmatch(parts[1].strip()):
+        return None
+    if len(parts) == 3 and not _ORDERBOOK_INTERVAL_RE.fullmatch(parts[2].strip()):
+        return None
+    return sym
+
+
 def parse_nobitex_centrifugo_push(
     raw_msg: str | dict,
     ts_avail: datetime,
@@ -224,7 +248,9 @@ def parse_nobitex_centrifugo_push(
         return "OTHER", None
 
     if channel.startswith("public:orderbook-"):
-        sym = channel.removeprefix("public:orderbook-").strip()
+        sym = _parse_orderbook_channel_symbol(channel)
+        if sym is None:
+            return "OTHER", None
         qs = parse_nobitex_orderbook(sym, data, ts_avail)
         return ("ORDERBOOK", qs) if qs is not None else ("OTHER", None)
 

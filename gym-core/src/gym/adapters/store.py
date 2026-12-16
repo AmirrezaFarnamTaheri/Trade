@@ -17,6 +17,7 @@ from ..domain.model import (
     iso,
     parse_ts,
 )
+from .compact_market import pack, pack_candle
 from .market_schema import MIGRATIONS as MIGRATIONS
 from .market_schema import market_schema_version, migrate_market_schema
 from .segments import (  # noqa: F401
@@ -46,6 +47,8 @@ from .sqlite_migrations import (
     preflight_schema,
 )
 from .storage_policy import MIN_FREE_BYTES
+
+MARKET_WAL_RETAIN_BYTES = 256 * 1024**2
 
 
 class SegmentWriter(_SegmentWriter):
@@ -91,11 +94,21 @@ class MarketDB:
             path.parent.mkdir(parents=True, exist_ok=True)
             self.c = sqlite3.connect(path, isolation_level=None, timeout=30.0)
         try:
+            self.compact_market = self.c.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='compact_market_layout'"
+            ).fetchone() is not None
+            self.compact_candles = self.c.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='packed_candle_vintages'"
+            ).fetchone() is not None
+            self._has_trade_keys = self.c.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_trade_keys'"
+            ).fetchone() is not None
             if publication_writer:
                 self.schema_version = preflight_schema(
                     self.c, lambda conn: market_schema_version(conn, readonly=readonly, publication=True))
                 self.c.execute("PRAGMA synchronous=NORMAL")
                 self.c.execute("PRAGMA wal_autocheckpoint=0")
+                self.c.execute(f"PRAGMA journal_size_limit={MARKET_WAL_RETAIN_BYTES}")
                 return
             self.c.execute("PRAGMA busy_timeout=30000")
             if readonly:
@@ -104,6 +117,7 @@ class MarketDB:
             preflight_schema(self.c, market_schema_version)
             enable_wal(self.c)
             self.c.execute("PRAGMA synchronous=NORMAL")
+            self.c.execute(f"PRAGMA journal_size_limit={MARKET_WAL_RETAIN_BYTES}")
             with immediate_transaction(self.c):
                 self.schema_version = migrate_market_schema(self.c, execute=execute_schema)
         except BaseException:
@@ -136,36 +150,59 @@ class MarketDB:
             self.c.execute("RELEASE instrument_spec")
             raise
 
+    def _insert_market(self, table: str, columns: tuple[str, ...], values: tuple, conflict: str = "") -> int:
+        if self.compact_market:
+            table = f"packed_{table}"
+            values = tuple(pack(name, value) for name, value in zip(columns, values, strict=True))
+        placeholders = ",".join("?" for _ in columns)
+        return self.c.execute(
+            f"INSERT INTO {table}({','.join(columns)}) VALUES({placeholders}){conflict}", values,
+        ).rowcount
+
     def add_trade(self, t: TradeTick, seg_ref: str, *, venue="wallex"):
         identity = f"{venue}:{t.symbol}"
         clocks = _clock_values(t)
         if t.trade_id is not None and (not isinstance(t.trade_id, str) or not 0 < len(t.trade_id) <= 256):
             raise ValueError("invalid venue trade identity")
         event = iso(t.ts_event), str(t.price), str(t.qty), t.aggressor
-        inserted = self.c.execute(
-            "INSERT INTO trades(instrument_id,ts_event,ts_avail,price,qty,aggressor,seg_ref,"
-            "trade_id,ts_pub,ts_recv,provider_seq,connection_epoch,clock_status,clock_skew_bound_ms)"
-            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
-            "ON CONFLICT(instrument_id,trade_id) WHERE trade_id IS NOT NULL DO NOTHING",
+        columns = (
+            "instrument_id", "ts_event", "ts_avail", "price", "qty", "aggressor", "seg_ref",
+            "trade_id", "ts_pub", "ts_recv", "provider_seq", "connection_epoch", "clock_status", "clock_skew_bound_ms",
+        )
+        conflict = " ON CONFLICT(instrument_id,trade_id) WHERE trade_id IS NOT NULL DO NOTHING"
+        inserted = self._insert_market(
+            "trades", columns,
             (identity, event[0], iso(t.ts_avail), *event[1:], seg_ref, t.trade_id, *clocks),
-        ).rowcount
+            conflict=conflict,
+        )
         if not inserted:
             prior = self.c.execute(
                 "SELECT ts_event,price,qty,aggressor FROM trades WHERE instrument_id=? AND trade_id=?",
                 (identity, t.trade_id),
             ).fetchone()
-            if (prior[0], dec(prior[1]), dec(prior[2]), prior[3]) != (event[0], t.price, t.qty, t.aggressor):
+            if prior is None and self._has_trade_keys:
+                prior = self.c.execute(
+                    "SELECT ts_event,price,qty,aggressor FROM market_history_trade_keys WHERE instrument_id=? AND trade_id=?",
+                    (identity, t.trade_id),
+                ).fetchone()
+            if prior is None or (prior[0], dec(prior[1]), dec(prior[2]), prior[3]) != (event[0], t.price, t.qty, t.aggressor):
                 raise ValueError("conflicting economics for a venue trade identity")
         return bool(inserted)
 
     def add_book_top(self, b: BookTop, depth_ref: str | None, depth: str | None = None, *, side_refs=(None, None), venue="wallex"):
         clocks = _clock_values(b)
-        self.c.execute("INSERT INTO book_top(instrument_id,ts_event,ts_avail,bid,ask,bid_qty,ask_qty,depth_ref,flags,depth,"
-                       "bid_ref,ask_ref,ts_pub,ts_recv,provider_seq,connection_epoch,clock_status,clock_skew_bound_ms)"
-                       " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                       (f"{venue}:{b.symbol}", iso(b.ts_event), iso(b.ts_avail),
-                       _decimal_text(b.bid), _decimal_text(b.ask), _decimal_text(b.bid_qty), _decimal_text(b.ask_qty),
-                       depth_ref, ",".join(sorted(b.flags)), depth, *side_refs, *clocks))
+        columns = (
+            "instrument_id", "ts_event", "ts_avail", "bid", "ask", "bid_qty", "ask_qty", "depth_ref",
+            "flags", "depth", "bid_ref", "ask_ref", "ts_pub", "ts_recv", "provider_seq",
+            "connection_epoch", "clock_status", "clock_skew_bound_ms",
+        )
+        self._insert_market(
+            "book_top", columns,
+            (f"{venue}:{b.symbol}", iso(b.ts_event), iso(b.ts_avail),
+             _decimal_text(b.bid), _decimal_text(b.ask), _decimal_text(b.bid_qty),
+             _decimal_text(b.ask_qty), depth_ref, ",".join(sorted(b.flags)),
+             depth, *side_refs, *clocks),
+        )
 
     def upsert_candles(self, symbol: str, resolution: str, candles: list[dict], fetched_at: datetime):
         """Retain each fetch; latest projection may advance but cannot erase older knowledge."""
@@ -175,6 +212,10 @@ class MarketDB:
         if own:
             self.c.execute("BEGIN IMMEDIATE")
         self.c.execute("SAVEPOINT candle_batch")
+        vintages, latest = (
+            ("packed_candle_vintages", "packed_venue_candles") if self.compact_candles
+            else ("candle_vintages", "venue_candles")
+        )
         try:
             for k in candles:
                 row = (f"wallex:{symbol}", resolution, iso(k["t"]), *(str(k[name]) for name in "ohlcv"), iso(fetched_at))
@@ -182,11 +223,12 @@ class MarketDB:
                                       (*row[:3], row[-1])).fetchone()
                 if prior is not None and prior != row[3:8]:
                     raise ValueError("conflicting candle values at the same fetch identity")
-                self.c.execute("INSERT OR IGNORE INTO candle_vintages(instrument_id,resolution,t,o,h,l,c,v,fetched_at)"
-                               " VALUES(?,?,?,?,?,?,?,?,?)", row)
-                self.c.execute("""INSERT INTO venue_candles(instrument_id,resolution,t,o,h,l,c,v,fetched_at) VALUES(?,?,?,?,?,?,?,?,?)
+                stored = pack_candle(row) if self.compact_candles else row
+                self.c.execute(f"INSERT OR IGNORE INTO {vintages}(instrument_id,resolution,t,o,h,l,c,v,fetched_at)"
+                               " VALUES(?,?,?,?,?,?,?,?,?)", stored)
+                self.c.execute(f"""INSERT INTO {latest}(instrument_id,resolution,t,o,h,l,c,v,fetched_at) VALUES(?,?,?,?,?,?,?,?,?)
                     ON CONFLICT(instrument_id,resolution,t) DO UPDATE SET o=excluded.o,h=excluded.h,l=excluded.l,
-                    c=excluded.c,v=excluded.v,fetched_at=excluded.fetched_at WHERE excluded.fetched_at>venue_candles.fetched_at""", row)
+                    c=excluded.c,v=excluded.v,fetched_at=excluded.fetched_at WHERE excluded.fetched_at>{latest}.fetched_at""", stored)
             self.c.execute("RELEASE candle_batch")
             if own:
                 self.c.execute("COMMIT")

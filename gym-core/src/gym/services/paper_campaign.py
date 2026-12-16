@@ -1,7 +1,7 @@
 """Catalogue-wide paper definitions; venue eligibility and data readiness stay distinct."""
 import re
 
-from ..domain.bars import FIXED_RESOLUTIONS
+from ..domain.bars import FEASIBLE_SIGNAL_RESOLUTIONS
 from ..domain.registry import STRATEGIES, create_strategy
 from .collector import select_universe
 
@@ -32,7 +32,7 @@ def strategy_trials(strategy, symbol, quote, resolution):
     if strategy in ("ema-trend", "sma-cross", "ema-confirmed"):
         alternative = {"fast": 2, "slow": 5}
         if strategy == "ema-confirmed":
-            alternative["confirmation"] = "15min" if resolution != "15min" else "1h"
+            alternative["confirmation"] = "1day" if resolution != "1day" else "12h"
     elif strategy == "sma-reversion":
         alternative = {"lookback": 5, "entry_bps": 20}
     elif strategy == "bollinger-reversion":
@@ -47,7 +47,7 @@ def strategy_trials(strategy, symbol, quote, resolution):
     return trials
 
 
-def historical_groups(universe, windows, scenarios):
+def historical_groups(universe, windows, scenarios, *, resolutions=FEASIBLE_SIGNAL_RESOLUTIONS):
     """Apply the same declared comparison matrix to every eligible spot market."""
     groups = []
     for market in universe:
@@ -55,10 +55,10 @@ def historical_groups(universe, windows, scenarios):
             continue
         symbol, quote = market["symbol"], market["quote"]
         cash = "300000000" if quote == "TMN" else "1000"
-        for resolution in FIXED_RESOLUTIONS:
-            strategies = STRATEGIES if resolution in ("1min", "5min", "15min") else ("ema-trend",)
+        for resolution in resolutions:
+            strategies = STRATEGIES if resolution in ("4h", "12h", "1day") else ("ema-trend",)
             for strategy in strategies:
-                detailed = resolution in ("1min", "5min", "15min")
+                detailed = resolution in ("4h", "12h", "1day")
                 groups.append({"purpose": "strategy/cost/outage comparison" if detailed else "timeframe coverage",
                     "request": {"symbol": symbol, "strategy": strategy,
                         "trials": strategy_trials(strategy, symbol, quote, resolution) if detailed else [{"fast": 2, "slow": 5}],

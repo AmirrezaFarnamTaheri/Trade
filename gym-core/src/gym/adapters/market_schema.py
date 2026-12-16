@@ -2,9 +2,15 @@
 
 from functools import lru_cache
 
+from .compact_market import CANDLE_COLUMNS
 from .market_schema_v8 import MARKET_SCHEMA_V8
 from .public_venue_metadata import PUBLIC_METADATA_SCHEMA
-from .sqlite_migrations import execute_schema, layout_from_ddl, require_schema_layout
+from .sqlite_migrations import (
+    execute_schema,
+    layout_from_ddl,
+    require_schema_layout,
+    schema_layout,
+)
 
 # Forward-only migrations; index = schema version - 1.
 MIGRATIONS = [
@@ -73,6 +79,100 @@ def _extensions():
     return tuple(layout_from_ddl(sql) for sql in _AUXILIARY_DDL)
 
 
+_HISTORY_TABLES = frozenset({
+    "market_history_partitions",
+    "market_history_trade_keys",
+    "market_history_pending",
+    "market_history_frontier",
+    "market_history_candle_retirement",
+})
+_CANDLE_TRIGGERS = frozenset({
+    "freeze_candle_vintage",
+    "retain_candle_vintage",
+    "freeze_candle_vintage_view",
+    "retain_candle_vintage_view",
+})
+
+
+def _col_names(table_layout) -> tuple[str, ...]:
+    return tuple(row[1] for row in table_layout[0])
+
+
+def _check_compact_candles(actual: dict, error: Exception) -> tuple[set[tuple[str, str]], set[str]]:
+    allowed_keys: set[tuple[str, str]] = set()
+    allowed_tables: set[str] = set()
+    for tbl in ("venue_candles", "candle_vintages"):
+        ptbl = f"packed_{tbl}"
+        if ("table", ptbl) not in actual or ("view", tbl) not in actual:
+            raise error
+        if _col_names(actual["table", ptbl]) != CANDLE_COLUMNS:
+            raise error
+        allowed_keys.update({("table", ptbl), ("view", tbl)})
+        allowed_tables.add(ptbl)
+    for trig in _CANDLE_TRIGGERS:
+        if ("trigger", trig) not in actual:
+            raise error
+        allowed_keys.add(("trigger", trig))
+    return allowed_keys, allowed_tables
+
+
+def _validate_compact_v8_layout(conn, required: dict, error: Exception) -> None:
+    actual = schema_layout(conn)
+    expected = dict(required)
+    for group in _extensions():
+        if actual.keys() & group.keys():
+            expected.update(group)
+
+    compact_candles = ("table", "packed_candle_vintages") in actual
+    replaced_tables = {"book_top", "trades"} | ({"venue_candles", "candle_vintages"} if compact_candles else set())
+    replaced_trigs = {"freeze_candle_vintage", "retain_candle_vintage"} if compact_candles else set()
+
+    allowed_keys: set[tuple[str, str]] = {("table", "compact_market_layout")}
+    allowed_tables: set[str] = {"compact_market_layout"}
+
+    for key, value in expected.items():
+        kind, name = key
+        if kind == "table" and name in replaced_tables:
+            continue
+        if kind == "index" and value[0] in replaced_tables:
+            continue
+        if kind == "trigger" and name in replaced_trigs:
+            continue
+        if actual.get(key) != value:
+            raise error
+        allowed_keys.add(key)
+        if kind == "table":
+            allowed_tables.add(name)
+
+    if ("table", "compact_market_layout") not in actual:
+        raise error
+    for tbl in ("book_top", "trades"):
+        ptbl = f"packed_{tbl}"
+        if ("table", ptbl) not in actual or ("view", tbl) not in actual or ("trigger", f"delete_{ptbl}") not in actual:
+            raise error
+        expected_cols = ("rowid", *_col_names(expected["table", tbl]))
+        if _col_names(actual["table", ptbl]) != expected_cols:
+            raise error
+        allowed_keys.update({("table", ptbl), ("view", tbl), ("trigger", f"delete_{ptbl}")})
+        allowed_tables.add(ptbl)
+
+    if compact_candles:
+        ckeys, ctables = _check_compact_candles(actual, error)
+        allowed_keys.update(ckeys)
+        allowed_tables.update(ctables)
+
+    for htbl in _HISTORY_TABLES:
+        if ("table", htbl) in actual:
+            allowed_keys.add(("table", htbl))
+            allowed_tables.add(htbl)
+    if ("trigger", "dedup_cold_trade") in actual:
+        allowed_keys.add(("trigger", "dedup_cold_trade"))
+
+    for key in actual.keys() - allowed_keys:
+        if key[0] != "index" or actual[key][0] not in allowed_tables:
+            raise error
+
+
 def market_schema_version(conn, *, readonly=False, publication=False, complete=False):
     version = conn.execute("PRAGMA user_version").fetchone()[0]
     error = ValueError(f"unsupported market schema {version}; expected {len(MIGRATIONS)}. "
@@ -86,6 +186,11 @@ def market_schema_version(conn, *, readonly=False, publication=False, complete=F
     required = _layout(version)
     if complete or publication:
         required = {**required, **{key: value for group in _extensions() for key, value in group.items()}}
+    if version == len(MIGRATIONS) and conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='compact_market_layout'"
+    ).fetchone() is not None:
+        _validate_compact_v8_layout(conn, required, error)
+        return version
     require_schema_layout(conn, required, error, optional=_extensions() if version else ())
     return version
 

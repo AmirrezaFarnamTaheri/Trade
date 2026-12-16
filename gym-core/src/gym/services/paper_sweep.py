@@ -29,6 +29,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from ..adapters.store import MarketDB
+from ..domain.bars import FEASIBLE_SIGNAL_RESOLUTIONS
 from ..domain.model import dec, iso, parse_ts
 from ..domain.multiple_testing import bh_q, sign_test_p
 from ..domain.registry import STRATEGIES, create_strategy
@@ -38,7 +39,8 @@ from .data_portal import DataPortal, curve_valuation
 from .rules import RuleService
 from .session import ENGINE_VERSION
 
-RESOLUTIONS = ("1min", "3min", "5min", "15min", "30min", "1h", "2h", "4h", "6h", "12h", "1day", "session")
+ALL_RESOLUTIONS = ("1min", "3min", "5min", "15min", "30min", "1h", "2h", "4h", "6h", "12h", "1day", "session")
+RESOLUTIONS = (*FEASIBLE_SIGNAL_RESOLUTIONS, "session")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sweep(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS done(symbol TEXT PRIMARY KEY, seconds REAL NOT NULL, rows INTEGER NOT NULL);

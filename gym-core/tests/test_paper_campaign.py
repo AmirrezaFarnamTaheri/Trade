@@ -3,6 +3,7 @@ from collections import Counter
 
 import pytest
 
+from gym.domain.bars import FEASIBLE_SIGNAL_RESOLUTIONS
 from gym.services.paper_campaign import (
     historical_groups,
     market_universe,
@@ -29,15 +30,16 @@ def test_every_supported_spot_market_gets_identical_matrix_including_risky_and_u
     attempts = Counter()
     for group in groups:
         request = group["request"]
+        assert request["resolution"] in FEASIBLE_SIGNAL_RESOLUTIONS
         count = len(request["trials"]) * len(request["windows"]) * len(request["scenarios"])
         assert count <= 32
         attempts[request["symbol"]] += count
-    assert attempts == {"ADAUSDT": 592, "ETHTMN": 592, "1INCHUSDT": 592}
+    assert attempts == {"ADAUSDT": 578, "ETHTMN": 578, "1INCHUSDT": 578}
     assert Counter(case["symbol"] for case in prospective_cases(universe)) == {
         "ADAUSDT": 2, "ETHTMN": 2, "1INCHUSDT": 2}
     for market in universe[:3]:
         if market["spot_status"] == "ELIGIBLE_SPOT":
-            trials = strategy_trials("relative-momentum", market["symbol"], market["quote"], "1min")
+            trials = strategy_trials("relative-momentum", market["symbol"], market["quote"], "4h")
             assert all(trial["reference"] != market["symbol"] and trial["reference"].endswith(market["quote"]) for trial in trials)
 
 
