@@ -21,12 +21,18 @@ import zstandard as zstd
 if __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gym.adapters.market_history import CATALOG, COLD_TABLES
+from gym.adapters.market_history import (
+    CATALOG,
+    COLD_TABLES,
+    decode_batch,
+    encode_batch,
+    parquet_schema,
+    partition_file,
+)
 from gym.adapters.segments import verify_segments
 from gym.adapters.store import MarketDB
 from gym.domain.model import iso, parse_ts
-from scripts.cutover_market_parquet import cutover
-from scripts.verify_market_parquet import export_exact
+from scripts.verify_market_parquet import PAGE_ROWS, _layout, _rows, _update_digest
 
 _DAY_DIR_RE = re.compile(r"[0-9]{8}")
 _CHUNK_BYTES = 1 << 20
@@ -376,23 +382,178 @@ def _instrument_bounds(conn: sqlite3.Connection, instrument: str, before_iso: st
     return mn, mx
 
 
-def _logical_counts(db_path: Path) -> dict[str, int]:
-    targets = ("packed_book_top", "packed_trades", "packed_candle_vintages", "market_history_partitions", "segments")
-    with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=30.0)) as conn:
-        present = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        return {t: (conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] if t in present else 0) for t in targets}
+def _split_span(s_day: date, e_day: date, max_days: int = 2) -> list[tuple[date, date]]:
+    chunks: list[tuple[date, date]] = []
+    cur = s_day
+    while cur < e_day:
+        nxt = min(cur + timedelta(days=max_days), e_day)
+        chunks.append((cur, nxt))
+        cur = nxt
+    return chunks
 
 
-def _vacuum_and_swap(db_path: Path, staging_dir: Path) -> dict:
+def _export_partition_worker(args: tuple[str, str, str, str]) -> dict | None:
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    db_str, iid, s_iso, e_iso = args
+    db_path = Path(db_str)
+    s_day, e_day = date.fromisoformat(s_iso), date.fromisoformat(e_iso)
+    start = iso(datetime.combine(s_day, datetime.min.time(), tzinfo=UTC))
+    end = iso(datetime.combine(e_day, datetime.min.time(), tzinfo=UTC))
+    key = hashlib.sha256(f"{iid} {start} {end}".encode()).hexdigest()[:16]
+    source = MarketDB(db_path, readonly=True, history=False)
+    tables_meta: dict[str, dict] = {}
+    tmp_files: list[tuple[Path, Path]] = []
+    try:
+        for table in COLD_TABLES:
+            path = partition_file(db_path.parent, key, table)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(f".{path.name}.tmp")
+            fields, _, _ = _layout(source.c, table)
+            schema = parquet_schema(fields, pa)
+            expected, actual = hashlib.sha256(), hashlib.sha256()
+            count, decoded, last_fetch = 0, 0, None
+            with pq.ParquetWriter(tmp, schema, compression="zstd", compression_level=6, write_page_checksum=True) as writer:
+                for rows in _rows(source.c, table, iid, start, end):
+                    _update_digest(expected, rows)
+                    writer.write_table(encode_batch(rows, fields, schema, pa))
+                    count += len(rows)
+                    if table == "candle_vintages":
+                        mx = max(r[-1] for r in rows)
+                        last_fetch = mx if last_fetch is None else max(last_fetch, mx)
+            with pq.ParquetFile(tmp, page_checksum_verification=True) as stored:
+                for batch in stored.iter_batches(batch_size=PAGE_ROWS):
+                    _update_digest(actual, list(decode_batch(batch, fields)))
+                    decoded += batch.num_rows
+            if count != decoded or expected.digest() != actual.digest():
+                tmp.unlink(missing_ok=True)
+                raise ValueError(f"{table} Parquet export differs for {iid} {start}..{end}")
+            tables_meta[table] = {"rows": count, "sha256": actual.hexdigest(), "last_fetch": last_fetch}
+            tmp_files.append((tmp, path))
+    finally:
+        source.c.close()
+    if not any(m["rows"] for m in tables_meta.values()):
+        for tmp, _ in tmp_files:
+            tmp.unlink(missing_ok=True)
+        return None
+    for tmp, path in tmp_files:
+        os.replace(tmp, path)
+    return {"partition_id": key, "instrument_id": iid, "starts_at": start, "ends_at": end, "tables": tables_meta}
+
+
+def _copy_non_hot_tables(src: sqlite3.Connection, dst: sqlite3.Connection) -> None:
+    hot_set = {f"packed_{t}" for t in COLD_TABLES}
+    tables = [
+        r[0] for r in src.execute(
+            "SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+        ) if r[0] not in hot_set
+    ]
+    for name in tables:
+        cols = [r[1] for r in src.execute(f'PRAGMA table_info("{name}")')]
+        if not cols:
+            continue
+        placeholders = ",".join("?" for _ in cols)
+        ins = f'INSERT INTO "{name}" VALUES ({placeholders})'
+        cur = src.execute(f'SELECT * FROM "{name}"')
+        while batch := cur.fetchmany(PAGE_ROWS):
+            dst.executemany(ins, batch)
+    if src.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='sqlite_sequence'").fetchone():
+        seq_rows = src.execute("SELECT name, seq FROM sqlite_sequence").fetchall()
+        if seq_rows:
+            dst.executemany("INSERT OR REPLACE INTO sqlite_sequence(name, seq) VALUES (?, ?)", seq_rows)
+
+
+def _copy_hot_rows(
+    src: sqlite3.Connection, dst: sqlite3.Connection, instruments: list[str], before_iso: str,
+) -> dict[str, int]:
+    copied = {t: 0 for t in COLD_TABLES}
+    for table, col in (("book_top", "ts_avail"), ("trades", "ts_avail")):
+        packed = f"packed_{table}"
+        cols = src.execute(f"PRAGMA table_info({packed})").fetchall()
+        ins = f"INSERT INTO {packed} VALUES ({','.join('?' for _ in cols)})"
+        for iid in instruments:
+            cur = src.execute(f"SELECT * FROM {packed} WHERE instrument_id=? AND {col}>=?", (iid, before_iso))
+            while batch := cur.fetchmany(PAGE_ROWS):
+                dst.executemany(ins, batch)
+                copied[table] += len(batch)
+    cv_cols = src.execute("PRAGMA table_info(packed_candle_vintages)").fetchall()
+    cv_ins = f"INSERT INTO packed_candle_vintages VALUES ({','.join('?' for _ in cv_cols)})"
+    for iid in instruments:
+        res_rows = src.execute(
+            """
+            WITH RECURSIVE r(res) AS (
+                SELECT (SELECT resolution FROM packed_candle_vintages WHERE instrument_id=? ORDER BY resolution ASC LIMIT 1)
+                UNION ALL
+                SELECT (SELECT resolution FROM packed_candle_vintages WHERE instrument_id=? AND resolution > r.res ORDER BY resolution ASC LIMIT 1)
+                FROM r WHERE r.res IS NOT NULL
+            ) SELECT res FROM r WHERE res IS NOT NULL
+            """,
+            (iid, iid),
+        ).fetchall()
+        for (res,) in res_rows:
+            cur = src.execute(
+                "SELECT * FROM packed_candle_vintages WHERE instrument_id=? AND resolution=? AND t>=?",
+                (iid, res, before_iso),
+            )
+            while batch := cur.fetchmany(PAGE_ROWS):
+                dst.executemany(cv_ins, batch)
+                copied["candle_vintages"] += len(batch)
+    return copied
+
+
+def _rebuild_compact_db(
+    db_path: Path, staging_dir: Path, instruments: list[str], before_iso: str, partitions: list[dict],
+) -> dict:
     compact_db = staging_dir / "market.compact.db"
     compact_db.unlink(missing_ok=True)
-    before_counts = _logical_counts(db_path)
-    with closing(sqlite3.connect(db_path, isolation_level=None, timeout=30.0)) as conn:
-        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-        conn.execute("VACUUM INTO ?", (str(compact_db),))
-    with closing(sqlite3.connect(compact_db, timeout=30.0)) as check_conn:
-        if check_conn.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+    src = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=30.0)
+    dst = sqlite3.connect(compact_db, timeout=30.0)
+    try:
+        dst.execute("PRAGMA journal_mode=OFF")
+        dst.execute("PRAGMA synchronous=OFF")
+        uv = src.execute("PRAGMA user_version").fetchone()[0]
+        dst.execute(f"PRAGMA user_version={int(uv)}")
+        for (sql,) in src.execute(
+            "SELECT sql FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' AND sql IS NOT NULL",
+        ):
+            dst.execute(sql)
+        _copy_non_hot_tables(src, dst)
+        cat_rows = [
+            (
+                p["partition_id"], tbl, p["instrument_id"], p["starts_at"], p["ends_at"],
+                meta["rows"], meta["sha256"], meta["last_fetch"],
+            )
+            for p in partitions
+            for tbl, meta in p["tables"].items()
+        ]
+        if cat_rows:
+            dst.executemany(
+                f"INSERT OR REPLACE INTO {CATALOG}"
+                "(partition_id, table_name, instrument_id, starts_at, ends_at, observations, payload_hash, last_fetch)"
+                " VALUES (?,?,?,?,?,?,?,?)",
+                cat_rows,
+            )
+        hot_copied = _copy_hot_rows(src, dst, instruments, before_iso)
+        for (sql,) in src.execute(
+            "SELECT sql FROM sqlite_schema WHERE type IN ('index','view','trigger') AND sql IS NOT NULL",
+        ):
+            dst.execute(sql)
+        dst.commit()
+        dst.execute("PRAGMA journal_mode=WAL")
+        dst.execute("PRAGMA synchronous=NORMAL")
+        if dst.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
             raise ValueError("Compacted market.db failed integrity_check")
+        orig_counts = {t: src.execute(f"SELECT count(*) FROM packed_{t}").fetchone()[0] for t in COLD_TABLES}
+        exp_counts = {t: sum(p["tables"][t]["rows"] for p in partitions) for t in COLD_TABLES}
+        for t in COLD_TABLES:
+            if hot_copied[t] + exp_counts[t] != orig_counts[t]:
+                raise ValueError(
+                    f"Conservation mismatch on {t}: hot={hot_copied[t]} + exported={exp_counts[t]} != orig={orig_counts[t]}",
+                )
+    finally:
+        src.close()
+        dst.close()
     backup = db_path.with_name(f"{db_path.name}.pre-curate.bak")
     for attempt in range(10):
         try:
@@ -406,19 +567,21 @@ def _vacuum_and_swap(db_path: Path, staging_dir: Path) -> dict:
         for suffix in ("-wal", "-shm"):
             Path(f"{db_path}{suffix}").unlink(missing_ok=True)
         shutil.move(compact_db, db_path)
-        after_counts = _logical_counts(db_path)
-        if after_counts != before_counts:
-            raise ValueError(f"Row-count parity mismatch after vacuum: {before_counts} != {after_counts}")
+        market = MarketDB(db_path, readonly=True)
+        try:
+            cat_count = market.c.execute(f"SELECT count(*) FROM {CATALOG}").fetchone()[0]
+        finally:
+            market.c.close()
     except BaseException:
         if not db_path.exists() and backup.exists():
             shutil.move(backup, db_path)
         raise
     backup.unlink(missing_ok=True)
-    return {"before_counts": before_counts, "after_counts": after_counts}
+    return {"orig_counts": orig_counts, "hot_copied": hot_copied, "exported": exp_counts, "catalog_rows": cat_count}
 
 
-def retire_market(db_path: Path, staging_dir: Path, *, before_day: date) -> dict:
-    """Checkpoint WAL, export closed hot days to Parquet+Zstd partitions, cutover, and VACUUM INTO."""
+def retire_market(db_path: Path, staging_dir: Path, *, before_day: date, workers: int = 8) -> dict:
+    """Checkpoint WAL, export closed hot days in parallel to Parquet+Zstd, and rebuild compact DB."""
     staging_dir.mkdir(parents=True, exist_ok=True)
     before_iso = f"{before_day.isoformat()}T00:00:00Z"
     with closing(sqlite3.connect(db_path, isolation_level=None, timeout=30.0)) as conn:
@@ -429,26 +592,26 @@ def retire_market(db_path: Path, staging_dir: Path, *, before_day: date) -> dict
             for iid, s, e in conn.execute(f"SELECT DISTINCT instrument_id, starts_at, ends_at FROM {CATALOG}"):
                 existing_map.setdefault(iid, []).append((date.fromisoformat(s[:10]), date.fromisoformat(e[:10])))
         instruments = _hot_instruments(conn)
-        plans: list[tuple[str, date, date]] = []
+        chunks: list[tuple[str, str, str, str]] = []
         for iid in instruments:
             bounds = _instrument_bounds(conn, iid, before_iso)
             if bounds is None:
                 continue
-            for span_start, span_end in _uncovered_spans(existing_map.get(iid, []), bounds[0], min(bounds[1], before_day)):
-                plans.append((iid, span_start, span_end))
-    print(json.dumps({"planned_partitions": len(plans)}), flush=True)
-    retired = 0
-    for iid, s_day, e_day in plans:
-        part_dir = staging_dir / "parquet" / f"{iid.replace(':', '_')}_{s_day}_{e_day}"
-        shutil.rmtree(part_dir, ignore_errors=True)
-        export_exact(db_path, s_day, e_day, iid, part_dir)
-        cutover(db_path, part_dir)
-        shutil.rmtree(part_dir, ignore_errors=True)
-        retired += 1
-        if retired % 10 == 0 or retired == len(plans):
-            print(json.dumps({"retired": retired, "total": len(plans), "last": iid}), flush=True)
-    vac = _vacuum_and_swap(db_path, staging_dir)
-    return {"partitions_retired": retired, **vac}
+            for s_day, e_day in _uncovered_spans(existing_map.get(iid, []), bounds[0], min(bounds[1], before_day)):
+                for cs, ce in _split_span(s_day, e_day, max_days=2):
+                    chunks.append((str(db_path), iid, cs.isoformat(), ce.isoformat()))
+    print(json.dumps({"planned_chunks": len(chunks), "workers": workers}), flush=True)
+    partitions: list[dict] = []
+    total_rows = 0
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for idx, res in enumerate(pool.map(_export_partition_worker, chunks), start=1):
+            if res is not None:
+                partitions.append(res)
+                total_rows += sum(m["rows"] for m in res["tables"].values())
+            if idx % 25 == 0 or idx == len(chunks):
+                print(json.dumps({"exported_chunks": idx, "total": len(chunks), "rows": total_rows}), flush=True)
+    rebuilt = _rebuild_compact_db(db_path, staging_dir, instruments, before_iso, partitions)
+    return {"partitions_retired": len(partitions), **rebuilt}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -469,13 +632,14 @@ def main(argv: list[str] | None = None) -> None:
     p_ret.add_argument("--db", type=Path, required=True)
     p_ret.add_argument("--staging", type=Path, required=True)
     p_ret.add_argument("--before", type=date.fromisoformat, required=True)
+    p_ret.add_argument("--workers", type=int, default=8)
     args = parser.parse_args(argv)
     if args.cmd in ("repack-raw", "curate-all"):
         res = repack_raw(args.db, args.raw, args.dest, level=args.level, workers=args.workers, keep_days=args.keep_days)
         print(json.dumps({"repack": res}), flush=True)
     if args.cmd in ("retire-market", "curate-all"):
         before_day = args.before or (datetime.now(UTC).date() - timedelta(days=getattr(args, "keep_days", 2)))
-        res = retire_market(args.db, args.staging, before_day=before_day)
+        res = retire_market(args.db, args.staging, before_day=before_day, workers=args.workers)
         print(json.dumps({"retire": res}), flush=True)
 
 

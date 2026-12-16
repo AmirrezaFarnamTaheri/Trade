@@ -33,9 +33,12 @@ PAGE_ROWS = 32_768
 
 
 def _update_digest(check, rows):
-    for row in rows:
-        check.update(json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode())
-        check.update(b"\n")
+    if rows:
+        payload = "\n".join(
+            json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            for row in rows
+        ) + "\n"
+        check.update(payload.encode())
 
 
 def _layout(connection, table):
