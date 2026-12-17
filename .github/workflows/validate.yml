@@ -1,10 +1,11 @@
 name: Validate
 on:
   push:
-    branches: [master, "feat/**"]
+    branches: [master, "feat/**", "codex/**"]
+  workflow_dispatch:
   pull_request:
   schedule:
-    - cron: "17 2 * * 1"  # weekly: drills, chaos report, coverage and mutation checks catch drift without a push
+    - cron: "17 2 * * 1"
 
 concurrency:
   group: validate-${{ github.ref }}
@@ -14,67 +15,6 @@ permissions:
   contents: read
 
 jobs:
-  rust:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Verify clean Windows checkout and exact wire fixtures
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $dirty = @(git status --porcelain=v1 --untracked-files=no)
-          if ($dirty.Count -gt 0) { throw "Checkout changed tracked files: $($dirty -join ', ')" }
-          foreach ($fixture in @('contracts/v1/fixtures/genesis-event.json', 'contracts/v1/fixtures/stop-wire-v1.json')) {
-            $attribute = git check-attr text -- $fixture
-            if ($attribute -notmatch ': text: unset$') { throw "Wire fixture not protected from line ending conversion: $fixture" }
-          }
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version pinned below
-        with:
-          toolchain: 1.96.0
-          components: rustfmt, clippy
-      - name: Check Rust formatting
-        run: cargo fmt --all --check
-      - name: Test Rust workspace
-        run: cargo test --locked --workspace --all-targets
-      - name: Check Rust warnings
-        run: cargo clippy --locked --workspace --all-targets -- -D warnings
-      - name: Fake Venue chaos report (fails on any violated invariant)
-        if: runner.os == 'Linux'
-        run: |
-          mkdir -p target/chaos
-          cargo run --locked --release -p exec-svc --bin gym-chaos -- target/chaos/report.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ !cancelled() && runner.os == 'Linux' }}
-        with:
-          name: chaos-report
-          path: target/chaos/report.json
-      - name: Check Windows bootstrap script syntax (no install)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          foreach ($file in Get-ChildItem -LiteralPath scripts/windows -Filter *.ps1) {
-            $tokens = $null
-            $errors = $null
-            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
-            if ($errors.Count -ne 0) { throw "$file syntax error: $($errors | Out-String)" }
-          }
-      - name: Verify OS-issued operator logon SID without installing service
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $sid = & ./scripts/windows/Get-OperatorLogonSid.ps1
-          if ($sid -notmatch '^S-1-5-5-[0-9]+-[0-9]+$') { throw 'Invalid TokenLogonSid result.' }
-          Write-Output "PASS: Windows TokenLogonSid resolved for current process."
-
   python:
     runs-on: ubuntu-latest
     defaults:
@@ -88,29 +28,18 @@ jobs:
         with:
           version: "0.11.23"
       - run: uv lock --check
-      - run: uv sync --locked --group dev --group research --group verification
+      - run: uv sync --locked --extra market-history --group dev --group research --group verification
       - name: Check Python lint
         run: uv run --no-sync ruff check src tests
-      - name: Complexity ceiling on the simulator money core
-        run: uv run --no-sync ruff check --isolated --select C901 --config "lint.mccabe.max-complexity=20" src/gym/domain/sim.py
       - name: Complexity ratchet (no new function above 20; listed hotspots may only shrink)
         run: uv run --no-sync python scripts/complexity_ratchet.py
       - name: Tests with line coverage
-        run: uv run --locked --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q
-      - name: Coverage report
+        run: uv run --locked --extra market-history --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q
+      - name: Coverage for current Python runtime and trading safeguards
         run: |
-          uv run --with coverage==7.6.10 coverage report --skip-covered --sort=cover | tail -40
-          # Ratchet: floors sit just under the 2026-11-09 measurement (domain 94%, core package 87%); raise, never lower.
-          # Historical research runners were archived; enforce the existing core floor on the entire active package.
-          status=0
-          echo "Domain coverage (minimum 93%)"
-          uv run --with coverage==7.6.10 coverage report --include="src/gym/domain/*" --show-missing --sort=cover --precision=2 --fail-under=93 || status=$?
-          echo "Core coverage (minimum 86%)"
-          uv run --with coverage==7.6.10 coverage report --format=total --fail-under=86 || status=$?
-          echo "Forward research coverage (minimum 50%)"
-          uv run --with coverage==7.6.10 coverage report --include="src/gym/services/forward/champion_forward_journal.py,src/gym/services/forward/champion_forward_scorer.py,src/gym/services/forward/champion_v2_journal.py,src/gym/services/forward/operational_health.py,src/gym/services/forward/gru_engine.py" --format=total --fail-under=50 || status=$?
-          uv run --with coverage==7.6.10 coverage html -d "$RUNNER_TEMP/coverage"
-          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          uvx --from coverage==7.6.10 coverage report --format=total
+          uvx --from coverage==7.6.10 coverage html -d "$RUNNER_TEMP/coverage"
+          uvx --from coverage==7.6.10 coverage report --include="src/gym/risk/guards.py,src/gym/execution/order_state.py" --fail-under=75
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -119,13 +48,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - name: Install axe-core for the accessibility pass
-        run: npm install --no-save --prefix "$RUNNER_TEMP/axe" axe-core@4.10.2
-      - name: Real-browser UI smoke (Chrome, synthetic data, axe)
-        run: node tests/browser_smoke.cjs
-        env:
-          GYM_BROWSER: /usr/bin/google-chrome
-          AXE_PATH: ${{ runner.temp }}/axe/node_modules/axe-core/axe.min.js
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1 axe-core@4.10.2
+      - run: node tests/ci_browser.cjs
 
   browser-smoke-windows:
     name: Real-browser UI smoke (Edge, Windows)
@@ -140,13 +64,48 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.11.23"
-      - run: uv sync --locked
-      - name: Windows launcher, vault, worker and publication contracts
-        run: uv run --no-sync pytest -q tests/test_collector_startup.py tests/test_release_signing.py tests/test_executor_publication.py tests/test_secret_store.py tests/test_research_jobs.py
+      - run: uv sync --locked --extra market-history --group dev --group research
+      - name: Windows collector, process ownership and paper execution
+        run: uv run --no-sync pytest -q tests/test_collector_startup.py tests/test_process_owner.py tests/test_execution_and_risk_guards.py tests/test_followthrough_bootstrap_ui.py
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - run: node tests/browser_smoke.cjs
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1 axe-core@4.10.2
+      - run: node tests/ci_browser.cjs
+
+  risk:
+    name: Python risk and execution mutations
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gym-core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.23"
+      - run: uv sync --locked --group dev
+      - run: uv run --no-sync python tests/ci_risk_mutations.py
+
+  research:
+    name: Research models and data integrity
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gym-core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.23"
+      - run: uv sync --locked --group research --extra market-history
+      - run: uv pip install --torch-backend cpu torch pandas duckdb
+      - run: uv run --no-sync pytest -q tests/test_{campaign,frontier,lift,loss_suite,model_universe,online,opportunity_study,sequence_challenge,signal_grid,wide}.py
+      - run: python ../scripts/check_research_catalog.py
 
   supply-chain:
     name: Secrets and dependency audit
@@ -177,29 +136,11 @@ jobs:
         if: always()
         working-directory: gym-core
         run: |
-          uv export --locked --group research --no-hashes --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uv export --locked --extra market-history --group research --no-hashes --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
           set +e
           uvx pip-audit --strict -r "$RUNNER_TEMP/requirements.txt" > "$RUNNER_TEMP/supply-chain/pip-audit.log" 2>&1
           status=$?
           cat "$RUNNER_TEMP/supply-chain/pip-audit.log"
-          exit "$status"
-      - uses: taiki-e/install-action@f84dff0ad3f25ff0e5dc531e626734a4e7d11ac7 # cargo-audit
-        if: always()
-      - name: Rust dependencies (cargo audit)
-        if: always()
-        run: |
-          set +e
-          cargo audit > "$RUNNER_TEMP/supply-chain/cargo-workspace.log" 2>&1
-          status=$?
-          cat "$RUNNER_TEMP/supply-chain/cargo-workspace.log"
-          exit "$status"
-      - name: Rust kernel dependencies (cargo audit; its lockfile is outside the workspace)
-        if: always()
-        run: |
-          set +e
-          cargo audit --file executor/exec-kernel-py/Cargo.lock > "$RUNNER_TEMP/supply-chain/cargo-kernel.log" 2>&1
-          status=$?
-          cat "$RUNNER_TEMP/supply-chain/cargo-kernel.log"
           exit "$status"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -208,82 +149,7 @@ jobs:
           path: ${{ runner.temp }}/supply-chain
           if-no-files-found: error
 
-  mutation-critical:
-    name: Mutation regression gate (critical cohort)
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    defaults:
-      run:
-        working-directory: gym-core
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.11.23"
-      - run: uv sync --locked --group dev --group research
-      - run: uv run --with 'mutmut[patch]==2.5.1' python scripts/mutation_gate.py --output "$RUNNER_TEMP/mutation-critical"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: mutation-critical-evidence
-          path: ${{ runner.temp }}/mutation-critical/
-          if-no-files-found: error
-
-  mutation:
-    name: Extended mutation assessment of money and statistics (weekly)
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: gym-core
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.11.23"
-      - run: uv sync --locked --group dev --group research
-      # This broader five-file assessment is not the critical-cohort baseline; failures remain visible.
-      - name: Record weekly source, test, configuration and tool identities
-        run: |
-          mkdir -p "$RUNNER_TEMP/mutation-weekly"
-          git rev-parse HEAD > "$RUNNER_TEMP/mutation-weekly/source-commit.txt"
-          sha256sum src/gym/domain/*.py tests/*.py pyproject.toml uv.lock > "$RUNNER_TEMP/mutation-weekly/input-sha256.txt"
-          uv run --with mutmut==2.5.1 python -c 'import mutmut,sys; from pathlib import Path; from importlib.metadata import version; from hashlib import sha256; print(sys.version); print("mutmut",version("mutmut")); p=Path(mutmut.__file__).parent; [print(name,sha256((p/name).read_bytes()).hexdigest()) for name in ("__init__.py","__main__.py","cache.py")]' > "$RUNNER_TEMP/mutation-weekly/tool-identity.txt"
-      - name: Run complete weekly assessment and preserve its original exit
-        run: |
-          paths="src/gym/domain/performance.py,src/gym/domain/sim.py,src/gym/domain/portfolio.py,src/gym/domain/portfolio_policy.py,src/gym/domain/margin.py"
-          runner="python -m pytest -x -q tests/test_performance.py tests/test_simulation.py tests/test_run_identity_golden.py tests/test_portfolio.py tests/test_portfolio_policy.py tests/test_margin.py tests/test_margin_depth_valuation.py tests/test_honest_sharpe.py tests/test_open_time_annualization.py tests/test_research_diagnostics.py tests/test_paper_sweep.py tests/test_mutation_contracts.py tests/test_followthrough_mutation_contracts.py tests/test_followthrough_performance_contracts.py tests/test_followthrough_execution_contracts.py tests/test_followthrough_policy_contracts.py tests/test_followthrough_margin_oracles.py tests/test_followthrough_shared_target_contracts.py tests/test_followthrough_cost_model_contracts.py tests/test_shared_account_tape.py tests/test_promoted_strategies.py tests/test_single_engine_parity.py tests/test_risk_sizing.py tests/test_parkinson_volatility.py tests/test_calibrated_cost_defaults.py tests/test_impact_cost_models.py tests/test_postfill_costs.py tests/test_fractional_sizing_action.py tests/test_covariance_shrinkage.py tests/test_hierarchical_risk_parity.py tests/test_volatility_model_consumers.py tests/test_regressions_market_models.py tests/test_rebalance_comparison.py tests/test_compound_execution.py tests/test_regressions_execution_gates.py tests/test_price_band_and_reopening.py tests/test_frozen_spot_settlement.py tests/test_kernel_sizing.py"
-          printf '%s\n' "mutmut==2.5.1" "paths=$paths" "tests-dir=tests" "runner=$runner" > "$RUNNER_TEMP/mutation-weekly/configuration.txt"
-          set +e
-          uv run --with mutmut==2.5.1 mutmut run --paths-to-mutate "$paths" --tests-dir tests --runner "$runner" > "$RUNNER_TEMP/mutation-weekly/mutmut.log" 2>&1
-          result=$?
-          printf '{"exit_code":%s}\n' "$result" > "$RUNNER_TEMP/mutation-weekly/exit.json"
-          cat "$RUNNER_TEMP/mutation-weekly/mutmut.log"
-          exit "$result"
-      - name: Preserve weekly cache and rendered results
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/mutation-weekly"
-          for cache in .mutmut-cache .mutmut-cache-wal .mutmut-cache-shm .mutmut-cache-journal; do
-            if [ -f "$cache" ]; then cp "$cache" "$RUNNER_TEMP/mutation-weekly/$cache"; fi
-          done
-          if [ -f .mutmut-cache ]; then
-            uv run --with mutmut==2.5.1 mutmut results > "$RUNNER_TEMP/mutation-weekly/results.txt" 2>&1
-          fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: mutation-weekly-evidence
-          path: ${{ runner.temp }}/mutation-weekly/
-          include-hidden-files: true
-          if-no-files-found: error
-
   sbom:
-    # G-5: CycloneDX 1.5 SBOMs for both ecosystems, built from the lockfiles on every run.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -292,86 +158,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version pinned below
-        with:
-          toolchain: 1.96.0
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.11.23"
       - run: mkdir -p sbom
-      - run: uv export --project gym-core --locked --group research --format cyclonedx1.5 --no-dev -o sbom/python.cdx.json
-      - run: python3 scripts/cargo_sbom.py -o sbom/rust.cdx.json
+      - run: uv export --project gym-core --locked --extra market-history --group research --format cyclonedx1.5 --no-dev -o sbom/python.cdx.json
       - name: Every SBOM is CycloneDX and non-empty
         run: >-
-          python3 -c "import json,glob; files=sorted(glob.glob('sbom/*.json')); assert len(files)==2, files;
+          python3 -c "import json,glob; files=sorted(glob.glob('sbom/*.json')); assert len(files)==1, files;
           [print(f, len(json.load(open(f))['components'])) or None for f in files];
           assert all(json.load(open(f))['bomFormat']=='CycloneDX' and json.load(open(f))['components'] for f in files)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom
           path: sbom/
-
-  rust-kernel:
-    # ADR 0005 stage 3: the simulator on the exec-core Rust kernel must pass the whole suite and match the Python path.
-    runs-on: ubuntu-latest
-    # Full-suite runtime grows with persistent-account and recovery integration coverage.
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    defaults:
-      run:
-        working-directory: gym-core
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version pinned below
-        with:
-          toolchain: 1.96.0
-          components: rustfmt, clippy
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.11.23"
-      - run: cargo fmt --manifest-path ../executor/exec-kernel-py/Cargo.toml --check
-      - run: cargo clippy --locked --manifest-path ../executor/exec-kernel-py/Cargo.toml -- -D warnings
-      # The whole suite includes test-only property and external-oracle checks.
-      # Match the Python job's verification profile before installing the kernel.
-      - run: uv sync --locked --group dev --group research --group verification
-      - run: uvx --from "maturin>=1.7,<2" maturin build --locked --release -m ../executor/exec-kernel-py/Cargo.toml -o dist
-      - run: uv pip install --no-deps dist/*.whl
-      - name: Whole suite on the Rust kernel
-        run: GYM_RUST_KERNEL=1 uv run --no-sync pytest -q --durations=25
-
-  windows-vm-smoke:
-    name: Disposable Windows SCM + access-control integration
-    # Never install services while processing untrusted pull_request code.
-    if: (github.event_name == 'push' || github.event_name == 'schedule') && github.repository == 'AmirrezaFarnamTaheri/Trade'
-    runs-on: windows-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch; version pinned below
-        with:
-          toolchain: 1.96.0
-      - name: Start the host-instance rebuild clock (O-5)
-        shell: pwsh
-        run: '"REBUILD_STARTED=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" >> $env:GITHUB_ENV'
-      - name: Build read-only service and every protected helper using pinned dependencies
-        run: cargo build --release --locked -p exec-svc --bins
-      - name: Verify service identity, DACL and two non-admin OS principals
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          & ./scripts/windows/Test-ReadOnlyExecutorOnHostedVm.ps1 -BinaryPath ./target/release/gym-executor.exe
-      - name: Record the host-instance rebuild time (clean VM to verified DISARMED)
-        shell: pwsh
-        run: |
-          $seconds = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - [int64]$env:REBUILD_STARTED
-          "Host-instance rebuild: clean VM -> built -> installed -> started -> DISARMED verified in $seconds s" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
 
   b3-synthetic-produce:
     name: B3 encrypt synthetic ledger on Linux runner

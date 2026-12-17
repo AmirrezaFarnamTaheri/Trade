@@ -24,10 +24,10 @@ jobs:
           persist-credentials: false
       - name: Margin previews at every credit ratio
         continue-on-error: true
-        run: python3 gym-core/scripts/venue_recorder.py margin --out margin-terms.jsonl
+        run: python3 gym-core/scripts/venues/venue_recorder.py margin --out margin-terms.jsonl
       - env:
           MINUTES: ${{ inputs.minutes || '340' }}
-        run: python3 gym-core/scripts/venue_recorder.py record --minutes "$MINUTES" --out quotes.jsonl
+        run: python3 gym-core/scripts/venues/venue_recorder.py record --minutes "$MINUTES" --out quotes.jsonl
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
