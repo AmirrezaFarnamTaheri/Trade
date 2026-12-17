@@ -25,4 +25,5 @@ tmp/
 .coverage
 pyrightconfig.json
 trade_source_bundle.txt
+/evidence/h2a-shadow-status.md
 /تعهدی
