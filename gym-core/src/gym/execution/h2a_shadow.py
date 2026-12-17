@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import sqlite3
 import ssl
 import time
@@ -39,6 +40,7 @@ class ShadowFeedBundle:
     gld_bars: tuple[tuple[str, float], ...]
     btc_books: tuple[VenueBook, ...]
     gld_books: tuple[VenueBook, ...]
+    global_paxg_price: float | None = None
 
 
 @dataclass(frozen=True)
@@ -157,6 +159,21 @@ def fetch_nobitex_orderbook(symbol: str, *, taker_bps: float = 13.0) -> VenueBoo
     return VenueBook("nobitex", symbol, bids, asks, taker_bps, now_s)
 
 
+def fetch_global_paxg_price() -> float | None:
+    """Best-effort global PAXGUSDT reference price for XAUT discount/premium tilt."""
+    for url, getter in (
+        ("https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT", lambda p: float(p["price"])),
+        ("https://api.bybit.com/v5/market/tickers?category=spot&symbol=PAXGUSDT", lambda p: float(p["result"]["list"][0]["lastPrice"])),
+    ):
+        try:
+            px = getter(_http_get_json(url, timeout=8.0))
+            if math.isfinite(px) and px > 0.0:
+                return px
+        except Exception:
+            continue
+    return None
+
+
 def fetch_live_feed_bundle(cfg: H2AConfig) -> ShadowFeedBundle:
     now_dt = datetime.now(UTC)
     btc_bars = tuple(fetch_wallex_daily_candles("BTCUSDT", days=120, now_utc=now_dt))
@@ -175,6 +192,7 @@ def fetch_live_feed_bundle(cfg: H2AConfig) -> ShadowFeedBundle:
         gld_bars=gld_bars,
         btc_books=btc_books,
         gld_books=gld_books,
+        global_paxg_price=fetch_global_paxg_price(),
     )
 
 
@@ -453,14 +471,20 @@ def run_shadow_tick(
         ).fetchall()
         sig0 = compute_h2a_signal(btc_closes, gld_closes, FROZEN_ARMS[0].config)
 
-        if not dry_run and len(existing) == len(FROZEN_ARMS):
+        existing_map = {str(a): float(n) for a, n in existing}
+        if not dry_run and len(existing_map) >= len(FROZEN_ARMS):
             report_path.write_text(_render_status_markdown(con, db_path), encoding="utf-8")
             return ShadowTickSummary(
                 bar_date, True, False, sig0.btc_close, sig0.gld_close, sig0.btc_ma,
-                sig0.btc_above_ma, {str(a): float(n) for a, n in existing}, report_path,
+                sig0.btc_above_ma, existing_map, report_path,
             )
 
-        arm_navs: dict[str, float] = {}
+        arm_navs: dict[str, float] = dict(existing_map) if not dry_run else {}
+        xaut_spread = (
+            math.log(gld_mid / bundle.global_paxg_price)
+            if bundle.global_paxg_price is not None and bundle.global_paxg_price > 0.0
+            else None
+        )
         books_blob = json.dumps(
             {
                 "btc": [{"venue": b.venue, "bid": b.bids[0][0], "ask": b.asks[0][0]} for b in bundle.btc_books],
@@ -483,6 +507,8 @@ def run_shadow_tick(
                 )
 
             for arm in FROZEN_ARMS:
+                if not dry_run and arm.arm_id in existing_map:
+                    continue
                 sig = compute_h2a_signal(btc_closes, gld_closes, arm.config)
                 prior, prev_date = _latest_arm_state(con, arm)
                 pre_nav = prior.cash_usdt + prior.btc_qty * btc_mid + prior.gld_qty * gld_mid
@@ -492,8 +518,12 @@ def run_shadow_tick(
                 tgt_wb, tgt_wg = decide_rebalance_weights(
                     sig, cur_wb, cur_wg, prior.prev_wb, prior.prev_wg,
                     is_month_start=is_month, static_only=arm.static_only, deadband=arm.config.deadband,
+                    xaut_spread=xaut_spread, xaut_tilt_thr=arm.xaut_tilt_thr, xaut_tilt_delta=arm.xaut_tilt_delta,
                 )
-                nxt, fills = apply_shadow_rebalance(prior, tgt_wb, tgt_wg, bundle.btc_books, bundle.gld_books, arm.config)
+                nxt, fills = apply_shadow_rebalance(
+                    prior, tgt_wb, tgt_wg, bundle.btc_books, bundle.gld_books, arm.config,
+                    xaut_maker_bps=arm.xaut_maker_bps,
+                )
                 post_nav = nxt.cash_usdt + nxt.btc_qty * btc_mid + nxt.gld_qty * gld_mid
                 real_wb = (nxt.btc_qty * btc_mid) / post_nav if post_nav > 0 else 0.0
                 real_wg = (nxt.gld_qty * gld_mid) / post_nav if post_nav > 0 else 0.0

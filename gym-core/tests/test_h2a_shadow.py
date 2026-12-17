@@ -175,7 +175,7 @@ def test_run_shadow_tick_end_to_end_idempotent_and_immutable(tmp_path: Path):
     res1 = run_shadow_tick(db_path, report_path, feed_bundle=bundle)
     assert res1.already_recorded is False
     assert res1.bar_date_utc == dates[-1]
-    assert set(res1.arm_navs) == {"H2A_15", "H2A_20", "STATIC_15", "H2A_MM_CAP1_15"}
+    assert set(res1.arm_navs) == {"H2A_15", "H2A_20", "STATIC_15", "H2A_MM_CAP1_15", "H2A_XAUT_TILT_15"}
     assert report_path.exists()
 
     # Repeat same day -> idempotent
@@ -218,7 +218,7 @@ def test_multi_day_scorecard_and_month_boundary(tmp_path: Path):
         obs_cnt = con.execute("SELECT COUNT(*) FROM shadow_observations").fetchone()[0]
         dec_cnt = con.execute("SELECT COUNT(*) FROM shadow_decisions").fetchone()[0]
         assert obs_cnt == 3
-        assert dec_cnt == 12
+        assert dec_cnt == 15
     finally:
         con.close()
 
@@ -251,3 +251,31 @@ def test_http_get_json_retries_transient_error(monkeypatch):
     out = _http_get_json("https://example.test/api", backoff_s=(0.0, 0.0))
     assert out == {"s": "ok"}
     assert calls["n"] == 2
+
+
+def test_xaut_tilt_and_maker_route():
+    _, btc, gld = _make_series(80)
+    cfg = H2AConfig(vol_target=0.15)
+    sig = compute_h2a_signal(btc, gld, cfg)
+    wb_disc, wg_disc = decide_rebalance_weights(
+        sig, 0.0, 0.0, 0.0, 0.0,
+        is_month_start=True, static_only=False, deadband=0.05,
+        xaut_spread=-0.02, xaut_tilt_thr=0.015, xaut_tilt_delta=0.20,
+    )
+    assert wg_disc == pytest.approx(min(1.0 - wb_disc, sig.wg_base + 0.20))
+
+    wb_prem, wg_prem = decide_rebalance_weights(
+        sig, 0.0, 0.0, 0.0, 0.0,
+        is_month_start=True, static_only=False, deadband=0.05,
+        xaut_spread=0.02, xaut_tilt_thr=0.015, xaut_tilt_delta=0.20,
+    )
+    assert wg_prem == pytest.approx(max(0.0, sig.wg_base - 0.20))
+
+    btc_books, gld_books = _make_books()
+    st0 = ShadowPortfolioState(cash_usdt=10000.0, btc_qty=0.0, gld_qty=0.0, prev_wb=0.0, prev_wg=0.0)
+    _, fills = apply_shadow_rebalance(st0, 0.15, 0.40, btc_books, gld_books, cfg, xaut_maker_bps=10.0)
+    by_sym = {f.symbol: f for f in fills}
+    assert by_sym["BTCUSDT"].venue == "nobitex"
+    assert by_sym["BTCUSDT"].taker_bps == 13.0
+    assert by_sym["XAUTUSDT"].venue == "wallex:maker"
+    assert by_sym["XAUTUSDT"].taker_bps == 10.0

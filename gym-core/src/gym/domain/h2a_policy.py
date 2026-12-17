@@ -30,6 +30,9 @@ class H2AArmSpec:
     arm_id: str
     config: H2AConfig
     static_only: bool
+    xaut_tilt_thr: float = 0.0
+    xaut_tilt_delta: float = 0.0
+    xaut_maker_bps: float | None = None
 
 
 FROZEN_ARMS: tuple[H2AArmSpec, ...] = (
@@ -37,6 +40,14 @@ FROZEN_ARMS: tuple[H2AArmSpec, ...] = (
     H2AArmSpec("H2A_20", H2AConfig(vol_target=0.20), static_only=False),
     H2AArmSpec("STATIC_15", H2AConfig(vol_target=0.15), static_only=True),
     H2AArmSpec("H2A_MM_CAP1_15", H2AConfig(vol_target=0.15, vol_mode="moreira_muir_cap1"), static_only=False),
+    H2AArmSpec(
+        "H2A_XAUT_TILT_15",
+        H2AConfig(vol_target=0.15),
+        static_only=False,
+        xaut_tilt_thr=0.015,
+        xaut_tilt_delta=0.20,
+        xaut_maker_bps=10.0,
+    ),
 )
 
 
@@ -219,6 +230,9 @@ def decide_rebalance_weights(
     is_month_start: bool,
     static_only: bool,
     deadband: float,
+    xaut_spread: float | None = None,
+    xaut_tilt_thr: float = 0.0,
+    xaut_tilt_delta: float = 0.0,
 ) -> tuple[float, float]:
     if static_only:
         is_first = prev_wb == 0.0 and prev_wg == 0.0
@@ -230,6 +244,11 @@ def decide_rebalance_weights(
 
     wb = signal.wb_base if signal.btc_above_ma else 0.0
     wg = signal.wg_base if is_month_start else prev_wg
+    if xaut_spread is not None and xaut_tilt_delta > 0.0 and xaut_tilt_thr > 0.0:
+        if xaut_spread <= -xaut_tilt_thr:
+            wg = min(max(0.0, 1.0 - wb), signal.wg_base + xaut_tilt_delta)
+        elif xaut_spread >= xaut_tilt_thr:
+            wg = max(0.0, signal.wg_base - xaut_tilt_delta)
     if abs(wb - cur_wb) <= deadband and (wb > 0.0 or cur_wb == 0.0):
         wb = prev_wb
     if abs(wg - cur_wg) <= deadband and (wg > 0.0 or cur_wg == 0.0):
@@ -376,6 +395,54 @@ def select_dual_venue_route(
     )
 
 
+def select_maker_route(
+    side: str,
+    order_usdt: float,
+    books: tuple[VenueBook, ...],
+    *,
+    maker_bps: float = 10.0,
+) -> RouteQuote:
+    """Post passively at best bid_0 (BUY) / ask_0 (SELL) on the cheapest dual-venue quote."""
+    side_u = side.upper()
+    if side_u not in ("BUY", "SELL"):
+        raise ValueError(f"invalid side: {side!r}")
+    if order_usdt <= 0.0:
+        raise ValueError("order_usdt must be positive")
+    cands: list[tuple[VenueBook, float, float]] = []
+    for bk in books:
+        lvls = bk.bids if side_u == "BUY" else bk.asks
+        if not lvls or lvls[0][0] <= 0.0:
+            continue
+        px = lvls[0][0]
+        eff = _effective_price(side_u, px, maker_bps)
+        cands.append((bk, px, eff))
+    if not cands:
+        return select_dual_venue_route(side_u, order_usdt, books)
+    cands.sort(key=lambda c: c[2], reverse=(side_u == "SELL"))
+    best_bk, best_px, best_eff = cands[0]
+    alt_venue = cands[1][0].venue if len(cands) > 1 else None
+    alt_eff = cands[1][2] if len(cands) > 1 else None
+    saving_bps = 0.0
+    if alt_eff is not None and alt_eff > 0.0:
+        diff = (alt_eff - best_eff) if side_u == "BUY" else (best_eff - alt_eff)
+        saving_bps = (diff / alt_eff) * 10000.0
+    return RouteQuote(
+        side=side_u,
+        venue=f"{best_bk.venue}:maker",
+        order_usdt=order_usdt,
+        raw_vwap=best_px,
+        eff_price=best_eff,
+        taker_bps=maker_bps,
+        slippage_bps=0.0,
+        filled_qty=order_usdt / best_px,
+        full_fill=True,
+        slice_250_eff_price=best_eff,
+        alt_venue=alt_venue,
+        alt_eff_price=alt_eff,
+        saving_bps_vs_alt=saving_bps,
+    )
+
+
 def reference_mid_price(books: tuple[VenueBook, ...]) -> float:
     mids = [
         0.5 * (bk.bids[0][0] + bk.asks[0][0])
@@ -407,6 +474,19 @@ def _fill_from_quote(symbol: str, quote: RouteQuote, mid_ref: float, qty: float,
     )
 
 
+def _route_asset(
+    side: str,
+    order_usdt: float,
+    books: tuple[VenueBook, ...],
+    *,
+    child_slice_usdt: float,
+    maker_bps: float | None,
+) -> RouteQuote:
+    if maker_bps is not None:
+        return select_maker_route(side, order_usdt, books, maker_bps=maker_bps)
+    return select_dual_venue_route(side, order_usdt, books, child_slice_usdt=child_slice_usdt)
+
+
 def apply_shadow_rebalance(
     state: ShadowPortfolioState,
     target_wb: float,
@@ -414,6 +494,8 @@ def apply_shadow_rebalance(
     btc_books: tuple[VenueBook, ...],
     gld_books: tuple[VenueBook, ...],
     cfg: H2AConfig,
+    *,
+    xaut_maker_bps: float | None = None,
 ) -> tuple[ShadowPortfolioState, tuple[ShadowFill, ...]]:
     btc_mid = reference_mid_price(btc_books)
     gld_mid = reference_mid_price(gld_books)
@@ -432,7 +514,7 @@ def apply_shadow_rebalance(
     # 1. Execute SELL legs first
     if cur_btc_usdt - tgt_btc_usdt >= MIN_DUST_USDT:
         sell_usdt = cur_btc_usdt - tgt_btc_usdt
-        q = select_dual_venue_route("SELL", sell_usdt, btc_books, child_slice_usdt=cfg.child_slice_usdt)
+        q = _route_asset("SELL", sell_usdt, btc_books, child_slice_usdt=cfg.child_slice_usdt, maker_bps=None)
         dq = min(btc_qty, sell_usdt / q.raw_vwap)
         cash += dq * q.eff_price
         btc_qty -= dq
@@ -440,7 +522,7 @@ def apply_shadow_rebalance(
 
     if cur_gld_usdt - tgt_gld_usdt >= MIN_DUST_USDT:
         sell_usdt = cur_gld_usdt - tgt_gld_usdt
-        q = select_dual_venue_route("SELL", sell_usdt, gld_books, child_slice_usdt=cfg.child_slice_usdt)
+        q = _route_asset("SELL", sell_usdt, gld_books, child_slice_usdt=cfg.child_slice_usdt, maker_bps=xaut_maker_bps)
         dq = min(gld_qty, sell_usdt / q.raw_vwap)
         cash += dq * q.eff_price
         gld_qty -= dq
@@ -449,7 +531,7 @@ def apply_shadow_rebalance(
     # 2. Execute BUY legs capped by available cash
     if tgt_btc_usdt - cur_btc_usdt >= MIN_DUST_USDT and cash >= MIN_DUST_USDT:
         want_usdt = tgt_btc_usdt - cur_btc_usdt
-        q = select_dual_venue_route("BUY", want_usdt, btc_books, child_slice_usdt=cfg.child_slice_usdt)
+        q = _route_asset("BUY", want_usdt, btc_books, child_slice_usdt=cfg.child_slice_usdt, maker_bps=None)
         max_qty = cash / q.eff_price
         dq = min(max_qty, want_usdt / q.raw_vwap)
         if dq * q.raw_vwap >= MIN_DUST_USDT:
@@ -459,7 +541,7 @@ def apply_shadow_rebalance(
 
     if tgt_gld_usdt - cur_gld_usdt >= MIN_DUST_USDT and cash >= MIN_DUST_USDT:
         want_usdt = tgt_gld_usdt - cur_gld_usdt
-        q = select_dual_venue_route("BUY", want_usdt, gld_books, child_slice_usdt=cfg.child_slice_usdt)
+        q = _route_asset("BUY", want_usdt, gld_books, child_slice_usdt=cfg.child_slice_usdt, maker_bps=xaut_maker_bps)
         max_qty = cash / q.eff_price
         dq = min(max_qty, want_usdt / q.raw_vwap)
         if dq * q.raw_vwap >= MIN_DUST_USDT:
