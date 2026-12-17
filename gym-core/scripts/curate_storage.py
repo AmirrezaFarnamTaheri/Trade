@@ -611,7 +611,7 @@ def _rebuild_compact_db(
 def retire_market(db_path: Path, staging_dir: Path, *, before_day: date, workers: int = 8) -> dict:
     """Checkpoint WAL, export closed hot days in parallel to Parquet+Zstd, and rebuild compact DB."""
     staging_dir.mkdir(parents=True, exist_ok=True)
-    before_iso = f"{before_day.isoformat()}T00:00:00Z"
+    before_iso = iso(datetime.combine(before_day, datetime.min.time(), tzinfo=UTC))
     with closing(sqlite3.connect(db_path, isolation_level=None, timeout=30.0)) as conn:
         conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         has_cat = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (CATALOG,)).fetchone()
