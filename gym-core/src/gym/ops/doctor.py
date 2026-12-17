@@ -46,6 +46,6 @@ def run_doctor(
         "live_free_gb": _drive_free_gb(live_dir),
         "archive_free_gb": _drive_free_gb(archive_dir) if archive_dir is not None else None,
         "market_db_ok": market_ok,
-        "quotes_latest_ts": _sqlite_scalar(quotes_db, "SELECT MAX(ts_utc) FROM venue_quotes"),
-        "shadow_latest_bar": _sqlite_scalar(shadow_db, "SELECT MAX(bar_date) FROM shadow_bars"),
+        "quotes_latest_ts": _sqlite_scalar(quotes_db, "SELECT MAX(ts_avail) FROM venue_quotes"),
+        "shadow_latest_bar": _sqlite_scalar(shadow_db, "SELECT MAX(bar_date_utc) FROM shadow_observations"),
     }

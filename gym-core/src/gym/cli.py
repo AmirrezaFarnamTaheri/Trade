@@ -64,7 +64,7 @@ def _run_paper_status(db_path: Path) -> dict:
         return {"exists": False, "db": str(db_path), "arms": []}
     with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=5)) as con:
         rows = con.execute(
-            "SELECT arm_id, MAX(bar_date), COUNT(*) FROM arm_states GROUP BY arm_id ORDER BY arm_id",
+            "SELECT arm_id, MAX(bar_date_utc), COUNT(*) FROM shadow_decisions GROUP BY arm_id ORDER BY arm_id",
         ).fetchall()
     return {"exists": True, "db": str(db_path), "arms": [{"arm": r[0], "latest": r[1], "bars": r[2]} for r in rows]}
 
@@ -87,10 +87,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "curate":
         from gym.adapters.segments import verify_segments
+        from gym.adapters.store import MarketDB
 
         raw_dir = args.raw or (live / "raw")
         dirs = [d for d in (raw_dir, args.archive_raw) if d.exists()]
-        summary = verify_segments(live / "market.db", dirs)
+        db = MarketDB(live / "market.db", readonly=True, history=False)
+        try:
+            summary = verify_segments(db, dirs)
+        finally:
+            db.c.close()
         print(json.dumps(summary))
         return 0
     if args.command == "backup":
