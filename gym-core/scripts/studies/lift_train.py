@@ -54,7 +54,7 @@ def fit(tr, va, loss, seed, fold):
 
 
 def main():
-    DIR.mkdir(exist_ok=True)
+    DIR.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(2)
     with np.load(ROOT / "development.npz") as f:
         raw = [f[k] for k in f.files]

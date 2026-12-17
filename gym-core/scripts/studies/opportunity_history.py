@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "data/research/opportunity"
-OUT.mkdir(exist_ok=True)
+OUT.mkdir(parents=True, exist_ok=True)
 with (ROOT / "evidence/h2a-studies/eight-coverage.csv").open() as f:
     names = sorted(
         {r["symbol"] for r in csv.DictReader(f) if r["status"] == "no_hourly"}

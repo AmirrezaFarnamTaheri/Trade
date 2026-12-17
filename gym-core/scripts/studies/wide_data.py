@@ -8,7 +8,7 @@ import numpy as np
 from opportunity_study import CACHE, DATA, read, series
 
 BASE = CACHE / "wide"
-BASE.mkdir(exist_ok=True)
+BASE.mkdir(parents=True, exist_ok=True)
 
 
 def inventory():

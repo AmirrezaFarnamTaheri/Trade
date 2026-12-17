@@ -12,7 +12,7 @@ from campaign import ROOT
 from opportunity_study import DATA, OUT, START, T, universe
 
 BASE = ROOT / "frontier"
-BASE.mkdir(exist_ok=True)
+BASE.mkdir(parents=True, exist_ok=True)
 US = 3600000000
 
 

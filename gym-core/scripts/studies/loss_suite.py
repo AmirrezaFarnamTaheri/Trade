@@ -213,7 +213,7 @@ def held():
 
 
 def train():
-    DEST.mkdir(exist_ok=True)
+    DEST.mkdir(parents=True, exist_ok=True)
     excluded = held()
     groups = assemble(
         {

@@ -15,7 +15,7 @@ from torch import nn
 from torch.nn import functional as F
 
 ROOT = CACHE / "campaign"
-ROOT.mkdir(exist_ok=True)
+ROOT.mkdir(parents=True, exist_ok=True)
 MODELS = (
     "linear trees mlp gru32 gru64 gru128 stacked cnn tcn mixer attention lstm".split()
 )

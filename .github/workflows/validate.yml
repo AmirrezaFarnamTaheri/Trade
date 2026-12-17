@@ -37,9 +37,9 @@ jobs:
         run: uv run --locked --extra market-history --group research --group verification --with coverage==7.6.10 coverage run --source=src/gym -m pytest -q
       - name: Coverage for current Python runtime and trading safeguards
         run: |
-          uvx --from coverage==7.6.10 coverage report --format=total
+          uvx --from coverage==7.6.10 coverage report --format=total --fail-under=55
           uvx --from coverage==7.6.10 coverage html -d "$RUNNER_TEMP/coverage"
-          uvx --from coverage==7.6.10 coverage report --include="src/gym/risk/guards.py,src/gym/execution/order_state.py" --fail-under=75
+          uvx --from coverage==7.6.10 coverage report --include="src/gym/risk/guards.py,src/gym/execution/order_state.py" --fail-under=90
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1 axe-core@4.10.2
+      - run: npm ci --prefix tests --ignore-scripts
       - run: node tests/ci_browser.cjs
 
   browser-smoke-windows:
@@ -65,12 +65,24 @@ jobs:
         with:
           version: "0.11.23"
       - run: uv sync --locked --extra market-history --group dev --group research
+      - name: Check Windows bootstrap script syntax (no install)
+        if: runner.os == 'Windows'
+        working-directory: .
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($file in Get-ChildItem -LiteralPath scripts/windows -Filter *.ps1) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -ne 0) { throw "$file syntax error: $($errors | Out-String)" }
+          }
       - name: Windows collector, process ownership and paper execution
         run: uv run --no-sync pytest -q tests/test_collector_startup.py tests/test_process_owner.py tests/test_execution_and_risk_guards.py tests/test_followthrough_bootstrap_ui.py
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1 axe-core@4.10.2
+      - run: npm ci --prefix tests --ignore-scripts
       - run: node tests/ci_browser.cjs
 
   risk:
@@ -132,6 +144,7 @@ jobs:
         if: always()
         with:
           version: "0.11.23"
+      - run: npm audit --prefix gym-core/tests
       - name: Python dependencies (pip-audit)
         if: always()
         working-directory: gym-core

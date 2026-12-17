@@ -11,7 +11,7 @@ from scipy.special import expit, logit, ndtr
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 STORE = ROOT / "online"
-STORE.mkdir(exist_ok=True)
+STORE.mkdir(parents=True, exist_ok=True)
 NAMES = ("posterior", "volatility", "expanding", "recent", "blend", "corrected")
 
 
