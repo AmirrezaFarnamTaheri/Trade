@@ -21,6 +21,7 @@ import zstandard as zstd
 if __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from gym.adapters.compact_market import unpack_sql
 from gym.adapters.market_history import (
     CATALOG,
     COLD_TABLES,
@@ -491,10 +492,11 @@ def _copy_hot_rows(
     copied = {t: 0 for t in COLD_TABLES}
     for table, col in (("book_top", "ts_avail"), ("trades", "ts_avail")):
         packed = f"packed_{table}"
+        stamp = unpack_sql(col)
         cols = src.execute(f"PRAGMA table_info({packed})").fetchall()
         ins = f"INSERT INTO {packed} VALUES ({','.join('?' for _ in cols)})"
         for iid in instruments:
-            cur = src.execute(f"SELECT * FROM {packed} WHERE instrument_id=? AND {col}>=?", (iid, before_iso))
+            cur = src.execute(f"SELECT * FROM {packed} WHERE instrument_id=? AND {stamp}>=?", (iid, before_iso))
             while batch := cur.fetchmany(PAGE_ROWS):
                 dst.executemany(ins, batch)
                 copied[table] += len(batch)
@@ -539,6 +541,7 @@ def _rebuild_compact_db(
             "SELECT sql FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' AND sql IS NOT NULL",
         ):
             dst.execute(sql)
+        print(json.dumps({"stage": "copy_non_hot"}), flush=True)
         _copy_non_hot_tables(src, dst)
         cat_rows = [
             (
@@ -555,7 +558,9 @@ def _rebuild_compact_db(
                 " VALUES (?,?,?,?,?,?,?,?)",
                 cat_rows,
             )
+        print(json.dumps({"stage": "copy_hot"}), flush=True)
         hot_copied = _copy_hot_rows(src, dst, instruments, before_iso)
+        print(json.dumps({"stage": "indexes_and_check", "hot_copied": hot_copied}), flush=True)
         for (sql,) in src.execute(
             "SELECT sql FROM sqlite_schema WHERE type IN ('index','view','trigger') AND sql IS NOT NULL",
         ):
@@ -565,6 +570,7 @@ def _rebuild_compact_db(
         dst.execute("PRAGMA synchronous=NORMAL")
         if dst.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
             raise ValueError("Compacted market.db failed integrity_check")
+        print(json.dumps({"stage": "conservation_check"}), flush=True)
         orig_counts = {t: src.execute(f"SELECT count(*) FROM packed_{t}").fetchone()[0] for t in COLD_TABLES}
         exp_counts = {t: sum(p["tables"][t]["rows"] for p in partitions) for t in COLD_TABLES}
         for t in COLD_TABLES:
@@ -598,6 +604,7 @@ def _rebuild_compact_db(
             shutil.move(backup, db_path)
         raise
     backup.unlink(missing_ok=True)
+    print(json.dumps({"stage": "swap_done", "catalog_rows": cat_count}), flush=True)
     return {"orig_counts": orig_counts, "hot_copied": hot_copied, "exported": exp_counts, "catalog_rows": cat_count}
 
 
@@ -622,17 +629,23 @@ def retire_market(db_path: Path, staging_dir: Path, *, before_day: date, workers
                 for cs, ce in _split_span(s_day, e_day, max_days=2):
                     chunks.append((str(db_path), iid, cs.isoformat(), ce.isoformat()))
     print(json.dumps({"planned_chunks": len(chunks), "workers": workers}), flush=True)
-    partitions: list[dict] = []
-    total_rows = 0
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(_export_partition_worker, c) for c in chunks]
-        for idx, fut in enumerate(as_completed(futures), start=1):
-            res = fut.result()
-            if res is not None:
-                partitions.append(res)
-                total_rows += sum(m["rows"] for m in res["tables"].values())
-            if idx % 25 == 0 or idx == len(chunks):
-                print(json.dumps({"exported_chunks": idx, "total": len(chunks), "rows": total_rows}), flush=True)
+    cache_path = staging_dir / "partitions-cache.json"
+    if cache_path.exists():
+        partitions = json.loads(cache_path.read_text(encoding="utf-8"))
+        print(json.dumps({"loaded_partitions_cache": len(partitions)}), flush=True)
+    else:
+        partitions = []
+        total_rows = 0
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_export_partition_worker, c) for c in chunks]
+            for idx, fut in enumerate(as_completed(futures), start=1):
+                res = fut.result()
+                if res is not None:
+                    partitions.append(res)
+                    total_rows += sum(m["rows"] for m in res["tables"].values())
+                if idx % 25 == 0 or idx == len(chunks):
+                    print(json.dumps({"exported_chunks": idx, "total": len(chunks), "rows": total_rows}), flush=True)
+        cache_path.write_text(json.dumps(partitions), encoding="utf-8")
     rebuilt = _rebuild_compact_db(db_path, staging_dir, instruments, before_iso, partitions)
     return {"partitions_retired": len(partitions), **rebuilt}
 
