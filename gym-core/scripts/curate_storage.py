@@ -582,12 +582,12 @@ def _rebuild_compact_db(
         src.close()
         dst.close()
     backup = db_path.with_name(f"{db_path.name}.pre-curate.bak")
-    for attempt in range(10):
+    for attempt in range(20):
         try:
-            shutil.move(db_path, backup)
+            os.replace(db_path, backup)
             break
         except PermissionError:
-            if attempt == 9:
+            if attempt == 19:
                 raise
             time.sleep(0.5)
     try:
