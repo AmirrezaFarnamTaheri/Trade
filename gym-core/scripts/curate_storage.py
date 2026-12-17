@@ -398,6 +398,19 @@ def _split_span(
     return chunks
 
 
+def _verify_parquet_file(path: Path, fields: list, table: str, pq_mod) -> tuple[int, str, str | None]:
+    digest = hashlib.sha256()
+    decoded, last_fetch = 0, None
+    with pq_mod.ParquetFile(path, page_checksum_verification=True) as stored:
+        for batch in stored.iter_batches(batch_size=PAGE_ROWS):
+            if table == "candle_vintages" and batch.num_rows:
+                mx = max(batch.column("fetched_at").to_pylist())
+                last_fetch = mx if last_fetch is None else max(last_fetch, mx)
+            _update_digest(digest, decode_batch(batch, fields))
+            decoded += batch.num_rows
+    return decoded, digest.hexdigest(), last_fetch
+
+
 def _export_partition_worker(args: tuple[str, str, str, str]) -> dict | None:
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -412,30 +425,32 @@ def _export_partition_worker(args: tuple[str, str, str, str]) -> dict | None:
     tables_meta: dict[str, dict] = {}
     tmp_files: list[tuple[Path, Path]] = []
     try:
+        existing_paths = {t: partition_file(db_path.parent, key, t) for t in COLD_TABLES}
+        if all(p.exists() and p.stat().st_size > 0 for p in existing_paths.values()):
+            for table, path in existing_paths.items():
+                fields, _, _ = _layout(source.c, table)
+                rows_n, sha_hex, last_fetch = _verify_parquet_file(path, fields, table, pq)
+                tables_meta[table] = {"rows": rows_n, "sha256": sha_hex, "last_fetch": last_fetch}
+            return {"partition_id": key, "instrument_id": iid, "starts_at": start, "ends_at": end, "tables": tables_meta}
+
         for table in COLD_TABLES:
-            path = partition_file(db_path.parent, key, table)
+            path = existing_paths[table]
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_name(f".{path.name}.tmp")
             fields, _, _ = _layout(source.c, table)
             schema = parquet_schema(fields, pa)
-            expected, actual = hashlib.sha256(), hashlib.sha256()
-            count, decoded, last_fetch = 0, 0, None
+            expected = hashlib.sha256()
+            count = 0
             with pq.ParquetWriter(tmp, schema, compression="zstd", compression_level=6, write_page_checksum=True) as writer:
                 for rows in _rows(source.c, table, iid, start, end):
                     _update_digest(expected, rows)
                     writer.write_table(encode_batch(rows, fields, schema, pa))
                     count += len(rows)
-                    if table == "candle_vintages":
-                        mx = max(r[-1] for r in rows)
-                        last_fetch = mx if last_fetch is None else max(last_fetch, mx)
-            with pq.ParquetFile(tmp, page_checksum_verification=True) as stored:
-                for batch in stored.iter_batches(batch_size=PAGE_ROWS):
-                    _update_digest(actual, list(decode_batch(batch, fields)))
-                    decoded += batch.num_rows
-            if count != decoded or expected.digest() != actual.digest():
+            decoded, sha_hex, last_fetch = _verify_parquet_file(tmp, fields, table, pq)
+            if count != decoded or expected.hexdigest() != sha_hex:
                 tmp.unlink(missing_ok=True)
                 raise ValueError(f"{table} Parquet export differs for {iid} {start}..{end}")
-            tables_meta[table] = {"rows": count, "sha256": actual.hexdigest(), "last_fetch": last_fetch}
+            tables_meta[table] = {"rows": count, "sha256": sha_hex, "last_fetch": last_fetch}
             tmp_files.append((tmp, path))
     finally:
         source.c.close()

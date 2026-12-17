@@ -33,12 +33,14 @@ PAGE_ROWS = 32_768
 
 
 def _update_digest(check, rows):
-    if rows:
-        payload = "\n".join(
-            json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-            for row in rows
-        ) + "\n"
-        check.update(payload.encode())
+    buf = []
+    for row in rows:
+        buf.append(json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+        if len(buf) >= 512:
+            check.update(("\n".join(buf) + "\n").encode())
+            buf.clear()
+    if buf:
+        check.update(("\n".join(buf) + "\n").encode())
 
 
 def _layout(connection, table):
