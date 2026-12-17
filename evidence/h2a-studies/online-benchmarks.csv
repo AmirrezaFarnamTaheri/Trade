@@ -1,0 +1,7 @@
+scope,metric,holder,record,target
+strict,accuracy,frontier_full_regime_half,0.6406940380220401,0.9610410570330601
+strict,precision,full_loss_tversky,0.4130728387925329,0.6196092581887994
+strict,recall,frontier_full_world_adaptive,0.5358115991950925,0.8037173987926387
+strict,f1,frontier_full_world_adaptive,0.3637963849539739,0.5456945774309608
+strict,brier,lift_full_trees_median,0.2274731488761926,0.1137365744380963
+strict,ap,daily_gru32_focal,0.4700259306660086,0.7050388959990129

@@ -1,0 +1,13 @@
+{
+  "scope": "Prospective $250 USDT-equivalent spot research only",
+  "as_of_utc": "2026-12-17T16:00:00Z",
+  "min_correlation": 0.8,
+  "min_correlation_recent90": 0.7,
+  "removed_markets": {
+    "nobitex:BNBUSDT": "BTCUSDT",
+    "nobitex:DOGEUSDT": "ETHUSDT",
+    "nobitex:SOLUSDT": "ETHUSDT",
+    "nobitex:XRPUSDT": "ETHUSDT"
+  },
+  "removed_clocks": {}
+}

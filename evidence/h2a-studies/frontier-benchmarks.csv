@@ -1,0 +1,7 @@
+scope,metric,holder,record,target
+strict,accuracy,full_quiet,0.6321159955259414,0.9481739932889122
+strict,precision,full_loss_tversky,0.4130728387925329,0.6196092581887994
+strict,recall,lift_full_trees_median,0.4558871161505737,0.6838306742258605
+strict,f1,full_median,0.3311690213109364,0.4967535319664047
+strict,brier,lift_full_trees_median,0.2274731488761926,0.1137365744380963
+strict,ap,daily_gru32_focal,0.4700259306660086,0.7050388959990129

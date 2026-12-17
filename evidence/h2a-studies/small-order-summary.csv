@@ -1,0 +1,922 @@
+venue,symbol,family,best_tier,core_size_days,conditional_size_days,limitations
+nobitex,100K_FLOKITMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,100K_FLOKIUSDT,crypto,conditional,,25@7 25@14 25@30,archive core_margin participation
+nobitex,1B_BABYDOGETMN,crypto,reference,,,FX archive core_margin cost
+nobitex,1B_BABYDOGEUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,1INCHTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,1INCHUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,1K_BONKTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,1K_BONKUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,1K_CATTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,1K_CATUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,1K_CHEEMSTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,1K_CHEEMSUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,1K_SHIBTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,1K_SHIBUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,1M_BTTTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,1M_BTTUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,1M_NFTTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,1M_NFTUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,1M_PEPETMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth
+nobitex,1M_PEPEUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,2ZTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,2ZUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,AAVETMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,AAVEUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,ADATMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,ADAUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,AEROTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,AEROUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,AEVOTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,AEVOUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,AGLDTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,AGLDUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,AIXBTTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,AIXBTUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ALGOTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost
+nobitex,ALGOUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost participation
+nobitex,ALTTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,ALTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,ANKRTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,ANKRUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,APETMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,APEUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost participation
+nobitex,API3TMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,API3USDT,crypto,reference,,,archive core_margin participation
+nobitex,APTTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin participation
+nobitex,APTUSDT,crypto,reference,,,archive core_margin participation
+nobitex,ARBTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,ARBUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin
+nobitex,ASTERTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin cost movement
+nobitex,ASTERUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin participation
+nobitex,ATHTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,ATHUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ATMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,ATOMTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,ATOMUSDT,crypto,core,25@7 25@14 25@30,,core_margin cost participation
+nobitex,ATTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,ATUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,AUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,AVAXTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth participation
+nobitex,AVAXUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30,100@7 100@14 100@30,core_margin
+nobitex,AVNTTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,AVNTUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,AWETMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,AWEUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,AXSTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,AXSUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,BALTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,BALUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,BANANATMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,BANANAUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,BANDTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,BANDUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,BANKTMN,crypto,reference,,,FX archive core_margin history
+nobitex,BANKUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,BARDTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth
+nobitex,BARDUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,BASEDTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,BASEDUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,BATTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,BATUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,BCHTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth
+nobitex,BCHUSDT,crypto,core,25@7 25@14 25@30,50@7 50@14 50@30,core_margin participation
+nobitex,BEAMXTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,BEAMXUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,BICOTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,BICOUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin
+nobitex,BIOTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,BIOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,BLURTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,BLURUSDT,crypto,reference,,,archive core_margin cost
+nobitex,BNBTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,BNBUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,BOMETMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,BOMEUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,BREVTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost movement participation
+nobitex,BREVUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,BTCTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX core_margin
+nobitex,BTCUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,CAKETMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,CAKEUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin participation
+nobitex,CATITMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,CATIUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,CELRTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,CELRUSDT,crypto,reference,,,archive core_margin participation
+nobitex,CETUSTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,CETUSUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,CFGTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,CFGUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,CGPTTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,CGPTUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,CHIPTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,CHIPUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,CHZTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,CHZUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,COMPTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,COMPUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,COOKIETMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,COOKIEUSDT,crypto,conditional,,25@7 25@14 25@30,archive core_margin participation
+nobitex,COTITMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,COTIUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,COWTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,COWUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,CRVTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,CRVUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,CTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,CUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,CVCTMN,crypto,reference,,,FX archive core_margin participation
+nobitex,CVCUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,CVXTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,CVXUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,DAOTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,DAOUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,DASHTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,DASHUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,DEXETMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive
+nobitex,DEXEUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,DODOTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,DODOUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,DOGETMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive
+nobitex,DOGEUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,DOGSTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,DOGSUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,DOODTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin cost
+nobitex,DOODUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,DOSTMN,crypto,reference,,,FX archive core_margin cost history
+nobitex,DOSUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,DOTTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth
+nobitex,DOTUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30,100@7 100@14 100@30,core_margin
+nobitex,DUSKTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,DUSKUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,DYDXTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost participation
+nobitex,DYDXUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,EDGETMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,EDGEUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,EDUTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,EDUUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,EGALATMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,EGALAUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,EGLDTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,EGLDUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,EIGENTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,EIGENUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ENATMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,ENAUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,ENJTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,ENJUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,ENSTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,ENSUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ESPTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,ESPUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,ETCTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,ETCUSDT,crypto,reference,,,archive core_margin participation
+nobitex,ETHFITMN,crypto,reference,,,FX archive core_margin participation
+nobitex,ETHFIUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ETHTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX core_margin
+nobitex,ETHUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,EULTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin participation
+nobitex,EULUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,FETTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,FETUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost participation
+nobitex,FILTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth
+nobitex,FILUSDT,crypto,core,25@7 25@14 25@30,50@7 50@14 50@30 100@7 100@14 100@30,core_margin
+nobitex,FLOWTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,FLOWUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,FLUIDTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,FLUIDUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,FORMTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,FORMUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,GENIUSTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,GENIUSUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,GIGGLETMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,GIGGLEUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,GLMTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,GLMUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,GMTTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin participation
+nobitex,GMTUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,GMXTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,GMXUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,GPSTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,GPSUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,GRAMTMN,crypto,reference,,,FX archive core_margin depth
+nobitex,GRAMUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,GRASSTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,GRASSUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,GRTTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,GRTUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,GRVTTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,GRVTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,GTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,GUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,HBARTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin cost depth participation
+nobitex,HBARUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost participation
+nobitex,HMSTRTMN,crypto,reference,,,FX archive core_margin cost
+nobitex,HMSTRUSDT,crypto,reference,,,archive core_margin cost movement
+nobitex,HOLOTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,HOLOUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,HOMETMN,crypto,reference,,,FX archive core_margin cost
+nobitex,HOMEUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,HOTTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,HOTUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,HUMATMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost depth movement
+nobitex,HUMAUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,HYPERTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,HYPERUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,HYPETMN,crypto,reference,,,FX archive core_margin cost depth
+nobitex,HYPEUSDT,crypto,reference,,,archive core_margin cost
+nobitex,ICPTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,ICPUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,IDTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,IDUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,IMXTMN,crypto,reference,,,FX archive core_margin participation
+nobitex,IMXUSDT,crypto,reference,,,archive core_margin participation
+nobitex,INJTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,INJUSDT,crypto,conditional,,25@7 25@14 25@30,archive core_margin cost participation
+nobitex,IOTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,IOUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,IRYSTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,IRYSUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,JASMYTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,JASMYUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,JSTTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth participation
+nobitex,JSTUSDT,crypto,conditional,,25@7 25@14 25@30,archive core_margin participation
+nobitex,JTOTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,JTOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,JUPTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,JUPUSDT,crypto,reference,,,archive core_margin participation
+nobitex,KAITOTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,KAITOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,KITETMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,KITEUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,KMNOTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,KMNOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,LATMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,LAUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,LAYERTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,LAYERUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,LDOTMN,crypto,reference,,,FX archive core_margin participation
+nobitex,LDOUSDT,crypto,reference,,,archive core_margin participation
+nobitex,LINEATMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,LINEAUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,LINKTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,LINKUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,LISTATMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,LISTAUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,LITTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,LITUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,LPTTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,LPTUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,LQTYTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,LQTYUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,LRCTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,LRCUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,LTCTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,LTCUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,MAGICTMN,crypto,reference,,,FX archive core_margin cost
+nobitex,MAGICUSDT,crypto,reference,,,archive core_margin cost
+nobitex,MAJORTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,MAJORUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,MANATMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,MANAUSDT,crypto,reference,,,archive core_margin participation
+nobitex,MARSCOINTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,MARSCOINUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,MASKTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,MASKUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,MDTTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,MDTUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,MEMETMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,MEMEUSDT,crypto,reference,,,archive core_margin participation
+nobitex,METISTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,METISUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,METMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,METTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,METUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,MEUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,MEWTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,MEWUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,MMTTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,MMTUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost
+nobitex,MOODENGTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,MOODENGUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,MORPHOTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,MORPHOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,MOVETMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,MOVEUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,NEARTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,NEARUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,NEIROTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,NEIROUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,NILTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,NILUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,NMRTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,NMRUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,NOTTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,NOTUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin
+nobitex,OMGTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,OMGUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,ONDOTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost participation
+nobitex,ONDOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ONETMN,crypto,reference,,,FX archive core_margin cost
+nobitex,ONEUSDT,crypto,reference,,,archive core_margin cost movement
+nobitex,OPENTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,OPENUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,OPGTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,OPGUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,OPTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,OPUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ORCATMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,ORCAUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,PENDLETMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,PENDLEUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,PENGUTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost participation
+nobitex,PENGUUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,PLUMETMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,PLUMEUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,PNUTTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,PNUTUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,POLTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,POLUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin
+nobitex,PONSTMN,crypto,reference,,,FX archive core_margin cost history
+nobitex,PONSUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,PROMTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost
+nobitex,PROMUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost
+nobitex,PROVETMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,PROVEUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,PUMPTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,PUMPUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,PYTHTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,PYTHUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,QNTTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,QNTUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost participation
+nobitex,RAYTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,RAYUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,RDNTTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,RDNTUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,REDTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,REDUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,RENDERTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,RENDERUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,RETMN,crypto,reference,,,FX archive core_margin cost history participation
+nobitex,REUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,REZTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,REZUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,ROBOTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin cost participation
+nobitex,ROBOUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,RSRTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,RSRUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,SAFETMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,SAFEUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,SAHARATMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,SAHARAUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,SANDTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost participation
+nobitex,SANDUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,SEITMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,SEIUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,SENTTMN,crypto,reference,,,FX archive core_margin cost depth participation
+nobitex,SENTUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,SFPTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,SFPUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,SKLTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,SKLUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,SKYTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,SKYUSDT,crypto,reference,,,archive core_margin cost movement
+nobitex,SLPTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin participation
+nobitex,SLPUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin participation
+nobitex,SLXTMN,crypto,reference,,,FX archive core_margin cost history participation
+nobitex,SLXUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,SNTTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,SNTUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,SNXTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,SNXUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,SOLTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive
+nobitex,SOLUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,SOLVTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,SOLVUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,SPKTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,SPKUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,SSVTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,SSVUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,STMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin depth
+nobitex,STORJTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,STORJUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,STRKTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin cost depth
+nobitex,STRKUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,STRNTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,STRNUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,SUITMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,SUIUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,SUNTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,SUNUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,SUPERTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,SUPERUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,SUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,SUSHITMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,SUSHIUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,SYNTMN,crypto,reference,,,FX archive core_margin cost history participation
+nobitex,SYNUSDT,crypto,reference,,,archive core_margin history participation
+nobitex,SYRUPTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,SYRUPUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,TAOTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,TAOUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,TNSRTMN,crypto,reference,,,FX archive core_margin cost
+nobitex,TNSRUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,TOSHITMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,TOSHIUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,TRBTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,TRBUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,TRXTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive
+nobitex,TRXUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,TTMN,crypto,reference,,,FX archive core_margin participation
+nobitex,TURBOTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,TURBOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,TUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin participation
+nobitex,TWTTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,TWTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,UMATMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,UMAUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,UNITMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,UNIUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,VIRTUALTMN,crypto,reference,,,FX archive core_margin participation
+nobitex,VIRTUALUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,VVVTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,VVVUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,WALTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,WALUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,WBTCTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,WBTCUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,WETTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,WETUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,WIFTMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,WIFUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,WLDTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,WLDUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin participation
+nobitex,WOOTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,WOOUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,WTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,WUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,XDPTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,XDPUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,XLMTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive core_margin
+nobitex,XLMUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin
+nobitex,XMRTMN,crypto,reference,,,FX archive core_margin cost
+nobitex,XMRUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,XPLTMN,crypto,reference,,,FX archive core_margin cost history movement participation
+nobitex,XPLUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,XRPTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive
+nobitex,XRPUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,XTMN,crypto,reference,,,FX archive core_margin cost
+nobitex,XTZTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,XTZUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,XUSDT,crypto,reference,,,archive core_margin cost depth movement participation
+nobitex,XVSTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,XVSUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,YFITMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,YFIUSDT,crypto,reference,,,archive core_margin cost history participation
+nobitex,ZAMATMN,crypto,reference,,,FX archive core_margin participation
+nobitex,ZAMAUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ZBTTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,ZBTUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ZECTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,ZECUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+nobitex,ZENTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,ZENUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ZILTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost
+nobitex,ZILUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost depth
+nobitex,ZKCTMN,crypto,reference,,,FX archive core_margin cost depth history movement participation
+nobitex,ZKCUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+nobitex,ZKTMN,crypto,reference,,,FX archive core_margin cost depth movement participation
+nobitex,ZKUSDT,crypto,reference,,,archive core_margin cost movement participation
+nobitex,ZORATMN,crypto,reference,,,FX archive core_margin cost participation
+nobitex,ZORAUSDT,crypto,reference,,,archive core_margin cost participation
+nobitex,ZROTMN,crypto,conditional,,25@7 25@14 25@30,FX archive core_margin cost depth participation
+nobitex,ZROUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost participation
+nobitex,ZRXTMN,crypto,reference,,,FX archive core_margin cost movement participation
+nobitex,ZRXUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,1BBABYDOGETMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,1BBABYDOGEUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,1INCHTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,1INCHUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,2ZTMN,crypto,reference,,,archive core_margin cost participation
+wallex,2ZUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,AAVETMN,crypto,reference,,,archive core_margin cost
+wallex,AAVEUSDT,crypto,reference,,,core_margin cost participation
+wallex,ADATMN,crypto,reference,,,archive core_margin cost movement
+wallex,ADAUSDT,crypto,reference,,,core_margin cost movement
+wallex,AEROTMN,crypto,reference,,,archive core_margin cost participation
+wallex,AEROUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,AEVOTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,AEVOUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,AGLDTMN,crypto,reference,,,archive core_margin cost participation
+wallex,AGLDUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,AIOZTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,AIOZUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,AIXBTTMN,crypto,reference,,,archive core_margin cost participation
+wallex,AIXBTUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ALGOTMN,crypto,reference,,,archive core_margin cost participation
+wallex,ALGOUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ALICETMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,ALICEUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,APETMN,crypto,reference,,,archive core_margin cost
+wallex,APEUSDT,crypto,reference,,,core_margin cost movement
+wallex,API3TMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,API3USDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,APTTMN,crypto,reference,,,archive core_margin cost participation
+wallex,APTUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ARBTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,archive core_margin cost
+wallex,ARBUSDT,crypto,reference,,,core_margin cost movement
+wallex,ASTERTMN,crypto,reference,,,archive core_margin cost movement
+wallex,ASTERUSDT,crypto,reference,,,core_margin cost movement
+wallex,ATHTMN,crypto,reference,,,archive core_margin cost participation
+wallex,ATHUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ATMN,crypto,reference,,,archive core_margin cost participation
+wallex,ATOMTMN,crypto,reference,,,archive core_margin cost participation
+wallex,ATOMUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,AUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,AVAXTMN,crypto,reference,,,archive core_margin cost depth movement
+wallex,AVAXUSDT,crypto,conditional,,25@7 25@14 25@30,archive core_margin cost movement participation
+wallex,AVNTTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,AVNTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,AXSTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,AXSUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,BANDTMN,crypto,reference,,,archive core_margin cost history participation
+wallex,BANDUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,BANKTMN,crypto,reference,,,archive core_margin cost movement
+wallex,BANKUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,BATTMN,crypto,reference,,,archive core_margin cost participation
+wallex,BATUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,BCHTMN,crypto,reference,,,archive core_margin cost
+wallex,BCHUSDT,crypto,reference,,,core_margin cost movement
+wallex,BICOTMN,crypto,reference,,,archive core_margin cost participation
+wallex,BICOUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,BIOTMN,crypto,reference,,,archive core_margin cost participation
+wallex,BIOUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,BNBTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin
+wallex,BNBUSDT,crypto,reference,,,core_margin cost movement
+wallex,BOMETMN,crypto,reference,,,archive core_margin cost participation
+wallex,BOMEUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,BONKTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,BONKUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,BTCTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,core_margin
+wallex,BTCUSDT,crypto,core,25@7 25@14 25@30 50@7 50@14 50@30,100@7 100@14 100@30,core_margin
+wallex,BTTCTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,BTTCUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CAKETMN,crypto,reference,,,archive core_margin cost
+wallex,CAKEUSDT,crypto,reference,,,core_margin cost movement participation
+wallex,CATITMN,crypto,reference,,,archive core_margin cost participation
+wallex,CATIUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,CATTMN,crypto,reference,,,archive core_margin cost participation
+wallex,CATUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CELRTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,CELRUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CGPTTMN,crypto,reference,,,archive core_margin cost participation
+wallex,CGPTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CHZTMN,crypto,reference,,,archive core_margin cost participation
+wallex,CHZUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,COOKIETMN,crypto,reference,,,archive core_margin cost participation
+wallex,COOKIEUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CRVTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,CRVUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,CVCTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CVCUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CVXTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,CVXUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,DASHTMN,crypto,reference,,,archive core_margin cost
+wallex,DASHUSDT,crypto,reference,,,core_margin cost movement participation
+wallex,DEXETMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,DEXEUSDT,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,DOGETMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin
+wallex,DOGEUSDT,crypto,reference,,,core_margin cost depth movement
+wallex,DOGSTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,DOGSUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,DOTTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,DOTUSDT,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,DYDXTMN,crypto,reference,,,archive core_margin cost participation
+wallex,DYDXUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,EDUTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,EDUUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,EGLDTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,EGLDUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,EIGENTMN,crypto,reference,,,archive core_margin cost participation
+wallex,EIGENUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ELONTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,ELONUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,ENATMN,crypto,reference,,,archive core_margin cost
+wallex,ENAUSDT,crypto,reference,,,core_margin cost depth
+wallex,ENJTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,ENJUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,ETCTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,ETCUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ETHFITMN,crypto,reference,,,archive core_margin cost participation
+wallex,ETHFIUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ETHTMN,crypto,reference,,,core_margin cost
+wallex,ETHUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,core_margin
+wallex,FETTMN,crypto,reference,,,archive core_margin cost participation
+wallex,FETUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,FILTMN,crypto,reference,,,archive core_margin cost depth movement
+wallex,FILUSDT,crypto,reference,,,core_margin cost depth movement participation
+wallex,FLOKITMN,crypto,reference,,,archive core_margin cost participation
+wallex,FLOKIUSDT,crypto,conditional,,25@7 25@14 25@30,archive core_margin participation
+wallex,FLOWTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,FLOWUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,FLRTMN,crypto,reference,,,archive core_margin cost participation
+wallex,FLRUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,FORMTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,FORMUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,GALATMN,crypto,reference,,,archive core_margin cost
+wallex,GALAUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,GIGGLETMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,GIGGLEUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,GMTTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,GMTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,GRAMTMN,crypto,reference,,,archive core_margin cost history
+wallex,GRAMUSDT,crypto,reference,,,core_margin cost depth history movement
+wallex,GRTTMN,crypto,reference,,,archive core_margin cost participation
+wallex,GRTUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,HBARTMN,crypto,reference,,,archive core_margin cost movement
+wallex,HBARUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,HMSTRTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,HMSTRUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,HOTTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,HOTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,HYPETMN,crypto,reference,,,archive core_margin cost
+wallex,HYPEUSDT,crypto,reference,,,core_margin cost
+wallex,ICPTMN,crypto,reference,,,archive core_margin cost participation
+wallex,ICPUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,IMXTMN,crypto,reference,,,archive core_margin cost participation
+wallex,IMXUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,IOTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,IOUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,JASMYTMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,JASMYUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,JSTTMN,crypto,reference,,,archive core_margin cost participation
+wallex,JSTUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,JUPTMN,crypto,reference,,,archive core_margin cost participation
+wallex,JUPUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,KAIATMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,KAIAUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,KAITOTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,KAITOUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,KASTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,KASUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,KITETMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,KITEUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,KMNOTMN,crypto,reference,,,archive core_margin cost participation
+wallex,KMNOUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,LAYERTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,LAYERUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,LINEATMN,crypto,reference,,,archive core_margin cost participation
+wallex,LINEAUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,LINKTMN,crypto,reference,,,archive core_margin cost
+wallex,LINKUSDT,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,core_margin cost
+wallex,LPTTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,LPTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,LRCTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,LRCUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,LTCTMN,crypto,reference,,,archive core_margin cost
+wallex,LTCUSDT,crypto,reference,,,core_margin cost movement
+wallex,MAGICTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,MAGICUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,MAJORTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,MAJORUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,MANATMN,crypto,reference,,,archive core_margin cost participation
+wallex,MANAUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,MASKTMN,crypto,reference,,,archive core_margin cost participation
+wallex,MASKUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,MDTTMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,MDTUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,MEMEFITMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,MEMEFIUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,MEMETMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,MEMEUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,METTMN,crypto,reference,,,archive core_margin cost participation
+wallex,METUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,MMTTMN,crypto,reference,,,archive core_margin cost participation
+wallex,MMTUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,MNTTMN,crypto,reference,,,archive core_margin cost history participation
+wallex,MNTUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,MOGTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,MOGUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,MORPHOTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,MORPHOUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,MOVETMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,MOVEUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,NEARTMN,crypto,reference,,,archive core_margin cost movement
+wallex,NEARUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,NEIROTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,NEIROUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,NEXOTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,NEXOUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,NMRTMN,crypto,reference,,,archive core_margin cost participation
+wallex,NMRUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,NOTTMN,crypto,reference,,,archive core_margin cost depth movement
+wallex,NOTUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,ONDOTMN,crypto,reference,,,archive core_margin cost
+wallex,ONDOUSDT,crypto,reference,,,core_margin cost
+wallex,ONETMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,ONEUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,ORCATMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,ORCAUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,OSMOTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,OSMOUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,PENGUTMN,crypto,reference,,,archive core_margin cost participation
+wallex,PENGUUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,PEOPLETMN,crypto,reference,,,archive core_margin cost participation
+wallex,PEOPLEUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,PEPETMN,crypto,reference,,,core_margin cost depth
+wallex,PEPEUSDT,crypto,reference,,,core_margin cost
+wallex,POLSTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,POLSUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,POLTMN,crypto,reference,,,archive core_margin cost depth participation
+wallex,POLUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,PPLTONTMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,PPLTONUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,PROVETMN,crypto,reference,,,archive core_margin cost history participation
+wallex,PROVEUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,PUMPTMN,crypto,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive
+wallex,PUMPUSDT,crypto,reference,,,core_margin cost depth movement
+wallex,PYTHTMN,crypto,reference,,,archive core_margin cost participation
+wallex,PYTHUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,QNTTMN,crypto,reference,,,archive core_margin cost
+wallex,QNTUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,RAYTMN,crypto,reference,,,archive core_margin cost participation
+wallex,RAYUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,RENDERTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,RENDERUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,RUNETMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,RUNEUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,SAFETMN,crypto,reference,,,archive core_margin cost participation
+wallex,SAFEUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,SAHARATMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,SAHARAUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,SANDTMN,crypto,reference,,,archive core_margin cost
+wallex,SANDUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,SEITMN,crypto,reference,,,archive core_margin cost participation
+wallex,SEIUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,SHIBTMN,crypto,reference,,,archive core_margin cost
+wallex,SHIBUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,SKLTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,SKLUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,SKYTMN,crypto,reference,,,archive core_margin cost participation
+wallex,SKYUSDT,crypto,reference,,,core_margin cost movement participation
+wallex,SLPTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,SLPUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,SNXTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,SNXUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,SOLTMN,crypto,reference,,,core_margin cost depth movement
+wallex,SOLUSDT,crypto,reference,,,core_margin cost movement
+wallex,SOONTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,SOONUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,STMN,crypto,reference,,,archive core_margin cost depth movement
+wallex,STRKTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,STRKUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,SUITMN,crypto,reference,,,archive core_margin cost
+wallex,SUIUSDT,crypto,reference,,,core_margin cost
+wallex,SUPERTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,SUPERUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,SUSDT,crypto,reference,,,core_margin cost depth movement
+wallex,SUSHITMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,SUSHIUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,SYRUPTMN,crypto,reference,,,archive core_margin cost history participation
+wallex,SYRUPUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,TAOTMN,crypto,reference,,,archive core_margin cost participation
+wallex,TAOUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,TIATMN,crypto,reference,,,archive core_margin cost participation
+wallex,TIAUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,TNSRTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,TNSRUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,TONTMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,TONUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,TOSHITMN,crypto,reference,,,archive core_margin cost movement
+wallex,TOSHIUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,TRBTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,TRBUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,TRXTMN,crypto,conditional,,25@30 50@30 100@30,archive core_margin movement
+wallex,TRXUSDT,crypto,reference,,,core_margin cost movement
+wallex,TTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,TURBOTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,TURBOUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,TUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,UMATMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,UMAUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,UNITMN,crypto,reference,,,archive core_margin cost
+wallex,UNIUSDT,crypto,reference,,,core_margin cost movement
+wallex,VIRTUALTMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,VIRTUALUSDT,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,WBTCTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,WBTCUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,WIFTMN,crypto,reference,,,archive core_margin cost participation
+wallex,WIFUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,WLDTMN,crypto,reference,,,archive core_margin cost participation
+wallex,WLDUSDT,crypto,reference,,,archive core_margin cost movement participation
+wallex,WTMN,crypto,reference,,,archive core_margin cost participation
+wallex,WUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,XLMTMN,crypto,reference,,,archive core_margin cost participation
+wallex,XLMUSDT,crypto,reference,,,archive core_margin cost participation
+wallex,XMRTMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,XMRUSDT,crypto,reference,,,archive core_margin cost depth participation
+wallex,XPLTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,XPLUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,XRPTMN,crypto,reference,,,core_margin cost movement
+wallex,XRPUSDT,crypto,reference,,,core_margin cost movement
+wallex,XTMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,XTZTMN,crypto,reference,,,archive core_margin cost depth movement participation
+wallex,XTZUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,XUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,YFITMN,crypto,reference,,,archive core_margin cost history participation
+wallex,YFIUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ZECTMN,crypto,reference,,,archive core_margin cost depth
+wallex,ZECUSDT,crypto,reference,,,core_margin cost movement
+wallex,ZENTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,ZENUSDT,crypto,reference,,,archive core_margin cost history participation
+wallex,ZILTMN,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,ZILUSDT,crypto,reference,,,archive core_margin cost depth history movement participation
+wallex,ZORATMN,crypto,reference,,,archive core_margin cost movement participation
+wallex,ZORAUSDT,crypto,reference,,,archive core_margin cost history movement participation
+wallex,ZRXTMN,crypto,reference,,,archive core_margin cost history movement participation
+wallex,ZRXUSDT,crypto,reference,,,archive core_margin cost history movement participation
+nobitex,DAITMN,currency,reference,,,FX archive core_margin history movement participation separate_product
+nobitex,DAIUSDT,currency,reference,,,archive core_margin movement separate_product
+nobitex,USDCTMN,currency,reference,,,FX archive core_margin history movement participation separate_product
+nobitex,USDCUSDT,currency,reference,,,archive core_margin movement separate_product
+nobitex,USDETMN,currency,reference,,,FX archive core_margin cost depth movement participation separate_product
+nobitex,USDEUSDT,currency,reference,,,archive core_margin cost depth movement participation separate_product
+nobitex,USDTTMN,currency,reference,,,FX core_margin history movement participation separate_product
+wallex,USDCTMN,currency,reference,,,archive core_margin movement participation separate_product
+wallex,USDCUSDT,currency,reference,,,archive core_margin movement participation separate_product
+wallex,USDSTMN,currency,reference,,,archive core_margin cost movement participation separate_product
+wallex,USDSUSDT,currency,reference,,,archive core_margin cost depth movement participation separate_product
+wallex,USDTTMN,currency,reference,,,core_margin depth movement separate_product
+nobitex,AAPLTMN,equity,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,AAPLUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,AMZNTMN,equity,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,AMZNUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,BABATMN,equity,reference,,,FX archive core_margin history participation session_and_tracking
+nobitex,BABAUSDT,equity,reference,,,archive core_margin history participation session_and_tracking
+nobitex,GOOGLTMN,equity,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,GOOGLUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,MSFTTMN,equity,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,MSFTUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,NVDATMN,equity,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,NVDAUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,SKHYTMN,equity,reference,,,FX archive core_margin cost history movement participation session_and_tracking
+nobitex,SKHYUSDT,equity,reference,,,archive core_margin cost history movement participation session_and_tracking
+nobitex,SPCXTMN,equity,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,SPCXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,TSLATMN,equity,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,TSLAUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,TSMTMN,equity,reference,,,FX archive core_margin cost history movement participation session_and_tracking
+nobitex,TSMUSDT,equity,reference,,,archive core_margin cost history movement participation session_and_tracking
+wallex,AAPLXTMN,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,AAPLXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,AMZNXTMN,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,AMZNXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,COINXTMN,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,COINXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,HOODXTMN,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,HOODXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,METAXTMN,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,METAXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,NVDAXTMN,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,NVDAXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,TSLAXTMN,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+wallex,TSLAXUSDT,equity,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,COPXONTMN,fund,reference,,,FX archive core_margin cost depth history movement participation session_and_tracking
+nobitex,COPXONUSDT,fund,reference,,,archive core_margin cost depth history movement participation session_and_tracking
+nobitex,SLVONTMN,fund,reference,,,FX archive core_margin depth history participation session_and_tracking
+nobitex,SLVONUSDT,fund,reference,,,archive core_margin cost history movement participation session_and_tracking
+nobitex,USOONTMN,fund,reference,,,FX archive core_margin depth history movement participation session_and_tracking
+nobitex,USOONUSDT,fund,reference,,,archive core_margin cost history movement participation session_and_tracking
+wallex,COPXONTMN,fund,reference,,,archive core_margin cost movement participation session_and_tracking
+wallex,COPXONUSDT,fund,reference,,,core_margin cost depth movement participation session_and_tracking
+wallex,SLVONTMN,fund,reference,,,archive core_margin cost movement participation session_and_tracking
+wallex,SLVONUSDT,fund,conditional,,25@14 25@30,core_margin cost depth movement participation session_and_tracking
+wallex,UNGONTMN,fund,reference,,,archive core_margin cost history movement participation session_and_tracking
+wallex,UNGONUSDT,fund,reference,,,archive core_margin history participation session_and_tracking
+wallex,USOONTMN,fund,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,archive core_margin session_and_tracking
+wallex,USOONUSDT,fund,conditional,,25@7 25@14 25@30,core_margin cost session_and_tracking
+nobitex,PAXGTMN,gold,conditional,,25@7 25@14 25@30 50@7 50@14 50@30,FX archive core_margin depth
+nobitex,PAXGUSDT,gold,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,XAUTTMN,gold,conditional,,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,FX archive
+nobitex,XAUTUSDT,gold,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+wallex,PAXGTMN,gold,reference,,,archive core_margin cost movement participation
+wallex,PAXGUSDT,gold,reference,,,archive core_margin cost movement participation
+wallex,XAUTTMN,gold,conditional,,25@14 25@30 50@14 50@30 100@14 100@30,core_margin movement
+wallex,XAUTUSDT,gold,core,25@7 25@14 25@30 50@7 50@14 50@30 100@7 100@14 100@30,,
+nobitex,NXBALANCETMN,verify,reference,,,FX archive core_margin cost depth history movement participation separate_product
+nobitex,NXBALANCEUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,NXEQUALTMN,verify,reference,,,FX archive core_margin cost depth history movement participation separate_product
+nobitex,NXEQUALUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,NXFIXTMN,verify,reference,,,FX archive core_margin history participation separate_product
+nobitex,NXFIXUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,NXMETALTMN,verify,reference,,,FX archive core_margin cost depth history movement participation separate_product
+nobitex,NXMETALUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,NXSTORETMN,verify,reference,,,FX archive core_margin cost depth history movement participation separate_product
+nobitex,NXSTOREUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,NXT70TMN,verify,reference,,,FX archive core_margin cost depth history movement participation separate_product
+nobitex,NXT70USDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,NXTECHTMN,verify,reference,,,FX archive core_margin cost depth history movement participation separate_product
+nobitex,NXTECHUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,NXTOTALTMN,verify,reference,,,FX archive core_margin cost depth history movement participation separate_product
+nobitex,NXTOTALUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
+nobitex,PMNUSDT,verify,reference,,,archive core_margin cost depth history movement participation separate_product
